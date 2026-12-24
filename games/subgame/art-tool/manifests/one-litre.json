@@ -2166,7 +2166,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same round sign without its pole: white, red rim, empty inside."
+   "prompt": "The same round sign without its pole: white, red rim, empty inside.",
+   "ref": "limit",
+   "refUse": "same"
   },
   {
    "name": "sock",
@@ -2309,7 +2311,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same pedal pressed down and glowing amber."
+   "prompt": "The same pedal pressed down and glowing amber.",
+   "ref": "pedal",
+   "refUse": "same"
   },
   {
    "name": "brake",
@@ -2331,7 +2335,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same button pressed, red."
+   "prompt": "The same button pressed, red.",
+   "ref": "brake",
+   "refUse": "same"
   },
   {
    "name": "drop",
@@ -2430,7 +2436,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same bulb, dark grey glass."
+   "prompt": "The same bulb, dark grey glass.",
+   "ref": "light-on",
+   "refUse": "same"
   },
   {
    "name": "yard",
@@ -2485,7 +2493,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same sign in green."
+   "prompt": "The same sign in green.",
+   "ref": "board-open",
+   "refUse": "same"
   },
   {
    "name": "board-shut",
@@ -2496,7 +2506,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same sign, faded grey."
+   "prompt": "The same sign, faded grey.",
+   "ref": "board-open",
+   "refUse": "same"
   },
   {
    "name": "hand",
