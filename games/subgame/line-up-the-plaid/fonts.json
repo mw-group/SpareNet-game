@@ -1,0 +1,8 @@
+{
+  "sign-ja": { "from": "kaiseitokumin", "to": "fonts/sign-ja.ttf", "files": ["words.ts"] },
+  "body-ja": { "from": "kaiseitokumin", "to": "fonts/body-ja.ttf", "files": ["words.ts"], "extra": "−…·<>()" },
+  "body-en": { "from": "fredoka", "to": "fonts/body-en.ttf", "files": [], "weight": 600, "extra": "·×…−<>()" },
+  "sign-zh": { "from": "mashanzheng", "to": "fonts/sign-zh.ttf", "files": ["words.ts"] },
+  "body-zh": { "from": "notosanssc", "to": "fonts/body-zh.ttf", "files": ["words.ts"], "weight": 700, "extra": "−…·<>()" },
+  "num": { "from": "titan", "to": "fonts/num.ttf", "files": [], "extra": "×+/;…−" }
+}

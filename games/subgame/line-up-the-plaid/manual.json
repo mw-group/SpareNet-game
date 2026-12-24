@@ -1,0 +1,89 @@
+{
+  "en": {
+    "goal": "A length of plaid cloth lies on the table, with the paper pattern of a coat beside it. Lay every piece so that the lines run on across each seam when it is sewn, and use as little cloth as you can.",
+    "steps": [
+      "Pull each piece of pattern from the tray onto the cloth. It cannot be turned: cloth has a grain.",
+      "Watch the seams: a whole green line means the plaid meets, a dashed yellow one is one thread off, a broken red one does not meet.",
+      "Pieces that are not sewn to anything fill the gaps.",
+      "Hold the scissors when everything lies on the cloth.",
+      "Every seam that meets is worth 10 points, one thread off 4. Each thread of cloth saved below the yellow line is worth 2, each one above costs 2.",
+      "Reach the goal to get the next order. All seams and little cloth earn the star."
+    ],
+    "controls": [
+      { "input": "Drag a piece; near a fitting place it slips in by itself", "does": "Lay it" },
+      { "input": "Tap a piece", "does": "Show its friends and small flowers where all its lines would meet" },
+      { "input": "Drag a piece back to the tray", "does": "Take it off" },
+      { "input": "Hold the scissors button, C, pad Y", "does": "Cut; letting go early changes nothing" },
+      { "input": "Arrow keys and Space; pad stick and A", "does": "Choose, take, move thread by thread, lay" },
+      { "input": "X, pad X while holding a piece", "does": "Jump to the next place where all lines meet" },
+      { "input": "The arrow at the top, Z, pad right shoulder", "does": "Undo, as often as you like" },
+      { "input": "Esc, pad Start, the button at the top right", "does": "Pause, take everything off" }
+    ],
+    "tips": [
+      "Start with the piece that has the most friends, not with the biggest one.",
+      "A pocket is small but strict. Find its place before the big pieces take it.",
+      "Sleeves only care about the wide stripes. They can move freely across the cloth.",
+      "A whole pattern further along fits just as well. Ask what could go into the gap.",
+      "Your last layout stays on the cloth. Change one thing and cut again.",
+      "Wages minus cloth is yours. It buys six cloths to keep."
+    ]
+  },
+  "ja": {
+    "goal": "台の上に格子の布、横には服の型紙。縫ったときに格子の線が切れないように、型紙をぜんぶ布の上へおこう。布は、できるだけ少なく。",
+    "steps": [
+      "右の型紙を布の上へ引っぱる。布には目があるので、回すことはできない。",
+      "縫い目の線を見よう。緑の一本線はぴったり、黄色の点線は一目ずれ、赤い切れ線は合っていない。",
+      "どことも縫わない型紙は、すきまへ。",
+      "ぜんぶおいたら、はさみを長押し。",
+      "合った縫い目は10点、一目ずれは4点。黄色の線より短くできた布は一目2点、長いと一目2点へる。",
+      "目標をこえると、つぎの注文へ。縫い目がぜんぶ合って布も少ないと、星がつく。"
+    ],
+    "controls": [
+      { "input": "型紙を引っぱる。合う場所の近くで、すっと入る", "does": "おく" },
+      { "input": "型紙にふれる", "does": "つながる先と、線が合う場所の花じるしを見る" },
+      { "input": "型紙を右の箱へもどす", "does": "はずす" },
+      { "input": "はさみのボタン、C、パッドのYを長押し", "does": "裁つ。とちゅうで放せば、何もおきない" },
+      { "input": "矢印キーとスペース、パッドのスティックとA", "does": "えらぶ、持つ、一目ずつ動かす、おく" },
+      { "input": "持っているときにX、パッドのX", "does": "線が合うつぎの場所へとぶ" },
+      { "input": "上の矢じるし、Z、パッドのRB", "does": "もどす。何度でも" },
+      { "input": "Esc、パッドのStart、右上のボタン", "does": "ひとやすみ、全部はずす" }
+    ],
+    "tips": [
+      "大きい型紙より、つながりの多い型紙から。",
+      "小ぶくろは小さいけれど、きびしい。大きいのにふさがれる前に場所を決めよう。",
+      "袖は太い線だけ合えばいい。布のはばの向きには自由に動ける。",
+      "格子一つぶん先でも、線は合う。あいたすきまに、何を入れよう。",
+      "前のおき方は布の上にのこっている。一か所直して、また裁てる。",
+      "手間賃から布代を引いたのが、自分のお金。自分用の布が六つ買える。"
+    ]
+  },
+  "zh": {
+    "goal": "桌上摊着一匹格子布，旁边是一件衣服的纸样。把每一片都摆到布上，让缝起来以后格子的线一条都不断，还要尽量省布。",
+    "steps": [
+      "把右边的纸样拖到布上。布有直纹，纸样不能转。",
+      "看缝边的线：绿色实线是接上了，黄色虚线差一小格，红色断线没接上。",
+      "跟谁都不缝的片子，拿来填空当。",
+      "全摆好以后，按住剪刀。",
+      "接上的缝每道 10 分，差一小格 4 分。用布比黄线每省一格加 2 分，每多一格扣 2 分。",
+      "分数到了就有下一单。缝全接上又省布，得一颗星。"
+    ],
+    "controls": [
+      { "input": "拖纸样，靠近合适的地方会轻轻吸过去", "does": "摆放" },
+      { "input": "点一下纸样", "does": "看它和谁相连，小花标出线能接上的地方" },
+      { "input": "把纸样拖回右边的盘子", "does": "拿下来" },
+      { "input": "按住剪刀按钮、C、手柄 Y", "does": "剪；中途松手就不剪" },
+      { "input": "方向键和空格；手柄摇杆和 A", "does": "选、拿、一格一格挪、放" },
+      { "input": "拿着纸样时按 X、手柄 X", "does": "跳到下一处线都接得上的地方" },
+      { "input": "上面的箭头、Z、手柄右肩键", "does": "退一步，不限次数" },
+      { "input": "Esc、手柄 Start、右上角的按钮", "does": "暂停，也能全部拿下来" }
+    ],
+    "tips": [
+      "先放跟谁都连着的那片，不是先放最大的。",
+      "口袋最小，却最死。趁大的还没占住，先想好它剪在哪儿。",
+      "袖子只管粗的线，顺着布的宽窄可以随便挪。",
+      "往后挪一整个格子也接得上，空出来的地方想想能塞什么。",
+      "上次的摆法还留在布上，改一处再剪就行。",
+      "工钱减去布钱归你，能买六匹布留给自己。"
+    ]
+  }
+}

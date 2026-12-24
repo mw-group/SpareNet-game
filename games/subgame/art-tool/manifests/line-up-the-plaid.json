@@ -1,0 +1,634 @@
+{
+ "style": "A tailor's sketch book: loose dip pen lines in dark brown ink (#2a1c1a) with water colour laid a little beside them, hatching in the shadows. Bright cobalt cutting mat (#2f5fd0), warm yellow shop (#ffd98f) with a terracotta floor, coral (#f2694a), lemon (#ffd23f), leaf green. Paper cream (#fffaf0). The plaid cloth is the loudest thing, so everything else stays simple. Cheerful, neat, a little funny. Original design, no logos, no writing.",
+ "note": "The plaids, the paper patterns and the finished clothes stay drawn by program: where a stripe lies IS the game. Only the weave lies over them.",
+ "items": [
+  {
+   "name": "h0",
+   "file": "assets/art/h0.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a woman with a brown bun. Friendly, waits."
+  },
+  {
+   "name": "h0_glad",
+   "file": "assets/art/h0_glad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a woman with a brown bun. Laughs with closed eyes.",
+   "ref": "h0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h0_sad",
+   "file": "assets/art/h0_sad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a woman with a brown bun. Not convinced: brows together, mouth down.",
+   "ref": "h0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h1",
+   "file": "assets/art/h1.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a woman with long dark hair. Friendly, waits."
+  },
+  {
+   "name": "h1_glad",
+   "file": "assets/art/h1_glad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a woman with long dark hair. Laughs with closed eyes.",
+   "ref": "h1",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h1_sad",
+   "file": "assets/art/h1_sad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a woman with long dark hair. Not convinced: brows together, mouth down.",
+   "ref": "h1",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h2",
+   "file": "assets/art/h2.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a red-haired girl with two pigtails. Friendly, waits."
+  },
+  {
+   "name": "h2_glad",
+   "file": "assets/art/h2_glad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a red-haired girl with two pigtails. Laughs with closed eyes.",
+   "ref": "h2",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h2_sad",
+   "file": "assets/art/h2_sad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a red-haired girl with two pigtails. Not convinced: brows together, mouth down.",
+   "ref": "h2",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h3",
+   "file": "assets/art/h3.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a dark-skinned man with a short black beard. Friendly, waits."
+  },
+  {
+   "name": "h3_glad",
+   "file": "assets/art/h3_glad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a dark-skinned man with a short black beard. Laughs with closed eyes.",
+   "ref": "h3",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h3_sad",
+   "file": "assets/art/h3_sad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a dark-skinned man with a short black beard. Not convinced: brows together, mouth down.",
+   "ref": "h3",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h4",
+   "file": "assets/art/h4.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a boy with wild yellow hair. Friendly, waits."
+  },
+  {
+   "name": "h4_glad",
+   "file": "assets/art/h4_glad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a boy with wild yellow hair. Laughs with closed eyes.",
+   "ref": "h4",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h4_sad",
+   "file": "assets/art/h4_sad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a boy with wild yellow hair. Not convinced: brows together, mouth down.",
+   "ref": "h4",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h5",
+   "file": "assets/art/h5.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a man with short brown hair and round glasses. Friendly, waits."
+  },
+  {
+   "name": "h5_glad",
+   "file": "assets/art/h5_glad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a man with short brown hair and round glasses. Laughs with closed eyes.",
+   "ref": "h5",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h5_sad",
+   "file": "assets/art/h5_sad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a man with short brown hair and round glasses. Not convinced: brows together, mouth down.",
+   "ref": "h5",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h6",
+   "file": "assets/art/h6.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a young person with a cloud of black curls. Friendly, waits."
+  },
+  {
+   "name": "h6_glad",
+   "file": "assets/art/h6_glad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a young person with a cloud of black curls. Laughs with closed eyes.",
+   "ref": "h6",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h6_sad",
+   "file": "assets/art/h6_sad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a young person with a cloud of black curls. Not convinced: brows together, mouth down.",
+   "ref": "h6",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h7",
+   "file": "assets/art/h7.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a woman with wine-red bobbed hair. Friendly, waits."
+  },
+  {
+   "name": "h7_glad",
+   "file": "assets/art/h7_glad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a woman with wine-red bobbed hair. Laughs with closed eyes.",
+   "ref": "h7",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h7_sad",
+   "file": "assets/art/h7_sad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a woman with wine-red bobbed hair. Not convinced: brows together, mouth down.",
+   "ref": "h7",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h8",
+   "file": "assets/art/h8.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: an old lady with a grey bun and round glasses. Friendly, waits."
+  },
+  {
+   "name": "h8_glad",
+   "file": "assets/art/h8_glad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: an old lady with a grey bun and round glasses. Laughs with closed eyes.",
+   "ref": "h8",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h8_sad",
+   "file": "assets/art/h8_sad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: an old lady with a grey bun and round glasses. Not convinced: brows together, mouth down.",
+   "ref": "h8",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h9",
+   "file": "assets/art/h9.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a father with short brown hair and beard. Friendly, waits."
+  },
+  {
+   "name": "h9_glad",
+   "file": "assets/art/h9_glad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a father with short brown hair and beard. Laughs with closed eyes.",
+   "ref": "h9",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h9_sad",
+   "file": "assets/art/h9_sad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a father with short brown hair and beard. Not convinced: brows together, mouth down.",
+   "ref": "h9",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h10",
+   "file": "assets/art/h10.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a woman with dark violet pigtails. Friendly, waits."
+  },
+  {
+   "name": "h10_glad",
+   "file": "assets/art/h10_glad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a woman with dark violet pigtails. Laughs with closed eyes.",
+   "ref": "h10",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h10_sad",
+   "file": "assets/art/h10_sad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a woman with dark violet pigtails. Not convinced: brows together, mouth down.",
+   "ref": "h10",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h11",
+   "file": "assets/art/h11.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: the eldest of three: long brown hair. Friendly, waits."
+  },
+  {
+   "name": "h11_glad",
+   "file": "assets/art/h11_glad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: the eldest of three: long brown hair. Laughs with closed eyes.",
+   "ref": "h11",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h11_sad",
+   "file": "assets/art/h11_sad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: the eldest of three: long brown hair. Not convinced: brows together, mouth down.",
+   "ref": "h11",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h12",
+   "file": "assets/art/h12.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a small girl with wild brown hair. Friendly, waits."
+  },
+  {
+   "name": "h12_glad",
+   "file": "assets/art/h12_glad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a small girl with wild brown hair. Laughs with closed eyes.",
+   "ref": "h12",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h12_sad",
+   "file": "assets/art/h12_sad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: a small girl with wild brown hair. Not convinced: brows together, mouth down.",
+   "ref": "h12",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h13",
+   "file": "assets/art/h13.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: the middle one of three: brown curls. Friendly, waits."
+  },
+  {
+   "name": "h13_glad",
+   "file": "assets/art/h13_glad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: the middle one of three: brown curls. Laughs with closed eyes.",
+   "ref": "h13",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h13_sad",
+   "file": "assets/art/h13_sad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: the middle one of three: brown curls. Not convinced: brows together, mouth down.",
+   "ref": "h13",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h14",
+   "file": "assets/art/h14.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: the youngest of three: wild brown hair. Friendly, waits."
+  },
+  {
+   "name": "h14_glad",
+   "file": "assets/art/h14_glad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: the youngest of three: wild brown hair. Laughs with closed eyes.",
+   "ref": "h14",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h14_sad",
+   "file": "assets/art/h14_sad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: the youngest of three: wild brown hair. Not convinced: brows together, mouth down.",
+   "ref": "h14",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h15",
+   "file": "assets/art/h15.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: the old master tailor: white bun, white beard, round glasses. Friendly, waits."
+  },
+  {
+   "name": "h15_glad",
+   "file": "assets/art/h15_glad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: the old master tailor: white bun, white beard, round glasses. Laughs with closed eyes.",
+   "ref": "h15",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h15_sad",
+   "file": "assets/art/h15_sad.png",
+   "size": "240x260",
+   "prompt": "Only the head and neck, from the front: the old master tailor: white bun, white beard, round glasses. Not convinced: brows together, mouth down.",
+   "ref": "h15",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "master",
+   "file": "assets/art/master.png",
+   "size": "520x660",
+   "prompt": "The old master from the chest up: white bun, white beard, round glasses, white shirt, cobalt apron, a yellow tape measure round the neck."
+  },
+  {
+   "name": "master_glad",
+   "file": "assets/art/master_glad.png",
+   "size": "520x660",
+   "prompt": "The same master, laughing with closed eyes: every line has met.",
+   "ref": "master",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "mat",
+   "file": "assets/art/mat.png",
+   "size": "1280x720",
+   "prompt": "A cobalt cutting mat from straight above, thin white grid, every fifth line stronger, one yellow quarter circle at the lower right, yellow ruler marks along the bottom edge. Nothing lies on it."
+  },
+  {
+   "name": "shop",
+   "file": "assets/art/shop.png",
+   "size": "1280x720",
+   "prompt": "The shop: warm yellow panelled wall, shelves with rolled plaid cloth at the far left and far right, an eight-cornered window with a plant in the middle, terracotta floor boards. The middle stays calm: a person stands there."
+  },
+  {
+   "name": "card",
+   "file": "assets/art/card.png",
+   "size": "1120x440",
+   "prompt": "A sheet of cream water colour paper, pen edge. Empty."
+  },
+  {
+   "name": "card_w",
+   "file": "assets/art/card_w.png",
+   "size": "2200x400",
+   "prompt": "A very wide sheet of the same paper. Empty.",
+   "ref": "card",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "card_t",
+   "file": "assets/art/card_t.png",
+   "size": "660x1000",
+   "prompt": "An upright sheet of the same paper. Empty.",
+   "ref": "card",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "plate",
+   "file": "assets/art/plate.png",
+   "size": "1400x120",
+   "prompt": "A long dark blue strip, pen edge, for light words. Empty."
+  },
+  {
+   "name": "bar",
+   "file": "assets/art/bar.png",
+   "size": "1280x78",
+   "prompt": "A dark blue bar across the whole top, lemon line below."
+  },
+  {
+   "name": "tray",
+   "file": "assets/art/tray.png",
+   "size": "524x1000",
+   "prompt": "A dark see-through tray with a white stitched edge: paper patterns lie in it."
+  },
+  {
+   "name": "btn_main",
+   "file": "assets/art/btn_main.png",
+   "size": "680x220",
+   "prompt": "A wide coral button, thick pen edge, water colour gloss at the upper left, hatching at the lower right. Empty: words go on it."
+  },
+  {
+   "name": "btn_main_on",
+   "file": "assets/art/btn_main_on.png",
+   "size": "680x220",
+   "prompt": "A wide coral button, thick pen edge, water colour gloss at the upper left, hatching at the lower right, with a lemon rim: chosen. Empty: words go on it.",
+   "ref": "btn_main",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "btn_good",
+   "file": "assets/art/btn_good.png",
+   "size": "680x220",
+   "prompt": "A wide leaf green button, thick pen edge, water colour gloss at the upper left, hatching at the lower right. Empty: words go on it.",
+   "ref": "btn_main",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "btn_good_on",
+   "file": "assets/art/btn_good_on.png",
+   "size": "680x220",
+   "prompt": "A wide leaf green button, thick pen edge, water colour gloss at the upper left, hatching at the lower right, with a lemon rim: chosen. Empty: words go on it.",
+   "ref": "btn_good",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "btn_side",
+   "file": "assets/art/btn_side.png",
+   "size": "680x220",
+   "prompt": "A wide blue button, thick pen edge, water colour gloss at the upper left, hatching at the lower right. Empty: words go on it.",
+   "ref": "btn_main",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "btn_side_on",
+   "file": "assets/art/btn_side_on.png",
+   "size": "680x220",
+   "prompt": "A wide blue button, thick pen edge, water colour gloss at the upper left, hatching at the lower right, with a lemon rim: chosen. Empty: words go on it.",
+   "ref": "btn_side",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "tile",
+   "file": "assets/art/tile.png",
+   "size": "400x340",
+   "prompt": "A small sheet of cream paper. Empty: a customer stands on it."
+  },
+  {
+   "name": "tile_off",
+   "file": "assets/art/tile_off.png",
+   "size": "400x340",
+   "prompt": "The same sheet in shadow: not yet.",
+   "ref": "tile",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "tile_on",
+   "file": "assets/art/tile_on.png",
+   "size": "428x368",
+   "prompt": "Only a thick coral frame round the sheet."
+  },
+  {
+   "name": "coin",
+   "file": "assets/art/coin.png",
+   "size": "112x112",
+   "prompt": "A golden coin."
+  },
+  {
+   "name": "star",
+   "file": "assets/art/star.png",
+   "size": "140x140",
+   "prompt": "A golden star with pen edge."
+  },
+  {
+   "name": "star_off",
+   "file": "assets/art/star_off.png",
+   "size": "140x140",
+   "prompt": "Only the pen outline of the star.",
+   "ref": "star",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "shears",
+   "file": "assets/art/shears.png",
+   "size": "400x240",
+   "prompt": "Big open tailor shears with coral handles, pointing right."
+  },
+  {
+   "name": "undo",
+   "file": "assets/art/undo.png",
+   "size": "140x120",
+   "prompt": "A curved arrow back, pen drawn, thick."
+  },
+  {
+   "name": "pause",
+   "file": "assets/art/pause.png",
+   "size": "128x128",
+   "prompt": "A lemon button with two bars."
+  },
+  {
+   "name": "lock",
+   "file": "assets/art/lock.png",
+   "size": "120x140",
+   "prompt": "A golden padlock."
+  },
+  {
+   "name": "hand",
+   "file": "assets/art/hand.png",
+   "size": "220x252",
+   "prompt": "A hand that points up with one finger, coral cuff."
+  },
+  {
+   "name": "knot",
+   "file": "assets/art/knot.png",
+   "size": "60x60",
+   "prompt": "A tiny white flower with a green heart: here all lines would meet."
+  },
+  {
+   "name": "join_ok",
+   "file": "assets/art/join_ok.png",
+   "size": "400x28",
+   "prompt": "A whole green line with ink edge. Must tile lengthwise."
+  },
+  {
+   "name": "join_one",
+   "file": "assets/art/join_one.png",
+   "size": "400x28",
+   "prompt": "The same line dashed, lemon: one thread off.",
+   "ref": "join_ok",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "join_no",
+   "file": "assets/art/join_no.png",
+   "size": "400x28",
+   "prompt": "The same line in three short coral pieces: broken.",
+   "ref": "join_ok",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "ring",
+   "file": "assets/art/ring.png",
+   "size": "400x400",
+   "prompt": "Only a lemon frame: chosen."
+  },
+  {
+   "name": "bad",
+   "file": "assets/art/bad.png",
+   "size": "400x400",
+   "prompt": "A red see-through square: something lies here already."
+  },
+  {
+   "name": "flag",
+   "file": "assets/art/flag.png",
+   "size": "140x120",
+   "prompt": "A small coral flag with a notch, blank: the number of threads stands on it."
+  },
+  {
+   "name": "tick",
+   "file": "assets/art/tick.png",
+   "size": "120x120",
+   "prompt": "A green tick with ink edge."
+  },
+  {
+   "name": "gap",
+   "file": "assets/art/gap.png",
+   "size": "120x120",
+   "prompt": "A coral cross with ink edge."
+  },
+  {
+   "name": "spark",
+   "file": "assets/art/spark.png",
+   "size": "80x80",
+   "prompt": "A four-pointed light yellow star."
+  },
+  {
+   "name": "hanger",
+   "file": "assets/art/hanger.png",
+   "size": "520x160",
+   "prompt": "A wooden coat hanger."
+  },
+  {
+   "name": "mirror",
+   "file": "assets/art/mirror.png",
+   "size": "840x1120",
+   "prompt": "A tall mirror in a wooden frame."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": "1280x720",
+   "prompt": "From straight above: two halves of a red, cream and blue plaid vest lie on the same cloth and are about to meet, one stripe does not know yet that it will. The old master laughs at the lower left, shears at the lower right. Room for the title at the top."
+  },
+  {
+   "name": "weave",
+   "file": "assets/art/weave.png",
+   "size": "512x512",
+   "prompt": "Texture to lie over the plaids: twill weave with a hint of water colour paper, light grey on see-through, tiles in both directions, no colour of its own."
+  },
+  {
+   "name": "cat",
+   "file": "assets/art/cat.png",
+   "size": "320x200",
+   "prompt": "A strict ginger cat asleep, curled up, seen from the side; it lies on a cushion that is not in the picture."
+  }
+ ]
+}
