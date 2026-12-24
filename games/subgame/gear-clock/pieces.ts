@@ -16,7 +16,7 @@ export function showHelp(s: Stage, done: () => void): void {
     if (page === 3) { a = gear(-450, y + 40, 18); b = gear(-450 + 60 * t, y + 40, 42, on + 2, false); c = gear(-450 + 60 * t, y + 40, 15, on + 4, false); d = gear(-450 + 60 * t + 53 * t, y + 40, 38); }
     if (page === 4) { [0, 1, 2].forEach((i) => pic('key', -430 + i * 160, y + 60, 0.85)); [0, 1, 2, 3].forEach((i) => pic('tool-' + i, -450 + i * 120, y - 100, 0.85)); }
     if (a && b) { let u = 0; const n = [21, 18, 18][page - 1], m = [42, 54, 42][page - 1], e = a, f = b; s.each((dt) => { if (mine !== live || !e.alive) return; u += dt * 40; e.angle = u; f.angle = 180 - 180 / m - u * n / m; if (c && d) { c.angle = f.angle; d.angle = 180 - 180 / 38 - f.angle * 15 / 38; } }); }
-    p.text(290, y, s.fold(s.say('help' + (page + 1)), 34, 480), 34); p.text(0, -276, `${page + 1} / ${last + 1}`, 30, 'center', FAINT);
+    p.text(290, y, s.fold(s.say('help' + (page + 1)), 33, 400), 33); p.text(0, -276, `${page + 1} / ${last + 1}`, 30, 'center', FAINT);
     p.button(-330, -270, 280, 92, s.say(page ? 'back' : 'ok'), 'wood', 'prev', () => { p.close(); if (page) { page--; open(); } else done(); });
     p.button(330, -270, 280, 92, page < last ? '' : s.say('ok'), 'red', page < last ? 'next' : 'ok', () => { p.close(); if (page < last) { page++; open(); } else done(); }, page < last ? 'i-next' : undefined);
   };

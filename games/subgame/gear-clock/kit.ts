@@ -118,7 +118,7 @@ export class Stage {
   }
   /** Large words in the lettering of the game. */
   sign(x: number, y: number, text: string, size: number, color: string, layer: number, line = '', left = 0): Actor {
-    return this.ctx.world.spawn({ x: x + left / 2, y: y, layer: layer, text: { text: text, size: size, color: color, align: left ? 'left' : 'center', width: left || undefined, outline: line ? { color: line, width: Math.max(5, size * 0.11) } : undefined, font: /^[\x20-\x7e]+$/.test(text) ? 'sign' : this.lang === 'zh' ? (size > 80 ? 'sign-zh' : 'body-zh') : this.lang === 'ja' ? 'sign-ja' : 'sign' } });
+    return this.ctx.world.spawn({ x: x + left / 2, y: y, layer: layer, text: { text: text, size: size, color: color, align: left ? 'left' : 'center', width: left || undefined, outline: line ? { color: line, width: Math.max(5, size * 0.11) } : undefined, font: /^[\x20-\x7e]+$/.test(text) ? 'sign' : this.lang === 'zh' ? (size > 80 ? 'sign-zh' : 'body-zh') : this.lang === 'ja' ? (size >= 32 ? 'sign-ja' : 'body') : 'sign' } });
   }
   /** About how wide a text comes out, in letters of size 1. */
   wide(text: string): number { let w = 0; for (const c of text) w += c < '\u2000' ? 0.56 : 1; return w; }

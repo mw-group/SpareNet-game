@@ -22,7 +22,7 @@ export function playScene(ctx: Ctx, data?: Job): void {
 
   // ── The card of the customer ──
   const TX = -545, name = own ? s.pick(TASK[task]) : week ? s.say('weekly') : s.pick(text[0]), say = own ? s.say('drilled') : s.pick(week ? WEEKLY[wk % WEEKLY.length] : text[1]); s.pic('ticket', TX, 178, L.face);
-  const nm = s.fold(name, 34, 262), two = nm.includes('\n'); s.sign(TX, two ? 323 : 330, nm, two ? 26 : Math.min(38, 264 / s.wide(name)), RED, L.face + 1);
+  const nm = 264 / s.wide(name) >= 26 ? name : s.fold(name, 34, 262), two = nm.includes('\n'); s.sign(TX, two ? 323 : 330, nm, two ? 26 : Math.min(38, 264 / s.wide(name)), RED, L.face + 1);
   const hello = s.fold(say, 26, 268); s.text(TX, 222, hello, 26, INK, L.face + 1);
   if (c.meet) { MEET[c.id].forEach((f, i) => s.pic(`fig-${f}-ok`, TX + (i - 1) * 88, 132, L.face + 1, 0.36)); s.text(TX, 36, s.fold(s.say(c.id === 'animals' ? 'meet60' : 'meet24').replace('\n', s.lang === 'en' ? ' ' : ''), 24, 272), 24, INK, L.face + 1); }
   else { const y = c.same ? 116 : 104; s.sign(TX - 54, y, String(c.main), c.main > 99 ? 42 : 52, INK, L.face + 1); s.sign(TX + 104, y, String(c.hand), 52, INK, L.face + 1); s.pic('key', TX - 114, y, L.face + 1, 0.36); s.pic(`fig-${fig}-ok`, TX + 42, y, L.face + 1, 0.4); const a = s.say('turns', c.main), b = s.say('turnsTo', c.hand), one = s.wide(a + ' ' + b) * 25 < 270; s.text(TX, y - 64, one ? a + (s.lang === 'en' ? ' ' : '') + b : a + '\n' + b, 25, INK, L.face + 1); if (c.same) { const w = s.say('sameWay'); s.text(TX, y - 122, w, Math.min(25, 268 / s.wide(w)), RED, L.face + 1); } }
