@@ -17,7 +17,7 @@ export class Kitchen {
   private bags: { kind: Kind; x: number; a: Actor }[] = []; private spoon: Actor; private heap: Actor; private held: Kind | null = null; private grab: Grab | null = null; private zones: Actor[] = [];
   private sel = 0; private stickHeld = true; private tray = -1; private trayMark: Actor | null = null; private shelf: Actor[] = []; private flames: Actor[] = []; private glow: Actor; private inside: Actor | null = null;
   private strip: { bar: Actor; a: Actor[] } | null = null; private stripAge = 0; private totalText: Actor; private fill: Actor; private sky: Actor[] = []; private page: Page | null = null; private guest: { a: Actor; bg?: Actor; t?: Actor } | null = null; private nextGuest = 4;
-  private fresh: number[] = []; private done = false; private age = 0; private hand: Actor | null = null; private handAt = 0; private fast = false; private warn: { bg: Actor; text: Actor; till: number } | null = null; private stamp = false; private whiteText: Actor | null = null;
+  private fresh: number[] = []; private done = false; private age = 0; private hand: Actor | null = null; private handAt = 0; private demo: [number, number] | null = null; private fast = false; private warn: { bg: Actor; text: Actor; till: number } | null = null; private stamp = false; private whiteText: Actor | null = null;
   constructor(private ctx: Ctx, private finish: (s: Shown) => void) {
     const k = (this.k = load(ctx)), lang = (this.lang = langOf(ctx)), first = k.day === 1 && k.chapter === 0;
     const m = (this.m = new Morning({ chapter: k.chapter, weather: k.weather, brick: k.brick, jars: jarsOf(k), woken: k.woken, first }));
@@ -29,10 +29,10 @@ export class Kitchen {
     for (let i = 0; i < 3; i++) { const f = s('fire', -162 + (i - 1) * 34, -444, -17 + i * 0.1); f.scaleX = 0.52; f.scaleY = 0.7; this.flames.push(f); }
     this.dim = ctx.world.spawn({ x: 0, y: 0, layer: -10, shape: { kind: 'rect', width: W, height: H, color: '#4a3c5a' } }); this.dim.alpha = 0.16;
     KINDS.forEach((kind, i) => {
-      const x = -292 + i * 132, a = s('bag.' + kind, x, -556, 12); a.scaleX = a.scaleY = 0.82; this.bags.push({ kind, x, a });
-      write(ctx, x, -622, say(KIND[kind], lang) + ' ' + say(DOES[kind], lang), 24, PAL.ink, 13, { room: 128, outline: { color: '#f8ebcf', width: 3 } });
+      const x = -292 + i * 132, a = s('bag.' + kind, x, -528, 12); a.scaleX = a.scaleY = 0.8; this.bags.push({ kind, x, a });
+      write(ctx, x, -589, say(KIND[kind], lang), 26, PAL.ink, 13, { room: 122, outline: { color: '#f8ebcf', width: 4 } }); write(ctx, x, -616, say(DOES[kind], lang), 24, '#8a5a2c', 13, { room: 122, outline: { color: '#f8ebcf', width: 4 } });
     });
-    if (m.chapter.white) this.whiteText = write(ctx, this.bags[0].x + 36, -500, '×' + m.white, 30, PAL.brick, 14, { outline: { color: '#fdf6e6', width: 4 } });
+    if (m.chapter.white) this.whiteText = write(ctx, this.bags[0].x + 36, -474, '×' + m.white, 30, PAL.brick, 14, { outline: { color: '#fdf6e6', width: 4 } });
     s('clock', 276, -560, 12); this.needle = s('needle', 276, -560, 13); write(ctx, 276, -628, '×3', 26, PAL.ink, 14, { outline: { color: '#f8ebcf', width: 3 } });
     this.spoon = s('spoon', 0, 0, 60); this.heap = s('heap.w', 0, 0, 61); this.spoon.visible = this.heap.visible = false;
     // The order.
@@ -189,7 +189,7 @@ export class Kitchen {
   private pointer(): void {
     const { ctx } = this, q = ctx.input.pointer;
     if (q.pressed) {
-      const b = this.bags.find((o) => Math.abs(q.x - o.x) < 64 && q.y < -486 && q.y > -640), p = this.at(q.x, q.y);
+      const b = this.bags.find((o) => Math.abs(q.x - o.x) < 64 && q.y < -452 && q.y > -640), p = this.at(q.x, q.y);
       if (Math.hypot(q.x - 276, q.y + 560) < 74) this.grab = { what: 'clock' };
       else if (b) this.grab = { what: 'bag', kind: b.kind, x: q.x, y: q.y, moved: false };
       else if (p) this.grab = { what: 'jar', pot: p, x: q.x, y: q.y, moved: false }; else this.held = null;
@@ -212,7 +212,7 @@ export class Kitchen {
     if (this.tray >= 0) {
       if (sx) { this.tray = (this.tray + sx + 4) % 4; this.ctx.audio.play('tap', { volume: 0.4 }); }
       if (input.pressed('bake') || input.pressed('go')) { const p = this.pots[this.sel]; if (p) this.feed(p, KINDS[this.tray]); this.tray = -1; } else if (input.pressed('back') || input.pressed('tray')) this.tray = -1;
-      this.trayMark?.kill(); this.trayMark = this.tray >= 0 ? sk.panel({ x: this.bags[this.tray].x, y: -566, width: 128, height: 140, style: 'pick', layer: 11 }) : null; return;
+      this.trayMark?.kill(); this.trayMark = this.tray >= 0 ? sk.panel({ x: this.bags[this.tray].x, y: -548, width: 128, height: 166, style: 'pick', layer: 11 }) : null; return;
     }
     const row = [...this.pots].sort((a, b) => rank(a) - rank(b) || a.tx - b.tx), i = Math.max(0, row.indexOf(this.pots[this.sel]));
     if (sx) { this.sel = this.pots.indexOf(row[(i + sx + row.length) % row.length]); this.ctx.audio.play('tap', { volume: 0.4 }); if (!this.m.open) this.info(this.pots[this.sel]); }
@@ -242,8 +242,8 @@ export class Kitchen {
     this.draw(dt); this.scene(dt);
     if (this.warn && this.age > this.warn.till) { this.warn.bg.kill(); this.warn.text.kill(); this.warn = null; }
     // The spoon follows the finger, a little above it.
-    const g = this.grab, bag = g?.what === 'bag' ? g.kind : this.held; this.spoon.visible = this.heap.visible = !!bag;
-    if (bag) { const drag = g?.what === 'bag' && g.moved, b = this.bags.find((o) => o.kind === bag)!, x = drag ? input.pointer.x + 24 : b.x + 24, y = drag ? input.pointer.y + 58 : -468 + Math.sin(this.age * 4) * 5; this.spoon.x = x; this.spoon.y = y; this.heap.x = x - 30; this.heap.y = y - 6; this.heap.setImage(pic(ctx, 'heap.' + bag)); }
+    const g = this.grab, bag = g?.what === 'bag' ? g.kind : this.held; const demo = this.demo; this.demo = null; this.spoon.visible = this.heap.visible = !!bag || !!demo; if (!bag && demo) { [this.spoon.x, this.spoon.y] = demo; this.heap.x = demo[0] - 30; this.heap.y = demo[1] - 6; this.heap.setImage(pic(ctx, 'heap.w')); }
+    if (bag) { const drag = g?.what === 'bag' && g.moved, b = this.bags.find((o) => o.kind === bag)!, x = drag ? input.pointer.x + 24 : b.x + 24, y = drag ? input.pointer.y + 58 : -442 + Math.sin(this.age * 4) * 5; this.spoon.x = x; this.spoon.y = y; this.heap.x = x - 30; this.heap.y = y - 6; this.heap.setImage(pic(ctx, 'heap.' + bag)); }
     for (const b of this.bags) { const s = this.held === b.kind ? 0.9 : 0.82; b.a.scaleX += (s - b.a.scaleX) * 0.3; b.a.scaleY = b.a.scaleX; }
   }
   private teach(): void {
@@ -251,7 +251,7 @@ export class Kitchen {
     if (l !== null && l <= m.half(j) + 1 && m.loaves.length === 0 && !m.oven) { if (this.hintFor !== 'flat') this.say(say(T.tFlat, lang), 'flat'); this.point([p.x + 60, p.y + 110]); }
     if (j.own === null && m.time < 520) { if (this.hintFor !== 'feed') { this.say(say(d === 'touch' ? T.tFeed : d === 'pad' ? T.tFeedP : T.tFeedK, lang), 'feed'); this.point([this.bags[0].x, -540]); } }
     const g = m.grown(j); if (j.own !== null && m.loaves.length + (m.oven ? 1 : 0) === 1 && g > 0.08 && g < 0.5 && !this.warn && this.hintFor === '') this.say(say(d === 'touch' ? T.tFast : d === 'pad' ? T.tFastP : T.tFastK, lang), 'fast', 7);
-    const h = this.hand; if (h) { this.handAt += 1 / 60; if (this.hintFor === 'feed') { const q = (this.handAt * 0.55) % 1.3, e = Math.min(1, q); h.x = this.bags[0].x + 30 + (p.x - this.bags[0].x) * e; h.y = -580 + (p.y + 580 + 100) * e; h.alpha = q > 1 ? 1 - (q - 1) / 0.3 : 1; } else { h.x = p.x + 62; h.y = p.y + 96 + Math.abs(Math.sin(this.handAt * 3.4)) * 16; h.alpha = 1; } }
+    const h = this.hand; if (h) { this.handAt += 1 / 60; if (this.hintFor === 'feed') { /* rests on the bag, then carries a full scoop up to the jar */ const q = (this.handAt * 0.5) % 1.5, v = Math.max(0, Math.min(1, (q - 0.45) / 0.55)), e = v * v * (3 - 2 * v); h.x = this.bags[0].x + 34 + (p.x - this.bags[0].x) * e; h.y = -570 + (p.y + 570 + 90) * e + (q < 0.45 ? Math.sin(q * 14) * 6 : 0); h.alpha = q > 1.2 ? 1 - (q - 1.2) / 0.3 : 1; if (q > 0.3 && q < 1.2) this.demo = [h.x - 6, h.y + 76]; } else { h.x = p.x + 62; h.y = p.y + 96 + Math.abs(Math.sin(this.handAt * 3.4)) * 16; h.alpha = 1; } }
   }
   private scene(dt: number): void {
     const { m } = this, t = m.time, day = Math.min(1, (t - OPEN) / 170); this.dusk.alpha = 0.6 * (1 - day); this.dawn.alpha = 0.34 * Math.sin(Math.min(1, (t - OPEN) / 210) * Math.PI); this.dim.alpha = 0.16 * (1 - day);
