@@ -3,7 +3,7 @@
     "goal": "Bugs fall on a fruit the size of a room and gnaw at its peel. Your beans fly all the way round it. What misses comes back from behind, twice as hot, and hurts you too.",
     "steps": [
       "Shoot the way you look. A tap on an arrow only turns you, holding it walks.",
-      "After half a lap a bean turns yellow and hits twice as hard. After a whole lap it is red and hits four times as hard.",
+      "After half a lap a bean turns yellow and hits twice as hard. After a whole lap it is red and hits three times as hard.",
       "Your own bean comes back low. Jump over it, and it flies on into the bugs behind you.",
       "Only a few beans can be in the air at once. The small beans over the shoot button show how many are left.",
       "A star is lost when all its peel is gone or your four hearts are. Fruit cores buy parts in the workshop, even after a lost star.",
@@ -19,7 +19,7 @@
     "tips": [
       "A shield bug is soft behind. Turn your back on it and shoot.",
       "Shoot in a jump and the bean flies high, over your head and into lamp bugs.",
-      "Too many beans of your own? Shoot less. One red bean does the work of four white ones.",
+      "Too many beans of your own? Shoot less. One red bean does the work of three white ones.",
       "Every part can be taken off again for nothing."
     ]
   },
@@ -27,7 +27,7 @@
     "goal": "部屋ほどの大きさのくだものに虫がふってきて、皮をかじる。撃った豆は星をぐるりと回る。はずれた豆は二倍熱くなって、うしろから帰ってくる。自分にも当たる。",
     "steps": [
       "向いている方へ撃つ。矢印は、たたくと向きだけかわり、おしつづけると歩く。",
-      "豆は半周で黄色になり、強さが二倍。一周で赤になり、四倍になる。",
+      "豆は半周で黄色になり、強さが二倍。一周で赤になり、三倍になる。",
       "自分の豆は低いところを帰ってくる。とびこえれば、そのままうしろの虫に当たる。",
       "同時に飛ばせる豆の数には限りがある。「撃つ」の上の小さな豆が、のこりの数。",
       "皮がぜんぶなくなるか、ハートが四つなくなると、その星は負け。負けても種は少し手に入り、改造に使える。",
@@ -43,7 +43,7 @@
     "tips": [
       "たて虫の背中はやわらかい。背を向けて撃とう。",
       "とんでいる間に撃つと、豆は高いところを飛ぶ。頭の上を通るし、ちょうちん虫にも当たる。",
-      "自分の豆が多すぎたら、撃つのをひかえよう。赤い豆一つは、白い豆四つ分。",
+      "自分の豆が多すぎたら、撃つのをひかえよう。赤い豆一つは、白い豆三つ分。",
       "部品はいつでも、ただではずせる。"
     ]
   },
@@ -51,7 +51,7 @@
     "goal": "虫子掉到一颗房间那么大的果子上啃果皮。你打出的豆子会绕着果子飞一圈，打空的从身后飞回来，烫了一倍，也会打到你自己。",
     "steps": [
       "朝着面对的方向打。点一下方向键只转身，按住才走。",
-      "豆子飞过半圈变黄，力气两倍；飞满一圈变红，力气四倍。",
+      "豆子飞过半圈变黄，力气两倍；飞满一圈变红，力气三倍。",
       "自己的豆子贴着地面飞回来。跳过去，它就接着打中你身后的虫子。",
       "同时在飞的豆子有限，“打”上面的小豆子就是还能打几颗。",
       "果皮被啃光，或者四颗心用完，这颗星就输了。输了也能拿到一些果核，去改装。",
@@ -67,7 +67,7 @@
     "tips": [
       "圆盾虫的背是软的，背对着它打。",
       "跳起来的时候打，豆子飞得高，从你头顶过去，也能打中浮灯虫。",
-      "自己的豆子太多就少打几颗，一颗红豆顶四颗白豆。",
+      "自己的豆子太多就少打几颗，一颗红豆顶三颗白豆。",
       "零件随时可以摘下来，不花钱。"
     ]
   }
