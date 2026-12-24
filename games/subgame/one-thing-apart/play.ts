@@ -162,7 +162,7 @@ export function playScene(ctx: Ctx, job?: Job): void {
   let hold: { m: number; piece: Chain; x: number; y: number; dx: number; dy: number; moved: boolean; from: string } | null = null, over = -1, cursor = p.first >= 0 ? p.first : 0;
   const under = (x: number, y: number, but: Chain = []): number => { let best = -1, least = Infinity; men.forEach((f, i) => { const room = Math.min(62, Math.max(33, (row.find((q) => q.m === i)?.pitch ?? 110) / 2)); if (!but.includes(i) && f.hit(x, y, room)) { const d = Math.abs(x - f.x) + Math.abs(y - f.y - 60 * f.k) * 0.4; if (d < least) { least = d; best = i; } } }); return best; };
   /** Whom a carried piece would join: a little more generous than a touch. */
-  const goal = (x: number, y: number, but: Chain): number => { let best = -1, least = 105; men.forEach((f, i) => { if (but.includes(i)) return; const d = Math.hypot(x - f.x, (y - f.y - 60 * f.k) * 0.8); if (d < least) { least = d; best = i; } }); return best; };
+  const goal = (x: number, y: number, but: Chain): number => { let best = -1, least = 150; men.forEach((f, i) => { if (but.includes(i)) return; const d = Math.hypot(x - f.x, (y - f.y - 60 * f.k) * 0.8); if (d < least) { least = d; best = i; } }); return best; };
   const drop = (): void => {
     const h = hold!, q = ctx.input.pointer, x = q.x + h.dx, y = q.y + h.dy + 60;
     hold = null; for (const m of h.piece) men[m].held = false;
