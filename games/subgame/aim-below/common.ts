@@ -1,9 +1,9 @@
 // What all scenes of Aim Below share: the look of the stage, what is kept, layers, places on the screen.
-import type { Ctx } from '../../../engine/api/core';
+import type { Actor, Ctx } from '../../../engine/api/core';
 import { Art, C, SURFACE } from './art';
 import { fresh, type Kept } from './rules';
 import { hear, MUSIC } from './sounds';
-import { Stage, type Lang } from './stage';
+import { lengthOf, Stage, type Lang } from './stage';
 import { say, WORDS, type Line, type Word } from './words';
 
 export const L = { back: -40, far: -30, drain: -26, post: -14, glow: -12, stone: -6, lamp: 0, pole: 6, clear: 10, ice: 20, girl: 30, boat: 32, held: 34, bubble: 40, hud: 60, talk: 70, shade: 100, sheet: 110, top: 200 };
@@ -30,6 +30,8 @@ export class Scene extends Stage {
   }
   word(w: Word, n: string | number = ''): string { return say(WORDS[w], this.lang, n); }
   line(l: Line): string { return say(l, this.lang); }
+  /** A line of advice on a plate of its own, so that it can be read on any ground. */
+  advice(y: number, text: string, size = 28): Actor[] { const t = this.text(0, y, text, size, C.pencil, L.hud + 1), w = Math.min(1240, lengthOf(text, size) + 80); return [this.plate('button', 0, y - 1, w, size + 32, L.hud), t]; }
   save(): void { keep(this.ctx, this.kept); }
   /** Paints what will be needed soon, one picture at a time, while nothing else is going on. */
   warm(names: string[]): void {

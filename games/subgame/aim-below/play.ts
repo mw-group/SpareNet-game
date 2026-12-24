@@ -23,7 +23,7 @@ export class Play {
   private stuck: Pole[] = []; private left: number; private used = 0; private over = false; private dry = 0; private looking: boolean;
   private grip: 'boat' | 'aim' | null = null; private grab = 0; private mouse = { x: 0, y: 0 }; private pointing = false; private swing = 0; private speed = 0;
   private ship: Actor; private girl: Actor; private arm: Actor; private mast: Actor[] = []; private held: Actor[] = []; private line: Actor[] = []; private enters: Actor; private stop: Actor; private arrow: Actor;
-  private stones: { r: number[]; cut: Actor[]; rim: Actor[] }[] = []; private icons: Actor[] = []; private talk = new Heap(); private quiet = 0; private help: Actor | null = null; private moved = false; private thrown = false;
+  private stones: { r: number[]; cut: Actor[]; rim: Actor[] }[] = []; private icons: Actor[] = []; private talk = new Heap(); private quiet = 0; private help: Actor[] | null = null; private demo: Actor[] = []; private moved = false; private thrown = false;
   private reach: number; private mud: Actor; private paused: Heap | null = null; private time = 0; private rest = 0;
 
   constructor(s: Scene, n: number, looking: boolean) {
@@ -52,7 +52,7 @@ export class Play {
     for (const r of lake.rocks) this.stones.push({ r: r, cut: Array.from({ length: SLICES }, (_, i) => s.pic(art.slice(i), 0, 0, L.stone, { width: (r[1] - r[0]) * STEP / SLICES + 0.8, height: 44 })), rim: [0, 1, 2, 3].map(() => s.box(0, 0, 10, 3, C.pencil, L.stone + 1, 1.5)) });
     for (const [a, b] of lake.ice) { const wide = (b - a) * STEP, p = s.pic(art.ice(wide), px((a + b) / 2), SURFACE, L.ice); s.each(() => { p.y = SURFACE + Math.sin(this.time * 0.7 + a) * 1.2; }); }
     this.girl = s.pic(art.get('girl'), 0, 0, L.girl); this.ship = s.pic(art.get('boat'), 0, 0, L.boat); this.arm = s.pic(art.get('arm'), 0, 0, L.held);
-    if (kept.flag) this.mast = [s.box(0, 0, 3, 76, '#6b4c34', L.girl - 1), s.pic(art.get('flag-' + kept.flag), 0, 0, L.girl)];
+    if (kept.flag) this.mast = [s.box(0, 0, 3, 104, '#6b4c34', L.girl - 1), s.pic(art.get('flag-' + kept.flag), 0, 0, L.girl)];
     this.held = [s.box(0, 0, 84, 5, C.wood, L.held - 1, 2.5), s.pic(art.get('flame'), 0, 0, L.held - 1)];
     for (let i = 0; i < 9; i++) this.line.push(s.dot(0, 0, 2.6, C.cream, L.held - 2));
     this.enters = s.pic(art.get('halo'), 0, 0, L.held - 2, { width: 34, height: 34 }); this.stop = s.pic(art.get('cross'), 0, 0, L.held);
@@ -74,8 +74,8 @@ export class Play {
 
   private top(): void {
     const { s } = this, lake = this.lake;
-    s.sign(0, 334, `${this.n + 1}  ${s.line(lake.name)}`, 30, C.cream, L.hud, { line: C.pencil });
-    s.text(0, 300, `${s.line(WATER_NAMES[lake.water])} · ${s.line(WATER_LIES[lake.water])}`, 20, C.cream, L.hud, { line: C.pencil, width: 3 });
+    s.text(0, 332, `${this.n + 1}  ${s.line(lake.name)}`, 36, C.cream, L.hud, { line: C.pencil, width: 5 });
+    s.text(0, 293, `${s.line(WATER_NAMES[lake.water])} · ${s.line(WATER_LIES[lake.water])}`, 25, C.cream, L.hud, { line: C.pencil, width: 4 });
     if (this.looking) return;
     s.button({ x: 596, y: 320, w: 66, h: 62, icon: s.art.get('pause'), iconSize: 34, layer: L.hud, tag: 'pause', go: () => this.pause() });
     s.button({ x: 518, y: 320, w: 66, h: 62, icon: s.art.get('again'), iconSize: 36, layer: L.hud, tag: 'retry', go: () => this.restart() });
@@ -102,10 +102,16 @@ export class Play {
   private helpLine(): void {
     const { s } = this, d = s.ctx.input.device;
     if (this.n > 1 || s.kept.best[this.n]) return;
-    const h = this.help = s.text(0, -334, s.word(d === 'touch' ? 'throwHelpTouch' : d === 'pad' ? 'throwHelpPad' : 'throwHelpKeys'), 24, C.cream, L.hud, { line: C.pencil, width: 3 });
-    s.each(() => {
+    const h = this.help = s.advice(-318, s.word(d === 'touch' ? 'throwHelpTouch' : d === 'pad' ? 'throwHelpPad' : 'throwHelpKeys')), shine = s.pic(s.art.get('halo'), 0, 0, L.held - 3, { width: 150, height: 110 }), finger = [s.dot(0, 0, 17, '#fffaf0', L.held), s.dot(0, 0, 11, C.coral, L.held)];
+    this.demo = [shine, ...finger];
+    let t = 0;
+    s.each((dt) => {
+      // First the bow shines; once the boat has moved, a fingertip shows the throw: to the lamp, then a little lower.
+      t += dt; const near = this.lamps.filter((l) => !l.lit).sort((a, b) => Math.abs(a.x - this.boat) - Math.abs(b.x - this.boat))[0], k = t % 3.2, show = this.moved && !this.thrown && this.grip !== 'aim' && !!near;
+      shine.visible = !this.moved && !this.over; shine.alpha = 0.6 + 0.2 * Math.sin(this.time * 1.8); shine.x = px(this.boat) - 10; shine.y = SURFACE + 34;
+      finger.forEach((f, i) => { f.visible = show; f.alpha = (i ? 0.9 : 0.8) * clamp(Math.min(k * 3, (3 - k) * 3), 0, 1); if (near) { f.x = px(near.x) - 90 * (1 - ease(clamp(k / 1.1, 0, 1))); f.y = py(this.shown(near.x, near.d)) - 34 * ease(clamp((k - 1.4) / 0.9, 0, 1)); } });
       this.arrow.visible = !this.moved && !this.over; this.arrow.x = px(this.boat) + 62 + 5 * Math.sin(this.time * 2.4); this.arrow.y = SURFACE + 8;
-      if (this.moved && this.thrown) { this.help = null; void s.run(0.6, (k) => { if (h.alive) h.alpha = 1 - k; }).then(() => h.kill()); }
+      if (this.moved && this.thrown) { this.help = null; shine.kill(); for (const f of finger) f.kill(); void s.run(0.6, (k) => { for (const a of h) if (a.alive) a.alpha = 1 - k; }).then(() => { for (const a of h) a.kill(); }); }
     }, () => !!this.help);
   }
   private speakWord(w: Word, time = 3): void { this.speakText(this.s.word(w), time); }
@@ -114,13 +120,13 @@ export class Play {
     if (this.over) return;
     const { s } = this;
     this.talk.clear(); this.quiet = time;
-    const words = s.wrapped(text, 23, 500), rows = words.split('\n').length, w = Math.min(560, 70 + Math.max(...words.split('\n').map((v) => lengthOf(v, 23)))), h = 34 + rows * 30, p = this.talk.add(s.plate('button', 0, 0, w, h, L.talk)), t = this.talk.add(s.text(0, 0, words, 23, C.pencil, L.talk + 1)), tail = this.talk.add(s.dot(0, 0, 5, '#f2e8d0', L.talk));
+    const words = s.wrapped(text, 26, 520), rows = words.split('\n').length, w = Math.min(600, 76 + Math.max(...words.split('\n').map((v) => lengthOf(v, 26)))), h = 34 + rows * 33, p = this.talk.add(s.plate('button', 0, 0, w, h, L.talk)), t = this.talk.add(s.text(0, 0, words, 26, C.pencil, L.talk + 1)), tail = this.talk.add(s.dot(0, 0, 5, '#f2e8d0', L.talk));
     let k = 0;
     s.each((dt) => {
       k = Math.min(1, k + dt * 6);
       // Beside her head, on the side where there is room.
       const right = px(this.boat) < 120;
-      p.x = t.x = right ? px(this.boat) + 26 + w / 2 : px(this.boat) - 160 - w / 2; p.y = SURFACE + 84 + h / 2; t.y = p.y + 2; tail.x = right ? p.x - w / 2 - 8 : p.x + w / 2 + 8; tail.y = p.y - h / 2 + 8; p.alpha = t.alpha = tail.alpha = k;
+      p.x = t.x = right ? px(this.boat) + 26 + w / 2 : px(this.boat) - 160 - w / 2; p.y = SURFACE + 74 + h / 2; t.y = p.y + 2; tail.x = right ? p.x - w / 2 - 8 : p.x + w / 2 + 8; tail.y = p.y - h / 2 + 8; p.alpha = t.alpha = tail.alpha = k;
     }, () => p.alive);
   }
 
@@ -147,7 +153,7 @@ export class Play {
     for (const p of this.stuck) this.bend(p);
     const bx = px(this.boat), by = SURFACE + HAND * STEP + Math.sin(this.time * 1.1) * 1.4;
     this.ship.x = bx; this.ship.y = by; this.girl.x = bx - 27 - this.swing * 3; this.girl.y = by + 15; this.arm.x = bx - 13 + this.swing * 5; this.arm.y = by + 7; this.arm.angle = -26 + this.swing * 40;
-    if (this.mast.length) { const [m, f] = this.mast; m.x = bx - 128; m.y = by + 12; f.x = bx - 153; f.y = by + 32; f.scaleY = 1 + 0.04 * Math.sin(this.time * 2); f.scaleX = -1; }
+    if (this.mast.length) { const [m, f] = this.mast; m.x = bx - 102; m.y = by + 26; f.x = bx - 127; f.y = by + 58; f.scaleY = 1 + 0.04 * Math.sin(this.time * 2); f.scaleX = -1; }
     const r = this.angle * Math.PI / 180, sx = Math.sin(r), sy = -Math.cos(r), ready = !this.flying && !this.over && !this.looking && this.left > 0, enter = this.boat + HAND * Math.tan(r), ice = this.lake.ice.some(([p, q]) => enter > p && enter < q);
     this.held[0].x = bx + sx * 6; this.held[0].y = by + sy * 6; this.held[0].angle = this.angle - 90; this.held[1].x = bx + sx * 38; this.held[1].y = by + sy * 38 + 5;
     for (const h of this.held) h.visible = ready;
@@ -264,7 +270,7 @@ export class Play {
   private finish(won: boolean): void {
     if (this.over) return;
     const { s } = this, { kept } = s, n = this.n, first = won && !kept.best[n];
-    this.over = true; this.talk.clear(); this.quiet = 0; this.help?.kill(); this.help = null; this.arrow.visible = false;
+    this.over = true; this.talk.clear(); this.quiet = 0; for (const a of this.help ?? []) a.kill(); this.help = null; for (const a of this.demo) a.kill(); this.arrow.visible = false;
     if (won) { kept.best[n] = kept.best[n] ? Math.min(kept.best[n], this.used) : this.used; kept.failed[n] = 0; } else kept.failed[n]++;
     s.save(); s.ctx.platform.event('level_end', { level: n + 1, won: won, poles: this.used });
     hear(s.ctx, won ? 'all' : 'none', { volume: won ? 0.75 : 0.6 });
@@ -275,12 +281,12 @@ export class Play {
       const sheet = s.plate('sheet', 0, y, w, 216, L.sheet), mid = won ? 40 : 0;
       void s.run(0.35, (k) => { sheet.alpha = k; sheet.scaleX = sheet.scaleY = 0.96 + 0.04 * easeOut(k); });
       s.sign(mid, y + 66, won ? this.used === 1 ? s.word('oneLit') : s.word('allLit', this.used) : s.word('none'), 36, C.pencil, L.sheet + 1);
-      s.text(mid, y + 22, won ? s.word(best ? 'best' : 'least', this.lake.least) : kept.failed[n] >= 2 && kept.failed[n] <= 4 ? s.word('gift') : s.line(MISSED[1]), 22, C.slate, L.sheet + 1);
+      s.text(mid, y + 22, won ? s.word(best ? 'best' : 'least', this.lake.least) : kept.failed[n] >= 2 && kept.failed[n] <= 4 ? s.word('gift') : s.line(MISSED[1]), 25, C.slate, L.sheet + 1);
       if (won) { const m = s.pic(s.art.get(best ? 'medal' : 'blank'), -w / 2 + 88, y + 44, L.sheet + 1, { width: 88, height: 88 }); void s.run(0.5, (k) => { m.scaleX = m.scaleY = best ? 1.5 - 0.5 * easeBack(k) : 1; m.alpha = k; }, 0.25); }
       const by = y - 46;
       if (won) {
-        s.button({ x: -272, y: by, w: 256, h: 74, label: s.word('drain'), icon: s.art.get('drain'), layer: L.sheet + 2, tag: 'drain', size: 24, go: () => s.ctx.goto('lake', { n: n, look: true }) });
-        s.button({ x: -10, y: by, w: 220, h: 74, label: s.word('map'), layer: L.sheet + 2, tag: 'map', size: 24, go: () => s.ctx.goto('map', { n: n }) });
+        s.button({ x: -272, y: by, w: 256, h: 74, label: s.word('drain'), icon: s.art.get('drain'), layer: L.sheet + 2, tag: 'drain', size: 26, go: () => s.ctx.goto('lake', { n: n, look: true }) });
+        s.button({ x: -10, y: by, w: 220, h: 74, label: s.word('map'), layer: L.sheet + 2, tag: 'map', size: 27, go: () => s.ctx.goto('map', { n: n }) });
         // A new tool or the flags are ready: the way leads over the map.
         s.button({ x: 256, y: by, w: 256, h: 78, label: s.word(last ? 'river' : 'next'), kind: 'main', color: C.cream, layer: L.sheet + 2, tag: 'next', size: 27, go: () => last ? s.ctx.goto('river') : first && [3, 7, 11].includes(n) ? s.ctx.goto('map', { n: n + 1 }) : s.ctx.goto('lake', { n: n + 1 }) });
         s.lead('next');
@@ -296,9 +302,9 @@ export class Play {
   /** Looking at the lake with the water let out. */
   private shine(): void {
     const { s } = this;
-    s.plate('sheet', 0, -300, 1010, 104, L.hud);
-    s.text(-110, -283, s.word('drained'), s.lang === 'en' ? 19 : 22, C.pencil, L.hud + 1); s.text(-110, -315, s.word('drainedMove'), 19, C.slate, L.hud + 1);
-    s.button({ x: 400, y: -298, w: 170, h: 68, label: s.word('done'), kind: 'main', color: C.cream, layer: L.hud + 2, tag: 'done', go: () => this.leave() });
+    s.plate('sheet', 0, -298, 1250, 108, L.hud);
+    s.text(-95, -278, s.word('drained'), 25, C.pencil, L.hud + 1); s.text(-95, -316, s.word('drainedMove'), 24, C.slate, L.hud + 1);
+    s.button({ x: 516, y: -297, w: 170, h: 72, label: s.word('done'), kind: 'main', color: C.cream, layer: L.hud + 2, tag: 'done', go: () => this.leave() });
     s.each(() => { if (s.ctx.input.pressed('use') && this.time > 0.4) this.leave(); });
   }
   private leave(): void { this.s.ctx.goto('map', { n: this.n }); }

@@ -93,7 +93,9 @@ export class Stage {
     if (made.tag) { const mark = this.ctx.world.spawn({ x: s.x, y: s.y, tags: ['button', made.tag] }); this.each(() => { if (made.alive()) { mark.x = made.x; mark.y = made.y; } else mark.kill(); }, () => mark.alive); }
     return made;
   }
-  lead(tag: string): void { this.at = this.open().find((v) => v.tag === tag) ?? null; }
+  /** The button that is meant when nothing is chosen. */
+  private first = '';
+  lead(tag: string): void { this.first = tag; this.at = this.open().find((v) => v.tag === tag) ?? null; }
   private open(): Spot[] { return this.spots.filter((v) => v.deep === this.deep && v.alive()); }
   /** Whether a point lies on a button that can be pressed now. */
   over(x: number, y: number): boolean { return !!this.under(x, y); }
@@ -105,7 +107,7 @@ export class Stage {
     if (this.at && !(this.at.alive() && this.at.deep === this.deep)) this.at = null;
     const young = (v: Spot): boolean => this.ctx.time.now - v.born < FRESH;
     if (p.pressed) { this.at = null; const hit = this.under(p.x, p.y); if (hit) { if (!young(hit)) hit.go(); } else this.onGround?.(p.x, p.y); }
-    else if (input.pressed(Stage.use) && (this.steer || this.deep)) { const v = this.at ?? this.open()[0]; if (v && !young(v)) v.go(); }
+    else if (input.pressed(Stage.use) && (this.steer || this.deep)) { const v = this.at ?? this.open().find((o) => o.tag === this.first) ?? this.open()[0]; if (v && !young(v)) v.go(); }
     else if (input.pressed(Stage.back)) this.onBack?.();
     else if (fresh && (this.steer || this.deep)) { this.hover = false; this.shift(st.x, st.y); }
     // The mouse only has to lie on a button to light it.
@@ -118,7 +120,7 @@ export class Stage {
   private shift(dx: number, dy: number): void {
     const open = this.open();
     if (!open.length) return;
-    let best = this.at ? null : open[0], far = 1e9;
+    let best = this.at ? null : open.find((o) => o.tag === this.first) ?? open[0], far = 1e9;
     if (this.at) for (const v of open) { const x = v.x - this.at.x, y = v.y - this.at.y, along = x * dx + y * dy, side = Math.abs(x * dy - y * dx); if (v !== this.at && along > 12 && along + side * 2.2 < far) { far = along + side * 2.2; best = v; } }
     if (best) { this.at = best; this.look.hear('move'); best.focus?.(); }
   }

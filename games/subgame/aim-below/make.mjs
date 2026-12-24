@@ -4,7 +4,7 @@ import { registerHooks } from 'node:module';
 import { writeFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 registerHooks({ resolve: (name, at, next) => name.endsWith('/engine/api/paint') ? { url: 'data:text/javascript,export const paint=()=>0', shortCircuit: true } : next(name.startsWith('./') && !/\.\w+$/.test(name) ? name + '.ts' : name, at) });
-const { PAINTINGS } = await import('./art.ts'), { Sheet } = await import('./brush.ts'), here = new URL('.', import.meta.url), ID = 'aim-below';
+const { PAINTINGS } = await import('./art.ts'), { box, Sheet } = await import('./brush.ts'), here = new URL('.', import.meta.url), ID = 'aim-below';
 
 // ───────── the cover ─────────
 
@@ -35,9 +35,9 @@ for (const [x, y, s, n, lit] of [[330, -150, 2.6, 0, 1], [120, -250, 1.7, 2, 1],
 // Where the lamp seemed to be.
 put('lamp-0', 330, 40, { s: 2.6, alpha: 0.28 });
 const S = 2.1, bx = -210, by = 178;
-put('girl', bx - 27 * S, by + 15 * S, { s: S }); put('boat', bx, by, { s: S }); put('arm', bx + 6 * S, by + 2 * S, { s: S, a: -20 });
+put('girl', bx - 27 * S, by + 15 * S, { s: S }); put('boat', bx, by, { s: S }); put('arm', bx + 4 * S, by + 5 * S, { s: S, a: -20 });
 // The pole: straight, but broken where it enters.
-for (let i = 0; i <= 60; i++) put('polebit', bx + 70 + i * 5.4, 110 - i * 3.2, { s: 0.9, sy: 0.35, a: 59 });
+{ const s = new Sheet(420, 20, 2); s.fill(box(0, 0, 400, 9, 4), '#a9805a', { rim: 0.4 }); s.pencil(box(0, 0, 400, 9, 4), '#39414f', 1.6, { closed: true, alpha: 0.8 }); kept.long = { w: 420, h: 20, p: s.pixels() }; put('long', bx + 236, 11, { s: 0.95, a: -30.7 }); }
 put('flame', bx + 70 + 332, 110 - 198, { s: 1.5, a: 237 });
 png(new URL('cover.png', here));
 

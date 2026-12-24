@@ -209,7 +209,7 @@ export class Art {
   }
   get(name: string): string { const p = PAINTINGS[name]; if (!p) throw new Error('art.ts has no ' + name); return this.make(name, ...p); }
   has(name: string): boolean { return done.has(name) || !!HAVE[name]; }
-  plate(kind: string, w: number, h: number): string { return this.make(`plate-${kind}-${Math.round(w)}x${Math.round(h)}`, w, h, 2, (s) => plate(s, kind, w, h)); }
+  plate(kind: string, w: number, h: number): string { return this.make(`plate-${kind}-${Math.round(w)}x${Math.round(h)}`, w, h, Math.min(2, 2000 / w), (s) => plate(s, kind, w, h)); }
   ice(w: number): string { return this.make('ice-' + Math.round(w), w + 16, 44, 2, (s) => ice(s, w)); }
   /** Slice i of the stone, 70 x 44 units as a whole. */
   slice(i: number): string {
