@@ -1,0 +1,23 @@
+{
+ "sign": {
+  "from": "pressstart",
+  "to": "sign.ttf",
+  "extra": "\u00d7+\u2212/"
+ },
+ "sign-zh": {
+  "from": "zcoolhuangyou",
+  "to": "sign-zh.ttf",
+  "extra": "\u00d7+\u2212/"
+ },
+ "body": {
+  "from": "notosanssc",
+  "to": "body.ttf",
+  "weight": 700,
+  "extra": "\u00d7+\u2212/"
+ },
+ "body-ja": {
+  "from": "dotgothic",
+  "to": "body-ja.ttf",
+  "extra": "\u00d7+\u2212/"
+ }
+}

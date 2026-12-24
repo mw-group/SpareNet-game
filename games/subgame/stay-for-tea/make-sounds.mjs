@@ -1,0 +1,6 @@
+// The straw sandals of a crowd: a loop of six seconds, soft steps at slightly different moments. Run from this folder: node make-sounds.mjs
+import fs from 'node:fs';
+const R = 22050, N = R * 6, out = new Float32Array(N); let a = 7; const rnd = () => { a = (a * 1103515245 + 12345) & 0x7fffffff; return a / 0x7fffffff; };
+for (let k = 0; k < 150; k++) { const at = Math.floor(rnd() * N), long = 0.05 + rnd() * 0.06, f = 0.12 + rnd() * 0.2, v = 0.12 + rnd() * 0.22; let lo = 0, lo2 = 0; for (let i = 0; i < long * R * 2; i++) { const t = i / R, e = Math.min(1, t / 0.008) * Math.exp(-t / long * 2.4); lo += (rnd() * 2 - 1 - lo) * f; lo2 += (lo - lo2) * 0.05; out[(at + i) % N] += (lo - lo2) * e * v * 2; } }
+let top = 0; for (const v of out) top = Math.max(top, Math.abs(v)); const b = Buffer.alloc(44 + N * 2); b.write('RIFF', 0); b.writeUInt32LE(36 + N * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(R, 24); b.writeUInt32LE(R * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(N * 2, 40); for (let i = 0; i < N; i++) b.writeInt16LE(Math.round((out[i] / top) * 24000), 44 + i * 2);
+fs.mkdirSync('assets/sfx', { recursive: true }); fs.writeFileSync('assets/sfx/steps.wav', b);

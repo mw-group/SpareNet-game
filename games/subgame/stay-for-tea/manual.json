@@ -1,0 +1,119 @@
+{
+ "en": {
+  "goal": "An army wants to cross the pass before the snow. Keep the soldiers in the village, so that no more than the number at the top gets over. Fourteen roads, and a winter by the fire.",
+  "steps": [
+   "Tap an empty place and choose a shop, then let the guests in. Coins come from those who have sat to the end.",
+   "Every shop makes them long for the next one: tea, outhouse, stage, dumplings, tea. Who longs for it sits twice as long. The same shop twice in a row is ignored.",
+   "Mud makes them want a bath, the bath makes them sleepy, and after a night at the inn they are hungry.",
+   "A queue holds twice as many as there are seats. More seats earn faster, but they also let people go earlier.",
+   "The landlady can bow at any spot of the road: everybody there stops, and so do those behind. She can also show the last in a line on to the next shop.",
+   "Runners never queue, big eaters go twice, old soldiers sit twice as long.",
+   "When the snow falls, whoever is still in the village stays the winter. They pay rent, and rent brings helpers. A soldier with a red mark has a story to tell in the winter room."
+  ],
+  "controls": [
+   {
+    "input": "Tap or click a place / arrow keys and Enter / stick and A",
+    "does": "Open a shop, add seats, close it"
+   },
+   {
+    "input": "Bow button, then a spot on the road / B at the chosen place / X",
+    "does": "Bow"
+   },
+   {
+    "input": "This-way button or a tap on the queue / N / Y",
+    "does": "Send the last in line on"
+   },
+   {
+    "input": "Arrows at the top / F",
+    "does": "Faster"
+   },
+   {
+    "input": "Round button at the top right / Esc / B",
+    "does": "Pause"
+   }
+  ],
+  "tips": [
+   "Save the bow for the last seconds before the snow.",
+   "Close a shop whose guests have all been there: half the price comes back.",
+   "After a lost road the place where most people walked past is shown."
+  ]
+ },
+ "ja": {
+  "goal": "雪がふるまえに、軍が峠を越えようとしている。村で引きとめて、上に出ている人数より多くは越えさせないこと。道は十四本。そのあとは、火のそばの冬。",
+  "steps": [
+   "空いた場所をおして店をえらび、それから客を迎える。座りおえた人が銭を払っていく。",
+   "店を出ると、つぎの店が恋しくなる。茶、かわや、芝居、団子、また茶。恋しい店なら倍すわる。同じ店がつづくと、素通りされる。",
+   "どろを踏むと風呂に入りたくなり、風呂のあとは眠くなり、宿で寝るとおなかがすく。",
+   "列は席の倍まで。席を増やすと早くかせげるが、そのぶん早く立ってしまう。",
+   "おかみは道のどこでもおじぎができる。そこにいる人も、うしろの人も止まる。列のいちばんうしろの人を、つぎの店へ案内することもできる。",
+   "飛脚は並ばない。大食いは二度食べる。古参の兵は倍すわる。",
+   "雪がふったとき村にいた人は、冬を越していく。宿代で手伝いをたのめる。赤い印の兵は、冬の部屋で話をしてくれる。"
+  ],
+  "controls": [
+   {
+    "input": "場所をタップ・クリック／矢印とEnter／スティックとA",
+    "does": "店をひらく、席を増やす、たたむ"
+   },
+   {
+    "input": "おじぎボタンのあと道をおす／えらんだ場所でB／X",
+    "does": "おじぎ"
+   },
+   {
+    "input": "ご案内ボタン、または列をおす／N／Y",
+    "does": "列のうしろの人をつぎの店へ"
+   },
+   {
+    "input": "上の早送り／F",
+    "does": "はやく進める"
+   },
+   {
+    "input": "右上の丸いボタン／Esc／B",
+    "does": "ひと休み"
+   }
+  ],
+  "tips": [
+   "おじぎは、雪の直前にとっておく。",
+   "みんなが寄りおえた店は、たたむと半分もどる。",
+   "うまくいかなかった道では、素通りの多かった場所がわかる。"
+  ]
+ },
+ "zh": {
+  "goal": "下雪以前，有支军队要翻过山口。把他们留在村里，过去的人不能超过上面写的数。一共十四条路，然后大家围着火过冬。",
+  "steps": [
+   "点一块空地，挑一家店开张，再请他们进来。坐完的人会付钱。",
+   "每家店都会让人想去下一家：茶摊、茅房、戏台、团子铺，再回茶摊。正想去的店，坐双倍久。连着两家一样的，没人进。",
+   "踩了泥想洗澡，洗完澡犯困，在客栈睡一觉又饿了。",
+   "排队的人最多是座位的两倍。加座赚得快，人也走得早。",
+   "老板娘可以在路上任何地方鞠躬，那里的人和后面的人都停下来还礼。她还能请队尾那位去下一家。",
+   "传令兵从不排队，胖兵要吃两回，老兵一坐就是双倍。",
+   "雪落下来时还在村里的人，就留下过冬，付的房钱可以请帮手。头上有红点的兵，会在冬天的屋里讲自己的事。"
+  ],
+  "controls": [
+   {
+    "input": "点空地或店／方向键加 Enter／摇杆加 A",
+    "does": "开店、加座、关店"
+   },
+   {
+    "input": "先点鞠躬，再点路上／在选中的地方按 B／X",
+    "does": "鞠躬"
+   },
+   {
+    "input": "“请去下家”按钮，或直接点队伍／N／Y",
+    "does": "请队尾去下一家"
+   },
+   {
+    "input": "上面的双箭头／F",
+    "does": "加快"
+   },
+   {
+    "input": "右上圆按钮／Esc／B",
+    "does": "歇一下"
+   }
+  ],
+  "tips": [
+   "鞠躬留到下雪前的最后几秒。",
+   "人都来过的店可以关掉，退回一半钱。",
+   "没留住的那条路，下次会标出哪里漏得最多。"
+  ]
+ }
+}

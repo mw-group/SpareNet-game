@@ -1,0 +1,1308 @@
+{
+ "style": "Pixel art with big square dots (one dot is four units, no half dots, no soft edges, no smoothing). A snowy mountain village long ago: deep night blue outlines, lilac and pale blue snow, warm red cloth, straw yellow, dark green firs, one amber for lamps and coins. Shade is made of dots in a checker pattern. People are small, round and polite. Funny and warm, nobody is ever hurt, no weapons in anybody's hands. No writing, no signs with letters.",
+ "items": [
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "prompt": "Cover picture. In deep snow a small woman with her hair tied up and a red apron bows very low. In front of her a whole line of soldiers with straw hats has stopped and bows back. Behind them a tea stand with a red umbrella where three more already sit with cups. Mountains, firs, falling snow, evening light. Title space at the top left empty."
+  },
+  {
+   "name": "land-0",
+   "file": "assets/land-0.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: a bamboo grove at the foot of the mountain, morning. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces."
+  },
+  {
+   "name": "land-1",
+   "file": "assets/land-1.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: a small wooden bridge over a frozen brook. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
+   "ref": "land-0",
+   "refUse": "same"
+  },
+  {
+   "name": "land-2",
+   "file": "assets/land-2.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: bare persimmon trees with a few orange fruits. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
+   "ref": "land-0",
+   "refUse": "same"
+  },
+  {
+   "name": "land-3",
+   "file": "assets/land-3.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: a water wheel with icicles. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
+   "ref": "land-0",
+   "refUse": "same"
+  },
+  {
+   "name": "land-4",
+   "file": "assets/land-4.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: an old open air stage with faded curtains. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
+   "ref": "land-0",
+   "refUse": "same"
+  },
+  {
+   "name": "land-5",
+   "file": "assets/land-5.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: rice barns on stone feet. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
+   "ref": "land-0",
+   "refUse": "same"
+  },
+  {
+   "name": "land-6",
+   "file": "assets/land-6.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: a muddy pond. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
+   "ref": "land-0",
+   "refUse": "same"
+  },
+  {
+   "name": "land-7",
+   "file": "assets/land-7.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: three tall firs, evening. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
+   "ref": "land-0",
+   "refUse": "same"
+  },
+  {
+   "name": "land-8",
+   "file": "assets/land-8.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: half way up, wide view over the valley. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
+   "ref": "land-0",
+   "refUse": "same"
+  },
+  {
+   "name": "land-9",
+   "file": "assets/land-9.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: a village with hot springs, steam. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
+   "ref": "land-0",
+   "refUse": "same"
+  },
+  {
+   "name": "land-10",
+   "file": "assets/land-10.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: a half frozen waterfall. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
+   "ref": "land-0",
+   "refUse": "same"
+  },
+  {
+   "name": "land-11",
+   "file": "assets/land-11.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: a burned down watch house, fresh planks, clear sky. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
+   "ref": "land-0",
+   "refUse": "same"
+  },
+  {
+   "name": "land-12",
+   "file": "assets/land-12.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: a narrow ledge with ropes, dusk. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
+   "ref": "land-0",
+   "refUse": "same"
+  },
+  {
+   "name": "land-13",
+   "file": "assets/land-13.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: the snow pass, highest point, violet evening. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
+   "ref": "land-0",
+   "refUse": "same"
+  },
+  {
+   "name": "shop-tea",
+   "file": "assets/shop-tea.png",
+   "size": [
+    192,
+    176
+   ],
+   "prompt": "A tea stand: big red paper umbrella with snow on it, a kettle on a brown stove, a red bench in front. Seen straight from the front, stands on the lower edge. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "shop-loo",
+   "file": "assets/shop-loo.png",
+   "size": [
+    192,
+    176
+   ],
+   "prompt": "A wooden outhouse with a crescent cut into the door, snow on the roof, a lantern and a small water barrel. Seen straight from the front, stands on the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "shop-tea",
+   "refUse": "same"
+  },
+  {
+   "name": "shop-dango",
+   "file": "assets/shop-dango.png",
+   "size": [
+    192,
+    176
+   ],
+   "prompt": "A dumpling shop with a green awning and a steaming tray, open counter. Seen straight from the front, stands on the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "shop-tea",
+   "refUse": "same"
+  },
+  {
+   "name": "shop-stage",
+   "file": "assets/shop-stage.png",
+   "size": [
+    192,
+    176
+   ],
+   "prompt": "A little theatre: striped curtain, one painted pine on the back wall, a wide bench in front. Seen straight from the front, stands on the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "shop-tea",
+   "refUse": "same"
+  },
+  {
+   "name": "shop-bath",
+   "file": "assets/shop-bath.png",
+   "size": [
+    192,
+    176
+   ],
+   "prompt": "A bath house: blue cloth over the door, a long wooden tub in front, a thin chimney. Seen straight from the front, stands on the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "shop-tea",
+   "refUse": "same"
+  },
+  {
+   "name": "shop-inn",
+   "file": "assets/shop-inn.png",
+   "size": [
+    192,
+    176
+   ],
+   "prompt": "An inn of two floors, warm paper windows, a pair of straw sandals at the door. Seen straight from the front, stands on the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "shop-tea",
+   "refUse": "same"
+  },
+  {
+   "name": "spot",
+   "file": "assets/spot.png",
+   "size": [
+    192,
+    176
+   ],
+   "prompt": "An empty place for a shop: a trodden round in the snow, a wooden board on a post with the outline of a little house on it. Only this one thing, transparent background, nothing else.",
+   "ref": "shop-tea",
+   "refUse": "same"
+  },
+  {
+   "name": "bench",
+   "file": "assets/bench.png",
+   "size": [
+    176,
+    24
+   ],
+   "prompt": "A long low red bench from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "shop-tea",
+   "refUse": "same"
+  },
+  {
+   "name": "mud",
+   "file": "assets/mud.png",
+   "size": [
+    168,
+    52
+   ],
+   "prompt": "A flat puddle of brown mud on a path, seen slightly from above. Only this one thing, transparent background, nothing else.",
+   "ref": "land-0",
+   "refUse": "same"
+  },
+  {
+   "name": "man-a",
+   "file": "assets/man-a.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "A young foot soldier: straw hat, blue jacket with a pale belt, small bundle on the back. From the side, facing right: walking, one foot ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "shop-tea",
+   "refUse": "same"
+  },
+  {
+   "name": "man2-a",
+   "file": "assets/man2-a.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The same soldier of the other army: the jacket in teal, everything else the same. Walking, one foot ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "man-a",
+   "refUse": "same"
+  },
+  {
+   "name": "man-b",
+   "file": "assets/man-b.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "A young foot soldier: straw hat, blue jacket with a pale belt, small bundle on the back. From the side, facing right: walking, the other foot ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "man-a",
+   "refUse": "same"
+  },
+  {
+   "name": "man2-b",
+   "file": "assets/man2-b.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The same soldier of the other army: the jacket in teal, everything else the same. Walking, the other foot ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "man-b",
+   "refUse": "same"
+  },
+  {
+   "name": "man-sit",
+   "file": "assets/man-sit.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "A young foot soldier: straw hat, blue jacket with a pale belt, small bundle on the back. From the side, facing right: sitting on a bench with a cup, legs down, seen from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "man-a",
+   "refUse": "same"
+  },
+  {
+   "name": "man2-sit",
+   "file": "assets/man2-sit.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The same soldier of the other army: the jacket in teal, everything else the same. Sitting on a bench with a cup, legs down, seen from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "man-sit",
+   "refUse": "same"
+  },
+  {
+   "name": "man-bow",
+   "file": "assets/man-bow.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "A young foot soldier: straw hat, blue jacket with a pale belt, small bundle on the back. From the side, facing right: bowing deeply. Only this one thing, transparent background, nothing else.",
+   "ref": "man-a",
+   "refUse": "same"
+  },
+  {
+   "name": "man2-bow",
+   "file": "assets/man2-bow.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The same soldier of the other army: the jacket in teal, everything else the same. Bowing deeply. Only this one thing, transparent background, nothing else.",
+   "ref": "man-bow",
+   "refUse": "same"
+  },
+  {
+   "name": "man-up",
+   "file": "assets/man-up.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "A young foot soldier: straw hat, blue jacket with a pale belt, small bundle on the back. From the side, facing right: standing still, looking up at the first snowflake. Only this one thing, transparent background, nothing else.",
+   "ref": "man-a",
+   "refUse": "same"
+  },
+  {
+   "name": "man2-up",
+   "file": "assets/man2-up.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The same soldier of the other army: the jacket in teal, everything else the same. Standing still, looking up at the first snowflake. Only this one thing, transparent background, nothing else.",
+   "ref": "man-up",
+   "refUse": "same"
+  },
+  {
+   "name": "man-bath",
+   "file": "assets/man-bath.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "A young foot soldier: straw hat, blue jacket with a pale belt, small bundle on the back. From the side, facing right: only head and shoulders, a small towel on the head, eyes closed: sits in a tub. Only this one thing, transparent background, nothing else.",
+   "ref": "man-a",
+   "refUse": "same"
+  },
+  {
+   "name": "man2-bath",
+   "file": "assets/man2-bath.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The same soldier of the other army: the jacket in teal, everything else the same. Only head and shoulders, a small towel on the head, eyes closed: sits in a tub. Only this one thing, transparent background, nothing else.",
+   "ref": "man-bath",
+   "refUse": "same"
+  },
+  {
+   "name": "runner-a",
+   "file": "assets/runner-a.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "A messenger: red jacket, white cloth round the head, letter box on a stick, thin legs. From the side, facing right: walking, one foot ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "man-a",
+   "refUse": "same"
+  },
+  {
+   "name": "runner2-a",
+   "file": "assets/runner2-a.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The same soldier of the other army: the jacket in teal, everything else the same. Walking, one foot ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "runner-a",
+   "refUse": "same"
+  },
+  {
+   "name": "runner-b",
+   "file": "assets/runner-b.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "A messenger: red jacket, white cloth round the head, letter box on a stick, thin legs. From the side, facing right: walking, the other foot ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "runner-a",
+   "refUse": "same"
+  },
+  {
+   "name": "runner2-b",
+   "file": "assets/runner2-b.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The same soldier of the other army: the jacket in teal, everything else the same. Walking, the other foot ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "runner-b",
+   "refUse": "same"
+  },
+  {
+   "name": "runner-sit",
+   "file": "assets/runner-sit.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "A messenger: red jacket, white cloth round the head, letter box on a stick, thin legs. From the side, facing right: sitting on a bench with a cup, legs down, seen from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "runner-a",
+   "refUse": "same"
+  },
+  {
+   "name": "runner2-sit",
+   "file": "assets/runner2-sit.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The same soldier of the other army: the jacket in teal, everything else the same. Sitting on a bench with a cup, legs down, seen from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "runner-sit",
+   "refUse": "same"
+  },
+  {
+   "name": "runner-bow",
+   "file": "assets/runner-bow.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "A messenger: red jacket, white cloth round the head, letter box on a stick, thin legs. From the side, facing right: bowing deeply. Only this one thing, transparent background, nothing else.",
+   "ref": "runner-a",
+   "refUse": "same"
+  },
+  {
+   "name": "runner2-bow",
+   "file": "assets/runner2-bow.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The same soldier of the other army: the jacket in teal, everything else the same. Bowing deeply. Only this one thing, transparent background, nothing else.",
+   "ref": "runner-bow",
+   "refUse": "same"
+  },
+  {
+   "name": "runner-up",
+   "file": "assets/runner-up.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "A messenger: red jacket, white cloth round the head, letter box on a stick, thin legs. From the side, facing right: standing still, looking up at the first snowflake. Only this one thing, transparent background, nothing else.",
+   "ref": "runner-a",
+   "refUse": "same"
+  },
+  {
+   "name": "runner2-up",
+   "file": "assets/runner2-up.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The same soldier of the other army: the jacket in teal, everything else the same. Standing still, looking up at the first snowflake. Only this one thing, transparent background, nothing else.",
+   "ref": "runner-up",
+   "refUse": "same"
+  },
+  {
+   "name": "runner-bath",
+   "file": "assets/runner-bath.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "A messenger: red jacket, white cloth round the head, letter box on a stick, thin legs. From the side, facing right: only head and shoulders, a small towel on the head, eyes closed: sits in a tub. Only this one thing, transparent background, nothing else.",
+   "ref": "runner-a",
+   "refUse": "same"
+  },
+  {
+   "name": "runner2-bath",
+   "file": "assets/runner2-bath.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The same soldier of the other army: the jacket in teal, everything else the same. Only head and shoulders, a small towel on the head, eyes closed: sits in a tub. Only this one thing, transparent background, nothing else.",
+   "ref": "runner-bath",
+   "refUse": "same"
+  },
+  {
+   "name": "fat-a",
+   "file": "assets/fat-a.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "A very round soldier in a green jacket, black topknot, happy face. From the side, facing right: walking, one foot ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "man-a",
+   "refUse": "same"
+  },
+  {
+   "name": "fat2-a",
+   "file": "assets/fat2-a.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The same soldier of the other army: the jacket in teal, everything else the same. Walking, one foot ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "fat-a",
+   "refUse": "same"
+  },
+  {
+   "name": "fat-b",
+   "file": "assets/fat-b.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "A very round soldier in a green jacket, black topknot, happy face. From the side, facing right: walking, the other foot ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "fat-a",
+   "refUse": "same"
+  },
+  {
+   "name": "fat2-b",
+   "file": "assets/fat2-b.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The same soldier of the other army: the jacket in teal, everything else the same. Walking, the other foot ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "fat-b",
+   "refUse": "same"
+  },
+  {
+   "name": "fat-sit",
+   "file": "assets/fat-sit.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "A very round soldier in a green jacket, black topknot, happy face. From the side, facing right: sitting on a bench with a cup, legs down, seen from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "fat-a",
+   "refUse": "same"
+  },
+  {
+   "name": "fat2-sit",
+   "file": "assets/fat2-sit.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The same soldier of the other army: the jacket in teal, everything else the same. Sitting on a bench with a cup, legs down, seen from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "fat-sit",
+   "refUse": "same"
+  },
+  {
+   "name": "fat-bow",
+   "file": "assets/fat-bow.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "A very round soldier in a green jacket, black topknot, happy face. From the side, facing right: bowing deeply. Only this one thing, transparent background, nothing else.",
+   "ref": "fat-a",
+   "refUse": "same"
+  },
+  {
+   "name": "fat2-bow",
+   "file": "assets/fat2-bow.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The same soldier of the other army: the jacket in teal, everything else the same. Bowing deeply. Only this one thing, transparent background, nothing else.",
+   "ref": "fat-bow",
+   "refUse": "same"
+  },
+  {
+   "name": "fat-up",
+   "file": "assets/fat-up.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "A very round soldier in a green jacket, black topknot, happy face. From the side, facing right: standing still, looking up at the first snowflake. Only this one thing, transparent background, nothing else.",
+   "ref": "fat-a",
+   "refUse": "same"
+  },
+  {
+   "name": "fat2-up",
+   "file": "assets/fat2-up.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The same soldier of the other army: the jacket in teal, everything else the same. Standing still, looking up at the first snowflake. Only this one thing, transparent background, nothing else.",
+   "ref": "fat-up",
+   "refUse": "same"
+  },
+  {
+   "name": "fat-bath",
+   "file": "assets/fat-bath.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "A very round soldier in a green jacket, black topknot, happy face. From the side, facing right: only head and shoulders, a small towel on the head, eyes closed: sits in a tub. Only this one thing, transparent background, nothing else.",
+   "ref": "fat-a",
+   "refUse": "same"
+  },
+  {
+   "name": "fat2-bath",
+   "file": "assets/fat2-bath.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The same soldier of the other army: the jacket in teal, everything else the same. Only head and shoulders, a small towel on the head, eyes closed: sits in a tub. Only this one thing, transparent background, nothing else.",
+   "ref": "fat-bath",
+   "refUse": "same"
+  },
+  {
+   "name": "old-a",
+   "file": "assets/old-a.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "An old soldier: white hair and beard, violet jacket, walking stick. From the side, facing right: walking, one foot ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "man-a",
+   "refUse": "same"
+  },
+  {
+   "name": "old2-a",
+   "file": "assets/old2-a.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The same soldier of the other army: the jacket in teal, everything else the same. Walking, one foot ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "old-a",
+   "refUse": "same"
+  },
+  {
+   "name": "old-b",
+   "file": "assets/old-b.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "An old soldier: white hair and beard, violet jacket, walking stick. From the side, facing right: walking, the other foot ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "old-a",
+   "refUse": "same"
+  },
+  {
+   "name": "old2-b",
+   "file": "assets/old2-b.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The same soldier of the other army: the jacket in teal, everything else the same. Walking, the other foot ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "old-b",
+   "refUse": "same"
+  },
+  {
+   "name": "old-sit",
+   "file": "assets/old-sit.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "An old soldier: white hair and beard, violet jacket, walking stick. From the side, facing right: sitting on a bench with a cup, legs down, seen from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "old-a",
+   "refUse": "same"
+  },
+  {
+   "name": "old2-sit",
+   "file": "assets/old2-sit.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The same soldier of the other army: the jacket in teal, everything else the same. Sitting on a bench with a cup, legs down, seen from the front. Only this one thing, transparent background, nothing else.",
+   "ref": "old-sit",
+   "refUse": "same"
+  },
+  {
+   "name": "old-bow",
+   "file": "assets/old-bow.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "An old soldier: white hair and beard, violet jacket, walking stick. From the side, facing right: bowing deeply. Only this one thing, transparent background, nothing else.",
+   "ref": "old-a",
+   "refUse": "same"
+  },
+  {
+   "name": "old2-bow",
+   "file": "assets/old2-bow.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The same soldier of the other army: the jacket in teal, everything else the same. Bowing deeply. Only this one thing, transparent background, nothing else.",
+   "ref": "old-bow",
+   "refUse": "same"
+  },
+  {
+   "name": "old-up",
+   "file": "assets/old-up.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "An old soldier: white hair and beard, violet jacket, walking stick. From the side, facing right: standing still, looking up at the first snowflake. Only this one thing, transparent background, nothing else.",
+   "ref": "old-a",
+   "refUse": "same"
+  },
+  {
+   "name": "old2-up",
+   "file": "assets/old2-up.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The same soldier of the other army: the jacket in teal, everything else the same. Standing still, looking up at the first snowflake. Only this one thing, transparent background, nothing else.",
+   "ref": "old-up",
+   "refUse": "same"
+  },
+  {
+   "name": "old-bath",
+   "file": "assets/old-bath.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "An old soldier: white hair and beard, violet jacket, walking stick. From the side, facing right: only head and shoulders, a small towel on the head, eyes closed: sits in a tub. Only this one thing, transparent background, nothing else.",
+   "ref": "old-a",
+   "refUse": "same"
+  },
+  {
+   "name": "old2-bath",
+   "file": "assets/old2-bath.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The same soldier of the other army: the jacket in teal, everything else the same. Only head and shoulders, a small towel on the head, eyes closed: sits in a tub. Only this one thing, transparent background, nothing else.",
+   "ref": "old-bath",
+   "refUse": "same"
+  },
+  {
+   "name": "lady-a",
+   "file": "assets/lady-a.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The landlady: hair tied up high with a comb, cream dress, wide red apron belt. From the side, facing right: standing, hands folded. Only this one thing, transparent background, nothing else.",
+   "ref": "man-a",
+   "refUse": "same"
+  },
+  {
+   "name": "lady-b",
+   "file": "assets/lady-b.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The landlady: hair tied up high with a comb, cream dress, wide red apron belt. From the side, facing right: one step. Only this one thing, transparent background, nothing else.",
+   "ref": "man-a",
+   "refUse": "same"
+  },
+  {
+   "name": "lady-bow",
+   "file": "assets/lady-bow.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The landlady: hair tied up high with a comb, cream dress, wide red apron belt. From the side, facing right: a very deep, perfect bow. Only this one thing, transparent background, nothing else.",
+   "ref": "man-a",
+   "refUse": "same"
+  },
+  {
+   "name": "lady-sit",
+   "file": "assets/lady-sit.png",
+   "size": [
+    56,
+    72
+   ],
+   "prompt": "The landlady: hair tied up high with a comb, cream dress, wide red apron belt. From the side, facing right: kneeling, pouring tea. Only this one thing, transparent background, nothing else.",
+   "ref": "man-a",
+   "refUse": "same"
+  },
+  {
+   "name": "chosen",
+   "file": "assets/chosen.png",
+   "size": [
+    208,
+    192
+   ],
+   "prompt": "Four amber corner marks that frame a place, the middle empty. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "bubble",
+   "file": "assets/bubble.png",
+   "size": [
+    72,
+    80
+   ],
+   "prompt": "An empty thought bubble, cream, dark outline, tip below. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "full",
+   "file": "assets/full.png",
+   "size": [
+    60,
+    72
+   ],
+   "prompt": "A red paper lantern sign that means: the queue is full. Three pale stripes, no letters. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "name",
+   "file": "assets/name.png",
+   "size": [
+    24,
+    24
+   ],
+   "prompt": "A small red mark that floats over somebody special. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "flake",
+   "file": "assets/flake.png",
+   "size": [
+    12,
+    12
+   ],
+   "prompt": "One snowflake as a white dot. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "spark",
+   "file": "assets/spark.png",
+   "size": [
+    20,
+    20
+   ],
+   "prompt": "A tiny amber sparkle. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "chart",
+   "file": "assets/chart.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The whole mountain as a map: one big snowy peak, a thin road that winds from a village at the lower left in five bends to the top, firs, stars, evening sky. Same course of the road as the picture it replaces. No numbers."
+  },
+  {
+   "name": "room",
+   "file": "assets/room.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The big room of the village in winter: dark red wooden walls, three windows with snow falling in the night, straw floor, a square hearth with glowing coals in the middle. Room for fourteen people around it; nobody is there. The lowest sixth stays calm."
+  },
+  {
+   "name": "i-tea",
+   "file": "assets/i-tea.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A steaming tea bowl. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-loo",
+   "file": "assets/i-loo.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A narrow wooden door with a crescent. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-dango",
+   "file": "assets/i-dango.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "Three dumplings on a stick: pink, white, green. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-stage",
+   "file": "assets/i-stage.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A white smiling theatre mask. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-bath",
+   "file": "assets/i-bath.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A wooden tub with steam. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-inn",
+   "file": "assets/i-inn.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A pillow and a small moon. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-coin",
+   "file": "assets/i-coin.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "An old round coin with a square hole. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-seat",
+   "file": "assets/i-seat.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A small red stool with a plus. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-shut",
+   "file": "assets/i-shut.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A red cross. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-bow",
+   "file": "assets/i-bow.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A bowing figure, very simple. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-ask",
+   "file": "assets/i-ask.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A hand pointing the way, palm up. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-snow",
+   "file": "assets/i-snow.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A white snow crystal. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-over",
+   "file": "assets/i-over.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A blue mountain with a white top. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-home",
+   "file": "assets/i-home.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A small red house with a lit window. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-pause",
+   "file": "assets/i-pause.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "Two cream bars. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A cream angle pointing left. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-fast",
+   "file": "assets/i-fast.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "Two cream triangles pointing right. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-slow",
+   "file": "assets/i-slow.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "One dark amber triangle pointing right. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-lock",
+   "file": "assets/i-lock.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A slate blue padlock. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-star",
+   "file": "assets/i-star.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "An amber star. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-dim",
+   "file": "assets/i-dim.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "The same star in slate blue. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-here",
+   "file": "assets/i-here.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A red arrow pointing down. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-both",
+   "file": "assets/i-both.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "Two arrows against each other, amber and pale blue. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-hand",
+   "file": "assets/i-hand.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A cream pointing hand, finger up left, for showing where to tap. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-face",
+   "file": "assets/i-face.png",
+   "size": [
+    56,
+    76
+   ],
+   "prompt": "A foot soldier with a straw hat, front view. Only this one thing, transparent background, nothing else.",
+   "ref": "man-a",
+   "refUse": "same"
+  },
+  {
+   "name": "aid-teller",
+   "file": "assets/aid-teller.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "A round storyteller with a cream fan, whole figure. Only this one thing, transparent background, nothing else.",
+   "ref": "man-a",
+   "refUse": "same"
+  },
+  {
+   "name": "aid-lamps",
+   "file": "assets/aid-lamps.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "A child carrying an amber lantern on a pole, whole figure. Only this one thing, transparent background, nothing else.",
+   "ref": "man-a",
+   "refUse": "same"
+  },
+  {
+   "name": "aid-stools",
+   "file": "assets/aid-stools.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "A man carrying a red bench on his head, whole figure. Only this one thing, transparent background, nothing else.",
+   "ref": "man-a",
+   "refUse": "same"
+  },
+  {
+   "name": "aid-manners",
+   "file": "assets/aid-manners.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "An old teacher who bows, whole figure. Only this one thing, transparent background, nothing else.",
+   "ref": "man-a",
+   "refUse": "same"
+  },
+  {
+   "name": "aid-umbrella",
+   "file": "assets/aid-umbrella.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "An old woman under a violet paper umbrella, whole figure. Only this one thing, transparent background, nothing else.",
+   "ref": "man-a",
+   "refUse": "same"
+  },
+  {
+   "name": "aid-pawn",
+   "file": "assets/aid-pawn.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "A pawnbroker with a big coin, whole figure. Only this one thing, transparent background, nothing else.",
+   "ref": "man-a",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-main",
+   "file": "assets/plate-main.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "An empty wide button: red, night blue outline, a paler dotted line above, a darker line below, square corners cut by one dot. Nine-slice: corners 30 px. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "plate-quiet",
+   "file": "assets/plate-quiet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same in blue. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-gold",
+   "file": "assets/plate-gold.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same in amber. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-round",
+   "file": "assets/plate-round.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same in blue, square. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-card",
+   "file": "assets/plate-card.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A cream card with dark outline. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-off",
+   "file": "assets/plate-off.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same card, pale: cannot be paid. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-on",
+   "file": "assets/plate-on.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A pale amber card with dark outline. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-tag",
+   "file": "assets/plate-tag.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A night blue strip for light text. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-say",
+   "file": "assets/plate-say.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A cream strip with dark outline for spoken words. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-sheet",
+   "file": "assets/plate-sheet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A big cream sheet, dark outline, four small amber corners. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  }
+ ]
+}

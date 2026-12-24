@@ -1,0 +1,129 @@
+{
+ "title": "Won't You Stay for Tea",
+ "game": "An army wants to march over the mountain pass to a battle. The village cannot fight, so it opens tea stands, theatres, baths and inns along the road. The soldiers sit down, stay too long, and when the first snow falls the pass is closed and they spend the winter by the fire.",
+ "player": "Smiles all the time; busy like a good host with too many guests, a little tense in the last minute before the snow, then a deep quiet.",
+ "music": [
+  {
+   "name": "road",
+   "seconds": 75,
+   "what": "A mountain village that is suddenly full of guests. Busy, friendly, a bit sly. It has to stay pleasant through six minutes of a very full road, leave room for coins and cups, and close without a seam. It stops completely when the first snow falls.",
+   "zh": "曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "steps",
+   "seconds": 4,
+   "often": "loop",
+   "what": "Many straw sandals walking on snow. Volume follows how many people walk; silence means everybody sits. The most important sound of the game.",
+   "zh": "脚步的底声"
+  },
+  {
+   "name": "sit",
+   "seconds": 0.25,
+   "often": "very often",
+   "what": "Somebody sits down on a wooden bench with a small sigh of relief. Can come many times a second.",
+   "count": 3,
+   "zh": "坐下"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.25,
+   "often": "very often",
+   "what": "One old coin is put on wood. Several at once must not hurt.",
+   "count": 2,
+   "zh": "付钱"
+  },
+  {
+   "name": "bell",
+   "seconds": 0.9,
+   "often": "sometimes",
+   "what": "A bell at the village entrance: more guests are coming.",
+   "zh": "又来一拨人"
+  },
+  {
+   "name": "open",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "A shop is put up and opens its shutters.",
+   "zh": "开店"
+  },
+  {
+   "name": "seat",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "Two stools are put down.",
+   "zh": "加座"
+  },
+  {
+   "name": "shut",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "Shutters close, politely.",
+   "zh": "关店"
+  },
+  {
+   "name": "ask",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "The landlady shows somebody the way: this way please.",
+   "zh": "请去下家"
+  },
+  {
+   "name": "bow",
+   "seconds": 0.9,
+   "often": "sometimes",
+   "what": "A very deep bow: rustling cloth, and the whole road takes a breath.",
+   "zh": "鞠躬"
+  },
+  {
+   "name": "over",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "Someone walks away over the pass. Regret, small, not a punishment.",
+   "zh": "过了山口"
+  },
+  {
+   "name": "wind",
+   "seconds": 2,
+   "often": "sometimes",
+   "what": "The first cold gust: snow is near, less than a minute.",
+   "zh": "雪快来了"
+  },
+  {
+   "name": "snow",
+   "seconds": 3,
+   "often": "sometimes",
+   "what": "The first snow falls and everything becomes silent.",
+   "zh": "下雪"
+  },
+  {
+   "name": "won",
+   "seconds": 1.6,
+   "often": "sometimes",
+   "what": "Enough people stay. A warm room, soup, laughter behind a door.",
+   "zh": "留住了"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.4,
+   "often": "sometimes",
+   "what": "Too many have gone. A shrug, tomorrow again.",
+   "zh": "没留住"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "often",
+   "what": "A finger on a button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "Not possible right now. Polite.",
+   "zh": "不行"
+  }
+ ]
+}
