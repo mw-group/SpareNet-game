@@ -28,7 +28,6 @@ export class Play {
   private hand: Actor | null = null;
   private done = false;
   private steered = false;
-  private mouse = { x: 0, y: 0 };
   private told = 0;
   private lost: Actor[] = [];
   constructor(ctx: Ctx, setup: Setup) {
@@ -114,18 +113,13 @@ export class Play {
     const toward = (x: number, y: number): void => { if (Math.hypot(x - LAMP.x, y - LAMP.y) > 26) sea.aim = ((Math.atan2(y - LAMP.y, x - LAMP.x) * 180) / Math.PI + 360) % 360; };
     if (p.pressed && this.hud.hit(p.x, p.y)) { this.held = false; return; }
     if (p.pressed) this.held = true; if (!p.down) this.held = false;
-    const moved = Math.hypot(p.x - this.mouse.x, p.y - this.mouse.y) > 2;
-    if (input.device === 'pad') { if (Math.hypot(s.x, s.y) > 0.45) { const to = ((Math.atan2(s.y, s.x) * 180) / Math.PI + 360) % 360; sea.aim = fine < 1 ? sea.beam + Math.max(-25 * dt, Math.min(25 * dt, turn(sea.beam, to))) : to; this.steered = true; } else sea.aim = sea.beam; this.keys = false; }
-    else if (Math.abs(s.x) > 0.3) { const step = 70 * dt * fine * 4; sea.aim = sea.beam - Math.sign(s.x) * (fine < 1 ? 28 * dt : step); this.keys = true; this.steered = true; }
-    else if (this.keys) { sea.aim = sea.beam; if (moved) this.keys = false; }
-    else if (input.device === 'touch') { if (this.held) { toward(p.x, p.y); this.steered = true; } else sea.aim = sea.beam; }
-    else { if (moved) this.moving = true; if (this.moving) { toward(p.x, p.y); if (moved) this.steered = true; } if (p.pressed && this.held && sea.horns) this.blow(); }
-    this.mouse = { x: p.x, y: p.y };
+    if (input.device === 'pad') { if (Math.hypot(s.x, s.y) > 0.45) { const to = ((Math.atan2(s.y, s.x) * 180) / Math.PI + 360) % 360; sea.aim = fine < 1 ? sea.beam + Math.max(-25 * dt, Math.min(25 * dt, turn(sea.beam, to))) : to; this.steered = true; } else sea.aim = sea.beam; }
+    else if (Math.abs(s.x) > 0.3) { const step = 70 * dt * fine * 4; sea.aim = sea.beam - Math.sign(s.x) * (fine < 1 ? 28 * dt : step); this.steered = true; }
+    else if (this.held) { toward(p.x, p.y); this.steered = true; }
+    else sea.aim = sea.beam;
     if (this.steered && this.hand) { const h = this.hand; this.hand = null; h.visible = false; }
   }
   private held = false;
-  private keys = false;
-  private moving = false;
   update(dt: number): void {
     const { ctx, sea, view } = this;
     if (this.over) { this.over.update(dt); if (!this.done) return; view.update(dt); return; }
@@ -139,7 +133,7 @@ export class Play {
       const still = 'night' in this.setup && this.setup.night === 0 && !this.mem.shells[0] && !this.steered;
       for (let left = still ? 0 : Math.min(dt, 0.1); left > 1e-6; left -= 1 / 60) sea.step(Math.min(1 / 60, left));
       for (const n of sea.news.splice(0)) this.tidings(n);
-      if (sea.endless) { this.moon.x = -130 + ((sea.time / 240) % 1) * 380; if (sea.time > 0) this.horns?.setText(String(sea.horns)); }
+      if (sea.endless) { this.moon.x = -60 + ((sea.time / 240) % 1) * 300; if (sea.time > 0) this.horns?.setText(String(sea.horns)); }
       else { const k = sea.time / sea.seconds; this.moon.x = -110 + k * 330; this.moon.y = 566 + Math.sin(k * Math.PI) * 22 - k * 20; view.day.alpha = Math.max(0, (sea.time - sea.seconds + 15) / 15) * 0.4; }
       if (sea.over) this.end();
     }
@@ -175,9 +169,10 @@ export class Play {
     const can = (Object.keys(PRICES) as Item[]).some((k) => mem.own[k] < PRICES[k].length && PRICES[k][mem.own[k]] <= mem.oil && (k !== 'horn' || isOpen(mem, 4)));
     p.text(0, y - 96, can ? w.can : good ? w.rock[i % 3] : w.rock[0], 25, { color: can ? PAL.amber : PAL.foam, fit: 600 });
     const quay = (): void => ctx.goto('wall', { end: whole });
-    p.button(-222, y - 178, 208, 82, 'side', () => ctx.goto('play', this.setup), w.again, 27); p.button(0, y - 178, 208, 82, can ? 'main' : 'side', quay, w.wall, 28);
-    p.button(222, y - 178, 208, 82, good && !can ? 'main' : 'side', () => { if (good && i < 11 && !whole) ctx.goto('play', { night: i + 1 }); else quay(); }, good && i < 11 ? w.next : w.close, 28); if (!good || i === 11) { const b = p.buttons.pop()!; for (const a of b.parts) p.drop(a); }
-    p.first = can ? 1 : good && i < 11 ? 2 : 0; p.back = quay; ctx.platform.mayLeave(true);
+    const three = good && i < 11, wide = three ? 208 : 300, far = three ? 222 : 160;
+    p.button(-far, y - 178, wide, 82, three || can ? 'side' : 'main', () => ctx.goto('play', this.setup), w.again, 27); p.button(three ? 0 : far, y - 178, wide, 82, can ? 'main' : 'side', quay, w.wall, 28);
+    if (three) p.button(222, y - 178, 208, 82, can ? 'side' : 'main', () => { if (!whole) ctx.goto('play', { night: i + 1 }); else quay(); }, w.next, 28);
+    p.first = can ? 1 : three ? 2 : 0; p.back = quay; ctx.platform.mayLeave(true);
   }
   private pause(): void {
     const { ctx, w } = this, p = new Panel(ctx, 60), wall = 'sea' in this.setup ? { long: true } : {}, close = (): void => { p.close(); this.over = null; ctx.platform.mayLeave(false); };

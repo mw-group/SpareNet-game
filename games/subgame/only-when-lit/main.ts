@@ -27,7 +27,6 @@ class Title {
   private sea: Sea;
   private letters: { a: number; lit: Actor; glow: number }[] = [];
   private idle = 9;
-  private last = { x: 0, y: 0 };
   private ctx: Ctx;
   constructor(ctx: Ctx) {
     this.ctx = ctx; const lang = langOf(ctx), w = TEXT[lang], mem = memory(ctx), begun = Object.keys(mem.shells).length > 0; ready(ctx);
@@ -46,7 +45,7 @@ class Title {
     const { ctx, sea } = this, p = ctx.input.pointer;
     if (this.over) this.over.update(dt); else this.panel.update(dt);
     if (now !== this) return;
-    this.idle += dt; if (!this.over && (p.down || (ctx.input.device === 'keys' && Math.hypot(p.x - this.last.x, p.y - this.last.y) > 2)) && !this.panel.hit(p.x, p.y)) { this.idle = 0; sea.aim = (Math.atan2(p.y - LAMP.y, p.x - LAMP.x) * 180) / Math.PI; } this.last = { x: p.x, y: p.y };
+    this.idle += dt; if (!this.over && p.down && !this.panel.hit(p.x, p.y)) { this.idle = 0; sea.aim = (Math.atan2(p.y - LAMP.y, p.x - LAMP.x) * 180) / Math.PI; }
     if (this.idle > 2.5) sea.aim = 90 + Math.sin(ctx.time.now * 0.55) * 62;
     sea.step(Math.min(dt, 0.05)); sea.news.length = 0; for (const b of sea.boats) if (b.state !== 'coming' || b.got > b.need * 0.8) { b.state = 'coming'; b.got = 1; } for (const r of sea.rocks) if (r.mood !== 'sleep' || r.count > 1.5) { r.count = 0; r.mood = 'sleep'; }
     this.view.update(dt);

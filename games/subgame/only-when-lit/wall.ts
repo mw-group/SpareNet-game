@@ -27,6 +27,7 @@ export class Wall {
       if (i === next) { p.first = p.buttons.length; parts.push(p.plate(x, y - 58, 150, 44, 'main', 4), p.text(x, y - 57, w.start, 25, { color: '#4a2a14', fit: 130 }, 6)); }
       p.spot(x, y, CARD.w, CARD.h, () => { if (open) ctx.goto('play', { night: i }); else this.say(w.shut); }, parts);
     });
+    if (all) p.first = p.buttons.length;
     p.button(0, -202, 640, 76, all ? 'main' : 'off', () => { if (all) this.long(); else this.say(w.longShut); }, all ? w.long : `${w.long} · ${w.longShut}`, all ? 34 : 26);
     (['turn', 'wick', 'horn'] as Item[]).forEach((k, i) => this.bench(k, -222 + i * 222));
     p.back = () => ctx.goto('title');
