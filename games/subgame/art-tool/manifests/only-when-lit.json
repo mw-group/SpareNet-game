@@ -21,7 +21,9 @@
    ],
    "transparent": false,
    "plain": true,
-   "prompt": "The same sea and shore at dawn: turquoise water, peach sky with three small clouds. Empty water, same composition."
+   "prompt": "The same sea and shore at dawn: turquoise water, peach sky with three small clouds. Empty water, same composition.",
+   "ref": "sea-night",
+   "refUse": "same"
   },
   {
    "name": "wall",
@@ -120,7 +122,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same rower in a yellow coat and a red bobble hat and the same boat, oars stretched out forward. Only this object."
+   "prompt": "The same rower in a yellow coat and a red bobble hat and the same boat, oars stretched out forward. Only this object.",
+   "ref": "row0a",
+   "refUse": "same"
   },
   {
    "name": "dinghy0",
@@ -153,7 +157,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same rower in a green coat and a straw hat and the same boat, oars stretched out forward. Only this object."
+   "prompt": "The same rower in a green coat and a straw hat and the same boat, oars stretched out forward. Only this object.",
+   "ref": "row1a",
+   "refUse": "same"
   },
   {
    "name": "dinghy1",
@@ -186,7 +192,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same rower in a red coat and a blue bobble hat and the same boat, oars stretched out forward. Only this object."
+   "prompt": "The same rower in a red coat and a blue bobble hat and the same boat, oars stretched out forward. Only this object.",
+   "ref": "row2a",
+   "refUse": "same"
   },
   {
    "name": "dinghy2",
@@ -208,7 +216,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same rower in a rowing boat as a dark blue night silhouette with a thin moonlit upper edge and one small warm lantern. Only this object."
+   "prompt": "The same rower in a rowing boat as a dark blue night silhouette with a thin moonlit upper edge and one small warm lantern. Only this object.",
+   "ref": "row0a",
+   "refUse": "same"
   },
   {
    "name": "dinghy-dark",
@@ -219,7 +229,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same child in a dinghy as a dark blue night silhouette with a thin moonlit upper edge and one small warm lantern. Only this object."
+   "prompt": "The same child in a dinghy as a dark blue night silhouette with a thin moonlit upper edge and one small warm lantern. Only this object.",
+   "ref": "dinghy0",
+   "refUse": "same"
   },
   {
    "name": "ferry-dark",
@@ -230,7 +242,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same ferry as a dark blue night silhouette with a thin moonlit upper edge and one small warm lantern. Only this object."
+   "prompt": "The same ferry as a dark blue night silhouette with a thin moonlit upper edge and one small warm lantern. Only this object.",
+   "ref": "ferry",
+   "refUse": "same"
   },
   {
    "name": "ship-dark",
@@ -241,7 +255,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same steamer as a dark blue night silhouette with a thin moonlit upper edge and one small warm lantern. Only this object."
+   "prompt": "The same steamer as a dark blue night silhouette with a thin moonlit upper edge and one small warm lantern. Only this object.",
+   "ref": "ship",
+   "refUse": "same"
   },
   {
    "name": "ferry",
@@ -582,7 +598,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same mirror buoy as a dark blue night silhouette with a thin moonlit edge. Only this object."
+   "prompt": "The same mirror buoy as a dark blue night silhouette with a thin moonlit edge. Only this object.",
+   "ref": "mirror",
+   "refUse": "same"
   },
   {
    "name": "gull",
@@ -956,7 +974,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: a rower in a yellow coat alone at night."
+   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: a rower in a yellow coat alone at night.",
+   "ref": "scene0",
+   "refUse": "same"
   },
   {
    "name": "scene1",
@@ -978,7 +998,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: a sleeping mossy rock at dusk."
+   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: a sleeping mossy rock at dusk.",
+   "ref": "scene1",
+   "refUse": "same"
   },
   {
    "name": "scene2",
@@ -1000,7 +1022,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: a ferry in a purple sunset."
+   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: a ferry in a purple sunset.",
+   "ref": "scene2",
+   "refUse": "same"
   },
   {
    "name": "scene3",
@@ -1022,7 +1046,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: two sleeping rocks side by side."
+   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: two sleeping rocks side by side.",
+   "ref": "scene3",
+   "refUse": "same"
   },
   {
    "name": "scene4",
@@ -1044,7 +1070,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: a foghorn blowing towards a sleeping brown rock."
+   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: a foghorn blowing towards a sleeping brown rock.",
+   "ref": "scene4",
+   "refUse": "same"
   },
   {
    "name": "scene5",
@@ -1066,7 +1094,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: three children in dinghies on bright water."
+   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: three children in dinghies on bright water.",
+   "ref": "scene5",
+   "refUse": "same"
   },
   {
    "name": "scene6",
@@ -1088,7 +1118,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: a rowing boat in a turning current."
+   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: a rowing boat in a turning current.",
+   "ref": "scene6",
+   "refUse": "same"
   },
   {
    "name": "scene7",
@@ -1110,7 +1142,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: a mirror buoy throwing a beam."
+   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: a mirror buoy throwing a beam.",
+   "ref": "scene7",
+   "refUse": "same"
   },
   {
    "name": "scene8",
@@ -1132,7 +1166,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: the shy violet rock at twilight."
+   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: the shy violet rock at twilight.",
+   "ref": "scene8",
+   "refUse": "same"
   },
   {
    "name": "scene9",
@@ -1154,7 +1190,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: a huge full moon and one dinghy."
+   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: a huge full moon and one dinghy.",
+   "ref": "scene9",
+   "refUse": "same"
   },
   {
    "name": "scene10",
@@ -1176,7 +1214,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: the big steamer with its lamps."
+   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: the big steamer with its lamps.",
+   "ref": "scene10",
+   "refUse": "same"
   },
   {
    "name": "scene11",
@@ -1198,7 +1238,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: dawn at the lighthouse, rocks and rowers together."
+   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: dawn at the lighthouse, rocks and rowers together.",
+   "ref": "scene11",
+   "refUse": "same"
   },
   {
    "name": "shut",
