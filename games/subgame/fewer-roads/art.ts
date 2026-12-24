@@ -391,7 +391,7 @@ function titlePicture(b: Brush, cover = false): void {
   }
   b.at(296, 474, () => { hut(b, '#f0d6a2', '#5b6b8c', 10, 26, 108, 74, 0.5); b.ink(box(44, 0, 42, 52, 5), '#fbe6bd', INK, 3).ink(poly([37, 5, 65, -18, 93, 5]), '#5b6b8c', INK, 3).ink(oval(65, 26, 13), CREAM, INK, 3).line(path('M65 26 L65 17 M65 26 L71 30'), 2.6, INK).ink(path('M50 100 L50 78 C50 62 80 62 80 78 L80 100 Z'), '#54405a', INK, 2.6); });
   // The mayor, larger than the town he improves.
-  b.at(217, cover ? 632 : 760, () => {
+  b.at(217, cover ? 632 : 640, () => {
     b.shade(oval(178, 640, 190, 26), '#00000070', 0, 0, 14);
     b.at(0, 0, () => person(b, { ...MAYOR, mood: 'proud' }), 0, 2.32);
     b.fill(path('M20 352 L330 352 L352 720 L0 720 Z'), '#3b3346');
@@ -399,8 +399,8 @@ function titlePicture(b: Brush, cover = false): void {
     b.line(path('M252 250 C300 300 320 330 292 366'), 60, INK).line(path('M252 250 C300 300 320 330 292 366'), 52, '#4a4156');
     b.ink(oval(76, 384, 27, 24), '#fbf7ee', INK, 4).ink(oval(286, 380, 27, 24), '#fbf7ee', INK, 4);
   }, 0, 0.8);
-  b.at(100, cover ? 838 : 1010, () => PICS.ribbon.draw(b), 0, 1);
-  b.at(cover ? 520 : 432, cover ? 800 : 930, () => PICS.scissors.draw(b), 64, 1.1);
+  b.at(100, cover ? 838 : 884, () => PICS.ribbon.draw(b), 0, 1);
+  b.at(cover ? 520 : 432, cover ? 800 : 812, () => PICS.scissors.draw(b), 64, 1.1);
   if (!cover) b.fill(box(0, 860, W, 420), { from: [0, 860], to: [0, H], stops: [[0, '#2f5d5a00'], [0.3, '#2f5d5ad8'], [1, '#214543']] });
 }
 

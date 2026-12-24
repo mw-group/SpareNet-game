@@ -382,9 +382,10 @@ class Play {
     if (this.cardRoad === r) return;
     this.hideCard();
     this.cardRoad = r;
-    const s = this.s, [a, b, base] = this.town.roads[r], m = this.roads.middle(r), keep = s.sheet.actors.length, x = clamp(m.x, -194, 194), up = m.y < MAP.y ? 1 : -1, y = m.y + up * 104, arcs = [r * 2, r * 2 + 1].filter((c) => this.day.load[c] > 0.02), shut = this.tries.length ? this.tries[this.tries.length - 1].shut.includes(r) : false;
+    const s = this.s, [a, b, base] = this.town.roads[r], m = this.roads.middle(r), keep = s.sheet.actors.length, x = m.x < 0 ? 186 : -186, arcs = [r * 2, r * 2 + 1].filter((c) => this.day.load[c] > 0.02), shut = this.tries.length ? this.tries[this.tries.length - 1].shut.includes(r) : false;
     const lines = shut ? [this.say('closed')] : arcs.length ? arcs.map((c) => this.say('nowCars', minutes(this.day.load[c]).replace('.0', ''), minutes(this.day.time[c]).replace('.0', ''))) : [this.say('empty')];
-    const h = 86 + lines.length * 32;
+    // It lies in the corner of the map farthest from the road, never on it.
+    const h = 86 + lines.length * 32, y = MAP.y + (m.y < MAP.y ? 1 : -1) * (MAP.height / 2 - h / 2 - 8);
     s.plate('note', x, y, 316, h, L.card);
     s.text(x, y + h / 2 - 26, `${say(HOUSES[a], s.lang)} – ${say(HOUSES[b], s.lang)}`, 21, INK, L.card + 1, { width: 290, max: 1 });
     lines.forEach((t, i) => s.text(x, y + h / 2 - 58 - i * 32, t, 24, BRICK, L.card + 1, { width: 290, max: 1 }));
@@ -455,7 +456,12 @@ class Play {
       });
       s.press([veil], 10, 10, 'go-on', done, { first: true, back: true, quiet: true });
       s.button(0, -520, 330, 90, this.say(order.map === 0 ? 'start' : 'resume'), T, 'on', done, { look: 'road', size: 34 });
-    }, () => { this.phase = 'plan'; this.morning(); if (order.map === 0) this.pointAt(clue(this.town, false)); });
+    }, () => { this.phase = 'plan';
+      if (order.map !== 0) { this.morning(); return; }
+      // The first time everybody sees which way the whole crowd takes, and only then where the sign could go.
+      this.look(0);
+      void s.run(0.01, () => undefined, 4).then(() => { if (this.view >= 0) this.look(-1); this.morning(); this.pointAt(clue(this.town, false)); });
+    });
     void close;
   }
   private pointAt(r: number): void { const m = this.roads.middle(r), a = this.s.pic('chalk', m.x, m.y, L.mark, 1.1); this.clueRing = [a]; void this.s.fade([a], 0.5); }

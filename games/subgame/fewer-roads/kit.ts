@@ -219,7 +219,7 @@ export class Stage {
       let best = 1e9;
       for (const v of open) {
         const dx = v.face.x - from.face.x, dy = v.face.y - from.face.y, along = dx * st.x + dy * st.y, side = Math.abs(dx * st.y - dy * st.x);
-        if (v !== from && along > 14 && along + side * 2 < best) { best = along + side * 2; now = v; }
+        if (v !== from && along > 14 && side < along * 2.2 && along + side * 2 < best) { best = along + side * 2; now = v; }
       }
       if (now !== from) hear(this.ctx, 'tap', { volume: 0.25 });
     }
