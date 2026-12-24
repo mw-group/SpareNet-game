@@ -68,7 +68,7 @@ export interface Street { guests: number[]; need: number[] }
 const st = (guests: number[], need: number[]): Street => ({ guests: guests, need: need });
 export const STREETS: Street[] = [
   st([0, 1, 2, 0, 1], [5, 5, 7, 6, 7]), st([0, 2, 5, 1, 3], [6, 7, 7, 7, 8]), st([4, 1, 5, 3, 2, 4], [8, 9, 9, 9, 10, 10]), st([3, 6, 2, 7, 5, 4], [9, 9, 10, 9, 10, 10]), st([8, 5, 6, 1, 7, 8], [9, 10, 10, 10, 10, 10]),
-  st([4, 6, 9, 2, 10, 6], [10, 10, 9, 11, 10, 11]), st([10, 8, 3, 9, 7, 5, 10], [10, 10, 11, 10, 11, 11, 11]), st([1, 6, 11, 4, 8, 10, 9], [11, 12, 11, 11, 11, 12, 11]), st([7, 2, 10, 5, 11, 9, 6, 8], [11, 12, 12, 12, 12, 11, 12, 12]), st([9, 10, 6, 7, 8, 4, 10, 11], [11, 12, 12, 12, 12, 12, 12, 12]),
+  st([4, 6, 9, 2, 10, 6], [10, 10, 9, 11, 10, 11]), st([10, 8, 3, 9, 7, 5, 10], [9, 10, 11, 10, 11, 11, 11]), st([1, 6, 11, 4, 8, 10, 9], [11, 12, 11, 11, 11, 12, 11]), st([7, 2, 10, 5, 11, 9, 6, 8], [11, 12, 12, 12, 12, 11, 12, 12]), st([9, 10, 6, 7, 8, 4, 10, 11], [11, 12, 12, 12, 12, 12, 12, 12]),
 ];
 /** Which way is taught after which street, and for how many coins. */
 export const TEACH: Partial<Record<Way, { after: number; price: number }>> = { cut: { after: 0, price: 4 }, pair: { after: 3, price: 8 }, tuck: { after: 6, price: 10 } };
