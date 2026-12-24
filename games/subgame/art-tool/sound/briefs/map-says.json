@@ -1,0 +1,193 @@
+{
+ "title": "What the Map Says",
+ "zh": "地图说了算",
+ "game": "A calm puzzle: people believe the map and not their eyes. The player draws mountains, rivers, woods and towers on a map of 5 by 5 cells; everybody turns at the marks he minds, and the land comes true behind them. 36 maps.",
+ "player": "Someone who likes to think and then to watch. Nothing hurries.",
+ "mood": "Night at a desk, somebody writes a letter in the next room, far wind.",
+ "music": [
+  {
+   "name": "map",
+   "seconds": 100,
+   "what": "Always the same: very quiet, few notes, wide pauses, curious; leaves room for the steps, which are music themselves.",
+   "zh": "夜里的书桌"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A button of thick paper.",
+   "count": 1,
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "It cannot be drawn here. Dull and friendly.",
+   "count": 1,
+   "zh": "画不了"
+  },
+  {
+   "name": "scribble",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "A pen draws three quick strokes on rough paper; the resistance of the paper is heard.",
+   "count": 4,
+   "zh": "画记号"
+  },
+  {
+   "name": "scratch",
+   "seconds": 0.35,
+   "often": "often",
+   "what": "A knife scrapes ink off paper.",
+   "count": 2,
+   "zh": "刮掉"
+  },
+  {
+   "name": "page",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "A large sheet is turned.",
+   "count": 1,
+   "zh": "翻纸"
+  },
+  {
+   "name": "rise",
+   "seconds": 0.5,
+   "often": "very often",
+   "what": "A mountain grows out of flat ground: a low, slightly embarrassed upheaval.",
+   "count": 2,
+   "zh": "长出来"
+  },
+  {
+   "name": "nod",
+   "seconds": 0.15,
+   "often": "often",
+   "what": "A short nod, hm.",
+   "count": 1,
+   "zh": "点头"
+  },
+  {
+   "name": "home",
+   "seconds": 0.4,
+   "often": "up to four times a map",
+   "what": "A house door closes, content.",
+   "count": 1,
+   "zh": "到家"
+  },
+  {
+   "name": "pour",
+   "seconds": 0.8,
+   "often": "when somebody is lost",
+   "what": "Tea is poured into a cup.",
+   "count": 1,
+   "zh": "倒茶"
+  },
+  {
+   "name": "stamp",
+   "seconds": 0.3,
+   "often": "at the end of a map",
+   "what": "A stamp comes down on paper.",
+   "count": 1,
+   "zh": "盖章"
+  },
+  {
+   "name": "star",
+   "seconds": 1.0,
+   "often": "twelve times in the game",
+   "what": "A hidden figure becomes visible.",
+   "count": 1,
+   "zh": "图案出现"
+  },
+  {
+   "name": "win",
+   "seconds": 1.6,
+   "often": "every map",
+   "what": "The land agrees: short, warm, a little surprised.",
+   "count": 1,
+   "zh": "走通"
+  },
+  {
+   "name": "step0a",
+   "seconds": 0.15,
+   "often": "very often",
+   "what": "The courier: quick, light steps on stone. First foot. All five are tuned to each other, because four people walking one after the other make four lines of one tune.",
+   "count": 2,
+   "zh": "脚步1左"
+  },
+  {
+   "name": "step0b",
+   "seconds": 0.15,
+   "often": "very often",
+   "what": "The courier: quick, light steps on stone. Second foot.",
+   "count": 2,
+   "zh": "脚步1右"
+  },
+  {
+   "name": "step1a",
+   "seconds": 0.15,
+   "often": "very often",
+   "what": "The caravan: slow soft hooves and one small bell. First foot. All five are tuned to each other, because four people walking one after the other make four lines of one tune.",
+   "count": 2,
+   "zh": "脚步2左"
+  },
+  {
+   "name": "step1b",
+   "seconds": 0.15,
+   "often": "very often",
+   "what": "The caravan: slow soft hooves and one small bell. Second foot.",
+   "count": 2,
+   "zh": "脚步2右"
+  },
+  {
+   "name": "step2a",
+   "seconds": 0.15,
+   "often": "very often",
+   "what": "The herb gatherer: feet through grass. First foot. All five are tuned to each other, because four people walking one after the other make four lines of one tune.",
+   "count": 2,
+   "zh": "脚步3左"
+  },
+  {
+   "name": "step2b",
+   "seconds": 0.15,
+   "often": "very often",
+   "what": "The herb gatherer: feet through grass. Second foot.",
+   "count": 2,
+   "zh": "脚步3右"
+  },
+  {
+   "name": "step3a",
+   "seconds": 0.15,
+   "often": "very often",
+   "what": "The painter: nearly no sound, cloth shoes. First foot. All five are tuned to each other, because four people walking one after the other make four lines of one tune.",
+   "count": 2,
+   "zh": "脚步4左"
+  },
+  {
+   "name": "step3b",
+   "seconds": 0.15,
+   "often": "very often",
+   "what": "The painter: nearly no sound, cloth shoes. Second foot.",
+   "count": 2,
+   "zh": "脚步4右"
+  },
+  {
+   "name": "step4a",
+   "seconds": 0.15,
+   "often": "very often",
+   "what": "The star gazer: slippers on tiles. First foot. All five are tuned to each other, because four people walking one after the other make four lines of one tune.",
+   "count": 2,
+   "zh": "脚步5左"
+  },
+  {
+   "name": "step4b",
+   "seconds": 0.15,
+   "often": "very often",
+   "what": "The star gazer: slippers on tiles. Second foot.",
+   "count": 2,
+   "zh": "脚步5右"
+  }
+ ]
+}

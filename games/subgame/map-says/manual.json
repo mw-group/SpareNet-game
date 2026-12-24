@@ -1,0 +1,152 @@
+{
+  "en": {
+    "goal": "Draw a few marks on the map so that everybody who walks by it comes to his own house.",
+    "steps": [
+      "People walk straight on until they read a mark that means something to them. Then they turn, and the land follows the map.",
+      "The card of each person shows which marks he minds and which way he turns: right and left are his own.",
+      "Choose a mark below and tap a cell. Each change costs one drop of ink; you have two more than necessary.",
+      "Send them off. Whoever loses his way has tea in the margin, and all the ink comes back."
+    ],
+    "controls": [
+      {
+        "input": "Tap a mark, then a cell",
+        "does": "Draw it; tap again to take it back"
+      },
+      {
+        "input": "Tap a card or a person",
+        "does": "See the dotted line of that person"
+      },
+      {
+        "input": "Arrow keys, Space",
+        "does": "Choose a cell, draw"
+      },
+      {
+        "input": "1, 2, 3, 4, 0",
+        "does": "Mountain, river, wood, tower, scrape off"
+      },
+      {
+        "input": "Tab",
+        "does": "Next person"
+      },
+      {
+        "input": "Enter",
+        "does": "Off they go; again: quicker"
+      },
+      {
+        "input": "Z",
+        "does": "Undo"
+      },
+      {
+        "input": "Gamepad: stick, A, X, Y, B",
+        "does": "Choose, draw, go, next person, menu"
+      }
+    ],
+    "tips": [
+      "The golden glove is on the right hand of whoever is chosen.",
+      "The same mountain sends two people who come from opposite sides to opposite sides.",
+      "First look for a mark that only one of them minds.",
+      "From the last maps on it helps to start at the house and walk backwards.",
+      "After three wrong tries the dotted line goes all the way."
+    ]
+  },
+  "ja": {
+    "goal": "地図にいくつかしるしを描いて、地図どおりに歩くみんなを、それぞれの家まで帰します。",
+    "steps": [
+      "人はまっすぐ歩き、自分に意味のあるしるしを読むと曲がります。すると土地のほうが地図に合わせます。",
+      "上の札に、どのしるしで、どちらへ曲がるかが出ています。右と左は、歩く人から見た向きです。",
+      "下でしるしをえらび、ますにふれると描けます。ひとつ変えるごとに墨を一滴。必要な数より二滴多くあります。",
+      "送り出しましょう。道に迷った人は余白でお茶を飲みます。墨は全部もどります。"
+    ],
+    "controls": [
+      {
+        "input": "しるしにふれ、ますにふれる",
+        "does": "描く。もういちどで取り消し"
+      },
+      {
+        "input": "札か人にふれる",
+        "does": "その人の点線を見る"
+      },
+      {
+        "input": "矢印キー、スペース",
+        "does": "ますをえらぶ、描く"
+      },
+      {
+        "input": "1・2・3・4・0",
+        "does": "山・川・林・塔・けずる"
+      },
+      {
+        "input": "Tab",
+        "does": "つぎの人"
+      },
+      {
+        "input": "Enter",
+        "does": "出発。もういちどで急ぐ"
+      },
+      {
+        "input": "Z",
+        "does": "ひとつもどす"
+      },
+      {
+        "input": "ゲームパッド：スティック、A、X、Y、B",
+        "does": "えらぶ、描く、出発、つぎの人、メニュー"
+      }
+    ],
+    "tips": [
+      "金の手袋は、えらんだ人の右手です。",
+      "同じ山でも、反対から来た人は反対へ曲がります。",
+      "まず、ひとりだけが気にするしるしをさがしましょう。",
+      "むずかしい地図は、家から逆にたどると見えてきます。",
+      "三度まちがえると、点線がおしまいまで見えます。"
+    ]
+  },
+  "zh": {
+    "goal": "在地图上画几个记号，让照着地图走的每个人都走到自己家。",
+    "steps": [
+      "人一直往前走，读到对自己有意义的记号就拐弯，土地也就照着地图变。",
+      "上面的牌子写着这个人见到什么往哪边拐，左右都是走路的人自己的左右。",
+      "在下面选一个记号，再点格子就画上。改一处用一滴墨，给你的比最少的多两滴。",
+      "按出发。走丢的人会在页边喝茶，墨全部退回来。"
+    ],
+    "controls": [
+      {
+        "input": "点记号，再点格子",
+        "does": "画上去，再点一次收回"
+      },
+      {
+        "input": "点牌子或点人",
+        "does": "看这个人的虚线"
+      },
+      {
+        "input": "方向键、空格",
+        "does": "选格子、画"
+      },
+      {
+        "input": "1、2、3、4、0",
+        "does": "山、河、林、塔、刮掉"
+      },
+      {
+        "input": "Tab",
+        "does": "换下一个人"
+      },
+      {
+        "input": "回车",
+        "does": "出发，再按一次走快点"
+      },
+      {
+        "input": "Z",
+        "does": "退一步"
+      },
+      {
+        "input": "手柄：摇杆、A、X、Y、B",
+        "does": "选择、画、出发、换人、菜单"
+      }
+    ],
+    "tips": [
+      "金手套戴在被选中的人的右手上。",
+      "同一座山，从两头走来的人会拐向相反的两边。",
+      "先找只有一个人会理的记号。",
+      "后面的地图，从家倒着往回走更容易看出来。",
+      "走错三次以后，虚线会画到底。"
+    ]
+  }
+}
