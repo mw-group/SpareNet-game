@@ -1,0 +1,112 @@
+{
+ "title": "Market Under the Wood",
+ "zh": "林子底下的行情",
+ "game": "An idle market under a wood: a net of threads sells phosphorus to trees and gets sugar. Left open for minutes, looked at a few times a day.",
+ "player": "Someone who likes to look in for five minutes and to listen.",
+ "mood": "Deep, quiet, warm, a little funny. No music that hurries.",
+ "music": [],
+ "loops": [
+  {
+   "name": "earth",
+   "seconds": 12,
+   "what": "Low rumbling inside the earth, very soft, seamless.",
+   "zh": "土里的咕噜"
+  },
+  {
+   "name": "rain",
+   "seconds": 12,
+   "what": "Rain on leaves heard through a layer of earth, seamless.",
+   "zh": "隔着土的雨"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A fingertip on dry bark.",
+   "count": 1,
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "Something does not give: one short dull sound.",
+   "count": 2,
+   "zh": "不行"
+  },
+  {
+   "name": "bead",
+   "seconds": 0.12,
+   "often": "very often",
+   "what": "A wooden bead rolls against another. Must stay pleasant for hours.",
+   "count": 4,
+   "zh": "磷到了"
+  },
+  {
+   "name": "drop",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "One soft drop falls into deep quiet water. The game raises the pitch with the price.",
+   "count": 3,
+   "zh": "糖到了"
+  },
+  {
+   "name": "dig",
+   "seconds": 0.15,
+   "often": "often",
+   "what": "A fine thread pushes through crumbly soil.",
+   "count": 4,
+   "zh": "丝往前拱"
+  },
+  {
+   "name": "grow",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A thread sets out.",
+   "count": 2,
+   "zh": "连上"
+  },
+  {
+   "name": "reel",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A thread is wound back.",
+   "count": 2,
+   "zh": "拆掉"
+  },
+  {
+   "name": "leaf",
+   "seconds": 0.8,
+   "often": "once a day",
+   "what": "One dry leaf comes down.",
+   "count": 2,
+   "zh": "黄叶子"
+  },
+  {
+   "name": "rise",
+   "seconds": 0.7,
+   "often": "now and then",
+   "what": "Something grows a little: warm, rising.",
+   "count": 1,
+   "zh": "网长一格"
+  },
+  {
+   "name": "sapling",
+   "seconds": 1.2,
+   "often": "eight times",
+   "what": "A small clear light comes on.",
+   "count": 1,
+   "zh": "苗活了"
+  },
+  {
+   "name": "page",
+   "seconds": 0.3,
+   "often": "now and then",
+   "what": "A sheet of paper.",
+   "count": 1,
+   "zh": "行情、预看"
+  }
+ ]
+}

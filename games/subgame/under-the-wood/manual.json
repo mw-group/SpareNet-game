@@ -1,0 +1,158 @@
+{
+  "en": {
+    "goal": "You are the net of threads under a wood. Sell phosphorus to the trees for sugar, and spend the sugar until all eight saplings in the dark are alive.",
+    "steps": [
+      "Connect places with blue grains and trees that pay gold. Each takes one to six cells of your net, written beside it.",
+      "Hold the bright tip of a new thread and it arrives at once. Left alone it needs an hour for each cell.",
+      "A place gives less the emptier it is, and gathers again when you let it go. Letting go is free and gives the cells back at once.",
+      "A hungry tree has a thin root and pays most. Fed, it grows plump and pays less.",
+      "Sugar buys one more cell of net, or feeds the sapling at the foot of a tree.",
+      "Every day two trees turn yellow. Give one of them enough within a day: it will pay better and its sapling costs less.",
+      "The first hours run fast, then the wood keeps real time and trades on while you are away."
+    ],
+    "controls": [
+      {
+        "input": "Tap a tree or a place",
+        "does": "See it, connect it, let it go"
+      },
+      {
+        "input": "Drag from the middle of the net",
+        "does": "Connect directly; drag back to let go"
+      },
+      {
+        "input": "Hold the bright tip",
+        "does": "Push the new thread"
+      },
+      {
+        "input": "Arrow keys and Enter",
+        "does": "Choose, connect, let go"
+      },
+      {
+        "input": "Space (hold)",
+        "does": "Push"
+      },
+      {
+        "input": "Tab",
+        "does": "What six hours will bring"
+      },
+      {
+        "input": "Escape",
+        "does": "Menu"
+      },
+      {
+        "input": "Gamepad: stick, A, X, Y, B",
+        "does": "Choose, connect, push, six hours, menu"
+      }
+    ],
+    "tips": [
+      "Snail shells are close and rich, and gone in a few hours.",
+      "Look six hours ahead, move one thread, look again.",
+      "About twenty cells are enough. Then think of the saplings: they cost more every day until the fifth.",
+      "Nothing is lost by staying away."
+    ]
+  },
+  "ja": {
+    "goal": "森の下にひろがる糸の網になって、木にリンを売り、糖をもらいます。その糖で、日のあたらない八本の苗をぜんぶ育てましょう。",
+    "steps": [
+      "青いつぶのある場所と、金色で払う木をつなぎます。使うますの数は、そばに書いてあります。",
+      "新しい糸の光る先を押さえると、すぐ届きます。放っておくと、一ますに一時間かかります。",
+      "減った場所は、すこししか吸えません。ほどくと、またたまります。ほどくのはただで、ますもすぐもどります。",
+      "おなかのすいた木は根がやせていて、よく払います。食べると根がふくらみ、払いは落ちます。",
+      "糖で網をひとますのばすか、木の足もとの苗を育てます。",
+      "毎日、二本の木が黄色くなります。一日のうちに足りるだけ届ければ、払いがよくなり、苗も安くなります。",
+      "はじめの数時間は早く進み、そのあとは本当の時計どおり。留守のあいだも、網は売り買いをつづけます。"
+    ],
+    "controls": [
+      {
+        "input": "木や場所にふれる",
+        "does": "ようすを見る、つなぐ、ほどく"
+      },
+      {
+        "input": "網のまんなかから引く",
+        "does": "すぐにつなぐ。引きもどすとほどける"
+      },
+      {
+        "input": "光る先を押さえる",
+        "does": "糸をのばす"
+      },
+      {
+        "input": "矢印キーとEnter",
+        "does": "えらぶ、つなぐ、ほどく"
+      },
+      {
+        "input": "Space（押しつづける）",
+        "does": "のばす"
+      },
+      {
+        "input": "Tab",
+        "does": "6時間あとを見る"
+      },
+      {
+        "input": "Escape",
+        "does": "メニュー"
+      },
+      {
+        "input": "ゲームパッド：スティック、A、X、Y、B",
+        "does": "えらぶ、つなぐ、のばす、6時間あと、メニュー"
+      }
+    ],
+    "tips": [
+      "かたつむりの殻は近くて豊かですが、数時間でなくなります。",
+      "6時間あとを見て、糸を一本かえて、もう一度見る。",
+      "網は二十ますほどで十分。苗は五日めまで、日ごとに高くなります。",
+      "来なかった日に、なくすものはありません。"
+    ]
+  },
+  "zh": {
+    "goal": "你是林子底下的一张丝网。把磷卖给树，换来糖，用糖把八棵照不到太阳的小苗都养活。",
+    "steps": [
+      "把有蓝点的地方和付金糖的树连起来，占几格写在旁边。",
+      "按住新丝发亮的尖，当场就能接上；不按，一格要长一个钟头。",
+      "地方越空吸得越慢，拆掉以后会慢慢再积起来。拆不花钱，格数马上还给你。",
+      "饿着的树根是瘪的，付得最多；喂饱了根就圆，价钱往下掉。",
+      "糖可以把网加长一格，也可以养树脚下的苗。",
+      "每天有两棵树黄叶子，一天里喂够其中一棵，它以后付得更多，脚下的苗也便宜。",
+      "头几个钟头走得快，之后跟着真的钟走。你不在，网自己接着做买卖。"
+    ],
+    "controls": [
+      {
+        "input": "点一棵树或一处地方",
+        "does": "看一看，连上，拆掉"
+      },
+      {
+        "input": "从网中间拖出去",
+        "does": "直接连上；拖回来就拆"
+      },
+      {
+        "input": "按住发亮的尖",
+        "does": "把新丝往前推"
+      },
+      {
+        "input": "方向键和回车",
+        "does": "挑、连、拆"
+      },
+      {
+        "input": "空格（按住）",
+        "does": "推"
+      },
+      {
+        "input": "Tab",
+        "does": "看六个钟头以后"
+      },
+      {
+        "input": "Escape",
+        "does": "菜单"
+      },
+      {
+        "input": "手柄：摇杆、A、X、Y、B",
+        "does": "挑、连、推、看六小时、菜单"
+      }
+    ],
+    "tips": [
+      "蜗牛壳堆又近又肥，几个钟头就空。",
+      "看一眼六小时，挪一根丝，再看一眼。",
+      "网有二十格上下就够了，该想想小苗：头五天它们一天比一天贵。",
+      "没来的日子不会丢东西。"
+    ]
+  }
+}

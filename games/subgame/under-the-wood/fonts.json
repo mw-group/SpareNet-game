@@ -1,0 +1,24 @@
+{
+  "sign-en": {
+    "from": "fredoka",
+    "to": "sign-en.ttf"
+  },
+  "sign-ja": {
+    "from": "rampart",
+    "to": "sign-ja.ttf"
+  },
+  "sign-zh": {
+    "from": "zhimangxing",
+    "to": "sign-zh.ttf"
+  },
+  "body-ja": {
+    "from": "notosansjp",
+    "weight": 600,
+    "to": "body-ja.ttf"
+  },
+  "body-zh": {
+    "from": "notosanssc",
+    "weight": 600,
+    "to": "body-zh.ttf"
+  }
+}
