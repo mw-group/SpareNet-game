@@ -27,6 +27,8 @@ export interface Deps {
    * file under `assets/`. Null when there is none. Without it the workbench shows the steps but not their content.
    */
   studioFile?: (gameId: string, path: string) => Promise<Uint8Array | null>;
+  /** Every file of a studio game with its size in bytes, paths with forward slashes. For the list a creator sees; never the contents. */
+  studioTree?: (gameId: string) => Promise<{ path: string; bytes: number }[]>;
 }
 
 export const INVITE_CREDIT_MICRO = 50_000_000;
@@ -143,13 +145,13 @@ const GAME_COLUMNS = `g.*, u.name as creator, u.email as owner_email, (select co
 const FLOW_PARTS = ['plan', 'art', 'sound', 'code', 'build'];
 /** Where a generation keeps the file of an asset it made: the game and the file in that game's studio folder. */
 const fromStudio = (path: string): { game: string; file: string } | null => {
-  const m = /^studio\/([a-z0-9-]+)\/((?:assets\/[a-z0-9_-]+(?:\/[a-z0-9_-]+)*|cover)\.(?:png|wav))$/.exec(path);
+  const m = /^studio\/([a-z0-9-]+)\/((?:assets\/[a-z0-9_-]+(?:\/[a-z0-9_-]+)*|cover|icon)\.(?:png|wav))$/.exec(path);
   return m ? { game: m[1], file: m[2] } : null;
 };
 const REDO_COST = { image: 200_000, soundLow: 100_000, soundHigh: 400_000 };
 /** What a request asked to make again, read from the step it was written down with. */
 function redoOf(step: unknown): { kind: string; name: string; use: number | null } | null {
-  const m = /^redo:(image|sound|music):([a-z0-9][a-z0-9-]{0,39})(?::use:(\d+))?$/.exec(String(step ?? ''));
+  const m = /^redo:(image|sound|music|store):([a-z0-9][a-z0-9-]{0,39})(?::use:(\d+))?$/.exec(String(step ?? ''));
   return m ? { kind: m[1], name: m[2], use: m[3] ? Number(m[3]) : null } : null;
 }
 
@@ -671,6 +673,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       try { const v = JSON.parse(new TextDecoder().decode(bytes)); return v && typeof v === 'object' ? v : null; } catch { return null; }
     };
     const plan = await read('.gen/plan.json'), art = await read('.gen/art.json'), assets = await read('.gen/assets.json'), old = await read('.gen/old.json');
+    const shop = (await read('.gen/store.json')) as { cover?: { prompt?: unknown }; icon?: { prompt?: unknown } } | null;
     const notes = (await read('.gen/notes.json')) ?? {}, finished = await read('.gen/done.json'), checked = await read('.gen/code.json');
     // How the first generation stands between its steps: waiting for the creator, about to go on by itself, or neither.
     const main = jobs.find((j) => j.kind === 'generate');
@@ -689,8 +692,11 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const look = plan?.look && typeof plan.look === 'object' ? (plan.look as Row) : {};
     return json({
       game: publicGame(g),
-      // The cover picture, once the art step made one.
+      // The store picture, once it was made, and the icon, which is only made when the creator asks for one.
       cover: !!(await deps.studioFile?.(id, 'cover.png')),
+      icon: !!(await deps.studioFile?.(id, 'icon.png')),
+      // The words each of the two is drawn from, for the creator to read and change.
+      store: { cover: str(shop?.cover?.prompt, 2000), icon: str(shop?.icon?.prompt, 2000) },
       creditMicro: await balance(String(g.owner_id)),
       flow: { job: main?.id ?? null, auto: said('auto') ? JSON.parse(String(said('auto')!.data)).on !== false : true, wait: waits, soon: soon && { part: String(soon.part), leftMs: Math.max(0, Date.parse(String(soon.until)) - Date.parse(now)) }, stale,
         notes: { plan: str(notes.plan, 2000), art: str(notes.art, 2000), sound: str(notes.sound, 2000), code: str(notes.code, 2000) } },
@@ -714,13 +720,22 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       redo: { imageMicro: Math.ceil(REDO_COST.image * markup), soundLowMicro: Math.ceil(REDO_COST.soundLow * markup), soundHighMicro: Math.ceil(REDO_COST.soundHigh * markup) },
     });
   }
-  if ((m = match('GET', /^\/api\/studio\/games\/([a-z0-9-]+)\/files\/((?:(?:assets|old)\/[a-z0-9_-]+(?:\/[a-z0-9_-]+)*|cover)\.(png|wav))$/))) {
+  if ((m = match('GET', /^\/api\/studio\/games\/([a-z0-9-]+)\/files\/((?:(?:assets|old)\/[a-z0-9_-]+(?:\/[a-z0-9_-]+)*|cover|icon)\.(png|wav))$/))) {
     const u = signedIn();
     const g = await db.get(`select owner_id from games where id = ?`, m[1]);
     need(g && (g.owner_id === u.id || u.role === 'admin'), 404, 'no_game', 'This game does not exist.');
     const bytes = await deps.studioFile?.(m[1], m[2]);
     need(bytes, 404, 'no_file', 'This file does not exist.');
     return new Response(bytes as BodyInit, { headers: { 'content-type': m[3] === 'png' ? 'image/png' : 'audio/wav', 'cache-control': 'private, max-age=60' } });
+  }
+  // The files of the game as a list of names and sizes. A creator sees how the project is laid out, not what is in it.
+  if ((m = match('GET', /^\/api\/studio\/games\/([a-z0-9-]+)\/tree$/))) {
+    const u = signedIn();
+    const g = await db.get(`select owner_id from games where id = ?`, m[1]);
+    need(g && (g.owner_id === u.id || u.role === 'admin'), 404, 'no_game', 'This game does not exist.');
+    // Working notes of the generation and takes that were set aside are not part of the project.
+    const files = ((await deps.studioTree?.(m[1])) ?? []).filter((f) => !/(^|\/)\./.test(f.path) && !f.path.startsWith('old/')).sort((a, b) => a.path.localeCompare(b.path)).slice(0, 2000);
+    return json({ files });
   }
   if ((m = match('GET', /^\/api\/studio\/jobs\/(\d+)$/))) {
     const u = creator();
@@ -759,7 +774,10 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const u = creator();
     const id = m[1], b = await body(req);
     const kind = str(b.kind, 10), name = str(b.name, 40), use = b.use === undefined || b.use === null ? null : Math.floor(Number(b.use));
-    need(kind === 'image' || kind === 'sound' || kind === 'music', 400, 'bad_kind', 'Only a picture or a sound can be made again.');
+    // The store picture and the icon are not in the game's list of assets and need no words: they have their own.
+    const shop = kind === 'store';
+    need(kind === 'image' || kind === 'sound' || kind === 'music' || shop, 400, 'bad_kind', 'Only a picture or a sound can be made again.');
+    need(!shop || ((name === 'cover' || name === 'icon') && use === null), 400, 'bad_kind', 'Only the store picture or the icon can be made here.');
     need(await db.get(`select 1 as x from games where id = ? and owner_id = ?`, id, u.id), 404, 'no_game', 'This game does not exist.');
     need(!(await db.get(`select 1 as x from jobs where game_id = ? and status in ('queued', 'running')`, id)), 409, 'busy', 'Wait until the current run of this game has finished.');
     need(await balance(u.id) > 0, 402, 'no_credit', 'Your creation credit is used up.');
@@ -767,9 +785,11 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       const bytes = await deps.studioFile?.(id, path);
       try { const v = bytes ? JSON.parse(new TextDecoder().decode(bytes)) : null; return Array.isArray(v) ? v : []; } catch { return []; }
     };
-    need((await list('.gen/assets.json')).some((a) => a.kind === kind && a.name === name), 404, 'no_asset', 'This picture or sound is not part of the game.');
-    let prompt = str(b.prompt, 1000);
-    if (use === null) {
+    if (shop) need(await deps.studioFile?.(id, '.gen/plan.json'), 409, 'no_plan', 'The game has no design yet.');
+    else need((await list('.gen/assets.json')).some((a) => a.kind === kind && a.name === name), 404, 'no_asset', 'This picture or sound is not part of the game.');
+    let prompt = str(b.prompt, shop ? 2000 : 1000);
+    if (shop) { /* without words the ones kept with the game are used */ }
+    else if (use === null) {
       need(prompt.length >= 4, 400, 'no_ask', 'Say what it should be like first.');
     } else {
       const old = (await list('.gen/old.json')).find((o) => o.kind === kind && o.name === name && o.k === use);

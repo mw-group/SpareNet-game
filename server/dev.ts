@@ -2,8 +2,8 @@
 // site: same address, same port, no second program to start. Used by web/vite.config.ts only.
 
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
-import { dirname, resolve, sep } from 'node:path';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, type Dirent } from 'node:fs';
+import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { handle, type Deps } from './app.ts';
 import { supabaseAccounts } from './accounts.ts';
@@ -38,7 +38,13 @@ export async function devApi(file?: string) {
     const at = resolve(studio, gameId, file);
     return at.startsWith(studio + sep) && existsSync(at) && statSync(at).isFile() ? new Uint8Array(readFileSync(at)) : null;
   };
-  const deps: Deps = { db, devLogin: true, accounts: ACCOUNTS, verifyAccount: supabaseAccounts(ACCOUNTS.url, ACCOUNTS.key), studioFile };
+  const studioTree: Deps['studioTree'] = async (gameId) => {
+    const root = resolve(studio, gameId);
+    if (!root.startsWith(studio + sep) || !existsSync(root)) return [];
+    return (readdirSync(root, { recursive: true, withFileTypes: true }) as Dirent[]).filter((e) => e.isFile())
+      .map((e) => { const at = join(e.parentPath, e.name); return { path: relative(root, at).split(sep).join('/'), bytes: statSync(at).size }; });
+  };
+  const deps: Deps = { db, devLogin: true, accounts: ACCOUNTS, verifyAccount: supabaseAccounts(ACCOUNTS.url, ACCOUNTS.key), studioFile, studioTree };
 
   // A game added to seed.ts shows up at the next request, without starting the development server again.
   const seedFile = resolve(here, 'seed.ts');
