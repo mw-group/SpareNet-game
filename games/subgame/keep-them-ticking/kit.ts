@@ -162,12 +162,12 @@ export class Stage {
   /** A question or a word over everything; resolves to the button pressed. */
   ask(title: string, text: string, labels: string[], back = labels.length - 1): Promise<number> {
     return new Promise((done) => {
-      const h = new Heap(), was = this.onBack, t = wrap(text, 27, 520), rows = t.split('\n').length, tall = 210 + rows * 38 + (labels.length - 1) * 86, end = (i: number): void => { h.clear(); this.deep--; this.onBack = was; done(i); };
+      const h = new Heap(), was = this.onBack, t = wrap(text, 35, 570), rows = t.split('\n').length, tall = 236 + rows * 48 + (labels.length - 1) * 86, end = (i: number): void => { h.clear(); this.deep--; this.onBack = was; done(i); };
       this.deep++;
       this.onBack = () => end(back);
-      h.add(this.box(0, 0, 2400, 2400, '#06140fb0', Z.shade)); h.add(this.panel(0, 0, 610, tall, Z.menu));
-      h.add(this.sign(0, tall / 2 - 52, title, 36, INK, Z.menu + 1)); h.add(this.text(0, tall / 2 - 88 - rows * 19, t, 27, SOFT, Z.menu + 1));
-      labels.forEach((l, i) => h.add(this.button({ x: 0, y: -tall / 2 + 58 + (labels.length - 1 - i) * 86, w: 380, h: 72, label: l, main: i === 0, layer: Z.menu + 2, tag: 'ask' + i, go: () => end(i) })));
+      h.add(this.box(0, 0, 2400, 2400, '#06140fb0', Z.shade)); h.add(this.panel(0, 0, 660, tall, Z.menu));
+      h.add(this.sign(0, tall / 2 - 58, title, 46, INK, Z.menu + 1)); h.add(this.text(0, tall / 2 - 104 - rows * 24, t, 35, INK, Z.menu + 1));
+      labels.forEach((l, i) => h.add(this.button({ x: 0, y: -tall / 2 + 58 + (labels.length - 1 - i) * 86, w: 440, h: 76, size: 34, label: l, main: i === 0, layer: Z.menu + 2, tag: 'ask' + i, go: () => end(i) })));
       this.lead('ask0');
     });
   }
