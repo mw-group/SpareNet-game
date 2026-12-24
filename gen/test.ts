@@ -1,7 +1,7 @@
 // node --test gen/test.ts
 // The whole path with stand-in models and a stand-in build: nothing here costs money or needs a key.
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -23,7 +23,8 @@ async function world(fake: FakeOptions & { countdownMs?: number } = {}, build?: 
   await seed(db, { demo: true });
   mkdirSync(join(root, '.data'), { recursive: true });
   const studio = mkdtempSync(join(root, '.data', 'gen-test-'));
-  const deps: Deps = { db, devLogin: true, studioFile: async (id, file) => (existsSync(join(studio, id, file)) ? new Uint8Array(readFileSync(join(studio, id, file))) : null) };
+  const deps: Deps = { db, devLogin: true, studioFile: async (id, file) => (existsSync(join(studio, id, file)) ? new Uint8Array(readFileSync(join(studio, id, file))) : null),
+    studioTree: async (id) => (existsSync(join(studio, id)) ? (readdirSync(join(studio, id), { recursive: true }) as string[]).filter((f) => statSync(join(studio, id, f)).isFile()).map((f) => ({ path: f.split('\\').join('/'), bytes: statSync(join(studio, id, f)).size })) : []) };
   const call = async (method: string, path: string, body?: unknown, cookie?: string) => {
     const res = await handle(new Request('http://site.test' + path, { method, body: body === undefined ? undefined : JSON.stringify(body),
       headers: { ...(body === undefined ? {} : { 'content-type': 'application/json' }), ...(cookie ? { cookie } : {}) } }), deps);
@@ -99,16 +100,36 @@ test('a Japanese sentence gives the game its Japanese title; pictures are drawn 
   // Four pictures for the game, and the cover the site's lists show.
   assert.equal(w.models.calls.filter((c) => c.step === 'image').length, 5);
   assert.deepEqual([...readFileSync(join(w.studio, made.id, 'cover.png')).subarray(0, 4)], [137, 80, 78, 71]);
+  // The store picture has the size the listed games use, whatever the image model returned; no icon was made unasked.
+  const size = (file: string) => { const b = readFileSync(join(w.studio, made.id, file)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
+  assert.deepEqual(size('cover.png'), [1280, 720]);
+  assert.equal(existsSync(join(w.studio, made.id, 'icon.png')), false);
+  const board = (await w.call('GET', `/api/studio/games/${made.id}/board`, undefined, w.creator)).body;
+  assert.ok(board.cover && !board.icon && /16:9/.test(board.store.cover) && /App icon/.test(board.store.icon));
+  // The creator asks for the icon: one more picture, square, and the game is built again without a program call.
+  const texts = w.models.calls.filter((c) => c.step !== 'image').length;
+  assert.equal((await w.call('POST', `/api/studio/games/${made.id}/redo`, { kind: 'store', name: 'icon' }, w.creator)).status, 201);
+  assert.equal(await w.worker.once(), true);
+  assert.equal(w.models.calls.filter((c) => c.step === 'image').length, 6);
+  assert.equal(w.models.calls.filter((c) => c.step !== 'image').length, texts);
+  assert.deepEqual(size('icon.png'), [1024, 1024]);
+  assert.equal((await w.call('GET', `/api/studio/games/${made.id}/board`, undefined, w.creator)).body.icon, true);
+  assert.equal((await w.call('POST', `/api/studio/games/${made.id}/redo`, { kind: 'store', name: 'logo' }, w.creator)).status, 400);
+  // The project's files as a list: names and sizes, without the working notes, and only for the owner.
+  const tree = (await w.call('GET', `/api/studio/games/${made.id}/tree`, undefined, w.creator)).body.files as { path: string; bytes: number }[];
+  assert.deepEqual(tree.map((f) => f.path), ['assets/img/basket.png', 'assets/img/heart.png', 'assets/img/spark.png', 'assets/img/star.png', 'assets/sfx/catch.wav', 'cover.png', 'icon.png', 'main.ts']);
+  assert.ok(tree.every((f) => f.bytes > 0));
+  assert.equal((await w.call('GET', `/api/studio/games/${made.id}/tree`, undefined, w.admin)).status, 200);
   // Where no image model is connected a game gets none of that and is drawn with shapes in code.
   w.choice.pictures = false;
   const plain = await w.make('Catch falling leaves with a hat');
   assert.equal((await w.job(plain.job)).job.status, 'done');
-  assert.equal(w.models.calls.filter((c) => c.step === 'image').length, 5);
+  assert.equal(w.models.calls.filter((c) => c.step === 'image').length, 6);
   assert.equal(existsSync(join(w.studio, plain.id, 'cover.png')), false);
   // What the image model made is in the creator's asset library, each with the game it was made for; the game
   // made without an image model added nothing. Nobody else gets the file of one.
   const mine = ((await w.call('GET', '/api/studio/assets', undefined, w.creator)).body.assets as any[]).filter((x) => x.preview);
-  assert.deepEqual(mine.map((x) => x.name).sort(), ['basket', 'cover', 'heart', 'spark', 'star']);
+  assert.deepEqual(mine.map((x) => x.name).sort(), ['basket', 'cover', 'heart', 'icon', 'spark', 'star']);
   assert.ok(mine.every((x) => x.kind === 'image' && x.used === 1 && x.bytes > 0 && x.game === 'ほしあつめ（テスト）'));
   assert.equal((await w.call('GET', `/api/studio/assets/${mine[0].id}/file`, undefined, w.admin)).status, 404);
   assert.deepEqual([...readFileSync(join(w.studio, made.id, 'assets', 'img', 'star.png')).subarray(0, 4)], [137, 80, 78, 71]);

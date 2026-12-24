@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { Declined, type Models, type Turn } from './models.ts';
-import { png } from './png.ts';
+import { fitPng, png } from './png.ts';
 import { IMAGE_CEILING_MICRO, textCeilingMicro } from './prices.ts';
 import { CATEGORIES, prompts } from './prompts.ts';
 import { effectWav, tuneWav, type Effect, type Tune } from './synth.ts';
@@ -242,33 +242,91 @@ function silentWav(seconds = 0.2): Uint8Array {
   return new Uint8Array(out);
 }
 
-/**
- * The cover the site's lists show for the game: one wide picture, kept as cover.png beside the game's files, from
- * where the build takes it. Only with a picture service; a game without a cover keeps its two colours.
- */
-async function cover(io: Io, plan: Plan, style: string, look: { palette: unknown[]; view: string }): Promise<void> {
-  const image = io.models.image;
-  if (!image) return;
-  try {
-    const prompt = [
-      `Cover picture for the game "${plan.title.en}": ${plan.blurb.en}`,
+/** The two pictures a game has for the shop window: the wide store picture every list shows, and an icon nobody has to make. */
+export type StorePicture = 'cover' | 'icon';
+/** What is kept about them: the words each is drawn from, and whether it was made. */
+type Store = Record<StorePicture, { prompt: string; made: boolean }>;
+const STORE_SIZE: Record<StorePicture, { ask: [number, number]; keep: [number, number]; file: string }> = {
+  // The picture model has no 16:9; the middle of its wide picture is cut to the size the listed games use.
+  cover: { ask: [1536, 1024], keep: [1280, 720], file: 'cover.png' },
+  icon: { ask: [1024, 1024], keep: [1024, 1024], file: 'icon.png' },
+};
+
+function storeWords(plan: Plan, style: string, look: { palette: unknown[]; view: string }): Record<StorePicture, string> {
+  const colours = look.palette.length ? `Colours: ${JSON.stringify(look.palette)}.` : '';
+  return {
+    cover: [
+      `Store picture for the game "${plan.title.en}": ${plan.blurb.en}`,
       'One inviting scene that shows what the player does, with the main character or object large and clear in the middle and the game world behind it.',
-      style && `Drawn this way: ${style}`, look.view && `View: ${look.view}.`,
-      look.palette.length ? `Colours: ${JSON.stringify(look.palette)}.` : '',
-      'Wide picture, 3:2. No text, no letters, no logo, no interface elements, no frame.',
-    ].filter(Boolean).join('\n');
+      style && `Drawn this way: ${style}`, look.view && `View: ${look.view}.`, colours,
+      'Wide picture. It is cut to 16:9 afterwards, so keep everything that matters away from the top and bottom edges. No text, no letters, no logo, no interface elements, no frame.',
+    ].filter(Boolean).join('\n'),
+    icon: [
+      `App icon for the game "${plan.title.en}": ${plan.blurb.en}`,
+      'One single object or character of the game, large, in the middle, on a plain background of one colour that fills the whole square to its corners. Simple and readable at a very small size.',
+      style && `Drawn this way: ${style}`, colours,
+      'Square picture. No text, no letters, no logo, no frame, no rounded corners.',
+    ].filter(Boolean).join('\n'),
+  };
+}
+
+/**
+ * Draw one of the two store pictures and keep it beside the game's files (the build takes the store picture
+ * from there). Returns whether it was made; a store picture that fails leaves the game its two colours.
+ */
+async function storePicture(io: Io, which: StorePicture, prompt: string): Promise<boolean> {
+  const image = io.models.image, size = STORE_SIZE[which];
+  if (!image) return false;
+  const store = kept<Store>(io, 'store.json') ?? { cover: { prompt: '', made: false }, icon: { prompt: '', made: false } };
+  store[which] = { prompt, made: store[which]?.made ?? false };
+  keep(io, 'store.json', store);
+  try {
     await io.prompt('image', io.model.image, prompt);
     io.reserve(IMAGE_CEILING_MICRO);
     let answer;
-    try { answer = await image({ model: io.model.image, prompt, width: 1536, height: 1024, transparent: false }); }
+    try { answer = await image({ model: io.model.image, prompt, width: size.ask[0], height: size.ask[1], transparent: false }); }
     catch (e) { io.spend(IMAGE_CEILING_MICRO, IMAGE_CEILING_MICRO, true); throw e; }
     io.spend(answer.costMicro, IMAGE_CEILING_MICRO);
-    writeFileSync(join(io.dir, 'cover.png'), answer.png);
-    await io.note({ step: 'art', code: 'cover' });
+    writeFileSync(join(io.dir, size.file), fitPng(answer.png, size.keep[0], size.keep[1]) ?? answer.png);
+    store[which].made = true;
+    keep(io, 'store.json', store);
+    await io.note({ step: 'art', code: which });
+    return true;
   } catch (e) {
     if (e instanceof Stop) throw e;
-    await io.note({ step: 'art', code: 'cover_failed' });
+    await io.note({ step: 'art', code: `${which}_failed` });
+    return false;
   }
+}
+
+/**
+ * With a first generation: the store picture is drawn, and the words for an icon are written down so that the
+ * creator can have one made later. The icon itself is never made unasked.
+ */
+async function cover(io: Io, plan: Plan, style: string, look: { palette: unknown[]; view: string }): Promise<void> {
+  const words = storeWords(plan, style, look);
+  keep(io, 'store.json', { cover: { prompt: words.cover, made: false }, icon: { prompt: words.icon, made: false } } satisfies Store);
+  await storePicture(io, 'cover', words.cover);
+}
+
+/**
+ * The store picture or the icon made (again) on the creator's request, from changed words or from the ones kept.
+ * The game itself stays as it is and is built once more, so that its listing gets the new picture.
+ */
+export async function redoStore(io: Io, input: { which: StorePicture; prompt: string }): Promise<Outcome> {
+  const plan = kept<Plan>(io, 'plan.json');
+  if (!plan) throw new Stop('service', 'this game is not on this machine');
+  await io.note({ step: 'plan', code: 'read' });
+  const art = kept<Art>(io, 'art.json'), store = kept<Store>(io, 'store.json');
+  const prompt = input.prompt.trim() || store?.[input.which]?.prompt || storeWords(plan, art?.style ?? '', { palette: (art?.palette ?? []) as unknown[], view: art?.view ?? '' })[input.which];
+  const file = join(io.dir, STORE_SIZE[input.which].file), before = existsSync(file) ? new Uint8Array(readFileSync(file)) : null;
+  if (!(await storePicture(io, input.which, prompt))) {
+    if (before) writeFileSync(file, before);
+    throw new Stop('service', `the ${input.which === 'cover' ? 'store picture' : 'icon'} could not be made`);
+  }
+  await io.note({ step: 'code', code: 'kept' });
+  await built(io, plan);
+  return { plan, assets: kept<Asset[]>(io, 'assets.json') ?? [], review: null, changed: true, summary: null };
 }
 
 async function pictures(io: Io, asks: ImageAsk[], step: StepId): Promise<Asset[]> {

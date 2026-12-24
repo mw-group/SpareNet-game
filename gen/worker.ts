@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { logPrompt, SETTINGS } from '../server/app.ts';
 import type { Db } from '../server/db.ts';
 import type { Models } from './models.ts';
-import { edit, finishedParts, generate, Pause, redo, resumeAt, Stop, type Asset, type Gate, type Io, type Note, type Notes, type Outcome, type Part } from './pipeline.ts';
+import { edit, finishedParts, generate, Pause, redo, redoStore, resumeAt, Stop, type Asset, type Gate, type Io, type Note, type Notes, type Outcome, type Part } from './pipeline.ts';
 
 export interface WorkerOptions {
   db: Db;
@@ -176,7 +176,9 @@ export function startWorker(o: WorkerOptions) {
     try {
       // A picture or sound made again is an edit whose request names what to redo, as the site wrote it down.
       const again = /^redo:(image|sound|music):([a-z0-9][a-z0-9-]{0,39})(?::use:(\d+))?$/.exec(String(asked?.step ?? ''));
-      outcome = again ? await redo(io, { kind: again[1] as 'image' | 'sound' | 'music', name: again[2], prompt: words, use: again[3] ? Number(again[3]) : undefined })
+      const shop = /^redo:store:(cover|icon)$/.exec(String(asked?.step ?? ''));
+      outcome = shop ? await redoStore(io, { which: shop[1] as 'cover' | 'icon', prompt: words })
+        : again ? await redo(io, { kind: again[1] as 'image' | 'sound' | 'music', name: again[2], prompt: words, use: again[3] ? Number(again[3]) : undefined })
         : job.kind === 'edit' ? await edit(io, { ask: words })
         : await generate(io, { idea: words, category: String(game?.category ?? 'casual'), orientation: game?.orientation === 'landscape' ? 'landscape' : 'portrait' }, from);
     } catch (e) {
@@ -241,6 +243,7 @@ export function startWorker(o: WorkerOptions) {
     try { made = JSON.parse(readFileSync(join(dir, '.gen', 'assets.json'), 'utf8')) as Asset[]; } catch { /* a game without a list has nothing to put there */ }
     const files = made.filter((a) => a.kind === 'image' && !a.placeholder).map((a) => ({ name: a.name, file: `assets/${a.file}` }));
     if (existsSync(join(dir, 'cover.png'))) files.push({ name: 'cover', file: 'cover.png' });
+    if (existsSync(join(dir, 'icon.png'))) files.push({ name: 'icon', file: 'icon.png' });
     for (const f of files) {
       if (!existsSync(join(dir, f.file))) continue;
       const path = `studio/${gameId}/${f.file}`, bytes = statSync(join(dir, f.file)).size;
