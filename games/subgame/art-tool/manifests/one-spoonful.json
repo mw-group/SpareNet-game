@@ -1,0 +1,1155 @@
+{
+ "game": "one-spoonful",
+ "style": "Riso print: few flat strong inks laid slightly beside each other, thick dark blue outlines of even width, a visible dot screen for every shadow, cheerful and clean. Navy, tomato red, golden yellow, teal, violet, pink, cream paper. No text, no letters, no logo, no border. Original design, not resembling any existing character or brand.",
+ "note": "The columns on the plate, the poured-out wall of thousands of pieces, ruler, pink bar and confetti stay with the program: they are counted, not painted.",
+ "items": [
+  {
+   "name": "bg.0",
+   "file": "assets/img/bg-0.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "prompt": "Bean porridge, the place around it: pink kitchen, upright format. A calm printed ground with a fine dot screen, a flat table edge in the lowest sixth. Almost empty: guest, plate and pot are laid over it."
+  },
+  {
+   "name": "pot.0",
+   "file": "assets/img/pot-0.png",
+   "size": [
+    1320,
+    940
+   ],
+   "prompt": "Bean porridge: a big enamelled cobalt blue pot with one white band and two ring handles, dark red porridge, from the front and slightly above, so that the wide open mouth is seen as an oval in the upper third; the content fills it up to the rim. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "front.0",
+   "file": "assets/img/front-0.png",
+   "size": [
+    1320,
+    940
+   ],
+   "prompt": "Exactly the same vessel at exactly the same place as pot.0, but only what lies in front of the spoon: front wall and front half of the rim; mouth and back rim are empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "b.0.0",
+   "file": "assets/img/b-0-0.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a dark red bean, large, simple, told from its partner by its outline too, not only by colour. Readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "b.0.1",
+   "file": "assets/img/b-0-1.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a round white bean, large, simple, told from its partner by its outline too, not only by colour. Readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.0.0",
+   "file": "assets/img/g-0-0.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a grandmother with white hair in a bun, round glasses, violet shawl: head and shoulders from the front, the picture is cut straight at the bottom, friendly; looks at you, asking. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.0.1",
+   "file": "assets/img/g-0-1.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a grandmother with white hair in a bun, round glasses, violet shawl: head and shoulders from the front, the picture is cut straight at the bottom, friendly; laughs, eyes closed, happy. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.0.2",
+   "file": "assets/img/g-0-2.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a grandmother with white hair in a bun, round glasses, violet shawl: head and shoulders from the front, the picture is cut straight at the bottom, friendly; puzzled, one brow up, small crooked mouth, not angry. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bg.1",
+   "file": "assets/img/bg-1.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "prompt": "Two-coloured sweets, the place around it: light yellow stall, upright format. A calm printed ground with a fine dot screen, a flat table edge in the lowest sixth. Almost empty: guest, plate and pot are laid over it."
+  },
+  {
+   "name": "pot.1",
+   "file": "assets/img/pot-1.png",
+   "size": [
+    1320,
+    940
+   ],
+   "prompt": "Two-coloured sweets: a red tin drum with a yellow band of coloured dots, pale syrup, from the front and slightly above, so that the wide open mouth is seen as an oval in the upper third; the content fills it up to the rim. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "front.1",
+   "file": "assets/img/front-1.png",
+   "size": [
+    1320,
+    940
+   ],
+   "prompt": "Exactly the same vessel at exactly the same place as pot.1, but only what lies in front of the spoon: front wall and front half of the rim; mouth and back rim are empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "b.1.0",
+   "file": "assets/img/b-1-0.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "an orange wrapped sweet, large, simple, told from its partner by its outline too, not only by colour. Readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "b.1.1",
+   "file": "assets/img/b-1-1.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a green wrapped sweet, large, simple, told from its partner by its outline too, not only by colour. Readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.1.0",
+   "file": "assets/img/g-1-0.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a cheerful girl twin at a sweet stall, two pigtails, striped apron: head and shoulders from the front, the picture is cut straight at the bottom, friendly; looks at you, asking. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.1.1",
+   "file": "assets/img/g-1-1.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a cheerful girl twin at a sweet stall, two pigtails, striped apron: head and shoulders from the front, the picture is cut straight at the bottom, friendly; laughs, eyes closed, happy. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.1.2",
+   "file": "assets/img/g-1-2.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a cheerful girl twin at a sweet stall, two pigtails, striped apron: head and shoulders from the front, the picture is cut straight at the bottom, friendly; puzzled, one brow up, small crooked mouth, not angry. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bg.2",
+   "file": "assets/img/bg-2.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "prompt": "Pea soup, the place around it: mint green canteen, upright format. A calm printed ground with a fine dot screen, a flat table edge in the lowest sixth. Almost empty: guest, plate and pot are laid over it."
+  },
+  {
+   "name": "pot.2",
+   "file": "assets/img/pot-2.png",
+   "size": [
+    1320,
+    940
+   ],
+   "prompt": "Pea soup: a teal green soup pot with white band and ring handles, yellow-green soup, from the front and slightly above, so that the wide open mouth is seen as an oval in the upper third; the content fills it up to the rim. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "front.2",
+   "file": "assets/img/front-2.png",
+   "size": [
+    1320,
+    940
+   ],
+   "prompt": "Exactly the same vessel at exactly the same place as pot.2, but only what lies in front of the spoon: front wall and front half of the rim; mouth and back rim are empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "b.2.0",
+   "file": "assets/img/b-2-0.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a green pea, large, simple, told from its partner by its outline too, not only by colour. Readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "b.2.1",
+   "file": "assets/img/b-2-1.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a yellow kernel of corn, large, simple, told from its partner by its outline too, not only by colour. Readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.2.0",
+   "file": "assets/img/g-2-0.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a school cook, tall white cap, moustache: head and shoulders from the front, the picture is cut straight at the bottom, friendly; looks at you, asking. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.2.1",
+   "file": "assets/img/g-2-1.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a school cook, tall white cap, moustache: head and shoulders from the front, the picture is cut straight at the bottom, friendly; laughs, eyes closed, happy. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.2.2",
+   "file": "assets/img/g-2-2.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a school cook, tall white cap, moustache: head and shoulders from the front, the picture is cut straight at the bottom, friendly; puzzled, one brow up, small crooked mouth, not angry. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bg.3",
+   "file": "assets/img/bg-3.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "prompt": "Husks in the rice, the place around it: pale blue mill, upright format. A calm printed ground with a fine dot screen, a flat table edge in the lowest sixth. Almost empty: guest, plate and pot are laid over it."
+  },
+  {
+   "name": "pot.3",
+   "file": "assets/img/pot-3.png",
+   "size": [
+    1320,
+    940
+   ],
+   "prompt": "Husks in the rice: an open wooden tub with two iron hoops, rice in it, from the front and slightly above, so that the wide open mouth is seen as an oval in the upper third; the content fills it up to the rim. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "front.3",
+   "file": "assets/img/front-3.png",
+   "size": [
+    1320,
+    940
+   ],
+   "prompt": "Exactly the same vessel at exactly the same place as pot.3, but only what lies in front of the spoon: front wall and front half of the rim; mouth and back rim are empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "b.3.0",
+   "file": "assets/img/b-3-0.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a white grain of rice, large, simple, told from its partner by its outline too, not only by colour. Readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "b.3.1",
+   "file": "assets/img/b-3-1.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a brown husk, large, simple, told from its partner by its outline too, not only by colour. Readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.3.0",
+   "file": "assets/img/g-3-0.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a miller, white cap, short dark beard: head and shoulders from the front, the picture is cut straight at the bottom, friendly; looks at you, asking. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.3.1",
+   "file": "assets/img/g-3-1.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a miller, white cap, short dark beard: head and shoulders from the front, the picture is cut straight at the bottom, friendly; laughs, eyes closed, happy. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.3.2",
+   "file": "assets/img/g-3-2.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a miller, white cap, short dark beard: head and shoulders from the front, the picture is cut straight at the bottom, friendly; puzzled, one brow up, small crooked mouth, not angry. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bg.4",
+   "file": "assets/img/bg-4.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "prompt": "The sinking pot, the place around it: lavender workshop, upright format. A calm printed ground with a fine dot screen, a flat table edge in the lowest sixth. Almost empty: guest, plate and pot are laid over it."
+  },
+  {
+   "name": "pot.4",
+   "file": "assets/img/pot-4.png",
+   "size": [
+    1320,
+    940
+   ],
+   "prompt": "The sinking pot: a very dark blue iron pot with a yellow band, violet broth, from the front and slightly above, so that the wide open mouth is seen as an oval in the upper third; the content fills it up to the rim. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "front.4",
+   "file": "assets/img/front-4.png",
+   "size": [
+    1320,
+    940
+   ],
+   "prompt": "Exactly the same vessel at exactly the same place as pot.4, but only what lies in front of the spoon: front wall and front half of the rim; mouth and back rim are empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "b.4.0",
+   "file": "assets/img/b-4-0.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a dark heavy bean with corners, large, simple, told from its partner by its outline too, not only by colour. Readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "b.4.1",
+   "file": "assets/img/b-4-1.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a light pink puffed ring bean, large, simple, told from its partner by its outline too, not only by colour. Readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.4.0",
+   "file": "assets/img/g-4-0.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a tailor, dark cap, narrow doubtful eyes, measuring tape over the shoulder: head and shoulders from the front, the picture is cut straight at the bottom, friendly; looks at you, asking. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.4.1",
+   "file": "assets/img/g-4-1.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a tailor, dark cap, narrow doubtful eyes, measuring tape over the shoulder: head and shoulders from the front, the picture is cut straight at the bottom, friendly; laughs, eyes closed, happy. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.4.2",
+   "file": "assets/img/g-4-2.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a tailor, dark cap, narrow doubtful eyes, measuring tape over the shoulder: head and shoulders from the front, the picture is cut straight at the bottom, friendly; puzzled, one brow up, small crooked mouth, not angry. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bg.5",
+   "file": "assets/img/bg-5.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "prompt": "Button barrel, the place around it: orange shop, upright format. A calm printed ground with a fine dot screen, a flat table edge in the lowest sixth. Almost empty: guest, plate and pot are laid over it."
+  },
+  {
+   "name": "pot.5",
+   "file": "assets/img/pot-5.png",
+   "size": [
+    1320,
+    940
+   ],
+   "prompt": "Button barrel: a violet barrel with two yellow hoops, from the front and slightly above, so that the wide open mouth is seen as an oval in the upper third; the content fills it up to the rim. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "front.5",
+   "file": "assets/img/front-5.png",
+   "size": [
+    1320,
+    940
+   ],
+   "prompt": "Exactly the same vessel at exactly the same place as pot.5, but only what lies in front of the spoon: front wall and front half of the rim; mouth and back rim are empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "b.5.0",
+   "file": "assets/img/b-5-0.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a round red button with four holes, large, simple, told from its partner by its outline too, not only by colour. Readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "b.5.1",
+   "file": "assets/img/b-5-1.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a square green button with four holes, large, simple, told from its partner by its outline too, not only by colour. Readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.5.0",
+   "file": "assets/img/g-5-0.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a collector of buttons, red hat with brim, brown skin, green coat: head and shoulders from the front, the picture is cut straight at the bottom, friendly; looks at you, asking. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.5.1",
+   "file": "assets/img/g-5-1.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a collector of buttons, red hat with brim, brown skin, green coat: head and shoulders from the front, the picture is cut straight at the bottom, friendly; laughs, eyes closed, happy. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.5.2",
+   "file": "assets/img/g-5-2.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a collector of buttons, red hat with brim, brown skin, green coat: head and shoulders from the front, the picture is cut straight at the bottom, friendly; puzzled, one brow up, small crooked mouth, not angry. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bg.6",
+   "file": "assets/img/bg-6.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "prompt": "Rain barrel, the place around it: grey-blue rainy yard, upright format. A calm printed ground with a fine dot screen, a flat table edge in the lowest sixth. Almost empty: guest, plate and pot are laid over it."
+  },
+  {
+   "name": "pot.6",
+   "file": "assets/img/pot-6.png",
+   "size": [
+    1320,
+    940
+   ],
+   "prompt": "Rain barrel: an eight-sided dark green stone jar with a small paper label, clear blue water, from the front and slightly above, so that the wide open mouth is seen as an oval in the upper third; the content fills it up to the rim. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "front.6",
+   "file": "assets/img/front-6.png",
+   "size": [
+    1320,
+    940
+   ],
+   "prompt": "Exactly the same vessel at exactly the same place as pot.6, but only what lies in front of the spoon: front wall and front half of the rim; mouth and back rim are empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "b.6.0",
+   "file": "assets/img/b-6-0.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a blue leaf, large, simple, told from its partner by its outline too, not only by colour. Readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "b.6.1",
+   "file": "assets/img/b-6-1.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a yellow leaf, large, simple, told from its partner by its outline too, not only by colour. Readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.6.0",
+   "file": "assets/img/g-6-0.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a young man from the weather station, curly blond hair, red scarf: head and shoulders from the front, the picture is cut straight at the bottom, friendly; looks at you, asking. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.6.1",
+   "file": "assets/img/g-6-1.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a young man from the weather station, curly blond hair, red scarf: head and shoulders from the front, the picture is cut straight at the bottom, friendly; laughs, eyes closed, happy. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.6.2",
+   "file": "assets/img/g-6-2.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a young man from the weather station, curly blond hair, red scarf: head and shoulders from the front, the picture is cut straight at the bottom, friendly; puzzled, one brow up, small crooked mouth, not angry. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bg.7",
+   "file": "assets/img/bg-7.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "prompt": "Syrup kettle, the place around it: rose kitchen, upright format. A calm printed ground with a fine dot screen, a flat table edge in the lowest sixth. Almost empty: guest, plate and pot are laid over it."
+  },
+  {
+   "name": "pot.7",
+   "file": "assets/img/pot-7.png",
+   "size": [
+    1320,
+    940
+   ],
+   "prompt": "Syrup kettle: a round orange copper kettle with a riveted yellow band, amber syrup, from the front and slightly above, so that the wide open mouth is seen as an oval in the upper third; the content fills it up to the rim. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "front.7",
+   "file": "assets/img/front-7.png",
+   "size": [
+    1320,
+    940
+   ],
+   "prompt": "Exactly the same vessel at exactly the same place as pot.7, but only what lies in front of the spoon: front wall and front half of the rim; mouth and back rim are empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "b.7.0",
+   "file": "assets/img/b-7-0.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a thin crescent of orange peel, large, simple, told from its partner by its outline too, not only by colour. Readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "b.7.1",
+   "file": "assets/img/b-7-1.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a dark red berry, large, simple, told from its partner by its outline too, not only by colour. Readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.7.0",
+   "file": "assets/img/g-7-0.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a syrup boiler, dark skin, knitted cap with yellow band, pink apron: head and shoulders from the front, the picture is cut straight at the bottom, friendly; looks at you, asking. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.7.1",
+   "file": "assets/img/g-7-1.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a syrup boiler, dark skin, knitted cap with yellow band, pink apron: head and shoulders from the front, the picture is cut straight at the bottom, friendly; laughs, eyes closed, happy. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.7.2",
+   "file": "assets/img/g-7-2.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a syrup boiler, dark skin, knitted cap with yellow band, pink apron: head and shoulders from the front, the picture is cut straight at the bottom, friendly; puzzled, one brow up, small crooked mouth, not angry. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bg.8",
+   "file": "assets/img/bg-8.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "prompt": "Seed store, the place around it: wheat yellow store, upright format. A calm printed ground with a fine dot screen, a flat table edge in the lowest sixth. Almost empty: guest, plate and pot are laid over it."
+  },
+  {
+   "name": "pot.8",
+   "file": "assets/img/pot-8.png",
+   "size": [
+    1320,
+    940
+   ],
+   "prompt": "Seed store: an eight-sided red wooden grain silo with a paper label, open on top, from the front and slightly above, so that the wide open mouth is seen as an oval in the upper third; the content fills it up to the rim. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "front.8",
+   "file": "assets/img/front-8.png",
+   "size": [
+    1320,
+    940
+   ],
+   "prompt": "Exactly the same vessel at exactly the same place as pot.8, but only what lies in front of the spoon: front wall and front half of the rim; mouth and back rim are empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "b.8.0",
+   "file": "assets/img/b-8-0.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a striped sunflower seed, large, simple, told from its partner by its outline too, not only by colour. Readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "b.8.1",
+   "file": "assets/img/b-8-1.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a cream pumpkin seed, large, simple, told from its partner by its outline too, not only by colour. Readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.8.0",
+   "file": "assets/img/g-8-0.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a store keeper, green cap, round glasses: head and shoulders from the front, the picture is cut straight at the bottom, friendly; looks at you, asking. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.8.1",
+   "file": "assets/img/g-8-1.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a store keeper, green cap, round glasses: head and shoulders from the front, the picture is cut straight at the bottom, friendly; laughs, eyes closed, happy. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.8.2",
+   "file": "assets/img/g-8-2.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a store keeper, green cap, round glasses: head and shoulders from the front, the picture is cut straight at the bottom, friendly; puzzled, one brow up, small crooked mouth, not angry. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bg.9",
+   "file": "assets/img/bg-9.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "prompt": "Fish pond, the place around it: green meadow, upright format. A calm printed ground with a fine dot screen, a flat table edge in the lowest sixth. Almost empty: guest, plate and pot are laid over it."
+  },
+  {
+   "name": "pot.9",
+   "file": "assets/img/pot-9.png",
+   "size": [
+    1320,
+    940
+   ],
+   "prompt": "Fish pond: a round pond with grass all around, seen a little from above, blue water, from the front and slightly above, so that the wide open mouth is seen as an oval in the upper third; the content fills it up to the rim. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "front.9",
+   "file": "assets/img/front-9.png",
+   "size": [
+    1320,
+    940
+   ],
+   "prompt": "Exactly the same vessel at exactly the same place as pot.9, but only what lies in front of the spoon: front wall and front half of the rim; mouth and back rim are empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "b.9.0",
+   "file": "assets/img/b-9-0.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a small cream fish with a blue tail, large, simple, told from its partner by its outline too, not only by colour. Readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "b.9.1",
+   "file": "assets/img/b-9-1.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "the same small cream fish, plain tail, large, simple, told from its partner by its outline too, not only by colour. Readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.9.0",
+   "file": "assets/img/g-9-0.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a fishing child, straw hat, freckles, red shirt: head and shoulders from the front, the picture is cut straight at the bottom, friendly; looks at you, asking. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.9.1",
+   "file": "assets/img/g-9-1.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a fishing child, straw hat, freckles, red shirt: head and shoulders from the front, the picture is cut straight at the bottom, friendly; laughs, eyes closed, happy. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.9.2",
+   "file": "assets/img/g-9-2.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a fishing child, straw hat, freckles, red shirt: head and shoulders from the front, the picture is cut straight at the bottom, friendly; puzzled, one brow up, small crooked mouth, not angry. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bg.10",
+   "file": "assets/img/bg-10.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "prompt": "Post sack, the place around it: light grey-blue post office, upright format. A calm printed ground with a fine dot screen, a flat table edge in the lowest sixth. Almost empty: guest, plate and pot are laid over it."
+  },
+  {
+   "name": "pot.10",
+   "file": "assets/img/pot-10.png",
+   "size": [
+    1320,
+    940
+   ],
+   "prompt": "Post sack: a big pale blue-grey canvas sack with a red cord, open on top, letters in it, from the front and slightly above, so that the wide open mouth is seen as an oval in the upper third; the content fills it up to the rim. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "front.10",
+   "file": "assets/img/front-10.png",
+   "size": [
+    1320,
+    940
+   ],
+   "prompt": "Exactly the same vessel at exactly the same place as pot.10, but only what lies in front of the spoon: front wall and front half of the rim; mouth and back rim are empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "b.10.0",
+   "file": "assets/img/b-10-0.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a small letter with a red stamp, large, simple, told from its partner by its outline too, not only by colour. Readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "b.10.1",
+   "file": "assets/img/b-10-1.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a small letter with a blue stamp, large, simple, told from its partner by its outline too, not only by colour. Readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.10.0",
+   "file": "assets/img/g-10-0.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a postmistress, dark blue cap with a yellow badge, hair in a bun: head and shoulders from the front, the picture is cut straight at the bottom, friendly; looks at you, asking. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.10.1",
+   "file": "assets/img/g-10-1.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a postmistress, dark blue cap with a yellow badge, hair in a bun: head and shoulders from the front, the picture is cut straight at the bottom, friendly; laughs, eyes closed, happy. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.10.2",
+   "file": "assets/img/g-10-2.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a postmistress, dark blue cap with a yellow badge, hair in a bun: head and shoulders from the front, the picture is cut straight at the bottom, friendly; puzzled, one brow up, small crooked mouth, not angry. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bg.11",
+   "file": "assets/img/bg-11.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "prompt": "The town's pot, the place around it: festive yellow square with bunting, upright format. A calm printed ground with a fine dot screen, a flat table edge in the lowest sixth. Almost empty: guest, plate and pot are laid over it."
+  },
+  {
+   "name": "pot.11",
+   "file": "assets/img/pot-11.png",
+   "size": [
+    1320,
+    940
+   ],
+   "prompt": "The town's pot: a huge golden brass pot with a red band and ring handles, red-orange stew, from the front and slightly above, so that the wide open mouth is seen as an oval in the upper third; the content fills it up to the rim. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "front.11",
+   "file": "assets/img/front-11.png",
+   "size": [
+    1320,
+    940
+   ],
+   "prompt": "Exactly the same vessel at exactly the same place as pot.11, but only what lies in front of the spoon: front wall and front half of the rim; mouth and back rim are empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "b.11.0",
+   "file": "assets/img/b-11-0.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a small red chilli, large, simple, told from its partner by its outline too, not only by colour. Readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "b.11.1",
+   "file": "assets/img/b-11-1.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "a small yellow piece of sweet potato, large, simple, told from its partner by its outline too, not only by colour. Readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.11.0",
+   "file": "assets/img/g-11-0.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a mayor, top hat, chain of office, moustache: head and shoulders from the front, the picture is cut straight at the bottom, friendly; looks at you, asking. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.11.1",
+   "file": "assets/img/g-11-1.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a mayor, top hat, chain of office, moustache: head and shoulders from the front, the picture is cut straight at the bottom, friendly; laughs, eyes closed, happy. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.11.2",
+   "file": "assets/img/g-11-2.png",
+   "size": [
+    480,
+    520
+   ],
+   "prompt": "a mayor, top hat, chain of office, moustache: head and shoulders from the front, the picture is cut straight at the bottom, friendly; puzzled, one brow up, small crooked mouth, not angry. Head, clothes and place are the same in all three pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "spoon.0",
+   "file": "assets/img/spoon-0.png",
+   "size": [
+    340,
+    860
+   ],
+   "prompt": "A small steel teaspoon, upright, handle up, bowl at the bottom, long handle. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "spoon.1",
+   "file": "assets/img/spoon-1.png",
+   "size": [
+    340,
+    860
+   ],
+   "prompt": "A round steel soup spoon, upright, handle up, bowl at the bottom, long handle. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "spoon.2",
+   "file": "assets/img/spoon-2.png",
+   "size": [
+    340,
+    860
+   ],
+   "prompt": "A wooden spoon, upright, handle up, bowl at the bottom, long handle. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "spoon.3",
+   "file": "assets/img/spoon-3.png",
+   "size": [
+    340,
+    860
+   ],
+   "prompt": "A steel skimmer with small holes, upright, handle up, bowl at the bottom, long handle. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "spoon.4",
+   "file": "assets/img/spoon-4.png",
+   "size": [
+    340,
+    860
+   ],
+   "prompt": "A long brass ladle, upright, handle up, bowl at the bottom, long handle. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "spoon.5",
+   "file": "assets/img/spoon-5.png",
+   "size": [
+    340,
+    860
+   ],
+   "prompt": "A big wooden paddle spoon, upright, handle up, bowl at the bottom, long handle. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tray",
+   "file": "assets/img/tray.png",
+   "size": [
+    1380,
+    760
+   ],
+   "prompt": "A flat wooden tray from above, broad orange-brown rim, inside a clean cream paper with one fine dashed line down the middle. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "net",
+   "file": "assets/img/net.png",
+   "size": [
+    340,
+    860
+   ],
+   "prompt": "A landing net, upright, handle up, net at the bottom. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/img/coin.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "A golden coin without any sign. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "stone",
+   "file": "assets/img/stone.png",
+   "size": [
+    140,
+    152
+   ],
+   "prompt": "A smooth dark blue pebble. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "stir",
+   "file": "assets/img/stir.png",
+   "size": [
+    152,
+    152
+   ],
+   "prompt": "One round arrow: stirring. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "scrape",
+   "file": "assets/img/scrape.png",
+   "size": [
+    152,
+    152
+   ],
+   "prompt": "Two arrows down, side by side: scraping both walls. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "stamp",
+   "file": "assets/img/stamp.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "A red round rubber-stamp print with a spoon in it, no letters. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "dot",
+   "file": "assets/img/dot.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A soft white round dot. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/img/tick.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A green tick. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/img/lock.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A closed padlock, dark blue. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    200,
+    240
+   ],
+   "prompt": "A white hand pointing up with one finger. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "h0",
+   "file": "assets/img/h0.png",
+   "size": [
+    300,
+    220
+   ],
+   "prompt": "A small window in the morning: rising sun, pink sky. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "h1",
+   "file": "assets/img/h1.png",
+   "size": [
+    300,
+    220
+   ],
+   "prompt": "The same window at noon: high sun, blue sky. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "h2",
+   "file": "assets/img/h2.png",
+   "size": [
+    300,
+    220
+   ],
+   "prompt": "The same window at night: moon and two stars. Only this one thing, nothing behind it.",
+   "transparent": true
+  }
+ ]
+}

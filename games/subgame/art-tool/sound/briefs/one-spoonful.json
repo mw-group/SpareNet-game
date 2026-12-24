@@ -1,0 +1,116 @@
+{
+ "title": "One Spoonful",
+ "zh": "尝一勺就知道",
+ "game": "Twelve pots. A guest asks what is in it, you take spoonful by spoonful and answer as soon as you believe the plate.",
+ "player": "Anybody from ten on; a few minutes in between.",
+ "mood": "A busy market kitchen in the morning, cheerful, a little cheeky, never hurried.",
+ "music": [
+  {
+   "name": "kitchen",
+   "seconds": 80,
+   "what": "Something light to hum while cooking. Leaves room for the rattling beans, which tell the player something. Goes round.",
+   "zh": "厨房"
+  }
+ ],
+ "effects": [
+  {
+   "name": "dip",
+   "seconds": 0.5,
+   "often": "very often",
+   "what": "A spoon goes down into thick soup.",
+   "zh": "勺子下锅"
+  },
+  {
+   "name": "lift",
+   "seconds": 0.5,
+   "often": "very often",
+   "what": "The spoon comes up again, a few drops fall back.",
+   "zh": "勺子舀起"
+  },
+  {
+   "name": "bean0",
+   "seconds": 0.14,
+   "often": "dozens per spoon",
+   "what": "One bean lands on the plate: the first kind. Played up to forty times in a row, must stay pleasant.",
+   "zh": "一颗落盘（甲）"
+  },
+  {
+   "name": "bean1",
+   "seconds": 0.14,
+   "often": "dozens per spoon",
+   "what": "The same for the second kind: clearly higher, so that one can hear which kind there is more of.",
+   "zh": "一颗落盘（乙）"
+  },
+  {
+   "name": "stir",
+   "seconds": 1,
+   "often": "often",
+   "what": "Two rounds with a big spoon through a heavy pot.",
+   "zh": "搅锅"
+  },
+  {
+   "name": "scrape",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "A spoon scrapes down one wall, then the other.",
+   "zh": "刮锅边"
+  },
+  {
+   "name": "pour",
+   "seconds": 2.4,
+   "often": "every guest",
+   "what": "The whole pot is poured out: thousands of small things rattle down and settle.",
+   "zh": "整锅倒出"
+  },
+  {
+   "name": "yes",
+   "seconds": 1.1,
+   "often": "every guest",
+   "what": "The answer was right.",
+   "zh": "答对"
+  },
+  {
+   "name": "no",
+   "seconds": 0.8,
+   "often": "now and then",
+   "what": "Not this time. Never harsh.",
+   "zh": "答错"
+  },
+  {
+   "name": "stamp",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "A rubber stamp comes down on paper.",
+   "zh": "盖章"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.8,
+   "often": "five times",
+   "what": "A new spoon is bought.",
+   "zh": "买勺子"
+  },
+  {
+   "name": "feast",
+   "seconds": 4,
+   "often": "once",
+   "what": "The whole town eats from the big pot.",
+   "zh": "全镇开饭"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.09,
+   "often": "very often",
+   "what": "A button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "dull",
+   "seconds": 0.2,
+   "often": "now and then",
+   "what": "A press that does nothing: soft, low.",
+   "zh": "按了没用"
+  }
+ ],
+ "note": "All sounds are computed now by sound/make.py. There is no music yet."
+}

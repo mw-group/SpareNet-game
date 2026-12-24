@@ -1,0 +1,146 @@
+{
+ "en": {
+  "goal": "A guest asks what is in the pot. Take a spoonful, look, and answer as soon as you dare.",
+  "steps": [
+   "Hold the pot and let go. The longer you hold, the deeper and fuller the spoon. The plate sorts everything into two columns.",
+   "“Which is more?”: tap the kind. “About how much?”: put the stone on the ruler. The pink bar shows how exactly you can know it so far.",
+   "Then the whole pot is poured out and you see who was right.",
+   "A spoon costs a little. A wrong answer costs the whole pay; the second try pays a quarter.",
+   "Some pots deceive: heavy things sink, skins stick to the wall, other people come at other hours. Stir, scrape, ask at all hours."
+  ],
+  "controls": [
+   {
+    "input": "Hold the pot; Space (A)",
+    "does": "Scoop"
+   },
+   {
+    "input": "Tap a card; 1 or 2 (LB, RB)",
+    "does": "Say which is more"
+   },
+   {
+    "input": "Drag the stone; arrow keys (left stick)",
+    "does": "Say how much"
+   },
+   {
+    "input": "“That will do”; Enter (Y)",
+    "does": "Answer"
+   },
+   {
+    "input": "Circles in the pot; S (X)",
+    "does": "Stir"
+   },
+   {
+    "input": "Pull down both walls; W (B)",
+    "does": "Scrape"
+   },
+   {
+    "input": "Tap a window; Z, X, C (LT)",
+    "does": "Choose the time of day"
+   },
+   {
+    "input": "Esc, P or Start",
+    "does": "Pause"
+   }
+  ],
+  "tips": [
+   "Half the bar takes four times the beans. Think whether it is worth it.",
+   "Bigger spoons are cheaper than many small ones. No spoon helps in a pot that is not stirred."
+  ]
+ },
+ "ja": {
+  "goal": "鍋の中身をきかれます。ひとさじすくって、見て、言えると思ったら答えます。",
+  "steps": [
+   "鍋を押して、はなすとすくえます。長く押すほど、深く、たくさん。皿の上で二列にならびます。",
+   "「どっちが多い？」は、多いほうを押します。「何割？」は、ものさしに小石を置きます。ピンクの帯が、いま言える細かさです。",
+   "答えると、鍋をぜんぶあけて確かめます。",
+   "さじは少しだけお金がかかります。まちがえると、その回のお代はなし。二度めは四分の一です。",
+   "だます鍋もあります。重い豆はしずみ、皮はふちにくっつき、時間がちがえば来る人もちがう。混ぜて、こそげて、どの時間にもきいて。"
+  ],
+  "controls": [
+   {
+    "input": "鍋を押してはなす。スペース（A）",
+    "does": "すくう"
+   },
+   {
+    "input": "札を押す。1、2（LB、RB）",
+    "does": "多いほうを答える"
+   },
+   {
+    "input": "小石を動かす。矢印（左スティック）",
+    "does": "何割かを決める"
+   },
+   {
+    "input": "「これでいい」。Enter（Y）",
+    "does": "答える"
+   },
+   {
+    "input": "鍋の中で円をかく。S（X）",
+    "does": "混ぜる"
+   },
+   {
+    "input": "両側を上から下へ。W（B）",
+    "does": "こそげる"
+   },
+   {
+    "input": "窓を押す。Z、X、C（LT）",
+    "does": "時間をえらぶ"
+   },
+   {
+    "input": "Esc、P、Start ボタン",
+    "does": "一時停止"
+   }
+  ],
+  "tips": [
+   "帯を半分にするには、四倍すくわないといけません。そこまでいるかな。",
+   "小さいさじで何度もより、大きいさじのほうが安い。でも混ざっていない鍋は、どんなさじもだまします。"
+  ]
+ },
+ "zh": {
+  "goal": "客人问锅里有什么。舀一勺，看一看，敢说了就回答。",
+  "steps": [
+   "按住锅再松手就是一勺，按得久舀得深、舀得满。豆子在盘上自己排成两列。",
+   "问“哪种多”，点多的那种；问“几成”，在尺上放石子。粉色宽条是现在能说到多准。",
+   "回答以后，整锅倒出来对答案。",
+   "多舀一勺只花一点钱，答错一次这单全没有，第二次只给四分之一。",
+   "有的锅会骗人：重的沉底，果皮粘边，不同时刻来的人不一样。要搅、要刮、三个时刻都问。"
+  ],
+  "controls": [
+   {
+    "input": "按住锅再松手；空格（A）",
+    "does": "舀一勺"
+   },
+   {
+    "input": "点卡片；1、2（LB、RB）",
+    "does": "说哪种多"
+   },
+   {
+    "input": "拖石子；方向键（左摇杆）",
+    "does": "说几成"
+   },
+   {
+    "input": "“够了”；回车（Y）",
+    "does": "回答"
+   },
+   {
+    "input": "在锅里划圈；S（X）",
+    "does": "搅"
+   },
+   {
+    "input": "贴两边往下刮；W（B）",
+    "does": "刮"
+   },
+   {
+    "input": "点窗口；Z、X、C（LT）",
+    "does": "选时刻"
+   },
+   {
+    "input": "Esc、P 或 Start",
+    "does": "暂停"
+   }
+  ],
+  "tips": [
+   "想让宽条窄一半，要多舀四倍。先想想值不值。",
+   "大勺子比小勺舀好几次划算。可没搅匀的锅，什么勺都骗人。"
+  ]
+ }
+}
