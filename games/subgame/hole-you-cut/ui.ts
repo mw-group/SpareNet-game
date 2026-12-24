@@ -9,7 +9,7 @@ export const uy = (y: number): number => (160 - y) * 4;
 export const finger = (ctx: Ctx): [number, number] => [ctx.input.pointer.x / 4 + 90, 160 - ctx.input.pointer.y / 4];
 export type More = Partial<TextDef> & { room?: number; wrap?: number };
 export function write(ctx: Ctx, x: number, y: number, text: string, size: number, color: Color = PAL.text, layer = 20, more: More = {}): Actor {
-  const { room, wrap, ...look } = more; if (ctx.platform.lang.startsWith('zh')) size = Math.round(size * 1.18); const a = ctx.world.spawn({ x: ux(x), y: uy(y), layer, text: { text, size, color, font: 'text', align: 'center', ...(wrap ? { width: wrap } : {}), ...look } });
+  const { room, wrap, ...look } = more; if (look.font === 'title' && ctx.platform.lang.startsWith('zh')) size = Math.round(size * 1.18); const a = ctx.world.spawn({ x: ux(x), y: uy(y), layer, text: { text, size, color, font: 'text', align: 'center', ...(wrap ? { width: wrap } : {}), ...look } });
   if (room && a.width > room) a.scaleX = a.scaleY = room / a.width; if (!wrap && look.align === 'left') a.x = ux(x) + (a.width * a.scaleX) / 2; return a;
 }
 /** Japanese and Chinese lines too long for one row break after the mark nearest to the middle, never inside a word. */

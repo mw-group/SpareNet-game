@@ -3,5 +3,5 @@
  "title-en": { "from": "pressstart", "to": "fonts/title-en.ttf", "files": ["words.ts"] },
  "title-zh": { "from": "zcoolhuangyou", "to": "fonts/title-zh.ttf", "files": ["words.ts"] },
  "text": { "from": "dotgothic", "to": "fonts/text.ttf" },
- "text-zh": { "from": "zcoolhuangyou", "to": "fonts/text-zh.ttf" }
+ "text-zh": { "from": "notosanssc", "weight": 700, "to": "fonts/text-zh.ttf" }
 }
