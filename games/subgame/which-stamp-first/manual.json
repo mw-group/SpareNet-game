@@ -1,0 +1,176 @@
+{
+ "en": {
+  "goal": "Stamp the same picture as the sample. Each stamp can be used once, and a later one covers an earlier one, so everything depends on the order.",
+  "steps": [
+   "Look for the stamp you can see whole on the sample: it was the last one.",
+   "Take it away in your mind. Which one is whole now? Go on until the paper is empty, then stamp in the other direction.",
+   "When the last stamp is down, the two pictures are compared. Squares that differ get a cross.",
+   "Peel stamps off from the top and try again. That costs nothing.",
+   "On some samples one of the stamps was never used."
+  ],
+  "controls": [
+   {
+    "input": "Drag a stamp onto the paper",
+    "does": "Stamp it there"
+   },
+   {
+    "input": "Tap a stamp, then the paper",
+    "does": "The same without a long drag"
+   },
+   {
+    "input": "Tap or drag the uppermost stamp",
+    "does": "Take it off or move it"
+   },
+   {
+    "input": "Hold the sample",
+    "does": "Lay it on the paper to compare"
+   },
+   {
+    "input": "Number keys or Tab",
+    "does": "Choose a stamp"
+   },
+   {
+    "input": "Arrow keys and Space",
+    "does": "Move it and stamp"
+   },
+   {
+    "input": "Backspace",
+    "does": "Peel off"
+   },
+   {
+    "input": "C",
+    "does": "Lift a corner of the sample"
+   },
+   {
+    "input": "Esc",
+    "does": "Pause"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick: move, A: choose and stamp, B: peel off, X: next stamp, Y: corner, Start: pause"
+   }
+  ],
+  "tips": [
+   "The ring, the gate and the comb are hollow: what shows inside may lie above or below them.",
+   "Two stamps of the same colour have no edge between them. Go by the outline.",
+   "Stamps that do not touch can be stamped in either order.",
+   "Every picture brings three sheets of blotting paper, four if it was right at once. With them you can lift one corner of a sample and read what lies there."
+  ]
+ },
+ "ja": {
+  "goal": "見本と同じ絵を押します。ハンコは一つ一回だけ。あとから押したほうが上になるので、順番がすべてです。",
+  "steps": [
+   "見本の中で、まるごと見えているハンコをさがします。それが最後の一つです。",
+   "頭の中でそれを外すと、次はどれがまるごと見えますか。紙が空になるまで続けたら、逆の順に押します。",
+   "最後の一つを押すと、二枚をくらべます。ちがうマスには、ばつがつきます。",
+   "上からはがして、やり直せます。何もへりません。",
+   "使っていないハンコが一つ混じっている見本もあります。"
+  ],
+  "controls": [
+   {
+    "input": "ハンコを紙へドラッグ",
+    "does": "そこに押す"
+   },
+   {
+    "input": "ハンコをタップしてから紙をタップ",
+    "does": "長く引かずに押す"
+   },
+   {
+    "input": "いちばん上のハンコをタップ、ドラッグ",
+    "does": "はがす、動かす"
+   },
+   {
+    "input": "見本を押しつづける",
+    "does": "紙に重ねてくらべる"
+   },
+   {
+    "input": "数字キー、Tab",
+    "does": "ハンコをえらぶ"
+   },
+   {
+    "input": "矢印キーとSpace",
+    "does": "動かす、押す"
+   },
+   {
+    "input": "Backspace",
+    "does": "はがす"
+   },
+   {
+    "input": "C",
+    "does": "見本のすみをめくる"
+   },
+   {
+    "input": "Esc",
+    "does": "一時停止"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティック：動かす、A：えらぶ・押す、B：はがす、X：つぎのハンコ、Y：すみをめくる、Start：一時停止"
+   }
+  ],
+  "tips": [
+   "丸、門、くしは中が空いています。中に見えるものは、上のことも下のこともあります。",
+   "同じ色どうしは、さかい目が見えません。外側の形で見分けましょう。",
+   "ふれ合っていないハンコは、どちらが先でもかまいません。",
+   "一枚できると吸い取り紙が三枚、一度でぴったりなら四枚。それで見本のすみを一か所めくり、重なりを読めます。"
+  ]
+ },
+ "zh": {
+  "goal": "盖出和样张一样的画。每枚章只能用一次，后盖的压住先盖的，所以先后最要紧。",
+  "steps": [
+   "在样张上找看得见全身的那枚章，它是最后盖的。",
+   "在脑子里把它揭掉，下面哪枚又完整了？一直揭到只剩白纸，再倒过来一枚枚盖。",
+   "盖完最后一枚，两张画会自动比对，不一样的格子冒出小叉。",
+   "从最上面揭掉重盖，不收东西。",
+   "有的样张会混进一枚根本没用过的章。"
+  ],
+  "controls": [
+   {
+    "input": "把章拖到纸上",
+    "does": "盖在那里"
+   },
+   {
+    "input": "先点章，再点纸",
+    "does": "不用拖那么远"
+   },
+   {
+    "input": "点或拖最上面那枚",
+    "does": "揭掉，或者挪个地方"
+   },
+   {
+    "input": "按住样张",
+    "does": "盖到纸上比一比"
+   },
+   {
+    "input": "数字键、Tab",
+    "does": "选章"
+   },
+   {
+    "input": "方向键和空格",
+    "does": "移动、盖下"
+   },
+   {
+    "input": "Backspace",
+    "does": "揭掉"
+   },
+   {
+    "input": "C",
+    "does": "掀样张的一角"
+   },
+   {
+    "input": "Esc",
+    "does": "暂停"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆移动，A 选中和盖下，B 揭掉，X 换一枚，Y 掀角，Start 暂停"
+   }
+  ],
+  "tips": [
+   "圆圈、门框和梳子中间是空的，里面露出来的可能在它上面，也可能在下面。",
+   "同色的两枚叠在一起看不见边，要看外轮廓。",
+   "互不相碰的两枚，谁先谁后都行。",
+   "每盖成一张得三张吸墨纸，一次就对得四张。用它可以掀开样张的一角，看那里压着哪几枚。"
+  ]
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "title": "Which Stamp Went First",
+ "game": "A quiet puzzle in a stationery shop at night: stamp coloured shapes over each other until the paper looks like the sample. Every shape knocks in its own pitch, and when a picture is right the whole order is stamped once more quickly, so the answer is heard as a short tune.",
+ "player": "Someone who looks long, tries, peels off, tries again.",
+ "mood": "After closing time, one lamp, small dry sounds close to the ear; a little mischief, because nobody should be up.",
+ "music": [
+  {
+   "name": "desk",
+   "seconds": 100,
+   "what": "Title, book and thinking. A shop at night in which something small is awake. Sparse, steady, leaves room for the knocks.",
+   "zh": "关了灯的文具店，有小东西醒着"
+  },
+  {
+   "name": "dawn",
+   "seconds": 60,
+   "what": "The end: first light, everybody back in place, pretending to sleep.",
+   "zh": "天亮了，大家装睡"
+  }
+ ],
+ "effects": [
+  {
+   "name": "knock",
+   "seconds": 0.2,
+   "often": "very often",
+   "what": "A wooden stamp comes down on paper on a table. Four of slightly different body; the game changes the pitch for every shape, so it needs a clear pitch and no tail.",
+   "count": 4,
+   "zh": "木头章落在纸上"
+  },
+  {
+   "name": "pick",
+   "seconds": 0.12,
+   "often": "often",
+   "what": "A stamp is taken from its place.",
+   "count": 2,
+   "zh": "拿起一枚章"
+  },
+  {
+   "name": "peel",
+   "seconds": 0.25,
+   "often": "often",
+   "what": "Something sticky is pulled from paper, short.",
+   "zh": "揭掉"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "Not like the sample. A shrug, no scolding.",
+   "zh": "不对"
+  },
+  {
+   "name": "date",
+   "seconds": 0.4,
+   "often": "once a picture",
+   "what": "The old date stamp comes down: heavy, clean, final.",
+   "zh": "日期戳落下"
+  },
+  {
+   "name": "win",
+   "seconds": 1.5,
+   "often": "once a picture",
+   "what": "The picture is right.",
+   "zh": "一模一样"
+  },
+  {
+   "name": "corner",
+   "seconds": 0.6,
+   "often": "eight times in all",
+   "what": "A corner of the sample is lifted.",
+   "zh": "掀开一角"
+  },
+  {
+   "name": "page",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "A page of the book, a sample put in its place.",
+   "zh": "翻页"
+  },
+  {
+   "name": "buy",
+   "seconds": 1.5,
+   "often": "once",
+   "what": "A key turns, the door bell of the shop.",
+   "zh": "门口的钥匙响"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "on every button",
+   "what": "A plain button.",
+   "zh": "按钮"
+  }
+ ],
+ "zh": "每枚章有自己的音高，盖对了再快放一遍，答案就是一段小曲。"
+}

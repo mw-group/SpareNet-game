@@ -1,0 +1,4 @@
+{
+  "body": { "from": "dotgothic", "to": "body.ttf" },
+  "body-zh": { "from": "notosanssc", "to": "body-zh.ttf", "weight": 700 }
+}

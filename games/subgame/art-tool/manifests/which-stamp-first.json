@@ -1,0 +1,1006 @@
+{
+ "style": "Real pixel art on a grid of 4 screen pixels to a dot, hard edges, no smoothing, no gradients: shade only by dither in even patterns. A stationery shop at night. Palette: night #191833, plum #3b2a4e and #54406b, lamp yellow #ffcd57, paper #f8f0dc, wood #b9773f and #7c4a2c, pink #f49aa9, and the three inks red #e5443b, blue #2f74dc, green #17996a. A one-dot night line round every figure. No text, no logo. Original design.",
+ "items": [
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "prompt": "A sheet of paper on the wall of the night shop, on it a picture of red, blue and green squares that cover each other; a wooden hand stamp with a small face stands on it. The four who live in the shop look on from below: old date stamp, hot-headed red stamp, sleepy blotter, ruler with lace. Shelves with jars and books, a window with stars. Middle third calm for a title.",
+   "transparent": false
+  },
+  {
+   "name": "who-0",
+   "file": "assets/who-0.png",
+   "size": [
+    148,
+    152
+   ],
+   "prompt": "One figure, front view, whole body: the old date stamp: brown wooden box with a knob, round glasses, white moustache, a metal band with four small number wheels. Calm.",
+   "transparent": true
+  },
+  {
+   "name": "who-0-glad",
+   "file": "assets/who-0-glad.png",
+   "size": [
+    148,
+    152
+   ],
+   "prompt": "The same figure laughing, eyes closed in arcs.",
+   "transparent": true,
+   "ref": "assets/who-0.png",
+   "refUse": "same figure, same size and place"
+  },
+  {
+   "name": "who-1",
+   "file": "assets/who-1.png",
+   "size": [
+    148,
+    152
+   ],
+   "prompt": "One figure, front view, whole body: the stamp that says Read: round and red with a knob, thick angry eyebrows, big mouth, two short raised arms. Calm.",
+   "transparent": true
+  },
+  {
+   "name": "who-1-glad",
+   "file": "assets/who-1-glad.png",
+   "size": [
+    148,
+    152
+   ],
+   "prompt": "The same figure laughing, eyes closed in arcs.",
+   "transparent": true,
+   "ref": "assets/who-1.png",
+   "refUse": "same figure, same size and place"
+  },
+  {
+   "name": "who-2",
+   "file": "assets/who-2.png",
+   "size": [
+    148,
+    152
+   ],
+   "prompt": "One figure, front view, whole body: the blotter: a cream half-round rocker with a green top plate and a wooden knob, half-closed eyes, a few blue ink spots. Calm.",
+   "transparent": true
+  },
+  {
+   "name": "who-2-glad",
+   "file": "assets/who-2-glad.png",
+   "size": [
+    148,
+    152
+   ],
+   "prompt": "The same figure laughing, eyes closed in arcs.",
+   "transparent": true,
+   "ref": "assets/who-2.png",
+   "refUse": "same figure, same size and place"
+  },
+  {
+   "name": "who-3",
+   "file": "assets/who-3.png",
+   "size": [
+    148,
+    152
+   ],
+   "prompt": "One figure, front view, whole body: the lace ruler: a tall yellow ruler with brown marks on the left, white lace on the right, a red bow, long lashes. Calm.",
+   "transparent": true
+  },
+  {
+   "name": "who-3-glad",
+   "file": "assets/who-3-glad.png",
+   "size": [
+    148,
+    152
+   ],
+   "prompt": "The same figure laughing, eyes closed in arcs.",
+   "transparent": true,
+   "ref": "assets/who-3.png",
+   "refUse": "same figure, same size and place"
+  },
+  {
+   "name": "knob-0",
+   "file": "assets/knob-0.png",
+   "size": [
+    120,
+    160
+   ],
+   "prompt": "A wooden hand stamp seen from the front, round knob with a small friendly face, foot with a rubber edge in red.",
+   "transparent": true
+  },
+  {
+   "name": "cell-0",
+   "file": "assets/cell-0.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "One square of ink, red with thin lighter diagonal lines, fills the whole picture and continues without a seam on all sides.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "drop-0",
+   "file": "assets/drop-0.png",
+   "size": [
+    12,
+    12
+   ],
+   "prompt": "One drop of red ink.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "knob-1",
+   "file": "assets/knob-1.png",
+   "size": [
+    120,
+    160
+   ],
+   "prompt": "A wooden hand stamp seen from the front, round knob with a small friendly face, foot with a rubber edge in blue.",
+   "transparent": true
+  },
+  {
+   "name": "cell-1",
+   "file": "assets/cell-1.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "One square of ink, blue with small lighter dots, fills the whole picture and continues without a seam on all sides.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "drop-1",
+   "file": "assets/drop-1.png",
+   "size": [
+    12,
+    12
+   ],
+   "prompt": "One drop of blue ink.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "knob-2",
+   "file": "assets/knob-2.png",
+   "size": [
+    120,
+    160
+   ],
+   "prompt": "A wooden hand stamp seen from the front, round knob with a small friendly face, foot with a rubber edge in green.",
+   "transparent": true
+  },
+  {
+   "name": "cell-2",
+   "file": "assets/cell-2.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "One square of ink, green with thin lighter level lines, fills the whole picture and continues without a seam on all sides.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "drop-2",
+   "file": "assets/drop-2.png",
+   "size": [
+    12,
+    12
+   ],
+   "prompt": "One drop of green ink.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-0-0",
+   "file": "assets/face-0-0.png",
+   "size": [
+    80,
+    88
+   ],
+   "prompt": "The rubber of a stamp: a filled square 3 by 3, every square 24 pixels, red with thin lighter diagonal lines, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-0-1",
+   "file": "assets/face-0-1.png",
+   "size": [
+    80,
+    88
+   ],
+   "prompt": "The rubber of a stamp: a filled square 3 by 3, every square 24 pixels, blue with small lighter dots, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-0-2",
+   "file": "assets/face-0-2.png",
+   "size": [
+    80,
+    88
+   ],
+   "prompt": "The rubber of a stamp: a filled square 3 by 3, every square 24 pixels, green with thin lighter level lines, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "edge-0",
+   "file": "assets/edge-0.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "Only the outline of a filled square 3 by 3, every square 72 pixels, a yellow line with a dark one outside, empty inside.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-1-0",
+   "file": "assets/face-1-0.png",
+   "size": [
+    128,
+    40
+   ],
+   "prompt": "The rubber of a stamp: a bar 5 wide 1 high, every square 24 pixels, red with thin lighter diagonal lines, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-1-1",
+   "file": "assets/face-1-1.png",
+   "size": [
+    128,
+    40
+   ],
+   "prompt": "The rubber of a stamp: a bar 5 wide 1 high, every square 24 pixels, blue with small lighter dots, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-1-2",
+   "file": "assets/face-1-2.png",
+   "size": [
+    128,
+    40
+   ],
+   "prompt": "The rubber of a stamp: a bar 5 wide 1 high, every square 24 pixels, green with thin lighter level lines, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "edge-1",
+   "file": "assets/edge-1.png",
+   "size": [
+    384,
+    96
+   ],
+   "prompt": "Only the outline of a bar 5 wide 1 high, every square 72 pixels, a yellow line with a dark one outside, empty inside.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-2-0",
+   "file": "assets/face-2-0.png",
+   "size": [
+    32,
+    136
+   ],
+   "prompt": "The rubber of a stamp: a post 1 wide 5 high, every square 24 pixels, red with thin lighter diagonal lines, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-2-1",
+   "file": "assets/face-2-1.png",
+   "size": [
+    32,
+    136
+   ],
+   "prompt": "The rubber of a stamp: a post 1 wide 5 high, every square 24 pixels, blue with small lighter dots, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-2-2",
+   "file": "assets/face-2-2.png",
+   "size": [
+    32,
+    136
+   ],
+   "prompt": "The rubber of a stamp: a post 1 wide 5 high, every square 24 pixels, green with thin lighter level lines, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "edge-2",
+   "file": "assets/edge-2.png",
+   "size": [
+    96,
+    384
+   ],
+   "prompt": "Only the outline of a post 1 wide 5 high, every square 72 pixels, a yellow line with a dark one outside, empty inside.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-3-0",
+   "file": "assets/face-3-0.png",
+   "size": [
+    80,
+    88
+   ],
+   "prompt": "The rubber of a stamp: a plus 3 by 3, every square 24 pixels, red with thin lighter diagonal lines, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-3-1",
+   "file": "assets/face-3-1.png",
+   "size": [
+    80,
+    88
+   ],
+   "prompt": "The rubber of a stamp: a plus 3 by 3, every square 24 pixels, blue with small lighter dots, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-3-2",
+   "file": "assets/face-3-2.png",
+   "size": [
+    80,
+    88
+   ],
+   "prompt": "The rubber of a stamp: a plus 3 by 3, every square 24 pixels, green with thin lighter level lines, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "edge-3",
+   "file": "assets/edge-3.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "Only the outline of a plus 3 by 3, every square 72 pixels, a yellow line with a dark one outside, empty inside.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-4-0",
+   "file": "assets/face-4-0.png",
+   "size": [
+    104,
+    112
+   ],
+   "prompt": "The rubber of a stamp: a hollow ring 4 by 4 without its corners, every square 24 pixels, red with thin lighter diagonal lines, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-4-1",
+   "file": "assets/face-4-1.png",
+   "size": [
+    104,
+    112
+   ],
+   "prompt": "The rubber of a stamp: a hollow ring 4 by 4 without its corners, every square 24 pixels, blue with small lighter dots, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-4-2",
+   "file": "assets/face-4-2.png",
+   "size": [
+    104,
+    112
+   ],
+   "prompt": "The rubber of a stamp: a hollow ring 4 by 4 without its corners, every square 24 pixels, green with thin lighter level lines, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "edge-4",
+   "file": "assets/edge-4.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Only the outline of a hollow ring 4 by 4 without its corners, every square 72 pixels, a yellow line with a dark one outside, empty inside.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-5-0",
+   "file": "assets/face-5-0.png",
+   "size": [
+    128,
+    88
+   ],
+   "prompt": "The rubber of a stamp: a stepped roof 5 wide 3 high, every square 24 pixels, red with thin lighter diagonal lines, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-5-1",
+   "file": "assets/face-5-1.png",
+   "size": [
+    128,
+    88
+   ],
+   "prompt": "The rubber of a stamp: a stepped roof 5 wide 3 high, every square 24 pixels, blue with small lighter dots, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-5-2",
+   "file": "assets/face-5-2.png",
+   "size": [
+    128,
+    88
+   ],
+   "prompt": "The rubber of a stamp: a stepped roof 5 wide 3 high, every square 24 pixels, green with thin lighter level lines, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "edge-5",
+   "file": "assets/edge-5.png",
+   "size": [
+    384,
+    240
+   ],
+   "prompt": "Only the outline of a stepped roof 5 wide 3 high, every square 72 pixels, a yellow line with a dark one outside, empty inside.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-6-0",
+   "file": "assets/face-6-0.png",
+   "size": [
+    80,
+    88
+   ],
+   "prompt": "The rubber of a stamp: stairs 3 by 3, every square 24 pixels, red with thin lighter diagonal lines, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-6-1",
+   "file": "assets/face-6-1.png",
+   "size": [
+    80,
+    88
+   ],
+   "prompt": "The rubber of a stamp: stairs 3 by 3, every square 24 pixels, blue with small lighter dots, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-6-2",
+   "file": "assets/face-6-2.png",
+   "size": [
+    80,
+    88
+   ],
+   "prompt": "The rubber of a stamp: stairs 3 by 3, every square 24 pixels, green with thin lighter level lines, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "edge-6",
+   "file": "assets/edge-6.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "Only the outline of stairs 3 by 3, every square 72 pixels, a yellow line with a dark one outside, empty inside.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-7-0",
+   "file": "assets/face-7-0.png",
+   "size": [
+    104,
+    88
+   ],
+   "prompt": "The rubber of a stamp: a gate 4 wide 3 high, open below, every square 24 pixels, red with thin lighter diagonal lines, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-7-1",
+   "file": "assets/face-7-1.png",
+   "size": [
+    104,
+    88
+   ],
+   "prompt": "The rubber of a stamp: a gate 4 wide 3 high, open below, every square 24 pixels, blue with small lighter dots, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-7-2",
+   "file": "assets/face-7-2.png",
+   "size": [
+    104,
+    88
+   ],
+   "prompt": "The rubber of a stamp: a gate 4 wide 3 high, open below, every square 24 pixels, green with thin lighter level lines, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "edge-7",
+   "file": "assets/edge-7.png",
+   "size": [
+    312,
+    240
+   ],
+   "prompt": "Only the outline of a gate 4 wide 3 high, open below, every square 72 pixels, a yellow line with a dark one outside, empty inside.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-8-0",
+   "file": "assets/face-8-0.png",
+   "size": [
+    104,
+    112
+   ],
+   "prompt": "The rubber of a stamp: a filled square 4 by 4, every square 24 pixels, red with thin lighter diagonal lines, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-8-1",
+   "file": "assets/face-8-1.png",
+   "size": [
+    104,
+    112
+   ],
+   "prompt": "The rubber of a stamp: a filled square 4 by 4, every square 24 pixels, blue with small lighter dots, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-8-2",
+   "file": "assets/face-8-2.png",
+   "size": [
+    104,
+    112
+   ],
+   "prompt": "The rubber of a stamp: a filled square 4 by 4, every square 24 pixels, green with thin lighter level lines, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "edge-8",
+   "file": "assets/edge-8.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Only the outline of a filled square 4 by 4, every square 72 pixels, a yellow line with a dark one outside, empty inside.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-9-0",
+   "file": "assets/face-9-0.png",
+   "size": [
+    80,
+    88
+   ],
+   "prompt": "The rubber of a stamp: an X 3 by 3, every square 24 pixels, red with thin lighter diagonal lines, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-9-1",
+   "file": "assets/face-9-1.png",
+   "size": [
+    80,
+    88
+   ],
+   "prompt": "The rubber of a stamp: an X 3 by 3, every square 24 pixels, blue with small lighter dots, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-9-2",
+   "file": "assets/face-9-2.png",
+   "size": [
+    80,
+    88
+   ],
+   "prompt": "The rubber of a stamp: an X 3 by 3, every square 24 pixels, green with thin lighter level lines, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "edge-9",
+   "file": "assets/edge-9.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "Only the outline of an X 3 by 3, every square 72 pixels, a yellow line with a dark one outside, empty inside.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-10-0",
+   "file": "assets/face-10-0.png",
+   "size": [
+    128,
+    64
+   ],
+   "prompt": "The rubber of a stamp: a comb 5 wide 2 high with three teeth up, every square 24 pixels, red with thin lighter diagonal lines, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-10-1",
+   "file": "assets/face-10-1.png",
+   "size": [
+    128,
+    64
+   ],
+   "prompt": "The rubber of a stamp: a comb 5 wide 2 high with three teeth up, every square 24 pixels, blue with small lighter dots, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-10-2",
+   "file": "assets/face-10-2.png",
+   "size": [
+    128,
+    64
+   ],
+   "prompt": "The rubber of a stamp: a comb 5 wide 2 high with three teeth up, every square 24 pixels, green with thin lighter level lines, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "edge-10",
+   "file": "assets/edge-10.png",
+   "size": [
+    384,
+    168
+   ],
+   "prompt": "Only the outline of a comb 5 wide 2 high with three teeth up, every square 72 pixels, a yellow line with a dark one outside, empty inside.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-11-0",
+   "file": "assets/face-11-0.png",
+   "size": [
+    104,
+    112
+   ],
+   "prompt": "The rubber of a stamp: a slash 4 by 4 falling to the right, every square 24 pixels, red with thin lighter diagonal lines, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-11-1",
+   "file": "assets/face-11-1.png",
+   "size": [
+    104,
+    112
+   ],
+   "prompt": "The rubber of a stamp: a slash 4 by 4 falling to the right, every square 24 pixels, blue with small lighter dots, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "face-11-2",
+   "file": "assets/face-11-2.png",
+   "size": [
+    104,
+    112
+   ],
+   "prompt": "The rubber of a stamp: a slash 4 by 4 falling to the right, every square 24 pixels, green with thin lighter level lines, a darker edge below.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "edge-11",
+   "file": "assets/edge-11.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Only the outline of a slash 4 by 4 falling to the right, every square 72 pixels, a yellow line with a dark one outside, empty inside.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "paper",
+   "file": "assets/paper.png",
+   "size": [
+    624,
+    632
+   ],
+   "prompt": "A square sheet of cream paper with few fibres, a faint dot at every corner of an 8 by 8 grid of 72 pixels that starts 20 pixels from the left and top; hard shadow below right.",
+   "transparent": true
+  },
+  {
+   "name": "tape",
+   "file": "assets/tape.png",
+   "size": [
+    120,
+    36
+   ],
+   "prompt": "A strip of yellow see-through sticky tape.",
+   "transparent": true
+  },
+  {
+   "name": "date",
+   "file": "assets/date.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "The mark of a round date stamp in dark red ink, a band across the middle with a tick, uneven ink.",
+   "transparent": true
+  },
+  {
+   "name": "lace",
+   "file": "assets/lace.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A square frame of pink lace, empty inside.",
+   "transparent": true
+  },
+  {
+   "name": "tile",
+   "file": "assets/tile.png",
+   "size": [
+    136,
+    144
+   ],
+   "prompt": "A cream button plate with a darker lower edge.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "tile-on",
+   "file": "assets/tile-on.png",
+   "size": [
+    136,
+    144
+   ],
+   "prompt": "The same plate with a yellow frame.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "slot",
+   "file": "assets/slot.png",
+   "size": [
+    136,
+    144
+   ],
+   "prompt": "An empty dark hollow of the same size.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "i-pause",
+   "file": "assets/i-pause.png",
+   "size": [
+    32,
+    32
+   ],
+   "prompt": "Two bars.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    32,
+    32
+   ],
+   "prompt": "An arrow to the left.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "i-next",
+   "file": "assets/i-next.png",
+   "size": [
+    32,
+    32
+   ],
+   "prompt": "An arrow to the right.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "i-turn",
+   "file": "assets/i-turn.png",
+   "size": [
+    36,
+    36
+   ],
+   "prompt": "An arrow that bends back.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "blot",
+   "file": "assets/blot.png",
+   "size": [
+    52,
+    36
+   ],
+   "prompt": "A sheet of blotting paper with two blue spots.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bad",
+   "file": "assets/bad.png",
+   "size": [
+    36,
+    36
+   ],
+   "prompt": "A red cross with a dark line.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    56,
+    52
+   ],
+   "prompt": "A white pointing hand.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "star",
+   "file": "assets/star.png",
+   "size": [
+    28,
+    24
+   ],
+   "prompt": "A yellow star.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "mark",
+   "file": "assets/mark.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Four yellow corners.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "spot",
+   "file": "assets/spot.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A thin yellow square frame.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "nib",
+   "file": "assets/nib.png",
+   "size": [
+    36,
+    24
+   ],
+   "prompt": "A small yellow triangle pointing down.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "puff",
+   "file": "assets/puff.png",
+   "size": [
+    24,
+    24
+   ],
+   "prompt": "A round puff of paper dust.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "bg-play",
+   "file": "assets/bg-play.png",
+   "size": [
+    736,
+    1416
+   ],
+   "prompt": "Plum-coloured table boards seen from above, a pool of lamp light dithered into the upper middle. Empty.",
+   "transparent": false
+  },
+  {
+   "name": "bg-book",
+   "file": "assets/bg-book.png",
+   "size": [
+    736,
+    1416
+   ],
+   "prompt": "The same table, darker.",
+   "transparent": false,
+   "ref": "assets/bg-play.png",
+   "refUse": "same boards"
+  },
+  {
+   "name": "bg-title",
+   "file": "assets/bg-title.png",
+   "size": [
+    736,
+    1416
+   ],
+   "prompt": "The shop after closing: striped night-blue wall, a window in the middle with moon, stars and roofs, three shelves on both sides with books, jars and pencils, below a wooden counter whose top edge lies 1072 pixels from the top. The upper third empty.",
+   "transparent": false
+  },
+  {
+   "name": "bg-dawn",
+   "file": "assets/bg-dawn.png",
+   "size": [
+    736,
+    1416
+   ],
+   "prompt": "The same shop at sunrise, pink wall, orange sky.",
+   "transparent": false,
+   "ref": "assets/bg-title.png",
+   "refUse": "same room, same places"
+  },
+  {
+   "name": "name-en",
+   "file": "assets/name-en.png",
+   "size": [
+    624,
+    312
+   ],
+   "prompt": "The words WHICH STAMP / WENT FIRST? stamped in blocky dot letters on a slip of cream paper, letters in turn red, blue and green.",
+   "transparent": true
+  },
+  {
+   "name": "name-ja",
+   "file": "assets/name-ja.png",
+   "size": [
+    624,
+    312
+   ],
+   "prompt": "The words どのハンコが / 先？ stamped in blocky dot letters on a slip of cream paper, letters in turn red, blue and green.",
+   "transparent": true
+  },
+  {
+   "name": "name-zh",
+   "file": "assets/name-zh.png",
+   "size": [
+    624,
+    240
+   ],
+   "prompt": "The words 先盖哪个章 stamped in blocky dot letters on a slip of cream paper, letters in turn red, blue and green.",
+   "transparent": true
+  }
+ ]
+}
