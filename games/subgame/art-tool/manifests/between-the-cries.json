@@ -10,7 +10,8 @@
     2560,
     1440
    ],
-   "prompt": "Wide picture: a morning street, yellow sky, orange roofs. Five houses in a row, bunting and red lanterns on a line above, three clouds; the lower half is pavement of large pale stones, calm, because cards lie on it. No people, no writing on signs."
+   "prompt": "Wide picture: a morning street, yellow sky, orange roofs. Five houses in a row, bunting and red lanterns on a line above, three clouds; the lower half is pavement of large pale stones, calm, because cards lie on it. No people, no writing on signs.",
+   "transparent": false
   },
   {
    "name": "street.1",
@@ -19,7 +20,8 @@
     2560,
     1440
    ],
-   "prompt": "Wide picture: a street by the canal, pale blue sky, teal roofs. Five houses in a row, bunting and red lanterns on a line above, three clouds; the lower half is pavement of large pale stones, calm, because cards lie on it. No people, no writing on signs."
+   "prompt": "Wide picture: a street by the canal, pale blue sky, teal roofs. Five houses in a row, bunting and red lanterns on a line above, three clouds; the lower half is pavement of large pale stones, calm, because cards lie on it. No people, no writing on signs.",
+   "transparent": false
   },
   {
    "name": "street.2",
@@ -28,7 +30,8 @@
     2560,
     1440
    ],
-   "prompt": "Wide picture: a street at noon in spring, pink sky, raspberry roofs. Five houses in a row, bunting and red lanterns on a line above, three clouds; the lower half is pavement of large pale stones, calm, because cards lie on it. No people, no writing on signs."
+   "prompt": "Wide picture: a street at noon in spring, pink sky, raspberry roofs. Five houses in a row, bunting and red lanterns on a line above, three clouds; the lower half is pavement of large pale stones, calm, because cards lie on it. No people, no writing on signs.",
+   "transparent": false
   },
   {
    "name": "street.3",
@@ -37,7 +40,8 @@
     2560,
     1440
    ],
-   "prompt": "Wide picture: a street beside gardens, light green sky, green roofs. Five houses in a row, bunting and red lanterns on a line above, three clouds; the lower half is pavement of large pale stones, calm, because cards lie on it. No people, no writing on signs."
+   "prompt": "Wide picture: a street beside gardens, light green sky, green roofs. Five houses in a row, bunting and red lanterns on a line above, three clouds; the lower half is pavement of large pale stones, calm, because cards lie on it. No people, no writing on signs.",
+   "transparent": false
   },
   {
    "name": "street.4",
@@ -46,7 +50,8 @@
     2560,
     1440
    ],
-   "prompt": "Wide picture: the street on a feast evening, orange sky, red roofs, big pale sun. Five houses in a row, bunting and red lanterns on a line above, three clouds; the lower half is pavement of large pale stones, calm, because cards lie on it. No people, no writing on signs."
+   "prompt": "Wide picture: the street on a feast evening, orange sky, red roofs, big pale sun. Five houses in a row, bunting and red lanterns on a line above, three clouds; the lower half is pavement of large pale stones, calm, because cards lie on it. No people, no writing on signs.",
+   "transparent": false
   },
   {
    "name": "sell.0.0",
@@ -266,7 +271,9 @@
     680
    ],
    "prompt": "The young bun seller behind a red counter: white cap with red band, yellow shirt, white apron, a tower of steamer baskets on the left with buns on top, buns on the right; crying out, mouth wide open, one hand beside it. The same person at the same place in all three. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "me.0",
+   "refUse": "same"
   },
   {
    "name": "me.2",
@@ -276,7 +283,9 @@
     680
    ],
    "prompt": "The young bun seller behind a red counter: white cap with red band, yellow shirt, white apron, a tower of steamer baskets on the left with buns on top, buns on the right; breathing in, cheeks round, mouth small. The same person at the same place in all three. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "me.0",
+   "refUse": "same"
   },
   {
    "name": "p.0",
@@ -615,7 +624,8 @@
     72,
     80
    ],
-   "prompt": "A tile of coloured paper with a pattern of round dots in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart."
+   "prompt": "A tile of coloured paper with a pattern of round dots in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart.",
+   "transparent": false
   },
   {
    "name": "tile.1",
@@ -624,7 +634,8 @@
     72,
     80
    ],
-   "prompt": "A tile of coloured paper with a pattern of slanting stripes in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart."
+   "prompt": "A tile of coloured paper with a pattern of slanting stripes in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart.",
+   "transparent": false
   },
   {
    "name": "tile.2",
@@ -633,7 +644,8 @@
     72,
     80
    ],
-   "prompt": "A tile of coloured paper with a pattern of a horn shape in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart."
+   "prompt": "A tile of coloured paper with a pattern of a horn shape in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart.",
+   "transparent": false
   },
   {
    "name": "tile.3",
@@ -642,7 +654,8 @@
     72,
     80
    ],
-   "prompt": "A tile of coloured paper with a pattern of small triangles in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart."
+   "prompt": "A tile of coloured paper with a pattern of small triangles in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart.",
+   "transparent": false
   },
   {
    "name": "tile.4",
@@ -651,7 +664,8 @@
     72,
     80
    ],
-   "prompt": "A tile of coloured paper with a pattern of crosses in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart."
+   "prompt": "A tile of coloured paper with a pattern of crosses in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart.",
+   "transparent": false
   },
   {
    "name": "tile.5",
@@ -660,7 +674,8 @@
     72,
     80
    ],
-   "prompt": "A tile of coloured paper with a pattern of one round dot in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart."
+   "prompt": "A tile of coloured paper with a pattern of one round dot in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart.",
+   "transparent": false
   },
   {
    "name": "tile.6",
@@ -669,7 +684,8 @@
     72,
     80
    ],
-   "prompt": "A tile of coloured paper with a pattern of slanting stripes, wide in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart."
+   "prompt": "A tile of coloured paper with a pattern of slanting stripes, wide in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart.",
+   "transparent": false
   },
   {
    "name": "tile.7",
@@ -678,7 +694,8 @@
     72,
     80
    ],
-   "prompt": "A tile of coloured paper with a pattern of lengthwise stripes in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart."
+   "prompt": "A tile of coloured paper with a pattern of lengthwise stripes in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart.",
+   "transparent": false
   },
   {
    "name": "tile.8",
@@ -687,7 +704,8 @@
     72,
     80
    ],
-   "prompt": "A tile of coloured paper with a pattern of waves in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart."
+   "prompt": "A tile of coloured paper with a pattern of waves in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart.",
+   "transparent": false
   },
   {
    "name": "tile.9",
@@ -696,7 +714,8 @@
     72,
     80
    ],
-   "prompt": "A tile of coloured paper with a pattern of small bells in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart."
+   "prompt": "A tile of coloured paper with a pattern of small bells in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart.",
+   "transparent": false
   },
   {
    "name": "bun",
@@ -827,6 +846,16 @@
    ],
    "prompt": "A cheeky round face, tongue out. Only this, nothing behind it.",
    "transparent": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "A bright street market of cut paper: in the middle a young bun seller with white cap and yellow shirt cries out behind a red counter with a tower of steamer baskets; on the left a proud cloth seller and on the right a fishmonger with a red cap cry too, mouths wide open. White buns in front, two amused customers at the lower corners, orange roofs behind."
   }
  ]
 }
