@@ -68,26 +68,35 @@ export class Play {
     this.table.set(this.nailed, (setup.riddle ? undefined : mem.left[id]) ?? [], true);
     this.drags = setup.riddle ? 0 : (mem.drags[id] ?? 0);
     const h = (this.hud = new Panel(ctx, 20, 0.1));
-    h.button(-SIDE, 232, 148, 48, 'side', () => { this.leave(); ctx.goto(setup.riddle ? 'free' : 'window'); }, setup.riddle ? w.free : w.window, 20);
+    h.button(-SIDE, 232, 148, 48, 'side', () => { this.leave(); ctx.goto(setup.riddle ? 'free' : 'window'); }, setup.riddle ? w.free : w.window, 23);
     if (setup.riddle) h.text(-SIDE, 164, w.riddle, 24, { color: PAL.ink, font: 'title', fit: 136 });
-    else { h.text(-SIDE, 186, w.sheet(i + 1), 17, { color: PAL.dim }); h.text(-SIDE, 154, sheet.name[langOf(ctx)], 25, { color: PAL.ink, font: 'title', fit: 152 }); }
-    h.spot(-SIDE, -138, 150, 116, () => this.dip()); h.text(-SIDE, -214, w.dip, 19, { color: PAL.ink, fit: 150 });
-    h.button(SIDE, 232, 148, 48, 'side', () => this.pause(), w.pause, 20);
+    else { h.text(-SIDE, 186, w.sheet(i + 1), 20, { color: PAL.dim }); h.text(-SIDE, 154, sheet.name[langOf(ctx)], 28, { color: PAL.ink, font: 'title', fit: 152 }); }
+    h.spot(-SIDE, -138, 150, 116, () => this.dip()); h.text(-SIDE, -214, w.dip, 23, { color: PAL.ink, fit: 156 });
+    h.button(SIDE, 232, 148, 48, 'side', () => this.pause(), w.pause, 23);
     h.spot(SIDE, -170, 140, 170, () => this.speak());
     if (!setup.riddle) { mem.last = i; keep(ctx); }
     ctx.platform.event('level_start', { level: i + 1 });
     if (!setup.riddle) this.say('granny', w.about[i]);
-    if (i === 0 && !mem.done[0]) this.told = 1;
+    if (i === 0 && !mem.done[0]) { this.told = 1; ctx.time.after(0.9, () => this.show()); }
     this.hint();
     if (this.drags >= 30 && !this.solved) this.sendGecko();
+  }
+  /** The first film of all: the red peg goes into the glass once by itself, so that nobody has to look for it. */
+  private show(): void {
+    const { ctx } = this; if (this.table.own.length || this.table.hand || this.over) return;
+    const from = { x: -SIDE, y: 42 }, to = { x: this.glass.x(this.way[0][0] - 2), y: this.glass.y(this.way[0][1] + 2) };
+    prepare(ctx, ['glow']);
+    const g = ctx.world.spawn({ ...from, image: 'glow', size: { width: 120, height: 120 }, layer: 5 }), a = ctx.world.spawn({ ...from, image: 'peg-own', layer: 6 });
+    g.alpha = 0; void g.tween({ alpha: 0.9 }, 0.5); a.scaleX = a.scaleY = 1.25;
+    void g.tween({ ...to }, 1.9, 'in-out'); void a.tween({ ...to }, 1.9, 'in-out').then(() => { if (!a.alive) return; void g.tween({ alpha: 0 }, 0.7); void a.tween({ alpha: 0 }, 0.7).then(() => { a.kill(); g.kill(); if (!this.table.own.length) ctx.time.after(4, () => this.show()); }); });
   }
   private get solved(): boolean { return this.setup.riddle ? this.won : !!this.mem.done[this.setup.sheet]; }
   // ───────── Words ─────────
   private say(who: 'granny' | 'kid' | 'gecko', text: string, glad = false): void {
     const { ctx } = this; this.bubble?.close();
     this.person.setImage(who === 'gecko' ? who : `${who}-${glad ? 'glad' : 'calm'}`); this.person.y = who === 'kid' ? -184 : -172;
-    const p = (this.bubble = new Panel(ctx, 21, 0)), t = p.text(SIDE, 0, text, 18, { color: PAL.ink, width: 138 }), h = t.height + 26, y = Math.min(200 - h / 2, -44 + h / 2);
-    t.y = y; p.plate(SIDE, y, 158, h, 'say');
+    const p = (this.bubble = new Panel(ctx, 21, 0)), t = p.text(SIDE, 0, text, 20.5, { color: PAL.ink, width: 142 }), h = t.height + 26, y = Math.min(200 - h / 2, -44 + h / 2);
+    t.y = y; p.plate(SIDE, y, 162, h, 'say');
     for (const a of p.all) { a.alpha = 0; void a.tween({ alpha: 1 }, 0.25); }
   }
   /** The next thing worth knowing, on a strip under the glass's upper edge. */
@@ -95,8 +104,8 @@ export class Play {
   private tell(text: string): void {
     this.strip?.close(); this.strip = null;
     if (!text) return;
-    const p = (this.strip = new Panel(this.ctx, 22, 0)), t = p.text(0, this.free * (BH / 2 + 8), pick(this.ctx, text), 19, { color: '#fff6dc', fit: 580 });
-    p.plate(0, t.y, t.width + 40, 36, 'glass');
+    const p = (this.strip = new Panel(this.ctx, 22, 0)), t = p.text(0, this.free * (BH / 2 + 8), pick(this.ctx, text), 22, { color: '#fff6dc', fit: 580 });
+    p.plate(0, t.y, t.width + 40, 42, 'glass');
   }
   private hint(): void {
     const { words: w, mem } = this, i = this.setup.sheet, n = this.table.own.length;
@@ -166,13 +175,13 @@ export class Play {
     p.text(-284, y + 40, w.every, 32, { color: PAL.coral, font: 'title', align: 'left', fit: 200 });
     if (setup.riddle) {
       const code = encode(this.nailed, this.table.spots, true), f = ctx.ui.input({ anchor: 'center', dx: 130, dy: y + 40, width: 290, height: 42, size: 20, value: code, max: 40, color: PAL.ink, background: '#ffffff' });
-      p.text(0, y + 2, w.reply, 16, { color: PAL.dim, fit: 580 });
+      p.text(0, y + 2, w.reply, 18, { color: PAL.dim, fit: 580 });
       const go = (fn: () => void) => (): void => { f.remove(); fn(); };
       p.button(-150, y - 40, 250, 50, 'side', go(() => { p.close(); this.over = null; }), w.again, 19); p.button(150, y - 40, 270, 50, 'main', go(() => ctx.goto('free')), w.free, 21);
       p.back = go(() => { p.close(); this.over = null; }); p.first = 1; this.over = p; return;
     }
-    p.text(-284, y + 4, w.light, 15, { color: PAL.dim, align: 'left', fit: 200 });
-    const name = p.text(80, y + 4, '', 15, { color: PAL.dim }), marks: Actor[] = [];
+    p.text(-284, y + 4, w.light, 18, { color: PAL.dim, align: 'left', fit: 200 });
+    const name = p.text(80, y + 4, '', 18, { color: PAL.dim }), marks: Actor[] = [];
     const paint = (): void => { marks.forEach((m, k) => { m.visible = mem.lights[group] === k; }); name.setText(w.lights[mem.lights[group]]); this.glass.light = mem.lights[group]; };
     LIGHTS.forEach((l, k) => {
       const x = -52 + k * 53; marks.push(p.keep(ctx.world.spawn({ x, y: y + 42, shape: { kind: 'circle', radius: 23, color: PAL.coral }, layer: 61 })));
@@ -181,8 +190,8 @@ export class Play {
     });
     paint();
     const next = nextSheet(mem, i), whole = this.fresh && doneIn(mem, group) === 3, big = (): void => { this.leave(); ctx.goto('window', { lit: whole ? group : -1 }); };
-    p.button(-196, y - 42, 180, 48, 'side', () => { p.close(); this.over = null; }, w.again, 18);
-    p.button(0, y - 42, 190, 48, 'side', () => this.swap(), this.mine ? w.mine : w.hers, 18);
+    p.button(-196, y - 42, 180, 48, 'side', () => { p.close(); this.over = null; }, w.again, 20);
+    p.button(0, y - 42, 190, 48, 'side', () => this.swap(), this.mine ? w.mine : w.hers, 20);
     const last = whole || next < 0; p.first = p.buttons.length;
     p.button(198, y - 42, 186, 52, 'main', () => { if (last) big(); else { this.leave(); ctx.goto('play', { sheet: next } satisfies Setup); } }, last ? w.window : w.next, 21);
     p.back = () => { p.close(); this.over = null; };

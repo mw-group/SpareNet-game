@@ -41,8 +41,8 @@ export class Room {
     if (all) p.button(0, -118, 300, 56, 'main', () => this.watch(), w.day, 22);
     else if (next >= 0) p.button(0, -118, 300, 56, 'main', () => ctx.goto('play', { sheet: next }), `${w.sheet(next + 1)}  ${SHEETS[next].name[langOf(ctx)]}`, 22);
     const free = p.button(0, -182, 300, 50, 'side', () => { if (g.board) ctx.goto('free'); else this.say(w.soon(w.free)); }, w.free, 20); if (!g.board) for (const a of free.parts) a.alpha = 0.6;
-    p.button(-90, -240, 170, 44, 'side', () => ctx.goto('title'), w.home, 17);
-    p.button(90, -240, 170, 44, 'side', () => { this.over = helpSheet(ctx, false, () => { this.over = null; }); }, w.help, 17);
+    p.button(-90, -240, 170, 44, 'side', () => ctx.goto('title'), w.home, 19);
+    p.button(90, -240, 170, 44, 'side', () => { this.over = helpSheet(ctx, false, () => { this.over = null; }); }, w.help, 19);
     p.back = () => ctx.goto('title');
     if (all && !mem.told) { mem.told = true; keep(ctx); ctx.time.after(1.6, () => this.finale()); }
     else if (lit >= 0) { const more = lit + 1 < 8 ? w.group[lit + 1] : ''; ctx.time.after(1.7, () => this.say([`${w.group[lit]}`, more && isOpen(mem, lit + 1) ? `→ ${more}` : ''].filter(Boolean).join('  '))); }
@@ -55,7 +55,7 @@ export class Room {
     p.button(-130, -88, 230, 56, 'side', () => { close(); ctx.goto('free'); }, w.toFree, 20); p.button(130, -88, 230, 56, 'main', () => { close(); this.watch(); }, w.day, 20); p.first = 1; p.back = close; this.over = p;
   }
   /** Dawn, noon, dusk, rain, lamplight, moon, and dawn again. */
-  private watch(): void { const { ctx } = this, w = TEXT[langOf(ctx)]; this.day = true; this.clock = 0; this.panel.open = false; for (const b of this.panel.buttons.slice(this.panel.first)) for (const a of b.parts) a.visible = false; this.panel.mark = -1; const p = new Panel(ctx, 40, 0.4); p.button(0, -240, 190, 44, 'side', () => { ctx.goto('window'); }, w.dayOff, 18); p.back = () => ctx.goto('window'); this.over = p; }
+  private watch(): void { const { ctx } = this, w = TEXT[langOf(ctx)]; this.day = true; this.clock = 0; this.panel.open = false; for (const b of this.panel.buttons.slice(this.panel.first)) for (const a of b.parts) a.visible = false; this.panel.mark = -1; const p = new Panel(ctx, 40, 0.4); p.button(0, -240, 190, 44, 'side', () => { ctx.goto('window'); }, w.dayOff, 20); p.back = () => ctx.goto('window'); this.over = p; }
   update(dt: number): void {
     (this.over ?? this.panel).update(dt);
     if (!this.day || (this.clock -= dt) > 0) return;
