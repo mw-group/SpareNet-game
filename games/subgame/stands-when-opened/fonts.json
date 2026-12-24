@@ -1,0 +1,7 @@
+{
+  "title-en": { "from": "rampart", "to": "fonts/title-en.ttf" },
+  "title-ja": { "from": "rampart", "to": "fonts/title-ja.ttf" },
+  "title-zh": { "from": "zcoolkuaile", "to": "fonts/title-zh.ttf" },
+  "text-ja": { "from": "notosansjp", "weight": 600, "to": "fonts/text-ja.ttf" },
+  "text-zh": { "from": "notosanssc", "weight": 600, "to": "fonts/text-zh.ttf" }
+}

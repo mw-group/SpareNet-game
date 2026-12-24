@@ -1,0 +1,599 @@
+{
+ "style": "Pop-up book on an old table: thick white paper cards, thin dark ink line, light watercolour washes, cream pages, dark teal table, coral, yellow, blue and green accents. Quiet, no text.",
+ "items": [
+  {
+   "name": "house",
+   "file": "assets/img/house.png",
+   "size": [
+    436,
+    408
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: small house, coral gable roof, chimney, two rows of lit windows, brown arched door"
+  },
+  {
+   "name": "tree",
+   "file": "assets/img/tree.png",
+   "size": [
+    872,
+    272
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: broad low apple tree with a few red apples, spread over two columns"
+  },
+  {
+   "name": "hill",
+   "file": "assets/img/hill.png",
+   "size": [
+    1308,
+    272
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: two round green hills"
+  },
+  {
+   "name": "meadow",
+   "file": "assets/img/meadow.png",
+   "size": [
+    1308,
+    204
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: low bank with red and cream flowers"
+  },
+  {
+   "name": "ridge",
+   "file": "assets/img/ridge.png",
+   "size": [
+    1308,
+    272
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: long lilac mountain ridge"
+  },
+  {
+   "name": "snow",
+   "file": "assets/img/snow.png",
+   "size": [
+    1308,
+    272
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: blue mountains with snow caps"
+  },
+  {
+   "name": "tower",
+   "file": "assets/img/tower.png",
+   "size": [
+    436,
+    476
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: slim round tower, blue cone roof, small red flag"
+  },
+  {
+   "name": "bridge",
+   "file": "assets/img/bridge.png",
+   "size": [
+    1308,
+    204
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: stone bridge with three arches"
+  },
+  {
+   "name": "wave",
+   "file": "assets/img/wave.png",
+   "size": [
+    1308,
+    204
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: row of curling blue waves"
+  },
+  {
+   "name": "swell",
+   "file": "assets/img/swell.png",
+   "size": [
+    1308,
+    204
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: longer teal waves"
+  },
+  {
+   "name": "farsea",
+   "file": "assets/img/farsea.png",
+   "size": [
+    1308,
+    272
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: tall dark blue sea with small waves on top"
+  },
+  {
+   "name": "boat",
+   "file": "assets/img/boat.png",
+   "size": [
+    436,
+    272
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: small sailing boat, red and cream sails"
+  },
+  {
+   "name": "wolf",
+   "file": "assets/img/wolf.png",
+   "size": [
+    436,
+    272
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: grey wolf's head and shoulders, yellow eyes, more shy than fierce"
+  },
+  {
+   "name": "door",
+   "file": "assets/img/door.png",
+   "size": [
+    1308,
+    272
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: low stone wall with a big arched wooden double door"
+  },
+  {
+   "name": "wall",
+   "file": "assets/img/wall.png",
+   "size": [
+    1308,
+    204
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: town wall with battlements"
+  },
+  {
+   "name": "turret",
+   "file": "assets/img/turret.png",
+   "size": [
+    436,
+    272
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: corner turret with a violet cone roof"
+  },
+  {
+   "name": "keep",
+   "file": "assets/img/keep.png",
+   "size": [
+    436,
+    408
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: castle keep, three coral roofs, lit windows"
+  },
+  {
+   "name": "moon",
+   "file": "assets/img/moon.png",
+   "size": [
+    436,
+    408
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: round smiling moon on a paper stick"
+  },
+  {
+   "name": "child",
+   "file": "assets/img/child.png",
+   "size": [
+    436,
+    272
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: child in a red jumper behind a lit window"
+  },
+  {
+   "name": "cabin",
+   "file": "assets/img/cabin.png",
+   "size": [
+    872,
+    272
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: wooden mountain cabin with snow on the roof"
+  },
+  {
+   "name": "inn",
+   "file": "assets/img/inn.png",
+   "size": [
+    872,
+    272
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: half-timbered inn with snow on the roof"
+  },
+  {
+   "name": "stage",
+   "file": "assets/img/stage.png",
+   "size": [
+    1308,
+    136
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: theatre stage front with footlights"
+  },
+  {
+   "name": "curtain",
+   "file": "assets/img/curtain.png",
+   "size": [
+    436,
+    272
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: left half of a red theatre curtain, tied back"
+  },
+  {
+   "name": "scene",
+   "file": "assets/img/scene.png",
+   "size": [
+    1308,
+    408
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: painted night town backdrop with moon and stars"
+  },
+  {
+   "name": "whale",
+   "file": "assets/img/whale.png",
+   "size": [
+    436,
+    272
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: dark blue whale's head with a spout"
+  },
+  {
+   "name": "gate",
+   "file": "assets/img/gate.png",
+   "size": [
+    436,
+    272
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: great arched gate with green doors"
+  },
+  {
+   "name": "wicket",
+   "file": "assets/img/wicket.png",
+   "size": [
+    436,
+    272
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pop-up book piece seen straight from the front, standing on its lower edge, thick white paper with a white die-cut hem, ink line and watercolour, transparent background: small lit arched doorway in which a wolf reads a red book"
+  },
+  {
+   "name": "table",
+   "file": "assets/img/table.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "old dark teal painted wooden table from above, a band of window light from the left, calm"
+  },
+  {
+   "name": "page",
+   "file": "assets/img/page.png",
+   "size": [
+    1340,
+    424
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "cream paper lying flat, darker at the fold, two dashed lines"
+  },
+  {
+   "name": "back",
+   "file": "assets/img/back.png",
+   "size": [
+    1340,
+    832
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "cream paper page standing up, plain"
+  },
+  {
+   "name": "cover",
+   "file": "assets/img/cover.png",
+   "size": [
+    1368,
+    844
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "red linen book cover with a thin gold frame"
+  },
+  {
+   "name": "jia",
+   "file": "assets/img/jia.png",
+   "size": [
+    360,
+    420
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "girl of seven, short black hair with a small green leaf in it, yellow jumper, happy, head and shoulders, ink and watercolour"
+  },
+  {
+   "name": "grandpa",
+   "file": "assets/img/grandpa.png",
+   "size": [
+    360,
+    420
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "old book maker, white beard, round glasses, green coat, a pencil behind the ear, ink and watercolour"
+  },
+  {
+   "name": "shade",
+   "file": "assets/img/shade.png",
+   "size": [
+    440,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "soft shadow of a card, black fading downwards"
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    180,
+    216
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "white paper hand pointing up"
+  },
+  {
+   "name": "needle",
+   "file": "assets/img/needle.png",
+   "size": [
+    200,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "book binder's needle lying flat"
+  },
+  {
+   "name": "book0",
+   "file": "assets/img/book0.png",
+   "size": [
+    420,
+    560
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small red linen book from above, gold frame, empty title"
+  },
+  {
+   "name": "book1",
+   "file": "assets/img/book1.png",
+   "size": [
+    420,
+    560
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small blue linen book from above, gold frame, empty title"
+  },
+  {
+   "name": "book2",
+   "file": "assets/img/book2.png",
+   "size": [
+    420,
+    560
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small ochre linen book from above, gold frame, empty title"
+  },
+  {
+   "name": "book3",
+   "file": "assets/img/book3.png",
+   "size": [
+    420,
+    560
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small dark green linen book from above, gold frame, empty title"
+  },
+  {
+   "name": "book4",
+   "file": "assets/img/book4.png",
+   "size": [
+    420,
+    560
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small violet linen book from above, gold frame, empty title"
+  },
+  {
+   "name": "knob",
+   "file": "assets/img/knob.png",
+   "size": [
+    176,
+    176
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "round brass knob from above with two dark arrows up and down"
+  },
+  {
+   "name": "grab-h",
+   "file": "assets/img/grab-h.png",
+   "size": [
+    152,
+    152
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "round cream button, dark rim, coral arrows up and down"
+  },
+  {
+   "name": "grab-d",
+   "file": "assets/img/grab-d.png",
+   "size": [
+    152,
+    152
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "round pale blue button, dark rim, blue arrows pointing apart from a middle line"
+  },
+  {
+   "name": "pause",
+   "file": "assets/img/pause.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "flat dark ink icon, thick clean strokes, transparent, no text: pause"
+  },
+  {
+   "name": "updown",
+   "file": "assets/img/updown.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "flat dark ink icon, thick clean strokes, transparent, no text: arrows up and down"
+  },
+  {
+   "name": "inout",
+   "file": "assets/img/inout.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "flat dark ink icon, thick clean strokes, transparent, no text: arrows away from a line"
+  },
+  {
+   "name": "done",
+   "file": "assets/img/done.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "flat dark ink icon, thick clean strokes, transparent, no text: check mark"
+  },
+  {
+   "name": "turn",
+   "file": "assets/img/turn.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "flat dark ink icon, thick clean strokes, transparent, no text: page turning"
+  },
+  {
+   "name": "photo",
+   "file": "assets/img/photo.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "flat dark ink icon, thick clean strokes, transparent, no text: camera"
+  },
+  {
+   "name": "side",
+   "file": "assets/img/side.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "flat dark ink icon, thick clean strokes, transparent, no text: arrows left and right"
+  },
+  {
+   "name": "bin",
+   "file": "assets/img/bin.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "flat dark ink icon, thick clean strokes, transparent, no text: bin"
+  },
+  {
+   "name": "tint",
+   "file": "assets/img/tint.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "coral drop of paint with a dark outline"
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    1280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "An open pop-up book on a dark teal wooden table, a paper town with a castle and a town wall rising from its cream pages, behind the gate two yellow eyes; window light from the left; space for a title above."
+  }
+ ]
+}
