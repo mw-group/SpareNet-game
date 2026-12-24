@@ -5,16 +5,16 @@
 | 0711 | hole-you-cut | 洞有多大 | The Hole You Cut | あけた穴のぶんだけ | horror | small | 冰上小屋的十二夜。洞锯得多大，就能上来多大的鱼，也能上来多大的别的东西。冰自己会合拢，肚子不会等。 |
 | 0712 | two-paces-short | 少了两步 | Two Paces Short | 二歩たりない | horror | medium | 外墙量是二十四步，里面的房间加起来只有二十二步。白天用脚步量出墙里那两步在哪儿，天黑前选一间不挨着它的屋子睡。 |
 | 0713 | not-the-warmest | 别做最暖的那个 | Not the Warmest Thing | いちばん温かいのは、だれ | horror | small | 停电的雪山旅馆里，它总往最暖的东西走去。人有三十六度。烧水、焐石头、点炉子，让别的东西比你暖，自己又不能冻坏。 |
-| 0714 | keep-it-talking | 别让屋子静下来 | Keep the House Talking | しずかにさせないで | horror | medium | 一到四人同屏。屋里太静，楼下的那位就上一级台阶；太吵，楼上的那位就翻身。水壶、收音机、木地板都会慢慢没声，要轮着把声音续上。 |
+| 0714 | keep-it-talking | 别让屋子静下来 | Keep the House Talking | しずかにさせないで | horror | small | 一到四人同屏。屋里太静，楼下的那位就上一级台阶；太吵，楼上的那位就翻身。水壶、收音机、木地板都会慢慢没声，要轮着把声音续上。 |
 | 0715 | chop-a-tune | 切成一首歌 | Chop a Tune | 切ってうたって | rhythm | small | 不是按拍子点：听一句节奏，把一根萝卜切成那样的长短，下锅时它会照你切的样子唱出来。时间变成尺寸。 |
 | 0716 | early-is-on-time | 早一点才正好 | Early Is On Time | 早打ちの岸 | rhythm | medium | 鼓在湖上，听众在岸上，声音走得慢。船越漂越远，就要打得越早，让每一声都在同一刻上岸。 |
 | 0717 | slower-slower | 越拍越慢 | Slower, Slower | だんだんゆっくり | rhythm | small | 没有谱子，拍子是你定的，怀里的小家伙跟着你呼吸。一点一点慢下来，慢得太急它会醒，太缓天就亮了。 |
 | 0718 | between-the-cries | 叫卖声的缝 | Between the Cries | 売り声のすきま | rhythm | small | 早市上人人都在吆喝。听清一圈里哪里空着，从手上挑一句长短正好的，喊进那道缝里。 |
 | 0719 | seconds-to-the-quake | 数到第二下 | Count to the Second Wave | ふたつめの波まで | educational | medium | 地震先来一下轻的，再来一下重的，中间隔几秒就知道多远。三个站画三个圈找到它，再赶在第二下之前告诉来得及的地方。 |
-| 0720 | only-what-matters | 只翻要紧的 | Turn Only What Matters | めくるのは、どれ | educational | small | 庙会门口有一条规矩，面前几个人各只露出一半。要确认没人犯规，最少得问谁？多问一个，队伍就长一截。 |
+| 0720 | only-what-matters | 只翻要紧的 | Turn Only What Matters | めくるのは、どれ | educational | small | 妖怪旅馆每晚挂一条规矩，门口的客人各只露出一半。要确认没人犯规，最少得问谁？问多了客人皱眉，问漏了一地毛。 |
 
 标签：survival（0711、0713）、realistic（0712、0713）、pixel（0711）、multi 和 coop（0714）。
-small 六款：0711、0713、0715、0717、0718、0720。
+small 七款：0711、0713、0714、0715、0717、0718、0720（0714 原写 medium，内容写完只有一个多小时，改成 small）。
 
 和已有的比过：0208 是提灯看脸，0209 是数人，0210 是绳子的回音，都不靠尺寸、步数或冷热；0803 是几个周期并着管，0718 是往空处放长短；1006 是在地上摆声音的远近，0716 是在移动里提前打；0410、0710 讲可能性和抽样，0720 讲怎样算查过了。
 0713 原来想写“一屋子气”，和 04 的《气在楼上》撞了，换成现在这款。
