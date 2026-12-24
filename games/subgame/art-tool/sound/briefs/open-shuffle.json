@@ -1,0 +1,141 @@
+{
+ "title": "The Open Shuffle",
+ "game": "A solitaire card game at a stall in a night market. Twelve cards lie face up; one shuffle a turn, and the three cards in front must be what the guest asked for. A street takes seven to ten minutes, most of it quiet thinking.",
+ "player": "Someone who likes to turn a small puzzle over in the head, on a sofa or on a train, often for only two or three guests.",
+ "mood": "A warm evening among lights and people who have time. A craft shown openly, with a wink; tension only in the breath before the cards fall.",
+ "music": [
+  {
+   "name": "evening",
+   "seconds": 90,
+   "what": "At the table. The market is close by but somebody is concentrating here: warm, light on its feet, with room in it, nothing that pushes. Must bear an hour of thinking, and the fall of the cards must be heard through it.",
+   "zh": "洗牌时"
+  },
+  {
+   "name": "stall",
+   "seconds": 60,
+   "what": "Title, streets, the teacher's stall. The same market with the ears open: livelier, people strolling past, something is being fried.",
+   "zh": "夜市里"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "every button",
+   "what": "A fingertip on a wooden counter.",
+   "zh": "按"
+  },
+  {
+   "name": "move",
+   "seconds": 0.05,
+   "often": "keys going from one button to the next",
+   "what": "The faintest tick.",
+   "zh": "换"
+  },
+  {
+   "name": "tick",
+   "seconds": 0.05,
+   "often": "the cut passes a card, many times in a row",
+   "what": "The edge of one card slipping past a thumb. Played higher the further back it is, so it must stay clean at any pitch.",
+   "zh": "切口走过一张"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.15,
+   "often": "too few coins, a card already marked",
+   "what": "A short friendly no.",
+   "zh": "不行"
+  },
+  {
+   "name": "flip",
+   "seconds": 0.12,
+   "often": "the other pile goes first, another way of shuffling",
+   "what": "A small packet of cards turned over in the hand.",
+   "zh": "换一叠"
+  },
+  {
+   "name": "gather",
+   "seconds": 0.3,
+   "often": "before every shuffle",
+   "what": "Twelve cards swept together into two hands.",
+   "zh": "收牌"
+  },
+  {
+   "name": "card",
+   "seconds": 0.08,
+   "often": "twelve times in a second and a half",
+   "what": "One stiff card landing on cloth. The first three are heard alone, the rest run together.",
+   "zh": "落一张"
+  },
+  {
+   "name": "wish",
+   "seconds": 0.5,
+   "often": "one wish came true",
+   "what": "A small bright yes.",
+   "zh": "做到一句"
+  },
+  {
+   "name": "three",
+   "seconds": 0.7,
+   "often": "both wishes at once, or more",
+   "what": "The same yes, wider, with a grin: that one was good.",
+   "zh": "两句都做到"
+  },
+  {
+   "name": "star",
+   "seconds": 0.2,
+   "often": "every star that flies to the count, one after the other",
+   "what": "A tiny light being switched on. Played a little higher each time.",
+   "zh": "一颗星"
+  },
+  {
+   "name": "happy",
+   "seconds": 0.8,
+   "often": "a guest is satisfied",
+   "what": "Somebody walks off humming.",
+   "zh": "客人满意"
+  },
+  {
+   "name": "sad",
+   "seconds": 0.6,
+   "often": "a guest is not satisfied",
+   "what": "A polite sigh, no blame.",
+   "zh": "客人失望"
+  },
+  {
+   "name": "out",
+   "seconds": 0.7,
+   "often": "a lamp goes out",
+   "what": "A paper lantern dies down: a breath, then a little less light in the room. Soft, never frightening.",
+   "zh": "灭一盏灯"
+  },
+  {
+   "name": "mark",
+   "seconds": 0.2,
+   "often": "a mark is put on a card",
+   "what": "A small seal pressed firmly on card.",
+   "zh": "做记号"
+  },
+  {
+   "name": "learn",
+   "seconds": 0.8,
+   "often": "a new way of shuffling, a new cloth",
+   "what": "The old teacher nods. Something has been handed over.",
+   "zh": "学会"
+  },
+  {
+   "name": "won",
+   "seconds": 2.2,
+   "often": "a street is done, a riddle solved",
+   "what": "The stall is folded up, the lanterns are still lit, everybody claps on their way home.",
+   "zh": "走完一条街"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.6,
+   "often": "all three lamps are out",
+   "what": "Dark for tonight. Tomorrow the lamps are lit again.",
+   "zh": "灯全灭"
+  }
+ ]
+}

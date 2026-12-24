@@ -1,0 +1,2352 @@
+{
+ "game": "open-shuffle",
+ "style": "Pixel art with clear square pixels (one pixel is three screen units), a night market in exactly twelve colours: near-black blue #0b0b22, night blue #17164a, indigo #2a2a78, violet #5b3a94, lilac #a79fd6, cream #fff3cf, lamp yellow #ffb938, red #ef4a3c, neon pink #ff5fa2, neon turquoise #4fdce6, green #3fae6a, blue #3a72e8. Cards are the brightest thing in every picture. Warm, a little cheeky, no gambling, no letters, no logo, no border. Original design.",
+ "items": [
+  {
+   "name": "lamp-1",
+   "file": "assets/lamp-1.png",
+   "size": [
+    78,
+    102
+   ],
+   "prompt": "A round red paper lantern, lit, warm light inside. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lamp-0",
+   "file": "assets/lamp-0.png",
+   "size": [
+    78,
+    102
+   ],
+   "prompt": "The same lantern, out, dark violet. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "lamp-1",
+   "refUse": "same"
+  },
+  {
+   "name": "star",
+   "file": "assets/star.png",
+   "size": [
+    45,
+    45
+   ],
+   "prompt": "A golden five-pointed star. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "star-0",
+   "file": "assets/star-0.png",
+   "size": [
+    45,
+    45
+   ],
+   "prompt": "The same star, dark violet. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "star",
+   "refUse": "same"
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    54,
+    54
+   ],
+   "prompt": "A round golden coin with a square hole. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "left",
+   "file": "assets/left.png",
+   "size": [
+    48,
+    54
+   ],
+   "prompt": "A cream arrow head to the left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bars",
+   "file": "assets/bars.png",
+   "size": [
+    48,
+    54
+   ],
+   "prompt": "Two upright cream bars: pause. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    54,
+    60
+   ],
+   "prompt": "A small padlock, golden body, lilac bow. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    66,
+    54
+   ],
+   "prompt": "A green tick. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/finger.png",
+   "size": [
+    72,
+    90
+   ],
+   "prompt": "A cream pointing hand, finger up, red cuff. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "again",
+   "file": "assets/again.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A cream arrow bent into a circle. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "plaque",
+   "file": "assets/plaque.png",
+   "size": [
+    120,
+    90
+   ],
+   "prompt": "An empty wooden shop sign, brown. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "plaque-gold",
+   "file": "assets/plaque-gold.png",
+   "size": [
+    120,
+    90
+   ],
+   "prompt": "The same shop sign, wine red with a golden frame and golden corners, empty. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "plaque",
+   "refUse": "same"
+  },
+  {
+   "name": "cut",
+   "file": "assets/cut.png",
+   "size": [
+    12,
+    174
+   ],
+   "prompt": "A thin upright cream bar with a black edge, the place where a row of cards is split. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "grip",
+   "file": "assets/grip.png",
+   "size": [
+    60,
+    48
+   ],
+   "prompt": "A small golden handle with a black double arrow to left and right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "street-0",
+   "file": "assets/street-0.png",
+   "size": [
+    720,
+    1281
+   ],
+   "prompt": "A night market street looking away from us, upright: the end of a bridge; houses left and right with lit windows, neon signs that show shapes only and no writing, strings of lanterns across, dark heads far behind. The lower half stays calm and dark.",
+   "transparent": false
+  },
+  {
+   "name": "street-1",
+   "file": "assets/street-1.png",
+   "size": [
+    720,
+    1281
+   ],
+   "prompt": "A night market street looking away from us, upright: an alley of noodle shops; houses left and right with lit windows, neon signs that show shapes only and no writing, strings of lanterns across, dark heads far behind. The lower half stays calm and dark.",
+   "transparent": false,
+   "ref": "street-0",
+   "refUse": "part"
+  },
+  {
+   "name": "street-2",
+   "file": "assets/street-2.png",
+   "size": [
+    720,
+    1281
+   ],
+   "prompt": "A night market street looking away from us, upright: washing lines above; houses left and right with lit windows, neon signs that show shapes only and no writing, strings of lanterns across, dark heads far behind. The lower half stays calm and dark.",
+   "transparent": false,
+   "ref": "street-0",
+   "refUse": "part"
+  },
+  {
+   "name": "street-3",
+   "file": "assets/street-3.png",
+   "size": [
+    720,
+    1281
+   ],
+   "prompt": "A night market street looking away from us, upright: the foot of a clock tower; houses left and right with lit windows, neon signs that show shapes only and no writing, strings of lanterns across, dark heads far behind. The lower half stays calm and dark.",
+   "transparent": false,
+   "ref": "street-0",
+   "refUse": "part"
+  },
+  {
+   "name": "street-4",
+   "file": "assets/street-4.png",
+   "size": [
+    720,
+    1281
+   ],
+   "prompt": "A night market street looking away from us, upright: second-hand stalls; houses left and right with lit windows, neon signs that show shapes only and no writing, strings of lanterns across, dark heads far behind. The lower half stays calm and dark.",
+   "transparent": false,
+   "ref": "street-0",
+   "refUse": "part"
+  },
+  {
+   "name": "street-5",
+   "file": "assets/street-5.png",
+   "size": [
+    720,
+    1281
+   ],
+   "prompt": "A night market street looking away from us, upright: the front of a theatre; houses left and right with lit windows, neon signs that show shapes only and no writing, strings of lanterns across, dark heads far behind. The lower half stays calm and dark.",
+   "transparent": false,
+   "ref": "street-0",
+   "refUse": "part"
+  },
+  {
+   "name": "street-6",
+   "file": "assets/street-6.png",
+   "size": [
+    720,
+    1281
+   ],
+   "prompt": "A night market street looking away from us, upright: a slope with pigeon lofts; houses left and right with lit windows, neon signs that show shapes only and no writing, strings of lanterns across, dark heads far behind. The lower half stays calm and dark.",
+   "transparent": false,
+   "ref": "street-0",
+   "refUse": "part"
+  },
+  {
+   "name": "street-7",
+   "file": "assets/street-7.png",
+   "size": [
+    720,
+    1281
+   ],
+   "prompt": "A night market street looking away from us, upright: the eve of the lantern festival; houses left and right with lit windows, neon signs that show shapes only and no writing, strings of lanterns across, dark heads far behind. The lower half stays calm and dark.",
+   "transparent": false,
+   "ref": "street-0",
+   "refUse": "part"
+  },
+  {
+   "name": "street-8",
+   "file": "assets/street-8.png",
+   "size": [
+    720,
+    1281
+   ],
+   "prompt": "A night market street looking away from us, upright: the second night of the lantern festival; houses left and right with lit windows, neon signs that show shapes only and no writing, strings of lanterns across, dark heads far behind. The lower half stays calm and dark.",
+   "transparent": false,
+   "ref": "street-0",
+   "refUse": "part"
+  },
+  {
+   "name": "street-9",
+   "file": "assets/street-9.png",
+   "size": [
+    720,
+    1281
+   ],
+   "prompt": "A night market street looking away from us, upright: the stall of the rival across the street; houses left and right with lit windows, neon signs that show shapes only and no writing, strings of lanterns across, dark heads far behind. The lower half stays calm and dark.",
+   "transparent": false,
+   "ref": "street-0",
+   "refUse": "part"
+  },
+  {
+   "name": "cloth-0",
+   "file": "assets/cloth-0.png",
+   "size": [
+    720,
+    900
+   ],
+   "prompt": "A tablecloth straight from above, wine red with small squares, a stitched seam along the upper edge, very calm so that cards stand out.",
+   "transparent": false
+  },
+  {
+   "name": "cloth-1",
+   "file": "assets/cloth-1.png",
+   "size": [
+    720,
+    900
+   ],
+   "prompt": "A tablecloth straight from above, dark green with ripples, a stitched seam along the upper edge, very calm so that cards stand out.",
+   "transparent": false
+  },
+  {
+   "name": "cloth-2",
+   "file": "assets/cloth-2.png",
+   "size": [
+    720,
+    900
+   ],
+   "prompt": "A tablecloth straight from above, blue with small crosses, a stitched seam along the upper edge, very calm so that cards stand out.",
+   "transparent": false
+  },
+  {
+   "name": "cloth-3",
+   "file": "assets/cloth-3.png",
+   "size": [
+    720,
+    900
+   ],
+   "prompt": "A tablecloth straight from above, burnt orange with roof tiles, a stitched seam along the upper edge, very calm so that cards stand out.",
+   "transparent": false
+  },
+  {
+   "name": "cloth-4",
+   "file": "assets/cloth-4.png",
+   "size": [
+    720,
+    900
+   ],
+   "prompt": "A tablecloth straight from above, dark violet with stars, a stitched seam along the upper edge, very calm so that cards stand out.",
+   "transparent": false
+  },
+  {
+   "name": "p0-calm",
+   "file": "assets/p0-calm.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of a cheeky little girl selling candy, black hair in two buns, pink jacket, a red and white lollipop in her hand; waiting, looking at the cards. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p0-glad",
+   "file": "assets/p0-glad.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of a cheeky little girl selling candy, black hair in two buns, pink jacket, a red and white lollipop in her hand; delighted, eyes closed with laughing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "p0-sad",
+   "file": "assets/p0-sad.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of a cheeky little girl selling candy, black hair in two buns, pink jacket, a red and white lollipop in her hand; let down, corners of the mouth down. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p0-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "p1-calm",
+   "file": "assets/p1-calm.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of a dreamy young woman with violet hair and a pink and cream striped umbrella, turquoise blouse; waiting, looking at the cards. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p1-glad",
+   "file": "assets/p1-glad.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of a dreamy young woman with violet hair and a pink and cream striped umbrella, turquoise blouse; delighted, eyes closed with laughing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p1-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "p1-sad",
+   "file": "assets/p1-sad.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of a dreamy young woman with violet hair and a pink and cream striped umbrella, turquoise blouse; let down, corners of the mouth down. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p1-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "p2-calm",
+   "file": "assets/p2-calm.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of a broad noodle cook with a red headband and a cream jacket; waiting, looking at the cards. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p2-glad",
+   "file": "assets/p2-glad.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of a broad noodle cook with a red headband and a cream jacket; delighted, eyes closed with laughing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p2-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "p2-sad",
+   "file": "assets/p2-sad.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of a broad noodle cook with a red headband and a cream jacket; let down, corners of the mouth down. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p2-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "p3-calm",
+   "file": "assets/p3-calm.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of a tired bookkeeper with glasses, lilac shirt, black tie; waiting, looking at the cards. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p3-glad",
+   "file": "assets/p3-glad.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of a tired bookkeeper with glasses, lilac shirt, black tie; delighted, eyes closed with laughing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p3-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "p3-sad",
+   "file": "assets/p3-sad.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of a tired bookkeeper with glasses, lilac shirt, black tie; let down, corners of the mouth down. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p3-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "p4-calm",
+   "file": "assets/p4-calm.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of a grown twin with curly black hair in a green jacket, his much smaller twin in yellow beside him; waiting, looking at the cards. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p4-glad",
+   "file": "assets/p4-glad.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of a grown twin with curly black hair in a green jacket, his much smaller twin in yellow beside him; delighted, eyes closed with laughing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p4-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "p4-sad",
+   "file": "assets/p4-sad.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of a grown twin with curly black hair in a green jacket, his much smaller twin in yellow beside him; let down, corners of the mouth down. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p4-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "p5-calm",
+   "file": "assets/p5-calm.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of a florist in a straw hat, brown hair, green overall with a pink collar; waiting, looking at the cards. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p5-glad",
+   "file": "assets/p5-glad.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of a florist in a straw hat, brown hair, green overall with a pink collar; delighted, eyes closed with laughing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p5-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "p5-sad",
+   "file": "assets/p5-sad.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of a florist in a straw hat, brown hair, green overall with a pink collar; let down, corners of the mouth down. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p5-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "p6-calm",
+   "file": "assets/p6-calm.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of the head of a theatre troupe, black top knot, painted red cheeks, red coat with a golden collar; waiting, looking at the cards. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p6-glad",
+   "file": "assets/p6-glad.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of the head of a theatre troupe, black top knot, painted red cheeks, red coat with a golden collar; delighted, eyes closed with laughing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p6-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "p6-sad",
+   "file": "assets/p6-sad.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of the head of a theatre troupe, black top knot, painted red cheeks, red coat with a golden collar; let down, corners of the mouth down. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p6-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "p7-calm",
+   "file": "assets/p7-calm.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of an old clock mender with grey hair and beard, a magnifying lens on his forehead, blue coat; waiting, looking at the cards. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p7-glad",
+   "file": "assets/p7-glad.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of an old clock mender with grey hair and beard, a magnifying lens on his forehead, blue coat; delighted, eyes closed with laughing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p7-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "p7-sad",
+   "file": "assets/p7-sad.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of an old clock mender with grey hair and beard, a magnifying lens on his forehead, blue coat; let down, corners of the mouth down. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p7-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "p8-calm",
+   "file": "assets/p8-calm.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of a rag-and-bone man with a blue cap, grey beard, brown coat; waiting, looking at the cards. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p8-glad",
+   "file": "assets/p8-glad.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of a rag-and-bone man with a blue cap, grey beard, brown coat; delighted, eyes closed with laughing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p8-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "p8-sad",
+   "file": "assets/p8-sad.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of a rag-and-bone man with a blue cap, grey beard, brown coat; let down, corners of the mouth down. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p8-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "p9-calm",
+   "file": "assets/p9-calm.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of a fortune-teller's pupil with long straight black hair, violet robe; waiting, looking at the cards. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p9-glad",
+   "file": "assets/p9-glad.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of a fortune-teller's pupil with long straight black hair, violet robe; delighted, eyes closed with laughing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p9-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "p9-sad",
+   "file": "assets/p9-sad.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of a fortune-teller's pupil with long straight black hair, violet robe; let down, corners of the mouth down. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p9-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "p10-calm",
+   "file": "assets/p10-calm.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of an old pigeon keeper with white hair, lilac jacket, a white dove on the shoulder; waiting, looking at the cards. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p10-glad",
+   "file": "assets/p10-glad.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of an old pigeon keeper with white hair, lilac jacket, a white dove on the shoulder; delighted, eyes closed with laughing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p10-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "p10-sad",
+   "file": "assets/p10-sad.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of an old pigeon keeper with white hair, lilac jacket, a white dove on the shoulder; let down, corners of the mouth down. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p10-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "p11-calm",
+   "file": "assets/p11-calm.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of the rival from across the street: top hat, thin moustache, black cape with a red lining; waiting, looking at the cards. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p11-glad",
+   "file": "assets/p11-glad.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of the rival from across the street: top hat, thin moustache, black cape with a red lining; delighted, eyes closed with laughing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p11-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "p11-sad",
+   "file": "assets/p11-sad.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of the rival from across the street: top hat, thin moustache, black cape with a red lining; let down, corners of the mouth down. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p11-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "p12-calm",
+   "file": "assets/p12-calm.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of the old teacher: bald, white beard, dark skin, indigo jacket; waiting, looking at the cards. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p12-glad",
+   "file": "assets/p12-glad.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of the old teacher: bald, white beard, dark skin, indigo jacket; delighted, eyes closed with laughing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p12-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "p12-sad",
+   "file": "assets/p12-sad.png",
+   "size": [
+    192,
+    240
+   ],
+   "prompt": "Head and shoulders of the old teacher: bald, white beard, dark skin, indigo jacket; let down, corners of the mouth down. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p12-calm",
+   "refUse": "same"
+  },
+  {
+   "name": "wish-sumup11",
+   "file": "assets/wish-sumup11.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: the number 11 with a red arrow up: this much or more. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-sumup12",
+   "file": "assets/wish-sumup12.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: the number 12 with a red arrow up: this much or more. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-sumup13",
+   "file": "assets/wish-sumup13.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: the number 13 with a red arrow up: this much or more. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-sumup14",
+   "file": "assets/wish-sumup14.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: the number 14 with a red arrow up: this much or more. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-sumto9",
+   "file": "assets/wish-sumto9.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: the number 9 with a blue arrow down: this much or less. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-sumto8",
+   "file": "assets/wish-sumto8.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: the number 8 with a blue arrow down: this much or less. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-sumto7",
+   "file": "assets/wish-sumto7.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: the number 7 with a blue arrow down: this much or less. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-sumis9",
+   "file": "assets/wish-sumis9.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: the number 9 with an equals sign: exactly this much. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-sumis10",
+   "file": "assets/wish-sumis10.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: the number 10 with an equals sign: exactly this much. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-sumis11",
+   "file": "assets/wish-sumis11.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: the number 11 with an equals sign: exactly this much. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-sumis12",
+   "file": "assets/wish-sumis12.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: the number 12 with an equals sign: exactly this much. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-peak",
+   "file": "assets/wish-peak.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: the bar on the middle one is the highest. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-dip",
+   "file": "assets/wish-dip.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: the bar on the middle one is the lowest. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-up",
+   "file": "assets/wish-up.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: the bars grow from left to right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-down",
+   "file": "assets/wish-down.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: the bars shrink from left to right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-run",
+   "file": "assets/wish-run.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: the figures 2, 3, 4. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-pair",
+   "file": "assets/wish-pair.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: two of them carry the same sign. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-three",
+   "file": "assets/wish-three.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: a lantern, a wave and a leaf. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-flush",
+   "file": "assets/wish-flush.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: three times the same shape. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-head0",
+   "file": "assets/wish-head0.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: the first shows a red paper lantern, the other two are empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-tail0",
+   "file": "assets/wish-tail0.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: the last shows a red paper lantern, the other two are empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-two0",
+   "file": "assets/wish-two0.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: two show a red paper lantern, the third is empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-head1",
+   "file": "assets/wish-head1.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: the first shows a blue double wave, the other two are empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-tail1",
+   "file": "assets/wish-tail1.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: the last shows a blue double wave, the other two are empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-two1",
+   "file": "assets/wish-two1.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: two show a blue double wave, the third is empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-head2",
+   "file": "assets/wish-head2.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: the first shows a green leaf, the other two are empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-tail2",
+   "file": "assets/wish-tail2.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: the last shows a green leaf, the other two are empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-two2",
+   "file": "assets/wish-two2.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: two show a green leaf, the third is empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-head3",
+   "file": "assets/wish-head3.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: the first shows a amber crescent moon, the other two are empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-tail3",
+   "file": "assets/wish-tail3.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: the last shows a amber crescent moon, the other two are empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wish-two3",
+   "file": "assets/wish-two3.png",
+   "size": [
+    141,
+    72
+   ],
+   "prompt": "Three small cards side by side as a sign without words: two show a amber crescent moon, the third is empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "way-riffle",
+   "file": "assets/way-riffle.png",
+   "size": [
+    102,
+    90
+   ],
+   "prompt": "Small cards from two piles falling in turn, one golden, one turquoise, one golden. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "way-cut",
+   "file": "assets/way-cut.png",
+   "size": [
+    102,
+    90
+   ],
+   "prompt": "A golden pile of small cards lifted behind a turquoise pile. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "way-pair",
+   "file": "assets/way-pair.png",
+   "size": [
+    102,
+    90
+   ],
+   "prompt": "Small cards from two piles falling two by two, golden, turquoise. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "way-tuck",
+   "file": "assets/way-tuck.png",
+   "size": [
+    102,
+    90
+   ],
+   "prompt": "One golden card with an arrow that leads it to the end of the row. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mark-glow",
+   "file": "assets/mark-glow.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A small golden sun. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mark-any",
+   "file": "assets/mark-any.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Four small squares: red, blue, green, yellow. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mark-end",
+   "file": "assets/mark-end.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A small turquoise anchor. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "suit-0",
+   "file": "assets/suit-0.png",
+   "size": [
+    60,
+    66
+   ],
+   "prompt": "One red paper lantern. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "c01",
+   "file": "assets/c01.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a plain cream card with a thin shadow at its foot: a large red figure 1 in the upper left corner and one large red paper lantern below. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "c01glow",
+   "file": "assets/c01glow.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a golden frame and a small golden sun in the upper right corner: a large red figure 1 in the upper left corner and one large red paper lantern below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c01any",
+   "file": "assets/c01any.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a pink frame and four small squares (red, blue, green, yellow) in the upper right corner: a large red figure 1 in the upper left corner and one large red paper lantern below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c01end",
+   "file": "assets/c01end.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a turquoise frame and a small turquoise anchor in the upper right corner: a large red figure 1 in the upper left corner and one large red paper lantern below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c02",
+   "file": "assets/c02.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a plain cream card with a thin shadow at its foot: a large red figure 2 in the upper left corner and one large red paper lantern below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c02glow",
+   "file": "assets/c02glow.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a golden frame and a small golden sun in the upper right corner: a large red figure 2 in the upper left corner and one large red paper lantern below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c02any",
+   "file": "assets/c02any.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a pink frame and four small squares (red, blue, green, yellow) in the upper right corner: a large red figure 2 in the upper left corner and one large red paper lantern below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c02end",
+   "file": "assets/c02end.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a turquoise frame and a small turquoise anchor in the upper right corner: a large red figure 2 in the upper left corner and one large red paper lantern below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c03",
+   "file": "assets/c03.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a plain cream card with a thin shadow at its foot: a large red figure 3 in the upper left corner and one large red paper lantern below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c03glow",
+   "file": "assets/c03glow.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a golden frame and a small golden sun in the upper right corner: a large red figure 3 in the upper left corner and one large red paper lantern below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c03any",
+   "file": "assets/c03any.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a pink frame and four small squares (red, blue, green, yellow) in the upper right corner: a large red figure 3 in the upper left corner and one large red paper lantern below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c03end",
+   "file": "assets/c03end.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a turquoise frame and a small turquoise anchor in the upper right corner: a large red figure 3 in the upper left corner and one large red paper lantern below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c04",
+   "file": "assets/c04.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a plain cream card with a thin shadow at its foot: a large red figure 4 in the upper left corner and one large red paper lantern below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c04glow",
+   "file": "assets/c04glow.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a golden frame and a small golden sun in the upper right corner: a large red figure 4 in the upper left corner and one large red paper lantern below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c04any",
+   "file": "assets/c04any.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a pink frame and four small squares (red, blue, green, yellow) in the upper right corner: a large red figure 4 in the upper left corner and one large red paper lantern below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c04end",
+   "file": "assets/c04end.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a turquoise frame and a small turquoise anchor in the upper right corner: a large red figure 4 in the upper left corner and one large red paper lantern below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c05",
+   "file": "assets/c05.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a plain cream card with a thin shadow at its foot: a large red figure 5 in the upper left corner and one large red paper lantern below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c05glow",
+   "file": "assets/c05glow.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a golden frame and a small golden sun in the upper right corner: a large red figure 5 in the upper left corner and one large red paper lantern below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c05any",
+   "file": "assets/c05any.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a pink frame and four small squares (red, blue, green, yellow) in the upper right corner: a large red figure 5 in the upper left corner and one large red paper lantern below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c05end",
+   "file": "assets/c05end.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a turquoise frame and a small turquoise anchor in the upper right corner: a large red figure 5 in the upper left corner and one large red paper lantern below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c06",
+   "file": "assets/c06.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a plain cream card with a thin shadow at its foot: a large red figure 6 in the upper left corner and one large red paper lantern below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c06glow",
+   "file": "assets/c06glow.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a golden frame and a small golden sun in the upper right corner: a large red figure 6 in the upper left corner and one large red paper lantern below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c06any",
+   "file": "assets/c06any.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a pink frame and four small squares (red, blue, green, yellow) in the upper right corner: a large red figure 6 in the upper left corner and one large red paper lantern below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c06end",
+   "file": "assets/c06end.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a turquoise frame and a small turquoise anchor in the upper right corner: a large red figure 6 in the upper left corner and one large red paper lantern below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "suit-1",
+   "file": "assets/suit-1.png",
+   "size": [
+    60,
+    66
+   ],
+   "prompt": "One blue double wave. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "c11",
+   "file": "assets/c11.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a plain cream card with a thin shadow at its foot: a large blue figure 1 in the upper left corner and one large blue double wave below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c11glow",
+   "file": "assets/c11glow.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a golden frame and a small golden sun in the upper right corner: a large blue figure 1 in the upper left corner and one large blue double wave below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c11any",
+   "file": "assets/c11any.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a pink frame and four small squares (red, blue, green, yellow) in the upper right corner: a large blue figure 1 in the upper left corner and one large blue double wave below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c11end",
+   "file": "assets/c11end.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a turquoise frame and a small turquoise anchor in the upper right corner: a large blue figure 1 in the upper left corner and one large blue double wave below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c12",
+   "file": "assets/c12.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a plain cream card with a thin shadow at its foot: a large blue figure 2 in the upper left corner and one large blue double wave below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c12glow",
+   "file": "assets/c12glow.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a golden frame and a small golden sun in the upper right corner: a large blue figure 2 in the upper left corner and one large blue double wave below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c12any",
+   "file": "assets/c12any.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a pink frame and four small squares (red, blue, green, yellow) in the upper right corner: a large blue figure 2 in the upper left corner and one large blue double wave below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c12end",
+   "file": "assets/c12end.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a turquoise frame and a small turquoise anchor in the upper right corner: a large blue figure 2 in the upper left corner and one large blue double wave below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c13",
+   "file": "assets/c13.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a plain cream card with a thin shadow at its foot: a large blue figure 3 in the upper left corner and one large blue double wave below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c13glow",
+   "file": "assets/c13glow.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a golden frame and a small golden sun in the upper right corner: a large blue figure 3 in the upper left corner and one large blue double wave below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c13any",
+   "file": "assets/c13any.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a pink frame and four small squares (red, blue, green, yellow) in the upper right corner: a large blue figure 3 in the upper left corner and one large blue double wave below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c13end",
+   "file": "assets/c13end.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a turquoise frame and a small turquoise anchor in the upper right corner: a large blue figure 3 in the upper left corner and one large blue double wave below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c14",
+   "file": "assets/c14.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a plain cream card with a thin shadow at its foot: a large blue figure 4 in the upper left corner and one large blue double wave below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c14glow",
+   "file": "assets/c14glow.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a golden frame and a small golden sun in the upper right corner: a large blue figure 4 in the upper left corner and one large blue double wave below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c14any",
+   "file": "assets/c14any.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a pink frame and four small squares (red, blue, green, yellow) in the upper right corner: a large blue figure 4 in the upper left corner and one large blue double wave below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c14end",
+   "file": "assets/c14end.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a turquoise frame and a small turquoise anchor in the upper right corner: a large blue figure 4 in the upper left corner and one large blue double wave below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c15",
+   "file": "assets/c15.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a plain cream card with a thin shadow at its foot: a large blue figure 5 in the upper left corner and one large blue double wave below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c15glow",
+   "file": "assets/c15glow.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a golden frame and a small golden sun in the upper right corner: a large blue figure 5 in the upper left corner and one large blue double wave below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c15any",
+   "file": "assets/c15any.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a pink frame and four small squares (red, blue, green, yellow) in the upper right corner: a large blue figure 5 in the upper left corner and one large blue double wave below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c15end",
+   "file": "assets/c15end.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a turquoise frame and a small turquoise anchor in the upper right corner: a large blue figure 5 in the upper left corner and one large blue double wave below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c16",
+   "file": "assets/c16.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a plain cream card with a thin shadow at its foot: a large blue figure 6 in the upper left corner and one large blue double wave below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c16glow",
+   "file": "assets/c16glow.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a golden frame and a small golden sun in the upper right corner: a large blue figure 6 in the upper left corner and one large blue double wave below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c16any",
+   "file": "assets/c16any.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a pink frame and four small squares (red, blue, green, yellow) in the upper right corner: a large blue figure 6 in the upper left corner and one large blue double wave below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c16end",
+   "file": "assets/c16end.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a turquoise frame and a small turquoise anchor in the upper right corner: a large blue figure 6 in the upper left corner and one large blue double wave below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "suit-2",
+   "file": "assets/suit-2.png",
+   "size": [
+    60,
+    66
+   ],
+   "prompt": "One green leaf. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "c21",
+   "file": "assets/c21.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a plain cream card with a thin shadow at its foot: a large green figure 1 in the upper left corner and one large green leaf below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c21glow",
+   "file": "assets/c21glow.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a golden frame and a small golden sun in the upper right corner: a large green figure 1 in the upper left corner and one large green leaf below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c21any",
+   "file": "assets/c21any.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a pink frame and four small squares (red, blue, green, yellow) in the upper right corner: a large green figure 1 in the upper left corner and one large green leaf below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c21end",
+   "file": "assets/c21end.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a turquoise frame and a small turquoise anchor in the upper right corner: a large green figure 1 in the upper left corner and one large green leaf below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c22",
+   "file": "assets/c22.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a plain cream card with a thin shadow at its foot: a large green figure 2 in the upper left corner and one large green leaf below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c22glow",
+   "file": "assets/c22glow.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a golden frame and a small golden sun in the upper right corner: a large green figure 2 in the upper left corner and one large green leaf below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c22any",
+   "file": "assets/c22any.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a pink frame and four small squares (red, blue, green, yellow) in the upper right corner: a large green figure 2 in the upper left corner and one large green leaf below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c22end",
+   "file": "assets/c22end.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a turquoise frame and a small turquoise anchor in the upper right corner: a large green figure 2 in the upper left corner and one large green leaf below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c23",
+   "file": "assets/c23.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a plain cream card with a thin shadow at its foot: a large green figure 3 in the upper left corner and one large green leaf below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c23glow",
+   "file": "assets/c23glow.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a golden frame and a small golden sun in the upper right corner: a large green figure 3 in the upper left corner and one large green leaf below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c23any",
+   "file": "assets/c23any.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a pink frame and four small squares (red, blue, green, yellow) in the upper right corner: a large green figure 3 in the upper left corner and one large green leaf below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c23end",
+   "file": "assets/c23end.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a turquoise frame and a small turquoise anchor in the upper right corner: a large green figure 3 in the upper left corner and one large green leaf below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c24",
+   "file": "assets/c24.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a plain cream card with a thin shadow at its foot: a large green figure 4 in the upper left corner and one large green leaf below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c24glow",
+   "file": "assets/c24glow.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a golden frame and a small golden sun in the upper right corner: a large green figure 4 in the upper left corner and one large green leaf below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c24any",
+   "file": "assets/c24any.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a pink frame and four small squares (red, blue, green, yellow) in the upper right corner: a large green figure 4 in the upper left corner and one large green leaf below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c24end",
+   "file": "assets/c24end.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a turquoise frame and a small turquoise anchor in the upper right corner: a large green figure 4 in the upper left corner and one large green leaf below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c25",
+   "file": "assets/c25.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a plain cream card with a thin shadow at its foot: a large green figure 5 in the upper left corner and one large green leaf below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c25glow",
+   "file": "assets/c25glow.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a golden frame and a small golden sun in the upper right corner: a large green figure 5 in the upper left corner and one large green leaf below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c25any",
+   "file": "assets/c25any.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a pink frame and four small squares (red, blue, green, yellow) in the upper right corner: a large green figure 5 in the upper left corner and one large green leaf below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c25end",
+   "file": "assets/c25end.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a turquoise frame and a small turquoise anchor in the upper right corner: a large green figure 5 in the upper left corner and one large green leaf below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c26",
+   "file": "assets/c26.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a plain cream card with a thin shadow at its foot: a large green figure 6 in the upper left corner and one large green leaf below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c26glow",
+   "file": "assets/c26glow.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a golden frame and a small golden sun in the upper right corner: a large green figure 6 in the upper left corner and one large green leaf below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c26any",
+   "file": "assets/c26any.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a pink frame and four small squares (red, blue, green, yellow) in the upper right corner: a large green figure 6 in the upper left corner and one large green leaf below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c26end",
+   "file": "assets/c26end.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a turquoise frame and a small turquoise anchor in the upper right corner: a large green figure 6 in the upper left corner and one large green leaf below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "suit-3",
+   "file": "assets/suit-3.png",
+   "size": [
+    60,
+    66
+   ],
+   "prompt": "One amber crescent moon. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "c31",
+   "file": "assets/c31.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a plain cream card with a thin shadow at its foot: a large amber figure 1 in the upper left corner and one large amber crescent moon below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c31glow",
+   "file": "assets/c31glow.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a golden frame and a small golden sun in the upper right corner: a large amber figure 1 in the upper left corner and one large amber crescent moon below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c31any",
+   "file": "assets/c31any.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a pink frame and four small squares (red, blue, green, yellow) in the upper right corner: a large amber figure 1 in the upper left corner and one large amber crescent moon below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c31end",
+   "file": "assets/c31end.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a turquoise frame and a small turquoise anchor in the upper right corner: a large amber figure 1 in the upper left corner and one large amber crescent moon below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c32",
+   "file": "assets/c32.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a plain cream card with a thin shadow at its foot: a large amber figure 2 in the upper left corner and one large amber crescent moon below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c32glow",
+   "file": "assets/c32glow.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a golden frame and a small golden sun in the upper right corner: a large amber figure 2 in the upper left corner and one large amber crescent moon below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c32any",
+   "file": "assets/c32any.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a pink frame and four small squares (red, blue, green, yellow) in the upper right corner: a large amber figure 2 in the upper left corner and one large amber crescent moon below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c32end",
+   "file": "assets/c32end.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a turquoise frame and a small turquoise anchor in the upper right corner: a large amber figure 2 in the upper left corner and one large amber crescent moon below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c33",
+   "file": "assets/c33.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a plain cream card with a thin shadow at its foot: a large amber figure 3 in the upper left corner and one large amber crescent moon below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c33glow",
+   "file": "assets/c33glow.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a golden frame and a small golden sun in the upper right corner: a large amber figure 3 in the upper left corner and one large amber crescent moon below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c33any",
+   "file": "assets/c33any.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a pink frame and four small squares (red, blue, green, yellow) in the upper right corner: a large amber figure 3 in the upper left corner and one large amber crescent moon below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c33end",
+   "file": "assets/c33end.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a turquoise frame and a small turquoise anchor in the upper right corner: a large amber figure 3 in the upper left corner and one large amber crescent moon below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c34",
+   "file": "assets/c34.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a plain cream card with a thin shadow at its foot: a large amber figure 4 in the upper left corner and one large amber crescent moon below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c34glow",
+   "file": "assets/c34glow.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a golden frame and a small golden sun in the upper right corner: a large amber figure 4 in the upper left corner and one large amber crescent moon below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c34any",
+   "file": "assets/c34any.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a pink frame and four small squares (red, blue, green, yellow) in the upper right corner: a large amber figure 4 in the upper left corner and one large amber crescent moon below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c34end",
+   "file": "assets/c34end.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a turquoise frame and a small turquoise anchor in the upper right corner: a large amber figure 4 in the upper left corner and one large amber crescent moon below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c35",
+   "file": "assets/c35.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a plain cream card with a thin shadow at its foot: a large amber figure 5 in the upper left corner and one large amber crescent moon below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c35glow",
+   "file": "assets/c35glow.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a golden frame and a small golden sun in the upper right corner: a large amber figure 5 in the upper left corner and one large amber crescent moon below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c35any",
+   "file": "assets/c35any.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a pink frame and four small squares (red, blue, green, yellow) in the upper right corner: a large amber figure 5 in the upper left corner and one large amber crescent moon below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c35end",
+   "file": "assets/c35end.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a turquoise frame and a small turquoise anchor in the upper right corner: a large amber figure 5 in the upper left corner and one large amber crescent moon below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c36",
+   "file": "assets/c36.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a plain cream card with a thin shadow at its foot: a large amber figure 6 in the upper left corner and one large amber crescent moon below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c36glow",
+   "file": "assets/c36glow.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a golden frame and a small golden sun in the upper right corner: a large amber figure 6 in the upper left corner and one large amber crescent moon below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c36any",
+   "file": "assets/c36any.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a pink frame and four small squares (red, blue, green, yellow) in the upper right corner: a large amber figure 6 in the upper left corner and one large amber crescent moon below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "c36end",
+   "file": "assets/c36end.png",
+   "size": [
+    108,
+    150
+   ],
+   "prompt": "A playing card seen from the front, a cream card with a turquoise frame and a small turquoise anchor in the upper right corner: a large amber figure 6 in the upper left corner and one large amber crescent moon below. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c01",
+   "refUse": "part"
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "Pixel art, a stall in a night market under strings of lanterns: an old bald teacher with a white beard laughs behind the table, playing cards from two piles fall one by one into a single row on a wine red cloth, all face up (figures with lanterns, waves, leaves and moons). A little candy girl on the left is delighted, a rival with a top hat on the right is annoyed. Three golden stars above the row."
+  }
+ ]
+}
