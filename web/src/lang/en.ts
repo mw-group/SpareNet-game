@@ -998,6 +998,20 @@ export const en = {
   'board.deviceTurn': 'Turn the screen',
   'board.deviceRough': 'The edges of this screen are a rough guess, not a measurement.',
   'board.deviceSafe': 'The dashed line is the safe area: nothing to read or press should lie outside it.',
+  'board.store': 'Store picture',
+  'board.storeNote': 'The picture the lists and the game page show. Always 16:9 (1280×720), whichever way the game is held.',
+  'board.storeWaiting': 'It is drawn together with the art.',
+  'board.storeMissing': 'No store picture was made. You can have one drawn now.',
+  'board.storeWords': 'The picture is drawn from these words. Change them and make it again.',
+  'board.icon': 'Game icon',
+  'board.iconOptional': 'Optional',
+  'board.iconNote': 'A square icon (1024×1024) for the day you export the project. The game runs and can be listed without one.',
+  'board.iconMake': 'Make an icon',
+  'board.make': 'Make it',
+  'board.files': 'Project files',
+  'board.filesNote': 'How the project is laid out. Names and sizes only; the files themselves are not shown here.',
+  'board.filesNone': 'There are no files yet.',
+  'board.filesCount': '{n} files, {size}',
 };
 
 export type Key = keyof typeof en;

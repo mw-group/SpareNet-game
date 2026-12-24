@@ -5,7 +5,7 @@
 // short row below. Curved lines with arrow heads show the order. The program itself is never shown, only what was
 // done to it.
 
-import { Check, CircleAlert, CircleDashed, Code2, Hammer, Lightbulb, Loader, MessageSquareText, Music, Palette, PanelRightClose, PanelRightOpen, Pause, Pencil, Play, RefreshCw, RotateCw, Send, ShieldCheck, StepForward, Undo2, Volume2, type LucideIcon } from 'lucide-react';
+import { AppWindow, Check, CircleAlert, CircleDashed, Code2, File, Folder, Hammer, Image as ImageIcon, Lightbulb, Loader, MessageSquareText, Music, Palette, PanelRightClose, PanelRightOpen, Pause, Pencil, Play, RefreshCw, RotateCw, Send, ShieldCheck, StepForward, Undo2, Volume2, type LucideIcon } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useSession } from '../account';
 import { ApiError, api, errorText } from '../api';
@@ -19,12 +19,14 @@ import { Button, Empty, Modal, Pill, Select, Switch, cx, inputClass, playUrl, to
 import { ERROR_TEXT, eventText, type JobEvent } from './studio';
 
 type Texts = Partial<Record<string, string>>;
-interface Run { id: number; kind: 'generate' | 'edit'; status: 'queued' | 'running' | 'done' | 'failed'; step: string | null; error: string | null; ask: string; redo: { kind: Kind; name: string; use: number | null } | null; costMicro: number; events: JobEvent[] }
+interface Run { id: number; kind: 'generate' | 'edit'; status: 'queued' | 'running' | 'done' | 'failed'; step: string | null; error: string | null; ask: string; redo: { kind: Kind | 'store'; name: string; use: number | null } | null; costMicro: number; events: JobEvent[] }
 type Kind = 'image' | 'sound' | 'music';
+/** The two pictures for the shop window: the wide one every list shows, and the icon nobody has to make. */
+type Shop = 'cover' | 'icon';
 /** An earlier take of a picture or sound that was made again. */
 interface Old { kind: Kind; name: string; k: number; prompt: string; file: string }
 interface Board {
-  game: Game; cover?: boolean; creditMicro: number; jobs: Run[];
+  game: Game; cover?: boolean; icon?: boolean; store?: { cover: string; icon: string }; creditMicro: number; jobs: Run[];
   plan: { title?: Texts; blurb?: Texts; loop?: string; end?: string; score?: string; difficulty?: string; actions: { name?: string; does?: string }[]; scenes: { name?: string; what?: string }[]; pictures?: Item[]; sounds?: Item[] } | null;
   art: { style?: string; view?: string; palette: { hex?: string; role?: string }[]; images: Item[]; sounds: Item[]; music: Item | null } | null;
   assets: { kind: string; name: string; file: string; placeholder?: boolean }[];
@@ -49,7 +51,7 @@ type Stage = (typeof STAGES)[number];
 const GAP = 40, BLOCK = 140, TITLE = 60;
 // Cards that stand one under the other in a column of the first run keep this much air between them.
 const AIR = 48;
-const CARD = { ask: { w: 300, h: 220 }, plan: { w: 360, h: 420 }, art: { w: 340, h: 420 }, code: { w: 340, h: 300 }, build: { w: 340, h: 300 }, review: { w: 300, h: 240 } };
+const CARD = { ask: { w: 300, h: 220 }, plan: { w: 360, h: 420 }, art: { w: 340, h: 420 }, code: { w: 340, h: 300 }, build: { w: 340, h: 300 }, review: { w: 300, h: 240 }, store: { w: 360, h: 312 }, icon: { w: 300, h: 250 } };
 const TILE = { w: 160, h: 170 }, SOUND = { w: 260, h: 56 };
 const TILES_WIDE = 3 * TILE.w + 2 * GAP;
 // The first run stands in columns; its middle column (art, sound, program) is this wide, and pictures stand four in a line inside the art card.
@@ -71,6 +73,50 @@ const rowsOf = (text: string | undefined, width: number, size = 13) => (text ?? 
 const factTall = (text: string | undefined, width: number) => (text ? 8 + 18 + rowsOf(text, width) * LINE_TALL : 0);
 const clamp = (v: number, low: number, high: number) => Math.max(low, Math.min(high, v));
 /** A screen size as its ratio, 540 by 960 as "9:16". */
+const bytesText = (n: number) => (n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(1)} MB`);
+
+/** The project's files as folders and names with their sizes. Nothing here opens: a creator sees the layout, not the contents. */
+function Tree({ files }: { files: { path: string; bytes: number }[] | null }) {
+  const t = useT();
+  // Folders first, then files, each level in order of name; a folder's line comes before what is in it.
+  const rows = useMemo(() => {
+    interface Dir { dirs: Map<string, Dir>; files: { name: string; bytes: number }[] }
+    const root: Dir = { dirs: new Map(), files: [] };
+    for (const f of files ?? []) {
+      const parts = f.path.split('/');
+      let at = root;
+      for (const p of parts.slice(0, -1)) { if (!at.dirs.has(p)) at.dirs.set(p, { dirs: new Map(), files: [] }); at = at.dirs.get(p)!; }
+      at.files.push({ name: parts[parts.length - 1], bytes: f.bytes });
+    }
+    const out: { key: string; name: string; depth: number; bytes: number | null }[] = [];
+    const walk = (d: Dir, depth: number, base: string) => {
+      for (const [name, sub] of [...d.dirs].sort((a, b) => a[0].localeCompare(b[0]))) { out.push({ key: base + name + '/', name, depth, bytes: null }); walk(sub, depth + 1, base + name + '/'); }
+      for (const f of d.files.sort((a, b) => a.name.localeCompare(b.name))) out.push({ key: base + f.name, name: f.name, depth, bytes: f.bytes });
+    };
+    walk(root, 0, '');
+    return out;
+  }, [files]);
+  return (
+    <div className="min-h-0 flex-1 overflow-y-auto p-3 text-[13px]" data-file-tree>
+      <p className="mb-2 text-xs text-mute">{t('board.filesNote')}</p>
+      {files === null ? <Waiting text={t('common.loading')} /> : rows.length === 0 ? <p className="text-dim">{t('board.filesNone')}</p> : (
+        <>
+          <ul>
+            {rows.map((r) => (
+              <li key={r.key} className="flex items-center gap-2 py-1" style={{ paddingLeft: r.depth * 16 }} data-file={r.key}>
+                {r.bytes === null ? <Folder size={15} className="shrink-0 text-pri" /> : <File size={15} className="shrink-0 text-mute" />}
+                <span className={cx('min-w-0 flex-1 truncate', r.bytes === null ? 'font-medium' : 'text-dim')}>{r.name}</span>
+                {r.bytes !== null && <span className="num shrink-0 text-xs text-mute">{bytesText(r.bytes)}</span>}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 border-t border-line pt-2 text-xs text-mute" data-file-total>{t('board.filesCount', { n: files.length, size: bytesText(files.reduce((n, f) => n + f.bytes, 0)) })}</p>
+        </>
+      )}
+    </div>
+  );
+}
+
 /** A size as a ratio people know: 9:16, 4:3; a size that has no short form is counted against a short side of 9 (9:19.6). */
 const ratioOf = (w: number, h: number) => {
   const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
@@ -155,6 +201,9 @@ export function BoardPage({ id }: { id: string }) {
   const [busy, setBusy] = useState(false);
   // The picture or sound that is open in the window where it can be looked at and made again.
   const [shown, setShown] = useState<{ kind: Kind; item: Item } | null>(null);
+  const [shop, setShop] = useState<Shop | null>(null);
+  const tab = useBoards((s) => s.tab), setTab = useBoards((s) => s.setTab);
+  const [tree, setTree] = useState<{ path: string; bytes: number }[] | null>(null);
   const [words, setWords] = useState('');
   const askBox = useRef<HTMLTextAreaElement>(null);
   // The step that is open in the window where it can be read and made again, with the words added to it.
@@ -215,6 +264,14 @@ export function BoardPage({ id }: { id: string }) {
     const timers = [300, 1000, 2500, 5000].map((ms) => setTimeout(say, ms));
     return () => timers.forEach(clearTimeout);
   }, [told, frameTurn]);
+  // The list of files is fetched when its tab is shown, and again whenever a run has changed the game.
+  const done = board?.jobs.filter((j) => j.status === 'done').length ?? 0;
+  useEffect(() => {
+    if (tab !== 'files' || !chat) return;
+    let live = true;
+    api<{ files: { path: string; bytes: number }[] }>(`/studio/games/${id}/tree`).then((r) => { if (live) setTree(r.files); }).catch(() => { if (live) setTree([]); });
+    return () => { live = false; };
+  }, [tab, chat, id, done]);
   // The newest request is kept in view.
   const asked = board?.jobs.length ?? 0;
   useEffect(() => { if (chat && talk.current) talk.current.scrollTop = talk.current.scrollHeight; }, [asked, chat]);
@@ -228,10 +285,10 @@ export function BoardPage({ id }: { id: string }) {
     try { await api(`/studio/games/${id}/edit`, { ask: ask.trim() }); setAsk(''); setTurn((n) => n + 1); }
     catch (e) { toast(errorText(e, t), true); } finally { setBusy(false); }
   }, [ask, id, t]);
-  const again = useCallback(async (what: { kind: Kind; name: string; prompt?: string; use?: number }) => {
+  const again = useCallback(async (what: { kind: Kind | 'store'; name: string; prompt?: string; use?: number }) => {
     if (what.use === undefined && (what.prompt ?? '').trim().length < 4) { toast(t('board.sayHowItShouldBe'), true); return; }
     setBusy(true);
-    try { await api(`/studio/games/${id}/redo`, what); setShown(null); setTurn((n) => n + 1); }
+    try { await api(`/studio/games/${id}/redo`, what); setShown(null); setShop(null); setTurn((n) => n + 1); }
     catch (e) { toast(errorText(e, t), true); } finally { setBusy(false); }
   }, [id, t]);
   const flowDo = useCallback(async (what: Record<string, unknown>) => {
@@ -321,7 +378,7 @@ export function BoardPage({ id }: { id: string }) {
         + [plan.loop, plan.end, plan.difficulty, plan.actions.map((a) => a.does).filter(Boolean).join(' / '), ' '].reduce((n, text) => n + factTall(text, inner(CARD.plan.w)), 0) + 12, 220, 680);
       const artReady = !!art && (!!listed || tone.art === 'done' || stale('art'));
       const artTall = !artReady ? 200 + faultTall('art') : clamp(HEAD_TALL + PAD + factTall(art!.style, inner(COLUMN)) + factTall(art!.view, inner(COLUMN)) + (art!.palette.length ? 38 : 0) + (wanted.length === 0 ? 30 : 0)
-        + (board.cover ? 96 : 0) + groups.reduce((n, g) => n + 34 + Math.ceil(g.items.length / 4) * (MINI + 8), 0) + faultTall('art') + 12, 200, 820);
+        + groups.reduce((n, g) => n + 34 + Math.ceil(g.items.length / 4) * (MINI + 8), 0) + faultTall('art') + 12, 200, 820);
       const codeTall = clamp(HEAD_TALL + PAD + Math.max(1, linesOf('code')) * 26 + 52 + faultTall('code'), 150, 420);
       const buildTall = clamp(HEAD_TALL + PAD + Math.max(1, linesOf('build')) * 26 + 24 + faultTall('build'), 150, 420);
       const soundTall = clamp(49 + 28 + sounds.length * 52, 160, 420);
@@ -357,7 +414,7 @@ export function BoardPage({ id }: { id: string }) {
       nodes.push({ id: k + 'ask', x: X.ask, y, w: CARD.ask.w, h: first ? askTall : CARD.ask.h, tone: 'done', content: (
         <>
           <Head icon={first ? Lightbulb : run.redo ? (run.redo.use === null ? RefreshCw : Undo2) : Pencil} tone="done"
-            title={first ? t('board.idea') : run.redo ? t(run.redo.use === null ? 'board.madeAgain' : 'board.broughtBack', { name: run.redo.name }) : t('board.change', { n: index + 1 })} />
+            title={first ? t('board.idea') : run.redo ? t(run.redo.use === null ? 'board.madeAgain' : 'board.broughtBack', { name: run.redo.kind === 'store' ? t(run.redo.name === 'icon' ? 'board.icon' : 'board.store') : run.redo.name }) : t('board.change', { n: index + 1 })} />
           <Body>
             <div className="whitespace-pre-wrap text-ink">{run.ask}</div>
             <div className="num mt-2 text-xs text-mute" data-run-cost>{t('board.spent', { cost: usd(run.costMicro) })}</div>
@@ -427,7 +484,6 @@ export function BoardPage({ id }: { id: string }) {
                 <Fact label={t('board.view')}>{art.view}</Fact>
                 {art.palette.length > 0 && <div className="mt-2 flex flex-wrap gap-1.5">{art.palette.map((c, i) => <span key={i} title={c.role} className="h-6 w-6 rounded-md border border-line" style={{ background: /^#[0-9a-f]{3,8}$/i.test(c.hex ?? '') ? c.hex : 'transparent' }} />)}</div>}
                 {wanted.length === 0 && <div className="mt-2 text-mute">{t('board.drawnWithShapes')}</div>}
-                {board?.cover && <Fact label={t('board.cover')}><img src={`/api/studio/games/${id}/files/cover.png?v=${stamp}`} alt="" data-cover draggable={false} className="mt-1 aspect-[3/2] h-16 rounded-md border border-line object-cover" /></Fact>}
               </>
             )}
             {groups.map((g) => (
@@ -495,7 +551,7 @@ export function BoardPage({ id }: { id: string }) {
         line('code', 'build');
       }
 
-      let tall = first ? Math.max(Y.plan + planTall, Y.code + codeTall) - y : Math.max(CARD.ask.h, CARD.code.h, tilesTall);
+      let tall = first ? Math.max(Y.plan + planTall + (index === 0 ? AIR + CARD.store.h : 0), Y.code + codeTall) - y : Math.max(CARD.ask.h, CARD.code.h, tilesTall);
       if (index === 0) {
         // The game and its review belong to the whole board, so they stand at the end of the first row; the newest build leads to them.
         const ready = game.playable && lastRun.status !== 'running';
@@ -517,9 +573,40 @@ export function BoardPage({ id }: { id: string }) {
         ) });
         // The game stands under the first build; the build of a later change reaches it from its row.
         edges.push({ from: `r${lastRun.id}-build`, to: 'play', tone: ready ? 'done' : 'wait', down: lastRun.id === run.id });
+        // The store picture hangs under the design: it is drawn from it, together with the art.
+        const coverFailed = !board.cover && run.events.some((e) => e.step === 'art' && e.code === 'cover_failed');
+        const storeTone: Tone = board.cover ? 'done' : coverFailed ? 'bad' : tone.art === 'now' ? 'now' : 'wait';
+        const storeY = first ? Y.plan + planTall + AIR : y + Math.max(CARD.ask.h, CARD.code.h, tilesTall) + AIR;
+        nodes.push({ id: 'store', x: X.plan, y: storeY, ...CARD.store, tone: storeTone, content: (
+          <>
+            <Head icon={ImageIcon} title={t('board.store')} tone={storeTone} right={<span className="num rounded-full bg-soft px-2 py-0.5 text-xs text-dim">16:9</span>} />
+            <Body onOpen={plan ? () => { setShop('cover'); setWords(board.store?.cover ?? ''); } : undefined}>
+              {board.cover
+                ? <img src={`/api/studio/games/${id}/files/cover.png?v=${stamp}`} alt="" data-cover draggable={false} className="aspect-video w-full rounded-lg border border-line object-cover" />
+                : <div className="flex aspect-video w-full items-center justify-center rounded-lg border border-dashed border-line p-3 text-center text-mute" data-cover-none>{t(storeTone === 'now' || !plan || working ? 'board.storeWaiting' : 'board.storeMissing')}</div>}
+            </Body>
+          </>
+        ) });
+        edges.push({ from: k + 'plan', to: 'store', tone: edge(storeTone), down: first });
+        if (!first) tall = Math.max(tall, storeY - y + CARD.store.h);
+        // The icon stands above the review. Nobody has to make one, so nothing waits for it.
+        const iconTone: Tone = board.icon ? 'done' : 'wait';
+        const reviewY = Math.max(Y.play, y + CARD.icon.h + AIR);
+        nodes.push({ id: 'icon', x: X.review, y: reviewY - AIR - CARD.icon.h, ...CARD.icon, tone: iconTone, content: (
+          <>
+            <Head icon={AppWindow} title={t('board.icon')} tone={iconTone} right={<span className="rounded-full bg-soft px-2 py-0.5 text-xs text-dim">{t('board.iconOptional')}</span>} />
+            <Body>
+              {board.icon
+                ? <div className="flex items-center gap-3"><img src={`/api/studio/games/${id}/files/icon.png?v=${stamp}`} alt="" data-icon draggable={false} className="h-24 w-24 shrink-0 rounded-[22%] border border-line object-cover" />
+                  <Button size="sm" disabled={!plan} onClick={() => { setShop('icon'); setWords(board.store?.icon ?? ''); }}><RefreshCw size={15} />{t('board.makeAgain')}</Button></div>
+                : <><div className="text-dim">{t('board.iconNote')}</div>
+                  <Button size="sm" className="mt-3" data-action="make-icon" disabled={!plan || !game.playable} onClick={() => { setShop('icon'); setWords(board.store?.icon ?? ''); }}><AppWindow size={15} />{t('board.iconMake')}</Button></>}
+            </Body>
+          </>
+        ) });
         const reviewable = game.playable && !working && (game.status === 'draft' || game.status === 'rejected' || game.status === 'unlisted');
         const reviewTone = game.status === 'listed' ? 'done' : game.status === 'review' ? 'now' : game.status === 'rejected' ? 'bad' : 'wait';
-        nodes.push({ id: 'review', x: X.review, y: Y.play, ...CARD.review, tone: reviewTone, content: (
+        nodes.push({ id: 'review', x: X.review, y: reviewY, ...CARD.review, tone: reviewTone, content: (
           <>
             <Head icon={ShieldCheck} title={t('board.review')} tone={reviewTone} />
             <Body>
@@ -531,7 +618,7 @@ export function BoardPage({ id }: { id: string }) {
           </>
         ) });
         edges.push({ from: 'play', to: 'review', tone: reviewTone === 'bad' ? 'wait' : reviewTone });
-        tall = Math.max(tall, Y.play - y + playH);
+        tall = Math.max(tall, Y.play - y + playH, reviewY - y + CARD.review.h);
       }
       y += tall + BLOCK;
     }
@@ -591,18 +678,24 @@ export function BoardPage({ id }: { id: string }) {
         {chat ? (
           <aside className="flex w-[360px] shrink-0 flex-col overflow-hidden rounded-2xl border border-line bg-card max-lg:max-h-[70vh] max-lg:w-full" data-board-chat>
             <div className="flex items-center justify-between gap-2 border-b border-line px-3 py-2.5">
-              <span className="font-medium">{t('board.chat')}</span>
+              <div className="flex gap-1" role="tablist">
+                {(['chat', 'files'] as const).map((x) => (
+                  <button key={x} type="button" role="tab" aria-selected={tab === x} onClick={() => setTab(x)} data-tab={x}
+                    className={cx('rounded-lg px-2.5 py-1.5 text-[13px] font-medium', tab === x ? 'bg-pri-s text-ink' : 'text-dim hover:bg-soft hover:text-ink')}>{t(x === 'chat' ? 'board.chat' : 'board.files')}</button>
+                ))}
+              </div>
               <button type="button" aria-label={t('board.chatHide')} title={t('board.chatHide')} onClick={() => setChat(false)} className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-dim hover:bg-soft hover:text-ink" data-action="chat-hide"><PanelRightClose size={17} /></button>
             </div>
+            {tab === 'files' && <Tree files={tree} />}
             {/* Everything that was asked for this game, oldest first: the idea, each step made again, each change. */}
-            <div ref={talk} className="min-h-0 flex-1 space-y-4 overflow-y-auto p-3 text-[13px]" data-chat-list>
+            <div ref={talk} className={cx('min-h-0 flex-1 space-y-4 overflow-y-auto p-3 text-[13px]', tab === 'files' && 'hidden')} data-chat-list>
               {board.jobs.map((run, index) => {
                 const first = run.kind === 'generate';
                 const again = first ? (['plan', 'art', 'sound', 'code'] as const).filter((part) => board.flow.notes[part]) : [];
                 return (
                   <div key={run.id} className="space-y-2" data-chat-run={run.id}>
                     <button type="button" title={t('board.chatShowOnBoard')} onClick={() => see(`r${run.id}-ask`)} className="ml-6 block rounded-2xl rounded-br-md bg-pri-s px-3 py-2 text-left hover:bg-pri/25" data-chat-ask>
-                      <span className="block text-xs text-mute">{first ? t('board.idea') : run.redo ? t(run.redo.use === null ? 'board.madeAgain' : 'board.broughtBack', { name: run.redo.name }) : t('board.change', { n: index + 1 })}</span>
+                      <span className="block text-xs text-mute">{first ? t('board.idea') : run.redo ? t(run.redo.use === null ? 'board.madeAgain' : 'board.broughtBack', { name: run.redo.kind === 'store' ? t(run.redo.name === 'icon' ? 'board.icon' : 'board.store') : run.redo.name }) : t('board.change', { n: index + 1 })}</span>
                       <span className="whitespace-pre-wrap break-words text-ink">{run.ask}</span>
                     </button>
                     {again.map((part) => (
@@ -620,7 +713,7 @@ export function BoardPage({ id }: { id: string }) {
                 );
               })}
             </div>
-            <form className="space-y-2 border-t border-line p-3" onSubmit={(e) => { e.preventDefault(); void send(); }}>
+            <form className={cx('space-y-2 border-t border-line p-3', tab === 'files' && 'hidden')} onSubmit={(e) => { e.preventDefault(); void send(); }}>
               <textarea ref={askBox} value={ask} onChange={(e) => setAsk(e.target.value)} rows={3} maxLength={2000} disabled={working || busy || !board.game.playable} data-board-ask
                 onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(); } }}
                 placeholder={working ? t('board.waitForThisRun') : board.game.playable ? t('board.askForAChange') : t('board.changeAfterFirstBuild')} className={cx(inputClass, 'h-auto w-full resize-none py-2')} />
@@ -658,7 +751,6 @@ export function BoardPage({ id }: { id: string }) {
                   <Fact label={t('board.style')}>{art.style}</Fact>
                   <Fact label={t('board.view')}>{art.view}</Fact>
                   {art.palette.length > 0 && <div className="mt-2 flex flex-wrap gap-1.5">{art.palette.map((c, i) => <span key={i} title={c.role} className="h-6 w-6 rounded-md border border-line" style={{ background: /^#[0-9a-f]{3,8}$/i.test(c.hex ?? '') ? c.hex : 'transparent' }} />)}</div>}
-                  {board?.cover && <Fact label={t('board.cover')}><img src={`/api/studio/games/${id}/files/cover.png?v=${stamp}`} alt="" draggable={false} className="mt-1 aspect-[3/2] w-full max-w-sm rounded-lg border border-line object-cover" /></Fact>}
                   {art.images.length > 0 && (
                     <ul className="mt-3 max-h-[30vh] space-y-2 overflow-y-auto rounded-xl border border-line p-3 text-[13px]">
                       {art.images.map((x) => <li key={x.name}><span className="font-medium text-ink">{x.name}</span> <span className="text-mute">{x.for}</span><div className="text-dim">{x.prompt}</div></li>)}
@@ -688,6 +780,23 @@ export function BoardPage({ id }: { id: string }) {
           </Modal>
         );
       })()}
+      {shop && (
+        <Modal title={t(shop === 'cover' ? 'board.store' : 'board.icon')} onClose={() => setShop(null)} wide footer={<Button onClick={() => setShop(null)}>{t('common.close')}</Button>}>
+          {(shop === 'cover' ? board.cover : board.icon) && (
+            <div className="flex justify-center rounded-xl bg-soft p-4">
+              <img src={`/api/studio/games/${id}/files/${shop}.png?v=${stamp}`} alt="" className={cx('max-h-[36vh] max-w-full object-contain', shop === 'icon' && 'rounded-[22%]')} />
+            </div>
+          )}
+          <p className="mt-3 text-dim">{t(shop === 'cover' ? 'board.storeNote' : 'board.iconNote')}</p>
+          <label className="mt-4 block text-[13px] font-medium" htmlFor="shop-words">{t('board.storeWords')}</label>
+          <textarea id="shop-words" data-shop-words value={words} onChange={(e) => setWords(e.target.value)} rows={6} maxLength={2000} className={cx(inputClass, 'mt-1.5 h-auto w-full resize-y py-2')} />
+          <div className="mt-2 flex flex-wrap items-center gap-3">
+            <Button kind="primary" size="sm" data-action="shop-make" disabled={working || busy} onClick={() => void again({ kind: 'store', name: shop, prompt: words.trim() })}><RefreshCw size={15} />{t((shop === 'cover' ? board.cover : board.icon) ? 'board.makeAgain' : 'board.make')}</Button>
+            <span className="text-[13px] text-dim">{t('board.costPicture', { cost: usd(board.redo.imageMicro) })}</span>
+          </div>
+          {working && <p className="mt-1.5 text-xs text-mute">{t('board.waitForThisRun')}</p>}
+        </Modal>
+      )}
       {shown && (() => {
         const { kind, item } = shown;
         const now = board.assets.find((a) => a.name === item.name && (kind === 'image' ? a.kind === 'image' : a.kind !== 'image'));

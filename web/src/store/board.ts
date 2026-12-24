@@ -16,6 +16,9 @@ interface Boards {
   /** Whether the list of requests stands open beside the canvas. */
   chat: boolean;
   setChat: (chat: boolean) => void;
+  /** What the panel beside the canvas shows: the requests, or the list of the project's files. */
+  tab: 'chat' | 'files';
+  setTab: (tab: 'chat' | 'files') => void;
   /** The screen the game is tried on in the workbench (an id of DEVICES), and whether it is turned from the game's own way up. */
   device: string;
   turned: boolean;
@@ -30,6 +33,8 @@ export const useBoards = create<Boards>()(
       setAuto: (auto) => set({ auto }),
       chat: true,
       setChat: (chat) => set({ chat }),
+      tab: 'chat',
+      setTab: (tab) => set({ tab }),
       device: 'own',
       turned: false,
       setDevice: (device, turned = false) => set({ device, turned }),
