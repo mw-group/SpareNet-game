@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { logPrompt, SETTINGS } from '../server/app.ts';
 import type { Db } from '../server/db.ts';
 import type { Models } from './models.ts';
-import { edit, generate, Stop, type Io, type Note, type Outcome } from './pipeline.ts';
+import { edit, generate, redo, Stop, type Io, type Note, type Outcome } from './pipeline.ts';
 
 export interface WorkerOptions {
   db: Db;
@@ -55,7 +55,7 @@ export function startWorker(o: WorkerOptions) {
   const setting = async (key: string) => String((await db.get(`select value from settings where key = ?`, key))?.value ?? SETTINGS[key].value);
 
   async function run(job: { id: number; user_id: string; game_id: string; kind: 'generate' | 'edit' }): Promise<void> {
-    const asked = await db.get(`select version, body from prompts where job_id = ? and source = 'creator' order by id limit 1`, job.id);
+    const asked = await db.get(`select version, body, step from prompts where job_id = ? and source = 'creator' order by id limit 1`, job.id);
     const game = await db.get(`select category, orientation from games where id = ?`, job.game_id);
     const version = Number(asked?.version ?? 1), words = String(asked?.body ?? '');
     const dir = join(studio, job.game_id), backup = join(studio, '.undo', `${job.game_id}-${job.id}`);
@@ -107,7 +107,10 @@ export function startWorker(o: WorkerOptions) {
     if (job.kind === 'edit' && existsSync(dir)) { mkdirSync(join(studio, '.undo'), { recursive: true }); cpSync(dir, backup, { recursive: true }); }
     let outcome: Outcome | null = null, failure: Stop | null = null;
     try {
-      outcome = job.kind === 'edit' ? await edit(io, { ask: words })
+      // A picture or sound made again is an edit whose request names what to redo, as the site wrote it down.
+      const again = /^redo:(image|sound|music):([a-z0-9][a-z0-9-]{0,39})(?::use:(\d+))?$/.exec(String(asked?.step ?? ''));
+      outcome = again ? await redo(io, { kind: again[1] as 'image' | 'sound' | 'music', name: again[2], prompt: words, use: again[3] ? Number(again[3]) : undefined })
+        : job.kind === 'edit' ? await edit(io, { ask: words })
         : await generate(io, { idea: words, category: String(game?.category ?? 'casual'), orientation: game?.orientation === 'landscape' ? 'landscape' : 'portrait' });
     } catch (e) {
       failure = e instanceof Stop ? e : new Stop('service', (e as Error)?.message ?? String(e));

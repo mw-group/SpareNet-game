@@ -4,7 +4,7 @@
 // the build and the bookkeeping, so nothing here knows about the database or about keys.
 
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { Declined, type Models, type Turn } from './models.ts';
 import { IMAGE_CEILING_MICRO, textCeilingMicro } from './prices.ts';
@@ -53,6 +53,8 @@ interface Art { style: string; palette: unknown[]; view: string; images: ImageAs
 /** A file that exists in the game's assets folder, as the programmer is told about it. */
 export interface Asset { kind: 'image' | 'sound' | 'music'; name: string; file: string; for: string; width?: number; height?: number; seconds?: number }
 export interface Review { verdict: 'pass' | 'reject' | 'unsure'; findings: unknown[]; note: Texts }
+/** An earlier take of a picture or sound, set aside when it was made again: `file` is its place under the game's old/ folder. */
+export interface Old { kind: Asset['kind']; name: string; k: number; prompt: string; file: string }
 export interface Outcome { plan: Plan; assets: Asset[]; review: Review | null; changed: boolean; summary: Texts | null }
 
 const FENCE = '`'.repeat(3);
@@ -438,4 +440,51 @@ export async function edit(io: Io, input: { ask: string }): Promise<Outcome> {
 
   await built(io, plan);
   return { plan, assets, review: await review(io, plan, assets), changed: true, summary: summary() };
+}
+
+/**
+ * One picture or sound made again from changed words, or an earlier take of it brought back. Nothing else is
+ * touched: the program stays as it is and the game is built once more. The take that is replaced is set aside,
+ * so the creator can return to it.
+ */
+export async function redo(io: Io, input: { kind: Asset['kind']; name: string; prompt: string; use?: number }): Promise<Outcome> {
+  const plan = kept<Plan>(io, 'plan.json'), art = kept<Art>(io, 'art.json');
+  const assets = kept<Asset[]>(io, 'assets.json') ?? [];
+  const asset = assets.find((a) => a.kind === input.kind && a.name === input.name);
+  const ask = input.kind === 'image' ? art?.images.find((a) => a.name === input.name) : input.kind === 'sound' ? art?.sounds.find((a) => a.name === input.name) : art?.music?.name === input.name ? art.music : undefined;
+  if (!plan || !art || !asset || !ask) throw new Stop('service', 'this picture or sound is not part of the game on this machine');
+  await io.note({ step: 'plan', code: 'read' });
+
+  const at = join(io.dir, 'assets', asset.file), ext = input.kind === 'image' ? 'png' : 'wav';
+  const olds = kept<Old[]>(io, 'old.json') ?? [];
+  const aside = (k: number) => `${dirname(asset.file)}/${input.name}/${k}.${ext}`;
+  const put = (file: string, bytes: Uint8Array) => { mkdirSync(dirname(join(io.dir, 'old', file)), { recursive: true }); writeFileSync(join(io.dir, 'old', file), bytes); };
+  const seconds = () => Number(((readFileSync(at).length - 44) / 44100).toFixed(2));
+  const before = new Uint8Array(readFileSync(at)), beforePrompt = ask.prompt;
+
+  if (input.use !== undefined) {
+    // The earlier take and the current one change places.
+    const old = olds.find((o) => o.kind === input.kind && o.name === input.name && o.k === input.use);
+    if (!old || !existsSync(join(io.dir, 'old', old.file))) throw new Stop('service', 'this earlier take is not on this machine');
+    copyFileSync(join(io.dir, 'old', old.file), at);
+    put(old.file, before);
+    ask.prompt = old.prompt;
+    old.prompt = beforePrompt;
+  } else {
+    const k = Math.max(0, ...olds.filter((o) => o.kind === input.kind && o.name === input.name).map((o) => o.k)) + 1;
+    put(aside(k), before);
+    olds.push({ kind: input.kind, name: input.name, k, prompt: beforePrompt, file: aside(k) });
+    ask.prompt = input.prompt;
+    const made = input.kind === 'image' ? await pictures(io, [ask as ImageAsk], 'art')
+      : input.kind === 'sound' ? await sounds(io, plan, [ask as SoundAsk], null, 'art') : await sounds(io, plan, [], ask as Art['music'], 'art');
+    if (made.length === 0) throw new Stop('service', `the ${input.kind} "${input.name}" could not be made again`);
+  }
+  if (input.kind !== 'image') asset.seconds = seconds();
+  keep(io, 'art.json', art);
+  keep(io, 'assets.json', assets);
+  keep(io, 'old.json', olds);
+  await io.note({ step: 'art', code: 'redo', data: { kind: input.kind, name: input.name } });
+  await io.note({ step: 'code', code: 'kept' });
+  await built(io, plan);
+  return { plan, assets, review: null, changed: true, summary: null };
 }

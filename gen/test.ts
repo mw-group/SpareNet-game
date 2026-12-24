@@ -21,7 +21,9 @@ const FENCE = '`'.repeat(3);
 async function world(fake: FakeOptions = {}, build?: (id: string, dir: string) => Promise<{ ok: boolean; log: string }>) {
   const db = openLocal(':memory:');
   await seed(db, { demo: true });
-  const deps: Deps = { db, devLogin: true };
+  mkdirSync(join(root, '.data'), { recursive: true });
+  const studio = mkdtempSync(join(root, '.data', 'gen-test-'));
+  const deps: Deps = { db, devLogin: true, studioFile: async (id, file) => (existsSync(join(studio, id, file)) ? new Uint8Array(readFileSync(join(studio, id, file))) : null) };
   const call = async (method: string, path: string, body?: unknown, cookie?: string) => {
     const res = await handle(new Request('http://site.test' + path, { method, body: body === undefined ? undefined : JSON.stringify(body),
       headers: { ...(body === undefined ? {} : { 'content-type': 'application/json' }), ...(cookie ? { cookie } : {}) } }), deps);
@@ -32,8 +34,6 @@ async function world(fake: FakeOptions = {}, build?: (id: string, dir: string) =
     return (res.headers.get('set-cookie') ?? '').split(';')[0];
   };
   // Inside the repository, as the real studio folder is: a game reaches the engine API by a relative path.
-  mkdirSync(join(root, '.data'), { recursive: true });
-  const studio = mkdtempSync(join(root, '.data', 'gen-test-'));
   after(() => rmSync(studio, { recursive: true, force: true }));
   const models = fakeModels(fake);
   const builds: string[] = [];
@@ -226,4 +226,70 @@ test('prices, picture sizes and synthesised sound', () => {
   assert.throws(() => effectWav({ tones: [] }));
   const tune = tuneWav({ bpm: 120, beats: 8, tracks: [{ wave: 'triangle', notes: [[0, 1, 60], [1, 1, 64], [7, 4, 67]] }] });
   assert.equal(tune.length, 44 + 4 * 22050 * 2);
+});
+
+test('one sound is made again from changed words, the old take is kept and can be brought back', async () => {
+  const w = await world();
+  const made = await w.make();
+  const file = join(w.studio, made.id, 'assets', 'sfx', 'catch.wav');
+  const board = async () => (await w.call('GET', `/api/studio/games/${made.id}/board`, undefined, w.creator)).body;
+  const first = (await board()).art.sounds.find((s: any) => s.name === 'catch').prompt as string;
+  const calls = w.models.calls.length;
+
+  // Not for a thing the game does not have, not with empty words, and pictures only when they are switched on.
+  assert.equal((await w.call('POST', `/api/studio/games/${made.id}/redo`, { kind: 'sound', name: 'nothing', prompt: 'a soft bell' }, w.creator)).body.error, 'no_asset');
+  assert.equal((await w.call('POST', `/api/studio/games/${made.id}/redo`, { kind: 'sound', name: 'catch', prompt: '' }, w.creator)).body.error, 'no_ask');
+  assert.equal((await w.call('POST', `/api/studio/games/${made.id}/redo`, { kind: 'sound', name: 'catch', prompt: 'a soft bell' }, w.admin)).status, 404);
+
+  const asked = await w.call('POST', `/api/studio/games/${made.id}/redo`, { kind: 'sound', name: 'catch', prompt: 'a soft bell, higher' }, w.creator);
+  assert.equal(asked.status, 201);
+  // While it waits, a second request for the same game is turned away.
+  assert.equal((await w.call('POST', `/api/studio/games/${made.id}/redo`, { kind: 'sound', name: 'catch', prompt: 'another one' }, w.creator)).body.error, 'busy');
+  assert.equal(await w.worker.once(), true);
+
+  let b = await board();
+  const run = b.jobs[b.jobs.length - 1];
+  assert.equal(run.status, 'done');
+  assert.deepEqual(run.redo, { kind: 'sound', name: 'catch', use: null });
+  assert.ok(run.events.some((e: any) => e.code === 'redo') && run.events.some((e: any) => e.code === 'kept'));
+  // Only the sound was written again: one model call, no program, no review; the game was built once more.
+  assert.deepEqual(w.models.calls.slice(calls).map((c) => c.step), ['sound']);
+  assert.deepEqual(w.builds, [made.id, made.id]);
+  assert.equal(b.art.sounds.find((s: any) => s.name === 'catch').prompt, 'a soft bell, higher');
+  assert.deepEqual(b.old, [{ kind: 'sound', name: 'catch', k: 1, prompt: first, file: 'sfx/catch/1.wav' }]);
+  assert.ok(existsSync(join(w.studio, made.id, 'old', 'sfx', 'catch', '1.wav')) && existsSync(file));
+  assert.ok(existsSync(join(w.studio, '.versions', made.id, 'v2', 'main.ts')));
+  assert.ok(run.costMicro > 0);
+
+  // Back to the first take: no model call at all, the two change places.
+  const back = await w.call('POST', `/api/studio/games/${made.id}/redo`, { kind: 'sound', name: 'catch', use: 1 }, w.creator);
+  assert.equal(back.status, 201);
+  assert.equal(await w.worker.once(), true);
+  b = await board();
+  assert.equal(b.jobs[b.jobs.length - 1].status, 'done');
+  assert.equal(w.models.calls.length, calls + 1);
+  assert.equal(b.art.sounds.find((s: any) => s.name === 'catch').prompt, first);
+  assert.equal(b.old[0].prompt, 'a soft bell, higher');
+  assert.equal(b.jobs[b.jobs.length - 1].costMicro, 0);
+});
+
+test('a picture that cannot be made again leaves the game as it was', async () => {
+  const w = await world();
+  await w.call('POST', '/api/admin/settings', { values: { gen_pictures: 'on' } }, w.admin);
+  const made = await w.make();
+  const file = join(w.studio, made.id, 'assets', 'img', 'star.png');
+  const before = readFileSync(file);
+  // Pictures switched off again: the request is refused before anything is queued.
+  await w.call('POST', '/api/admin/settings', { values: { gen_pictures: 'off' } }, w.admin);
+  assert.equal((await w.call('POST', `/api/studio/games/${made.id}/redo`, { kind: 'image', name: 'star', prompt: 'a blue star' }, w.creator)).body.error, 'no_pictures');
+  await w.call('POST', '/api/admin/settings', { values: { gen_pictures: 'on' } }, w.admin);
+  assert.equal((await w.call('POST', `/api/studio/games/${made.id}/redo`, { kind: 'image', name: 'star', prompt: 'a blue star' }, w.creator)).status, 201);
+  // Switched off between the request and the run: the picture cannot be made, the run fails, nothing changed.
+  await w.call('POST', '/api/admin/settings', { values: { gen_pictures: 'off' } }, w.admin);
+  assert.equal(await w.worker.once(), true);
+  const b = (await w.call('GET', `/api/studio/games/${made.id}/board`, undefined, w.creator)).body;
+  assert.equal(b.jobs[b.jobs.length - 1].status, 'failed');
+  assert.deepEqual(readFileSync(file), before);
+  assert.deepEqual(b.old, []);
+  assert.ok(!existsSync(join(w.studio, made.id, 'old')));
 });
