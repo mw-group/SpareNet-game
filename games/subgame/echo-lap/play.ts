@@ -12,7 +12,7 @@ import { CHARM, GEAR, TRACK } from './words';
 import { RoadView } from './view';
 
 /** Seconds that a lap of the endless yard may take. */
-export const par = (lap: number): number => Math.max(16.2, 20.6 - 0.12 * lap);
+export const par = (lap: number): number => Math.max(15.5, 20.7 - 0.2 * lap);
 
 export function playScene(ctx: Ctx, data?: { track?: number; quick?: boolean }): void {
   const no = data?.track ?? 0, yard = no >= TRACKS.length, t = yard ? YARD : TRACKS[no], s = new Stage(ctx), p = load(ctx), first = !yard && !p.best[t.name], tries = p.lost[t.name] ?? 0;
@@ -136,7 +136,7 @@ export function playScene(ctx: Ctx, data?: { track?: number; quick?: boolean }):
   };
   const card = (): void => {
     const room = slots(p), mine = owned(p), extra = room > 0 && mine.length > 0, h = extra ? 960 : 700, q = new Panel(s, 660, h), on = L.panel + 1, y = h / 2, name = s.pick(TRACK[t.name][0]);
-    q.add(s.sign(0, y - 66, yard ? name : `${no + 1}. ${name}`, Math.min(58, 580 / s.wide(name + '12. ')), RED, on)); q.text(0, y - 158, s.fold(yard ? s.say('yardHow') : s.pick(TRACK[t.name][1]), 34, 560), 34);
+    q.add(s.sign(0, y - 66, yard ? name : `${no + 1}. ${name}`, Math.min(58, 580 / s.wide(name + '12. ')), RED, on)); q.text(0, y - (yard ? 190 : 158), s.fold(yard ? s.say('yardHow') : s.pick(TRACK[t.name][1]), 34, 560), 34);
     if (yard) q.text(0, y - 300, s.say('yardBest', p.yard), 34); else { const a = s.say('limit', clock(t.limit)), b = p.best[t.name] ? s.say('best', clock(p.best[t.name])) : ''; q.add(s.sheet(0, y - 296, 580, 150, on, '#dff0ea'), s.sign(0, y - (b ? 270 : 296), a, Math.min(56, 540 / s.wide(a)), INK, on + 1)); if (b) q.add(s.text(0, y - 334, b, 32, INK, on + 1)); }
     if (extra) {
       const wear = p.gear.filter((g) => mine.includes(g)).slice(0, room); p.gear = wear; q.text(0, y - 416, `${s.say('gear')}  ${wear.length}/${room}`, 32);
