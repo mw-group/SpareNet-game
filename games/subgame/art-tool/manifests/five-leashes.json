@@ -1,0 +1,854 @@
+{
+ "style": "Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+ "items": [
+  {
+   "name": "cord-0",
+   "file": "assets/img/cord-0.png",
+   "size": [
+    40,
+    80
+   ],
+   "prompt": "A straight piece of thick cord, vertical, off-white with red dots. It leaves the picture at the upper and lower edge in the middle, so that pieces can be put on top of each other. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "under-0",
+   "file": "assets/img/under-0.png",
+   "size": [
+    136,
+    80
+   ],
+   "prompt": "The same cord going in a soft S from the lower left to the upper right: it enters at the lower edge 44 left of the middle and leaves at the upper edge 44 right of it. Colour: off-white with red dots. Thin dark contour. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "over-0",
+   "file": "assets/img/over-0.png",
+   "size": [
+    136,
+    80
+   ],
+   "prompt": "The same S-shaped cord, lying on top of another: a thin cream line and a dark shadow on both sides in its middle part. Colour: off-white with red dots. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "fan-0",
+   "file": "assets/img/fan-0.png",
+   "size": [
+    420,
+    110
+   ],
+   "prompt": "The same cord from the middle of the lower edge to its lane at the upper edge, soft S. Lane 1 of 5, lanes are 88 apart. Colour: off-white with red dots. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cord-1",
+   "file": "assets/img/cord-1.png",
+   "size": [
+    40,
+    80
+   ],
+   "prompt": "A straight piece of thick cord, vertical, sky blue with white bars. It leaves the picture at the upper and lower edge in the middle, so that pieces can be put on top of each other. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "under-1",
+   "file": "assets/img/under-1.png",
+   "size": [
+    136,
+    80
+   ],
+   "prompt": "The same cord going in a soft S from the lower left to the upper right: it enters at the lower edge 44 left of the middle and leaves at the upper edge 44 right of it. Colour: sky blue with white bars. Thin dark contour. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "over-1",
+   "file": "assets/img/over-1.png",
+   "size": [
+    136,
+    80
+   ],
+   "prompt": "The same S-shaped cord, lying on top of another: a thin cream line and a dark shadow on both sides in its middle part. Colour: sky blue with white bars. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "fan-1",
+   "file": "assets/img/fan-1.png",
+   "size": [
+    420,
+    110
+   ],
+   "prompt": "The same cord from the middle of the lower edge to its lane at the upper edge, soft S. Lane 2 of 5, lanes are 88 apart. Colour: sky blue with white bars. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cord-2",
+   "file": "assets/img/cord-2.png",
+   "size": [
+    40,
+    80
+   ],
+   "prompt": "A straight piece of thick cord, vertical, plain leaf green with one light line. It leaves the picture at the upper and lower edge in the middle, so that pieces can be put on top of each other. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "under-2",
+   "file": "assets/img/under-2.png",
+   "size": [
+    136,
+    80
+   ],
+   "prompt": "The same cord going in a soft S from the lower left to the upper right: it enters at the lower edge 44 left of the middle and leaves at the upper edge 44 right of it. Colour: plain leaf green with one light line. Thin dark contour. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "over-2",
+   "file": "assets/img/over-2.png",
+   "size": [
+    136,
+    80
+   ],
+   "prompt": "The same S-shaped cord, lying on top of another: a thin cream line and a dark shadow on both sides in its middle part. Colour: plain leaf green with one light line. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "fan-2",
+   "file": "assets/img/fan-2.png",
+   "size": [
+    420,
+    110
+   ],
+   "prompt": "The same cord from the middle of the lower edge to its lane at the upper edge, soft S. Lane 3 of 5, lanes are 88 apart. Colour: plain leaf green with one light line. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cord-3",
+   "file": "assets/img/cord-3.png",
+   "size": [
+    40,
+    80
+   ],
+   "prompt": "A straight piece of thick cord, vertical, orange hemp with slanting dark lines. It leaves the picture at the upper and lower edge in the middle, so that pieces can be put on top of each other. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "under-3",
+   "file": "assets/img/under-3.png",
+   "size": [
+    136,
+    80
+   ],
+   "prompt": "The same cord going in a soft S from the lower left to the upper right: it enters at the lower edge 44 left of the middle and leaves at the upper edge 44 right of it. Colour: orange hemp with slanting dark lines. Thin dark contour. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "over-3",
+   "file": "assets/img/over-3.png",
+   "size": [
+    136,
+    80
+   ],
+   "prompt": "The same S-shaped cord, lying on top of another: a thin cream line and a dark shadow on both sides in its middle part. Colour: orange hemp with slanting dark lines. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "fan-3",
+   "file": "assets/img/fan-3.png",
+   "size": [
+    420,
+    110
+   ],
+   "prompt": "The same cord from the middle of the lower edge to its lane at the upper edge, soft S. Lane 4 of 5, lanes are 88 apart. Colour: orange hemp with slanting dark lines. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cord-4",
+   "file": "assets/img/cord-4.png",
+   "size": [
+    40,
+    80
+   ],
+   "prompt": "A straight piece of thick cord, vertical, wide violet band with pale stitches. It leaves the picture at the upper and lower edge in the middle, so that pieces can be put on top of each other. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "under-4",
+   "file": "assets/img/under-4.png",
+   "size": [
+    136,
+    80
+   ],
+   "prompt": "The same cord going in a soft S from the lower left to the upper right: it enters at the lower edge 44 left of the middle and leaves at the upper edge 44 right of it. Colour: wide violet band with pale stitches. Thin dark contour. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "over-4",
+   "file": "assets/img/over-4.png",
+   "size": [
+    136,
+    80
+   ],
+   "prompt": "The same S-shaped cord, lying on top of another: a thin cream line and a dark shadow on both sides in its middle part. Colour: wide violet band with pale stitches. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "fan-4",
+   "file": "assets/img/fan-4.png",
+   "size": [
+    420,
+    110
+   ],
+   "prompt": "The same cord from the middle of the lower edge to its lane at the upper edge, soft S. Lane 5 of 5, lanes are 88 apart. Colour: wide violet band with pale stitches. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "run-0-0",
+   "file": "assets/img/run-0-0.png",
+   "size": [
+    110,
+    150
+   ],
+   "prompt": "Seen exactly from above, running up the picture, first stride: Mantou: a small white dog with short legs and pointed ears with a pink inside. Collar. Only this dog. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "run-0-1",
+   "file": "assets/img/run-0-1.png",
+   "size": [
+    110,
+    150
+   ],
+   "prompt": "Seen exactly from above, running up the picture, second stride, legs the other way round: Mantou: a small white dog with short legs and pointed ears with a pink inside. Collar. Only this dog. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sit-0",
+   "file": "assets/img/sit-0.png",
+   "size": [
+    170,
+    180
+   ],
+   "prompt": "Sitting, seen from the front, calm closed mouth: Mantou: a small white dog with short legs and pointed ears with a pink inside. Collar with a round yellow tag. Only this dog. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "glad-0",
+   "file": "assets/img/glad-0.png",
+   "size": [
+    170,
+    180
+   ],
+   "prompt": "Sitting, seen from the front, laughing with the tongue out, eyes closed, tail up: Mantou: a small white dog with short legs and pointed ears with a pink inside. Collar with a round yellow tag. Only this dog. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "run-1-0",
+   "file": "assets/img/run-1-0.png",
+   "size": [
+    110,
+    150
+   ],
+   "prompt": "Seen exactly from above, running up the picture, first stride: Tiaotiao: a slim yellow dog with long legs and long hanging ears. Collar. Only this dog. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "run-1-1",
+   "file": "assets/img/run-1-1.png",
+   "size": [
+    110,
+    150
+   ],
+   "prompt": "Seen exactly from above, running up the picture, second stride, legs the other way round: Tiaotiao: a slim yellow dog with long legs and long hanging ears. Collar. Only this dog. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sit-1",
+   "file": "assets/img/sit-1.png",
+   "size": [
+    170,
+    180
+   ],
+   "prompt": "Sitting, seen from the front, calm closed mouth: Tiaotiao: a slim yellow dog with long legs and long hanging ears. Collar with a round yellow tag. Only this dog. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "glad-1",
+   "file": "assets/img/glad-1.png",
+   "size": [
+    170,
+    180
+   ],
+   "prompt": "Sitting, seen from the front, laughing with the tongue out, eyes closed, tail up: Tiaotiao: a slim yellow dog with long legs and long hanging ears. Collar with a round yellow tag. Only this dog. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "run-2-0",
+   "file": "assets/img/run-2-0.png",
+   "size": [
+    110,
+    150
+   ],
+   "prompt": "Seen exactly from above, running up the picture, first stride: Old General: a grey dog with pointed ears, white eyebrows and a white beard. Collar. Only this dog. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "run-2-1",
+   "file": "assets/img/run-2-1.png",
+   "size": [
+    110,
+    150
+   ],
+   "prompt": "Seen exactly from above, running up the picture, second stride, legs the other way round: Old General: a grey dog with pointed ears, white eyebrows and a white beard. Collar. Only this dog. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sit-2",
+   "file": "assets/img/sit-2.png",
+   "size": [
+    170,
+    180
+   ],
+   "prompt": "Sitting, seen from the front, calm closed mouth: Old General: a grey dog with pointed ears, white eyebrows and a white beard. Collar with a round yellow tag. Only this dog. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "glad-2",
+   "file": "assets/img/glad-2.png",
+   "size": [
+    170,
+    180
+   ],
+   "prompt": "Sitting, seen from the front, laughing with the tongue out, eyes closed, tail up: Old General: a grey dog with pointed ears, white eyebrows and a white beard. Collar with a round yellow tag. Only this dog. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "run-3-0",
+   "file": "assets/img/run-3-0.png",
+   "size": [
+    110,
+    150
+   ],
+   "prompt": "Seen exactly from above, running up the picture, first stride: Shuangxi: a black and white spotted dog with hanging black ears, one eye in a black patch. Collar. Only this dog. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "run-3-1",
+   "file": "assets/img/run-3-1.png",
+   "size": [
+    110,
+    150
+   ],
+   "prompt": "Seen exactly from above, running up the picture, second stride, legs the other way round: Shuangxi: a black and white spotted dog with hanging black ears, one eye in a black patch. Collar. Only this dog. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sit-3",
+   "file": "assets/img/sit-3.png",
+   "size": [
+    170,
+    180
+   ],
+   "prompt": "Sitting, seen from the front, calm closed mouth: Shuangxi: a black and white spotted dog with hanging black ears, one eye in a black patch. Collar with a round yellow tag. Only this dog. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "glad-3",
+   "file": "assets/img/glad-3.png",
+   "size": [
+    170,
+    180
+   ],
+   "prompt": "Sitting, seen from the front, laughing with the tongue out, eyes closed, tail up: Shuangxi: a black and white spotted dog with hanging black ears, one eye in a black patch. Collar with a round yellow tag. Only this dog. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "run-4-0",
+   "file": "assets/img/run-4-0.png",
+   "size": [
+    110,
+    150
+   ],
+   "prompt": "Seen exactly from above, running up the picture, first stride: Dafu: a big round brown dog with hanging ears. Collar. Only this dog. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "run-4-1",
+   "file": "assets/img/run-4-1.png",
+   "size": [
+    110,
+    150
+   ],
+   "prompt": "Seen exactly from above, running up the picture, second stride, legs the other way round: Dafu: a big round brown dog with hanging ears. Collar. Only this dog. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sit-4",
+   "file": "assets/img/sit-4.png",
+   "size": [
+    170,
+    180
+   ],
+   "prompt": "Sitting, seen from the front, calm closed mouth: Dafu: a big round brown dog with hanging ears. Collar with a round yellow tag. Only this dog. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "glad-4",
+   "file": "assets/img/glad-4.png",
+   "size": [
+    170,
+    180
+   ],
+   "prompt": "Sitting, seen from the front, laughing with the tongue out, eyes closed, tail up: Dafu: a big round brown dog with hanging ears. Collar with a round yellow tag. Only this dog. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lu-0",
+   "file": "assets/img/lu-0.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "Xiao Lu seen from above, running up the picture, left foot in front, left hand stretched forward holding loops, blue rucksack. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lu-1",
+   "file": "assets/img/lu-1.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "The same with the right foot in front. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-lu",
+   "file": "assets/img/who-lu.png",
+   "size": [
+    150,
+    200
+   ],
+   "prompt": "Head and shoulders, friendly: Xiao Lu, a young adult with dark shoulder-long hair and a coral hoodie. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-lu-glad",
+   "file": "assets/img/who-lu-glad.png",
+   "size": [
+    150,
+    200
+   ],
+   "prompt": "Head and shoulders, laughing, eyes closed: Xiao Lu, a young adult with dark shoulder-long hair and a coral hoodie. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-qiu",
+   "file": "assets/img/who-qiu.png",
+   "size": [
+    150,
+    200
+   ],
+   "prompt": "Head and shoulders, friendly: Granny Qiu, white hair in a bun, red round glasses, violet dress with yellow dots. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-qiu-glad",
+   "file": "assets/img/who-qiu-glad.png",
+   "size": [
+    150,
+    200
+   ],
+   "prompt": "Head and shoulders, laughing, eyes closed: Granny Qiu, white hair in a bun, red round glasses, violet dress with yellow dots. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-bai",
+   "file": "assets/img/who-bai.png",
+   "size": [
+    150,
+    200
+   ],
+   "prompt": "Head and shoulders, friendly: Old Bai, the park keeper, green cap with a yellow button, green jacket with a yellow badge, white moustache. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-bai-glad",
+   "file": "assets/img/who-bai-glad.png",
+   "size": [
+    150,
+    200
+   ],
+   "prompt": "Head and shoulders, laughing, eyes closed: Old Bai, the park keeper, green cap with a yellow button, green jacket with a yellow badge, white moustache. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-lu-out",
+   "file": "assets/img/who-lu-out.png",
+   "size": [
+    150,
+    220
+   ],
+   "prompt": "Head and shoulders, worn out, hair standing up, eyes closed, crooked mouth: Xiao Lu, a young adult with dark shoulder-long hair and a coral hoodie. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "e-food",
+   "file": "assets/img/e-food.png",
+   "size": [
+    100,
+    90
+   ],
+   "prompt": "A sausage in a bun with mustard. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "e-ball",
+   "file": "assets/img/e-ball.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "A red ball with a cream band. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "e-shade",
+   "file": "assets/img/e-shade.png",
+   "size": [
+    110,
+    100
+   ],
+   "prompt": "A round green tree. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "e-friend",
+   "file": "assets/img/e-friend.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "The face of a pink poodle with a yellow bow. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "e-puddle",
+   "file": "assets/img/e-puddle.png",
+   "size": [
+    110,
+    80
+   ],
+   "prompt": "A blue puddle with two drops above. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "e-cat",
+   "file": "assets/img/e-cat.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "A dark violet cat with big yellow eyes, sitting. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ground",
+   "file": "assets/img/ground.png",
+   "size": [
+    700,
+    960
+   ],
+   "prompt": "A park path seen from above, green felt, wavy sewn edges at the left and right, small felt flowers and leaves only at the outer edges. Calm in the middle. The lower edge must fit the upper edge without a seam. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "gate",
+   "file": "assets/img/gate.png",
+   "size": [
+    560,
+    190
+   ],
+   "prompt": "A park gate from the front: two terracotta posts with yellow balls and a curved orange board between them, empty. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "morning",
+   "file": "assets/img/morning.png",
+   "size": [
+    700,
+    1000
+   ],
+   "prompt": "A warm yellow felt sky with broad paler sun rays from the middle, a green felt hill in the lower half, flowers at its sides. Calm in the middle. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "board",
+   "file": "assets/img/board.png",
+   "size": [
+    700,
+    1000
+   ],
+   "prompt": "Raspberry red felt with broad quiet horizontal bands, empty. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "dusk",
+   "file": "assets/img/dusk.png",
+   "size": [
+    700,
+    1000
+   ],
+   "prompt": "A blue felt evening sky with a pale moon at the upper right and small stars, a dark green felt meadow in the lower part. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "spot",
+   "file": "assets/img/spot.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "A round dark green felt sign with a cream rim, empty. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "spot-on",
+   "file": "assets/img/spot-on.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "The same with a glowing yellow rim, empty. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ring",
+   "file": "assets/img/ring.png",
+   "size": [
+    110,
+    90
+   ],
+   "prompt": "A dashed yellow oval ring, empty inside. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ring-pick",
+   "file": "assets/img/ring-pick.png",
+   "size": [
+    120,
+    100
+   ],
+   "prompt": "A plain white oval ring, empty inside. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "glow",
+   "file": "assets/img/glow.png",
+   "size": [
+    120,
+    100
+   ],
+   "prompt": "A soft pale yellow glow. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "puff",
+   "file": "assets/img/puff.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A small pale yellow star with four points. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "whistle",
+   "file": "assets/img/whistle.png",
+   "size": [
+    70,
+    60
+   ],
+   "prompt": "A yellow whistle with a red cord. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "arrow",
+   "file": "assets/img/arrow.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A thick yellow arrow head to the right, dark contour. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "down",
+   "file": "assets/img/down.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A thick yellow arrow head pointing down, dark contour. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "treat",
+   "file": "assets/img/treat.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A piece of dried meat. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "heart",
+   "file": "assets/img/heart.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sewn red felt heart. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "clip",
+   "file": "assets/img/clip.png",
+   "size": [
+    60,
+    90
+   ],
+   "prompt": "A brass snap hook hanging down. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hook",
+   "file": "assets/img/hook.png",
+   "size": [
+    60,
+    50
+   ],
+   "prompt": "A small yellow hook on a round dark red base. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hang-0",
+   "file": "assets/img/hang-0.png",
+   "size": [
+    70,
+    110
+   ],
+   "prompt": "A blue and an orange cord hanging from one loop, crossing each other once, loosely. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hang-1",
+   "file": "assets/img/hang-1.png",
+   "size": [
+    70,
+    110
+   ],
+   "prompt": "A blue and an orange cord hanging from one loop, crossing each other once. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hang-2",
+   "file": "assets/img/hang-2.png",
+   "size": [
+    70,
+    110
+   ],
+   "prompt": "A blue and an orange cord hanging from one loop, crossing each other twice. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hang-3",
+   "file": "assets/img/hang-3.png",
+   "size": [
+    70,
+    110
+   ],
+   "prompt": "A blue and an orange cord hanging from one loop, crossing each other three times. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hang-4",
+   "file": "assets/img/hang-4.png",
+   "size": [
+    70,
+    110
+   ],
+   "prompt": "A blue and an orange cord hanging from one loop, crossing each other four times. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hang-5",
+   "file": "assets/img/hang-5.png",
+   "size": [
+    70,
+    110
+   ],
+   "prompt": "A blue and an orange cord hanging from one loop, crossing each other five times. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-pause",
+   "file": "assets/img/b-pause.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A round cream felt button with two dark bars. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-back",
+   "file": "assets/img/b-back.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A round cream felt button with a dark arrow to the left. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-over",
+   "file": "assets/img/b-over.png",
+   "size": [
+    110,
+    80
+   ],
+   "prompt": "A red cord going over a pale horizontal cord. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-under",
+   "file": "assets/img/b-under.png",
+   "size": [
+    110,
+    80
+   ],
+   "prompt": "A red cord going under a pale horizontal cord. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/img/finger.png",
+   "size": [
+    90,
+    110
+   ],
+   "prompt": "A cream pointing hand, first finger up. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1672,
+    941
+   ],
+   "prompt": "Seen from above: a young adult in a coral hoodie holds five thick coloured leashes in one hand and is pulled along by five very different felt dogs. The leashes cross each other over and under in a clear, bright tangle. Deep green felt meadow, felt flowers at the edges, warm yellow sun rays at the top. Wide picture. Style: pieces of coloured wool felt cut out and sewn on with thick thread, soft short shadows below each piece, woolly surface, visible stitches. Deep green, warm yellow, coral, cream, raspberry; five clear cord colours. Friendly simple faces. No text, no letters, no logo."
+  }
+ ]
+}

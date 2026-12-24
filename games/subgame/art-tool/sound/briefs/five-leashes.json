@@ -1,0 +1,115 @@
+{
+ "title": "Walked by Five Dogs",
+ "zh": "被五条狗遛",
+ "game": "A calm thinking game about running: five dogs on five leashes change places, the player says over or under and takes crossings off with a whistle. A walk takes about a minute.",
+ "player": "Someone with a free minute who likes knots and dogs.",
+ "mood": "Sunday morning in the park, warm, funny, unhurried even when it is a mess.",
+ "music": [
+  {
+   "name": "sunday",
+   "seconds": 60,
+   "what": "Walking on a Sunday morning. Steady but never in a hurry, little in the middle range so that the cords can be heard. Closes without a seam.",
+   "zh": "星期天早上散步"
+  }
+ ],
+ "effects": [
+  {
+   "name": "want",
+   "seconds": 0.34,
+   "often": "every four seconds; played higher or lower for each of the five dogs",
+   "what": "A dog has seen something and wants it. Two short friendly barks, not loud.",
+   "zh": "狗看见东西了"
+  },
+  {
+   "name": "cross",
+   "seconds": 0.34,
+   "often": "often; the game raises its pitch the more crossings there are",
+   "what": "A cord is laid across another and goes a little tighter.",
+   "zh": "多一处交叉"
+  },
+  {
+   "name": "loose",
+   "seconds": 0.8,
+   "often": "often, up to four times in a row, each higher than the last",
+   "what": "A crossing comes undone, the cord springs straight. The best sound of the game: relief.",
+   "zh": "解开一处"
+  },
+  {
+   "name": "whistle",
+   "seconds": 0.34,
+   "often": "often",
+   "what": "One short whistle to the dogs, soft, no referee.",
+   "zh": "吹哨"
+  },
+  {
+   "name": "up",
+   "seconds": 0.16,
+   "often": "very often",
+   "what": "Chosen: over. Tiny, going up.",
+   "zh": "选上面过"
+  },
+  {
+   "name": "down",
+   "seconds": 0.16,
+   "often": "very often",
+   "what": "Chosen: under. Tiny, going down.",
+   "zh": "选下面过"
+  },
+  {
+   "name": "sit",
+   "seconds": 0.9,
+   "often": "at most three times a walk",
+   "what": "Five dogs sit down one after the other and everybody sighs.",
+   "zh": "全队坐下"
+  },
+  {
+   "name": "gate",
+   "seconds": 1.4,
+   "often": "once a walk",
+   "what": "The gate comes into sight.",
+   "zh": "看见门口"
+  },
+  {
+   "name": "won",
+   "seconds": 2.2,
+   "often": "once a walk",
+   "what": "Everyone is home. Warm, a little proud.",
+   "zh": "送到"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.9,
+   "often": "now and then",
+   "what": "Lying on the grass, walked by five dogs. A shrug, not a defeat.",
+   "zh": "没送到"
+  },
+  {
+   "name": "eat",
+   "seconds": 0.5,
+   "often": "after every walk",
+   "what": "A dog eats a treat, two or three bites.",
+   "zh": "吃肉干"
+  },
+  {
+   "name": "friend",
+   "seconds": 1.8,
+   "often": "five times in the whole game",
+   "what": "A dog has become a friend.",
+   "zh": "狗认你了"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "on every button",
+   "what": "A button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "no",
+   "seconds": 0.3,
+   "often": "rarely",
+   "what": "Not possible.",
+   "zh": "不行"
+  }
+ ]
+}

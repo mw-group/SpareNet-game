@@ -1,0 +1,52 @@
+{
+ "title": {
+  "from": "pottaone",
+  "to": "fonts/title.ttf",
+  "files": [
+   "words.ts"
+  ]
+ },
+ "title-en": {
+  "from": "titan",
+  "to": "fonts/title-en.ttf",
+  "files": [
+   "words.ts"
+  ]
+ },
+ "title-zh": {
+  "from": "zcoolhuangyou",
+  "to": "fonts/title-zh.ttf",
+  "files": [
+   "words.ts"
+  ]
+ },
+ "text": {
+  "from": "mochiypop",
+  "to": "fonts/text.ttf",
+  "files": [
+   "words.ts",
+   "main.ts",
+   "play.ts",
+   "untie.ts"
+  ],
+  "extra": "–"
+ },
+ "text-zh": {
+  "from": "notosanssc",
+  "to": "fonts/text-zh.ttf",
+  "weight": 800,
+  "files": [
+   "words.ts",
+   "main.ts",
+   "play.ts",
+   "untie.ts"
+  ],
+  "extra": "–"
+ },
+ "num": {
+  "from": "titan",
+  "to": "fonts/num.ttf",
+  "files": [],
+  "text": "0123456789+-/≤"
+ }
+}

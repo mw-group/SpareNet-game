@@ -1,0 +1,161 @@
+{
+ "en": {
+  "goal": "Walk five dogs through sixteen parks and bring their leashes to the gate with only a few crossings left.",
+  "steps": [
+   "When a dog wants to be on another side, decide whether its leash passes the others over or under.",
+   "A leash that came over and goes back under takes its crossing with it. The same way twice makes a twist.",
+   "Between two surprises, tap a glowing crossing to whistle: those two dogs change back. Only the newest crossings are free.",
+   "Eight crossings make a knot and everybody sits down. The third knot ends the walk.",
+   "Feed the dogs with the treats you bring home. A dog that is your friend helps on every walk."
+  ],
+  "controls": [
+   {
+    "input": "Swipe up or down, or the two buttons",
+    "does": "Over or under"
+   },
+   {
+    "input": "Tap a round sign",
+    "does": "Change only that one"
+   },
+   {
+    "input": "Tap a glowing crossing",
+    "does": "Whistle"
+   },
+   {
+    "input": "Arrow keys",
+    "does": "Up and down: over, under. Left and right: choose a crossing"
+   },
+   {
+    "input": "1 to 4",
+    "does": "Change one round sign"
+   },
+   {
+    "input": "Space or Enter",
+    "does": "Whistle, buttons"
+   },
+   {
+    "input": "Z, X, C",
+    "does": "Ask a friend for help"
+   },
+   {
+    "input": "Esc or P",
+    "does": "Pause"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick, A whistles, RB and LB change a sign, X B Y ask a friend, Start pauses"
+   }
+  ],
+  "tips": [
+   "A yellow sign means: this way an old crossing goes too.",
+   "If nothing can be undone, look which crossing must not be buried.",
+   "A gate passed with five straight leashes gives a brass clip."
+  ]
+ },
+ "ja": {
+  "goal": "五匹の犬と十六の道を歩き、リードの交差をへらして門まで帰ろう。",
+  "steps": [
+   "犬がほかの場所へ行きたがったら、リードを上から通すか、下から通すかをきめる。",
+   "上から来たら下から帰すと、交差は二つとも消える。おなじほうを二度通ると、ねじれる。",
+   "合間に、光っている交差をタップすると口笛。二匹が入れかわる。ほどけるのは新しい交差だけ。",
+   "交差が八つになると結び目。全員おすわり。三度めで散歩はおしまい。",
+   "もらったおやつを犬にあげよう。なかよくなった犬は、毎回たすけてくれる。"
+  ],
+  "controls": [
+   {
+    "input": "上か下にはらう、または二つのボタン",
+    "does": "上から・下から"
+   },
+   {
+    "input": "丸い札をタップ",
+    "does": "そこだけ変える"
+   },
+   {
+    "input": "光る交差をタップ",
+    "does": "口笛"
+   },
+   {
+    "input": "矢印キー",
+    "does": "↑↓で上から・下から、←→で交差をえらぶ"
+   },
+   {
+    "input": "1〜4",
+    "does": "丸い札を一つ変える"
+   },
+   {
+    "input": "スペース・Enter",
+    "does": "口笛、ボタン"
+   },
+   {
+    "input": "Z・X・C",
+    "does": "犬にたのむ"
+   },
+   {
+    "input": "Esc・P",
+    "does": "一時停止"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティック、Aで口笛、RB・LBで札、X・B・Yで犬にたのむ、Startで一時停止"
+   }
+  ],
+  "tips": [
+   "札が黄色なら、そのむきで古い交差も消える。",
+   "消せないときは、どの交差を埋めたくないかを考えよう。",
+   "五本ともまっすぐで門に着くと、しんちゅうの金具がもらえる。"
+  ]
+ },
+ "zh": {
+  "goal": "牵着五条狗走十六条路，走到门口时，绳子上只许剩下几处交叉。",
+  "steps": [
+   "狗要换到别的位置时，决定它的绳子从别的绳子上面过，还是下面过。",
+   "从上面来的让它从下面回去，两处交叉一起消掉。两次走同一边，就拧成麻花。",
+   "两件事之间，点发亮的交叉就是吹哨，两条狗换回来。只有后缠上的才解得开。",
+   "缠到八处就打死结，全队坐下。第三次死结，这趟就算完。",
+   "带回来的肉干喂给狗。认了你的狗，每趟都会帮忙。"
+  ],
+  "controls": [
+   {
+    "input": "往上划、往下划，或者两个按钮",
+    "does": "上面过、下面过"
+   },
+   {
+    "input": "点一个圆牌",
+    "does": "只改那一处"
+   },
+   {
+    "input": "点发亮的交叉",
+    "does": "吹哨"
+   },
+   {
+    "input": "方向键",
+    "does": "↑↓ 选上面过、下面过，←→ 选交叉"
+   },
+   {
+    "input": "1 到 4",
+    "does": "改一个圆牌"
+   },
+   {
+    "input": "空格或回车",
+    "does": "吹哨，按钮"
+   },
+   {
+    "input": "Z、X、C",
+    "does": "请狗帮忙"
+   },
+   {
+    "input": "Esc 或 P",
+    "does": "暂停"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆；A 吹哨；RB、LB 改圆牌；X、B、Y 请狗帮忙；Start 暂停"
+   }
+  ],
+  "tips": [
+   "圆牌变黄，就是说这么走能带掉一处旧的。",
+   "消不掉的时候，想想哪一处不能被埋住。",
+   "五根绳子笔直地进门，得一枚铜扣。"
+  ]
+ }
+}
