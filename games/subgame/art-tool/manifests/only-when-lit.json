@@ -1,0 +1,1226 @@
+{
+ "style": "Cheerful modern cartoon for a children's picture book, rounded forms, soft gradients, thin dark outline, gentle rim light. Night blue (#0e1d3a, #17325c, #234d80), one warm light (#ffbf49), cream (#fff2d2), coral red (#ef6a4c), moss green (#7d9f8c). No text, no letters, no logo. ",
+ "items": [
+  {
+   "name": "sea-night",
+   "file": "assets/img/sea-night.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A calm night sea seen from high above, deep blue with a lighter pool of moonlit water in the middle, small sparse wave strokes, at the very top a narrow strip of starry sky and a low dark shore with a few lit windows. Empty water."
+  },
+  {
+   "name": "sea-day",
+   "file": "assets/img/sea-day.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same sea and shore at dawn: turquoise water, peach sky with three small clouds. Empty water, same composition."
+  },
+  {
+   "name": "wall",
+   "file": "assets/img/wall.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A sunlit cream plaster harbour wall above, a warm wooden workbench top in the lowest third, seen from the front. Empty."
+  },
+  {
+   "name": "tower",
+   "file": "assets/img/tower.png",
+   "size": [
+    520,
+    660
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small red and white striped lighthouse with a glowing lamp room, on a round green islet with a tiny house and a wooden pier in front, slightly from above. Only this object."
+  },
+  {
+   "name": "beam12",
+   "file": "assets/img/beam12.png",
+   "size": [
+    1440,
+    630
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A flat wedge of light, exactly 24 degrees wide, its tip in the middle of the left edge, opening to the right edge, warm yellow, soft inside with clear bright edges."
+  },
+  {
+   "name": "beam8",
+   "file": "assets/img/beam8.png",
+   "size": [
+    1440,
+    422
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A flat wedge of light, exactly 16 degrees wide, its tip in the middle of the left edge, opening to the right edge, warm yellow, soft inside with clear bright edges."
+  },
+  {
+   "name": "beam6",
+   "file": "assets/img/beam6.png",
+   "size": [
+    1440,
+    346
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A flat wedge of light, exactly 13 degrees wide, its tip in the middle of the left edge, opening to the right edge, warm yellow, soft inside with clear bright edges."
+  },
+  {
+   "name": "beam7",
+   "file": "assets/img/beam7.png",
+   "size": [
+    1440,
+    370
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A flat wedge of light, exactly 14 degrees wide, its tip in the middle of the left edge, opening to the right edge, warm yellow, soft inside with clear bright edges."
+  },
+  {
+   "name": "beam10",
+   "file": "assets/img/beam10.png",
+   "size": [
+    1440,
+    524
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A flat wedge of light, exactly 20 degrees wide, its tip in the middle of the left edge, opening to the right edge, pale blue moonlight, soft inside with clear bright edges."
+  },
+  {
+   "name": "row0a",
+   "file": "assets/img/row0a.png",
+   "size": [
+    192,
+    180
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A round-faced cheerful rower in a yellow coat and a red bobble hat in a small wooden rowing boat with a lantern, front view slightly from above, oars drawn back. Only this object."
+  },
+  {
+   "name": "row0b",
+   "file": "assets/img/row0b.png",
+   "size": [
+    192,
+    180
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same rower in a yellow coat and a red bobble hat and the same boat, oars stretched out forward. Only this object."
+  },
+  {
+   "name": "dinghy0",
+   "file": "assets/img/dinghy0.png",
+   "size": [
+    144,
+    140
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A child with a pointed cap in a tiny white dinghy with a yellow stripe, front view slightly from above. Only this object."
+  },
+  {
+   "name": "row1a",
+   "file": "assets/img/row1a.png",
+   "size": [
+    192,
+    180
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A round-faced cheerful rower in a green coat and a straw hat in a small wooden rowing boat with a lantern, front view slightly from above, oars drawn back. Only this object."
+  },
+  {
+   "name": "row1b",
+   "file": "assets/img/row1b.png",
+   "size": [
+    192,
+    180
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same rower in a green coat and a straw hat and the same boat, oars stretched out forward. Only this object."
+  },
+  {
+   "name": "dinghy1",
+   "file": "assets/img/dinghy1.png",
+   "size": [
+    144,
+    140
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A child with a pointed cap in a tiny white dinghy with a red stripe, front view slightly from above. Only this object."
+  },
+  {
+   "name": "row2a",
+   "file": "assets/img/row2a.png",
+   "size": [
+    192,
+    180
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A round-faced cheerful rower in a red coat and a blue bobble hat in a small wooden rowing boat with a lantern, front view slightly from above, oars drawn back. Only this object."
+  },
+  {
+   "name": "row2b",
+   "file": "assets/img/row2b.png",
+   "size": [
+    192,
+    180
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same rower in a red coat and a blue bobble hat and the same boat, oars stretched out forward. Only this object."
+  },
+  {
+   "name": "dinghy2",
+   "file": "assets/img/dinghy2.png",
+   "size": [
+    144,
+    140
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A child with a pointed cap in a tiny white dinghy with a green stripe, front view slightly from above. Only this object."
+  },
+  {
+   "name": "row-dark",
+   "file": "assets/img/row-dark.png",
+   "size": [
+    192,
+    180
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same rower in a rowing boat as a dark blue night silhouette with a thin moonlit upper edge and one small warm lantern. Only this object."
+  },
+  {
+   "name": "dinghy-dark",
+   "file": "assets/img/dinghy-dark.png",
+   "size": [
+    144,
+    140
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same child in a dinghy as a dark blue night silhouette with a thin moonlit upper edge and one small warm lantern. Only this object."
+  },
+  {
+   "name": "ferry-dark",
+   "file": "assets/img/ferry-dark.png",
+   "size": [
+    296,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ferry as a dark blue night silhouette with a thin moonlit upper edge and one small warm lantern. Only this object."
+  },
+  {
+   "name": "ship-dark",
+   "file": "assets/img/ship-dark.png",
+   "size": [
+    420,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same steamer as a dark blue night silhouette with a thin moonlit upper edge and one small warm lantern. Only this object."
+  },
+  {
+   "name": "ferry",
+   "file": "assets/img/ferry.png",
+   "size": [
+    296,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A short chubby ferry with a row of warm yellow windows and one red funnel, side view. Only this object."
+  },
+  {
+   "name": "ship",
+   "file": "assets/img/ship.png",
+   "size": [
+    420,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A proud small steamer with two orange funnels, a row of round lit windows, a red hull and a string of lamps, side view. Only this object."
+  },
+  {
+   "name": "stone-0",
+   "file": "assets/img/stone-0.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A rounded mossy green sea rock creature with a small shell on its head, fast asleep, eyes shut, smiling, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "stone-1",
+   "file": "assets/img/stone-1.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A rounded mossy green sea rock creature with a small shell on its head, eyes a tiny slit open, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "stone-2",
+   "file": "assets/img/stone-2.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A rounded mossy green sea rock creature with a small shell on its head, eyes half open, drowsy, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "stone-3",
+   "file": "assets/img/stone-3.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A rounded mossy green sea rock creature with a small shell on its head, eyes wide open, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "stone-yawn",
+   "file": "assets/img/stone-yawn.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A rounded mossy green sea rock creature with a small shell on its head, yawning with one tooth, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "stone-cross",
+   "file": "assets/img/stone-cross.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A rounded mossy green sea rock creature with a small shell on its head, awake and cross, wavy mouth, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "stone-calm",
+   "file": "assets/img/stone-calm.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A rounded mossy green sea rock creature with a small shell on its head, asleep and content, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "stone-belly",
+   "file": "assets/img/stone-belly.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A rounded mossy green sea rock creature with a small shell on its head, lying on its back in the water, belly up, happy, morning light, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "stone-dark",
+   "file": "assets/img/stone-dark.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A rounded mossy green sea rock creature with a small shell on its head, asleep, as a dark blue night silhouette with a thin moonlit upper edge, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "twin-0",
+   "file": "assets/img/twin-0.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A plump rosy brown sea rock creature with one little feeler, fast asleep, eyes shut, smiling, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "twin-1",
+   "file": "assets/img/twin-1.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A plump rosy brown sea rock creature with one little feeler, eyes a tiny slit open, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "twin-2",
+   "file": "assets/img/twin-2.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A plump rosy brown sea rock creature with one little feeler, eyes half open, drowsy, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "twin-3",
+   "file": "assets/img/twin-3.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A plump rosy brown sea rock creature with one little feeler, eyes wide open, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "twin-yawn",
+   "file": "assets/img/twin-yawn.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A plump rosy brown sea rock creature with one little feeler, yawning with one tooth, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "twin-cross",
+   "file": "assets/img/twin-cross.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A plump rosy brown sea rock creature with one little feeler, awake and cross, wavy mouth, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "twin-calm",
+   "file": "assets/img/twin-calm.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A plump rosy brown sea rock creature with one little feeler, asleep and content, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "twin-belly",
+   "file": "assets/img/twin-belly.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A plump rosy brown sea rock creature with one little feeler, lying on its back in the water, belly up, happy, morning light, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "twin-dark",
+   "file": "assets/img/twin-dark.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A plump rosy brown sea rock creature with one little feeler, asleep, as a dark blue night silhouette with a thin moonlit upper edge, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "shy-0",
+   "file": "assets/img/shy-0.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A shy violet-blue sea rock creature with two soft horns, fast asleep, eyes shut, smiling, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "shy-1",
+   "file": "assets/img/shy-1.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A shy violet-blue sea rock creature with two soft horns, eyes a tiny slit open, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "shy-2",
+   "file": "assets/img/shy-2.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A shy violet-blue sea rock creature with two soft horns, eyes half open, drowsy, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "shy-3",
+   "file": "assets/img/shy-3.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A shy violet-blue sea rock creature with two soft horns, eyes wide open, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "shy-yawn",
+   "file": "assets/img/shy-yawn.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A shy violet-blue sea rock creature with two soft horns, yawning with one tooth, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "shy-cross",
+   "file": "assets/img/shy-cross.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A shy violet-blue sea rock creature with two soft horns, awake and cross, wavy mouth, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "shy-calm",
+   "file": "assets/img/shy-calm.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A shy violet-blue sea rock creature with two soft horns, asleep and content, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "shy-belly",
+   "file": "assets/img/shy-belly.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A shy violet-blue sea rock creature with two soft horns, lying on its back in the water, belly up, happy, morning light, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "shy-dark",
+   "file": "assets/img/shy-dark.png",
+   "size": [
+    248,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A shy violet-blue sea rock creature with two soft horns, asleep, as a dark blue night silhouette with a thin moonlit upper edge, sitting in the water, front view. Only this object."
+  },
+  {
+   "name": "mirror",
+   "file": "assets/img/mirror.png",
+   "size": [
+    184,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A round brass-framed mirror on a red and white buoy. Only this object."
+  },
+  {
+   "name": "mirror-dark",
+   "file": "assets/img/mirror-dark.png",
+   "size": [
+    184,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same mirror buoy as a dark blue night silhouette with a thin moonlit edge. Only this object."
+  },
+  {
+   "name": "gull",
+   "file": "assets/img/gull.png",
+   "size": [
+    160,
+    156
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A white seagull standing on a yellow buoy. Only this object."
+  },
+  {
+   "name": "moon",
+   "file": "assets/img/moon.png",
+   "size": [
+    220,
+    220
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A full moon with a soft glow. Only this object."
+  },
+  {
+   "name": "sun",
+   "file": "assets/img/sun.png",
+   "size": [
+    260,
+    260
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A warm rising sun with a soft glow. Only this object."
+  },
+  {
+   "name": "ring0",
+   "file": "assets/img/ring0.png",
+   "size": [
+    126,
+    126
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A dark round ring gauge, 0 of 12 parts filled with warm yellow light, clockwise from the top. Only this object."
+  },
+  {
+   "name": "ring1",
+   "file": "assets/img/ring1.png",
+   "size": [
+    126,
+    126
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A dark round ring gauge, 1 of 12 parts filled with warm yellow light, clockwise from the top. Only this object."
+  },
+  {
+   "name": "ring2",
+   "file": "assets/img/ring2.png",
+   "size": [
+    126,
+    126
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A dark round ring gauge, 2 of 12 parts filled with warm yellow light, clockwise from the top. Only this object."
+  },
+  {
+   "name": "ring3",
+   "file": "assets/img/ring3.png",
+   "size": [
+    126,
+    126
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A dark round ring gauge, 3 of 12 parts filled with warm yellow light, clockwise from the top. Only this object."
+  },
+  {
+   "name": "ring4",
+   "file": "assets/img/ring4.png",
+   "size": [
+    126,
+    126
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A dark round ring gauge, 4 of 12 parts filled with warm yellow light, clockwise from the top. Only this object."
+  },
+  {
+   "name": "ring5",
+   "file": "assets/img/ring5.png",
+   "size": [
+    126,
+    126
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A dark round ring gauge, 5 of 12 parts filled with warm yellow light, clockwise from the top. Only this object."
+  },
+  {
+   "name": "ring6",
+   "file": "assets/img/ring6.png",
+   "size": [
+    126,
+    126
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A dark round ring gauge, 6 of 12 parts filled with warm yellow light, clockwise from the top. Only this object."
+  },
+  {
+   "name": "ring7",
+   "file": "assets/img/ring7.png",
+   "size": [
+    126,
+    126
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A dark round ring gauge, 7 of 12 parts filled with warm yellow light, clockwise from the top. Only this object."
+  },
+  {
+   "name": "ring8",
+   "file": "assets/img/ring8.png",
+   "size": [
+    126,
+    126
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A dark round ring gauge, 8 of 12 parts filled with warm yellow light, clockwise from the top. Only this object."
+  },
+  {
+   "name": "ring9",
+   "file": "assets/img/ring9.png",
+   "size": [
+    126,
+    126
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A dark round ring gauge, 9 of 12 parts filled with warm yellow light, clockwise from the top. Only this object."
+  },
+  {
+   "name": "ring10",
+   "file": "assets/img/ring10.png",
+   "size": [
+    126,
+    126
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A dark round ring gauge, 10 of 12 parts filled with warm yellow light, clockwise from the top. Only this object."
+  },
+  {
+   "name": "ring11",
+   "file": "assets/img/ring11.png",
+   "size": [
+    126,
+    126
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A dark round ring gauge, 11 of 12 parts filled with warm yellow light, clockwise from the top. Only this object."
+  },
+  {
+   "name": "ring12",
+   "file": "assets/img/ring12.png",
+   "size": [
+    126,
+    126
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A dark round ring gauge, 12 of 12 parts filled with warm yellow light, clockwise from the top. Only this object."
+  },
+  {
+   "name": "oar",
+   "file": "assets/img/oar.png",
+   "size": [
+    144,
+    150
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The rower in the yellow coat in his boat, tiny sign. Only this object."
+  },
+  {
+   "name": "can",
+   "file": "assets/img/can.png",
+   "size": [
+    144,
+    144
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small brass oil can with a drop on it. Only this object."
+  },
+  {
+   "name": "shell-on",
+   "file": "assets/img/shell-on.png",
+   "size": [
+    168,
+    156
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A coral pink scallop shell, glossy. Only this object."
+  },
+  {
+   "name": "shell-off",
+   "file": "assets/img/shell-off.png",
+   "size": [
+    168,
+    156
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The empty dark outline of a scallop shell. Only this object."
+  },
+  {
+   "name": "horn",
+   "file": "assets/img/horn.png",
+   "size": [
+    216,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A brass foghorn. Only this object."
+  },
+  {
+   "name": "wind",
+   "file": "assets/img/wind.png",
+   "size": [
+    152,
+    180
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "Three curved sound waves to the right. Only this object."
+  },
+  {
+   "name": "item-turn",
+   "file": "assets/img/item-turn.png",
+   "size": [
+    224,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The brass and steel turntable of a lighthouse lamp with an arrow round it. Only this object."
+  },
+  {
+   "name": "item-wick",
+   "file": "assets/img/item-wick.png",
+   "size": [
+    224,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A brass oil lamp with a tall bright flame under glass. Only this object."
+  },
+  {
+   "name": "item-horn",
+   "file": "assets/img/item-horn.png",
+   "size": [
+    224,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A brass foghorn. Only this object."
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    200,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A cream hand pointing up with one finger. Only this object."
+  },
+  {
+   "name": "glow",
+   "file": "assets/img/glow.png",
+   "size": [
+    256,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A soft round warm glow. Only this object."
+  },
+  {
+   "name": "zed",
+   "file": "assets/img/zed.png",
+   "size": [
+    60,
+    64
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small letter-like zigzag that stands for sleep. Only this object."
+  },
+  {
+   "name": "bang",
+   "file": "assets/img/bang.png",
+   "size": [
+    64,
+    96
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A yellow exclamation drop. Only this object."
+  },
+  {
+   "name": "pause",
+   "file": "assets/img/pause.png",
+   "size": [
+    96,
+    96
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "Two upright cream bars. Only this object."
+  },
+  {
+   "name": "mai-calm",
+   "file": "assets/img/mai-calm.png",
+   "size": [
+    320,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "Granny Mai, the lighthouse keeper: white hair, yellow oilskin hat and coat, red scarf, kind eyes, half figure. Only this object."
+  },
+  {
+   "name": "mai-glad",
+   "file": "assets/img/mai-glad.png",
+   "size": [
+    320,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "Granny Mai laughing with closed eyes, same clothes, half figure. Only this object."
+  },
+  {
+   "name": "scene0",
+   "file": "assets/img/scene0.png",
+   "size": [
+    392,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small painting in a plain wooden frame: a rower in a yellow coat alone at night."
+  },
+  {
+   "name": "scene0-plain",
+   "file": "assets/img/scene0-plain.png",
+   "size": [
+    392,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: a rower in a yellow coat alone at night."
+  },
+  {
+   "name": "scene1",
+   "file": "assets/img/scene1.png",
+   "size": [
+    392,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small painting in a plain wooden frame: a sleeping mossy rock at dusk."
+  },
+  {
+   "name": "scene1-plain",
+   "file": "assets/img/scene1-plain.png",
+   "size": [
+    392,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: a sleeping mossy rock at dusk."
+  },
+  {
+   "name": "scene2",
+   "file": "assets/img/scene2.png",
+   "size": [
+    392,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small painting in a plain wooden frame: a ferry in a purple sunset."
+  },
+  {
+   "name": "scene2-plain",
+   "file": "assets/img/scene2-plain.png",
+   "size": [
+    392,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: a ferry in a purple sunset."
+  },
+  {
+   "name": "scene3",
+   "file": "assets/img/scene3.png",
+   "size": [
+    392,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small painting in a plain wooden frame: two sleeping rocks side by side."
+  },
+  {
+   "name": "scene3-plain",
+   "file": "assets/img/scene3-plain.png",
+   "size": [
+    392,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: two sleeping rocks side by side."
+  },
+  {
+   "name": "scene4",
+   "file": "assets/img/scene4.png",
+   "size": [
+    392,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small painting in a plain wooden frame: a foghorn blowing towards a sleeping brown rock."
+  },
+  {
+   "name": "scene4-plain",
+   "file": "assets/img/scene4-plain.png",
+   "size": [
+    392,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: a foghorn blowing towards a sleeping brown rock."
+  },
+  {
+   "name": "scene5",
+   "file": "assets/img/scene5.png",
+   "size": [
+    392,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small painting in a plain wooden frame: three children in dinghies on bright water."
+  },
+  {
+   "name": "scene5-plain",
+   "file": "assets/img/scene5-plain.png",
+   "size": [
+    392,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: three children in dinghies on bright water."
+  },
+  {
+   "name": "scene6",
+   "file": "assets/img/scene6.png",
+   "size": [
+    392,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small painting in a plain wooden frame: a rowing boat in a turning current."
+  },
+  {
+   "name": "scene6-plain",
+   "file": "assets/img/scene6-plain.png",
+   "size": [
+    392,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: a rowing boat in a turning current."
+  },
+  {
+   "name": "scene7",
+   "file": "assets/img/scene7.png",
+   "size": [
+    392,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small painting in a plain wooden frame: a mirror buoy throwing a beam."
+  },
+  {
+   "name": "scene7-plain",
+   "file": "assets/img/scene7-plain.png",
+   "size": [
+    392,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: a mirror buoy throwing a beam."
+  },
+  {
+   "name": "scene8",
+   "file": "assets/img/scene8.png",
+   "size": [
+    392,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small painting in a plain wooden frame: the shy violet rock at twilight."
+  },
+  {
+   "name": "scene8-plain",
+   "file": "assets/img/scene8-plain.png",
+   "size": [
+    392,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: the shy violet rock at twilight."
+  },
+  {
+   "name": "scene9",
+   "file": "assets/img/scene9.png",
+   "size": [
+    392,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small painting in a plain wooden frame: a huge full moon and one dinghy."
+  },
+  {
+   "name": "scene9-plain",
+   "file": "assets/img/scene9-plain.png",
+   "size": [
+    392,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: a huge full moon and one dinghy."
+  },
+  {
+   "name": "scene10",
+   "file": "assets/img/scene10.png",
+   "size": [
+    392,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small painting in a plain wooden frame: the big steamer with its lamps."
+  },
+  {
+   "name": "scene10-plain",
+   "file": "assets/img/scene10-plain.png",
+   "size": [
+    392,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: the big steamer with its lamps."
+  },
+  {
+   "name": "scene11",
+   "file": "assets/img/scene11.png",
+   "size": [
+    392,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small painting in a plain wooden frame: dawn at the lighthouse, rocks and rowers together."
+  },
+  {
+   "name": "scene11-plain",
+   "file": "assets/img/scene11-plain.png",
+   "size": [
+    392,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same framed painting, not coloured yet, pale pencil drawing: dawn at the lighthouse, rocks and rowers together."
+  },
+  {
+   "name": "shut",
+   "file": "assets/img/shut.png",
+   "size": [
+    392,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An empty grey canvas in a wooden frame with a small padlock drawn on it."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    1280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A red and white lighthouse on a small islet in a deep blue night sea. Its one warm beam falls on a cheerful rower in a yellow coat; just outside the light a round mossy rock creature sleeps with a smile, one eye opening a tiny bit. Strong diagonal of light, calm dark water, no text."
+  }
+ ]
+}

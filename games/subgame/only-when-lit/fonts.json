@@ -1,0 +1,7 @@
+{
+  "title-en": { "from": "lilita", "to": "fonts/title-en.ttf" },
+  "title-ja": { "from": "rocknroll", "to": "fonts/title-ja.ttf" },
+  "title-zh": { "from": "zcoolhuangyou", "to": "fonts/title-zh.ttf" },
+  "text-ja": { "from": "notosansjp", "weight": 600, "to": "fonts/text-ja.ttf" },
+  "text-zh": { "from": "notosanssc", "weight": 600, "to": "fonts/text-zh.ttf" }
+}

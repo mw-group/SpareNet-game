@@ -1,0 +1,117 @@
+{
+ "title": "Only When Lit",
+ "zh": "照到才动",
+ "game": "A one-button night on a lighthouse. The player turns one beam. Boats row home only while they are lit; sleeping rocks wake when they are lit too long and shove the boats back. A night lasts a minute.",
+ "player": "Anybody with a minute. They hold a finger on the sea and watch two things at once: how far the boat is, and how far the rock's eyes are open.",
+ "mood": "A wide quiet sea at night where one likes to whisper; funny, never frightening. At the end the morning comes.",
+ "music": [
+  {
+   "name": "night",
+   "seconds": 90,
+   "what": "Under the whole game, very quiet and wide. It must leave room for oars and snoring.",
+   "zh": "夜里的海，整个游戏"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "every button",
+   "what": "You touch an enamel button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "row",
+   "seconds": 0.4,
+   "often": "twice a second while a boat is lit",
+   "what": "Oars pull once through the water, light and willing. With closed eyes one hears that the light has found somebody.",
+   "zh": "被照到时划桨",
+   "count": 4
+  },
+  {
+   "name": "home",
+   "seconds": 0.5,
+   "often": "every few seconds",
+   "what": "A boat touches the pier: arrived, one more. The game raises it when several come in a row.",
+   "zh": "进港",
+   "count": 3
+  },
+  {
+   "name": "lamp",
+   "seconds": 0.8,
+   "often": "once a night",
+   "what": "The great lamp is lit.",
+   "zh": "点灯"
+  },
+  {
+   "name": "snore",
+   "seconds": 0.9,
+   "often": "every few seconds",
+   "what": "A big soft creature snores far away. Played higher and shorter when it is about to wake: this is the most important warning of the game.",
+   "zh": "打呼，快醒时变浅"
+  },
+  {
+   "name": "wake",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "It is awake and grumbles: who put the light on. Annoyed, funny, not frightening.",
+   "zh": "醒了嘟囔"
+  },
+  {
+   "name": "bump",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "A big soft body pushes a small wooden boat away.",
+   "zh": "顶船"
+  },
+  {
+   "name": "splash",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "Water flies up, or something heavy sinks away.",
+   "zh": "水花"
+  },
+  {
+   "name": "horn",
+   "seconds": 1.2,
+   "often": "a few times a night",
+   "what": "The foghorn of the tower calls softly over the water and sends somebody back to sleep.",
+   "zh": "雾笛"
+  },
+  {
+   "name": "shell",
+   "seconds": 0.4,
+   "often": "up to three at the end of a night",
+   "what": "A shell is laid down for something done well.",
+   "zh": "得到贝壳"
+  },
+  {
+   "name": "dawn",
+   "seconds": 3,
+   "often": "once a night",
+   "what": "The night is over, the sky gets light, everybody breathes out.",
+   "zh": "天亮"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.7,
+   "often": "sometimes",
+   "what": "Something in the lamp room is better now.",
+   "zh": "换了新东西"
+  },
+  {
+   "name": "mirror",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "The light catches a mirror far out.",
+   "zh": "照到镜子"
+  },
+  {
+   "name": "sea",
+   "seconds": 12,
+   "often": "always, a loop",
+   "what": "The sea at night, far and slow, without gulls.",
+   "zh": "一直在的海"
+  }
+ ]
+}
