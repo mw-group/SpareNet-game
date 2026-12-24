@@ -662,7 +662,9 @@
         288
       ],
       "transparent": true,
-      "prompt": "The same small card of paper, in warm light yellow, as if light fell on it. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+      "prompt": "The same small card of paper, in warm light yellow, as if light fell on it. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle.",
+      "ref": "plate-slot",
+      "refUse": "same"
     },
     {
       "name": "plate-paper",
