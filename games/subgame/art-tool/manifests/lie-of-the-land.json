@@ -1,0 +1,914 @@
+{
+ "style": "Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+ "items": [
+  {
+   "name": "tile-0-0",
+   "file": "assets/img/tile-0-0.png",
+   "size": [
+    88,
+    148
+   ],
+   "prompt": "One block of clay for a laying game, seen from the front and from above at the same time, straight, not turned: its flat top is deep teal with a few pressed wave lines. Its front side is darker and has exactly deep teal with a few pressed wave lines straight grooves, so many as the picture's first number; the higher the number, the taller the front. Variant deep teal with a few pressed wave lines: only small dents differ. Same width and same lower edge for all blocks. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tile-0-1",
+   "file": "assets/img/tile-0-1.png",
+   "size": [
+    88,
+    148
+   ],
+   "prompt": "One block of clay for a laying game, seen from the front and from above at the same time, straight, not turned: its flat top is deep teal with a few pressed wave lines. Its front side is darker and has exactly deep teal with a few pressed wave lines straight grooves, so many as the picture's first number; the higher the number, the taller the front. Variant grey green with small pricked dots: only small dents differ. Same width and same lower edge for all blocks. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tile-0-2",
+   "file": "assets/img/tile-0-2.png",
+   "size": [
+    88,
+    148
+   ],
+   "prompt": "One block of clay for a laying game, seen from the front and from above at the same time, straight, not turned: its flat top is deep teal with a few pressed wave lines. Its front side is darker and has exactly deep teal with a few pressed wave lines straight grooves, so many as the picture's first number; the higher the number, the taller the front. Variant fresh grass green with tiny pressed blades: only small dents differ. Same width and same lower edge for all blocks. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tile-1-0",
+   "file": "assets/img/tile-1-0.png",
+   "size": [
+    88,
+    148
+   ],
+   "prompt": "One block of clay for a laying game, seen from the front and from above at the same time, straight, not turned: its flat top is grey green with small pricked dots. Its front side is darker and has exactly grey green with small pricked dots straight grooves, so many as the picture's first number; the higher the number, the taller the front. Variant deep teal with a few pressed wave lines: only small dents differ. Same width and same lower edge for all blocks. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tile-1-1",
+   "file": "assets/img/tile-1-1.png",
+   "size": [
+    88,
+    148
+   ],
+   "prompt": "One block of clay for a laying game, seen from the front and from above at the same time, straight, not turned: its flat top is grey green with small pricked dots. Its front side is darker and has exactly grey green with small pricked dots straight grooves, so many as the picture's first number; the higher the number, the taller the front. Variant grey green with small pricked dots: only small dents differ. Same width and same lower edge for all blocks. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tile-1-2",
+   "file": "assets/img/tile-1-2.png",
+   "size": [
+    88,
+    148
+   ],
+   "prompt": "One block of clay for a laying game, seen from the front and from above at the same time, straight, not turned: its flat top is grey green with small pricked dots. Its front side is darker and has exactly grey green with small pricked dots straight grooves, so many as the picture's first number; the higher the number, the taller the front. Variant fresh grass green with tiny pressed blades: only small dents differ. Same width and same lower edge for all blocks. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tile-2-0",
+   "file": "assets/img/tile-2-0.png",
+   "size": [
+    88,
+    148
+   ],
+   "prompt": "One block of clay for a laying game, seen from the front and from above at the same time, straight, not turned: its flat top is fresh grass green with tiny pressed blades. Its front side is darker and has exactly fresh grass green with tiny pressed blades straight grooves, so many as the picture's first number; the higher the number, the taller the front. Variant deep teal with a few pressed wave lines: only small dents differ. Same width and same lower edge for all blocks. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tile-2-1",
+   "file": "assets/img/tile-2-1.png",
+   "size": [
+    88,
+    148
+   ],
+   "prompt": "One block of clay for a laying game, seen from the front and from above at the same time, straight, not turned: its flat top is fresh grass green with tiny pressed blades. Its front side is darker and has exactly fresh grass green with tiny pressed blades straight grooves, so many as the picture's first number; the higher the number, the taller the front. Variant grey green with small pricked dots: only small dents differ. Same width and same lower edge for all blocks. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tile-2-2",
+   "file": "assets/img/tile-2-2.png",
+   "size": [
+    88,
+    148
+   ],
+   "prompt": "One block of clay for a laying game, seen from the front and from above at the same time, straight, not turned: its flat top is fresh grass green with tiny pressed blades. Its front side is darker and has exactly fresh grass green with tiny pressed blades straight grooves, so many as the picture's first number; the higher the number, the taller the front. Variant fresh grass green with tiny pressed blades: only small dents differ. Same width and same lower edge for all blocks. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tile-3-0",
+   "file": "assets/img/tile-3-0.png",
+   "size": [
+    88,
+    148
+   ],
+   "prompt": "One block of clay for a laying game, seen from the front and from above at the same time, straight, not turned: its flat top is warm ochre yellow with ploughed lines. Its front side is darker and has exactly warm ochre yellow with ploughed lines straight grooves, so many as the picture's first number; the higher the number, the taller the front. Variant deep teal with a few pressed wave lines: only small dents differ. Same width and same lower edge for all blocks. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tile-3-1",
+   "file": "assets/img/tile-3-1.png",
+   "size": [
+    88,
+    148
+   ],
+   "prompt": "One block of clay for a laying game, seen from the front and from above at the same time, straight, not turned: its flat top is warm ochre yellow with ploughed lines. Its front side is darker and has exactly warm ochre yellow with ploughed lines straight grooves, so many as the picture's first number; the higher the number, the taller the front. Variant grey green with small pricked dots: only small dents differ. Same width and same lower edge for all blocks. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tile-3-2",
+   "file": "assets/img/tile-3-2.png",
+   "size": [
+    88,
+    148
+   ],
+   "prompt": "One block of clay for a laying game, seen from the front and from above at the same time, straight, not turned: its flat top is warm ochre yellow with ploughed lines. Its front side is darker and has exactly warm ochre yellow with ploughed lines straight grooves, so many as the picture's first number; the higher the number, the taller the front. Variant fresh grass green with tiny pressed blades: only small dents differ. Same width and same lower edge for all blocks. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tile-4-0",
+   "file": "assets/img/tile-4-0.png",
+   "size": [
+    88,
+    148
+   ],
+   "prompt": "One block of clay for a laying game, seen from the front and from above at the same time, straight, not turned: its flat top is terracotta with fine cracks. Its front side is darker and has exactly terracotta with fine cracks straight grooves, so many as the picture's first number; the higher the number, the taller the front. Variant deep teal with a few pressed wave lines: only small dents differ. Same width and same lower edge for all blocks. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tile-4-1",
+   "file": "assets/img/tile-4-1.png",
+   "size": [
+    88,
+    148
+   ],
+   "prompt": "One block of clay for a laying game, seen from the front and from above at the same time, straight, not turned: its flat top is terracotta with fine cracks. Its front side is darker and has exactly terracotta with fine cracks straight grooves, so many as the picture's first number; the higher the number, the taller the front. Variant grey green with small pricked dots: only small dents differ. Same width and same lower edge for all blocks. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tile-4-2",
+   "file": "assets/img/tile-4-2.png",
+   "size": [
+    88,
+    148
+   ],
+   "prompt": "One block of clay for a laying game, seen from the front and from above at the same time, straight, not turned: its flat top is terracotta with fine cracks. Its front side is darker and has exactly terracotta with fine cracks straight grooves, so many as the picture's first number; the higher the number, the taller the front. Variant fresh grass green with tiny pressed blades: only small dents differ. Same width and same lower edge for all blocks. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tile-5-0",
+   "file": "assets/img/tile-5-0.png",
+   "size": [
+    88,
+    148
+   ],
+   "prompt": "One block of clay for a laying game, seen from the front and from above at the same time, straight, not turned: its flat top is chalk white with small grey stones. Its front side is darker and has exactly chalk white with small grey stones straight grooves, so many as the picture's first number; the higher the number, the taller the front. Variant deep teal with a few pressed wave lines: only small dents differ. Same width and same lower edge for all blocks. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tile-5-1",
+   "file": "assets/img/tile-5-1.png",
+   "size": [
+    88,
+    148
+   ],
+   "prompt": "One block of clay for a laying game, seen from the front and from above at the same time, straight, not turned: its flat top is chalk white with small grey stones. Its front side is darker and has exactly chalk white with small grey stones straight grooves, so many as the picture's first number; the higher the number, the taller the front. Variant grey green with small pricked dots: only small dents differ. Same width and same lower edge for all blocks. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tile-5-2",
+   "file": "assets/img/tile-5-2.png",
+   "size": [
+    88,
+    148
+   ],
+   "prompt": "One block of clay for a laying game, seen from the front and from above at the same time, straight, not turned: its flat top is chalk white with small grey stones. Its front side is darker and has exactly chalk white with small grey stones straight grooves, so many as the picture's first number; the higher the number, the taller the front. Variant fresh grass green with tiny pressed blades: only small dents differ. Same width and same lower edge for all blocks. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "rock",
+   "file": "assets/img/rock.png",
+   "size": [
+    88,
+    148
+   ],
+   "prompt": "The tallest block of all as grey-violet rock with cracks and two cushions of moss, five grooves in front, same size as tile-5. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wall",
+   "file": "assets/img/wall.png",
+   "size": [
+    88,
+    148
+   ],
+   "prompt": "A low old dry stone wall as wide as one block, a little moss on top. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "board",
+   "file": "assets/img/board.png",
+   "size": [
+    516,
+    448
+   ],
+   "prompt": "A flat wooden tray seen from above with a thick rounded frame, inside dark violet with six by six shallow square hollows. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "deco-tree",
+   "file": "assets/img/deco-tree.png",
+   "size": [
+    40,
+    48
+   ],
+   "prompt": "A small round clay tree. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "deco-bush",
+   "file": "assets/img/deco-bush.png",
+   "size": [
+    40,
+    30
+   ],
+   "prompt": "Two small round clay bushes. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "deco-pine",
+   "file": "assets/img/deco-pine.png",
+   "size": [
+    36,
+    54
+   ],
+   "prompt": "A small dark green clay fir. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "deco-reed",
+   "file": "assets/img/deco-reed.png",
+   "size": [
+    34,
+    44
+   ],
+   "prompt": "Three clay cattails. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "deco-stone",
+   "file": "assets/img/deco-stone.png",
+   "size": [
+    34,
+    26
+   ],
+   "prompt": "Two small grey clay stones. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "deco-sheep",
+   "file": "assets/img/deco-sheep.png",
+   "size": [
+    40,
+    34
+   ],
+   "prompt": "A small white clay sheep with a dark face, looking left. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "orchard",
+   "file": "assets/img/orchard.png",
+   "size": [
+    92,
+    104
+   ],
+   "prompt": "Three round apple trees with red apples. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wheel",
+   "file": "assets/img/wheel.png",
+   "size": [
+    92,
+    104
+   ],
+   "prompt": "A small mill with a red roof and a big wooden water wheel on its left. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ferry",
+   "file": "assets/img/ferry.png",
+   "size": [
+    92,
+    104
+   ],
+   "prompt": "A small wooden ferry boat with a cream sail and a ferryman in a straw hat. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "inn",
+   "file": "assets/img/inn.png",
+   "size": [
+    92,
+    104
+   ],
+   "prompt": "A small two-storey inn with blue-grey roofs, lit windows and two red lanterns. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lookout",
+   "file": "assets/img/lookout.png",
+   "size": [
+    92,
+    104
+   ],
+   "prompt": "A tall wooden lookout tower with a small hut and a flag on top. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tray",
+   "file": "assets/img/tray.png",
+   "size": [
+    92,
+    104
+   ],
+   "prompt": "A low wooden tray with four small clay blocks, green, yellow, sea green and orange. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "shovel",
+   "file": "assets/img/shovel.png",
+   "size": [
+    92,
+    104
+   ],
+   "prompt": "A small garden shovel with a wooden handle, leaning to the right. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-tea",
+   "file": "assets/img/who-tea.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Bust of an old tea granny with a white bun and a clay kettle, calm and friendly, looking at the viewer. Plain soft background, rounded square picture with a cream edge. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "who-tea-glad",
+   "file": "assets/img/who-tea-glad.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Bust of an old tea granny with a white bun and a clay kettle, laughing with closed eyes, the same person, clothes, place and size as in the calm picture. Plain soft background, rounded square picture with a cream edge. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "who-goose",
+   "file": "assets/img/who-goose.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Bust of a farm boy in a green cap with a white goose at his side, calm and friendly, looking at the viewer. Plain soft background, rounded square picture with a cream edge. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "who-goose-glad",
+   "file": "assets/img/who-goose-glad.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Bust of a farm boy in a green cap with a white goose at his side, laughing with closed eyes, the same person, clothes, place and size as in the calm picture. Plain soft background, rounded square picture with a cream edge. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "who-fruit",
+   "file": "assets/img/who-fruit.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Bust of a sister with braids and her curly younger brother, red apples between them, calm and friendly, looking at the viewer. Plain soft background, rounded square picture with a cream edge. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "who-fruit-glad",
+   "file": "assets/img/who-fruit-glad.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Bust of a sister with braids and her curly younger brother, red apples between them, laughing with closed eyes, the same person, clothes, place and size as in the calm picture. Plain soft background, rounded square picture with a cream edge. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "who-fisher",
+   "file": "assets/img/who-fisher.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Bust of an old fisherman with a straw hat, a white beard and a fishing rod, calm and friendly, looking at the viewer. Plain soft background, rounded square picture with a cream edge. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "who-fisher-glad",
+   "file": "assets/img/who-fisher-glad.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Bust of an old fisherman with a straw hat, a white beard and a fishing rod, laughing with closed eyes, the same person, clothes, place and size as in the calm picture. Plain soft background, rounded square picture with a cream edge. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "who-boat",
+   "file": "assets/img/who-boat.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Bust of a ferrywoman with long black hair, a red dotted head scarf and an oar, calm and friendly, looking at the viewer. Plain soft background, rounded square picture with a cream edge. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "who-boat-glad",
+   "file": "assets/img/who-boat-glad.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Bust of a ferrywoman with long black hair, a red dotted head scarf and an oar, laughing with closed eyes, the same person, clothes, place and size as in the calm picture. Plain soft background, rounded square picture with a cream edge. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "who-miller",
+   "file": "assets/img/who-miller.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Bust of a miller with a ginger beard, a white flat cap, flour on the face, an ear of wheat, calm and friendly, looking at the viewer. Plain soft background, rounded square picture with a cream edge. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "who-miller-glad",
+   "file": "assets/img/who-miller-glad.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Bust of a miller with a ginger beard, a white flat cap, flour on the face, an ear of wheat, laughing with closed eyes, the same person, clothes, place and size as in the calm picture. Plain soft background, rounded square picture with a cream edge. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "who-quarry",
+   "file": "assets/img/who-quarry.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Bust of a very big dark-skinned stone cutter with a black beard, a red head band and a hammer, calm and friendly, looking at the viewer. Plain soft background, rounded square picture with a cream edge. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "who-quarry-glad",
+   "file": "assets/img/who-quarry-glad.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Bust of a very big dark-skinned stone cutter with a black beard, a red head band and a hammer, laughing with closed eyes, the same person, clothes, place and size as in the calm picture. Plain soft background, rounded square picture with a cream edge. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "who-inn",
+   "file": "assets/img/who-inn.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Bust of an innkeeper couple with an orange paper lantern between them, calm and friendly, looking at the viewer. Plain soft background, rounded square picture with a cream edge. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "who-inn-glad",
+   "file": "assets/img/who-inn-glad.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Bust of an innkeeper couple with an orange paper lantern between them, laughing with closed eyes, the same person, clothes, place and size as in the calm picture. Plain soft background, rounded square picture with a cream edge. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "who-lotus",
+   "file": "assets/img/who-lotus.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Bust of a lotus grower with a green hat and a pink lotus flower, calm and friendly, looking at the viewer. Plain soft background, rounded square picture with a cream edge. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "who-lotus-glad",
+   "file": "assets/img/who-lotus-glad.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Bust of a lotus grower with a green hat and a pink lotus flower, laughing with closed eyes, the same person, clothes, place and size as in the calm picture. Plain soft background, rounded square picture with a cream edge. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "who-map",
+   "file": "assets/img/who-map.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Bust of a map maker with round glasses, an orange beret, a pencil and a small map, calm and friendly, looking at the viewer. Plain soft background, rounded square picture with a cream edge. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "who-map-glad",
+   "file": "assets/img/who-map-glad.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Bust of a map maker with round glasses, an orange beret, a pencil and a small map, laughing with closed eyes, the same person, clothes, place and size as in the calm picture. Plain soft background, rounded square picture with a cream edge. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo."
+  },
+  {
+   "name": "mark",
+   "file": "assets/img/mark.png",
+   "size": [
+    76,
+    60
+   ],
+   "prompt": "A plain rounded frame of light as in the drawn version, see-through in the middle. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "spot",
+   "file": "assets/img/spot.png",
+   "size": [
+    88,
+    72
+   ],
+   "prompt": "A plain rounded frame of light as in the drawn version, see-through in the middle. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "drop",
+   "file": "assets/img/drop.png",
+   "size": [
+    10,
+    34
+   ],
+   "prompt": "One falling rain drop, long and pointed at the top. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cloud",
+   "file": "assets/img/cloud.png",
+   "size": [
+    300,
+    130
+   ],
+   "prompt": "A large pale grey cloud made of five clay balls with finger prints. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/img/coin.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "A round golden clay coin with a small wave pressed into it. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "flower",
+   "file": "assets/img/flower.png",
+   "size": [
+    34,
+    34
+   ],
+   "prompt": "A small pink clay flower with five petals. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "flower-none",
+   "file": "assets/img/flower-none.png",
+   "size": [
+    34,
+    34
+   ],
+   "prompt": "The outline of the same flower, only thin pale lines. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/img/tick.png",
+   "size": [
+    34,
+    34
+   ],
+   "prompt": "A round green clay button with a white tick. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-pause",
+   "file": "assets/img/b-pause.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A square cream clay button with two dark upright bars. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-shovel",
+   "file": "assets/img/b-shovel.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A square cream clay button with a small shovel. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-undo",
+   "file": "assets/img/b-undo.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A square cream clay button with a dark arrow bending back to the left. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "plinth",
+   "file": "assets/img/plinth.png",
+   "size": [
+    116,
+    40
+   ],
+   "prompt": "A flat oval stand of blue-grey clay. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp-river6",
+   "file": "assets/img/stamp-river6.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A round cream coloured clay medal with a thin red edge; on it in relief a river with one soft bend. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp-river8",
+   "file": "assets/img/stamp-river8.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A round cream coloured clay medal with a thin red edge; on it in relief a river with two bends. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp-river10",
+   "file": "assets/img/stamp-river10.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A round cream coloured clay medal with a thin red edge; on it in relief a river with three long bends. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp-river12",
+   "file": "assets/img/stamp-river12.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A round cream coloured clay medal with a thin red edge; on it in relief a river with five long bends and one pink flower. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp-lake",
+   "file": "assets/img/stamp-lake.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A round cream coloured clay medal with a thin red edge; on it in relief one round lake. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp-lakes",
+   "file": "assets/img/stamp-lakes.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A round cream coloured clay medal with a thin red edge; on it in relief two round lakes. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp-wide",
+   "file": "assets/img/stamp-wide.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A round cream coloured clay medal with a thin red edge; on it in relief a wide lake with a small sailing boat. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp-spring",
+   "file": "assets/img/stamp-spring.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A round cream coloured clay medal with a thin red edge; on it in relief a clay hill with a spring on top. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp-springs",
+   "file": "assets/img/stamp-springs.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A round cream coloured clay medal with a thin red edge; on it in relief two hills with springs. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp-three",
+   "file": "assets/img/stamp-three.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A round cream coloured clay medal with a thin red edge; on it in relief three hills with springs. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp-full",
+   "file": "assets/img/stamp-full.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A round cream coloured clay medal with a thin red edge; on it in relief sixteen small tiles in a square, no gap. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp-two",
+   "file": "assets/img/stamp-two.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A round cream coloured clay medal with a thin red edge; on it in relief two rivers side by side, a fir between them. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp-middle",
+   "file": "assets/img/stamp-middle.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A round cream coloured clay medal with a thin red edge; on it in relief a river through the middle of a frame. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp-orchard",
+   "file": "assets/img/stamp-orchard.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A round cream coloured clay medal with a thin red edge; on it in relief a river running round three apple trees. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp-intoLake",
+   "file": "assets/img/stamp-intoLake.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A round cream coloured clay medal with a thin red edge; on it in relief a river running into a lake. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp-oneMouth",
+   "file": "assets/img/stamp-oneMouth.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A round cream coloured clay medal with a thin red edge; on it in relief three brooks joining into one mouth. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp-stairs",
+   "file": "assets/img/stamp-stairs.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A round cream coloured clay medal with a thin red edge; on it in relief water running down four steps. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp-across",
+   "file": "assets/img/stamp-across.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A round cream coloured clay medal with a thin red edge; on it in relief a river from one post to the other. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp-meet",
+   "file": "assets/img/stamp-meet.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A round cream coloured clay medal with a thin red edge; on it in relief two rivers meeting. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp-great",
+   "file": "assets/img/stamp-great.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A round cream coloured clay medal with a thin red edge; on it in relief one very broad river. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp-straight",
+   "file": "assets/img/stamp-straight.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A round cream coloured clay medal with a thin red edge; on it in relief a perfectly straight river, two trees. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp-snake",
+   "file": "assets/img/stamp-snake.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A round cream coloured clay medal with a thin red edge; on it in relief a river with many square bends. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp-terrace",
+   "file": "assets/img/stamp-terrace.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A round cream coloured clay medal with a thin red edge; on it in relief a wide green meadow with a tree and a sheep. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp-village",
+   "file": "assets/img/stamp-village.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A round cream coloured clay medal with a thin red edge; on it in relief a mill, an inn and a lookout tower together. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp-none",
+   "file": "assets/img/stamp-none.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "An empty round hollow, dark and see-through, with a thin pale edge. Only this object. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "plain": true
+  },
+  {
+   "name": "table",
+   "file": "assets/img/table.png",
+   "size": [
+    600,
+    1200
+   ],
+   "prompt": "Dark blue linen cloth seen straight from above, fine weave, a little lighter in the middle. Nothing on it. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo.",
+   "fill": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1672,
+    941
+   ],
+   "prompt": "A small landscape of square clay blocks of different heights on dark blue linen, from white peaks on the left down to teal ground on the right. A bright blue river runs across all of it. A lookout tower, an inn with a blue roof, a water mill, an orchard, a sheep and some trees stand on the blocks, two clay clouds rain at the upper right. Wide picture. Style: modelled in soft matte clay by hand, photographed on a table, finger prints and small dents, rounded edges, warm light from the upper left, soft shadow, cheerful earthy colours. No text, no letters, no numbers, no logo."
+  }
+ ]
+}

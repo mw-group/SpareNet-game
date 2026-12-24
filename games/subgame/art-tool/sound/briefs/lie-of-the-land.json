@@ -1,0 +1,255 @@
+{
+ "title": "Lie of the Land",
+ "zh": "一寸高低",
+ "game": "A quiet laying game for one. The player lays forty blocks of clay of different heights; neighbours may differ by one step. Then it rains for ten seconds and the water draws the river nobody drew. The rain is the high point of every round and lasts three minutes to earn.",
+ "player": "Someone who likes to think in peace, one more round before bed, no clock.",
+ "mood": "An afternoon under the eaves, hands in clay. When the rain comes the music steps back for it.",
+ "music": [
+  {
+   "name": "eaves",
+   "seconds": 60,
+   "what": "Sitting under the eaves and making something with both hands. Unhurried, warm, a little curious, never sad. Plays under thinking, so nothing in it asks for attention. Closes without a seam.",
+   "zh": "屋檐下的下午"
+  }
+ ],
+ "effects": [
+  {
+   "name": "lay0",
+   "seconds": 0.34,
+   "often": "every 4 s",
+   "what": "A block of wet clay is pressed onto a wooden board, height 0 of 0 to 5: the higher, the more solid; 0 is almost mud, 5 has a trace of stone.",
+   "zh": "放土，0 寸"
+  },
+  {
+   "name": "lay1",
+   "seconds": 0.34,
+   "often": "every 4 s",
+   "what": "A block of wet clay is pressed onto a wooden board, height 1 of 0 to 5: the higher, the more solid; 0 is almost mud, 5 has a trace of stone.",
+   "zh": "放土，1 寸"
+  },
+  {
+   "name": "lay2",
+   "seconds": 0.34,
+   "often": "every 4 s",
+   "what": "A block of wet clay is pressed onto a wooden board, height 2 of 0 to 5: the higher, the more solid; 0 is almost mud, 5 has a trace of stone.",
+   "zh": "放土，2 寸"
+  },
+  {
+   "name": "lay3",
+   "seconds": 0.34,
+   "often": "every 4 s",
+   "what": "A block of wet clay is pressed onto a wooden board, height 3 of 0 to 5: the higher, the more solid; 0 is almost mud, 5 has a trace of stone.",
+   "zh": "放土，3 寸"
+  },
+  {
+   "name": "lay4",
+   "seconds": 0.34,
+   "often": "every 4 s",
+   "what": "A block of wet clay is pressed onto a wooden board, height 4 of 0 to 5: the higher, the more solid; 0 is almost mud, 5 has a trace of stone.",
+   "zh": "放土，4 寸"
+  },
+  {
+   "name": "lay5",
+   "seconds": 0.34,
+   "often": "every 4 s",
+   "what": "A block of wet clay is pressed onto a wooden board, height 5 of 0 to 5: the higher, the more solid; 0 is almost mud, 5 has a trace of stone.",
+   "zh": "放土，5 寸"
+  },
+  {
+   "name": "no",
+   "seconds": 0.34,
+   "often": "every 30 s",
+   "what": "A small doubtful \"hm?\" of the clay: it does not fit here. Never a reproach.",
+   "zh": "放不下"
+  },
+  {
+   "name": "take",
+   "seconds": 0.16,
+   "often": "every 5 s",
+   "what": "A block is lifted.",
+   "zh": "拿起土"
+  },
+  {
+   "name": "cut",
+   "seconds": 0.42,
+   "often": "twice a round",
+   "what": "A shovel slices one layer of clay off.",
+   "zh": "铁锹"
+  },
+  {
+   "name": "throw",
+   "seconds": 0.4,
+   "often": "four times a round",
+   "what": "A block of clay is dropped into a bucket.",
+   "zh": "丢掉"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "on every button",
+   "what": "A clay button is pressed.",
+   "zh": "按钮"
+  },
+  {
+   "name": "count",
+   "seconds": 0.4,
+   "often": "10 times a round",
+   "what": "One more point is counted.",
+   "zh": "加分"
+  },
+  {
+   "name": "river0",
+   "seconds": 0.6,
+   "often": "once a round",
+   "what": "Step 1 of 12: the river lights up cell by cell, each a little higher than the last, water and something struck at once. All twelve belong together.",
+   "zh": "河第 1 格"
+  },
+  {
+   "name": "river1",
+   "seconds": 0.6,
+   "often": "once a round",
+   "what": "Step 2 of 12: the river lights up cell by cell, each a little higher than the last, water and something struck at once. All twelve belong together.",
+   "zh": "河第 2 格"
+  },
+  {
+   "name": "river2",
+   "seconds": 0.6,
+   "often": "once a round",
+   "what": "Step 3 of 12: the river lights up cell by cell, each a little higher than the last, water and something struck at once. All twelve belong together.",
+   "zh": "河第 3 格"
+  },
+  {
+   "name": "river3",
+   "seconds": 0.6,
+   "often": "once a round",
+   "what": "Step 4 of 12: the river lights up cell by cell, each a little higher than the last, water and something struck at once. All twelve belong together.",
+   "zh": "河第 4 格"
+  },
+  {
+   "name": "river4",
+   "seconds": 0.6,
+   "often": "once a round",
+   "what": "Step 5 of 12: the river lights up cell by cell, each a little higher than the last, water and something struck at once. All twelve belong together.",
+   "zh": "河第 5 格"
+  },
+  {
+   "name": "river5",
+   "seconds": 0.6,
+   "often": "once a round",
+   "what": "Step 6 of 12: the river lights up cell by cell, each a little higher than the last, water and something struck at once. All twelve belong together.",
+   "zh": "河第 6 格"
+  },
+  {
+   "name": "river6",
+   "seconds": 0.6,
+   "often": "once a round",
+   "what": "Step 7 of 12: the river lights up cell by cell, each a little higher than the last, water and something struck at once. All twelve belong together.",
+   "zh": "河第 7 格"
+  },
+  {
+   "name": "river7",
+   "seconds": 0.6,
+   "often": "once a round",
+   "what": "Step 8 of 12: the river lights up cell by cell, each a little higher than the last, water and something struck at once. All twelve belong together.",
+   "zh": "河第 8 格"
+  },
+  {
+   "name": "river8",
+   "seconds": 0.6,
+   "often": "once a round",
+   "what": "Step 9 of 12: the river lights up cell by cell, each a little higher than the last, water and something struck at once. All twelve belong together.",
+   "zh": "河第 9 格"
+  },
+  {
+   "name": "river9",
+   "seconds": 0.6,
+   "often": "once a round",
+   "what": "Step 10 of 12: the river lights up cell by cell, each a little higher than the last, water and something struck at once. All twelve belong together.",
+   "zh": "河第 10 格"
+  },
+  {
+   "name": "river10",
+   "seconds": 0.6,
+   "often": "once a round",
+   "what": "Step 11 of 12: the river lights up cell by cell, each a little higher than the last, water and something struck at once. All twelve belong together.",
+   "zh": "河第 11 格"
+  },
+  {
+   "name": "river11",
+   "seconds": 0.6,
+   "often": "once a round",
+   "what": "Step 12 of 12: the river lights up cell by cell, each a little higher than the last, water and something struck at once. All twelve belong together.",
+   "zh": "河第 12 格"
+  },
+  {
+   "name": "lake",
+   "seconds": 1.1,
+   "often": "once a round",
+   "what": "A lake is full and becomes still.",
+   "zh": "湖满了"
+  },
+  {
+   "name": "spring",
+   "seconds": 0.6,
+   "often": "once a round",
+   "what": "Water bubbles out of a hill top.",
+   "zh": "冒泉"
+  },
+  {
+   "name": "hole",
+   "seconds": 0.3,
+   "often": "four times a round",
+   "what": "A gap costs two points. Small and dull, not mean.",
+   "zh": "空格"
+  },
+  {
+   "name": "house",
+   "seconds": 0.5,
+   "often": "five times a round",
+   "what": "A small clay house is put down.",
+   "zh": "盖房子"
+  },
+  {
+   "name": "won",
+   "seconds": 2,
+   "often": "once a round",
+   "what": "The villager got the land they wanted. Warm, a little proud.",
+   "zh": "完成"
+  },
+  {
+   "name": "dry",
+   "seconds": 1.1,
+   "often": "once in two rounds",
+   "what": "Not enough water this time. A shrug and a smile.",
+   "zh": "没达到"
+  },
+  {
+   "name": "stamp",
+   "seconds": 0.3,
+   "often": "24 times in the game",
+   "what": "A stamp is pressed into the notebook.",
+   "zh": "盖章"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.4,
+   "often": "seven times in the game",
+   "what": "Pay is handed over for a house or tool.",
+   "zh": "买东西"
+  },
+  {
+   "name": "rain",
+   "seconds": 6,
+   "often": "loop, 6 s a round",
+   "what": "Soft rain on clay and leaves, a loop without a seam.",
+   "zh": "下雨"
+  },
+  {
+   "name": "stream",
+   "seconds": 6,
+   "often": "loop, 40 s a round",
+   "what": "A brook that has just found its way, small gurgles, a loop without a seam.",
+   "zh": "溪流"
+  }
+ ]
+}

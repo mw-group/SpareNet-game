@@ -1,0 +1,158 @@
+{
+ "en": {
+  "goal": "Lay forty tiles of clay so that neighbours differ by one step at most. Then it rains, and the water finds its own way.",
+  "steps": [
+   "Choose one of the open tiles and put it on a bright spot. The grooves on its side are its height.",
+   "After the last tile it rains. The longest river gives 3 a tile, a lake 4 a tile, a spring 3. Every gap costs 2.",
+   "When the rain is over, houses look for a place beside the water.",
+   "Reach what the villager asked for. Pay buys two tools and five houses. A dry land still gives half."
+  ],
+  "controls": [
+   {
+    "input": "Drag a tile, or tap a tile and then a spot",
+    "does": "Lay it"
+   },
+   {
+    "input": "Hold an empty spot",
+    "does": "See what still fits there"
+   },
+   {
+    "input": "Tap a tile when nothing fits",
+    "does": "Throw it away"
+   },
+   {
+    "input": "Arrow keys and Space",
+    "does": "Choose a spot, lay"
+   },
+   {
+    "input": "1 to 4, Tab",
+    "does": "Choose a tile"
+   },
+   {
+    "input": "Backspace",
+    "does": "Take the last tile back"
+   },
+   {
+    "input": "Q, then - or +",
+    "does": "Shovel"
+   },
+   {
+    "input": "Esc or P",
+    "does": "Pause"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick and A, shoulders for the tile, B back, X throw away, Y shovel, Start pause"
+   }
+  ],
+  "tips": [
+   "Decide early where the high ground is. The river needs a slope on both sides.",
+   "A gap between a 1 and a 4 can never be filled.",
+   "Keep a 5 for a place with 4 all round: that is a spring."
+  ]
+ },
+ "ja": {
+  "goal": "土のブロックを四十枚ならべる。となりとの差は一段まで。最後に雨がふって、水が自分で道をみつける。",
+  "steps": [
+   "ひらいている土からひとつえらんで、光るところへ。横のみぞの数が高さ。",
+   "ぜんぶ置くと雨。いちばん長い川は一マス3点、池は4点、泉は3点。空きマスは2点へる。",
+   "雨がやんだら、水を見ながら家を建てる。",
+   "村の人のほしい点にとどけば、手間賃がもらえる。道具ふたつと家いつつが買える。とどかなくても半分。"
+  ],
+  "controls": [
+   {
+    "input": "土をドラッグ、または土・場所の順にタップ",
+    "does": "置く"
+   },
+   {
+    "input": "空きマスを長おし",
+    "does": "置ける高さを見る"
+   },
+   {
+    "input": "どれも置けないとき、土をタップ",
+    "does": "捨てる"
+   },
+   {
+    "input": "矢印キーとスペース",
+    "does": "場所をえらぶ、置く"
+   },
+   {
+    "input": "1〜4、Tab",
+    "does": "土をえらぶ"
+   },
+   {
+    "input": "Backspace",
+    "does": "さいごの土をもどす"
+   },
+   {
+    "input": "Q、つぎに − か ＋",
+    "does": "スコップ"
+   },
+   {
+    "input": "Esc・P",
+    "does": "一時停止"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックと A、LR 土、B もどす、X 捨てる、Y スコップ、Start 一時停止"
+   }
+  ],
+  "tips": [
+   "山をどちらに置くか、早めに決めよう。川には両岸の坂がいる。",
+   "1と4のあいだの空きマスは、もう埋まらない。",
+   "5は、まわりがぜんぶ4のところへ。泉になる。"
+  ]
+ },
+ "zh": {
+  "goal": "铺四十块泥土，挨着的两块高低最多差一寸。铺完下雨，水自己找路。",
+  "steps": [
+   "从翻开的土里挑一块，放到亮着的格子上。侧面有几道沟就是几寸。",
+   "铺完就下雨。最长的河每格 3 分，湖每格 4 分，泉 3 分，每个空格扣 2 分。",
+   "雨停以后，看着水给房子选地方。",
+   "达到村民要的分数就得工钱，能买两件工具和五座房子。没达到也有一半。"
+  ],
+  "controls": [
+   {
+    "input": "拖一块土，或者先点土再点格子",
+    "does": "放下"
+   },
+   {
+    "input": "按住空格子",
+    "does": "看这里还能放几寸"
+   },
+   {
+    "input": "都放不下时点一块土",
+    "does": "丢掉"
+   },
+   {
+    "input": "方向键和空格",
+    "does": "选格子，放下"
+   },
+   {
+    "input": "1 到 4、Tab",
+    "does": "选土"
+   },
+   {
+    "input": "退格",
+    "does": "收回刚放的"
+   },
+   {
+    "input": "Q，再按 − 或 +",
+    "does": "铁锹"
+   },
+   {
+    "input": "Esc 或 P",
+    "does": "暂停"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆和 A，肩键换土，B 收回，X 丢掉，Y 铁锹，Start 暂停"
+   }
+  ],
+  "tips": [
+   "早点定下山在哪边，河两岸都要有坡。",
+   "1 寸和 4 寸中间的空格，永远填不上。",
+   "5 寸留给四周都是 4 寸的地方，那里会冒泉水。"
+  ]
+ }
+}
