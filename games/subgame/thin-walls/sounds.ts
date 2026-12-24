@@ -27,8 +27,6 @@ export const SOUNDS: Record<string, string> = {
   'lift': 'sfx/lift.wav',
   'put1': 'sfx/put1.wav',
   'put2': 'sfx/put2.wav',
-  'door': 'sfx/door.mp3',
-  'sun': 'sfx/sun.mp3',
   'rug': 'sfx/rug.mp3',
   'shelf': 'sfx/shelf.mp3',
   'note': 'sfx/note.wav',
@@ -37,7 +35,6 @@ export const SOUNDS: Record<string, string> = {
   'build': 'sfx/build.mp3',
   'pass': 'sfx/pass.mp3',
   'fail': 'sfx/fail.mp3',
-  'knock': 'sfx/knock.mp3',
 };
 export const MUSIC: Record<string, string> = {
   'lobby': 'sfx/lobby.mp3',
