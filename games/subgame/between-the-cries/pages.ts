@@ -59,7 +59,7 @@ export function stall(ctx: Ctx, go: { day(): void; back(): void; again(): void; 
 }
 
 export function ending(ctx: Ctx, done: () => void): Page {
-  const lang = langOf(ctx), p = new Page(ctx, 40).awake(); backdrop(ctx, 4); [0, 2, 4, 5, 7, 9, 6, 3].forEach((w, i) => p.image(-560 + i * 160, 128 + (i % 2) * 34, pic(ctx, `sell.${w}.0`), 0.62, 1 + (i % 2 ? 0 : 1))); p.image(0, -30, pic(ctx, 'me.1'), 0.9, 4); p.panel(0, -246, 1200, 210, 'card', 6); p.text(0, 300, say(T.end, lang), 46, PAL.ink, { font: 'title', room: 1180 }); const a = p.text(-170, -204, even(say(T.end1, lang), 28, 800), 28, PAL.ink, { room: 810 }), b = p.text(-170, -290, even(say(T.end2, lang), 30, 800), 30, PAL.red, { room: 810 }); a.layer = b.layer = 48; const c = p.button(440, -246, 260, 92, say(T.more, lang), done, 'main', 32); void c; p.back = done; for (const q of [a, b]) q.layer = 48; return point(ctx, p);
+  const lang = langOf(ctx), p = new Page(ctx, 40).awake(); backdrop(ctx, 4); [0, 2, 4, 5, 7, 9, 6, 3].forEach((w, i) => p.image(-560 + i * 160, 128 + (i % 2) * 34, pic(ctx, `sell.${w}.0`), 0.62, (i % 2 ? -6 : -5))); p.image(0, -30, pic(ctx, 'me.1'), 0.9, -4); p.panel(0, -246, 1200, 210, 'card'); p.panel(0, 304, lang === 0 ? 900 : 820, 84, 'red'); p.text(0, 306, say(T.end, lang), 46, PAL.white, { font: 'title', room: 780 }); const a = p.text(-170, -204, even(say(T.end1, lang), 28, 800), 28, PAL.ink, { room: 810 }), b = p.text(-170, -290, even(say(T.end2, lang), 30, 800), 30, PAL.red, { room: 810 }); void a; void b; p.button(440, -246, 260, 92, say(T.more, lang), done, 'main', 32); p.back = done; return point(ctx, p);
 }
 
 /** Number of the week since some Monday, the same for everybody. */
