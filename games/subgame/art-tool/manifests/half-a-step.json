@@ -1,0 +1,797 @@
+{
+ "style": "Colour woodcut poster, printed from three or four blocks: large flat fields of one strong colour, one even dark ink line with small slips of the knife, no gradients, no shading, hardly visible wood grain. The player is paper white, the other ink black with a thin paper-white edge. No text, no numbers, no logo, no border.",
+ "items": [
+  {
+   "name": "sword",
+   "file": "assets/sword.png",
+   "size": [
+    340,
+    48
+   ],
+   "prompt": "A straight bamboo practice sword lying level, handle at the left with white bands, a small dark guard, three rings on the blade. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tag",
+   "file": "assets/tag.png",
+   "size": [
+    300,
+    420
+   ],
+   "prompt": "A wooden name tag with cut upper corners and a hole, light wood, empty. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tag-back",
+   "file": "assets/tag-back.png",
+   "size": [
+    300,
+    420
+   ],
+   "prompt": "The same tag, dark, turned to its back. Only this object, no people, no scenery."
+  },
+  {
+   "name": "seal",
+   "file": "assets/seal.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "A small square red seal mark, three bars in it. Only this object, no people, no scenery."
+  },
+  {
+   "name": "fan",
+   "file": "assets/fan.png",
+   "size": [
+    340,
+    260
+   ],
+   "prompt": "An open red fan of a referee with a golden round, handle down. Only this object, no people, no scenery."
+  },
+  {
+   "name": "breath",
+   "file": "assets/breath.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "One white pearl with a dark line. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bang",
+   "file": "assets/bang.png",
+   "size": [
+    220,
+    220
+   ],
+   "prompt": "A small paper-white star of a clean hit with a red round in the middle, friendly. Only this object, no people, no scenery."
+  },
+  {
+   "name": "air",
+   "file": "assets/air.png",
+   "size": [
+    400,
+    240
+   ],
+   "prompt": "Three thin white curves of air behind a sword that fell short. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    100,
+    120
+   ],
+   "prompt": "A small grey padlock. Only this object, no people, no scenery."
+  },
+  {
+   "name": "heart",
+   "file": "assets/heart.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "A small red diamond with a dark line. Only this object, no people, no scenery."
+  },
+  {
+   "name": "me-ready",
+   "file": "assets/me-ready.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The player's body without the head and without a sword: white jacket, wide pale trousers, blue belt, bare feet. From the right side, he stands ready, front foot half a step ahead, both hands together in front of the belt as if holding a sword that rises forward at thirty degrees. The neck ends free where the head is put on. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe-ready",
+   "file": "assets/foe-ready.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The opponent's body without the head and without a sword: black jacket, wide black trousers, red belt, bare feet, thin white edge. Looks to the right; he stands ready, front foot half a step ahead, both hands together in front of the belt as if holding a sword that rises forward at thirty degrees. Same size and same places of hands and neck as the player's picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "robe-ready",
+   "file": "assets/robe-ready.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it stands ready, front foot half a step ahead, both hands together in front of the belt as if holding a sword that rises forward at thirty degrees. Only this object, no people, no scenery."
+  },
+  {
+   "name": "me-in",
+   "file": "assets/me-in.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The player's body without the head and without a sword: white jacket, wide pale trousers, blue belt, bare feet. From the right side, he slides forward half a step, weight on the front foot. The neck ends free where the head is put on. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe-in",
+   "file": "assets/foe-in.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The opponent's body without the head and without a sword: black jacket, wide black trousers, red belt, bare feet, thin white edge. Looks to the right; he slides forward half a step, weight on the front foot. Same size and same places of hands and neck as the player's picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "robe-in",
+   "file": "assets/robe-in.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it slides forward half a step, weight on the front foot. Only this object, no people, no scenery."
+  },
+  {
+   "name": "me-out",
+   "file": "assets/me-out.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The player's body without the head and without a sword: white jacket, wide pale trousers, blue belt, bare feet. From the right side, he slides back half a step, upper body drawn back. The neck ends free where the head is put on. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe-out",
+   "file": "assets/foe-out.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The opponent's body without the head and without a sword: black jacket, wide black trousers, red belt, bare feet, thin white edge. Looks to the right; he slides back half a step, upper body drawn back. Same size and same places of hands and neck as the player's picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "robe-out",
+   "file": "assets/robe-out.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it slides back half a step, upper body drawn back. Only this object, no people, no scenery."
+  },
+  {
+   "name": "me-lift",
+   "file": "assets/me-lift.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The player's body without the head and without a sword: white jacket, wide pale trousers, blue belt, bare feet. From the right side, he both hands high above the head, shoulder up, about to strike. The neck ends free where the head is put on. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe-lift",
+   "file": "assets/foe-lift.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The opponent's body without the head and without a sword: black jacket, wide black trousers, red belt, bare feet, thin white edge. Looks to the right; he both hands high above the head, shoulder up, about to strike. Same size and same places of hands and neck as the player's picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "robe-lift",
+   "file": "assets/robe-lift.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it both hands high above the head, shoulder up, about to strike. Only this object, no people, no scenery."
+  },
+  {
+   "name": "me-fake",
+   "file": "assets/me-fake.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The player's body without the head and without a sword: white jacket, wide pale trousers, blue belt, bare feet. From the right side, he hands lifted only as high as the forehead, a little lower than for a real strike. The neck ends free where the head is put on. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe-fake",
+   "file": "assets/foe-fake.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The opponent's body without the head and without a sword: black jacket, wide black trousers, red belt, bare feet, thin white edge. Looks to the right; he hands lifted only as high as the forehead, a little lower than for a real strike. Same size and same places of hands and neck as the player's picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "robe-fake",
+   "file": "assets/robe-fake.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it hands lifted only as high as the forehead, a little lower than for a real strike. Only this object, no people, no scenery."
+  },
+  {
+   "name": "me-strike",
+   "file": "assets/me-strike.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The player's body without the head and without a sword: white jacket, wide pale trousers, blue belt, bare feet. From the right side, he in a deep lunge, both arms stretched forward at shoulder height. The neck ends free where the head is put on. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe-strike",
+   "file": "assets/foe-strike.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The opponent's body without the head and without a sword: black jacket, wide black trousers, red belt, bare feet, thin white edge. Looks to the right; he in a deep lunge, both arms stretched forward at shoulder height. Same size and same places of hands and neck as the player's picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "robe-strike",
+   "file": "assets/robe-strike.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it in a deep lunge, both arms stretched forward at shoulder height. Only this object, no people, no scenery."
+  },
+  {
+   "name": "me-miss",
+   "file": "assets/me-miss.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The player's body without the head and without a sword: white jacket, wide pale trousers, blue belt, bare feet. From the right side, he after a strike that fell short: deep lunge, hands low, surprised. The neck ends free where the head is put on. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe-miss",
+   "file": "assets/foe-miss.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The opponent's body without the head and without a sword: black jacket, wide black trousers, red belt, bare feet, thin white edge. Looks to the right; he after a strike that fell short: deep lunge, hands low, surprised. Same size and same places of hands and neck as the player's picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "robe-miss",
+   "file": "assets/robe-miss.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it after a strike that fell short: deep lunge, hands low, surprised. Only this object, no people, no scenery."
+  },
+  {
+   "name": "me-cross",
+   "file": "assets/me-cross.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The player's body without the head and without a sword: white jacket, wide pale trousers, blue belt, bare feet. From the right side, he presses forward with the hands at chest height. The neck ends free where the head is put on. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe-cross",
+   "file": "assets/foe-cross.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The opponent's body without the head and without a sword: black jacket, wide black trousers, red belt, bare feet, thin white edge. Looks to the right; he presses forward with the hands at chest height. Same size and same places of hands and neck as the player's picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "robe-cross",
+   "file": "assets/robe-cross.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it presses forward with the hands at chest height. Only this object, no people, no scenery."
+  },
+  {
+   "name": "me-stumble",
+   "file": "assets/me-stumble.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The player's body without the head and without a sword: white jacket, wide pale trousers, blue belt, bare feet. From the right side, he falls forward after pressing against nothing. The neck ends free where the head is put on. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe-stumble",
+   "file": "assets/foe-stumble.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The opponent's body without the head and without a sword: black jacket, wide black trousers, red belt, bare feet, thin white edge. Looks to the right; he falls forward after pressing against nothing. Same size and same places of hands and neck as the player's picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "robe-stumble",
+   "file": "assets/robe-stumble.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it falls forward after pressing against nothing. Only this object, no people, no scenery."
+  },
+  {
+   "name": "me-hit",
+   "file": "assets/me-hit.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The player's body without the head and without a sword: white jacket, wide pale trousers, blue belt, bare feet. From the right side, he is touched on the shoulder and leans back, hands low; not hurt, only surprised. The neck ends free where the head is put on. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe-hit",
+   "file": "assets/foe-hit.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The opponent's body without the head and without a sword: black jacket, wide black trousers, red belt, bare feet, thin white edge. Looks to the right; he is touched on the shoulder and leans back, hands low; not hurt, only surprised. Same size and same places of hands and neck as the player's picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "robe-hit",
+   "file": "assets/robe-hit.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it is touched on the shoulder and leans back, hands low; not hurt, only surprised. Only this object, no people, no scenery."
+  },
+  {
+   "name": "me-bow",
+   "file": "assets/me-bow.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The player's body without the head and without a sword: white jacket, wide pale trousers, blue belt, bare feet. From the right side, he bows politely, feet together, hands low at the side. The neck ends free where the head is put on. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe-bow",
+   "file": "assets/foe-bow.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The opponent's body without the head and without a sword: black jacket, wide black trousers, red belt, bare feet, thin white edge. Looks to the right; he bows politely, feet together, hands low at the side. Same size and same places of hands and neck as the player's picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "robe-bow",
+   "file": "assets/robe-bow.png",
+   "size": [
+    540,
+    580
+   ],
+   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it bows politely, feet together, hands low at the side. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-1",
+   "file": "assets/head-1.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: a boy of eight with one tuft of hair standing up, round eyes, open mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-2",
+   "file": "assets/head-2.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: a seller of bean curd with a white cloth tied round the head, smiling. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-3",
+   "file": "assets/head-3.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: a man asleep on his feet, hair sticking up, eyes shut, small open mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-4",
+   "file": "assets/head-4.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: a girl with two long braids and red ribbons. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-5",
+   "file": "assets/head-5.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: a huge man with a full dark beard. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-6",
+   "file": "assets/head-6.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: an older pupil with a neat top knot and a pin, one eye a little closed, sly. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-7",
+   "file": "assets/head-7.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: a thin grey-haired man with round golden glasses, lips moving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-8",
+   "file": "assets/head-8.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: a man with a yellow head band who laughs with the whole face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-9",
+   "file": "assets/head-9.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: an actor with white make-up, red eyebrows and lips, two knots of hair. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-10",
+   "file": "assets/head-10.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: a girl with one long black tail of hair and a red bead. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-11",
+   "file": "assets/head-11.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: a carpenter with a white head band, moustache and a pencil behind the ear. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-12",
+   "file": "assets/head-12.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: a sunburnt boatman under a wide straw hat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-13",
+   "file": "assets/head-13.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: a one-eyed man with a scar and a short tail of hair. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-14",
+   "file": "assets/head-14.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: the elder twin, angry eyebrows, knot with a red band. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-15",
+   "file": "assets/head-15.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: the younger twin, the same face but worried, knot with a light blue band. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-16",
+   "file": "assets/head-16.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: a smith, dark red skin, thick eyebrows, black beard, red head band. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-17",
+   "file": "assets/head-17.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: a bald monk with kind closed eyes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-18",
+   "file": "assets/head-18.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: the master of the winter hall: white fur hood and white beard. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-19",
+   "file": "assets/head-19.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: somebody in a grey hood, only eyes and nose are seen. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-20",
+   "file": "assets/head-20.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: only a black shadow of a head with a golden edge. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-21",
+   "file": "assets/head-21.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: a man with flaming red hair, wide eyes, shouting. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-22",
+   "file": "assets/head-22.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: a sleepy old man with a long grey beard. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-23",
+   "file": "assets/head-23.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: a smiling white mask with red cheeks, two more masks hanging behind. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-24",
+   "file": "assets/head-24.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: a writer with a black square hat, thin beard, a brush behind the ear. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-25",
+   "file": "assets/head-25.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: a woman with long white hair and one tear. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-26",
+   "file": "assets/head-26.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: a blind musician with a white cloth over the eyes, smiling. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-27",
+   "file": "assets/head-27.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: an old man with square glasses and a grey moustache. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-28",
+   "file": "assets/head-28.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: the same face as the player but like a picture in a mirror: pale blue, red head band. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-29",
+   "file": "assets/head-29.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: the older pupil ten years later: grey hair, short beard, serious. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-30",
+   "file": "assets/head-30.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: the old teacher: long white hair, white eyebrows and beard, eyes shut, quite calm. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me",
+   "file": "assets/head-me.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Only a head, looking to the right, large and simple: The player: about fifteen, blue head band with two ends flying behind, short dark hair, calm. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hall0",
+   "file": "assets/hall0.png",
+   "size": [
+    1280,
+    530
+   ],
+   "prompt": "Wide picture behind a fight, calm in the middle where the two stand: a river in the early morning, reeds at both sides, a pale sun, everything in one teal green. The lowest tenth is hidden by the floor. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "hall1",
+   "file": "assets/hall1.png",
+   "size": [
+    1280,
+    530
+   ],
+   "prompt": "Wide picture behind a fight, calm in the middle where the two stand: a small theatre stage, vermilion curtain, paper lanterns. The lowest tenth is hidden by the floor. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "hall2",
+   "file": "assets/hall2.png",
+   "size": [
+    1280,
+    530
+   ],
+   "prompt": "Wide picture behind a fight, calm in the middle where the two stand: a winter day behind an open hall, snow, one dark tree at each side, one ice blue. The lowest tenth is hidden by the floor. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "hall3",
+   "file": "assets/hall3.png",
+   "size": [
+    1280,
+    530
+   ],
+   "prompt": "Wide picture behind a fight, calm in the middle where the two stand: a long corridor at night with a row of paper lamps, one amber. The lowest tenth is hidden by the floor. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "hall4",
+   "file": "assets/hall4.png",
+   "size": [
+    1280,
+    530
+   ],
+   "prompt": "Wide picture behind a fight, calm in the middle where the two stand: mountains one behind the other at dusk, a huge pale moon, one violet. The lowest tenth is hidden by the floor. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "k-breath",
+   "file": "assets/k-breath.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A sign: four white pearls. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-feet",
+   "file": "assets/k-feet.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A sign: a light bare foot in a quick step. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-quick",
+   "file": "assets/k-quick.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A sign: a bamboo sword and a red arrow turning back. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-answer",
+   "file": "assets/k-answer.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A sign: two bamboo swords crossing. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-stand",
+   "file": "assets/k-stand.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A sign: a blue mountain, quite still. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-bind",
+   "file": "assets/k-bind.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A sign: one bamboo sword pressing another down. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-hop",
+   "file": "assets/k-hop.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A sign: a foot stamping lightly on the spot. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-long",
+   "file": "assets/k-long.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A sign: a bamboo sword stretched out very far. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    900
+   ],
+   "prompt": "Colour woodcut poster: on vermilion red before a huge yellow sun a young person in white with a blue head band and an old teacher in black with a white beard face each other on a wooden floor of light and dark boards, two bamboo swords whose tips almost touch. Between the tips a gap as wide as a finger. Large empty red at the top for a title. No text."
+  }
+ ]
+}
