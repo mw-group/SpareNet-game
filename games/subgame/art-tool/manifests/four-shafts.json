@@ -461,7 +461,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "the same wall with three long wooden rods, one above the other, at exactly the same heights as in the painted version"
+   "prompt": "the same wall with three long wooden rods, one above the other, at exactly the same heights as in the painted version",
+   "ref": "room",
+   "refUse": "same"
   },
   {
    "name": "shop",
@@ -472,7 +474,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "the same wall as a tiny shop: three rods at the left, a counter at the lower right"
+   "prompt": "the same wall as a tiny shop: three rods at the left, a counter at the lower right",
+   "ref": "room",
+   "refUse": "same"
   },
   {
    "name": "desk",
@@ -483,7 +487,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "the same wall with the edge of a wooden table at the bottom"
+   "prompt": "the same wall with the edge of a wooden table at the bottom",
+   "ref": "room",
+   "refUse": "same"
   },
   {
    "name": "pick-t",

@@ -2,7 +2,7 @@
 import numpy as np, wave, os
 R=32000; out=os.path.join(os.path.dirname(os.path.abspath(__file__)),'assets','sfx'); os.makedirs(out,exist_ok=True); rng=np.random.default_rng(34); T=lambda s:np.arange(int(R*s))/R
 def save(n,x,peak,fade=.02):
-    k=int(R*fade); x=x.copy(); x[-k:]*=np.linspace(1,0,k); x=x/np.abs(x).max()*peak; w=wave.open(f'{out}/{n}.wav','wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(R); w.writeframes((x*32767).astype('<i2').tobytes()); w.close()
+    k=int(R*fade); x=x.copy(); x[len(x)-k:]*=np.linspace(1,0,k); x=x/np.abs(x).max()*peak; w=wave.open(f'{out}/{n}.wav','wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(R); w.writeframes((x*32767).astype('<i2').tobytes()); w.close()
 def band(x,lo,hi): f=np.fft.rfft(x); q=np.fft.rfftfreq(len(x),1/R); return np.fft.irfft(f/(1+(lo/np.maximum(q,1))**4)/(1+(q/hi)**4),len(x))
 N=lambda t:rng.normal(size=len(t))
 def loop(x,s): k=int(R*s); x[:k]=x[:k]*np.linspace(0,1,k)+x[-k:]*np.linspace(1,0,k); return x[:-k]
@@ -21,4 +21,4 @@ save('done',tones((392,523,587,784),.13,2.2,.5,.1),.32,.3); t=T(.4); save('snip'
 t=T(.25); save('page',band(N(t),600,3000)*np.sin(np.pi*t/.25)**1.5,.16); save('hum',tones((330,392),.2,1.3,.35,.05),.2)
 t=T(13); x=band(N(t),90,420)*.6
 for at,f in ((1.2,2900),(1.5,3300),(4.6,2700),(4.85,3100),(5.1,2700),(8.8,3500),(9.1,3000),(11.0,2800)): u=t-at; x+=(u>0)*(u<.2)*np.sin(2*np.pi*(f+900*u*np.sin(40*np.clip(u,0,1)))*np.clip(u,0,1))*np.sin(np.pi*np.clip(u,0,.2)/.2)**2*.22
-save('morning',loop(x,1),.13,.001)
+save('morning',loop(x,1),.13,0)
