@@ -1,7 +1,7 @@
 -- Game service database. SQLite dialect, so the same file runs on Cloudflare D1 and on the local dev server.
 -- Money is stored as whole micro-dollars (1 USD = 1,000,000). Times are ISO 8601 UTC text.
 
-create table if not exists users (
+create table if not exists game_users (
   id          text primary key,
   email       text not null unique,
   name        text not null,
@@ -20,58 +20,58 @@ create table if not exists users (
 );
 
 -- A player's own picture, made small in the browser before it is sent (base64 of a JPEG, PNG or WebP).
-create table if not exists avatars (
-  user_id     text primary key references users(id),
+create table if not exists game_avatars (
+  user_id     text primary key references game_users(id),
   mime        text not null,
   data        text not null,
   updated_at  text not null
 );
 
-create table if not exists sessions (
+create table if not exists game_sessions (
   token       text primary key,
-  user_id     text not null references users(id),
+  user_id     text not null references game_users(id),
   created_at  text not null,
   expires_at  text not null
 );
 
 -- Creation is by invitation. Redeeming a code makes the user a creator and grants the credit.
-create table if not exists invites (
+create table if not exists game_invites (
   code         text primary key,
   email        text,
   credit_micro integer not null,
-  created_by   text not null references users(id),
+  created_by   text not null references game_users(id),
   created_at   text not null,
-  used_by      text references users(id),
+  used_by      text references game_users(id),
   used_at      text
 );
 
 -- Vouchers add creation credit to any signed-in account. Each code works once; it does not make a player a creator.
-create table if not exists vouchers (
+create table if not exists game_vouchers (
   code         text primary key,
   amount_micro integer not null,
   note         text,
   expires_at   text,
-  created_by   text not null references users(id),
+  created_by   text not null references game_users(id),
   created_at   text not null,
-  used_by      text references users(id),
+  used_by      text references game_users(id),
   used_at      text,
   void_at      text
 );
 
 -- Credit bought by card. One row per payment page opened; the credit is added once, when the payment service says it was paid.
-create table if not exists topups (
+create table if not exists game_topups (
   session      text primary key,
-  user_id      text not null references users(id),
+  user_id      text not null references game_users(id),
   amount_micro integer not null,
   status       text not null default 'open' check (status in ('open', 'paid')),
   created_at   text not null,
   paid_at      text
 );
-create index if not exists topups_user on topups(user_id, created_at);
+create index if not exists game_topups_user on game_topups(user_id, created_at);
 
-create table if not exists games (
+create table if not exists game_games (
   id           text primary key,
-  owner_id     text not null references users(id),
+  owner_id     text not null references game_users(id),
   title        text not null,
   blurb        text not null default '',
   category     text not null,
@@ -99,13 +99,13 @@ create table if not exists games (
   created_at   text not null,
   updated_at   text not null
 );
-create index if not exists games_status on games(status, created_at);
-create index if not exists games_owner on games(owner_id);
+create index if not exists game_games_status on game_games(status, created_at);
+create index if not exists game_games_owner on game_games(owner_id);
 
 -- Every generation or edit of a game is one version.
-create table if not exists versions (
+create table if not exists game_versions (
   id          integer primary key autoincrement,
-  game_id     text not null references games(id),
+  game_id     text not null references game_games(id),
   n           integer not null,
   prompt      text not null,
   model       text,
@@ -116,10 +116,10 @@ create table if not exists versions (
 
 -- Every prompt of a project made in the studio, kept for review by the company. Rows are only ever added:
 -- the creator's own words (the idea, each change request) and each prompt the pipeline sent to a model.
-create table if not exists prompts (
+create table if not exists game_prompts (
   id         integer primary key autoincrement,
-  game_id    text not null references games(id),
-  user_id    text not null references users(id),
+  game_id    text not null references game_games(id),
+  user_id    text not null references game_users(id),
   version    integer not null,
   job_id     integer,
   source     text not null check (source in ('creator', 'pipeline')),
@@ -132,62 +132,62 @@ create table if not exists prompts (
   marked_at  text,
   at         text not null
 );
-create index if not exists prompts_game on prompts(game_id, id);
-create index if not exists prompts_mark on prompts(mark, id);
+create index if not exists game_prompts_game on game_prompts(game_id, id);
+create index if not exists game_prompts_mark on game_prompts(mark, id);
 
 -- A creator's asset library. One asset can be used by many games.
-create table if not exists assets (
+create table if not exists game_assets (
   id          integer primary key autoincrement,
-  owner_id    text not null references users(id),
+  owner_id    text not null references game_users(id),
   name        text not null,
   kind        text not null check (kind in ('image', 'sheet', 'sound', 'music', 'data')),
   path        text not null,
   bytes       integer not null default 0,
   created_at  text not null
 );
-create table if not exists game_assets (
-  game_id   text not null references games(id),
-  asset_id  integer not null references assets(id),
+create table if not exists game_asset_links (
+  game_id   text not null references game_games(id),
+  asset_id  integer not null references game_assets(id),
   primary key (game_id, asset_id)
 );
 
-create table if not exists likes (
-  user_id text not null references users(id),
-  game_id text not null references games(id),
+create table if not exists game_likes (
+  user_id text not null references game_users(id),
+  game_id text not null references game_games(id),
   at      text not null,
   primary key (user_id, game_id)
 );
-create table if not exists favorites (
-  user_id text not null references users(id),
-  game_id text not null references games(id),
+create table if not exists game_favorites (
+  user_id text not null references game_users(id),
+  game_id text not null references game_games(id),
   at      text not null,
   primary key (user_id, game_id)
 );
-create table if not exists plays (
+create table if not exists game_plays (
   id      integer primary key autoincrement,
-  game_id text not null references games(id),
-  user_id text references users(id),
+  game_id text not null references game_games(id),
+  user_id text references game_users(id),
   at      text not null
 );
-create index if not exists plays_game on plays(game_id, at);
-create index if not exists plays_user on plays(user_id, at);
+create index if not exists game_plays_game on game_plays(game_id, at);
+create index if not exists game_plays_user on game_plays(user_id, at);
 
 -- One row per player, game and board: the best score.
-create table if not exists scores (
-  game_id text not null references games(id),
-  user_id text not null references users(id),
+create table if not exists game_scores (
+  game_id text not null references game_games(id),
+  user_id text not null references game_users(id),
   board   text not null default 'main',
   score   integer not null,
   at      text not null,
   primary key (game_id, user_id, board)
 );
-create index if not exists scores_rank on scores(game_id, board, score desc);
+create index if not exists game_scores_rank on game_scores(game_id, board, score desc);
 
 -- What players say about a game. Other people see a comment only after it has been reviewed ('shown').
-create table if not exists comments (
+create table if not exists game_comments (
   id          integer primary key autoincrement,
-  game_id     text not null references games(id),
-  user_id     text not null references users(id),
+  game_id     text not null references game_games(id),
+  user_id     text not null references game_users(id),
   body        text not null,
   status      text not null default 'pending' check (status in ('pending', 'shown', 'hidden')),
   note        text,
@@ -196,50 +196,50 @@ create table if not exists comments (
   reviewed_at text,
   at          text not null
 );
-create index if not exists comments_game on comments(game_id, status, id desc);
-create index if not exists comments_status on comments(status, id);
+create index if not exists game_comments_game on game_comments(game_id, status, id desc);
+create index if not exists game_comments_status on game_comments(status, id);
 
 -- Friends. One row per pair, from the one who asked to the one who was asked; a request until accepted_at is set.
-create table if not exists friends (
-  from_id     text not null references users(id),
-  to_id       text not null references users(id),
+create table if not exists game_friends (
+  from_id     text not null references game_users(id),
+  to_id       text not null references game_users(id),
   at          text not null,
   accepted_at text,
   primary key (from_id, to_id)
 );
-create index if not exists friends_to on friends(to_id);
+create index if not exists game_friends_to on game_friends(to_id);
 -- The code a player hands to a friend. Made the first time the player opens the friends page.
-create table if not exists friend_codes (
-  user_id text primary key references users(id),
+create table if not exists game_friend_codes (
+  user_id text primary key references game_users(id),
   code    text not null unique
 );
 
 -- Creation credit. The balance is the sum of delta_micro. Rows are never changed or deleted.
-create table if not exists credit_ledger (
+create table if not exists game_credit_ledger (
   id          integer primary key autoincrement,
-  user_id     text not null references users(id),
+  user_id     text not null references game_users(id),
   delta_micro integer not null,
   reason      text not null check (reason in ('invite', 'topup', 'generate', 'edit', 'build', 'export', 'refund', 'adjust')),
   ref         text,
   at          text not null
 );
-create index if not exists credit_user on credit_ledger(user_id, at);
+create index if not exists game_credit_user on game_credit_ledger(user_id, at);
 
 -- Creator income, kept apart from creation credit. share_micro is the creator's part of gross_micro.
-create table if not exists earnings_ledger (
+create table if not exists game_earnings_ledger (
   id          integer primary key autoincrement,
-  user_id     text not null references users(id),
-  game_id     text not null references games(id),
+  user_id     text not null references game_users(id),
+  game_id     text not null references game_games(id),
   source      text not null check (source in ('ad', 'pay', 'payout')),
   gross_micro integer not null,
   share_micro integer not null,
   at          text not null
 );
-create index if not exists earnings_user on earnings_ledger(user_id, at);
+create index if not exists game_earnings_user on game_earnings_ledger(user_id, at);
 
-create table if not exists reviews (
+create table if not exists game_reviews (
   id       integer primary key autoincrement,
-  game_id  text not null references games(id),
+  game_id  text not null references game_games(id),
   verdict  text not null check (verdict in ('approve', 'reject', 'flag')),
   by_kind  text not null check (by_kind in ('ai', 'admin')),
   by_id    text,
@@ -248,10 +248,10 @@ create table if not exists reviews (
 );
 
 -- Long work (generate, edit, build, export). The site polls a job for its step.
-create table if not exists jobs (
+create table if not exists game_jobs (
   id         integer primary key autoincrement,
-  user_id    text not null references users(id),
-  game_id    text references games(id),
+  user_id    text not null references game_users(id),
+  game_id    text references game_games(id),
   kind       text not null check (kind in ('generate', 'edit', 'build', 'export')),
   status     text not null default 'queued' check (status in ('queued', 'running', 'done', 'failed')),
   step       text,
@@ -263,21 +263,21 @@ create table if not exists jobs (
 );
 
 -- What a job did, line by line, for the progress the studio shows. `code` is turned into words by the site.
-create table if not exists job_events (
+create table if not exists game_job_events (
   id      integer primary key autoincrement,
-  job_id  integer not null references jobs(id),
+  job_id  integer not null references game_jobs(id),
   step    text not null,
   code    text not null,
   data    text not null default '{}',
   at      text not null
 );
-create index if not exists job_events_job on job_events(job_id, id);
+create index if not exists game_job_events_job on game_job_events(job_id, id);
 
 -- Statistics of play, sent by the engine (engine/cocos/analytics.ts). Nothing here says who played:
 -- a visit has a random name made by the game page and no account. One row per visit...
-create table if not exists game_sessions (
+create table if not exists game_play_sessions (
   session    text primary key,
-  game_id    text not null references games(id),
+  game_id    text not null references game_games(id),
   started_at text not null,
   via        text not null default '',     -- 'frame' (site), 'shell' (app), 'direct'
   country    text,
@@ -287,12 +287,12 @@ create table if not exists game_sessions (
   seconds    integer not null default 0,   -- time really played
   errors     integer not null default 0
 );
-create index if not exists game_sessions_game on game_sessions(game_id, started_at);
+create index if not exists game_play_sessions_game on game_play_sessions(game_id, started_at);
 
 -- ...and one row per moment worth keeping: scene changes, faults, and what the game itself names.
-create table if not exists game_events (
+create table if not exists game_play_events (
   id      integer primary key autoincrement,
-  game_id text not null references games(id),
+  game_id text not null references game_games(id),
   session text not null,
   at      text not null,
   t       integer not null default 0,      -- ms since the game was opened
@@ -300,10 +300,10 @@ create table if not exists game_events (
   scene   text not null default '',
   data    text not null default '{}'
 );
-create index if not exists game_events_game on game_events(game_id, name, at);
+create index if not exists game_play_events_game on game_play_events(game_id, name, at);
 
 -- Request counters for rate limits: one row per caller, kind of request and time window.
-create table if not exists rate (
+create table if not exists game_rate (
   key  text not null,
   slot integer not null,
   n    integer not null,
@@ -311,7 +311,7 @@ create table if not exists rate (
 );
 
 -- What staff and the system did, kept for looking back.
-create table if not exists audit (
+create table if not exists game_audit (
   id      integer primary key autoincrement,
   at      text not null,
   user_id text,
@@ -321,7 +321,7 @@ create table if not exists audit (
 );
 
 -- Settings the company can change without a release. A missing row means the default in app.ts.
-create table if not exists settings (
+create table if not exists game_settings (
   key        text primary key,
   value      text not null,
   updated_by text,

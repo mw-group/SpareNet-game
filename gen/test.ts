@@ -85,9 +85,9 @@ test('a queued job runs without anyone starting it and becomes a playable draft'
   assert.equal(listed.jobs[0].cost_micro, 40_000);
   assert.equal(listed.spentMicro, 40_000);
   // Every prompt was kept before it was sent.
-  const kept = await w.db.all(`select step from prompts where job_id = ? and source = 'pipeline' order by id`, made.job);
+  const kept = await w.db.all(`select step from game_prompts where job_id = ? and source = 'pipeline' order by id`, made.job);
   assert.deepEqual(kept.map((r) => r.step), ['planner', 'sound-designer', 'programmer', 'reviewer']);
-  assert.equal((await w.db.get(`select verdict from reviews where game_id = ? and by_kind = 'ai'`, made.id))!.verdict, 'approve');
+  assert.equal((await w.db.get(`select verdict from game_reviews where game_id = ? and by_kind = 'ai'`, made.id))!.verdict, 'approve');
   // Only what is new comes back when the page names the last line it has.
   assert.equal((await w.call('GET', `/api/studio/jobs/${made.job}?after=${events[events.length - 1].id}`, undefined, w.creator)).body.events.length, 0);
 });
@@ -133,7 +133,7 @@ test('a Japanese sentence gives the game its Japanese title; pictures are drawn 
   assert.ok(mine.every((x) => x.kind === 'image' && x.used === 1 && x.bytes > 0 && x.game === 'ほしあつめ（テスト）'));
   assert.equal((await w.call('GET', `/api/studio/assets/${mine[0].id}/file`, undefined, w.admin)).status, 403);
   assert.deepEqual([...readFileSync(join(w.studio, made.id, 'assets', 'img', 'star.png')).subarray(0, 4)], [137, 80, 78, 71]);
-  assert.equal((await w.db.get(`select title from games where id = ?`, made.id))!.title, 'ほしあつめ（テスト）');
+  assert.equal((await w.db.get(`select title from game_games where id = ?`, made.id))!.title, 'ほしあつめ（テスト）');
 });
 
 test('limits stop a run before the call that would pass them, and a failed run charges nothing', async () => {
@@ -146,13 +146,13 @@ test('limits stop a run before the call that would pass them, and a failed run c
 
   // The total over all runs: 9.9 dollars are gone, the next call could cost more than the 0.1 left.
   await w.call('POST', '/api/admin/settings', { values: { run_limit_usd: '2' } }, w.admin);
-  await w.db.run(`update jobs set cost_micro = 9900000 where id = ?`, made.job);
+  await w.db.run(`update game_jobs set cost_micro = 9900000 where id = ?`, made.job);
   made = await w.make();
   assert.equal((await w.job(made.job)).job.error, 'total');
-  await w.db.run(`update jobs set cost_micro = 0`);
+  await w.db.run(`update game_jobs set cost_micro = 0`);
 
   // The creator's own credit.
-  await w.db.run(`insert into credit_ledger(user_id, delta_micro, reason, at) select id, ?, 'adjust', '2026-01-01' from users where email = 'nova@dev.local'`, 100_000 - before);
+  await w.db.run(`insert into game_credit_ledger(user_id, delta_micro, reason, at) select id, ?, 'adjust', '2026-01-01' from game_users where email = 'nova@dev.local'`, 100_000 - before);
   made = await w.make();
   assert.equal((await w.job(made.job)).job.error, 'credit');
   assert.equal(w.models.calls.length, 0);
@@ -175,7 +175,7 @@ test('a program with a fault goes back to the model, at most twice', async () =>
   let r = await w.job(made.job);
   assert.equal(r.job.status, 'done');
   assert.equal(r.events.filter((e) => e.code === 'fix').length, 1);
-  assert.match(String((await w.db.get(`select body from prompts where job_id = ? and step = 'programmer:fix'`, made.job))!.body), /forbidden globals used: window/);
+  assert.match(String((await w.db.get(`select body from game_prompts where job_id = ? and step = 'programmer:fix'`, made.job))!.body), /forbidden globals used: window/);
 
   w = await world({ answer: (step) => (step === 'programmer' ? broken : undefined) });
   made = await w.make();
@@ -214,7 +214,7 @@ test('a change request makes a second version; a failed change leaves the game a
   const second = readFileSync(join(w.studio, made.id, 'main.ts'), 'utf8');
   assert.match(second, /changed: Make the stars slower/);
   assert.equal(readFileSync(join(w.studio, '.versions', made.id, 'v1', 'main.ts'), 'utf8'), first);
-  assert.equal((await w.db.get(`select cost_micro from versions where game_id = ? and n = 2`, made.id))!.cost_micro, 40_000);
+  assert.equal((await w.db.get(`select cost_micro from game_versions where game_id = ? and n = 2`, made.id))!.cost_micro, 40_000);
 
   // The next change never passes the checks.
   const bad = JSON.stringify({ summary: { en: 'x' }, files: [{ path: 'main.ts', content: 'export default 1 as never as { x: typeof window };\n' }], assets_needed: [], changed: true });
@@ -229,13 +229,13 @@ test('a change request makes a second version; a failed change leaves the game a
   assert.equal(readFileSync(join(w.studio, made.id, 'main.ts'), 'utf8'), second);
   assert.equal(await w.balance(), credit);
   // What it cost us is still counted.
-  assert.equal((await w.db.get(`select cost_micro from jobs where id = ?`, e.body.job))!.cost_micro, 30_000);
+  assert.equal((await w.db.get(`select cost_micro from game_jobs where id = ?`, e.body.job))!.cost_micro, 30_000);
 });
 
 test('a job the program left half done ends as failed; a cancelled job never runs', async () => {
   const w = await world();
   const a = await w.make(undefined, false), b = await w.make('Another game about boats', false);
-  await w.db.run(`update jobs set status = 'running' where id = ?`, a.job);
+  await w.db.run(`update game_jobs set status = 'running' where id = ?`, a.job);
   await w.worker.recover();
   assert.equal((await w.job(a.job)).job.error, 'interrupted');
   assert.equal((await w.call('POST', `/api/admin/jobs/${b.job}/cancel`, {}, w.admin)).status, 200);
@@ -424,7 +424,7 @@ test('one of the three lines is made again with the creator\'s words: only that 
   assert.equal(b.flow.wait, 'build');
   assert.deepEqual(b.flow.stale, []);
   assert.equal(b.flow.notes.art, 'Everything in warm autumn colours');
-  assert.match(String((await w.db.get(`select body from prompts where job_id = ? and step = 'art-director' order by id desc limit 1`, made.job))!.body), /warm autumn colours/);
+  assert.match(String((await w.db.get(`select body from game_prompts where job_id = ? and step = 'art-director' order by id desc limit 1`, made.job))!.body), /warm autumn colours/);
   assert.equal(await w.balance(), afterFirst);
   for (const [step, code] of [['plan', 'done'], ['sound', 'made'], ['code', 'done'], ['art', 'made']]) assert.equal(b.jobs[0].events.filter((e: any) => e.step === step && e.code === code).length, 1, `${step} ${code}`);
 
@@ -436,13 +436,13 @@ test('one of the three lines is made again with the creator\'s words: only that 
   // Charged once more, for what was added only.
   assert.ok(afterFirst - (await w.balance()) > 0);
   assert.equal(existsSync(join(w.studio, '.versions', made.id, 'v2', 'main.ts')), true);
-  assert.equal((await w.db.all(`select 1 as x from credit_ledger where ref = ?`, `job:${made.job}`)).length, 2);
+  assert.equal((await w.db.all(`select 1 as x from game_credit_ledger where ref = ?`, `job:${made.job}`)).length, 2);
 
   // The sounds alone.
   assert.equal((await w.call('POST', `/api/studio/games/${made.id}/rerun`, { part: 'sound', note: 'Softer, like wind chimes' }, w.creator)).status, 201);
   assert.equal(await w.worker.once(), true);
   assert.deepEqual(since(), ['sound']);
-  assert.match(String((await w.db.get(`select body from prompts where job_id = ? and step = 'sound-designer' order by id desc limit 1`, made.job))!.body), /wind chimes/);
+  assert.match(String((await w.db.get(`select body from game_prompts where job_id = ? and step = 'sound-designer' order by id desc limit 1`, made.job))!.body), /wind chimes/);
   assert.equal((await board()).flow.wait, 'build');
 
   // A new design while it waits: everything made from the old one is out of date, and the three start together again.
@@ -475,7 +475,7 @@ test('pictures, sounds and the program are made side by side; a picture that fai
   assert.match(seen[0], /"class": "fx"/);
   assert.equal(/placeholder/.test(seen[0]), false);
   // The three classes, each drawn to its own rule.
-  const asked = (await w.db.all(`select body from prompts where job_id = ? and step = 'image' order by id`, made.job)).map((p) => String(p.body));
+  const asked = (await w.db.all(`select body from game_prompts where job_id = ? and step = 'image' order by id`, made.job)).map((p) => String(p.body));
   assert.equal(asked.filter((b) => /Interface element/.test(b)).length, 1);
   assert.equal(asked.filter((b) => /Particle texture/.test(b)).length, 1);
   // The star could not be drawn: a stand-in is in its place and marked.
@@ -599,5 +599,5 @@ test('online: the worker reaches the database and the game folders over HTTP, an
   assert.equal(await two.worker.once(), true);
   assert.ok(existsSync(join(two.studio, id, 'main.ts')));
   assert.notEqual(live.get(id), before);
-  assert.equal((await db.get(`select count(*) as n from versions where game_id = ?`, id))!.n, 2);
+  assert.equal((await db.get(`select count(*) as n from game_versions where game_id = ?`, id))!.n, 2);
 });

@@ -60,11 +60,11 @@ const LAUNCH = [
 export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void> {
   const now = new Date().toISOString();
   const user = (id: string, email: string, name: string, role: string) =>
-    db.run(`insert or ignore into users(id, email, name, role, created_at) values (?, ?, ?, ?, ?)`, id, email, name, role, now);
+    db.run(`insert or ignore into game_users(id, email, name, role, created_at) values (?, ?, ?, ?, ?)`, id, email, name, role, now);
 
   await user(STUDIO, 'studio@metaware.local', 'Metaware Studio', 'creator');
   for (const g of LAUNCH) {
-    await db.run(`insert or ignore into games(id, owner_id, title, blurb, category, orientation, cover_a, cover_b, status, featured, playable, minutes, created_at, updated_at)
+    await db.run(`insert or ignore into game_games(id, owner_id, title, blurb, category, orientation, cover_a, cover_b, status, featured, playable, minutes, created_at, updated_at)
       values (?, ?, ?, ?, ?, ?, ?, ?, 'listed', ?, 1, ?, ?, ?)`, g.id, STUDIO, g.title, g.blurb, g.category, g.orientation, g.a, g.b, LAUNCH.indexOf(g) + 1, g.minutes, now, now);
   }
 
@@ -77,7 +77,7 @@ export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void>
       title: g.title, blurb: g.blurb, category: g.category, orientation: g.orientation, cover_a: g.a, cover_b: g.b, minutes: g.minutes,
       players: g.players ?? 1, online: g.online ? 1 : 0, rating: g.rating ?? 'all', screen_w: g.screen?.[0] ?? 0, screen_h: g.screen?.[1] ?? 0,
     };
-    for (const [column, value] of Object.entries(facts)) await db.run(`update games set ${column} = ? where id = ? and owner_id = ? and ${column} <> ?`, value, g.id, STUDIO, value);
+    for (const [column, value] of Object.entries(facts)) await db.run(`update game_games set ${column} = ? where id = ? and owner_id = ? and ${column} <> ?`, value, g.id, STUDIO, value);
   }
 
   // A studio game without tags gets the ones this list can vouch for: how many play, and whether over the network.
@@ -86,16 +86,16 @@ export async function seed(db: Db, opts: { demo?: boolean } = {}): Promise<void>
     const g = row as (typeof LAUNCH)[number] & { players?: number; online?: boolean };
     const players = g.players ?? 1;
     const tags: Tag[] = [...(players === 1 ? ['solo'] as const : []), ...(players >= 2 ? ['duo'] as const : []), ...(players >= 3 ? ['multi'] as const : []), ...(g.online ? ['online'] as const : [])];
-    await db.run(`update games set tags = ? where id = ? and owner_id = ? and tags = ''`, packTags(tags), g.id, STUDIO);
+    await db.run(`update game_games set tags = ? where id = ? and owner_id = ? and tags = ''`, packTags(tags), g.id, STUDIO);
   }
   // Genres of older databases move to the ones that took their place.
-  for (const [old, next] of Object.entries(OLD_CATEGORIES)) await db.run(`update games set category = ? where category = ?`, next, old);
+  for (const [old, next] of Object.entries(OLD_CATEGORIES)) await db.run(`update game_games set category = ? where category = ?`, next, old);
 
   if (!opts.demo) return;
   await user('dev-admin', 'admin@dev.local', 'admin', 'admin');
   await user('dev-nova', 'nova@dev.local', 'nova', 'creator');
   await user('dev-player', 'player@dev.local', 'player', 'player');
-  if (!(await db.get(`select 1 as x from credit_ledger where user_id = 'dev-nova'`))) {
-    await db.run(`insert into credit_ledger(user_id, delta_micro, reason, ref, at) values ('dev-nova', ?, 'invite', 'seed', ?)`, INVITE_CREDIT_MICRO, now);
+  if (!(await db.get(`select 1 as x from game_credit_ledger where user_id = 'dev-nova'`))) {
+    await db.run(`insert into game_credit_ledger(user_id, delta_micro, reason, ref, at) values ('dev-nova', ?, 'invite', 'seed', ?)`, INVITE_CREDIT_MICRO, now);
   }
 }

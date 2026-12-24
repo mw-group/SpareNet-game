@@ -32,9 +32,9 @@ test('seed lists only real games, with no invented numbers', async () => {
 test('a studio game that is already in the database follows the seed list, but keeps its plays and its place', async () => {
   const { db, call } = await world();
   const before = (await call('GET', '/api/games/meteor')).body.game;
-  await db.run(`update games set title = 'Old name', blurb = 'Old text', cover_a = '#000000', minutes = 99, plays = 7, featured = 5 where id = 'meteor'`);
+  await db.run(`update game_games set title = 'Old name', blurb = 'Old text', cover_a = '#000000', minutes = 99, plays = 7, featured = 5 where id = 'meteor'`);
   await seed(db, { demo: true });
-  const after = (await db.get(`select title, blurb, cover_a, minutes, plays, featured from games where id = 'meteor'`)) as any;
+  const after = (await db.get(`select title, blurb, cover_a, minutes, plays, featured from game_games where id = 'meteor'`)) as any;
   assert.equal(after.title, before.title);
   assert.equal(after.blurb, before.blurb);
   assert.notEqual(after.cover_a, '#000000');
@@ -194,7 +194,7 @@ test('studio: idea to draft, review, listing, recommending, taking down', async 
   assert.equal((await call('GET', '/api/games')).body.games.length, 38);
   // Not built yet, so it cannot be sent to review.
   assert.equal((await call('POST', `/api/studio/games/${id}/submit`, {}, nova)).status, 400);
-  await db.run(`update games set playable = 1 where id = ?`, id);
+  await db.run(`update game_games set playable = 1 where id = ?`, id);
   assert.equal((await call('POST', `/api/studio/games/${id}/submit`, {}, nova)).status, 200);
   assert.equal((await call('POST', `/api/studio/games/${id}/submit`, {}, nova)).status, 400);
 
@@ -231,7 +231,7 @@ test('studio: idea to draft, review, listing, recommending, taking down', async 
   assert.equal((await call('GET', `/api/studio/games/${id}/versions`, undefined, admin)).status, 403);
 
   // Every prompt of the project is kept for the company: the creator's words, and what the pipeline sends to a model.
-  await logPrompt(db, { gameId: id, userId: String((await db.get(`select owner_id from games where id = ?`, id))!.owner_id), version: 2, source: 'pipeline', step: 'planner', model: 'test-model', body: 'x'.repeat(100_050) });
+  await logPrompt(db, { gameId: id, userId: String((await db.get(`select owner_id from game_games where id = ?`, id))!.owner_id), version: 2, source: 'pipeline', step: 'planner', model: 'test-model', body: 'x'.repeat(100_050) });
   assert.equal((await call('GET', '/api/admin/prompts', undefined, nova)).status, 403);
   const kept = (await call('GET', `/api/admin/prompts?game=${id}`, undefined, admin)).body;
   assert.deepEqual(kept.prompts.map((p: any) => [p.source, p.step, p.version]), [['pipeline', 'planner', 2], ['creator', 'edit', 2], ['creator', 'idea', 1]]);
@@ -256,7 +256,7 @@ test('studio: idea to draft, review, listing, recommending, taking down', async 
 test('no credit, no new game', async () => {
   const { db, call, login } = await world();
   const nova = await login('nova@dev.local');
-  await db.run(`insert into credit_ledger(user_id, delta_micro, reason, at) values ('dev-nova', ?, 'generate', '2026-01-01')`, -INVITE_CREDIT_MICRO);
+  await db.run(`insert into game_credit_ledger(user_id, delta_micro, reason, at) values ('dev-nova', ?, 'generate', '2026-01-01')`, -INVITE_CREDIT_MICRO);
   assert.equal((await call('POST', '/api/studio/games', { idea: 'A cat jumps over rooftops.' }, nova)).status, 402);
 });
 
@@ -285,7 +285,7 @@ test('the company can suspend and restore a creator', async () => {
 test('a suspended user loses the session', async () => {
   const { db, call, login } = await world();
   const c = await login('player@dev.local');
-  await db.run(`update users set banned_at = '2026-01-01' where id = 'dev-player'`);
+  await db.run(`update game_users set banned_at = '2026-01-01' where id = 'dev-player'`);
   assert.equal((await call('GET', '/api/me', undefined, c)).body.user, null);
   assert.equal((await call('POST', '/api/auth/dev-login', { email: 'player@dev.local' })).status, 403);
 });
@@ -351,8 +351,8 @@ test('log and usage: staff actions are kept, spending is summed', async () => {
   assert.deepEqual(log.map((l: any) => [l.action, l.target]).slice(0, 3), [['setting', 'markup_percent'], ['suspend', 'dev-nova'], ['unlist', 'meteor']]);
   assert.equal(log[0].by_email, 'admin@dev.local');
   const at = new Date().toISOString();
-  await db.run(`insert into credit_ledger(user_id, delta_micro, reason, at) values ('dev-nova', -1500000, 'generate', ?)`, at);
-  await db.run(`insert into credit_ledger(user_id, delta_micro, reason, at) values ('dev-nova', -40000, 'build', ?)`, at);
+  await db.run(`insert into game_credit_ledger(user_id, delta_micro, reason, at) values ('dev-nova', -1500000, 'generate', ?)`, at);
+  await db.run(`insert into game_credit_ledger(user_id, delta_micro, reason, at) values ('dev-nova', -40000, 'build', ?)`, at);
   const u = (await call('GET', '/api/admin/usage', undefined, admin)).body;
   assert.deepEqual(u.spent.map((s: any) => [s.reason, s.micro]), [['generate', 1500000], ['build', 40000]]);
   assert.equal(u.top[0].micro, 1540000);
@@ -453,7 +453,7 @@ test('search: several genres, words, days, orientation, length of a round', asyn
   assert.deepEqual(await ids('q=' + encodeURIComponent('star zzzz')), []);
   assert.equal((await ids('q=metaware&limit=100')).length, all.length);
   // A game published 40 days ago is outside "the last 30 days".
-  await db.run(`update games set created_at = ? where id = 'meteor'`, new Date(Date.now() - 40 * 86_400_000).toISOString());
+  await db.run(`update game_games set created_at = ? where id = 'meteor'`, new Date(Date.now() - 40 * 86_400_000).toISOString());
   assert.ok(!(await ids('days=30&limit=100')).includes('meteor'));
   assert.ok((await ids('days=60&limit=100')).includes('meteor'));
   const upright = (await call('GET', '/api/games?orientation=portrait&limit=100')).body.games;
@@ -461,12 +461,12 @@ test('search: several genres, words, days, orientation, length of a round', asyn
   // Some listed games are for two or more; another one that is marked so is found as well.
   const together = (await ids('players=2&limit=100')).sort();
   assert.ok(together.includes('karakuri-clash') && !together.includes('meteor'));
-  await db.run(`update games set players = 2 where id = 'meteor'`);
+  await db.run(`update game_games set players = 2 where id = 'meteor'`);
   assert.deepEqual((await ids('players=2&limit=100')).sort(), [...together, 'meteor'].sort());
   assert.equal((await call('GET', '/api/games/meteor')).body.game.players, 2);
   // Playing over the network is a fact of its own: off unless the game says so.
   assert.equal((await call('GET', '/api/games/meteor')).body.game.online, false);
-  await db.run(`update games set online = 1 where id = 'meteor'`);
+  await db.run(`update game_games set online = 1 where id = 'meteor'`);
   assert.equal((await call('GET', '/api/games/meteor')).body.game.online, true);
   // Designed size: the standard of the orientation unless the game names its own.
   assert.deepEqual((await call('GET', '/api/games/meteor')).body.game.screen, [540, 960]);
@@ -480,7 +480,7 @@ test('search: several genres, words, days, orientation, length of a round', asyn
 
 test('age rating: a rated game needs an account with a year of birth that is old enough', async () => {
   const { call, login, db } = await world();
-  await db.run(`update games set rating = '15' where id = 'meteor'`);
+  await db.run(`update game_games set rating = '15' where id = 'meteor'`);
   assert.equal((await call('GET', '/api/games/meteor')).body.game.gate, 'sign_in');
   assert.equal((await call('POST', '/api/games/meteor/play')).status, 401);
   // Games for everyone stay open to visitors.
@@ -562,7 +562,7 @@ test('genres and tags: one shared list, old genres move, tags filter and can be 
   assert.equal((await call('POST', '/api/admin/games/meteor/category', { category: 'platformer' }, admin)).status, 400);
   assert.equal((await call('POST', '/api/admin/games/meteor/category', { category: 'casual' }, admin)).status, 200);
   // The next start keeps tags set by hand, and puts the genre of a studio game back to the list's.
-  await db.run(`update games set category = 'story' where id = 'red-pencil'`);
+  await db.run(`update game_games set category = 'story' where id = 'red-pencil'`);
   await seed(db, { demo: true });
   const again = (await call('GET', '/api/games/meteor')).body.game;
   assert.deepEqual(again.tags, ['solo', 'pixel', 'cute']);
@@ -574,9 +574,9 @@ test('genres and tags: one shared list, old genres move, tags filter and can be 
   const mine = (await call('GET', '/api/studio/games', undefined, nova)).body.games.find((g: any) => g.id === made.id);
   assert.equal(mine.category, 'rhythm');
   assert.deepEqual(mine.tags, ['touch', 'cute']);
-  await db.run(`update games set category = 'platformer' where id = ?`, made.id);
+  await db.run(`update game_games set category = 'platformer' where id = ?`, made.id);
   await seed(db, { demo: true });
-  assert.equal(((await db.get(`select category from games where id = ?`, made.id)) as any).category, 'action');
+  assert.equal(((await db.get(`select category from game_games where id = ?`, made.id)) as any).category, 'action');
 });
 
 test('statistics of play: notes are kept without an account, the creator reads the sums', async () => {
@@ -595,9 +595,9 @@ test('statistics of play: notes are kept without an account, the creator reads t
   assert.equal(first.status, 200);
   assert.equal(first.body.kept, 5);
   await send(batch([{ n: 'time', t: 30000, s: 'play', d: { sec: 30 } }, { n: 'error', t: 31000, s: 'play', d: { message: 'boom' } }, { n: 'time', t: 40000, s: 'play', d: { sec: 12 } }]));
-  const visit = (await db.get(`select * from game_sessions where session = 'abcdefgh12345678'`)) as any;
+  const visit = (await db.get(`select * from game_play_sessions where session = 'abcdefgh12345678'`)) as any;
   assert.deepEqual([visit.game_id, visit.via, visit.country, visit.device, visit.lang, visit.load_ms, visit.seconds, visit.errors], ['meteor', 'frame', 'JP', 'phone', 'ja', 1800, 30, 1]);
-  const level = (await db.get(`select data from game_events where name = 'level_start'`)) as any;
+  const level = (await db.get(`select data from game_play_events where name = 'level_start'`)) as any;
   assert.deepEqual(JSON.parse(level.data), { level: 1, long: 'x'.repeat(80) });
   // The same visit name cannot write into another game; unknown games and broken names are refused.
   assert.equal((await send(batch([{ n: 'scene', t: 1, s: 'x' }], 'abcdefgh12345678', 'hyakki'))).body.kept, 0);
@@ -759,9 +759,9 @@ test('company accounts: three levels, each refused outside its own part; admins 
   // A company account does not create, and trying a game is not a play.
   assert.equal((await call('POST', '/api/studio/games', { prompt: 'a game about a cat and a ball of wool' }, boss)).status, 403);
   await call('POST', '/api/games/meteor/play', {}, ops);
-  assert.equal(Number(((await db.get(`select plays from games where id = 'meteor'`)) as any).plays), 0);
+  assert.equal(Number(((await db.get(`select plays from game_games where id = 'meteor'`)) as any).plays), 0);
   await call('POST', '/api/games/meteor/play', {}, nova);
-  assert.equal(Number(((await db.get(`select plays from games where id = 'meteor'`)) as any).plays), 1);
+  assert.equal(Number(((await db.get(`select plays from game_games where id = 'meteor'`)) as any).plays), 1);
   // Taking the level away signs the account out and makes it a player again.
   assert.equal((await call('POST', '/api/admin/admins/dev-admin/remove', {}, boss)).status, 400);
   const opsId = (await call('GET', '/api/me', undefined, ops)).body.user.id;
@@ -811,6 +811,46 @@ test('a listed address is a super admin from its first sign-in', async () => {
   const other = await login('other@dev.local');
   assert.equal((await call('GET', '/api/me', undefined, other)).body.user.role, 'player');
   // A suspended listed account stays out.
-  await db.run(`update users set banned_at = '2026-01-01' where email = 'boss@dev.local'`);
+  await db.run(`update game_users set banned_at = '2026-01-01' where email = 'boss@dev.local'`);
   assert.equal((await call('POST', '/api/auth/dev-login', { email: 'boss@dev.local' })).status, 403);
+});
+
+test('every table and index carries the prefix, and a database from before is renamed with its data', async () => {
+  const { DatabaseSync } = await import('node:sqlite');
+  const { mkdtempSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { openLocal } = await import('./local.ts');
+  const { OLD_TABLES, MOVED_FIRST } = await import('./tables.ts');
+  const dir = mkdtempSync(join(tmpdir(), 'game-db-'));
+  try {
+    const file = join(dir, 'old.db');
+    // A database as the first versions made it: today's tables under their first names.
+    const { readFileSync } = await import('node:fs');
+    const { OLD_INDEXES } = await import('./tables.ts');
+    const back = new Map<string, string>([...MOVED_FIRST.map(([from, to]) => [to, from] as [string, string]), ...[...OLD_TABLES, ...OLD_INDEXES].map((t) => ['game_' + t, t] as [string, string]),
+      ['game_play_sessions_game', 'game_sessions_game'], ['game_play_events_game', 'game_events_game']]);
+    const first = readFileSync(new URL('./schema.sql', import.meta.url), 'utf8').replace(/\bgame_[a-z_]+\b/g, (name) => back.get(name) ?? name);
+    const old = new DatabaseSync(file);
+    old.exec(first);
+    old.exec(`insert into users(id, email, name, role, created_at) values ('u1', 'a@b.c', 'A', 'creator', '2026-01-01');
+      insert into games(id, owner_id, title, category, orientation, cover_a, cover_b, created_at, updated_at) values ('g1', 'u1', 'Old game', 'arcade', 'portrait', '#000', '#111', '2026-01-01', '2026-01-01');
+      insert into sessions(token, user_id, created_at, expires_at) values ('t1', 'u1', '2026-01-01', '2999-01-01');
+      insert into settings(key, value, updated_at) values ('markup_percent', '80', '2026-01-01');`);
+    assert.ok(old.prepare(`select name from sqlite_master where name = 'game_sessions_game'`).get());
+    old.close();
+    const db = openLocal(file);
+    assert.equal((await db.get(`select title from game_games where id = 'g1'`))!.title, 'Old game');
+    assert.equal((await db.get(`select user_id from game_sessions where token = 't1'`))!.user_id, 'u1');
+    assert.equal((await db.get(`select value from game_settings where key = 'markup_percent'`))!.value, '80');
+    const names = (await db.all(`select name, type from sqlite_master where type in ('table', 'index') and name not like 'sqlite_%'`)).map((r) => String(r.name));
+    assert.deepEqual(names.filter((n) => !n.startsWith('game_')), []);
+    for (const t of OLD_TABLES) assert.ok(names.includes('game_' + t), t);
+    for (const [, to] of MOVED_FIRST) assert.ok(names.includes(to), to);
+    // Opening it again changes nothing.
+    const again = openLocal(file);
+    assert.equal((await again.get(`select count(*) as n from game_games`))!.n, 1);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

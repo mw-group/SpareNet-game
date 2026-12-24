@@ -59,9 +59,9 @@ export const TOPUP = { amounts: [5, 10, 20, 50], min: 5, max: 500 };
  * otherwise the site's. `own` says which of the two it is.
  */
 export async function markupOf(db: Db, userId: string): Promise<{ percent: number; own: boolean; times: number }> {
-  const mine = (await db.get(`select markup_percent from users where id = ?`, userId))?.markup_percent;
+  const mine = (await db.get(`select markup_percent from game_users where id = ?`, userId))?.markup_percent;
   const own = mine !== null && mine !== undefined;
-  const percent = own ? Number(mine) : Number((await db.get(`select value from settings where key = 'markup_percent'`))?.value ?? SETTINGS.markup_percent.value);
+  const percent = own ? Number(mine) : Number((await db.get(`select value from game_settings where key = 'markup_percent'`))?.value ?? SETTINGS.markup_percent.value);
   return { percent, own, times: 1 + percent / 100 };
 }
 
@@ -70,16 +70,16 @@ export async function markupOf(db: Db, userId: string): Promise<{ percent: numbe
  * (the creator coming back and the service's notice can both arrive). Gives the micro-dollars added now.
  */
 export async function settleTopup(db: Db, pay: Pay, session: string, at: string): Promise<{ known: boolean; paid: boolean; addedMicro: number }> {
-  const row = await db.get(`select user_id, amount_micro, status from topups where session = ?`, session);
+  const row = await db.get(`select user_id, amount_micro, status from game_topups where session = ?`, session);
   if (!row) return { known: false, paid: false, addedMicro: 0 };
   if (row.status === 'paid') return { known: true, paid: true, addedMicro: 0 };
   const seen = await pay.session(session);
   // The amount and the currency must be the ones this top-up was opened with.
   if (!seen || !seen.paid || seen.currency !== 'usd' || seen.amountCents * 10_000 !== Number(row.amount_micro)) return { known: true, paid: false, addedMicro: 0 };
-  const won = await db.run(`update topups set status = 'paid', paid_at = ? where session = ? and status = 'open'`, at, session);
+  const won = await db.run(`update game_topups set status = 'paid', paid_at = ? where session = ? and status = 'open'`, at, session);
   if (won !== 1) return { known: true, paid: true, addedMicro: 0 };
-  await db.run(`insert into credit_ledger(user_id, delta_micro, reason, ref, at) values (?, ?, 'topup', ?, ?)`, row.user_id, Number(row.amount_micro), `pay:${session}`, at);
-  await db.run(`insert into audit(at, user_id, action, target, detail) values (?, ?, 'topup', ?, ?)`, at, row.user_id, String(row.user_id), `${Number(row.amount_micro) / 1_000_000} USD`);
+  await db.run(`insert into game_credit_ledger(user_id, delta_micro, reason, ref, at) values (?, ?, 'topup', ?, ?)`, row.user_id, Number(row.amount_micro), `pay:${session}`, at);
+  await db.run(`insert into game_audit(at, user_id, action, target, detail) values (?, ?, 'topup', ?, ?)`, at, row.user_id, String(row.user_id), `${Number(row.amount_micro) / 1_000_000} USD`);
   return { known: true, paid: true, addedMicro: Number(row.amount_micro) };
 }
 
@@ -89,7 +89,7 @@ export const SIGNUP_BLOCKED = new Set(['CN']);
 const SESSION_DAYS = 30;
 const MAX_FRIENDS = 200;
 /** Ids of the accepted friends of one user. Takes that user's id three times. */
-const FRIEND_IDS = `select case when from_id = ? then to_id else from_id end from friends where (from_id = ? or to_id = ?) and accepted_at is not null`;
+const FRIEND_IDS = `select case when from_id = ? then to_id else from_id end from game_friends where (from_id = ? or to_id = ?) and accepted_at is not null`;
 /** Eight characters that are hard to mix up when read aloud or typed. */
 function friendCode(): string {
   const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -162,7 +162,7 @@ const PROMPT_MAX = 100_000;
  */
 export async function logPrompt(db: Db, p: PromptEntry, now = new Date().toISOString()): Promise<void> {
   const body = p.body.length > PROMPT_MAX ? p.body.slice(0, PROMPT_MAX) + `\n[cut: ${p.body.length} characters in all]` : p.body;
-  await db.run(`insert into prompts(game_id, user_id, version, job_id, source, step, model, body, at) values (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+  await db.run(`insert into game_prompts(game_id, user_id, version, job_id, source, step, model, body, at) values (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     p.gameId, p.userId, p.version, p.jobId ?? null, p.source, p.step.slice(0, 40), p.model ?? null, body, now);
 }
 
@@ -247,7 +247,7 @@ function publicGame(g: Row, extra: Record<string, unknown> = {}) {
     reviewNote: g.review_note ?? null, ...extra,
   };
 }
-const GAME_COLUMNS = `g.*, u.name as creator, u.email as owner_email, (select count(*) from likes l where l.game_id = g.id) as likes`;
+const GAME_COLUMNS = `g.*, u.name as creator, u.email as owner_email, (select count(*) from game_likes l where l.game_id = g.id) as likes`;
 
 // What making one picture or sound again is likely to cost us, in millionths of a dollar: the most a picture can
 // cost, and a rough range for the one model call that writes a sound. Nothing here was measured yet.
@@ -293,16 +293,16 @@ async function track(req: Request, deps: Deps, now: string): Promise<Response> {
   const ip = deps.ip ? deps.ip(req) : req.headers.get('cf-connecting-ip');
   if (ip) {
     const slot = Math.floor(Date.parse(now) / 60_000), key = `track:${ip}`;
-    await db.run(`insert into rate(key, slot, n) values (?, ?, 1) on conflict(key, slot) do update set n = n + 1`, key, slot);
-    const n = Number((await db.get(`select n from rate where key = ? and slot = ?`, key, slot))!.n);
-    if (n === 1) await db.run(`delete from rate where key = ? and slot < ?`, key, slot);
+    await db.run(`insert into game_rate(key, slot, n) values (?, ?, 1) on conflict(key, slot) do update set n = n + 1`, key, slot);
+    const n = Number((await db.get(`select n from game_rate where key = ? and slot = ?`, key, slot))!.n);
+    if (n === 1) await db.run(`delete from game_rate where key = ? and slot < ?`, key, slot);
     need(n <= 240, 429, 'slow_down', 'Too many requests. Please wait a moment and try again.');
   }
-  need(await db.get(`select 1 from games where id = ?`, game), 404, 'no_game', 'This game does not exist.');
+  need(await db.get(`select 1 from game_games where id = ?`, game), 404, 'no_game', 'This game does not exist.');
   const via = ['frame', 'shell', 'direct'].includes(String(b.via)) ? String(b.via) : '';
-  await db.run(`insert or ignore into game_sessions(session, game_id, started_at, via, country) values (?, ?, ?, ?, ?)`, session, game, now, via, deps.country?.(req) ?? null);
+  await db.run(`insert or ignore into game_play_sessions(session, game_id, started_at, via, country) values (?, ?, ?, ?, ?)`, session, game, now, via, deps.country?.(req) ?? null);
   // A visit belongs to one game: notes for another game under the same name are dropped.
-  if (!(await db.get(`select 1 from game_sessions where session = ? and game_id = ?`, session, game))) return json({ ok: true, kept: 0 });
+  if (!(await db.get(`select 1 from game_play_sessions where session = ? and game_id = ?`, session, game))) return json({ ok: true, kept: 0 });
   let kept = 0;
   for (const e of events) {
     if (!e || typeof e !== 'object') continue;
@@ -315,19 +315,19 @@ async function track(req: Request, deps: Deps, now: string): Promise<Response> {
     // Three kinds of note only describe the visit and are kept on its row, not as rows of their own.
     if (name === 'open') {
       const device = ['phone', 'tablet', 'desktop'].includes(String(d.device)) ? String(d.device) : '';
-      await db.run(`update game_sessions set device = ?, lang = ? where session = ?`, device, /^[a-z]{2}$/.test(String(d.lang)) ? String(d.lang) : '', session);
+      await db.run(`update game_play_sessions set device = ?, lang = ? where session = ?`, device, /^[a-z]{2}$/.test(String(d.lang)) ? String(d.lang) : '', session);
     } else if (name === 'loaded') {
-      await db.run(`update game_sessions set load_ms = ? where session = ? and load_ms is null`, num(d.ms, 600_000), session);
+      await db.run(`update game_play_sessions set load_ms = ? where session = ? and load_ms is null`, num(d.ms, 600_000), session);
     } else if (name === 'time') {
-      await db.run(`update game_sessions set seconds = max(seconds, ?) where session = ?`, num(d.sec, 86_400), session);
+      await db.run(`update game_play_sessions set seconds = max(seconds, ?) where session = ?`, num(d.sec, 86_400), session);
     } else {
-      if (name === 'error') await db.run(`update game_sessions set errors = errors + 1 where session = ?`, session);
+      if (name === 'error') await db.run(`update game_play_sessions set errors = errors + 1 where session = ?`, session);
       const facts: Record<string, string | number | boolean> = {};
       for (const [k, v] of Object.entries(d).slice(0, 8)) {
         if (typeof v === 'string') facts[k.slice(0, 24)] = v.slice(0, 80);
         else if (typeof v === 'boolean' || (typeof v === 'number' && Number.isFinite(v))) facts[k.slice(0, 24)] = v;
       }
-      await db.run(`insert into game_events(game_id, session, at, t, name, scene, data) values (?, ?, ?, ?, ?, ?, ?)`, game, session, now, t, name, scene, JSON.stringify(facts));
+      await db.run(`insert into game_play_events(game_id, session, at, t, name, scene, data) values (?, ?, ?, ?, ?, ?, ?)`, game, session, now, t, name, scene, JSON.stringify(facts));
     }
   }
   return json({ ok: true, kept });
@@ -366,12 +366,12 @@ async function route(req: Request, deps: Deps): Promise<Response> {
 
   const sessionToken = cookie(req, 'mw_session');
   const me = sessionToken
-    ? await db.get<User>(`select u.id, u.email, u.name, u.role, u.admin_level, u.banned_at, u.birth, u.bio from sessions s join users u on u.id = s.user_id where s.token = ? and s.expires_at > ?`, sessionToken, now)
+    ? await db.get<User>(`select u.id, u.email, u.name, u.role, u.admin_level, u.banned_at, u.birth, u.bio from game_sessions s join game_users u on u.id = s.user_id where s.token = ? and s.expires_at > ?`, sessionToken, now)
     : undefined;
   const ip = deps.ip ? deps.ip(req) : req.headers.get('cf-connecting-ip');
   /** Company accounts may be tied to the company's own addresses. With an empty list any address will do. */
   const adminIpOk = async () => {
-    const list = ipList(String((await db.get(`select value from settings where key = 'admin_ips'`))?.value ?? ''));
+    const list = ipList(String((await db.get(`select value from game_settings where key = 'admin_ips'`))?.value ?? ''));
     return list.length === 0 || ipListed(ip, list);
   };
   // From another address a company account counts as signed out.
@@ -400,17 +400,17 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   const startSession = async (userId: string) => {
     const t = token();
     const until = new Date(Date.parse(now) + SESSION_DAYS * 86_400_000).toISOString();
-    await db.run(`insert into sessions(token, user_id, created_at, expires_at) values (?, ?, ?, ?)`, t, userId, now, until);
+    await db.run(`insert into game_sessions(token, user_id, created_at, expires_at) values (?, ?, ?, ?)`, t, userId, now, until);
     const secure = url.protocol === 'https:' ? '; Secure' : '';
     return { 'set-cookie': `mw_session=${t}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_DAYS * 86_400}${secure}` };
   };
   /** Find the local user for an account, creating it on first sign-in. */
   const enter = async (account: { id: string; email: string; name: string }) => {
-    let known = await db.get<User>(`select id, email, name, role, admin_level, banned_at from users where id = ?`, account.id);
+    let known = await db.get<User>(`select id, email, name, role, admin_level, banned_at from game_users where id = ?`, account.id);
     // A listed address is a super admin. A creator keeps its games and credit, so it is left as it is.
     const listed = (deps.superAdmins ?? SUPER_ADMINS).includes(account.email.toLowerCase());
     if (known && listed && !known.banned_at && known.role !== 'creator' && (known.role !== 'admin' || known.admin_level)) {
-      await db.run(`update users set role = 'admin', admin_level = null where id = ?`, known.id);
+      await db.run(`update game_users set role = 'admin', admin_level = null where id = ?`, known.id);
       await record('admin_listed', known.id, '', known.id);
       known = { ...known, role: 'admin', admin_level: null };
     }
@@ -421,36 +421,36 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     }
     const country = deps.country?.(req) ?? null;
     need(!country || !SIGNUP_BLOCKED.has(country), 403, 'region', 'Sign-up is not available in your region yet. You can still play every game.');
-    await db.run(`insert into users(id, email, name, role, country, created_at) values (?, ?, ?, 'player', ?, ?)`, account.id, account.email, account.name || account.email.split('@')[0], country, now);
+    await db.run(`insert into game_users(id, email, name, role, country, created_at) values (?, ?, ?, 'player', ?, ?)`, account.id, account.email, account.name || account.email.split('@')[0], country, now);
     await record('sign_up', account.id, country ?? '', account.id);
     if (listed) {
       need(await adminIpOk(), 403, 'admin_ip', 'Company accounts can only sign in from the company network.');
-      await db.run(`update users set role = 'admin', admin_level = null where id = ?`, account.id);
+      await db.run(`update game_users set role = 'admin', admin_level = null where id = ?`, account.id);
       await record('admin_listed', account.id, '', account.id);
     }
-    return (await db.get<User>(`select id, email, name, role, banned_at from users where id = ?`, account.id))!;
+    return (await db.get<User>(`select id, email, name, role, banned_at from game_users where id = ?`, account.id))!;
   };
   /** Allow `max` calls of one kind per caller in each window. Callers we cannot tell apart are not limited. */
   const limit = async (name: string, max: number, seconds: number, who: string | null = user?.id ?? ip) => {
     if (!who) return;
     const slot = Math.floor(Date.parse(now) / (seconds * 1000));
     const key = `${name}:${who}`;
-    await db.run(`insert into rate(key, slot, n) values (?, ?, 1) on conflict(key, slot) do update set n = n + 1`, key, slot);
-    const n = Number((await db.get(`select n from rate where key = ? and slot = ?`, key, slot))!.n);
-    if (n === 1) await db.run(`delete from rate where key = ? and slot < ?`, key, slot);
+    await db.run(`insert into game_rate(key, slot, n) values (?, ?, 1) on conflict(key, slot) do update set n = n + 1`, key, slot);
+    const n = Number((await db.get(`select n from game_rate where key = ? and slot = ?`, key, slot))!.n);
+    if (n === 1) await db.run(`delete from game_rate where key = ? and slot < ?`, key, slot);
     need(n <= max, 429, 'slow_down', 'Too many requests. Please wait a moment and try again.');
   };
   /** Keep a line about something worth looking back at: who did what to which thing. */
   const record = (action: string, target: string | null, detail = '', by: string | null = user?.id ?? null) =>
-    db.run(`insert into audit(at, user_id, action, target, detail) values (?, ?, ?, ?, ?)`, now, by, action, target, detail.slice(0, 500));
-  const setting = async (key: string) => String((await db.get(`select value from settings where key = ?`, key))?.value ?? SETTINGS[key].value);
+    db.run(`insert into game_audit(at, user_id, action, target, detail) values (?, ?, ?, ?, ?)`, now, by, action, target, detail.slice(0, 500));
+  const setting = async (key: string) => String((await db.get(`select value from game_settings where key = ?`, key))?.value ?? SETTINGS[key].value);
   if (method !== 'GET' && method !== 'HEAD') await limit('write', 120, 60);
 
-  const balance = async (userId: string) => Number((await db.get(`select coalesce(sum(delta_micro), 0) as n from credit_ledger where user_id = ?`, userId))!.n);
+  const balance = async (userId: string) => Number((await db.get(`select coalesce(sum(delta_micro), 0) as n from game_credit_ledger where user_id = ?`, userId))!.n);
 
   /** When a player's own picture was last changed, or null without one. Pages put it in the picture's address, so a new picture shows at once. */
-  const avatarOf = async (userId: string) => ((await db.get(`select updated_at from avatars where user_id = ?`, userId))?.updated_at as string | undefined) ?? null;
-  const AVATAR = `(select a.updated_at from avatars a where a.user_id = u.id) as avatar`;
+  const avatarOf = async (userId: string) => ((await db.get(`select updated_at from game_avatars where user_id = ?`, userId))?.updated_at as string | undefined) ?? null;
+  const AVATAR = `(select a.updated_at from game_avatars a where a.user_id = u.id) as avatar`;
   /** Why this caller may not play a rated game: null when they may. */
   const gateOf = (rating: unknown): 'sign_in' | 'age_missing' | 'too_young' | null => {
     if (!rating || rating === 'all') return null;
@@ -459,7 +459,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     return age === null ? 'age_missing' : age < Number(rating) ? 'too_young' : null;
   };
   const openTo = async (gameId: string) => {
-    const g = await db.get(`select rating from games where id = ? and status = 'listed'`, gameId);
+    const g = await db.get(`select rating from game_games where id = ? and status = 'listed'`, gameId);
     need(g, 404, 'no_game', 'This game does not exist.');
     const gate = gateOf(g.rating);
     need(gate !== 'sign_in', 401, 'sign_in', 'This game has an age rating. Please sign in first.');
@@ -475,19 +475,19 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     if (b.name !== undefined) {
       const name = String(b.name).replace(/\s+/g, ' ').trim();
       need([...name].length >= 2 && [...name].length <= 24, 400, 'bad_name', 'A name has 2 to 24 characters.');
-      await db.run(`update users set name = ? where id = ?`, name, u.id);
+      await db.run(`update game_users set name = ? where id = ?`, name, u.id);
     }
     if (b.bio !== undefined) {
       const bio = String(b.bio).replace(/\s+/g, ' ').trim();
       need([...bio].length <= 160, 400, 'bad_bio', 'The introduction has at most 160 characters.');
-      await db.run(`update users set bio = ? where id = ?`, bio, u.id);
+      await db.run(`update game_users set bio = ? where id = ?`, bio, u.id);
     }
     if (b.birth !== undefined) {
       // Entered once: otherwise a rating could be walked around by typing another year.
       need(!u.birth || u.birth === b.birth, 400, 'birth_set', 'The year of birth is already set. Write to us if it is wrong.');
       const birth = str(b.birth, 7), age = ageOf(birth, now);
       need(age !== null && Number(birth.slice(5)) >= 1 && Number(birth.slice(5)) <= 12 && age >= 0 && age <= 120, 400, 'bad_birth', 'Please choose the year and month you were born.');
-      if (!u.birth) { await db.run(`update users set birth = ? where id = ?`, birth, u.id); await record('birth_set', u.id); }
+      if (!u.birth) { await db.run(`update game_users set birth = ? where id = ?`, birth, u.id); await record('birth_set', u.id); }
     }
     return json({ ok: true });
   }
@@ -500,26 +500,26 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const head = atob(got[2].slice(0, 16));
     const fits = got[1] === 'image/jpeg' ? head.startsWith('\xff\xd8') : got[1] === 'image/png' ? head.startsWith('\x89PNG') : head.startsWith('RIFF') && head.slice(8, 12) === 'WEBP';
     need(fits, 400, 'bad_image', 'The picture could not be used. Please choose another one.');
-    await db.run(`insert into avatars(user_id, mime, data, updated_at) values (?, ?, ?, ?) on conflict(user_id) do update set mime = excluded.mime, data = excluded.data, updated_at = excluded.updated_at`, u.id, got[1], got[2], now);
+    await db.run(`insert into game_avatars(user_id, mime, data, updated_at) values (?, ?, ?, ?) on conflict(user_id) do update set mime = excluded.mime, data = excluded.data, updated_at = excluded.updated_at`, u.id, got[1], got[2], now);
     return json({ ok: true, avatar: now });
   }
   if (is('DELETE', '/api/me/avatar')) {
     const u = signedIn();
-    await db.run(`delete from avatars where user_id = ?`, u.id);
+    await db.run(`delete from game_avatars where user_id = ?`, u.id);
     return json({ ok: true });
   }
   if ((m = match('GET', /^\/api\/users\/([A-Za-z0-9_-]+)\/avatar$/))) {
-    const a = await db.get(`select a.mime, a.data from avatars a join users u on u.id = a.user_id where a.user_id = ? and u.banned_at is null`, m[1]);
+    const a = await db.get(`select a.mime, a.data from game_avatars a join game_users u on u.id = a.user_id where a.user_id = ? and u.banned_at is null`, m[1]);
     need(a, 404, 'no_avatar', 'This player has no picture.');
     const bytes = Uint8Array.from(atob(String(a.data)), (c) => c.charCodeAt(0));
     // The address carries the time of the last change, so a copy can be kept for a long time.
     return new Response(bytes, { headers: { 'content-type': String(a.mime), 'cache-control': 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff' } });
   }
   if ((m = match('GET', /^\/api\/users\/([A-Za-z0-9_-]+)$/))) {
-    const p = await db.get(`select u.id, u.name, u.bio, u.role, u.created_at, ${AVATAR} from users u where u.id = ? and u.banned_at is null`, m[1]);
+    const p = await db.get(`select u.id, u.name, u.bio, u.role, u.created_at, ${AVATAR} from game_users u where u.id = ? and u.banned_at is null`, m[1]);
     need(p, 404, 'no_user', 'This player does not exist.');
-    const made = await db.all(`select ${GAME_COLUMNS} from games g join users u on u.id = g.owner_id where g.owner_id = ? and g.status = 'listed' order by g.plays desc limit 24`, m[1]);
-    const best = await db.all(`select g.id, g.title, s.score, s.at from scores s join games g on g.id = s.game_id where s.user_id = ? and s.board = 'main' and g.status = 'listed' order by s.at desc limit 12`, m[1]);
+    const made = await db.all(`select ${GAME_COLUMNS} from game_games g join game_users u on u.id = g.owner_id where g.owner_id = ? and g.status = 'listed' order by g.plays desc limit 24`, m[1]);
+    const best = await db.all(`select g.id, g.title, s.score, s.at from game_scores s join game_games g on g.id = s.game_id where s.user_id = ? and s.board = 'main' and g.status = 'listed' order by s.at desc limit 12`, m[1]);
     return json({ player: { id: p.id, name: p.name, bio: p.bio ?? '', creator: p.role !== 'player', joined: p.created_at, avatar: p.avatar ?? null }, games: made.map((g) => publicGame(g)), scores: best });
   }
 
@@ -540,26 +540,26 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     need(deps.devLogin, 404, 'not_found', 'Not found.');
     const email = str((await body(req)).email, 200).toLowerCase();
     need(/^[^@\s]+@[^@\s]+$/.test(email), 400, 'bad_email', 'That is not an e-mail address.');
-    const known = await db.get<Row>(`select id from users where email = ?`, email);
+    const known = await db.get<Row>(`select id from game_users where email = ?`, email);
     const u = await enter({ id: known ? String(known.id) : 'dev-' + slug(email), email, name: email.split('@')[0] });
     return json({ ok: true, role: u.role }, 200, await startSession(u.id));
   }
   if (is('POST', '/api/auth/logout')) {
-    if (sessionToken) await db.run(`delete from sessions where token = ?`, sessionToken);
+    if (sessionToken) await db.run(`delete from game_sessions where token = ?`, sessionToken);
     return json({ ok: true }, 200, { 'set-cookie': 'mw_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0' });
   }
   if (is('POST', '/api/invites/redeem')) {
     const u = signedIn();
     await limit('invite', 10, 3600);
     const code = str((await body(req)).code, 64);
-    const inv = await db.get<Row>(`select * from invites where code = ?`, code);
+    const inv = await db.get<Row>(`select * from game_invites where code = ?`, code);
     need(inv && !inv.used_by, 400, 'bad_invite', 'This invitation code is not valid or was already used.');
     need(!inv.email || String(inv.email).toLowerCase() === u.email.toLowerCase(), 400, 'bad_invite', 'This invitation was sent to another e-mail address.');
     // The update is the lock: only one request can turn used_by from null.
-    const won = await db.run(`update invites set used_by = ?, used_at = ? where code = ? and used_by is null`, u.id, now, code);
+    const won = await db.run(`update game_invites set used_by = ?, used_at = ? where code = ? and used_by is null`, u.id, now, code);
     need(won === 1, 400, 'bad_invite', 'This invitation code was already used.');
-    if (u.role === 'player') await db.run(`update users set role = 'creator' where id = ?`, u.id);
-    await db.run(`insert into credit_ledger(user_id, delta_micro, reason, ref, at) values (?, ?, 'invite', ?, ?)`, u.id, Number(inv.credit_micro), code, now);
+    if (u.role === 'player') await db.run(`update game_users set role = 'creator' where id = ?`, u.id);
+    await db.run(`insert into game_credit_ledger(user_id, delta_micro, reason, ref, at) values (?, ?, 'invite', ?, ?)`, u.id, Number(inv.credit_micro), code, now);
     await record('invite_used', u.id, code);
     return json({ ok: true, creditMicro: await balance(u.id) });
   }
@@ -567,14 +567,14 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const u = signedIn();
     await limit('voucher', 10, 3600);
     const code = str((await body(req)).code, 64).trim().toUpperCase();
-    const v = await db.get<Row>(`select * from vouchers where code = ?`, code);
+    const v = await db.get<Row>(`select * from game_vouchers where code = ?`, code);
     need(v && !v.used_by && !v.void_at, 400, 'bad_voucher', 'This voucher code is not valid or was already used.');
     need(!v.expires_at || String(v.expires_at) > now, 400, 'voucher_expired', 'This voucher has expired.');
     // The update is the lock: only one request can turn used_by from null.
-    const won = await db.run(`update vouchers set used_by = ?, used_at = ? where code = ? and used_by is null and void_at is null`, u.id, now, code);
+    const won = await db.run(`update game_vouchers set used_by = ?, used_at = ? where code = ? and used_by is null and void_at is null`, u.id, now, code);
     need(won === 1, 400, 'bad_voucher', 'This voucher code was already used.');
     // The ledger knows a fixed set of reasons; a voucher is an adjustment whose reference says so.
-    await db.run(`insert into credit_ledger(user_id, delta_micro, reason, ref, at) values (?, ?, 'adjust', ?, ?)`, u.id, Number(v.amount_micro), `voucher:${code}`, now);
+    await db.run(`insert into game_credit_ledger(user_id, delta_micro, reason, ref, at) values (?, ?, 'adjust', ?, ?)`, u.id, Number(v.amount_micro), `voucher:${code}`, now);
     await record('voucher_used', u.id, `${code} ${Number(v.amount_micro) / 1_000_000} USD`);
     return json({ ok: true, addedMicro: Number(v.amount_micro), creditMicro: await balance(u.id) });
   }
@@ -615,16 +615,16 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     if (featured) where.push('g.featured > 0');
     const order = featured ? 'g.featured asc' : { popular: 'g.plays desc, g.created_at desc', new: 'g.created_at desc', liked: 'likes desc, g.plays desc', short: 'g.minutes asc, g.plays desc', name: 'g.title collate nocase asc' }[url.searchParams.get('sort') ?? 'popular'] ?? 'g.plays desc';
     const limit = Math.min(100, Math.max(1, Number(url.searchParams.get('limit')) || 60));
-    const rows = await db.all(`select ${GAME_COLUMNS} from games g join users u on u.id = g.owner_id where ${where.join(' and ')} order by ${order} limit ${limit}`, ...params);
+    const rows = await db.all(`select ${GAME_COLUMNS} from game_games g join game_users u on u.id = g.owner_id where ${where.join(' and ')} order by ${order} limit ${limit}`, ...params);
     return json({ games: rows.map((g) => publicGame(g)) });
   }
   if ((m = match('GET', /^\/api\/games\/([a-z0-9-]+)$/))) {
-    const g = await db.get(`select ${GAME_COLUMNS} from games g join users u on u.id = g.owner_id where g.id = ?`, m[1]);
+    const g = await db.get(`select ${GAME_COLUMNS} from game_games g join game_users u on u.id = g.owner_id where g.id = ?`, m[1]);
     // An unlisted game is visible to its owner and to the company only.
     need(g && (g.status === 'listed' || (user && (user.id === g.owner_id || user.role === 'admin'))), 404, 'no_game', 'This game does not exist.');
     const mine = user ? {
-      liked: !!(await db.get(`select 1 as x from likes where user_id = ? and game_id = ?`, user.id, m[1])),
-      favorite: !!(await db.get(`select 1 as x from favorites where user_id = ? and game_id = ?`, user.id, m[1])),
+      liked: !!(await db.get(`select 1 as x from game_likes where user_id = ? and game_id = ?`, user.id, m[1])),
+      favorite: !!(await db.get(`select 1 as x from game_favorites where user_id = ? and game_id = ?`, user.id, m[1])),
     } : { liked: false, favorite: false };
     return json({ game: publicGame(g, { ...mine, gate: gateOf(g.rating) }) });
   }
@@ -633,19 +633,19 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     // With friends=1: only the caller and the caller's friends.
     if (url.searchParams.get('friends') === '1') {
       const u = signedIn();
-      const rows = await db.all(`select u.id as user, u.name, ${AVATAR}, s.score, s.at, s.user_id = ? as me from scores s join users u on u.id = s.user_id
+      const rows = await db.all(`select u.id as user, u.name, ${AVATAR}, s.score, s.at, s.user_id = ? as me from game_scores s join game_users u on u.id = s.user_id
         where s.game_id = ? and s.board = ? and (s.user_id = ? or s.user_id in (${FRIEND_IDS})) order by s.score desc, s.at asc limit 50`, u.id, m[1], board, u.id, u.id, u.id, u.id);
       return json({ rank: rows.map((r) => ({ ...r, me: !!r.me })) });
     }
-    const rows = await db.all(`select u.id as user, u.name, ${AVATAR}, s.score, s.at, s.user_id = ? as me from scores s join users u on u.id = s.user_id where s.game_id = ? and s.board = ? order by s.score desc, s.at asc limit 50`, user?.id ?? '', m[1], board);
+    const rows = await db.all(`select u.id as user, u.name, ${AVATAR}, s.score, s.at, s.user_id = ? as me from game_scores s join game_users u on u.id = s.user_id where s.game_id = ? and s.board = ? order by s.score desc, s.at asc limit 50`, user?.id ?? '', m[1], board);
     return json({ rank: rows.map((r) => ({ ...r, me: !!r.me })) });
   }
   if ((m = match('POST', /^\/api\/games\/([a-z0-9-]+)\/play$/))) {
     await openTo(m[1]);
     // A company account trying a game out is not a play.
     if (user?.role === 'admin') return json({ ok: true });
-    await db.run(`update games set plays = plays + 1 where id = ? and status = 'listed'`, m[1]);
-    await db.run(`insert into plays(game_id, user_id, at) values (?, ?, ?)`, m[1], user?.id ?? null, now);
+    await db.run(`update game_games set plays = plays + 1 where id = ? and status = 'listed'`, m[1]);
+    await db.run(`insert into game_plays(game_id, user_id, at) values (?, ?, ?)`, m[1], user?.id ?? null, now);
     return json({ ok: true });
   }
   if ((m = match('POST', /^\/api\/games\/([a-z0-9-]+)\/score$/))) {
@@ -655,25 +655,25 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const board = str(b.board, 32) || 'main';
     need(Number.isFinite(score) && score >= 0 && score <= 1e12, 400, 'bad_score', 'That score is not valid.');
     await openTo(m[1]);
-    await db.run(`insert into scores(game_id, user_id, board, score, at) values (?, ?, ?, ?, ?)
-      on conflict(game_id, user_id, board) do update set score = excluded.score, at = excluded.at where excluded.score > scores.score`, m[1], u.id, board, score, now);
-    const best = await db.get(`select score from scores where game_id = ? and user_id = ? and board = ?`, m[1], u.id, board);
+    await db.run(`insert into game_scores(game_id, user_id, board, score, at) values (?, ?, ?, ?, ?)
+      on conflict(game_id, user_id, board) do update set score = excluded.score, at = excluded.at where excluded.score > game_scores.score`, m[1], u.id, board, score, now);
+    const best = await db.get(`select score from game_scores where game_id = ? and user_id = ? and board = ?`, m[1], u.id, board);
     return json({ ok: true, best: best!.score });
   }
   if ((m = /^\/api\/games\/([a-z0-9-]+)\/(like|favorite)$/.exec(path)) && (method === 'POST' || method === 'DELETE')) {
     const u = signedIn();
-    const table = m[2] === 'like' ? 'likes' : 'favorites';
-    need(await db.get(`select 1 as x from games where id = ? and status = 'listed'`, m[1]), 404, 'no_game', 'This game does not exist.');
+    const table = m[2] === 'like' ? 'game_likes' : 'game_favorites';
+    need(await db.get(`select 1 as x from game_games where id = ? and status = 'listed'`, m[1]), 404, 'no_game', 'This game does not exist.');
     if (method === 'POST') await db.run(`insert or ignore into ${table}(user_id, game_id, at) values (?, ?, ?)`, u.id, m[1], now);
     else await db.run(`delete from ${table} where user_id = ? and game_id = ?`, u.id, m[1]);
-    const n = await db.get(`select count(*) as n from likes where game_id = ?`, m[1]);
+    const n = await db.get(`select count(*) as n from game_likes where game_id = ?`, m[1]);
     return json({ ok: true, likes: n!.n });
   }
   // ───── comments ─────
 
   if ((m = match('GET', /^\/api\/games\/([a-z0-9-]+)\/comments$/))) {
     // Everyone sees what was reviewed; the writer also sees their own comments that wait or were turned down.
-    const rows = await db.all(`select c.id, u.id as user, u.name, ${AVATAR}, c.body, c.status, c.at, c.user_id = ? as mine from comments c join users u on u.id = c.user_id
+    const rows = await db.all(`select c.id, u.id as user, u.name, ${AVATAR}, c.body, c.status, c.at, c.user_id = ? as mine from game_comments c join game_users u on u.id = c.user_id
       where c.game_id = ? and (c.status = 'shown' or c.user_id = ?) order by c.id desc limit 100`, user?.id ?? '', m[1], user?.id ?? '');
     return json({ comments: rows.map((c) => ({ ...c, mine: !!c.mine })) });
   }
@@ -682,7 +682,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     await limit('comment', 6, 600);
     const text = String((await body(req)).text ?? '').replace(/\s+/g, ' ').trim();
     need(text.length >= 1 && [...text].length <= 500, 400, 'bad_comment', 'A comment has 1 to 500 characters.');
-    const g = await db.get(`select title from games where id = ? and status = 'listed'`, m[1]);
+    const g = await db.get(`select title from game_games where id = ? and status = 'listed'`, m[1]);
     need(g, 404, 'no_game', 'This game does not exist.');
     let status = 'pending';
     let note: string | null = null;
@@ -693,15 +693,15 @@ async function route(req: Request, deps: Deps): Promise<Response> {
         note = v.note?.slice(0, 300) ?? null;
       } catch { /* the reviewer is down: the comment waits for a person */ }
     }
-    await db.run(`insert into comments(game_id, user_id, body, status, note, reviewed_by, reviewed_at, at) values (?, ?, ?, ?, ?, ?, ?, ?)`,
+    await db.run(`insert into game_comments(game_id, user_id, body, status, note, reviewed_by, reviewed_at, at) values (?, ?, ?, ?, ?, ?, ?, ?)`,
       m[1], u.id, text, status, note, status === 'pending' ? null : 'ai', status === 'pending' ? null : now, now);
     return json({ ok: true, status });
   }
   if ((m = match('DELETE', /^\/api\/comments\/(\d+)$/))) {
     const u = signedIn();
     const hit = u.role === 'admin'
-      ? await db.run(`delete from comments where id = ?`, Number(m[1]))
-      : await db.run(`delete from comments where id = ? and user_id = ?`, Number(m[1]), u.id);
+      ? await db.run(`delete from game_comments where id = ?`, Number(m[1]))
+      : await db.run(`delete from game_comments where id = ? and user_id = ?`, Number(m[1]), u.id);
     need(hit === 1, 404, 'no_comment', 'This comment does not exist.');
     if (u.role === 'admin') await record('comment_deleted', m[1]);
     return json({ ok: true });
@@ -711,76 +711,76 @@ async function route(req: Request, deps: Deps): Promise<Response> {
 
   if (is('GET', '/api/friends')) {
     const u = signedIn();
-    let code = (await db.get(`select code from friend_codes where user_id = ?`, u.id))?.code;
+    let code = (await db.get(`select code from game_friend_codes where user_id = ?`, u.id))?.code;
     for (let i = 0; !code && i < 5; i++) {
       const fresh = friendCode();
       // A code somebody already has is refused by the unique index: try another.
-      try { await db.run(`insert into friend_codes(user_id, code) values (?, ?)`, u.id, fresh); code = fresh; } catch { /* taken */ }
+      try { await db.run(`insert into game_friend_codes(user_id, code) values (?, ?)`, u.id, fresh); code = fresh; } catch { /* taken */ }
     }
     need(code, 500, 'internal', 'Something went wrong on our side.');
-    const friends = await db.all(`select u.id, u.name, ${AVATAR}, f.accepted_at as since from friends f join users u on u.id = case when f.from_id = ? then f.to_id else f.from_id end
+    const friends = await db.all(`select u.id, u.name, ${AVATAR}, f.accepted_at as since from game_friends f join game_users u on u.id = case when f.from_id = ? then f.to_id else f.from_id end
       where (f.from_id = ? or f.to_id = ?) and f.accepted_at is not null and u.banned_at is null order by u.name`, u.id, u.id, u.id);
-    const incoming = await db.all(`select u.id, u.name, ${AVATAR}, f.at from friends f join users u on u.id = f.from_id where f.to_id = ? and f.accepted_at is null and u.banned_at is null order by f.at desc`, u.id);
-    const outgoing = await db.all(`select u.id, u.name, ${AVATAR}, f.at from friends f join users u on u.id = f.to_id where f.from_id = ? and f.accepted_at is null order by f.at desc`, u.id);
+    const incoming = await db.all(`select u.id, u.name, ${AVATAR}, f.at from game_friends f join game_users u on u.id = f.from_id where f.to_id = ? and f.accepted_at is null and u.banned_at is null order by f.at desc`, u.id);
+    const outgoing = await db.all(`select u.id, u.name, ${AVATAR}, f.at from game_friends f join game_users u on u.id = f.to_id where f.from_id = ? and f.accepted_at is null order by f.at desc`, u.id);
     return json({ code, friends, incoming, outgoing });
   }
   if (is('POST', '/api/friends')) {
     const u = signedIn();
     await limit('friend', 20, 3600);
     const code = String((await body(req)).code ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-    const other = await db.get(`select u.id, u.name from friend_codes c join users u on u.id = c.user_id where c.code = ? and u.banned_at is null`, code);
+    const other = await db.get(`select u.id, u.name from game_friend_codes c join game_users u on u.id = c.user_id where c.code = ? and u.banned_at is null`, code);
     need(other, 404, 'no_friend_code', 'Nobody has this friend code.');
     need(other.id !== u.id, 400, 'own_code', 'This is your own code.');
-    const n = Number((await db.get(`select count(*) as n from friends where from_id = ? or to_id = ?`, u.id, u.id))!.n);
+    const n = Number((await db.get(`select count(*) as n from game_friends where from_id = ? or to_id = ?`, u.id, u.id))!.n);
     need(n < MAX_FRIENDS, 400, 'friends_full', 'Your friends list is full.');
     // If the other one already asked, this is the yes.
-    const theirs = await db.run(`update friends set accepted_at = coalesce(accepted_at, ?) where from_id = ? and to_id = ?`, now, other.id, u.id);
-    if (theirs === 0) await db.run(`insert or ignore into friends(from_id, to_id, at) values (?, ?, ?)`, u.id, other.id, now);
+    const theirs = await db.run(`update game_friends set accepted_at = coalesce(accepted_at, ?) where from_id = ? and to_id = ?`, now, other.id, u.id);
+    if (theirs === 0) await db.run(`insert or ignore into game_friends(from_id, to_id, at) values (?, ?, ?)`, u.id, other.id, now);
     return json({ ok: true, name: other.name, friends: theirs === 1 });
   }
   if ((m = match('POST', /^\/api\/friends\/([A-Za-z0-9_-]+)\/accept$/))) {
     const u = signedIn();
-    const hit = await db.run(`update friends set accepted_at = ? where from_id = ? and to_id = ? and accepted_at is null`, now, m[1], u.id);
+    const hit = await db.run(`update game_friends set accepted_at = ? where from_id = ? and to_id = ? and accepted_at is null`, now, m[1], u.id);
     need(hit === 1, 404, 'no_request', 'This request is no longer there.');
     return json({ ok: true });
   }
   // Takes back a request, turns one down, or ends a friendship: all the same row going away.
   if ((m = match('DELETE', /^\/api\/friends\/([A-Za-z0-9_-]+)$/))) {
     const u = signedIn();
-    await db.run(`delete from friends where (from_id = ? and to_id = ?) or (from_id = ? and to_id = ?)`, u.id, m[1], m[1], u.id);
+    await db.run(`delete from game_friends where (from_id = ? and to_id = ?) or (from_id = ? and to_id = ?)`, u.id, m[1], m[1], u.id);
     return json({ ok: true });
   }
 
   if (is('GET', '/api/favorites')) {
     const u = signedIn();
-    const rows = await db.all(`select ${GAME_COLUMNS} from favorites f join games g on g.id = f.game_id join users u on u.id = g.owner_id where f.user_id = ? and g.status = 'listed' order by f.at desc`, u.id);
+    const rows = await db.all(`select ${GAME_COLUMNS} from game_favorites f join game_games g on g.id = f.game_id join game_users u on u.id = g.owner_id where f.user_id = ? and g.status = 'listed' order by f.at desc`, u.id);
     return json({ games: rows.map((g) => publicGame(g)) });
   }
 
   // What the player played: one line per game, the last one played first.
   if (is('GET', '/api/history')) {
     const u = signedIn();
-    const rows = await db.all(`select ${GAME_COLUMNS}, h.last_at, h.times, (select max(score) from scores s where s.game_id = g.id and s.user_id = ?) as best
-      from (select game_id, max(at) as last_at, count(*) as times from plays where user_id = ? group by game_id) h
-      join games g on g.id = h.game_id join users u on u.id = g.owner_id where g.status = 'listed' order by h.last_at desc limit 200`, u.id, u.id);
+    const rows = await db.all(`select ${GAME_COLUMNS}, h.last_at, h.times, (select max(score) from game_scores s where s.game_id = g.id and s.user_id = ?) as best
+      from (select game_id, max(at) as last_at, count(*) as times from game_plays where user_id = ? group by game_id) h
+      join game_games g on g.id = h.game_id join game_users u on u.id = g.owner_id where g.status = 'listed' order by h.last_at desc limit 200`, u.id, u.id);
     return json({ games: rows.map((g) => publicGame(g, { lastPlayed: g.last_at, timesPlayed: g.times, best: g.best ?? null })) });
   }
   // Forgetting keeps the rows, because a game's play count stands on them; they only stop belonging to the player.
   if (is('DELETE', '/api/history')) {
     const u = signedIn();
-    return json({ ok: true, removed: await db.run(`update plays set user_id = null where user_id = ?`, u.id) });
+    return json({ ok: true, removed: await db.run(`update game_plays set user_id = null where user_id = ?`, u.id) });
   }
   if ((m = match('DELETE', /^\/api\/history\/([a-z0-9-]+)$/))) {
     const u = signedIn();
-    return json({ ok: true, removed: await db.run(`update plays set user_id = null where user_id = ? and game_id = ?`, u.id, m[1]) });
+    return json({ ok: true, removed: await db.run(`update game_plays set user_id = null where user_id = ? and game_id = ?`, u.id, m[1]) });
   }
 
   // ───── studio, for creators ─────
 
   if (is('GET', '/api/studio/games')) {
     const u = creator();
-    const rows = await db.all(`select ${GAME_COLUMNS}, (select coalesce(sum(share_micro), 0) from earnings_ledger e where e.game_id = g.id and e.user_id = g.owner_id and e.source != 'payout') as earned_micro
-      from games g join users u on u.id = g.owner_id where g.owner_id = ? order by g.updated_at desc`, u.id);
+    const rows = await db.all(`select ${GAME_COLUMNS}, (select coalesce(sum(share_micro), 0) from game_earnings_ledger e where e.game_id = g.id and e.user_id = g.owner_id and e.source != 'payout') as earned_micro
+      from game_games g join game_users u on u.id = g.owner_id where g.owner_id = ? order by g.updated_at desc`, u.id);
     return json({ games: rows.map((g) => publicGame(g, { earnedMicro: g.earned_micro })) });
   }
   if (is('POST', '/api/studio/games')) {
@@ -795,17 +795,17 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const tags = packTags(cleanTags(b.tags));
     const orientation = b.orientation === 'landscape' ? 'landscape' : 'portrait';
     let id = slug(title) || 'game';
-    if (await db.get(`select 1 as x from games where id = ?`, id)) id = `${id}-${token().slice(0, 6)}`;
-    await db.run(`insert into games(id, owner_id, title, blurb, category, tags, orientation, cover_a, cover_b, created_at, updated_at) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    if (await db.get(`select 1 as x from game_games where id = ?`, id)) id = `${id}-${token().slice(0, 6)}`;
+    await db.run(`insert into game_games(id, owner_id, title, blurb, category, tags, orientation, cover_a, cover_b, created_at, updated_at) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       id, u.id, title, '', category, tags, orientation, '#2a1f6b', '#0b0c10', now, now);
-    await db.run(`insert into versions(game_id, n, prompt, created_at) values (?, 1, ?, ?)`, id, idea, now);
+    await db.run(`insert into game_versions(game_id, n, prompt, created_at) values (?, 1, ?, ?)`, id, idea, now);
     // The job is only queued here. The generation worker (gen/worker.ts) takes it when it is free;
     // this server never calls a model itself.
-    await db.run(`insert into jobs(user_id, game_id, kind, created_at, updated_at) values (?, ?, 'generate', ?, ?)`, u.id, id, now, now);
-    const job = await db.get(`select id from jobs where game_id = ? order by id desc limit 1`, id);
+    await db.run(`insert into game_jobs(user_id, game_id, kind, created_at, updated_at) values (?, ?, 'generate', ?, ?)`, u.id, id, now, now);
+    const job = await db.get(`select id from game_jobs where game_id = ? order by id desc limit 1`, id);
     await logPrompt(db, { gameId: id, userId: u.id, version: 1, jobId: Number(job!.id), source: 'creator', step: 'idea', body: idea }, now);
     // A creator who switched "all by itself" off confirms each step; the worker reads that from the job's notes.
-    if (b.auto === false) await db.run(`insert into job_events(job_id, step, code, data, at) values (?, 'flow', 'auto', '{"on":false}', ?)`, job!.id, now);
+    if (b.auto === false) await db.run(`insert into game_job_events(job_id, step, code, data, at) values (?, 'flow', 'auto', '{"on":false}', ?)`, job!.id, now);
     return json({ ok: true, id, job: job!.id }, 201);
   }
   // What making a game is likely to cost, shown before the creator starts. From what finished runs did cost once
@@ -815,7 +815,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     // Every game gets its pictures and its cover from the image model. Until a few runs were measured, the range
     // is a rough one: the text models, and between a handful of pictures and the most a game may have.
     const rough = { low: 2_000_000 + Math.ceil(5 * REDO_COST.image * markup), high: 5_000_000 + Math.ceil(19 * REDO_COST.image * markup) };
-    const done = await db.all(`select cost_micro from jobs where kind = 'generate' and status = 'done' and cost_micro > 0 order by id desc limit 20`);
+    const done = await db.all(`select cost_micro from game_jobs where kind = 'generate' and status = 'done' and cost_micro > 0 order by id desc limit 20`);
     if (done.length < 3) return json({ lowMicro: rough.low, highMicro: rough.high, measured: done.length });
     const costs = done.map((j) => Number(j.cost_micro) * markup).sort((a, b) => a - b);
     return json({ lowMicro: Math.round(costs[0]), highMicro: Math.round(costs[costs.length - 1]), measured: done.length });
@@ -824,15 +824,15 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   if ((m = match('GET', /^\/api\/studio\/games\/([a-z0-9-]+)\/board$/))) {
     const u = signedIn();
     const id = m[1];
-    const g = await db.get(`select ${GAME_COLUMNS} from games g join users u on u.id = g.owner_id where g.id = ?`, id);
+    const g = await db.get(`select ${GAME_COLUMNS} from game_games g join game_users u on u.id = g.owner_id where g.id = ?`, id);
     need(g && (g.owner_id === u.id || u.role === 'admin'), 404, 'no_game', 'This game does not exist.');
     // The figures on the workbench are the owner's prices, also when a member of staff looks.
     const markup = (await markupOf(db, String(g.owner_id))).times;
     const jobs = await db.all(`select j.id, j.kind, j.status, j.step, j.error, j.cost_micro, j.created_at, j.updated_at,
-      (select p.body from prompts p where p.job_id = j.id and p.source = 'creator' order by p.id limit 1) as ask,
-      (select p.step from prompts p where p.job_id = j.id and p.source = 'creator' order by p.id limit 1) as ask_step
-      from jobs j where j.game_id = ? and j.kind in ('generate', 'edit') order by j.id`, id);
-    const events = await db.all(`select e.id, e.job_id, e.step, e.code, e.data, e.at from job_events e join jobs j on j.id = e.job_id where j.game_id = ? order by e.id`, id);
+      (select p.body from game_prompts p where p.job_id = j.id and p.source = 'creator' order by p.id limit 1) as ask,
+      (select p.step from game_prompts p where p.job_id = j.id and p.source = 'creator' order by p.id limit 1) as ask_step
+      from game_jobs j where j.game_id = ? and j.kind in ('generate', 'edit') order by j.id`, id);
+    const events = await db.all(`select e.id, e.job_id, e.step, e.code, e.data, e.at from game_job_events e join game_jobs j on j.id = e.job_id where j.game_id = ? order by e.id`, id);
     const read = async (path: string): Promise<Row | null> => {
       const bytes = await deps.studioFile?.(id, path);
       if (!bytes) return null;
@@ -888,7 +888,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   }
   if ((m = match('GET', /^\/api\/studio\/games\/([a-z0-9-]+)\/files\/((?:(?:assets|old)\/[a-z0-9_-]+(?:\/[a-z0-9_-]+)*|cover|icon)\.(png|wav))$/))) {
     const u = signedIn();
-    const g = await db.get(`select owner_id from games where id = ?`, m[1]);
+    const g = await db.get(`select owner_id from game_games where id = ?`, m[1]);
     need(g && (g.owner_id === u.id || u.role === 'admin'), 404, 'no_game', 'This game does not exist.');
     const bytes = await deps.studioFile?.(m[1], m[2]);
     need(bytes, 404, 'no_file', 'This file does not exist.');
@@ -897,7 +897,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   // The files of the game as a list of names and sizes. A creator sees how the project is laid out, not what is in it.
   if ((m = match('GET', /^\/api\/studio\/games\/([a-z0-9-]+)\/tree$/))) {
     const u = signedIn();
-    const g = await db.get(`select owner_id from games where id = ?`, m[1]);
+    const g = await db.get(`select owner_id from game_games where id = ?`, m[1]);
     need(g && (g.owner_id === u.id || u.role === 'admin'), 404, 'no_game', 'This game does not exist.');
     // Working notes of the generation and takes that were set aside are not part of the project.
     const files = ((await deps.studioTree?.(m[1])) ?? []).filter((f) => !/(^|\/)\./.test(f.path) && !f.path.startsWith('old/')).sort((a, b) => a.path.localeCompare(b.path)).slice(0, 2000);
@@ -905,32 +905,32 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   }
   if ((m = match('GET', /^\/api\/studio\/jobs\/(\d+)$/))) {
     const u = creator();
-    const job = await db.get(`select id, game_id, kind, status, step, error, updated_at from jobs where id = ? and user_id = ?`, Number(m[1]), u.id);
+    const job = await db.get(`select id, game_id, kind, status, step, error, updated_at from game_jobs where id = ? and user_id = ?`, Number(m[1]), u.id);
     need(job, 404, 'no_job', 'This job does not exist.');
     // The page asks again every moment with the number of the last line it has, and gets only what is new.
     const after = Number(url.searchParams.get('after')) || 0;
-    const events = await db.all(`select id, step, code, data, at from job_events where job_id = ? and id > ? and step != 'flow' order by id limit 200`, Number(job.id), after);
+    const events = await db.all(`select id, step, code, data, at from game_job_events where job_id = ? and id > ? and step != 'flow' order by id limit 200`, Number(job.id), after);
     return json({ job, events: events.map((e) => ({ ...e, data: JSON.parse(String(e.data)) })) });
   }
   if ((m = match('POST', /^\/api\/studio\/games\/([a-z0-9-]+)\/submit$/))) {
     const u = creator();
-    const g = await db.get(`select status, playable from games where id = ? and owner_id = ?`, m[1], u.id);
+    const g = await db.get(`select status, playable from game_games where id = ? and owner_id = ?`, m[1], u.id);
     need(g, 404, 'no_game', 'This game does not exist.');
     need(g.playable === 1, 400, 'not_built', 'The game has to be built before it can be reviewed.');
     need(g.status === 'draft' || g.status === 'rejected' || g.status === 'unlisted', 400, 'bad_status', 'This game is already in review or listed.');
-    await db.run(`update games set status = 'review', review_note = null, updated_at = ? where id = ?`, now, m[1]);
+    await db.run(`update game_games set status = 'review', review_note = null, updated_at = ? where id = ?`, now, m[1]);
     return json({ ok: true });
   }
   if ((m = match('POST', /^\/api\/studio\/games\/([a-z0-9-]+)\/edit$/))) {
     const u = creator();
     const ask = str((await body(req)).ask, 2000);
     need(ask.length >= 4, 400, 'no_ask', 'Say what should change first.');
-    need(await db.get(`select 1 as x from games where id = ? and owner_id = ?`, m[1], u.id), 404, 'no_game', 'This game does not exist.');
+    need(await db.get(`select 1 as x from game_games where id = ? and owner_id = ?`, m[1], u.id), 404, 'no_game', 'This game does not exist.');
     need(await balance(u.id) > 0, 402, 'no_credit', 'Your creation credit is used up.');
-    const n = Number((await db.get(`select coalesce(max(n), 0) as n from versions where game_id = ?`, m[1]))!.n) + 1;
-    await db.run(`insert into versions(game_id, n, prompt, created_at) values (?, ?, ?, ?)`, m[1], n, ask, now);
-    await db.run(`insert into jobs(user_id, game_id, kind, created_at, updated_at) values (?, ?, 'edit', ?, ?)`, u.id, m[1], now, now);
-    const job = await db.get(`select id from jobs where game_id = ? order by id desc limit 1`, m[1]);
+    const n = Number((await db.get(`select coalesce(max(n), 0) as n from game_versions where game_id = ?`, m[1]))!.n) + 1;
+    await db.run(`insert into game_versions(game_id, n, prompt, created_at) values (?, ?, ?, ?)`, m[1], n, ask, now);
+    await db.run(`insert into game_jobs(user_id, game_id, kind, created_at, updated_at) values (?, ?, 'edit', ?, ?)`, u.id, m[1], now, now);
+    const job = await db.get(`select id from game_jobs where game_id = ? order by id desc limit 1`, m[1]);
     await logPrompt(db, { gameId: m[1], userId: u.id, version: n, jobId: Number(job!.id), source: 'creator', step: 'edit', body: ask }, now);
     return json({ ok: true, job: job!.id, version: n }, 201);
   }
@@ -944,8 +944,8 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const shop = kind === 'store';
     need(kind === 'image' || kind === 'sound' || kind === 'music' || shop, 400, 'bad_kind', 'Only a picture or a sound can be made again.');
     need(!shop || ((name === 'cover' || name === 'icon') && use === null), 400, 'bad_kind', 'Only the store picture or the icon can be made here.');
-    need(await db.get(`select 1 as x from games where id = ? and owner_id = ?`, id, u.id), 404, 'no_game', 'This game does not exist.');
-    need(!(await db.get(`select 1 as x from jobs where game_id = ? and status in ('queued', 'running')`, id)), 409, 'busy', 'Wait until the current run of this game has finished.');
+    need(await db.get(`select 1 as x from game_games where id = ? and owner_id = ?`, id, u.id), 404, 'no_game', 'This game does not exist.');
+    need(!(await db.get(`select 1 as x from game_jobs where game_id = ? and status in ('queued', 'running')`, id)), 409, 'busy', 'Wait until the current run of this game has finished.');
     need(await balance(u.id) > 0, 402, 'no_credit', 'Your creation credit is used up.');
     const list = async (path: string): Promise<Row[]> => {
       const bytes = await deps.studioFile?.(id, path);
@@ -962,10 +962,10 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       need(old, 404, 'no_take', 'This earlier take does not exist.');
       prompt = String(old.prompt ?? '');
     }
-    const n = Number((await db.get(`select coalesce(max(n), 0) as n from versions where game_id = ?`, id))!.n) + 1;
-    await db.run(`insert into versions(game_id, n, prompt, created_at) values (?, ?, ?, ?)`, id, n, `[${kind} ${name}] ${prompt}`.slice(0, 2000), now);
-    await db.run(`insert into jobs(user_id, game_id, kind, created_at, updated_at) values (?, ?, 'edit', ?, ?)`, u.id, id, now, now);
-    const job = await db.get(`select id from jobs where game_id = ? order by id desc limit 1`, id);
+    const n = Number((await db.get(`select coalesce(max(n), 0) as n from game_versions where game_id = ?`, id))!.n) + 1;
+    await db.run(`insert into game_versions(game_id, n, prompt, created_at) values (?, ?, ?, ?)`, id, n, `[${kind} ${name}] ${prompt}`.slice(0, 2000), now);
+    await db.run(`insert into game_jobs(user_id, game_id, kind, created_at, updated_at) values (?, ?, 'edit', ?, ?)`, u.id, id, now, now);
+    const job = await db.get(`select id from game_jobs where game_id = ? order by id desc limit 1`, id);
     await logPrompt(db, { gameId: id, userId: u.id, version: n, jobId: Number(job!.id), source: 'creator', step: `redo:${kind}:${name}${use === null ? '' : ':use:' + use}`, body: prompt }, now);
     return json({ ok: true, job: job!.id, version: n }, 201);
   }
@@ -974,12 +974,12 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   if ((m = match('POST', /^\/api\/studio\/games\/([a-z0-9-]+)\/retry$/))) {
     const u = creator();
     const id = m[1];
-    need(await db.get(`select 1 as x from games where id = ? and owner_id = ?`, id, u.id), 404, 'no_game', 'This game does not exist.');
-    need(!(await db.get(`select 1 as x from jobs where game_id = ? and status in ('queued', 'running')`, id)), 409, 'busy', 'Wait until the current run of this game has finished.');
-    const job = await db.get(`select id, status from jobs where game_id = ? and kind = 'generate' order by id limit 1`, id);
+    need(await db.get(`select 1 as x from game_games where id = ? and owner_id = ?`, id, u.id), 404, 'no_game', 'This game does not exist.');
+    need(!(await db.get(`select 1 as x from game_jobs where game_id = ? and status in ('queued', 'running')`, id)), 409, 'busy', 'Wait until the current run of this game has finished.');
+    const job = await db.get(`select id, status from game_jobs where game_id = ? and kind = 'generate' order by id limit 1`, id);
     need(job && job.status === 'failed', 400, 'no_retry', 'Only a first generation that failed can be tried again.');
     need(await balance(u.id) > 0, 402, 'no_credit', 'Your creation credit is used up.');
-    await db.run(`update jobs set status = 'queued', step = null, error = null, updated_at = ? where id = ? and status = 'failed'`, now, job.id);
+    await db.run(`update game_jobs set status = 'queued', step = null, error = null, updated_at = ? where id = ? and status = 'failed'`, now, job.id);
     return json({ ok: true, job: job.id });
   }
   // How the first generation moves from step to step. "auto" switches going on by itself on or off; "pause" stops
@@ -987,10 +987,10 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   if ((m = match('POST', /^\/api\/studio\/games\/([a-z0-9-]+)\/flow$/))) {
     const u = creator();
     const id = m[1], b = await body(req), what = str(b.do, 10);
-    need(await db.get(`select 1 as x from games where id = ? and owner_id = ?`, id, u.id), 404, 'no_game', 'This game does not exist.');
-    const job = await db.get(`select id, status, step from jobs where game_id = ? and kind = 'generate' order by id limit 1`, id);
+    need(await db.get(`select 1 as x from game_games where id = ? and owner_id = ?`, id, u.id), 404, 'no_game', 'This game does not exist.');
+    const job = await db.get(`select id, status, step from game_jobs where game_id = ? and kind = 'generate' order by id limit 1`, id);
     need(job, 404, 'no_job', 'This game has no generation.');
-    const note = (code: string, data: unknown) => db.run(`insert into job_events(job_id, step, code, data, at) values (?, 'flow', ?, ?, ?)`, job.id, code, JSON.stringify(data), now);
+    const note = (code: string, data: unknown) => db.run(`insert into game_job_events(job_id, step, code, data, at) values (?, 'flow', ?, ?, ?)`, job.id, code, JSON.stringify(data), now);
     const waiting = job.status === 'queued' && /^wait:/.test(String(job.step ?? ''));
     if (what === 'auto') await note('auto', { on: b.on !== false });
     else if (what === 'pause') { need(job.status === 'running', 409, 'not_running', 'Nothing is running that could be stopped.'); await note('pause', {}); }
@@ -998,7 +998,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       need(waiting || job.status === 'running', 409, 'not_waiting', 'This generation is not waiting.');
       need(await balance(u.id) > 0, 402, 'no_credit', 'Your creation credit is used up.');
       await note('go', {});
-      if (waiting) await db.run(`update jobs set step = null, updated_at = ? where id = ? and status = 'queued'`, now, job.id);
+      if (waiting) await db.run(`update game_jobs set step = null, updated_at = ? where id = ? and status = 'queued'`, now, job.id);
     } else need(false, 400, 'bad_request', 'Unknown request.');
     return json({ ok: true });
   }
@@ -1008,53 +1008,53 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const u = creator();
     const id = m[1], b = await body(req), part = str(b.part, 10), words = str(b.note, 2000);
     need(FLOW_PARTS.includes(part), 400, 'bad_part', 'This step cannot be made again.');
-    need(await db.get(`select 1 as x from games where id = ? and owner_id = ?`, id, u.id), 404, 'no_game', 'This game does not exist.');
-    const job = await db.get(`select id, status, step from jobs where game_id = ? and kind = 'generate' order by id limit 1`, id);
+    need(await db.get(`select 1 as x from game_games where id = ? and owner_id = ?`, id, u.id), 404, 'no_game', 'This game does not exist.');
+    const job = await db.get(`select id, status, step from game_jobs where game_id = ? and kind = 'generate' order by id limit 1`, id);
     need(job, 404, 'no_job', 'This game has no generation.');
     const waiting = job.status === 'queued' && /^wait:/.test(String(job.step ?? ''));
-    need(waiting || !(await db.get(`select 1 as x from jobs where game_id = ? and status in ('queued', 'running')`, id)), 409, 'busy', 'Wait until the current run of this game has finished.');
+    need(waiting || !(await db.get(`select 1 as x from game_jobs where game_id = ? and status in ('queued', 'running')`, id)), 409, 'busy', 'Wait until the current run of this game has finished.');
     need(part !== 'plan' || words.length >= 4, 400, 'no_idea', 'Describe the game in a sentence first.');
     need(await balance(u.id) > 0, 402, 'no_credit', 'Your creation credit is used up.');
-    const n = Number((await db.get(`select coalesce(max(n), 0) as n from versions where game_id = ?`, id))!.n) + 1;
-    await db.run(`insert into versions(game_id, n, prompt, created_at) values (?, ?, ?, ?)`, id, n, `[${part}] ${words}`.slice(0, 2000), now);
+    const n = Number((await db.get(`select coalesce(max(n), 0) as n from game_versions where game_id = ?`, id))!.n) + 1;
+    await db.run(`insert into game_versions(game_id, n, prompt, created_at) values (?, ?, ?, ?)`, id, n, `[${part}] ${words}`.slice(0, 2000), now);
     await logPrompt(db, { gameId: id, userId: u.id, version: n, jobId: Number(job.id), source: 'creator', step: `rerun:${part}`, body: words }, now);
-    await db.run(`insert into job_events(job_id, step, code, data, at) values (?, 'flow', 'only', ?, ?)`, job.id, JSON.stringify({ part }), now);
-    await db.run(`update jobs set status = 'queued', step = null, error = null, updated_at = ? where id = ?`, now, job.id);
+    await db.run(`insert into game_job_events(job_id, step, code, data, at) values (?, 'flow', 'only', ?, ?)`, job.id, JSON.stringify({ part }), now);
+    await db.run(`update game_jobs set status = 'queued', step = null, error = null, updated_at = ? where id = ?`, now, job.id);
     return json({ ok: true, job: job.id, version: n }, 201);
   }
   if ((m = match('GET', /^\/api\/studio\/games\/([a-z0-9-]+)\/versions$/))) {
     const u = creator();
-    need(await db.get(`select 1 as x from games where id = ? and owner_id = ?`, m[1], u.id), 404, 'no_game', 'This game does not exist.');
-    const versions = await db.all(`select n, prompt, cost_micro, created_at from versions where game_id = ? order by n desc`, m[1]);
-    const job = await db.get(`select id, kind, status, step, error from jobs where game_id = ? order by id desc limit 1`, m[1]);
+    need(await db.get(`select 1 as x from game_games where id = ? and owner_id = ?`, m[1], u.id), 404, 'no_game', 'This game does not exist.');
+    const versions = await db.all(`select n, prompt, cost_micro, created_at from game_versions where game_id = ? order by n desc`, m[1]);
+    const job = await db.get(`select id, kind, status, step, error from game_jobs where game_id = ? order by id desc limit 1`, m[1]);
     return json({ versions, job: job ?? null });
   }
   // Statistics of one game for its creator (and for staff): the last `days` days, counted from the notes of play.
   if ((m = match('GET', /^\/api\/studio\/games\/([a-z0-9-]+)\/stats$/))) {
     const u = signedIn();
-    const g = await db.get(`select owner_id from games where id = ?`, m[1]);
+    const g = await db.get(`select owner_id from game_games where id = ?`, m[1]);
     need(g && (g.owner_id === u.id || u.role === 'admin'), 404, 'no_game', 'This game does not exist.');
     const days = Math.max(1, Math.min(90, Math.floor(Number(url.searchParams.get('days'))) || 30));
     const since = new Date(Date.parse(now) - days * 86_400_000).toISOString();
     const total = await db.get(`select count(*) as visits, coalesce(sum(seconds), 0) as seconds, coalesce(round(avg(case when seconds > 0 then seconds end)), 0) as avg_seconds,
-      coalesce(round(avg(load_ms)), 0) as avg_load_ms, coalesce(sum(errors > 0), 0) as visits_with_errors from game_sessions where game_id = ? and started_at >= ?`, m[1], since);
-    const byDay = await db.all(`select substr(started_at, 1, 10) as day, count(*) as visits, coalesce(sum(seconds), 0) as seconds from game_sessions where game_id = ? and started_at >= ? group by day order by day`, m[1], since);
-    const byDevice = await db.all(`select device, count(*) as visits from game_sessions where game_id = ? and started_at >= ? group by device order by visits desc`, m[1], since);
-    const byCountry = await db.all(`select coalesce(country, '') as country, count(*) as visits from game_sessions where game_id = ? and started_at >= ? group by country order by visits desc limit 20`, m[1], since);
+      coalesce(round(avg(load_ms)), 0) as avg_load_ms, coalesce(sum(errors > 0), 0) as visits_with_errors from game_play_sessions where game_id = ? and started_at >= ?`, m[1], since);
+    const byDay = await db.all(`select substr(started_at, 1, 10) as day, count(*) as visits, coalesce(sum(seconds), 0) as seconds from game_play_sessions where game_id = ? and started_at >= ? group by day order by day`, m[1], since);
+    const byDevice = await db.all(`select device, count(*) as visits from game_play_sessions where game_id = ? and started_at >= ? group by device order by visits desc`, m[1], since);
+    const byCountry = await db.all(`select coalesce(country, '') as country, count(*) as visits from game_play_sessions where game_id = ? and started_at >= ? group by country order by visits desc limit 20`, m[1], since);
     // In the order a visit comes by them: the earliest moment any visit reached the scene.
-    const scenes = await db.all(`select scene, count(distinct session) as visits from game_events where game_id = ? and name = 'scene' and at >= ? group by scene order by min(t), visits desc limit 50`, m[1], since);
-    const events = await db.all(`select name, count(*) as times, count(distinct session) as visits from game_events where game_id = ? and name != 'scene' and at >= ? group by name order by times desc limit 50`, m[1], since);
+    const scenes = await db.all(`select scene, count(distinct session) as visits from game_play_events where game_id = ? and name = 'scene' and at >= ? group by scene order by min(t), visits desc limit 50`, m[1], since);
+    const events = await db.all(`select name, count(*) as times, count(distinct session) as visits from game_play_events where game_id = ? and name != 'scene' and at >= ? group by name order by times desc limit 50`, m[1], since);
     return json({ days, total, byDay, byDevice, byCountry, scenes, events });
   }
   if ((m = match('POST', /^\/api\/studio\/games\/([a-z0-9-]+)\/unlist$/))) {
     const u = creator();
-    const hit = await db.run(`update games set status = 'unlisted', featured = 0, updated_at = ? where id = ? and owner_id = ? and status = 'listed'`, now, m[1], u.id);
+    const hit = await db.run(`update game_games set status = 'unlisted', featured = 0, updated_at = ? where id = ? and owner_id = ? and status = 'listed'`, now, m[1], u.id);
     need(hit === 1, 400, 'bad_status', 'Only a listed game can be taken down.');
     return json({ ok: true });
   }
   if (is('GET', '/api/studio/credit')) {
     const u = creator();
-    const rows = await db.all(`select delta_micro, reason, ref, at from credit_ledger where user_id = ? order by id desc limit 200`, u.id);
+    const rows = await db.all(`select delta_micro, reason, ref, at from game_credit_ledger where user_id = ? order by id desc limit 200`, u.id);
     // A creator is told about an own price only as a share of the standard one, never the markup itself.
     const rate = await markupOf(db, u.id), standard = 1 + Number(await setting('markup_percent')) / 100;
     return json({
@@ -1074,7 +1074,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     let page: { id: string; url: string };
     try { page = await deps.pay.checkout({ ref: u.id, amountCents: cents, email: u.email, label: 'Nendory creation credit', done: `${url.origin}/studio/earnings`, back: `${url.origin}/studio/earnings` }); }
     catch (e) { console.error('[pay]', e instanceof Error ? e.message : e); throw new Fail(502, 'pay_failed', 'The payment page could not be opened. Please try again later.'); }
-    await db.run(`insert into topups(session, user_id, amount_micro, status, created_at) values (?, ?, ?, 'open', ?)`, page.id, u.id, cents * 10_000, now);
+    await db.run(`insert into game_topups(session, user_id, amount_micro, status, created_at) values (?, ?, ?, 'open', ?)`, page.id, u.id, cents * 10_000, now);
     return json({ ok: true, url: page.url }, 201);
   }
   // The creator is back from the payment page: ask the payment service whether it was paid, and add the credit.
@@ -1082,7 +1082,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const u = creator();
     need(deps.pay, 503, 'pay_closed', 'Paying by card is not open yet.');
     const session = str((await body(req)).session, 200);
-    const mine = await db.get(`select amount_micro from topups where session = ? and user_id = ?`, session, u.id);
+    const mine = await db.get(`select amount_micro from game_topups where session = ? and user_id = ?`, session, u.id);
     need(mine, 404, 'no_topup', 'This payment is not known.');
     let done: Awaited<ReturnType<typeof settleTopup>>;
     try { done = await settleTopup(db, deps.pay, session, now); }
@@ -1091,21 +1091,21 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   }
   if (is('GET', '/api/studio/earnings')) {
     const u = creator();
-    const rows = await db.all(`select e.game_id, g.title, e.source, e.gross_micro, e.share_micro, e.at from earnings_ledger e join games g on g.id = e.game_id where e.user_id = ? order by e.id desc limit 200`, u.id);
-    const total = await db.get(`select coalesce(sum(share_micro), 0) as n from earnings_ledger where user_id = ?`, u.id);
+    const rows = await db.all(`select e.game_id, g.title, e.source, e.gross_micro, e.share_micro, e.at from game_earnings_ledger e join game_games g on g.id = e.game_id where e.user_id = ? order by e.id desc limit 200`, u.id);
+    const total = await db.get(`select coalesce(sum(share_micro), 0) as n from game_earnings_ledger where user_id = ?`, u.id);
     return json({ unpaidMicro: total!.n, ledger: rows });
   }
   if (is('GET', '/api/studio/assets')) {
     const u = creator();
-    const rows = await db.all(`select a.id, a.name, a.kind, a.path, a.bytes, a.created_at, (select count(*) from game_assets ga where ga.asset_id = a.id) as used,
-      (select g.title from games g where g.id = substr(a.path, 8, instr(substr(a.path, 8), '/') - 1)) as game from assets a where a.owner_id = ? order by a.id desc`, u.id);
+    const rows = await db.all(`select a.id, a.name, a.kind, a.path, a.bytes, a.created_at, (select count(*) from game_asset_links ga where ga.asset_id = a.id) as used,
+      (select g.title from game_games g where g.id = substr(a.path, 8, instr(substr(a.path, 8), '/') - 1)) as game from game_assets a where a.owner_id = ? order by a.id desc`, u.id);
     // Only what a generation made has a file that can be shown; `game` is the game it was made for.
     return json({ assets: rows.map(({ path, ...a }) => ({ ...a, game: fromStudio(String(path)) ? a.game ?? '' : '', preview: !!fromStudio(String(path)) })) });
   }
   // The file of an asset that a generation made, for its owner alone.
   if ((m = match('GET', /^\/api\/studio\/assets\/(\d+)\/file$/))) {
     const u = creator();
-    const a = await db.get(`select path from assets where id = ? and owner_id = ?`, Number(m[1]), u.id);
+    const a = await db.get(`select path from game_assets where id = ? and owner_id = ?`, Number(m[1]), u.id);
     const at = a ? fromStudio(String(a.path)) : null;
     const data = at ? await deps.studioFile?.(at.game, at.file) : null;
     need(at && data, 404, 'no_file', 'This file does not exist.');
@@ -1118,26 +1118,26 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     admin();
     const n = async (sql: string) => Number((await db.get(sql))!.n);
     return json({
-      review: await n(`select count(*) as n from games where status = 'review'`),
-      listed: await n(`select count(*) as n from games where status = 'listed'`),
-      creators: await n(`select count(*) as n from users where role = 'creator'`),
-      players: await n(`select count(*) as n from users where role = 'player'`),
-      plays: await n(`select coalesce(sum(plays), 0) as n from games`),
-      comments: await n(`select count(*) as n from comments where status = 'pending'`),
+      review: await n(`select count(*) as n from game_games where status = 'review'`),
+      listed: await n(`select count(*) as n from game_games where status = 'listed'`),
+      creators: await n(`select count(*) as n from game_users where role = 'creator'`),
+      players: await n(`select count(*) as n from game_users where role = 'player'`),
+      plays: await n(`select coalesce(sum(plays), 0) as n from game_games`),
+      comments: await n(`select count(*) as n from game_comments where status = 'pending'`),
     });
   }
   if (is('GET', '/api/admin/comments')) {
     admin();
     const status = url.searchParams.get('status');
-    const rows = await db.all(`select c.id, c.game_id, g.title as game, u.name, u.email, c.body, c.status, c.note, c.reviewed_by, c.at from comments c
-      join users u on u.id = c.user_id join games g on g.id = c.game_id where c.status = ? order by c.id ${status === 'pending' || !status ? 'asc' : 'desc'} limit 300`,
+    const rows = await db.all(`select c.id, c.game_id, g.title as game, u.name, u.email, c.body, c.status, c.note, c.reviewed_by, c.at from game_comments c
+      join game_users u on u.id = c.user_id join game_games g on g.id = c.game_id where c.status = ? order by c.id ${status === 'pending' || !status ? 'asc' : 'desc'} limit 300`,
       status === 'shown' || status === 'hidden' ? status : 'pending');
     return json({ comments: rows });
   }
   if ((m = match('POST', /^\/api\/admin\/comments\/(\d+)\/review$/))) {
     const a = admin();
     const show = (await body(req)).show === true;
-    const hit = await db.run(`update comments set status = ?, reviewed_by = ?, reviewed_at = ? where id = ?`, show ? 'shown' : 'hidden', a.id, now, Number(m[1]));
+    const hit = await db.run(`update game_comments set status = ?, reviewed_by = ?, reviewed_at = ? where id = ?`, show ? 'shown' : 'hidden', a.id, now, Number(m[1]));
     need(hit === 1, 404, 'no_comment', 'This comment does not exist.');
     await record(show ? 'comment_shown' : 'comment_hidden', m[1]);
     return json({ ok: true });
@@ -1146,11 +1146,11 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     admin();
     const status = url.searchParams.get('status');
     const rows = status
-      ? await db.all(`select ${GAME_COLUMNS} from games g join users u on u.id = g.owner_id where g.status = ? order by g.updated_at desc`, status)
-      : await db.all(`select ${GAME_COLUMNS} from games g join users u on u.id = g.owner_id order by g.updated_at desc`);
+      ? await db.all(`select ${GAME_COLUMNS} from game_games g join game_users u on u.id = g.owner_id where g.status = ? order by g.updated_at desc`, status)
+      : await db.all(`select ${GAME_COLUMNS} from game_games g join game_users u on u.id = g.owner_id order by g.updated_at desc`);
     const out = [];
     for (const g of rows) {
-      const auto = await db.get(`select verdict, note from reviews where game_id = ? and by_kind = 'ai' order by id desc limit 1`, g.id);
+      const auto = await db.get(`select verdict, note from game_reviews where game_id = ? and by_kind = 'ai' order by id desc limit 1`, g.id);
       out.push(publicGame(g, { email: g.owner_email, auto: auto ? { verdict: auto.verdict, note: auto.note } : null }));
     }
     return json({ games: out });
@@ -1162,9 +1162,9 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     need(verdict, 400, 'bad_verdict', 'Choose approve or reject.');
     const note = str(b.note, 500);
     need(verdict === 'approve' || note, 400, 'no_reason', 'A rejection needs a reason the creator can act on.');
-    const hit = await db.run(`update games set status = ?, review_note = ?, updated_at = ? where id = ? and status = 'review'`, verdict === 'approve' ? 'listed' : 'rejected', note || null, now, m[1]);
+    const hit = await db.run(`update game_games set status = ?, review_note = ?, updated_at = ? where id = ? and status = 'review'`, verdict === 'approve' ? 'listed' : 'rejected', note || null, now, m[1]);
     need(hit === 1, 400, 'bad_status', 'This game is not waiting for review.');
-    await db.run(`insert into reviews(game_id, verdict, by_kind, by_id, note, at) values (?, ?, 'admin', ?, ?, ?)`, m[1], verdict, a.id, note || null, now);
+    await db.run(`insert into game_reviews(game_id, verdict, by_kind, by_id, note, at) values (?, ?, 'admin', ?, ?, ?)`, m[1], verdict, a.id, note || null, now);
     await record('review_' + verdict, m[1], note);
     return json({ ok: true });
   }
@@ -1173,14 +1173,14 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     admin();
     const category = String((await body(req)).category ?? '');
     need(isCategory(category), 400, 'bad_category', 'Choose one of the genres.');
-    need((await db.run(`update games set category = ?, updated_at = ? where id = ?`, category, now, m[1])) === 1, 404, 'no_game', 'This game does not exist.');
+    need((await db.run(`update game_games set category = ?, updated_at = ? where id = ?`, category, now, m[1])) === 1, 404, 'no_game', 'This game does not exist.');
     await record('category', m[1], category);
     return json({ ok: true });
   }
   if ((m = match('POST', /^\/api\/admin\/games\/([a-z0-9-]+)\/tags$/))) {
     admin();
     const tags = cleanTags((await body(req)).tags);
-    need((await db.run(`update games set tags = ?, updated_at = ? where id = ?`, packTags(tags), now, m[1])) === 1, 404, 'no_game', 'This game does not exist.');
+    need((await db.run(`update game_games set tags = ?, updated_at = ? where id = ?`, packTags(tags), now, m[1])) === 1, 404, 'no_game', 'This game does not exist.');
     await record('tags', m[1], tags.join(' '));
     return json({ ok: true, tags });
   }
@@ -1188,13 +1188,13 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     admin();
     const rating = String((await body(req)).rating ?? '');
     need(RATINGS.includes(rating), 400, 'bad_rating', 'Choose one of the age ratings.');
-    need((await db.run(`update games set rating = ?, updated_at = ? where id = ?`, rating, now, m[1])) === 1, 404, 'no_game', 'This game does not exist.');
+    need((await db.run(`update game_games set rating = ?, updated_at = ? where id = ?`, rating, now, m[1])) === 1, 404, 'no_game', 'This game does not exist.');
     await record('rating', m[1], rating);
     return json({ ok: true });
   }
   if ((m = match('DELETE', /^\/api\/admin\/users\/([A-Za-z0-9_-]+)\/avatar$/))) {
     admin();
-    need((await db.run(`delete from avatars where user_id = ?`, m[1])) === 1, 404, 'no_avatar', 'This player has no picture.');
+    need((await db.run(`delete from game_avatars where user_id = ?`, m[1])) === 1, 404, 'no_avatar', 'This player has no picture.');
     await record('avatar_removed', m[1]);
     return json({ ok: true });
   }
@@ -1203,7 +1203,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const to = (await body(req)).status;
     need(to === 'listed' || to === 'unlisted', 400, 'bad_status', 'Choose listed or unlisted.');
     const from = to === 'listed' ? 'unlisted' : 'listed';
-    const hit = await db.run(`update games set status = ?, featured = case when ? = 'unlisted' then 0 else featured end, updated_at = ? where id = ? and status = ?`, to, to, now, m[1], from);
+    const hit = await db.run(`update game_games set status = ?, featured = case when ? = 'unlisted' then 0 else featured end, updated_at = ? where id = ? and status = ?`, to, to, now, m[1], from);
     need(hit === 1, 400, 'bad_status', `Only a game that is ${from} can be changed this way.`);
     await record(to === 'listed' ? 'list' : 'unlist', m[1]);
     return json({ ok: true });
@@ -1212,12 +1212,12 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     admin();
     const on = (await body(req)).on === true;
     // A newly recommended game goes to the end of the row.
-    const last = Number((await db.get(`select coalesce(max(featured), 0) as n from games`))!.n);
+    const last = Number((await db.get(`select coalesce(max(featured), 0) as n from game_games`))!.n);
     const hit = on
-      ? await db.run(`update games set featured = ? where id = ? and status = 'listed' and featured = 0`, last + 1, m[1])
-      : await db.run(`update games set featured = 0 where id = ? and status = 'listed'`, m[1]);
+      ? await db.run(`update game_games set featured = ? where id = ? and status = 'listed' and featured = 0`, last + 1, m[1])
+      : await db.run(`update game_games set featured = 0 where id = ? and status = 'listed'`, m[1]);
     need(hit === 1 || on, 400, 'bad_status', 'Only a listed game can be recommended.');
-    if (on && hit === 0) need(await db.get(`select 1 as x from games where id = ? and status = 'listed'`, m[1]), 400, 'bad_status', 'Only a listed game can be recommended.');
+    if (on && hit === 0) need(await db.get(`select 1 as x from game_games where id = ? and status = 'listed'`, m[1]), 400, 'bad_status', 'Only a listed game can be recommended.');
     await record(on ? 'feature' : 'unfeature', m[1]);
     return json({ ok: true });
   }
@@ -1226,9 +1226,9 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     // The whole row at once, in the order given. Games left out are no longer recommended.
     const ids = (await body(req)).ids;
     need(Array.isArray(ids) && ids.length <= 50 && ids.every((x) => typeof x === 'string'), 400, 'bad_list', 'Send the list of game ids.');
-    await db.run(`update games set featured = 0 where featured > 0`);
+    await db.run(`update game_games set featured = 0 where featured > 0`);
     let n = 0;
-    for (const id of new Set(ids as string[])) n += await db.run(`update games set featured = ? where id = ? and status = 'listed'`, n + 1, id);
+    for (const id of new Set(ids as string[])) n += await db.run(`update game_games set featured = ? where id = ? and status = 'listed'`, n + 1, id);
     await record('feature_order', null, [...new Set(ids as string[])].join(' '));
     return json({ ok: true, count: n });
   }
@@ -1237,20 +1237,20 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const on = (await body(req)).on === true;
     need(m[1] !== a.id, 400, 'self', 'You cannot suspend yourself.');
     // Only this service's own record changes. The shared account system is never written to.
-    const hit = await db.run(`update users set banned_at = ? where id = ? and role != 'admin'`, on ? now : null, m[1]);
+    const hit = await db.run(`update game_users set banned_at = ? where id = ? and role != 'admin'`, on ? now : null, m[1]);
     need(hit === 1, 404, 'no_user', 'This account does not exist.');
-    if (on) await db.run(`delete from sessions where user_id = ?`, m[1]);
+    if (on) await db.run(`delete from game_sessions where user_id = ?`, m[1]);
     await record(on ? 'suspend' : 'restore', m[1]);
     return json({ ok: true });
   }
   if (is('GET', '/api/admin/creators')) {
     admin();
     const creators = await db.all(`select u.id, u.email, u.name, u.created_at, u.banned_at, u.markup_percent,
-      (select count(*) from games g where g.owner_id = u.id) as games,
-      (select coalesce(sum(delta_micro), 0) from credit_ledger c where c.user_id = u.id) as credit_micro,
-      (select coalesce(sum(share_micro), 0) from earnings_ledger e where e.user_id = u.id and e.source != 'payout') as earned_micro
-      from users u where u.role = 'creator' order by u.created_at desc`);
-    const invites = await db.all(`select code, email, credit_micro, created_at, used_at from invites order by created_at desc limit 200`);
+      (select count(*) from game_games g where g.owner_id = u.id) as games,
+      (select coalesce(sum(delta_micro), 0) from game_credit_ledger c where c.user_id = u.id) as credit_micro,
+      (select coalesce(sum(share_micro), 0) from game_earnings_ledger e where e.user_id = u.id and e.source != 'payout') as earned_micro
+      from game_users u where u.role = 'creator' order by u.created_at desc`);
+    const invites = await db.all(`select code, email, credit_micro, created_at, used_at from game_invites order by created_at desc limit 200`);
     // Operations sees who the creators are, not their money.
     if (level === 'ops') return json({ creators: creators.map((c) => ({ ...c, markup_percent: null, credit_micro: null, earned_micro: null })), invites: invites.map((i) => ({ ...i, credit_micro: null })), markupPercent: null });
     return json({ creators, invites, markupPercent: Number(await setting('markup_percent')) });
@@ -1262,7 +1262,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const percent = raw === null || raw === undefined || raw === '' ? null : Number(raw);
     const d = SETTINGS.markup_percent;
     need(percent === null || Number.isInteger(percent) && percent >= d.min! && percent <= d.max!, 400, 'bad_percent', `The markup is a whole number between ${d.min} and ${d.max} percent.`);
-    const hit = await db.run(`update users set markup_percent = ? where id = ? and role != 'player'`, percent, m[1]);
+    const hit = await db.run(`update game_users set markup_percent = ? where id = ? and role != 'player'`, percent, m[1]);
     need(hit === 1, 404, 'no_user', 'This creator does not exist.');
     await record('markup', m[1], percent === null ? 'site' : `${percent}%`);
     return json({ ok: true });
@@ -1273,14 +1273,14 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     need(!email || /^[^@\s]+@[^@\s]+$/.test(email), 400, 'bad_email', 'That is not an e-mail address.');
     const code = token().slice(0, 16);
     const credit = Math.round(Number(await setting('invite_credit_usd')) * 1_000_000);
-    await db.run(`insert into invites(code, email, credit_micro, created_by, created_at) values (?, ?, ?, ?, ?)`, code, email || null, credit, a.id, now);
+    await db.run(`insert into game_invites(code, email, credit_micro, created_by, created_at) values (?, ?, ?, ?, ?)`, code, email || null, credit, a.id, now);
     await record('invite_made', email || null, `${credit / 1_000_000} USD`);
     return json({ ok: true, code }, 201);
   }
   if (is('GET', '/api/admin/vouchers')) {
     admin();
     const vouchers = await db.all(`select v.code, v.amount_micro, v.note, v.expires_at, v.created_at, v.used_at, v.void_at, u.email as used_email, u.name as used_name
-      from vouchers v left join users u on u.id = v.used_by order by v.created_at desc, v.code limit 1000`);
+      from game_vouchers v left join game_users u on u.id = v.used_by order by v.created_at desc, v.code limit 1000`);
     return json({ vouchers, now });
   }
   if (is('POST', '/api/admin/vouchers')) {
@@ -1297,7 +1297,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     for (let i = 0; i < count; i++) {
       // Sixteen letters and digits in groups of four, easy to read out and to type.
       const code = token().replace(/[^a-zA-Z0-9]/g, '').slice(0, 16).toUpperCase().replace(/(.{4})(?=.)/g, '$1-');
-      await db.run(`insert into vouchers(code, amount_micro, note, expires_at, created_by, created_at) values (?, ?, ?, ?, ?, ?)`, code, micro, note, expires, a.id, now);
+      await db.run(`insert into game_vouchers(code, amount_micro, note, expires_at, created_by, created_at) values (?, ?, ?, ?, ?, ?)`, code, micro, note, expires, a.id, now);
       codes.push(code);
     }
     await record('voucher_made', null, `${count} x ${amount} USD${note ? ' · ' + note : ''}`);
@@ -1305,14 +1305,14 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   }
   if ((m = match('POST', /^\/api\/admin\/vouchers\/([A-Z0-9-]{1,64})\/void$/))) {
     admin();
-    const hit = await db.run(`update vouchers set void_at = ? where code = ? and used_by is null and void_at is null`, now, m[1]);
+    const hit = await db.run(`update game_vouchers set void_at = ? where code = ? and used_by is null and void_at is null`, now, m[1]);
     need(hit === 1, 400, 'bad_voucher', 'This voucher was already used or cancelled.');
     await record('voucher_void', null, m[1]);
     return json({ ok: true });
   }
   if (is('GET', '/api/admin/settings')) {
     admin();
-    const saved = new Map((await db.all(`select key, value from settings`)).map((r) => [String(r.key), String(r.value)]));
+    const saved = new Map((await db.all(`select key, value from game_settings`)).map((r) => [String(r.key), String(r.value)]));
     return json({ settings: Object.entries(SETTINGS).map(([key, d]) => ({ key, kind: d.kind, value: saved.get(key) ?? d.value, standard: d.value, min: d.min ?? null, max: d.max ?? null })) });
   }
   if (is('POST', '/api/admin/settings')) {
@@ -1342,7 +1342,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     // Checked as a whole first, so a bad value never leaves half of the form saved.
     for (const [key, value] of changes) {
       if (value === await setting(key)) continue;
-      await db.run(`insert into settings(key, value, updated_by, updated_at) values (?, ?, ?, ?) on conflict(key) do update set value = excluded.value, updated_by = excluded.updated_by, updated_at = excluded.updated_at`, key, value, user!.id, now);
+      await db.run(`insert into game_settings(key, value, updated_by, updated_at) values (?, ?, ?, ?) on conflict(key) do update set value = excluded.value, updated_by = excluded.updated_by, updated_at = excluded.updated_at`, key, value, user!.id, now);
       await record('setting', key, value);
     }
     return json({ ok: true });
@@ -1350,16 +1350,16 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   if (is('GET', '/api/admin/jobs')) {
     admin();
     const jobs = await db.all(`select j.id, j.kind, j.status, j.step, j.error, j.cost_micro, j.created_at, j.updated_at, j.game_id, g.title, u.name as creator, u.email,
-      (select body from prompts p where p.job_id = j.id and p.source = 'creator' order by p.id limit 1) as ask
-      from jobs j join users u on u.id = j.user_id left join games g on g.id = j.game_id where j.kind in ('generate', 'edit') order by j.id desc limit 200`);
-    const spent = Number((await db.get(`select coalesce(sum(cost_micro), 0) as n from jobs`))!.n);
+      (select body from game_prompts p where p.job_id = j.id and p.source = 'creator' order by p.id limit 1) as ask
+      from game_jobs j join game_users u on u.id = j.user_id left join game_games g on g.id = j.game_id where j.kind in ('generate', 'edit') order by j.id desc limit 200`);
+    const spent = Number((await db.get(`select coalesce(sum(cost_micro), 0) as n from game_jobs`))!.n);
     return json({ jobs, spentMicro: spent,
       totalLimitMicro: Math.round(Number(await setting('gen_total_limit_usd')) * 1e6), runLimitMicro: Math.round(Number(await setting('run_limit_usd')) * 1e6) });
   }
   // A queued job runs by itself as soon as the worker is free. Staff can take one out of the line before that.
   if ((m = match('POST', /^\/api\/admin\/jobs\/(\d+)\/cancel$/))) {
     admin();
-    const hit = await db.run(`update jobs set status = 'failed', error = 'cancelled', updated_at = ? where id = ? and status = 'queued'`, now, Number(m[1]));
+    const hit = await db.run(`update game_jobs set status = 'failed', error = 'cancelled', updated_at = ? where id = ? and status = 'queued'`, now, Number(m[1]));
     need(hit === 1, 400, 'bad_status', 'Only a waiting job can be cancelled.');
     await record('job_cancel', m[1]);
     return json({ ok: true });
@@ -1370,10 +1370,10 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     return json({
       since,
       // Credit that left accounts, by what it paid for. Gifts and top-ups are shown apart.
-      spent: await db.all(`select reason, count(*) as n, -sum(delta_micro) as micro from credit_ledger where delta_micro < 0 and at >= ? group by reason order by micro desc`, since),
-      granted: await db.all(`select reason, count(*) as n, sum(delta_micro) as micro from credit_ledger where delta_micro > 0 and at >= ? group by reason order by micro desc`, since),
-      jobs: await db.all(`select kind, status, count(*) as n from jobs where created_at >= ? group by kind, status order by kind, status`, since),
-      top: await db.all(`select u.name, u.email, -sum(c.delta_micro) as micro from credit_ledger c join users u on u.id = c.user_id where c.delta_micro < 0 and c.at >= ? group by c.user_id order by micro desc limit 10`, since),
+      spent: await db.all(`select reason, count(*) as n, -sum(delta_micro) as micro from game_credit_ledger where delta_micro < 0 and at >= ? group by reason order by micro desc`, since),
+      granted: await db.all(`select reason, count(*) as n, sum(delta_micro) as micro from game_credit_ledger where delta_micro > 0 and at >= ? group by reason order by micro desc`, since),
+      jobs: await db.all(`select kind, status, count(*) as n from game_jobs where created_at >= ? group by kind, status order by kind, status`, since),
+      top: await db.all(`select u.name, u.email, -sum(c.delta_micro) as micro from game_credit_ledger c join game_users u on u.id = c.user_id where c.delta_micro < 0 and c.at >= ? group by c.user_id order by micro desc limit 10`, since),
     });
   }
   if (is('GET', '/api/admin/prompts')) {
@@ -1395,15 +1395,15 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     // The list carries the start of each text only; the whole text is fetched one prompt at a time.
     const rows = await db.all(`select p.id, p.game_id, g.title as game, g.status as game_status, p.user_id, u.name, u.email, p.version, p.job_id, p.source, p.step, p.model,
       substr(p.body, 1, 240) as head, length(p.body) as size, p.mark, p.note, p.at
-      from prompts p join games g on g.id = p.game_id join users u on u.id = p.user_id ${where.length ? 'where ' + where.join(' and ') : ''} order by p.id desc limit 1000`, ...params);
-    const count = await db.get(`select count(*) as n, coalesce(sum(mark = 'flagged'), 0) as flagged from prompts`);
+      from game_prompts p join game_games g on g.id = p.game_id join game_users u on u.id = p.user_id ${where.length ? 'where ' + where.join(' and ') : ''} order by p.id desc limit 1000`, ...params);
+    const count = await db.get(`select count(*) as n, coalesce(sum(mark = 'flagged'), 0) as flagged from game_prompts`);
     return json({ prompts: rows, total: count!.n, flagged: count!.flagged });
   }
   if ((m = match('GET', /^\/api\/admin\/prompts\/(\d+)$/))) {
     admin();
     const row = await db.get(`select p.id, p.game_id, g.title as game, g.status as game_status, p.user_id, u.name, u.email, p.version, p.job_id, p.source, p.step, p.model, p.body, p.mark, p.note, p.marked_at, p.at,
-      (select name from users where id = p.marked_by) as marked_name
-      from prompts p join games g on g.id = p.game_id join users u on u.id = p.user_id where p.id = ?`, Number(m[1]));
+      (select name from game_users where id = p.marked_by) as marked_name
+      from game_prompts p join game_games g on g.id = p.game_id join game_users u on u.id = p.user_id where p.id = ?`, Number(m[1]));
     need(row, 404, 'no_prompt', 'This prompt does not exist.');
     return json({ prompt: row });
   }
@@ -1413,14 +1413,14 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const mark = b.mark === 'flagged' || b.mark === 'ok' ? b.mark : '';
     const note = str(b.note, 500);
     // Only the mark and its note can change. The text of a prompt is never edited or removed.
-    const hit = await db.run(`update prompts set mark = ?, note = ?, marked_by = ?, marked_at = ? where id = ?`, mark, note || null, a.id, now, Number(m[1]));
+    const hit = await db.run(`update game_prompts set mark = ?, note = ?, marked_by = ?, marked_at = ? where id = ?`, mark, note || null, a.id, now, Number(m[1]));
     need(hit === 1, 404, 'no_prompt', 'This prompt does not exist.');
     await record(mark === 'flagged' ? 'prompt_flagged' : mark === 'ok' ? 'prompt_ok' : 'prompt_unmarked', m[1], note);
     return json({ ok: true });
   }
   if (is('GET', '/api/admin/log')) {
     admin();
-    const rows = await db.all(`select a.id, a.at, a.action, a.target, a.detail, u.name as by_name, u.email as by_email from audit a left join users u on u.id = a.user_id order by a.id desc limit 500`);
+    const rows = await db.all(`select a.id, a.at, a.action, a.target, a.detail, u.name as by_name, u.email as by_email from game_audit a left join game_users u on u.id = a.user_id order by a.id desc limit 500`);
     return json({ log: rows });
   }
 
@@ -1437,18 +1437,18 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     if (q) { where.push(`(lower(u.name) like ? or lower(u.email) like ?)`); args.push(`%${q}%`, `%${q}%`); }
     if (role === 'player' || role === 'creator' || role === 'admin') { where.push(`u.role = ?`); args.push(role); }
     const cond = where.length ? `where ${where.join(' and ')}` : '';
-    const total = Number((await db.get(`select count(*) as n from users u ${cond}`, ...args))!.n);
+    const total = Number((await db.get(`select count(*) as n from game_users u ${cond}`, ...args))!.n);
     const users = await db.all(`select u.id, u.email, u.name, u.role, u.admin_level, u.country, u.created_at, u.banned_at,
-      (select count(*) from games g where g.owner_id = u.id) as games,
-      (select count(*) from plays p where p.user_id = u.id) as plays
-      from users u ${cond} order by ${by} ${dir}, u.id limit ? offset ?`, ...args, size, (page - 1) * size);
+      (select count(*) from game_games g where g.owner_id = u.id) as games,
+      (select count(*) from game_plays p where p.user_id = u.id) as plays
+      from game_users u ${cond} order by ${by} ${dir}, u.id limit ? offset ?`, ...args, size, (page - 1) * size);
     return json({ users, total, page, size });
   }
 
   // ───── company accounts, for super admins ─────
   if (is('GET', '/api/admin/admins')) {
     admin();
-    const rows = await db.all(`select id, email, name, admin_level, created_at from users where role = 'admin' order by created_at`);
+    const rows = await db.all(`select id, email, name, admin_level, created_at from game_users where role = 'admin' order by created_at`);
     return json({ admins: rows.map((r) => ({ id: r.id, email: r.email, name: r.name, level: levelOf({ admin_level: r.admin_level as string | null }), created_at: r.created_at })) });
   }
   // Gives an existing account a company level, or changes the level it has. Super admins are not made here.
@@ -1458,23 +1458,23 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const email = str(b.email, 200).toLowerCase();
     const to = b.level === 'ops' || b.level === 'finance' ? b.level : null;
     need(to, 400, 'bad_level', 'Choose operations or finance.');
-    const u = await db.get<Row>(`select id, role, admin_level, banned_at from users where lower(email) = ?`, email);
+    const u = await db.get<Row>(`select id, role, admin_level, banned_at from game_users where lower(email) = ?`, email);
     need(u, 404, 'no_user', 'No account has this e-mail address. The person signs in once first.');
     need(u.id !== a.id, 400, 'self', 'You cannot change your own level.');
     need(!u.banned_at, 400, 'banned', 'This account has been suspended.');
     // A creator's games and credit stay with a creator account: company work gets an account of its own.
     need(u.role !== 'creator', 400, 'is_creator', 'A creator account cannot become a company account. Use another account.');
     need(u.role !== 'admin' || u.admin_level === 'ops' || u.admin_level === 'finance', 400, 'is_super', 'A super admin is not changed here.');
-    await db.run(`update users set role = 'admin', admin_level = ? where id = ?`, to, u.id);
+    await db.run(`update game_users set role = 'admin', admin_level = ? where id = ?`, to, u.id);
     await record(u.role === 'admin' ? 'admin_level' : 'admin_add', String(u.id), to);
     return json({ ok: true });
   }
   if ((m = match('POST', /^\/api\/admin\/admins\/([\w-]{1,64})\/remove$/))) {
     const a = admin();
     need(m[1] !== a.id, 400, 'self', 'You cannot remove yourself.');
-    const hit = await db.run(`update users set role = 'player', admin_level = null where id = ? and role = 'admin' and admin_level in ('ops', 'finance')`, m[1]);
+    const hit = await db.run(`update game_users set role = 'player', admin_level = null where id = ? and role = 'admin' and admin_level in ('ops', 'finance')`, m[1]);
     need(hit === 1, 404, 'no_user', 'This company account does not exist, or it is a super admin.');
-    await db.run(`delete from sessions where user_id = ?`, m[1]);
+    await db.run(`delete from game_sessions where user_id = ?`, m[1]);
     await record('admin_remove', m[1]);
     return json({ ok: true });
   }
@@ -1503,24 +1503,24 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     };
     const out: Record<string, unknown> = { days, names, people: null, money: null };
     if (people) {
-      const fresh = await series('users', 'created_at', 'count(*)');
-      const total = Number((await db.get(`select count(*) as n from users`))!.n);
+      const fresh = await series('game_users', 'created_at', 'count(*)');
+      const total = Number((await db.get(`select count(*) as n from game_users`))!.n);
       let running = total - fresh.sum;
       out.people = {
         totalUsers: total, newUsers: fresh, usersSoFar: fresh.perDay.map((n) => (running += n)),
-        plays: await series('plays', 'at', 'count(*)'),
-        players: await series('plays', 'at', 'count(distinct user_id)', 'user_id is not null'),
-        jobsDone: await series('jobs', 'created_at', 'count(*)', `status = 'done'`),
-        jobsFailed: await series('jobs', 'created_at', 'count(*)', `status = 'failed'`),
-        gamesMade: await series('games', 'created_at', 'count(*)'),
+        plays: await series('game_plays', 'at', 'count(*)'),
+        players: await series('game_plays', 'at', 'count(distinct user_id)', 'user_id is not null'),
+        jobsDone: await series('game_jobs', 'created_at', 'count(*)', `status = 'done'`),
+        jobsFailed: await series('game_jobs', 'created_at', 'count(*)', `status = 'failed'`),
+        gamesMade: await series('game_games', 'created_at', 'count(*)'),
       };
     }
     if (money) {
       out.money = {
-        income: await series('credit_ledger', 'at', 'coalesce(sum(delta_micro), 0)', `reason = 'topup'`),
-        usage: await series('credit_ledger', 'at', 'coalesce(-sum(delta_micro), 0)', `delta_micro < 0`),
-        cost: await series('jobs', 'created_at', 'coalesce(sum(cost_micro), 0)'),
-        top: await db.all(`select u.name, u.email, -sum(c.delta_micro) as micro from credit_ledger c join users u on u.id = c.user_id where c.delta_micro < 0 and c.at >= ? group by c.user_id order by micro desc limit 10`, from),
+        income: await series('game_credit_ledger', 'at', 'coalesce(sum(delta_micro), 0)', `reason = 'topup'`),
+        usage: await series('game_credit_ledger', 'at', 'coalesce(-sum(delta_micro), 0)', `delta_micro < 0`),
+        cost: await series('game_jobs', 'created_at', 'coalesce(sum(cost_micro), 0)'),
+        top: await db.all(`select u.name, u.email, -sum(c.delta_micro) as micro from game_credit_ledger c join game_users u on u.id = c.user_id where c.delta_micro < 0 and c.at >= ? group by c.user_id order by micro desc limit 10`, from),
       };
     }
     return json(out);
