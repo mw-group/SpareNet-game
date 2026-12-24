@@ -1,264 +1,16 @@
 {
  "title": "Count Me Through",
  "zh": "隧道里别乱拍",
- "game": "tunnel-count",
- "files": [
-  {
-   "name": "knock0",
-   "file": "assets/sfx/knock0.wav",
-   "seconds": 0.16,
-   "heard": "every beat",
-   "prompt": "A knuckle on a wooden panel, short and dry, step 1 of five upwards; the middle one is the usual one. Begins at once.",
-   "zh": "敲板壁 1"
-  },
-  {
-   "name": "knock1",
-   "file": "assets/sfx/knock1.wav",
-   "seconds": 0.16,
-   "heard": "every beat",
-   "prompt": "A knuckle on a wooden panel, short and dry, step 2 of five upwards; the middle one is the usual one. Begins at once.",
-   "zh": "敲板壁 2"
-  },
-  {
-   "name": "knock2",
-   "file": "assets/sfx/knock2.wav",
-   "seconds": 0.16,
-   "heard": "every beat",
-   "prompt": "A knuckle on a wooden panel, short and dry, step 3 of five upwards; the middle one is the usual one. Begins at once.",
-   "zh": "敲板壁 3"
-  },
-  {
-   "name": "knock3",
-   "file": "assets/sfx/knock3.wav",
-   "seconds": 0.16,
-   "heard": "every beat",
-   "prompt": "A knuckle on a wooden panel, short and dry, step 4 of five upwards; the middle one is the usual one. Begins at once.",
-   "zh": "敲板壁 4"
-  },
-  {
-   "name": "knock4",
-   "file": "assets/sfx/knock4.wav",
-   "seconds": 0.16,
-   "heard": "every beat",
-   "prompt": "A knuckle on a wooden panel, short and dry, step 5 of five upwards; the middle one is the usual one. Begins at once.",
-   "zh": "敲板壁 5"
-  },
-  {
-   "name": "echo",
-   "file": "assets/sfx/echo.wav",
-   "seconds": 0.3,
-   "heard": "every beat on the last line",
-   "prompt": "The same knock coming back from far, dull.",
-   "zh": "回声"
-  },
-  {
-   "name": "hum",
-   "file": "assets/sfx/hum.wav",
-   "seconds": 0.5,
-   "heard": "now and then",
-   "prompt": "A sleeping man says a contented “mm”.",
-   "zh": "满意的嗯"
-  },
-  {
-   "name": "hums",
-   "file": "assets/sfx/hums.wav",
-   "seconds": 0.46,
-   "heard": "now and then",
-   "prompt": "A sleeping woman says a contented “mm”.",
-   "zh": "满意的嗯（女）"
-  },
-  {
-   "name": "stir",
-   "file": "assets/sfx/stir.wav",
-   "seconds": 1.1,
-   "heard": "now and then",
-   "prompt": "Somebody turns over under a blanket and mutters.",
-   "zh": "翻身"
-  },
-  {
-   "name": "huh",
-   "file": "assets/sfx/huh.wav",
-   "seconds": 0.42,
-   "heard": "now and then",
-   "prompt": "Somebody half awake: “hm?”.",
-   "zh": "嗯？"
-  },
-  {
-   "name": "yawn",
-   "file": "assets/sfx/yawn.wav",
-   "seconds": 1,
-   "heard": "after a failure",
-   "prompt": "A small yawn.",
-   "zh": "哈欠"
-  },
-  {
-   "name": "drop",
-   "file": "assets/sfx/drop.wav",
-   "seconds": 0.5,
-   "heard": "often",
-   "prompt": "A drop of oil falls.",
-   "zh": "油滴"
-  },
-  {
-   "name": "in",
-   "file": "assets/sfx/in.wav",
-   "seconds": 1.6,
-   "heard": "three times a ride",
-   "prompt": "The train goes into a tunnel: dull air, no beat.",
-   "zh": "进洞"
-  },
-  {
-   "name": "out",
-   "file": "assets/sfx/out.wav",
-   "seconds": 1.2,
-   "heard": "three times a ride",
-   "prompt": "And out again: light air, no beat.",
-   "zh": "出洞"
-  },
-  {
-   "name": "arrive",
-   "file": "assets/sfx/arrive.wav",
-   "seconds": 3,
-   "heard": "once a ride",
-   "prompt": "One warm chord, opened slowly.",
-   "zh": "到站"
-  },
-  {
-   "name": "star0",
-   "file": "assets/sfx/star0.wav",
-   "seconds": 1.2,
-   "heard": "after a ride",
-   "prompt": "One small bell, first of three upwards.",
-   "zh": "星一"
-  },
-  {
-   "name": "star1",
-   "file": "assets/sfx/star1.wav",
-   "seconds": 1.2,
-   "heard": "after a ride",
-   "prompt": "Second.",
-   "zh": "星二"
-  },
-  {
-   "name": "star2",
-   "file": "assets/sfx/star2.wav",
-   "seconds": 1.2,
-   "heard": "after a ride",
-   "prompt": "Third.",
-   "zh": "星三"
-  },
-  {
-   "name": "ticket",
-   "file": "assets/sfx/ticket.wav",
-   "seconds": 0.3,
-   "heard": "now and then",
-   "prompt": "A ticket is punched.",
-   "zh": "剪票"
-  },
-  {
-   "name": "buy",
-   "file": "assets/sfx/buy.wav",
-   "seconds": 1.2,
-   "heard": "now and then",
-   "prompt": "Something is put on a table, two small bells.",
-   "zh": "买到"
-  },
-  {
-   "name": "tap",
-   "file": "assets/sfx/tap.wav",
-   "seconds": 0.08,
-   "heard": "menus",
-   "prompt": "A light tick.",
-   "zh": "按键"
-  },
-  {
-   "name": "bell",
-   "file": "assets/sfx/bell.wav",
-   "seconds": 2.2,
-   "heard": "seldom",
-   "prompt": "A station bell, two tones, far.",
-   "zh": "站铃"
-  },
-  {
-   "name": "roll",
-   "file": "assets/sfx/roll.wav",
-   "seconds": 4,
-   "heard": "loop",
-   "prompt": "The train rolls: even low rustle without any beat.",
-   "zh": "车身的声音（循环）"
-  },
-  {
-   "name": "rain",
-   "file": "assets/sfx/rain.wav",
-   "seconds": 3,
-   "heard": "loop",
-   "prompt": "Rain on a carriage roof, even, no beat.",
-   "zh": "雨（循环）"
-  },
-  {
-   "name": "wind",
-   "file": "assets/sfx/wind.wav",
-   "seconds": 5.8,
-   "heard": "loop",
-   "prompt": "Wind at a pass, slow, no beat.",
-   "zh": "风（循环）"
-  },
-  {
-   "name": "wheels",
-   "file": "assets/sfx/wheels.wav",
-   "seconds": 4.44,
-   "heard": "loop",
-   "prompt": "Wheels over rail joints, two knocks, exactly 108 a minute: eight of them.",
-   "zh": "车轮 108（循环）"
-  },
-  {
-   "name": "mill",
-   "file": "assets/sfx/mill.wav",
-   "seconds": 5.9,
-   "heard": "loop",
-   "prompt": "A slow water mill, uneven, three splashes a round.",
-   "zh": "水车（循环）"
-  },
-  {
-   "name": "clocks",
-   "file": "assets/sfx/clocks.wav",
-   "seconds": 9.6,
-   "heard": "loop",
-   "prompt": "A shop full of clocks, none with the other.",
-   "zh": "满屋的钟（循环）"
-  },
-  {
-   "name": "frog0",
-   "file": "assets/sfx/frog0.wav",
-   "seconds": 0.5,
-   "heard": "often on one line",
-   "prompt": "One frog, one croak.",
-   "zh": "蛙 1"
-  },
-  {
-   "name": "frog1",
-   "file": "assets/sfx/frog1.wav",
-   "seconds": 0.5,
-   "heard": "often on one line",
-   "prompt": "One frog, one croak.",
-   "zh": "蛙 2"
-  },
-  {
-   "name": "frog2",
-   "file": "assets/sfx/frog2.wav",
-   "seconds": 0.5,
-   "heard": "often on one line",
-   "prompt": "One frog, one croak.",
-   "zh": "蛙 3"
-  }
- ],
+ "game": "You are the conductor of a night train and knock the beat for sleeping passengers. In the tunnel the song falls silent; you go on in your head, and hear at the other end whether you kept it.",
+ "player": "Somebody with or without musical training, with or without headphones. The hand is judged against the song, so each sound must begin at once and never lay another rhythm over it.",
+ "mood": "A night train, warm lamps, everybody asleep; tender, a little solemn, never loud.",
  "music": [
   {
    "name": "line0",
    "file": "assets/bgm/line0.mp3",
    "seconds": 57.5,
    "bpm": 96,
-   "prompt": "Song for a night train, sung as one hums when nobody should wake up. The tempo is exact and never moves; every beat can be felt, a very soft tick on each; begins on beat one without anything before it; one voice, soft bass, no drums, no swelling. One round and 28 beats of the next. 64 beats, 4/4. Coast: wide and simple, a boat on a line.",
+   "what": "Song for a night train, sung as one hums when nobody should wake up. The tempo is exact and never moves; every beat can be felt, a very soft tick on each; begins on beat one without anything before it; one voice in front, something low and soft under it, nothing struck hard, no swelling. One round and 28 beats of the next. 64 beats, 4/4. Coast: wide and simple, a boat on a line.",
    "zh": "海岸线"
   },
   {
@@ -266,7 +18,7 @@
    "file": "assets/bgm/line1.mp3",
    "seconds": 53.1,
    "bpm": 104,
-   "prompt": "Song for a night train, sung as one hums when nobody should wake up. The tempo is exact and never moves; every beat can be felt, a very soft tick on each; begins on beat one without anything before it; one voice, soft bass, no drums, no swelling. One round and 28 beats of the next. 64 beats, 4/4. Tea hills: up and down in small steps.",
+   "what": "Song for a night train, sung as one hums when nobody should wake up. The tempo is exact and never moves; every beat can be felt, a very soft tick on each; begins on beat one without anything before it; one voice in front, something low and soft under it, nothing struck hard, no swelling. One round and 28 beats of the next. 64 beats, 4/4. Tea hills: up and down in small steps.",
    "zh": "茶山线"
   },
   {
@@ -274,7 +26,7 @@
    "file": "assets/bgm/line2.mp3",
    "seconds": 49.3,
    "bpm": 112,
-   "prompt": "Song for a night train, sung as one hums when nobody should wake up. The tempo is exact and never moves; every beat can be felt, a very soft tick on each; begins on beat one without anything before it; one voice, soft bass, no drums, no swelling. One round and 28 beats of the next. 64 beats, 4/4. Rain valley: drops, here and there a second half of the beat.",
+   "what": "Song for a night train, sung as one hums when nobody should wake up. The tempo is exact and never moves; every beat can be felt, a very soft tick on each; begins on beat one without anything before it; one voice in front, something low and soft under it, nothing struck hard, no swelling. One round and 28 beats of the next. 64 beats, 4/4. Rain valley: drops, here and there a second half of the beat.",
    "zh": "雨谷线"
   },
   {
@@ -282,7 +34,7 @@
    "file": "assets/bgm/line3.mp3",
    "seconds": 38.6,
    "bpm": 118,
-   "prompt": "Song for a night train, sung as one hums when nobody should wake up. The tempo is exact and never moves; every beat can be felt, a very soft tick on each; begins on beat one without anything before it; one voice, soft bass, no drums, no swelling. One round and 28 beats of the next. 48 beats, 3/4. A waltz from an open window.",
+   "what": "Song for a night train, sung as one hums when nobody should wake up. The tempo is exact and never moves; every beat can be felt, a very soft tick on each; begins on beat one without anything before it; one voice in front, something low and soft under it, nothing struck hard, no swelling. One round and 28 beats of the next. 48 beats, 3/4. A waltz from an open window.",
    "zh": "旧城线"
   },
   {
@@ -290,7 +42,7 @@
    "file": "assets/bgm/line4.mp3",
    "seconds": 44.5,
    "bpm": 124,
-   "prompt": "Song for a night train, sung as one hums when nobody should wake up. The tempo is exact and never moves; every beat can be felt, a very soft tick on each; begins on beat one without anything before it; one voice, soft bass, no drums, no swelling. One round and 28 beats of the next. 64 beats, 4/4. Snow ridge: few tones, far apart.",
+   "what": "Song for a night train, sung as one hums when nobody should wake up. The tempo is exact and never moves; every beat can be felt, a very soft tick on each; begins on beat one without anything before it; one voice in front, something low and soft under it, nothing struck hard, no swelling. One round and 28 beats of the next. 64 beats, 4/4. Snow ridge: few tones, far apart.",
    "zh": "雪岭线"
   },
   {
@@ -298,7 +50,7 @@
    "file": "assets/bgm/line4a.mp3",
    "seconds": 47.6,
    "bpm": 116,
-   "prompt": "Song for a night train, sung as one hums when nobody should wake up. The tempo is exact and never moves; every beat can be felt, a very soft tick on each; begins on beat one without anything before it; one voice, soft bass, no drums, no swelling. One round and 28 beats of the next. The same song as line4 at 116.",
+   "what": "Song for a night train, sung as one hums when nobody should wake up. The tempo is exact and never moves; every beat can be felt, a very soft tick on each; begins on beat one without anything before it; one voice in front, something low and soft under it, nothing struck hard, no swelling. One round and 28 beats of the next. The same song as line4 at 116.",
    "zh": "雪岭线（慢）"
   },
   {
@@ -306,7 +58,7 @@
    "file": "assets/bgm/line4b.mp3",
    "seconds": 42.5,
    "bpm": 130,
-   "prompt": "Song for a night train, sung as one hums when nobody should wake up. The tempo is exact and never moves; every beat can be felt, a very soft tick on each; begins on beat one without anything before it; one voice, soft bass, no drums, no swelling. One round and 28 beats of the next. The same song as line4 at 130.",
+   "what": "Song for a night train, sung as one hums when nobody should wake up. The tempo is exact and never moves; every beat can be felt, a very soft tick on each; begins on beat one without anything before it; one voice in front, something low and soft under it, nothing struck hard, no swelling. One round and 28 beats of the next. The same song as line4 at 130.",
    "zh": "雪岭线（快）"
   },
   {
@@ -314,8 +66,264 @@
    "file": "assets/bgm/line5.mp3",
    "seconds": 41.8,
    "bpm": 132,
-   "prompt": "Song for a night train, sung as one hums when nobody should wake up. The tempo is exact and never moves; every beat can be felt, a very soft tick on each; begins on beat one without anything before it; one voice, soft bass, no drums, no swelling. One round and 28 beats of the next. 64 beats, 4/4. Star bridge: goes up and up and comes home.",
+   "what": "Song for a night train, sung as one hums when nobody should wake up. The tempo is exact and never moves; every beat can be felt, a very soft tick on each; begins on beat one without anything before it; one voice in front, something low and soft under it, nothing struck hard, no swelling. One round and 28 beats of the next. 64 beats, 4/4. Star bridge: goes up and up and comes home.",
    "zh": "星桥线"
+  }
+ ],
+ "effects": [
+  {
+   "name": "knock0",
+   "file": "assets/sfx/knock0.wav",
+   "seconds": 0.16,
+   "often": "every beat",
+   "what": "A knuckle on a wooden panel, short and dry, step 1 of five upwards; the middle one is the usual one. Begins at once.",
+   "zh": "敲板壁 1"
+  },
+  {
+   "name": "knock1",
+   "file": "assets/sfx/knock1.wav",
+   "seconds": 0.16,
+   "often": "every beat",
+   "what": "A knuckle on a wooden panel, short and dry, step 2 of five upwards; the middle one is the usual one. Begins at once.",
+   "zh": "敲板壁 2"
+  },
+  {
+   "name": "knock2",
+   "file": "assets/sfx/knock2.wav",
+   "seconds": 0.16,
+   "often": "every beat",
+   "what": "A knuckle on a wooden panel, short and dry, step 3 of five upwards; the middle one is the usual one. Begins at once.",
+   "zh": "敲板壁 3"
+  },
+  {
+   "name": "knock3",
+   "file": "assets/sfx/knock3.wav",
+   "seconds": 0.16,
+   "often": "every beat",
+   "what": "A knuckle on a wooden panel, short and dry, step 4 of five upwards; the middle one is the usual one. Begins at once.",
+   "zh": "敲板壁 4"
+  },
+  {
+   "name": "knock4",
+   "file": "assets/sfx/knock4.wav",
+   "seconds": 0.16,
+   "often": "every beat",
+   "what": "A knuckle on a wooden panel, short and dry, step 5 of five upwards; the middle one is the usual one. Begins at once.",
+   "zh": "敲板壁 5"
+  },
+  {
+   "name": "echo",
+   "file": "assets/sfx/echo.wav",
+   "seconds": 0.3,
+   "often": "every beat on the last line",
+   "what": "The same knock coming back from far, dull.",
+   "zh": "回声"
+  },
+  {
+   "name": "hum",
+   "file": "assets/sfx/hum.wav",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "A sleeping man says a contented “mm”.",
+   "zh": "满意的嗯"
+  },
+  {
+   "name": "hums",
+   "file": "assets/sfx/hums.wav",
+   "seconds": 0.46,
+   "often": "now and then",
+   "what": "A sleeping woman says a contented “mm”.",
+   "zh": "满意的嗯（女）"
+  },
+  {
+   "name": "stir",
+   "file": "assets/sfx/stir.wav",
+   "seconds": 1.1,
+   "often": "now and then",
+   "what": "Somebody turns over under a blanket and mutters.",
+   "zh": "翻身"
+  },
+  {
+   "name": "huh",
+   "file": "assets/sfx/huh.wav",
+   "seconds": 0.42,
+   "often": "now and then",
+   "what": "Somebody half awake: “hm?”.",
+   "zh": "嗯？"
+  },
+  {
+   "name": "yawn",
+   "file": "assets/sfx/yawn.wav",
+   "seconds": 1,
+   "often": "after a failure",
+   "what": "A small yawn.",
+   "zh": "哈欠"
+  },
+  {
+   "name": "drop",
+   "file": "assets/sfx/drop.wav",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "A drop of oil falls.",
+   "zh": "油滴"
+  },
+  {
+   "name": "in",
+   "file": "assets/sfx/in.wav",
+   "seconds": 1.6,
+   "often": "three times a ride",
+   "what": "The train goes into a tunnel: dull air, no beat.",
+   "zh": "进洞"
+  },
+  {
+   "name": "out",
+   "file": "assets/sfx/out.wav",
+   "seconds": 1.2,
+   "often": "three times a ride",
+   "what": "And out again: light air, no beat.",
+   "zh": "出洞"
+  },
+  {
+   "name": "arrive",
+   "file": "assets/sfx/arrive.wav",
+   "seconds": 3,
+   "often": "once a ride",
+   "what": "Something warm that opens slowly: we have arrived, everybody slept.",
+   "zh": "到站"
+  },
+  {
+   "name": "star0",
+   "file": "assets/sfx/star0.wav",
+   "seconds": 1.2,
+   "often": "after a ride",
+   "what": "A small bright star is won, first of three, each higher than the last.",
+   "zh": "星一"
+  },
+  {
+   "name": "star1",
+   "file": "assets/sfx/star1.wav",
+   "seconds": 1.2,
+   "often": "after a ride",
+   "what": "The second star, a little higher than the first.",
+   "zh": "星二"
+  },
+  {
+   "name": "star2",
+   "file": "assets/sfx/star2.wav",
+   "seconds": 1.2,
+   "often": "after a ride",
+   "what": "The third star, highest; everything was right.",
+   "zh": "星三"
+  },
+  {
+   "name": "ticket",
+   "file": "assets/sfx/ticket.wav",
+   "seconds": 0.3,
+   "often": "now and then",
+   "what": "A ticket is punched.",
+   "zh": "剪票"
+  },
+  {
+   "name": "buy",
+   "file": "assets/sfx/buy.wav",
+   "seconds": 1.2,
+   "often": "now and then",
+   "what": "Something is put on a table, two small bright tones.",
+   "zh": "买到"
+  },
+  {
+   "name": "tap",
+   "file": "assets/sfx/tap.wav",
+   "seconds": 0.08,
+   "often": "menus",
+   "what": "A light tick.",
+   "zh": "按键"
+  },
+  {
+   "name": "bell",
+   "file": "assets/sfx/bell.wav",
+   "seconds": 2.2,
+   "often": "seldom",
+   "what": "A station bell, two tones, far.",
+   "zh": "站铃"
+  },
+  {
+   "name": "roll",
+   "file": "assets/sfx/roll.wav",
+   "seconds": 4,
+   "often": "all the time while it is there",
+   "what": "The train rolls: even low rustle without any beat.",
+   "loop": true,
+   "zh": "车身的声音（循环）"
+  },
+  {
+   "name": "rain",
+   "file": "assets/sfx/rain.wav",
+   "seconds": 3,
+   "often": "all the time while it is there",
+   "what": "Rain on a carriage roof, even, no beat.",
+   "loop": true,
+   "zh": "雨（循环）"
+  },
+  {
+   "name": "wind",
+   "file": "assets/sfx/wind.wav",
+   "seconds": 5.8,
+   "often": "all the time while it is there",
+   "what": "Wind at a pass, slow, no beat.",
+   "loop": true,
+   "zh": "风（循环）"
+  },
+  {
+   "name": "wheels",
+   "file": "assets/sfx/wheels.wav",
+   "seconds": 4.44,
+   "often": "all the time while it is there",
+   "what": "Wheels over rail joints, two knocks, exactly 108 a minute: eight of them.",
+   "loop": true,
+   "zh": "车轮 108（循环）"
+  },
+  {
+   "name": "mill",
+   "file": "assets/sfx/mill.wav",
+   "seconds": 5.9,
+   "often": "all the time while it is there",
+   "what": "A slow water mill, uneven, three splashes a round.",
+   "loop": true,
+   "zh": "水车（循环）"
+  },
+  {
+   "name": "clocks",
+   "file": "assets/sfx/clocks.wav",
+   "seconds": 9.6,
+   "often": "all the time while it is there",
+   "what": "A shop full of clocks, none with the other.",
+   "loop": true,
+   "zh": "满屋的钟（循环）"
+  },
+  {
+   "name": "frog0",
+   "file": "assets/sfx/frog0.wav",
+   "seconds": 0.5,
+   "often": "often on one line",
+   "what": "One frog, one croak.",
+   "zh": "蛙 1"
+  },
+  {
+   "name": "frog1",
+   "file": "assets/sfx/frog1.wav",
+   "seconds": 0.5,
+   "often": "often on one line",
+   "what": "One frog, one croak.",
+   "zh": "蛙 2"
+  },
+  {
+   "name": "frog2",
+   "file": "assets/sfx/frog2.wav",
+   "seconds": 0.5,
+   "often": "often on one line",
+   "what": "One frog, one croak.",
+   "zh": "蛙 3"
   }
  ],
  "note": "All computed now by sound/make.py. New songs must keep beats and tempo to the millisecond: the game judges the hand against the song (sound/begin.py measures the beginning)."

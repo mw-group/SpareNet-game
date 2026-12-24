@@ -10,7 +10,8 @@
     720,
     1280
    ],
-   "prompt": "Travel poster, portrait: a night train, brick red with one gold stripe and a round headlamp, comes out of a round tunnel in a blue mountain straight at us; crescent moon, few stars, firs, rails running to the lower edge. The top third is calm sky for the title, the lowest third calm for two buttons."
+   "prompt": "Travel poster, portrait: a night train, brick red with one gold stripe and a round headlamp, comes out of a round tunnel in a blue mountain straight at us; crescent moon, few stars, firs, rails running to the lower edge. The top third is calm sky for the title, the lowest third calm for two buttons.",
+   "transparent": false
   },
   {
    "name": "table",
@@ -19,7 +20,8 @@
     720,
     1280
    ],
-   "prompt": "Portrait backdrop for maps and lists: night blue with very faint rays from below and a few stars. Calm everywhere."
+   "prompt": "Portrait backdrop for maps and lists: night blue with very faint rays from below and a few stars. Calm everywhere.",
+   "transparent": false
   },
   {
    "name": "cabin",
@@ -38,7 +40,8 @@
     720,
     640
    ],
-   "prompt": "Lower half of the screen: dark wooden panelling under the bench, a brass rail along its upper edge. Calm, the middle carries a brass plate."
+   "prompt": "Lower half of the screen: dark wooden panelling under the bench, a brass rail along its upper edge. Calm, the middle carries a brass plate.",
+   "transparent": false
   },
   {
    "name": "roomback",
@@ -47,7 +50,8 @@
     720,
     560
    ],
-   "prompt": "The conductor's duty room: honey boards, one window with night hills, a long table, dark floor. Empty, all furniture comes separately."
+   "prompt": "The conductor's duty room: honey boards, one window with night hills, a long table, dark floor. Empty, all furniture comes separately.",
+   "transparent": false
   },
   {
    "name": "land.0",
@@ -66,7 +70,8 @@
     520,
     270
    ],
-   "prompt": "Night sky behind that landscape (a night sea with a red and white lighthouse and two sailing boats), one moon, colours of this line only."
+   "prompt": "Night sky behind that landscape (a night sea with a red and white lighthouse and two sailing boats), one moon, colours of this line only.",
+   "transparent": false
   },
   {
    "name": "blanket.0",
@@ -95,7 +100,8 @@
     520,
     270
    ],
-   "prompt": "Night sky behind that landscape (tea hills with rows like combed hair, one small house), one moon, colours of this line only."
+   "prompt": "Night sky behind that landscape (tea hills with rows like combed hair, one small house), one moon, colours of this line only.",
+   "transparent": false
   },
   {
    "name": "blanket.1",
@@ -124,7 +130,8 @@
     520,
     270
    ],
-   "prompt": "Night sky behind that landscape (a rain valley: rice fields, two huts, a mill wheel), one moon, colours of this line only."
+   "prompt": "Night sky behind that landscape (a rain valley: rice fields, two huts, a mill wheel), one moon, colours of this line only.",
+   "transparent": false
   },
   {
    "name": "blanket.2",
@@ -153,7 +160,8 @@
     520,
     270
    ],
-   "prompt": "Night sky behind that landscape (roofs of an old town with lit windows and a clock tower), one moon, colours of this line only."
+   "prompt": "Night sky behind that landscape (roofs of an old town with lit windows and a clock tower), one moon, colours of this line only.",
+   "transparent": false
   },
   {
    "name": "blanket.3",
@@ -182,7 +190,8 @@
     520,
     270
    ],
-   "prompt": "Night sky behind that landscape (snow peaks with firs), one moon, colours of this line only."
+   "prompt": "Night sky behind that landscape (snow peaks with firs), one moon, colours of this line only.",
+   "transparent": false
   },
   {
    "name": "blanket.4",
@@ -211,7 +220,8 @@
     520,
     270
    ],
-   "prompt": "Night sky behind that landscape (a long bridge with three pylons over clouds), one moon, colours of this line only."
+   "prompt": "Night sky behind that landscape (a long bridge with three pylons over clouds), one moon, colours of this line only.",
+   "transparent": false
   },
   {
    "name": "blanket.5",
@@ -230,7 +240,8 @@
     900,
     270
    ],
-   "prompt": "The wall of a tunnel passing the window: dark brown, uneven patches, nothing that repeats evenly, no lamps."
+   "prompt": "The wall of a tunnel passing the window: dark brown, uneven patches, nothing that repeats evenly, no lamps.",
+   "transparent": false
   },
   {
    "name": "who.0.0",
@@ -250,7 +261,9 @@
     250
    ],
    "prompt": "The salt seller: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.0.0",
+   "refUse": "same"
   },
   {
    "name": "who.0.2",
@@ -260,7 +273,9 @@
     250
    ],
    "prompt": "The salt seller: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.0.0",
+   "refUse": "same"
   },
   {
    "name": "gift.0",
@@ -290,7 +305,9 @@
     250
    ],
    "prompt": "The twins: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.1.0",
+   "refUse": "same"
   },
   {
    "name": "who.1.2",
@@ -300,7 +317,9 @@
     250
    ],
    "prompt": "The twins: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.1.0",
+   "refUse": "same"
   },
   {
    "name": "gift.1",
@@ -330,7 +349,9 @@
     250
    ],
    "prompt": "The lighthouse keeper: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.2.0",
+   "refUse": "same"
   },
   {
    "name": "who.2.2",
@@ -340,7 +361,9 @@
     250
    ],
    "prompt": "The lighthouse keeper: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.2.0",
+   "refUse": "same"
   },
   {
    "name": "gift.2",
@@ -370,7 +393,9 @@
     250
    ],
    "prompt": "The net mender: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.3.0",
+   "refUse": "same"
   },
   {
    "name": "who.3.2",
@@ -380,7 +405,9 @@
     250
    ],
    "prompt": "The net mender: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.3.0",
+   "refUse": "same"
   },
   {
    "name": "gift.3",
@@ -410,7 +437,9 @@
     250
    ],
    "prompt": "The diver: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.4.0",
+   "refUse": "same"
   },
   {
    "name": "who.4.2",
@@ -420,7 +449,9 @@
     250
    ],
    "prompt": "The diver: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.4.0",
+   "refUse": "same"
   },
   {
    "name": "gift.4",
@@ -450,7 +481,9 @@
     250
    ],
    "prompt": "The tea picker: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.5.0",
+   "refUse": "same"
   },
   {
    "name": "who.5.2",
@@ -460,7 +493,9 @@
     250
    ],
    "prompt": "The tea picker: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.5.0",
+   "refUse": "same"
   },
   {
    "name": "gift.5",
@@ -490,7 +525,9 @@
     250
    ],
    "prompt": "The porter: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.6.0",
+   "refUse": "same"
   },
   {
    "name": "who.6.2",
@@ -500,7 +537,9 @@
     250
    ],
    "prompt": "The porter: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.6.0",
+   "refUse": "same"
   },
   {
    "name": "gift.6",
@@ -530,7 +569,9 @@
     250
    ],
    "prompt": "The tea roaster: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.7.0",
+   "refUse": "same"
   },
   {
    "name": "who.7.2",
@@ -540,7 +581,9 @@
     250
    ],
    "prompt": "The tea roaster: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.7.0",
+   "refUse": "same"
   },
   {
    "name": "gift.7",
@@ -570,7 +613,9 @@
     250
    ],
    "prompt": "The mist painter: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.8.0",
+   "refUse": "same"
   },
   {
    "name": "who.8.2",
@@ -580,7 +625,9 @@
     250
    ],
    "prompt": "The mist painter: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.8.0",
+   "refUse": "same"
   },
   {
    "name": "gift.8",
@@ -610,7 +657,9 @@
     250
    ],
    "prompt": "The gatekeeper: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.9.0",
+   "refUse": "same"
   },
   {
    "name": "who.9.2",
@@ -620,7 +669,9 @@
     250
    ],
    "prompt": "The gatekeeper: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.9.0",
+   "refUse": "same"
   },
   {
    "name": "gift.9",
@@ -650,7 +701,9 @@
     250
    ],
    "prompt": "The umbrella mender: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.10.0",
+   "refUse": "same"
   },
   {
    "name": "who.10.2",
@@ -660,7 +713,9 @@
     250
    ],
    "prompt": "The umbrella mender: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.10.0",
+   "refUse": "same"
   },
   {
    "name": "gift.10",
@@ -690,7 +745,9 @@
     250
    ],
    "prompt": "The miller: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.11.0",
+   "refUse": "same"
   },
   {
    "name": "who.11.2",
@@ -700,7 +757,9 @@
     250
    ],
    "prompt": "The miller: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.11.0",
+   "refUse": "same"
   },
   {
    "name": "gift.11",
@@ -730,7 +789,9 @@
     250
    ],
    "prompt": "The pupil: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.12.0",
+   "refUse": "same"
   },
   {
    "name": "who.12.2",
@@ -740,7 +801,9 @@
     250
    ],
    "prompt": "The pupil: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.12.0",
+   "refUse": "same"
   },
   {
    "name": "gift.12",
@@ -770,7 +833,9 @@
     250
    ],
    "prompt": "The frog listener: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.13.0",
+   "refUse": "same"
   },
   {
    "name": "who.13.2",
@@ -780,7 +845,9 @@
     250
    ],
    "prompt": "The frog listener: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.13.0",
+   "refUse": "same"
   },
   {
    "name": "gift.13",
@@ -810,7 +877,9 @@
     250
    ],
    "prompt": "The lodger: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.14.0",
+   "refUse": "same"
   },
   {
    "name": "who.14.2",
@@ -820,7 +889,9 @@
     250
    ],
    "prompt": "The lodger: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.14.0",
+   "refUse": "same"
   },
   {
    "name": "gift.14",
@@ -850,7 +921,9 @@
     250
    ],
    "prompt": "The brickmaker: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.15.0",
+   "refUse": "same"
   },
   {
    "name": "who.15.2",
@@ -860,7 +933,9 @@
     250
    ],
    "prompt": "The brickmaker: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.15.0",
+   "refUse": "same"
   },
   {
    "name": "gift.15",
@@ -890,7 +965,9 @@
     250
    ],
    "prompt": "The watchmaker: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.16.0",
+   "refUse": "same"
   },
   {
    "name": "who.16.2",
@@ -900,7 +977,9 @@
     250
    ],
    "prompt": "The watchmaker: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.16.0",
+   "refUse": "same"
   },
   {
    "name": "gift.16",
@@ -930,7 +1009,9 @@
     250
    ],
    "prompt": "The bookseller: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.17.0",
+   "refUse": "same"
   },
   {
    "name": "who.17.2",
@@ -940,7 +1021,9 @@
     250
    ],
    "prompt": "The bookseller: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.17.0",
+   "refUse": "same"
   },
   {
    "name": "gift.17",
@@ -970,7 +1053,9 @@
     250
    ],
    "prompt": "The mason: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.18.0",
+   "refUse": "same"
   },
   {
    "name": "who.18.2",
@@ -980,7 +1065,9 @@
     250
    ],
    "prompt": "The mason: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.18.0",
+   "refUse": "same"
   },
   {
    "name": "gift.18",
@@ -1010,7 +1097,9 @@
     250
    ],
    "prompt": "The night watchman: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.19.0",
+   "refUse": "same"
   },
   {
    "name": "who.19.2",
@@ -1020,7 +1109,9 @@
     250
    ],
    "prompt": "The night watchman: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.19.0",
+   "refUse": "same"
   },
   {
    "name": "gift.19",
@@ -1050,7 +1141,9 @@
     250
    ],
    "prompt": "The charcoal burner: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.20.0",
+   "refUse": "same"
   },
   {
    "name": "who.20.2",
@@ -1060,7 +1153,9 @@
     250
    ],
    "prompt": "The charcoal burner: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.20.0",
+   "refUse": "same"
   },
   {
    "name": "gift.20",
@@ -1090,7 +1185,9 @@
     250
    ],
    "prompt": "The wind reader: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.21.0",
+   "refUse": "same"
   },
   {
    "name": "who.21.2",
@@ -1100,7 +1197,9 @@
     250
    ],
    "prompt": "The wind reader: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.21.0",
+   "refUse": "same"
   },
   {
    "name": "gift.21",
@@ -1130,7 +1229,9 @@
     250
    ],
    "prompt": "The hunter: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.22.0",
+   "refUse": "same"
   },
   {
    "name": "who.22.2",
@@ -1140,7 +1241,9 @@
     250
    ],
    "prompt": "The hunter: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.22.0",
+   "refUse": "same"
   },
   {
    "name": "gift.22",
@@ -1170,7 +1273,9 @@
     250
    ],
    "prompt": "The ice cutter: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.23.0",
+   "refUse": "same"
   },
   {
    "name": "who.23.2",
@@ -1180,7 +1285,9 @@
     250
    ],
    "prompt": "The ice cutter: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.23.0",
+   "refUse": "same"
   },
   {
    "name": "gift.23",
@@ -1210,7 +1317,9 @@
     250
    ],
    "prompt": "The pass postman: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.24.0",
+   "refUse": "same"
   },
   {
    "name": "who.24.2",
@@ -1220,7 +1329,9 @@
     250
    ],
    "prompt": "The pass postman: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.24.0",
+   "refUse": "same"
   },
   {
    "name": "gift.24",
@@ -1250,7 +1361,9 @@
     250
    ],
    "prompt": "The stargazer: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.25.0",
+   "refUse": "same"
   },
   {
    "name": "who.25.2",
@@ -1260,7 +1373,9 @@
     250
    ],
    "prompt": "The stargazer: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.25.0",
+   "refUse": "same"
   },
   {
    "name": "gift.25",
@@ -1290,7 +1405,9 @@
     250
    ],
    "prompt": "The bridge worker: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.26.0",
+   "refUse": "same"
   },
   {
    "name": "who.26.2",
@@ -1300,7 +1417,9 @@
     250
    ],
    "prompt": "The bridge worker: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.26.0",
+   "refUse": "same"
   },
   {
    "name": "gift.26",
@@ -1330,7 +1449,9 @@
     250
    ],
    "prompt": "The tea stall above the clouds: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.27.0",
+   "refUse": "same"
   },
   {
    "name": "who.27.2",
@@ -1340,7 +1461,9 @@
     250
    ],
    "prompt": "The tea stall above the clouds: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.27.0",
+   "refUse": "same"
   },
   {
    "name": "gift.27",
@@ -1370,7 +1493,9 @@
     250
    ],
    "prompt": "The master of Still Station: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.28.0",
+   "refUse": "same"
   },
   {
    "name": "who.28.2",
@@ -1380,7 +1505,9 @@
     250
    ],
    "prompt": "The master of Still Station: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.28.0",
+   "refUse": "same"
   },
   {
    "name": "gift.28",
@@ -1410,7 +1537,9 @@
     250
    ],
    "prompt": "The last passenger: head on a cream pillow, from the front, asleep but frowning. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.29.0",
+   "refUse": "same"
   },
   {
    "name": "who.29.2",
@@ -1420,7 +1549,9 @@
     250
    ],
    "prompt": "The last passenger: head on a cream pillow, from the front, awake, surprised, not angry. The same person in all three pictures; each of the thirty people is somebody else. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "who.29.0",
+   "refUse": "same"
   },
   {
    "name": "gift.29",
@@ -1610,7 +1741,9 @@
     52
    ],
    "prompt": "The same drop, only its outline. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "dropon",
+   "refUse": "same"
   },
   {
    "name": "finger",
@@ -1639,8 +1772,10 @@
     300,
     330
    ],
-   "prompt": "The same, eyes open, friendly. Only this, nothing behind it.",
-   "transparent": true
+   "prompt": "Himeno as before, eyes open, friendly. Only this, nothing behind it.",
+   "transparent": true,
+   "ref": "himeno0",
+   "refUse": "same"
   },
   {
    "name": "cat0",
@@ -1659,8 +1794,10 @@
     200,
     130
    ],
-   "prompt": "The same, yawning. Only this, nothing behind it.",
-   "transparent": true
+   "prompt": "The same cat, yawning. Only this, nothing behind it.",
+   "transparent": true,
+   "ref": "cat0",
+   "refUse": "same"
   },
   {
    "name": "tail",
@@ -2051,6 +2188,16 @@
    ],
    "prompt": "For the duty room: a wooden stand with a model of a cable bridge. Only this, nothing behind it.",
    "transparent": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "Inside a night train compartment with honey-coloured boards: a man with a moustache sleeps, content, under a blue checked blanket on a green bed; an oil lantern stands beside him. In the large window above him the sea at night, a red and white lighthouse, a sailing boat and a crescent moon."
   }
  ]
 }
