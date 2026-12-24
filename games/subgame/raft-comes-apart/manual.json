@@ -1,0 +1,167 @@
+{
+  "en": {
+    "goal": "Take the raft down the river to the sea before the days are used up, and collect the bells your guests give you where they get off.",
+    "steps": [
+      "Above lie two ways. Tap one to see what it would do to the raft; tap it again, or the large button, to push off.",
+      "A gorge lets no more logs through than it has squares. A lake wants at least as many as it has squares, and bamboo does not count.",
+      "Shallows want as many drops of spare lift as are drawn. Every rock wants one oak; for each one missing a pine breaks, and all bamboo is lost.",
+      "On the shore tap a tree to cut it: one day, at most two a landing. Tap a log of the raft to leave it here.",
+      "Tap guests to take them on. They need a log to sit on and lift for their sacks, and stay until the landing written beside them.",
+      "Each stretch of river takes a day."
+    ],
+    "controls": [
+      {
+        "input": "Tap a tree, a log, a guest",
+        "does": "Cut, untie, take on"
+      },
+      {
+        "input": "Tap a way",
+        "does": "Look, then push off"
+      },
+      {
+        "input": "Arrow keys and Enter",
+        "does": "Choose and press"
+      },
+      {
+        "input": "Q, E",
+        "does": "Left way, right way"
+      },
+      {
+        "input": "C",
+        "does": "Cut the tree here"
+      },
+      {
+        "input": "M",
+        "does": "The whole river"
+      },
+      {
+        "input": "Backspace",
+        "does": "Take one back, also a whole stretch"
+      },
+      {
+        "input": "Gamepad: stick and A",
+        "does": "Choose and press"
+      },
+      {
+        "input": "Gamepad: X, Y, B",
+        "does": "Take back, river, menu"
+      }
+    ],
+    "tips": [
+      "Look two landings ahead before you leave a log behind.",
+      "On the river map you can go back to any landing and start again from there.",
+      "Think from the sea upwards: what does the last lake want?",
+      "A guest who cannot get there any more walks. No bell, no hard feelings."
+    ]
+  },
+  "ja": {
+    "goal": "日数のあるうちに、筏で海まで下ります。客が降りる岸で鈴をくれるので、できるだけ集めます。",
+    "steps": [
+      "上に水路が二つ。ふれると、通ったら筏がどうなるかが見えます。もう一度ふれるか、大きなボタンで出発。",
+      "峡は、四角の数より多い丸太を通しません。湖は、四角の数だけ丸太がいります。竹は数えません。",
+      "浅瀬は、描いてあるしずくの数だけ浮きが余っていること。岩は、ひとつに樫が一本。たりない数だけ松がくだけ、竹はぜんぶ流れます。",
+      "岸の木にふれると伐れます。一本に一日、一か所で二本まで。筏の丸太にふれると、ここに置いていきます。",
+      "客にふれると乗ります。席の丸太がひとつと、袋の数だけの浮きがいります。書いてある岸まで降りません。",
+      "水路をひとつ進むのに一日。"
+    ],
+    "controls": [
+      {
+        "input": "木、丸太、客にふれる",
+        "does": "伐る、ほどく、乗せる"
+      },
+      {
+        "input": "水路にふれる",
+        "does": "ようすを見る、出す"
+      },
+      {
+        "input": "矢印キーとEnter",
+        "does": "えらぶ、押す"
+      },
+      {
+        "input": "Q・E",
+        "does": "左の水路・右の水路"
+      },
+      {
+        "input": "C",
+        "does": "ここの木を伐る"
+      },
+      {
+        "input": "M",
+        "does": "川ぜんぶの図"
+      },
+      {
+        "input": "Backspace",
+        "does": "ひとつもどす。水路もまるごともどせます"
+      },
+      {
+        "input": "ゲームパッド：スティックとA",
+        "does": "えらぶ、押す"
+      },
+      {
+        "input": "ゲームパッド：X、Y、B",
+        "does": "もどす、川の図、メニュー"
+      }
+    ],
+    "tips": [
+      "丸太を置いていく前に、二つ先の岸まで見ておきましょう。",
+      "川の図から、通った岸のどこへでももどってやり直せます。",
+      "海から逆に考えます。最後の湖に、何本いるでしょう。",
+      "もう着けない客は歩いていきます。鈴はなし、恨みもなし。"
+    ]
+  },
+  "zh": {
+    "goal": "趁天数没用完，撑着木筏下到海口。客人到了站会送铃，尽量多收几个。",
+    "steps": [
+      "上面有两条水路。点一下，看看过去以后筏会怎样；再点一下，或者按大按钮，就撑出去。",
+      "峡：木头不能多于画的方格。湖：木头不能少于画的方格，竹子不算。",
+      "浅滩：多出来的水滴不能少于画的数。礁石：一块要一根橡木，缺几根就碎几根松木，竹子全散。",
+      "点岸上的树就砍，一次一天，一站最多两次。点筏上的木头，就把它留在这儿。",
+      "点客人就上船。每位要一根木头坐，还要跟麻袋一样多的浮力，不到写着的那一站不下。",
+      "走一段水路用一天。"
+    ],
+    "controls": [
+      {
+        "input": "点树、木头、客人",
+        "does": "砍、拆、接上船"
+      },
+      {
+        "input": "点水路",
+        "does": "先看，再出发"
+      },
+      {
+        "input": "方向键和回车",
+        "does": "挑、按"
+      },
+      {
+        "input": "Q、E",
+        "does": "左边、右边那条水路"
+      },
+      {
+        "input": "C",
+        "does": "砍这儿的树"
+      },
+      {
+        "input": "M",
+        "does": "整条河"
+      },
+      {
+        "input": "Backspace",
+        "does": "退一步，一整段也能退"
+      },
+      {
+        "input": "手柄：摇杆和 A",
+        "does": "挑、按"
+      },
+      {
+        "input": "手柄：X、Y、B",
+        "does": "退、河图、菜单"
+      }
+    ],
+    "tips": [
+      "扔下一根木头以前，先看看后面两站。",
+      "在河图上，走过的哪一站都能回去重来。",
+      "从海口倒着想：最后那个湖要几根？",
+      "去不了的客人就自己走着去，没有铃，也不怪你。"
+    ]
+  }
+}

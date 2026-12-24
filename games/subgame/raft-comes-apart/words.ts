@@ -1,0 +1,86 @@
+// Every word the player reads: English, Japanese, Chinese.
+export type T = [string, string, string];
+export const say = (x: T, lang: number, ...v: (string | number)[]): string => v.reduce<string>((s, q, i) => s.split('{' + i + '}').join(String(q)), x[lang]);
+
+export const W: Record<string, T> = {
+  title: ['The Raft\nComes Apart', 'ばらせる\n筏', '木筏\n能拆'],
+  intro: ['One river, one way: down. Your raft is only logs, so take it apart when you must.', '川は下るだけ。筏はただの丸太だから、要るときはばらせばいい。', '河只往下流。筏不过是几根木头，该拆就拆。'],
+  start: ['Push off', '出す', '撑出去'], goOn: ['Go on', 'つづける', '接着走'], rivers: ['Six rivers', '六つの川', '六条河'], rack: ['Bells by the sea', '海辺の鈴', '海口的铃'],
+  push: ['Push off', '出す', '撑出去'], pick: ['Choose a way', '水路をえらぶ', '先挑一条水路'],
+  undo: ['Back', 'もどす', '退一步'], map: ['River', '川の図', '河图'], think: ['Azhou?', '阿舟に', '问阿舟'],
+  days: ['{0} days', 'あと{0}日', '还有{0}天'], cut: ['Cut: 1 day', '伐る：1日', '砍：一天'], cutNo: ['Two a landing', '一か所で二本', '一站砍两次'],
+  ok: ['It fits', '通れる', '过得去'], breaks: ['{0} pine will break', '松が{0}本くだける', '要碎{0}根松木'], scatter: ['the bamboo is lost', '竹はぜんぶ流れる', '竹子全散'],
+  wide: ['{0} too wide', '丸太{0}本ぶん、広すぎる', '宽了{0}格'], small: ['{0} short for the waves', '波に、松か樫があと{0}本', '压不住浪，还差{0}根'], lift: ['{0} short of lift', '浮きが{0}たりない', '还差{0}份浮力'], seat: ['{0} without a seat', '席が{0}つたりない', '还差{0}个座'], reef: ['Not enough to break', 'くだける松がたりない', '松木不够碎'], day: ['No day left', '日がのこっていない', '天数用完了'],
+  float: ['Lift', '浮き', '浮力'],
+  tipOak: ['The gap is one log wide and three long. Untie the oak and leave it here.', 'すきまは丸太一本の幅で、長さは三本。樫をほどいて、ここに置いていこう。', '这道缝一根木头宽，三根长。把橡木解下来，留在这儿。'],
+  tipWay: ['Three logs now. Tap the narrow way on the left.', '丸太は三本。左の細い水路にふれて。', '剩三根了。点左边那条窄的。'],
+  tipPush: ['Now push off.', 'さあ、出そう。', '好，撑出去。'],
+  tipBoard: ['Two want to go to G. Tap them. A sack is weight, a drop is lift to spare.', '二人ともGまで。ふれて乗せよう。袋は重さ、しずくは余っている浮き。', '两位都到 G。点他们上船。麻袋是重量，水滴是多出来的浮力。'],
+  tipCut: ['Bamboo swims highest: three drops a bundle. Cutting takes a day.', '竹はいちばんよく浮く。ひと束でしずく三つ。伐るのに一日。', '竹子浮得最高，一捆三滴。砍一次用一天。'],
+  tipLake: ['Lake: that many logs or more, or the waves tip you. Bamboo does not count.', '湖：四角の数だけ丸太がいる。波を押さえるため。竹は数えない。', '湖上有浪：木头不能少于方格数，竹子不算。'],
+  tipShoal: ['Shallows: you need that many drops to spare.', '浅瀬：しずくがその数だけ余っていないと、底をする。', '浅滩：多出来的水滴不能少于画的数，不然搁底。'],
+  tipReef: ['Rocks: each wants one oak in front. Without it a pine breaks, and all bamboo is lost.', '岩：ひとつに樫が一本。たりないと松がくだけ、竹はぜんぶ流れる。', '礁石：一块要一根橡木挡。缺一根碎一根松木，竹子全散。'],
+  untied: ['It drifts to the shore and stays.', '岸に寄って、そこにのこる。', '它自己漂到岸边，靠好了。'],
+  off: ['{0} cannot get to {1} any more and walks from here.', '{0}は、もう{1}へは行けない。ここから歩く。', '{0}去不了{1}了，从这儿走着去。'],
+  wouldOff: ['Going there, {0} has to walk the rest.', 'そっちへ行くと、{0}は途中から歩きになる。', '走那边的话，{0}就得半路下来走了。'],
+  staysOn: ['{0} stays on until {1}.', '{0}は{1}まで降りない。', '{0}要坐到{1}才下。'],
+  full: ['Nine logs are all it can take.', '丸太は九本まで。', '最多九格。'], noDay: ['No day left for that.', 'もう、その日がない。', '没有天数了。'],
+  stuckTitle: ['No way down from here', 'ここからは下れない', '从这儿下不去了'], stuckText: ['Pick a landing and try again. Nothing is lost but what came after.', '好きな岸からやり直そう。消えるのは、その先のことだけ。', '挑一站重来。只有后来的不算。'],
+  restart: ['Start again from {0}', '{0}からやり直す', '从{0}重来'], here: ['You are here', 'いまここ', '你在这儿'], sea: ['Sea', '海', '海'],
+  village: ['A village. No trees to cut.', '村。伐れる木はない。', '村子，没有能砍的树。'], nobody: ['Nobody waits here.', '待っている人はいない。', '没有人在等。'],
+  pine: ['Pine', '松', '松'], oak: ['Oak', '樫', '橡'], bamboo: ['Bamboo', '竹', '竹'],
+  pineText: ['lift 2, holds in waves', '浮き2、波に強い', '浮 2，压得住浪'], oakText: ['lift 1, stops rocks', '浮き1、岩に強い', '浮 1，挡得住礁石'], bambooText: ['lift 3, no good in waves', '浮き3、波に弱い', '浮 3，压不住浪'],
+  gotRope: ['A long cord, left on the raft. On the river map you can now lay out a plan.', '長い紐を置いていってくれた。川の図に、道すじを置けるようになった。', '留下一截长绳：在河图上，可以摆出自己的打算了。'],
+  gotReed: ['A reed whistle. On the river map, tap a guest to see every way there.', '葦の笛。川の図で客にふれると、着ける道がぜんぶ見える。', '留下一支芦苇哨：在河图上点一位客人，能到的走法全亮出来。'],
+  plan: ['Plan', '道すじ', '打算'], planText: ['Tap the next landing, and the next. The numbers say what the raft must have.', '次の岸、その次の岸とふれていく。数字は、筏にいるもの。', '一站一站点过去。写着的是那时筏上要有的数。'], planCells: ['{0} to {1} logs', '丸太{0}〜{1}', '{0}到{1}格'], planLift: ['+{0}', '余り{0}', '余{0}'],
+  reedText: ['Every way that takes {0} to {1}.', '{0}が{1}に着ける道、ぜんぶ。', '{0}到{1}的走法，都在这儿。'],
+  aboard: ['On the raft', '筏の客', '筏上的客人'], close: ['Back to the raft', '筏にもどる', '回筏上'],
+  pause: ['Moored for now', 'ひとまず、もやって', '先靠一靠'], resume: ['Go on', 'つづける', '接着走'], again: ['From the spring again', '源からやり直す', '从源头重来'], toRivers: ['Other rivers', 'ほかの川へ', '去别的河'],
+  goalText: ['Flag at {0} bells. The most there are to get: {1}.', '鈴{0}で旗。いちばん多くて{1}。', '收到{0}个铃挂小旗，最多能收{1}个。'],
+  seaTitle: ['The sea. Ring them all.', '海だ。ぜんぶ鳴らそう。', '到海了，都敲一遍。'], result: ['{0} bells of {1}', '鈴 {0} ／ {1}', '{0} 个铃，最多 {1}'],
+  flag: ['A flag for the stern!', '船尾に旗を！', '筏尾挂上小旗！'], noFlag: ['The flag needs {0}.', '旗には{0}個。', '小旗要{0}个。'], whole: ['Nobody brings more bells down this river.', 'この川で、これより多く鳴らした筏はない。', '这条河上，没有哪只筏能收到更多了。'],
+  nextRiver: ['Next river', '次の川', '下一条河'], tryAgain: ['Down again', 'もう一度下る', '再走一遍'], ringAgain: ['Ring again', 'もう一度鳴らす', '再敲一遍'],
+  rackText: ['Tap a bell. Somebody left it.', '鈴にふれると、だれのものかわかる。', '点一个铃，看是谁留下的。'], rackAll: ['Play them all', 'ぜんぶ鳴らす', '从头敲到尾'], rackDone: ['All 195 are here. The rivers are quiet, the rack is not.', '195個、ぜんぶそろった。川は静かで、ここはにぎやか。', '195 个都在这儿。河安静了，铃架可不安静。'],
+  best: ['Best {0} of {1}', '最高 {0}／{1}', '最多收过 {0}／{1}'], locked: ['After {0}', '{0}のあとで', '走完{0}再来'],
+  hintLast: ['Think from the sea up. The last lake wants {0} logs, bamboo does not count. The nearest wood for it is at {1}.', '海から逆に考えよう。最後の湖は丸太{0}本、竹は別。近くで伐れるのは{1}。', '从海口往上想：最后那个湖要{0}格，竹子不算，最近的木头在{1}。'],
+  hintLost: ['I see no way to the sea from here. Look at the river again and go back to {0}.', 'ここから海までは、道が見えない。{0}までもどろう。', '从这儿到不了海。看看河图，退到{0}去。'],
+  hintCut: ['cut {0}', '{0}を伐る', '砍{0}'], hintLeave: ['leave {0}', '{0}を置いていく', '拆{0}'], hintBoard: ['take {0}', '{0}を乗せる', '接{0}'], hintGo: ['then on to {0}', 'それから{0}へ', '然后去{0}'],
+};
+export const RIVERNAMES: T[] = [['Willow River', '柳川', '柳条河'], ['Goose River', '白鵞川', '白鹅河'], ['Chipped Tooth', '欠け歯川', '碎牙河'], ['Seven Bends', '七曲がり川', '七弯河'], ['Basin River', 'たらい川', '大盆河'], ['Long Long River', 'ながなが川', '长长河']];
+export const RIVERTEXT: T[] = [['Narrow for the gorge, broad for the lake.', '峡は細く、湖は広く。', '过峡要窄，过湖要宽。'], ['Shallows. A full raft sits deep.', '浅瀬の川。乗せるほど沈む。', '浅滩多，坐得越满吃水越深。'], ['Rocks. Oak stops them, bamboo does not.', '岩の川。樫は強く、竹は弱い。', '礁石多，橡木挡得住，竹子不行。'], ['All four waters.', '四つの水が、ぜんぶ。', '四样水路全有。'], ['Lake after lake. Think from the sea up.', '湖また湖。海から逆に考える。', '一个湖接一个湖，要从海口倒着想。'], ['Guests who come from far and go far.', '遠くまで乗る客ばかり。', '客人都坐得很远。']];
+/** What Azhou says when there is nothing else to say. */
+export const MUTTER: T[] = [['Don\'t fall in love with a log.', '丸太に惚れるなよ。', '别舍不得一根木头。'], ['Think from the sea up. Then let go from the top down.', '海から逆に考えて、上から手を離す。', '从海口往上想，从源头往下走。'], ['That oak has been quiet since the willows. Watch it now.', 'あの樫、柳のところからずっと黙ってた。いま見てな。', '那根橡木从柳树那儿起就没吭声，你现在看它。'], ['The river never asks how wide you were yesterday.', '川は、昨日の幅なんか聞かないよ。', '河可不问你昨天有多宽。'], ['What we leave on the shore, somebody will sit on.', '岸に置いた丸太には、だれかが腰かける。', '留在岸上的木头，总有人拿来坐。'], ['A day for a tree is a day off the river.', '木に使った一日は、川の一日だ。', '砍树的一天，也是河上的一天。'], ['Listen. The bells know when we turn.', 'ほら、曲がるときは鈴が先に知ってる。', '听，要拐弯，铃先知道。'], ['I can swim. The logs do it better.', '泳げるよ。丸太のほうがうまいけど。', '我会游泳，木头游得更好。']];
+
+/** Name, what is said on the shore, and what is said at the end. */
+export const FOLK: { name: T; hello: T; thanks: T }[] = [
+  { name: ['The drummer', '太鼓打ち', '打鼓的'], hello: ['The drum gets its own seat, no? No.', '太鼓にも席は……ないよね。', '鼓能单占一格吗？不能啊。'], thanks: ['I kept the beat with my toes.', '足の指で拍子をとってたよ。', '我一路拿脚趾打拍子。'] },
+  { name: ['The goose woman', '鵞鳥を抱いた人', '抱鹅的人'], hello: ['The goose weighs nothing. The rest is me.', 'ガチョウは軽いの。あとは私。', '鹅不重，重的是我。'], thanks: ['She has seen the lake. She did not like the lake.', 'この子、湖を見たの。気に入らなかった。', '它见过湖了，它不喜欢。'] },
+  { name: ['The moving family', '引っ越しの一家', '搬家的一家'], hello: ['Only four of us, and the soup spoon.', '四人だけです。それと、おたま。', '就四口人，还有汤勺。'], thanks: ['The new house has a door. We checked.', '新しい家には扉があった。確かめた。', '新房子有门，看过了。'] },
+  { name: ['The ladder man', 'はしごの人', '带梯子的'], hello: ['It folds. In principle.', 'たためます。理屈では。', '能折叠的，理论上。'], thanks: ['I could see the sea from the top rung.', 'てっぺんから海が見えたよ。', '站在最上一格，看得见海。'] },
+  { name: ['The honey seller', '蜂蜜売り', '卖蜂蜜的'], hello: ['If something buzzes, it is a guest too.', 'ぶんぶんいったら、それも客です。', '要是嗡嗡响，那也是客人。'], thanks: ['A spoon for you. Lick it slowly.', 'ひとさじ、どうぞ。ゆっくりなめて。', '给你一勺，慢慢舔。'] },
+  { name: ['The river measurer', '川を測る人', '量河的人'], hello: ['It is longer than last year. I have proof.', '去年より長い。証拠がある。', '比去年长了，我有凭据。'], thanks: ['Eleven thousand and one rods. Write that down.', '一万一千と一本。書いておいて。', '一万一千零一竿，记下来。'] },
+  { name: ['The lost bridegroom', '迷った花婿', '迷路的新郎'], hello: ['The wedding is downriver. I think. Is it Tuesday?', '式は川下のはず。今日は火曜ですか。', '喜事在下游，大概吧。今天星期二？'], thanks: ['It is Thursday. She waited anyway.', '木曜だった。それでも待っててくれた。', '是星期四。她还是等着我。'] },
+  { name: ['The carpenter with a door', '扉を背負う大工', '背着门的木匠'], hello: ['It\'s a door. The house is downriver.', '扉だよ。家は川下にある。', '这是门，房子在下游。'], thanks: ['Knock when you come by.', '寄ったら、ノックしてくれ。', '路过就来敲一声。'] },
+  { name: ['The old lady', '海を見たいおばあさん', '第一次看海的老奶奶'], hello: ['Eighty-one years, and never the sea.', '八十一年、海を見ていないの。', '八十一岁了，还没见过海。'], thanks: ['So much of it. And nobody puts it away.', 'こんなにたくさん。だれも片づけないのね。', '这么多水，也没人收一收。'] },
+  { name: ['The postwoman', '郵便屋', '送信的'], hello: ['One letter is for you. Later.', '一通はあなた宛て。あとでね。', '有一封是给你的，过会儿再给。'], thanks: ['It says: thank you for bringing the post.', '「郵便を運んでくれてありがとう」だって。', '上面写着：谢谢你送信。'] },
+  { name: ['The kite maker', '凧つくり', '扎风筝的'], hello: ['If the wind turns, we go up instead.', '風が変わったら、上へ行こう。', '风要是转了，咱们就往上走。'], thanks: ['It flew all the way. You were steering.', 'ずっと揚がってたよ。前を見てたね。', '它飞了一路，你光顾着撑筏了。'] },
+  { name: ['The clock mender', '時計直し', '修钟的'], hello: ['It only runs on level water.', '水平でないと動かないんだ。', '它只在平水上才走。'], thanks: ['Four minutes fast. That was the gorge.', '四分進んだ。あの峡のせいだ。', '快了四分钟，都是那道峡。'] },
+  { name: ['The potter', '壺つくり', '做陶的'], hello: ['Mind the pot. Mind it more on the rocks.', '壺に気をつけて。岩ではもっと。', '小心罐子，过礁石更要小心。'], thanks: ['One crack. I shall call it the river.', 'ひびが一本。川と名づけよう。', '裂了一道，就叫它“河”。'] },
+  { name: ['The yarn girl', '毛糸の娘', '送毛线的姑娘'], hello: ['It is all one thread. Please do not turn round.', 'ぜんぶ一本の糸。ぐるぐる回らないでね。', '这是一整根线，千万别打转。'], thanks: ['We turned once. It is a hat now.', '一度回ったね。もう帽子になった。', '转了一圈，已经成帽子了。'] },
+  { name: ['The baker', 'パン屋', '烤面包的'], hello: ['Fresh now. Hurry, but gently.', '焼きたて。急いで、でもそっと。', '刚出炉，快点，但要稳。'], thanks: ['Still warm in the middle. Like people.', 'まん中はまだ温かい。人と同じ。', '中间还是热的，跟人一样。'] },
+  { name: ['The umbrella seller', '傘売り', '卖伞的'], hello: ['Rain follows me. Good for trade.', '雨がついてくるの。商売にはいい。', '雨老跟着我，生意倒好。'], thanks: ['Not one drop. I am ruined, thank you.', '一滴も降らなかった。大損よ、ありがとう。', '一滴没下，亏本了，谢谢你。'] },
+  { name: ['The cellist', 'チェロ弾き', '拉大提琴的'], hello: ['She is shy in rapids.', 'この子、急な水が苦手で。', '她怕急水。'], thanks: ['Your logs are tuned to D.', 'この丸太、レの音だね。', '你这几根木头是 D 调的。'] },
+  { name: ['The pear gardener', '梨の庭師', '种梨的'], hello: ['The tree is a passenger. I am the luggage.', '客はこの木。私が荷物です。', '树是客人，我是行李。'], thanks: ['It put out a leaf at the third bend.', '三つ目の曲がりで、葉が一枚出た。', '拐第三个弯的时候，它长了片叶子。'] },
+  { name: ['The lamplighter', '灯ともし', '点灯的'], hello: ['I have to be there before dark. Every day.', '毎日、暗くなる前に着かなきゃ。', '天黑前得到，天天如此。'], thanks: ['There. Now you can see where you left me.', 'ほら。どこで降ろしたか、見えるだろ。', '亮了，你看得见在哪儿放下我的了。'] },
+  { name: ['The schoolteacher', '先生', '教书的'], hello: ['Which way is north? No, do not tell me.', '北はどっち？　待って、言わないで。', '哪边是北？别告诉我。'], thanks: ['You were a good pupil. The river too.', 'いい生徒でした。川も。', '你是好学生，这条河也是。'] },
+  { name: ['The angler who hates water', '水のきらいな釣り人', '怕水的钓鱼人'], hello: ['I like fish. It is the wet I mind.', '魚は好き。濡れるのがいや。', '鱼我喜欢，湿我不喜欢。'], thanks: ['Dry feet. Best trip of my life.', '足が乾いてる。人生でいちばんの旅だ。', '脚是干的，这辈子最好的一趟。'] },
+  { name: ['The bell founder', '鈴鋳り', '铸铃的'], hello: ['I made the bell I am going to give you.', 'あげる鈴は、私が鋳たものだよ。', '要给你的铃，是我自己铸的。'], thanks: ['Hang it on the shady side. It sings lower.', '日かげ側に吊るしな。低く歌う。', '挂在背阴那边，声音低一点。'] },
+  { name: ['The painter', '絵描き', '画画的'], hello: ['Hold still. The river too, if you can.', '動かないで。できれば川も。', '别动。河也别动，行的话。'], thanks: ['I painted you smaller. For depth.', '小さく描いたよ。奥行きのために。', '把你画小了，显得远。'] },
+  { name: ['The knitter', '編みものの人', '织东西的'], hello: ['Sleeves by the lake, collar by the sea.', '湖で袖、海で襟。', '到湖上织袖子，到海边织领子。'], thanks: ['It fits the raft. I measured wrong.', '筏にぴったり。寸法を間違えた。', '给筏穿正好，我量错了。'] },
+  { name: ['The sleeper', '眠い人', '犯困的'], hello: ['Wake me where I get off.', '降りるところで起こして。', '到了叫我。'], thanks: ['Here already? I dreamed we were a bridge.', 'もう？　橋になった夢を見た。', '到了？我梦见咱们是座桥。'] },
+  { name: ['The cook', '大鍋の料理人', '背大锅的厨子'], hello: ['The pot is full. The pot is always full.', '鍋はいっぱい。いつもいっぱい。', '锅是满的，它一直是满的。'], thanks: ['Stew for everyone. The fish came by itself.', 'みんなに煮込みを。魚は勝手に入った。', '都来喝汤，鱼是自己跳进来的。'] },
+  { name: ['The puppeteer', '人形つかい', '演木偶的'], hello: ['He pays his own way. He has no money.', 'この子の分は本人が。文無しだけど。', '他自己付钱，他没钱。'], thanks: ['He bows. I only hold the strings.', 'お辞儀してるのはこの子。私は糸だけ。', '鞠躬的是他，我只管线。'] },
+  { name: ['The stargazer', '星を見る人', '看星星的'], hello: ['By day I sleep. By night I ask where we are.', '昼は寝る。夜は、ここがどこか尋ねる。', '白天睡觉，晚上问咱们在哪儿。'], thanks: ['Your river is up there too. Same bends.', '空にも同じ川がある。曲がり方まで。', '天上也有这条河，弯都一样。'] },
+];
+/** For somebody met before. */
+export const AGAIN: T[] = [['You again! Still floating, I see.', 'また会ったね。まだ浮いてる。', '又是你！还漂着呢。'], ['The same raft? No. Not one log is the same.', '同じ筏？　丸太は一本も同じじゃないね。', '还是那只筏？一根木头都不一样了。'], ['Last time I left you a bell. Do you still have it?', '前にあげた鈴、まだある？', '上回那只铃还在吗？'], ['I told everyone about you. They said: what raft?', 'みんなに話したら「筏って何」だって。', '我跟大家说起你，他们说：什么筏？']];

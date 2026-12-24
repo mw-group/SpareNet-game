@@ -1,0 +1,152 @@
+{
+ "title": "The Raft Comes Apart",
+ "zh": "木筏能拆",
+ "game": "A calm puzzle: a raft goes down six rivers to the sea; logs are cut and left behind, guests give bells. No music while travelling.",
+ "player": "Someone who takes time and thinks two landings ahead.",
+ "mood": "Open air, water, wood. The more bells hang on the raft, the more it sounds like an instrument.",
+ "music": [],
+ "loops": [
+  {
+   "name": "brook",
+   "seconds": 8,
+   "what": "At a landing: a quiet brook, a bird far away.",
+   "zh": "岸边"
+  },
+  {
+   "name": "river",
+   "seconds": 8,
+   "what": "On the way: broader water, close.",
+   "zh": "河上"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A pencil tip on paper.",
+   "count": 1,
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "Not possible. Wood, dull.",
+   "count": 1,
+   "zh": "不行"
+  },
+  {
+   "name": "chop",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "One axe blow into a trunk.",
+   "count": 2,
+   "zh": "砍"
+  },
+  {
+   "name": "wood",
+   "seconds": 0.4,
+   "often": "very often",
+   "what": "A log knocks against others in water. Pine; the game lowers it for oak.",
+   "count": 2,
+   "zh": "木头相碰"
+  },
+  {
+   "name": "cane",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "Hollow bamboo knocks together.",
+   "count": 2,
+   "zh": "竹子相碰"
+  },
+  {
+   "name": "hop",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "Somebody steps onto the raft, it dips.",
+   "count": 1,
+   "zh": "上船"
+  },
+  {
+   "name": "push",
+   "seconds": 0.7,
+   "often": "often",
+   "what": "A pole pushes off, water gurgles.",
+   "count": 1,
+   "zh": "撑出去"
+  },
+  {
+   "name": "creak",
+   "seconds": 0.7,
+   "often": "often",
+   "what": "Ropes tighten while the raft becomes narrow.",
+   "count": 1,
+   "zh": "绳子收紧"
+  },
+  {
+   "name": "rub",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "Logs rub along stone.",
+   "count": 1,
+   "zh": "擦着石头"
+  },
+  {
+   "name": "swell",
+   "seconds": 1.5,
+   "often": "often",
+   "what": "A slow wave lifts the raft.",
+   "count": 1,
+   "zh": "湖浪"
+  },
+  {
+   "name": "knock",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "Oak meets rock and wins.",
+   "count": 1,
+   "zh": "橡木挡住"
+  },
+  {
+   "name": "crack",
+   "seconds": 0.8,
+   "often": "now and then",
+   "what": "A pine log breaks. Not frightening.",
+   "count": 1,
+   "zh": "松木碎了"
+  },
+  {
+   "name": "undo",
+   "seconds": 0.25,
+   "often": "often",
+   "what": "Taken back.",
+   "count": 1,
+   "zh": "退一步"
+  },
+  {
+   "name": "page",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A sheet of paper is unfolded.",
+   "count": 1,
+   "zh": "河图"
+  },
+  {
+   "name": "reed",
+   "seconds": 0.7,
+   "often": "rarely",
+   "what": "A reed whistle, two notes.",
+   "count": 1,
+   "zh": "芦苇哨"
+  },
+  {
+   "name": "bell",
+   "seconds": 1.4,
+   "often": "the reward of the game",
+   "what": "A small brass bell, pure pitch C5, long and clean: the game plays it in all pitches from half to double speed.",
+   "count": 1,
+   "zh": "铃"
+  }
+ ]
+}
