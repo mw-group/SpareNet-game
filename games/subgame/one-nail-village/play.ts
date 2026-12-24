@@ -20,7 +20,7 @@ interface Grab { id?: string; beam?: number; ghost: Actor | null; sx: number; sy
 export class Play {
   readonly keep: Kept; town: Town; basket: string[]; day: Day = {}; p = 0; private desk: Desk; private base: Sheet; private ui: Hot[] = [];
   private things = new Map<string, Thing>(); private woods: Wood[] = []; private men = new Map<string, Man>(); private skies: Actor[] = []; private nail: Actor; private z = 1; private zoomed = false; private px = 0; private py = 0; private lenGoal: number[] = [];
-  private shown!: Lean; private dots: { back: Actor; icon: Actor; text: Actor }[] = []; private coinText!: Actor; private nailText: Actor | null = null; private dayText!: Actor; private skyIcon: Actor | null = null; private trayPics: { id: string; a: Actor; x: number }[] = []; private trayAt = 0; private watch!: Hot; private shop: Hot | null = null; private bellHot: Hot | null = null; private heart: Hot | null = null; private marks: Actor[] = [];
+  private shown!: Lean; private dots: { back: Actor; icon: Actor; text: Actor }[] = []; private dotHots: Hot[] = []; private coinText!: Actor; private nailText: Actor | null = null; private dayText!: Actor; private skyIcon: Actor | null = null; private trayPics: { id: string; a: Actor; x: number }[] = []; private trayAt = 0; private watch!: Hot; private shop: Hot | null = null; private bellHot: Hot | null = null; private heart: Hot | null = null; private marks: Actor[] = [];
   private grab: Grab | null = null; private spot: Actor; private ghosts: Actor[] = []; private pan: { x: number; y: number; px: number; py: number } | null = null; private pinch = 0; private hintBack: Actor | null = null; private hintText: Actor | null = null; private hintKey = ''; private flash = 0; private hand: Actor; private falls: Actor[] = []; private time = 0;
   private run: { p: number; t: number; fast: boolean; lost: string[]; at: Town; worst: number; checked: boolean } | null = null; private pausing = false; private guest: Actor | null = null; private hotsAt = 0;
 
@@ -45,7 +45,7 @@ export class Play {
     if (story) { s.plate('dusk', -264, 592, 172, 66); s.pic('coin', -318, 593, 48, 48, 3); this.coinText = s.text(-284, 592, '88', 32, { at: 'left', font: 'number', color: '#fff4e0' }); } else { s.plate('dusk', -190, 592, 316, 66); this.coinText = s.text(-190, 592, say(ctx, this.how.mode === 'other' ? W.goal3 : this.how.mode === 'second' ? W.second : W.visit), 27, { color: '#fff4e0' }); }
     if (story || this.how.mode === 'second') { s.plate('dusk', story ? -76 : 92, 592, 190, 66); s.pic('nailicon', story ? -148 : 20, 593, 46, 46, 3); this.nailText = s.text(story ? -112 : 56, 592, '88 / 88', 27, { at: 'left', font: 'number', color: '#fff4e0' }); }
     if (story) { s.plate('dusk', 144, 592, 232, 66); this.dayText = s.text(118, 592, '', 25, { color: '#fff4e0', width: 160 }); this.skyIcon = s.pic('sun', 226, 592, 50, 50, 3); this.skyIcon.visible = false; } else this.dayText = s.text(0, 900, '', 20);
-    for (let i = 0; i < 4; i++) { const x = [-270, -100, 100, 270][i], back = s.plate('green', x, 502, 156, 78, 1), icon = s.pic('t' + i, x - 44, 503, 50, 50, 3), text = s.text(x + 26, 502, '', 28, { font: 'number' }); this.dots.push({ back, icon, text }); s.hot(x, 502, 156, 78, [back, icon, text], () => { if (this.run) return; this.see(i); if (this.hintKey === 'dots') this.learn('dots'); }); }
+    for (let i = 0; i < 4; i++) { const x = [-270, -100, 100, 270][i], back = s.plate('green', x, 502, 156, 78, 1), icon = s.pic('t' + i, x - 44, 503, 50, 50, 3), text = s.text(x + 26, 502, '', 32, { font: 'number' }); this.dots.push({ back, icon, text }); this.dotHots[i] = s.hot(x, 502, 156, 78, [back, icon, text], () => { if (this.run) return; this.see(i); if (this.hintKey === 'dots') this.learn('dots'); }); }
     s.plate('tray', 0, TRAY, 704, 170, 0); const wide = story ? 1 : 0;
     this.watch = s.button(story ? -196 : -120, -596, story ? 300 : 420, 88, 'main', say(ctx, W.watch), () => this.go(), { size: 31, font: 'title', color: '#fff4e0', icon: 'go' });
     if (wide) { this.shop = s.button(46, -596, 160, 88, 'side', say(ctx, W.bridge), () => this.market(), { size: 25, icon: 'bag' }); this.heart = s.button(186, -596, 104, 88, 'side', '', () => this.hopes(), { icon: 'heart' }); }
@@ -79,7 +79,7 @@ export class Play {
   private save(): void { if (this.story) { this.S.town = this.town; this.S.basket = this.basket; } else if (this.how.mode === 'second') this.keep.second = { town: this.town, basket: this.basket }; else return; store(this.ctx, this.keep); }
   /** The numbers on the plates; `town` may be one that is only being thought of. */
   private count(town = this.town): void {
-    const l = lean(town, this.p, this.day); if (town === this.town) this.shown = l; if (this.day.rung === undefined || !this.run) this.dots.forEach((d, i) => { const w = worst(lean(town, i, this.day)), kind = w <= (this.how.mode === 'other' ? 3 : FINE) ? 'green' : w <= OVER ? 'orange' : 'main'; d.back.setImage(plate(this.ctx, kind, 156, 78)); d.text.setText(w.toFixed(w < 9.95 ? 1 : 0) + '°'); });
+    const l = lean(town, this.p, this.day); if (town === this.town) this.shown = l; if (this.day.rung === undefined || !this.run) this.dots.forEach((d, i) => { const w = worst(lean(town, i, this.day)), kind = w <= (this.how.mode === 'other' ? 3 : FINE) ? 'green' : w <= OVER ? 'orange' : 'main'; d.back.setImage(plate(this.ctx, kind, 156, 78)); d.text.setText(w.toFixed(w < 9.95 ? 1 : 0) + '°'); }); this.look();
     this.woods.forEach((w, k) => w.tags.forEach((g, i) => { const v = Math.round(i ? l.right[k] : l.left[k]), o = Math.round(i ? l.left[k] : l.right[k]), hot = v > o && Math.abs(l.tilt[k]) > FINE; g.text.setText(String(v)); if (hot !== g.hot) { g.hot = hot; g.back.setImage(plate(this.ctx, hot ? 'hot' : 'tag', 80, 48)); } }));
     if (this.nailText) { const w = load(town); this.nailText.setText(`${Math.round(w)} / ${this.cap}`); }
     if (this.story) { this.coinText.setText(String(this.S.coins)); this.dayText.setText(say(this.ctx, W.day, this.S.day + 1)); const i = this.skyIcon!, name = this.day.guest ? 'guest' : this.day.show ? 'show' : this.day.rain ? 'rain' : this.day.wind ? 'wind' : this.day.snow ? 'snow' : ''; i.visible = true; i.setImage(name || 'sun'); }
@@ -102,6 +102,11 @@ export class Play {
   }
 
   // ───────── Every moment ─────────
+  /** On the first day only the plate of the hour one is in, in the middle and large; from the second day on all four. */
+  private look(): void {
+    const one = this.story && this.S.day === 0, p = this.run?.p ?? this.p;
+    this.dots.forEach((d, i) => { const k = one ? 1.4 : this.run && i === p ? 1.08 : 1, x = one ? 0 : [-270, -100, 100, 270][i], on = !one || i === p; d.back.visible = d.icon.visible = d.text.visible = on; d.back.x = x; d.icon.x = x - 44 * k; d.text.x = x + 26 * k; for (const a of [d.back, d.icon, d.text]) a.scaleX = a.scaleY = k; this.dotHots[i].x = one ? (on ? 0 : 2000) : x; });
+  }
   update(dt: number): void {
     const { input } = this.ctx; this.time += dt; if (this.desk.stack.length > 1) { if (this.pausing && input.pressed('pause')) { this.desk.top!.back!(); return; } this.desk.update(dt); this.draw(dt); return; }
     if (input.pressed('pause') && !this.grab) { this.pause(); return; }
@@ -204,13 +209,13 @@ export class Play {
   }
   private pass(dt: number): void {
     const r = this.run!, S = this.S; r.t += dt * (r.fast ? 3 : 1);
-    if (r.t > 2.7) { r.t = 0; r.p++; if (r.p > 3) { this.finish(); return; } r.checked = false; this.p = r.p; this.count(); this.people(); hear(this.ctx, 'time' + r.p); this.dots.forEach((d, i) => { d.back.scaleX = d.back.scaleY = i === r.p ? 1.08 : 1; }); const can = this.story && !!find(this.town, 'bell') && this.day.rung === undefined && r.p < 3; this.base.show(this.bellHot!, can); }
+    if (r.t > 2.7) { r.t = 0; r.p++; if (r.p > 3) { this.finish(); return; } r.checked = false; this.p = r.p; this.count(); this.people(); hear(this.ctx, 'time' + r.p); this.look(); const can = this.story && !!find(this.town, 'bell') && this.day.rung === undefined && r.p < 3; this.base.show(this.bellHot!, can); }
     if (!r.checked && r.t > 1.3) { r.checked = true; const w = worst(lean(this.town, this.p, this.day)); r.worst = Math.max(r.worst, w); const id = slipping(this.town, this.p, this.day); if (id) { r.lost.push(id); const q = copy(this.town); take(q, id); this.things.get(id)!.fall = 0.01; this.town = q; this.shown = lean(q, this.p, this.day); this.people(); hear(this.ctx, 'net'); this.tell(say(this.ctx, W.net), 2.6); } else if (w > OVER) { this.tell(say(this.ctx, W.slide), 2.2); hear(this.ctx, 'cups'); } else if (w <= FINE) hear(this.ctx, 'calm'); }
     void S;
   }
   private ring(): void { const r = this.run; if (!r || this.day.rung !== undefined) return; this.day.rung = r.p; this.base.show(this.bellHot!, false); hear(this.ctx, 'bell'); this.learn('bell'); this.S.rang = true; }
   private finish(): void {
-    const r = this.run!, { ctx, S } = this, lines: [string, string?][] = [], day = this.day, w = Math.max(r.worst, 0), gain = this.story ? income(r.at, { ...day }, r.lost) : 0, icons: string[] = []; this.run = null; this.town = r.at; this.p = 0; this.base.show(this.bellHot!, false); (this.watch.parts[1] as Actor).setText(say(ctx, W.watch)); this.watch.parts[2].setImage('go'); this.dots.forEach((d) => { d.back.scaleX = d.back.scaleY = 1; });
+    const r = this.run!, { ctx, S } = this, lines: [string, string?][] = [], day = this.day, w = Math.max(r.worst, 0), gain = this.story ? income(r.at, { ...day }, r.lost) : 0, icons: string[] = []; this.run = null; this.town = r.at; this.p = 0; this.base.show(this.bellHot!, false); (this.watch.parts[1] as Actor).setText(say(ctx, W.watch)); this.watch.parts[2].setImage('go'); this.look();
     lines.push([say(ctx, w <= FINE ? W.green : w <= OVER ? W.some : W.half)], [say(ctx, W.worst, w.toFixed(1)), w <= FINE ? PAL.good : PAL.warn]); let done = false;
     if (this.story) {
       S.coins += gain; lines.push([say(ctx, W.earned, gain), '#a8701c']); S.quiet = S.rang ? 0 : S.quiet + 1; S.rang = false;
