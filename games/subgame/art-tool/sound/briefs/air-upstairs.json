@@ -8,13 +8,13 @@
   {
    "name": "quay",
    "seconds": 70,
-   "what": "The pier: accordion, a little wind, unhurried.",
+   "what": "The pier in the evening: salty, a little wind, unhurried, like somebody passing the time.",
    "zh": "码头"
   },
   {
    "name": "deep",
    "seconds": 70,
-   "what": "In the ship: low strings, single accordion notes from far above, much room between them.",
+   "what": "In the ship: low and wide, now and then a single sound from far above, much room between. Calm, never threatening.",
    "zh": "船里"
   }
  ],
@@ -167,9 +167,9 @@
    "name": "reed",
    "seconds": 0.6,
    "often": "rarely",
-   "what": "One chord of an accordion with water in it.",
+   "what": "Something that once made music on deck breathes out, with water in it. Sad and funny.",
    "count": 1,
-   "zh": "手风琴"
+   "zh": "甲板上的旧东西"
   }
  ]
 }

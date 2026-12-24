@@ -3,12 +3,12 @@
  "zh": "名声先到",
  "game": "A funny walk through ten towns of clay. What one does is told on by others and changes on the way; the changed name opens doors with small comic scenes.",
  "player": "Someone who likes to read, smile, and plan two towns ahead.",
- "mood": "Sunny, dry humour, small-town brass band without the band: a tuba, a whistle, two spoons.",
+ "mood": "Sunny, dry humour: a small-town feast where nobody has practised.",
  "music": [
   {
    "name": "play",
    "seconds": 60,
-   "what": "For the great play only: tuba, whistle and spoons together, a crooked little march.",
+   "what": "For the great play only: a crooked, proud little march, everybody plays a bit too well for his skill.",
    "zh": "大戏"
   }
  ],
@@ -106,7 +106,7 @@
    "name": "tuba",
    "seconds": 0.5,
    "often": "nine tunes a walk",
-   "what": "One tuba note, C, warm and round: strength. The game plays the tunes in half tones.",
+   "what": "One short sound, warm, round and deep: strength. The game plays a small tune with it.",
    "count": 1,
    "zh": "力的欢迎曲"
   },
@@ -114,7 +114,7 @@
    "name": "whistle",
    "seconds": 0.4,
    "often": "nine tunes a walk",
-   "what": "One whistled note, C, by mouth: kindness.",
+   "what": "One short sound, light and friendly, as if made with the lips: kindness. The game plays a small tune with it.",
    "count": 1,
    "zh": "善的欢迎曲"
   },
@@ -122,7 +122,7 @@
    "name": "spoon",
    "seconds": 0.15,
    "often": "nine tunes a walk",
-   "what": "Two wooden spoons, pitched, C: skill.",
+   "what": "One short dry wooden sound with a clear pitch: skill. The game plays a small tune with it.",
    "count": 1,
    "zh": "巧的欢迎曲"
   }
