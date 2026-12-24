@@ -1,0 +1,5 @@
+{
+  "sign": { "from": "kaiseitokumin", "to": "sign.ttf", "files": ["words.ts", "lakes.ts"] },
+  "sign-zh": { "from": "zhimangxing", "to": "sign-zh.ttf", "files": ["words.ts", "lakes.ts"] },
+  "body": { "from": "lxgwwenkai", "to": "body.ttf", "files": ["words.ts", "lakes.ts", "menus.ts", "play.ts"] }
+}

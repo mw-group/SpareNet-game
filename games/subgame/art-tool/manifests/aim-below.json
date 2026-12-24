@@ -1,0 +1,626 @@
+{
+ "game": "aim-below",
+ "style": "Picture-book illustration, loose dark blue-grey pencil outline and transparent watercolour on rough paper, visible paper grain, early spring dusk, palette of grey-green, dusty violet, peach, warm lamp yellow, coral red and wood brown. No text, no letters, no logo, no border. Original design, not resembling any existing character or brand.",
+ "items": [
+  {
+   "name": "boat",
+   "file": "assets/boat.png",
+   "size": [
+    600,
+    260
+   ],
+   "prompt": "An old wooden rowing boat seen exactly from the side, bow to the right, an old man with a flat blue cap, white moustache and dark blue jacket sitting at the back holding one long oar; the front half of the boat is empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "girl",
+   "file": "assets/girl.png",
+   "size": [
+    108,
+    300
+   ],
+   "prompt": "A thirteen-year-old girl standing, seen from the side, looking to the right, long black plait, coral red coat, cream scarf, stubborn small smile, WITHOUT her right arm, cut off cleanly below the coat. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "arm",
+   "file": "assets/arm.png",
+   "size": [
+    144,
+    40
+   ],
+   "prompt": "One stretched arm in a coral red sleeve with a small closed hand, lying level, shoulder at the left, hand at the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tip",
+   "file": "assets/tip.png",
+   "size": [
+    52,
+    52
+   ],
+   "prompt": "The burnt-out blunt wooden end of a pole with a cord wound round it, pointing down. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "flame",
+   "file": "assets/flame.png",
+   "size": [
+    60,
+    88
+   ],
+   "prompt": "A small torch flame wound round the end of a pole, pointing upward, soft and warm. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "glow",
+   "file": "assets/glow.png",
+   "size": [
+    600,
+    600
+   ],
+   "prompt": "A soft round warm yellow glow, watercolour bleeding outward, fading to nothing. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "halo",
+   "file": "assets/halo.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A small soft pale yellow glow, fading to nothing. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "clear",
+   "file": "assets/clear.png",
+   "size": [
+    220,
+    220
+   ],
+   "prompt": "A soft pale yellow disc of clear lit water with very soft edges. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "post",
+   "file": "assets/post.png",
+   "size": [
+    28,
+    600
+   ],
+   "prompt": "One thin dark upright iron post, dissolving toward the bottom. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "window",
+   "file": "assets/window.png",
+   "size": [
+    44,
+    48
+   ],
+   "prompt": "One small window of a cottage, lit from inside, warm yellow, wooden cross bars. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "neighbour",
+   "file": "assets/neighbour.png",
+   "size": [
+    36,
+    32
+   ],
+   "prompt": "Head and shoulders of a friendly neighbour with brown hair looking straight out. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "glint",
+   "file": "assets/glint.png",
+   "size": [
+    180,
+    16
+   ],
+   "prompt": "One thin level streak of light on water, cream, pointed at both ends. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "fish",
+   "file": "assets/fish.png",
+   "size": [
+    140,
+    52
+   ],
+   "prompt": "The dark soft shadow of one fish swimming to the right, seen from the side. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bubble",
+   "file": "assets/bubble.png",
+   "size": [
+    28,
+    28
+   ],
+   "prompt": "One small air bubble. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "arrow",
+   "file": "assets/arrow.png",
+   "size": [
+    68,
+    80
+   ],
+   "prompt": "One simple cream chevron pointing right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cross",
+   "file": "assets/cross.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "One small coral red cross drawn with a crayon. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mark",
+   "file": "assets/mark.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "One small cream plus sign drawn with a crayon. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "medal",
+   "file": "assets/medal.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One round scalloped golden badge with a small burning match lying slantwise in the middle. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "blank",
+   "file": "assets/blank.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "The empty pencil outline of a round badge, grey, not coloured in. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "drop",
+   "file": "assets/drop.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "One drop of golden lamp oil. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "polebit",
+   "file": "assets/polebit.png",
+   "size": [
+    32,
+    88
+   ],
+   "prompt": "One short upright wooden stick with a small orange flame at the top. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lead",
+   "file": "assets/lead.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A lead weight hanging on a fishing line. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "spare",
+   "file": "assets/spare.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Three wooden torches tied together in a bundle. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bigflame",
+   "file": "assets/bigflame.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "One big round torch flame. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pause",
+   "file": "assets/pause.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "Two upright dark bars, a pause sign. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "again",
+   "file": "assets/again.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "One round arrow turning clockwise. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "back",
+   "file": "assets/back.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "One dark chevron pointing left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "drain",
+   "file": "assets/drain.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "A basin with a little water and an arrow pointing down into it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "One small closed padlock. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "board",
+   "file": "assets/board.png",
+   "size": [
+    460,
+    172
+   ],
+   "prompt": "One wide wooden sign board on two posts, empty, nothing written on it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "map",
+   "file": "assets/map.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A hand-drawn map on old paper: one river running in three long bends from the upper left to the lower middle, little trees, soft meadows, the right third calm and empty; no names.",
+   "transparent": false
+  },
+  {
+   "name": "lake-clear",
+   "file": "assets/lake-clear.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A lake cut open seen exactly from the side: the upper third is sky, low hills, bare birches and seven small cottages with dark windows on the far shore; the water line runs perfectly level at 230 of 720 from the top as one clear thin pale line; below it grey-green clear water in the early spring dusk, violet hills, peach sky, getting darker downward, calm and empty, at the very bottom mud with pebbles and a few water plants. No people, no boat, no lamps.",
+   "transparent": false
+  },
+  {
+   "name": "spot-clear",
+   "file": "assets/spot-clear.png",
+   "size": [
+    168,
+    132
+   ],
+   "prompt": "One small lake seen from above on a map, a rounded pebble shape, grey-green clear water. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lake-sugar",
+   "file": "assets/lake-sugar.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A lake cut open seen exactly from the side: the upper third is sky, low hills, bare birches and seven small cottages with dark windows on the far shore; the water line runs perfectly level at 230 of 720 from the top as one clear thin pale line; below it amber water like warm sugar syrup, peach sky, getting darker downward, calm and empty, at the very bottom mud with pebbles and a few water plants. No people, no boat, no lamps.",
+   "transparent": false,
+   "ref": "lake-clear",
+   "refUse": "same"
+  },
+  {
+   "name": "spot-sugar",
+   "file": "assets/spot-sugar.png",
+   "size": [
+    168,
+    132
+   ],
+   "prompt": "One small lake seen from above on a map, a rounded pebble shape, amber water like warm sugar syrup. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lake-moon",
+   "file": "assets/lake-moon.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A lake cut open seen exactly from the side: the upper third is sky, low hills, bare birches and seven small cottages with dark windows on the far shore; the water line runs perfectly level at 230 of 720 from the top as one clear thin pale line; below it silver-blue water at night with a full moon in a deep blue sky, getting darker downward, calm and empty, at the very bottom mud with pebbles and a few water plants. No people, no boat, no lamps.",
+   "transparent": false,
+   "ref": "lake-clear",
+   "refUse": "same"
+  },
+  {
+   "name": "spot-moon",
+   "file": "assets/spot-moon.png",
+   "size": [
+    168,
+    132
+   ],
+   "prompt": "One small lake seen from above on a map, a rounded pebble shape, silver-blue water. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lake-hollow",
+   "file": "assets/lake-hollow.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A lake cut open seen exactly from the side: the upper third is sky, low hills, bare birches and seven small cottages with dark windows on the far shore; the water line runs perfectly level at 230 of 720 from the top as one clear thin pale line; below it pale pink water that grows plum-coloured below, violet dusk, getting darker downward, calm and empty, at the very bottom mud with pebbles and a few water plants. No people, no boat, no lamps.",
+   "transparent": false,
+   "ref": "lake-clear",
+   "refUse": "same"
+  },
+  {
+   "name": "spot-hollow",
+   "file": "assets/spot-hollow.png",
+   "size": [
+    168,
+    132
+   ],
+   "prompt": "One small lake seen from above on a map, a rounded pebble shape, pale pink water that grows plum-coloured below. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lamp-0",
+   "file": "assets/lamp-0.png",
+   "size": [
+    136,
+    144
+   ],
+   "prompt": "Unlit, a square lantern with a little hipped roof, dark blue-grey iron, seen under water, straight from the front, hanging ring at the top. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lit-0",
+   "file": "assets/lit-0.png",
+   "size": [
+    136,
+    144
+   ],
+   "prompt": "Exactly the same lantern, but burning: a square lantern with a little hipped roof, warm golden light in the glass, brown iron. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "lamp-0",
+   "refUse": "same"
+  },
+  {
+   "name": "lamp-1",
+   "file": "assets/lamp-1.png",
+   "size": [
+    136,
+    144
+   ],
+   "prompt": "Unlit, a round onion-shaped lantern, dark blue-grey iron, seen under water, straight from the front, hanging ring at the top. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lit-1",
+   "file": "assets/lit-1.png",
+   "size": [
+    136,
+    144
+   ],
+   "prompt": "Exactly the same lantern, but burning: a round onion-shaped lantern, warm golden light in the glass, brown iron. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "lamp-1",
+   "refUse": "same"
+  },
+  {
+   "name": "lamp-2",
+   "file": "assets/lamp-2.png",
+   "size": [
+    136,
+    144
+   ],
+   "prompt": "Unlit, a tall lantern of coloured glass panes, dark blue-grey iron, seen under water, straight from the front, hanging ring at the top. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lit-2",
+   "file": "assets/lit-2.png",
+   "size": [
+    136,
+    144
+   ],
+   "prompt": "Exactly the same lantern, but burning: a tall lantern of coloured glass panes, warm golden light in the glass, brown iron. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "lamp-2",
+   "refUse": "same"
+  },
+  {
+   "name": "lamp-3",
+   "file": "assets/lamp-3.png",
+   "size": [
+    136,
+    144
+   ],
+   "prompt": "Unlit, a pear-shaped lantern with wire rings, dark blue-grey iron, seen under water, straight from the front, hanging ring at the top. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lit-3",
+   "file": "assets/lit-3.png",
+   "size": [
+    136,
+    144
+   ],
+   "prompt": "Exactly the same lantern, but burning: a pear-shaped lantern with wire rings, warm golden light in the glass, brown iron. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "lamp-3",
+   "refUse": "same"
+  },
+  {
+   "name": "lamp-4",
+   "file": "assets/lamp-4.png",
+   "size": [
+    136,
+    144
+   ],
+   "prompt": "Unlit, a barrel-shaped lantern, dark blue-grey iron, seen under water, straight from the front, hanging ring at the top. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lit-4",
+   "file": "assets/lit-4.png",
+   "size": [
+    136,
+    144
+   ],
+   "prompt": "Exactly the same lantern, but burning: a barrel-shaped lantern, warm golden light in the glass, brown iron. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "lamp-4",
+   "refUse": "same"
+  },
+  {
+   "name": "lamp-5",
+   "file": "assets/lamp-5.png",
+   "size": [
+    136,
+    144
+   ],
+   "prompt": "Unlit, a small lantern like a bell, dark blue-grey iron, seen under water, straight from the front, hanging ring at the top. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lit-5",
+   "file": "assets/lit-5.png",
+   "size": [
+    136,
+    144
+   ],
+   "prompt": "Exactly the same lantern, but burning: a small lantern like a bell, warm golden light in the glass, brown iron. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "lamp-5",
+   "refUse": "same"
+  },
+  {
+   "name": "lamp-6",
+   "file": "assets/lamp-6.png",
+   "size": [
+    136,
+    144
+   ],
+   "prompt": "Unlit, a six-sided lantern with a pointed cap, dark blue-grey iron, seen under water, straight from the front, hanging ring at the top. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lit-6",
+   "file": "assets/lit-6.png",
+   "size": [
+    136,
+    144
+   ],
+   "prompt": "Exactly the same lantern, but burning: a six-sided lantern with a pointed cap, warm golden light in the glass, brown iron. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "lamp-6",
+   "refUse": "same"
+  },
+  {
+   "name": "flag-fish",
+   "file": "assets/flag-fish.png",
+   "size": [
+    96,
+    80
+   ],
+   "prompt": "One small cloth flag blowing to the right, on it one simple cream sign: a fish. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "flag-pod",
+   "file": "assets/flag-pod.png",
+   "size": [
+    96,
+    80
+   ],
+   "prompt": "One small cloth flag blowing to the right, on it one simple cream sign: a pea pod. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "flag-moon",
+   "file": "assets/flag-moon.png",
+   "size": [
+    96,
+    80
+   ],
+   "prompt": "One small cloth flag blowing to the right, on it one simple cream sign: a crescent moon. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "flag-glove",
+   "file": "assets/flag-glove.png",
+   "size": [
+    96,
+    80
+   ],
+   "prompt": "One small cloth flag blowing to the right, on it one simple cream sign: a mitten. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "flag-boat",
+   "file": "assets/flag-boat.png",
+   "size": [
+    96,
+    80
+   ],
+   "prompt": "One small cloth flag blowing to the right, on it one simple cream sign: a folded paper boat. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "flag-pot",
+   "file": "assets/flag-pot.png",
+   "size": [
+    96,
+    80
+   ],
+   "prompt": "One small cloth flag blowing to the right, on it one simple cream sign: a teapot. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "A lake cut open seen from the side at dusk: an old man with a flat cap rows a wooden boat, a girl in a coral red coat stands at the bow and has just thrown a long pole with a burning tip steeply down into the water; deep below one big old lantern burns and lights the water around it golden, a little above it the pale ghost of the same lantern where it only seems to be; small cottages with lit windows on the far shore."
+  }
+ ]
+}

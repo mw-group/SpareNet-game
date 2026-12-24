@@ -1,0 +1,103 @@
+{
+ "title": "Aim Below",
+ "game": "A quiet throwing game seen from the side. A girl on her grandfather's boat throws burning poles down to old lamps on the bottom of eighteen lakes. The water lies about how deep the lamps are, so she has to aim lower than she sees. No enemies, no clock.",
+ "player": "Someone who thinks before every throw, misses, looks where the pole ended, and is delighted when the next one hits.",
+ "mood": "Early spring dusk, picture-book watercolour. Calm, clear, a little stubborn, with a grandfather's dry humour.",
+ "music": [
+  {
+   "name": "lake",
+   "seconds": 90,
+   "what": "All lakes and the map. Someone drifts, looks into the water and thinks; it must leave room for the bells of the lamps and never push.",
+   "zh": "湖上的曲子"
+  },
+  {
+   "name": "river",
+   "seconds": 80,
+   "what": "The end: all lakes have become one river, every lamp burns, the boat only drifts past them. The whole journey looked back on, warm.",
+   "zh": "漂河的曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "You touch a button made of paper and pencil.",
+   "zh": "按钮"
+  },
+  {
+   "name": "move",
+   "seconds": 0.08,
+   "often": "when the choice moves",
+   "what": "The choice moves to the next button.",
+   "zh": "换选"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "Not possible here: the ice is in the way, or this is still locked. Kind.",
+   "zh": "不行"
+  },
+  {
+   "name": "throw",
+   "seconds": 0.3,
+   "often": "every 10 s",
+   "what": "A long pole leaves the hand and flies through the air for a moment.",
+   "zh": "掷竿",
+   "count": 3
+  },
+  {
+   "name": "water",
+   "seconds": 0.5,
+   "often": "every 10 s",
+   "what": "The pole plunges into the lake, a few bubbles follow it down.",
+   "zh": "入水",
+   "count": 3
+  },
+  {
+   "name": "mud",
+   "seconds": 0.35,
+   "often": "every 15 s",
+   "what": "It missed and gets stuck in soft mud far below. Dull, a little disappointing, never punishing.",
+   "zh": "插进泥里",
+   "count": 2
+  },
+  {
+   "name": "stone",
+   "seconds": 0.3,
+   "often": "now and then",
+   "what": "Under water the pole bumps into a stone and stops.",
+   "zh": "碰到石头",
+   "count": 2
+  },
+  {
+   "name": "lit",
+   "seconds": 1.2,
+   "often": "every 15 s",
+   "what": "A lamp on the lake floor starts to burn, the water round it turns golden. The reward of the game. The game plays it lower for deeper lamps.",
+   "zh": "灯亮了"
+  },
+  {
+   "name": "all",
+   "seconds": 2.5,
+   "often": "once a lake",
+   "what": "All lamps of the lake burn. Quiet joy, the whole village looks out.",
+   "zh": "全亮了"
+  },
+  {
+   "name": "none",
+   "seconds": 1.5,
+   "often": "now and then",
+   "what": "No pole is left. The lamps can wait: calm, not sad.",
+   "zh": "竿子没了"
+  },
+  {
+   "name": "keep",
+   "seconds": 0.8,
+   "often": "a few times in the game",
+   "what": "You take a new tool or a flag for the boat.",
+   "zh": "拿到工具"
+  }
+ ]
+}

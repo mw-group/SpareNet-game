@@ -1,0 +1,125 @@
+{
+  "en": {
+    "goal": "Light every lamp on the lake floor before you run out of poles.",
+    "steps": [
+      "Water bends what you see: a lamp is right below the place where you see it, only deeper. In hollow water it is higher.",
+      "The farther to the side you look, the more the water lies. Right above a lamp it lies least.",
+      "A pole that misses stays in the mud. Look where it ended, then aim a little lower.",
+      "No pole goes through ice, and stones stop it. One pole can light several lamps that lie on one line."
+    ],
+    "controls": [
+      {
+        "input": "Drag the boat, or D / left stick",
+        "does": "Drift. The boat never goes back"
+      },
+      {
+        "input": "Press in the water, aim, let go",
+        "does": "Throw (finger)"
+      },
+      {
+        "input": "Move the mouse, click",
+        "does": "Aim and throw"
+      },
+      {
+        "input": "Up / down (Shift: fine), Space",
+        "does": "Aim and throw with keys"
+      },
+      {
+        "input": "Right stick, A",
+        "does": "Aim and throw with a gamepad"
+      },
+      {
+        "input": "Esc",
+        "does": "Rest"
+      }
+    ],
+    "tips": [
+      "A burning lamp clears the water round it: things there are shown where they really are.",
+      "From the third try on you get an extra pole.",
+      "After a lake, drain it and see how far your eyes were off.",
+      "Every lamp gives a drop of oil the first time. Tools on the map cost oil."
+    ]
+  },
+  "ja": {
+    "goal": "竿がなくなる前に、湖の底の灯りをぜんぶ灯します。",
+    "steps": [
+      "水の中のものは、ずれて見えます。灯りは見えている所の真下、もっと深くにあります。うつろの水だけは、もっと上です。",
+      "ななめに見るほど、ずれは大きくなります。真上から見ると、いちばん小さくなります。",
+      "はずれた竿は底にささったまま残ります。どこで止まったかを見て、少し下をねらいます。",
+      "氷の上からは投げられません。石に当たると止まります。一直線にならんだ灯りは、竿一本でまとめて灯せます。"
+    ],
+    "controls": [
+      {
+        "input": "舟を引く／D／左スティック",
+        "does": "前へ進む（もどれません）"
+      },
+      {
+        "input": "水の中を押さえて狙い、はなす",
+        "does": "投げる（指）"
+      },
+      {
+        "input": "マウスを動かして、クリック",
+        "does": "狙って投げる"
+      },
+      {
+        "input": "↑／↓（Shiftで細かく）、スペース",
+        "does": "キーで狙って投げる"
+      },
+      {
+        "input": "右スティック、A",
+        "does": "ゲームパッドで狙って投げる"
+      },
+      {
+        "input": "Esc",
+        "does": "ひと休み"
+      }
+    ],
+    "tips": [
+      "灯った灯りのまわりは水がすみ、ほんとの場所が見えます。",
+      "三度目からは、竿が一本ふえます。",
+      "終わった湖は水をぬいて、目がどれだけずれていたか見られます。",
+      "灯りは、はじめて灯したとき油を一滴くれます。油は地図で道具にかえられます。"
+    ]
+  },
+  "zh": {
+    "goal": "竿子用完之前，把湖底的灯全部点亮。",
+    "steps": [
+      "水会骗眼睛：灯在你看见的地方正下方，更深一点。只有空心水反过来，在更上面。",
+      "越是斜着看，骗得越厉害；在灯的正上方，骗得最少。",
+      "没中的竿子会插在湖底。看它停在哪里，下一竿往下瞄一点。",
+      "竿子穿不过冰，碰到石头就停。几盏灯在一条直线上，一根竿就能全点亮。"
+    ],
+    "controls": [
+      {
+        "input": "拖船／D／左摇杆",
+        "does": "往前漂，船不能后退"
+      },
+      {
+        "input": "在水里按住瞄准，松手",
+        "does": "掷（手指）"
+      },
+      {
+        "input": "移动鼠标，点一下",
+        "does": "瞄准、掷"
+      },
+      {
+        "input": "上下键（按住 Shift 更细）、空格",
+        "does": "用键盘瞄准、掷"
+      },
+      {
+        "input": "右摇杆、A 键",
+        "does": "用手柄瞄准、掷"
+      },
+      {
+        "input": "Esc",
+        "does": "歇一会儿"
+      }
+    ],
+    "tips": [
+      "灯亮以后，周围的水变清，那里看见的就是真的位置。",
+      "同一片湖第三次起，多给你一根竿。",
+      "过了的湖可以抽干，看看眼睛差了多少。",
+      "每盏灯第一次点亮得一滴灯油，在湖图上换工具。"
+    ]
+  }
+}
