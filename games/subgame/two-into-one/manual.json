@@ -1,0 +1,83 @@
+{
+  "en": {
+    "goal": "Old coats hang on one long rail. Push two neighbors together and they are sewn into one: the shape comes from the left coat, the color from the right one, and every trim stays on. Make exactly what each customer wants, and try to leave the rail empty.",
+    "steps": [
+      "Look at the labels: each customer wants one shape, one color and exactly those trims.",
+      "Push a coat into its neighbor. Hold it there and a paper pattern shows what will come out.",
+      "Let go to sew. Pull the finished coat onto its customer.",
+      "The rail closes up and coats that were apart become neighbors.",
+      "Three rails make a day. Reach the goal to open the next day.",
+      "Ten points for each customer, 15 more for an empty rail, 6 for one coat left, 4 for two, 2 for three."
+    ],
+    "controls": [
+      { "input": "Drag a coat sideways, or tap it and then its neighbor", "does": "Sew the two into one" },
+      { "input": "Drag a coat down, or tap it and then the customer", "does": "Hand it over" },
+      { "input": "Tap a customer with empty hands", "does": "Say sorry and send them away (10 points lost)" },
+      { "input": "The seam ripper at the top, Z, pad X", "does": "Undo; hold for a second to start the rail again" },
+      { "input": "Arrow keys, Space or Enter; pad stick and A", "does": "Choose, take, sew, hand over; down goes to the customers" },
+      { "input": "Esc, pad Start, the button at the top right", "does": "Pause" }
+    ],
+    "tips": [
+      "Three coats in a row: only the two ends count for shape and color. The middle one just gives its trims.",
+      "Do not sew just because you can. Somebody later may need that coat.",
+      "Think of the last customer first: everything still on the rail must become their coat.",
+      "Plain cloth has no shape and no color. Scissors only cut the coat to their left.",
+      "A customer with a clock leaves if someone behind them is served first.",
+      "Undo reaches back to the last customer who left, not further."
+    ]
+  },
+  "ja": {
+    "goal": "長い棒に、古いコートが並んでいる。となり同士を押しつけると、縫い合わさって一着に。かたちは左から、色は右から、かざりは両方とも残る。お客さんのほしい一着をぴったり作り、棒を空っぽにしよう。",
+    "steps": [
+      "札を見よう。かたち、色、かざりが、ぜんぶ同じでないといけない。",
+      "コートをとなりへ押す。止めると、できあがりが型紙にうつる。",
+      "はなすと縫える。できた服は、お客さんのところへ引っぱる。",
+      "棒がつまって、はなれていた服どうしが、となりになる。",
+      "一日に三列。目標をこえると、つぎの日へ進める。",
+      "お客さん一人で10点。空っぽなら15点、のこり一着で6点、二着で4点、三着で2点。"
+    ],
+    "controls": [
+      { "input": "コートを横へ引く。または、ふれてから、となりにふれる", "does": "二着を縫い合わせる" },
+      { "input": "コートを下へ引く。または、ふれてから、お客さんにふれる", "does": "わたす" },
+      { "input": "何も持たずに、お客さんにふれる", "does": "おことわりする（10点をのがす）" },
+      { "input": "上の糸切り、Z、パッドのX", "does": "一つもどす。1秒押すと、列のはじめから" },
+      { "input": "矢印キーとスペースかEnter、パッドのスティックとA", "does": "えらぶ、持つ、縫う、わたす。下でお客さんへ" },
+      { "input": "Esc、パッドのStart、右上のボタン", "does": "ひとやすみ" }
+    ],
+    "tips": [
+      "三着つづきなら、かたちと色は両はしだけで決まる。まんなかは、かざりだけ。",
+      "縫えるからといって、縫わないこと。あとの人が使う服かもしれない。",
+      "最後のお客さんから考えよう。残った服ぜんぶが、その人の一着になる。",
+      "生地だけの服には、かたちも色もない。ハサミが切るのは左の一着だけ。",
+      "時計のお客さんは、後ろの人を先にすると帰ってしまう。",
+      "もどせるのは、最後にお客さんが帰ったところまで。"
+    ]
+  },
+  "zh": {
+    "goal": "一根长横杆上挂着旧大衣。把挨着的两件一推，就缝成一件：款式听左边的，颜色听右边的，装饰两边都留。给每位客人做出一模一样的那件，最好让横杆一件不剩。",
+    "steps": [
+      "看客人身边的标签：款式、颜色、装饰都要一样。",
+      "把一件往旁边那件上推，停住就能在纸样上看见并出来的样子。",
+      "松手就缝好了。做好的大衣拖到客人身上。",
+      "横杆合拢，原来隔开的两件会挨到一起。",
+      "一天三根横杆，分数到了就能进下一天。",
+      "每位客人 10 分；横杆空了加 15 分，剩一件 6 分，剩两件 4 分，剩三件 2 分。"
+    ],
+    "controls": [
+      { "input": "把大衣往左右拖，或者点一件再点旁边那件", "does": "两件缝成一件" },
+      { "input": "把大衣往下拖，或者点一件再点客人", "does": "交给客人" },
+      { "input": "手里没有大衣时点客人", "does": "说对不起，让他走（少 10 分）" },
+      { "input": "上面的拆线刀、Z、手柄 X", "does": "退一步；按住一秒，整根重来" },
+      { "input": "方向键、空格或回车；手柄摇杆和 A", "does": "选、拿、缝、交；往下是客人" },
+      { "input": "Esc、手柄 Start、右上角的按钮", "does": "暂停" }
+    ],
+    "tips": [
+      "三件并一件，款式和颜色只看两头，中间那件只管出装饰。",
+      "别因为能缝就缝，后面的人也许正需要那一件。",
+      "先想最后一位客人：剩下的全部大衣，要正好并成他那件。",
+      "素坯没有款式也没有颜色；剪刀只拆它左边那一件。",
+      "带钟的客人，先送了他后面的人，他就走。",
+      "退一步最多退到上一位客人走的时候。"
+    ]
+  }
+}

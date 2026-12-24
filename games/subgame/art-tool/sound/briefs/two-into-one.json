@@ -1,0 +1,146 @@
+{
+ "title": "Two Coats Into One",
+ "game": "A shop with old coats on one rail. Two neighbours are pushed together and sewn into one; customers want exactly one certain coat. A calm game of thinking ahead.",
+ "player": "Looks for a long time, holds a coat half way, changes the mind, then lets go. The best moment is the empty rail.",
+ "mood": "A small warm tailor shop on a windy day. Quiet hands, soft cloth, old wood. Nothing hurries, not even the customer with the clock.",
+ "music": [
+  {
+   "name": "song",
+   "seconds": 80,
+   "what": "Keeps one company while thinking: warm, unhurried, a little curious, never pushing, no big ending. It must bear being heard for an hour and leave room for the small sewing sounds.",
+   "zh": "店里，全部地方"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "A finger on thick felt.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "That does not go. Friendly.",
+   "zh": "不行"
+  },
+  {
+   "name": "lift",
+   "seconds": 0.25,
+   "often": "every 5 s",
+   "what": "A thick coat is taken off its place, the hanger moves a little.",
+   "count": 2,
+   "zh": "拿起大衣"
+  },
+  {
+   "name": "drop",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "The coat hangs again where it was.",
+   "zh": "放回去"
+  },
+  {
+   "name": "slide",
+   "seconds": 0.4,
+   "often": "every 10 s",
+   "what": "Several hangers slide along the rail and close the gap.",
+   "zh": "横杆合拢"
+  },
+  {
+   "name": "page",
+   "seconds": 0.2,
+   "often": "every 5 s",
+   "what": "Thin pattern paper: a preview appears.",
+   "zh": "纸样"
+  },
+  {
+   "name": "sew",
+   "seconds": 0.1,
+   "often": "one to four times in a row, every 8 s",
+   "what": "One stitch goes through thick cloth and is pulled tight. The game plays one for the coat and one for every trim, a little higher each time.",
+   "count": 3,
+   "zh": "缝一针"
+  },
+  {
+   "name": "snip",
+   "seconds": 0.3,
+   "often": "now and then from day six",
+   "what": "Scissors take the trims off a coat.",
+   "zh": "剪刀"
+  },
+  {
+   "name": "undo",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A seam is opened again, thread is drawn out.",
+   "zh": "拆线"
+  },
+  {
+   "name": "wear",
+   "seconds": 0.4,
+   "often": "every 15 s",
+   "what": "Somebody slips into a heavy coat and turns round once.",
+   "count": 3,
+   "zh": "穿上"
+  },
+  {
+   "name": "glad",
+   "seconds": 0.5,
+   "often": "every 15 s",
+   "what": "It fits. A small contented joy.",
+   "zh": "正好"
+  },
+  {
+   "name": "say",
+   "seconds": 0.3,
+   "often": "every 20 s",
+   "what": "A customer says a word or two, without real words.",
+   "count": 3,
+   "zh": "客人说话"
+  },
+  {
+   "name": "hook",
+   "seconds": 0.3,
+   "often": "once or twice a rail",
+   "what": "A hanger is hung on another place.",
+   "zh": "挂到别处"
+  },
+  {
+   "name": "bell",
+   "seconds": 1.5,
+   "often": "at most three times a day",
+   "what": "The rail is empty: the bell of the shop, one single time, everybody listens. The dearest sound of the game.",
+   "zh": "横杆空了"
+  },
+  {
+   "name": "door",
+   "seconds": 0.5,
+   "often": "every 2 minutes",
+   "what": "The shop door opens, a little wind from outside.",
+   "zh": "开门"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.4,
+   "often": "six times in all",
+   "what": "Reels of thread on the counter, the thing is yours.",
+   "zh": "买东西"
+  },
+  {
+   "name": "won",
+   "seconds": 1.6,
+   "often": "every 6 minutes",
+   "what": "A good day of work is over.",
+   "zh": "过关"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.2,
+   "often": "now and then",
+   "what": "Not quite. Tomorrow the same rail hangs here again.",
+   "zh": "没过"
+  }
+ ]
+}
