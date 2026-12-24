@@ -1,0 +1,383 @@
+{
+ "style": "Rounded cartoon game picture, one even thick dark brown outline round every shape, soft painted light from the upper left, flat warm colours: brass, cream, coral red, wood brown, deep green, night blue. Seen straight from the front. No text, no numbers, no logo, no border.",
+ "items": [
+  {
+   "name": "room",
+   "file": "assets/room.png",
+   "size": [
+    900,
+    1600
+   ],
+   "prompt": "The inside wall of an old clock shop: dark green striped wallpaper, a wide wooden window with two panes that are completely transparent, a wooden sill below it, under it a long dark wooden beam, a wooden floor at the very bottom. The large green wall in the middle stays empty. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "sky-night",
+   "file": "assets/sky-night.png",
+   "size": [
+    760,
+    330
+   ],
+   "prompt": "A small old town at night seen from a window: deep blue sky, a crescent moon at the left, few stars, rows of simple houses, at the right one tall dark clock tower whose clock stands still. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "sky-dawn",
+   "file": "assets/sky-dawn.png",
+   "size": [
+    760,
+    330
+   ],
+   "prompt": "The same small old town at dawn, every house and the clock tower at exactly the same place: light blue sky, peach light at the horizon, violet houses. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "rope",
+   "file": "assets/rope.png",
+   "size": [
+    44,
+    400
+   ],
+   "prompt": "A straight piece of thick light brown twisted rope, exactly vertical, that can be repeated above itself. Only this object, no people, no scenery."
+  },
+  {
+   "name": "grip",
+   "file": "assets/grip.png",
+   "size": [
+    240,
+    260
+   ],
+   "prompt": "A big soft coral red tassel at the end of a rope, a brass ring and yellow fringes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "One round copper coin with a square hole. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bell",
+   "file": "assets/bell.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "One small brass bell. Only this object, no people, no scenery."
+  },
+  {
+   "name": "chalk",
+   "file": "assets/chalk.png",
+   "size": [
+    260,
+    156
+   ],
+   "prompt": "A small empty chalk board in a wooden frame. Only this object, no people, no scenery."
+  },
+  {
+   "name": "shelf",
+   "file": "assets/shelf.png",
+   "size": [
+    340,
+    92
+   ],
+   "prompt": "A short wooden shelf on two brass brackets, empty. Only this object, no people, no scenery."
+  },
+  {
+   "name": "finger",
+   "file": "assets/finger.png",
+   "size": [
+    140,
+    180
+   ],
+   "prompt": "A white glove with one finger pointing up. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    44,
+    160
+   ],
+   "prompt": "A tiny red clock pointer tip, upright. Only this object, no people, no scenery."
+  },
+  {
+   "name": "medal1",
+   "file": "assets/medal1.png",
+   "size": [
+    140,
+    180
+   ],
+   "prompt": "A copper medal with a small clock face on it, hanging from a coral ribbon. Only this object, no people, no scenery."
+  },
+  {
+   "name": "medal2",
+   "file": "assets/medal2.png",
+   "size": [
+    140,
+    180
+   ],
+   "prompt": "A silver medal with a small clock face on it, hanging from a coral ribbon. Only this object, no people, no scenery."
+  },
+  {
+   "name": "medal3",
+   "file": "assets/medal3.png",
+   "size": [
+    140,
+    180
+   ],
+   "prompt": "A gold medal with a small clock face on it, hanging from a coral ribbon. Only this object, no people, no scenery."
+  },
+  {
+   "name": "house-lit",
+   "file": "assets/house-lit.png",
+   "size": [
+    208,
+    240
+   ],
+   "prompt": "One small cartoon house with a coral roof and one large lit yellow window. Only this object, no people, no scenery."
+  },
+  {
+   "name": "house-dark",
+   "file": "assets/house-dark.png",
+   "size": [
+    208,
+    240
+   ],
+   "prompt": "One small cartoon house in dark blue with a dark window. Only this object, no people, no scenery."
+  },
+  {
+   "name": "house-now",
+   "file": "assets/house-now.png",
+   "size": [
+    208,
+    240
+   ],
+   "prompt": "One small cartoon house with a coral roof and one large softly glowing yellow window, the window brighter than anything. Only this object, no people, no scenery."
+  },
+  {
+   "name": "street",
+   "file": "assets/street.png",
+   "size": [
+    900,
+    1600
+   ],
+   "prompt": "A small old town at night on a steep hill: at the top a tall blue clock tower with a red roof under the stars, below it five empty terraces one above the other, each with a pale cobbled path. The terraces stay empty. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "face-calm",
+   "file": "assets/face-calm.png",
+   "size": [
+    168,
+    108
+   ],
+   "prompt": "Only a simple cartoon face without a head: calm open eyes and a small smile, two soft coral cheeks, on nothing. Only this object, no people, no scenery."
+  },
+  {
+   "name": "face-soon",
+   "file": "assets/face-soon.png",
+   "size": [
+    168,
+    108
+   ],
+   "prompt": "Only a simple cartoon face without a head: wide open excited eyes and a small round mouth, taking a breath, two soft coral cheeks, on nothing. Only this object, no people, no scenery."
+  },
+  {
+   "name": "face-glad",
+   "file": "assets/face-glad.png",
+   "size": [
+    168,
+    108
+   ],
+   "prompt": "Only a simple cartoon face without a head: closed happy eyes and an open laughing mouth, two soft coral cheeks, on nothing. Only this object, no people, no scenery."
+  },
+  {
+   "name": "face-sad",
+   "file": "assets/face-sad.png",
+   "size": [
+    168,
+    108
+   ],
+   "prompt": "Only a simple cartoon face without a head: worried eyes and a small downturned mouth, two soft coral cheeks, on nothing. Only this object, no people, no scenery."
+  },
+  {
+   "name": "face-sleep",
+   "file": "assets/face-sleep.png",
+   "size": [
+    168,
+    108
+   ],
+   "prompt": "Only a simple cartoon face without a head: closed sleeping eyes and a tiny round mouth, two soft coral cheeks, on nothing. Only this object, no people, no scenery."
+  },
+  {
+   "name": "yu",
+   "file": "assets/yu.png",
+   "size": [
+    460,
+    800
+   ],
+   "prompt": "A twelve year old girl who minds a clock shop, brown hair in two buns with a brass key stuck through one, cream apron over a coral red shirt, seen to the waist from the front, smiling a little, about to talk. The same girl in all pictures. Only this object, no people, no scenery."
+  },
+  {
+   "name": "yu-glad",
+   "file": "assets/yu-glad.png",
+   "size": [
+    460,
+    800
+   ],
+   "prompt": "A twelve year old girl who minds a clock shop, brown hair in two buns with a brass key stuck through one, cream apron over a coral red shirt, seen to the waist from the front, laughing with closed eyes. The same girl in all pictures. Only this object, no people, no scenery."
+  },
+  {
+   "name": "yu-oh",
+   "file": "assets/yu-oh.png",
+   "size": [
+    460,
+    800
+   ],
+   "prompt": "A twelve year old girl who minds a clock shop, brown hair in two buns with a brass key stuck through one, cream apron over a coral red shirt, seen to the waist from the front, surprised, mouth round. The same girl in all pictures. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-watch",
+   "file": "assets/c-watch.png",
+   "size": [
+    340,
+    420
+   ],
+   "prompt": "A clock in the shape of a round brass pocket watch with a ring on top. In it one large empty round cream dial with twelve small dots and a red dot at the top, no hands, no numbers and no face; the dial stays exactly where it is in the painted picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-tea",
+   "file": "assets/c-tea.png",
+   "size": [
+    340,
+    420
+   ],
+   "prompt": "A clock in the shape of a coral red teapot with spout and handle. In it one large empty round cream dial with twelve small dots and a red dot at the top, no hands, no numbers and no face; the dial stays exactly where it is in the painted picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-ball",
+   "file": "assets/c-ball.png",
+   "size": [
+    340,
+    420
+   ],
+   "prompt": "A clock in the shape of a small pink ball dress with frills and a coral bow on top. In it one large empty round cream dial with twelve small dots and a red dot at the top, no hands, no numbers and no face; the dial stays exactly where it is in the painted picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-kitchen",
+   "file": "assets/c-kitchen.png",
+   "size": [
+    340,
+    420
+   ],
+   "prompt": "A clock in the shape of a yellow kitchen alarm clock with two brass bells and two little feet. In it one large empty round cream dial with twelve small dots and a red dot at the top, no hands, no numbers and no face; the dial stays exactly where it is in the painted picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-doctor",
+   "file": "assets/c-doctor.png",
+   "size": [
+    340,
+    420
+   ],
+   "prompt": "A clock in the shape of a white boxy clock with a mint green stethoscope laid over it. In it one large empty round cream dial with twelve small dots and a red dot at the top, no hands, no numbers and no face; the dial stays exactly where it is in the painted picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-twin",
+   "file": "assets/c-twin.png",
+   "size": [
+    340,
+    420
+   ],
+   "prompt": "A clock in the shape of a clock with two overlapping round bodies, the left one blue, the right one orange. In it one large empty round cream dial with twelve small dots and a red dot at the top, no hands, no numbers and no face; the dial stays exactly where it is in the painted picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-ship",
+   "file": "assets/c-ship.png",
+   "size": [
+    340,
+    420
+   ],
+   "prompt": "A clock in the shape of a wooden ship wheel with eight handles. In it one large empty round cream dial with twelve small dots and a red dot at the top, no hands, no numbers and no face; the dial stays exactly where it is in the painted picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-rain",
+   "file": "assets/c-rain.png",
+   "size": [
+    340,
+    420
+   ],
+   "prompt": "A clock in the shape of a light blue raindrop standing on a small dish. In it one large empty round cream dial with twelve small dots and a red dot at the top, no hands, no numbers and no face; the dial stays exactly where it is in the painted picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-mantel",
+   "file": "assets/c-mantel.png",
+   "size": [
+    340,
+    420
+   ],
+   "prompt": "A clock in the shape of a arched wooden mantelpiece clock on a broad foot. In it one large empty round cream dial with twelve small dots and a red dot at the top, no hands, no numbers and no face; the dial stays exactly where it is in the painted picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-station",
+   "file": "assets/c-station.png",
+   "size": [
+    340,
+    420
+   ],
+   "prompt": "A clock in the shape of a round dark grey station clock hanging from a short pole. In it one large empty round cream dial with twelve small dots and a red dot at the top, no hands, no numbers and no face; the dial stays exactly where it is in the painted picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-night",
+   "file": "assets/c-night.png",
+   "size": [
+    340,
+    420
+   ],
+   "prompt": "A clock in the shape of a dark violet owl with pointed ears and yellow feet. In it one large empty round cream dial with twelve small dots and a red dot at the top, no hands, no numbers and no face; the dial stays exactly where it is in the painted picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-floor",
+   "file": "assets/c-floor.png",
+   "size": [
+    340,
+    420
+   ],
+   "prompt": "A clock in the shape of a slim wooden longcase clock with a brass pendulum. In it one large empty round cream dial with twelve small dots and a red dot at the top, no hands, no numbers and no face; the dial stays exactly where it is in the painted picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-lazy",
+   "file": "assets/c-lazy.png",
+   "size": [
+    340,
+    420
+   ],
+   "prompt": "A clock in the shape of a lilac sleepy bag-shaped clock with a blue nightcap. In it one large empty round cream dial with twelve small dots and a red dot at the top, no hands, no numbers and no face; the dial stays exactly where it is in the painted picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-grand",
+   "file": "assets/c-grand.png",
+   "size": [
+    340,
+    420
+   ],
+   "prompt": "A clock in the shape of a dark brown grandfather clock with a pointed roof and two brass weights. In it one large empty round cream dial with twelve small dots and a red dot at the top, no hands, no numbers and no face; the dial stays exactly where it is in the painted picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-tower",
+   "file": "assets/c-tower.png",
+   "size": [
+    340,
+    420
+   ],
+   "prompt": "A clock in the shape of a small stone clock tower with a red roof and a door. In it one large empty round cream dial with twelve small dots and a red dot at the top, no hands, no numbers and no face; the dial stays exactly where it is in the painted picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    900
+   ],
+   "prompt": "A twelve year old girl with brown hair in two buns pulls three thick ropes at once; on the ropes hang five cartoon clocks with faces, a yellow kitchen clock, a violet owl clock, a pink dress clock, a lilac sleepy clock with a nightcap and a small stone tower clock, all laughing except the sleepy one. Dark green shop wall, night window. Large, close, lively. No text."
+  }
+ ]
+}

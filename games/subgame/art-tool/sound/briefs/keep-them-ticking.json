@@ -1,0 +1,255 @@
+{
+ "title": "Keep Them Ticking",
+ "game": "A clock shop at night. Clocks with beats of their own (every 2 to every 16 beats) hang on three ropes; the player tugs a rope when a clock is due. Which clock hangs where, and from which beat, is the player's own choice, so the player makes the rhythm.",
+ "player": "Someone who listens as much as looks: every clock must be known by its sound alone.",
+ "mood": "Warm, wooden, a little funny, awake at night when everybody sleeps.",
+ "music": [],
+ "note": "There is no song. The floor steps on every beat, a very soft low tone every few beats, and the clocks are the music. Any of the fifteen may ring on the same beat, so all of them are tuned to C D E G A and must sound friendly together; the longer a clock waits, the lower it is. Every clock sound has to begin at the very first moment of the file.",
+ "effects": [
+  {
+   "name": "c-watch",
+   "seconds": 1.2,
+   "often": "many times a night",
+   "what": "The own voice of the round brass pocket watch with a ring on top. Short, clear, unlike the others.",
+   "zh": "钟响"
+  },
+  {
+   "name": "c-tea",
+   "seconds": 1.2,
+   "often": "many times a night",
+   "what": "The own voice of the coral red teapot with spout and handle. Short, clear, unlike the others.",
+   "zh": "钟响"
+  },
+  {
+   "name": "c-ball",
+   "seconds": 1.2,
+   "often": "many times a night",
+   "what": "The own voice of the small pink ball dress with frills and a coral bow on top. Short, clear, unlike the others.",
+   "zh": "钟响"
+  },
+  {
+   "name": "c-kitchen",
+   "seconds": 1.2,
+   "often": "many times a night",
+   "what": "The own voice of the yellow kitchen alarm clock with two brass bells and two little feet. Short, clear, unlike the others.",
+   "zh": "钟响"
+  },
+  {
+   "name": "c-doctor",
+   "seconds": 1.2,
+   "often": "many times a night",
+   "what": "The own voice of the white boxy clock with a mint green stethoscope laid over it. Short, clear, unlike the others.",
+   "zh": "钟响"
+  },
+  {
+   "name": "c-twin",
+   "seconds": 1.2,
+   "often": "many times a night",
+   "what": "The own voice of the clock with two overlapping round bodies, the left one blue, the right one orange. Short, clear, unlike the others.",
+   "zh": "钟响"
+  },
+  {
+   "name": "c-ship",
+   "seconds": 1.2,
+   "often": "many times a night",
+   "what": "The own voice of the wooden ship wheel with eight handles. Short, clear, unlike the others.",
+   "zh": "钟响"
+  },
+  {
+   "name": "c-rain",
+   "seconds": 1.2,
+   "often": "many times a night",
+   "what": "The own voice of the light blue raindrop standing on a small dish. Hardly there, one drop.",
+   "zh": "钟响"
+  },
+  {
+   "name": "c-mantel",
+   "seconds": 1.2,
+   "often": "many times a night",
+   "what": "The own voice of the arched wooden mantelpiece clock on a broad foot. Short, clear, unlike the others.",
+   "zh": "钟响"
+  },
+  {
+   "name": "c-station",
+   "seconds": 1.2,
+   "often": "many times a night",
+   "what": "The own voice of the round dark grey station clock hanging from a short pole. Short, clear, unlike the others.",
+   "zh": "钟响"
+  },
+  {
+   "name": "c-night",
+   "seconds": 1.2,
+   "often": "many times a night",
+   "what": "The own voice of the dark violet owl with pointed ears and yellow feet. Short, clear, unlike the others.",
+   "zh": "钟响"
+  },
+  {
+   "name": "c-floor",
+   "seconds": 1.2,
+   "often": "many times a night",
+   "what": "The own voice of the slim wooden longcase clock with a brass pendulum. Short, clear, unlike the others.",
+   "zh": "钟响"
+  },
+  {
+   "name": "c-lazy",
+   "seconds": 1.2,
+   "often": "many times a night",
+   "what": "The own voice of the lilac sleepy bag-shaped clock with a blue nightcap. A little hoarse and late.",
+   "zh": "钟响"
+  },
+  {
+   "name": "c-grand",
+   "seconds": 1.2,
+   "often": "many times a night",
+   "what": "The own voice of the dark brown grandfather clock with a pointed roof and two brass weights. Short, clear, unlike the others.",
+   "zh": "钟响"
+  },
+  {
+   "name": "c-tower",
+   "seconds": 1.2,
+   "often": "many times a night",
+   "what": "The own voice of the small stone clock tower with a red roof and a door. Big and far, the whole town hears it.",
+   "zh": "钟响"
+  },
+  {
+   "name": "step1",
+   "seconds": 0.2,
+   "often": "every second beat",
+   "what": "A quiet step on the wooden floor of the shop. It carries the beat.",
+   "zh": "脚步"
+  },
+  {
+   "name": "step2",
+   "seconds": 0.2,
+   "often": "every second beat",
+   "what": "The other foot, lighter.",
+   "zh": "脚步"
+  },
+  {
+   "name": "bass",
+   "seconds": 1.2,
+   "often": "every few beats",
+   "what": "A low soft tone under everything, C, played at other speeds for other tones.",
+   "zh": "低音"
+  },
+  {
+   "name": "choir",
+   "seconds": 2.2,
+   "often": "when clocks ring together",
+   "what": "As if somebody suddenly sang along. C, E and G.",
+   "zh": "合鸣"
+  },
+  {
+   "name": "dull",
+   "seconds": 0.2,
+   "often": "at mistakes",
+   "what": "Nobody was due: a dull wooden clack, not sharp.",
+   "zh": "空拉"
+  },
+  {
+   "name": "late",
+   "seconds": 0.35,
+   "often": "at mistakes",
+   "what": "A clock was forgotten: a small sigh.",
+   "zh": "过了"
+  },
+  {
+   "name": "stop",
+   "seconds": 2.2,
+   "often": "rarely",
+   "what": "A clock runs down: ticks come later and lower. One should be sorry for it, not startled.",
+   "zh": "停了"
+  },
+  {
+   "name": "door",
+   "seconds": 0.9,
+   "often": "every 20 beats",
+   "what": "The little bell of the door: a customer.",
+   "zh": "来客"
+  },
+  {
+   "name": "hang",
+   "seconds": 0.3,
+   "often": "every 20 beats",
+   "what": "A clock is hung on its hook.",
+   "zh": "挂上"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.2,
+   "often": "very often, quiet",
+   "what": "A copper coin falls into the box.",
+   "zh": "铜钱"
+  },
+  {
+   "name": "dawn",
+   "seconds": 2.6,
+   "often": "after each night",
+   "what": "The night is won. Morning, not a fanfare.",
+   "zh": "天亮"
+  },
+  {
+   "name": "snore",
+   "seconds": 0.9,
+   "often": "with the lazy clock",
+   "what": "The lazy clock snores once, two beats before its time.",
+   "zh": "打呼"
+  },
+  {
+   "name": "drip",
+   "seconds": 0.2,
+   "often": "with the raindrop clock",
+   "what": "One drop.",
+   "zh": "水滴"
+  },
+  {
+   "name": "tick",
+   "seconds": 0.05,
+   "often": "with new clocks",
+   "what": "A tiny click just before the beat.",
+   "zh": "嗒"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.7,
+   "often": "now and then",
+   "what": "Something new for the shop.",
+   "zh": "买到"
+  },
+  {
+   "name": "back",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "Given back, gone back.",
+   "zh": "归还"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "A button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "move",
+   "seconds": 0.08,
+   "often": "with keys",
+   "what": "The choice moves on.",
+   "zh": "移动"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.6,
+   "often": "rarely",
+   "what": "Not now, said kindly.",
+   "zh": "不行"
+  },
+  {
+   "name": "tower",
+   "seconds": 5,
+   "often": "once, at the very end",
+   "what": "The great clock of the town strikes for the first time in twenty years. Deep, slow, all over the roofs.",
+   "zh": "钟楼"
+  }
+ ]
+}
