@@ -138,3 +138,8 @@ input:focus-visible, textarea:focus-visible { outline: none; }
 /* The room round a dialog: none on phones, where it is a sheet from the bottom, and a margin on wider screens. */
 .safe-dialog { --room: 0px; padding: max(var(--room), var(--safe-top)) max(var(--room), var(--safe-right)) max(var(--room), var(--safe-bottom)) max(var(--room), var(--safe-left)); }
 @media (min-width: 40rem) { .safe-dialog { --room: 1.5rem; } }
+
+/* A slow bar that glides across while something is being built. Calm on purpose: no flashing, no shaking. */
+.calm-bar { animation: calm-bar 2.8s ease-in-out infinite; }
+@keyframes calm-bar { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
+@media (prefers-reduced-motion: reduce) { .calm-bar { animation: none; } }

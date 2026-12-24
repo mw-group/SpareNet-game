@@ -2,7 +2,7 @@
 
 import {
   ChartColumn, Check, CircleDashed, Code2, Eye, EyeOff, FileAudio, FileImage, FileJson, Film, Hammer, ImagePlus, Lightbulb, Loader, Music, Palette, Pencil,
-  Play, Search, Send, Sparkles, Upload, Wand2, type LucideIcon,
+  Play, Search, Send, Sparkles, Upload, Wand2, Workflow, type LucideIcon,
 } from 'lucide-react';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { useSession } from '../account';
@@ -15,7 +15,7 @@ import { Button, Card, Cover, Empty, Field, Modal, PageHead, Pager, Pill, Select
 
 interface Job { id: number; game_id: string; kind: string; status: 'queued' | 'running' | 'done' | 'failed'; step: string | null; error: string | null }
 /** One line of what a job did. The server sends a code; the words are ours, in the reader's language. */
-interface JobEvent { id: number; step: string; code: string; data: Record<string, string | number>; at: string }
+export interface JobEvent { id: number; step: string; code: string; data: Record<string, string | number>; at: string }
 
 const EVENT_TEXT: Record<string, Key> = {
   'plan.start': 'job.planStart', 'plan.done': 'job.planDone', 'plan.read': 'job.planRead',
@@ -24,61 +24,19 @@ const EVENT_TEXT: Record<string, Key> = {
   'code.start': 'job.codeStart', 'code.check': 'job.codeCheck', 'code.fix': 'job.codeFix',
   'build.start': 'job.buildStart', 'build.rebuild': 'job.buildStart', 'build.repair': 'job.buildRepair', 'build.review': 'job.buildReview', 'build.unchanged': 'job.unchanged',
 };
-const ERROR_TEXT: Record<string, Key> = {
+export const ERROR_TEXT: Record<string, Key> = {
   limit: 'job.errLimit', total: 'job.errTotal', credit: 'job.errCredit', time: 'job.errTime', declined: 'job.errDeclined', code: 'job.errCode',
   build: 'job.errBuild', answer: 'job.errService', service: 'job.errService', cancelled: 'job.errCancelled', interrupted: 'job.errInterrupted',
 };
 
 /** The words for one line of progress, or nothing for a line that is not shown. */
-function eventText(e: JobEvent, t: T, lang: string): string | null {
+export function eventText(e: JobEvent, t: T, lang: string): string | null {
   if (e.code === 'reviewed') return t(e.data.verdict === 'pass' ? 'job.reviewedPass' : 'job.reviewedOther');
   // What the model says it changed comes in all three languages.
   if (e.code === 'summary') return String(e.data[lang] ?? e.data.en ?? '');
   const key = EVENT_TEXT[`${e.step}.${e.code}`];
   // A title comes in all three languages too; the reader gets their own.
   return key ? t(key, { ...e.data, ...(e.data[lang] && e.code === 'done' ? { title: e.data[lang] } : {}) }) : null;
-}
-
-/** A job and what it did so far. Asks the server every moment while the job is under way, only for what is new. */
-function useJob(id: number | null) {
-  const [state, set] = useState<{ job: Job | null; events: JobEvent[] }>({ job: null, events: [] });
-  useEffect(() => {
-    set({ job: null, events: [] });
-    if (id === null) return;
-    let alive = true, last = 0, timer: ReturnType<typeof setTimeout> | undefined;
-    const ask = async () => {
-      let over = false;
-      try {
-        const r = await api<{ job: Job; events: JobEvent[] }>(`/studio/jobs/${id}?after=${last}`);
-        if (!alive) return;
-        if (r.events.length) last = r.events[r.events.length - 1].id;
-        set((s) => ({ job: r.job, events: [...s.events, ...r.events] }));
-        over = r.job.status === 'done' || r.job.status === 'failed';
-      } catch { /* The next round asks again. */ }
-      if (alive && !over) timer = setTimeout(ask, 1500);
-    };
-    void ask();
-    return () => { alive = false; clearTimeout(timer); };
-  }, [id]);
-  return state;
-}
-
-function JobLog({ events }: { events: JobEvent[] }) {
-  const t = useT();
-  const lang = useLang().lang;
-  const lines = events.map((e) => ({ id: e.id, text: eventText(e, t, lang) })).filter((l) => l.text);
-  if (lines.length === 0) return null;
-  return (
-    <Card className="mt-3 max-h-64 overflow-y-auto p-4">
-      <ol className="space-y-1.5 text-[14px]">
-        {lines.map((l, i) => (
-          <li key={l.id} className={cx('flex gap-3', i === lines.length - 1 ? 'text-ink' : 'text-dim')}>
-            <span className="num w-6 shrink-0 text-right text-mute">{i + 1}</span><span className="min-w-0 break-words">{l.text}</span>
-          </li>
-        ))}
-      </ol>
-    </Card>
-  );
 }
 
 // ───────── New game ─────────
@@ -100,31 +58,28 @@ const IDEAS: Key[] = ['studio.ideaFox', 'studio.ideaCafe', 'studio.ideaMeteors',
 
 export function CreatePage() {
   const t = useT();
-  const { reload } = useSession();
+  const { reload, me } = useSession();
+  const estimate = useApi<{ lowMicro: number; highMicro: number; measured: number }>('/studio/estimate').data;
   // A sentence typed on the home page waits here, once.
   const [idea, setIdea] = useState(() => { try { const kept = sessionStorage.getItem('mw.idea') ?? ''; sessionStorage.removeItem('mw.idea'); return kept; } catch { return ''; } });
   const [category, setCategory] = useState('casual');
   const [tags, setTags] = useState<Tag[]>([]);
   const [orientation, setOrientation] = useState('portrait');
   const [busy, setBusy] = useState(false);
-  const [jobId, setJobId] = useState<number | null>(null);
-  const { job, events } = useJob(jobId);
   const list = steps(t);
-  // The credit shown in the page frame follows once the job has been paid for.
-  useEffect(() => { if (job?.status === 'done') reload(); }, [job?.status, reload]);
 
   const start = async () => {
     if (idea.trim().length < 4) { toast(t('studio.describeYourGameFirst'), true); return; }
     setBusy(true);
     try {
       const made = await api<{ id: string; job: number }>('/studio/games', { idea: idea.trim(), category, tags, orientation });
-      setJobId(made.job);
       reload();
+      // Straight to the game's workbench, where every step can be watched.
+      navigate('/studio/games/' + made.id);
     } catch (e) { toast(errorText(e, t), true); } finally { setBusy(false); }
   };
 
-  const at = !job ? -1 : job.status === 'done' ? list.length - 1 : Math.max(0, list.findIndex((s) => s.id === job.step));
-  const locked = busy || (jobId !== null && job?.status !== 'failed' && job?.status !== 'done');
+  const locked = busy;
 
   return (
     <>
@@ -152,50 +107,27 @@ export function CreatePage() {
             ]} />
           </div>
           <div className="flex items-center gap-3">
-            <span className="max-w-56 text-[13px] text-dim">{t('studio.theCostIsTaken')}</span>
+            <span className="max-w-72 text-[13px] text-dim" data-estimate>
+              {estimate ? t('studio.likelyCost', { low: usd(estimate.lowMicro), high: usd(estimate.highMicro), credit: usd(me?.creditMicro ?? 0) }) : t('studio.theCostIsTaken')}
+              {estimate && estimate.measured < 3 && <span className="block text-mute">{t('studio.likelyCostRough')}</span>}
+              {estimate && (me?.creditMicro ?? 0) < estimate.lowMicro && <span className="block text-warn">{t('studio.creditMayNotLast')}</span>}
+            </span>
             <Button kind="primary" size="lg" disabled={locked} onClick={start}><Wand2 size={18} />{t('studio.generate')}</Button>
           </div>
         </div>
         <p className="mt-3 text-[13px] text-mute" data-prompt-notice>{t('studio.whatYouWriteHere')}</p>
       </Card>
 
-      {job && (
-        <Card className={cx('mt-4 flex flex-wrap items-center justify-between gap-3 p-4', job.status === 'failed' ? 'border-err/50' : job.status === 'done' ? 'border-ok/50' : 'border-pri/50')}>
-          <div className="flex min-w-0 items-center gap-3">
-            {job.status === 'done' ? <Check size={20} className="shrink-0 text-ok" /> : job.status === 'failed' ? <CircleDashed size={20} className="shrink-0 text-err" /> : <Loader size={20} className="shrink-0 animate-spin text-pri" />}
-            <span>
-              {job.status === 'queued' && t('job.waitingInLine')}
-              {job.status === 'running' && t('studio.yourGameIsBeing')}
-              {job.status === 'done' && t('studio.yourGameIsReady')}
-              {job.status === 'failed' && t(ERROR_TEXT[job.error ?? ''] ?? 'studio.theGenerationFailedNothing')}
-            </span>
-          </div>
-          <div className="flex gap-2">
-            {job.status === 'done' && <Button kind="primary" onClick={() => navigate('/g/' + job.game_id)}><Play size={16} />{t('studio.play')}</Button>}
-            <Button onClick={() => navigate('/studio/games')}>{t('common.myGames')}</Button>
-          </div>
-        </Card>
-      )}
-
-      <JobLog events={events} />
-
       <h2 className="mb-3 mt-8 text-lg font-semibold">{t('studio.howYourGameGets')}</h2>
       <div className="grid gap-3 md:grid-cols-5">
-        {list.map((s, i) => {
-          const live = !!job && job.status === 'running';
-          const state = job?.status === 'done' || (live && at > i) ? 'done' : live && at === i ? 'now' : 'wait';
-          return (
-            <Card key={s.id} className={cx('p-4 transition', state === 'now' && 'border-pri bg-pri-s', state === 'done' && 'border-ok/50')}>
-              <div className="flex items-center justify-between">
-                <span className={cx('inline-flex h-10 w-10 items-center justify-center rounded-xl', state === 'wait' ? 'bg-soft text-dim' : state === 'now' ? 'bg-pri text-pri-ink' : 'bg-ok/20 text-ok')}><s.icon size={20} /></span>
-                {state === 'done' ? <Check size={18} className="text-ok" /> : state === 'now' ? <Loader size={18} className="animate-spin text-pri" /> : <CircleDashed size={18} className="text-mute" />}
-              </div>
-              <div className="mt-3 font-medium"><span className="num mr-1.5 text-mute">{i + 1}</span>{s.title}</div>
-              <div className="mt-1 text-[13px] text-dim">{s.detail}</div>
-              <div className="mt-3 text-xs text-mute">{s.who}</div>
-            </Card>
-          );
-        })}
+        {list.map((s, i) => (
+          <Card key={s.id} className="p-4">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-soft text-dim"><s.icon size={20} /></span>
+            <div className="mt-3 font-medium"><span className="num mr-1.5 text-mute">{i + 1}</span>{s.title}</div>
+            <div className="mt-1 text-[13px] text-dim">{s.detail}</div>
+            <div className="mt-3 text-xs text-mute">{s.who}</div>
+          </Card>
+        ))}
       </div>
     </>
   );
@@ -208,7 +140,6 @@ export function MyGamesPage() {
   const { reload: reloadMe } = useSession();
   const games = useApi<{ games: Game[] }>('/studio/games');
   const [status, setStatus] = useState('all');
-  const [editing, setEditing] = useState<Game | null>(null);
   const [takingDown, setTakingDown] = useState<Game | null>(null);
   const rows = useMemo(() => (games.data?.games ?? []).filter((x) => status === 'all' || x.status === status), [games.data, status]);
   const paged = usePaged(rows);
@@ -250,7 +181,7 @@ export function MyGamesPage() {
                     <div className="flex justify-end gap-1">
                       <Button size="sm" kind="ghost" onClick={() => navigate('/g/' + x.id)}><Eye size={15} />{t('common.open')}</Button>
                       <Button size="sm" kind="ghost" data-action="stats" onClick={() => navigate(`/studio/games/${x.id}/stats`)}><ChartColumn size={15} />{t('studio.data')}</Button>
-                      <Button size="sm" onClick={() => setEditing(x)}><Pencil size={15} />{t('studio.edit')}</Button>
+                      <Button size="sm" data-action="board" onClick={() => navigate('/studio/games/' + x.id)}><Workflow size={15} />{t('board.open')}</Button>
                       {x.playable && (x.status === 'draft' || x.status === 'rejected' || x.status === 'unlisted') && (
                         <Button size="sm" kind="primary" onClick={() => act(`/studio/games/${x.id}/submit`, t('studio.sentForReview'))}><Send size={15} />{t('studio.submit')}</Button>
                       )}
@@ -268,7 +199,6 @@ export function MyGamesPage() {
           </div>
         )}
       </Card>
-      {editing && <EditModal game={editing} onClose={() => setEditing(null)} onSent={() => { setEditing(null); games.reload(); reloadMe(); }} />}
       {takingDown && (
         <Modal title={t('studio.takeThisGameDown')} onClose={() => setTakingDown(null)}
           onSubmit={() => { act(`/studio/games/${takingDown.id}/unlist`, t('studio.takenDown')); setTakingDown(null); }}
@@ -277,43 +207,6 @@ export function MyGamesPage() {
         </Modal>
       )}
     </>
-  );
-}
-
-function EditModal({ game, onClose, onSent }: { game: Game; onClose: () => void; onSent: () => void }) {
-  const t = useT();
-  const [ask, setAsk] = useState('');
-  const [busy, setBusy] = useState(false);
-  const history = useApi<{ versions: { n: number; prompt: string; created_at: string }[]; job: Job | null }>(`/studio/games/${game.id}/versions`);
-  const send = async () => {
-    if (ask.trim().length < 4) { toast(t('studio.sayWhatShouldChange'), true); return; }
-    setBusy(true);
-    try {
-      await api(`/studio/games/${game.id}/edit`, { ask: ask.trim() });
-      toast(t('studio.changeRequestQueued'));
-      onSent();
-    } catch (e) { toast(errorText(e, t), true); } finally { setBusy(false); }
-  };
-  return (
-    <Modal title={game.title} onClose={onClose} onSubmit={send} wide
-      footer={<><Button onClick={onClose}>{t('common.cancel')}</Button><Button kind="primary" type="submit" disabled={busy}>{t('studio.sendToTheAi')}</Button></>}>
-      <Field label={t('studio.whatShouldChange')} hint={t('studio.changesCostCreditLike')}>
-        <textarea value={ask} onChange={(e) => setAsk(e.target.value)} rows={4} autoFocus maxLength={2000} placeholder={t('studio.makeTheMeteorsSlower')} className={cx(inputClass, 'h-auto py-3')} />
-      </Field>
-      <div className="mt-4 text-[13px] text-dim">{t('studio.versions')}</div>
-      <ol className="mt-2 space-y-1.5">
-        {(history.data?.versions ?? []).map((v) => (
-          <li key={v.n} className="flex gap-3 rounded-xl bg-soft px-3 py-2">
-            <span className="num shrink-0 text-mute">v{v.n}</span>
-            <span className="min-w-0 flex-1 break-words">{v.prompt}</span>
-            <span className="num shrink-0 text-[13px] text-mute">{day(v.created_at)}</span>
-          </li>
-        ))}
-      </ol>
-      {history.data?.job && history.data.job.status !== 'done' && (
-        <p className="mt-3 text-[13px] text-mute">{history.data.job.status === 'failed' ? t('studio.theLastJobFailed') : t('studio.theLastRequestIs')}</p>
-      )}
-    </Modal>
   );
 }
 
