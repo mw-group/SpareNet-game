@@ -752,6 +752,19 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     await logPrompt(db, { gameId: id, userId: u.id, version: n, jobId: Number(job!.id), source: 'creator', step: `redo:${kind}:${name}${use === null ? '' : ':use:' + use}`, body: prompt }, now);
     return json({ ok: true, job: job!.id, version: n }, 201);
   }
+  // A first generation that failed is sent again. It stays the same run: the generation worker goes on at the
+  // part that failed and uses what the parts before it left behind.
+  if ((m = match('POST', /^\/api\/studio\/games\/([a-z0-9-]+)\/retry$/))) {
+    const u = creator();
+    const id = m[1];
+    need(await db.get(`select 1 as x from games where id = ? and owner_id = ?`, id, u.id), 404, 'no_game', 'This game does not exist.');
+    const job = await db.get(`select id, kind, status from jobs where game_id = ? and kind in ('generate', 'edit') order by id desc limit 1`, id);
+    need(job && job.status !== 'queued' && job.status !== 'running', 409, 'busy', 'Wait until the current run of this game has finished.');
+    need(job.kind === 'generate' && job.status === 'failed', 400, 'no_retry', 'Only a first generation that failed can be tried again.');
+    need(await balance(u.id) > 0, 402, 'no_credit', 'Your creation credit is used up.');
+    await db.run(`update jobs set status = 'queued', error = null, updated_at = ? where id = ? and status = 'failed'`, now, job.id);
+    return json({ ok: true, job: job.id });
+  }
   if ((m = match('GET', /^\/api\/studio\/games\/([a-z0-9-]+)\/versions$/))) {
     const u = creator();
     need(await db.get(`select 1 as x from games where id = ? and owner_id = ?`, m[1], u.id), 404, 'no_game', 'This game does not exist.');
