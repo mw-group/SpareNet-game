@@ -1,0 +1,885 @@
+{
+ "game": "slower-slower",
+ "style": "Coloured pencil on dark blue paper: visible diagonal strokes through which the paper shows, soft uneven dark outlines, one warm lamp and blue night, everything calm. Dark blue, warm yellow, apricot, dusty rose, sage green. No text, no logo, no border. Original design, not resembling any existing character or brand.",
+ "note": "Glow, darkness, ring of light and dust stay with the program. In strength of outline and direction of strokes all pictures must match: they lie on top of each other.",
+ "items": [
+  {
+   "name": "room.0",
+   "file": "assets/img/room-0.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "prompt": "Upright picture: a family bedroom, blue wallpaper with tiny rings, curtains in dusty apricot, a small bedside table on the right (the lamp comes separately); window left of the middle. The lower half is the bed (seat, mat) seen a little from above, dark, almost empty, with one large pillow at the left edge a little below the middle. The window opening is fully transparent: the sky lies behind it. No people.",
+   "transparent": true
+  },
+  {
+   "name": "room.1",
+   "file": "assets/img/room-1.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "prompt": "Upright picture: a compartment of an old night train, violet panels, brass rail, luggage net with cases along the top; one wide window with rounded corners. The lower half is the bed (seat, mat) seen a little from above, dark, almost empty, with one large pillow at the left edge a little below the middle. The window opening is fully transparent: the sky lies behind it. No people.",
+   "transparent": true
+  },
+  {
+   "name": "room.2",
+   "file": "assets/img/room-2.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "prompt": "Upright picture: a boy's room, teal wall with small stars, shelf with books and a toy rocket on the left, two flower pots; window on the right. The lower half is the bed (seat, mat) seen a little from above, dark, almost empty, with one large pillow at the left edge a little below the middle. The window opening is fully transparent: the sky lies behind it. No people.",
+   "transparent": true
+  },
+  {
+   "name": "room.3",
+   "file": "assets/img/room-3.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "prompt": "Upright picture: the inside of a small tent in burnt orange, seams running to the top; the entrance in the middle hangs open like a narrow triangle. The lower half is the bed (seat, mat) seen a little from above, dark, almost empty, with one large pillow at the left edge a little below the middle. The window opening is fully transparent: the sky lies behind it. No people.",
+   "transparent": true
+  },
+  {
+   "name": "room.4",
+   "file": "assets/img/room-4.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "prompt": "Upright picture: an empty new house, pale blue wall, moving boxes left and right, a bare cable for a bulb; window in the middle. The lower half is the bed (seat, mat) seen a little from above, dark, almost empty, with one large pillow at the left edge a little below the middle. The window opening is fully transparent: the sky lies behind it. No people.",
+   "transparent": true
+  },
+  {
+   "name": "sky.0",
+   "file": "assets/img/sky-0.png",
+   "size": [
+    1320,
+    920
+   ],
+   "prompt": "Night sky, deep blue, many small stars, no moon."
+  },
+  {
+   "name": "sky.1",
+   "file": "assets/img/sky-1.png",
+   "size": [
+    1320,
+    920
+   ],
+   "prompt": "The same sky just before sunrise: grey blue above, first gold below, a few long thin clouds."
+  },
+  {
+   "name": "land.0",
+   "file": "assets/img/land-0.png",
+   "size": [
+    1320,
+    340
+   ],
+   "prompt": "A dark strip: roofs and gables of a small town, three windows lit. Top edge transparent.",
+   "transparent": true
+  },
+  {
+   "name": "land.1",
+   "file": "assets/img/land-1.png",
+   "size": [
+    1320,
+    340
+   ],
+   "prompt": "A dark strip: low hills, single trees and three far lights, for a train window; joins on to itself left and right. Top edge transparent.",
+   "transparent": true
+  },
+  {
+   "name": "land.2",
+   "file": "assets/img/land-2.png",
+   "size": [
+    1320,
+    340
+   ],
+   "prompt": "A dark strip: the tops of a fir wood. Top edge transparent.",
+   "transparent": true
+  },
+  {
+   "name": "head.0",
+   "file": "assets/img/head-0.png",
+   "size": [
+    660,
+    620
+   ],
+   "prompt": "Head of a baby of one year lying on its cheek, seen from above, round, few strands of brown hair and one that never lies down, red cheeks; asleep, mouth a little open, brows quite smooth. Same head at the same place in all four pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "head.1",
+   "file": "assets/img/head-1.png",
+   "size": [
+    660,
+    620
+   ],
+   "prompt": "Head of a baby of one year lying on its cheek, seen from above, round, few strands of brown hair and one that never lies down, red cheeks; eyes closed, awake, content, small smile. Same head at the same place in all four pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "head.2",
+   "file": "assets/img/head-2.png",
+   "size": [
+    660,
+    620
+   ],
+   "prompt": "Head of a baby of one year lying on its cheek, seen from above, round, few strands of brown hair and one that never lies down, red cheeks; eyes closed, uneasy, brows drawn together, wavy mouth. Same head at the same place in all four pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "head.3",
+   "file": "assets/img/head-3.png",
+   "size": [
+    660,
+    620
+   ],
+   "prompt": "Head of a baby of one year lying on its cheek, seen from above, round, few strands of brown hair and one that never lies down, red cheeks; one eye open and very awake, small grin. Same head at the same place in all four pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "fist.0",
+   "file": "assets/img/fist-0.png",
+   "size": [
+    580,
+    480
+   ],
+   "prompt": "A baby's hand from the front, yellow knitted cuff at the bottom, a tight fist, no finger open. The number of open fingers must be counted at a glance at 60 pixels; same size and place in all six. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "fist.1",
+   "file": "assets/img/fist-1.png",
+   "size": [
+    580,
+    480
+   ],
+   "prompt": "A baby's hand from the front, yellow knitted cuff at the bottom, one finger open, the others closed. The number of open fingers must be counted at a glance at 60 pixels; same size and place in all six. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "fist.2",
+   "file": "assets/img/fist-2.png",
+   "size": [
+    580,
+    480
+   ],
+   "prompt": "A baby's hand from the front, yellow knitted cuff at the bottom, two fingers open, three closed. The number of open fingers must be counted at a glance at 60 pixels; same size and place in all six. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "fist.3",
+   "file": "assets/img/fist-3.png",
+   "size": [
+    580,
+    480
+   ],
+   "prompt": "A baby's hand from the front, yellow knitted cuff at the bottom, three fingers open, two closed. The number of open fingers must be counted at a glance at 60 pixels; same size and place in all six. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "fist.4",
+   "file": "assets/img/fist-4.png",
+   "size": [
+    580,
+    480
+   ],
+   "prompt": "A baby's hand from the front, yellow knitted cuff at the bottom, four fingers open, the thumb folded in. The number of open fingers must be counted at a glance at 60 pixels; same size and place in all six. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "fist.5",
+   "file": "assets/img/fist-5.png",
+   "size": [
+    580,
+    480
+   ],
+   "prompt": "A baby's hand from the front, yellow knitted cuff at the bottom, all five fingers wide open. The number of open fingers must be counted at a glance at 60 pixels; same size and place in all six. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "body.0",
+   "file": "assets/img/body-0.png",
+   "size": [
+    1200,
+    800
+   ],
+   "prompt": "The round back of a sleeping child lying on its tummy, covered up to the neck with a patchwork quilt in muted blue, apricot, yellow, green, violet, grey; only the cover is seen, a broad soft hill, flat at the bottom; a turned-over edge at the left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "body.1",
+   "file": "assets/img/body-1.png",
+   "size": [
+    1200,
+    800
+   ],
+   "prompt": "The round back of a sleeping child lying on its tummy, covered up to the neck with a brown checked travelling coat with lapel and three buttons; only the cover is seen, a broad soft hill, flat at the bottom; a turned-over edge at the left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "body.2",
+   "file": "assets/img/body-2.png",
+   "size": [
+    1200,
+    800
+   ],
+   "prompt": "The round back of a sleeping child lying on its tummy, covered up to the neck with a brick-red quilted sleeping bag with a yellow drawstring; only the cover is seen, a broad soft hill, flat at the bottom; a turned-over edge at the left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hand.0",
+   "file": "assets/img/hand-0.png",
+   "size": [
+    1000,
+    1240
+   ],
+   "prompt": "A hand from above resting softly, palm down, fingers together pointing left, arm coming from the upper right and leaving the picture there: a mother's, slim, raspberry sleeve with a row of small buttons. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hand.1",
+   "file": "assets/img/hand-1.png",
+   "size": [
+    1000,
+    1240
+   ],
+   "prompt": "A hand from above resting softly, palm down, fingers together pointing left, arm coming from the upper right and leaving the picture there: a father's, broad, a few hairs, dark green sleeve with light stripes. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hand.2",
+   "file": "assets/img/hand-2.png",
+   "size": [
+    1000,
+    1240
+   ],
+   "prompt": "A hand from above resting softly, palm down, fingers together pointing left, arm coming from the upper right and leaving the picture there: of a man around sixty, white shirt cuff with cufflink, blue jacket. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hand.3",
+   "file": "assets/img/hand-3.png",
+   "size": [
+    1000,
+    1240
+   ],
+   "prompt": "A hand from above resting softly, palm down, fingers together pointing left, arm coming from the upper right and leaving the picture there: of a boy of nine, small, a sticking plaster on the back, yellow sleeve with two rust stripes. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hand.4",
+   "file": "assets/img/hand-4.png",
+   "size": [
+    1000,
+    1240
+   ],
+   "prompt": "A hand from above resting softly, palm down, fingers together pointing left, arm coming from the upper right and leaving the picture there: an aunt's, brown skin, painted nails, bracelet of coloured beads, green sleeve. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.0",
+   "file": "assets/img/who-0.png",
+   "size": [
+    440,
+    460
+   ],
+   "prompt": "Head and shoulders from the front, straight cut at the bottom: a mother with long brown hair, tired and kind. Small smile. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.1",
+   "file": "assets/img/who-1.png",
+   "size": [
+    440,
+    460
+   ],
+   "prompt": "Head and shoulders from the front, straight cut at the bottom: a father with dark hair and short beard. Small smile. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.2",
+   "file": "assets/img/who-2.png",
+   "size": [
+    440,
+    460
+   ],
+   "prompt": "Head and shoulders from the front, straight cut at the bottom: an elderly salesman, blue hat with yellow band, round glasses, grey moustache. Small smile. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.3",
+   "file": "assets/img/who-3.png",
+   "size": [
+    440,
+    460
+   ],
+   "prompt": "Head and shoulders from the front, straight cut at the bottom: a boy of nine, wild brown hair, freckles. Small smile. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "who.4",
+   "file": "assets/img/who-4.png",
+   "size": [
+    440,
+    460
+   ],
+   "prompt": "Head and shoulders from the front, straight cut at the bottom: an aunt, dark skin, black hair in a bun with a rose headband. Small smile. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lamp.0",
+   "file": "assets/img/lamp-0.png",
+   "size": [
+    360,
+    400
+   ],
+   "prompt": "a bedside lamp with cloth shade, lit in warm yellow. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lamp.1",
+   "file": "assets/img/lamp-1.png",
+   "size": [
+    360,
+    400
+   ],
+   "prompt": "a flat ceiling light, lit in warm yellow. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lamp.2",
+   "file": "assets/img/lamp-2.png",
+   "size": [
+    360,
+    400
+   ],
+   "prompt": "a night light in the form of a sleeping cat, lit in warm yellow. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lamp.3",
+   "file": "assets/img/lamp-3.png",
+   "size": [
+    360,
+    400
+   ],
+   "prompt": "a camping lantern, lit in warm yellow. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lamp.4",
+   "file": "assets/img/lamp-4.png",
+   "size": [
+    360,
+    400
+   ],
+   "prompt": "a bare bulb on a cable, lit in warm yellow. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "m.0",
+   "file": "assets/img/m-0.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a rose sock, simple, readable at 50 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "m.1",
+   "file": "assets/img/m-1.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a baby's fist, simple, readable at 50 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "m.2",
+   "file": "assets/img/m-2.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a small window with moon, simple, readable at 50 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "m.3",
+   "file": "assets/img/m-3.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "two footprints, simple, readable at 50 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "m.4",
+   "file": "assets/img/m-4.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a dog's paw, simple, readable at 50 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "m.5",
+   "file": "assets/img/m-5.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a telephone shaking, simple, readable at 50 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "m.6",
+   "file": "assets/img/m-6.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a train wheel, simple, readable at 50 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "m.7",
+   "file": "assets/img/m-7.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a hanging bridge, simple, readable at 50 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "m.8",
+   "file": "assets/img/m-8.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a tunnel mouth with one light, simple, readable at 50 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "m.9",
+   "file": "assets/img/m-9.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a doorbell with a round button, simple, readable at 50 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "m.10",
+   "file": "assets/img/m-10.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "four bubbles, simple, readable at 50 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "m.11",
+   "file": "assets/img/m-11.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "piano keys, simple, readable at 50 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "m.12",
+   "file": "assets/img/m-12.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a firework, simple, readable at 50 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "m.13",
+   "file": "assets/img/m-13.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "three raindrops, simple, readable at 50 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "m.14",
+   "file": "assets/img/m-14.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a tent with light inside, simple, readable at 50 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "m.15",
+   "file": "assets/img/m-15.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a frog, simple, readable at 50 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "m.16",
+   "file": "assets/img/m-16.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a torch, simple, readable at 50 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "m.17",
+   "file": "assets/img/m-17.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "two raised hands, simple, readable at 50 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "m.18",
+   "file": "assets/img/m-18.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a moving box with tape, simple, readable at 50 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "m.19",
+   "file": "assets/img/m-19.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a small house with a lit door, simple, readable at 50 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sq.0",
+   "file": "assets/img/sq-0.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "A square patch of cloth in a dark muted colour with a dashed seam of cream thread all round, sewn on it: a rose sock. Fills the square.",
+   "transparent": true
+  },
+  {
+   "name": "sq.1",
+   "file": "assets/img/sq-1.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "A square patch of cloth in a dark muted colour with a dashed seam of cream thread all round, sewn on it: a baby's fist. Fills the square.",
+   "transparent": true
+  },
+  {
+   "name": "sq.2",
+   "file": "assets/img/sq-2.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "A square patch of cloth in a dark muted colour with a dashed seam of cream thread all round, sewn on it: a small window with moon. Fills the square.",
+   "transparent": true
+  },
+  {
+   "name": "sq.3",
+   "file": "assets/img/sq-3.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "A square patch of cloth in a dark muted colour with a dashed seam of cream thread all round, sewn on it: two footprints. Fills the square.",
+   "transparent": true
+  },
+  {
+   "name": "sq.4",
+   "file": "assets/img/sq-4.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "A square patch of cloth in a dark muted colour with a dashed seam of cream thread all round, sewn on it: a dog's paw. Fills the square.",
+   "transparent": true
+  },
+  {
+   "name": "sq.5",
+   "file": "assets/img/sq-5.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "A square patch of cloth in a dark muted colour with a dashed seam of cream thread all round, sewn on it: a telephone shaking. Fills the square.",
+   "transparent": true
+  },
+  {
+   "name": "sq.6",
+   "file": "assets/img/sq-6.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "A square patch of cloth in a dark muted colour with a dashed seam of cream thread all round, sewn on it: a train wheel. Fills the square.",
+   "transparent": true
+  },
+  {
+   "name": "sq.7",
+   "file": "assets/img/sq-7.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "A square patch of cloth in a dark muted colour with a dashed seam of cream thread all round, sewn on it: a hanging bridge. Fills the square.",
+   "transparent": true
+  },
+  {
+   "name": "sq.8",
+   "file": "assets/img/sq-8.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "A square patch of cloth in a dark muted colour with a dashed seam of cream thread all round, sewn on it: a tunnel mouth with one light. Fills the square.",
+   "transparent": true
+  },
+  {
+   "name": "sq.9",
+   "file": "assets/img/sq-9.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "A square patch of cloth in a dark muted colour with a dashed seam of cream thread all round, sewn on it: a doorbell with a round button. Fills the square.",
+   "transparent": true
+  },
+  {
+   "name": "sq.10",
+   "file": "assets/img/sq-10.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "A square patch of cloth in a dark muted colour with a dashed seam of cream thread all round, sewn on it: four bubbles. Fills the square.",
+   "transparent": true
+  },
+  {
+   "name": "sq.11",
+   "file": "assets/img/sq-11.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "A square patch of cloth in a dark muted colour with a dashed seam of cream thread all round, sewn on it: piano keys. Fills the square.",
+   "transparent": true
+  },
+  {
+   "name": "sq.12",
+   "file": "assets/img/sq-12.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "A square patch of cloth in a dark muted colour with a dashed seam of cream thread all round, sewn on it: a firework. Fills the square.",
+   "transparent": true
+  },
+  {
+   "name": "sq.13",
+   "file": "assets/img/sq-13.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "A square patch of cloth in a dark muted colour with a dashed seam of cream thread all round, sewn on it: three raindrops. Fills the square.",
+   "transparent": true
+  },
+  {
+   "name": "sq.14",
+   "file": "assets/img/sq-14.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "A square patch of cloth in a dark muted colour with a dashed seam of cream thread all round, sewn on it: a tent with light inside. Fills the square.",
+   "transparent": true
+  },
+  {
+   "name": "sq.15",
+   "file": "assets/img/sq-15.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "A square patch of cloth in a dark muted colour with a dashed seam of cream thread all round, sewn on it: a frog. Fills the square.",
+   "transparent": true
+  },
+  {
+   "name": "sq.16",
+   "file": "assets/img/sq-16.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "A square patch of cloth in a dark muted colour with a dashed seam of cream thread all round, sewn on it: a torch. Fills the square.",
+   "transparent": true
+  },
+  {
+   "name": "sq.17",
+   "file": "assets/img/sq-17.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "A square patch of cloth in a dark muted colour with a dashed seam of cream thread all round, sewn on it: two raised hands. Fills the square.",
+   "transparent": true
+  },
+  {
+   "name": "sq.18",
+   "file": "assets/img/sq-18.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "A square patch of cloth in a dark muted colour with a dashed seam of cream thread all round, sewn on it: a moving box with tape. Fills the square.",
+   "transparent": true
+  },
+  {
+   "name": "sq.19",
+   "file": "assets/img/sq-19.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "A square patch of cloth in a dark muted colour with a dashed seam of cream thread all round, sewn on it: a small house with a lit door. Fills the square.",
+   "transparent": true
+  },
+  {
+   "name": "up",
+   "file": "assets/img/up.png",
+   "size": [
+    880,
+    1040
+   ],
+   "prompt": "The same baby sitting upright in yellow pyjamas, both arms up, eyes wide open, delighted, one tooth. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "moon",
+   "file": "assets/img/moon.png",
+   "size": [
+    220,
+    220
+   ],
+   "prompt": "A thin yellow moon. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "strap",
+   "file": "assets/img/strap.png",
+   "size": [
+    160,
+    380
+   ],
+   "prompt": "A round holding strap of a train, hanging, grey-cream ring. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "strapon",
+   "file": "assets/img/strapon.png",
+   "size": [
+    160,
+    380
+   ],
+   "prompt": "The same strap, ring in bright warm yellow. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "z",
+   "file": "assets/img/z.png",
+   "size": [
+    140,
+    148
+   ],
+   "prompt": "One letter z written by hand in cream, the only letter in the game. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/img/finger.png",
+   "size": [
+    200,
+    240
+   ],
+   "prompt": "A cream hand pointing up with one finger. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "needle",
+   "file": "assets/img/needle.png",
+   "size": [
+    300,
+    120
+   ],
+   "prompt": "A sewing needle with a rose thread. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tassel",
+   "file": "assets/img/tassel.png",
+   "size": [
+    52,
+    140
+   ],
+   "prompt": "One yellow tassel tied with rose thread, upright. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hem",
+   "file": "assets/img/hem.png",
+   "size": [
+    600,
+    48
+   ],
+   "prompt": "A strip of yellow quilt edging with small stitches, lying flat. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pause",
+   "file": "assets/img/pause.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Two upright bars, cream. Only this one thing, nothing behind it.",
+   "transparent": true
+  }
+ ]
+}

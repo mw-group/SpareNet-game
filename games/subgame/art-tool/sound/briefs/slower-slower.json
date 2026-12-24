@@ -1,0 +1,228 @@
+{
+ "title": "Slower, Slower",
+ "zh": "越拍越慢",
+ "game": "You pat a baby to sleep. You set the beat; her breath follows; it must become slower without her noticing.",
+ "player": "Tired people in the evening, parents, children too.",
+ "mood": "Night, one lamp, very close, quietly funny. The whole game gets softer the longer it lasts; a player should yawn.",
+ "music": [],
+ "effects": [
+  {
+   "name": "pat0",
+   "seconds": 0.3,
+   "often": "thirty times a night",
+   "what": "A hand pats a thick quilt softly. Mother: light and warm.",
+   "zh": "妈妈拍"
+  },
+  {
+   "name": "pat1",
+   "seconds": 0.3,
+   "often": "thirty times a night",
+   "what": "A hand pats a thick quilt softly. Father: thick, low.",
+   "zh": "爸爸拍"
+  },
+  {
+   "name": "pat2",
+   "seconds": 0.3,
+   "often": "thirty times a night",
+   "what": "A hand pats a thick quilt softly. The neighbour on the train, on a coat: careful, dry.",
+   "zh": "邻座拍"
+  },
+  {
+   "name": "pat3",
+   "seconds": 0.3,
+   "often": "thirty times a night",
+   "what": "A hand pats a thick quilt softly. A boy of nine: small, a bit crisp.",
+   "zh": "哥哥拍"
+  },
+  {
+   "name": "pat4",
+   "seconds": 0.3,
+   "often": "thirty times a night",
+   "what": "A hand pats a thick quilt softly. Aunt, on a sleeping bag: a little rustle.",
+   "zh": "姑姑拍"
+  },
+  {
+   "name": "in0",
+   "seconds": 0.3,
+   "often": "every breath",
+   "what": "A baby breathes in, fast breath. Tender, no voice.",
+   "zh": "吸气快"
+  },
+  {
+   "name": "in1",
+   "seconds": 0.42,
+   "often": "every breath",
+   "what": "The same, middle.",
+   "zh": "吸气中"
+  },
+  {
+   "name": "in2",
+   "seconds": 0.56,
+   "often": "every breath",
+   "what": "The same, slow and deep.",
+   "zh": "吸气慢"
+  },
+  {
+   "name": "out0",
+   "seconds": 0.35,
+   "often": "every breath",
+   "what": "Breathing out, fast.",
+   "zh": "呼气快"
+  },
+  {
+   "name": "out1",
+   "seconds": 0.48,
+   "often": "every breath",
+   "what": "Breathing out, middle.",
+   "zh": "呼气中"
+  },
+  {
+   "name": "out2",
+   "seconds": 0.65,
+   "often": "every breath",
+   "what": "Breathing out, slow.",
+   "zh": "呼气慢"
+  },
+  {
+   "name": "hum",
+   "seconds": 8,
+   "often": "all the time, loop",
+   "what": "One very low resting chord without beat; the program swells it with her breath. Loops without a gap.",
+   "zh": "底下的和弦"
+  },
+  {
+   "name": "gasp",
+   "seconds": 0.5,
+   "often": "when she is frightened",
+   "what": "A tiny startled breath. Never a cry.",
+   "zh": "一惊"
+  },
+  {
+   "name": "hic",
+   "seconds": 0.4,
+   "often": "three times in some nights",
+   "what": "A baby's hiccup, funny.",
+   "zh": "打嗝"
+  },
+  {
+   "name": "asleep",
+   "seconds": 4,
+   "often": "once a night",
+   "what": "She is asleep. Falls gently, ends almost unheard.",
+   "zh": "睡着"
+  },
+  {
+   "name": "wake",
+   "seconds": 1,
+   "often": "now and then",
+   "what": "She is wide awake and glad about it.",
+   "zh": "醒了"
+  },
+  {
+   "name": "door",
+   "seconds": 1.1,
+   "often": "once a night",
+   "what": "A door is closed as softly as possible.",
+   "zh": "带上门"
+  },
+  {
+   "name": "stitch",
+   "seconds": 0.3,
+   "often": "four times a night",
+   "what": "A needle draws a thread through cloth.",
+   "zh": "缝一针"
+  },
+  {
+   "name": "done",
+   "seconds": 2,
+   "often": "once a night",
+   "what": "The patch is on.",
+   "zh": "缝好"
+  },
+  {
+   "name": "wheel",
+   "seconds": 0.4,
+   "often": "every second or so on the train",
+   "what": "Two wheels over a rail joint, from inside the carriage. This one helps the player: it must have a clear moment.",
+   "zh": "轮声"
+  },
+  {
+   "name": "steps",
+   "seconds": 2.4,
+   "often": "now and then",
+   "what": "Someone walks fast on the floor above. Clearly faster than the pats.",
+   "zh": "楼上脚步"
+  },
+  {
+   "name": "dog",
+   "seconds": 2.2,
+   "often": "now and then",
+   "what": "A dog scratches at a door, three times.",
+   "zh": "狗挠门"
+  },
+  {
+   "name": "phone",
+   "seconds": 2.4,
+   "often": "now and then",
+   "what": "A telephone hums in a coat pocket.",
+   "zh": "手机震"
+  },
+  {
+   "name": "bridge",
+   "seconds": 2.8,
+   "often": "now and then",
+   "what": "The train over an iron bridge, from inside.",
+   "zh": "过桥"
+  },
+  {
+   "name": "tunnel",
+   "seconds": 2.8,
+   "often": "now and then",
+   "what": "The train enters a tunnel, dull pressure.",
+   "zh": "山洞"
+  },
+  {
+   "name": "piano",
+   "seconds": 2.6,
+   "often": "now and then",
+   "what": "A child practises next door, through a wall, one wrong note.",
+   "zh": "隔壁练琴"
+  },
+  {
+   "name": "boom",
+   "seconds": 2.8,
+   "often": "now and then",
+   "what": "Fireworks far away, only the dull part.",
+   "zh": "远处烟花"
+  },
+  {
+   "name": "rain",
+   "seconds": 3,
+   "often": "now and then",
+   "what": "A gust of rain on a tent, fast drops.",
+   "zh": "帐篷雨"
+  },
+  {
+   "name": "frog",
+   "seconds": 2.8,
+   "often": "now and then",
+   "what": "Two frogs, one asks, one answers, quickly.",
+   "zh": "青蛙"
+  },
+  {
+   "name": "tape",
+   "seconds": 1.8,
+   "often": "now and then",
+   "what": "Packing tape is pulled off and torn.",
+   "zh": "胶带"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A button, almost nothing.",
+   "zh": "按钮"
+  }
+ ],
+ "note": "No music on purpose: any beat of its own would pull the hand along. Disturbing noises are never louder than the pats. All sounds are computed now by sound/make.py."
+}

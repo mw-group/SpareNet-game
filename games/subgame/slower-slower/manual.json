@@ -1,0 +1,77 @@
+{
+ "en": {
+  "goal": "Pat the baby to sleep before the window gets light.",
+  "steps": [
+   "Her breath follows your hand. Pat when her back is lowest.",
+   "Then pat a little later each time, and she slows down with you.",
+   "Her fist shows how much longer you may wait: shut, change nothing; open, a big step is fine. Even pats open it, a shock shuts it.",
+   "At the slowest beat, six calm pats in a row. Then press and hold to draw your hand away."
+  ],
+  "controls": [
+   {
+    "input": "Tap anywhere; Space, left or right Ctrl (A, LT, RT)",
+    "does": "Pat"
+   },
+   {
+    "input": "Esc, P or Start",
+    "does": "Stop"
+   }
+  ],
+  "tips": [
+   "Shocked? Keep the same beat for a while, then go on.",
+   "Noises are faster than you. Look at her back.",
+   "On the train the wheels slow down too. With them she bears more.",
+   "The ring of light can be turned off in the pause."
+  ]
+ },
+ "ja": {
+  "goal": "窓が明るくなるまえに、赤ちゃんを寝かしつけます。",
+  "steps": [
+   "息は、あなたの手についてきます。背中がいちばん低いときに、とん。",
+   "すこしずつ間をあけると、息もゆっくりになります。",
+   "手を見れば、どこまで待てるかわかります。グーならそのまま、パーならぐっと待っていい。おなじ間でたたくとひらき、びっくりするととじます。",
+   "いちばんゆっくりの間で、つづけて六つ。さいごは、おさえたまま手をぬきます。"
+  ],
+  "controls": [
+   {
+    "input": "どこでもタップ。スペース、左右のCtrl（A、LT、RT）",
+    "does": "とん"
+   },
+   {
+    "input": "Esc、P、Start ボタン",
+    "does": "とめる"
+   }
+  ],
+  "tips": [
+   "びっくりさせたら、しばらくおなじ間で。",
+   "ほかの音は、あなたより速い。背中を見て。",
+   "列車では、車輪もゆっくりになります。いっしょなら、もっと待てます。",
+   "光の輪は、一時停止から消せます。"
+  ]
+ },
+ "zh": {
+  "goal": "窗户变亮以前，把她拍睡着。",
+  "steps": [
+   "她的呼吸会跟着你的手。背落到最低时，拍一下。",
+   "一次比一次晚一点点，她也就跟着慢下来。",
+   "拳头告诉你能多等多久：攥着就别变，张开了可以跨一大步。稳稳地拍它会松开，一惊又攥紧。",
+   "到了最慢的拍子连拍六下，最后按住不放，把手慢慢抽出来。"
+  ],
+  "controls": [
+   {
+    "input": "点屏幕任何地方；空格、左右 Ctrl（A、LT、RT）",
+    "does": "拍"
+   },
+   {
+    "input": "Esc、P 或 Start",
+    "does": "停下"
+   }
+  ],
+  "tips": [
+   "惊着了，先照原样稳几下再慢。",
+   "外面的声音都比你快，看她的背。",
+   "火车的轮子也在慢下来，搭着它，她受得住更多。",
+   "呼吸光圈可以在暂停里关掉。"
+  ]
+ }
+}

@@ -1,0 +1,2 @@
+// Sounds are computed by sound/make.py. What each one is for stands in art-tool/sound/briefs/slower-slower.json.
+export const SOUNDS: Record<string, string> = Object.fromEntries(['pat0', 'pat1', 'pat2', 'pat3', 'pat4', 'in0', 'in1', 'in2', 'out0', 'out1', 'out2', 'hum', 'tap', 'gasp', 'hic', 'asleep', 'wake', 'door', 'stitch', 'done', 'wheel', 'steps', 'dog', 'phone', 'bridge', 'tunnel', 'piano', 'boom', 'rain', 'frog', 'tape'].map((n) => [n, `sfx/${n}.wav`]));
