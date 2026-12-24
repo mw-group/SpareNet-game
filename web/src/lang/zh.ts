@@ -1096,7 +1096,7 @@ export const zh: Texts = {
   'staff.noSuchAccount': '没有这个账号。请对方先登录一次。',
   'staff.access': '访问限制',
   'staff.companyAddresses': '允许公司账号登录的地址',
-  'staff.companyAddressesHint': 'IP 地址用逗号分隔，IPv4 和 IPv6 都要写。留空表示不限制。名单必须包含你当前的地址。',
+  'staff.companyAddressesHint': '地址或网段用逗号分隔，例如 203.0.113.5、2001:db8:1:2::/64。IPv6 地址会变，请填 /64 网段。留空表示不限制。名单必须包含你当前的地址。',
   'staff.logAdded': '添加公司账号',
   'staff.logLevel': '修改公司等级',
   'staff.logRemoved': '移除公司账号',

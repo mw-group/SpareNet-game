@@ -195,6 +195,33 @@ async function body(req: Request): Promise<Record<string, unknown>> {
 }
 /** The addresses of a comma-separated list, lower case, without blanks. */
 const ipList = (v: string): string[] => v.toLowerCase().split(/[\s,]+/).filter(Boolean);
+/** An address as bits: 32 for IPv4, 128 for IPv6. Null when it is not an address. */
+function ipBits(ip: string): string | null {
+  const four = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(ip);
+  if (four) return four.slice(1).every((n) => Number(n) <= 255) ? four.slice(1).map((n) => Number(n).toString(2).padStart(8, '0')).join('') : null;
+  if (!/^[0-9a-f:]+$/.test(ip) || !ip.includes(':')) return null;
+  const halves = ip.split('::');
+  if (halves.length > 2) return null;
+  const head = halves[0] ? halves[0].split(':') : [], tail = halves[1] ? halves[1].split(':') : [];
+  const groups = halves.length === 2 ? [...head, ...Array(8 - head.length - tail.length).fill('0'), ...tail] : head;
+  if (groups.length !== 8 || groups.some((g) => !/^[0-9a-f]{1,4}$/.test(g))) return null;
+  return groups.map((g) => parseInt(g, 16).toString(2).padStart(16, '0')).join('');
+}
+/** One entry of the list: a whole address, or a network such as 203.0.113.0/24 or 2001:db8:1:2::/64. Null when it is neither. */
+function ipRange(entry: string): { bits: string; length: number } | null {
+  const [address, size, more] = entry.split('/');
+  const bits = ipBits(address ?? '');
+  if (!bits || more !== undefined) return null;
+  if (size === undefined) return { bits, length: bits.length };
+  const length = Number(size);
+  return /^\d{1,3}$/.test(size) && length >= 8 && length <= bits.length ? { bits, length } : null;
+}
+/** Whether an address is one of the listed addresses or inside one of the listed networks. */
+export function ipListed(ip: string | null, list: string[]): boolean {
+  const bits = ip ? ipBits(ip.toLowerCase()) : null;
+  if (!bits) return false;
+  return list.some((entry) => { const r = ipRange(entry); return !!r && r.bits.length === bits.length && r.bits.slice(0, r.length) === bits.slice(0, r.length); });
+}
 const str = (v: unknown, max: number): string => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
 /** The size a game was designed for; a game that names none has the standard of its orientation. */
@@ -333,7 +360,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   /** Company accounts may be tied to the company's own addresses. With an empty list any address will do. */
   const adminIpOk = async () => {
     const list = ipList(String((await db.get(`select value from settings where key = 'admin_ips'`))?.value ?? ''));
-    return list.length === 0 || (!!ip && list.includes(ip.toLowerCase()));
+    return list.length === 0 || ipListed(ip, list);
   };
   // From another address a company account counts as signed out.
   const user = me && !me.banned_at && (me.role !== 'admin' || await adminIpOk()) ? me : undefined;
@@ -1278,9 +1305,9 @@ async function route(req: Request, deps: Deps): Promise<Response> {
         need(value !== '' && Number.isFinite(n) && n >= (d.min ?? -Infinity) && n <= (d.max ?? Infinity), 400, 'bad_settings', `${key} must be a number between ${d.min} and ${d.max}.`);
       } else if (d.kind === 'ips') {
         const list = ipList(String(raw ?? ''));
-        need(list.every((a) => /^[0-9a-f.:]{2,45}$/.test(a)) && list.length <= 50, 400, 'bad_settings', `${key} is a list of addresses separated by commas.`);
+        need(list.every((a) => ipRange(a)) && list.length <= 50, 400, 'bad_settings', `${key} is a list of addresses or networks separated by commas.`);
         // Never let the list shut out the person who is saving it.
-        need(list.length === 0 || !ip || list.includes(ip.toLowerCase()), 400, 'own_ip', `The list must contain the address you are on now (${ip}).`);
+        need(list.length === 0 || !ip || ipListed(ip, list), 400, 'own_ip', `The list must contain the address you are on now (${ip}).`);
         changes.push([key, list.join(',')]);
         continue;
       } else {

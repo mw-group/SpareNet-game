@@ -1095,7 +1095,7 @@ export const en = {
   'staff.noSuchAccount': 'No such account. The person signs in once first.',
   'staff.access': 'Access',
   'staff.companyAddresses': 'Addresses company accounts may come from',
-  'staff.companyAddressesHint': 'IP addresses separated by commas, IPv4 and IPv6. Empty means any address. The list must contain the address you are on.',
+  'staff.companyAddressesHint': 'Addresses or networks separated by commas, such as 203.0.113.5 or 2001:db8:1:2::/64. IPv6 addresses change, so list the /64 network. Empty means any address. The list must contain the address you are on.',
   'staff.logAdded': 'Company account added',
   'staff.logLevel': 'Company level changed',
   'staff.logRemoved': 'Company account removed',

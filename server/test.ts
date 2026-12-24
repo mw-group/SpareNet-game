@@ -784,4 +784,11 @@ test('company accounts can be tied to the company addresses; the list cannot shu
   assert.equal((await call('GET', '/api/me', undefined, boss, from('203.0.113.9'))).body.user, null);
   assert.equal((await call('POST', '/api/auth/dev-login', { email: 'admin@dev.local' }, undefined, from('203.0.113.9'))).status, 403);
   assert.equal((await call('GET', '/api/me', undefined, nova, from('203.0.113.9'))).body.user.email, 'nova@dev.local');
+  // A network can be listed too: home and office IPv6 addresses change inside their network.
+  assert.equal((await call('POST', '/api/admin/settings', { values: { admin_ips: '198.51.100.0/24, 2001:db8:aa:bb::/64' } }, boss, from('198.51.100.1'))).status, 200);
+  assert.equal((await call('GET', '/api/admin/overview', undefined, boss, from('198.51.100.77'))).status, 200);
+  assert.equal((await call('GET', '/api/admin/overview', undefined, boss, from('2001:db8:aa:bb:1234:5678:9abc:def0'))).status, 200);
+  assert.equal((await call('GET', '/api/admin/overview', undefined, boss, from('2001:db8:aa:bc::1'))).status, 401);
+  assert.equal((await call('GET', '/api/admin/overview', undefined, boss, from('198.51.101.1'))).status, 401);
+  assert.equal((await call('POST', '/api/admin/settings', { values: { admin_ips: '198.51.100.0/2' } }, boss, from('198.51.100.1'))).status, 400);
 });
