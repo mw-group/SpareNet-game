@@ -3,19 +3,19 @@
   "zh": "一副盔甲四个人",
   "game": "Four children share one suit of armour and pass the pieces round while a list says who will be hit next.",
   "player": "Anybody from eight up, on a phone or a computer, two minutes at a time.",
-  "mood": "A very small brass band that takes itself seriously. Funny, warm, never threatening.",
+  "mood": "Four children who take themselves very seriously as knights. Funny, warm, a bit clumsy, never threatening.",
   "music": [
     {
       "name": "march",
       "seconds": 37,
-      "what": "A little parade march for a tuba, a trumpet and plucked strings, 104 beats a minute, F major, a bit clumsy. No seam.",
-      "zh": "小小的进行曲，有点笨拙"
+      "what": "Marching out proudly in a suit that is too big: brisk, solemn and a little out of step. One smiles. No seam.",
+      "zh": "神气又有点笨拙的行进"
     },
     {
       "name": "fire",
       "seconds": 24,
-      "what": "A camp fire crackles, crickets, a few plucked notes with long gaps. No seam.",
-      "zh": "篝火、蛐蛐，偶尔拨几下弦"
+      "what": "Evening at the camp: fire, crickets, tired and content, long gaps. No seam.",
+      "zh": "篝火、蛐蛐，累了但很踏实"
     }
   ],
   "effects": [
@@ -142,7 +142,7 @@
       "name": "mend",
       "seconds": 0.9,
       "often": "now and then",
-      "what": "A thread is pulled through, four rising notes.",
+      "what": "Something torn is whole again, getting brighter.",
       "zh": "补上了"
     },
     {
@@ -156,14 +156,14 @@
       "name": "win",
       "seconds": 2,
       "often": "once every two minutes",
-      "what": "The brass band is proud.",
+      "what": "All four are proud, far too proud.",
       "zh": "赢了"
     },
     {
       "name": "lose",
       "seconds": 1.7,
       "often": "now and then",
-      "what": "Three falling notes and everybody sits down.",
+      "what": "A small sigh downwards and everybody sits down.",
       "zh": "一起坐下"
     },
     {
@@ -191,7 +191,7 @@
       "name": "end",
       "seconds": 5,
       "often": "once",
-      "what": "The whole little band plays the last line of the march.",
+      "what": "Coming home: the pride of the march, slower and warmer.",
       "zh": "结尾"
     }
   ]
