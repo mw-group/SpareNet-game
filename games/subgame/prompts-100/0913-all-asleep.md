@@ -10,22 +10,22 @@
   "minutes_per_round": 5,
   "hours_total": 2.2,
   "curve": [
-    {"stage": 1, "minutes": 3, "power": 87, "challenge": 56, "income": 4, "spend": 0, "new": "兔子；同时睡着才过关"},
+    {"stage": 1, "minutes": 3, "power": 86, "challenge": 56, "income": 4, "spend": 0, "new": "兔子；同时睡着才过关"},
     {"stage": 2, "minutes": 7, "power": 103, "challenge": 74, "income": 4, "spend": 5, "new": "狸，睡得最短"},
-    {"stage": 3, "minutes": 11, "power": 128, "challenge": 88, "income": 4, "spend": 5, "new": "鹿，要两镖"},
-    {"stage": 4, "minutes": 17, "power": 128, "challenge": 94, "income": 5, "spend": 5, "new": "羊，哈欠会传染"},
-    {"stage": 5, "minutes": 22, "power": 128, "challenge": 94, "income": 5, "spend": 5, "new": "刺猬，只能斜着吹"},
+    {"stage": 3, "minutes": 11, "power": 129, "challenge": 88, "income": 4, "spend": 5, "new": "鹿，要两镖"},
+    {"stage": 4, "minutes": 17, "power": 129, "challenge": 94, "income": 5, "spend": 5, "new": "羊，哈欠会传染"},
+    {"stage": 5, "minutes": 22, "power": 129, "challenge": 94, "income": 5, "spend": 5, "new": "刺猬，只能斜着吹"},
     {"stage": 6, "minutes": 29, "power": 139, "challenge": 104, "income": 5, "spend": 5, "new": "猫头鹰，醒来会叫"},
     {"stage": 7, "minutes": 37, "power": 145, "challenge": 111, "income": 5, "spend": 5, "new": "熊，呼噜吵人"},
     {"stage": 8, "minutes": 46, "power": 153, "challenge": 133, "income": 5, "spend": 5, "new": "七种动物都来"},
-    {"stage": 9, "minutes": 50, "power": 206, "challenge": 133, "income": 4, "spend": 5, "new": "冷夜：每只少睡一拍"},
-    {"stage": 10, "minutes": 56, "power": 206, "challenge": 133, "income": 4, "spend": 5, "new": "冷夜里的狸"},
-    {"stage": 11, "minutes": 62, "power": 206, "challenge": 133, "income": 4, "spend": 0, "new": "冷夜里的鹿"},
-    {"stage": 12, "minutes": 71, "power": 206, "challenge": 133, "income": 5, "spend": 5, "new": "冷夜里的羊，成了宝贝"},
-    {"stage": 13, "minutes": 80, "power": 206, "challenge": 133, "income": 5, "spend": 5, "new": "冷夜里的刺丛"},
-    {"stage": 14, "minutes": 90, "power": 206, "challenge": 133, "income": 5, "spend": 5, "new": "冷夜里的猫头鹰"},
-    {"stage": 15, "minutes": 102, "power": 206, "challenge": 133, "income": 5, "spend": 5, "new": "冷夜里的呼噜"},
-    {"stage": 16, "minutes": 115, "power": 206, "challenge": 144, "income": 5, "spend": 5, "new": "最冷的一晚，回家"}
+    {"stage": 9, "minutes": 50, "power": 153, "challenge": 133, "income": 4, "spend": 5, "new": "冷夜：每只少睡一拍"},
+    {"stage": 10, "minutes": 56, "power": 153, "challenge": 133, "income": 4, "spend": 5, "new": "冷夜里的狸"},
+    {"stage": 11, "minutes": 62, "power": 153, "challenge": 133, "income": 4, "spend": 0, "new": "冷夜里的鹿"},
+    {"stage": 12, "minutes": 71, "power": 153, "challenge": 133, "income": 5, "spend": 5, "new": "冷夜里的羊，成了宝贝"},
+    {"stage": 13, "minutes": 80, "power": 153, "challenge": 133, "income": 5, "spend": 5, "new": "冷夜里的刺丛"},
+    {"stage": 14, "minutes": 90, "power": 153, "challenge": 133, "income": 5, "spend": 5, "new": "冷夜里的猫头鹰"},
+    {"stage": 15, "minutes": 102, "power": 153, "challenge": 133, "income": 5, "spend": 5, "new": "冷夜里的呼噜"},
+    {"stage": 16, "minutes": 115, "power": 158, "challenge": 144, "income": 5, "spend": 5, "new": "最冷的一晚，回家"}
   ]
 }
 ```
@@ -44,7 +44,7 @@
 
 ### 一句话
 
-打中一只很容易，让七只同时闭着眼，得算好谁先睡、谁最后睡。
+打中一只很容易，让七只同时闭着眼，得算好谁先睡、谁最后睡。竹筒每次都吹得中，考的是次序，不是手快。
 
 ### 核心玩法
 
@@ -109,7 +109,7 @@
 
 工具只活一晚，留下来的是眼力。先学会“前面的先睡，后面的才够得着”，再学“短的后睡”，再学“吵的先哄、羊放中间”。护身每晚从头挑，挑得好坏差很多，看下面的表。
 
-“要求”按每晚最重的一片算：动物的分量加起来，乘以冷的程度。分量是兔 1，羊 1.2，狸和刺 1.5，鸮 1.8，鹿 2，熊 2.5，每冷一度多一成二，再乘十。“能力”是要求乘以（0.85 加上 0.7 倍的“一般和手生第一次就过的平均”），不往回掉。时间包括重来。
+“要求”按每晚最重的一片算：动物的分量加起来，乘以冷的程度。分量是兔 1，羊 1.2，狸和刺 1.5，鸮 1.8，鹿 2，熊 2.5，每冷一度多一成二，再乘十。“能力”是那一晚自己的分量乘以（0.85 加上 0.7 倍的“一般和手生第一次就过的平均”），不往回掉。时间包括重来。
 
 ### 数据设计
 
@@ -151,7 +151,7 @@
 | 冷夜 7 | 93／63／7 | 3.1/5 | 30／3 | 0 |
 | 冷夜 8 | 100／63／7 | 3.2/5 | 30／0 | 0 |
 
-- “一声没醒”是说整晚没有一只睡着的又醒过来。这枚章会玩的多半拿得到，一般的四晚里一晚，只吹最近的几乎拿不到。
+- “一声没醒”是说整晚没有一只睡着的又醒过来。这枚章，头八晚会玩的多半拿得到，一般的第 3 到 6 晚四回里有一回，只吹最近的几乎拿不到。
 - 只吹最近的，头一晚能过，第二晚六成，之后越来越低，冷夜第 7、8 晚是 0。
 - 手生的在最冷的一晚平均要 3.2 次，最多 5 次。
 
