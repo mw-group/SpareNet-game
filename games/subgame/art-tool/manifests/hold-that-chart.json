@@ -4,780 +4,1121 @@
   {
    "name": "tang",
    "file": "assets/art/tang.png",
-   "size": "440x480",
+   "size": [
+    440,
+    480
+   ],
    "prompt": "From the front, down to the chest, the lower edge is straight: the editor: stout, big brown moustache, green eye shade on a black band, white shirt, black braces, red tie. Looks friendly."
   },
   {
    "name": "tang_ok",
    "file": "assets/art/tang_ok.png",
-   "size": "440x480",
+   "size": [
+    440,
+    480
+   ],
    "prompt": "From the front, down to the chest, the lower edge is straight: the editor: stout, big brown moustache, green eye shade on a black band, white shirt, black braces, red tie. Laughs with closed eyes.",
    "ref": "tang",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "tang_hm",
    "file": "assets/art/tang_hm.png",
-   "size": "440x480",
+   "size": [
+    440,
+    480
+   ],
    "prompt": "From the front, down to the chest, the lower edge is straight: the editor: stout, big brown moustache, green eye shade on a black band, white shirt, black braces, red tie. Doubts: brows together, mouth down.",
    "ref": "tang",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "fish",
    "file": "assets/art/fish.png",
-   "size": "440x480",
+   "size": [
+    440,
+    480
+   ],
    "prompt": "From the front, down to the chest, the lower edge is straight: the young reporter: black tousled hair with one lock standing up, big round glasses, a pencil behind the ear, blue jacket, red tie. Looks friendly."
   },
   {
    "name": "fish_ok",
    "file": "assets/art/fish_ok.png",
-   "size": "440x480",
+   "size": [
+    440,
+    480
+   ],
    "prompt": "From the front, down to the chest, the lower edge is straight: the young reporter: black tousled hair with one lock standing up, big round glasses, a pencil behind the ear, blue jacket, red tie. Laughs with closed eyes.",
    "ref": "fish",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "fish_hm",
    "file": "assets/art/fish_hm.png",
-   "size": "440x480",
+   "size": [
+    440,
+    480
+   ],
    "prompt": "From the front, down to the chest, the lower edge is straight: the young reporter: black tousled hair with one lock standing up, big round glasses, a pencil behind the ear, blue jacket, red tie. Doubts: brows together, mouth down.",
    "ref": "fish",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "qi",
    "file": "assets/art/qi.png",
-   "size": "440x480",
+   "size": [
+    440,
+    480
+   ],
    "prompt": "From the front, down to the chest, the lower edge is straight: the typesetter: older woman, grey bun, half-moon glasses, dark blue dress, cream apron. Looks friendly."
   },
   {
    "name": "qi_ok",
    "file": "assets/art/qi_ok.png",
-   "size": "440x480",
+   "size": [
+    440,
+    480
+   ],
    "prompt": "From the front, down to the chest, the lower edge is straight: the typesetter: older woman, grey bun, half-moon glasses, dark blue dress, cream apron. Laughs with closed eyes.",
    "ref": "qi",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "qi_hm",
    "file": "assets/art/qi_hm.png",
-   "size": "440x480",
+   "size": [
+    440,
+    480
+   ],
    "prompt": "From the front, down to the chest, the lower edge is straight: the typesetter: older woman, grey bun, half-moon glasses, dark blue dress, cream apron. Doubts: brows together, mouth down.",
    "ref": "qi",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "boss",
    "file": "assets/art/boss.png",
-   "size": "440x480",
+   "size": [
+    440,
+    480
+   ],
    "prompt": "From the front, down to the chest, the lower edge is straight: the owner of the paper: tall black top hat with a red band, white moustache, black coat, red bow tie. Looks friendly."
   },
   {
    "name": "boss_ok",
    "file": "assets/art/boss_ok.png",
-   "size": "440x480",
+   "size": [
+    440,
+    480
+   ],
    "prompt": "From the front, down to the chest, the lower edge is straight: the owner of the paper: tall black top hat with a red band, white moustache, black coat, red bow tie. Laughs with closed eyes.",
    "ref": "boss",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "boss_hm",
    "file": "assets/art/boss_hm.png",
-   "size": "440x480",
+   "size": [
+    440,
+    480
+   ],
    "prompt": "From the front, down to the chest, the lower edge is straight: the owner of the paper: tall black top hat with a red band, white moustache, black coat, red bow tie. Doubts: brows together, mouth down.",
    "ref": "boss",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "n0",
    "file": "assets/art/n0.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a stout fishmonger with a blue spotted headscarf, sea-green dress, a small fish in the hand. Stands and looks."
   },
   {
    "name": "n0_ok",
    "file": "assets/art/n0_ok.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a stout fishmonger with a blue spotted headscarf, sea-green dress, a small fish in the hand. Laughs, content.",
    "ref": "n0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "n0_huh",
    "file": "assets/art/n0_huh.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a stout fishmonger with a blue spotted headscarf, sea-green dress, a small fish in the hand. Taken in: wide eyes, small open mouth, hands raised to the shoulders.",
    "ref": "n0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "h0",
    "file": "assets/art/h0.png",
-   "size": "192x192",
+   "size": [
+    192,
+    192
+   ],
    "prompt": "Only the head, readable at 40 pixels: a stout fishmonger with a blue spotted headscarf, sea-green dress, a small fish in the hand.",
    "ref": "n0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "n1",
    "file": "assets/art/n1.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a postman with a dark blue cap with red band, moustache, brown shoulder bag. Stands and looks."
   },
   {
    "name": "n1_ok",
    "file": "assets/art/n1_ok.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a postman with a dark blue cap with red band, moustache, brown shoulder bag. Laughs, content.",
    "ref": "n1",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "n1_huh",
    "file": "assets/art/n1_huh.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a postman with a dark blue cap with red band, moustache, brown shoulder bag. Taken in: wide eyes, small open mouth, hands raised to the shoulders.",
    "ref": "n1",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "h1",
    "file": "assets/art/h1.png",
-   "size": "192x192",
+   "size": [
+    192,
+    192
+   ],
    "prompt": "Only the head, readable at 40 pixels: a postman with a dark blue cap with red band, moustache, brown shoulder bag.",
    "ref": "n1",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "n2",
    "file": "assets/art/n2.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a teacher with a black bun, round glasses, wine-red dress, a red book under the arm. Stands and looks."
   },
   {
    "name": "n2_ok",
    "file": "assets/art/n2_ok.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a teacher with a black bun, round glasses, wine-red dress, a red book under the arm. Laughs, content.",
    "ref": "n2",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "n2_huh",
    "file": "assets/art/n2_huh.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a teacher with a black bun, round glasses, wine-red dress, a red book under the arm. Taken in: wide eyes, small open mouth, hands raised to the shoulders.",
    "ref": "n2",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "h2",
    "file": "assets/art/h2.png",
-   "size": "192x192",
+   "size": [
+    192,
+    192
+   ],
    "prompt": "Only the head, readable at 40 pixels: a teacher with a black bun, round glasses, wine-red dress, a red book under the arm.",
    "ref": "n2",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "n3",
    "file": "assets/art/n3.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a round baker with a white cap and white smock. Stands and looks."
   },
   {
    "name": "n3_ok",
    "file": "assets/art/n3_ok.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a round baker with a white cap and white smock. Laughs, content.",
    "ref": "n3",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "n3_huh",
    "file": "assets/art/n3_huh.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a round baker with a white cap and white smock. Taken in: wide eyes, small open mouth, hands raised to the shoulders.",
    "ref": "n3",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "h3",
    "file": "assets/art/h3.png",
-   "size": "192x192",
+   "size": [
+    192,
+    192
+   ],
    "prompt": "Only the head, readable at 40 pixels: a round baker with a white cap and white smock.",
    "ref": "n3",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "n4",
    "file": "assets/art/n4.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a painter with brown skin, black beard, red beret, sand-coloured smock, red bow. Stands and looks."
   },
   {
    "name": "n4_ok",
    "file": "assets/art/n4_ok.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a painter with brown skin, black beard, red beret, sand-coloured smock, red bow. Laughs, content.",
    "ref": "n4",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "n4_huh",
    "file": "assets/art/n4_huh.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a painter with brown skin, black beard, red beret, sand-coloured smock, red bow. Taken in: wide eyes, small open mouth, hands raised to the shoulders.",
    "ref": "n4",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "h4",
    "file": "assets/art/h4.png",
-   "size": "192x192",
+   "size": [
+    192,
+    192
+   ],
    "prompt": "Only the head, readable at 40 pixels: a painter with brown skin, black beard, red beret, sand-coloured smock, red bow.",
    "ref": "n4",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "n5",
    "file": "assets/art/n5.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a farmer with a wide straw hat, green shirt, braces. Stands and looks."
   },
   {
    "name": "n5_ok",
    "file": "assets/art/n5_ok.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a farmer with a wide straw hat, green shirt, braces. Laughs, content.",
    "ref": "n5",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "n5_huh",
    "file": "assets/art/n5_huh.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a farmer with a wide straw hat, green shirt, braces. Taken in: wide eyes, small open mouth, hands raised to the shoulders.",
    "ref": "n5",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "h5",
    "file": "assets/art/h5.png",
-   "size": "192x192",
+   "size": [
+    192,
+    192
+   ],
    "prompt": "Only the head, readable at 40 pixels: a farmer with a wide straw hat, green shirt, braces.",
    "ref": "n5",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "n6",
    "file": "assets/art/n6.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a grandmother with white bun, half-moon glasses, violet dress, red shawl. Stands and looks."
   },
   {
    "name": "n6_ok",
    "file": "assets/art/n6_ok.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a grandmother with white bun, half-moon glasses, violet dress, red shawl. Laughs, content.",
    "ref": "n6",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "n6_huh",
    "file": "assets/art/n6_huh.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a grandmother with white bun, half-moon glasses, violet dress, red shawl. Taken in: wide eyes, small open mouth, hands raised to the shoulders.",
    "ref": "n6",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "h6",
    "file": "assets/art/h6.png",
-   "size": "192x192",
+   "size": [
+    192,
+    192
+   ],
    "prompt": "Only the head, readable at 40 pixels: a grandmother with white bun, half-moon glasses, violet dress, red shawl.",
    "ref": "n6",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "n7",
    "file": "assets/art/n7.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a girl with brown skin and two long black braids, red dress. Stands and looks."
   },
   {
    "name": "n7_ok",
    "file": "assets/art/n7_ok.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a girl with brown skin and two long black braids, red dress. Laughs, content.",
    "ref": "n7",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "n7_huh",
    "file": "assets/art/n7_huh.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a girl with brown skin and two long black braids, red dress. Taken in: wide eyes, small open mouth, hands raised to the shoulders.",
    "ref": "n7",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "h7",
    "file": "assets/art/h7.png",
-   "size": "192x192",
+   "size": [
+    192,
+    192
+   ],
    "prompt": "Only the head, readable at 40 pixels: a girl with brown skin and two long black braids, red dress.",
    "ref": "n7",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "n8",
    "file": "assets/art/n8.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a ferryman with a dark blue cap and grey beard, blue jersey. Stands and looks."
   },
   {
    "name": "n8_ok",
    "file": "assets/art/n8_ok.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a ferryman with a dark blue cap and grey beard, blue jersey. Laughs, content.",
    "ref": "n8",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "n8_huh",
    "file": "assets/art/n8_huh.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a ferryman with a dark blue cap and grey beard, blue jersey. Taken in: wide eyes, small open mouth, hands raised to the shoulders.",
    "ref": "n8",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "h8",
    "file": "assets/art/h8.png",
-   "size": "192x192",
+   "size": [
+    192,
+    192
+   ],
    "prompt": "Only the head, readable at 40 pixels: a ferryman with a dark blue cap and grey beard, blue jersey.",
    "ref": "n8",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "n9",
    "file": "assets/art/n9.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a seamstress with red curls, green dress, sand-coloured shawl. Stands and looks."
   },
   {
    "name": "n9_ok",
    "file": "assets/art/n9_ok.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a seamstress with red curls, green dress, sand-coloured shawl. Laughs, content.",
    "ref": "n9",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "n9_huh",
    "file": "assets/art/n9_huh.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a seamstress with red curls, green dress, sand-coloured shawl. Taken in: wide eyes, small open mouth, hands raised to the shoulders.",
    "ref": "n9",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "h9",
    "file": "assets/art/h9.png",
-   "size": "192x192",
+   "size": [
+    192,
+    192
+   ],
    "prompt": "Only the head, readable at 40 pixels: a seamstress with red curls, green dress, sand-coloured shawl.",
    "ref": "n9",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "n10",
    "file": "assets/art/n10.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a clerk, bald with brown hair at the sides, round glasses, grey suit, red tie. Stands and looks."
   },
   {
    "name": "n10_ok",
    "file": "assets/art/n10_ok.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a clerk, bald with brown hair at the sides, round glasses, grey suit, red tie. Laughs, content.",
    "ref": "n10",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "n10_huh",
    "file": "assets/art/n10_huh.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a clerk, bald with brown hair at the sides, round glasses, grey suit, red tie. Taken in: wide eyes, small open mouth, hands raised to the shoulders.",
    "ref": "n10",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "h10",
    "file": "assets/art/h10.png",
-   "size": "192x192",
+   "size": [
+    192,
+    192
+   ],
    "prompt": "Only the head, readable at 40 pixels: a clerk, bald with brown hair at the sides, round glasses, grey suit, red tie.",
    "ref": "n10",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "n11",
    "file": "assets/art/n11.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a schoolboy with a side parting, sand-coloured jacket, red tie. Stands and looks."
   },
   {
    "name": "n11_ok",
    "file": "assets/art/n11_ok.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a schoolboy with a side parting, sand-coloured jacket, red tie. Laughs, content.",
    "ref": "n11",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "n11_huh",
    "file": "assets/art/n11_huh.png",
-   "size": "300x540",
+   "size": [
+    300,
+    540
+   ],
    "prompt": "Whole figure from the front, short and simple, feet on the lower edge: a schoolboy with a side parting, sand-coloured jacket, red tie. Taken in: wide eyes, small open mouth, hands raised to the shoulders.",
    "ref": "n11",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "h11",
    "file": "assets/art/h11.png",
-   "size": "192x192",
+   "size": [
+    192,
+    192
+   ],
    "prompt": "Only the head, readable at 40 pixels: a schoolboy with a side parting, sand-coloured jacket, red tie.",
    "ref": "n11",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "room",
    "file": "assets/art/room.png",
-   "size": "1280x720",
-   "prompt": "The office of a small-town paper: pale blue board wall, two windows with the roofs of the town in evening light, at the right a big blue-grey printing press with rollers, a ribbon of paper and a black wheel. At the bottom a brown wooden desk over the whole width. Calm: paper and people stand in front."
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The office of a small-town paper: pale blue board wall, two windows with the roofs of the town in evening light, at the right a big blue-grey printing press with rollers, a ribbon of paper and a black wheel. At the bottom a brown wooden desk over the whole width. Calm: paper and people stand in front.",
+   "transparent": false
   },
   {
    "name": "pages",
    "file": "assets/art/pages.png",
-   "size": "1280x720",
-   "prompt": "A wall pasted all over with old newspaper pages in pale brown, slightly crooked, with unreadable grey lines. Very quiet, dark writing and light sheets lie on it."
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A wall pasted all over with old newspaper pages in pale brown, slightly crooked, with unreadable grey lines. Very quiet, dark writing and light sheets lie on it.",
+   "transparent": false
   },
   {
    "name": "street",
    "file": "assets/art/street.png",
-   "size": "1280x720",
-   "prompt": "A brick wall in warm evening colour with a lit shop window at both edges, at the bottom a blue-grey pavement. The middle stays free for a notice board."
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A brick wall in warm evening colour with a lit shop window at both edges, at the bottom a blue-grey pavement. The middle stays free for a notice board.",
+   "transparent": false
   },
   {
    "name": "board",
    "file": "assets/art/board.png",
-   "size": "1350x705",
-   "prompt": "A wooden notice board on two legs, empty."
+   "size": [
+    1350,
+    705
+   ],
+   "prompt": "A wooden notice board on two legs, empty.",
+   "transparent": true
   },
   {
    "name": "paper",
    "file": "assets/art/paper.png",
-   "size": "1320x915",
-   "prompt": "A big sheet of newsprint with uneven edges; below the headline two thin ink lines over the whole width, exactly here. Otherwise empty."
+   "size": [
+    1320,
+    915
+   ],
+   "prompt": "A big sheet of newsprint with uneven edges; below the headline two thin ink lines over the whole width, exactly here. Otherwise empty.",
+   "transparent": true
   },
   {
    "name": "poster",
    "file": "assets/art/poster.png",
-   "size": "1400x1040",
+   "size": [
+    1400,
+    1040
+   ],
    "prompt": "A big sheet of newsprint, empty.",
    "ref": "paper",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "sheet",
    "file": "assets/art/sheet.png",
-   "size": "840x600",
+   "size": [
+    840,
+    600
+   ],
    "prompt": "A sheet of newsprint, empty."
   },
   {
    "name": "tall",
    "file": "assets/art/tall.png",
-   "size": "560x660",
+   "size": [
+    560,
+    660
+   ],
    "prompt": "An upright sheet of newsprint, empty."
   },
   {
    "name": "tile",
    "file": "assets/art/tile.png",
-   "size": "380x380",
+   "size": [
+    380,
+    380
+   ],
    "prompt": "A small square sheet of newsprint, empty."
   },
   {
    "name": "tile_off",
    "file": "assets/art/tile_off.png",
-   "size": "380x380",
+   "size": [
+    380,
+    380
+   ],
    "prompt": "The same sheet in shadow: not yet.",
    "ref": "tile",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "plate",
    "file": "assets/art/plate.png",
-   "size": "1350x90",
+   "size": [
+    1350,
+    90
+   ],
    "prompt": "A long dark strip with round corners, empty."
   },
   {
    "name": "bar",
    "file": "assets/art/bar.png",
-   "size": "1280x74",
+   "size": [
+    1280,
+    74
+   ],
    "prompt": "A dark bar across the whole top with a red line below."
   },
   {
    "name": "say",
    "file": "assets/art/say.png",
-   "size": "600x380",
+   "size": [
+    600,
+    380
+   ],
    "prompt": "A cream speech bubble, tail at the lower left. Empty."
   },
   {
    "name": "btn_main",
    "file": "assets/art/btn_main.png",
-   "size": "800x240",
+   "size": [
+    800,
+    240
+   ],
    "prompt": "A wide brick red button with round corners and dry brush streaks. Empty: words go on it."
   },
   {
    "name": "btn_main_on",
    "file": "assets/art/btn_main_on.png",
-   "size": "800x240",
+   "size": [
+    800,
+    240
+   ],
    "prompt": "A wide brick red button with round corners and dry brush streaks, with a cream rim: chosen. Empty: words go on it.",
    "ref": "btn_main",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "btn_good",
    "file": "assets/art/btn_good.png",
-   "size": "800x240",
+   "size": [
+    800,
+    240
+   ],
    "prompt": "A wide river blue button with round corners and dry brush streaks. Empty: words go on it.",
    "ref": "btn_main",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "btn_good_on",
    "file": "assets/art/btn_good_on.png",
-   "size": "800x240",
+   "size": [
+    800,
+    240
+   ],
    "prompt": "A wide river blue button with round corners and dry brush streaks, with a cream rim: chosen. Empty: words go on it.",
    "ref": "btn_good",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "btn_side",
    "file": "assets/art/btn_side.png",
-   "size": "800x240",
+   "size": [
+    800,
+    240
+   ],
    "prompt": "A wide dark ink-grey button with round corners and dry brush streaks. Empty: words go on it.",
    "ref": "btn_main",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "btn_side_on",
    "file": "assets/art/btn_side_on.png",
-   "size": "800x240",
+   "size": [
+    800,
+    240
+   ],
    "prompt": "A wide dark ink-grey button with round corners and dry brush streaks, with a cream rim: chosen. Empty: words go on it.",
    "ref": "btn_side",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "ask",
    "file": "assets/art/ask.png",
-   "size": "400x192",
+   "size": [
+    400,
+    192
+   ],
    "prompt": "A small light paper slip, empty."
   },
   {
    "name": "ask_on",
    "file": "assets/art/ask_on.png",
-   "size": "400x192",
+   "size": [
+    400,
+    192
+   ],
    "prompt": "Only a red frame round the slip."
   },
   {
    "name": "ask_off",
    "file": "assets/art/ask_off.png",
-   "size": "400x192",
+   "size": [
+    400,
+    192
+   ],
    "prompt": "The same slip, greyish: already asked.",
    "ref": "ask",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "sw",
    "file": "assets/art/sw.png",
-   "size": "1040x160",
+   "size": [
+    1040,
+    160
+   ],
    "prompt": "The ground of a two-way switch: long, round ends, sand colour."
   },
   {
    "name": "sw_a",
    "file": "assets/art/sw_a.png",
-   "size": "512x140",
+   "size": [
+    512,
+    140
+   ],
    "prompt": "The dark piece that slides in it, half as long."
   },
   {
    "name": "sw_on",
    "file": "assets/art/sw_on.png",
-   "size": "1040x160",
+   "size": [
+    1040,
+    160
+   ],
    "prompt": "Only a red line round the switch."
   },
   {
    "name": "grip_up",
    "file": "assets/art/grip_up.png",
-   "size": "156x184",
+   "size": [
+    156,
+    184
+   ],
    "prompt": "A red handle with a white arrow up and one down."
   },
   {
    "name": "grip_side",
    "file": "assets/art/grip_side.png",
-   "size": "184x156",
+   "size": [
+    184,
+    156
+   ],
    "prompt": "A red handle with a white arrow left and one right.",
    "ref": "grip_up",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "grip_on",
    "file": "assets/art/grip_on.png",
-   "size": "200x200",
+   "size": [
+    200,
+    200
+   ],
    "prompt": "Only a dark ring."
   },
   {
    "name": "hatch",
    "file": "assets/art/hatch.png",
-   "size": "1110x600",
-   "prompt": "Transparent: fine slanting hatching and specks in the colour of the paper. Laid over bars and lines it makes them look printed."
+   "size": [
+    1110,
+    600
+   ],
+   "prompt": "Transparent: fine slanting hatching and specks in the colour of the paper. Laid over bars and lines it makes them look printed.",
+   "transparent": true
   },
   {
    "name": "wedge_a",
    "file": "assets/art/wedge_a.png",
-   "size": "700x700",
+   "size": [
+    700,
+    700
+   ],
    "prompt": "One twentieth of a thick ring, at the top just right of the middle, brick red."
   },
   {
    "name": "wedge_b",
    "file": "assets/art/wedge_b.png",
-   "size": "700x700",
+   "size": [
+    700,
+    700
+   ],
    "prompt": "The same piece in pale sand.",
    "ref": "wedge_a",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "hand_up",
    "file": "assets/art/hand_up.png",
-   "size": "236x300",
+   "size": [
+    236,
+    300
+   ],
    "prompt": "The simple red figure of a person who raises a hand."
   },
   {
    "name": "hand_no",
    "file": "assets/art/hand_no.png",
-   "size": "236x300",
+   "size": [
+    236,
+    300
+   ],
    "prompt": "The same figure in pale sand, hand down.",
    "ref": "hand_up",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "apple",
    "file": "assets/art/apple.png",
-   "size": "400x400",
+   "size": [
+    400,
+    400
+   ],
    "prompt": "A red apple with stem and leaf, stands on the lower edge."
   },
   {
    "name": "house",
    "file": "assets/art/house.png",
-   "size": "400x400",
+   "size": [
+    400,
+    400
+   ],
    "prompt": "A small sand-coloured house with red roof and chimney, stands on the lower edge."
   },
   {
    "name": "bottle",
    "file": "assets/art/bottle.png",
-   "size": "400x400",
+   "size": [
+    400,
+    400
+   ],
    "prompt": "A milk bottle with red cap and blue label, stands on the lower edge."
   },
   {
    "name": "drop",
    "file": "assets/art/drop.png",
-   "size": "160x200",
+   "size": [
+    160,
+    200
+   ],
    "prompt": "A drop of ink in river blue with a light spot."
   },
   {
    "name": "pause",
    "file": "assets/art/pause.png",
-   "size": "144x144",
+   "size": [
+    144,
+    144
+   ],
    "prompt": "A cream disc with two dark bars."
   },
   {
    "name": "lock",
    "file": "assets/art/lock.png",
-   "size": "160x180",
+   "size": [
+    160,
+    180
+   ],
    "prompt": "A sand-brown padlock."
   },
   {
    "name": "hand",
    "file": "assets/art/hand.png",
-   "size": "180x220",
+   "size": [
+    180,
+    220
+   ],
    "prompt": "A hand that points up with one finger, blue cuff."
   },
   {
    "name": "yes",
    "file": "assets/art/yes.png",
-   "size": "144x144",
+   "size": [
+    144,
+    144
+   ],
    "prompt": "A green tick."
   },
   {
    "name": "no",
    "file": "assets/art/no.png",
-   "size": "144x144",
+   "size": [
+    144,
+    144
+   ],
    "prompt": "A red cross."
   },
   {
    "name": "seal",
    "file": "assets/art/seal.png",
-   "size": "220x220",
+   "size": [
+    220,
+    220
+   ],
    "prompt": "A round red rubber stamp with a tick in it, a little worn."
   },
   {
    "name": "seal_off",
    "file": "assets/art/seal_off.png",
-   "size": "220x220",
+   "size": [
+    220,
+    220
+   ],
    "prompt": "Only the pale outline of the stamp.",
    "ref": "seal",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "cell_on",
    "file": "assets/art/cell_on.png",
-   "size": "400x400",
+   "size": [
+    400,
+    400
+   ],
    "prompt": "Only a red frame."
   },
   {
    "name": "row_on",
    "file": "assets/art/row_on.png",
-   "size": "1256x200",
+   "size": [
+    1256,
+    200
+   ],
    "prompt": "Only a red frame, very wide."
   },
   {
    "name": "spot",
    "file": "assets/art/spot.png",
-   "size": "120x120",
+   "size": [
+    120,
+    120
+   ],
    "prompt": "A white disc."
   },
   {
    "name": "huh",
    "file": "assets/art/huh.png",
-   "size": "120x160",
+   "size": [
+    120,
+    160
+   ],
    "prompt": "A red question mark drawn with a brush."
   },
   {
    "name": "confetti",
    "file": "assets/art/confetti.png",
-   "size": "52x36",
+   "size": [
+    52,
+    36
+   ],
    "prompt": "A scrap of paper."
   },
   {
    "name": "frame",
    "file": "assets/art/frame.png",
-   "size": "840x600",
+   "size": [
+    840,
+    600
+   ],
    "prompt": "A narrow gilt picture frame, open in the middle."
   },
   {
    "name": "cover",
    "file": "cover.png",
-   "size": "1280x720",
-   "prompt": "The office. In the middle a big newspaper page with a chart: a low blue bar and a very high red one. A hand pulls the red handle at its axis. Left the young reporter, worried; right the editor, laughing. Room for the title at the top of the page."
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The office. In the middle a big newspaper page with a chart: a low blue bar and a very high red one. A hand pulls the red handle at its axis. Left the young reporter, worried; right the editor, laughing. Room for the title at the top of the page.",
+   "transparent": false
   }
  ]
 }

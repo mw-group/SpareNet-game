@@ -9,7 +9,7 @@
     2560
    ],
    "prompt": "Night sky in deep blue made of torn paper layers, small stars, low hills at the bottom; calm in the middle, where the planet floats.",
-   "fill": true
+   "transparent": false
   },
   {
    "name": "sky1",
@@ -19,9 +19,9 @@
     2560
    ],
    "prompt": "The same sky in violet.",
-   "ref": "assets/art/sky0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
-   "fill": true
+   "ref": "sky0",
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "sky2",
@@ -31,9 +31,9 @@
     2560
    ],
    "prompt": "The same sky in dark teal.",
-   "ref": "assets/art/sky0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
-   "fill": true
+   "ref": "sky0",
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "fruit0",
@@ -42,7 +42,8 @@
     920,
     920
    ],
-   "prompt": "A whole little mandarin, orange, seen from straight above as a perfect circle that fills the picture: matt skin with a few long cut marks and a leaf star in the middle. It will be turned, so no light that gives away what is up."
+   "prompt": "A whole little mandarin, orange, seen from straight above as a perfect circle that fills the picture: matt skin with a few long cut marks and a leaf star in the middle. It will be turned, so no light that gives away what is up.",
+   "transparent": true
   },
   {
    "name": "flesh0",
@@ -52,8 +53,9 @@
     920
    ],
    "prompt": "The same fruit without its peel: soft flesh in a pale tint, pips in a spiral. Same circle.",
-   "ref": "assets/art/fruit0.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "fruit0",
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "fruit1",
@@ -62,7 +64,8 @@
     920,
     920
    ],
-   "prompt": "A whole green plum, seen from straight above as a perfect circle that fills the picture: matt skin with a few long cut marks and a leaf star in the middle. It will be turned, so no light that gives away what is up."
+   "prompt": "A whole green plum, seen from straight above as a perfect circle that fills the picture: matt skin with a few long cut marks and a leaf star in the middle. It will be turned, so no light that gives away what is up.",
+   "transparent": true
   },
   {
    "name": "flesh1",
@@ -72,8 +75,9 @@
     920
    ],
    "prompt": "The same fruit without its peel: soft flesh in a pale tint, pips in a spiral. Same circle.",
-   "ref": "assets/art/fruit1.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "fruit1",
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "fruit2",
@@ -82,7 +86,8 @@
     920,
     920
    ],
-   "prompt": "A whole hawthorn, red, seen from straight above as a perfect circle that fills the picture: matt skin with a few long cut marks and a leaf star in the middle. It will be turned, so no light that gives away what is up."
+   "prompt": "A whole hawthorn, red, seen from straight above as a perfect circle that fills the picture: matt skin with a few long cut marks and a leaf star in the middle. It will be turned, so no light that gives away what is up.",
+   "transparent": true
   },
   {
    "name": "flesh2",
@@ -92,8 +97,9 @@
     920
    ],
    "prompt": "The same fruit without its peel: soft flesh in a pale tint, pips in a spiral. Same circle.",
-   "ref": "assets/art/fruit2.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "fruit2",
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "fruit3",
@@ -102,7 +108,8 @@
     920,
     920
    ],
-   "prompt": "A whole big pomelo, yellow, seen from straight above as a perfect circle that fills the picture: matt skin with a few long cut marks and a leaf star in the middle. It will be turned, so no light that gives away what is up."
+   "prompt": "A whole big pomelo, yellow, seen from straight above as a perfect circle that fills the picture: matt skin with a few long cut marks and a leaf star in the middle. It will be turned, so no light that gives away what is up.",
+   "transparent": true
   },
   {
    "name": "flesh3",
@@ -112,8 +119,9 @@
     920
    ],
    "prompt": "The same fruit without its peel: soft flesh in a pale tint, pips in a spiral. Same circle.",
-   "ref": "assets/art/fruit3.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "fruit3",
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "fruit4",
@@ -122,7 +130,8 @@
     920,
     920
    ],
-   "prompt": "A whole chestnut, brown, seen from straight above as a perfect circle that fills the picture: matt skin with a few long cut marks and a leaf star in the middle. It will be turned, so no light that gives away what is up."
+   "prompt": "A whole chestnut, brown, seen from straight above as a perfect circle that fills the picture: matt skin with a few long cut marks and a leaf star in the middle. It will be turned, so no light that gives away what is up.",
+   "transparent": true
   },
   {
    "name": "flesh4",
@@ -132,8 +141,9 @@
     920
    ],
    "prompt": "The same fruit without its peel: soft flesh in a pale tint, pips in a spiral. Same circle.",
-   "ref": "assets/art/fruit4.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "fruit4",
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "fruit5",
@@ -142,7 +152,8 @@
     920,
     920
    ],
-   "prompt": "A whole pomegranate, dark pink, seen from straight above as a perfect circle that fills the picture: matt skin with a few long cut marks and a leaf star in the middle. It will be turned, so no light that gives away what is up."
+   "prompt": "A whole pomegranate, dark pink, seen from straight above as a perfect circle that fills the picture: matt skin with a few long cut marks and a leaf star in the middle. It will be turned, so no light that gives away what is up.",
+   "transparent": true
   },
   {
    "name": "flesh5",
@@ -152,8 +163,9 @@
     920
    ],
    "prompt": "The same fruit without its peel: soft flesh in a pale tint, pips in a spiral. Same circle.",
-   "ref": "assets/art/fruit5.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "fruit5",
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "fruit6",
@@ -162,7 +174,8 @@
     920,
     920
    ],
-   "prompt": "A whole grape, violet, seen from straight above as a perfect circle that fills the picture: matt skin with a few long cut marks and a leaf star in the middle. It will be turned, so no light that gives away what is up."
+   "prompt": "A whole grape, violet, seen from straight above as a perfect circle that fills the picture: matt skin with a few long cut marks and a leaf star in the middle. It will be turned, so no light that gives away what is up.",
+   "transparent": true
   },
   {
    "name": "flesh6",
@@ -172,8 +185,9 @@
     920
    ],
    "prompt": "The same fruit without its peel: soft flesh in a pale tint, pips in a spiral. Same circle.",
-   "ref": "assets/art/fruit6.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "fruit6",
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "fruit7",
@@ -182,7 +196,8 @@
     920,
     920
    ],
-   "prompt": "A whole ice pear, pale blue, seen from straight above as a perfect circle that fills the picture: matt skin with a few long cut marks and a leaf star in the middle. It will be turned, so no light that gives away what is up."
+   "prompt": "A whole ice pear, pale blue, seen from straight above as a perfect circle that fills the picture: matt skin with a few long cut marks and a leaf star in the middle. It will be turned, so no light that gives away what is up.",
+   "transparent": true
   },
   {
    "name": "flesh7",
@@ -192,8 +207,9 @@
     920
    ],
    "prompt": "The same fruit without its peel: soft flesh in a pale tint, pips in a spiral. Same circle.",
-   "ref": "assets/art/fruit7.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "fruit7",
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "fruit8",
@@ -202,7 +218,8 @@
     920,
     920
    ],
-   "prompt": "A whole walnut, dark brown, seen from straight above as a perfect circle that fills the picture: matt skin with a few long cut marks and a leaf star in the middle. It will be turned, so no light that gives away what is up."
+   "prompt": "A whole walnut, dark brown, seen from straight above as a perfect circle that fills the picture: matt skin with a few long cut marks and a leaf star in the middle. It will be turned, so no light that gives away what is up.",
+   "transparent": true
   },
   {
    "name": "flesh8",
@@ -212,8 +229,9 @@
     920
    ],
    "prompt": "The same fruit without its peel: soft flesh in a pale tint, pips in a spiral. Same circle.",
-   "ref": "assets/art/fruit8.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "fruit8",
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "fruit9",
@@ -222,7 +240,8 @@
     920,
     920
    ],
-   "prompt": "A whole kumquat, golden, seen from straight above as a perfect circle that fills the picture: matt skin with a few long cut marks and a leaf star in the middle. It will be turned, so no light that gives away what is up."
+   "prompt": "A whole kumquat, golden, seen from straight above as a perfect circle that fills the picture: matt skin with a few long cut marks and a leaf star in the middle. It will be turned, so no light that gives away what is up.",
+   "transparent": true
   },
   {
    "name": "flesh9",
@@ -232,8 +251,9 @@
     920
    ],
    "prompt": "The same fruit without its peel: soft flesh in a pale tint, pips in a spiral. Same circle.",
-   "ref": "assets/art/fruit9.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "fruit9",
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "fruit10",
@@ -242,7 +262,8 @@
     920,
     920
    ],
-   "prompt": "A whole blackberry, blue black, seen from straight above as a perfect circle that fills the picture: matt skin with a few long cut marks and a leaf star in the middle. It will be turned, so no light that gives away what is up."
+   "prompt": "A whole blackberry, blue black, seen from straight above as a perfect circle that fills the picture: matt skin with a few long cut marks and a leaf star in the middle. It will be turned, so no light that gives away what is up.",
+   "transparent": true
   },
   {
    "name": "flesh10",
@@ -252,8 +273,9 @@
     920
    ],
    "prompt": "The same fruit without its peel: soft flesh in a pale tint, pips in a spiral. Same circle.",
-   "ref": "assets/art/fruit10.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "fruit10",
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "fruit11",
@@ -262,7 +284,8 @@
     920,
     920
    ],
-   "prompt": "A whole moon persimmon, deep orange, seen from straight above as a perfect circle that fills the picture: matt skin with a few long cut marks and a leaf star in the middle. It will be turned, so no light that gives away what is up."
+   "prompt": "A whole moon persimmon, deep orange, seen from straight above as a perfect circle that fills the picture: matt skin with a few long cut marks and a leaf star in the middle. It will be turned, so no light that gives away what is up.",
+   "transparent": true
   },
   {
    "name": "flesh11",
@@ -272,8 +295,9 @@
     920
    ],
    "prompt": "The same fruit without its peel: soft flesh in a pale tint, pips in a spiral. Same circle.",
-   "ref": "assets/art/fruit11.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "fruit11",
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "xiaoman0_stand",
@@ -293,8 +317,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a yellow coat that is far too big, red boots; walking, left foot in front, aiming to the right.",
-   "ref": "assets/art/xiaoman0_stand.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_stand",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -305,8 +329,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a yellow coat that is far too big, red boots; walking, right foot in front, aiming to the right.",
-   "ref": "assets/art/xiaoman0_stand.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_stand",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -317,8 +341,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a yellow coat that is far too big, red boots; in the air, knees up, aiming to the right.",
-   "ref": "assets/art/xiaoman0_stand.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_stand",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -329,8 +353,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a yellow coat that is far too big, red boots; dazed, crosses for eyes.",
-   "ref": "assets/art/xiaoman0_stand.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_stand",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -341,8 +365,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a yellow coat that is far too big, red boots; laughing, one arm up.",
-   "ref": "assets/art/xiaoman0_stand.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_stand",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -353,8 +377,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a coral coat that is far too big, red boots; standing, a teal tin blower aimed to the right.",
-   "ref": "assets/art/xiaoman0_stand.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_stand",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -365,8 +389,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a coral coat that is far too big, red boots; walking, left foot in front, aiming to the right.",
-   "ref": "assets/art/xiaoman0_walk0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_walk0",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -377,8 +401,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a coral coat that is far too big, red boots; walking, right foot in front, aiming to the right.",
-   "ref": "assets/art/xiaoman0_walk1.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_walk1",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -389,8 +413,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a coral coat that is far too big, red boots; in the air, knees up, aiming to the right.",
-   "ref": "assets/art/xiaoman0_jump.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_jump",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -401,8 +425,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a coral coat that is far too big, red boots; dazed, crosses for eyes.",
-   "ref": "assets/art/xiaoman0_hurt.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_hurt",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -413,8 +437,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a coral coat that is far too big, red boots; laughing, one arm up.",
-   "ref": "assets/art/xiaoman0_glad.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_glad",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -425,8 +449,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a mint green coat that is far too big, red boots; standing, a teal tin blower aimed to the right.",
-   "ref": "assets/art/xiaoman0_stand.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_stand",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -437,8 +461,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a mint green coat that is far too big, red boots; walking, left foot in front, aiming to the right.",
-   "ref": "assets/art/xiaoman0_walk0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_walk0",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -449,8 +473,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a mint green coat that is far too big, red boots; walking, right foot in front, aiming to the right.",
-   "ref": "assets/art/xiaoman0_walk1.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_walk1",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -461,8 +485,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a mint green coat that is far too big, red boots; in the air, knees up, aiming to the right.",
-   "ref": "assets/art/xiaoman0_jump.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_jump",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -473,8 +497,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a mint green coat that is far too big, red boots; dazed, crosses for eyes.",
-   "ref": "assets/art/xiaoman0_hurt.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_hurt",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -485,8 +509,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a mint green coat that is far too big, red boots; laughing, one arm up.",
-   "ref": "assets/art/xiaoman0_glad.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_glad",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -497,8 +521,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a pink coat that is far too big, red boots; standing, a teal tin blower aimed to the right.",
-   "ref": "assets/art/xiaoman0_stand.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_stand",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -509,8 +533,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a pink coat that is far too big, red boots; walking, left foot in front, aiming to the right.",
-   "ref": "assets/art/xiaoman0_walk0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_walk0",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -521,8 +545,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a pink coat that is far too big, red boots; walking, right foot in front, aiming to the right.",
-   "ref": "assets/art/xiaoman0_walk1.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_walk1",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -533,8 +557,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a pink coat that is far too big, red boots; in the air, knees up, aiming to the right.",
-   "ref": "assets/art/xiaoman0_jump.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_jump",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -545,8 +569,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a pink coat that is far too big, red boots; dazed, crosses for eyes.",
-   "ref": "assets/art/xiaoman0_hurt.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_hurt",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -557,8 +581,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a pink coat that is far too big, red boots; laughing, one arm up.",
-   "ref": "assets/art/xiaoman0_glad.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_glad",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -569,8 +593,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a pale blue coat that is far too big, red boots; standing, a teal tin blower aimed to the right.",
-   "ref": "assets/art/xiaoman0_stand.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_stand",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -581,8 +605,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a pale blue coat that is far too big, red boots; walking, left foot in front, aiming to the right.",
-   "ref": "assets/art/xiaoman0_walk0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_walk0",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -593,8 +617,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a pale blue coat that is far too big, red boots; walking, right foot in front, aiming to the right.",
-   "ref": "assets/art/xiaoman0_walk1.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_walk1",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -605,8 +629,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a pale blue coat that is far too big, red boots; in the air, knees up, aiming to the right.",
-   "ref": "assets/art/xiaoman0_jump.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_jump",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -617,8 +641,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a pale blue coat that is far too big, red boots; dazed, crosses for eyes.",
-   "ref": "assets/art/xiaoman0_hurt.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_hurt",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -629,8 +653,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a pale blue coat that is far too big, red boots; laughing, one arm up.",
-   "ref": "assets/art/xiaoman0_glad.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_glad",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -641,8 +665,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a cream with red coat that is far too big, red boots; standing, a teal tin blower aimed to the right.",
-   "ref": "assets/art/xiaoman0_stand.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_stand",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -653,8 +677,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a cream with red coat that is far too big, red boots; walking, left foot in front, aiming to the right.",
-   "ref": "assets/art/xiaoman0_walk0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_walk0",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -665,8 +689,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a cream with red coat that is far too big, red boots; walking, right foot in front, aiming to the right.",
-   "ref": "assets/art/xiaoman0_walk1.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_walk1",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -677,8 +701,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a cream with red coat that is far too big, red boots; in the air, knees up, aiming to the right.",
-   "ref": "assets/art/xiaoman0_jump.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_jump",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -689,8 +713,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a cream with red coat that is far too big, red boots; dazed, crosses for eyes.",
-   "ref": "assets/art/xiaoman0_hurt.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_hurt",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -701,8 +725,8 @@
     248
    ],
    "prompt": "Xiaoman, a girl of ten with two dark pigtails and a cream with red coat that is far too big, red boots; laughing, one arm up.",
-   "ref": "assets/art/xiaoman0_glad.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "xiaoman0_glad",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -811,8 +835,8 @@
     124
    ],
    "prompt": "Fuzzball, a violet ball of spikes with angry brows; spikes out.",
-   "ref": "assets/art/fuzz0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "fuzz0",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -823,8 +847,8 @@
     132
    ],
    "prompt": "Shield Bug, pink and soft, with a big teal shield in front, facing right; the other step.",
-   "ref": "assets/art/shield0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "shield0",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -835,8 +859,8 @@
     140
    ],
    "prompt": "Hopper, a striped green flea with long legs; in the air, legs stretched.",
-   "ref": "assets/art/flea0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "flea0",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -847,8 +871,8 @@
     136
    ],
    "prompt": "Drill Bug, brown, a steel drill for a nose; hidden: only a little hill and two eyes.",
-   "ref": "assets/art/drill0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "drill0",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -859,8 +883,8 @@
     160
    ],
    "prompt": "Lamp Bug, a glowing yellow lantern with pale wings; wings down.",
-   "ref": "assets/art/lamp0.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "lamp0",
+   "refUse": "same"
   },
   {
    "name": "clump1",
@@ -870,8 +894,8 @@
     180
    ],
    "prompt": "Huddle, five Fuzzballs that hold on to each other; a little apart.",
-   "ref": "assets/art/clump0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "clump0",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -882,8 +906,8 @@
     140
    ],
    "prompt": "Gulper, teal, with a trunk like a trumpet; mouth wide.",
-   "ref": "assets/art/sucker0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "sucker0",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -894,8 +918,8 @@
     304
    ],
    "prompt": "The Big Gnawer, a huge round red bug with big front teeth; teeth together.",
-   "ref": "assets/art/gnaw0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "gnaw0",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -906,8 +930,8 @@
     284
    ],
    "prompt": "The Mirror Beetle, dark blue, broad; its mirrors broken, pink belly bare.",
-   "ref": "assets/art/mirror0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "mirror0",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -918,8 +942,8 @@
     268
    ],
    "prompt": "The Moon Moth, pale violet, eyes on its wings; wings folded.",
-   "ref": "assets/art/moth0.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "moth0",
+   "refUse": "same"
   },
   {
    "name": "shell_shut",
@@ -937,7 +961,9 @@
     152,
     152
    ],
-   "prompt": "The same place without its shield: soft pink skin, easy to see."
+   "prompt": "The same place without its shield: soft pink skin, easy to see.",
+   "ref": "shell_shut",
+   "refUse": "same"
   },
   {
    "name": "bean1",
@@ -974,8 +1000,8 @@
     128
    ],
    "prompt": "The same badge not yet won: dark blue, its sign barely seen.",
-   "ref": "assets/art/badge0.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "badge0",
+   "refUse": "same"
   },
   {
    "name": "bean2",
@@ -985,8 +1011,8 @@
     104
    ],
    "prompt": "A yellow bean with one point in front, dark rim, warm glow; flies to the right.",
-   "ref": "assets/art/bean1.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "bean1",
+   "refUse": "same"
   },
   {
    "name": "tail2",
@@ -1005,8 +1031,8 @@
     128
    ],
    "prompt": "The same badge in teal: a small person.",
-   "ref": "assets/art/badge0.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "badge0",
+   "refUse": "same"
   },
   {
    "name": "badge1_off",
@@ -1016,8 +1042,8 @@
     128
    ],
    "prompt": "The same badge not yet won: dark blue, its sign barely seen.",
-   "ref": "assets/art/badge1.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "badge1",
+   "refUse": "same"
   },
   {
    "name": "bean3",
@@ -1027,8 +1053,8 @@
     104
    ],
    "prompt": "A red bean with two points in front, dark rim, hot glow; flies to the right.",
-   "ref": "assets/art/bean1.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "bean1",
+   "refUse": "same"
   },
   {
    "name": "tail3",
@@ -1047,8 +1073,8 @@
     128
    ],
    "prompt": "The same badge in red: three beans.",
-   "ref": "assets/art/badge0.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "badge0",
+   "refUse": "same"
   },
   {
    "name": "badge2_off",
@@ -1058,8 +1084,8 @@
     128
    ],
    "prompt": "The same badge not yet won: dark blue, its sign barely seen.",
-   "ref": "assets/art/badge2.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "badge2",
+   "refUse": "same"
   },
   {
    "name": "ring",
@@ -1087,8 +1113,8 @@
     92
    ],
    "prompt": "The same heart in dark blue: empty place.",
-   "ref": "assets/art/heart.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "heart",
+   "refUse": "same"
   },
   {
    "name": "rind",
@@ -1107,8 +1133,8 @@
     92
    ],
    "prompt": "The same piece in dark blue: empty place.",
-   "ref": "assets/art/rind.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "rind",
+   "refUse": "same"
   },
   {
    "name": "core",
@@ -1145,8 +1171,8 @@
     184
    ],
    "prompt": "The same button chosen: a cream line runs inside its edge.",
-   "ref": "assets/art/btn_main.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "btn_main",
+   "refUse": "same"
   },
   {
    "name": "btn_side",
@@ -1165,8 +1191,8 @@
     184
    ],
    "prompt": "The same button chosen: a cream line runs inside its edge.",
-   "ref": "assets/art/btn_side.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "btn_side",
+   "refUse": "same"
   },
   {
    "name": "btn_good",
@@ -1185,8 +1211,8 @@
     184
    ],
    "prompt": "The same button chosen: a cream line runs inside its edge.",
-   "ref": "assets/art/btn_good.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "btn_good",
+   "refUse": "same"
   },
   {
    "name": "pad_left",
@@ -1205,8 +1231,8 @@
     284
    ],
    "prompt": "The same button chosen: a cream line runs inside its edge.",
-   "ref": "assets/art/pad_left.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "pad_left",
+   "refUse": "same"
   },
   {
    "name": "pad_right",
@@ -1216,8 +1242,8 @@
     284
    ],
    "prompt": "The same button, arrow to the right.",
-   "ref": "assets/art/pad_left.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "pad_left",
+   "refUse": "same"
   },
   {
    "name": "pad_right_on",
@@ -1227,8 +1253,8 @@
     284
    ],
    "prompt": "The same button chosen: a cream line runs inside its edge.",
-   "ref": "assets/art/pad_right.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "pad_right",
+   "refUse": "same"
   },
   {
    "name": "pad_jump",
@@ -1238,8 +1264,8 @@
     284
    ],
    "prompt": "The same button in teal, an arrow that leaves the ground.",
-   "ref": "assets/art/pad_left.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "pad_left",
+   "refUse": "same"
   },
   {
    "name": "pad_jump_on",
@@ -1249,8 +1275,8 @@
     284
    ],
    "prompt": "The same button chosen: a cream line runs inside its edge.",
-   "ref": "assets/art/pad_jump.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "pad_jump",
+   "refUse": "same"
   },
   {
    "name": "pad_fire",
@@ -1260,8 +1286,8 @@
     284
    ],
    "prompt": "The same button in red, a white bean with a tail.",
-   "ref": "assets/art/pad_left.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "pad_left",
+   "refUse": "same"
   },
   {
    "name": "pad_fire_on",
@@ -1271,8 +1297,8 @@
     284
    ],
    "prompt": "The same button chosen: a cream line runs inside its edge.",
-   "ref": "assets/art/pad_fire.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "pad_fire",
+   "refUse": "same"
   },
   {
    "name": "plate",
@@ -1291,8 +1317,8 @@
     132
    ],
    "prompt": "The same strip, long.",
-   "ref": "assets/art/plate.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "plate",
+   "refUse": "same"
   },
   {
    "name": "plate_s",
@@ -1302,8 +1328,8 @@
     116
    ],
    "prompt": "The same strip, short.",
-   "ref": "assets/art/plate.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "plate",
+   "refUse": "same"
   },
   {
    "name": "plate_t",
@@ -1313,8 +1339,8 @@
     208
    ],
    "prompt": "The same strip, long and twice as high.",
-   "ref": "assets/art/plate.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "plate",
+   "refUse": "same"
   },
   {
    "name": "sheet",
@@ -1323,7 +1349,8 @@
     1240,
     1400
    ],
-   "prompt": "A big sheet of cream paper, cut by hand, empty."
+   "prompt": "A big sheet of cream paper, cut by hand, empty.",
+   "transparent": true
   },
   {
    "name": "sheet_s",
@@ -1332,7 +1359,9 @@
     1240,
     480
    ],
-   "prompt": "The same paper as a wide low card, empty."
+   "prompt": "The same paper as a wide low card, empty.",
+   "ref": "sheet",
+   "refUse": "same"
   },
   {
    "name": "pause",
@@ -1396,8 +1425,8 @@
     344
    ],
    "prompt": "The same scale, pleased, brows up.",
-   "ref": "assets/art/scale0.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "scale0",
+   "refUse": "same"
   },
   {
    "name": "shadow",
@@ -1497,8 +1526,8 @@
     340
    ],
    "prompt": "The same card in warm yellow.",
-   "ref": "assets/art/tag.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "tag",
+   "refUse": "same"
   },
   {
    "name": "tag_shut",
@@ -1507,7 +1536,9 @@
     312,
     340
    ],
-   "prompt": "The same card in dull night blue."
+   "prompt": "The same card in dull night blue.",
+   "ref": "tag",
+   "refUse": "same"
   },
   {
    "name": "cover",
@@ -1516,8 +1547,8 @@
     1280,
     720
    ],
-   "fill": true,
-   "prompt": "Cover. An orange fruit as a little planet in a night of cut paper. Xiaoman in her yellow coat has just jumped; under her boots a red bean with a long tail races round the planet towards a startled violet Fuzzball. Everything reads at the size of a stamp. No writing."
+   "prompt": "Cover. An orange fruit as a little planet in a night of cut paper. Xiaoman in her yellow coat has just jumped; under her boots a red bean with a long tail races round the planet towards a startled violet Fuzzball. Everything reads at the size of a stamp. No writing.",
+   "transparent": false
   }
  ]
 }

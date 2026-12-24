@@ -4,898 +4,1274 @@
   {
    "name": "scissors",
    "file": "assets/art/scissors.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "Big open tailor scissors with raspberry handles, hanging on a coat hanger hook."
   },
   {
    "name": "room0",
    "file": "assets/art/room0.png",
-   "size": "1280x720",
-   "prompt": "The shop from the front: plum wool wall with broad ribs and chalk outlines of pattern pieces, a yellow measuring tape as skirting at 58 % of the height, floor boards of felt, a long raspberry rug with round ends at the bottom. Nothing in the middle: coats hang there."
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The shop from the front: plum wool wall with broad ribs and chalk outlines of pattern pieces, a yellow measuring tape as skirting at 58 % of the height, floor boards of felt, a long raspberry rug with round ends at the bottom. Nothing in the middle: coats hang there.",
+   "transparent": false
   },
   {
    "name": "room1",
    "file": "assets/art/room1.png",
-   "size": "1280x720",
+   "size": [
+    1280,
+    720
+   ],
    "prompt": "The same shop in dark blue, teal rug.",
    "ref": "room0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "room2",
    "file": "assets/art/room2.png",
-   "size": "1280x720",
+   "size": [
+    1280,
+    720
+   ],
    "prompt": "The same shop in dark wine red, orange rug.",
    "ref": "room0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "rail",
    "file": "assets/art/rail.png",
-   "size": "1920x60",
+   "size": [
+    1920,
+    60
+   ],
    "prompt": "A long round brass rail right across."
   },
   {
    "name": "bell",
    "file": "assets/art/bell.png",
-   "size": "180x200",
+   "size": [
+    180,
+    200
+   ],
    "prompt": "A small brass shop bell."
   },
   {
    "name": "bell_off",
    "file": "assets/art/bell_off.png",
-   "size": "180x200",
+   "size": [
+    180,
+    200
+   ],
    "prompt": "The same bell only as a chalk outline: not won yet.",
    "ref": "bell",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "g0",
    "file": "assets/art/g0.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: a man with a brown beard and a blue bowler hat, lilac jumper. Friendly, waits."
   },
   {
    "name": "g0_glad",
    "file": "assets/art/g0_glad.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: a man with a brown beard and a blue bowler hat, lilac jumper. Laughs with closed eyes.",
    "ref": "g0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "g0_sad",
    "file": "assets/art/g0_sad.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: a man with a brown beard and a blue bowler hat, lilac jumper. Disappointed, brows up.",
    "ref": "g0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "g0_body",
    "file": "assets/art/g0_body.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "The same person from the neck down, arms hanging, trousers, shoes: a man with a brown beard and a blue bowler hat, lilac jumper. No head. Shoulders exactly where the shoulders of the coats are, a coat is laid over it.",
    "ref": "g0",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "g1",
    "file": "assets/art/g1.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: a young man with a raspberry beret, mint jumper. Friendly, waits."
   },
   {
    "name": "g1_glad",
    "file": "assets/art/g1_glad.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: a young man with a raspberry beret, mint jumper. Laughs with closed eyes.",
    "ref": "g1",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "g1_sad",
    "file": "assets/art/g1_sad.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: a young man with a raspberry beret, mint jumper. Disappointed, brows up.",
    "ref": "g1",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "g1_body",
    "file": "assets/art/g1_body.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "The same person from the neck down, arms hanging, trousers, shoes: a young man with a raspberry beret, mint jumper. No head. Shoulders exactly where the shoulders of the coats are, a coat is laid over it.",
    "ref": "g1",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "g2",
    "file": "assets/art/g2.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: a freckled child with a green bobble hat, peach jumper. Friendly, waits."
   },
   {
    "name": "g2_glad",
    "file": "assets/art/g2_glad.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: a freckled child with a green bobble hat, peach jumper. Laughs with closed eyes.",
    "ref": "g2",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "g2_sad",
    "file": "assets/art/g2_sad.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: a freckled child with a green bobble hat, peach jumper. Disappointed, brows up.",
    "ref": "g2",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "g2_body",
    "file": "assets/art/g2_body.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "The same person from the neck down, arms hanging, trousers, shoes: a freckled child with a green bobble hat, peach jumper. No head. Shoulders exactly where the shoulders of the coats are, a coat is laid over it.",
    "ref": "g2",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "g3",
    "file": "assets/art/g3.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: a woman with black curls and a yellow bow, pink jumper. Friendly, waits."
   },
   {
    "name": "g3_glad",
    "file": "assets/art/g3_glad.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: a woman with black curls and a yellow bow, pink jumper. Laughs with closed eyes.",
    "ref": "g3",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "g3_sad",
    "file": "assets/art/g3_sad.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: a woman with black curls and a yellow bow, pink jumper. Disappointed, brows up.",
    "ref": "g3",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "g3_body",
    "file": "assets/art/g3_body.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "The same person from the neck down, arms hanging, trousers, shoes: a woman with black curls and a yellow bow, pink jumper. No head. Shoulders exactly where the shoulders of the coats are, a coat is laid over it.",
    "ref": "g3",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "g4",
    "file": "assets/art/g4.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: an old lady with a wide violet hat and round brass glasses, pale blue jumper. Friendly, waits."
   },
   {
    "name": "g4_glad",
    "file": "assets/art/g4_glad.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: an old lady with a wide violet hat and round brass glasses, pale blue jumper. Laughs with closed eyes.",
    "ref": "g4",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "g4_sad",
    "file": "assets/art/g4_sad.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: an old lady with a wide violet hat and round brass glasses, pale blue jumper. Disappointed, brows up.",
    "ref": "g4",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "g4_body",
    "file": "assets/art/g4_body.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "The same person from the neck down, arms hanging, trousers, shoes: an old lady with a wide violet hat and round brass glasses, pale blue jumper. No head. Shoulders exactly where the shoulders of the coats are, a coat is laid over it.",
    "ref": "g4",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "g5",
    "file": "assets/art/g5.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: a young man with a blue cap, sand coloured jumper. Friendly, waits."
   },
   {
    "name": "g5_glad",
    "file": "assets/art/g5_glad.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: a young man with a blue cap, sand coloured jumper. Laughs with closed eyes.",
    "ref": "g5",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "g5_sad",
    "file": "assets/art/g5_sad.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: a young man with a blue cap, sand coloured jumper. Disappointed, brows up.",
    "ref": "g5",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "g5_body",
    "file": "assets/art/g5_body.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "The same person from the neck down, arms hanging, trousers, shoes: a young man with a blue cap, sand coloured jumper. No head. Shoulders exactly where the shoulders of the coats are, a coat is laid over it.",
    "ref": "g5",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "g6",
    "file": "assets/art/g6.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: a woman with a dark bun and a red band, light green jumper. Friendly, waits."
   },
   {
    "name": "g6_glad",
    "file": "assets/art/g6_glad.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: a woman with a dark bun and a red band, light green jumper. Laughs with closed eyes.",
    "ref": "g6",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "g6_sad",
    "file": "assets/art/g6_sad.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: a woman with a dark bun and a red band, light green jumper. Disappointed, brows up.",
    "ref": "g6",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "g6_body",
    "file": "assets/art/g6_body.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "The same person from the neck down, arms hanging, trousers, shoes: a woman with a dark bun and a red band, light green jumper. No head. Shoulders exactly where the shoulders of the coats are, a coat is laid over it.",
    "ref": "g6",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "g7",
    "file": "assets/art/g7.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: a woman with a teal headscarf, dusty rose jumper. Friendly, waits."
   },
   {
    "name": "g7_glad",
    "file": "assets/art/g7_glad.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: a woman with a teal headscarf, dusty rose jumper. Laughs with closed eyes.",
    "ref": "g7",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "g7_sad",
    "file": "assets/art/g7_sad.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: a woman with a teal headscarf, dusty rose jumper. Disappointed, brows up.",
    "ref": "g7",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "g7_body",
    "file": "assets/art/g7_body.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "The same person from the neck down, arms hanging, trousers, shoes: a woman with a teal headscarf, dusty rose jumper. No head. Shoulders exactly where the shoulders of the coats are, a coat is laid over it.",
    "ref": "g7",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "boss",
    "file": "assets/art/boss.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: the shopkeeper: an old woman with a white bun, two knitting needles crossed in it, round brass glasses, a yellow tape measure round her neck, cream apron. Friendly, waits."
   },
   {
    "name": "boss_glad",
    "file": "assets/art/boss_glad.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: the shopkeeper: an old woman with a white bun, two knitting needles crossed in it, round brass glasses, a yellow tape measure round her neck, cream apron. Laughs with closed eyes.",
    "ref": "boss",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "boss_sad",
    "file": "assets/art/boss_sad.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: the shopkeeper: an old woman with a white bun, two knitting needles crossed in it, round brass glasses, a yellow tape measure round her neck, cream apron. Disappointed, brows up.",
    "ref": "boss",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "boss_body",
    "file": "assets/art/boss_body.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "The same person from the neck down, arms hanging, trousers, shoes: the shopkeeper: an old woman with a white bun, two knitting needles crossed in it, round brass glasses, a yellow tape measure round her neck, cream apron. No head. Shoulders exactly where the shoulders of the coats are, a coat is laid over it.",
    "ref": "boss",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "boy",
    "file": "assets/art/boy.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: the apprentice: a freckled boy with wild ginger hair, cream apron, tape measure. Friendly, waits."
   },
   {
    "name": "boy_glad",
    "file": "assets/art/boy_glad.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: the apprentice: a freckled boy with wild ginger hair, cream apron, tape measure. Laughs with closed eyes.",
    "ref": "boy",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "boy_sad",
    "file": "assets/art/boy_sad.png",
-   "size": "280x264",
+   "size": [
+    280,
+    264
+   ],
    "prompt": "Only the head, from the front, a felt doll with embroidered face: the apprentice: a freckled boy with wild ginger hair, cream apron, tape measure. Disappointed, brows up.",
    "ref": "boy",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "boy_body",
    "file": "assets/art/boy_body.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "The same person from the neck down, arms hanging, trousers, shoes: the apprentice: a freckled boy with wild ginger hair, cream apron, tape measure. No head. Shoulders exactly where the shoulders of the coats are, a coat is laid over it.",
    "ref": "boy",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "dummy",
    "file": "assets/art/dummy.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "A tailor dummy of linen on a wooden foot, same size and shoulders as the bodies."
   },
   {
    "name": "plate",
    "file": "assets/art/plate.png",
-   "size": "1400x124",
+   "size": [
+    1400,
+    124
+   ],
    "prompt": "A dark strip of felt with a pale running stitch. Empty."
   },
   {
    "name": "plate_s",
    "file": "assets/art/plate_s.png",
-   "size": "400x132",
-   "prompt": "The same strip, short, brass stitch."
+   "size": [
+    400,
+    132
+   ],
+   "prompt": "The same strip, short, brass stitch.",
+   "ref": "plate",
+   "refUse": "same"
   },
   {
    "name": "bar",
    "file": "assets/art/bar.png",
-   "size": "1920x126",
+   "size": [
+    1920,
+    126
+   ],
    "prompt": "A dark felt bar across the whole top, brass lower edge."
   },
   {
    "name": "label",
    "file": "assets/art/label.png",
-   "size": "300x392",
+   "size": [
+    300,
+    392
+   ],
    "prompt": "A white linen label, upright, raspberry stitch. Empty: a coat is drawn on it."
   },
   {
    "name": "card",
    "file": "assets/art/card.png",
-   "size": "1120x440",
+   "size": [
+    1120,
+    440
+   ],
    "prompt": "A wide white linen label. Empty."
   },
   {
    "name": "card_w",
    "file": "assets/art/card_w.png",
-   "size": "2200x400",
+   "size": [
+    2200,
+    400
+   ],
    "prompt": "A very wide white linen label. Empty."
   },
   {
    "name": "say",
    "file": "assets/art/say.png",
-   "size": "1240x156",
+   "size": [
+    1240,
+    156
+   ],
    "prompt": "A flat white linen label. Empty."
   },
   {
    "name": "label_on",
    "file": "assets/art/label_on.png",
-   "size": "324x416",
+   "size": [
+    324,
+    416
+   ],
    "prompt": "Only a thick mint frame that fits round the label."
   },
   {
    "name": "label_no",
    "file": "assets/art/label_no.png",
-   "size": "324x416",
+   "size": [
+    324,
+    416
+   ],
    "prompt": "Only a thick coral frame that fits round the label."
   },
   {
    "name": "btn_main",
    "file": "assets/art/btn_main.png",
-   "size": "680x220",
+   "size": [
+    680,
+    220
+   ],
    "prompt": "A wide thick patch of raspberry felt, cream stitch, a sewing button at each end. Empty: words go on it."
   },
   {
    "name": "btn_main_on",
    "file": "assets/art/btn_main_on.png",
-   "size": "680x220",
+   "size": [
+    680,
+    220
+   ],
    "prompt": "A wide thick patch of raspberry felt, cream stitch, a sewing button at each end, brighter and with a pale yellow rim: it is chosen. Empty: words go on it.",
    "ref": "btn_main",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "btn_good",
    "file": "assets/art/btn_good.png",
-   "size": "680x220",
+   "size": [
+    680,
+    220
+   ],
    "prompt": "A wide thick patch of teal felt, cream stitch, a sewing button at each end. Empty: words go on it.",
    "ref": "btn_main",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "btn_good_on",
    "file": "assets/art/btn_good_on.png",
-   "size": "680x220",
+   "size": [
+    680,
+    220
+   ],
    "prompt": "A wide thick patch of teal felt, cream stitch, a sewing button at each end, brighter and with a pale yellow rim: it is chosen. Empty: words go on it.",
    "ref": "btn_good",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "btn_side",
    "file": "assets/art/btn_side.png",
-   "size": "680x220",
+   "size": [
+    680,
+    220
+   ],
    "prompt": "A wide thick patch of lavender grey felt, cream stitch, a sewing button at each end. Empty: words go on it.",
    "ref": "btn_main",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "btn_side_on",
    "file": "assets/art/btn_side_on.png",
-   "size": "680x220",
+   "size": [
+    680,
+    220
+   ],
    "prompt": "A wide thick patch of lavender grey felt, cream stitch, a sewing button at each end, brighter and with a pale yellow rim: it is chosen. Empty: words go on it.",
    "ref": "btn_side",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "tile",
    "file": "assets/art/tile.png",
-   "size": "440x340",
+   "size": [
+    440,
+    340
+   ],
    "prompt": "A violet felt patch with cream stitch. Empty."
   },
   {
    "name": "tile_off",
    "file": "assets/art/tile_off.png",
-   "size": "440x340",
+   "size": [
+    440,
+    340
+   ],
    "prompt": "The same patch only in chalk lines: closed.",
    "ref": "tile",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "tile_on",
    "file": "assets/art/tile_on.png",
-   "size": "472x372",
+   "size": [
+    472,
+    372
+   ],
    "prompt": "Only a thick pale yellow frame round the patch."
   },
   {
    "name": "cell",
    "file": "assets/art/cell.png",
-   "size": "156x216",
+   "size": [
+    156,
+    216
+   ],
    "prompt": "A small upright empty place in a book, chalk line."
   },
   {
    "name": "cell_got",
    "file": "assets/art/cell_got.png",
-   "size": "156x216",
+   "size": [
+    156,
+    216
+   ],
    "prompt": "The same place with a white linen swatch.",
    "ref": "cell",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "cell_on",
    "file": "assets/art/cell_on.png",
-   "size": "180x240",
+   "size": [
+    180,
+    240
+   ],
    "prompt": "Only a pale yellow frame round it."
   },
   {
    "name": "spool",
    "file": "assets/art/spool.png",
-   "size": "120x132",
+   "size": [
+    120,
+    132
+   ],
    "prompt": "A wooden reel with raspberry thread: the money of the shop."
   },
   {
    "name": "paper",
    "file": "assets/art/paper.png",
-   "size": "340x460",
+   "size": [
+    340,
+    460
+   ],
    "prompt": "A thin sheet of pattern paper, a little see-through, blue dashed line. Empty: the finished coat shows on it."
   },
   {
    "name": "paper_no",
    "file": "assets/art/paper_no.png",
-   "size": "340x460",
+   "size": [
+    340,
+    460
+   ],
    "prompt": "The same sheet in dark red with a cross: these two cannot be sewn.",
    "ref": "paper",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "ring",
    "file": "assets/art/ring.png",
-   "size": "240x120",
+   "size": [
+    240,
+    120
+   ],
    "prompt": "A flat pale yellow ring round the hook of the chosen coat."
   },
   {
    "name": "glow",
    "file": "assets/art/glow.png",
-   "size": "340x460",
+   "size": [
+    340,
+    460
+   ],
    "prompt": "A soft warm glow behind the chosen coat."
   },
   {
    "name": "peg",
    "file": "assets/art/peg.png",
-   "size": "120x160",
+   "size": [
+    120,
+    160
+   ],
    "prompt": "A brass coat hook with a wooden ball."
   },
   {
    "name": "pin",
    "file": "assets/art/pin.png",
-   "size": "100x120",
+   "size": [
+    100,
+    120
+   ],
    "prompt": "A pin with a big pink glass head."
   },
   {
    "name": "ripper",
    "file": "assets/art/ripper.png",
-   "size": "160x140",
+   "size": [
+    160,
+    140
+   ],
    "prompt": "A seam ripper with raspberry handle."
   },
   {
    "name": "pause",
    "file": "assets/art/pause.png",
-   "size": "128x128",
+   "size": [
+    128,
+    128
+   ],
    "prompt": "A teal button with two bars."
   },
   {
    "name": "clock",
    "file": "assets/art/clock.png",
-   "size": "120x120",
+   "size": [
+    120,
+    120
+   ],
    "prompt": "A small red clock."
   },
   {
    "name": "hand",
    "file": "assets/art/hand.png",
-   "size": "220x252",
+   "size": [
+    220,
+    252
+   ],
    "prompt": "A felt hand that points up with one finger, raspberry cuff."
   },
   {
    "name": "lock",
    "file": "assets/art/lock.png",
-   "size": "120x140",
+   "size": [
+    120,
+    140
+   ],
    "prompt": "A brass padlock."
   },
   {
    "name": "icon_hook",
    "file": "assets/art/icon_hook.png",
-   "size": "220x220",
+   "size": [
+    220,
+    220
+   ],
    "prompt": "A brass coat hook, big."
   },
   {
    "name": "icon_bench",
    "file": "assets/art/icon_bench.png",
-   "size": "220x220",
+   "size": [
+    220,
+    220
+   ],
    "prompt": "A raspberry bench with brass buttons on its back."
   },
   {
    "name": "icon_book",
    "file": "assets/art/icon_book.png",
-   "size": "220x220",
+   "size": [
+    220,
+    220
+   ],
    "prompt": "A teal order book with a ribbon."
   },
   {
    "name": "snip",
    "file": "assets/art/snip.png",
-   "size": "60x60",
+   "size": [
+    60,
+    60
+   ],
    "prompt": "A short cut-off thread."
   },
   {
    "name": "tuft0",
    "file": "assets/art/tuft0.png",
-   "size": "52x52",
+   "size": [
+    52,
+    52
+   ],
    "prompt": "A small white tuft of wool."
   },
   {
    "name": "arrow",
    "file": "assets/art/arrow.png",
-   "size": "120x140",
+   "size": [
+    120,
+    140
+   ],
    "prompt": "A brass arrow to the left."
   },
   {
    "name": "window",
    "file": "assets/art/window.png",
-   "size": "1860x840",
-   "prompt": "The big shop window from inside: wooden frame, a street at dusk with lit houses behind it, a raspberry platform at the bottom for three dummies."
+   "size": [
+    1860,
+    840
+   ],
+   "prompt": "The big shop window from inside: wooden frame, a street at dusk with lit houses behind it, a raspberry platform at the bottom for three dummies.",
+   "transparent": true
   },
   {
    "name": "cover",
    "file": "cover.png",
-   "size": "1280x720",
-   "prompt": "A brass rail across the top. A red twill cape and a blue herringbone long coat are being pushed together; on a paper pattern between them one can already see the blue cape that will come out of it. The old shopkeeper laughs on the left, a child with a bobble hat waits on the right. Room for the title at the bottom."
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A brass rail across the top. A red twill cape and a blue herringbone long coat are being pushed together; on a paper pattern between them one can already see the blue cape that will come out of it. The old shopkeeper laughs on the left, a child with a bobble hat waits on the right. Room for the title at the bottom.",
+   "transparent": false
   },
   {
    "name": "cut00",
    "file": "assets/art/cut00.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "Layer: a long coat to the ankles, red twill with diagonal ribs, front view, closed, no trims, no hanger. The neck is at the middle of the top fifth, shoulders at the same height in every cut."
   },
   {
    "name": "cut01",
    "file": "assets/art/cut01.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "Layer: a long coat to the ankles, blue herringbone, front view, closed, no trims, no hanger. The neck is at the middle of the top fifth, shoulders at the same height in every cut.",
    "ref": "cut00",
-   "refUse": "same outline, other cloth"
+   "refUse": "same"
   },
   {
    "name": "cut02",
    "file": "assets/art/cut02.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "Layer: a long coat to the ankles, yellow velvet with soft shiny folds, front view, closed, no trims, no hanger. The neck is at the middle of the top fifth, shoulders at the same height in every cut.",
    "ref": "cut00",
-   "refUse": "same outline, other cloth"
+   "refUse": "same"
   },
   {
    "name": "cut03",
    "file": "assets/art/cut03.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "Layer: a long coat to the ankles, green checked wool with light lines, front view, closed, no trims, no hanger. The neck is at the middle of the top fifth, shoulders at the same height in every cut.",
    "ref": "cut00",
-   "refUse": "same outline, other cloth"
+   "refUse": "same"
   },
   {
    "name": "trim00",
    "file": "assets/art/trim00.png",
-   "size": "300x420",
-   "prompt": "Layer to lie over a long coat to the ankles: only a thick white fur collar, everything else see-through.",
+   "size": [
+    300,
+    420
+   ],
+   "prompt": "Layer to lie over a long coat to the ankles: only a thick white fur collar, everything else see-through. The coat in the reference only shows the place and the width; the coat itself is not drawn.",
    "ref": "cut00",
-   "refUse": "only for the place and the width"
+   "refUse": "same"
   },
   {
    "name": "trim01",
    "file": "assets/art/trim01.png",
-   "size": "300x420",
-   "prompt": "Layer to lie over a long coat to the ankles: only a brown leather belt with a big brass buckle, everything else see-through.",
+   "size": [
+    300,
+    420
+   ],
+   "prompt": "Layer to lie over a long coat to the ankles: only a brown leather belt with a big brass buckle, everything else see-through. The coat in the reference only shows the place and the width; the coat itself is not drawn.",
    "ref": "cut00",
-   "refUse": "only for the place and the width"
+   "refUse": "same"
   },
   {
    "name": "trim02",
    "file": "assets/art/trim02.png",
-   "size": "300x420",
-   "prompt": "Layer to lie over a long coat to the ankles: only two cream patch pockets with violet edge, everything else see-through.",
+   "size": [
+    300,
+    420
+   ],
+   "prompt": "Layer to lie over a long coat to the ankles: only two cream patch pockets with violet edge, everything else see-through. The coat in the reference only shows the place and the width; the coat itself is not drawn.",
    "ref": "cut00",
-   "refUse": "only for the place and the width"
+   "refUse": "same"
   },
   {
    "name": "trim03",
    "file": "assets/art/trim03.png",
-   "size": "300x420",
-   "prompt": "Layer to lie over a long coat to the ankles: only four big brass buttons in two rows, everything else see-through.",
+   "size": [
+    300,
+    420
+   ],
+   "prompt": "Layer to lie over a long coat to the ankles: only four big brass buttons in two rows, everything else see-through. The coat in the reference only shows the place and the width; the coat itself is not drawn.",
    "ref": "cut00",
-   "refUse": "only for the place and the width"
+   "refUse": "same"
   },
   {
    "name": "cut10",
    "file": "assets/art/cut10.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "Layer: a short straight coat to the hip, red twill with diagonal ribs, front view, closed, no trims, no hanger. The neck is at the middle of the top fifth, shoulders at the same height in every cut.",
    "ref": "cut00",
-   "refUse": "same cloth, same shoulders, other cut"
+   "refUse": "same"
   },
   {
    "name": "cut11",
    "file": "assets/art/cut11.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "Layer: a short straight coat to the hip, blue herringbone, front view, closed, no trims, no hanger. The neck is at the middle of the top fifth, shoulders at the same height in every cut.",
    "ref": "cut10",
-   "refUse": "same outline, other cloth"
+   "refUse": "same"
   },
   {
    "name": "cut12",
    "file": "assets/art/cut12.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "Layer: a short straight coat to the hip, yellow velvet with soft shiny folds, front view, closed, no trims, no hanger. The neck is at the middle of the top fifth, shoulders at the same height in every cut.",
    "ref": "cut10",
-   "refUse": "same outline, other cloth"
+   "refUse": "same"
   },
   {
    "name": "cut13",
    "file": "assets/art/cut13.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "Layer: a short straight coat to the hip, green checked wool with light lines, front view, closed, no trims, no hanger. The neck is at the middle of the top fifth, shoulders at the same height in every cut.",
    "ref": "cut10",
-   "refUse": "same outline, other cloth"
+   "refUse": "same"
   },
   {
    "name": "trim10",
    "file": "assets/art/trim10.png",
-   "size": "300x420",
-   "prompt": "Layer to lie over a short straight coat to the hip: only a thick white fur collar, everything else see-through.",
+   "size": [
+    300,
+    420
+   ],
+   "prompt": "Layer to lie over a short straight coat to the hip: only a thick white fur collar, everything else see-through. The coat in the reference only shows the place and the width; the coat itself is not drawn.",
    "ref": "cut10",
-   "refUse": "only for the place and the width"
+   "refUse": "same"
   },
   {
    "name": "trim11",
    "file": "assets/art/trim11.png",
-   "size": "300x420",
-   "prompt": "Layer to lie over a short straight coat to the hip: only a brown leather belt with a big brass buckle, everything else see-through.",
+   "size": [
+    300,
+    420
+   ],
+   "prompt": "Layer to lie over a short straight coat to the hip: only a brown leather belt with a big brass buckle, everything else see-through. The coat in the reference only shows the place and the width; the coat itself is not drawn.",
    "ref": "cut10",
-   "refUse": "only for the place and the width"
+   "refUse": "same"
   },
   {
    "name": "trim12",
    "file": "assets/art/trim12.png",
-   "size": "300x420",
-   "prompt": "Layer to lie over a short straight coat to the hip: only two cream patch pockets with violet edge, everything else see-through.",
+   "size": [
+    300,
+    420
+   ],
+   "prompt": "Layer to lie over a short straight coat to the hip: only two cream patch pockets with violet edge, everything else see-through. The coat in the reference only shows the place and the width; the coat itself is not drawn.",
    "ref": "cut10",
-   "refUse": "only for the place and the width"
+   "refUse": "same"
   },
   {
    "name": "trim13",
    "file": "assets/art/trim13.png",
-   "size": "300x420",
-   "prompt": "Layer to lie over a short straight coat to the hip: only four big brass buttons in two rows, everything else see-through.",
+   "size": [
+    300,
+    420
+   ],
+   "prompt": "Layer to lie over a short straight coat to the hip: only four big brass buttons in two rows, everything else see-through. The coat in the reference only shows the place and the width; the coat itself is not drawn.",
    "ref": "cut10",
-   "refUse": "only for the place and the width"
+   "refUse": "same"
   },
   {
    "name": "cut20",
    "file": "assets/art/cut20.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "Layer: a cape without sleeves, red twill with diagonal ribs, front view, closed, no trims, no hanger. The neck is at the middle of the top fifth, shoulders at the same height in every cut.",
    "ref": "cut00",
-   "refUse": "same cloth, same shoulders, other cut"
+   "refUse": "same"
   },
   {
    "name": "cut21",
    "file": "assets/art/cut21.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "Layer: a cape without sleeves, blue herringbone, front view, closed, no trims, no hanger. The neck is at the middle of the top fifth, shoulders at the same height in every cut.",
    "ref": "cut20",
-   "refUse": "same outline, other cloth"
+   "refUse": "same"
   },
   {
    "name": "cut22",
    "file": "assets/art/cut22.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "Layer: a cape without sleeves, yellow velvet with soft shiny folds, front view, closed, no trims, no hanger. The neck is at the middle of the top fifth, shoulders at the same height in every cut.",
    "ref": "cut20",
-   "refUse": "same outline, other cloth"
+   "refUse": "same"
   },
   {
    "name": "cut23",
    "file": "assets/art/cut23.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "Layer: a cape without sleeves, green checked wool with light lines, front view, closed, no trims, no hanger. The neck is at the middle of the top fifth, shoulders at the same height in every cut.",
    "ref": "cut20",
-   "refUse": "same outline, other cloth"
+   "refUse": "same"
   },
   {
    "name": "trim20",
    "file": "assets/art/trim20.png",
-   "size": "300x420",
-   "prompt": "Layer to lie over a cape without sleeves: only a thick white fur collar, everything else see-through.",
+   "size": [
+    300,
+    420
+   ],
+   "prompt": "Layer to lie over a cape without sleeves: only a thick white fur collar, everything else see-through. The coat in the reference only shows the place and the width; the coat itself is not drawn.",
    "ref": "cut20",
-   "refUse": "only for the place and the width"
+   "refUse": "same"
   },
   {
    "name": "trim21",
    "file": "assets/art/trim21.png",
-   "size": "300x420",
-   "prompt": "Layer to lie over a cape without sleeves: only a brown leather belt with a big brass buckle, everything else see-through.",
+   "size": [
+    300,
+    420
+   ],
+   "prompt": "Layer to lie over a cape without sleeves: only a brown leather belt with a big brass buckle, everything else see-through. The coat in the reference only shows the place and the width; the coat itself is not drawn.",
    "ref": "cut20",
-   "refUse": "only for the place and the width"
+   "refUse": "same"
   },
   {
    "name": "trim22",
    "file": "assets/art/trim22.png",
-   "size": "300x420",
-   "prompt": "Layer to lie over a cape without sleeves: only two cream patch pockets with violet edge, everything else see-through.",
+   "size": [
+    300,
+    420
+   ],
+   "prompt": "Layer to lie over a cape without sleeves: only two cream patch pockets with violet edge, everything else see-through. The coat in the reference only shows the place and the width; the coat itself is not drawn.",
    "ref": "cut20",
-   "refUse": "only for the place and the width"
+   "refUse": "same"
   },
   {
    "name": "trim23",
    "file": "assets/art/trim23.png",
-   "size": "300x420",
-   "prompt": "Layer to lie over a cape without sleeves: only four big brass buttons in two rows, everything else see-through.",
+   "size": [
+    300,
+    420
+   ],
+   "prompt": "Layer to lie over a cape without sleeves: only four big brass buttons in two rows, everything else see-through. The coat in the reference only shows the place and the width; the coat itself is not drawn.",
    "ref": "cut20",
-   "refUse": "only for the place and the width"
+   "refUse": "same"
   },
   {
    "name": "cut30",
    "file": "assets/art/cut30.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "Layer: a blouson with puffed sleeves and tight ribbed hem and cuffs, red twill with diagonal ribs, front view, closed, no trims, no hanger. The neck is at the middle of the top fifth, shoulders at the same height in every cut.",
    "ref": "cut00",
-   "refUse": "same cloth, same shoulders, other cut"
+   "refUse": "same"
   },
   {
    "name": "cut31",
    "file": "assets/art/cut31.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "Layer: a blouson with puffed sleeves and tight ribbed hem and cuffs, blue herringbone, front view, closed, no trims, no hanger. The neck is at the middle of the top fifth, shoulders at the same height in every cut.",
    "ref": "cut30",
-   "refUse": "same outline, other cloth"
+   "refUse": "same"
   },
   {
    "name": "cut32",
    "file": "assets/art/cut32.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "Layer: a blouson with puffed sleeves and tight ribbed hem and cuffs, yellow velvet with soft shiny folds, front view, closed, no trims, no hanger. The neck is at the middle of the top fifth, shoulders at the same height in every cut.",
    "ref": "cut30",
-   "refUse": "same outline, other cloth"
+   "refUse": "same"
   },
   {
    "name": "cut33",
    "file": "assets/art/cut33.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "Layer: a blouson with puffed sleeves and tight ribbed hem and cuffs, green checked wool with light lines, front view, closed, no trims, no hanger. The neck is at the middle of the top fifth, shoulders at the same height in every cut.",
    "ref": "cut30",
-   "refUse": "same outline, other cloth"
+   "refUse": "same"
   },
   {
    "name": "trim30",
    "file": "assets/art/trim30.png",
-   "size": "300x420",
-   "prompt": "Layer to lie over a blouson with puffed sleeves and tight ribbed hem and cuffs: only a thick white fur collar, everything else see-through.",
+   "size": [
+    300,
+    420
+   ],
+   "prompt": "Layer to lie over a blouson with puffed sleeves and tight ribbed hem and cuffs: only a thick white fur collar, everything else see-through. The coat in the reference only shows the place and the width; the coat itself is not drawn.",
    "ref": "cut30",
-   "refUse": "only for the place and the width"
+   "refUse": "same"
   },
   {
    "name": "trim31",
    "file": "assets/art/trim31.png",
-   "size": "300x420",
-   "prompt": "Layer to lie over a blouson with puffed sleeves and tight ribbed hem and cuffs: only a brown leather belt with a big brass buckle, everything else see-through.",
+   "size": [
+    300,
+    420
+   ],
+   "prompt": "Layer to lie over a blouson with puffed sleeves and tight ribbed hem and cuffs: only a brown leather belt with a big brass buckle, everything else see-through. The coat in the reference only shows the place and the width; the coat itself is not drawn.",
    "ref": "cut30",
-   "refUse": "only for the place and the width"
+   "refUse": "same"
   },
   {
    "name": "trim32",
    "file": "assets/art/trim32.png",
-   "size": "300x420",
-   "prompt": "Layer to lie over a blouson with puffed sleeves and tight ribbed hem and cuffs: only two cream patch pockets with violet edge, everything else see-through.",
+   "size": [
+    300,
+    420
+   ],
+   "prompt": "Layer to lie over a blouson with puffed sleeves and tight ribbed hem and cuffs: only two cream patch pockets with violet edge, everything else see-through. The coat in the reference only shows the place and the width; the coat itself is not drawn.",
    "ref": "cut30",
-   "refUse": "only for the place and the width"
+   "refUse": "same"
   },
   {
    "name": "trim33",
    "file": "assets/art/trim33.png",
-   "size": "300x420",
-   "prompt": "Layer to lie over a blouson with puffed sleeves and tight ribbed hem and cuffs: only four big brass buttons in two rows, everything else see-through.",
+   "size": [
+    300,
+    420
+   ],
+   "prompt": "Layer to lie over a blouson with puffed sleeves and tight ribbed hem and cuffs: only four big brass buttons in two rows, everything else see-through. The coat in the reference only shows the place and the width; the coat itself is not drawn.",
    "ref": "cut30",
-   "refUse": "only for the place and the width"
+   "refUse": "same"
   },
   {
    "name": "cutplain",
    "file": "assets/art/cutplain.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "Layer: a sleeveless piece of raw linen cloth, not a coat yet, white basting thread down the middle, blue chalk marks.",
    "ref": "cut00",
-   "refUse": "same shoulders"
+   "refUse": "same"
   },
   {
    "name": "hanger",
    "file": "assets/art/hanger.png",
-   "size": "300x420",
+   "size": [
+    300,
+    420
+   ],
    "prompt": "Layer below every coat: a wooden hanger with a pale steel hook, hook at the very top middle.",
    "ref": "cut00",
-   "refUse": "same shoulders"
+   "refUse": "same"
   }
  ]
 }

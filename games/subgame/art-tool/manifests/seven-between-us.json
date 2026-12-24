@@ -8,7 +8,8 @@
     1280,
     720
    ],
-   "prompt": "The whole playing field seen from above, at noon, pale yellow earth: empty ground with faint wheel tracks in the middle, 128 px wide boardwalks with houses at the left and right edge, a dark plum bar 68 px high along the top for the signs."
+   "prompt": "The whole playing field seen from above, at noon, pale yellow earth: empty ground with faint wheel tracks in the middle, 128 px wide boardwalks with houses at the left and right edge, a dark plum bar 68 px high along the top for the signs.",
+   "transparent": false
   },
   {
    "name": "ground1",
@@ -17,7 +18,8 @@
     1280,
     720
    ],
-   "prompt": "The whole playing field seen from above, in the afternoon, orange earth: empty ground with faint wheel tracks in the middle, 128 px wide boardwalks with houses at the left and right edge, a dark plum bar 68 px high along the top for the signs."
+   "prompt": "The whole playing field seen from above, in the afternoon, orange earth: empty ground with faint wheel tracks in the middle, 128 px wide boardwalks with houses at the left and right edge, a dark plum bar 68 px high along the top for the signs.",
+   "transparent": false
   },
   {
    "name": "ground2",
@@ -26,7 +28,8 @@
     1280,
     720
    ],
-   "prompt": "The whole playing field seen from above, after rain, grey green earth, damp: empty ground with faint wheel tracks in the middle, 128 px wide boardwalks with houses at the left and right edge, a dark plum bar 68 px high along the top for the signs."
+   "prompt": "The whole playing field seen from above, after rain, grey green earth, damp: empty ground with faint wheel tracks in the middle, 128 px wide boardwalks with houses at the left and right edge, a dark plum bar 68 px high along the top for the signs.",
+   "transparent": false
   },
   {
    "name": "ground3",
@@ -35,7 +38,8 @@
     1280,
     720
    ],
-   "prompt": "The whole playing field seen from above, in the evening, violet earth, lit windows: empty ground with faint wheel tracks in the middle, 128 px wide boardwalks with houses at the left and right edge, a dark plum bar 68 px high along the top for the signs."
+   "prompt": "The whole playing field seen from above, in the evening, violet earth, lit windows: empty ground with faint wheel tracks in the middle, 128 px wide boardwalks with houses at the left and right edge, a dark plum bar 68 px high along the top for the signs.",
+   "transparent": false
   },
   {
    "name": "roof_a0",
@@ -233,7 +237,9 @@
     128,
     160
    ],
-   "prompt": "The same well, twice as deep: a wide round stone rim with dark water."
+   "prompt": "The same well, twice as deep: a wide round stone rim with dark water.",
+   "ref": "well",
+   "refUse": "same"
   },
   {
    "name": "linen",
@@ -479,7 +485,7 @@
    ],
    "prompt": "Qiqi, a girl of twelve, brown hair to the shoulders, blue dress with a white bib, brown boots, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 2 of 2.",
    "ref": "me_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -491,7 +497,7 @@
    ],
    "prompt": "Qiqi, a girl of twelve, brown hair to the shoulders, blue dress with a white bib, brown boots, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 1 of 2.",
    "ref": "me_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -503,7 +509,7 @@
    ],
    "prompt": "Qiqi, a girl of twelve, brown hair to the shoulders, blue dress with a white bib, brown boots, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 2 of 2.",
    "ref": "me_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -515,7 +521,7 @@
    ],
    "prompt": "Qiqi, a girl of twelve, brown hair to the shoulders, blue dress with a white bib, brown boots, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 1 of 2.",
    "ref": "me_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -527,7 +533,7 @@
    ],
    "prompt": "Qiqi, a girl of twelve, brown hair to the shoulders, blue dress with a white bib, brown boots, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 2 of 2.",
    "ref": "me_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -549,7 +555,7 @@
    ],
    "prompt": "a neighbour, light brown jacket, violet trousers, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 2 of 2.",
    "ref": "folk_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -561,7 +567,7 @@
    ],
    "prompt": "a neighbour, light brown jacket, violet trousers, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 1 of 2.",
    "ref": "folk_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -573,7 +579,7 @@
    ],
    "prompt": "a neighbour, light brown jacket, violet trousers, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 2 of 2.",
    "ref": "folk_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -585,7 +591,7 @@
    ],
    "prompt": "a neighbour, light brown jacket, violet trousers, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 1 of 2.",
    "ref": "folk_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -597,7 +603,7 @@
    ],
    "prompt": "a neighbour, light brown jacket, violet trousers, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 2 of 2.",
    "ref": "folk_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -619,7 +625,7 @@
    ],
    "prompt": "a very round baker in a red brown coat with golden buttons, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 2 of 2.",
    "ref": "stout_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -631,7 +637,7 @@
    ],
    "prompt": "a very round baker in a red brown coat with golden buttons, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 1 of 2.",
    "ref": "stout_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -643,7 +649,7 @@
    ],
    "prompt": "a very round baker in a red brown coat with golden buttons, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 2 of 2.",
    "ref": "stout_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -655,7 +661,7 @@
    ],
    "prompt": "a very round baker in a red brown coat with golden buttons, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 1 of 2.",
    "ref": "stout_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -667,7 +673,7 @@
    ],
    "prompt": "a very round baker in a red brown coat with golden buttons, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 2 of 2.",
    "ref": "stout_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -689,7 +695,7 @@
    ],
    "prompt": "a thin man with a black beard, dark violet coat, golden scarf, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 2 of 2.",
    "ref": "quick_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -701,7 +707,7 @@
    ],
    "prompt": "a thin man with a black beard, dark violet coat, golden scarf, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 1 of 2.",
    "ref": "quick_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -713,7 +719,7 @@
    ],
    "prompt": "a thin man with a black beard, dark violet coat, golden scarf, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 2 of 2.",
    "ref": "quick_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -725,7 +731,7 @@
    ],
    "prompt": "a thin man with a black beard, dark violet coat, golden scarf, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 1 of 2.",
    "ref": "quick_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -737,7 +743,7 @@
    ],
    "prompt": "a thin man with a black beard, dark violet coat, golden scarf, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 2 of 2.",
    "ref": "quick_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -759,7 +765,7 @@
    ],
    "prompt": "a pickpocket in a green jacket with a green eye mask, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 2 of 2.",
    "ref": "thief_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -771,7 +777,7 @@
    ],
    "prompt": "a pickpocket in a green jacket with a green eye mask, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 1 of 2.",
    "ref": "thief_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -783,7 +789,7 @@
    ],
    "prompt": "a pickpocket in a green jacket with a green eye mask, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 2 of 2.",
    "ref": "thief_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -795,7 +801,7 @@
    ],
    "prompt": "a pickpocket in a green jacket with a green eye mask, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 1 of 2.",
    "ref": "thief_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -807,7 +813,7 @@
    ],
    "prompt": "a pickpocket in a green jacket with a green eye mask, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 2 of 2.",
    "ref": "thief_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -829,7 +835,7 @@
    ],
    "prompt": "a lady in a long violet dress, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 2 of 2.",
    "ref": "parasol_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -841,7 +847,7 @@
    ],
    "prompt": "a lady in a long violet dress, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 1 of 2.",
    "ref": "parasol_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -853,7 +859,7 @@
    ],
    "prompt": "a lady in a long violet dress, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 2 of 2.",
    "ref": "parasol_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -865,7 +871,7 @@
    ],
    "prompt": "a lady in a long violet dress, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 1 of 2.",
    "ref": "parasol_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -877,7 +883,7 @@
    ],
    "prompt": "a lady in a long violet dress, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 2 of 2.",
    "ref": "parasol_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -899,7 +905,7 @@
    ],
    "prompt": "a man with a blond moustache, blue coat, pale trousers, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 2 of 2.",
    "ref": "twogun_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -911,7 +917,7 @@
    ],
    "prompt": "a man with a blond moustache, blue coat, pale trousers, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 1 of 2.",
    "ref": "twogun_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -923,7 +929,7 @@
    ],
    "prompt": "a man with a blond moustache, blue coat, pale trousers, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 2 of 2.",
    "ref": "twogun_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -935,7 +941,7 @@
    ],
    "prompt": "a man with a blond moustache, blue coat, pale trousers, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 1 of 2.",
    "ref": "twogun_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -947,7 +953,7 @@
    ],
    "prompt": "a man with a blond moustache, blue coat, pale trousers, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 2 of 2.",
    "ref": "twogun_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -969,7 +975,7 @@
    ],
    "prompt": "the hatter, red hair, teal coat, golden scarf, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 2 of 2.",
    "ref": "hatter_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -981,7 +987,7 @@
    ],
    "prompt": "the hatter, red hair, teal coat, golden scarf, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 1 of 2.",
    "ref": "hatter_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -993,7 +999,7 @@
    ],
    "prompt": "the hatter, red hair, teal coat, golden scarf, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 2 of 2.",
    "ref": "hatter_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -1005,7 +1011,7 @@
    ],
    "prompt": "the hatter, red hair, teal coat, golden scarf, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 1 of 2.",
    "ref": "hatter_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -1017,7 +1023,7 @@
    ],
    "prompt": "the hatter, red hair, teal coat, golden scarf, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 2 of 2.",
    "ref": "hatter_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -1039,7 +1045,7 @@
    ],
    "prompt": "one of two twin sisters, blond, pink dress, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 2 of 2.",
    "ref": "twin_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -1051,7 +1057,7 @@
    ],
    "prompt": "one of two twin sisters, blond, pink dress, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 1 of 2.",
    "ref": "twin_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -1063,7 +1069,7 @@
    ],
    "prompt": "one of two twin sisters, blond, pink dress, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 2 of 2.",
    "ref": "twin_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -1075,7 +1081,7 @@
    ],
    "prompt": "one of two twin sisters, blond, pink dress, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 1 of 2.",
    "ref": "twin_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -1087,7 +1093,7 @@
    ],
    "prompt": "one of two twin sisters, blond, pink dress, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 2 of 2.",
    "ref": "twin_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -1109,7 +1115,7 @@
    ],
    "prompt": "the mayor, wide, white beard, dark blue coat with golden buttons, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 2 of 2.",
    "ref": "mayor_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -1121,7 +1127,7 @@
    ],
    "prompt": "the mayor, wide, white beard, dark blue coat with golden buttons, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 1 of 2.",
    "ref": "mayor_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -1133,7 +1139,7 @@
    ],
    "prompt": "the mayor, wide, white beard, dark blue coat with golden buttons, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 2 of 2.",
    "ref": "mayor_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -1145,7 +1151,7 @@
    ],
    "prompt": "the mayor, wide, white beard, dark blue coat with golden buttons, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 1 of 2.",
    "ref": "mayor_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -1157,7 +1163,7 @@
    ],
    "prompt": "the mayor, wide, white beard, dark blue coat with golden buttons, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 2 of 2.",
    "ref": "mayor_d0",
-   "refUse": "the same person, same clothes, same size",
+   "refUse": "cast",
    "align": "bottom"
   },
   {
@@ -1176,7 +1182,9 @@
     64,
     32
    ],
-   "prompt": "The same toy gun with a red cork in the muzzle."
+   "prompt": "The same toy gun with a red cork in the muzzle.",
+   "ref": "gun",
+   "refUse": "same"
   },
   {
    "name": "parasol",
@@ -1194,7 +1202,9 @@
     88,
     28
    ],
-   "prompt": "The same parasol folded, point to the right."
+   "prompt": "The same parasol folded, point to the right.",
+   "ref": "parasol",
+   "refUse": "same"
   },
   {
    "name": "cork",
@@ -1212,7 +1222,9 @@
     44,
     44
    ],
-   "prompt": "The same cork as a dark empty place."
+   "prompt": "The same cork as a dark empty place.",
+   "ref": "cork",
+   "refUse": "same"
   },
   {
    "name": "shine",
@@ -1302,7 +1314,9 @@
     144,
     124
    ],
-   "prompt": "The same donkey, head up, ears up: it has noticed something."
+   "prompt": "The same donkey, head up, ears up: it has noticed something.",
+   "ref": "donkey0",
+   "refUse": "same"
   },
   {
    "name": "donkey2",
@@ -1311,7 +1325,9 @@
     144,
     124
    ],
-   "prompt": "The same donkey braying, mouth wide open."
+   "prompt": "The same donkey braying, mouth wide open.",
+   "ref": "donkey0",
+   "refUse": "same"
   },
   {
    "name": "btn_main",
@@ -1338,7 +1354,9 @@
     320,
     96
    ],
-   "prompt": "The same board, violet."
+   "prompt": "The same board, violet.",
+   "ref": "btn_main",
+   "refUse": "same"
   },
   {
    "name": "btn_side_on",
@@ -1347,7 +1365,9 @@
     320,
     96
    ],
-   "prompt": "The same board, violet. The chosen state: a little brighter with a cream line inside the edge."
+   "prompt": "The same board, violet. The chosen state: a little brighter with a cream line inside the edge.",
+   "ref": "btn_side",
+   "refUse": "same"
   },
   {
    "name": "btn_good",
@@ -1356,7 +1376,9 @@
     320,
     96
    ],
-   "prompt": "The same board, green."
+   "prompt": "The same board, green.",
+   "ref": "btn_main",
+   "refUse": "same"
   },
   {
    "name": "btn_good_on",
@@ -1365,7 +1387,9 @@
     320,
     96
    ],
-   "prompt": "The same board, green. The chosen state: a little brighter with a cream line inside the edge."
+   "prompt": "The same board, green. The chosen state: a little brighter with a cream line inside the edge.",
+   "ref": "btn_good",
+   "refUse": "same"
   },
   {
    "name": "sheet",
@@ -1383,7 +1407,9 @@
     680,
     184
    ],
-   "prompt": "The same paper, wide and low, empty."
+   "prompt": "The same paper, wide and low, empty.",
+   "ref": "sheet",
+   "refUse": "same"
   },
   {
    "name": "sheet_t",
@@ -1392,7 +1418,9 @@
     336,
     368
    ],
-   "prompt": "The same paper, almost square, empty."
+   "prompt": "The same paper, almost square, empty.",
+   "ref": "sheet",
+   "refUse": "same"
   },
   {
    "name": "poster",
@@ -1410,7 +1438,9 @@
     176,
     208
    ],
-   "prompt": "The same poster with a red frame line."
+   "prompt": "The same poster with a red frame line.",
+   "ref": "poster",
+   "refUse": "same"
   },
   {
    "name": "poster_shut",
@@ -1419,7 +1449,9 @@
     176,
     208
    ],
-   "prompt": "The same poster as a dull violet board, shut."
+   "prompt": "The same poster as a dull violet board, shut.",
+   "ref": "poster",
+   "refUse": "same"
   },
   {
    "name": "plate",
@@ -1437,7 +1469,9 @@
     160,
     56
    ],
-   "prompt": "The same strip, short."
+   "prompt": "The same strip, short.",
+   "ref": "plate",
+   "refUse": "same"
   },
   {
    "name": "plate_t",
@@ -1446,7 +1480,9 @@
     680,
     104
    ],
-   "prompt": "The same strip, twice as high."
+   "prompt": "The same strip, twice as high.",
+   "ref": "plate",
+   "refUse": "same"
   },
   {
    "name": "dark",
@@ -1644,7 +1680,8 @@
     1280,
     720
    ],
-   "prompt": "The main street of the town at noon, front view: a row of wooden houses with false fronts, blank sign boards, a boardwalk, wide empty sandy ground in front, blue sky above."
+   "prompt": "The main street of the town at noon, front view: a row of wooden houses with false fronts, blank sign boards, a boardwalk, wide empty sandy ground in front, blue sky above.",
+   "transparent": false
   },
   {
    "name": "cover",
@@ -1653,7 +1690,8 @@
     1280,
     720
    ],
-   "prompt": "The cover: in the same street Qiqi, a girl in a blue dress with four yellow hats stacked on her head, fires a toy gun from the left; a red cork has just knocked the black hat off a bearded man, it sails through the air; a stout man with two hats, a man in a straw hat and the mayor with six top hats look on; red corks lie about. Leave the sky calm."
+   "prompt": "The cover: in the same street Qiqi, a girl in a blue dress with four yellow hats stacked on her head, fires a toy gun from the left; a red cork has just knocked the black hat off a bearded man, it sails through the air; a stout man with two hats, a man in a straw hat and the mayor with six top hats look on; red corks lie about. Leave the sky calm.",
+   "transparent": false
   }
  ]
 }

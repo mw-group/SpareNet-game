@@ -30,7 +30,7 @@
    "name": "iron",
    "seconds": 0.5,
    "often": "every 3 s",
-   "what": "An iron weight is set down. The game plays it higher for light and lower for heavy ones, over an octave and a half, so choosing weights sounds like trying notes: it needs one clear pitch.",
+   "what": "An iron weight is set down. The game plays it higher for light and lower for heavy ones: choosing weights should be fun to listen to. One clean clang, short enough that two in a row do not blur.",
    "zh": "砝码落下"
   },
   {

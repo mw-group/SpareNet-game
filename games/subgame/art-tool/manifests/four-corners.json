@@ -4,918 +4,1295 @@
   {
    "name": "yard0",
    "file": "assets/art/yard0.png",
-   "size": "1280x720",
-   "prompt": "The yard on a sunny morning seen from above at an angle: teal wall with two windows at the top edge, brick paving, a large round patch of grass in the middle with a few tufts and pebbles. The middle stays calm because the sheet lies over it."
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The yard on a sunny morning seen from above at an angle: teal wall with two windows at the top edge, brick paving, a large round patch of grass in the middle with a few tufts and pebbles. The middle stays calm because the sheet lies over it.",
+   "transparent": false
   },
   {
    "name": "yard1",
    "file": "assets/art/yard1.png",
-   "size": "1280x720",
-   "prompt": "The same yard under a grey sky: cooler light, damp bricks, three small puddles."
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The same yard under a grey sky: cooler light, damp bricks, three small puddles.",
+   "transparent": false,
+   "ref": "yard0",
+   "refUse": "same"
   },
   {
    "name": "yard2",
    "file": "assets/art/yard2.png",
-   "size": "1280x720",
-   "prompt": "The same yard towards evening: low warm light, long shadows, lit windows."
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The same yard towards evening: low warm light, long shadows, lit windows.",
+   "transparent": false,
+   "ref": "yard0",
+   "refUse": "same"
   },
   {
    "name": "kid_0",
    "file": "assets/art/kid_0.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A girl of about ten with dark brown pigtails and blue trousers, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in red. Calm, attentive, small smile.",
    "align": "bottom"
   },
   {
    "name": "kid_0_glad",
    "file": "assets/art/kid_0_glad.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A girl of about ten with dark brown pigtails and blue trousers, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in red. Open mouth, laughing.",
    "ref": "kid_0",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "kid_1",
    "file": "assets/art/kid_1.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A girl of about ten with dark brown pigtails and blue trousers, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in yellow. Calm, attentive, small smile.",
    "ref": "kid_0",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "kid_1_glad",
    "file": "assets/art/kid_1_glad.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A girl of about ten with dark brown pigtails and blue trousers, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in yellow. Open mouth, laughing.",
    "ref": "kid_1",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "kid_2",
    "file": "assets/art/kid_2.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A girl of about ten with dark brown pigtails and blue trousers, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in blue. Calm, attentive, small smile.",
    "ref": "kid_0",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "kid_2_glad",
    "file": "assets/art/kid_2_glad.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A girl of about ten with dark brown pigtails and blue trousers, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in blue. Open mouth, laughing.",
    "ref": "kid_2",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "kid_3",
    "file": "assets/art/kid_3.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A girl of about ten with dark brown pigtails and blue trousers, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in green. Calm, attentive, small smile.",
    "ref": "kid_0",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "kid_3_glad",
    "file": "assets/art/kid_3_glad.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A girl of about ten with dark brown pigtails and blue trousers, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in green. Open mouth, laughing.",
    "ref": "kid_3",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "dad_0",
    "file": "assets/art/dad_0.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A father with a dark flat cap, a big moustache and braces, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in red. Calm, attentive, small smile.",
    "align": "bottom"
   },
   {
    "name": "dad_0_glad",
    "file": "assets/art/dad_0_glad.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A father with a dark flat cap, a big moustache and braces, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in red. Open mouth, laughing.",
    "ref": "dad_0",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "dad_1",
    "file": "assets/art/dad_1.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A father with a dark flat cap, a big moustache and braces, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in yellow. Calm, attentive, small smile.",
    "ref": "dad_0",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "dad_1_glad",
    "file": "assets/art/dad_1_glad.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A father with a dark flat cap, a big moustache and braces, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in yellow. Open mouth, laughing.",
    "ref": "dad_1",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "dad_2",
    "file": "assets/art/dad_2.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A father with a dark flat cap, a big moustache and braces, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in blue. Calm, attentive, small smile.",
    "ref": "dad_0",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "dad_2_glad",
    "file": "assets/art/dad_2_glad.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A father with a dark flat cap, a big moustache and braces, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in blue. Open mouth, laughing.",
    "ref": "dad_2",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "dad_3",
    "file": "assets/art/dad_3.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A father with a dark flat cap, a big moustache and braces, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in green. Calm, attentive, small smile.",
    "ref": "dad_0",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "dad_3_glad",
    "file": "assets/art/dad_3_glad.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A father with a dark flat cap, a big moustache and braces, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in green. Open mouth, laughing.",
    "ref": "dad_3",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "mate_0",
    "file": "assets/art/mate_0.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A polite colleague of the father with brown hair, round glasses, white shirt collar and tie, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in red. Calm, attentive, small smile.",
    "align": "bottom"
   },
   {
    "name": "mate_0_glad",
    "file": "assets/art/mate_0_glad.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A polite colleague of the father with brown hair, round glasses, white shirt collar and tie, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in red. Open mouth, laughing.",
    "ref": "mate_0",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "mate_1",
    "file": "assets/art/mate_1.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A polite colleague of the father with brown hair, round glasses, white shirt collar and tie, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in yellow. Calm, attentive, small smile.",
    "ref": "mate_0",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "mate_1_glad",
    "file": "assets/art/mate_1_glad.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A polite colleague of the father with brown hair, round glasses, white shirt collar and tie, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in yellow. Open mouth, laughing.",
    "ref": "mate_1",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "mate_2",
    "file": "assets/art/mate_2.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A polite colleague of the father with brown hair, round glasses, white shirt collar and tie, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in blue. Calm, attentive, small smile.",
    "ref": "mate_0",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "mate_2_glad",
    "file": "assets/art/mate_2_glad.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A polite colleague of the father with brown hair, round glasses, white shirt collar and tie, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in blue. Open mouth, laughing.",
    "ref": "mate_2",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "mate_3",
    "file": "assets/art/mate_3.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A polite colleague of the father with brown hair, round glasses, white shirt collar and tie, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in green. Calm, attentive, small smile.",
    "ref": "mate_0",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "mate_3_glad",
    "file": "assets/art/mate_3_glad.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A polite colleague of the father with brown hair, round glasses, white shirt collar and tie, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in green. Open mouth, laughing.",
    "ref": "mate_3",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "gran_0",
    "file": "assets/art/gran_0.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A grandmother with a white bun, long skirt and a dotted apron, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in red. Calm, attentive, small smile.",
    "align": "bottom"
   },
   {
    "name": "gran_0_glad",
    "file": "assets/art/gran_0_glad.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A grandmother with a white bun, long skirt and a dotted apron, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in red. Open mouth, laughing.",
    "ref": "gran_0",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "gran_1",
    "file": "assets/art/gran_1.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A grandmother with a white bun, long skirt and a dotted apron, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in yellow. Calm, attentive, small smile.",
    "ref": "gran_0",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "gran_1_glad",
    "file": "assets/art/gran_1_glad.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A grandmother with a white bun, long skirt and a dotted apron, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in yellow. Open mouth, laughing.",
    "ref": "gran_1",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "gran_2",
    "file": "assets/art/gran_2.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A grandmother with a white bun, long skirt and a dotted apron, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in blue. Calm, attentive, small smile.",
    "ref": "gran_0",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "gran_2_glad",
    "file": "assets/art/gran_2_glad.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A grandmother with a white bun, long skirt and a dotted apron, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in blue. Open mouth, laughing.",
    "ref": "gran_2",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "gran_3",
    "file": "assets/art/gran_3.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A grandmother with a white bun, long skirt and a dotted apron, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in green. Calm, attentive, small smile.",
    "ref": "gran_0",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "gran_3_glad",
    "file": "assets/art/gran_3_glad.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A grandmother with a white bun, long skirt and a dotted apron, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in green. Open mouth, laughing.",
    "ref": "gran_3",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "boy_0",
    "file": "assets/art/boy_0.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A small boy with curly ginger hair and a star on his jumper, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in red. Calm, attentive, small smile.",
    "align": "bottom"
   },
   {
    "name": "boy_0_glad",
    "file": "assets/art/boy_0_glad.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A small boy with curly ginger hair and a star on his jumper, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in red. Open mouth, laughing.",
    "ref": "boy_0",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "boy_1",
    "file": "assets/art/boy_1.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A small boy with curly ginger hair and a star on his jumper, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in yellow. Calm, attentive, small smile.",
    "ref": "boy_0",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "boy_1_glad",
    "file": "assets/art/boy_1_glad.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A small boy with curly ginger hair and a star on his jumper, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in yellow. Open mouth, laughing.",
    "ref": "boy_1",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "boy_2",
    "file": "assets/art/boy_2.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A small boy with curly ginger hair and a star on his jumper, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in blue. Calm, attentive, small smile.",
    "ref": "boy_0",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "boy_2_glad",
    "file": "assets/art/boy_2_glad.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A small boy with curly ginger hair and a star on his jumper, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in blue. Open mouth, laughing.",
    "ref": "boy_2",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "boy_3",
    "file": "assets/art/boy_3.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A small boy with curly ginger hair and a star on his jumper, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in green. Calm, attentive, small smile.",
    "ref": "boy_0",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "boy_3_glad",
    "file": "assets/art/boy_3_glad.png",
-   "size": "300x472",
+   "size": [
+    300,
+    472
+   ],
    "prompt": "A small boy with curly ginger hair and a star on his jumper, standing, full figure, seen from the front, WITHOUT arms (they are drawn apart), top in green. Open mouth, laughing.",
    "ref": "boy_3",
-   "refUse": "same thing, same size and place in the picture, only the named change",
+   "refUse": "same",
    "align": "bottom"
   },
   {
    "name": "arm_0",
    "file": "assets/art/arm_0.png",
-   "size": "240x80",
+   "size": [
+    240,
+    80
+   ],
    "prompt": "One stretched arm in a red sleeve, lies level, a closed hand at the right end."
   },
   {
    "name": "arm_1",
    "file": "assets/art/arm_1.png",
-   "size": "240x80",
+   "size": [
+    240,
+    80
+   ],
    "prompt": "One stretched arm in a yellow sleeve, lies level, a closed hand at the right end.",
    "ref": "arm_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "arm_2",
    "file": "assets/art/arm_2.png",
-   "size": "240x80",
+   "size": [
+    240,
+    80
+   ],
    "prompt": "One stretched arm in a blue sleeve, lies level, a closed hand at the right end.",
    "ref": "arm_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "arm_3",
    "file": "assets/art/arm_3.png",
-   "size": "240x80",
+   "size": [
+    240,
+    80
+   ],
    "prompt": "One stretched arm in a green sleeve, lies level, a closed hand at the right end.",
    "ref": "arm_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "sock_0",
    "file": "assets/art/sock_0.png",
-   "size": "184x184",
+   "size": [
+    184,
+    184
+   ],
    "prompt": "On a round white disc with a thick red rim: a striped sock in red. Must be told apart at a glance at 40 pixels."
   },
   {
    "name": "sock_1",
    "file": "assets/art/sock_1.png",
-   "size": "184x184",
+   "size": [
+    184,
+    184
+   ],
    "prompt": "On a round white disc with a thick yellow rim: a striped sock in yellow. Must be told apart at a glance at 40 pixels.",
    "ref": "sock_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "sock_2",
    "file": "assets/art/sock_2.png",
-   "size": "184x184",
+   "size": [
+    184,
+    184
+   ],
    "prompt": "On a round white disc with a thick blue rim: a striped sock in blue. Must be told apart at a glance at 40 pixels.",
    "ref": "sock_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "sock_3",
    "file": "assets/art/sock_3.png",
-   "size": "184x184",
+   "size": [
+    184,
+    184
+   ],
    "prompt": "On a round white disc with a thick green rim: a striped sock in green. Must be told apart at a glance at 40 pixels.",
    "ref": "sock_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "yarn_0",
    "file": "assets/art/yarn_0.png",
-   "size": "184x184",
+   "size": [
+    184,
+    184
+   ],
    "prompt": "On a round white disc with a thick red rim: a ball of wool with a loose end in red. Must be told apart at a glance at 40 pixels."
   },
   {
    "name": "yarn_1",
    "file": "assets/art/yarn_1.png",
-   "size": "184x184",
+   "size": [
+    184,
+    184
+   ],
    "prompt": "On a round white disc with a thick yellow rim: a ball of wool with a loose end in yellow. Must be told apart at a glance at 40 pixels.",
    "ref": "yarn_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "yarn_2",
    "file": "assets/art/yarn_2.png",
-   "size": "184x184",
+   "size": [
+    184,
+    184
+   ],
    "prompt": "On a round white disc with a thick blue rim: a ball of wool with a loose end in blue. Must be told apart at a glance at 40 pixels.",
    "ref": "yarn_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "yarn_3",
    "file": "assets/art/yarn_3.png",
-   "size": "184x184",
+   "size": [
+    184,
+    184
+   ],
    "prompt": "On a round white disc with a thick green rim: a ball of wool with a loose end in green. Must be told apart at a glance at 40 pixels.",
    "ref": "yarn_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "cat_0",
    "file": "assets/art/cat_0.png",
-   "size": "184x184",
+   "size": [
+    184,
+    184
+   ],
    "prompt": "On a round white disc with a thick red rim: a small grey cat lying down, awake, pleased with a red collar. Must be told apart at a glance at 40 pixels."
   },
   {
    "name": "cat_1",
    "file": "assets/art/cat_1.png",
-   "size": "184x184",
+   "size": [
+    184,
+    184
+   ],
    "prompt": "On a round white disc with a thick yellow rim: a small grey cat lying down, awake, pleased with a yellow collar. Must be told apart at a glance at 40 pixels.",
    "ref": "cat_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "cat_2",
    "file": "assets/art/cat_2.png",
-   "size": "184x184",
+   "size": [
+    184,
+    184
+   ],
    "prompt": "On a round white disc with a thick blue rim: a small grey cat lying down, awake, pleased with a blue collar. Must be told apart at a glance at 40 pixels.",
    "ref": "cat_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "cat_3",
    "file": "assets/art/cat_3.png",
-   "size": "184x184",
+   "size": [
+    184,
+    184
+   ],
    "prompt": "On a round white disc with a thick green rim: a small grey cat lying down, awake, pleased with a green collar. Must be told apart at a glance at 40 pixels.",
    "ref": "cat_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "pillow_0",
    "file": "assets/art/pillow_0.png",
-   "size": "184x184",
+   "size": [
+    184,
+    184
+   ],
    "prompt": "On a round white disc with a thick red rim: a small tufted cushion in red. Must be told apart at a glance at 40 pixels."
   },
   {
    "name": "pillow_1",
    "file": "assets/art/pillow_1.png",
-   "size": "184x184",
+   "size": [
+    184,
+    184
+   ],
    "prompt": "On a round white disc with a thick yellow rim: a small tufted cushion in yellow. Must be told apart at a glance at 40 pixels.",
    "ref": "pillow_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "pillow_2",
    "file": "assets/art/pillow_2.png",
-   "size": "184x184",
+   "size": [
+    184,
+    184
+   ],
    "prompt": "On a round white disc with a thick blue rim: a small tufted cushion in blue. Must be told apart at a glance at 40 pixels.",
    "ref": "pillow_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "pillow_3",
    "file": "assets/art/pillow_3.png",
-   "size": "184x184",
+   "size": [
+    184,
+    184
+   ],
    "prompt": "On a round white disc with a thick green rim: a small tufted cushion in green. Must be told apart at a glance at 40 pixels.",
    "ref": "pillow_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "soap_0",
    "file": "assets/art/soap_0.png",
-   "size": "184x184",
+   "size": [
+    184,
+    184
+   ],
    "prompt": "On a round white disc with a thick red rim: a wet bar of soap with a few bubbles in red. Must be told apart at a glance at 40 pixels."
   },
   {
    "name": "soap_1",
    "file": "assets/art/soap_1.png",
-   "size": "184x184",
+   "size": [
+    184,
+    184
+   ],
    "prompt": "On a round white disc with a thick yellow rim: a wet bar of soap with a few bubbles in yellow. Must be told apart at a glance at 40 pixels.",
    "ref": "soap_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "soap_2",
    "file": "assets/art/soap_2.png",
-   "size": "184x184",
+   "size": [
+    184,
+    184
+   ],
    "prompt": "On a round white disc with a thick blue rim: a wet bar of soap with a few bubbles in blue. Must be told apart at a glance at 40 pixels.",
    "ref": "soap_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "soap_3",
    "file": "assets/art/soap_3.png",
-   "size": "184x184",
+   "size": [
+    184,
+    184
+   ],
    "prompt": "On a round white disc with a thick green rim: a wet bar of soap with a few bubbles in green. Must be told apart at a glance at 40 pixels.",
    "ref": "soap_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "pot_0",
    "file": "assets/art/pot_0.png",
-   "size": "184x184",
+   "size": [
+    184,
+    184
+   ],
    "prompt": "On a round white disc with a thick red rim: a little flower pot with a sprout in red. Must be told apart at a glance at 40 pixels."
   },
   {
    "name": "pot_1",
    "file": "assets/art/pot_1.png",
-   "size": "184x184",
+   "size": [
+    184,
+    184
+   ],
    "prompt": "On a round white disc with a thick yellow rim: a little flower pot with a sprout in yellow. Must be told apart at a glance at 40 pixels.",
    "ref": "pot_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "pot_2",
    "file": "assets/art/pot_2.png",
-   "size": "184x184",
+   "size": [
+    184,
+    184
+   ],
    "prompt": "On a round white disc with a thick blue rim: a little flower pot with a sprout in blue. Must be told apart at a glance at 40 pixels.",
    "ref": "pot_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "pot_3",
    "file": "assets/art/pot_3.png",
-   "size": "184x184",
+   "size": [
+    184,
+    184
+   ],
    "prompt": "On a round white disc with a thick green rim: a little flower pot with a sprout in green. Must be told apart at a glance at 40 pixels.",
    "ref": "pot_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "token_0",
    "file": "assets/art/token_0.png",
-   "size": "152x152",
+   "size": [
+    152,
+    152
+   ],
    "prompt": "A round red clay button with a white circle on it: the sign of this corner."
   },
   {
    "name": "basket_back_0",
    "file": "assets/art/basket_back_0.png",
-   "size": "328x260",
+   "size": [
+    328,
+    260
+   ],
    "prompt": "The back half of a wicker basket: the dark inside, the back rim and the red handle. A thing falls in front of it."
   },
   {
    "name": "basket_0",
    "file": "assets/art/basket_0.png",
-   "size": "328x260",
+   "size": [
+    328,
+    260
+   ],
    "prompt": "The front half of the same wicker basket, fits exactly over the back half, with a red round tag that shows a white circle.",
    "ref": "basket_back_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "token_1",
    "file": "assets/art/token_1.png",
-   "size": "152x152",
+   "size": [
+    152,
+    152
+   ],
    "prompt": "A round yellow clay button with a white triangle on it: the sign of this corner.",
    "ref": "token_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "basket_back_1",
    "file": "assets/art/basket_back_1.png",
-   "size": "328x260",
+   "size": [
+    328,
+    260
+   ],
    "prompt": "The back half of a wicker basket: the dark inside, the back rim and the yellow handle. A thing falls in front of it.",
    "ref": "basket_back_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "basket_1",
    "file": "assets/art/basket_1.png",
-   "size": "328x260",
+   "size": [
+    328,
+    260
+   ],
    "prompt": "The front half of the same wicker basket, fits exactly over the back half, with a yellow round tag that shows a white triangle.",
    "ref": "basket_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "token_2",
    "file": "assets/art/token_2.png",
-   "size": "152x152",
+   "size": [
+    152,
+    152
+   ],
    "prompt": "A round blue clay button with a white square on it: the sign of this corner.",
    "ref": "token_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "basket_back_2",
    "file": "assets/art/basket_back_2.png",
-   "size": "328x260",
+   "size": [
+    328,
+    260
+   ],
    "prompt": "The back half of a wicker basket: the dark inside, the back rim and the blue handle. A thing falls in front of it.",
    "ref": "basket_back_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "basket_2",
    "file": "assets/art/basket_2.png",
-   "size": "328x260",
+   "size": [
+    328,
+    260
+   ],
    "prompt": "The front half of the same wicker basket, fits exactly over the back half, with a blue round tag that shows a white square.",
    "ref": "basket_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "token_3",
    "file": "assets/art/token_3.png",
-   "size": "152x152",
+   "size": [
+    152,
+    152
+   ],
    "prompt": "A round green clay button with a white star on it: the sign of this corner.",
    "ref": "token_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "basket_back_3",
    "file": "assets/art/basket_back_3.png",
-   "size": "328x260",
+   "size": [
+    328,
+    260
+   ],
    "prompt": "The back half of a wicker basket: the dark inside, the back rim and the green handle. A thing falls in front of it.",
    "ref": "basket_back_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "basket_3",
    "file": "assets/art/basket_3.png",
-   "size": "328x260",
+   "size": [
+    328,
+    260
+   ],
    "prompt": "The front half of the same wicker basket, fits exactly over the back half, with a green round tag that shows a white star.",
    "ref": "basket_0",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "shade",
    "file": "assets/art/shade.png",
-   "size": "1400x840",
-   "prompt": "Only a wide soft shadow, as a held-up bed sheet casts on grass. Empty round about."
+   "size": [
+    1400,
+    840
+   ],
+   "prompt": "Only a wide soft shadow, as a held-up bed sheet casts on grass. Empty round about.",
+   "transparent": true
   },
   {
    "name": "spot",
    "file": "assets/art/spot.png",
-   "size": "180x68",
+   "size": [
+    180,
+    68
+   ],
    "prompt": "Only a small soft oval shadow under a person."
   },
   {
    "name": "btn_main",
    "file": "assets/art/btn_main.png",
-   "size": "640x208",
+   "size": [
+    640,
+    208
+   ],
    "prompt": "A wide clay button in red, soft round corners, thumbed edges, light on top. Empty: words go on it."
   },
   {
    "name": "btn_main_on",
    "file": "assets/art/btn_main_on.png",
-   "size": "640x208",
+   "size": [
+    640,
+    208
+   ],
    "prompt": "A wide clay button in red, soft round corners, thumbed edges, light on top, now with a thick cream rim: it is chosen. Empty: words go on it.",
    "ref": "btn_main",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "btn_side",
    "file": "assets/art/btn_side.png",
-   "size": "640x208",
+   "size": [
+    640,
+    208
+   ],
    "prompt": "A wide clay button in teal, soft round corners, thumbed edges, light on top. Empty: words go on it.",
    "ref": "btn_main",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "btn_side_on",
    "file": "assets/art/btn_side_on.png",
-   "size": "640x208",
+   "size": [
+    640,
+    208
+   ],
    "prompt": "A wide clay button in teal, soft round corners, thumbed edges, light on top, now with a thick cream rim: it is chosen. Empty: words go on it.",
    "ref": "btn_side",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "btn_good",
    "file": "assets/art/btn_good.png",
-   "size": "640x208",
+   "size": [
+    640,
+    208
+   ],
    "prompt": "A wide clay button in green, soft round corners, thumbed edges, light on top. Empty: words go on it.",
    "ref": "btn_main",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "btn_good_on",
    "file": "assets/art/btn_good_on.png",
-   "size": "640x208",
+   "size": [
+    640,
+    208
+   ],
    "prompt": "A wide clay button in green, soft round corners, thumbed edges, light on top, now with a thick cream rim: it is chosen. Empty: words go on it.",
    "ref": "btn_good",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "slab",
    "file": "assets/art/slab.png",
-   "size": "1280x960",
-   "prompt": "A large cream clay slab, square with round corners. Empty."
+   "size": [
+    1280,
+    960
+   ],
+   "prompt": "A large cream clay slab, square with round corners. Empty.",
+   "transparent": true
   },
   {
    "name": "slab_w",
    "file": "assets/art/slab_w.png",
-   "size": "1760x400",
+   "size": [
+    1760,
+    400
+   ],
    "prompt": "A wide cream clay slab. Empty.",
    "ref": "slab",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "slab_s",
    "file": "assets/art/slab_s.png",
-   "size": "520x440",
+   "size": [
+    520,
+    440
+   ],
    "prompt": "A small cream clay tile. Empty.",
    "ref": "slab",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "slab_on",
    "file": "assets/art/slab_on.png",
-   "size": "520x440",
+   "size": [
+    520,
+    440
+   ],
    "prompt": "Only a thick red clay frame that lies round the small tile; see-through inside.",
    "ref": "slab",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "slab_off",
    "file": "assets/art/slab_off.png",
-   "size": "520x440",
+   "size": [
+    520,
+    440
+   ],
    "prompt": "The small tile in dull brick red: still closed.",
    "ref": "slab",
-   "refUse": "same thing, same size and place in the picture, only the named change"
+   "refUse": "same"
   },
   {
    "name": "plate",
    "file": "assets/art/plate.png",
-   "size": "1400x128",
+   "size": [
+    1400,
+    128
+   ],
    "prompt": "A long dark aubergine bar with fully round ends, a little see-through. Empty: words go on it."
   },
   {
    "name": "plate_s",
    "file": "assets/art/plate_s.png",
-   "size": "400x128",
-   "prompt": "The same bar, short."
+   "size": [
+    400,
+    128
+   ],
+   "prompt": "The same bar, short.",
+   "ref": "plate",
+   "refUse": "same"
   },
   {
    "name": "bubble",
    "file": "assets/art/bubble.png",
-   "size": "920x168",
+   "size": [
+    920,
+    168
+   ],
    "prompt": "A cream speech bubble, wide, rounded, a small point at the bottom middle. Empty."
   },
   {
    "name": "dark",
    "file": "assets/art/dark.png",
-   "size": "32x32",
+   "size": [
+    32,
+    32
+   ],
    "prompt": "One plain dark aubergine square."
   },
   {
    "name": "pause",
    "file": "assets/art/pause.png",
-   "size": "112x112",
+   "size": [
+    112,
+    112
+   ],
    "prompt": "Two cream clay bars side by side: pause."
   },
   {
    "name": "lock",
    "file": "assets/art/lock.png",
-   "size": "120x140",
+   "size": [
+    120,
+    140
+   ],
    "prompt": "A small brass padlock, closed."
   },
   {
    "name": "hand",
    "file": "assets/art/hand.png",
-   "size": "200x240",
+   "size": [
+    200,
+    240
+   ],
    "prompt": "A cream clay hand that presses with one finger from below, red cuff."
   },
   {
    "name": "clip",
    "file": "assets/art/clip.png",
-   "size": "104x152",
+   "size": [
+    104,
+    152
+   ],
    "prompt": "A wooden clothes peg, upright, with a grey spring: the coin of the game."
   },
   {
    "name": "gold",
    "file": "assets/art/gold.png",
-   "size": "104x152",
-   "prompt": "The same clothes peg in shining gold."
+   "size": [
+    104,
+    152
+   ],
+   "prompt": "A clothes peg in shining gold."
   },
   {
    "name": "gold_off",
    "file": "assets/art/gold_off.png",
-   "size": "104x152",
-   "prompt": "The same clothes peg as a flat grey-brown hollow: not won yet."
+   "size": [
+    104,
+    152
+   ],
+   "prompt": "The same clothes peg as a flat grey-brown hollow: not won yet.",
+   "ref": "gold",
+   "refUse": "same"
   },
   {
    "name": "crown",
    "file": "assets/art/crown.png",
-   "size": "220x160",
+   "size": [
+    220,
+    160
+   ],
    "prompt": "A crown made of golden clothes pegs, funny and proud."
   },
   {
    "name": "sun",
    "file": "assets/art/sun.png",
-   "size": "160x160",
+   "size": [
+    160,
+    160
+   ],
    "prompt": "A round yellow clay sun with short rays."
   },
   {
    "name": "cloud",
    "file": "assets/art/cloud.png",
-   "size": "240x152",
+   "size": [
+    240,
+    152
+   ],
    "prompt": "A blue-grey rain cloud."
   },
   {
    "name": "drop",
    "file": "assets/art/drop.png",
-   "size": "20x68",
+   "size": [
+    20,
+    68
+   ],
    "prompt": "One long pale raindrop."
   },
   {
    "name": "gustl",
    "file": "assets/art/gustl.png",
-   "size": "360x80",
+   "size": [
+    360,
+    80
+   ],
    "prompt": "Two curved white lines: a gust of wind from left to right. Empty behind them."
   },
   {
    "name": "leaf",
    "file": "assets/art/leaf.png",
-   "size": "68x48",
+   "size": [
+    68,
+    48
+   ],
    "prompt": "One small green leaf."
   },
   {
    "name": "tuft",
    "file": "assets/art/tuft.png",
-   "size": "180x120",
+   "size": [
+    180,
+    120
+   ],
    "prompt": "A tuft of grass, stands in front of a thing that has fallen into it."
   },
   {
    "name": "cloth0",
    "file": "assets/art/cloth0.png",
-   "size": "200x200",
+   "size": [
+    200,
+    200
+   ],
    "prompt": "A square patch of red cloth with white dots."
   },
   {
    "name": "cloth1",
    "file": "assets/art/cloth1.png",
-   "size": "200x200",
+   "size": [
+    200,
+    200
+   ],
    "prompt": "A square patch of yellow cloth with small white checks."
   },
   {
    "name": "cloth2",
    "file": "assets/art/cloth2.png",
-   "size": "200x200",
+   "size": [
+    200,
+    200
+   ],
    "prompt": "A square patch of violet cloth with white stripes."
   },
   {
    "name": "icon_basket",
    "file": "assets/art/icon_basket.png",
-   "size": "208x192",
+   "size": [
+    208,
+    192
+   ],
    "prompt": "A big washing basket with a red band."
   },
   {
    "name": "icon_peg",
    "file": "assets/art/icon_peg.png",
-   "size": "208x192",
+   "size": [
+    208,
+    192
+   ],
    "prompt": "Three pegs of green bamboo."
   },
   {
    "name": "icon_patch",
    "file": "assets/art/icon_patch.png",
-   "size": "208x192",
+   "size": [
+    208,
+    192
+   ],
    "prompt": "A red dotted patch with needle and thread."
   },
   {
    "name": "sheet_i",
    "file": "assets/art/sheet_i.png",
-   "size": "240x192",
+   "size": [
+    240,
+    192
+   ],
    "prompt": "A small blue and white checked sheet, its four corners pulled."
   },
   {
    "name": "cover",
    "file": "cover.png",
-   "size": "1280x720",
-   "prompt": "Four people of one family stand in a brick yard and hold a blue and white checked sheet by its corners. The girl in front on the left has just lifted hers: the sheet makes a steep wave and a sock, a ball of wool and a grey cat fly across it. All look after them, laughing and shouting. Seen from above at an angle, everything clay. Room at the top for the title."
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Four people of one family stand in a brick yard and hold a blue and white checked sheet by its corners. The girl in front on the left has just lifted hers: the sheet makes a steep wave and a sock, a ball of wool and a grey cat fly across it. All look after them, laughing and shouting. Seen from above at an angle, everything clay. Room at the top for the title.",
+   "transparent": false
   }
  ]
 }

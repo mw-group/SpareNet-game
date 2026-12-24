@@ -7,7 +7,7 @@
   {
    "name": "song",
    "seconds": 90,
-   "what": "The air of an early morning, much room in it. It must leave space above, because the notes of the places ring over it all the time: it stays in C major (or its five notes C D E G A) and never gets dense.",
+   "what": "The air of an early morning, much room in it. It must leave space above, because the notes of the places ring over it all the time: whichever place rings, it must sound right with the music. Never dense.",
    "zh": "全部地方"
   }
  ],
@@ -16,14 +16,14 @@
    "name": "note",
    "seconds": 0.8,
    "often": "about three a second while the morning runs",
-   "what": "One clear, soft tone, C5, that fades by itself. The game plays it at other heights: every place in town has its own, so each person’s round is a small melody. Two who meet sound the same tone together.",
+   "what": "Somebody reaches a place in town. Clear and soft, fades by itself. The game plays it higher or lower: every place has its own height, so one hears where people are without looking. Must stay pleasant when several ring at once.",
    "zh": "走到一处"
   },
   {
    "name": "meet",
    "seconds": 1.2,
    "often": "every 30 s",
-   "what": "Two people stop: the moment the ear has been waiting for. The same C5, fuller, opens up and stays a moment. The game plays it at the height of the place.",
+   "what": "Two people stop: the moment the ear has been waiting for. The sound of a place, fuller, opens up and stays a moment. The game plays it at the height of the place.",
    "zh": "碰面"
   },
   {

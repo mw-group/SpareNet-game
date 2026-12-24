@@ -19,8 +19,8 @@
     44
    ],
    "prompt": "The same barrel stamped flat like a coin, seen from the side.",
-   "ref": "assets/art/barrel.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "barrel",
+   "refUse": "same"
   },
   {
    "name": "engine",
@@ -129,8 +129,8 @@
     120
    ],
    "prompt": "Plier Dog, a small orange dog whose head is a pair of pliers; facing right, walking, right foot in front.",
-   "ref": "assets/art/dog0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "dog0",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -141,8 +141,8 @@
     156
    ],
    "prompt": "Drum Man, an orange oil drum with a face, a lid as a hat, thin legs; facing right, walking, right foot in front.",
-   "ref": "assets/art/drum0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "drum0",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -153,8 +153,8 @@
     188
    ],
    "prompt": "Dozer, a low heavy orange bulldozer with eyes and a shovel in front; facing right, walking, right foot in front.",
-   "ref": "assets/art/dozer0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "dozer0",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -165,8 +165,8 @@
     148
    ],
    "prompt": "Tyre Boy, a black tyre with an orange face in the hole and short legs; facing right, walking, right foot in front.",
-   "ref": "assets/art/rubber0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "rubber0",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -177,8 +177,8 @@
     168
    ],
    "prompt": "Ever-Plus, an orange robot that was born with a red plus on its chest; facing right, walking, right foot in front.",
-   "ref": "assets/art/plusbot0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "plusbot0",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -189,8 +189,8 @@
     88
    ],
    "prompt": "Wire Rat, a tiny orange rat with a copper wire tail; facing right, walking, right foot in front.",
-   "ref": "assets/art/rat0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "rat0",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -201,8 +201,8 @@
     120
    ],
    "prompt": "Plier Dog, a small orange dog whose head is a pair of pliers; facing right, lifted off its feet and dazed: crosses for eyes, legs dangling.",
-   "ref": "assets/art/dog0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "dog0",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -213,8 +213,8 @@
     156
    ],
    "prompt": "Drum Man, an orange oil drum with a face, a lid as a hat, thin legs; facing right, lifted off its feet and dazed: crosses for eyes, legs dangling.",
-   "ref": "assets/art/drum0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "drum0",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -225,8 +225,8 @@
     188
    ],
    "prompt": "Dozer, a low heavy orange bulldozer with eyes and a shovel in front; facing right, lifted off its feet and dazed: crosses for eyes, legs dangling.",
-   "ref": "assets/art/dozer0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "dozer0",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -237,8 +237,8 @@
     148
    ],
    "prompt": "Tyre Boy, a black tyre with an orange face in the hole and short legs; facing right, lifted off its feet and dazed: crosses for eyes, legs dangling.",
-   "ref": "assets/art/rubber0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "rubber0",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -249,8 +249,8 @@
     168
    ],
    "prompt": "Ever-Plus, an orange robot that was born with a red plus on its chest; facing right, lifted off its feet and dazed: crosses for eyes, legs dangling.",
-   "ref": "assets/art/plusbot0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "plusbot0",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -261,8 +261,8 @@
     88
    ],
    "prompt": "Wire Rat, a tiny orange rat with a copper wire tail; facing right, lifted off its feet and dazed: crosses for eyes, legs dangling.",
-   "ref": "assets/art/rat0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "rat0",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -293,8 +293,8 @@
     232
    ],
    "prompt": "The same truck with an empty bed.",
-   "ref": "assets/art/truck_full.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "truck_full",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -305,8 +305,8 @@
     232
    ],
    "prompt": "The same truck, empty, dazed: crosses for eyes, a bent bonnet.",
-   "ref": "assets/art/truck_full.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "truck_full",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -327,8 +327,8 @@
     460
    ],
    "prompt": "The same press with its mouth wide open, dark red inside, a tongue of conveyor belt.",
-   "ref": "assets/art/press_shut.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "press_shut",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -339,8 +339,8 @@
     460
    ],
    "prompt": "The same press struck: eyes squeezed shut, a bolt flying.",
-   "ref": "assets/art/press_shut.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "press_shut",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -361,8 +361,8 @@
     524
    ],
    "prompt": "The same crane struck, leaning back, eyes shut.",
-   "ref": "assets/art/crane.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "crane",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -401,8 +401,8 @@
     320
    ],
    "prompt": "The same transformer with a blue ball.",
-   "ref": "assets/art/coil_plus.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "coil_plus",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -413,8 +413,8 @@
     320
    ],
    "prompt": "The same transformer burnt out: grey, ball cracked, eyes closed, a wisp of smoke.",
-   "ref": "assets/art/coil_plus.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "coil_plus",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -435,8 +435,8 @@
     368
    ],
    "prompt": "The same furnace with its doors open, fire glowing inside.",
-   "ref": "assets/art/furnace_shut.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
+   "ref": "furnace_shut",
+   "refUse": "same",
    "align": "bottom"
   },
   {
@@ -789,8 +789,8 @@
     216
    ],
    "prompt": "The gun: a stubby tube of thick coils with a horseshoe as its muzzle, pointing up; coat of green paint. Same shape in all six coats.",
-   "ref": "assets/art/gun0.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "gun0",
+   "refUse": "same"
   },
   {
    "name": "gun2",
@@ -800,8 +800,8 @@
     216
    ],
    "prompt": "The gun: a stubby tube of thick coils with a horseshoe as its muzzle, pointing up; coat of red paint. Same shape in all six coats.",
-   "ref": "assets/art/gun0.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "gun0",
+   "refUse": "same"
   },
   {
    "name": "gun3",
@@ -811,8 +811,8 @@
     216
    ],
    "prompt": "The gun: a stubby tube of thick coils with a horseshoe as its muzzle, pointing up; coat of blue paint. Same shape in all six coats.",
-   "ref": "assets/art/gun0.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "gun0",
+   "refUse": "same"
   },
   {
    "name": "gun4",
@@ -822,8 +822,8 @@
     216
    ],
    "prompt": "The gun: a stubby tube of thick coils with a horseshoe as its muzzle, pointing up; coat of teal paint. Same shape in all six coats.",
-   "ref": "assets/art/gun0.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "gun0",
+   "refUse": "same"
   },
   {
    "name": "gun5",
@@ -833,8 +833,8 @@
     216
    ],
    "prompt": "The gun: a stubby tube of thick coils with a horseshoe as its muzzle, pointing up; coat of gold paint. Same shape in all six coats.",
-   "ref": "assets/art/gun0.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "gun0",
+   "refUse": "same"
   },
   {
    "name": "aman_calm",
@@ -853,8 +853,8 @@
     240
    ],
    "prompt": "The same old man laughing with closed eyes.",
-   "ref": "assets/art/aman_calm.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "aman_calm",
+   "refUse": "same"
   },
   {
    "name": "aman_sad",
@@ -864,8 +864,8 @@
     240
    ],
    "prompt": "The same old man, cap pulled down, sad.",
-   "ref": "assets/art/aman_calm.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "aman_calm",
+   "refUse": "same"
   },
   {
    "name": "aman_wide",
@@ -875,8 +875,8 @@
     240
    ],
    "prompt": "The same old man startled, eyes wide.",
-   "ref": "assets/art/aman_calm.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "aman_calm",
+   "refUse": "same"
   },
   {
    "name": "zero0",
@@ -895,8 +895,8 @@
     192
    ],
    "prompt": "Zero, a pocket calculator that lives: cream case, small red lamp on top, six buttons; green face on its dark screen: a small smile.",
-   "ref": "assets/art/zero0.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "zero0",
+   "refUse": "same"
   },
   {
    "name": "zero2",
@@ -906,8 +906,8 @@
     192
    ],
    "prompt": "Zero, a pocket calculator that lives: cream case, small red lamp on top, six buttons; green face on its dark screen: a wide laugh.",
-   "ref": "assets/art/zero0.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "zero0",
+   "refUse": "same"
   },
   {
    "name": "zero3",
@@ -917,8 +917,8 @@
     192
    ],
    "prompt": "Zero, a pocket calculator that lives: cream case, small red lamp on top, six buttons; green face on its dark screen: a wink.",
-   "ref": "assets/art/zero0.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "zero0",
+   "refUse": "same"
   },
   {
    "name": "zero4",
@@ -928,8 +928,8 @@
     192
    ],
    "prompt": "Zero, a pocket calculator that lives: cream case, small red lamp on top, six buttons; green face on its dark screen: plus and minus for eyes.",
-   "ref": "assets/art/zero0.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "zero0",
+   "refUse": "same"
   },
   {
    "name": "zero5",
@@ -939,8 +939,8 @@
     192
    ],
    "prompt": "Zero, a pocket calculator that lives: cream case, small red lamp on top, six buttons; green face on its dark screen: stars for eyes.",
-   "ref": "assets/art/zero0.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "zero0",
+   "refUse": "same"
   },
   {
    "name": "yard0",
@@ -950,7 +950,7 @@
     1080
    ],
    "prompt": "The scrap yard at dusk: orange sky, first stars, a moon, two lamp posts, a plank fence, heaps of cars as dark hills behind it, a little town far off, bare sandy ground with tyre marks and two puddles in the lower third. Empty in the middle: the game puts the gate there.",
-   "fill": true
+   "transparent": false
   },
   {
    "name": "yard1",
@@ -960,9 +960,9 @@
     1080
    ],
    "prompt": "The same yard in deep blue night, the lamps bright.",
-   "ref": "assets/art/yard0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
-   "fill": true
+   "ref": "yard0",
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "yard2",
@@ -972,9 +972,9 @@
     1080
    ],
    "prompt": "The same yard in early light, pink and pale blue, mist on the ground.",
-   "ref": "assets/art/yard0.png",
-   "refUse": "same thing, same size and place, only what the text names is different",
-   "fill": true
+   "ref": "yard0",
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "dark",
@@ -1038,7 +1038,7 @@
     1080
    ],
    "prompt": "The yard at night behind three washing lines, calm, no things in front: background for fifteen tags.",
-   "fill": true
+   "transparent": false
   },
   {
    "name": "bench",
@@ -1048,7 +1048,7 @@
     1080
    ],
    "prompt": "A workbench from above, dark worn planks, a few scratches; calm, no tools.",
-   "fill": true
+   "transparent": false
   },
   {
    "name": "book",
@@ -1057,7 +1057,8 @@
     2160,
     1120
    ],
-   "prompt": "An open squared notebook with a ring binding at the left, empty cream page."
+   "prompt": "An open squared notebook with a ring binding at the left, empty cream page.",
+   "transparent": true
   },
   {
    "name": "card",
@@ -1066,7 +1067,8 @@
     1240,
     1120
    ],
-   "prompt": "A cream time card with a red upper edge, a punched hole and faint lines, empty."
+   "prompt": "A cream time card with a red upper edge, a punched hole and faint lines, empty.",
+   "transparent": true
   },
   {
    "name": "bubble",
@@ -1093,7 +1095,9 @@
     340,
     100
    ],
-   "prompt": "The same bar, short."
+   "prompt": "The same bar, short.",
+   "ref": "strip",
+   "refUse": "same"
   },
   {
    "name": "strip_l",
@@ -1102,7 +1106,9 @@
     1960,
     108
    ],
-   "prompt": "The same bar, very long."
+   "prompt": "The same bar, very long.",
+   "ref": "strip",
+   "refUse": "same"
   },
   {
    "name": "slab",
@@ -1111,7 +1117,9 @@
     940,
     248
    ],
-   "prompt": "The same bar as a flat board with round corners."
+   "prompt": "The same bar as a flat board with round corners.",
+   "ref": "strip",
+   "refUse": "same"
   },
   {
    "name": "hand",
@@ -1139,8 +1147,8 @@
     152
    ],
    "prompt": "The same red button chosen: a cream line runs inside its edge.",
-   "ref": "assets/art/btn_main.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "btn_main",
+   "refUse": "same"
   },
   {
    "name": "btn_side",
@@ -1159,8 +1167,8 @@
     152
    ],
    "prompt": "The same blue-grey button chosen: a cream line runs inside its edge.",
-   "ref": "assets/art/btn_side.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "btn_side",
+   "refUse": "same"
   },
   {
    "name": "btn_good",
@@ -1179,8 +1187,8 @@
     152
    ],
    "prompt": "The same green button chosen: a cream line runs inside its edge.",
-   "ref": "assets/art/btn_good.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "btn_good",
+   "refUse": "same"
   },
   {
    "name": "tag_open",
@@ -1199,8 +1207,8 @@
     248
    ],
    "prompt": "A luggage tag with cut upper corners and a hole, grey cardboard, dull, empty.",
-   "ref": "assets/art/tag_open.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "tag_open",
+   "refUse": "same"
   },
   {
    "name": "tag_boss",
@@ -1210,8 +1218,8 @@
     248
    ],
    "prompt": "A luggage tag with cut upper corners and a hole, red cardboard, empty.",
-   "ref": "assets/art/tag_open.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "tag_open",
+   "refUse": "same"
   },
   {
    "name": "tag_next",
@@ -1221,8 +1229,8 @@
     248
    ],
    "prompt": "A luggage tag with cut upper corners and a hole, cream cardboard with a warm glowing edge, empty.",
-   "ref": "assets/art/tag_open.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "tag_open",
+   "refUse": "same"
   },
   {
    "name": "star",
@@ -1241,8 +1249,8 @@
     80
    ],
    "prompt": "The same star in dark grey.",
-   "ref": "assets/art/star.png",
-   "refUse": "same thing, same size and place, only what the text names is different"
+   "ref": "star",
+   "refUse": "same"
   },
   {
    "name": "lock",
@@ -1278,7 +1286,9 @@
     184,
     184
    ],
-   "prompt": "The same button in red."
+   "prompt": "The same button in red.",
+   "ref": "round",
+   "refUse": "same"
   },
   {
    "name": "pause",
@@ -1386,8 +1396,8 @@
     1280,
     720
    ],
-   "fill": true,
-   "prompt": "Cover. Night-orange scrap yard. A grey family car with a red plus over it hurtles from the upper left down onto an orange plier dog with a blue minus over it; a dotted line that goes from red to blue joins the two; an orange drum man at the right sees it coming, eyes wide; the gun with its horseshoe muzzle small at the gate behind. Everything reads at the size of a stamp. No writing."
+   "prompt": "Cover. Night-orange scrap yard. A grey family car with a red plus over it hurtles from the upper left down onto an orange plier dog with a blue minus over it; a dotted line that goes from red to blue joins the two; an orange drum man at the right sees it coming, eyes wide; the gun with its horseshoe muzzle small at the gate behind. Everything reads at the size of a stamp. No writing.",
+   "transparent": false
   }
  ]
 }
