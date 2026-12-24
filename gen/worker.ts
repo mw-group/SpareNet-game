@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { logPrompt, SETTINGS } from '../server/app.ts';
 import type { Db } from '../server/db.ts';
 import type { Models } from './models.ts';
-import { edit, generate, redo, resumeAt, Stop, type Io, type Note, type Outcome, type Part } from './pipeline.ts';
+import { edit, generate, Pause, redo, resumeAt, Stop, type Io, type Note, type Notes, type Outcome, type Part } from './pipeline.ts';
 
 export interface WorkerOptions {
   db: Db;
@@ -26,11 +26,17 @@ export interface WorkerOptions {
   build?: (id: string, dir: string) => Promise<{ ok: boolean; log: string }>;
   /** Minutes one job may take. */
   maxMinutes?: number;
+  /** How long the next part of a generation is announced before it starts by itself, in milliseconds. Default 5000. */
+  countdownMs?: number;
   now?: () => Date;
   log?: (line: string) => void;
 }
 
 const usdToMicro = (v: string) => Math.round(Number(v) * 1e6);
+/** The card of the board a part belongs to: its notes are written under that step. */
+const STEP_OF: Record<Part, 'plan' | 'art' | 'code' | 'build'> = { plan: 'plan', art: 'art', assets: 'art', code: 'code', build: 'build' };
+const PART = /^(plan|art|assets|code|build)$/;
+const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
 /** Which of the three languages a sentence is written in, for the single title the game list shows. */
 const langOf = (text: string): 'en' | 'ja' | 'zh' => (/[\u3040-\u30ff]/.test(text) ? 'ja' : /[\u4e00-\u9fff]/.test(text) ? 'zh' : 'en');
@@ -56,33 +62,52 @@ export function startWorker(o: WorkerOptions) {
 
   async function run(job: { id: number; user_id: string; game_id: string; kind: 'generate' | 'edit' }): Promise<void> {
     const asked = await db.get(`select version, body, step from prompts where job_id = ? and source = 'creator' order by id limit 1`, job.id);
+    // A generation can be sent again more than once (a part made again); the newest request names the version it makes.
+    const newest = await db.get(`select id, version, body, step from prompts where job_id = ? and source = 'creator' order by id desc limit 1`, job.id);
     const game = await db.get(`select category, orientation from games where id = ?`, job.game_id);
-    const version = Number(asked?.version ?? 1), words = String(asked?.body ?? '');
+    const version = Number(newest?.version ?? 1), words = String(asked?.body ?? '');
     const dir = join(studio, job.game_id), backup = join(studio, '.undo', `${job.game_id}-${job.id}`);
+    const file = <T,>(name: string, or: T): T => { try { return existsSync(join(dir, '.gen', name)) ? (JSON.parse(readFileSync(join(dir, '.gen', name), 'utf8')) as T) : or; } catch { return or; } };
+    const put = (name: string, value: unknown) => { mkdirSync(join(dir, '.gen'), { recursive: true }); writeFileSync(join(dir, '.gen', name), JSON.stringify(value) + '\n'); };
 
     const markup = 1 + Number(await setting('markup_percent')) / 100;
     const runLimit = usdToMicro(await setting('run_limit_usd')), totalLimit = usdToMicro(await setting('gen_total_limit_usd'));
     const before = Number((await db.get(`select coalesce(sum(cost_micro), 0) as n from jobs where id != ?`, job.id))!.n);
     const credit = Number((await db.get(`select coalesce(sum(delta_micro), 0) as n from credit_ledger where user_id = ?`, job.user_id))!.n);
     const deadline = Date.now() + (o.maxMinutes ?? 30) * 60_000;
-    // A generation that failed and was sent again goes on where it stopped. What the tries before cost stays in the
-    // company's count; the creator pays for the calls that gave something, which are counted beside the game.
-    const paidFile = join(dir, '.gen', 'paid.json');
-    const earlier = job.kind === 'generate' ? await db.get(`select id from job_events where job_id = ? order by id limit 1`, job.id) : null;
+    // A generation that was sent again goes on at the part it stopped before, or at the part the creator named.
+    // What the tries before cost stays in the company's count; the creator pays for the calls that gave something,
+    // which are counted beside the game together with what was charged for them already.
+    const first = job.kind === 'generate';
+    const earlier = first ? await db.get(`select id from job_events where job_id = ? and step != 'flow' order by id limit 1`, job.id) : null;
+    const paid = first ? file('paid.json', { micro: 0, charged: 0 }) : { micro: 0, charged: 0 };
     let from: Part = 'plan';
+    if (first) {
+      // Which of the creator's requests were carried out already: a request is used once.
+      const seen = file('flow.json', { prompt: 0, go: 0 });
+      const again = /^rerun:(plan|art|code|build)$/.exec(String(newest?.step ?? ''));
+      const go = await db.get(`select id, data from job_events where job_id = ? and step = 'flow' and code = 'go' order by id desc limit 1`, job.id);
+      const named = go ? String(JSON.parse(String(go.data)).from ?? '') : '';
+      if (again && Number(newest!.id) > seen.prompt) {
+        // One part is made again, with the words the creator added to it.
+        from = again[1] as Part;
+        put('notes.json', { ...file<Notes>('notes.json', {}), [from]: String(newest!.body ?? '') });
+      } else if (go && Number(go.id) > seen.go && PART.test(named)) from = named as Part;
+      else if (earlier) from = resumeAt(dir);
+      if (existsSync(join(dir, '.gen'))) put('flow.json', { prompt: Number(newest?.id ?? 0), go: Number(go?.id ?? 0) });
+    }
     if (earlier) {
-      from = resumeAt(dir);
       // The notes of the part that is done again, and of all after it, are taken away: the board shows them anew.
-      const first = from === 'assets'
+      const start = from === 'assets'
         ? await db.get(`select id + 1 as id from job_events where job_id = ? and step = 'art' and code = 'listed' order by id limit 1`, job.id)
         : await db.get(`select id from job_events where job_id = ? and step = ? order by id limit 1`, job.id, from);
-      const cut = first ?? await db.get(`select id from job_events where job_id = ? and code = 'failed' order by id limit 1`, job.id);
-      if (from === 'plan') await db.run(`delete from job_events where job_id = ?`, job.id);
-      else if (cut) await db.run(`delete from job_events where job_id = ? and id >= ?`, job.id, Number(cut.id));
+      if (from === 'plan') await db.run(`delete from job_events where job_id = ? and step != 'flow'`, job.id);
+      else if (start) await db.run(`delete from job_events where job_id = ? and step != 'flow' and id >= ?`, job.id, Number(start.id));
+      await db.run(`delete from job_events where job_id = ? and code in ('failed', 'wait', 'summary')`, job.id);
       log(`job ${job.id} (generate ${job.game_id}) goes on at: ${from}`);
     }
     const carried = earlier ? Number((await db.get(`select cost_micro as n from jobs where id = ?`, job.id))?.n ?? 0) : 0;
-    let good = earlier && from !== 'plan' && existsSync(paidFile) ? Number(JSON.parse(readFileSync(paidFile, 'utf8')).micro ?? 0) : 0;
+    let good = Number(paid.micro) || 0;
     let spent = carried, reserved = 0;
     // Writes to the database are queued one after the other, so that the pipeline never waits for the books.
     let books: Promise<unknown> = Promise.resolve();
@@ -120,7 +145,28 @@ export function startWorker(o: WorkerOptions) {
       },
       build: () => build(job.game_id, dir),
       // What the finished parts cost is written beside them, so that a later try charges them once and nothing that was thrown away.
-      partDone() { if (job.kind === 'generate') writeFileSync(paidFile, JSON.stringify({ micro: good }) + '\n'); },
+      partDone() { if (first) put('paid.json', { micro: good, charged: Number(paid.charged) || 0 }); },
+      async gate(part) {
+        await books;
+        const last = (codes: string, after = 0) => db.get(`select id, code, data from job_events where job_id = ? and step = 'flow' and code in (${codes}) and id > ? order by id desc limit 1`, job.id, after);
+        // "Only this part": the creator had one part made again and decides themselves how it goes on.
+        if ((await last(`'only', 'go'`))?.code === 'only') throw new Pause(part);
+        const auto = await last(`'auto'`);
+        if (auto && JSON.parse(String(auto.data)).on === false) throw new Pause(part);
+        // The next part is announced; unless the creator stops it in that time it starts by itself.
+        const wait = o.countdownMs ?? 5000;
+        if (wait <= 0) return;
+        const until = Date.now() + wait;
+        this.note({ step: STEP_OF[part], code: 'soon', data: { part, until: new Date(until).toISOString() } });
+        await books;
+        const mark = Number((await db.get(`select coalesce(max(id), 0) as n from job_events where job_id = ?`, job.id))!.n);
+        while (Date.now() < until) {
+          await sleep(Math.min(300, wait));
+          const said = await last(`'pause', 'go'`, mark);
+          if (said?.code === 'pause') throw new Pause(part);
+          if (said?.code === 'go') break;
+        }
+      },
     };
     if (!o.models.image || (await setting('gen_pictures')) !== 'on') io.models = { text: o.models.text };
 
@@ -134,6 +180,15 @@ export function startWorker(o: WorkerOptions) {
         : job.kind === 'edit' ? await edit(io, { ask: words })
         : await generate(io, { idea: words, category: String(game?.category ?? 'casual'), orientation: game?.orientation === 'landscape' ? 'landscape' : 'portrait' }, from);
     } catch (e) {
+      if (e instanceof Pause) {
+        // Not a fault: the run waits before its next part until the creator says go. It is not picked up meanwhile.
+        await books;
+        const at = now();
+        await db.run(`insert into job_events(job_id, step, code, data, at) values (?, ?, 'wait', ?, ?)`, job.id, STEP_OF[e.part], JSON.stringify({ part: e.part }), at);
+        await db.run(`update jobs set status = 'queued', step = ?, cost_micro = ?, updated_at = ? where id = ?`, `wait:${e.part}`, spent, at, job.id);
+        log(`job ${job.id} (generate ${job.game_id}) waits before: ${e.part}`);
+        return;
+      }
       failure = e instanceof Stop ? e : new Stop('service', (e as Error)?.message ?? String(e));
       log(`job ${job.id} (${job.kind} ${job.game_id}) stopped: ${failure.code}: ${failure.message.slice(0, 300)}`);
     }
@@ -147,7 +202,9 @@ export function startWorker(o: WorkerOptions) {
       // The words of the fault are for staff only (the company's log page); the creator sees the kind of fault.
       await db.run(`insert into audit(at, user_id, action, target, detail) values (?, null, 'job_failed', ?, ?)`, at, String(job.id), `${failure?.code ?? 'service'}: ${failure?.message ?? ''}`.slice(0, 500));
     } else {
-      const charged = Math.ceil(good * markup);
+      // A generation that is finished a second time (a part was made again) is charged for what was added.
+      const charged = Math.max(0, Math.ceil(good * markup) - (Number(paid.charged) || 0));
+      if (first) put('paid.json', { micro: good, charged: (Number(paid.charged) || 0) + charged });
       if (outcome.changed) {
         // Each version that built is kept beside the game, so that an earlier one can be brought back later.
         cpSync(dir, join(studio, '.versions', job.game_id, `v${version}`), { recursive: true });
@@ -176,7 +233,7 @@ export function startWorker(o: WorkerOptions) {
 
   /** Runs the oldest waiting job, if there is one. True when a job was run. */
   async function once(): Promise<boolean> {
-    const job = await db.get(`select id, user_id, game_id, kind from jobs where status = 'queued' and kind in ('generate', 'edit') and game_id is not null order by id limit 1`);
+    const job = await db.get(`select id, user_id, game_id, kind from jobs where status = 'queued' and kind in ('generate', 'edit') and game_id is not null and (step is null or step not like 'wait:%') order by id limit 1`);
     if (!job) return false;
     // Taken only if it is still waiting: a second worker on the same database gets nothing.
     if ((await db.run(`update jobs set status = 'running', step = 'plan', updated_at = ? where id = ? and status = 'queued'`, now(), job.id)) !== 1) return false;

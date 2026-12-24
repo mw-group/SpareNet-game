@@ -18,7 +18,7 @@ import { startWorker } from './worker.ts';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FENCE = '`'.repeat(3);
 
-async function world(fake: FakeOptions = {}, build?: (id: string, dir: string) => Promise<{ ok: boolean; log: string }>) {
+async function world(fake: FakeOptions & { countdownMs?: number } = {}, build?: (id: string, dir: string) => Promise<{ ok: boolean; log: string }>) {
   const db = openLocal(':memory:');
   await seed(db, { demo: true });
   mkdirSync(join(root, '.data'), { recursive: true });
@@ -37,7 +37,7 @@ async function world(fake: FakeOptions = {}, build?: (id: string, dir: string) =
   after(() => rmSync(studio, { recursive: true, force: true }));
   const models = fakeModels(fake);
   const builds: string[] = [];
-  const worker = startWorker({ db, root, models, studio, log: (l) => { if (process.env.GEN_TEST_LOG) console.log(l); }, build: build ?? (async (id) => { builds.push(id); return { ok: true, log: 'built' }; }) });
+  const worker = startWorker({ db, root, models, studio, countdownMs: fake.countdownMs ?? 0, log: (l) => { if (process.env.GEN_TEST_LOG) console.log(l); }, build: build ?? (async (id) => { builds.push(id); return { ok: true, log: 'built' }; }) });
   const creator = await login('nova@dev.local'), admin = await login('admin@dev.local');
   /** Queues a new game and, unless told otherwise, has the worker run it. */
   const make = async (idea = 'Catch falling stars with a basket', run = true) => {
@@ -319,7 +319,7 @@ test('a failed generation is tried again from the part that failed; the parts be
   assert.equal(r.job.status, 'done');
   assert.equal(readFileSync(join(w.studio, made.id, '.gen', 'plan.json'), 'utf8'), planned);
   const later = w.models.calls.slice(callsThen).map((c) => c.step);
-  assert.equal(later.some((s) => s === 'planner' || s === 'art-director' || s === 'sound-designer'), false);
+  assert.equal(later.some((s) => s === 'planner' || s === 'art' || s === 'sound' || s === 'image'), false);
   assert.equal(later.filter((s) => s === 'programmer').length, 1);
   // The board shows each step once, and nothing of the failure.
   for (const [step, code] of [['plan', 'done'], ['art', 'listed'], ['code', 'start']]) assert.equal(r.events.filter((e) => e.step === step && e.code === code).length, 1, `${step} ${code}`);
@@ -329,4 +329,79 @@ test('a failed generation is tried again from the part that failed; the parts be
   const paid = before - (await w.balance());
   assert.ok(paid > 0);
   assert.equal((await w.call('POST', `/api/studio/games/${made.id}/retry`, {}, w.creator)).body.error, 'no_retry');
+});
+
+test('with "all by itself" off every step waits for the creator; a step that was announced can be stopped', async () => {
+  let w = await world();
+  const made = await w.call('POST', '/api/studio/games', { idea: 'Catch falling stars with a basket', category: 'arcade', orientation: 'portrait', auto: false }, w.creator);
+  const board = async () => (await w.call('GET', `/api/studio/games/${made.body.id}/board`, undefined, w.creator)).body;
+  for (const part of ['art', 'assets', 'code', 'build']) {
+    assert.equal(await w.worker.once(), true);
+    const b = await board();
+    assert.equal(b.flow.wait, part);
+    assert.equal(b.flow.auto, false);
+    // A waiting run is not taken up by itself, and nothing else can be asked of the game meanwhile.
+    assert.equal(await w.worker.once(), false);
+    assert.equal((await w.call('POST', `/api/studio/games/${made.body.id}/flow`, { do: 'go' }, w.admin)).status, 404);
+    assert.equal((await w.call('POST', `/api/studio/games/${made.body.id}/flow`, { do: 'go' }, w.creator)).status, 200);
+  }
+  assert.equal(await w.worker.once(), true);
+  let b = await board();
+  assert.equal(b.jobs[0].status, 'done');
+  assert.equal(b.flow.wait, null);
+  assert.equal(w.models.calls.filter((c) => c.step === 'planner').length, 1);
+  assert.equal(w.models.calls.filter((c) => c.step === 'programmer').length, 1);
+  assert.equal(b.jobs[0].events.some((e: any) => e.code === 'wait' || e.step === 'flow'), false);
+
+  // Switched on (the default) the next step is announced and starts by itself, unless it is stopped in that time.
+  w = await world({ countdownMs: 700 });
+  const second = await w.make(undefined, false);
+  const running = w.worker.once();
+  const flow = async () => (await w.call('GET', `/api/studio/games/${second.id}/board`, undefined, w.creator)).body.flow;
+  let f = await flow();
+  for (let i = 0; i < 100 && !f.soon; i++) { await new Promise((r) => setTimeout(r, 20)); f = await flow(); }
+  assert.equal(f.soon?.part, 'art');
+  assert.ok(f.soon.leftMs > 0 && f.soon.leftMs <= 700);
+  assert.equal((await w.call('POST', `/api/studio/games/${second.id}/flow`, { do: 'pause' }, w.creator)).status, 200);
+  await running;
+  f = await flow();
+  assert.equal(f.wait, 'art');
+  assert.equal(w.models.calls.some((c) => c.step === 'art'), false);
+});
+
+test('one step is made again with the creator\'s words; the steps after it are out of date until the creator goes on', async () => {
+  const w = await world();
+  const made = await w.make();
+  const board = async () => (await w.call('GET', `/api/studio/games/${made.id}/board`, undefined, w.creator)).body;
+  const afterFirst = await w.balance();
+  const calls = w.models.calls.length;
+
+  const again = await w.call('POST', `/api/studio/games/${made.id}/rerun`, { part: 'art', note: 'Everything in warm autumn colours' }, w.creator);
+  assert.equal(again.status, 201);
+  assert.equal(again.body.version, 2);
+  assert.equal(await w.worker.once(), true);
+  let b = await board();
+  // Only the art list was made; the run waits, and what stands after the list is marked out of date.
+  assert.deepEqual(w.models.calls.slice(calls).map((c) => c.step), ['art']);
+  assert.equal(b.flow.wait, 'assets');
+  assert.deepEqual(b.flow.stale, ['assets', 'code']);
+  assert.equal(b.flow.notes.art, 'Everything in warm autumn colours');
+  assert.match(String((await w.db.get(`select body from prompts where job_id = ? and step = 'art-director' order by id desc limit 1`, made.job))!.body), /warm autumn colours/);
+  assert.equal(await w.balance(), afterFirst);
+
+  // The creator keeps the pictures and sounds as they are and goes on at the program.
+  const mid = w.models.calls.length;
+  assert.equal((await w.call('POST', `/api/studio/games/${made.id}/flow`, { do: 'go', from: 'code' }, w.creator)).status, 200);
+  assert.equal(await w.worker.once(), true);
+  b = await board();
+  assert.equal(b.jobs[0].status, 'done');
+  assert.deepEqual(b.flow.stale, []);
+  const later = w.models.calls.slice(mid).map((c) => c.step);
+  assert.equal(later.includes('programmer'), true);
+  assert.equal(later.some((s) => s === 'image' || s === 'sound' || s === 'art' || s === 'planner'), false);
+  // Charged once more, for what was added only.
+  const added = afterFirst - (await w.balance());
+  assert.ok(added > 0);
+  assert.equal(existsSync(join(w.studio, '.versions', made.id, 'v2', 'main.ts')), true);
+  assert.equal((await w.db.all(`select 1 as x from credit_ledger where ref = ?`, `job:${made.job}`)).length, 2);
 });

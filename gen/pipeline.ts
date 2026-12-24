@@ -35,6 +35,8 @@ export interface Io {
   spend(micro: number, reserved: number, lost?: boolean): void;
   /** Called when a part of a first generation has left its result behind. */
   partDone?(): void;
+  /** Called before each part but the one a run starts with. It may wait, and it throws `Pause` to stop the run there. */
+  gate?(part: Part): Promise<void>;
   build(): Promise<{ ok: boolean; log: string }>;
 }
 
@@ -337,8 +339,20 @@ export type Part = (typeof PARTS)[number];
 /** Where a generation that stopped half way goes on: the first part whose result is not on this machine. */
 export function resumeAt(dir: string): Part {
   const has = (name: string) => existsSync(join(dir, '.gen', name));
-  return !has('plan.json') ? 'plan' : !has('art.json') ? 'art' : !has('assets.json') ? 'assets' : !has('code.json') || !existsSync(join(dir, 'main.ts')) ? 'code' : 'build';
+  // The list of finished parts says more than the files do: a part that was made again leaves the files of the
+  // parts after it in place, and those are out of date until they are made again or taken as they are.
+  let done: string[] | null = null;
+  try { const v = has('done.json') ? JSON.parse(readFileSync(join(dir, '.gen', 'done.json'), 'utf8')) : null; done = Array.isArray(v) ? v.map(String) : null; } catch { done = null; }
+  const ready = (part: Part, file: string) => has(file) && (!done || done.includes(part));
+  return !ready('plan', 'plan.json') ? 'plan' : !ready('art', 'art.json') ? 'art' : !ready('assets', 'assets.json') ? 'assets' : !ready('code', 'code.json') || !existsSync(join(dir, 'main.ts')) ? 'code' : 'build';
 }
+/** Thrown between two parts when the generation stops there to wait for the creator. Nothing is lost by it. */
+export class Pause extends Error {
+  part: Part;
+  constructor(part: Part) { super(`waiting before ${part}`); this.part = part; }
+}
+/** What the creator added to a part in their own words when they had it made again. */
+export type Notes = Partial<Record<Part, string>>;
 
 /**
  * A new game from the creator's sentence. `from` names the part to start with when an earlier try of the same
@@ -350,11 +364,17 @@ export async function generate(io: Io, input: { idea: string; category: string; 
   const done = (part: Part) => PARTS.indexOf(part) < PARTS.indexOf(from);
   let plan = done('plan') ? kept<Plan>(io, 'plan.json') : null, art = done('art') ? kept<Art>(io, 'art.json') : null;
   let assets = done('assets') ? kept<Asset[]>(io, 'assets.json') : null;
+  const notes = kept<Notes>(io, 'notes.json') ?? {};
+  const wish = (part: Part, about: string) => (notes[part]?.trim() ? `\n\n## What the creator asks of the ${about}\n${notes[part]!.trim()}` : '');
+  // A part is finished when its result is kept; what stood after it in the list is out of date from then on.
+  const finish = (part: Part) => { keep(io, 'done.json', PARTS.slice(0, PARTS.indexOf(part) + 1)); io.partDone?.(); };
+  const gate = async (part: Part) => { if (part !== from) await io.gate?.(part); };
+  keep(io, 'done.json', PARTS.slice(0, PARTS.indexOf(from)));
 
   if (!plan) {
   await io.note({ step: 'plan', code: 'start' });
   const planned = await askJson(io, 'planner', io.model.plan, p.planner(), [{ role: 'user',
-    content: `The creator's sentence:\n${input.idea}\n\nThe creator chose the category "${input.category}" and the orientation "${input.orientation}". Keep both.` }]);
+    content: `The creator's sentence:\n${notes.plan?.trim() || input.idea}\n\nThe creator chose the category "${input.category}" and the orientation "${input.orientation}". Keep both.` }]);
   const raw = planned.value;
   const size = (raw.design ?? {}) as { width?: unknown; height?: unknown };
   const standard = input.orientation === 'portrait' ? [540, 960] : [960, 540];
@@ -367,16 +387,17 @@ export async function generate(io: Io, input: { idea: string; category: string; 
     modules: (Array.isArray(raw.modules) ? raw.modules.map(String) : []).filter((m) => p.modules.includes(m)),
   };
   keep(io, 'plan.json', plan);
-  io.partDone?.();
+  finish('plan');
   await io.note({ step: 'plan', code: 'done', data: { title: plan.title.en, ...plan.title } });
   }
 
   if (!art) {
+  await gate('art');
   await io.note({ step: 'art', code: 'start' });
   const limits = ['## Limits of this version', `- Every picture is a single frame: "frames" is 1, no sprite sheets. Movement is shown by the program (moving, turning, squashing).`,
     `- At most ${MAX_PICTURES} pictures and ${MAX_SOUNDS} sounds.`, '- Sounds are synthesised from simple tones, so describe sounds that tones and noise can make; no voices, no real instruments.',
     ...(io.models.image ? [] : ['- No picture service is connected: answer with an empty "images" list and describe every visual under "shapes".'])].join('\n');
-  const directed = await askJson(io, 'art-director', io.model.plan, p.art(), [{ role: 'user', content: `## Design\n${JSON.stringify(plan, null, 2)}\n\n${limits}` }]);
+  const directed = await askJson(io, 'art-director', io.model.plan, p.art(), [{ role: 'user', content: `## Design\n${JSON.stringify(plan, null, 2)}\n\n${limits}${wish('art', 'pictures and sounds')}` }]);
   const none = new Set<string>();
   const m = directed.value.music as Art['music'];
   art = {
@@ -385,17 +406,19 @@ export async function generate(io: Io, input: { idea: string; category: string; 
     music: m && typeof m === 'object' && typeof m.prompt === 'string' ? { ...m, name: NAME.test(m.name) ? m.name : 'theme', for: String(m.for ?? 'background') } : null,
   };
   keep(io, 'art.json', art);
-  io.partDone?.();
+  finish('art');
   await io.note({ step: 'art', code: 'listed', data: { images: io.models.image ? art.images.length : 0, sounds: art.sounds.length + (art.music ? 1 : 0) } });
   }
   if (!assets) {
+  await gate('assets');
   const [images, audio] = await Promise.all([pictures(io, art.images, 'art'), sounds(io, plan, art.sounds, art.music, 'art')]);
   assets = [...images, ...audio];
   keep(io, 'assets.json', assets);
-  io.partDone?.();
+  finish('assets');
   }
 
   if (!done('code')) {
+  await gate('code');
   const images = assets.filter((a) => a.kind === 'image');
   await io.note({ step: 'code', code: 'start' });
   const missing = art.images.filter((i) => !images.some((a) => a.name === i.name)).map((i) => ({ for: i.for, how: `no picture exists; draw it with shapes, about ${i.width}x${i.height}` }));
@@ -405,7 +428,7 @@ export async function generate(io: Io, input: { idea: string; category: string; 
     '', '## Drawn with shapes in code', JSON.stringify([...art.shapes, ...missing], null, 2),
     '', '## Palette and style', JSON.stringify({ style: art.style, view: art.view, palette: art.palette }, null, 2),
     '', '## Where the game lives', `Import the engine API as \`from '${apiPath(io)}/core'\` (and \`${apiPath(io)}/<module>\` for a module). Asset paths in \`assets\` are written as in the asset list, for example \`img/name.png\`.`,
-  ].join('\n') }];
+  ].join('\n') + wish('code', 'program') }];
   const system = p.programmer(plan.modules);
   const first = await ask(io, 'programmer', io.model.code, system, turns);
   turns.push({ role: 'assistant', content: first.raw });
@@ -421,9 +444,10 @@ export async function generate(io: Io, input: { idea: string; category: string; 
     return true;
   });
   keep(io, 'code.json', { checked: true });
-  io.partDone?.();
+  finish('code');
   }
 
+  await gate('build');
   await built(io, plan);
   return { plan, assets, review: await review(io, plan, assets), changed: true, summary: null };
 }
