@@ -8,7 +8,8 @@
     1024,
     1024
    ],
-   "prompt": "Cover picture. In deep snow a small woman with her hair tied up and a red apron bows very low. In front of her a whole line of soldiers with straw hats has stopped and bows back. Behind them a tea stand with a red umbrella where three more already sit with cups. Mountains, firs, falling snow, evening light. Title space at the top left empty."
+   "prompt": "Cover picture. In deep snow a small woman with her hair tied up and a red apron bows very low. In front of her a whole line of soldiers with straw hats has stopped and bows back. Behind them a tea stand with a red umbrella where three more already sit with cups. Mountains, firs, falling snow, evening light. Title space at the top left empty.",
+   "transparent": false
   },
   {
    "name": "land-0",
@@ -17,7 +18,8 @@
     1280,
     720
    ],
-   "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: a bamboo grove at the foot of the mountain, morning. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces."
+   "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: a bamboo grove at the foot of the mountain, morning. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
+   "transparent": false
   },
   {
    "name": "land-1",
@@ -28,7 +30,8 @@
    ],
    "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: a small wooden bridge over a frozen brook. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
    "ref": "land-0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "land-2",
@@ -39,7 +42,8 @@
    ],
    "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: bare persimmon trees with a few orange fruits. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
    "ref": "land-0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "land-3",
@@ -50,7 +54,8 @@
    ],
    "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: a water wheel with icicles. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
    "ref": "land-0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "land-4",
@@ -61,7 +66,8 @@
    ],
    "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: an old open air stage with faded curtains. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
    "ref": "land-0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "land-5",
@@ -72,7 +78,8 @@
    ],
    "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: rice barns on stone feet. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
    "ref": "land-0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "land-6",
@@ -83,7 +90,8 @@
    ],
    "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: a muddy pond. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
    "ref": "land-0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "land-7",
@@ -94,7 +102,8 @@
    ],
    "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: three tall firs, evening. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
    "ref": "land-0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "land-8",
@@ -105,7 +114,8 @@
    ],
    "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: half way up, wide view over the valley. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
    "ref": "land-0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "land-9",
@@ -116,7 +126,8 @@
    ],
    "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: a village with hot springs, steam. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
    "ref": "land-0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "land-10",
@@ -127,7 +138,8 @@
    ],
    "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: a half frozen waterfall. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
    "ref": "land-0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "land-11",
@@ -138,7 +150,8 @@
    ],
    "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: a burned down watch house, fresh planks, clear sky. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
    "ref": "land-0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "land-12",
@@ -149,7 +162,8 @@
    ],
    "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: a narrow ledge with ropes, dusk. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
    "ref": "land-0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "land-13",
@@ -160,7 +174,8 @@
    ],
    "prompt": "The whole mountain road on one screen, seen from the side as two terraces: a flat path along the lower third from the left edge to wooden stairs at the right edge, a second flat path along the middle of the picture from the stairs to a dark gate at the left edge. Both paths are empty and straight. Place: the snow pass, highest point, violet evening. The strip at the very top and the strip below the lower path stay calm. Same heights of the paths as the picture it replaces.",
    "ref": "land-0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "shop-tea",
@@ -178,9 +193,7 @@
     192,
     176
    ],
-   "prompt": "A wooden outhouse with a crescent cut into the door, snow on the roof, a lantern and a small water barrel. Seen straight from the front, stands on the lower edge. Only this one thing, transparent background, nothing else.",
-   "ref": "shop-tea",
-   "refUse": "same"
+   "prompt": "A wooden outhouse with a crescent cut into the door, snow on the roof, a lantern and a small water barrel. Seen straight from the front, stands on the lower edge. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "shop-dango",
@@ -189,9 +202,7 @@
     192,
     176
    ],
-   "prompt": "A dumpling shop with a green awning and a steaming tray, open counter. Seen straight from the front, stands on the lower edge. Only this one thing, transparent background, nothing else.",
-   "ref": "shop-tea",
-   "refUse": "same"
+   "prompt": "A dumpling shop with a green awning and a steaming tray, open counter. Seen straight from the front, stands on the lower edge. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "shop-stage",
@@ -200,9 +211,7 @@
     192,
     176
    ],
-   "prompt": "A little theatre: striped curtain, one painted pine on the back wall, a wide bench in front. Seen straight from the front, stands on the lower edge. Only this one thing, transparent background, nothing else.",
-   "ref": "shop-tea",
-   "refUse": "same"
+   "prompt": "A little theatre: striped curtain, one painted pine on the back wall, a wide bench in front. Seen straight from the front, stands on the lower edge. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "shop-bath",
@@ -211,9 +220,7 @@
     192,
     176
    ],
-   "prompt": "A bath house: blue cloth over the door, a long wooden tub in front, a thin chimney. Seen straight from the front, stands on the lower edge. Only this one thing, transparent background, nothing else.",
-   "ref": "shop-tea",
-   "refUse": "same"
+   "prompt": "A bath house: blue cloth over the door, a long wooden tub in front, a thin chimney. Seen straight from the front, stands on the lower edge. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "shop-inn",
@@ -222,9 +229,7 @@
     192,
     176
    ],
-   "prompt": "An inn of two floors, warm paper windows, a pair of straw sandals at the door. Seen straight from the front, stands on the lower edge. Only this one thing, transparent background, nothing else.",
-   "ref": "shop-tea",
-   "refUse": "same"
+   "prompt": "An inn of two floors, warm paper windows, a pair of straw sandals at the door. Seen straight from the front, stands on the lower edge. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "spot",
@@ -233,9 +238,7 @@
     192,
     176
    ],
-   "prompt": "An empty place for a shop: a trodden round in the snow, a wooden board on a post with the outline of a little house on it. Only this one thing, transparent background, nothing else.",
-   "ref": "shop-tea",
-   "refUse": "same"
+   "prompt": "An empty place for a shop: a trodden round in the snow, a wooden board on a post with the outline of a little house on it. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "bench",
@@ -244,9 +247,7 @@
     176,
     24
    ],
-   "prompt": "A long low red bench from the front. Only this one thing, transparent background, nothing else.",
-   "ref": "shop-tea",
-   "refUse": "same"
+   "prompt": "A long low red bench from the front. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "mud",
@@ -255,9 +256,7 @@
     168,
     52
    ],
-   "prompt": "A flat puddle of brown mud on a path, seen slightly from above. Only this one thing, transparent background, nothing else.",
-   "ref": "land-0",
-   "refUse": "same"
+   "prompt": "A flat puddle of brown mud on a path, seen slightly from above. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "man-a",
@@ -266,9 +265,7 @@
     56,
     72
    ],
-   "prompt": "A young foot soldier: straw hat, blue jacket with a pale belt, small bundle on the back. From the side, facing right: walking, one foot ahead. Only this one thing, transparent background, nothing else.",
-   "ref": "shop-tea",
-   "refUse": "same"
+   "prompt": "A young foot soldier: straw hat, blue jacket with a pale belt, small bundle on the back. From the side, facing right: walking, one foot ahead. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "man2-a",
@@ -290,7 +287,7 @@
    ],
    "prompt": "A young foot soldier: straw hat, blue jacket with a pale belt, small bundle on the back. From the side, facing right: walking, the other foot ahead. Only this one thing, transparent background, nothing else.",
    "ref": "man-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "man2-b",
@@ -312,7 +309,7 @@
    ],
    "prompt": "A young foot soldier: straw hat, blue jacket with a pale belt, small bundle on the back. From the side, facing right: sitting on a bench with a cup, legs down, seen from the front. Only this one thing, transparent background, nothing else.",
    "ref": "man-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "man2-sit",
@@ -334,7 +331,7 @@
    ],
    "prompt": "A young foot soldier: straw hat, blue jacket with a pale belt, small bundle on the back. From the side, facing right: bowing deeply. Only this one thing, transparent background, nothing else.",
    "ref": "man-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "man2-bow",
@@ -356,7 +353,7 @@
    ],
    "prompt": "A young foot soldier: straw hat, blue jacket with a pale belt, small bundle on the back. From the side, facing right: standing still, looking up at the first snowflake. Only this one thing, transparent background, nothing else.",
    "ref": "man-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "man2-up",
@@ -378,7 +375,7 @@
    ],
    "prompt": "A young foot soldier: straw hat, blue jacket with a pale belt, small bundle on the back. From the side, facing right: only head and shoulders, a small towel on the head, eyes closed: sits in a tub. Only this one thing, transparent background, nothing else.",
    "ref": "man-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "man2-bath",
@@ -398,9 +395,7 @@
     56,
     72
    ],
-   "prompt": "A messenger: red jacket, white cloth round the head, letter box on a stick, thin legs. From the side, facing right: walking, one foot ahead. Only this one thing, transparent background, nothing else.",
-   "ref": "man-a",
-   "refUse": "same"
+   "prompt": "A messenger: red jacket, white cloth round the head, letter box on a stick, thin legs. From the side, facing right: walking, one foot ahead. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "runner2-a",
@@ -422,7 +417,7 @@
    ],
    "prompt": "A messenger: red jacket, white cloth round the head, letter box on a stick, thin legs. From the side, facing right: walking, the other foot ahead. Only this one thing, transparent background, nothing else.",
    "ref": "runner-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "runner2-b",
@@ -444,7 +439,7 @@
    ],
    "prompt": "A messenger: red jacket, white cloth round the head, letter box on a stick, thin legs. From the side, facing right: sitting on a bench with a cup, legs down, seen from the front. Only this one thing, transparent background, nothing else.",
    "ref": "runner-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "runner2-sit",
@@ -466,7 +461,7 @@
    ],
    "prompt": "A messenger: red jacket, white cloth round the head, letter box on a stick, thin legs. From the side, facing right: bowing deeply. Only this one thing, transparent background, nothing else.",
    "ref": "runner-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "runner2-bow",
@@ -488,7 +483,7 @@
    ],
    "prompt": "A messenger: red jacket, white cloth round the head, letter box on a stick, thin legs. From the side, facing right: standing still, looking up at the first snowflake. Only this one thing, transparent background, nothing else.",
    "ref": "runner-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "runner2-up",
@@ -510,7 +505,7 @@
    ],
    "prompt": "A messenger: red jacket, white cloth round the head, letter box on a stick, thin legs. From the side, facing right: only head and shoulders, a small towel on the head, eyes closed: sits in a tub. Only this one thing, transparent background, nothing else.",
    "ref": "runner-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "runner2-bath",
@@ -530,9 +525,7 @@
     56,
     72
    ],
-   "prompt": "A very round soldier in a green jacket, black topknot, happy face. From the side, facing right: walking, one foot ahead. Only this one thing, transparent background, nothing else.",
-   "ref": "man-a",
-   "refUse": "same"
+   "prompt": "A very round soldier in a green jacket, black topknot, happy face. From the side, facing right: walking, one foot ahead. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "fat2-a",
@@ -554,7 +547,7 @@
    ],
    "prompt": "A very round soldier in a green jacket, black topknot, happy face. From the side, facing right: walking, the other foot ahead. Only this one thing, transparent background, nothing else.",
    "ref": "fat-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "fat2-b",
@@ -576,7 +569,7 @@
    ],
    "prompt": "A very round soldier in a green jacket, black topknot, happy face. From the side, facing right: sitting on a bench with a cup, legs down, seen from the front. Only this one thing, transparent background, nothing else.",
    "ref": "fat-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "fat2-sit",
@@ -598,7 +591,7 @@
    ],
    "prompt": "A very round soldier in a green jacket, black topknot, happy face. From the side, facing right: bowing deeply. Only this one thing, transparent background, nothing else.",
    "ref": "fat-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "fat2-bow",
@@ -620,7 +613,7 @@
    ],
    "prompt": "A very round soldier in a green jacket, black topknot, happy face. From the side, facing right: standing still, looking up at the first snowflake. Only this one thing, transparent background, nothing else.",
    "ref": "fat-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "fat2-up",
@@ -642,7 +635,7 @@
    ],
    "prompt": "A very round soldier in a green jacket, black topknot, happy face. From the side, facing right: only head and shoulders, a small towel on the head, eyes closed: sits in a tub. Only this one thing, transparent background, nothing else.",
    "ref": "fat-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "fat2-bath",
@@ -662,9 +655,7 @@
     56,
     72
    ],
-   "prompt": "An old soldier: white hair and beard, violet jacket, walking stick. From the side, facing right: walking, one foot ahead. Only this one thing, transparent background, nothing else.",
-   "ref": "man-a",
-   "refUse": "same"
+   "prompt": "An old soldier: white hair and beard, violet jacket, walking stick. From the side, facing right: walking, one foot ahead. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "old2-a",
@@ -686,7 +677,7 @@
    ],
    "prompt": "An old soldier: white hair and beard, violet jacket, walking stick. From the side, facing right: walking, the other foot ahead. Only this one thing, transparent background, nothing else.",
    "ref": "old-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "old2-b",
@@ -708,7 +699,7 @@
    ],
    "prompt": "An old soldier: white hair and beard, violet jacket, walking stick. From the side, facing right: sitting on a bench with a cup, legs down, seen from the front. Only this one thing, transparent background, nothing else.",
    "ref": "old-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "old2-sit",
@@ -730,7 +721,7 @@
    ],
    "prompt": "An old soldier: white hair and beard, violet jacket, walking stick. From the side, facing right: bowing deeply. Only this one thing, transparent background, nothing else.",
    "ref": "old-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "old2-bow",
@@ -752,7 +743,7 @@
    ],
    "prompt": "An old soldier: white hair and beard, violet jacket, walking stick. From the side, facing right: standing still, looking up at the first snowflake. Only this one thing, transparent background, nothing else.",
    "ref": "old-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "old2-up",
@@ -774,7 +765,7 @@
    ],
    "prompt": "An old soldier: white hair and beard, violet jacket, walking stick. From the side, facing right: only head and shoulders, a small towel on the head, eyes closed: sits in a tub. Only this one thing, transparent background, nothing else.",
    "ref": "old-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "old2-bath",
@@ -794,9 +785,7 @@
     56,
     72
    ],
-   "prompt": "The landlady: hair tied up high with a comb, cream dress, wide red apron belt. From the side, facing right: standing, hands folded. Only this one thing, transparent background, nothing else.",
-   "ref": "man-a",
-   "refUse": "same"
+   "prompt": "The landlady: hair tied up high with a comb, cream dress, wide red apron belt. From the side, facing right: standing, hands folded. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "lady-b",
@@ -806,8 +795,8 @@
     72
    ],
    "prompt": "The landlady: hair tied up high with a comb, cream dress, wide red apron belt. From the side, facing right: one step. Only this one thing, transparent background, nothing else.",
-   "ref": "man-a",
-   "refUse": "same"
+   "ref": "lady-a",
+   "refUse": "cast"
   },
   {
    "name": "lady-bow",
@@ -817,8 +806,8 @@
     72
    ],
    "prompt": "The landlady: hair tied up high with a comb, cream dress, wide red apron belt. From the side, facing right: a very deep, perfect bow. Only this one thing, transparent background, nothing else.",
-   "ref": "man-a",
-   "refUse": "same"
+   "ref": "lady-a",
+   "refUse": "cast"
   },
   {
    "name": "lady-sit",
@@ -828,8 +817,8 @@
     72
    ],
    "prompt": "The landlady: hair tied up high with a comb, cream dress, wide red apron belt. From the side, facing right: kneeling, pouring tea. Only this one thing, transparent background, nothing else.",
-   "ref": "man-a",
-   "refUse": "same"
+   "ref": "lady-a",
+   "refUse": "cast"
   },
   {
    "name": "chosen",
@@ -892,7 +881,8 @@
     1280,
     720
    ],
-   "prompt": "The whole mountain as a map: one big snowy peak, a thin road that winds from a village at the lower left in five bends to the top, firs, stars, evening sky. Same course of the road as the picture it replaces. No numbers."
+   "prompt": "The whole mountain as a map: one big snowy peak, a thin road that winds from a village at the lower left in five bends to the top, firs, stars, evening sky. Same course of the road as the picture it replaces. No numbers.",
+   "transparent": false
   },
   {
    "name": "room",
@@ -901,7 +891,8 @@
     1280,
     720
    ],
-   "prompt": "The big room of the village in winter: dark red wooden walls, three windows with snow falling in the night, straw floor, a square hearth with glowing coals in the middle. Room for fourteen people around it; nobody is there. The lowest sixth stays calm."
+   "prompt": "The big room of the village in winter: dark red wooden walls, three windows with snow falling in the night, straw floor, a square hearth with glowing coals in the middle. Room for fourteen people around it; nobody is there. The lowest sixth stays calm.",
+   "transparent": false
   },
   {
    "name": "i-tea",
@@ -1090,7 +1081,9 @@
     56,
     56
    ],
-   "prompt": "The same star in slate blue. Only this one thing, transparent background, nothing else."
+   "prompt": "The same star in slate blue. Only this one thing, transparent background, nothing else.",
+   "ref": "i-star",
+   "refUse": "same"
   },
   {
    "name": "i-here",
@@ -1128,7 +1121,7 @@
    ],
    "prompt": "A foot soldier with a straw hat, front view. Only this one thing, transparent background, nothing else.",
    "ref": "man-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "aid-teller",
@@ -1137,9 +1130,7 @@
     100,
     100
    ],
-   "prompt": "A round storyteller with a cream fan, whole figure. Only this one thing, transparent background, nothing else.",
-   "ref": "man-a",
-   "refUse": "same"
+   "prompt": "A round storyteller with a cream fan, whole figure. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "aid-lamps",
@@ -1148,9 +1139,7 @@
     100,
     100
    ],
-   "prompt": "A child carrying an amber lantern on a pole, whole figure. Only this one thing, transparent background, nothing else.",
-   "ref": "man-a",
-   "refUse": "same"
+   "prompt": "A child carrying an amber lantern on a pole, whole figure. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "aid-stools",
@@ -1159,9 +1148,7 @@
     100,
     100
    ],
-   "prompt": "A man carrying a red bench on his head, whole figure. Only this one thing, transparent background, nothing else.",
-   "ref": "man-a",
-   "refUse": "same"
+   "prompt": "A man carrying a red bench on his head, whole figure. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "aid-manners",
@@ -1170,9 +1157,7 @@
     100,
     100
    ],
-   "prompt": "An old teacher who bows, whole figure. Only this one thing, transparent background, nothing else.",
-   "ref": "man-a",
-   "refUse": "same"
+   "prompt": "An old teacher who bows, whole figure. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "aid-umbrella",
@@ -1181,9 +1166,7 @@
     100,
     100
    ],
-   "prompt": "An old woman under a violet paper umbrella, whole figure. Only this one thing, transparent background, nothing else.",
-   "ref": "man-a",
-   "refUse": "same"
+   "prompt": "An old woman under a violet paper umbrella, whole figure. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "aid-pawn",
@@ -1192,9 +1175,7 @@
     100,
     100
    ],
-   "prompt": "A pawnbroker with a big coin, whole figure. Only this one thing, transparent background, nothing else.",
-   "ref": "man-a",
-   "refUse": "same"
+   "prompt": "A pawnbroker with a big coin, whole figure. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "plate-main",
@@ -1203,7 +1184,8 @@
     300,
     110
    ],
-   "prompt": "An empty wide button: red, night blue outline, a paler dotted line above, a darker line below, square corners cut by one dot. Nine-slice: corners 30 px. Only this one thing, transparent background, nothing else."
+   "prompt": "An empty wide button: red, night blue outline, a paler dotted line above, a darker line below, square corners cut by one dot. Nine-slice: corners 30 px. Only this one thing, transparent background, nothing else.",
+   "transparent": true
   },
   {
    "name": "plate-quiet",
@@ -1214,7 +1196,8 @@
    ],
    "prompt": "The same in blue. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-gold",
@@ -1225,7 +1208,8 @@
    ],
    "prompt": "The same in amber. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-round",
@@ -1236,7 +1220,8 @@
    ],
    "prompt": "The same in blue, square. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-card",
@@ -1247,7 +1232,8 @@
    ],
    "prompt": "A cream card with dark outline. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-off",
@@ -1258,7 +1244,8 @@
    ],
    "prompt": "The same card, pale: cannot be paid. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-on",
@@ -1269,7 +1256,8 @@
    ],
    "prompt": "A pale amber card with dark outline. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-tag",
@@ -1280,7 +1268,8 @@
    ],
    "prompt": "A night blue strip for light text. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-say",
@@ -1291,7 +1280,8 @@
    ],
    "prompt": "A cream strip with dark outline for spoken words. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-sheet",
@@ -1302,7 +1292,8 @@
    ],
    "prompt": "A big cream sheet, dark outline, four small amber corners. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   }
  ]
 }

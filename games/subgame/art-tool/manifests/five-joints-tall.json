@@ -8,7 +8,8 @@
     1024,
     1024
    ],
-   "prompt": "Cover picture. A wide river at sunset. A small girl with a dotted headscarf and a box on her back stands on very tall bamboo stilts of five joints each, arms out for balance, mouth open. A frog leaps at the stilts, a heron watches from the right, a turtle swims by. Big dotted sun, dark houses on posts far behind. No text."
+   "prompt": "Cover picture. A wide river at sunset. A small girl with a dotted headscarf and a box on her back stands on very tall bamboo stilts of five joints each, arms out for balance, mouth open. A frog leaps at the stilts, a heron watches from the right, a turtle swims by. Big dotted sun, dark houses on posts far behind. No text.",
+   "transparent": false
   },
   {
    "name": "sky-0",
@@ -17,7 +18,8 @@
     1280,
     720
    ],
-   "prompt": "Sky only, late afternoon, pale teal above, sand coloured below, soft bands made of printed dots, a few long flat clouds. No sun, no land. Fills the whole picture."
+   "prompt": "Sky only, late afternoon, pale teal above, sand coloured below, soft bands made of printed dots, a few long flat clouds. No sun, no land. Fills the whole picture.",
+   "transparent": false
   },
   {
    "name": "sky-1",
@@ -28,7 +30,8 @@
    ],
    "prompt": "Sky only, sunset, blue grey above, strong orange below, soft bands made of printed dots, a few long flat clouds. No sun, no land. Fills the whole picture.",
    "ref": "sky-0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "sky-2",
@@ -39,7 +42,8 @@
    ],
    "prompt": "Sky only, dusk, dark violet above, dull red below, soft bands made of printed dots, a few long flat clouds. No sun, no land. Fills the whole picture.",
    "ref": "sky-0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "sky-3",
@@ -50,7 +54,8 @@
    ],
    "prompt": "Sky only, night, deep blue with small stars, soft bands made of printed dots, a few long flat clouds. No sun, no land. Fills the whole picture.",
    "ref": "sky-0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "shore-0",
@@ -59,9 +64,7 @@
     1400,
     260
    ],
-   "prompt": "A strip of river bank as a dark silhouette: far low hills, a dotted paler row in front, joins left to right. Lower edge is the water line. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A strip of river bank as a dark silhouette: far low hills, a dotted paler row in front, joins left to right. Lower edge is the water line. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "shore-1",
@@ -70,9 +73,7 @@
     1400,
     260
    ],
-   "prompt": "A strip of river bank as a dark silhouette: houses on posts with small lit windows, round trees, joins left to right. Lower edge is the water line. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A strip of river bank as a dark silhouette: houses on posts with small lit windows, round trees, joins left to right. Lower edge is the water line. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "shore-2",
@@ -81,9 +82,7 @@
     1400,
     260
    ],
-   "prompt": "A strip of river bank as a dark silhouette: reeds and cattails close by, joins left to right. Lower edge is the water line. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A strip of river bank as a dark silhouette: reeds and cattails close by, joins left to right. Lower edge is the water line. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "water-1",
@@ -222,9 +221,7 @@
     700,
     460
    ],
-   "prompt": "Something low over the water: willow branches hanging in a dense curtain from a bough. It ends below in one straight line with an orange edge: nobody taller fits under. Joins left to right. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "Something low over the water: willow branches hanging in a dense curtain from a bough. It ends below in one straight line with an orange edge: nobody taller fits under. Joins left to right. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "roof-bridge",
@@ -233,9 +230,7 @@
     700,
     460
    ],
-   "prompt": "Something low over the water: the underside and railing of a red wooden bridge with two lanterns. It ends below in one straight line with an orange edge: nobody taller fits under. Joins left to right. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "Something low over the water: the underside and railing of a red wooden bridge with two lanterns. It ends below in one straight line with an orange edge: nobody taller fits under. Joins left to right. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "roof-vine",
@@ -244,9 +239,7 @@
     700,
     460
    ],
-   "prompt": "Something low over the water: thick grey violet vines with heart shaped leaves and small pink flowers. It ends below in one straight line with an orange edge: nobody taller fits under. Joins left to right. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "Something low over the water: thick grey violet vines with heart shaped leaves and small pink flowers. It ends below in one straight line with an orange edge: nobody taller fits under. Joins left to right. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "girl-a",
@@ -266,7 +259,7 @@
    ],
    "prompt": "A girl of about ten from the side, facing right: white headscarf with orange dots, orange jacket, blue skirt, red sandals with straps, a wooden medicine box on her back. The same, leaning a little: the other foot forward. No stilts: the straps under her feet at 205 px from the top. Only this one thing, transparent background, nothing else.",
    "ref": "girl-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "girl-kick",
@@ -277,7 +270,7 @@
    ],
    "prompt": "A girl of about ten from the side, facing right: white headscarf with orange dots, orange jacket, blue skirt, red sandals with straps, a wooden medicine box on her back. Kicking: leaning back, arms out, determined. No stilts: the straps under her feet at 205 px from the top. Only this one thing, transparent background, nothing else.",
    "ref": "girl-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "girl-step",
@@ -288,7 +281,7 @@
    ],
    "prompt": "A girl of about ten from the side, facing right: white headscarf with orange dots, orange jacket, blue skirt, red sandals with straps, a wooden medicine box on her back. Swinging aside, one arm up. No stilts: the straps under her feet at 205 px from the top. Only this one thing, transparent background, nothing else.",
    "ref": "girl-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "girl-hurt",
@@ -299,7 +292,7 @@
    ],
    "prompt": "A girl of about ten from the side, facing right: white headscarf with orange dots, orange jacket, blue skirt, red sandals with straps, a wooden medicine box on her back. Just lost a joint: arms flung up, mouth open. No stilts: the straps under her feet at 205 px from the top. Only this one thing, transparent background, nothing else.",
    "ref": "girl-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "girl-fix",
@@ -310,7 +303,7 @@
    ],
    "prompt": "A girl of about ten from the side, facing right: white headscarf with orange dots, orange jacket, blue skirt, red sandals with straps, a wooden medicine box on her back. Bent down, tying a joint with both hands. No stilts: the straps under her feet at 205 px from the top. Only this one thing, transparent background, nothing else.",
    "ref": "girl-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "girl-glad",
@@ -321,7 +314,7 @@
    ],
    "prompt": "A girl of about ten from the side, facing right: white headscarf with orange dots, orange jacket, blue skirt, red sandals with straps, a wooden medicine box on her back. One arm high, eyes closed, laughing. No stilts: the straps under her feet at 205 px from the top. Only this one thing, transparent background, nothing else.",
    "ref": "girl-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "girl-sit",
@@ -332,7 +325,7 @@
    ],
    "prompt": "A girl of about ten from the side, facing right: white headscarf with orange dots, orange jacket, blue skirt, red sandals with straps, a wooden medicine box on her back. Sitting in the water up to the belly, breathing out. No stilts: the straps under her feet at 205 px from the top. Only this one thing, transparent background, nothing else.",
    "ref": "girl-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "joint-0",
@@ -361,9 +354,7 @@
     180,
     140
    ],
-   "prompt": "A fat green frog with big eyes, from the side, facing left: sitting, waiting. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A fat green frog with big eyes, from the side, facing left: sitting, waiting. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "frog-tell",
@@ -374,7 +365,7 @@
    ],
    "prompt": "A fat green frog with big eyes, from the side, facing left: cheeks blown up, crouched: it will leap in a moment. Only this one thing, transparent background, nothing else.",
    "ref": "frog-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "frog-go",
@@ -385,7 +376,7 @@
    ],
    "prompt": "A fat green frog with big eyes, from the side, facing left: leaping, stretched, mouth open. Only this one thing, transparent background, nothing else.",
    "ref": "frog-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "frog-sit",
@@ -396,7 +387,7 @@
    ],
    "prompt": "A fat green frog with big eyes, from the side, facing left: has had enough: half under water, eyes closed. Only this one thing, transparent background, nothing else.",
    "ref": "frog-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "heron-a",
@@ -405,9 +396,7 @@
     260,
     270
    ],
-   "prompt": "A tall grey white heron with an orange bill and a black feather on its head, from the side, facing left: standing on one leg, looking. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A tall grey white heron with an orange bill and a black feather on its head, from the side, facing left: standing on one leg, looking. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "heron-tell",
@@ -418,7 +407,7 @@
    ],
    "prompt": "A tall grey white heron with an orange bill and a black feather on its head, from the side, facing left: neck drawn back like a spring. Only this one thing, transparent background, nothing else.",
    "ref": "heron-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "heron-go",
@@ -429,7 +418,7 @@
    ],
    "prompt": "A tall grey white heron with an orange bill and a black feather on its head, from the side, facing left: stabbing down with the bill. Only this one thing, transparent background, nothing else.",
    "ref": "heron-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "heron-sit",
@@ -440,7 +429,7 @@
    ],
    "prompt": "A tall grey white heron with an orange bill and a black feather on its head, from the side, facing left: has had enough: swimming away, feathers ruffled, looking insulted. Only this one thing, transparent background, nothing else.",
    "ref": "heron-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "turtle-a",
@@ -449,9 +438,7 @@
     210,
     130
    ],
-   "prompt": "A brown river turtle with a high shell, from the side, facing left: swimming slowly. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A brown river turtle with a high shell, from the side, facing left: swimming slowly. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "turtle-tell",
@@ -462,7 +449,7 @@
    ],
    "prompt": "A brown river turtle with a high shell, from the side, facing left: head and feet pulled in. Only this one thing, transparent background, nothing else.",
    "ref": "turtle-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "turtle-go",
@@ -473,7 +460,7 @@
    ],
    "prompt": "A brown river turtle with a high shell, from the side, facing left: sliding fast, shell first, a wave in front. Only this one thing, transparent background, nothing else.",
    "ref": "turtle-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "turtle-sit",
@@ -484,7 +471,7 @@
    ],
    "prompt": "A brown river turtle with a high shell, from the side, facing left: on its back, rocking. Only this one thing, transparent background, nothing else.",
    "ref": "turtle-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "gnat-a",
@@ -493,9 +480,7 @@
     160,
     140
    ],
-   "prompt": "A violet gnat as big as a hat, light blue wings, not frightening, from the side, facing left: hovering, wings up. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A violet gnat as big as a hat, light blue wings, not frightening, from the side, facing left: hovering, wings up. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "gnat-b",
@@ -506,7 +491,7 @@
    ],
    "prompt": "A violet gnat as big as a hat, light blue wings, not frightening, from the side, facing left: hovering, wings down. Only this one thing, transparent background, nothing else.",
    "ref": "gnat-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "gnat-tell",
@@ -517,7 +502,7 @@
    ],
    "prompt": "A violet gnat as big as a hat, light blue wings, not frightening, from the side, facing left: drawn back, sting forward. Only this one thing, transparent background, nothing else.",
    "ref": "gnat-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "gnat-go",
@@ -528,7 +513,7 @@
    ],
    "prompt": "A violet gnat as big as a hat, light blue wings, not frightening, from the side, facing left: darting forward. Only this one thing, transparent background, nothing else.",
    "ref": "gnat-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "gnat-sit",
@@ -539,7 +524,7 @@
    ],
    "prompt": "A violet gnat as big as a hat, light blue wings, not frightening, from the side, facing left: floating on the water, dizzy. Only this one thing, transparent background, nothing else.",
    "ref": "gnat-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "croc-a",
@@ -548,9 +533,7 @@
     420,
     170
    ],
-   "prompt": "A very old crocodile with moss on its back and small spectacles of wrinkles round the eyes, from the side, facing left: lying low in the water. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A very old crocodile with moss on its back and small spectacles of wrinkles round the eyes, from the side, facing left: lying low in the water. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "croc-tell",
@@ -561,7 +544,7 @@
    ],
    "prompt": "A very old crocodile with moss on its back and small spectacles of wrinkles round the eyes, from the side, facing left: mouth slowly opening wide. Only this one thing, transparent background, nothing else.",
    "ref": "croc-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "croc-go",
@@ -572,7 +555,7 @@
    ],
    "prompt": "A very old crocodile with moss on its back and small spectacles of wrinkles round the eyes, from the side, facing left: snapping shut, lunging. Only this one thing, transparent background, nothing else.",
    "ref": "croc-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "croc-sit",
@@ -583,7 +566,7 @@
    ],
    "prompt": "A very old crocodile with moss on its back and small spectacles of wrinkles round the eyes, from the side, facing left: chin on the water, asleep. Only this one thing, transparent background, nothing else.",
    "ref": "croc-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "sun",
@@ -592,9 +575,7 @@
     210,
     210
    ],
-   "prompt": "A big low sun, pale gold, its lower right side in orange printed dots, a faint glow. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A big low sun, pale gold, its lower right side in orange printed dots, a faint glow. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "moon",
@@ -603,9 +584,7 @@
     210,
     210
    ],
-   "prompt": "A full moon, cream, dotted shade, three pale spots, faint glow. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A full moon, cream, dotted shade, three pale spots, faint glow. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "stone",
@@ -614,9 +593,7 @@
     440,
     170
    ],
-   "prompt": "A flat wide stone in a river, sandy top with a little moss, dark dotted lower part. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A flat wide stone in a river, sandy top with a little moss, dark dotted lower part. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "lantern",
@@ -625,9 +602,7 @@
     70,
     130
    ],
-   "prompt": "A small wooden post with a lit lantern. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A small wooden post with a lit lantern. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "board",
@@ -636,9 +611,7 @@
     100,
     130
    ],
-   "prompt": "A small wooden notice board on a post, three lines instead of writing. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A small wooden notice board on a post, three lines instead of writing. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "cane",
@@ -647,9 +620,7 @@
     90,
     270
    ],
-   "prompt": "A stalk of young bamboo with leaves growing out of the water. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A stalk of young bamboo with leaves growing out of the water. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "stub",
@@ -658,9 +629,7 @@
     60,
     60
    ],
-   "prompt": "What is left of a cut bamboo stalk, just above the water. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "What is left of a cut bamboo stalk, just above the water. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "spare",
@@ -669,9 +638,7 @@
     34,
     60
    ],
-   "prompt": "A short bamboo joint as carried on a back. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A short bamboo joint as carried on a back. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "ripple",
@@ -680,9 +647,7 @@
     180,
     50
    ],
-   "prompt": "A flat ring of ripples, cream strokes. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A flat ring of ripples, cream strokes. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "mark",
@@ -691,9 +656,7 @@
     180,
     44
    ],
-   "prompt": "A flat orange oval on the water: here it will land. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A flat orange oval on the water: here it will land. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "lane",
@@ -702,9 +665,7 @@
     300,
     44
    ],
-   "prompt": "A long flat orange band with small cream arrows pointing left: it will slide along here. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A long flat orange band with small cream arrows pointing left: it will slide along here. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "bang",
@@ -713,9 +674,7 @@
     50,
     96
    ],
-   "prompt": "A bold orange exclamation mark with dark outline. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A bold orange exclamation mark with dark outline. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "pow",
@@ -724,9 +683,7 @@
     150,
     150
    ],
-   "prompt": "A burst of a blow: gold and orange star with many points. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A burst of a blow: gold and orange star with many points. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "drop",
@@ -735,9 +692,7 @@
     30,
     40
    ],
-   "prompt": "One drop of water, cream. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "One drop of water, cream. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "chip",
@@ -746,9 +701,7 @@
     30,
     30
    ],
-   "prompt": "A chip of bamboo. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A chip of bamboo. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "swoosh",
@@ -757,9 +710,7 @@
     200,
     120
    ],
-   "prompt": "A curved cream stroke of a fast movement. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A curved cream stroke of a fast movement. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "shroom",
@@ -768,9 +719,7 @@
     90,
     90
    ],
-   "prompt": "Three mushrooms that glow pale teal in the dark. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "Three mushrooms that glow pale teal in the dark. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "hand",
@@ -779,9 +728,7 @@
     90,
     120
    ],
-   "prompt": "A pointing hand in a cream glove with dark outline, finger up. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A pointing hand in a cream glove with dark outline, finger up. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "flag",
@@ -790,9 +737,7 @@
     80,
     100
    ],
-   "prompt": "A small orange pennant on a bamboo stick with a star. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A small orange pennant on a bamboo stick with a star. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "flag-off",
@@ -802,7 +747,7 @@
     100
    ],
    "prompt": "Only the outline of the same pennant. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
+   "ref": "flag",
    "refUse": "same"
   },
   {
@@ -812,9 +757,7 @@
     360,
     200
    ],
-   "prompt": "A heron flying to the left, wings wide, seen from the side. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A heron flying to the left, wings wide, seen from the side. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "tower",
@@ -823,9 +766,7 @@
     260,
     560
    ],
-   "prompt": "A round lighthouse with cream and orange bands on a small rock, door below, lamp room above. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A round lighthouse with cream and orange bands on a small rock, door below, lamp room above. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "beam",
@@ -834,9 +775,7 @@
     900,
     260
    ],
-   "prompt": "A wide pale gold beam of light getting wider to the left, soft. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "A wide pale gold beam of light getting wider to the left, soft. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "lit",
@@ -845,9 +784,7 @@
     30,
     40
    ],
-   "prompt": "One small window with warm light. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "One small window with warm light. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "unlit",
@@ -857,7 +794,7 @@
     40
    ],
    "prompt": "The same window, dark. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
+   "ref": "lit",
    "refUse": "same"
   },
   {
@@ -867,9 +804,7 @@
     340,
     240
    ],
-   "prompt": "Three wooden houses on posts with teal roofs and lit windows. Only this one thing, transparent background, nothing else.",
-   "ref": "style",
-   "refUse": "same"
+   "prompt": "Three wooden houses on posts with teal roofs and lit windows. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "chart",
@@ -878,7 +813,8 @@
     1280,
     720
    ],
-   "prompt": "A river map on warm paper seen from above: a broad teal river winds from the lower left, up, down, up again to the upper right in two big loops, sandy banks, tufts of reed, small bushes. No writing, no numbers; same course as the picture it replaces."
+   "prompt": "A river map on warm paper seen from above: a broad teal river winds from the lower left, up, down, up again to the upper right in two big loops, sandy banks, tufts of reed, small bushes. No writing, no numbers; same course as the picture it replaces.",
+   "transparent": false
   },
   {
    "name": "i-pause",
@@ -1076,7 +1012,8 @@
     300,
     110
    ],
-   "prompt": "An empty wide button: orange, dark blue outline, darker lower edge, dots in the lower right corner, a thin cream line of light above. Nine-slice: corners 30 px. Only this one thing, transparent background, nothing else."
+   "prompt": "An empty wide button: orange, dark blue outline, darker lower edge, dots in the lower right corner, a thin cream line of light above. Nine-slice: corners 30 px. Only this one thing, transparent background, nothing else.",
+   "transparent": true
   },
   {
    "name": "plate-quiet",
@@ -1087,7 +1024,8 @@
    ],
    "prompt": "The same in petrol blue. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-gold",
@@ -1098,7 +1036,8 @@
    ],
    "prompt": "The same in gold. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-round",
@@ -1109,7 +1048,8 @@
    ],
    "prompt": "A round petrol button. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-act",
@@ -1120,7 +1060,8 @@
    ],
    "prompt": "A round orange button, larger rim. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-act2",
@@ -1131,7 +1072,8 @@
    ],
    "prompt": "A round teal button, larger rim. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-card",
@@ -1142,7 +1084,8 @@
    ],
    "prompt": "A cream card with dark outline. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-on",
@@ -1153,7 +1096,8 @@
    ],
    "prompt": "A cream card with an orange outline. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-tag",
@@ -1164,7 +1108,8 @@
    ],
    "prompt": "A dark blue strip for light text, no outline. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-sheet",
@@ -1175,7 +1120,8 @@
    ],
    "prompt": "A big sheet of cream paper with faint dots in one corner. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-bar",
@@ -1186,7 +1132,8 @@
    ],
    "prompt": "A slim dark bar. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   }
  ]
 }

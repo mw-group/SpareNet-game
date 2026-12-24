@@ -8,7 +8,8 @@
     1024,
     1024
    ],
-   "prompt": "Cover picture. Evening on a hillside of clay: a low long terracotta wood kiln, its small arched fire door glowing orange on the left, one friendly puff of smoke over the chimney. In front of it the brick wall of the kiln has just been taken down halfway: in the warm dark inside stand glowing pots, a water-blue bowl, a violet vase, a persimmon-red cup; one hand of clay reaches for the blue bowl. The pots are the brightest thing and seen at once, even at the size of a thumbnail. The upper fifth stays calm sky for the title. No text."
+   "prompt": "Cover picture. Evening on a hillside of clay: a low long terracotta wood kiln, its small arched fire door glowing orange on the left, one friendly puff of smoke over the chimney. In front of it the brick wall of the kiln has just been taken down halfway: in the warm dark inside stand glowing pots, a water-blue bowl, a violet vase, a persimmon-red cup; one hand of clay reaches for the blue bowl. The pots are the brightest thing and seen at once, even at the size of a thumbnail. The upper fifth stays calm sky for the title. No text.",
+   "transparent": false
   },
   {
    "name": "hill",
@@ -17,7 +18,8 @@
     760,
     1300
    ],
-   "prompt": "Portrait background: apricot and plum evening sky with two small clay clouds and a low round sun, far plum hills, near teal hills. The lower third calm."
+   "prompt": "Portrait background: apricot and plum evening sky with two small clay clouds and a low round sun, far plum hills, near teal hills. The lower third calm.",
+   "transparent": false
   },
   {
    "name": "yard",
@@ -26,7 +28,8 @@
     760,
     1300
    ],
-   "prompt": "Portrait background: a calm wall of plum-coloured clay, lighter above, dark below, only faint thumb prints. It lies behind everything and must not draw the eye."
+   "prompt": "Portrait background: a calm wall of plum-coloured clay, lighter above, dark below, only faint thumb prints. It lies behind everything and must not draw the eye.",
+   "transparent": false
   },
   {
    "name": "inside",
@@ -172,9 +175,7 @@
     120,
     160
    ],
-   "prompt": "Granny Ash, bust from the front: old potter with white hair in a bun, closed smiling eyes, grey-blue jacket, cream apron with ash on it. Only this one thing, transparent background, nothing else.",
-   "ref": "who-0",
-   "refUse": "style"
+   "prompt": "Granny Ash, bust from the front: old potter with white hair in a bun, closed smiling eyes, grey-blue jacket, cream apron with ash on it. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "who-2",
@@ -183,9 +184,7 @@
     120,
     160
    ],
-   "prompt": "Mr Mo who drinks tea, bust from the front: thin old man with a long grey beard, violet jacket, half closed eyes, thoughtful. Only this one thing, transparent background, nothing else.",
-   "ref": "who-0",
-   "refUse": "style"
+   "prompt": "Mr Mo who drinks tea, bust from the front: thin old man with a long grey beard, violet jacket, half closed eyes, thoughtful. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "fire-pine",
@@ -2031,7 +2030,8 @@
     300,
     110
    ],
-   "prompt": "An empty wide button of vermilion clay, pillow-like, one shallow thumb print. Nine-slice: corners 30 px. Only this one thing, transparent background, nothing else."
+   "prompt": "An empty wide button of vermilion clay, pillow-like, one shallow thumb print. Nine-slice: corners 30 px. Only this one thing, transparent background, nothing else.",
+   "transparent": true
   },
   {
    "name": "plate-quiet",
@@ -2042,7 +2042,8 @@
    ],
    "prompt": "The same button in light apricot clay. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-on",
@@ -2053,7 +2054,8 @@
    ],
    "prompt": "The same button in golden yellow clay, lit up: chosen. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-round",
@@ -2064,7 +2066,8 @@
    ],
    "prompt": "A round button of pale cream clay. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-sheet",
@@ -2075,7 +2078,8 @@
    ],
    "prompt": "A big sheet of cream clay rolled flat, soft uneven edge. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-card",
@@ -2086,7 +2090,8 @@
    ],
    "prompt": "A flat plate of light brown clay. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-slip",
@@ -2097,7 +2102,8 @@
    ],
    "prompt": "A small cream paper slip of clay, held by one red round pin at the top. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-slip2",
@@ -2108,7 +2114,8 @@
    ],
    "prompt": "The same slip without the pin. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-tag",
@@ -2119,7 +2126,8 @@
    ],
    "prompt": "A long dark plum strip with round ends for light writing. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-slot",
@@ -2130,7 +2138,8 @@
    ],
    "prompt": "A shallow dark hollow pressed into the clay. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   }
  ]
 }

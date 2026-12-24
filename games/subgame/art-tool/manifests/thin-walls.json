@@ -8,7 +8,8 @@
     1024,
     1024
    ],
-   "prompt": "Cover picture. A house cut open like a doll's house, three floors by three rooms, coral tiled roof, evening sky of violet and orange paper. In the middle a small girl plays the piano with all her heart; sound goes out from her as golden paper arcs through the walls: on the left an old porter listens with closed eyes and a pink paper flower above him, above her a baker in bed has shot upright, hair on end, a red zigzag at his ear. Funny and warm, seen at once even as a thumbnail. The upper fifth stays calm sky for the title. No text."
+   "prompt": "Cover picture. A house cut open like a doll's house, three floors by three rooms, coral tiled roof, evening sky of violet and orange paper. In the middle a small girl plays the piano with all her heart; sound goes out from her as golden paper arcs through the walls: on the left an old porter listens with closed eyes and a pink paper flower above him, above her a baker in bed has shot upright, hair on end, a red zigzag at his ear. Funny and warm, seen at once even as a thumbnail. The upper fifth stays calm sky for the title. No text.",
+   "transparent": false
   },
   {
    "name": "sky-0",
@@ -19,7 +20,8 @@
    ],
    "prompt": "Portrait background: a street of paper roofs in three layers, early morning, peach sky, low pale sun. The upper two thirds calm.",
    "ref": "sky-1",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "sky-1",
@@ -28,7 +30,8 @@
     760,
     1300
    ],
-   "prompt": "Portrait background: a street of paper roofs in three layers, bright day, sky blue, white clouds, high sun. The upper two thirds calm."
+   "prompt": "Portrait background: a street of paper roofs in three layers, bright day, sky blue, white clouds, high sun. The upper two thirds calm.",
+   "transparent": false
   },
   {
    "name": "sky-2",
@@ -39,7 +42,8 @@
    ],
    "prompt": "Portrait background: a street of paper roofs in three layers, evening, violet to orange sky, low orange sun, first lit windows. The upper two thirds calm.",
    "ref": "sky-1",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "sky-3",
@@ -50,7 +54,8 @@
    ],
    "prompt": "Portrait background: a street of paper roofs in three layers, night, deep blue, paper moon and stars, lit windows. The upper two thirds calm.",
    "ref": "sky-1",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "ground",
@@ -399,7 +404,7 @@
    ],
    "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
    "ref": "t-porter",
-   "refUse": "same"
+   "refUse": "part"
   },
   {
    "name": "t-girl",
@@ -408,9 +413,7 @@
     150,
     110
    ],
-   "prompt": "A small girl with brown bunches and a coral dress on a stool; beside: a dark upright piano, she plays with her mouth open in song. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
-   "ref": "t-porter",
-   "refUse": "style"
+   "prompt": "A small girl with brown bunches and a coral dress on a stool; beside: a dark upright piano, she plays with her mouth open in song. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "z-girl",
@@ -443,7 +446,7 @@
    ],
    "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
    "ref": "t-girl",
-   "refUse": "same"
+   "refUse": "part"
   },
   {
    "name": "t-nurse",
@@ -452,9 +455,7 @@
     150,
     110
    ],
-   "prompt": "A dark-skinned woman with a white cap with a heart, light blue uniform; beside: a pale wardrobe and a coral bag. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
-   "ref": "t-porter",
-   "refUse": "style"
+   "prompt": "A dark-skinned woman with a white cap with a heart, light blue uniform; beside: a pale wardrobe and a coral bag. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "z-nurse",
@@ -487,7 +488,7 @@
    ],
    "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
    "ref": "t-nurse",
-   "refUse": "same"
+   "refUse": "part"
   },
   {
    "name": "t-baker",
@@ -496,9 +497,7 @@
     150,
     110
    ],
-   "prompt": "A man in white with a tall baker's hat and a brown beard; beside: a table with a lump of dough and two loaves. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
-   "ref": "t-porter",
-   "refUse": "style"
+   "prompt": "A man in white with a tall baker's hat and a brown beard; beside: a table with a lump of dough and two loaves. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "z-baker",
@@ -531,7 +530,7 @@
    ],
    "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
    "ref": "t-baker",
-   "refUse": "same"
+   "refUse": "part"
   },
   {
    "name": "t-parrot",
@@ -540,9 +539,7 @@
     150,
     110
    ],
-   "prompt": "A lady with curly orange hair and a purple dress; beside: a golden cage on a stand with a green parrot. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
-   "ref": "t-porter",
-   "refUse": "style"
+   "prompt": "A lady with curly orange hair and a purple dress; beside: a golden cage on a stand with a green parrot. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "z-parrot",
@@ -575,7 +572,7 @@
    ],
    "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
    "ref": "t-parrot",
-   "refUse": "same"
+   "refUse": "part"
   },
   {
    "name": "t-brush",
@@ -584,9 +581,7 @@
     150,
     110
    ],
-   "prompt": "An old man with a grey topknot, long beard and dark blue robe, eyes closed; beside: a low table with paper and a hanging scroll with one brushed branch. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
-   "ref": "t-porter",
-   "refUse": "style"
+   "prompt": "An old man with a grey topknot, long beard and dark blue robe, eyes closed; beside: a low table with paper and a hanging scroll with one brushed branch. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "z-brush",
@@ -619,7 +614,7 @@
    ],
    "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
    "ref": "t-brush",
-   "refUse": "same"
+   "refUse": "part"
   },
   {
    "name": "t-twins",
@@ -628,9 +623,7 @@
     150,
     110
    ],
-   "prompt": "Two small children, a boy in blue and a girl in orange with bunches, arms up, laughing; beside: a red and white ball. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
-   "ref": "t-porter",
-   "refUse": "style"
+   "prompt": "Two small children, a boy in blue and a girl in orange with bunches, arms up, laughing; beside: a red and white ball. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "z-twins",
@@ -663,7 +656,7 @@
    ],
    "prompt": "Only the head of the same tenants, both of them, from the front. Only this one thing, transparent background, nothing else.",
    "ref": "t-twins",
-   "refUse": "same"
+   "refUse": "part"
   },
   {
    "name": "t-fixer",
@@ -672,9 +665,7 @@
     150,
     110
    ],
-   "prompt": "A man with glasses, balding, green jumper; beside: a workbench with an open radio, its aerial up, and a lamp. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
-   "ref": "t-porter",
-   "refUse": "style"
+   "prompt": "A man with glasses, balding, green jumper; beside: a workbench with an open radio, its aerial up, and a lamp. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "z-fixer",
@@ -707,7 +698,7 @@
    ],
    "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
    "ref": "t-fixer",
-   "refUse": "same"
+   "refUse": "part"
   },
   {
    "name": "t-sailor",
@@ -716,9 +707,7 @@
     150,
     110
    ],
-   "prompt": "A bald old man with a white beard and a blue striped shirt; beside: a ship's wheel on the wall and a blue sea chest. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
-   "ref": "t-porter",
-   "refUse": "style"
+   "prompt": "A bald old man with a white beard and a blue striped shirt; beside: a ship's wheel on the wall and a blue sea chest. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "z-sailor",
@@ -751,7 +740,7 @@
    ],
    "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
    "ref": "t-sailor",
-   "refUse": "same"
+   "refUse": "part"
   },
   {
    "name": "t-tapper",
@@ -760,9 +749,7 @@
     150,
     110
    ],
-   "prompt": "A dark-skinned man in a dark suit and top hat with a stick, one arm up; beside: a wooden board under his feet and a tall mirror. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
-   "ref": "t-porter",
-   "refUse": "style"
+   "prompt": "A dark-skinned man in a dark suit and top hat with a stick, one arm up; beside: a wooden board under his feet and a tall mirror. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "z-tapper",
@@ -795,7 +782,7 @@
    ],
    "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
    "ref": "t-tapper",
-   "refUse": "same"
+   "refUse": "part"
   },
   {
    "name": "t-couple",
@@ -804,9 +791,7 @@
     150,
     110
    ],
-   "prompt": "A young man in blue and a young woman with long dark hair in pink, side by side on a pink sofa; beside: a small coral heart above them. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
-   "ref": "t-porter",
-   "refUse": "style"
+   "prompt": "A young man in blue and a young woman with long dark hair in pink, side by side on a pink sofa; beside: a small coral heart above them. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "z-couple",
@@ -839,7 +824,7 @@
    ],
    "prompt": "Only the head of the same tenants, both of them, from the front. Only this one thing, transparent background, nothing else.",
    "ref": "t-couple",
-   "refUse": "same"
+   "refUse": "part"
   },
   {
    "name": "t-student",
@@ -848,9 +833,7 @@
     150,
     110
    ],
-   "prompt": "A young person with dark hair and glasses, yellow jumper; beside: a desk with an open book, a lamp and a tall pile of books. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
-   "ref": "t-porter",
-   "refUse": "style"
+   "prompt": "A young person with dark hair and glasses, yellow jumper; beside: a desk with an open book, a lamp and a tall pile of books. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "z-student",
@@ -883,7 +866,7 @@
    ],
    "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
    "ref": "t-student",
-   "refUse": "same"
+   "refUse": "part"
   },
   {
    "name": "t-joiner",
@@ -892,9 +875,7 @@
     150,
     110
    ],
-   "prompt": "A man with a red-brown beard and red shirt, hammer raised; beside: a half finished wooden chair. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
-   "ref": "t-porter",
-   "refUse": "style"
+   "prompt": "A man with a red-brown beard and red shirt, hammer raised; beside: a half finished wooden chair. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "z-joiner",
@@ -927,7 +908,7 @@
    ],
    "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
    "ref": "t-joiner",
-   "refUse": "same"
+   "refUse": "part"
   },
   {
    "name": "t-baby",
@@ -936,9 +917,7 @@
     150,
     110
    ],
-   "prompt": "A mother with a bun and green dress; beside: a blue cradle with a baby crying cheerfully. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
-   "ref": "t-porter",
-   "refUse": "style"
+   "prompt": "A mother with a bun and green dress; beside: a blue cradle with a baby crying cheerfully. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "z-baby",
@@ -971,7 +950,7 @@
    ],
    "prompt": "Only the head of the same tenant, of the baby, from the front. Only this one thing, transparent background, nothing else.",
    "ref": "t-baby",
-   "refUse": "same"
+   "refUse": "part"
   },
   {
    "name": "t-voice",
@@ -980,9 +959,7 @@
     150,
     110
    ],
-   "prompt": "A dark-skinned woman with long hair and a mustard dress, a script in her hand, mouth open; beside: a big microphone on a stand. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
-   "ref": "t-porter",
-   "refUse": "style"
+   "prompt": "A dark-skinned woman with long hair and a mustard dress, a script in her hand, mouth open; beside: a big microphone on a stand. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "z-voice",
@@ -1015,7 +992,7 @@
    ],
    "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
    "ref": "t-voice",
-   "refUse": "same"
+   "refUse": "part"
   },
   {
    "name": "t-cricket",
@@ -1024,9 +1001,7 @@
     150,
     110
    ],
-   "prompt": "An old man with glasses and a green waistcoat; beside: a bamboo cage with three green crickets on a table. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
-   "ref": "t-porter",
-   "refUse": "style"
+   "prompt": "An old man with glasses and a green waistcoat; beside: a bamboo cage with three green crickets on a table. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "z-cricket",
@@ -1059,7 +1034,7 @@
    ],
    "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
    "ref": "t-cricket",
-   "refUse": "same"
+   "refUse": "part"
   },
   {
    "name": "t-cello",
@@ -1068,9 +1043,7 @@
     150,
     110
    ],
-   "prompt": "A woman with long orange hair in dark blue, eyes closed, bow in her hand; beside: a big reddish cello. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
-   "ref": "t-porter",
-   "refUse": "style"
+   "prompt": "A woman with long orange hair in dark blue, eyes closed, bow in her hand; beside: a big reddish cello. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "z-cello",
@@ -1103,7 +1076,7 @@
    ],
    "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
    "ref": "t-cello",
-   "refUse": "same"
+   "refUse": "part"
   },
   {
    "name": "t-runner",
@@ -1112,9 +1085,7 @@
     150,
     110
    ],
-   "prompt": "A man with a white headband, orange shirt and green shorts; beside: a chart on the wall, three medals, coral shoes. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
-   "ref": "t-porter",
-   "refUse": "style"
+   "prompt": "A man with a white headband, orange shirt and green shorts; beside: a chart on the wall, three medals, coral shoes. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "z-runner",
@@ -1147,7 +1118,7 @@
    ],
    "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
    "ref": "t-runner",
-   "refUse": "same"
+   "refUse": "part"
   },
   {
    "name": "t-lady",
@@ -1156,9 +1127,7 @@
     150,
     110
    ],
-   "prompt": "An old lady with white curls, glasses and a bright pink dress in a rocking chair; beside: a grandfather clock. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
-   "ref": "t-porter",
-   "refUse": "style"
+   "prompt": "An old lady with white curls, glasses and a bright pink dress in a rocking chair; beside: a grandfather clock. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "z-lady",
@@ -1191,7 +1160,7 @@
    ],
    "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
    "ref": "t-lady",
-   "refUse": "same"
+   "refUse": "part"
   },
   {
    "name": "t-silent",
@@ -1200,9 +1169,7 @@
     150,
     110
    ],
-   "prompt": "A person wrapped in a grey-violet hooded coat, face in the shade, eyes closed; beside: a brown suitcase and one lilac flower in a pot. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else.",
-   "ref": "t-porter",
-   "refUse": "style"
+   "prompt": "A person wrapped in a grey-violet hooded coat, face in the shade, eyes closed; beside: a brown suitcase and one lilac flower in a pot. Whole figure, feet and furniture on one line near the lower edge, no wall, no floor. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "z-silent",
@@ -1235,7 +1202,7 @@
    ],
    "prompt": "Only the head of the same tenant, from the front. Only this one thing, transparent background, nothing else.",
    "ref": "t-silent",
-   "refUse": "same"
+   "refUse": "part"
   },
   {
    "name": "k-radio",
@@ -1352,7 +1319,8 @@
     300,
     210
    ],
-   "prompt": "An empty room seen from the front: wallpaper in apricot with stripes, a narrow wooden floor strip at the bottom, soft shadow along the top and left edge as if the room were a box. Nine-slice: the middle is stretched."
+   "prompt": "An empty room seen from the front: wallpaper in apricot with stripes, a narrow wooden floor strip at the bottom, soft shadow along the top and left edge as if the room were a box. Nine-slice: the middle is stretched.",
+   "transparent": true
   },
   {
    "name": "plate-room1",
@@ -1363,7 +1331,8 @@
    ],
    "prompt": "An empty room seen from the front: wallpaper in pale green with dots, a narrow wooden floor strip at the bottom, soft shadow along the top and left edge as if the room were a box. Nine-slice: the middle is stretched.",
    "ref": "plate-room0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-room2",
@@ -1374,7 +1343,8 @@
    ],
    "prompt": "An empty room seen from the front: wallpaper in coral pink with zigzags, a narrow wooden floor strip at the bottom, soft shadow along the top and left edge as if the room were a box. Nine-slice: the middle is stretched.",
    "ref": "plate-room0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-room3",
@@ -1385,7 +1355,8 @@
    ],
    "prompt": "An empty room seen from the front: wallpaper in lilac with a grid, a narrow wooden floor strip at the bottom, soft shadow along the top and left edge as if the room were a box. Nine-slice: the middle is stretched.",
    "ref": "plate-room0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-room4",
@@ -1396,7 +1367,8 @@
    ],
    "prompt": "An empty room seen from the front: wallpaper in light yellow with diamonds, a narrow wooden floor strip at the bottom, soft shadow along the top and left edge as if the room were a box. Nine-slice: the middle is stretched.",
    "ref": "plate-room0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-room5",
@@ -1407,7 +1379,8 @@
    ],
    "prompt": "An empty room seen from the front: wallpaper in light blue with scales, a narrow wooden floor strip at the bottom, soft shadow along the top and left edge as if the room were a box. Nine-slice: the middle is stretched.",
    "ref": "plate-room0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-room6",
@@ -1418,7 +1391,8 @@
    ],
    "prompt": "An empty room seen from the front: wallpaper in spring green with leaves, a narrow wooden floor strip at the bottom, soft shadow along the top and left edge as if the room were a box. Nine-slice: the middle is stretched.",
    "ref": "plate-room0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-room7",
@@ -1429,7 +1403,8 @@
    ],
    "prompt": "An empty room seen from the front: wallpaper in pink with slanting stripes, a narrow wooden floor strip at the bottom, soft shadow along the top and left edge as if the room were a box. Nine-slice: the middle is stretched.",
    "ref": "plate-room0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-main",
@@ -1438,7 +1413,8 @@
     300,
     110
    ],
-   "prompt": "An empty wide button of coral paper, two sheets glued together, the lower one showing as a darker edge at the bottom. Nine-slice: corners 30 px. Only this one thing, transparent background, nothing else."
+   "prompt": "An empty wide button of coral paper, two sheets glued together, the lower one showing as a darker edge at the bottom. Nine-slice: corners 30 px. Only this one thing, transparent background, nothing else.",
+   "transparent": true
   },
   {
    "name": "plate-sea",
@@ -1449,7 +1425,8 @@
    ],
    "prompt": "The same button in sea green. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-quiet",
@@ -1460,7 +1437,8 @@
    ],
    "prompt": "The same button in pale mustard. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-on",
@@ -1471,7 +1449,8 @@
    ],
    "prompt": "The same button in full mustard. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-round",
@@ -1482,7 +1461,8 @@
    ],
    "prompt": "A round button of cream paper with a darker lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-sheet",
@@ -1493,7 +1473,8 @@
    ],
    "prompt": "A big sheet of cream paper with a thin mustard line inside the edge and a small coral diamond in each corner. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-card",
@@ -1504,7 +1485,8 @@
    ],
    "prompt": "A flat strip of light brown paper. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-note",
@@ -1515,7 +1497,8 @@
    ],
    "prompt": "A white slip of paper, cut by hand, a little crooked. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-tag",
@@ -1526,7 +1509,8 @@
    ],
    "prompt": "A dark blue strip for light writing. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-house",
@@ -1537,7 +1521,8 @@
    ],
    "prompt": "The bare cream card of the house wall behind the rooms. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-dark",
@@ -1548,7 +1533,8 @@
    ],
    "prompt": "A sheet of see-through night blue laid over a room whose light is out. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-glow",
@@ -1559,7 +1545,8 @@
    ],
    "prompt": "A sheet of see-through pale yellow, brighter at its edge: this room is meant. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-empty",
@@ -1570,7 +1557,8 @@
    ],
    "prompt": "A dashed dark blue line round a pale see-through field: nobody lives here. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-good",
@@ -1581,7 +1569,8 @@
    ],
    "prompt": "A small sea green label. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-bad",
@@ -1592,7 +1581,8 @@
    ],
    "prompt": "A small coral label. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-even",
@@ -1603,7 +1593,8 @@
    ],
    "prompt": "A small grey-blue label. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   }
  ]
 }

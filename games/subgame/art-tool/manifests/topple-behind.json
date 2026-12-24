@@ -8,7 +8,8 @@
     1024,
     1024
    ],
-   "prompt": "Cover picture. A long row of tall vermilion dominoes falls from the left, one onto the next, and the last one nearly touches a girl who runs to the right as fast as she can: nine years old, short navy hair with a tuft standing up, blue coat, yellow stockings, a big sand-coloured bag on her back with dominoes looking out of it; she looks back over her shoulder, mouth open, half afraid, half laughing. Behind her a cream and blue-grey street in the evening with paper flags. The falling row is the biggest thing."
+   "prompt": "Cover picture. A long row of tall vermilion dominoes falls from the left, one onto the next, and the last one nearly touches a girl who runs to the right as fast as she can: nine years old, short navy hair with a tuft standing up, blue coat, yellow stockings, a big sand-coloured bag on her back with dominoes looking out of it; she looks back over her shoulder, mouth open, half afraid, half laughing. Behind her a cream and blue-grey street in the evening with paper flags. The falling row is the biggest thing.",
+   "transparent": false
   },
   {
    "name": "sky-0",
@@ -17,7 +18,8 @@
     1280,
     720
    ],
-   "prompt": "Wide sky behind the street, golden afternoon, a big round sun or moon at the upper right, a few flat clouds, halftone dots getting denser upward. Calm lower half, nothing else."
+   "prompt": "Wide sky behind the street, golden afternoon, a big round sun or moon at the upper right, a few flat clouds, halftone dots getting denser upward. Calm lower half, nothing else.",
+   "transparent": false
   },
   {
    "name": "sky-1",
@@ -26,7 +28,8 @@
     1280,
     720
    ],
-   "prompt": "Wide sky behind the street, orange-pink evening, a big round sun or moon at the upper right, a few flat clouds, halftone dots getting denser upward. Calm lower half, nothing else."
+   "prompt": "Wide sky behind the street, orange-pink evening, a big round sun or moon at the upper right, a few flat clouds, halftone dots getting denser upward. Calm lower half, nothing else.",
+   "transparent": false
   },
   {
    "name": "sky-2",
@@ -35,7 +38,8 @@
     1280,
     720
    ],
-   "prompt": "Wide sky behind the street, dusk, slate blue above and dusty pink below, a big round sun or moon at the upper right, a few flat clouds, halftone dots getting denser upward. Calm lower half, nothing else."
+   "prompt": "Wide sky behind the street, dusk, slate blue above and dusty pink below, a big round sun or moon at the upper right, a few flat clouds, halftone dots getting denser upward. Calm lower half, nothing else.",
+   "transparent": false
   },
   {
    "name": "sky-3",
@@ -44,7 +48,8 @@
     1280,
     720
    ],
-   "prompt": "Wide sky behind the street, night, navy with small stars and a pale moon, a big round sun or moon at the upper right, a few flat clouds, halftone dots getting denser upward. Calm lower half, nothing else."
+   "prompt": "Wide sky behind the street, night, navy with small stars and a pale moon, a big round sun or moon at the upper right, a few flat clouds, halftone dots getting denser upward. Calm lower half, nothing else.",
+   "transparent": false
   },
   {
    "name": "far",
@@ -164,7 +169,7 @@
    ],
    "prompt": "The same, but frightened: wide eyes, open mouth. Only this one thing, transparent background, no ground shadow, nothing else.",
    "ref": "pim-body",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "pim-glad",
@@ -175,7 +180,7 @@
    ],
    "prompt": "The same, laughing with closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
    "ref": "pim-body",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "pim-arm",
@@ -186,7 +191,7 @@
    ],
    "prompt": "One hanging arm of Pim: blue sleeve, small hand at the lower end. Shoulder at the upper edge. Only this one thing, transparent background, no ground shadow, nothing else.",
    "ref": "pim-body",
-   "refUse": "style"
+   "refUse": "cast"
   },
   {
    "name": "pim-thigh",
@@ -197,7 +202,7 @@
    ],
    "prompt": "One upper leg of Pim in slate-blue shorts, hanging straight down. Only this one thing, transparent background, no ground shadow, nothing else.",
    "ref": "pim-body",
-   "refUse": "style"
+   "refUse": "cast"
   },
   {
    "name": "pim-shin",
@@ -208,7 +213,7 @@
    ],
    "prompt": "One lower leg of Pim in a yellow stocking with a brown shoe that points to the right. Only this one thing, transparent background, no ground shadow, nothing else.",
    "ref": "pim-body",
-   "refUse": "style"
+   "refUse": "cast"
   },
   {
    "name": "pim-flat",
@@ -219,7 +224,7 @@
    ],
    "prompt": "Pim lying flat on her belly, one arm raised and waving, wide eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
    "ref": "pim-body",
-   "refUse": "style"
+   "refUse": "cast"
   },
   {
    "name": "ode-stand",
@@ -228,9 +233,7 @@
     90,
     140
    ],
-   "prompt": "Ode, her older brother, about twelve: brown hair, yellow jacket, navy trousers, standing, looking to the right, smiling. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "pim-body",
-   "refUse": "style"
+   "prompt": "Ode, her older brother, about twelve: brown hair, yellow jacket, navy trousers, standing, looking to the right, smiling. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "ode-push",
@@ -241,7 +244,7 @@
    ],
    "prompt": "Ode leaning forward and pushing with both hands to the right, mouth open. Only this one thing, transparent background, no ground shadow, nothing else.",
    "ref": "ode-stand",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "cat",
@@ -407,9 +410,7 @@
     44,
     44
    ],
-   "prompt": "A small round badge with Pim's face looking right. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "pim-body",
-   "refUse": "style"
+   "prompt": "A small round badge with Pim's face looking right. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "dot-red",
@@ -576,9 +577,7 @@
     330,
     510
    ],
-   "prompt": "One house of the street seen exactly from the front: a tailor shop, paper-coloured walls, pointed slate roof; upper windows, some lit yellow; below a shop window under a striped awning, a door, a round sign with a picture, a chimney. The foot of the house is at the lower edge. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "house-0",
-   "refUse": "style"
+   "prompt": "One house of the street seen exactly from the front: a tailor shop, paper-coloured walls, pointed slate roof; upper windows, some lit yellow; below a shop window under a striped awning, a door, a round sign with a picture, a chimney. The foot of the house is at the lower edge. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "house-2",
@@ -587,9 +586,7 @@
     380,
     420
    ],
-   "prompt": "One house of the street seen exactly from the front: a shop by the bridge, grey-blue walls, steep navy roof; upper windows, some lit yellow; below a shop window under a striped awning, a door, a round sign with a picture, a chimney. The foot of the house is at the lower edge. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "house-0",
-   "refUse": "style"
+   "prompt": "One house of the street seen exactly from the front: a shop by the bridge, grey-blue walls, steep navy roof; upper windows, some lit yellow; below a shop window under a striped awning, a door, a round sign with a picture, a chimney. The foot of the house is at the lower edge. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "house-3",
@@ -598,9 +595,7 @@
     350,
     480
    ],
-   "prompt": "One house of the street seen exactly from the front: a fish shop, sand walls, hipped blue roof; upper windows, some lit yellow; below a shop window under a striped awning, a door, a round sign with a picture, a chimney. The foot of the house is at the lower edge. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "house-0",
-   "refUse": "style"
+   "prompt": "One house of the street seen exactly from the front: a fish shop, sand walls, hipped blue roof; upper windows, some lit yellow; below a shop window under a striped awning, a door, a round sign with a picture, a chimney. The foot of the house is at the lower edge. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "house-4",
@@ -609,9 +604,7 @@
     400,
     460
    ],
-   "prompt": "One house of the street seen exactly from the front: a bath house, pale green-grey walls, pointed navy roof, wide; upper windows, some lit yellow; below a shop window under a striped awning, a door, a round sign with a picture, a chimney. The foot of the house is at the lower edge. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "house-0",
-   "refUse": "style"
+   "prompt": "One house of the street seen exactly from the front: a bath house, pale green-grey walls, pointed navy roof, wide; upper windows, some lit yellow; below a shop window under a striped awning, a door, a round sign with a picture, a chimney. The foot of the house is at the lower edge. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "house-5",
@@ -620,9 +613,7 @@
     370,
     430
    ],
-   "prompt": "One house of the street seen exactly from the front: a forge, dark grey-blue walls, steep navy roof; upper windows, some lit yellow; below a shop window under a striped awning, a door, a round sign with a picture, a chimney. The foot of the house is at the lower edge. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "house-0",
-   "refUse": "style"
+   "prompt": "One house of the street seen exactly from the front: a forge, dark grey-blue walls, steep navy roof; upper windows, some lit yellow; below a shop window under a striped awning, a door, a round sign with a picture, a chimney. The foot of the house is at the lower edge. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "house-6",
@@ -631,9 +622,7 @@
     350,
     500
    ],
-   "prompt": "One house of the street seen exactly from the front: a dyer, cream walls, hipped slate roof; upper windows, some lit yellow; below a shop window under a striped awning, a door, a round sign with a picture, a chimney. The foot of the house is at the lower edge. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "house-0",
-   "refUse": "style"
+   "prompt": "One house of the street seen exactly from the front: a dyer, cream walls, hipped slate roof; upper windows, some lit yellow; below a shop window under a striped awning, a door, a round sign with a picture, a chimney. The foot of the house is at the lower edge. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "house-7",
@@ -642,9 +631,7 @@
     360,
     520
    ],
-   "prompt": "One house of the street seen exactly from the front: a miller, mist-blue walls, pointed blue roof, tall; upper windows, some lit yellow; below a shop window under a striped awning, a door, a round sign with a picture, a chimney. The foot of the house is at the lower edge. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "house-0",
-   "refUse": "style"
+   "prompt": "One house of the street seen exactly from the front: a miller, mist-blue walls, pointed blue roof, tall; upper windows, some lit yellow; below a shop window under a striped awning, a door, a round sign with a picture, a chimney. The foot of the house is at the lower edge. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "emblem-0",
@@ -905,7 +892,8 @@
     300,
     110
    ],
-   "prompt": "An empty wide button in navy blue with a darker lower edge and halftone dots toward the bottom, rounded corners. Nine-slice: corners 30 px. Only this one thing, transparent background, no ground shadow, nothing else."
+   "prompt": "An empty wide button in navy blue with a darker lower edge and halftone dots toward the bottom, rounded corners. Nine-slice: corners 30 px. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "transparent": true
   },
   {
    "name": "plate-quiet",
@@ -916,7 +904,8 @@
    ],
    "prompt": "The same button in paper colour with a mist-blue lower edge. Only this one thing, transparent background, no ground shadow, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-gold",
@@ -927,7 +916,8 @@
    ],
    "prompt": "The same button in lamp yellow with a brown-yellow lower edge. Only this one thing, transparent background, no ground shadow, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-round",
@@ -938,7 +928,8 @@
    ],
    "prompt": "A round button in paper colour with a mist-blue lower edge. Only this one thing, transparent background, no ground shadow, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-card",
@@ -949,7 +940,8 @@
    ],
    "prompt": "A flat card in pale paper with a sand-coloured lower edge. Only this one thing, transparent background, no ground shadow, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-tag",
@@ -960,7 +952,8 @@
    ],
    "prompt": "A flat navy plate with rounded corners. Only this one thing, transparent background, no ground shadow, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-sheet",
@@ -969,7 +962,8 @@
     900,
     560
    ],
-   "prompt": "A big sheet of cream paper with rounded corners, a thin slate line inside the edge and a navy lower edge, empty. Only this one thing, transparent background, no ground shadow, nothing else."
+   "prompt": "A big sheet of cream paper with rounded corners, a thin slate line inside the edge and a navy lower edge, empty. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "transparent": true
   }
  ]
 }

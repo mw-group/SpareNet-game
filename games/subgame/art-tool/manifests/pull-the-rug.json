@@ -8,7 +8,8 @@
     1024,
     1024
    ],
-   "prompt": "Cover picture. On the left the butler in black and white leans back and jerks a red runner with pale gold arrows out from under four guests: a round man in violet, a lady in red with a feather, a gentleman with a top hat, a lady in green. All four fly to the right, arms up, astonished and delighted. Golden sunrays behind them, small paper stars. The upper quarter stays calm for the title. No text."
+   "prompt": "Cover picture. On the left the butler in black and white leans back and jerks a red runner with pale gold arrows out from under four guests: a round man in violet, a lady in red with a feather, a gentleman with a top hat, a lady in green. All four fly to the right, arms up, astonished and delighted. Golden sunrays behind them, small paper stars. The upper quarter stays calm for the title. No text.",
+   "transparent": false
   },
   {
    "name": "plain-0-a",
@@ -28,7 +29,7 @@
    ],
    "prompt": "A young lady with a black bob, golden headband with a pale feather, pearls and a pleated red dance dress. Pose: the same walk, the other foot forward. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "plain-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "plain-0-k",
@@ -39,7 +40,7 @@
    ],
    "prompt": "A young lady with a black bob, golden headband with a pale feather, pearls and a pleated red dance dress. Pose: seen from behind, walking away, both arms up. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "plain-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "plain-0-s",
@@ -50,7 +51,7 @@
    ],
    "prompt": "A young lady with a black bob, golden headband with a pale feather, pearls and a pleated red dance dress. Pose: has lost the floor: flying to the right feet first, leaning far back, arms up, round open mouth, surprised, not hurt. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "plain-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "plain-0-d",
@@ -61,7 +62,7 @@
    ],
    "prompt": "A young lady with a black bob, golden headband with a pale feather, pearls and a pleated red dance dress. Pose: sitting on the floor, legs apart, crosses for eyes, dizzy. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "plain-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "plain-0-h",
@@ -72,7 +73,7 @@
    ],
    "prompt": "A young lady with a black bob, golden headband with a pale feather, pearls and a pleated red dance dress. Pose: standing, eyes closed, a hand before the mouth: a hiccup, very sleepy; a hat is held in the other hand. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "plain-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "plain-1-a",
@@ -81,9 +82,7 @@
     176,
     156
    ],
-   "prompt": "A gentleman with a brown moustache, black top hat with a red band, blue suit and red bow tie. Pose: walking to the right, both arms stretched forward to catch somebody, first step, a little unsteady. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
-   "ref": "plain-0-a",
-   "refUse": "style"
+   "prompt": "A gentleman with a brown moustache, black top hat with a red band, blue suit and red bow tie. Pose: walking to the right, both arms stretched forward to catch somebody, first step, a little unsteady. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "plain-1-b",
@@ -94,7 +93,7 @@
    ],
    "prompt": "A gentleman with a brown moustache, black top hat with a red band, blue suit and red bow tie. Pose: the same walk, the other foot forward. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "plain-1-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "plain-1-k",
@@ -105,7 +104,7 @@
    ],
    "prompt": "A gentleman with a brown moustache, black top hat with a red band, blue suit and red bow tie. Pose: seen from behind, walking away, both arms up. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "plain-1-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "plain-1-s",
@@ -116,7 +115,7 @@
    ],
    "prompt": "A gentleman with a brown moustache, black top hat with a red band, blue suit and red bow tie. Pose: has lost the floor: flying to the right feet first, leaning far back, arms up, round open mouth, surprised, not hurt. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "plain-1-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "plain-1-d",
@@ -127,7 +126,7 @@
    ],
    "prompt": "A gentleman with a brown moustache, black top hat with a red band, blue suit and red bow tie. Pose: sitting on the floor, legs apart, crosses for eyes, dizzy. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "plain-1-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "plain-1-h",
@@ -138,7 +137,7 @@
    ],
    "prompt": "A gentleman with a brown moustache, black top hat with a red band, blue suit and red bow tie. Pose: standing, eyes closed, a hand before the mouth: a hiccup, very sleepy; a hat is held in the other hand. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "plain-1-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "plain-2-a",
@@ -147,9 +146,7 @@
     176,
     156
    ],
-   "prompt": "A dark-skinned lady with her hair in a bun, a big golden bow, pearls and a pleated sea green dress. Pose: walking to the right, both arms stretched forward to catch somebody, first step, a little unsteady. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
-   "ref": "plain-0-a",
-   "refUse": "style"
+   "prompt": "A dark-skinned lady with her hair in a bun, a big golden bow, pearls and a pleated sea green dress. Pose: walking to the right, both arms stretched forward to catch somebody, first step, a little unsteady. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "plain-2-b",
@@ -160,7 +157,7 @@
    ],
    "prompt": "A dark-skinned lady with her hair in a bun, a big golden bow, pearls and a pleated sea green dress. Pose: the same walk, the other foot forward. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "plain-2-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "plain-2-k",
@@ -171,7 +168,7 @@
    ],
    "prompt": "A dark-skinned lady with her hair in a bun, a big golden bow, pearls and a pleated sea green dress. Pose: seen from behind, walking away, both arms up. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "plain-2-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "plain-2-s",
@@ -182,7 +179,7 @@
    ],
    "prompt": "A dark-skinned lady with her hair in a bun, a big golden bow, pearls and a pleated sea green dress. Pose: has lost the floor: flying to the right feet first, leaning far back, arms up, round open mouth, surprised, not hurt. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "plain-2-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "plain-2-d",
@@ -193,7 +190,7 @@
    ],
    "prompt": "A dark-skinned lady with her hair in a bun, a big golden bow, pearls and a pleated sea green dress. Pose: sitting on the floor, legs apart, crosses for eyes, dizzy. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "plain-2-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "plain-2-h",
@@ -204,7 +201,7 @@
    ],
    "prompt": "A dark-skinned lady with her hair in a bun, a big golden bow, pearls and a pleated sea green dress. Pose: standing, eyes closed, a hand before the mouth: a hiccup, very sleepy; a hat is held in the other hand. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "plain-2-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "plain-3-a",
@@ -213,9 +210,7 @@
     176,
     156
    ],
-   "prompt": "A dark-haired gentleman with a golden eyeglass, cream dinner jacket and violet bow tie. Pose: walking to the right, both arms stretched forward to catch somebody, first step, a little unsteady. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
-   "ref": "plain-0-a",
-   "refUse": "style"
+   "prompt": "A dark-haired gentleman with a golden eyeglass, cream dinner jacket and violet bow tie. Pose: walking to the right, both arms stretched forward to catch somebody, first step, a little unsteady. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "plain-3-b",
@@ -226,7 +221,7 @@
    ],
    "prompt": "A dark-haired gentleman with a golden eyeglass, cream dinner jacket and violet bow tie. Pose: the same walk, the other foot forward. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "plain-3-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "plain-3-k",
@@ -237,7 +232,7 @@
    ],
    "prompt": "A dark-haired gentleman with a golden eyeglass, cream dinner jacket and violet bow tie. Pose: seen from behind, walking away, both arms up. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "plain-3-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "plain-3-s",
@@ -248,7 +243,7 @@
    ],
    "prompt": "A dark-haired gentleman with a golden eyeglass, cream dinner jacket and violet bow tie. Pose: has lost the floor: flying to the right feet first, leaning far back, arms up, round open mouth, surprised, not hurt. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "plain-3-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "plain-3-d",
@@ -259,7 +254,7 @@
    ],
    "prompt": "A dark-haired gentleman with a golden eyeglass, cream dinner jacket and violet bow tie. Pose: sitting on the floor, legs apart, crosses for eyes, dizzy. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "plain-3-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "plain-3-h",
@@ -270,7 +265,7 @@
    ],
    "prompt": "A dark-haired gentleman with a golden eyeglass, cream dinner jacket and violet bow tie. Pose: standing, eyes closed, a hand before the mouth: a hiccup, very sleepy; a hat is held in the other hand. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "plain-3-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "large-a",
@@ -279,9 +274,7 @@
     176,
     156
    ],
-   "prompt": "A very round man with an orange moustache, brown bowler hat, violet suit and golden waistcoat. Pose: walking to the right, both arms stretched forward to catch somebody, first step, a little unsteady. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
-   "ref": "plain-0-a",
-   "refUse": "style"
+   "prompt": "A very round man with an orange moustache, brown bowler hat, violet suit and golden waistcoat. Pose: walking to the right, both arms stretched forward to catch somebody, first step, a little unsteady. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "large-b",
@@ -292,7 +285,7 @@
    ],
    "prompt": "A very round man with an orange moustache, brown bowler hat, violet suit and golden waistcoat. Pose: the same walk, the other foot forward. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "large-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "large-k",
@@ -303,7 +296,7 @@
    ],
    "prompt": "A very round man with an orange moustache, brown bowler hat, violet suit and golden waistcoat. Pose: seen from behind, walking away, both arms up. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "large-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "large-s",
@@ -314,7 +307,7 @@
    ],
    "prompt": "A very round man with an orange moustache, brown bowler hat, violet suit and golden waistcoat. Pose: has lost the floor: flying to the right feet first, leaning far back, arms up, round open mouth, surprised, not hurt. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "large-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "large-d",
@@ -325,7 +318,7 @@
    ],
    "prompt": "A very round man with an orange moustache, brown bowler hat, violet suit and golden waistcoat. Pose: sitting on the floor, legs apart, crosses for eyes, dizzy. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "large-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "large-h",
@@ -336,7 +329,7 @@
    ],
    "prompt": "A very round man with an orange moustache, brown bowler hat, violet suit and golden waistcoat. Pose: standing, eyes closed, a hand before the mouth: a hiccup, very sleepy; a hat is held in the other hand. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "large-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "hasty-a",
@@ -345,9 +338,7 @@
     176,
     156
    ],
-   "prompt": "A thin young man with blond curls and an orange suit. Pose: walking to the right, both arms stretched forward to catch somebody, first step, a little unsteady. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
-   "ref": "plain-0-a",
-   "refUse": "style"
+   "prompt": "A thin young man with blond curls and an orange suit. Pose: walking to the right, both arms stretched forward to catch somebody, first step, a little unsteady. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "hasty-b",
@@ -358,7 +349,7 @@
    ],
    "prompt": "A thin young man with blond curls and an orange suit. Pose: the same walk, the other foot forward. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "hasty-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "hasty-k",
@@ -369,7 +360,7 @@
    ],
    "prompt": "A thin young man with blond curls and an orange suit. Pose: seen from behind, walking away, both arms up. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "hasty-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "hasty-s",
@@ -380,7 +371,7 @@
    ],
    "prompt": "A thin young man with blond curls and an orange suit. Pose: has lost the floor: flying to the right feet first, leaning far back, arms up, round open mouth, surprised, not hurt. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "hasty-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "hasty-d",
@@ -391,7 +382,7 @@
    ],
    "prompt": "A thin young man with blond curls and an orange suit. Pose: sitting on the floor, legs apart, crosses for eyes, dizzy. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "hasty-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "hasty-h",
@@ -402,7 +393,7 @@
    ],
    "prompt": "A thin young man with blond curls and an orange suit. Pose: standing, eyes closed, a hand before the mouth: a hiccup, very sleepy; a hat is held in the other hand. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "hasty-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "pillow-a",
@@ -411,9 +402,7 @@
     176,
     156
    ],
-   "prompt": "An elderly lady with white curls, a cream bow and a pink dress, hugging a golden cushion with red tassels. Pose: walking to the right, both arms stretched forward to catch somebody, first step, a little unsteady. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
-   "ref": "plain-0-a",
-   "refUse": "style"
+   "prompt": "An elderly lady with white curls, a cream bow and a pink dress, hugging a golden cushion with red tassels. Pose: walking to the right, both arms stretched forward to catch somebody, first step, a little unsteady. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "pillow-b",
@@ -424,7 +413,7 @@
    ],
    "prompt": "An elderly lady with white curls, a cream bow and a pink dress, hugging a golden cushion with red tassels. Pose: the same walk, the other foot forward. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "pillow-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "pillow-k",
@@ -435,7 +424,7 @@
    ],
    "prompt": "An elderly lady with white curls, a cream bow and a pink dress, hugging a golden cushion with red tassels. Pose: seen from behind, walking away, both arms up. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "pillow-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "pillow-s",
@@ -446,7 +435,7 @@
    ],
    "prompt": "An elderly lady with white curls, a cream bow and a pink dress, hugging a golden cushion with red tassels. Pose: has lost the floor: flying to the right feet first, leaning far back, arms up, round open mouth, surprised, not hurt. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "pillow-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "pillow-d",
@@ -457,7 +446,7 @@
    ],
    "prompt": "An elderly lady with white curls, a cream bow and a pink dress, hugging a golden cushion with red tassels. Pose: sitting on the floor, legs apart, crosses for eyes, dizzy. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "pillow-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "pillow-h",
@@ -468,7 +457,7 @@
    ],
    "prompt": "An elderly lady with white curls, a cream bow and a pink dress, hugging a golden cushion with red tassels. Pose: standing, eyes closed, a hand before the mouth: a hiccup, very sleepy; a hat is held in the other hand. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "pillow-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "host-a",
@@ -477,9 +466,7 @@
     176,
     156
    ],
-   "prompt": "The old master of the house: white moustache, striped nightcap with a golden ball, wine red dressing gown with golden trim, golden slippers. Pose: walking to the right, both arms stretched forward to catch somebody, first step, a little unsteady. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
-   "ref": "plain-0-a",
-   "refUse": "style"
+   "prompt": "The old master of the house: white moustache, striped nightcap with a golden ball, wine red dressing gown with golden trim, golden slippers. Pose: walking to the right, both arms stretched forward to catch somebody, first step, a little unsteady. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "host-b",
@@ -490,7 +477,7 @@
    ],
    "prompt": "The old master of the house: white moustache, striped nightcap with a golden ball, wine red dressing gown with golden trim, golden slippers. Pose: the same walk, the other foot forward. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "host-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "host-k",
@@ -501,7 +488,7 @@
    ],
    "prompt": "The old master of the house: white moustache, striped nightcap with a golden ball, wine red dressing gown with golden trim, golden slippers. Pose: seen from behind, walking away, both arms up. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "host-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "host-s",
@@ -512,7 +499,7 @@
    ],
    "prompt": "The old master of the house: white moustache, striped nightcap with a golden ball, wine red dressing gown with golden trim, golden slippers. Pose: has lost the floor: flying to the right feet first, leaning far back, arms up, round open mouth, surprised, not hurt. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "host-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "host-d",
@@ -523,7 +510,7 @@
    ],
    "prompt": "The old master of the house: white moustache, striped nightcap with a golden ball, wine red dressing gown with golden trim, golden slippers. Pose: sitting on the floor, legs apart, crosses for eyes, dizzy. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "host-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "host-h",
@@ -534,7 +521,7 @@
    ],
    "prompt": "The old master of the house: white moustache, striped nightcap with a golden ball, wine red dressing gown with golden trim, golden slippers. Pose: standing, eyes closed, a hand before the mouth: a hiccup, very sleepy; a hat is held in the other hand. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "host-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "butler-a",
@@ -543,9 +530,7 @@
     176,
     156
    ],
-   "prompt": "The butler: smooth black hair, black tailcoat, white shirt and white gloves. Pose: walking to the right, both arms stretched forward to catch somebody, first step, a little unsteady. On the flat right hand a golden tray with three glasses. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
-   "ref": "plain-0-a",
-   "refUse": "style"
+   "prompt": "The butler: smooth black hair, black tailcoat, white shirt and white gloves. Pose: walking to the right, both arms stretched forward to catch somebody, first step, a little unsteady. On the flat right hand a golden tray with three glasses. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "butler-b",
@@ -556,7 +541,7 @@
    ],
    "prompt": "The butler: smooth black hair, black tailcoat, white shirt and white gloves. Pose: the same walk, the other foot forward. On the flat right hand a golden tray with three glasses. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "butler-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "butler-k",
@@ -567,7 +552,7 @@
    ],
    "prompt": "The butler: smooth black hair, black tailcoat, white shirt and white gloves. Pose: seen from behind, walking away, both arms up. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "butler-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "butler-lay",
@@ -578,7 +563,7 @@
    ],
    "prompt": "The butler: smooth black hair, black tailcoat, white shirt and white gloves. Pose: bending down to roll out a carpet, arms down. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "butler-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "butler-pull",
@@ -589,7 +574,7 @@
    ],
    "prompt": "The butler: smooth black hair, black tailcoat, white shirt and white gloves. Pose: leaning back with all his weight, both arms forward, pulling at something. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "butler-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "butler-s",
@@ -600,7 +585,7 @@
    ],
    "prompt": "The butler: smooth black hair, black tailcoat, white shirt and white gloves. Pose: has lost the floor: flying to the right feet first, leaning far back, arms up, round open mouth, surprised, not hurt. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "butler-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "butler-h",
@@ -611,7 +596,7 @@
    ],
    "prompt": "The butler: smooth black hair, black tailcoat, white shirt and white gloves. Pose: standing, eyes closed, a hand before the mouth: a hiccup, very sleepy; a hat is held in the other hand. Seen from the front and slightly above, feet near the lower edge. Only this one thing, transparent background, nothing else.",
    "ref": "butler-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "chair-a",
@@ -622,7 +607,7 @@
    ],
    "prompt": "The old master of the house (white moustache, striped nightcap, wine red dressing gown) sits in a sea green armchair on golden wheels, rolling to the right, one arm stretched out. Only this one thing, transparent background, nothing else.",
    "ref": "host-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "chair-s",
@@ -633,7 +618,7 @@
    ],
    "prompt": "The old master of the house (white moustache, striped nightcap, wine red dressing gown) sits in a sea green armchair on golden wheels, tipping backwards while the chair shoots forward, arm up, mouth open. Only this one thing, transparent background, nothing else.",
    "ref": "host-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "chair-d",
@@ -644,7 +629,7 @@
    ],
    "prompt": "The old master of the house (white moustache, striped nightcap, wine red dressing gown) sits in a sea green armchair on golden wheels, slumped in it, crosses for eyes. Only this one thing, transparent background, nothing else.",
    "ref": "host-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "rug-mat",
@@ -1259,7 +1244,8 @@
     864,
     648
    ],
-   "prompt": "The floor of a room seen exactly from above: gold herringbone wood, quarter circles in brass in the corners. A thin double line of brass along the edge, a little darker toward the walls. Calm: carpets and people stand on it. Fills the whole picture."
+   "prompt": "The floor of a room seen exactly from above: gold herringbone wood, quarter circles in brass in the corners. A thin double line of brass along the edge, a little darker toward the walls. Calm: carpets and people stand on it. Fills the whole picture.",
+   "transparent": false
   },
   {
    "name": "wall-0",
@@ -1268,7 +1254,8 @@
     864,
     72
    ],
-   "prompt": "The wall behind that room from the front, low and very wide: red wallpaper with small fans, golden rails, a dark skirting board, two framed pictures and two shell lamps left and right, the middle free for a door."
+   "prompt": "The wall behind that room from the front, low and very wide: red wallpaper with small fans, golden rails, a dark skirting board, two framed pictures and two shell lamps left and right, the middle free for a door.",
+   "transparent": false
   },
   {
    "name": "floor-1",
@@ -1278,8 +1265,7 @@
     648
    ],
    "prompt": "The floor of a room seen exactly from above: long honey coloured boards with two brass lines. A thin double line of brass along the edge, a little darker toward the walls. Calm: carpets and people stand on it. Fills the whole picture.",
-   "ref": "floor-0",
-   "refUse": "style"
+   "transparent": false
   },
   {
    "name": "wall-1",
@@ -1289,8 +1275,7 @@
     72
    ],
    "prompt": "The wall behind that room from the front, low and very wide: dark red wallpaper with small fans, golden rails, a dark skirting board, two framed pictures and two shell lamps left and right, the middle free for a door.",
-   "ref": "wall-0",
-   "refUse": "style"
+   "transparent": false
   },
   {
    "name": "floor-2",
@@ -1300,8 +1285,7 @@
     648
    ],
    "prompt": "The floor of a room seen exactly from above: gold and light gold squares with a brass sun in the middle. A thin double line of brass along the edge, a little darker toward the walls. Calm: carpets and people stand on it. Fills the whole picture.",
-   "ref": "floor-0",
-   "refUse": "style"
+   "transparent": false
   },
   {
    "name": "wall-2",
@@ -1311,8 +1295,7 @@
     72
    ],
    "prompt": "The wall behind that room from the front, low and very wide: raspberry wallpaper with small fans, golden rails, a dark skirting board, two framed pictures and two shell lamps left and right, the middle free for a door.",
-   "ref": "wall-0",
-   "refUse": "style"
+   "transparent": false
   },
   {
    "name": "floor-3",
@@ -1322,8 +1305,7 @@
     648
    ],
    "prompt": "The floor of a room seen exactly from above: cream kitchen tiles with a red line. A thin double line of brass along the edge, a little darker toward the walls. Calm: carpets and people stand on it. Fills the whole picture.",
-   "ref": "floor-0",
-   "refUse": "style"
+   "transparent": false
   },
   {
    "name": "wall-3",
@@ -1333,8 +1315,7 @@
     72
    ],
    "prompt": "The wall behind that room from the front, low and very wide: sea green wallpaper with small fans, golden rails, a dark skirting board, two framed pictures and two shell lamps left and right, the middle free for a door.",
-   "ref": "wall-0",
-   "refUse": "style"
+   "transparent": false
   },
   {
    "name": "floor-4",
@@ -1344,8 +1325,7 @@
     648
    ],
    "prompt": "The floor of a room seen exactly from above: gold lozenges, brass quarter circles. A thin double line of brass along the edge, a little darker toward the walls. Calm: carpets and people stand on it. Fills the whole picture.",
-   "ref": "floor-0",
-   "refUse": "style"
+   "transparent": false
   },
   {
    "name": "wall-4",
@@ -1355,8 +1335,7 @@
     72
    ],
    "prompt": "The wall behind that room from the front, low and very wide: brick red wallpaper with small fans, golden rails, a dark skirting board, two framed pictures and two shell lamps left and right, the middle free for a door.",
-   "ref": "wall-0",
-   "refUse": "style"
+   "transparent": false
   },
   {
    "name": "floor-5",
@@ -1366,8 +1345,7 @@
     648
    ],
    "prompt": "The floor of a room seen exactly from above: pink rings with a cream sun. A thin double line of brass along the edge, a little darker toward the walls. Calm: carpets and people stand on it. Fills the whole picture.",
-   "ref": "floor-0",
-   "refUse": "style"
+   "transparent": false
   },
   {
    "name": "wall-5",
@@ -1377,8 +1355,7 @@
     72
    ],
    "prompt": "The wall behind that room from the front, low and very wide: plum wallpaper with small fans, golden rails, a dark skirting board, two framed pictures and two shell lamps left and right, the middle free for a door.",
-   "ref": "wall-0",
-   "refUse": "style"
+   "transparent": false
   },
   {
    "name": "floor-6",
@@ -1388,8 +1365,7 @@
     648
    ],
    "prompt": "The floor of a room seen exactly from above: bright gold herringbone polished for dancing. A thin double line of brass along the edge, a little darker toward the walls. Calm: carpets and people stand on it. Fills the whole picture.",
-   "ref": "floor-0",
-   "refUse": "style"
+   "transparent": false
   },
   {
    "name": "wall-6",
@@ -1399,8 +1375,7 @@
     72
    ],
    "prompt": "The wall behind that room from the front, low and very wide: red wallpaper with small fans, golden rails, a dark skirting board, two framed pictures and two shell lamps left and right, the middle free for a door.",
-   "ref": "wall-0",
-   "refUse": "style"
+   "transparent": false
   },
   {
    "name": "floor-7",
@@ -1410,8 +1385,7 @@
     648
    ],
    "prompt": "The floor of a room seen exactly from above: long boards with brass lines. A thin double line of brass along the edge, a little darker toward the walls. Calm: carpets and people stand on it. Fills the whole picture.",
-   "ref": "floor-0",
-   "refUse": "style"
+   "transparent": false
   },
   {
    "name": "wall-7",
@@ -1421,8 +1395,7 @@
     72
    ],
    "prompt": "The wall behind that room from the front, low and very wide: wine wallpaper with small fans, golden rails, a dark skirting board, two framed pictures and two shell lamps left and right, the middle free for a door.",
-   "ref": "wall-0",
-   "refUse": "style"
+   "transparent": false
   },
   {
    "name": "floor-8",
@@ -1432,8 +1405,7 @@
     648
    ],
    "prompt": "The floor of a room seen exactly from above: cream and brown squares with a sea green sun. A thin double line of brass along the edge, a little darker toward the walls. Calm: carpets and people stand on it. Fills the whole picture.",
-   "ref": "floor-0",
-   "refUse": "style"
+   "transparent": false
   },
   {
    "name": "wall-8",
@@ -1443,8 +1415,7 @@
     72
    ],
    "prompt": "The wall behind that room from the front, low and very wide: blue wallpaper with small fans, golden rails, a dark skirting board, two framed pictures and two shell lamps left and right, the middle free for a door.",
-   "ref": "wall-0",
-   "refUse": "style"
+   "transparent": false
   },
   {
    "name": "floor-9",
@@ -1454,8 +1425,7 @@
     648
    ],
    "prompt": "The floor of a room seen exactly from above: rich gold tiles for the great hall. A thin double line of brass along the edge, a little darker toward the walls. Calm: carpets and people stand on it. Fills the whole picture.",
-   "ref": "floor-0",
-   "refUse": "style"
+   "transparent": false
   },
   {
    "name": "wall-9",
@@ -1465,8 +1435,7 @@
     72
    ],
    "prompt": "The wall behind that room from the front, low and very wide: deep red wallpaper with small fans, golden rails, a dark skirting board, two framed pictures and two shell lamps left and right, the middle free for a door.",
-   "ref": "wall-0",
-   "refUse": "style"
+   "transparent": false
   },
   {
    "name": "floor-10",
@@ -1476,8 +1445,7 @@
     648
    ],
    "prompt": "The floor of a room seen exactly from above: dark gold lozenges by night. A thin double line of brass along the edge, a little darker toward the walls. Calm: carpets and people stand on it. Fills the whole picture.",
-   "ref": "floor-0",
-   "refUse": "style"
+   "transparent": false
   },
   {
    "name": "wall-10",
@@ -1487,8 +1455,7 @@
     72
    ],
    "prompt": "The wall behind that room from the front, low and very wide: dark wine wallpaper with small fans, golden rails, a dark skirting board, two framed pictures and two shell lamps left and right, the middle free for a door.",
-   "ref": "wall-0",
-   "refUse": "style"
+   "transparent": false
   },
   {
    "name": "floor-11",
@@ -1498,8 +1465,7 @@
     648
    ],
    "prompt": "The floor of a room seen exactly from above: gold rings in morning light, a sun in the middle. A thin double line of brass along the edge, a little darker toward the walls. Calm: carpets and people stand on it. Fills the whole picture.",
-   "ref": "floor-0",
-   "refUse": "style"
+   "transparent": false
   },
   {
    "name": "wall-11",
@@ -1509,8 +1475,7 @@
     72
    ],
    "prompt": "The wall behind that room from the front, low and very wide: red wallpaper with small fans, golden rails, a dark skirting board, two framed pictures and two shell lamps left and right, the middle free for a door.",
-   "ref": "wall-0",
-   "refUse": "style"
+   "transparent": false
   },
   {
    "name": "door-T",
@@ -1555,7 +1520,8 @@
     80,
     36
    ],
-   "prompt": "A soft flat oval shadow. Only this one thing, transparent background, nothing else."
+   "prompt": "A soft flat oval shadow. Only this one thing, transparent background, nothing else.",
+   "transparent": true
   },
   {
    "name": "halo",
@@ -1879,7 +1845,8 @@
     1280,
     720
    ],
-   "prompt": "Background: wine red with faint golden sunrays rising from the middle of the lower edge, half circles there, thin golden lines at the left and right edge. Very calm."
+   "prompt": "Background: wine red with faint golden sunrays rising from the middle of the lower edge, half circles there, thin golden lines at the left and right edge. Very calm.",
+   "transparent": false
   },
   {
    "name": "side",
@@ -1897,7 +1864,8 @@
     300,
     110
    ],
-   "prompt": "An empty wide button with cut corners: red enamel, golden rim, a thin golden line inside, a dark lower edge. Nine-slice: corners 30 px. Only this one thing, transparent background, nothing else."
+   "prompt": "An empty wide button with cut corners: red enamel, golden rim, a thin golden line inside, a dark lower edge. Nine-slice: corners 30 px. Only this one thing, transparent background, nothing else.",
+   "transparent": true
   },
   {
    "name": "plate-quiet",
@@ -1908,7 +1876,8 @@
    ],
    "prompt": "The same in dark wine. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-gold",
@@ -1919,7 +1888,8 @@
    ],
    "prompt": "The same in gold with a brown line. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-on",
@@ -1930,7 +1900,8 @@
    ],
    "prompt": "The same in pale gold with a brown line: chosen. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-card",
@@ -1941,7 +1912,8 @@
    ],
    "prompt": "A flat cream card with cut corners and a golden rim. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-tag",
@@ -1952,7 +1924,8 @@
    ],
    "prompt": "A flat dark plate with cut corners and a thin golden line, for light writing. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-sheet",
@@ -1963,7 +1936,8 @@
    ],
    "prompt": "A big dark wine sheet with golden rim, a thin line inside and quarter circles in the corners. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-round",
@@ -1974,7 +1948,8 @@
    ],
    "prompt": "A round dark wine button with a golden rim. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-act",
@@ -1985,7 +1960,8 @@
    ],
    "prompt": "A big round red button with a golden toothed rim like a clock. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-zone",
@@ -1994,7 +1970,8 @@
     176,
     176
    ],
-   "prompt": "A see-through dark disc with a thin pale rim and four small arrow heads: a place for the thumb. Only this one thing, transparent background, nothing else."
+   "prompt": "A see-through dark disc with a thin pale rim and four small arrow heads: a place for the thumb. Only this one thing, transparent background, nothing else.",
+   "transparent": true
   },
   {
    "name": "plate-spot",
@@ -2003,7 +1980,8 @@
     360,
     216
    ],
-   "prompt": "A see-through pale field with a dashed cream edge: here the carpet will lie. Only this one thing, transparent background, nothing else."
+   "prompt": "A see-through pale field with a dashed cream edge: here the carpet will lie. Only this one thing, transparent background, nothing else.",
+   "transparent": true
   },
   {
    "name": "plate-ink",
@@ -2012,7 +1990,8 @@
     864,
     720
    ],
-   "prompt": "A plain dark field, laid over the room when the light goes out."
+   "prompt": "A plain dark field, laid over the room when the light goes out.",
+   "transparent": true
   }
  ]
 }

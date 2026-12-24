@@ -8,7 +8,8 @@
     1024,
     1024
    ],
-   "prompt": "Cover picture. A dark cave seen from above. The girl: eleven years old, short dark blue hair in two bunches with red ties, a wide straw hat in lamp amber, a coral-red coat runs towards us down a long bending line of warm green glowing powder that begins far behind her; in her arms a wicker basket full of glowing amber crystals, in her face relief and a little pride. Around her only half a step of light; out of the dark on both sides just the scratched edges of a pit and a broken rope bridge. The upper third stays calm for a title. No letters."
+   "prompt": "Cover picture. A dark cave seen from above. The girl: eleven years old, short dark blue hair in two bunches with red ties, a wide straw hat in lamp amber, a coral-red coat runs towards us down a long bending line of warm green glowing powder that begins far behind her; in her arms a wicker basket full of glowing amber crystals, in her face relief and a little pride. Around her only half a step of light; out of the dark on both sides just the scratched edges of a pit and a broken rope bridge. The upper third stays calm for a title. No letters.",
+   "transparent": false
   },
   {
    "name": "floor",
@@ -17,7 +18,8 @@
     720,
     660
    ],
-   "prompt": "The floor of a mine passage seen straight from above, deep blue, fine diagonal cuts, small stones; along the left and right edge big rounded rocks as walls. Middle 520 units free and calm. The upper and lower edge fit together without a seam."
+   "prompt": "The floor of a mine passage seen straight from above, deep blue, fine diagonal cuts, small stones; along the left and right edge big rounded rocks as walls. Middle 520 units free and calm. The upper and lower edge fit together without a seam.",
+   "transparent": false
   },
   {
    "name": "dash",
@@ -35,7 +37,8 @@
     1000,
     1700
    ],
-   "prompt": "A mask of darkness: night blue at the edges, a big soft clear oval a little above the middle, completely transparent there."
+   "prompt": "A mask of darkness: night blue at the edges, a big soft clear oval a little above the middle, completely transparent there.",
+   "transparent": true
   },
   {
    "name": "ring",
@@ -281,9 +284,7 @@
     32,
     40
    ],
-   "prompt": "One small brown boot seen from above, toe up. Only this one thing, transparent background, nothing else.",
-   "ref": "back",
-   "refUse": "style"
+   "prompt": "One small brown boot seen from above, toe up. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "sleeve",
@@ -292,9 +293,7 @@
     24,
     40
    ],
-   "prompt": "One short hanging arm: coral-red sleeve, small hand at the lower end. Only this one thing, transparent background, nothing else.",
-   "ref": "back",
-   "refUse": "style"
+   "prompt": "One short hanging arm: coral-red sleeve, small hand at the lower end. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "lantern",
@@ -792,7 +791,8 @@
     300,
     110
    ],
-   "prompt": "An empty wide button in lamp amber with fine horizontal cuts, darker lower edge, cream rim, rounded corners. Nine-slice: corners 30 px. Only this one thing, transparent background, nothing else."
+   "prompt": "An empty wide button in lamp amber with fine horizontal cuts, darker lower edge, cream rim, rounded corners. Nine-slice: corners 30 px. Only this one thing, transparent background, nothing else.",
+   "transparent": true
   },
   {
    "name": "plate-quiet",
@@ -803,7 +803,8 @@
    ],
    "prompt": "The same button in deep blue with pale cuts. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-round",
@@ -814,7 +815,8 @@
    ],
    "prompt": "A round button in deep blue, pale rim. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-sheet",
@@ -825,7 +827,8 @@
    ],
    "prompt": "A big calm panel in night blue, faint slanting cuts toward the corners, double pale line as rim. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-card",
@@ -836,7 +839,8 @@
    ],
    "prompt": "A flat small panel in deep blue with a thin pale rim. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-tag",
@@ -847,7 +851,8 @@
    ],
    "prompt": "A dark, nearly plain strip with a thin blue rim, for white words. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   }
  ]
 }

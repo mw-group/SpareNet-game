@@ -8,7 +8,8 @@
     1024,
     1024
    ],
-   "prompt": "Cover picture. A green mountain meadow. On the right a huge round honey brown bear with a crown of amber horns, just about to swallow a flying rice ball, mouth wide open. On the left, small, a child in an indigo jacket and straw hat, seen half from behind, a wooden mallet over the shoulder, arm still up from the throw. Behind them blue green hills and a red gate. Running stitches along the hills. The upper quarter stays calm for the title. No text."
+   "prompt": "Cover picture. A green mountain meadow. On the right a huge round honey brown bear with a crown of amber horns, just about to swallow a flying rice ball, mouth wide open. On the left, small, a child in an indigo jacket and straw hat, seen half from behind, a wooden mallet over the shoulder, arm still up from the throw. Behind them blue green hills and a red gate. Running stitches along the hills. The upper quarter stays calm for the title. No text.",
+   "transparent": false
   },
   {
    "name": "lump-0-a",
@@ -28,7 +29,7 @@
    ],
    "prompt": "A pink round lump of a beast with small ears and short legs, thin: narrow, grumpy, one small amber horn. Pose: mouth wide open, eyes closed: about to be fed, or laughing. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "lump-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "lump-0-go",
@@ -39,7 +40,7 @@
    ],
    "prompt": "A pink round lump of a beast with small ears and short legs, thin: narrow, grumpy, one small amber horn. Pose: puffed up, arms raised, leaning forward: it will jump in a moment. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "lump-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "lump-0-sit",
@@ -50,7 +51,7 @@
    ],
    "prompt": "A pink round lump of a beast with small ears and short legs, thin: narrow, grumpy, one small amber horn. Pose: has had enough: sitting on the ground, legs forward, laughing with closed eyes, not hurt. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "lump-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "lump-1-a",
@@ -72,7 +73,7 @@
    ],
    "prompt": "A pink round lump of a beast with small ears and short legs, a little rounder, two horns, pink cheeks. Pose: mouth wide open, eyes closed: about to be fed, or laughing. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "lump-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "lump-1-go",
@@ -83,7 +84,7 @@
    ],
    "prompt": "A pink round lump of a beast with small ears and short legs, a little rounder, two horns, pink cheeks. Pose: puffed up, arms raised, leaning forward: it will jump in a moment. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "lump-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "lump-1-sit",
@@ -94,7 +95,7 @@
    ],
    "prompt": "A pink round lump of a beast with small ears and short legs, a little rounder, two horns, pink cheeks. Pose: has had enough: sitting on the ground, legs forward, laughing with closed eyes, not hurt. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "lump-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "lump-2-a",
@@ -116,7 +117,7 @@
    ],
    "prompt": "A pink round lump of a beast with small ears and short legs, round as a ball, three horns. Pose: mouth wide open, eyes closed: about to be fed, or laughing. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "lump-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "lump-2-go",
@@ -127,7 +128,7 @@
    ],
    "prompt": "A pink round lump of a beast with small ears and short legs, round as a ball, three horns. Pose: puffed up, arms raised, leaning forward: it will jump in a moment. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "lump-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "lump-2-sit",
@@ -138,7 +139,7 @@
    ],
    "prompt": "A pink round lump of a beast with small ears and short legs, round as a ball, three horns. Pose: has had enough: sitting on the ground, legs forward, laughing with closed eyes, not hurt. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "lump-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "lump-3-a",
@@ -160,7 +161,7 @@
    ],
    "prompt": "A pink round lump of a beast with small ears and short legs, completely full: twice as wide as thin, tiny feet, a crown of five amber horns, blissful. Pose: mouth wide open, eyes closed: about to be fed, or laughing. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "lump-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "lump-3-go",
@@ -171,7 +172,7 @@
    ],
    "prompt": "A pink round lump of a beast with small ears and short legs, completely full: twice as wide as thin, tiny feet, a crown of five amber horns, blissful. Pose: puffed up, arms raised, leaning forward: it will jump in a moment. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "lump-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "lump-3-sit",
@@ -182,7 +183,7 @@
    ],
    "prompt": "A pink round lump of a beast with small ears and short legs, completely full: twice as wide as thin, tiny feet, a crown of five amber horns, blissful. Pose: has had enough: sitting on the ground, legs forward, laughing with closed eyes, not hurt. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "lump-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "goat-0-a",
@@ -191,9 +192,7 @@
     320,
     300
    ],
-   "prompt": "A cream woolly goat, curls all over, quick on its feet, thin: narrow, grumpy, one small amber horn. Pose: standing, looking at us, waiting. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
-   "ref": "lump-0-a",
-   "refUse": "style"
+   "prompt": "A cream woolly goat, curls all over, quick on its feet, thin: narrow, grumpy, one small amber horn. Pose: standing, looking at us, waiting. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "goat-0-o",
@@ -204,7 +203,7 @@
    ],
    "prompt": "A cream woolly goat, curls all over, quick on its feet, thin: narrow, grumpy, one small amber horn. Pose: mouth wide open, eyes closed: about to be fed, or laughing. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "goat-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "goat-0-go",
@@ -215,7 +214,7 @@
    ],
    "prompt": "A cream woolly goat, curls all over, quick on its feet, thin: narrow, grumpy, one small amber horn. Pose: puffed up, arms raised, leaning forward: it will jump in a moment. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "goat-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "goat-0-sit",
@@ -226,7 +225,7 @@
    ],
    "prompt": "A cream woolly goat, curls all over, quick on its feet, thin: narrow, grumpy, one small amber horn. Pose: has had enough: sitting on the ground, legs forward, laughing with closed eyes, not hurt. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "goat-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "goat-1-a",
@@ -248,7 +247,7 @@
    ],
    "prompt": "A cream woolly goat, curls all over, quick on its feet, a little rounder, two horns, pink cheeks. Pose: mouth wide open, eyes closed: about to be fed, or laughing. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "goat-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "goat-1-go",
@@ -259,7 +258,7 @@
    ],
    "prompt": "A cream woolly goat, curls all over, quick on its feet, a little rounder, two horns, pink cheeks. Pose: puffed up, arms raised, leaning forward: it will jump in a moment. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "goat-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "goat-1-sit",
@@ -270,7 +269,7 @@
    ],
    "prompt": "A cream woolly goat, curls all over, quick on its feet, a little rounder, two horns, pink cheeks. Pose: has had enough: sitting on the ground, legs forward, laughing with closed eyes, not hurt. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "goat-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "goat-2-a",
@@ -292,7 +291,7 @@
    ],
    "prompt": "A cream woolly goat, curls all over, quick on its feet, round as a ball, three horns. Pose: mouth wide open, eyes closed: about to be fed, or laughing. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "goat-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "goat-2-go",
@@ -303,7 +302,7 @@
    ],
    "prompt": "A cream woolly goat, curls all over, quick on its feet, round as a ball, three horns. Pose: puffed up, arms raised, leaning forward: it will jump in a moment. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "goat-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "goat-2-sit",
@@ -314,7 +313,7 @@
    ],
    "prompt": "A cream woolly goat, curls all over, quick on its feet, round as a ball, three horns. Pose: has had enough: sitting on the ground, legs forward, laughing with closed eyes, not hurt. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "goat-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "goat-3-a",
@@ -336,7 +335,7 @@
    ],
    "prompt": "A cream woolly goat, curls all over, quick on its feet, completely full: twice as wide as thin, tiny feet, a crown of five amber horns, blissful. Pose: mouth wide open, eyes closed: about to be fed, or laughing. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "goat-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "goat-3-go",
@@ -347,7 +346,7 @@
    ],
    "prompt": "A cream woolly goat, curls all over, quick on its feet, completely full: twice as wide as thin, tiny feet, a crown of five amber horns, blissful. Pose: puffed up, arms raised, leaning forward: it will jump in a moment. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "goat-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "goat-3-sit",
@@ -358,7 +357,7 @@
    ],
    "prompt": "A cream woolly goat, curls all over, quick on its feet, completely full: twice as wide as thin, tiny feet, a crown of five amber horns, blissful. Pose: has had enough: sitting on the ground, legs forward, laughing with closed eyes, not hurt. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "goat-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "hog-0-a",
@@ -367,9 +366,7 @@
     320,
     300
    ],
-   "prompt": "A violet hog with soft felt spikes round its back and a pink snout, thin: narrow, grumpy, one small amber horn. Pose: standing, looking at us, waiting. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
-   "ref": "lump-0-a",
-   "refUse": "style"
+   "prompt": "A violet hog with soft felt spikes round its back and a pink snout, thin: narrow, grumpy, one small amber horn. Pose: standing, looking at us, waiting. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "hog-0-o",
@@ -380,7 +377,7 @@
    ],
    "prompt": "A violet hog with soft felt spikes round its back and a pink snout, thin: narrow, grumpy, one small amber horn. Pose: mouth wide open, eyes closed: about to be fed, or laughing. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "hog-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "hog-0-go",
@@ -391,7 +388,7 @@
    ],
    "prompt": "A violet hog with soft felt spikes round its back and a pink snout, thin: narrow, grumpy, one small amber horn. Pose: puffed up, arms raised, leaning forward: it will jump in a moment. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "hog-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "hog-0-sit",
@@ -402,7 +399,7 @@
    ],
    "prompt": "A violet hog with soft felt spikes round its back and a pink snout, thin: narrow, grumpy, one small amber horn. Pose: has had enough: sitting on the ground, legs forward, laughing with closed eyes, not hurt. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "hog-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "hog-1-a",
@@ -424,7 +421,7 @@
    ],
    "prompt": "A violet hog with soft felt spikes round its back and a pink snout, a little rounder, two horns, pink cheeks. Pose: mouth wide open, eyes closed: about to be fed, or laughing. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "hog-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "hog-1-go",
@@ -435,7 +432,7 @@
    ],
    "prompt": "A violet hog with soft felt spikes round its back and a pink snout, a little rounder, two horns, pink cheeks. Pose: puffed up, arms raised, leaning forward: it will jump in a moment. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "hog-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "hog-1-sit",
@@ -446,7 +443,7 @@
    ],
    "prompt": "A violet hog with soft felt spikes round its back and a pink snout, a little rounder, two horns, pink cheeks. Pose: has had enough: sitting on the ground, legs forward, laughing with closed eyes, not hurt. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "hog-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "hog-2-a",
@@ -468,7 +465,7 @@
    ],
    "prompt": "A violet hog with soft felt spikes round its back and a pink snout, round as a ball, three horns. Pose: mouth wide open, eyes closed: about to be fed, or laughing. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "hog-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "hog-2-go",
@@ -479,7 +476,7 @@
    ],
    "prompt": "A violet hog with soft felt spikes round its back and a pink snout, round as a ball, three horns. Pose: puffed up, arms raised, leaning forward: it will jump in a moment. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "hog-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "hog-2-sit",
@@ -490,7 +487,7 @@
    ],
    "prompt": "A violet hog with soft felt spikes round its back and a pink snout, round as a ball, three horns. Pose: has had enough: sitting on the ground, legs forward, laughing with closed eyes, not hurt. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "hog-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "hog-3-a",
@@ -512,7 +509,7 @@
    ],
    "prompt": "A violet hog with soft felt spikes round its back and a pink snout, completely full: twice as wide as thin, tiny feet, a crown of five amber horns, blissful. Pose: mouth wide open, eyes closed: about to be fed, or laughing. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "hog-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "hog-3-go",
@@ -523,7 +520,7 @@
    ],
    "prompt": "A violet hog with soft felt spikes round its back and a pink snout, completely full: twice as wide as thin, tiny feet, a crown of five amber horns, blissful. Pose: puffed up, arms raised, leaning forward: it will jump in a moment. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "hog-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "hog-3-sit",
@@ -534,7 +531,7 @@
    ],
    "prompt": "A violet hog with soft felt spikes round its back and a pink snout, completely full: twice as wide as thin, tiny feet, a crown of five amber horns, blissful. Pose: has had enough: sitting on the ground, legs forward, laughing with closed eyes, not hurt. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "hog-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "bear-0-a",
@@ -543,9 +540,7 @@
     320,
     300
    ],
-   "prompt": "A lazy honey brown bear with a cream belly, thin: narrow, grumpy, one small amber horn. Pose: standing, looking at us, waiting. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
-   "ref": "lump-0-a",
-   "refUse": "style"
+   "prompt": "A lazy honey brown bear with a cream belly, thin: narrow, grumpy, one small amber horn. Pose: standing, looking at us, waiting. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "bear-0-o",
@@ -556,7 +551,7 @@
    ],
    "prompt": "A lazy honey brown bear with a cream belly, thin: narrow, grumpy, one small amber horn. Pose: mouth wide open, eyes closed: about to be fed, or laughing. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "bear-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "bear-0-go",
@@ -567,7 +562,7 @@
    ],
    "prompt": "A lazy honey brown bear with a cream belly, thin: narrow, grumpy, one small amber horn. Pose: puffed up, arms raised, leaning forward: it will jump in a moment. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "bear-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "bear-0-sit",
@@ -578,7 +573,7 @@
    ],
    "prompt": "A lazy honey brown bear with a cream belly, thin: narrow, grumpy, one small amber horn. Pose: has had enough: sitting on the ground, legs forward, laughing with closed eyes, not hurt. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "bear-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "bear-1-a",
@@ -600,7 +595,7 @@
    ],
    "prompt": "A lazy honey brown bear with a cream belly, a little rounder, two horns, pink cheeks. Pose: mouth wide open, eyes closed: about to be fed, or laughing. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "bear-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "bear-1-go",
@@ -611,7 +606,7 @@
    ],
    "prompt": "A lazy honey brown bear with a cream belly, a little rounder, two horns, pink cheeks. Pose: puffed up, arms raised, leaning forward: it will jump in a moment. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "bear-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "bear-1-sit",
@@ -622,7 +617,7 @@
    ],
    "prompt": "A lazy honey brown bear with a cream belly, a little rounder, two horns, pink cheeks. Pose: has had enough: sitting on the ground, legs forward, laughing with closed eyes, not hurt. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "bear-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "bear-2-a",
@@ -644,7 +639,7 @@
    ],
    "prompt": "A lazy honey brown bear with a cream belly, round as a ball, three horns. Pose: mouth wide open, eyes closed: about to be fed, or laughing. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "bear-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "bear-2-go",
@@ -655,7 +650,7 @@
    ],
    "prompt": "A lazy honey brown bear with a cream belly, round as a ball, three horns. Pose: puffed up, arms raised, leaning forward: it will jump in a moment. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "bear-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "bear-2-sit",
@@ -666,7 +661,7 @@
    ],
    "prompt": "A lazy honey brown bear with a cream belly, round as a ball, three horns. Pose: has had enough: sitting on the ground, legs forward, laughing with closed eyes, not hurt. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "bear-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "bear-3-a",
@@ -688,7 +683,7 @@
    ],
    "prompt": "A lazy honey brown bear with a cream belly, completely full: twice as wide as thin, tiny feet, a crown of five amber horns, blissful. Pose: mouth wide open, eyes closed: about to be fed, or laughing. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "bear-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "bear-3-go",
@@ -699,7 +694,7 @@
    ],
    "prompt": "A lazy honey brown bear with a cream belly, completely full: twice as wide as thin, tiny feet, a crown of five amber horns, blissful. Pose: puffed up, arms raised, leaning forward: it will jump in a moment. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "bear-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "bear-3-sit",
@@ -710,7 +705,7 @@
    ],
    "prompt": "A lazy honey brown bear with a cream belly, completely full: twice as wide as thin, tiny feet, a crown of five amber horns, blissful. Pose: has had enough: sitting on the ground, legs forward, laughing with closed eyes, not hurt. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "bear-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "thief-0-a",
@@ -719,9 +714,7 @@
     320,
     300
    ],
-   "prompt": "An orange monkey with a cream face, long tail and blue scarf, a rascal, thin: narrow, grumpy, one small amber horn. Pose: standing, looking at us, waiting. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
-   "ref": "lump-0-a",
-   "refUse": "style"
+   "prompt": "An orange monkey with a cream face, long tail and blue scarf, a rascal, thin: narrow, grumpy, one small amber horn. Pose: standing, looking at us, waiting. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "thief-0-o",
@@ -732,7 +725,7 @@
    ],
    "prompt": "An orange monkey with a cream face, long tail and blue scarf, a rascal, thin: narrow, grumpy, one small amber horn. Pose: mouth wide open, eyes closed: about to be fed, or laughing. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "thief-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "thief-0-go",
@@ -743,7 +736,7 @@
    ],
    "prompt": "An orange monkey with a cream face, long tail and blue scarf, a rascal, thin: narrow, grumpy, one small amber horn. Pose: puffed up, arms raised, leaning forward: it will jump in a moment. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "thief-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "thief-0-sit",
@@ -754,7 +747,7 @@
    ],
    "prompt": "An orange monkey with a cream face, long tail and blue scarf, a rascal, thin: narrow, grumpy, one small amber horn. Pose: has had enough: sitting on the ground, legs forward, laughing with closed eyes, not hurt. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "thief-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "thief-1-a",
@@ -776,7 +769,7 @@
    ],
    "prompt": "An orange monkey with a cream face, long tail and blue scarf, a rascal, a little rounder, two horns, pink cheeks. Pose: mouth wide open, eyes closed: about to be fed, or laughing. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "thief-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "thief-1-go",
@@ -787,7 +780,7 @@
    ],
    "prompt": "An orange monkey with a cream face, long tail and blue scarf, a rascal, a little rounder, two horns, pink cheeks. Pose: puffed up, arms raised, leaning forward: it will jump in a moment. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "thief-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "thief-1-sit",
@@ -798,7 +791,7 @@
    ],
    "prompt": "An orange monkey with a cream face, long tail and blue scarf, a rascal, a little rounder, two horns, pink cheeks. Pose: has had enough: sitting on the ground, legs forward, laughing with closed eyes, not hurt. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "thief-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "thief-2-a",
@@ -820,7 +813,7 @@
    ],
    "prompt": "An orange monkey with a cream face, long tail and blue scarf, a rascal, round as a ball, three horns. Pose: mouth wide open, eyes closed: about to be fed, or laughing. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "thief-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "thief-2-go",
@@ -831,7 +824,7 @@
    ],
    "prompt": "An orange monkey with a cream face, long tail and blue scarf, a rascal, round as a ball, three horns. Pose: puffed up, arms raised, leaning forward: it will jump in a moment. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "thief-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "thief-2-sit",
@@ -842,7 +835,7 @@
    ],
    "prompt": "An orange monkey with a cream face, long tail and blue scarf, a rascal, round as a ball, three horns. Pose: has had enough: sitting on the ground, legs forward, laughing with closed eyes, not hurt. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "thief-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "thief-3-a",
@@ -864,7 +857,7 @@
    ],
    "prompt": "An orange monkey with a cream face, long tail and blue scarf, a rascal, completely full: twice as wide as thin, tiny feet, a crown of five amber horns, blissful. Pose: mouth wide open, eyes closed: about to be fed, or laughing. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "thief-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "thief-3-go",
@@ -875,7 +868,7 @@
    ],
    "prompt": "An orange monkey with a cream face, long tail and blue scarf, a rascal, completely full: twice as wide as thin, tiny feet, a crown of five amber horns, blissful. Pose: puffed up, arms raised, leaning forward: it will jump in a moment. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "thief-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "thief-3-sit",
@@ -886,7 +879,7 @@
    ],
    "prompt": "An orange monkey with a cream face, long tail and blue scarf, a rascal, completely full: twice as wide as thin, tiny feet, a crown of five amber horns, blissful. Pose: has had enough: sitting on the ground, legs forward, laughing with closed eyes, not hurt. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "thief-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "king-0-a",
@@ -895,9 +888,7 @@
     320,
     300
    ],
-   "prompt": "The big one: a blue bear-like beast with a red cape, cream belly and dignity, thin: narrow, grumpy, one small amber horn. Pose: standing, looking at us, waiting. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
-   "ref": "lump-0-a",
-   "refUse": "style"
+   "prompt": "The big one: a blue bear-like beast with a red cape, cream belly and dignity, thin: narrow, grumpy, one small amber horn. Pose: standing, looking at us, waiting. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else."
   },
   {
    "name": "king-0-o",
@@ -908,7 +899,7 @@
    ],
    "prompt": "The big one: a blue bear-like beast with a red cape, cream belly and dignity, thin: narrow, grumpy, one small amber horn. Pose: mouth wide open, eyes closed: about to be fed, or laughing. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "king-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "king-0-go",
@@ -919,7 +910,7 @@
    ],
    "prompt": "The big one: a blue bear-like beast with a red cape, cream belly and dignity, thin: narrow, grumpy, one small amber horn. Pose: puffed up, arms raised, leaning forward: it will jump in a moment. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "king-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "king-0-sit",
@@ -930,7 +921,7 @@
    ],
    "prompt": "The big one: a blue bear-like beast with a red cape, cream belly and dignity, thin: narrow, grumpy, one small amber horn. Pose: has had enough: sitting on the ground, legs forward, laughing with closed eyes, not hurt. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "king-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "king-1-a",
@@ -952,7 +943,7 @@
    ],
    "prompt": "The big one: a blue bear-like beast with a red cape, cream belly and dignity, a little rounder, two horns, pink cheeks. Pose: mouth wide open, eyes closed: about to be fed, or laughing. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "king-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "king-1-go",
@@ -963,7 +954,7 @@
    ],
    "prompt": "The big one: a blue bear-like beast with a red cape, cream belly and dignity, a little rounder, two horns, pink cheeks. Pose: puffed up, arms raised, leaning forward: it will jump in a moment. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "king-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "king-1-sit",
@@ -974,7 +965,7 @@
    ],
    "prompt": "The big one: a blue bear-like beast with a red cape, cream belly and dignity, a little rounder, two horns, pink cheeks. Pose: has had enough: sitting on the ground, legs forward, laughing with closed eyes, not hurt. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "king-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "king-2-a",
@@ -996,7 +987,7 @@
    ],
    "prompt": "The big one: a blue bear-like beast with a red cape, cream belly and dignity, round as a ball, three horns. Pose: mouth wide open, eyes closed: about to be fed, or laughing. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "king-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "king-2-go",
@@ -1007,7 +998,7 @@
    ],
    "prompt": "The big one: a blue bear-like beast with a red cape, cream belly and dignity, round as a ball, three horns. Pose: puffed up, arms raised, leaning forward: it will jump in a moment. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "king-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "king-2-sit",
@@ -1018,7 +1009,7 @@
    ],
    "prompt": "The big one: a blue bear-like beast with a red cape, cream belly and dignity, round as a ball, three horns. Pose: has had enough: sitting on the ground, legs forward, laughing with closed eyes, not hurt. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "king-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "king-3-a",
@@ -1040,7 +1031,7 @@
    ],
    "prompt": "The big one: a blue bear-like beast with a red cape, cream belly and dignity, completely full: twice as wide as thin, tiny feet, a crown of five amber horns, blissful. Pose: mouth wide open, eyes closed: about to be fed, or laughing. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "king-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "king-3-go",
@@ -1051,7 +1042,7 @@
    ],
    "prompt": "The big one: a blue bear-like beast with a red cape, cream belly and dignity, completely full: twice as wide as thin, tiny feet, a crown of five amber horns, blissful. Pose: puffed up, arms raised, leaning forward: it will jump in a moment. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "king-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "king-3-sit",
@@ -1062,7 +1053,7 @@
    ],
    "prompt": "The big one: a blue bear-like beast with a red cape, cream belly and dignity, completely full: twice as wide as thin, tiny feet, a crown of five amber horns, blissful. Pose: has had enough: sitting on the ground, legs forward, laughing with closed eyes, not hurt. Seen from the front and slightly above, feet at the lower edge, middle of the body in the middle of the picture; all sizes of one beast in the same scale. Only this one thing, transparent background, nothing else.",
    "ref": "king-0-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "child-a",
@@ -1082,7 +1073,7 @@
    ],
    "prompt": "A child of nine in an indigo jacket with a red belt, a wide straw hat, a rice ball bag. The same, other foot forward: running. The hands are empty: the mallet is a picture of its own. Only this one thing, transparent background, nothing else.",
    "ref": "child-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "child-up",
@@ -1093,7 +1084,7 @@
    ],
    "prompt": "A child of nine in an indigo jacket with a red belt, a wide straw hat, a rice ball bag. Arm up: throwing a rice ball, or lifting the mallet. The hands are empty: the mallet is a picture of its own. Only this one thing, transparent background, nothing else.",
    "ref": "child-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "child-eat",
@@ -1104,7 +1095,7 @@
    ],
    "prompt": "A child of nine in an indigo jacket with a red belt, a wide straw hat, a rice ball bag. Eating a rice ball with full cheeks. The hands are empty: the mallet is a picture of its own. Only this one thing, transparent background, nothing else.",
    "ref": "child-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "child-sit",
@@ -1115,7 +1106,7 @@
    ],
    "prompt": "A child of nine in an indigo jacket with a red belt, a wide straw hat, a rice ball bag. Sitting on the ground, hat askew, tired, not hurt. The hands are empty: the mallet is a picture of its own. Only this one thing, transparent background, nothing else.",
    "ref": "child-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "child-glad",
@@ -1126,7 +1117,7 @@
    ],
    "prompt": "A child of nine in an indigo jacket with a red belt, a wide straw hat, a rice ball bag. Both arms up, delighted. The hands are empty: the mallet is a picture of its own. Only this one thing, transparent background, nothing else.",
    "ref": "child-a",
-   "refUse": "same"
+   "refUse": "cast"
   },
   {
    "name": "monk-0",
@@ -1166,7 +1157,8 @@
     720,
     800
    ],
-   "prompt": "The ground of a clearing seen from steeply above: light green meadow, little white flowers, hedge of round dark green bushes along all four edges. A cream running stitch along the inside of the hedge. The middle 660 x 660 stays calm: figures stand on it. Fills the whole picture."
+   "prompt": "The ground of a clearing seen from steeply above: light green meadow, little white flowers, hedge of round dark green bushes along all four edges. A cream running stitch along the inside of the hedge. The middle 660 x 660 stays calm: figures stand on it. Fills the whole picture.",
+   "transparent": false
   },
   {
    "name": "field-1",
@@ -1177,7 +1169,8 @@
    ],
    "prompt": "The ground of a clearing seen from steeply above: olive green dry grass among old stones, cedar hedge. A cream running stitch along the inside of the hedge. The middle 660 x 660 stays calm: figures stand on it. Fills the whole picture.",
    "ref": "field-0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "field-2",
@@ -1188,7 +1181,8 @@
    ],
    "prompt": "The ground of a clearing seen from steeply above: fresh bamboo green. A cream running stitch along the inside of the hedge. The middle 660 x 660 stays calm: figures stand on it. Fills the whole picture.",
    "ref": "field-0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "field-3",
@@ -1199,7 +1193,8 @@
    ],
    "prompt": "The ground of a clearing seen from steeply above: blue green, close to a river. A cream running stitch along the inside of the hedge. The middle 660 x 660 stays calm: figures stand on it. Fills the whole picture.",
    "ref": "field-0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "field-4",
@@ -1210,7 +1205,8 @@
    ],
    "prompt": "The ground of a clearing seen from steeply above: pale grey green in fog. A cream running stitch along the inside of the hedge. The middle 660 x 660 stays calm: figures stand on it. Fills the whole picture.",
    "ref": "field-0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "field-5",
@@ -1221,7 +1217,8 @@
    ],
    "prompt": "The ground of a clearing seen from steeply above: golden green, high up, evening. A cream running stitch along the inside of the hedge. The middle 660 x 660 stays calm: figures stand on it. Fills the whole picture.",
    "ref": "field-0",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "g-brook",
@@ -1302,7 +1299,9 @@
     90,
     140
    ],
-   "prompt": "The same stone lantern, lit, warm glow. Only this one thing, transparent background, nothing else."
+   "prompt": "The same stone lantern, lit, warm glow. Only this one thing, transparent background, nothing else.",
+   "ref": "lamp",
+   "refUse": "same"
   },
   {
    "name": "bamboo",
@@ -1329,7 +1328,8 @@
     110,
     50
    ],
-   "prompt": "A soft flat oval shadow. Only this one thing, transparent background, nothing else."
+   "prompt": "A soft flat oval shadow. Only this one thing, transparent background, nothing else.",
+   "transparent": true
   },
   {
    "name": "spot",
@@ -1473,7 +1473,8 @@
     720,
     1280
    ],
-   "prompt": "Background of the title: three rows of blue green hills with cream stitches, pale sun, three small clouds, little firs, a green meadow in the lower third. Calm in the upper third."
+   "prompt": "Background of the title: three rows of blue green hills with cream stitches, pale sun, three small clouds, little firs, a green meadow in the lower third. Calm in the upper third.",
+   "transparent": false
   },
   {
    "name": "path",
@@ -1482,7 +1483,8 @@
     720,
     1280
    ],
-   "prompt": "Background of the map: six bands of hills one above the other, from meadow green at the bottom to violet at the top, a cream stitched path winding upward past six places. No gates."
+   "prompt": "Background of the map: six bands of hills one above the other, from meadow green at the bottom to violet at the top, a cream stitched path winding upward past six places. No gates.",
+   "transparent": false
   },
   {
    "name": "i-pause",
@@ -1918,7 +1920,8 @@
     300,
     110
    ],
-   "prompt": "An empty wide button: a thick red felt patch with a cream running stitch inside the edge and a darker lower edge. Nine-slice: corners 30 px. Only this one thing, transparent background, nothing else."
+   "prompt": "An empty wide button: a thick red felt patch with a cream running stitch inside the edge and a darker lower edge. Nine-slice: corners 30 px. Only this one thing, transparent background, nothing else.",
+   "transparent": true
   },
   {
    "name": "plate-quiet",
@@ -1929,7 +1932,8 @@
    ],
    "prompt": "The same in blue. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-gold",
@@ -1940,7 +1944,8 @@
    ],
    "prompt": "The same in amber with a brown stitch. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-on",
@@ -1951,7 +1956,8 @@
    ],
    "prompt": "A flat honey patch with a brown stitch: chosen. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-card",
@@ -1962,7 +1968,8 @@
    ],
    "prompt": "A flat cream patch with a sand coloured stitch. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-tag",
@@ -1973,7 +1980,8 @@
    ],
    "prompt": "A flat dark blue patch for light writing. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-sheet",
@@ -1984,7 +1992,8 @@
    ],
    "prompt": "A big cream patch with a brown stitch, for whole pages. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-bar",
@@ -1995,7 +2004,8 @@
    ],
    "prompt": "A dark blue patch for the counters above and the buttons below. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-round",
@@ -2006,7 +2016,8 @@
    ],
    "prompt": "A round blue button with a cream stitch. Only this one thing, transparent background, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   }
  ]
 }

@@ -8,7 +8,8 @@
     1024,
     1024
    ],
-   "prompt": "Cover picture of the game. An old brick wall in morning sun, seen straight on. One vine grows from the ground in the middle and has just been cut: from the cut two fresh shoots part to the left and the right. A pair of red-handled scissors still open near the cut, one leaf falling. A terracotta pot in bloom on the left, one still empty on the right, one lit window with an old woman with a grey bun and round glasses leaning out, a ginger cat on top of the wall. The two parting shoots are the biggest and clearest thing."
+   "prompt": "Cover picture of the game. An old brick wall in morning sun, seen straight on. One vine grows from the ground in the middle and has just been cut: from the cut two fresh shoots part to the left and the right. A pair of red-handled scissors still open near the cut, one leaf falling. A terracotta pot in bloom on the left, one still empty on the right, one lit window with an old woman with a grey bun and round glasses leaning out, a ginger cat on top of the wall. The two parting shoots are the biggest and clearest thing.",
+   "transparent": false
   },
   {
    "name": "bg-title",
@@ -17,7 +18,8 @@
     720,
     1280
    ],
-   "prompt": "Tall background for the title page: pale blue morning sky with soft clouds in the upper third, faint roofs behind, below it a big old brick wall filling the lower two thirds with a strip of soil at the foot. Calm, no windows, no plants, no people; the middle stays quiet because buttons lie on it."
+   "prompt": "Tall background for the title page: pale blue morning sky with soft clouds in the upper third, faint roofs behind, below it a big old brick wall filling the lower two thirds with a strip of soil at the foot. Calm, no windows, no plants, no people; the middle stays quiet because buttons lie on it.",
+   "transparent": false
   },
   {
    "name": "bg-day",
@@ -26,7 +28,8 @@
     720,
     1280
    ],
-   "prompt": "Tall background for play: pale sky with two soft clouds at the top, very faint house roofs in the middle, a sandy path at the bottom quarter. Everything pale and quiet, a wall is drawn on top. No people, no plants."
+   "prompt": "Tall background for play: pale sky with two soft clouds at the top, very faint house roofs in the middle, a sandy path at the bottom quarter. Everything pale and quiet, a wall is drawn on top. No people, no plants.",
+   "transparent": false
   },
   {
    "name": "house-0",
@@ -290,7 +293,8 @@
     300,
     110
    ],
-   "prompt": "An empty wide button, green watercolour (#8fb458 to #6f9a4a) with rounded corners, a darker green lower edge, a pencil line and one pale brush stroke of light along the top. Used as a nine-slice: corners 30 px, middle even. Only this one thing, transparent background, no ground shadow, nothing else."
+   "prompt": "An empty wide button, green watercolour (#8fb458 to #6f9a4a) with rounded corners, a darker green lower edge, a pencil line and one pale brush stroke of light along the top. Used as a nine-slice: corners 30 px, middle even. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "transparent": true
   },
   {
    "name": "plate-quiet",
@@ -301,7 +305,8 @@
    ],
    "prompt": "The same button in cream paper with a sand-coloured lower edge. Only this one thing, transparent background, no ground shadow, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-red",
@@ -312,7 +317,8 @@
    ],
    "prompt": "The same button in soft red. Only this one thing, transparent background, no ground shadow, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-bare",
@@ -323,7 +329,8 @@
    ],
    "prompt": "The same button, flat, cream, without a lower edge. Only this one thing, transparent background, no ground shadow, nothing else.",
    "ref": "plate-main",
-   "refUse": "same"
+   "refUse": "same",
+   "transparent": true
   },
   {
    "name": "plate-sheet",
@@ -332,7 +339,8 @@
     640,
     860
    ],
-   "prompt": "A sheet of cream watercolour paper with rounded corners, a brown pencil line at the edge and a second thin line inside it, empty. Only this one thing, transparent background, no ground shadow, nothing else."
+   "prompt": "A sheet of cream watercolour paper with rounded corners, a brown pencil line at the edge and a second thin line inside it, empty. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "transparent": true
   },
   {
    "name": "plate-tile",
@@ -341,7 +349,8 @@
     590,
     130
    ],
-   "prompt": "A small card of cream paper with rounded corners and a brown pencil line, empty. Only this one thing, transparent background, no ground shadow, nothing else."
+   "prompt": "A small card of cream paper with rounded corners and a brown pencil line, empty. Only this one thing, transparent background, no ground shadow, nothing else.",
+   "transparent": true
   },
   {
    "name": "pot-0",
@@ -359,9 +368,7 @@
     92,
     100
    ],
-   "prompt": "One hanging flower pot, grey-blue, on a thin wire from a nail, soil and one tiny green sprout in it, no flower yet. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "pot-0",
-   "refUse": "same"
+   "prompt": "One hanging flower pot, grey-blue, on a thin wire from a nail, soil and one tiny green sprout in it, no flower yet. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "pot-2",
@@ -370,9 +377,7 @@
     92,
     100
    ],
-   "prompt": "One hanging flower pot, ochre yellow with a soft shine, on a thin wire from a nail, soil and one tiny green sprout in it, no flower yet. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "pot-0",
-   "refUse": "same"
+   "prompt": "One hanging flower pot, ochre yellow with a soft shine, on a thin wire from a nail, soil and one tiny green sprout in it, no flower yet. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "pot-3",
@@ -381,9 +386,7 @@
     92,
     100
    ],
-   "prompt": "One hanging flower pot, mauve with four small white dots, on a thin wire from a nail, soil and one tiny green sprout in it, no flower yet. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "pot-0",
-   "refUse": "same"
+   "prompt": "One hanging flower pot, mauve with four small white dots, on a thin wire from a nail, soil and one tiny green sprout in it, no flower yet. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "pot-4",
@@ -392,9 +395,7 @@
     92,
     100
    ],
-   "prompt": "One hanging flower pot, moss green, on a thin wire from a nail, soil and one tiny green sprout in it, no flower yet. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "pot-0",
-   "refUse": "same"
+   "prompt": "One hanging flower pot, moss green, on a thin wire from a nail, soil and one tiny green sprout in it, no flower yet. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "pot-5",
@@ -403,9 +404,7 @@
     92,
     100
    ],
-   "prompt": "One hanging flower pot, cream with four small blue dots, on a thin wire from a nail, soil and one tiny green sprout in it, no flower yet. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "pot-0",
-   "refUse": "same"
+   "prompt": "One hanging flower pot, cream with four small blue dots, on a thin wire from a nail, soil and one tiny green sprout in it, no flower yet. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "flower-0",
@@ -423,9 +422,7 @@
     84,
     84
    ],
-   "prompt": "One open flower seen from the front, orange with a pale yellow heart, seven petals, yellow heart. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "flower-0",
-   "refUse": "same"
+   "prompt": "One open flower seen from the front, orange with a pale yellow heart, seven petals, yellow heart. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "flower-2",
@@ -434,9 +431,7 @@
     84,
     84
    ],
-   "prompt": "One open flower seen from the front, violet, nine petals, yellow heart. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "flower-0",
-   "refUse": "same"
+   "prompt": "One open flower seen from the front, violet, nine petals, yellow heart. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "flower-3",
@@ -445,9 +440,7 @@
     84,
     84
    ],
-   "prompt": "One open flower seen from the front, cream white, five petals, yellow heart. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "flower-0",
-   "refUse": "same"
+   "prompt": "One open flower seen from the front, cream white, five petals, yellow heart. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "flower-4",
@@ -456,9 +449,7 @@
     84,
     84
    ],
-   "prompt": "One open flower seen from the front, brick red, seven petals, yellow heart. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "flower-0",
-   "refUse": "same"
+   "prompt": "One open flower seen from the front, brick red, seven petals, yellow heart. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "flower-5",
@@ -467,9 +458,7 @@
     84,
     84
    ],
-   "prompt": "One open flower seen from the front, sky blue, nine petals, yellow heart. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "flower-0",
-   "refUse": "same"
+   "prompt": "One open flower seen from the front, sky blue, nine petals, yellow heart. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "head-0",
@@ -487,9 +476,7 @@
     120,
     120
    ],
-   "prompt": "Head and shoulders of a student with short dark hair and red headphones, calm, blue shirt, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "head-0",
-   "refUse": "same"
+   "prompt": "Head and shoulders of a student with short dark hair and red headphones, calm, blue shirt, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "head-2",
@@ -498,9 +485,7 @@
     120,
     120
    ],
-   "prompt": "Head and shoulders of a child with dark curls, wide eyes, amazed, orange shirt, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "head-0",
-   "refUse": "same"
+   "prompt": "Head and shoulders of a child with dark curls, wide eyes, amazed, orange shirt, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "head-3",
@@ -509,9 +494,7 @@
     120,
     120
    ],
-   "prompt": "Head and shoulders of a woman with auburn hair in a side ponytail, happy, green shirt, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "head-0",
-   "refUse": "same"
+   "prompt": "Head and shoulders of a woman with auburn hair in a side ponytail, happy, green shirt, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "head-4",
@@ -520,9 +503,7 @@
     120,
     120
    ],
-   "prompt": "Head and shoulders of an old bald man with a white beard, happy, brick red shirt, a retired barber, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "head-0",
-   "refUse": "same"
+   "prompt": "Head and shoulders of an old bald man with a white beard, happy, brick red shirt, a retired barber, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "head-5",
@@ -531,9 +512,7 @@
     120,
     120
    ],
-   "prompt": "Head and shoulders of a woman with very long black hair, calm, pale yellow dress, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "head-0",
-   "refUse": "same"
+   "prompt": "Head and shoulders of a woman with very long black hair, calm, pale yellow dress, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "head-6",
@@ -542,9 +521,7 @@
     120,
     120
    ],
-   "prompt": "Head and shoulders of a boy in a green cap, amazed, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "head-0",
-   "refUse": "same"
+   "prompt": "Head and shoulders of a boy in a green cap, amazed, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "head-7",
@@ -553,9 +530,7 @@
     120,
     120
    ],
-   "prompt": "Head and shoulders of a woman with a blond bob and glasses, calm, pink blouse, a shy neighbour, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "head-0",
-   "refUse": "same"
+   "prompt": "Head and shoulders of a woman with a blond bob and glasses, calm, pink blouse, a shy neighbour, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "head-8",
@@ -564,9 +539,7 @@
     120,
     120
    ],
-   "prompt": "Head and shoulders of a young father with short dark hair and beard, tired and calm, cream shirt, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "head-0",
-   "refUse": "same"
+   "prompt": "Head and shoulders of a young father with short dark hair and beard, tired and calm, cream shirt, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "head-9",
@@ -575,9 +548,7 @@
     120,
     120
    ],
-   "prompt": "Head and shoulders of a girl with red curls, happy, blue pullover, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "head-0",
-   "refUse": "same"
+   "prompt": "Head and shoulders of a girl with red curls, happy, blue pullover, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "head-10",
@@ -586,9 +557,7 @@
     120,
     120
    ],
-   "prompt": "Head and shoulders of a schoolgirl with a black bob and a red bow, amazed, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "head-0",
-   "refUse": "same"
+   "prompt": "Head and shoulders of a schoolgirl with a black bob and a red bow, amazed, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "head-11",
@@ -597,9 +566,7 @@
     120,
     120
    ],
-   "prompt": "Head and shoulders of an old man with white short hair and glasses, strict and calm, moss green waistcoat, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "head-0",
-   "refUse": "same"
+   "prompt": "Head and shoulders of an old man with white short hair and glasses, strict and calm, moss green waistcoat, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "head-12",
@@ -608,9 +575,7 @@
     120,
     120
    ],
-   "prompt": "Head and shoulders of a dark-skinned woman with a bun and a cream scarf, happy, ochre dress, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "head-0",
-   "refUse": "same"
+   "prompt": "Head and shoulders of a dark-skinned woman with a bun and a cream scarf, happy, ochre dress, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "head-13",
@@ -619,9 +584,7 @@
     120,
     120
    ],
-   "prompt": "Head and shoulders of a young woman with long brown hair and a flower in it, happy, pale blue dress, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "head-0",
-   "refUse": "same"
+   "prompt": "Head and shoulders of a young woman with long brown hair and a flower in it, happy, pale blue dress, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "head-14",
@@ -630,9 +593,7 @@
     120,
     120
    ],
-   "prompt": "Head and shoulders of a man in a red cap with a brown beard, calm, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "head-0",
-   "refUse": "same"
+   "prompt": "Head and shoulders of a man in a red cap with a brown beard, calm, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "head-15",
@@ -641,9 +602,7 @@
     120,
     120
    ],
-   "prompt": "Head and shoulders of a young woman with a dark ponytail and glasses, calm, lilac shirt, a reader, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "head-0",
-   "refUse": "same"
+   "prompt": "Head and shoulders of a young woman with a dark ponytail and glasses, calm, lilac shirt, a reader, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "head-16",
@@ -652,9 +611,7 @@
     120,
     120
    ],
-   "prompt": "Head and shoulders of an old lady with white curls, happy, blue-grey dress, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "head-0",
-   "refUse": "same"
+   "prompt": "Head and shoulders of an old lady with white curls, happy, blue-grey dress, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "head-17",
@@ -663,9 +620,7 @@
     120,
     120
    ],
-   "prompt": "Head and shoulders of a small boy with short black hair, amazed, yellow shirt, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "head-0",
-   "refUse": "same"
+   "prompt": "Head and shoulders of a small boy with short black hair, amazed, yellow shirt, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "head-18",
@@ -674,9 +629,7 @@
     120,
     120
    ],
-   "prompt": "Head and shoulders of a violinist with long light brown hair, calm, red-brown jacket, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "head-0",
-   "refUse": "same"
+   "prompt": "Head and shoulders of a violinist with long light brown hair, calm, red-brown jacket, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "head-19",
@@ -685,9 +638,7 @@
     120,
     120
    ],
-   "prompt": "Head and shoulders of an old dark-skinned bald man with glasses, happy, green shirt, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "head-0",
-   "refUse": "same"
+   "prompt": "Head and shoulders of an old dark-skinned bald man with glasses, happy, green shirt, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "hand",
@@ -714,9 +665,7 @@
     120,
     120
    ],
-   "prompt": "Head and shoulders of a woman with a red-brown bob and a cream scarf, happy, navy blue dress, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "head-0",
-   "refUse": "same"
+   "prompt": "Head and shoulders of a woman with a red-brown bob and a cream scarf, happy, navy blue dress, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "head-21",
@@ -725,9 +674,7 @@
     120,
     120
    ],
-   "prompt": "Head and shoulders of an old woman with a white bun, calm, orange-brown shawl, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "head-0",
-   "refUse": "same"
+   "prompt": "Head and shoulders of an old woman with a white bun, calm, orange-brown shawl, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "head-22",
@@ -736,9 +683,7 @@
     120,
     120
    ],
-   "prompt": "Head and shoulders of a man in an olive cap, happy, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "head-0",
-   "refUse": "same"
+   "prompt": "Head and shoulders of a man in an olive cap, happy, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "head-23",
@@ -747,9 +692,7 @@
     120,
     120
    ],
-   "prompt": "Head and shoulders of a woman with dark curls and a flower in them, amazed, pink dress, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else.",
-   "ref": "head-0",
-   "refUse": "same"
+   "prompt": "Head and shoulders of a woman with dark curls and a flower in them, amazed, pink dress, facing us, friendly, simple shapes, dot eyes or happy closed eyes. Only this one thing, transparent background, no ground shadow, nothing else."
   },
   {
    "name": "i-rice",
@@ -804,6 +747,159 @@
     72
    ],
    "prompt": "A small brass padlock. Only this one thing, transparent background, no ground shadow, nothing else."
+  },
+  {
+   "name": "aim",
+   "file": "assets/aim.png",
+   "size": [
+    12,
+    12
+   ],
+   "prompt": "A tiny coral red dot with a cream middle; many of them make a dotted line. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "day",
+   "file": "assets/day.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "One young green leaf, slanting up: one more day. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "day-gone",
+   "file": "assets/day-gone.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "Only the faint grey shadow of one leaf: a day that has passed. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "dot",
+   "file": "assets/dot.png",
+   "size": [
+    16,
+    16
+   ],
+   "prompt": "A tiny cream dot with a green middle. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "dot-kudzu",
+   "file": "assets/dot-kudzu.png",
+   "size": [
+    16,
+    16
+   ],
+   "prompt": "A tiny cream dot with a dark violet green middle. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "dot-end",
+   "file": "assets/dot-end.png",
+   "size": [
+    34,
+    34
+   ],
+   "prompt": "A thin green ring with a cream edge: here the shoot will end. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "mark",
+   "file": "assets/mark.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "A small hand drawn cross in dull red with a cream edge. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "pick",
+   "file": "assets/pick.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "A wreath of twelve small coral red strokes round an empty middle, faint cream glow: this one is chosen. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "warn",
+   "file": "assets/warn.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "A coral red ring, the inside filled with a very pale red: something will be covered here. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A dark ink arrow to the left, brush drawn. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-menu",
+   "file": "assets/i-menu.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Three dark ink strokes one above the other. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-cut",
+   "file": "assets/i-cut.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Small open garden scissors, slanted. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-kudzu",
+   "file": "assets/i-kudzu.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A three part kudzu leaf. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-pane",
+   "file": "assets/i-pane.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A small window pane with a white frame. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-pot",
+   "file": "assets/i-pot.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A small clay flower pot. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-stone",
+   "file": "assets/i-stone.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A flat grey garden stone. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-rub",
+   "file": "assets/i-rub.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A pink and white eraser, slanted. Only this one thing, transparent background, nothing else."
   }
  ]
 }
