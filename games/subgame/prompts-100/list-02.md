@@ -9,8 +9,8 @@
 | 0205 | seven-between-us | Seven Between Us / 弾はぜんぶで七つ / 一共只有七颗 | shooter | 小 | 整条街只有七颗软木塞，打出去的谁捡到谁用：现在打，还是攥着不给别人（原来的《第六个我》和 0101、0301 都是“刚才的自己再来一遍”，换掉了） |
 | 0206 | what-to-burn | What Shall We Burn / 今夜は何を燃やす / 今晚烧什么 | horror | 中 | 雪封的山屋，三十个长夜，火不能灭；能烧的只剩家里的东西，烧掉什么就失去什么，门外的东西会来问 |
 | 0207 | walk-like-them | Walk Like Them / まねて歩け / 照他们那样走 | horror | 小 | 混在一条不是人的队伍里过街，看他们怎么停、怎么低头、怎么让路，学得像才走得过去 |
-| 0208 | until-it-looks-up | Until It Looks Up / 顔が上がるまえに / 别等他抬头 | horror | 小 | 暗房里冲洗照片，洗得越久线索越清楚，照片里的他也走得越近；用手挡光，在他抬头之前停下 |
-| 0209 | thirteen-lanterns | Thirteen Lanterns / ひとり多い / 多了一个 | horror | 中 | 带十二个孩子提灯走夜山路，数一遍却是十三个；靠桥、独木、点名和各人的习惯找出多的那一个 |
+| 0208 | until-it-looks-up | Until It Looks Up / 顔が上がるまえに / 别等他抬头 | horror | 中 | 暗房里冲洗照片，洗得越久线索越清楚，照片里低着头的他也越清楚；用手指按住让他慢下来，在他抬头之前提出来 |
+| 0209 | thirteen-lanterns | Thirteen Lanterns / ひとり多い / 多了一个 | horror | 中 | 带十二个孩子提灯走夜山路，数一遍却是十三个；它扮成今晚留在家里的一个同学，靠桥、独木、点名和各人的毛病找出来 |
 | 0210 | rope-answers | The Rope Answers / 綱のむこう / 绳子那头 | horror | 中 | 系着绳子独自下到废盐矿，和上面只能靠拉绳说话；越往下，回答你的越不像上面的人 |
 
-用到的必备标签：roguelike（0204、0210）、survival（0206）、pixel（0204、0205）、thrilling（多款）、realistic（0203、0208）。小规模：0201、0202、0205、0207、0208。
+用到的必备标签：roguelike（0204、0210）、survival（0206）、pixel（0204、0205）、thrilling（多款）、realistic（0203、0208）。小规模：0201、0202、0205、0207。
