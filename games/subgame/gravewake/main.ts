@@ -152,7 +152,7 @@ function enterPlay(ctx: Ctx): void {
   const rect = (w: number, h: number, color: Color, layer: number): Actor => ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: w, height: h, color }, layer });
   const p: Play = {
     ctx, lang, stage, fight, hero: new Figure(stage, fight.hero), foes: [], sparks: [],
-    cam: 0, target: null, auto: true,
+    cam: 0, target: null, auto: false,
     hp: bar(-24, 330, '#b9483d'), stamina: bar(-46, 260, '#5fa36a'),
     resolve: ctx.ui.bar({ anchor: 'bottom', dy: 150, width: 300, height: 10, color: '#e2a83a', value: 0 }),
     info: ctx.ui.text({ anchor: 'top-left', dx: 24, dy: -84, text: '', size: 22, color: '#e8e2d2', align: 'left', outline: { color: '#000000', width: 3 } }),
@@ -214,9 +214,17 @@ function updatePlay(ctx: Ctx, dt: number): void {
   p.held = input.captured;
 
   // Whom the hero keeps in view: the nearest one that has noticed him, unless the player let go.
-  if (input.pressed('lock')) { p.auto = !p.auto; p.target = null; }
+  // With mouse and keys he chooses himself (middle button or F: the one nearest to where the view looks, again to
+  // let go). With thumbs there is no room for that: the nearest one that has noticed him is watched by itself.
+  p.auto = input.device === 'touch';
   if (p.target && (p.target.stance === 'dead' || dist(h, p.target) > 20)) p.target = null;
-  if (p.auto && !p.target && h.stance !== 'dead') {
+  if (input.pressed('lock')) {
+    if (p.target) p.target = null;
+    else if (h.stance !== 'dead') {
+      const off = (f: Fighter): number => dist(h, f) + Math.abs(angle(bearing(h, f) - p.cam)) * 0.12;
+      p.target = fight.foes.filter((f) => f.stance !== 'dead' && dist(h, f) < 18 && Math.abs(angle(bearing(h, f) - p.cam)) < 75).sort((a, b) => off(a) - off(b))[0] ?? null;
+    }
+  } else if (p.auto && !p.target && h.stance !== 'dead') {
     const near = fight.foes.filter((f) => f.stance !== 'dead' && f.alert && dist(h, f) < 13).sort((a, b) => dist(a, h) - dist(b, h))[0];
     if (near) p.target = near;
   }
@@ -331,7 +339,7 @@ export default defineGame({
     roll: { kind: 'button', label: 'Roll', keys: ['Space'] },
     heal: { kind: 'button', label: 'Flask', keys: ['KeyR'] },
     use: { kind: 'button', label: 'Use', keys: ['KeyE', 'Enter'] },
-    lock: { kind: 'button', label: 'Lock', keys: ['KeyF'] },
+    lock: { kind: 'button', label: 'Lock', keys: ['Mouse1', 'KeyF'] },
     menu: { kind: 'button', label: 'Pause', keys: ['KeyP'] },
   },
   start: 'title',
