@@ -1,0 +1,138 @@
+{
+ "title": "Nine-Day Kiln",
+ "game": "A quiet idle game about an old wood kiln in a small world of clay. You stand raw pots in the kiln, decide what burns on each of nine days, seal the door and go away. When you come back you rub away the bricks and see which colours came out.",
+ "player": "Calm, curious, often in the evening, phone in one hand. Opening the kiln is the moment everybody waits for: like unwrapping a present one knows a little about.",
+ "music": [
+  {
+   "name": "yard",
+   "seconds": 90,
+   "what": "In the yard, all the time: late afternoon on a hillside, somebody works slowly and with pleasure, a fire is burning nearby and nothing is in a hurry. It may be heard for hours, so nothing in it may push itself forward.",
+   "zh": "曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "on every button",
+   "what": "A finger presses soft clay.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "now and then",
+   "what": "That does not fit there. Kindly.",
+   "zh": "放不下"
+  },
+  {
+   "name": "put",
+   "seconds": 0.2,
+   "often": "ten to fifteen times a firing",
+   "what": "An unfired pot is set down on a clay board, dry and light.",
+   "count": 2,
+   "zh": "摆坯"
+  },
+  {
+   "name": "lift",
+   "seconds": 0.15,
+   "often": "now and then",
+   "what": "The pot is taken away again.",
+   "zh": "拿走"
+  },
+  {
+   "name": "log",
+   "seconds": 0.35,
+   "often": "up to nine times a firing",
+   "what": "A log of wood is laid on the pile.",
+   "count": 2,
+   "zh": "排一天柴"
+  },
+  {
+   "name": "shut",
+   "seconds": 0.35,
+   "often": "one to four times a firing",
+   "what": "A small iron door is pushed almost shut.",
+   "zh": "闭风"
+  },
+  {
+   "name": "rest",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "Tea is poured into a cup: a day off.",
+   "zh": "歇一天"
+  },
+  {
+   "name": "seal",
+   "seconds": 1.4,
+   "often": "once a firing",
+   "what": "The last bricks go into the door, then the fire takes hold with a deep soft breath.",
+   "zh": "封窑"
+  },
+  {
+   "name": "ready",
+   "seconds": 1.2,
+   "often": "once a firing",
+   "what": "The kiln has cooled and is waiting. An invitation, not an alarm; it may come while the player is doing something else.",
+   "zh": "烧好了"
+  },
+  {
+   "name": "brick",
+   "seconds": 0.25,
+   "often": "twelve to forty times at one opening",
+   "what": "A brick is rubbed loose and drops into sand. Must be pleasant many times in a row.",
+   "count": 3,
+   "zh": "拆砖"
+  },
+  {
+   "name": "show",
+   "seconds": 0.35,
+   "often": "six to fifteen times at one opening",
+   "what": "A finished pot comes into the light: a small clear ring of fired clay.",
+   "count": 2,
+   "zh": "露出一件"
+  },
+  {
+   "name": "dull",
+   "seconds": 0.3,
+   "often": "now and then",
+   "what": "A pot that did not become much; a dull knock, a shrug.",
+   "zh": "没烧好"
+  },
+  {
+   "name": "crack",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "A pot has cracked. Short and dry, not a reproach.",
+   "zh": "裂了"
+  },
+  {
+   "name": "fresh",
+   "seconds": 1.6,
+   "often": "seventeen times in the whole game",
+   "what": "A colour nobody here has ever seen. One holds the breath, then it glows. The best sound of the game.",
+   "zh": "新颜色"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.3,
+   "often": "two or three times a firing",
+   "what": "Some old coins are put on a table.",
+   "zh": "收钱"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.6,
+   "often": "twelve times in the game",
+   "what": "Something new for the kiln is carried in.",
+   "zh": "买东西"
+  },
+  {
+   "name": "page",
+   "seconds": 0.25,
+   "often": "when leafing in the book",
+   "what": "A page is turned.",
+   "zh": "翻火谱"
+  }
+ ]
+}

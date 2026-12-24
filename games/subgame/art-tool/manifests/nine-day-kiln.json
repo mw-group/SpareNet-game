@@ -1,0 +1,2136 @@
+{
+ "style": "A small world kneaded from modelling clay and photographed close: soft round edges, shallow thumb prints, fine grain, matt surface, one warm light from the upper left, short soft shadows. Glazed pots shine, everything else does not. Palette: plum dusk #573552, dark plum #43283f, apricot #f7bd86, terracotta #c4633f, vermilion #d8582f, cream clay #f3dfc0, teal hills #3f7069. No outline, no text, no emoji.",
+ "items": [
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "prompt": "Cover picture. Evening on a hillside of clay: a low long terracotta wood kiln, its small arched fire door glowing orange on the left, one friendly puff of smoke over the chimney. In front of it the brick wall of the kiln has just been taken down halfway: in the warm dark inside stand glowing pots, a water-blue bowl, a violet vase, a persimmon-red cup; one hand of clay reaches for the blue bowl. The pots are the brightest thing and seen at once, even at the size of a thumbnail. The upper fifth stays calm sky for the title. No text."
+  },
+  {
+   "name": "hill",
+   "file": "assets/hill.png",
+   "size": [
+    760,
+    1300
+   ],
+   "prompt": "Portrait background: apricot and plum evening sky with two small clay clouds and a low round sun, far plum hills, near teal hills. The lower third calm."
+  },
+  {
+   "name": "yard",
+   "file": "assets/yard.png",
+   "size": [
+    760,
+    1300
+   ],
+   "prompt": "Portrait background: a calm wall of plum-coloured clay, lighter above, dark below, only faint thumb prints. It lies behind everything and must not draw the eye."
+  },
+  {
+   "name": "inside",
+   "file": "assets/inside.png",
+   "size": [
+    720,
+    430
+   ],
+   "prompt": "The kiln cut open from the side: a low long terracotta arch as a thick frame, inside a dark room of old bricks, 640 by 344 units free in the middle, on the left warm glow of the fire, on the right cool and dark. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "outside",
+   "file": "assets/outside.png",
+   "size": [
+    720,
+    430
+   ],
+   "prompt": "The same kiln closed, exactly the same outline: terracotta arch with a few uneven bricks set into it, at the lower left the small arched fire door full of orange light. Only this one thing, transparent background, nothing else.",
+   "ref": "inside",
+   "refUse": "same"
+  },
+  {
+   "name": "shelf",
+   "file": "assets/shelf.png",
+   "size": [
+    200,
+    22
+   ],
+   "prompt": "A narrow long board of light fired clay seen from the front. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "chimney",
+   "file": "assets/chimney.png",
+   "size": [
+    110,
+    200
+   ],
+   "prompt": "A short brick chimney, a little wider at the foot. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "smoke",
+   "file": "assets/smoke.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "One round puff of pale lilac clay smoke. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "brick",
+   "file": "assets/brick.png",
+   "size": [
+    128,
+    100
+   ],
+   "prompt": "One soft terracotta brick with rounded corners and one thumb print, seen from the front. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "flame",
+   "file": "assets/flame.png",
+   "size": [
+    80,
+    92
+   ],
+   "prompt": "One clay flame, orange outside, yellow inside. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "ember",
+   "file": "assets/ember.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A round soft glow of orange firelight fading to nothing. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "shine",
+   "file": "assets/shine.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A round soft glow of cream light fading to nothing. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    100,
+    120
+   ],
+   "prompt": "A clay hand with the index finger stretched upward, teal cuff. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "shed",
+   "file": "assets/shed.png",
+   "size": [
+    760,
+    200
+   ],
+   "prompt": "A long wooden shelf board on two posts, seen from the front, empty, room for six cups on it. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "tree",
+   "file": "assets/tree.png",
+   "size": [
+    180,
+    240
+   ],
+   "prompt": "A small round clay tree, teal crown of three balls, brown trunk. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "house",
+   "file": "assets/house.png",
+   "size": [
+    190,
+    170
+   ],
+   "prompt": "A small clay house with a blue-grey roof and one lit window. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A small clay padlock. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "who-0",
+   "file": "assets/who-0.png",
+   "size": [
+    120,
+    160
+   ],
+   "prompt": "Old Kuan of the noodle shop, bust from the front: round face, small moustache, white cap, cream jacket with terracotta apron, friendly and hungry. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "who-1",
+   "file": "assets/who-1.png",
+   "size": [
+    120,
+    160
+   ],
+   "prompt": "Granny Ash, bust from the front: old potter with white hair in a bun, closed smiling eyes, grey-blue jacket, cream apron with ash on it. Only this one thing, transparent background, nothing else.",
+   "ref": "who-0",
+   "refUse": "style"
+  },
+  {
+   "name": "who-2",
+   "file": "assets/who-2.png",
+   "size": [
+    120,
+    160
+   ],
+   "prompt": "Mr Mo who drinks tea, bust from the front: thin old man with a long grey beard, violet jacket, half closed eyes, thoughtful. Only this one thing, transparent background, nothing else.",
+   "ref": "who-0",
+   "refUse": "style"
+  },
+  {
+   "name": "fire-pine",
+   "file": "assets/fire-pine.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "Three pine logs on top of each other with one green needle twig. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "fire-hard",
+   "file": "assets/fire-hard.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A strong flame over two dark crossed hardwood logs. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "fire-shut",
+   "file": "assets/fire-shut.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "The small iron-dark air door of the kiln pushed almost shut, a little grey-violet smoke above it. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "fire-rest",
+   "file": "assets/fire-rest.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A teal tea cup with steam: a day of rest. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "p-heat",
+   "file": "assets/p-heat.png",
+   "size": [
+    22,
+    26
+   ],
+   "prompt": "A tiny flame. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "p-ash",
+   "file": "assets/p-ash.png",
+   "size": [
+    20,
+    20
+   ],
+   "prompt": "A tiny ball of grey ash. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "p-shut",
+   "file": "assets/p-shut.png",
+   "size": [
+    26,
+    24
+   ],
+   "prompt": "A tiny grey-violet puff of smoke. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "p-cool",
+   "file": "assets/p-cool.png",
+   "size": [
+    22,
+    26
+   ],
+   "prompt": "A tiny blue drop. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-menu",
+   "file": "assets/i-menu.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Three short terracotta clay rolls under each other. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A terracotta arrow to the left. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-coin",
+   "file": "assets/i-coin.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A round golden clay coin with a square hole. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-book",
+   "file": "assets/i-book.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A blue-grey book with a cream label and a red dot. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-shop",
+   "file": "assets/i-shop.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A small market stall with a red and cream striped awning. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-trial",
+   "file": "assets/i-trial.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A tiny round kiln with a glowing door. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-show",
+   "file": "assets/i-show.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A golden picture frame with a blue vase in it. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-pupil",
+   "file": "assets/i-pupil.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A young pupil, bust, short dark hair, green jacket. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-swap",
+   "file": "assets/i-swap.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Two terracotta arrows, one to the right, one to the left. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-tick",
+   "file": "assets/i-tick.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A green clay tick. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-clock",
+   "file": "assets/i-clock.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A round cream clock with two hands. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-again",
+   "file": "assets/i-again.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A round arrow in terracotta. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "seal-0",
+   "file": "assets/seal-0.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A square vermilion potter's seal with rounded corners and one cream sign on it: a ring. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "seal-1",
+   "file": "assets/seal-1.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A square vermilion potter's seal with rounded corners and one cream sign on it: a square. Only this one thing, transparent background, nothing else.",
+   "ref": "seal-0",
+   "refUse": "same"
+  },
+  {
+   "name": "seal-2",
+   "file": "assets/seal-2.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A square vermilion potter's seal with rounded corners and one cream sign on it: a triangle. Only this one thing, transparent background, nothing else.",
+   "ref": "seal-0",
+   "refUse": "same"
+  },
+  {
+   "name": "seal-3",
+   "file": "assets/seal-3.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A square vermilion potter's seal with rounded corners and one cream sign on it: a cross. Only this one thing, transparent background, nothing else.",
+   "ref": "seal-0",
+   "refUse": "same"
+  },
+  {
+   "name": "seal-4",
+   "file": "assets/seal-4.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A square vermilion potter's seal with rounded corners and one cream sign on it: three waves. Only this one thing, transparent background, nothing else.",
+   "ref": "seal-0",
+   "refUse": "same"
+  },
+  {
+   "name": "seal-5",
+   "file": "assets/seal-5.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A square vermilion potter's seal with rounded corners and one cream sign on it: a crescent moon. Only this one thing, transparent background, nothing else.",
+   "ref": "seal-0",
+   "refUse": "same"
+  },
+  {
+   "name": "seal-6",
+   "file": "assets/seal-6.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A square vermilion potter's seal with rounded corners and one cream sign on it: three dots. Only this one thing, transparent background, nothing else.",
+   "ref": "seal-0",
+   "refUse": "same"
+  },
+  {
+   "name": "seal-7",
+   "file": "assets/seal-7.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A square vermilion potter's seal with rounded corners and one cream sign on it: a leaf. Only this one thing, transparent background, nothing else.",
+   "ref": "seal-0",
+   "refUse": "same"
+  },
+  {
+   "name": "seal-8",
+   "file": "assets/seal-8.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A square vermilion potter's seal with rounded corners and one cream sign on it: a mountain. Only this one thing, transparent background, nothing else.",
+   "ref": "seal-0",
+   "refUse": "same"
+  },
+  {
+   "name": "seal-9",
+   "file": "assets/seal-9.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A square vermilion potter's seal with rounded corners and one cream sign on it: a fish. Only this one thing, transparent background, nothing else.",
+   "ref": "seal-0",
+   "refUse": "same"
+  },
+  {
+   "name": "seal-10",
+   "file": "assets/seal-10.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A square vermilion potter's seal with rounded corners and one cream sign on it: a small kiln. Only this one thing, transparent background, nothing else.",
+   "ref": "seal-0",
+   "refUse": "same"
+  },
+  {
+   "name": "seal-11",
+   "file": "assets/seal-11.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A square vermilion potter's seal with rounded corners and one cream sign on it: a star of four points. Only this one thing, transparent background, nothing else.",
+   "ref": "seal-0",
+   "refUse": "same"
+  },
+  {
+   "name": "spot-0",
+   "file": "assets/spot-0.png",
+   "size": [
+    200,
+    160
+   ],
+   "prompt": "A soft oval patch of light, orange, very hot, fading to nothing at the edge. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "spot-1",
+   "file": "assets/spot-1.png",
+   "size": [
+    200,
+    160
+   ],
+   "prompt": "A soft oval patch of light, warm red, fading to nothing at the edge. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "spot-2",
+   "file": "assets/spot-2.png",
+   "size": [
+    200,
+    160
+   ],
+   "prompt": "A soft oval patch of light, dull rose, fading to nothing at the edge. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "spot-3",
+   "file": "assets/spot-3.png",
+   "size": [
+    200,
+    160
+   ],
+   "prompt": "A soft oval patch of light, grey violet, fading to nothing at the edge. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "spot-4",
+   "file": "assets/spot-4.png",
+   "size": [
+    200,
+    160
+   ],
+   "prompt": "A soft oval patch of light, cool blue, fading to nothing at the edge. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "bowl-?",
+   "file": "assets/bowl-?.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "Only the empty dusty-rose outline of a bowl: a colour not found yet. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "cup-wet-bare",
+   "file": "assets/cup-wet-bare.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A straight handmade tea cup without a handle, a little uneven. Surface: raw unfired clay, pale brown, matt. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "cup-wet-wood",
+   "file": "assets/cup-wet-wood.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A straight handmade tea cup without a handle, a little uneven. Surface: unfired, dipped in a grey-green powdery glaze, a small green clay leaf pressed on the front. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "cup-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "cup-wet-iron",
+   "file": "assets/cup-wet-iron.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A straight handmade tea cup without a handle, a little uneven. Surface: unfired, dipped in a dull red-brown powdery glaze, a small dark clay nail pressed on the front. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "cup-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "cup-wet-stone",
+   "file": "assets/cup-wet-stone.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A straight handmade tea cup without a handle, a little uneven. Surface: unfired, dipped in a chalk-white powdery glaze, a small grey pebble pressed on the front. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "cup-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "cup-plain",
+   "file": "assets/cup-plain.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A straight handmade tea cup without a handle, a little uneven. Surface: bare biscuit clay, light warm brown, matt. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "cup-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "cup-peach",
+   "file": "assets/cup-peach.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A straight handmade tea cup without a handle, a little uneven. Surface: bare clay with a soft peach-red blush of flame. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "cup-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "cup-bark",
+   "file": "assets/cup-bark.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A straight handmade tea cup without a handle, a little uneven. Surface: dark brown, rough, covered with ash that has run down in thin yellowish streaks like pine bark. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "cup-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "cup-jade",
+   "file": "assets/cup-jade.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A straight handmade tea cup without a handle, a little uneven. Surface: brown clay with thick glassy green drops of melted ash hanging from the lip, the most precious of the unglazed ones. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "cup-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "cup-milk",
+   "file": "assets/cup-milk.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A straight handmade tea cup without a handle, a little uneven. Surface: cloudy milk grey, half matt. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "cup-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "cup-honey",
+   "file": "assets/cup-honey.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A straight handmade tea cup without a handle, a little uneven. Surface: transparent honey yellow, darker where it is thick. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "cup-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "cup-green",
+   "file": "assets/cup-green.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A straight handmade tea cup without a handle, a little uneven. Surface: quiet pale celadon green, soft gloss. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "cup-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "cup-water",
+   "file": "assets/cup-water.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A straight handmade tea cup without a handle, a little uneven. Surface: clear water blue, deep, with fine crackle lines. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "cup-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "cup-tea",
+   "file": "assets/cup-tea.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A straight handmade tea cup without a handle, a little uneven. Surface: tea brown, soft gloss. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "cup-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "cup-black",
+   "file": "assets/cup-black.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A straight handmade tea cup without a handle, a little uneven. Surface: mirror-like lacquer black. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "cup-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "cup-oil",
+   "file": "assets/cup-oil.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A straight handmade tea cup without a handle, a little uneven. Surface: black, covered with fine golden and silvery drops like oil on water. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "cup-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "cup-persimmon",
+   "file": "assets/cup-persimmon.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A straight handmade tea cup without a handle, a little uneven. Surface: glowing persimmon orange-red, glossy. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "cup-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "cup-rust",
+   "file": "assets/cup-rust.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A straight handmade tea cup without a handle, a little uneven. Surface: rough rusty red-brown, dry. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "cup-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "cup-shell",
+   "file": "assets/cup-shell.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A straight handmade tea cup without a handle, a little uneven. Surface: powdery pale pink like the inside of a shell, matt. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "cup-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "cup-blush",
+   "file": "assets/cup-blush.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A straight handmade tea cup without a handle, a little uneven. Surface: white with broad scarlet bands where the flame touched it. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "cup-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "cup-snow",
+   "file": "assets/cup-snow.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A straight handmade tea cup without a handle, a little uneven. Surface: thick snow white, soft gloss, tiny pinholes. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "cup-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "cup-mist",
+   "file": "assets/cup-mist.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A straight handmade tea cup without a handle, a little uneven. Surface: violet mist, streaks of pale lilac and deep blue-violet flowing downward, the rarest of all. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "cup-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "cup-raw",
+   "file": "assets/cup-raw.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A straight handmade tea cup without a handle, a little uneven. Surface: pale, chalky, not fired hot enough. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "cup-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "cup-slump",
+   "file": "assets/cup-slump.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A straight handmade tea cup without a handle, a little uneven. Surface: sunk down and leaning, fired too hot, dark glassy surface. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "cup-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "cup-nameless",
+   "file": "assets/cup-nameless.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A straight handmade tea cup without a handle, a little uneven. Surface: a nondescript grey-olive, a little dull. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "cup-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "cup-crack",
+   "file": "assets/cup-crack.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A straight handmade tea cup without a handle, a little uneven. Surface: reddish clay with one long dark crack from lip to foot. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "cup-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "bowl-wet-bare",
+   "file": "assets/bowl-wet-bare.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A wide bowl on a small foot. Surface: raw unfired clay, pale brown, matt. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "bowl-wet-wood",
+   "file": "assets/bowl-wet-wood.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A wide bowl on a small foot. Surface: unfired, dipped in a grey-green powdery glaze, a small green clay leaf pressed on the front. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "bowl-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "bowl-wet-iron",
+   "file": "assets/bowl-wet-iron.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A wide bowl on a small foot. Surface: unfired, dipped in a dull red-brown powdery glaze, a small dark clay nail pressed on the front. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "bowl-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "bowl-wet-stone",
+   "file": "assets/bowl-wet-stone.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A wide bowl on a small foot. Surface: unfired, dipped in a chalk-white powdery glaze, a small grey pebble pressed on the front. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "bowl-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "bowl-plain",
+   "file": "assets/bowl-plain.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A wide bowl on a small foot. Surface: bare biscuit clay, light warm brown, matt. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "bowl-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "bowl-peach",
+   "file": "assets/bowl-peach.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A wide bowl on a small foot. Surface: bare clay with a soft peach-red blush of flame. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "bowl-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "bowl-bark",
+   "file": "assets/bowl-bark.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A wide bowl on a small foot. Surface: dark brown, rough, covered with ash that has run down in thin yellowish streaks like pine bark. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "bowl-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "bowl-jade",
+   "file": "assets/bowl-jade.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A wide bowl on a small foot. Surface: brown clay with thick glassy green drops of melted ash hanging from the lip, the most precious of the unglazed ones. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "bowl-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "bowl-milk",
+   "file": "assets/bowl-milk.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A wide bowl on a small foot. Surface: cloudy milk grey, half matt. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "bowl-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "bowl-honey",
+   "file": "assets/bowl-honey.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A wide bowl on a small foot. Surface: transparent honey yellow, darker where it is thick. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "bowl-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "bowl-green",
+   "file": "assets/bowl-green.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A wide bowl on a small foot. Surface: quiet pale celadon green, soft gloss. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "bowl-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "bowl-water",
+   "file": "assets/bowl-water.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A wide bowl on a small foot. Surface: clear water blue, deep, with fine crackle lines. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "bowl-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "bowl-tea",
+   "file": "assets/bowl-tea.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A wide bowl on a small foot. Surface: tea brown, soft gloss. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "bowl-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "bowl-black",
+   "file": "assets/bowl-black.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A wide bowl on a small foot. Surface: mirror-like lacquer black. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "bowl-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "bowl-oil",
+   "file": "assets/bowl-oil.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A wide bowl on a small foot. Surface: black, covered with fine golden and silvery drops like oil on water. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "bowl-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "bowl-persimmon",
+   "file": "assets/bowl-persimmon.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A wide bowl on a small foot. Surface: glowing persimmon orange-red, glossy. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "bowl-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "bowl-rust",
+   "file": "assets/bowl-rust.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A wide bowl on a small foot. Surface: rough rusty red-brown, dry. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "bowl-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "bowl-shell",
+   "file": "assets/bowl-shell.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A wide bowl on a small foot. Surface: powdery pale pink like the inside of a shell, matt. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "bowl-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "bowl-blush",
+   "file": "assets/bowl-blush.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A wide bowl on a small foot. Surface: white with broad scarlet bands where the flame touched it. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "bowl-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "bowl-snow",
+   "file": "assets/bowl-snow.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A wide bowl on a small foot. Surface: thick snow white, soft gloss, tiny pinholes. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "bowl-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "bowl-mist",
+   "file": "assets/bowl-mist.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A wide bowl on a small foot. Surface: violet mist, streaks of pale lilac and deep blue-violet flowing downward, the rarest of all. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "bowl-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "bowl-raw",
+   "file": "assets/bowl-raw.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A wide bowl on a small foot. Surface: pale, chalky, not fired hot enough. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "bowl-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "bowl-slump",
+   "file": "assets/bowl-slump.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A wide bowl on a small foot. Surface: sunk down and leaning, fired too hot, dark glassy surface. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "bowl-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "bowl-nameless",
+   "file": "assets/bowl-nameless.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A wide bowl on a small foot. Surface: a nondescript grey-olive, a little dull. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "bowl-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "bowl-crack",
+   "file": "assets/bowl-crack.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A wide bowl on a small foot. Surface: reddish clay with one long dark crack from lip to foot. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "bowl-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "vase-wet-bare",
+   "file": "assets/vase-wet-bare.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round-bellied bottle vase with a narrow neck. Surface: raw unfired clay, pale brown, matt. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "vase-wet-wood",
+   "file": "assets/vase-wet-wood.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round-bellied bottle vase with a narrow neck. Surface: unfired, dipped in a grey-green powdery glaze, a small green clay leaf pressed on the front. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "vase-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "vase-wet-iron",
+   "file": "assets/vase-wet-iron.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round-bellied bottle vase with a narrow neck. Surface: unfired, dipped in a dull red-brown powdery glaze, a small dark clay nail pressed on the front. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "vase-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "vase-wet-stone",
+   "file": "assets/vase-wet-stone.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round-bellied bottle vase with a narrow neck. Surface: unfired, dipped in a chalk-white powdery glaze, a small grey pebble pressed on the front. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "vase-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "vase-plain",
+   "file": "assets/vase-plain.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round-bellied bottle vase with a narrow neck. Surface: bare biscuit clay, light warm brown, matt. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "vase-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "vase-peach",
+   "file": "assets/vase-peach.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round-bellied bottle vase with a narrow neck. Surface: bare clay with a soft peach-red blush of flame. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "vase-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "vase-bark",
+   "file": "assets/vase-bark.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round-bellied bottle vase with a narrow neck. Surface: dark brown, rough, covered with ash that has run down in thin yellowish streaks like pine bark. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "vase-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "vase-jade",
+   "file": "assets/vase-jade.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round-bellied bottle vase with a narrow neck. Surface: brown clay with thick glassy green drops of melted ash hanging from the lip, the most precious of the unglazed ones. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "vase-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "vase-milk",
+   "file": "assets/vase-milk.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round-bellied bottle vase with a narrow neck. Surface: cloudy milk grey, half matt. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "vase-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "vase-honey",
+   "file": "assets/vase-honey.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round-bellied bottle vase with a narrow neck. Surface: transparent honey yellow, darker where it is thick. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "vase-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "vase-green",
+   "file": "assets/vase-green.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round-bellied bottle vase with a narrow neck. Surface: quiet pale celadon green, soft gloss. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "vase-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "vase-water",
+   "file": "assets/vase-water.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round-bellied bottle vase with a narrow neck. Surface: clear water blue, deep, with fine crackle lines. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "vase-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "vase-tea",
+   "file": "assets/vase-tea.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round-bellied bottle vase with a narrow neck. Surface: tea brown, soft gloss. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "vase-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "vase-black",
+   "file": "assets/vase-black.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round-bellied bottle vase with a narrow neck. Surface: mirror-like lacquer black. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "vase-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "vase-oil",
+   "file": "assets/vase-oil.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round-bellied bottle vase with a narrow neck. Surface: black, covered with fine golden and silvery drops like oil on water. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "vase-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "vase-persimmon",
+   "file": "assets/vase-persimmon.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round-bellied bottle vase with a narrow neck. Surface: glowing persimmon orange-red, glossy. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "vase-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "vase-rust",
+   "file": "assets/vase-rust.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round-bellied bottle vase with a narrow neck. Surface: rough rusty red-brown, dry. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "vase-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "vase-shell",
+   "file": "assets/vase-shell.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round-bellied bottle vase with a narrow neck. Surface: powdery pale pink like the inside of a shell, matt. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "vase-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "vase-blush",
+   "file": "assets/vase-blush.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round-bellied bottle vase with a narrow neck. Surface: white with broad scarlet bands where the flame touched it. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "vase-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "vase-snow",
+   "file": "assets/vase-snow.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round-bellied bottle vase with a narrow neck. Surface: thick snow white, soft gloss, tiny pinholes. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "vase-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "vase-mist",
+   "file": "assets/vase-mist.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round-bellied bottle vase with a narrow neck. Surface: violet mist, streaks of pale lilac and deep blue-violet flowing downward, the rarest of all. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "vase-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "vase-raw",
+   "file": "assets/vase-raw.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round-bellied bottle vase with a narrow neck. Surface: pale, chalky, not fired hot enough. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "vase-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "vase-slump",
+   "file": "assets/vase-slump.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round-bellied bottle vase with a narrow neck. Surface: sunk down and leaning, fired too hot, dark glassy surface. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "vase-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "vase-nameless",
+   "file": "assets/vase-nameless.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round-bellied bottle vase with a narrow neck. Surface: a nondescript grey-olive, a little dull. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "vase-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "vase-crack",
+   "file": "assets/vase-crack.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A round-bellied bottle vase with a narrow neck. Surface: reddish clay with one long dark crack from lip to foot. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "vase-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "jar-wet-bare",
+   "file": "assets/jar-wet-bare.png",
+   "size": [
+    132,
+    196
+   ],
+   "prompt": "A tall big storage jar with broad shoulders, as high as two cups. Surface: raw unfired clay, pale brown, matt. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "jar-wet-wood",
+   "file": "assets/jar-wet-wood.png",
+   "size": [
+    132,
+    196
+   ],
+   "prompt": "A tall big storage jar with broad shoulders, as high as two cups. Surface: unfired, dipped in a grey-green powdery glaze, a small green clay leaf pressed on the front. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "jar-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "jar-wet-iron",
+   "file": "assets/jar-wet-iron.png",
+   "size": [
+    132,
+    196
+   ],
+   "prompt": "A tall big storage jar with broad shoulders, as high as two cups. Surface: unfired, dipped in a dull red-brown powdery glaze, a small dark clay nail pressed on the front. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "jar-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "jar-wet-stone",
+   "file": "assets/jar-wet-stone.png",
+   "size": [
+    132,
+    196
+   ],
+   "prompt": "A tall big storage jar with broad shoulders, as high as two cups. Surface: unfired, dipped in a chalk-white powdery glaze, a small grey pebble pressed on the front. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "jar-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "jar-plain",
+   "file": "assets/jar-plain.png",
+   "size": [
+    132,
+    196
+   ],
+   "prompt": "A tall big storage jar with broad shoulders, as high as two cups. Surface: bare biscuit clay, light warm brown, matt. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "jar-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "jar-peach",
+   "file": "assets/jar-peach.png",
+   "size": [
+    132,
+    196
+   ],
+   "prompt": "A tall big storage jar with broad shoulders, as high as two cups. Surface: bare clay with a soft peach-red blush of flame. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "jar-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "jar-bark",
+   "file": "assets/jar-bark.png",
+   "size": [
+    132,
+    196
+   ],
+   "prompt": "A tall big storage jar with broad shoulders, as high as two cups. Surface: dark brown, rough, covered with ash that has run down in thin yellowish streaks like pine bark. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "jar-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "jar-jade",
+   "file": "assets/jar-jade.png",
+   "size": [
+    132,
+    196
+   ],
+   "prompt": "A tall big storage jar with broad shoulders, as high as two cups. Surface: brown clay with thick glassy green drops of melted ash hanging from the lip, the most precious of the unglazed ones. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "jar-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "jar-milk",
+   "file": "assets/jar-milk.png",
+   "size": [
+    132,
+    196
+   ],
+   "prompt": "A tall big storage jar with broad shoulders, as high as two cups. Surface: cloudy milk grey, half matt. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "jar-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "jar-honey",
+   "file": "assets/jar-honey.png",
+   "size": [
+    132,
+    196
+   ],
+   "prompt": "A tall big storage jar with broad shoulders, as high as two cups. Surface: transparent honey yellow, darker where it is thick. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "jar-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "jar-green",
+   "file": "assets/jar-green.png",
+   "size": [
+    132,
+    196
+   ],
+   "prompt": "A tall big storage jar with broad shoulders, as high as two cups. Surface: quiet pale celadon green, soft gloss. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "jar-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "jar-water",
+   "file": "assets/jar-water.png",
+   "size": [
+    132,
+    196
+   ],
+   "prompt": "A tall big storage jar with broad shoulders, as high as two cups. Surface: clear water blue, deep, with fine crackle lines. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "jar-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "jar-tea",
+   "file": "assets/jar-tea.png",
+   "size": [
+    132,
+    196
+   ],
+   "prompt": "A tall big storage jar with broad shoulders, as high as two cups. Surface: tea brown, soft gloss. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "jar-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "jar-black",
+   "file": "assets/jar-black.png",
+   "size": [
+    132,
+    196
+   ],
+   "prompt": "A tall big storage jar with broad shoulders, as high as two cups. Surface: mirror-like lacquer black. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "jar-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "jar-oil",
+   "file": "assets/jar-oil.png",
+   "size": [
+    132,
+    196
+   ],
+   "prompt": "A tall big storage jar with broad shoulders, as high as two cups. Surface: black, covered with fine golden and silvery drops like oil on water. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "jar-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "jar-persimmon",
+   "file": "assets/jar-persimmon.png",
+   "size": [
+    132,
+    196
+   ],
+   "prompt": "A tall big storage jar with broad shoulders, as high as two cups. Surface: glowing persimmon orange-red, glossy. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "jar-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "jar-rust",
+   "file": "assets/jar-rust.png",
+   "size": [
+    132,
+    196
+   ],
+   "prompt": "A tall big storage jar with broad shoulders, as high as two cups. Surface: rough rusty red-brown, dry. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "jar-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "jar-shell",
+   "file": "assets/jar-shell.png",
+   "size": [
+    132,
+    196
+   ],
+   "prompt": "A tall big storage jar with broad shoulders, as high as two cups. Surface: powdery pale pink like the inside of a shell, matt. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "jar-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "jar-blush",
+   "file": "assets/jar-blush.png",
+   "size": [
+    132,
+    196
+   ],
+   "prompt": "A tall big storage jar with broad shoulders, as high as two cups. Surface: white with broad scarlet bands where the flame touched it. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "jar-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "jar-snow",
+   "file": "assets/jar-snow.png",
+   "size": [
+    132,
+    196
+   ],
+   "prompt": "A tall big storage jar with broad shoulders, as high as two cups. Surface: thick snow white, soft gloss, tiny pinholes. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "jar-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "jar-mist",
+   "file": "assets/jar-mist.png",
+   "size": [
+    132,
+    196
+   ],
+   "prompt": "A tall big storage jar with broad shoulders, as high as two cups. Surface: violet mist, streaks of pale lilac and deep blue-violet flowing downward, the rarest of all. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "jar-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "jar-raw",
+   "file": "assets/jar-raw.png",
+   "size": [
+    132,
+    196
+   ],
+   "prompt": "A tall big storage jar with broad shoulders, as high as two cups. Surface: pale, chalky, not fired hot enough. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "jar-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "jar-slump",
+   "file": "assets/jar-slump.png",
+   "size": [
+    132,
+    196
+   ],
+   "prompt": "A tall big storage jar with broad shoulders, as high as two cups. Surface: sunk down and leaning, fired too hot, dark glassy surface. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "jar-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "jar-nameless",
+   "file": "assets/jar-nameless.png",
+   "size": [
+    132,
+    196
+   ],
+   "prompt": "A tall big storage jar with broad shoulders, as high as two cups. Surface: a nondescript grey-olive, a little dull. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "jar-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "jar-crack",
+   "file": "assets/jar-crack.png",
+   "size": [
+    132,
+    196
+   ],
+   "prompt": "A tall big storage jar with broad shoulders, as high as two cups. Surface: reddish clay with one long dark crack from lip to foot. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "jar-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "gift-wet-bare",
+   "file": "assets/gift-wet-bare.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A crooked tea bowl shaped by an old man, three clear finger marks pressed into its side. Surface: raw unfired clay, pale brown, matt. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "gift-wet-wood",
+   "file": "assets/gift-wet-wood.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A crooked tea bowl shaped by an old man, three clear finger marks pressed into its side. Surface: unfired, dipped in a grey-green powdery glaze, a small green clay leaf pressed on the front. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "gift-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "gift-wet-iron",
+   "file": "assets/gift-wet-iron.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A crooked tea bowl shaped by an old man, three clear finger marks pressed into its side. Surface: unfired, dipped in a dull red-brown powdery glaze, a small dark clay nail pressed on the front. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "gift-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "gift-wet-stone",
+   "file": "assets/gift-wet-stone.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A crooked tea bowl shaped by an old man, three clear finger marks pressed into its side. Surface: unfired, dipped in a chalk-white powdery glaze, a small grey pebble pressed on the front. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "gift-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "gift-plain",
+   "file": "assets/gift-plain.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A crooked tea bowl shaped by an old man, three clear finger marks pressed into its side. Surface: bare biscuit clay, light warm brown, matt. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "gift-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "gift-peach",
+   "file": "assets/gift-peach.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A crooked tea bowl shaped by an old man, three clear finger marks pressed into its side. Surface: bare clay with a soft peach-red blush of flame. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "gift-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "gift-bark",
+   "file": "assets/gift-bark.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A crooked tea bowl shaped by an old man, three clear finger marks pressed into its side. Surface: dark brown, rough, covered with ash that has run down in thin yellowish streaks like pine bark. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "gift-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "gift-jade",
+   "file": "assets/gift-jade.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A crooked tea bowl shaped by an old man, three clear finger marks pressed into its side. Surface: brown clay with thick glassy green drops of melted ash hanging from the lip, the most precious of the unglazed ones. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "gift-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "gift-milk",
+   "file": "assets/gift-milk.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A crooked tea bowl shaped by an old man, three clear finger marks pressed into its side. Surface: cloudy milk grey, half matt. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "gift-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "gift-honey",
+   "file": "assets/gift-honey.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A crooked tea bowl shaped by an old man, three clear finger marks pressed into its side. Surface: transparent honey yellow, darker where it is thick. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "gift-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "gift-green",
+   "file": "assets/gift-green.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A crooked tea bowl shaped by an old man, three clear finger marks pressed into its side. Surface: quiet pale celadon green, soft gloss. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "gift-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "gift-water",
+   "file": "assets/gift-water.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A crooked tea bowl shaped by an old man, three clear finger marks pressed into its side. Surface: clear water blue, deep, with fine crackle lines. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "gift-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "gift-tea",
+   "file": "assets/gift-tea.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A crooked tea bowl shaped by an old man, three clear finger marks pressed into its side. Surface: tea brown, soft gloss. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "gift-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "gift-black",
+   "file": "assets/gift-black.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A crooked tea bowl shaped by an old man, three clear finger marks pressed into its side. Surface: mirror-like lacquer black. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "gift-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "gift-oil",
+   "file": "assets/gift-oil.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A crooked tea bowl shaped by an old man, three clear finger marks pressed into its side. Surface: black, covered with fine golden and silvery drops like oil on water. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "gift-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "gift-persimmon",
+   "file": "assets/gift-persimmon.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A crooked tea bowl shaped by an old man, three clear finger marks pressed into its side. Surface: glowing persimmon orange-red, glossy. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "gift-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "gift-rust",
+   "file": "assets/gift-rust.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A crooked tea bowl shaped by an old man, three clear finger marks pressed into its side. Surface: rough rusty red-brown, dry. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "gift-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "gift-shell",
+   "file": "assets/gift-shell.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A crooked tea bowl shaped by an old man, three clear finger marks pressed into its side. Surface: powdery pale pink like the inside of a shell, matt. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "gift-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "gift-blush",
+   "file": "assets/gift-blush.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A crooked tea bowl shaped by an old man, three clear finger marks pressed into its side. Surface: white with broad scarlet bands where the flame touched it. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "gift-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "gift-snow",
+   "file": "assets/gift-snow.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A crooked tea bowl shaped by an old man, three clear finger marks pressed into its side. Surface: thick snow white, soft gloss, tiny pinholes. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "gift-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "gift-mist",
+   "file": "assets/gift-mist.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A crooked tea bowl shaped by an old man, three clear finger marks pressed into its side. Surface: violet mist, streaks of pale lilac and deep blue-violet flowing downward, the rarest of all. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "gift-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "gift-raw",
+   "file": "assets/gift-raw.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A crooked tea bowl shaped by an old man, three clear finger marks pressed into its side. Surface: pale, chalky, not fired hot enough. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "gift-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "gift-slump",
+   "file": "assets/gift-slump.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A crooked tea bowl shaped by an old man, three clear finger marks pressed into its side. Surface: sunk down and leaning, fired too hot, dark glassy surface. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "gift-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "gift-nameless",
+   "file": "assets/gift-nameless.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A crooked tea bowl shaped by an old man, three clear finger marks pressed into its side. Surface: a nondescript grey-olive, a little dull. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "gift-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "gift-crack",
+   "file": "assets/gift-crack.png",
+   "size": [
+    132,
+    132
+   ],
+   "prompt": "A crooked tea bowl shaped by an old man, three clear finger marks pressed into its side. Surface: reddish clay with one long dark crack from lip to foot. Seen from the front and slightly from above, so that the mouth is a narrow ellipse, standing on its foot in the middle of the lower edge. Only this one thing, transparent background, nothing else.",
+   "ref": "gift-wet-bare",
+   "refUse": "same"
+  },
+  {
+   "name": "w-wood",
+   "file": "assets/w-wood.png",
+   "size": [
+    104,
+    92
+   ],
+   "prompt": "A bucket of grey wood-ash glaze with a green leaf. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "w-iron",
+   "file": "assets/w-iron.png",
+   "size": [
+    104,
+    92
+   ],
+   "prompt": "A bucket of red-brown iron glaze. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "w-stone",
+   "file": "assets/w-stone.png",
+   "size": [
+    104,
+    92
+   ],
+   "prompt": "A bucket of white feldspar glaze. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "w-row4",
+   "file": "assets/w-row4.png",
+   "size": [
+    104,
+    92
+   ],
+   "prompt": "Four upright bricks in a row, the last one golden. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "w-row5",
+   "file": "assets/w-row5.png",
+   "size": [
+    104,
+    92
+   ],
+   "prompt": "Five upright bricks in a row, the last one golden. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "w-loft",
+   "file": "assets/w-loft.png",
+   "size": [
+    104,
+    92
+   ],
+   "prompt": "Three shelves above each other, the top one golden. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "w-cones",
+   "file": "assets/w-cones.png",
+   "size": [
+    104,
+    92
+   ],
+   "prompt": "Three thin cream clay cones side by side, the second bent, the third bent right over. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "w-brick",
+   "file": "assets/w-brick.png",
+   "size": [
+    104,
+    92
+   ],
+   "prompt": "A piece of thick red brick wall. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "w-pupil",
+   "file": "assets/w-pupil.png",
+   "size": [
+    104,
+    92
+   ],
+   "prompt": "A young pupil, bust, short dark hair, green jacket. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "w-name",
+   "file": "assets/w-name.png",
+   "size": [
+    104,
+    92
+   ],
+   "prompt": "A square vermilion seal with three cream dots. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "w-saggar",
+   "file": "assets/w-saggar.png",
+   "size": [
+    104,
+    92
+   ],
+   "prompt": "A big lidded firing box of light clay. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "w-rebuild",
+   "file": "assets/w-rebuild.png",
+   "size": [
+    104,
+    92
+   ],
+   "prompt": "A new terracotta kiln with a glowing door. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "plate-main",
+   "file": "assets/plate-main.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "An empty wide button of vermilion clay, pillow-like, one shallow thumb print. Nine-slice: corners 30 px. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "plate-quiet",
+   "file": "assets/plate-quiet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in light apricot clay. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-on",
+   "file": "assets/plate-on.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in golden yellow clay, lit up: chosen. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-round",
+   "file": "assets/plate-round.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A round button of pale cream clay. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-sheet",
+   "file": "assets/plate-sheet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A big sheet of cream clay rolled flat, soft uneven edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-card",
+   "file": "assets/plate-card.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat plate of light brown clay. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-slip",
+   "file": "assets/plate-slip.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A small cream paper slip of clay, held by one red round pin at the top. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-slip2",
+   "file": "assets/plate-slip2.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same slip without the pin. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-tag",
+   "file": "assets/plate-tag.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A long dark plum strip with round ends for light writing. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-slot",
+   "file": "assets/plate-slot.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A shallow dark hollow pressed into the clay. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  }
+ ]
+}

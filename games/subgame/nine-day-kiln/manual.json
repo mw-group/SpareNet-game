@@ -1,0 +1,119 @@
+{
+ "en": {
+  "goal": "Load an old wood kiln, choose what burns on each of nine days, and find all seventeen colours it can give.",
+  "steps": [
+   "Tap an empty place to stand a pot there. The front, on the left, is hotter and full of ash; the back is cooler and clean; upper levels are hotter.",
+   "Choose a fire and tap the days. Pine heats slowly and leaves ash, hardwood heats fast, less air makes the fire smoky, rest cools it down.",
+   "Seal the door. The kiln goes on burning when you leave, and it waits when it is done.",
+   "Rub the bricks away, front to back, and see what came out. The tag of a pot tells you what was missing for the next colour.",
+   "Guests pay double for the colour on their slip. The rest goes on the stall. The money buys glazes, levels and rows."
+  ],
+  "controls": [
+   {
+    "input": "Tap or drag / click or drag / arrow keys and Enter / d-pad or stick and A",
+    "does": "Stand pots, choose fires, press buttons"
+   },
+   {
+    "input": "Drag across several places or days",
+    "does": "Fill them all with the same pot or fire"
+   },
+   {
+    "input": "1, 2, 3, 4",
+    "does": "Choose a fire; on a day, set it at once"
+   },
+   {
+    "input": "Swipe the bricks / Enter or Space / A",
+    "does": "Open the kiln"
+   },
+   {
+    "input": "Menu button / Esc / Y",
+    "does": "Menu"
+   }
+  ],
+  "tips": [
+   "Nothing here is luck. The same pots and the same fire always give the same colours.",
+   "Change one thing per firing, or you won't know which one did it.",
+   "From the fourth pot of one colour the stall pays half, last firing included.",
+   "Hardwood on the first two days cracks some of the front pots.",
+   "The small kiln fires one cup in 25 seconds, for two coins."
+  ]
+ },
+ "ja": {
+  "goal": "古い薪窯に器をならべ、九日間の火を決めて焼きます。ぜんぶで十七の色を見つけましょう。",
+  "steps": [
+   "あいている所を押すと、器が入ります。左が手前で、熱くて灰が多い所。奥は涼しくて灰が少なく、上の段ほど熱くなります。",
+   "火をえらんで、日を押します。松はゆっくり熱くなり灰が多め、堅い薪はすぐ熱くなり、空気をしぼると火がこもり、休むと冷えます。",
+   "窯をとじます。閉じて出かけても火は燃えつづけ、焼けたら待っていてくれます。",
+   "手前かられんがをなでて外します。札のうらに、あと何が足りなければ別の色になるかが書いてあります。",
+   "お客の札の色は倍の値で売れます。残りは店先へ。お金で釉や段や奥行きがふえます。"
+  ],
+  "controls": [
+   {
+    "input": "押す、なぞる / クリック / 矢印キーとEnter / 十字キーかスティックとA",
+    "does": "器を置く、火をえらぶ、ボタンを押す"
+   },
+   {
+    "input": "いくつもの場所や日をなぞる",
+    "does": "同じ器や同じ火をまとめて入れる"
+   },
+   {
+    "input": "1、2、3、4",
+    "does": "火をえらぶ。日の上ならすぐ入る"
+   },
+   {
+    "input": "れんがをなでる / Enter、スペース / A",
+    "does": "窯をひらく"
+   },
+   {
+    "input": "メニュー / Esc / Y",
+    "does": "メニュー"
+   }
+  ],
+  "tips": [
+   "運はありません。同じならべ方と同じ火なら、いつも同じ色になります。",
+   "一度に変えるのは一つだけ。二つ変えると、どちらのせいか分かりません。",
+   "同じ色は四つ目から半値。前の窯のぶんも数えます。",
+   "はじめの二日に堅い薪を使うと、手前の器がいくつか割れます。",
+   "小さな窯なら、二文と二十五秒で湯のみを一つためせます。"
+  ]
+ },
+ "zh": {
+  "goal": "往老柴窑里摆坯，排好九天的火，把它能烧出的十七种颜色都找出来。",
+  "steps": [
+   "点空格子，摆上坯。左边是前排，热，灰多；后排凉，灰少；越往上越热。",
+   "选一种火，再点日子。松柴热得慢，灰多；硬柴热得快；闭风让火闷着；歇一天会凉下来。",
+   "封窑。关掉游戏火也在烧，烧好了就在那儿等你。",
+   "从前往后抹掉砖，看烧成了什么。每件的牌子背面写着，差一点什么就是另一种颜色。",
+   "客人纸条上的颜色付双倍，其余的摆在摊上卖。钱用来买釉、加层、加深窑。"
+  ],
+  "controls": [
+   {
+    "input": "点、拖 / 鼠标点、拖 / 方向键和回车 / 十字键或摇杆，A 确定",
+    "does": "摆坯，选火，按按钮"
+   },
+   {
+    "input": "在几个格子或几天上划过去",
+    "does": "一次填上同一种坯或同一种火"
+   },
+   {
+    "input": "1、2、3、4",
+    "does": "选火；停在某一天上时直接填"
+   },
+   {
+    "input": "抹砖 / 回车或空格 / A",
+    "does": "开窑"
+   },
+   {
+    "input": "菜单按钮 / Esc / Y",
+    "does": "菜单"
+   }
+  ],
+  "tips": [
+   "这里没有运气。同样的摆法、同样的火，烧出来永远一样。",
+   "一窑只改一样，改两样就不知道是哪一样起的作用。",
+   "同一种颜色从第四件起半价，上一窑卖的也算在内。",
+   "头两天烧硬柴，前排有几件会裂。",
+   "小试窑两文钱、二十五秒，能先试一只杯。"
+  ]
+ }
+}

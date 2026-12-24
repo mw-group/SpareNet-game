@@ -1,0 +1,6 @@
+{
+  "sign": { "from": "mochiypop", "to": "sign.ttf" },
+  "sign-zh": { "from": "zcoolkuaile", "to": "sign-zh.ttf" },
+  "body": { "from": "notosanssc", "to": "body.ttf", "weight": 600, "extra": "×°" },
+  "body-ja": { "from": "rocknroll", "to": "body-ja.ttf", "extra": "×°" }
+}
