@@ -949,4 +949,8 @@ export const ja: Texts = {
   'board.earlierTakes': 'これまでのもの',
   'board.useThisOne': 'これを使う',
   'board.useOldIsFree': '戻すのに費用はかかりません。ゲームをビルドし直すだけです。',
+  'board.retryFromHere': 'このステップからやり直す',
+  'board.retryKeeps': 'すでに終わったステップはそのまま使います。作り直しも追加料金もありません。',
+  'board.pictures': '画像（{n} 枚）',
+  'board.sounds': 'サウンド（{n} 個）',
 };

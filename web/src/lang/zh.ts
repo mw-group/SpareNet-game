@@ -949,4 +949,8 @@ export const zh: Texts = {
   'board.earlierTakes': '以前的版本',
   'board.useThisOne': '用回这一版',
   'board.useOldIsFree': '换回旧版不花钱，只是把游戏再构建一次。',
+  'board.retryFromHere': '从这一步重试',
+  'board.retryKeeps': '前面做好的步骤会沿用，不再重做，也不再收费。',
+  'board.pictures': '图片（{n} 张）',
+  'board.sounds': '声音（{n} 个）',
 };

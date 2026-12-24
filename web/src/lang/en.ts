@@ -948,6 +948,10 @@ export const en = {
   'board.earlierTakes': 'Earlier takes',
   'board.useThisOne': 'Use this one',
   'board.useOldIsFree': 'Going back costs nothing; the game is only built again.',
+  'board.retryFromHere': 'Try again from this step',
+  'board.retryKeeps': 'The steps already done are kept: they are not made again and not charged again.',
+  'board.pictures': 'Pictures ({n})',
+  'board.sounds': 'Sounds ({n})',
 };
 
 export type Key = keyof typeof en;

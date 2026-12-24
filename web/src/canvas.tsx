@@ -3,7 +3,7 @@
 // stand above blocks of cards, and which cards are joined. The surface itself is React Flow.
 // On a narrow screen the same cards are shown one under the other instead, because a canvas is no use on a phone.
 
-import { Background, Controls, Handle, MiniMap, Position, ReactFlow, type Edge, type Node as FlowNode, type NodeChangeset, type NodeProps, type ReactFlowInstance } from '@xyflow/react';
+import { Background, Controls, Handle, MarkerType, MiniMap, Position, ReactFlow, type Edge, type Node as FlowNode, type NodeChangeset, type NodeProps, type ReactFlowInstance } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { Wand2 } from 'lucide-react';
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -12,8 +12,10 @@ import { useBoards, type Place } from './store/board';
 import { cx } from './ui';
 
 export type Tone = 'wait' | 'now' | 'done' | 'bad';
-export interface CanvasNode { id: string; x: number; y: number; w: number; h: number; content: ReactNode; tone?: Tone }
-export interface CanvasEdge { from: string; to: string; tone?: 'wait' | 'now' | 'done' }
+/** `back` puts a card behind the others (a frame around a group of cards); `fixed` keeps it where the layout put it. */
+export interface CanvasNode { id: string; x: number; y: number; w: number; h: number; content: ReactNode; tone?: Tone; back?: boolean; fixed?: boolean }
+/** A line runs from the right side of a card to the left side of the next; with `down` from its bottom to the top of the next. */
+export interface CanvasEdge { from: string; to: string; tone?: 'wait' | 'now' | 'done'; down?: boolean }
 export interface CanvasTitle { id: string; x: number; y: number; text: string }
 
 /** Put this class on the part of a card it can be dragged by; the rest of the card stays free for reading and pressing. */
@@ -38,14 +40,16 @@ function useNarrow(): boolean {
   return narrow;
 }
 
-type CardData = { content: ReactNode; tone: Tone; w: number; h: number };
+type CardData = { content: ReactNode; tone: Tone; w: number; h: number; back: boolean };
 const end = '!h-px !w-px !min-h-0 !min-w-0 !border-0 !bg-transparent';
 const Card = memo(function Card({ id, data }: NodeProps<FlowNode<CardData>>) {
   return (
-    <div data-node={id} style={{ width: data.w, height: data.h }} className={cx('overflow-hidden rounded-xl border bg-card text-ink shadow-lg shadow-black/20 transition-colors duration-500', BORDER[data.tone])}>
+    <div data-node={id} style={{ width: data.w, height: data.h }} className={cx('overflow-hidden rounded-xl border text-ink transition-colors duration-500', data.back ? 'border-dashed bg-card/40' : 'bg-card shadow-lg shadow-black/20', BORDER[data.tone])}>
       <Handle id="l" type="target" position={Position.Left} isConnectable={false} className={end} />
+      <Handle id="t" type="target" position={Position.Top} isConnectable={false} className={end} />
       {data.content}
       <Handle id="r" type="source" position={Position.Right} isConnectable={false} className={end} />
+      <Handle id="b" type="source" position={Position.Bottom} isConnectable={false} className={end} />
     </div>
   );
 });
@@ -70,18 +74,22 @@ export function Canvas({ id, nodes, edges, titles = [], className }: { id: strin
   const flowNodes = useMemo((): FlowNode[] => [
     ...(free ? [] : titles.map((x): FlowNode => ({ id: 'title:' + x.id, type: 'title', position: { x: x.x, y: x.y }, data: { text: x.text }, draggable: false, selectable: false, connectable: false, width: 300, height: 36 }))),
     ...nodes.map((n): FlowNode => ({
-      id: n.id, type: 'card', position: moving[n.id] ?? saved[n.id] ?? { x: n.x, y: n.y }, width: n.w, height: n.h, measured: { width: n.w, height: n.h }, draggable: true, dragHandle: '.' + GRIP, connectable: false,
-      data: { content: n.content, tone: n.tone ?? 'wait', w: n.w, h: n.h } satisfies CardData,
+      id: n.id, type: 'card', position: moving[n.id] ?? saved[n.id] ?? { x: n.x, y: n.y }, width: n.w, height: n.h, measured: { width: n.w, height: n.h }, draggable: !n.fixed, dragHandle: '.' + GRIP, connectable: false, zIndex: n.back ? 0 : 1,
+      data: { content: n.content, tone: n.tone ?? 'wait', w: n.w, h: n.h, back: !!n.back } satisfies CardData,
       // Size and line ends are given, not measured, so the canvas can draw at once and a card can be dragged at once.
       handles: [
         { id: 'l', type: 'target', position: Position.Left, x: 0, y: n.h / 2, width: 1, height: 1 },
         { id: 'r', type: 'source', position: Position.Right, x: n.w, y: n.h / 2, width: 1, height: 1 },
+        { id: 't', type: 'target', position: Position.Top, x: n.w / 2, y: 0, width: 1, height: 1 },
+        { id: 'b', type: 'source', position: Position.Bottom, x: n.w / 2, y: n.h, width: 1, height: 1 },
       ],
     })),
   ], [nodes, titles, saved, moving, free]);
 
   const flowEdges = useMemo((): Edge[] => edges.map((e) => ({
-    id: e.from + '>' + e.to, source: e.from, target: e.to, sourceHandle: 'r', targetHandle: 'l', animated: e.tone === 'now', focusable: false, selectable: false,
+    id: e.from + '>' + e.to, source: e.from, target: e.to, sourceHandle: e.down ? 'b' : 'r', targetHandle: e.down ? 't' : 'l', type: e.down ? 'smoothstep' : 'default', animated: e.tone === 'now', focusable: false, selectable: false,
+    // The arrow head says which way the work goes.
+    markerEnd: { type: MarkerType.ArrowClosed, color: LINE[e.tone ?? 'wait'], width: 18, height: 18 },
     style: { stroke: LINE[e.tone ?? 'wait'], strokeWidth: 1.5, opacity: e.tone === 'done' ? 0.55 : 1, strokeDasharray: e.tone === 'wait' || !e.tone ? '4 6' : undefined },
   })), [edges]);
 
@@ -106,7 +114,7 @@ export function Canvas({ id, nodes, edges, titles = [], className }: { id: strin
   useEffect(() => { if (count > last.current && last.current > 0) setTimeout(whole, 50); last.current = count; }, [count, whole]);
 
   if (narrow) {
-    return <div className={cx('space-y-3', className)} data-canvas="list">{nodes.map((n) => <div key={n.id} data-node={n.id} className={cx('overflow-hidden rounded-xl border bg-card', BORDER[n.tone ?? 'wait'])}>{n.content}</div>)}</div>;
+    return <div className={cx('space-y-3', className)} data-canvas="list">{nodes.filter((n) => !n.back).map((n) => <div key={n.id} data-node={n.id} className={cx('overflow-hidden rounded-xl border bg-card', BORDER[n.tone ?? 'wait'])}>{n.content}</div>)}</div>;
   }
   return (
     <div data-canvas="free" className={cx('overflow-hidden rounded-2xl border border-line', className)}>

@@ -1,7 +1,8 @@
 // The workbench of one game: everything that was done to make it, laid out on a canvas the creator can move
-// around. Each run (the first generation, then every change) is a row of cards from the creator's words to the
-// build; the game itself and its review stand at the end of the first row. The cards stand in blocks, one per
-// step, with the same gaps everywhere. The program itself is never shown, only what was done to it.
+// around. The first generation takes three rows: the words, the design and the art list; under them the pictures
+// and the sounds, which are made side by side, each group in its own frame; under those the program, the build,
+// the game itself and its review. Every later change is one short row below. Lines with arrow heads show the
+// order. The program itself is never shown, only what was done to it.
 
 import { Check, CircleAlert, CircleDashed, Code2, Hammer, Lightbulb, Loader, MessageSquareText, Music, Palette, Pencil, Play, RefreshCw, Send, ShieldCheck, Undo2, Volume2, type LucideIcon } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -37,6 +38,8 @@ const GAP = 40, BLOCK = 140, TITLE = 60;
 const CARD = { ask: { w: 300, h: 220 }, plan: { w: 360, h: 420 }, art: { w: 340, h: 420 }, code: { w: 340, h: 300 }, build: { w: 340, h: 300 }, review: { w: 300, h: 240 } };
 const TILE = { w: 160, h: 170 }, SOUND = { w: 260, h: 56 };
 const TILES_WIDE = 3 * TILE.w + 2 * GAP;
+// A frame stands around the pictures, another around the sounds: PAD inside its border, HEAD for its name.
+const PAD = 24, HEAD = 44, PICTURES_WIDE = 4, SOUNDS_WIDE = 2;
 const active = (r: Run) => r.status === 'queued' || r.status === 'running';
 
 /** How far a run is: the tone of each of its four stages. */
@@ -125,6 +128,11 @@ export function BoardPage({ id }: { id: string }) {
     try { await api(`/studio/games/${id}/redo`, what); setShown(null); setTurn((n) => n + 1); }
     catch (e) { toast(errorText(e, t), true); } finally { setBusy(false); }
   }, [id, t]);
+  const retry = useCallback(async () => {
+    setBusy(true);
+    try { await api(`/studio/games/${id}/retry`, {}); setTurn((n) => n + 1); }
+    catch (e) { toast(errorText(e, t), true); } finally { setBusy(false); }
+  }, [id, t]);
   const submit = useCallback(async () => {
     try { await api(`/studio/games/${id}/submit`, {}); toast(t('studio.sentForReview')); setTurn((n) => n + 1); } catch (e) { toast(errorText(e, t), true); }
   }, [id, t]);
@@ -156,17 +164,8 @@ export function BoardPage({ id }: { id: string }) {
       return { run, index, tone, first, failed, listed, wanted, sounds };
     });
 
-    // The blocks from left to right. The block of pictures and sounds is left out when no run has any.
-    const anyTiles = rows.some((r) => r.wanted.length + r.sounds.length > 0);
-    const X = { ask: 0, plan: 0, art: 0, tiles: 0, code: 0, build: 0, play: 0, review: 0 };
-    X.plan = X.ask + CARD.ask.w + BLOCK;
-    X.art = X.plan + CARD.plan.w + BLOCK;
-    X.tiles = X.art + CARD.art.w + BLOCK;
-    X.code = anyTiles ? X.tiles + TILES_WIDE + BLOCK : X.tiles;
-    X.build = X.code + CARD.code.w + BLOCK;
-    X.play = X.build + CARD.build.w + BLOCK;
     const [gw, gh] = game.screen, playW = gw >= gh ? 560 : 320, playH = Math.round((playW * gh) / gw) + 49;
-    X.review = X.play + playW + BLOCK;
+    const step = (w: number) => w + BLOCK;
 
     const lastRun = board.jobs[board.jobs.length - 1];
     let y = 0;
@@ -174,6 +173,28 @@ export function BoardPage({ id }: { id: string }) {
       const k = `r${run.id}-`;
       const line = (from: string, to: string) => { const target = nodes.find((n) => n.id === k + to); edges.push({ from: k + from, to: k + to, tone: target?.tone === 'done' ? 'done' : target?.tone === 'now' ? 'now' : 'wait' }); };
       const small = first ? 0 : 1;
+      // Where the cards of this run stand. The first run: three rows. A change: one row.
+      const frames = first && wanted.length + sounds.length > 0;
+      const picturesTall = HEAD + Math.ceil(wanted.length / PICTURES_WIDE) * (TILE.h + GAP) - GAP + 2 * PAD, picturesWide = PICTURES_WIDE * (TILE.w + GAP) - GAP + 2 * PAD;
+      const soundsTall = HEAD + Math.ceil(sounds.length / SOUNDS_WIDE) * (SOUND.h + GAP / 2) - GAP / 2 + 2 * PAD, soundsWide = SOUNDS_WIDE * (SOUND.w + GAP) - GAP + 2 * PAD;
+      const bandY = y + CARD.plan.h + BLOCK, bandTall = frames ? Math.max(wanted.length ? picturesTall : 0, sounds.length ? soundsTall : 0) : 0;
+      const soundsX = wanted.length ? step(picturesWide) : 0;
+      const lowY = first ? bandY + (frames ? bandTall + BLOCK : 0) : y;
+      const X = { ask: 0, plan: step(CARD.ask.w), art: step(CARD.ask.w) + step(CARD.plan.w), tiles: 0, code: 0, build: 0, play: 0, review: 0 };
+      X.tiles = X.art + step(CARD.art.w);
+      X.code = first ? 0 : wanted.length + sounds.length > 0 ? X.tiles + step(TILES_WIDE) : X.tiles;
+      X.build = X.code + step(CARD.code.w);
+      X.play = X.build + step(CARD.build.w);
+      X.review = X.play + step(playW);
+      const canRetry = first && run.id === lastRun.id && run.status === 'failed' && !working;
+      // What went wrong, on the card of the step it went wrong in, with the way to go on from there.
+      const fault = (stage: (typeof STAGES)[number]) => tone[stage] === 'bad' && (
+        <div className="mt-3">
+          <div className="text-err" data-run-error>{t(ERROR_TEXT[run.error ?? ''] ?? 'studio.theGenerationFailedNothing')}</div>
+          {canRetry && <Button kind="primary" size="sm" className="mt-2" data-action="retry" disabled={busy} onClick={() => void retry()}><RefreshCw size={15} />{t('board.retryFromHere')}</Button>}
+          {canRetry && <p className="mt-1.5 text-xs text-mute">{t('board.retryKeeps')}</p>}
+        </div>
+      );
 
       nodes.push({ id: k + 'ask', x: X.ask, y, ...CARD.ask, tone: 'done', content: (
         <>
@@ -200,6 +221,7 @@ export function BoardPage({ id }: { id: string }) {
                 <Fact label={t('board.controls')}>{plan.actions.length ? plan.actions.map((a) => a.does).filter(Boolean).join(' / ') : null}</Fact>
               </>
             )}
+            {fault('plan')}
           </Body>
         </>
       ) });
@@ -218,15 +240,20 @@ export function BoardPage({ id }: { id: string }) {
                 {wanted.length === 0 && <div className="mt-1 text-mute">{t('board.drawnWithShapes')}</div>}
               </>
             )}
+            {fault('art')}
           </Body>
         </>
       ) });
       line('plan', 'art');
 
-      // Pictures in a grid of three, the sounds in two columns under them.
+      // The first run: the pictures in a frame, the sounds in a frame beside it. A change: its few pictures and sounds in the row.
+      const tileTone: Tone = tone.code !== 'wait' ? 'done' : tone.art === 'bad' ? 'bad' : listed && tone.art === 'now' ? 'now' : 'wait';
+      if (frames && wanted.length) nodes.push({ id: k + 'pictures', x: 0, y: bandY, w: picturesWide, h: picturesTall, tone: tileTone, back: true, fixed: true, content: <div className="px-4 pt-3 text-[15px] font-medium text-dim">{t('board.pictures', { n: wanted.length })}</div> });
+      if (frames && sounds.length) nodes.push({ id: k + 'sounds', x: soundsX, y: bandY, w: soundsWide, h: soundsTall, tone: tileTone, back: true, fixed: true, content: <div className="px-4 pt-3 text-[15px] font-medium text-dim">{t('board.sounds', { n: sounds.length })}</div> });
+      const wide = first ? PICTURES_WIDE : 3;
       wanted.forEach((item, i) => {
         const ready = !!made('image', item.name), bad = failed.has(item.name);
-        nodes.push({ id: `${k}img-${item.name}`, x: X.tiles + (i % 3) * (TILE.w + GAP), y: y + Math.floor(i / 3) * (TILE.h + GAP), ...TILE, tone: ready ? 'done' : bad ? 'bad' : tone.art === 'now' ? 'now' : 'wait', content: (
+        nodes.push({ id: `${k}img-${item.name}`, x: (first ? PAD : X.tiles) + (i % wide) * (TILE.w + GAP), y: (first ? bandY + HEAD + PAD : y) + Math.floor(i / wide) * (TILE.h + GAP), ...TILE, tone: ready ? 'done' : bad ? 'bad' : tone.art === 'now' ? 'now' : 'wait', content: (
           <button type="button" data-tile="image" disabled={!ready} onClick={() => open('image', item)} className={cx(GRIP, 'flex h-full w-full flex-col text-left')}>
             <span className="flex min-h-0 flex-1 items-center justify-center bg-soft">
               {ready ? <img src={file(`img/${item.name}.png`)} alt={item.name} className="fade-in max-h-full max-w-full object-contain" /> : bad ? <CircleAlert size={22} className="text-err" /> : <CircleDashed size={22} className="text-mute" />}
@@ -238,7 +265,7 @@ export function BoardPage({ id }: { id: string }) {
       const imagesTall = Math.ceil(wanted.length / 3) * (TILE.h + GAP);
       sounds.forEach((item, i) => {
         const a = made('sound', item.name);
-        nodes.push({ id: `${k}snd-${item.name}`, x: X.tiles + (i % 2) * (SOUND.w + GAP), y: y + imagesTall + Math.floor(i / 2) * (SOUND.h + GAP / 2), ...SOUND, tone: a ? 'done' : tone.art === 'now' ? 'now' : 'wait', content: (
+        nodes.push({ id: `${k}snd-${item.name}`, x: (first ? soundsX + PAD : X.tiles) + (i % 2) * (SOUND.w + GAP), y: (first ? bandY + HEAD + PAD : y + imagesTall) + Math.floor(i / 2) * (SOUND.h + GAP / 2), ...SOUND, tone: a ? 'done' : tone.art === 'now' ? 'now' : 'wait', content: (
           <div className={cx(GRIP, 'flex h-full items-center gap-2 px-2')} data-tile="sound">
             <button type="button" aria-label={t('board.listen')} title={item.prompt} disabled={!a} onClick={() => a && listen(a.file)}
               className={cx('inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full', a ? 'bg-pri-s text-pri hover:bg-pri hover:text-pri-ink' : 'bg-soft text-mute')}>{a?.kind === 'music' ? <Music size={15} /> : <Volume2 size={15} />}</button>
@@ -252,34 +279,45 @@ export function BoardPage({ id }: { id: string }) {
       const tilesTall = Math.max(0, imagesTall + Math.ceil(sounds.length / 2) * (SOUND.h + GAP / 2) - (sounds.length ? GAP / 2 : GAP));
       const tiles = nodes.filter((n) => n.id.startsWith(k + 'img-') || n.id.startsWith(k + 'snd-')).map((n) => n.id.slice(k.length));
 
-      nodes.push({ id: k + 'code', x: X.code, y, ...CARD.code, tone: tone.code, content: (
+      nodes.push({ id: k + 'code', x: X.code, y: lowY, ...CARD.code, tone: tone.code, content: (
         <>
           <Head icon={Code2} title={t('common.program')} tone={tone.code} />
           <Body>
             {tone.code === 'wait' ? <Waiting text={t('board.notYet')} /> : <Lines run={run} steps={['code']} />}
             {run.id === lastRun.id && game.playable && !working && <Button size="sm" className="mt-3" data-action="change-program" onClick={() => askBox.current?.focus()}><Pencil size={15} />{t('board.changeProgram')}</Button>}
+            {fault('code')}
           </Body>
         </>
       ) });
-      nodes.push({ id: k + 'build', x: X.build, y, ...CARD.build, tone: tone.build, content: (
+      nodes.push({ id: k + 'build', x: X.build, y: lowY, ...CARD.build, tone: tone.build, content: (
         <>
           <Head icon={Hammer} title={t('studio.build')} tone={tone.build} />
           <Body>
             {tone.build === 'now' && <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-line"><div className="calm-bar h-full w-2/5 rounded-full bg-pri" /></div>}
             {tone.build === 'wait' ? <Waiting text={t('board.notYet')} /> : <Lines run={run} steps={['build']} />}
-            {run.status === 'failed' && <div className="mt-2 text-err" data-run-error>{t(ERROR_TEXT[run.error ?? ''] ?? 'studio.theGenerationFailedNothing')}</div>}
+            {fault('build')}
           </Body>
         </>
       ) });
-      for (const tile of tiles) { line('art', tile); edges.push({ from: k + tile, to: k + 'code', tone: tone.code === 'wait' ? 'wait' : 'done' }); }
-      if (tiles.length === 0) line('art', 'code');
+      const after: CanvasEdge['tone'] = tone.code === 'wait' ? 'wait' : 'done';
+      if (frames) {
+        // Both groups start from the art list and both lead into the program: they are made at the same time.
+        for (const group of [wanted.length ? 'pictures' : '', sounds.length ? 'sounds' : ''].filter(Boolean)) {
+          edges.push({ from: k + 'art', to: k + group, tone: tileTone === 'bad' ? 'wait' : tileTone, down: true });
+          edges.push({ from: k + group, to: k + 'code', tone: after, down: true });
+        }
+      } else if (first) edges.push({ from: k + 'art', to: k + 'code', tone: after, down: true });
+      else {
+        for (const tile of tiles) { line('art', tile); edges.push({ from: k + tile, to: k + 'code', tone: after }); }
+        if (tiles.length === 0) line('art', 'code');
+      }
       line('code', 'build');
 
-      let tall = Math.max(small ? CARD.ask.h : CARD.plan.h, CARD.code.h, tilesTall);
+      let tall = first ? lowY - y + CARD.code.h : Math.max(CARD.ask.h, CARD.code.h, tilesTall);
       if (index === 0) {
         // The game and its review belong to the whole board, so they stand at the end of the first row; the newest build leads to them.
         const ready = game.playable && lastRun.status !== 'running';
-        nodes.push({ id: 'play', x: X.play, y, w: playW, h: playH, tone: ready ? 'done' : 'wait', content: (
+        nodes.push({ id: 'play', x: X.play, y: lowY, w: playW, h: playH, tone: ready ? 'done' : 'wait', content: (
           <>
             <Head icon={Play} title={t('studio.tryIt')} tone={ready ? 'done' : 'wait'} right={ready ? <button type="button" className="text-xs text-pri hover:underline" onClick={() => navigate('/g/' + game.id)}>{t('board.openGamePage')}</button> : null} />
             <div className={cx(OWN_WHEEL, 'nodrag h-[calc(100%-49px)] bg-black')}>
@@ -291,7 +329,7 @@ export function BoardPage({ id }: { id: string }) {
         edges.push({ from: `r${lastRun.id}-build`, to: 'play', tone: ready ? 'done' : 'wait' });
         const reviewable = game.playable && !working && (game.status === 'draft' || game.status === 'rejected' || game.status === 'unlisted');
         const reviewTone = game.status === 'listed' ? 'done' : game.status === 'review' ? 'now' : game.status === 'rejected' ? 'bad' : 'wait';
-        nodes.push({ id: 'review', x: X.review, y, ...CARD.review, tone: reviewTone, content: (
+        nodes.push({ id: 'review', x: X.review, y: lowY, ...CARD.review, tone: reviewTone, content: (
           <>
             <Head icon={ShieldCheck} title={t('board.review')} tone={reviewTone} />
             <Body>
@@ -303,17 +341,13 @@ export function BoardPage({ id }: { id: string }) {
           </>
         ) });
         edges.push({ from: 'play', to: 'review', tone: reviewTone === 'bad' ? 'wait' : reviewTone });
-        tall = Math.max(tall, playH);
+        tall = Math.max(tall, lowY - y + playH);
       }
       y += tall + BLOCK;
     }
 
-    const name = (id: keyof typeof X, text: string) => titles.push({ id, x: X[id], y: -TITLE, text });
-    name('ask', t('board.idea')); name('plan', t('studio.plan')); name('art', t('studio.artAndSound'));
-    if (anyTiles) name('tiles', t('board.assets'));
-    name('code', t('common.program')); name('build', t('studio.build')); name('play', t('studio.tryIt')); name('review', t('board.review'));
     return { nodes, edges, titles };
-  }, [board, lang, t, file, listen, submit, working, open]);
+  }, [board, lang, t, file, listen, submit, working, open, busy, retry]);
 
   if (!board) {
     if (!error) return <Empty>{t('common.loading')}</Empty>;
@@ -339,7 +373,7 @@ export function BoardPage({ id }: { id: string }) {
           <Button size="sm" onClick={() => navigate('/studio/games')}>{t('common.myGames')}</Button>
         </div>
       </div>
-      <Canvas id={'game:' + id} nodes={nodes} edges={edges} titles={titles} className="min-h-0 flex-1" />
+      <Canvas id={'game2:' + id} nodes={nodes} edges={edges} titles={titles} className="min-h-0 flex-1" />
       <form className="flex items-end gap-2" onSubmit={(e) => { e.preventDefault(); void send(); }}>
         <textarea ref={askBox} value={ask} onChange={(e) => setAsk(e.target.value)} rows={1} maxLength={2000} disabled={working || busy || !board.game.playable} data-board-ask
           onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(); } }}
