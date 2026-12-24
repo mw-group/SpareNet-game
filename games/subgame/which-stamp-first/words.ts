@@ -19,6 +19,7 @@ export const WORDS: Record<string, Line> = {
   whole: ['Which one is whole? It came last', 'まるごと見えるのは？それが最後', '哪枚是完整的？它最后盖'],
   left: ['# to go', 'あと#つ', '还有 # 枚'],
   off: ['# squares are off', 'あと#マスちがう', '还差 # 格'],
+  beside: ['All right, only moved a little', '絵は合ってる。ぜんぶ少しずれただけ', '图案全对，只是整张偏了'],
   off1: ['One square is off', 'あと1マスちがう', '还差 1 格'],
   tooMany: ['One stays out. Peel one off first', '一つはあまる。先にはがして', '有一枚用不上，先揭掉一枚'],
   peel: ['Peel off', 'はがす', '揭掉'],

@@ -28,6 +28,12 @@ export function picture(hand: Stamp[], puts: Put[]): number[] {
 }
 /** Which stamps lie on a square, from the top down. */
 export const under = (hand: Stamp[], puts: Put[], c: number): number[] => puts.filter((p) => squares(hand[p.i], p).includes(c)).map((p) => p.i).reverse();
+/** The same picture, but moved a little. */
+export function shifted(a: number[], b: number[]): boolean {
+  const at = (p: number[], x: number, y: number): number => x < 0 || y < 0 || x >= SIZE || y >= SIZE ? -1 : p[y * SIZE + x];
+  for (let dy = 1 - SIZE; dy < SIZE; dy++) for (let dx = 1 - SIZE; dx < SIZE; dx++) if ((dx || dy) && a.some((v) => v >= 0)) { let same = true; for (let y = 1 - SIZE; y < 2 * SIZE && same; y++) for (let x = 1 - SIZE; x < 2 * SIZE && same; x++) same = at(a, x, y) === at(b, x + dx, y + dy); if (same) return true; }
+  return false;
+}
 export const off = (a: number[], b: number[]): number[] => a.flatMap((v, i) => (v === b[i] ? [] : [i]));
 
 /** Two ways are the same when every stamp stands on the same place and of two that touch the same one is on top. Equal stamps count as one kind. */

@@ -6,7 +6,7 @@ import { clamp, easeIn, easeInOut, easeOut, L, Panel, Stage } from './kit';
 import { LIFTS, ONLY, SAMPLES } from './levels';
 import { music, showHelp, Who } from './pieces';
 import { blots, load, next, open, store } from './progress';
-import { keyOf, off, picture, SIZE, under, type Sample } from './rules';
+import { keyOf, off, shifted, picture, SIZE, under, type Sample } from './rules';
 import { hear, knock } from './sounds';
 import { CHAPTERS, CHAT, INK, SEEN, SHAPE } from './words';
 
@@ -102,8 +102,10 @@ export function playScene(ctx: Ctx, job?: Job): void {
     if (!bad.length) { win(); return; }
     tries++;
     hear(ctx, 'nope');
-    bad.forEach((c, k) => { const a = s.pic('bad', LEFT + 36 + (c % SIZE) * CELL, TOP - 36 - Math.floor(c / SIZE) * CELL, L.over + 3, 1.1); a.visible = false; crosses.push(a); void s.run(0.12, (q) => { if (a.alive) { a.visible = true; a.scaleX = a.scaleY = 1.5 - 0.4 * q; } }, 0.25 + k * 0.02); });
-    talk(bad.length === 1 ? s.say('off1') : s.say('off', bad.length), INKS[0]);
+    // The whole picture only lies beside its place: that is said, and nothing is crossed out.
+    const beside = shifted(desk.picture, goal);
+    if (!beside) bad.forEach((c, k) => { const a = s.pic('bad', LEFT + 36 + (c % SIZE) * CELL, TOP - 36 - Math.floor(c / SIZE) * CELL, L.over + 3, 1.1); a.visible = false; crosses.push(a); void s.run(0.12, (q) => { if (a.alive) { a.visible = true; a.scaleX = a.scaleY = 1.5 - 0.4 * q; } }, 0.25 + k * 0.02); });
+    talk(beside ? s.say('beside') : bad.length === 1 ? s.say('off1') : s.say('off', bad.length), INKS[0]);
     ctx.platform.event('level_fail', { level: n + 1, off: bad.length });
     if (tries >= 3 && !told) void s.wait(1.5).then(() => { if (over) return; told = true; tell(); });
   };
