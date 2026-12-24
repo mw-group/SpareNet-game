@@ -25,6 +25,19 @@ const SHARE = {
   '09': [{ rpg: 5, adventure: 5 }, 'long hand-drawn roguelike healing pixel'],
   '10': [{ arpg: 5, sandbox: 5 }, '3d coop survival physics long'],
 };
+/** The second hundred: numbers 11 to 20 of each thread. `tag:n` = at least n of the ten games. */
+const SHARE2 = {
+  '01': [{ puzzle: 5, arcade: 5 }, 'match:2 merge:2 under-1:2 pixel:2 tower-defense physics'],
+  '02': [{ party: 4, dressup: 4, educational: 2 }, 'multi:3 online:2 match merge funny'],
+  '03': [{ arpg: 5, strategy: 5 }, 'tower-defense:2 roguelike:2 survival coop online 3d'],
+  '04': [{ adventure: 5, simulation: 5 }, 'idle:2 survival:2 pixel clicker realistic'],
+  '05': [{ runner: 5, sports: 5 }, 'online:2 under-1:2 multi coop realistic physics'],
+  '06': [{ racing: 5, sandbox: 5 }, 'coop:2 online multi survival 3d physics realistic'],
+  '07': [{ horror: 4, rhythm: 4, educational: 2 }, 'survival:2 realistic:2 pixel multi coop'],
+  '08': [{ raising: 4, casual: 5, educational: 1 }, 'clicker:2 idle:2 merge:2 match:2'],
+  '09': [{ shooter: 5, board: 5 }, 'roguelike:2 online:2 pixel:2 multi tower-defense duo'],
+  '10': [{ action: 5, rpg: 5 }, 'roguelike:2 pixel:2 survival coop under-1 3d'],
+};
 
 const listed = new Map([...readFileSync(join(here, '../../../server/seed.ts'), 'utf8').matchAll(/^ {2}\{ id: '([^']+)', title: '((?:[^'\\]|\\.)*)'/gm)].map((m) => [m[1], m[2].replace(/\\'/g, "'")]));
 const files = readdirSync(here).filter((f) => /^\d{4}-.+\.md$/.test(f)).sort();
@@ -90,13 +103,13 @@ for (const [what, key] of [['id', (g) => g.id], ...['en', 'ja', 'zh'].map((l) =>
 }
 for (const g of games) for (const [id, title] of listed) if (title.toLowerCase() === g.title?.en?.toLowerCase()) faults.push([g.file, `same title as our game ${id}`]);
 
-for (const [t, [share, tags]] of Object.entries(SHARE)) {
+for (const [part, shares] of [['', SHARE], ['b', SHARE2]]) for (const [t, [share, tags]] of Object.entries(shares)) {
   if (want.length > 2 || !t.startsWith(want)) continue;
-  const mine = games.filter((g) => g.no.startsWith(t));
-  console.log(`${t}: ${mine.length} of 10 written`);
+  const mine = games.filter((g) => g.no.startsWith(t) && (+g.no.slice(2) > 10) === !!part);
+  console.log(`${t}${part}: ${mine.length} of 10 written`);
   if (mine.length < 10) continue;
   for (const [cat, n] of Object.entries(share)) { const have = mine.filter((g) => g.category === cat).length; if (have !== n) faults.push([t, `${have} games in ${cat}, ${n} are wanted`]); }
-  for (const tag of tags.split(' ')) if (!mine.some((g) => g.tags?.includes(tag))) faults.push([t, `the tag ${tag} is not used`]);
+  for (const [tag, least = 1] of tags.split(' ').map((x) => x.split(':'))) { const have = mine.filter((g) => g.tags?.includes(tag)).length; if (have < +least) faults.push([t, `the tag ${tag} is used ${have} times, ${least} are wanted`]); }
   const small = mine.filter((g) => g.scope === 'small').length; if (small < 4) faults.push([t, `${small} small games, at least 4 are wanted`]);
 }
 
@@ -105,7 +118,7 @@ for (const [f, why] of shown) console.log(`${f}: ${why}`);
 console.log(`${games.filter((g) => g.no.startsWith(want)).length} games read, ${shown.length} faults`);
 
 if (index) {
-  const lines = ['# 100 款新游戏的提示词', '', `用户 12-24 要求写下并保留，只写不做。写法见 [要求.md](要求.md)。现有 ${games.length} 款。这一页由 \`node check.mjs --index\` 生成。`, '',
+  const lines = [`# ${games.length} 款新游戏的提示词`, '', `用户 12-24 要求写下并保留，只写不做。写法见 [要求.md](要求.md)。编号后两位 01–10 是第一批，11–20 是第二批。这一页由 \`node check.mjs --index\` 生成。`, '',
     '规模：小 = 后台有希望直接生成；中 = 要人盯着做；大 = 要分几次做。', ''];
   const zh = { arcade: '街机', action: '动作', shooter: '射击', puzzle: '益智', runner: '跑酷', racing: '竞速', sports: '体育', strategy: '策略', rpg: '角色扮演 RPG', arpg: '动作角色扮演 ARPG', adventure: '冒险', simulation: '模拟经营', board: '棋牌桌游', rhythm: '音乐节奏', dressup: '换装', raising: '养成', horror: '恐怖', sandbox: '沙盒', party: '派对', educational: '教育', casual: '休闲' };
   // The first sentences of the pitch, as many as fit into about 75 characters.
