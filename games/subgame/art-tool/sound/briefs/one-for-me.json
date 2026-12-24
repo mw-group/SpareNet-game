@@ -1,0 +1,140 @@
+{
+ "game": "one-for-me",
+ "about": "A small sweet shop, one long day. One looks at a jar for a while, eats one sweet, and the whole jar comes tumbling down in neat groups. Tidy, warm, a little cheeky.",
+ "zh": "替你尝一颗：糖果铺的一天",
+ "music": [
+  {
+   "name": "day",
+   "seconds": 19,
+   "mood": "LOOP. Morning and noon in the shop: light, unhurried, somebody is humming to themselves while tidying up. Leaves much room for the falling sweets.",
+   "zh": "白天的铺子"
+  },
+  {
+   "name": "dusk",
+   "seconds": 19,
+   "mood": "LOOP. The shop towards evening: the same calm, a little fonder, the light is low.",
+   "zh": "傍晚的铺子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "crunch",
+   "seconds": 0.32,
+   "when": "often",
+   "does": "A hard sweet is bitten. The one sound that must be a pleasure every time.",
+   "zh": "咔吱"
+  },
+  {
+   "name": "land",
+   "seconds": 0.18,
+   "when": "many times",
+   "does": "A sweet lands on another; the game plays it at different heights.",
+   "zh": "落下"
+  },
+  {
+   "name": "chime",
+   "seconds": 0.8,
+   "when": "often",
+   "does": "A group of three or more goes into the bag; the game raises it step by step along a long chain, so it must sound good after itself.",
+   "zh": "凑成一拨"
+  },
+  {
+   "name": "bag",
+   "seconds": 0.2,
+   "when": "many times in a row",
+   "does": "A sweet slides into paper.",
+   "zh": "进袋"
+  },
+  {
+   "name": "tie",
+   "seconds": 1,
+   "when": "at the end of a jar",
+   "does": "A ribbon is pulled tight: done.",
+   "zh": "系绳"
+  },
+  {
+   "name": "gold",
+   "seconds": 2,
+   "when": "at the end of a jar",
+   "does": "Gold paper: better than needed.",
+   "zh": "金纸"
+  },
+  {
+   "name": "oops",
+   "seconds": 1.2,
+   "when": "often",
+   "does": "Ate too many. Funny, not a punishment.",
+   "zh": "吃多了"
+  },
+  {
+   "name": "star",
+   "seconds": 1.1,
+   "when": "often",
+   "does": "A star.",
+   "zh": "星"
+  },
+  {
+   "name": "give",
+   "seconds": 1.5,
+   "when": "rarely",
+   "does": "A big gift is handed over, something nice comes back.",
+   "zh": "送礼"
+  },
+  {
+   "name": "paper",
+   "seconds": 0.4,
+   "when": "rarely",
+   "does": "Wrapping paper is chosen.",
+   "zh": "包装纸"
+  },
+  {
+   "name": "chalk",
+   "seconds": 0.25,
+   "when": "often",
+   "does": "A number is written.",
+   "zh": "写数"
+  },
+  {
+   "name": "tea",
+   "seconds": 0.6,
+   "when": "now and then",
+   "does": "A sip, and one bite is taken back.",
+   "zh": "反悔的茶"
+  },
+  {
+   "name": "shake",
+   "seconds": 0.8,
+   "when": "often",
+   "does": "A jar is filled again from above.",
+   "zh": "装回去"
+  },
+  {
+   "name": "phone",
+   "seconds": 1.1,
+   "when": "rarely",
+   "does": "The old telephone in the shop: grandpa.",
+   "zh": "电话"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.16,
+   "when": "on every button",
+   "does": "A finger on glass.",
+   "zh": "按钮"
+  },
+  {
+   "name": "move",
+   "seconds": 0.09,
+   "when": "often",
+   "does": "The choice moves on.",
+   "zh": "移动"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.4,
+   "when": "now and then",
+   "does": "Not this one.",
+   "zh": "不行"
+  }
+ ]
+}

@@ -1,0 +1,1166 @@
+{
+ "style": "Boiled sweets and smooth toy-like figures: clean rounded shapes without outlines, soft even shading from the upper left, glossy where it is glass or sugar. Clear strong colours: cherry red, cream, mint, honey yellow. No text, no numbers, no logo, no border.",
+ "items": [
+  {
+   "name": "s-R",
+   "file": "assets/s-R.png",
+   "size": [
+    216,
+    216
+   ],
+   "prompt": "One sweet, filling the square: a round cherry of red glass with a small green stalk and leaf. It must be told from the others by its shape alone, at the size of a fingernail. Only this object, no people, no scenery."
+  },
+  {
+   "name": "s-O",
+   "file": "assets/s-O.png",
+   "size": [
+    216,
+    216
+   ],
+   "prompt": "One sweet, filling the square: an orange slice, half a disc with the round side down, of orange glass with pale segment lines. It must be told from the others by its shape alone, at the size of a fingernail. Only this object, no people, no scenery."
+  },
+  {
+   "name": "s-Y",
+   "file": "assets/s-Y.png",
+   "size": [
+    216,
+    216
+   ],
+   "prompt": "One sweet, filling the square: a lemon-yellow diamond of glass with rounded points. It must be told from the others by its shape alone, at the size of a fingernail. Only this object, no people, no scenery."
+  },
+  {
+   "name": "s-G",
+   "file": "assets/s-G.png",
+   "size": [
+    216,
+    216
+   ],
+   "prompt": "One sweet, filling the square: a green mint leaf of glass with pale veins, leaning to the right. It must be told from the others by its shape alone, at the size of a fingernail. Only this object, no people, no scenery."
+  },
+  {
+   "name": "s-B",
+   "file": "assets/s-B.png",
+   "size": [
+    216,
+    216
+   ],
+   "prompt": "One sweet, filling the square: a rounded square of blue glass with tiny white grains of salt. It must be told from the others by its shape alone, at the size of a fingernail. Only this object, no people, no scenery."
+  },
+  {
+   "name": "s-P",
+   "file": "assets/s-P.png",
+   "size": [
+    216,
+    216
+   ],
+   "prompt": "One sweet, filling the square: a bunch of six violet glass grapes with a small leaf. It must be told from the others by its shape alone, at the size of a fingernail. Only this object, no people, no scenery."
+  },
+  {
+   "name": "s-H",
+   "file": "assets/s-H.png",
+   "size": [
+    216,
+    216
+   ],
+   "prompt": "One sweet, filling the square: a cream-white block of nougat with brown almonds in it, matt, not glass. It must be told from the others by its shape alone, at the size of a fingernail. Only this object, no people, no scenery."
+  },
+  {
+   "name": "s-N",
+   "file": "assets/s-N.png",
+   "size": [
+    216,
+    216
+   ],
+   "prompt": "One sweet, filling the square: a black-brown wrinkled round sweet, scalloped edge, with pale creases. It must be told from the others by its shape alone, at the size of a fingernail. Only this object, no people, no scenery."
+  },
+  {
+   "name": "wall0",
+   "file": "assets/wall0.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "Striped wallpaper, wide upright stripes in two close tints, one soft beam of sunlight falling from the upper left; mint, early morning. Calm: things stand in front of it. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "wall1",
+   "file": "assets/wall1.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "Striped wallpaper, wide upright stripes in two close tints, one soft beam of sunlight falling from the upper left; mint and lemon, forenoon. Calm: things stand in front of it. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "wall2",
+   "file": "assets/wall2.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "Striped wallpaper, wide upright stripes in two close tints, one soft beam of sunlight falling from the upper left; peach, afternoon. Calm: things stand in front of it. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "wall3",
+   "file": "assets/wall3.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "Striped wallpaper, wide upright stripes in two close tints, one soft beam of sunlight falling from the upper left; rose, late afternoon. Calm: things stand in front of it. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "wall4",
+   "file": "assets/wall4.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "Striped wallpaper, wide upright stripes in two close tints, one soft beam of sunlight falling from the upper left; dusky pink and apricot, closing time. Calm: things stand in front of it. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "counter",
+   "file": "assets/counter.png",
+   "size": [
+    1440,
+    480
+   ],
+   "prompt": "The front of a shop counter from the left to the right edge: cream top, below it a scalloped cream awning edge on cherry red. Only this object, no people, no scenery."
+  },
+  {
+   "name": "shelf",
+   "file": "assets/shelf.png",
+   "size": [
+    1400,
+    80
+   ],
+   "prompt": "A long cream wall shelf with a red front edge, seen straight from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "jar-4x5",
+   "file": "assets/jar-4x5.png",
+   "size": [
+    514,
+    684
+   ],
+   "prompt": "The back half of a large clear sweet jar, empty, wide open at the top, straight walls, rounded bottom corners, room for 4 columns and 5 rows of sweets. Very pale blue-white glass, no lid. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "front-4x5",
+   "file": "assets/front-4x5.png",
+   "size": [
+    514,
+    684
+   ],
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "jar-4x6",
+   "file": "assets/jar-4x6.png",
+   "size": [
+    514,
+    796
+   ],
+   "prompt": "The back half of a large clear sweet jar, empty, wide open at the top, straight walls, rounded bottom corners, room for 4 columns and 6 rows of sweets. Very pale blue-white glass, no lid. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "front-4x6",
+   "file": "assets/front-4x6.png",
+   "size": [
+    514,
+    796
+   ],
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "jar-4x7",
+   "file": "assets/jar-4x7.png",
+   "size": [
+    483,
+    854
+   ],
+   "prompt": "The back half of a large clear sweet jar, empty, wide open at the top, straight walls, rounded bottom corners, room for 4 columns and 7 rows of sweets. Very pale blue-white glass, no lid. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "front-4x7",
+   "file": "assets/front-4x7.png",
+   "size": [
+    483,
+    854
+   ],
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "jar-4x8",
+   "file": "assets/jar-4x8.png",
+   "size": [
+    431,
+    854
+   ],
+   "prompt": "The back half of a large clear sweet jar, empty, wide open at the top, straight walls, rounded bottom corners, room for 4 columns and 8 rows of sweets. Very pale blue-white glass, no lid. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "front-4x8",
+   "file": "assets/front-4x8.png",
+   "size": [
+    431,
+    854
+   ],
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "jar-4x9",
+   "file": "assets/jar-4x9.png",
+   "size": [
+    390,
+    854
+   ],
+   "prompt": "The back half of a large clear sweet jar, empty, wide open at the top, straight walls, rounded bottom corners, room for 4 columns and 9 rows of sweets. Very pale blue-white glass, no lid. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "front-4x9",
+   "file": "assets/front-4x9.png",
+   "size": [
+    390,
+    854
+   ],
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "jar-5x5",
+   "file": "assets/jar-5x5.png",
+   "size": [
+    626,
+    684
+   ],
+   "prompt": "The back half of a large clear sweet jar, empty, wide open at the top, straight walls, rounded bottom corners, room for 5 columns and 5 rows of sweets. Very pale blue-white glass, no lid. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "front-5x5",
+   "file": "assets/front-5x5.png",
+   "size": [
+    626,
+    684
+   ],
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "jar-5x6",
+   "file": "assets/jar-5x6.png",
+   "size": [
+    626,
+    796
+   ],
+   "prompt": "The back half of a large clear sweet jar, empty, wide open at the top, straight walls, rounded bottom corners, room for 5 columns and 6 rows of sweets. Very pale blue-white glass, no lid. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "front-5x6",
+   "file": "assets/front-5x6.png",
+   "size": [
+    626,
+    796
+   ],
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "jar-5x7",
+   "file": "assets/jar-5x7.png",
+   "size": [
+    587,
+    854
+   ],
+   "prompt": "The back half of a large clear sweet jar, empty, wide open at the top, straight walls, rounded bottom corners, room for 5 columns and 7 rows of sweets. Very pale blue-white glass, no lid. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "front-5x7",
+   "file": "assets/front-5x7.png",
+   "size": [
+    587,
+    854
+   ],
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "jar-5x8",
+   "file": "assets/jar-5x8.png",
+   "size": [
+    522,
+    854
+   ],
+   "prompt": "The back half of a large clear sweet jar, empty, wide open at the top, straight walls, rounded bottom corners, room for 5 columns and 8 rows of sweets. Very pale blue-white glass, no lid. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "front-5x8",
+   "file": "assets/front-5x8.png",
+   "size": [
+    522,
+    854
+   ],
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "jar-5x9",
+   "file": "assets/jar-5x9.png",
+   "size": [
+    472,
+    854
+   ],
+   "prompt": "The back half of a large clear sweet jar, empty, wide open at the top, straight walls, rounded bottom corners, room for 5 columns and 9 rows of sweets. Very pale blue-white glass, no lid. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "front-5x9",
+   "file": "assets/front-5x9.png",
+   "size": [
+    472,
+    854
+   ],
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "jar-6x5",
+   "file": "assets/jar-6x5.png",
+   "size": [
+    676,
+    632
+   ],
+   "prompt": "The back half of a large clear sweet jar, empty, wide open at the top, straight walls, rounded bottom corners, room for 6 columns and 5 rows of sweets. Very pale blue-white glass, no lid. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "front-6x5",
+   "file": "assets/front-6x5.png",
+   "size": [
+    676,
+    632
+   ],
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "jar-6x6",
+   "file": "assets/jar-6x6.png",
+   "size": [
+    676,
+    734
+   ],
+   "prompt": "The back half of a large clear sweet jar, empty, wide open at the top, straight walls, rounded bottom corners, room for 6 columns and 6 rows of sweets. Very pale blue-white glass, no lid. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "front-6x6",
+   "file": "assets/front-6x6.png",
+   "size": [
+    676,
+    734
+   ],
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "jar-6x7",
+   "file": "assets/jar-6x7.png",
+   "size": [
+    676,
+    836
+   ],
+   "prompt": "The back half of a large clear sweet jar, empty, wide open at the top, straight walls, rounded bottom corners, room for 6 columns and 7 rows of sweets. Very pale blue-white glass, no lid. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "front-6x7",
+   "file": "assets/front-6x7.png",
+   "size": [
+    676,
+    836
+   ],
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "jar-6x8",
+   "file": "assets/jar-6x8.png",
+   "size": [
+    614,
+    854
+   ],
+   "prompt": "The back half of a large clear sweet jar, empty, wide open at the top, straight walls, rounded bottom corners, room for 6 columns and 8 rows of sweets. Very pale blue-white glass, no lid. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "front-6x8",
+   "file": "assets/front-6x8.png",
+   "size": [
+    614,
+    854
+   ],
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "jar-6x9",
+   "file": "assets/jar-6x9.png",
+   "size": [
+    553,
+    854
+   ],
+   "prompt": "The back half of a large clear sweet jar, empty, wide open at the top, straight walls, rounded bottom corners, room for 6 columns and 9 rows of sweets. Very pale blue-white glass, no lid. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "front-6x9",
+   "file": "assets/front-6x9.png",
+   "size": [
+    553,
+    854
+   ],
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "jar-7x5",
+   "file": "assets/jar-7x5.png",
+   "size": [
+    676,
+    560
+   ],
+   "prompt": "The back half of a large clear sweet jar, empty, wide open at the top, straight walls, rounded bottom corners, room for 7 columns and 5 rows of sweets. Very pale blue-white glass, no lid. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "front-7x5",
+   "file": "assets/front-7x5.png",
+   "size": [
+    676,
+    560
+   ],
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "jar-7x6",
+   "file": "assets/jar-7x6.png",
+   "size": [
+    676,
+    647
+   ],
+   "prompt": "The back half of a large clear sweet jar, empty, wide open at the top, straight walls, rounded bottom corners, room for 7 columns and 6 rows of sweets. Very pale blue-white glass, no lid. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "front-7x6",
+   "file": "assets/front-7x6.png",
+   "size": [
+    676,
+    647
+   ],
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "jar-7x7",
+   "file": "assets/jar-7x7.png",
+   "size": [
+    676,
+    734
+   ],
+   "prompt": "The back half of a large clear sweet jar, empty, wide open at the top, straight walls, rounded bottom corners, room for 7 columns and 7 rows of sweets. Very pale blue-white glass, no lid. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "front-7x7",
+   "file": "assets/front-7x7.png",
+   "size": [
+    676,
+    734
+   ],
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "jar-7x8",
+   "file": "assets/jar-7x8.png",
+   "size": [
+    676,
+    821
+   ],
+   "prompt": "The back half of a large clear sweet jar, empty, wide open at the top, straight walls, rounded bottom corners, room for 7 columns and 8 rows of sweets. Very pale blue-white glass, no lid. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "front-7x8",
+   "file": "assets/front-7x8.png",
+   "size": [
+    676,
+    821
+   ],
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "jar-7x9",
+   "file": "assets/jar-7x9.png",
+   "size": [
+    634,
+    854
+   ],
+   "prompt": "The back half of a large clear sweet jar, empty, wide open at the top, straight walls, rounded bottom corners, room for 7 columns and 9 rows of sweets. Very pale blue-white glass, no lid. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "front-7x9",
+   "file": "assets/front-7x9.png",
+   "size": [
+    634,
+    854
+   ],
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "mini1",
+   "file": "assets/mini1.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 1 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini2",
+   "file": "assets/mini2.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 2 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini3",
+   "file": "assets/mini3.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 3 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini4",
+   "file": "assets/mini4.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 4 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini5",
+   "file": "assets/mini5.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 5 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini6",
+   "file": "assets/mini6.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 6 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini7",
+   "file": "assets/mini7.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 7 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini8",
+   "file": "assets/mini8.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 8 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini9",
+   "file": "assets/mini9.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 9 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini10",
+   "file": "assets/mini10.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 10 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini11",
+   "file": "assets/mini11.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 11 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini12",
+   "file": "assets/mini12.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 12 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini13",
+   "file": "assets/mini13.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 13 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini14",
+   "file": "assets/mini14.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 14 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini15",
+   "file": "assets/mini15.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 15 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini16",
+   "file": "assets/mini16.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 16 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini17",
+   "file": "assets/mini17.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 17 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini18",
+   "file": "assets/mini18.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 18 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini19",
+   "file": "assets/mini19.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 19 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini20",
+   "file": "assets/mini20.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 20 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini21",
+   "file": "assets/mini21.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 21 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini22",
+   "file": "assets/mini22.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 22 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini23",
+   "file": "assets/mini23.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 23 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini24",
+   "file": "assets/mini24.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 24 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini25",
+   "file": "assets/mini25.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 25 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini26",
+   "file": "assets/mini26.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 26 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini27",
+   "file": "assets/mini27.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 27 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini28",
+   "file": "assets/mini28.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 28 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini29",
+   "file": "assets/mini29.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 29 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "mini30",
+   "file": "assets/mini30.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "A small sweet jar with a red lid, full of tiny round sweets (jar 30 of the game; the arrangement may be free). Only this object, no people, no scenery."
+  },
+  {
+   "name": "shut",
+   "file": "assets/shut.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "The same small jar in dull mauve, closed, with a cream padlock on it. Only this object, no people, no scenery."
+  },
+  {
+   "name": "empty",
+   "file": "assets/empty.png",
+   "size": [
+    232,
+    300
+   ],
+   "prompt": "The same small jar with a blue lid, empty. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bag0",
+   "file": "assets/bag0.png",
+   "size": [
+    300,
+    340
+   ],
+   "prompt": "An open paper bag for sweets, cream with red stripes, a plain middle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tied0",
+   "file": "assets/tied0.png",
+   "size": [
+    300,
+    340
+   ],
+   "prompt": "The same bag closed with a ribbon bow, cream with red stripes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bag1",
+   "file": "assets/bag1.png",
+   "size": [
+    300,
+    340
+   ],
+   "prompt": "An open paper bag for sweets, mint with green dots, a plain middle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tied1",
+   "file": "assets/tied1.png",
+   "size": [
+    300,
+    340
+   ],
+   "prompt": "The same bag closed with a ribbon bow, mint with green dots. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bag2",
+   "file": "assets/bag2.png",
+   "size": [
+    300,
+    340
+   ],
+   "prompt": "An open paper bag for sweets, yellow with red slanting stripes, a plain middle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tied2",
+   "file": "assets/tied2.png",
+   "size": [
+    300,
+    340
+   ],
+   "prompt": "The same bag closed with a ribbon bow, yellow with red slanting stripes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bag3",
+   "file": "assets/bag3.png",
+   "size": [
+    300,
+    340
+   ],
+   "prompt": "An open paper bag for sweets, pale blue with blue stripes, a plain middle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tied3",
+   "file": "assets/tied3.png",
+   "size": [
+    300,
+    340
+   ],
+   "prompt": "The same bag closed with a ribbon bow, pale blue with blue stripes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bag4",
+   "file": "assets/bag4.png",
+   "size": [
+    300,
+    340
+   ],
+   "prompt": "An open paper bag for sweets, lilac with a violet grid, a plain middle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tied4",
+   "file": "assets/tied4.png",
+   "size": [
+    300,
+    340
+   ],
+   "prompt": "The same bag closed with a ribbon bow, lilac with a violet grid. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bag5",
+   "file": "assets/bag5.png",
+   "size": [
+    300,
+    340
+   ],
+   "prompt": "An open paper bag for sweets, pink with dark hearts, a plain middle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tied5",
+   "file": "assets/tied5.png",
+   "size": [
+    300,
+    340
+   ],
+   "prompt": "The same bag closed with a ribbon bow, pink with dark hearts. Only this object, no people, no scenery."
+  },
+  {
+   "name": "gold",
+   "file": "assets/gold.png",
+   "size": [
+    300,
+    340
+   ],
+   "prompt": "The bag of shining gold paper with a red bow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "xm-calm",
+   "file": "assets/xm-calm.png",
+   "size": [
+    440,
+    460
+   ],
+   "prompt": "Head and shoulders of the child who minds the shop, always the same child: dark bobbed hair with a yellow clip, green shirt, cream apron with one red button; a small smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "xm-glad",
+   "file": "assets/xm-glad.png",
+   "size": [
+    440,
+    460
+   ],
+   "prompt": "Head and shoulders of the child who minds the shop, always the same child: dark bobbed hair with a yellow clip, green shirt, cream apron with one red button; laughing, eyes closed. Only this object, no people, no scenery."
+  },
+  {
+   "name": "xm-full",
+   "file": "assets/xm-full.png",
+   "size": [
+    440,
+    460
+   ],
+   "prompt": "Head and shoulders of the child who minds the shop, always the same child: dark bobbed hair with a yellow clip, green shirt, cream apron with one red button; both cheeks full, chewing, a tiny red crumb at the cheek. Only this object, no people, no scenery."
+  },
+  {
+   "name": "xm-oops",
+   "file": "assets/xm-oops.png",
+   "size": [
+    440,
+    460
+   ],
+   "prompt": "Head and shoulders of the child who minds the shop, always the same child: dark bobbed hair with a yellow clip, green shirt, cream apron with one red button; eyes wide, mouth drawn down: ate too many. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c0",
+   "file": "assets/c0.png",
+   "size": [
+    440,
+    460
+   ],
+   "prompt": "Head and shoulders from the front, big round head, small shoulders: a cheerful neighbour, brown hair in a bun with a yellow comb, orange blouse. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c1",
+   "file": "assets/c1.png",
+   "size": [
+    440,
+    460
+   ],
+   "prompt": "Head and shoulders from the front, big round head, small shoulders: twin children with ginger hair, one in a blue and one in a red shirt, both small enough to fit side by side. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c2",
+   "file": "assets/c2.png",
+   "size": [
+    440,
+    460
+   ],
+   "prompt": "Head and shoulders from the front, big round head, small shoulders: a dentist with moustache, dark hair at the sides, a round mirror on a head band, white coat, looking caught. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c3",
+   "file": "assets/c3.png",
+   "size": [
+    440,
+    460
+   ],
+   "prompt": "Head and shoulders from the front, big round head, small shoulders: a choir teacher with big black curly hair, yellow ear rings, violet dress with a yellow bow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c4",
+   "file": "assets/c4.png",
+   "size": [
+    440,
+    460
+   ],
+   "prompt": "Head and shoulders from the front, big round head, small shoulders: an old chemist, white cap with a green cross, round green glasses, grey hair at the sides, moustache. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c5",
+   "file": "assets/c5.png",
+   "size": [
+    440,
+    460
+   ],
+   "prompt": "Head and shoulders from the front, big round head, small shoulders: a ferryman with a full brown beard and a blue cap with a golden anchor. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c6",
+   "file": "assets/c6.png",
+   "size": [
+    440,
+    460
+   ],
+   "prompt": "Head and shoulders from the front, big round head, small shoulders: a school child with a yellow hat and two black bunches of hair, orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c7",
+   "file": "assets/c7.png",
+   "size": [
+    440,
+    460
+   ],
+   "prompt": "Head and shoulders from the front, big round head, small shoulders: a photographer with dark skin, a red beret and a camera hanging from the neck. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c8",
+   "file": "assets/c8.png",
+   "size": [
+    440,
+    460
+   ],
+   "prompt": "Head and shoulders from the front, big round head, small shoulders: a bride with brown hair, a wreath of small white and pink flowers and a white veil. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c9",
+   "file": "assets/c9.png",
+   "size": [
+    440,
+    460
+   ],
+   "prompt": "Head and shoulders from the front, big round head, small shoulders: a grandfather, bald with white hair at the sides, brown round glasses, white moustache, blue pyjama jacket. Only this object, no people, no scenery."
+  },
+  {
+   "name": "star",
+   "file": "assets/star.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "A star of yellow glass. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sugar",
+   "file": "assets/sugar.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "A red sweet in a pink wrapper. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bite",
+   "file": "assets/bite.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A yellow and red striped wrapped sweet, lying. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bitten",
+   "file": "assets/bitten.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same wrapper, empty and crumpled, dark red. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    180,
+    220
+   ],
+   "prompt": "A white hand with a dark red edge, one finger pointing up. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-pencil",
+   "file": "assets/g-pencil.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A small sign for a button: a yellow pencil with a red end. Simple, readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-loupe",
+   "file": "assets/g-loupe.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A small sign for a button: a red magnifying glass with a wooden handle. Simple, readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-tea",
+   "file": "assets/g-tea.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A small sign for a button: a blue cup of tea on a saucer, two wisps of steam. Simple, readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-board",
+   "file": "assets/g-board.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A small sign for a button: a small slate in a wooden frame with five coloured dots. Simple, readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-empty",
+   "file": "assets/g-empty.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A small sign for a button: an empty sweet jar with a red lid. Simple, readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-redo",
+   "file": "assets/g-redo.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A small sign for a button: a round arrow, dark plum red. Simple, readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-tie",
+   "file": "assets/g-tie.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A small sign for a button: a red bow. Simple, readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-photo",
+   "file": "assets/g-photo.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A small sign for a button: a small camera. Simple, readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-lock",
+   "file": "assets/g-lock.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A small sign for a button: a padlock, dark plum red. Simple, readable at 40 pixels. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    900
+   ],
+   "prompt": "A tall glass jar full of shining coloured glass sweets on a cherry-red counter; beside it a child with dark bobbed hair, a yellow clip and a cream apron, both cheeks full, looking innocent; a gold paper bag with a red bow half filled. Mint striped wallpaper with a beam of morning sun. Free wall at the top for a title. No text."
+  }
+ ]
+}
