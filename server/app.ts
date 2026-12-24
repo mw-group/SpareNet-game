@@ -58,9 +58,6 @@ export const SETTINGS: Record<string, { kind: 'text' | 'number'; value: string; 
   run_limit_usd: { kind: 'number', value: '30', min: 0.1, max: 1000 },
   // All generations together stop when our model costs reach this much, in US dollars. Raised by hand when it is reached.
   gen_total_limit_usd: { kind: 'number', value: '10', min: 0, max: 100000 },
-  // The switch for the whole service. 'on': a creator may choose the image model for a game's pictures and cover.
-  // 'off': every game is drawn with shapes in code, whatever its creator chose.
-  gen_pictures: { kind: 'text', value: 'on' },
   invite_credit_usd: { kind: 'number', value: '50', min: 0, max: 10000 },
 };
 const isCategory = (c: string): c is Category => (CATEGORIES as readonly string[]).includes(c);
@@ -144,6 +141,13 @@ const GAME_COLUMNS = `g.*, u.name as creator, u.email as owner_email, (select co
 // cost, and a rough range for the one model call that writes a sound. Nothing here was measured yet.
 /** The steps of a first generation, as gen/pipeline.ts names them. */
 const FLOW_PARTS = ['plan', 'art', 'sound', 'code', 'build'];
+/** Whether a professional sound model is connected. Until one is, every sound comes from the built-in synthesiser. */
+export const SOUND_SERVICE = false;
+/** Where a generation keeps the file of an asset it made: the game and the file in that game's studio folder. */
+const fromStudio = (path: string): { game: string; file: string } | null => {
+  const m = /^studio\/([a-z0-9-]+)\/((?:assets\/[a-z0-9_-]+(?:\/[a-z0-9_-]+)*|cover)\.(?:png|wav))$/.exec(path);
+  return m ? { game: m[1], file: m[2] } : null;
+};
 const REDO_COST = { image: 200_000, soundLow: 100_000, soundHigh: 400_000 };
 /** What a request asked to make again, read from the step it was written down with. */
 function redoOf(step: unknown): { kind: string; name: string; use: number | null } | null {
@@ -636,27 +640,29 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     await logPrompt(db, { gameId: id, userId: u.id, version: 1, jobId: Number(job!.id), source: 'creator', step: 'idea', body: idea }, now);
     // A creator who switched "all by itself" off confirms each step; the worker reads that from the job's notes.
     if (b.auto === false) await db.run(`insert into job_events(job_id, step, code, data, at) values (?, 'flow', 'auto', '{"on":false}', ?)`, job!.id, now);
-    // What the creator chose for this game: pictures from the image model or drawn in code. There is no sound
-    // service yet, so sounds are always synthesised; the choice is kept for when there is one.
-    const chosen = { pictures: b.pictures === true && (await setting('gen_pictures')) === 'on', sound: false };
+    // What the creator chose for this game: the professional models for its pictures and its sounds, or shapes
+    // drawn in code and the built-in synthesiser. Both are on unless switched off. No sound service is connected
+    // yet (SOUND_SERVICE), so sounds are synthesised either way; the choice is kept for when there is one.
+    const chosen = { pictures: b.pictures !== false, sound: b.sound !== false };
     await db.run(`insert into job_events(job_id, step, code, data, at) values (?, 'flow', 'opts', ?, ?)`, job!.id, JSON.stringify(chosen), now);
     return json({ ok: true, id, job: job!.id }, 201);
   }
   // What making a game is likely to cost, shown before the creator starts. From what finished runs did cost once
   // there are a few; until then a rough range that nothing was measured for.
-  // Whether a game's pictures come from the image model: the service's switch, and what its creator chose at the
-  // start. A game from before there was that choice follows the switch alone.
-  const drawsPictures = async (gameId: string): Promise<boolean> => {
-    if ((await setting('gen_pictures')) !== 'on') return false;
+  // Whether a game's pictures and sounds come from the professional models: what its creator chose last, at the
+  // start or later on the workbench. A game from before there was that choice has both on.
+  const choiceOf = async (gameId: string): Promise<{ pictures: boolean; sound: boolean }> => {
     const chose = await db.get(`select e.data from job_events e join jobs j on j.id = e.job_id where j.game_id = ? and e.step = 'flow' and e.code = 'opts' order by e.id desc limit 1`, gameId);
-    return chose ? JSON.parse(String(chose.data)).pictures === true : true;
+    const said = chose ? JSON.parse(String(chose.data)) as { pictures?: unknown; sound?: unknown } : {};
+    return { pictures: said.pictures !== false, sound: said.sound !== false };
   };
+  const drawsPictures = async (gameId: string): Promise<boolean> => (await choiceOf(gameId)).pictures;
   if (is('GET', '/api/studio/estimate')) {
     creator();
     const markup = 1 + Number(await setting('markup_percent')) / 100;
     // The two choices on the start page. Pictures from the image model add to the cost: between a handful and the
-    // most a game may have, and the cover. No sound service is connected yet.
-    const choices = { pictures: (await setting('gen_pictures')) === 'on', sound: false,
+    // most a game may have, and the cover. `soundService` says whether a professional sound model is connected.
+    const choices = { soundService: SOUND_SERVICE,
       picturesLowMicro: Math.ceil(5 * REDO_COST.image * markup), picturesHighMicro: Math.ceil(19 * REDO_COST.image * markup) };
     const done = await db.all(`select cost_micro from jobs where kind = 'generate' and status = 'done' and cost_micro > 0 order by id desc limit 20`);
     if (done.length < 3) return json({ lowMicro: 2_000_000, highMicro: 5_000_000, measured: done.length, choices });
@@ -721,6 +727,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       assets: rows(assets).map((a) => ({ kind: a.kind, name: a.name, file: a.file, placeholder: a.placeholder === true })),
       // Earlier takes of pictures and sounds that were made again, and what making one again is likely to cost.
       old: rows(old).map((o) => ({ kind: o.kind, name: o.name, k: o.k, prompt: o.prompt, file: o.file })),
+      choice: await choiceOf(id), soundService: SOUND_SERVICE,
       redo: { pictures: await drawsPictures(id), imageMicro: Math.ceil(REDO_COST.image * markup), soundLowMicro: Math.ceil(REDO_COST.soundLow * markup), soundHighMicro: Math.ceil(REDO_COST.soundHigh * markup) },
     });
   }
@@ -808,7 +815,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     return json({ ok: true, job: job.id });
   }
   // How the first generation moves from step to step. "auto" switches going on by itself on or off; "pause" stops
-  // before the step that was just announced; "go" starts what it waits before.
+  // before the step that was just announced; "go" starts what it waits before; "opts" changes which models are used.
   if ((m = match('POST', /^\/api\/studio\/games\/([a-z0-9-]+)\/flow$/))) {
     const u = creator();
     const id = m[1], b = await body(req), what = str(b.do, 10);
@@ -818,6 +825,11 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const note = (code: string, data: unknown) => db.run(`insert into job_events(job_id, step, code, data, at) values (?, 'flow', ?, ?, ?)`, job.id, code, JSON.stringify(data), now);
     const waiting = job.status === 'queued' && /^wait:/.test(String(job.step ?? ''));
     if (what === 'auto') await note('auto', { on: b.on !== false });
+    // The professional models switched on or off on the workbench. It counts from the next time a line is made.
+    else if (what === 'opts') {
+      const now = await choiceOf(id);
+      await note('opts', { pictures: typeof b.pictures === 'boolean' ? b.pictures : now.pictures, sound: typeof b.sound === 'boolean' ? b.sound : now.sound });
+    }
     else if (what === 'pause') { need(job.status === 'running', 409, 'not_running', 'Nothing is running that could be stopped.'); await note('pause', {}); }
     else if (what === 'go') {
       need(waiting || job.status === 'running', 409, 'not_waiting', 'This generation is not waiting.');
@@ -890,8 +902,19 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   }
   if (is('GET', '/api/studio/assets')) {
     const u = creator();
-    const rows = await db.all(`select a.id, a.name, a.kind, a.bytes, a.created_at, (select count(*) from game_assets ga where ga.asset_id = a.id) as used from assets a where a.owner_id = ? order by a.id desc`, u.id);
-    return json({ assets: rows });
+    const rows = await db.all(`select a.id, a.name, a.kind, a.path, a.bytes, a.created_at, (select count(*) from game_assets ga where ga.asset_id = a.id) as used,
+      (select g.title from games g where g.id = substr(a.path, 8, instr(substr(a.path, 8), '/') - 1)) as game from assets a where a.owner_id = ? order by a.id desc`, u.id);
+    // Only what a generation made has a file that can be shown; `game` is the game it was made for.
+    return json({ assets: rows.map(({ path, ...a }) => ({ ...a, game: fromStudio(String(path)) ? a.game ?? '' : '', preview: !!fromStudio(String(path)) })) });
+  }
+  // The file of an asset that a generation made, for its owner alone.
+  if ((m = match('GET', /^\/api\/studio\/assets\/(\d+)\/file$/))) {
+    const u = creator();
+    const a = await db.get(`select path from assets where id = ? and owner_id = ?`, Number(m[1]), u.id);
+    const at = a ? fromStudio(String(a.path)) : null;
+    const data = at ? await deps.studioFile?.(at.game, at.file) : null;
+    need(at && data, 404, 'no_file', 'This file does not exist.');
+    return new Response(data as BodyInit, { headers: { 'content-type': /\.wav$/.test(at.file) ? 'audio/wav' : 'image/png', 'cache-control': 'private, max-age=60' } });
   }
 
   // ───── company admin ─────
