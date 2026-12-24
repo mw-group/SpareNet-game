@@ -1,12 +1,13 @@
 // Company admin: review queue, listing, featured row, creators and invitations.
 
-import { ArrowDown, ArrowUp, Ban, Bot, Check, Copy, Eye, EyeOff, MailPlus, Search, ShieldAlert, ShieldCheck, Star, Tags, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Ban, Bot, Check, Copy, Eye, EyeOff, MailPlus, ShieldAlert, ShieldCheck, Star, Tags, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { api, errorText, refreshAll, useApi } from '../api';
 import { CATEGORIES, STATUS_TONE, categoryName, day, statusName, usd, RATINGS, ratingName, type Game, type GameStatus } from '../data';
 import { MAX_TAGS, TagPicker, type Tag } from '../tags';
 import { compact, useT, type T } from '../i18n';
-import { navigate } from '../router';
+import { SearchBox, useList } from '../list';
+import { TrialModal } from './admin-staff';
 import { Button, Card, Cover, Empty, Field, IconButton, Modal, PageHead, Pager, Pill, Select, Stat, Switch, Table, copyText, cx, inputClass, toast, usePaged } from '../ui';
 
 type GameList = { games: Game[] };
@@ -54,6 +55,7 @@ export function ReviewPage() {
   const [reason, setReason] = useState('offtopic');
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
+  const [trying, setTrying] = useState<Game | null>(null);
   const rows = queue.data?.games ?? [];
   const flagged = rows.filter((x) => x.auto && x.auto.verdict !== 'approve').length;
 
@@ -93,7 +95,9 @@ export function ReviewPage() {
         ) : <Waiting from={queue} empty={t('admin.nothingIsWaitingFor')} />}
       </Card>
 
-      {open && (
+      {/* Trying the game takes the place of the review window and gives it back when closed. */}
+      {trying && <TrialModal game={trying} onClose={() => setTrying(null)} />}
+      {open && !trying && (
         <Modal title={open.title} onClose={close} wide
           footer={reject
             ? <><Button onClick={() => setReject(false)}>{t('admin.back')}</Button><Button kind="danger" disabled={busy} onClick={() => decide(false)}><X size={16} />{t('admin.sendBack')}</Button></>
@@ -103,7 +107,7 @@ export function ReviewPage() {
             <div className="min-w-0">
               <div className="text-[13px] text-dim">{categoryName(open.category, t)} · {open.creator} · {day(open.updated)}</div>
               <p className="mt-1">{open.blurb || t('admin.noDescriptionYet')}</p>
-              <Button size="sm" className="mt-2" onClick={() => navigate('/g/' + open.id)}><Eye size={15} />{t('admin.playIt')}</Button>
+              <Button size="sm" className="mt-2" data-action="try" onClick={() => setTrying(open)}><Eye size={15} />{t('admin.playIt')}</Button>
             </div>
           </div>
           <div className={cx('mt-4 flex gap-3 rounded-xl border p-3', !open.auto ? 'border-line bg-soft' : open.auto.verdict === 'approve' ? 'border-ok/40 bg-ok/10' : 'border-err/40 bg-err/10')}>
@@ -131,11 +135,12 @@ export function AllGamesPage() {
   const t = useT();
   const games = useApi<GameList>('/admin/games');
   const [status, setStatus] = useState('all');
-  const [query, setQuery] = useState('');
   const [confirm, setConfirm] = useState<Game | null>(null);
   const [tagging, setTagging] = useState<{ game: Game; tags: Tag[] } | null>(null);
-  const rows = useMemo(() => (games.data?.games ?? []).filter((x) => (status === 'all' || x.status === status) && (x.title + ' ' + x.creator).toLowerCase().includes(query.toLowerCase())), [games.data, status, query]);
-  const paged = usePaged(rows);
+  const [trying, setTrying] = useState<Game | null>(null);
+  const shown = useMemo(() => (games.data?.games ?? []).filter((x) => status === 'all' || x.status === status), [games.data, status]);
+  const list = useList(shown, { text: (x) => x.title + ' ' + x.creator + ' ' + x.id, sort: { title: (x) => x.title, status: (x) => x.status, genre: (x) => x.category, plays: (x) => x.plays, likes: (x) => x.likes } });
+  const rows = list.found, paged = list.paged;
   const act = async (path: string, body: unknown, done?: string) => {
     try { await api(path, body); if (done) toast(done); refreshAll(); } catch (e) { toast(errorText(e, t), true); }
   };
@@ -144,10 +149,7 @@ export function AllGamesPage() {
     <>
       <PageHead title={t('common.allGames')} sub={t('admin.listUnlistAndRecommend')} />
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        <div className="flex h-10 min-w-52 flex-1 items-center gap-2 rounded-[10px] border border-line bg-panel px-3 focus-within:border-pri sm:max-w-xs">
-          <Search size={16} className="text-mute" />
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('admin.searchByTitleOr')} className="w-full bg-transparent outline-none placeholder:text-mute" />
-        </div>
+        <SearchBox value={list.query} onChange={list.setQuery} placeholder={t('admin.searchByTitleOr')} />
         <Select value={status} onChange={setStatus} label={t('common.status')} className="w-48" options={[
           { value: 'all', label: t('common.all') },
           ...(['listed', 'review', 'unlisted', 'rejected', 'draft'] as GameStatus[]).map((s) => ({ value: s, label: statusName(s, t) })),
@@ -156,7 +158,7 @@ export function AllGamesPage() {
       <Card>
         {rows.length ? (
           <>
-            <Table head={<tr><th>{t('common.game')}</th><th>{t('common.status')}</th><th>{t('common.genre')}</th><th>{t('common.tags')}</th><th>{t('common.ageRating')}</th><th className="text-right">{t('common.plays')}</th><th className="text-right">{t('admin.likes')}</th><th>{t('admin.featured')}</th><th /></tr>}>
+            <Table head={<tr>{list.th('title', t('common.game'))}{list.th('status', t('common.status'))}{list.th('genre', t('common.genre'))}<th>{t('common.tags')}</th><th>{t('common.ageRating')}</th>{list.th('plays', t('common.plays'), true)}{list.th('likes', t('admin.likes'), true)}<th>{t('admin.featured')}</th><th /></tr>}>
               {paged.rows.map((x) => (
                 <tr key={x.id}>
                   <td><GameCell game={x} t={t} /></td>
@@ -174,7 +176,7 @@ export function AllGamesPage() {
                   </td>
                   <td>
                     <div className="flex justify-end gap-1">
-                      <Button size="sm" kind="ghost" onClick={() => navigate('/g/' + x.id)}><Eye size={15} />{t('common.open')}</Button>
+                      <Button size="sm" kind="ghost" data-try={x.id} onClick={() => setTrying(x)}><Eye size={15} />{t('admin.playIt')}</Button>
                       {x.status === 'listed' && <Button size="sm" kind="danger" onClick={() => setConfirm(x)}><EyeOff size={15} />{t('admin.unlist')}</Button>}
                       {x.status === 'unlisted' && <Button size="sm" onClick={() => act(`/admin/games/${x.id}/status`, { status: 'listed' }, t('admin.listedAgain'))}>{t('admin.list')}</Button>}
                     </div>
@@ -186,6 +188,7 @@ export function AllGamesPage() {
           </>
         ) : <Waiting from={games} empty={t('admin.noGamesMatch')} />}
       </Card>
+      {trying && <TrialModal game={trying} onClose={() => setTrying(null)} />}
       {confirm && (
         <Modal title={t('admin.unlistThisGame')} onClose={() => setConfirm(null)}
           onSubmit={() => { act(`/admin/games/${confirm.id}/status`, { status: 'unlisted' }, t('admin.unlisted')); setConfirm(null); }}
@@ -244,18 +247,21 @@ export function FeaturedPage() {
 
 // ───────── Creators ─────────
 
-interface Creator { id: string; email: string; name: string; created_at: string; banned_at: string | null; games: number; credit_micro: number; earned_micro: number; markup_percent: number | null }
-interface Invite { code: string; email: string | null; credit_micro: number; created_at: string; used_at: string | null }
+interface Creator { id: string; email: string; name: string; created_at: string; banned_at: string | null; games: number; credit_micro: number | null; earned_micro: number | null; markup_percent: number | null }
+interface Invite { code: string; email: string | null; credit_micro: number | null; created_at: string; used_at: string | null }
 
 export function CreatorsPage() {
   const t = useT();
-  const data = useApi<{ creators: Creator[]; invites: Invite[]; markupPercent: number }>('/admin/creators');
+  const data = useApi<{ creators: Creator[]; invites: Invite[]; markupPercent: number | null }>('/admin/creators');
   const [inviting, setInviting] = useState(false);
   const [email, setEmail] = useState('');
   const [made, setMade] = useState<string | null>(null);
   const people = data.data?.creators ?? [];
   const open = (data.data?.invites ?? []).filter((x) => !x.used_at);
-  const paged = usePaged(people);
+  // Operations gets this list without the money: the server leaves those figures out.
+  const money = data.data?.markupPercent !== null;
+  const list = useList(people, { text: (p) => p.name + ' ' + p.email, sort: { name: (p) => p.name, games: (p) => p.games, credit: (p) => p.credit_micro, earned: (p) => p.earned_micro, since: (p) => p.created_at } });
+  const paged = list.paged;
   const copy = (code: string) => copyText(code, t('admin.codeCopied'));
   const invite = async () => {
     if (email.trim() && !/^\S+@\S+\.\S+$/.test(email.trim())) { toast(t('admin.thatIsNotAn'), true); return; }
@@ -286,27 +292,28 @@ export function CreatorsPage() {
       <PageHead title={t('common.creatorsAndInvites')} sub={t('admin.creatingIsByInvitation')}>
         <Button kind="primary" onClick={() => setInviting(true)}><MailPlus size={17} />{t('admin.inviteACreator')}</Button>
       </PageHead>
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className={cx('grid gap-3', money ? 'sm:grid-cols-3' : 'sm:grid-cols-2')}>
         <Stat label={t('admin.creators')} value={String(people.filter((p) => !p.banned_at).length)} />
         <Stat label={t('admin.invitationsNotUsedYet')} value={String(open.length)} />
-        <Stat label={t('admin.earnedByCreators')} value={usd(people.reduce((s, p) => s + p.earned_micro, 0))} hint={t('admin.n85OfRevenue')} />
+        {money && <Stat label={t('admin.earnedByCreators')} value={usd(people.reduce((s, p) => s + (p.earned_micro ?? 0), 0))} hint={t('admin.n85OfRevenue')} />}
       </div>
-      <Card className="mt-5">
-        {people.length ? (
+      <div className="mt-5 flex"><SearchBox value={list.query} onChange={list.setQuery} placeholder={t('staff.searchNameOrEmail')} /></div>
+      <Card className="mt-4">
+        {list.found.length ? (
           <>
-            <Table head={<tr><th>{t('common.creator')}</th><th>{t('common.status')}</th><th className="text-right">{t('admin.games')}</th><th className="text-right">{t('admin.creditLeft')}</th><th className="text-right">{t('admin.markup')}</th><th className="text-right">{t('common.earned')}</th><th>{t('admin.since')}</th><th /></tr>}>
+            <Table head={<tr>{list.th('name', t('common.creator'))}<th>{t('common.status')}</th>{list.th('games', t('admin.games'), true)}{money && <>{list.th('credit', t('admin.creditLeft'), true)}<th className="text-right">{t('admin.markup')}</th>{list.th('earned', t('common.earned'), true)}</>}{list.th('since', t('admin.since'))}<th /></tr>}>
               {paged.rows.map((p) => (
                 <tr key={p.id}>
                   <td><div className="font-medium">{p.name}</div><div className="text-[13px] text-dim">{p.email}</div></td>
                   <td><Pill tone={p.banned_at ? 'err' : 'ok'}>{p.banned_at ? t('admin.suspended2') : t('admin.active')}</Pill></td>
                   <td className="num text-right">{p.games}</td>
-                  <td className="num text-right">{usd(p.credit_micro)}</td>
+                  {money && <><td className="num text-right">{usd(p.credit_micro ?? 0)}</td>
                   <td className="text-right" data-markup={p.id}>
                     <button type="button" onClick={() => rate(p)} title={t('admin.markupSet')} className={cx('num rounded-md px-1.5 py-0.5 hover:bg-soft', p.markup_percent === null ? 'text-dim' : 'font-medium text-ok')}>
                       {p.markup_percent === null ? t('admin.markupSite', { percent: site }) : `${p.markup_percent}%`}
                     </button>
                   </td>
-                  <td className="num text-right">{usd(p.earned_micro)}</td>
+                  <td className="num text-right">{usd(p.earned_micro ?? 0)}</td></>}
                   <td className="num text-dim">{day(p.created_at)}</td>
                   <td>
                     <div className="flex justify-end">
@@ -326,12 +333,12 @@ export function CreatorsPage() {
       <h2 className="mb-3 mt-8 text-lg font-semibold">{t('admin.invitationsNotUsedYet')}</h2>
       <Card>
         {open.length ? (
-          <Table head={<tr><th>{t('admin.code')}</th><th>{t('admin.for')}</th><th className="text-right">{t('common.credit')}</th><th>{t('admin.made')}</th><th /></tr>}>
+          <Table head={<tr><th>{t('admin.code')}</th><th>{t('admin.for')}</th>{money && <th className="text-right">{t('common.credit')}</th>}<th>{t('admin.made')}</th><th /></tr>}>
             {open.map((x) => (
               <tr key={x.code}>
                 <td className="num font-medium">{x.code}</td>
                 <td className="text-dim">{x.email ?? t('admin.anyoneWithTheCode')}</td>
-                <td className="num text-right">{usd(x.credit_micro)}</td>
+                {money && <td className="num text-right">{usd(x.credit_micro ?? 0)}</td>}
                 <td className="num text-dim">{day(x.created_at)}</td>
                 <td><div className="flex justify-end"><Button size="sm" onClick={() => copy(x.code)}><Copy size={15} />{t('common.copy')}</Button></div></td>
               </tr>
@@ -346,7 +353,7 @@ export function CreatorsPage() {
           <Field label={t('admin.emailOptional')} hint={t('admin.withAnAddressOnly')}>
             <input value={email} onChange={(e) => setEmail(e.target.value)} autoFocus type="email" placeholder="name@example.com" className={inputClass} />
           </Field>
-          <Field label={t('admin.startingCredit')}><div className="num flex h-10 items-center">$50.00</div></Field>
+          {money && <Field label={t('admin.startingCredit')}><div className="num flex h-10 items-center">$50.00</div></Field>}
         </Modal>
       )}
       {rating && (

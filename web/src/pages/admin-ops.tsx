@@ -5,12 +5,13 @@ import { useEffect, useState } from 'react';
 import { api, errorText, useApi } from '../api';
 import { day, usd } from '../data';
 import { useT, type T } from '../i18n';
+import { SearchBox, useList } from '../list';
 import { Button, Card, Empty, Field, Modal, PageHead, Pager, Pill, Stat, Table, copyText, cx, inputClass, toast, usePaged } from '../ui';
 
-interface Setting { key: string; kind: 'text' | 'number'; value: string; standard: string; min: number | null; max: number | null }
+interface Setting { key: string; kind: 'text' | 'number' | 'ips'; value: string; standard: string; min: number | null; max: number | null }
 
 /** Name and explanation of every setting the server knows. A key missing here still shows, under its own name. */
-function settingText(key: string, t: T): { group: 'models' | 'prices'; label: string; hint: string } {
+function settingText(key: string, t: T): { group: 'models' | 'prices' | 'access'; label: string; hint: string } {
   switch (key) {
     case 'model_plan': return { group: 'models', label: t('common.gameDesign'), hint: t('adminOps.turnsTheCreatorS') };
     case 'model_code': return { group: 'models', label: t('adminOps.programAndFixes'), hint: t('adminOps.writesTheGameChanges') };
@@ -22,6 +23,7 @@ function settingText(key: string, t: T): { group: 'models' | 'prices'; label: st
     case 'run_limit_usd': return { group: 'prices', label: t('adminOps.stopOneGenerationAt'), hint: t('adminOps.aSingleGenerationStops') };
     case 'gen_total_limit_usd': return { group: 'prices', label: t('adminOps.stopAllGenerationsAt'), hint: t('adminOps.allGenerationsTogetherStop') };
     case 'invite_credit_usd': return { group: 'prices', label: t('adminOps.creditForANew'), hint: t('adminOps.appliesToInvitationsMade') };
+    case 'admin_ips': return { group: 'access', label: t('staff.companyAddresses'), hint: t('staff.companyAddressesHint') };
     default: return { group: 'prices', label: key, hint: '' };
   }
 }
@@ -43,13 +45,13 @@ export function SettingsPage() {
     } catch (e) { toast(errorText(e, t), true); }
     setBusy(false);
   };
-  const group = (name: 'models' | 'prices') => list.filter((s) => settingText(s.key, t).group === name).map((s) => {
+  const group = (name: 'models' | 'prices' | 'access') => list.filter((s) => settingText(s.key, t).group === name).map((s) => {
     const text = settingText(s.key, t);
     const value = draft[s.key] ?? s.value;
     return (
       <Field key={s.key} label={text.label} hint={text.hint + (value !== s.standard ? ' ' + t('adminOps.standardIs', { standard: s.standard || t('adminOps.empty') }) : '')}>
         <div className="flex gap-2">
-          <input className={inputClass} value={value} inputMode={s.kind === 'number' ? 'decimal' : 'text'} spellCheck={false} autoComplete="off" aria-label={text.label}
+          <input className={inputClass} data-setting={s.key} value={value} inputMode={s.kind === 'number' ? 'decimal' : 'text'} spellCheck={false} autoComplete="off" aria-label={text.label}
             onChange={(e) => setDraft((d) => ({ ...d, [s.key]: e.target.value }))} />
           {value !== s.standard && <Button kind="ghost" onClick={() => setDraft((d) => ({ ...d, [s.key]: s.standard }))}><RotateCcw size={15} />{t('adminOps.standard')}</Button>}
         </div>
@@ -65,6 +67,7 @@ export function SettingsPage() {
         <div className="grid gap-5 lg:grid-cols-2">
           <Card className="p-5"><h2 className="mb-4 text-lg font-semibold">{t('adminOps.models')}</h2>{group('models')}</Card>
           <Card className="p-5"><h2 className="mb-4 text-lg font-semibold">{t('adminOps.pricesAndLimits')}</h2>{group('prices')}</Card>
+          <Card className="p-5 lg:col-span-2"><h2 className="mb-4 text-lg font-semibold">{t('staff.access')}</h2>{group('access')}</Card>
         </div>
       ) : <Empty>{data.error ? errorText(data.error, t) : t('common.loading')}</Empty>}
       <p className="mt-4 text-[13px] text-mute">{t('adminOps.theGenerationServiceIs')}</p>
@@ -244,6 +247,9 @@ function actionName(action: string, t: T): string {
     case 'prompt_ok': return t('adminOps.promptReadFine');
     case 'prompt_unmarked': return t('adminOps.promptMarkRemoved');
     case 'job_failed': return t('adminOps.jobFailed');
+    case 'admin_add': return t('staff.logAdded');
+    case 'admin_level': return t('staff.logLevel');
+    case 'admin_remove': return t('staff.logRemoved');
     default: return action;
   }
 }
@@ -259,14 +265,16 @@ export function LogPage() {
   const t = useT();
   const data = useApi<{ log: LogLine[] }>('/admin/log');
   const lines = data.data?.log ?? [];
-  const paged = usePaged(lines);
+  const list = useList(lines, { text: (l) => [l.by_name, l.by_email, actionName(l.action, t), l.target, l.detail].join(' '), sort: { when: (l) => l.at, who: (l) => l.by_name ?? '', what: (l) => actionName(l.action, t) } });
+  const paged = list.paged;
   return (
     <>
       <PageHead title={t('common.log')} sub={t('adminOps.whatStaffAndThe')} />
+      <div className="mb-4 flex"><SearchBox value={list.query} onChange={list.setQuery} placeholder={t('staff.searchTheLog')} /></div>
       <Card>
-        {lines.length ? (
+        {list.found.length ? (
           <>
-            <Table head={<tr><th>{t('common.when')}</th><th>{t('adminOps.who')}</th><th>{t('adminOps.what')}</th><th>{t('adminOps.on')}</th><th>{t('adminOps.detail')}</th></tr>}>
+            <Table head={<tr>{list.th('when', t('common.when'))}{list.th('who', t('adminOps.who'))}{list.th('what', t('adminOps.what'))}<th>{t('adminOps.on')}</th><th>{t('adminOps.detail')}</th></tr>}>
               {paged.rows.map((l) => (
                 <tr key={l.id}>
                   <td className="num whitespace-nowrap text-dim">{stamp(l.at)}</td>

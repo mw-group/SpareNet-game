@@ -3,7 +3,8 @@
 import { create } from 'zustand';
 import { api, refreshAll } from '../api';
 
-export interface Me { id: string; email: string; name: string; role: 'player' | 'creator' | 'admin'; creditMicro: number; bio: string; birth: string | null; age: number | null; avatar: string | null }
+/** `level` and `parts` are set for company accounts: their kind, and the parts of the admin they may open. */
+export interface Me { id: string; email: string; name: string; role: 'player' | 'creator' | 'admin'; level: 'super' | 'ops' | 'finance' | null; parts: string[]; creditMicro: number; bio: string; birth: string | null; age: number | null; avatar: string | null }
 export interface Site { user: Me | null; devLogin: boolean; accounts: { url: string; key: string } | null }
 
 interface SessionState {

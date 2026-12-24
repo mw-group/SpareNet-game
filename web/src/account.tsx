@@ -165,11 +165,14 @@ export function AccountMenu() {
       {open && (
         <div role="menu" className="absolute right-0 top-full z-40 mt-1 w-60 rounded-xl border border-line bg-panel p-1 shadow-[0_16px_48px_rgba(0,0,0,.45)]">
           <div className="border-b border-line px-3 py-2"><div className="truncate font-medium">{me.name}</div><div className="truncate text-[13px] text-dim">{me.email}</div></div>
-          <button type="button" role="menuitem" className={cx(item, 'mt-1')} onClick={() => go('/profile')}><UserRound size={17} />{t('common.profile')}</button>
-          <button type="button" role="menuitem" className={item} onClick={() => go('/favorites')}><Heart size={17} />{t('common.savedGames')}</button>
-          <button type="button" role="menuitem" className={item} onClick={() => go('/history')}><History size={17} />{t('common.playHistory')}</button>
-          <button type="button" role="menuitem" className={item} onClick={() => go('/friends')}><Users size={17} />{t('common.friends')}</button>
-          <button type="button" role="menuitem" className={item} onClick={() => go('/studio')}><Sparkles size={17} />{t('common.studio')}</button>
+          {/* A company account has the admin only: no profile, lists or studio of its own. */}
+          {me.role !== 'admin' && <>
+            <button type="button" role="menuitem" className={cx(item, 'mt-1')} onClick={() => go('/profile')}><UserRound size={17} />{t('common.profile')}</button>
+            <button type="button" role="menuitem" className={item} onClick={() => go('/favorites')}><Heart size={17} />{t('common.savedGames')}</button>
+            <button type="button" role="menuitem" className={item} onClick={() => go('/history')}><History size={17} />{t('common.playHistory')}</button>
+            <button type="button" role="menuitem" className={item} onClick={() => go('/friends')}><Users size={17} />{t('common.friends')}</button>
+          </>}
+          {me.role !== 'admin' && <button type="button" role="menuitem" className={item} onClick={() => go('/studio')}><Sparkles size={17} />{t('common.studio')}</button>}
           {me.role === 'admin' && <button type="button" role="menuitem" className={item} onClick={() => go('/admin')}><ShieldCheck size={17} />{t('common.companyConsole')}</button>}
           <button type="button" role="menuitem" className={item} onClick={() => { setOpen(false); signOut(); }}><LogOut size={17} />{t('account.signOut')}</button>
         </div>

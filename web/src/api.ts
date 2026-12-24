@@ -65,6 +65,14 @@ export function errorText(e: unknown, t: T): string {
     case 'pay_closed': return t('api.payIsClosed');
     case 'pay_failed': return t('api.payFailed');
     case 'bad_percent': return t('admin.markupBad');
+    case 'no_right': return t('staff.notForYourLevel');
+    case 'admin_ip': return t('staff.onlyFromCompany');
+    case 'admin_no_create': return t('staff.noCreating');
+    case 'own_ip': return t('staff.listMustHoldYours');
+    case 'bad_level': return t('staff.chooseALevel');
+    case 'is_creator': return t('staff.creatorCannot');
+    case 'is_super': return t('staff.superNotHere');
+    case 'no_user': return t('staff.noSuchAccount');
     case 'internal': return t('api.somethingWentWrongOn');
     default: return e.message;
   }

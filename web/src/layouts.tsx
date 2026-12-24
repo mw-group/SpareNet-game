@@ -2,7 +2,7 @@
 // console frame (side menu) shared by the creator studio and the company admin.
 
 import { History, Heart,
-  ChevronRight, Compass, Gamepad2, Home, Images, LayoutGrid, Menu, Palette, Search, ShieldCheck, SlidersHorizontal,
+  ChevronRight, Compass, Gamepad2, Home, Images, LayoutDashboard, LayoutGrid, Menu, Palette, Search, ShieldCheck, SlidersHorizontal,
   Sparkles, Trophy, Users, Wallet, X, type LucideIcon,
 } from 'lucide-react';
 import { SITE_NAME, SITE_NAME_PARTS } from './brand';
@@ -303,7 +303,8 @@ function ConsoleShell({ id, tag, home, groups, side, children }: { id: string; t
           </div>
           <div className="ml-auto flex items-center gap-1">
             <Tools />
-            <Button kind="ghost" onClick={() => navigate('/')}><Home size={17} /><span className="hidden sm:inline">{t('layouts.playerSite')}</span></Button>
+            {/* Company accounts have no player pages to go to. */}
+            {id !== 'admin' && <Button kind="ghost" onClick={() => navigate('/')}><Home size={17} /><span className="hidden sm:inline">{t('layouts.playerSite')}</span></Button>}
           </div>
         </header>
         <main className="w-full flex-1 px-4 py-6 lg:px-8"><PageIn>{children}</PageIn></main>
@@ -313,13 +314,18 @@ function ConsoleShell({ id, tag, home, groups, side, children }: { id: string; t
 }
 
 /** Lets the page through only for the right kind of account, and says what to do otherwise. */
-function Gate({ need, children }: { need: 'creator' | 'admin'; children: ReactNode }) {
+function Gate({ need, part, children }: { need: 'creator' | 'admin'; part?: string; children: ReactNode }) {
   const t = useT();
   const { me, signIn, reload } = useSession();
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   if (me === undefined) return <div className="py-16 text-center text-dim">{t('common.loading')}</div>;
-  if (me && (me.role === 'admin' || (need === 'creator' && me.role === 'creator'))) return <>{children}</>;
+  // A company page opens for a company account whose level covers that part. The studio opens for creators only.
+  if (me && need === 'admin' && me.role === 'admin') {
+    if (!part || me.parts.includes(part)) return <>{children}</>;
+    return <Card className="mx-auto mt-6 max-w-lg p-6 text-center sm:p-8"><h1 className="text-xl font-semibold" data-no-right>{t('staff.notForYourLevel')}</h1><p className="mt-2 text-dim">{t('staff.askASuperAdmin')}</p></Card>;
+  }
+  if (me && need === 'creator' && me.role === 'creator') return <>{children}</>;
 
   const redeem = async (e: FormEvent) => {
     e.preventDefault();
@@ -387,27 +393,39 @@ export function StudioShell({ children }: { children: ReactNode }) {
 export function AdminShell({ children }: { children: ReactNode }) {
   const t = useT();
   const { me } = useSession();
-  const overview = useApi<{ review: number; comments: number }>(me?.role === 'admin' ? '/admin/overview' : null).data;
-  const waiting = overview?.review;
-  const groups: MenuGroup[] = [
+  const path = usePath();
+  const parts = me?.role === 'admin' ? me.parts : [];
+  const overview = useApi<{ review: number; comments: number }>(parts.includes('overview') ? '/admin/overview' : null).data;
+  // Each page belongs to one part of the admin. A company account sees the pages of the parts its level may open.
+  const all: (Omit<MenuGroup, 'items'> & { items: (MenuGroup['items'][number] & { part: string })[] })[] = [
+    { key: 'home', icon: LayoutDashboard, label: t('staff.overview'), items: [
+      { to: '/admin', label: t('staff.overview'), part: 'dashboard' },
+    ] },
     { key: 'games', icon: LayoutGrid, label: t('layouts.games'), items: [
-      { to: '/admin', label: t('common.reviewQueue'), count: waiting },
-      { to: '/admin/games', label: t('common.allGames') },
-      { to: '/admin/featured', label: t('common.featured') },
+      { to: '/admin/review', label: t('common.reviewQueue'), count: overview?.review, part: 'games' },
+      { to: '/admin/games', label: t('common.allGames'), part: 'games' },
+      { to: '/admin/featured', label: t('common.featured'), part: 'featured' },
     ] },
     { key: 'people', icon: Users, label: t('layouts.people'), items: [
-      { to: '/admin/creators', label: t('common.creatorsAndInvites') },
-      { to: '/admin/comments', label: t('common.comments'), count: overview?.comments },
-      { to: '/admin/prompts', label: t('common.prompts') },
+      { to: '/admin/users', label: t('staff.users'), part: 'users' },
+      { to: '/admin/creators', label: t('common.creatorsAndInvites'), part: 'creators' },
+      { to: '/admin/comments', label: t('common.comments'), count: overview?.comments, part: 'comments' },
+      { to: '/admin/prompts', label: t('common.prompts'), part: 'prompts' },
     ] },
     { key: 'ops', icon: SlidersHorizontal, label: t('layouts.service'), items: [
-      { to: '/admin/jobs', label: t('common.generationJobs') },
-      { to: '/admin/vouchers', label: t('common.vouchers') },
-      { to: '/admin/settings', label: t('common.modelsAndPrices') },
-      { to: '/admin/usage', label: t('common.usage') },
-      { to: '/admin/log', label: t('common.log') },
+      { to: '/admin/jobs', label: t('common.generationJobs'), part: 'jobs' },
+      { to: '/admin/vouchers', label: t('common.vouchers'), part: 'vouchers' },
+      { to: '/admin/usage', label: t('common.usage'), part: 'usage' },
+      { to: '/admin/settings', label: t('common.modelsAndPrices'), part: 'settings' },
+    ] },
+    { key: 'company', icon: ShieldCheck, label: t('staff.company'), items: [
+      { to: '/admin/admins', label: t('staff.admins'), part: 'admins' },
+      { to: '/admin/log', label: t('common.log'), part: 'log' },
     ] },
   ];
-  const side = <div className="flex items-center gap-2 px-1 text-[13px] text-dim"><ShieldCheck size={16} />{t('layouts.companyStaffOnly')}</div>;
-  return <ConsoleShell id="admin" tag={t('layouts.admin')} home="/admin" groups={groups} side={side}><Gate need="admin">{children}</Gate></ConsoleShell>;
+  const groups: MenuGroup[] = all.map((g) => ({ ...g, items: g.items.filter((i) => parts.includes(i.part)) })).filter((g) => g.items.length);
+  const here = all.flatMap((g) => g.items).find((i) => i.to === path || (i.to !== '/admin' && path.startsWith(i.to + '/')));
+  const level = me?.role === 'admin' && me.level ? (me.level === 'super' ? t('staff.levelSuper') : me.level === 'ops' ? t('staff.levelOps') : t('staff.levelFinance')) : t('layouts.companyStaffOnly');
+  const side = <div className="flex items-center gap-2 px-1 text-[13px] text-dim" data-admin-level={me?.role === 'admin' ? me.level : ''}><ShieldCheck size={16} />{level}</div>;
+  return <ConsoleShell id="admin" tag={t('layouts.admin')} home="/admin" groups={groups} side={side}><Gate need="admin" part={here?.part}>{children}</Gate></ConsoleShell>;
 }
