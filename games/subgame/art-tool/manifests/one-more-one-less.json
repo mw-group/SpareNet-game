@@ -1,0 +1,564 @@
+{
+ "style": "Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+ "items": [
+  {
+   "name": "sky-0",
+   "file": "assets/img/sky-0.png",
+   "size": [
+    1000,
+    560
+   ],
+   "prompt": "Only the sky and the sun or moon: early morning, lemon yellow sky. No land. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "sky-1",
+   "file": "assets/img/sky-1.png",
+   "size": [
+    1000,
+    560
+   ],
+   "prompt": "Only the sky and the sun or moon: noon, pale aqua sky. No land. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "sky-2",
+   "file": "assets/img/sky-2.png",
+   "size": [
+    1000,
+    560
+   ],
+   "prompt": "Only the sky and the sun or moon: evening, tomato red sky. No land. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "sky-3",
+   "file": "assets/img/sky-3.png",
+   "size": [
+    1000,
+    560
+   ],
+   "prompt": "Only the sky and the sun or moon: night, deep teal sky. No land. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "far-0",
+   "file": "assets/img/far-0.png",
+   "size": [
+    960,
+    220
+   ],
+   "prompt": "Two rows of hills far away, early morning, lemon yellow sky. The left edge must fit the right edge without a seam. Transparent above the hills. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "far-1",
+   "file": "assets/img/far-1.png",
+   "size": [
+    960,
+    220
+   ],
+   "prompt": "Two rows of hills far away, noon, pale aqua sky. The left edge must fit the right edge without a seam. Transparent above the hills. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "far-2",
+   "file": "assets/img/far-2.png",
+   "size": [
+    960,
+    220
+   ],
+   "prompt": "Two rows of hills far away, evening, tomato red sky. The left edge must fit the right edge without a seam. Transparent above the hills. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "far-3",
+   "file": "assets/img/far-3.png",
+   "size": [
+    960,
+    220
+   ],
+   "prompt": "Two rows of hills far away, night, deep teal sky. The left edge must fit the right edge without a seam. Transparent above the hills. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "near-0",
+   "file": "assets/img/near-0.png",
+   "size": [
+    960,
+    130
+   ],
+   "prompt": "Reeds and grass on the far bank of a river, low, early morning, lemon yellow sky. The left edge must fit the right edge without a seam. Transparent above. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "near-1",
+   "file": "assets/img/near-1.png",
+   "size": [
+    960,
+    130
+   ],
+   "prompt": "Reeds and grass on the far bank of a river, low, noon, pale aqua sky. The left edge must fit the right edge without a seam. Transparent above. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "near-2",
+   "file": "assets/img/near-2.png",
+   "size": [
+    960,
+    130
+   ],
+   "prompt": "Reeds and grass on the far bank of a river, low, evening, tomato red sky. The left edge must fit the right edge without a seam. Transparent above. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "near-3",
+   "file": "assets/img/near-3.png",
+   "size": [
+    960,
+    130
+   ],
+   "prompt": "Reeds and grass on the far bank of a river, low, night, deep teal sky. The left edge must fit the right edge without a seam. Transparent above. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "water-0",
+   "file": "assets/img/water-0.png",
+   "size": [
+    960,
+    210
+   ],
+   "prompt": "Calm river water seen from the side, short curved wave lines, a bright line at the upper edge, early morning, lemon yellow sky. The left edge must fit the right edge without a seam. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "water-1",
+   "file": "assets/img/water-1.png",
+   "size": [
+    960,
+    210
+   ],
+   "prompt": "Calm river water seen from the side, short curved wave lines, a bright line at the upper edge, noon, pale aqua sky. The left edge must fit the right edge without a seam. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "water-2",
+   "file": "assets/img/water-2.png",
+   "size": [
+    960,
+    210
+   ],
+   "prompt": "Calm river water seen from the side, short curved wave lines, a bright line at the upper edge, evening, tomato red sky. The left edge must fit the right edge without a seam. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "water-3",
+   "file": "assets/img/water-3.png",
+   "size": [
+    960,
+    210
+   ],
+   "prompt": "Calm river water seen from the side, short curved wave lines, a bright line at the upper edge, night, deep teal sky. The left edge must fit the right edge without a seam. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "stone-0",
+   "file": "assets/img/stone-0.png",
+   "size": [
+    64,
+    60
+   ],
+   "prompt": "One pale flat-topped stone standing in water, seen from the side, form early morning, lemon yellow sky of three. The top is flat, so that one can stand on it. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "mine",
+   "file": "assets/img/mine.png",
+   "size": [
+    64,
+    60
+   ],
+   "prompt": "The same stone in lemon yellow with a small tick on its front. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stone-1",
+   "file": "assets/img/stone-1.png",
+   "size": [
+    64,
+    60
+   ],
+   "prompt": "One pale flat-topped stone standing in water, seen from the side, form noon, pale aqua sky of three. The top is flat, so that one can stand on it. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stone-2",
+   "file": "assets/img/stone-2.png",
+   "size": [
+    64,
+    60
+   ],
+   "prompt": "One pale flat-topped stone standing in water, seen from the side, form evening, tomato red sky of three. The top is flat, so that one can stand on it. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lily",
+   "file": "assets/img/lily.png",
+   "size": [
+    64,
+    60
+   ],
+   "prompt": "One green lily pad on the water with a stem below. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lily-low",
+   "file": "assets/img/lily-low.png",
+   "size": [
+    64,
+    60
+   ],
+   "prompt": "A lily pad under the surface, only a pale green shape and a ring on the water. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "moss",
+   "file": "assets/img/moss.png",
+   "size": [
+    64,
+    60
+   ],
+   "prompt": "A pale stone with a thick, fringed cap of green moss. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "bank",
+   "file": "assets/img/bank.png",
+   "size": [
+    300,
+    130
+   ],
+   "prompt": "A long low sandbank, lemon yellow, with a small red flag at its right end. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "shore",
+   "file": "assets/img/shore.png",
+   "size": [
+    560,
+    360
+   ],
+   "prompt": "The far bank of the river: a red earth cliff with grass on top and a yellow signpost pointing right. The left edge meets the water. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "boy-0",
+   "file": "assets/img/boy-0.png",
+   "size": [
+    120,
+    150
+   ],
+   "prompt": "In a wide leap, legs far apart: a schoolboy seen from the side going right, lemon cap, white shirt, tomato shorts, white shoes, square lemon school bag on his back; about as high as the picture. Only this figure. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "boy-1",
+   "file": "assets/img/boy-1.png",
+   "size": [
+    120,
+    150
+   ],
+   "prompt": "In a shorter leap, legs closer: a schoolboy seen from the side going right, lemon cap, white shirt, tomato shorts, white shoes, square lemon school bag on his back; about as high as the picture. Only this figure. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "boy-land",
+   "file": "assets/img/boy-land.png",
+   "size": [
+    120,
+    150
+   ],
+   "prompt": "Landing with bent knees: a schoolboy seen from the side going right, lemon cap, white shirt, tomato shorts, white shoes, square lemon school bag on his back; about as high as the picture. Only this figure. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "boy-stand",
+   "file": "assets/img/boy-stand.png",
+   "size": [
+    120,
+    150
+   ],
+   "prompt": "Standing, smiling: a schoolboy seen from the side going right, lemon cap, white shirt, tomato shorts, white shoes, square lemon school bag on his back; about as high as the picture. Only this figure. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "boy-cheer",
+   "file": "assets/img/boy-cheer.png",
+   "size": [
+    120,
+    150
+   ],
+   "prompt": "Standing with both arms up, laughing: a schoolboy seen from the side going right, lemon cap, white shirt, tomato shorts, white shoes, square lemon school bag on his back; about as high as the picture. Only this figure. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "boy-wet",
+   "file": "assets/img/boy-wet.png",
+   "size": [
+    120,
+    150
+   ],
+   "prompt": "The same schoolboy in the water without his cap: only his wet head with hair standing up, one hand and the floating yellow bag look out, a wave line in the middle of the picture. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "po",
+   "file": "assets/img/po.png",
+   "size": [
+    170,
+    170
+   ],
+   "prompt": "An old woman with a red headscarf and a teal dress squatting at the water over her washing in a yellow tub, smiling. Only this figure. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ring",
+   "file": "assets/img/ring.png",
+   "size": [
+    60,
+    34
+   ],
+   "prompt": "A flat pale ring lying on the water, seen from the side. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ring-no",
+   "file": "assets/img/ring-no.png",
+   "size": [
+    60,
+    34
+   ],
+   "prompt": "The same ring, broken into short pieces, pale blue. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "aim",
+   "file": "assets/img/aim.png",
+   "size": [
+    70,
+    90
+   ],
+   "prompt": "A red map pin pointing down, empty round head. A number is written on it by the game. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "aim-no",
+   "file": "assets/img/aim-no.png",
+   "size": [
+    70,
+    90
+   ],
+   "prompt": "The same pin, dark with a pale contour. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "dot",
+   "file": "assets/img/dot.png",
+   "size": [
+    16,
+    16
+   ],
+   "prompt": "A small pale dot with a dark contour. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "dot-red",
+   "file": "assets/img/dot-red.png",
+   "size": [
+    20,
+    20
+   ],
+   "prompt": "The same in red. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "dot-good",
+   "file": "assets/img/dot-good.png",
+   "size": [
+    20,
+    20
+   ],
+   "prompt": "The same in yellow. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "drop",
+   "file": "assets/img/drop.png",
+   "size": [
+    26,
+    34
+   ],
+   "prompt": "One drop of water. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "wave",
+   "file": "assets/img/wave.png",
+   "size": [
+    120,
+    30
+   ],
+   "prompt": "A flat pale ring of water. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock",
+   "file": "assets/img/sock.png",
+   "size": [
+    54,
+    64
+   ],
+   "prompt": "One dry striped sock, white and red. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "sock-wet",
+   "file": "assets/img/sock-wet.png",
+   "size": [
+    54,
+    64
+   ],
+   "prompt": "The same sock, dark and wet, two drops below. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "pebble",
+   "file": "assets/img/pebble.png",
+   "size": [
+    48,
+    44
+   ],
+   "prompt": "One small round pale pebble. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "dry",
+   "file": "assets/img/dry.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "A yellow badge with a jagged edge, a striped sock on it. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "short",
+   "file": "assets/img/short.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "A pale blue badge with a jagged edge, a bouncing arrow on it. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "print",
+   "file": "assets/img/print.png",
+   "size": [
+    26,
+    34
+   ],
+   "prompt": "One wet footprint. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-pause",
+   "file": "assets/img/b-pause.png",
+   "size": [
+    66,
+    66
+   ],
+   "prompt": "A round pale button with two dark bars. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-back",
+   "file": "assets/img/b-back.png",
+   "size": [
+    66,
+    66
+   ],
+   "prompt": "A round pale button with a dark arrow to the left. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-long",
+   "file": "assets/img/b-long.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A round yellow button with a dark arrow up. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-short",
+   "file": "assets/img/b-short.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A round pale blue button with a dark arrow down. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/img/finger.png",
+   "size": [
+    84,
+    96
+   ],
+   "prompt": "A pale pointing hand, first finger up. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "board",
+   "file": "assets/img/board.png",
+   "size": [
+    1000,
+    560
+   ],
+   "prompt": "An empty background: pale aqua with coarse printed dots, lighter at the upper left, darker at the lower right. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "end-dry",
+   "file": "assets/img/end-dry.png",
+   "size": [
+    1000,
+    560
+   ],
+   "prompt": "Rays of a rising sun in lemon and cream from the left third, coarse red dots at the bottom. No figure. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "end-wet",
+   "file": "assets/img/end-wet.png",
+   "size": [
+    1000,
+    560
+   ],
+   "prompt": "Dark teal water from above with large rings around a point in the left third. No figure. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1672,
+    941
+   ],
+   "prompt": "A schoolboy with a lemon cap and a lemon school bag leaps from stone to stone across a teal river, in front of a huge pale sun on a lemon yellow sky. Red and green hills, reeds, small white houses with dark roofs, a mill wheel. Stones, one lily pad and one mossy stone stand in the water in a row. Wide picture. Style: a summer travel poster printed in a few flat inks: lemon yellow, tomato red, teal, pale aqua, leaf green, cream and a very dark green for contours. Thick even contours, big plain shapes, shadows only as coarse printed dots. No gradients, no text, no letters, no logo."
+  }
+ ]
+}

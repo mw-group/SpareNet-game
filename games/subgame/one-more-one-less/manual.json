@@ -1,0 +1,122 @@
+{
+ "en": {
+  "goal": "Cross twenty-four rivers from stone to stone. The next step may only be as long as this one, one cell longer or one cell shorter.",
+  "steps": [
+   "While Adu is in the air, decide how long the step after this landing will be: swipe up for one longer, down for one shorter, do nothing for the same.",
+   "Full rings show where he can stand, broken rings are water. Look three steps ahead.",
+   "Lily pads hold only steps of three or less. After a mossy stone the next step stays the same.",
+   "A fall costs a dry sock, and you go on from the last sandbank. The third fall ends the walk. Two pebbles set a stone where you fell."
+  ],
+  "controls": [
+   {
+    "input": "Swipe up or down",
+    "does": "Next step one longer or one shorter"
+   },
+   {
+    "input": "Tap or click a ring",
+    "does": "Choose that place"
+   },
+   {
+    "input": "Up and down arrows",
+    "does": "Next step one longer or one shorter"
+   },
+   {
+    "input": "Space or Enter",
+    "does": "Buttons, skip the look ahead"
+   },
+   {
+    "input": "Esc or P",
+    "does": "Pause; two big buttons can be switched on there"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick up and down, or RB and LB; A for buttons; Start pauses"
+   }
+  ],
+  "tips": [
+   "After a fall the yellow dots show the step that would have saved you. It is often three steps back.",
+   "Big steps are quick, but from six down to two takes four steps.",
+   "A stone is only offered where it really leads on."
+  ]
+ },
+ "ja": {
+  "goal": "石から石へ、二十四本の川をわたろう。つぎの一歩は、いまの一歩とおなじか、ひとマス長いか、ひとマス短いか。",
+  "steps": [
+   "阿渡が宙にいるあいだに、着地のつぎの一歩をきめる。上にはらうとひとつ長く、下にはらうとひとつ短く、なにもしなければおなじ。",
+   "まるい輪は立てる場所、切れた輪は水。三歩さきを見よう。",
+   "蓮の葉は三マスまでの一歩だけ。こけの石のつぎは、おなじ歩幅。",
+   "落ちると、かわいたくつ下が一つへる。つづきは手前の砂州から。三度めでおしまい。小石二つで、落ちた場所に石を置ける。"
+  ],
+  "controls": [
+   {
+    "input": "上か下にはらう",
+    "does": "つぎの一歩を長く・短く"
+   },
+   {
+    "input": "輪をタップ・クリック",
+    "does": "その場所をえらぶ"
+   },
+   {
+    "input": "↑ ↓",
+    "does": "つぎの一歩を長く・短く"
+   },
+   {
+    "input": "スペース・Enter",
+    "does": "ボタン、川を見わたすのをとばす"
+   },
+   {
+    "input": "Esc・P",
+    "does": "一時停止（大きなボタン二つにもできる）"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティック上下か RB・LB、A で決定、Start で一時停止"
+   }
+  ],
+  "tips": [
+   "落ちたあとの黄色い点が、助かっていた一歩。たいてい三歩まえにある。",
+   "大またははやい。でも、六から二にもどすには四歩かかる。",
+   "石を置けるのは、その先に道があるところだけ。"
+  ]
+ },
+ "zh": {
+  "goal": "踩着石头过二十四条河。下一步只能和这一步一样长，或者长一格，或者短一格。",
+  "steps": [
+   "人在空中时，决定落地以后那一步多长：往上划长一格，往下划短一格，不动就一样长。",
+   "实的圈能站，断开的圈是水。眼睛看到三步以后。",
+   "荷叶只托得住三格以内的小步；踩上青苔石，下一步还得一样长。",
+   "掉一次湿一只袜子，从刚过的沙洲接着走，第三次就得重来。两颗小石子能在掉下去的地方垫一块石头。"
+  ],
+  "controls": [
+   {
+    "input": "往上划、往下划",
+    "does": "下一步长一格、短一格"
+   },
+   {
+    "input": "点一个圈",
+    "does": "就落在那儿"
+   },
+   {
+    "input": "↑ ↓",
+    "does": "下一步长一格、短一格"
+   },
+   {
+    "input": "空格或回车",
+    "does": "按钮，跳过看河"
+   },
+   {
+    "input": "Esc 或 P",
+    "does": "暂停，里面可以换成两个大按钮"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆上下，或 RB、LB；A 确定；Start 暂停"
+   }
+  ],
+  "tips": [
+   "掉下去以后，黄点画的是本来该迈的那一步，常常在三步以前。",
+   "大步快，可是从六格收到两格要四步。",
+   "只有垫了真有路走的地方，才让你垫石头。"
+  ]
+ }
+}

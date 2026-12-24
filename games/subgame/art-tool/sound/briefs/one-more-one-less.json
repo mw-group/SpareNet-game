@@ -1,0 +1,157 @@
+{
+ "title": "One Longer, One Shorter",
+ "zh": "大一步，小一步",
+ "game": "A thinking game about running: a schoolboy crosses rivers on stones, one step every 0.62 seconds, each step only one longer or shorter than the last. A river takes about half a minute.",
+ "player": "Someone with a free minute who likes to look ahead.",
+ "mood": "A hot bright summer morning on the way to school, cheeky, unhurried.",
+ "music": [
+  {
+   "name": "river",
+   "seconds": 60,
+   "what": "Not music: water running over stones, far cicadas that swell and fade. The steps of the player are the tune, so nothing in it may have a pitch or a beat. Closes without a seam.",
+   "zh": "流水和远处的蝉"
+  }
+ ],
+ "effects": [
+  {
+   "name": "step1",
+   "seconds": 0.34,
+   "often": "every 0.6 seconds all through the game",
+   "what": "A foot lands on a stone after a step of 1 cells. Seven sounds of one family: 1 is short and bright, 7 low and long. Any order of them, one after the other, must sound like a tune, because the player hears his own walk.",
+   "zh": "迈 1 格落地"
+  },
+  {
+   "name": "step2",
+   "seconds": 0.43,
+   "often": "every 0.6 seconds all through the game",
+   "what": "A foot lands on a stone after a step of 2 cells. Seven sounds of one family: 1 is short and bright, 7 low and long. Any order of them, one after the other, must sound like a tune, because the player hears his own walk.",
+   "zh": "迈 2 格落地"
+  },
+  {
+   "name": "step3",
+   "seconds": 0.52,
+   "often": "every 0.6 seconds all through the game",
+   "what": "A foot lands on a stone after a step of 3 cells. Seven sounds of one family: 1 is short and bright, 7 low and long. Any order of them, one after the other, must sound like a tune, because the player hears his own walk.",
+   "zh": "迈 3 格落地"
+  },
+  {
+   "name": "step4",
+   "seconds": 0.61,
+   "often": "every 0.6 seconds all through the game",
+   "what": "A foot lands on a stone after a step of 4 cells. Seven sounds of one family: 1 is short and bright, 7 low and long. Any order of them, one after the other, must sound like a tune, because the player hears his own walk.",
+   "zh": "迈 4 格落地"
+  },
+  {
+   "name": "step5",
+   "seconds": 0.7,
+   "often": "every 0.6 seconds all through the game",
+   "what": "A foot lands on a stone after a step of 5 cells. Seven sounds of one family: 1 is short and bright, 7 low and long. Any order of them, one after the other, must sound like a tune, because the player hears his own walk.",
+   "zh": "迈 5 格落地"
+  },
+  {
+   "name": "step6",
+   "seconds": 0.79,
+   "often": "every 0.6 seconds all through the game",
+   "what": "A foot lands on a stone after a step of 6 cells. Seven sounds of one family: 1 is short and bright, 7 low and long. Any order of them, one after the other, must sound like a tune, because the player hears his own walk.",
+   "zh": "迈 6 格落地"
+  },
+  {
+   "name": "step7",
+   "seconds": 0.88,
+   "often": "every 0.6 seconds all through the game",
+   "what": "A foot lands on a stone after a step of 7 cells. Seven sounds of one family: 1 is short and bright, 7 low and long. Any order of them, one after the other, must sound like a tune, because the player hears his own walk.",
+   "zh": "迈 7 格落地"
+  },
+  {
+   "name": "hop",
+   "seconds": 0.18,
+   "often": "every 0.6 seconds",
+   "what": "Taking off: only a breath of air, very quiet.",
+   "zh": "起跳"
+  },
+  {
+   "name": "lily",
+   "seconds": 0.34,
+   "often": "some rivers, with the step",
+   "what": "The lily pad gives way softly and holds.",
+   "zh": "踩上荷叶"
+  },
+  {
+   "name": "moss",
+   "seconds": 0.3,
+   "often": "some rivers, with the step",
+   "what": "A short slip on wet moss.",
+   "zh": "踩上青苔"
+  },
+  {
+   "name": "bank",
+   "seconds": 1.8,
+   "often": "twice a river",
+   "what": "A sandbank is reached: safe for a moment, the cicadas come near.",
+   "zh": "到沙洲"
+  },
+  {
+   "name": "splash",
+   "seconds": 1.1,
+   "often": "up to three times a walk",
+   "what": "He falls into the river. Round, funny, never painful; bubbles at the end.",
+   "zh": "掉水里"
+  },
+  {
+   "name": "more",
+   "seconds": 0.12,
+   "often": "very often",
+   "what": "The next step becomes one longer. Tiny, going up.",
+   "zh": "长一格"
+  },
+  {
+   "name": "less",
+   "seconds": 0.12,
+   "often": "very often",
+   "what": "The next step becomes one shorter. Tiny, going down.",
+   "zh": "短一格"
+  },
+  {
+   "name": "put",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "A stone is set into the river bed.",
+   "zh": "垫石头"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "on every button",
+   "what": "A button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "stamp",
+   "seconds": 0.36,
+   "often": "now and then",
+   "what": "A badge is stamped.",
+   "zh": "得到牌子"
+  },
+  {
+   "name": "won",
+   "seconds": 1.2,
+   "often": "once a walk",
+   "what": "His feet touch the far bank.",
+   "zh": "到岸"
+  },
+  {
+   "name": "done",
+   "seconds": 1.8,
+   "often": "once a walk",
+   "what": "The poster of a crossing appears. Sunny, proud, short.",
+   "zh": "过河的画面"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.6,
+   "often": "once a walk",
+   "what": "Wet to the knees, sitting at the bank. A shrug, not a defeat.",
+   "zh": "没过去"
+  }
+ ]
+}

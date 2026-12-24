@@ -1,0 +1,42 @@
+{
+ "title": {
+  "from": "delagothic",
+  "to": "fonts/title.ttf",
+  "files": [
+   "words.ts"
+  ]
+ },
+ "title-zh": {
+  "from": "notosanssc",
+  "to": "fonts/title-zh.ttf",
+  "weight": 900,
+  "files": [
+   "words.ts"
+  ]
+ },
+ "text": {
+  "from": "notosansjp",
+  "to": "fonts/text.ttf",
+  "weight": 800,
+  "files": [
+   "words.ts",
+   "main.ts"
+  ],
+  "extra": "\u2713\u00b7\u2013\u2212\u2191\u2193"
+ },
+ "text-zh": {
+  "from": "notosanssc",
+  "to": "fonts/text-zh.ttf",
+  "weight": 800,
+  "files": [
+   "words.ts",
+   "main.ts"
+  ],
+  "extra": "\u2713\u00b7\u2013\u2212\u2191\u2193"
+ },
+ "num": {
+  "from": "delagothic",
+  "to": "fonts/num.ttf", "files": [],
+  "text": "0123456789+-\u2212/\u00b7\u2013"
+ }
+}
