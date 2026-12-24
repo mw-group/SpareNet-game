@@ -10,7 +10,8 @@
     1920,
     1080
    ],
-   "prompt": "The dark wooden counter of a night food stall seen exactly from above, long level planks, warm lamplight in the middle, darker toward the corners; along the upper edge a narrow strip of dark street with a few soft coloured lights out of focus. Calm and empty."
+   "prompt": "The dark wooden counter of a night food stall seen exactly from above, long level planks, warm lamplight in the middle, darker toward the corners; along the upper edge a narrow strip of dark street with a few soft coloured lights out of focus. Calm and empty.",
+   "transparent": false
   },
   {
    "name": "board",
@@ -699,7 +700,8 @@
     1672,
     940
    ],
-   "prompt": "Seen from slightly above: three guests lean on the counter of a night food stall and sing with open mouths, a red-haired girl with two buns, a very round ginger cat, an old boatman with a white beard. In front of them on a pale chopping board one white radish cut into four pieces, one long, two short, one long, a knife standing in the last cut, three rings of spring onion. Warm lamplight, dark street with soft coloured lights behind."
+   "prompt": "Seen from slightly above: three guests lean on the counter of a night food stall and sing with open mouths, a red-haired girl with two buns, a very round ginger cat, an old boatman with a white beard. In front of them on a pale chopping board one white radish cut into four pieces, one long, two short, one long, a knife standing in the last cut, three rings of spring onion. Warm lamplight, dark street with soft coloured lights behind.",
+   "transparent": false
   }
  ]
 }
