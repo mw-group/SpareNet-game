@@ -9,3 +9,6 @@ build/
 .work/
 .tools/
 .data/
+__pycache__/
+.look/
+.t.tgz
