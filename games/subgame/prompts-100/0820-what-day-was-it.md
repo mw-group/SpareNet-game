@@ -169,7 +169,7 @@
 | 双数月 | Four-four, six-six, eight-eight, ten-ten, twelve-twelve | し・し、ろく・ろく、はち・はち、とお・とお、じゅうに・じゅうに | 四四六六八八，十十十二十二 |
 | 5/9 和 9/5 | Nine to five, five to nine | 五九は九五 | 五九换九五 |
 | 7/11 和 11/7 | Seven, eleven; eleven, seven | 七の十一、十一の七 | 七月十一，十一月七 |
-| 三月 | March the seventh, lucky enough | 三月は七日 | 三月初七不用算（公历） |
+| 三月 | March the seventh, lucky enough | 三月は七日 | 三月七号，跟着走 |
 | 一二月 | The third and the seventh; leap years, the fourth and the first | 三日と七日、うるう年は四日と一日 | 平年三和七，闰年四和一 |
 
 | 用处 | English | 日本語 | 中文 |
