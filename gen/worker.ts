@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { logPrompt, SETTINGS } from '../server/app.ts';
 import type { Db } from '../server/db.ts';
 import type { Models } from './models.ts';
-import { edit, generate, Pause, redo, resumeAt, Stop, type Io, type Note, type Notes, type Outcome, type Part } from './pipeline.ts';
+import { edit, finishedParts, generate, Pause, redo, resumeAt, Stop, type Gate, type Io, type Note, type Notes, type Outcome, type Part } from './pipeline.ts';
 
 export interface WorkerOptions {
   db: Db;
@@ -34,8 +34,8 @@ export interface WorkerOptions {
 
 const usdToMicro = (v: string) => Math.round(Number(v) * 1e6);
 /** The card of the board a part belongs to: its notes are written under that step. */
-const STEP_OF: Record<Part, 'plan' | 'art' | 'code' | 'build'> = { plan: 'plan', art: 'art', assets: 'art', code: 'code', build: 'build' };
-const PART = /^(plan|art|assets|code|build)$/;
+/** The step under which a gate's notes are kept: they go when that step is made again. */
+const STEP_OF: Record<Gate, 'art' | 'build'> = { lines: 'art', build: 'build' };
 const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
 /** Which of the three languages a sentence is written in, for the single title the game list shows. */
@@ -85,26 +85,23 @@ export function startWorker(o: WorkerOptions) {
     if (first) {
       // Which of the creator's requests were carried out already: a request is used once.
       const seen = file('flow.json', { prompt: 0, go: 0 });
-      const again = /^rerun:(plan|art|code|build)$/.exec(String(newest?.step ?? ''));
-      const go = await db.get(`select id, data from job_events where job_id = ? and step = 'flow' and code = 'go' order by id desc limit 1`, job.id);
-      const named = go ? String(JSON.parse(String(go.data)).from ?? '') : '';
+      const again = /^rerun:(plan|art|sound|code|build)$/.exec(String(newest?.step ?? ''));
+      const go = await db.get(`select id from job_events where job_id = ? and step = 'flow' and code = 'go' order by id desc limit 1`, job.id);
       if (again && Number(newest!.id) > seen.prompt) {
         // One part is made again, with the words the creator added to it.
         from = again[1] as Part;
         put('notes.json', { ...file<Notes>('notes.json', {}), [from]: String(newest!.body ?? '') });
-      } else if (go && Number(go.id) > seen.go && PART.test(named)) from = named as Part;
-      else if (earlier) from = resumeAt(dir);
+      } else if (earlier) from = resumeAt(dir);
       if (existsSync(join(dir, '.gen'))) put('flow.json', { prompt: Number(newest?.id ?? 0), go: Number(go?.id ?? 0) });
     }
     if (earlier) {
       // The notes of the part that is done again, and of all after it, are taken away: the board shows them anew.
-      // The pictures and sounds are noted under the art step, after the note that lists them. They and the program
-      // are made side by side, so each side's notes go by its own step and not by their order.
-      const listed = Number((await db.get(`select id from job_events where job_id = ? and step = 'art' and code = 'listed' order by id limit 1`, job.id))?.id ?? 0);
-      const codeStands = from === 'assets' && file<string[]>('done.json', []).includes('code');
-      const gone = from === 'plan' ? `step != 'flow'` : from === 'art' ? `step in ('art', 'code', 'build')`
-        : from === 'assets' ? `((step = 'art' and id > ${listed}) or step in (${codeStands ? `'build'` : `'code', 'build'`}))` : from === 'code' ? `step in ('code', 'build')` : `step = 'build'`;
-      await db.run(`delete from job_events where job_id = ? and step != 'flow' and ${gone}`, job.id);
+      // The notes of every part that is made now are taken away: the board shows them anew. Art, sound and program
+      // are made side by side, so each one's notes go by its own step and not by their order.
+      const stands = finishedParts(dir);
+      const gone = from === 'plan' ? [] : ['build', ...(['art', 'sound', 'code'] as const).filter((part) => part === from || !stands.includes(part))];
+      if (from === 'plan') await db.run(`delete from job_events where job_id = ? and step != 'flow'`, job.id);
+      else await db.run(`delete from job_events where job_id = ? and step in (${gone.map((x) => `'${x}'`).join(', ')})`, job.id);
       await db.run(`delete from job_events where job_id = ? and code in ('failed', 'wait', 'summary')`, job.id);
       log(`job ${job.id} (generate ${job.game_id}) goes on at: ${from}`);
     }

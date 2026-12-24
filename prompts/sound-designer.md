@@ -3,7 +3,7 @@
 {{COMMON}}
 
 ## Your job
-The art and sound direction lists the sounds a game needs, each with a plain description. Turn every one into a recipe that a small synthesiser plays: no recordings exist, every sound is calculated from tones. A good recipe sounds like the thing described in the game it belongs to, not like a test tone.
+The design lists the sounds a game needs, each with a plain description. Turn every one into a recipe that a small synthesiser plays: no recordings exist, every sound is calculated from tones. A good recipe sounds like the thing described in the game it belongs to, not like a test tone.
 
 ## What the synthesiser can do
 - A sound effect is up to 8 tones that play together or one after another. A tone has a `wave` (`sine` soft and round, `triangle` gentle, `square` hollow and game-like, `saw` bright and buzzing, `noise` hiss, wind, impact), a pitch `from` in Hz that may glide to `to`, a `start` and a length `seconds`, a swell `attack` and a fade `release` in seconds, a `volume` from 0 to 1, and an optional `vibrato` (`rate` per second, `depth` as a part of the pitch).

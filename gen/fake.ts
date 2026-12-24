@@ -22,18 +22,26 @@ const plan = (orientation: string) => ({
   entities: [{ name: 'basket', role: 'player', behaviour: 'follows the stick' }], tuning: [{ name: 'fall', value: 220, unit: 'px/s', why: 'readable' }],
   texts: [{ key: 'score', en: 'Score', ja: 'スコア', zh: '得分' }], notes: '',
 });
-const art = (pictures: boolean) => ({
-  style: 'Soft clay figures, flat light.', palette: [{ hex: '#1b2540', role: 'background' }, { hex: '#ffd24a', role: 'reward' }], view: 'side',
-  images: pictures ? [
-    { name: 'basket', file: 'img/basket.png', for: 'the player', width: 120, height: 80, transparent: true, frames: 1, prompt: 'A woven basket. Soft clay figures, flat light. Only this object, no people, no scenery, no text.' },
-    { class: 'game', name: 'star', file: 'img/star.png', for: 'the reward', width: 48, height: 48, transparent: true, frames: 1, prompt: 'A five-point star. Soft clay figures, flat light. Only this object, no people, no scenery, no text.' },
-    { class: 'ui', name: 'heart', file: 'img/heart.png', for: 'one life in the corner', width: 40, height: 40, transparent: true, frames: 1, prompt: 'A small heart icon. Soft clay figures, flat light. Only this object, no people, no scenery, no text.' },
-    { class: 'fx', name: 'spark', file: 'img/spark.png', for: 'particles when a star is caught', width: 32, height: 32, transparent: true, frames: 1, prompt: 'A soft round glow. Soft clay figures, flat light. Only this object, no people, no scenery, no text.' },
+/** What the design asks to be made: pictures only when a picture service is connected. */
+const needs = (pictures: boolean) => ({
+  look: { palette: [{ hex: '#1b2540', role: 'background' }, { hex: '#ffd24a', role: 'reward' }], view: 'side' },
+  pictures: pictures ? [
+    { class: 'game', name: 'basket', for: 'the player', width: 120, height: 80, transparent: true },
+    { class: 'game', name: 'star', for: 'the reward', width: 48, height: 48, transparent: true },
+    { class: 'ui', name: 'heart', for: 'one life in the corner', width: 40, height: 40, transparent: true },
+    { class: 'fx', name: 'spark', for: 'particles when a star is caught', width: 32, height: 32, transparent: true },
   ] : [],
   shapes: [{ for: 'background', how: 'one dark blue rectangle' }],
-  sounds: [{ name: 'catch', file: 'sfx/catch.wav', for: 'a star lands in the basket', seconds: 0.3, prompt: 'A small bright reward, heard every second or two.' }],
-  music: null, notes: '',
+  sounds: [{ name: 'catch', for: 'a star lands in the basket', seconds: 0.3, prompt: 'A small bright reward, heard every second or two.' }],
+  music: null,
 });
+const STYLE = 'Soft clay figures, flat light.';
+const art = {
+  style: STYLE,
+  images: [['basket', 'A woven basket.'], ['star', 'A five-point star.'], ['heart', 'A small heart icon.'], ['spark', 'A soft round glow.']]
+    .map(([name, what]) => ({ name, prompt: `${what} ${STYLE} Only this object, no people, no scenery, no text.` })),
+  notes: '',
+};
 const sound = { sounds: [{ name: 'catch', tones: [{ wave: 'triangle', from: 660, to: 990, seconds: 0.18, release: 0.1, volume: 0.5 }, { wave: 'noise', from: 6000, seconds: 0.04, volume: 0.15 }] }], music: null };
 
 /** The smallest game the engine accepts: one scene with a title. `api` is the import path the request named. */
@@ -85,8 +93,8 @@ export function fakeModels(o: FakeOptions = {}): Models & { calls: { step: strin
       const api = first.match(/from '([^']+)\/(?:core|\.\.\.)'/)?.[1] ?? '../../engine/api';
       const staged = o.answer?.(step, round, last);
       const text = staged ?? (
-        step === 'planner' ? JSON.stringify(plan(/orientation "(\w+)"/.exec(first)?.[1] ?? 'portrait'))
-        : step === 'art' ? JSON.stringify(art(!/No picture service/.test(first)))
+        step === 'planner' ? JSON.stringify({ ...plan(/orientation "(\w+)"/.exec(first)?.[1] ?? 'portrait'), ...needs(!/No picture service/.test(first)) })
+        : step === 'art' ? JSON.stringify(art)
         : step === 'sound' ? JSON.stringify(sound)
         : step === 'programmer' ? program(api, 'made by the stand-in model')
         : step === 'editor' ? JSON.stringify({ summary: { en: 'Changed as asked (test).', ja: '変更しました（テスト）。', zh: '已按要求修改（测试）。' },

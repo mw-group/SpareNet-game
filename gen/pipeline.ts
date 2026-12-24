@@ -13,7 +13,7 @@ import { CATEGORIES, prompts } from './prompts.ts';
 import { effectWav, tuneWav, type Effect, type Tune } from './synth.ts';
 
 /** The steps a creator sees. */
-export type StepId = 'plan' | 'art' | 'code' | 'build';
+export type StepId = 'plan' | 'art' | 'sound' | 'code' | 'build';
 /** One line of progress: what happened, as a code the site turns into words, with the values that go into them. */
 export interface Note { step: StepId; code: string; data?: Record<string, string | number> }
 
@@ -37,7 +37,7 @@ export interface Io {
   /** Called when a part of a first generation has left its result behind. */
   partDone?(): void;
   /** Called before each part but the one a run starts with. It may wait, and it throws `Pause` to stop the run there. */
-  gate?(part: Part): Promise<void>;
+  gate?(part: Gate): Promise<void>;
   build(): Promise<{ ok: boolean; log: string }>;
 }
 
@@ -50,8 +50,14 @@ export class Stop extends Error {
 interface Texts { en: string; ja: string; zh: string }
 export interface Plan {
   title: Texts; blurb: Texts; category: string; orientation: 'landscape' | 'portrait';
-  design: { width: number; height: number }; modules: string[]; notes?: string; [more: string]: unknown;
+  design: { width: number; height: number }; modules: string[]; notes?: string;
+  /** What the game needs made for it, decided with the design so that art, sound and program can start together. */
+  look?: { palette: unknown[]; view: string };
+  pictures?: PictureNeed[]; sounds?: SoundAsk[]; music?: Art['music']; shapes?: unknown[];
+  [more: string]: unknown;
 }
+/** A picture the design asks for: what it is and how large, not yet how it is drawn. */
+interface PictureNeed { class: ImageClass; name: string; for: string; width: number; height: number; transparent: boolean }
 /** What a picture is for: a thing of the game world, a piece of the interface, or a texture for particle effects. */
 export type ImageClass = 'game' | 'ui' | 'fx';
 interface ImageAsk { class: ImageClass; name: string; file: string; for: string; width: number; height: number; transparent: boolean; frames: number; prompt: string }
@@ -272,11 +278,11 @@ async function pictures(io: Io, asks: ImageAsk[], step: StepId): Promise<Asset[]
   return made.sort((a, b) => asks.findIndex((x) => x.name === a.name) - asks.findIndex((x) => x.name === b.name));
 }
 
-async function sounds(io: Io, plan: Plan, asks: SoundAsk[], music: Art['music'], step: StepId): Promise<Asset[]> {
+async function sounds(io: Io, plan: Plan, asks: SoundAsk[], music: Art['music'], step: StepId, wish = ''): Promise<Asset[]> {
   const made: Asset[] = [];
   if (asks.length === 0 && !music) return made;
   const user = [`The game: ${plan.title.en}. ${plan.blurb.en}`, '', 'Sounds:', JSON.stringify(asks.map(({ name, seconds, prompt, ...a }) => ({ name, for: a.for, seconds, description: prompt })), null, 2),
-    '', 'Music loop:', music ? JSON.stringify({ for: music.for, seconds: music.seconds, tempo: music.tempo, description: music.prompt }, null, 2) : 'none'].join('\n');
+    '', 'Music loop:', music ? JSON.stringify({ for: music.for, seconds: music.seconds, tempo: music.tempo, description: music.prompt }, null, 2) : 'none'].join('\n') + wish;
   const { value } = await askJson(io, 'sound-designer', io.model.code, prompts(io.root).sound(), [{ role: 'user', content: user }]);
   const recipes = new Map(list<{ name: string } & Effect>(value.sounds).map((s) => [s.name, s]));
   for (const a of asks) {
@@ -309,6 +315,13 @@ async function sounds(io: Io, plan: Plan, asks: SoundAsk[], music: Art['music'],
   return made;
 }
 
+/** The pictures a design asks for, brought into shape: sound names, sizes, no more of a class than it may have. */
+const pictureNeeds = (v: unknown, taken: Set<string>): PictureNeed[] => list<PictureNeed>(v)
+  .filter((a) => NAME.test(a.name) && !taken.has('image:' + a.name))
+  .map((a) => ({ ...a, class: classOf(a.class) }))
+  // No more of a class than it may have; the list keeps its order.
+  .filter((a, i, all) => all.slice(0, i).filter((b) => b.class === a.class).length < MAX_OF_CLASS[a.class])
+  .map((a) => ({ class: a.class, name: a.name, for: String(a.for ?? ''), width: Math.round(Number(a.width)) || 256, height: Math.round(Number(a.height)) || 256, transparent: a.class === 'fx' || a.transparent !== false }));
 const imageAsks = (v: unknown, taken: Set<string>): ImageAsk[] => list<ImageAsk>(v)
   .filter((a) => NAME.test(a.name) && typeof a.prompt === 'string' && a.prompt.trim() && !taken.has('image:' + a.name))
   .map((a) => ({ ...a, class: classOf(a.class) }))
@@ -378,115 +391,151 @@ async function review(io: Io, plan: Plan, assets: Asset[]): Promise<Review | nul
 
 // ───── the two jobs ─────
 
-/** The parts of a first generation, in their order. Each leaves a file behind when it is done. */
-const PARTS = ['plan', 'art', 'assets', 'code', 'build'] as const;
+/**
+ * The parts of a first generation. The design comes first; from it the art, the sound and the program are made
+ * side by side; the build needs all three. Each part leaves files behind when it is done.
+ */
+const PARTS = ['plan', 'art', 'sound', 'code', 'build'] as const;
 export type Part = (typeof PARTS)[number];
-/** Where a generation that stopped half way goes on: the first part whose result is not on this machine. */
-export function resumeAt(dir: string): Part {
-  const has = (name: string) => existsSync(join(dir, '.gen', name));
-  // The list of finished parts says more than the files do: a part that was made again leaves the files of the
-  // parts after it in place, and those are out of date until they are made again or taken as they are.
-  let done: string[] | null = null;
-  try { const v = has('done.json') ? JSON.parse(readFileSync(join(dir, '.gen', 'done.json'), 'utf8')) : null; done = Array.isArray(v) ? v.map(String) : null; } catch { done = null; }
-  const ready = (part: Part, file: string) => has(file) && (!done || done.includes(part));
-  return !ready('plan', 'plan.json') ? 'plan' : !ready('art', 'art.json') ? 'art' : !ready('assets', 'assets.json') ? 'assets' : !ready('code', 'code.json') || !existsSync(join(dir, 'main.ts')) ? 'code' : 'build';
-}
-/** Thrown between two parts when the generation stops there to wait for the creator. Nothing is lost by it. */
+/** The three parts that are made at the same time. */
+const LINES = ['art', 'sound', 'code'] as const;
 /** What is made from each part: when a part is made again, these are out of date. */
-const AFTER: Record<Part, Part[]> = { plan: ['art', 'assets', 'code', 'build'], art: ['assets', 'code', 'build'], assets: ['build'], code: ['build'], build: [] };
+const AFTER: Record<Part, Part[]> = { plan: ['art', 'sound', 'code', 'build'], art: ['build'], sound: ['build'], code: ['build'], build: [] };
+/**
+ * The parts whose results stand on this machine. The list beside the game says more than the files do: a part
+ * that was made again leaves the files of what is made from it in place, and those are out of date.
+ */
+export function finishedParts(dir: string): Part[] {
+  const has = (name: string) => existsSync(join(dir, '.gen', name));
+  let said: string[] | null = null;
+  try { const v = has('done.json') ? JSON.parse(readFileSync(join(dir, '.gen', 'done.json'), 'utf8')) : null; said = Array.isArray(v) ? v.map(String) : null; } catch { said = null; }
+  // Games made before art and sound were parts of their own: their pictures and sounds were one part, "assets".
+  if (said?.includes('assets')) said = [...said, 'art', 'sound'];
+  const there: Record<Part, boolean> = { plan: has('plan.json'), art: has('art.json') && has('assets.json'), sound: has('assets.json'), code: has('code.json') && existsSync(join(dir, 'main.ts')), build: false };
+  if (!there.plan || (said && !said.includes('plan'))) return [];
+  return PARTS.filter((part) => there[part] && (!said || said.includes(part)));
+}
+/** Where a generation that stopped half way goes on: the first part whose result does not stand. */
+export function resumeAt(dir: string): Part {
+  const done = finishedParts(dir);
+  return !done.includes('plan') ? 'plan' : LINES.find((part) => !done.includes(part)) ?? 'build';
+}
+/** Where a generation can stop to wait for the creator: before the three parts that are made together, and before the build. */
+export type Gate = 'lines' | 'build';
+/** Thrown at a gate when the generation stops there to wait for the creator. Nothing is lost by it. */
 export class Pause extends Error {
-  part: Part;
-  constructor(part: Part) { super(`waiting before ${part}`); this.part = part; }
+  part: Gate;
+  constructor(part: Gate) { super(`waiting before ${part}`); this.part = part; }
 }
 /** What the creator added to a part in their own words when they had it made again. */
 export type Notes = Partial<Record<Part, string>>;
 
 /**
- * A new game from the creator's sentence. `from` names the part to start with when an earlier try of the same
- * job stopped later than the beginning: what the parts before it left behind is used as it is and not paid again.
+ * A new game from the creator's sentence. `from` names the part to make (again) when an earlier try of the same
+ * job left results behind: every part whose result stands is used as it is and not paid again, the rest is made.
  */
 export async function generate(io: Io, input: { idea: string; category: string; orientation: 'landscape' | 'portrait' }, from: Part = 'plan'): Promise<Outcome> {
   const p = prompts(io.root);
   mkdirSync(io.dir, { recursive: true });
-  // The parts whose results stand. The part to start with and all that is made from it are not among them.
-  // Starting at the pictures and sounds keeps a program that was finished beside them; every other start takes
-  // what stands before it as it is.
-  let finished: Part[] = [...PARTS.slice(0, PARTS.indexOf(from)), ...(from === 'assets' && (kept<Part[]>(io, 'done.json') ?? []).includes('code') ? ['code' as Part] : [])];
+  let finished: Part[] = from === 'plan' ? [] : finishedParts(io.dir).filter((x) => x !== from && !AFTER[from].includes(x));
   keep(io, 'done.json', finished);
   const done = (part: Part) => finished.includes(part);
-  let plan = done('plan') ? kept<Plan>(io, 'plan.json') : null, art = plan && done('art') ? kept<Art>(io, 'art.json') : null;
-  let assets = art && done('assets') ? kept<Asset[]>(io, 'assets.json') : null;
+  let plan = done('plan') ? kept<Plan>(io, 'plan.json') : null;
   const notes = kept<Notes>(io, 'notes.json') ?? {};
   const wish = (part: Part, about: string) => (notes[part]?.trim() ? `\n\n## What the creator asks of the ${about}\n${notes[part]!.trim()}` : '');
   // A part is finished when its result is kept; what is made from it is out of date from then on.
   const finish = (part: Part) => { finished = PARTS.filter((x) => x === part || (finished.includes(x) && !AFTER[part].includes(x))); keep(io, 'done.json', finished); io.partDone?.(); };
-  const gate = async (part: Part) => { if (part !== from) await io.gate?.(part); };
+  // Art and sound are made at the same time and write into the same two files. Each takes the file as it is at
+  // that moment and puts its own share in, in one go, so neither loses what the other wrote.
+  const intoArt = (share: Partial<Art>) => keep(io, 'art.json', { ...(kept<Art>(io, 'art.json') ?? { style: '', palette: [], view: '', images: [], shapes: [], sounds: [], music: null }), ...share });
+  const intoAssets = (mine: (a: Asset) => boolean, made: Asset[]) => keep(io, 'assets.json', [...(kept<Asset[]>(io, 'assets.json') ?? []).filter((a) => !mine(a)), ...made]);
 
   if (!plan) {
   await io.note({ step: 'plan', code: 'start' });
+  const limits = ['## Limits of this version', '- Every picture is a single frame, no sprite sheets. Movement is shown by the program (moving, turning, squashing).',
+    `- At most ${MAX_OF_CLASS.game} game pictures, ${MAX_OF_CLASS.ui} interface pictures, ${MAX_OF_CLASS.fx} effect textures and ${MAX_SOUNDS} sounds.`, '- Sounds are synthesised from simple tones, so describe sounds that tones and noise can make; no voices, no real instruments.',
+    ...(io.models.image ? [] : ['- No picture service is connected: answer with an empty "pictures" list and describe every visual under "shapes".'])].join('\n');
   const planned = await askJson(io, 'planner', io.model.plan, p.planner(), [{ role: 'user',
-    content: `The creator's sentence:\n${notes.plan?.trim() || input.idea}\n\nThe creator chose the category "${input.category}" and the orientation "${input.orientation}". Keep both.` }]);
+    content: `The creator's sentence:\n${notes.plan?.trim() || input.idea}\n\nThe creator chose the category "${input.category}" and the orientation "${input.orientation}". Keep both.\n\n${limits}` }]);
   const raw = planned.value;
   const size = (raw.design ?? {}) as { width?: unknown; height?: unknown };
   const standard = input.orientation === 'portrait' ? [540, 960] : [960, 540];
   const w = Math.round(Number(size.width)), h = Math.round(Number(size.height));
   const fits = w >= 320 && h >= 320 && w <= 1920 && h <= 1920 && (w > h) === (input.orientation === 'landscape');
+  const none = new Set<string>(), look = (raw.look ?? {}) as { palette?: unknown; view?: unknown }, m = raw.music as Art['music'];
   plan = {
     ...raw, title: texts(raw.title, 'Untitled'), blurb: texts(raw.blurb), orientation: input.orientation,
     category: CATEGORIES.includes(String(raw.category)) ? String(raw.category) : input.category,
     design: fits ? { width: w, height: h } : { width: standard[0], height: standard[1] },
     modules: (Array.isArray(raw.modules) ? raw.modules.map(String) : []).filter((m) => p.modules.includes(m)),
-  };
-  keep(io, 'plan.json', plan);
-  finish('plan');
-  await io.note({ step: 'plan', code: 'done', data: { title: plan.title.en, ...plan.title } });
-  }
-
-  if (!art) {
-  await gate('art');
-  await io.note({ step: 'art', code: 'start' });
-  const limits = ['## Limits of this version', `- Every picture is a single frame: "frames" is 1, no sprite sheets. Movement is shown by the program (moving, turning, squashing).`,
-    `- At most ${MAX_OF_CLASS.game} game pictures, ${MAX_OF_CLASS.ui} interface pictures, ${MAX_OF_CLASS.fx} effect textures and ${MAX_SOUNDS} sounds.`, '- Sounds are synthesised from simple tones, so describe sounds that tones and noise can make; no voices, no real instruments.',
-    ...(io.models.image ? [] : ['- No picture service is connected: answer with an empty "images" list and describe every visual under "shapes".'])].join('\n');
-  const directed = await askJson(io, 'art-director', io.model.plan, p.art(), [{ role: 'user', content: `## Design\n${JSON.stringify(plan, null, 2)}\n\n${limits}${wish('art', 'pictures and sounds')}` }]);
-  const none = new Set<string>();
-  const m = directed.value.music as Art['music'];
-  art = {
-    style: String(directed.value.style ?? ''), view: String(directed.value.view ?? ''), palette: list(directed.value.palette), shapes: list(directed.value.shapes),
-    images: imageAsks(directed.value.images, none), sounds: soundAsks(directed.value.sounds, none),
+    look: { palette: list(look.palette), view: String(look.view ?? '') }, shapes: list(raw.shapes),
+    pictures: io.models.image ? pictureNeeds(raw.pictures, none) : [], sounds: soundAsks(raw.sounds, none),
     music: m && typeof m === 'object' && typeof m.prompt === 'string' ? { ...m, name: NAME.test(m.name) ? m.name : 'theme', for: String(m.for ?? 'background') } : null,
   };
-  keep(io, 'art.json', art);
-  finish('art');
-  await io.note({ step: 'art', code: 'listed', data: { images: io.models.image ? art.images.length : 0, sounds: art.sounds.length + (art.music ? 1 : 0) } });
+  keep(io, 'plan.json', plan);
+  // What an earlier design left behind belongs to that design.
+  keep(io, 'art.json', null);
+  keep(io, 'assets.json', []);
+  finish('plan');
+  await io.note({ step: 'plan', code: 'done', data: { title: plan.title.en, ...plan.title } });
+  await io.gate?.('lines');
   }
-  // The pictures and sounds on one side, the program on the other: both are made from the art list alone, so they
-  // are made at the same time. The program is told which files there will be, not shown them.
-  const coded = !!art && done('code') && !!kept(io, 'code.json') && existsSync(join(io.dir, 'main.ts'));
-  if (!assets || !coded) await gate(assets ? 'code' : 'assets');
-  const expected: Asset[] = assets ?? [
-    ...(io.models.image ? art.images.map((i): Asset => ({ kind: 'image', class: i.class ?? 'game', name: i.name, file: `img/${i.name}.png`, for: i.for, width: i.width, height: i.height })) : []),
-    ...art.sounds.map((x): Asset => ({ kind: 'sound', name: x.name, file: `sfx/${x.name}.wav`, for: x.for, seconds: Number(x.seconds) || 1 })),
-    ...(art.music ? [{ kind: 'music', name: art.music.name, file: `music/${art.music.name}.wav`, for: art.music.for, seconds: Number(art.music.seconds) || 8 } as Asset] : []),
-  ];
-  const theArt = art, thePlan = plan;
-  const makeAssets = async () => {
-    const [images, audio] = await Promise.all([pictures(io, theArt.images, 'art'), sounds(io, thePlan, theArt.sounds, theArt.music, 'art')]);
-    assets = [...images, ...audio];
-    keep(io, 'assets.json', assets);
-    finish('assets');
-    await io.note({ step: 'art', code: 'made', data: { n: assets.length } });
+
+  // What the game is to get, by the design; for a game from before designs listed it, by what was made for it then.
+  const old = kept<Art>(io, 'art.json');
+  const needs = {
+    pictures: plan.pictures ?? (old?.images ?? []).map((i): PictureNeed => ({ class: i.class ?? 'game', name: i.name, for: i.for, width: i.width, height: i.height, transparent: i.transparent })),
+    sounds: plan.sounds ?? old?.sounds ?? [], music: plan.music !== undefined ? plan.music : old?.music ?? null,
+    look: plan.look ?? { palette: old?.palette ?? [], view: old?.view ?? '' }, shapes: plan.shapes ?? old?.shapes ?? [],
   };
+  const drawn = io.models.image ? needs.pictures : [];
+  const expected: Asset[] = [
+    ...drawn.map((i): Asset => ({ kind: 'image', class: i.class, name: i.name, file: `img/${i.name}.png`, for: i.for, width: i.width, height: i.height })),
+    ...needs.sounds.map((x): Asset => ({ kind: 'sound', name: x.name, file: `sfx/${x.name}.wav`, for: x.for, seconds: Number(x.seconds) || 1 })),
+    ...(needs.music ? [{ kind: 'music', name: needs.music.name, file: `music/${needs.music.name}.wav`, for: needs.music.for, seconds: Number(needs.music.seconds) || 8 } as Asset] : []),
+  ];
+  const thePlan = plan;
+
+  // The art: one way of drawing for the whole game, the words for every picture, then the pictures themselves.
+  const makeArt = async () => {
+    await io.note({ step: 'art', code: 'start' });
+    let style = '', words = new Map<string, string>();
+    if (drawn.length) {
+      const directed = await askJson(io, 'art-director', io.model.plan, p.art(), [{ role: 'user', content: [
+        '## Design', JSON.stringify({ title: thePlan.title, blurb: thePlan.blurb, loop: thePlan.loop, entities: thePlan.entities, scenes: thePlan.scenes }, null, 2),
+        '', '## Palette and view (decided with the design; keep them)', JSON.stringify(needs.look, null, 2),
+        '', '## Pictures to write requests for', JSON.stringify(drawn, null, 2),
+      ].join('\n') + wish('art', 'pictures') }]);
+      style = String(directed.value.style ?? '');
+      words = new Map(list<{ name: string; prompt: string }>(directed.value.images).filter((i) => typeof i.prompt === 'string' && i.prompt.trim()).map((i) => [i.name, i.prompt]));
+    }
+    const asks = drawn.map((i): ImageAsk => ({ ...i, file: `img/${i.name}.png`, frames: 1, prompt: words.get(i.name) ?? `${i.for || i.name}. ${style} Only this object, no people, no scenery, no text.` }));
+    intoArt({ style, palette: needs.look.palette, view: needs.look.view, shapes: needs.shapes, images: asks });
+    await io.note({ step: 'art', code: 'listed', data: { images: asks.length } });
+    const images = await pictures(io, asks, 'art');
+    intoAssets((a) => a.kind === 'image', images);
+    finish('art');
+    await io.note({ step: 'art', code: 'made', data: { n: images.length } });
+  };
+  // The sound: a recipe for every effect and the music, played by the synthesiser.
+  const makeSound = async () => {
+    await io.note({ step: 'sound', code: 'start', data: { n: needs.sounds.length + (needs.music ? 1 : 0) } });
+    intoArt({ sounds: needs.sounds, music: needs.music });
+    const audio = await sounds(io, thePlan, needs.sounds, needs.music, 'sound', wish('sound', 'sounds'));
+    intoAssets((a) => a.kind !== 'image', audio);
+    finish('sound');
+    await io.note({ step: 'sound', code: 'made', data: { n: audio.length } });
+  };
+  // The program is told which files there will be, not shown them: it is written while they are being made.
   const makeCode = async () => {
-  const images = expected.filter((a) => a.kind === 'image');
+  const waiting = !done('art') || !done('sound');
   await io.note({ step: 'code', code: 'start' });
-  const missing = theArt.images.filter((i) => !images.some((a) => a.name === i.name)).map((i) => ({ for: i.for, how: `no picture exists; draw it with shapes, about ${i.width}x${i.height}` }));
   const turns: Turn[] = [{ role: 'user', content: [
     '## Design', JSON.stringify(thePlan, null, 2),
-    '', '## Asset list (these files exist under the game\'s assets folder; nothing else does)', JSON.stringify(expected.map(({ placeholder, ...a }) => a), null, 2),
+    '', '## Asset list (these files exist under the game\'s assets folder; nothing else does)', JSON.stringify(expected, null, 2),
     '', 'Pictures of the class "ui" are pieces of the interface (buttons, panels, icons). Pictures of the class "fx" are textures for particle effects: use them as the `image` of a particle kind, not as actors.',
-    '', '## Drawn with shapes in code', JSON.stringify([...theArt.shapes, ...missing], null, 2),
-    '', '## Palette and style', JSON.stringify({ style: theArt.style, view: theArt.view, palette: theArt.palette }, null, 2),
+    '', '## Drawn with shapes in code', JSON.stringify(needs.shapes, null, 2),
+    '', '## Palette and view', JSON.stringify(needs.look, null, 2),
     '', '## Where the game lives', `Import the engine API as \`from '${apiPath(io)}/core'\` (and \`${apiPath(io)}/<module>\` for a module). Asset paths in \`assets\` are written as in the asset list, for example \`img/name.png\`.`,
   ].join('\n') + wish('code', 'program') }];
   const system = p.programmer(thePlan.modules);
@@ -502,19 +551,21 @@ export async function generate(io: Io, input: { idea: string; category: string; 
     turns.push({ role: 'assistant', content: again.raw });
     write(io, filesIn(again.text).filter((f) => f.content.trim()));
     return true;
-  }, assets ? undefined : expected.map((a) => a.file));
+  }, waiting ? expected.map((a) => a.file) : undefined);
   keep(io, 'code.json', { checked: true });
   finish('code');
   await io.note({ step: 'code', code: 'done' });
   };
-  // Each side is taken to its end even when the other fails: what one of them finished is kept for the next try.
-  const sides = await Promise.allSettled([assets ? null : makeAssets(), coded ? null : makeCode()]);
+  // Each of the three is taken to its end even when another fails: what was finished is kept for the next try.
+  const make = { art: makeArt, sound: makeSound, code: makeCode };
+  const sides = await Promise.allSettled(LINES.filter((part) => !done(part)).map((part) => make[part]()));
   const faults = sides.filter((x): x is PromiseRejectedResult => x.status === 'rejected').map((x) => x.reason);
   if (faults.length) throw faults.find((e) => e instanceof Stop) ?? faults[0];
 
-  await gate('build');
+  if (from !== 'build') await io.gate?.('build');
   await built(io, plan);
-  return { plan, assets: assets ?? expected, review: await review(io, plan, assets ?? expected), changed: true, summary: null };
+  const assets = kept<Asset[]>(io, 'assets.json') ?? [];
+  return { plan, assets, review: await review(io, plan, assets), changed: true, summary: null };
 }
 
 /** A change to an existing game, asked for in one sentence. */

@@ -61,10 +61,10 @@ test('a queued job runs without anyone starting it and becomes a playable draft'
 
   const { job, events } = await w.job(made.job);
   assert.equal(job.status, 'done');
-  assert.deepEqual([...new Set(events.map((e) => e.step))], ['plan', 'art', 'code', 'build']);
+  assert.deepEqual([...new Set(events.map((e) => e.step))].sort(), ['art', 'build', 'code', 'plan', 'sound']);
   assert.ok(events.some((e) => e.code === 'reviewed' && e.data.verdict === 'pass'));
-  // Pictures are off unless the company turns them on: no image call, the game is drawn with shapes.
-  assert.deepEqual(w.models.calls.map((c) => c.step), ['planner', 'art', 'sound', 'programmer', 'reviewer']);
+  // Pictures are off unless the company turns them on: no image call and no art direction, the game is drawn with shapes.
+  assert.deepEqual(w.models.calls.map((c) => c.step), ['planner', 'sound', 'programmer', 'reviewer']);
   assert.ok(existsSync(join(w.studio, made.id, 'main.ts')));
   assert.ok(existsSync(join(w.studio, made.id, 'assets', 'sfx', 'catch.wav')));
   assert.ok(existsSync(join(w.studio, '.versions', made.id, 'v1', 'main.ts')));
@@ -74,14 +74,14 @@ test('a queued job runs without anyone starting it and becomes a playable draft'
   assert.equal(game.playable, true);
   assert.equal(game.status, 'draft');
   assert.equal(game.title, 'Star Catcher (test)');
-  // Five calls of 0.01 dollars each, no markup.
-  assert.equal(before - (await w.balance()), 50_000);
+  // Four calls of 0.01 dollars each, no markup.
+  assert.equal(before - (await w.balance()), 40_000);
   const listed = (await w.call('GET', '/api/admin/jobs', undefined, w.admin)).body;
-  assert.equal(listed.jobs[0].cost_micro, 50_000);
-  assert.equal(listed.spentMicro, 50_000);
+  assert.equal(listed.jobs[0].cost_micro, 40_000);
+  assert.equal(listed.spentMicro, 40_000);
   // Every prompt was kept before it was sent.
   const kept = await w.db.all(`select step from prompts where job_id = ? and source = 'pipeline' order by id`, made.job);
-  assert.deepEqual(kept.map((r) => r.step), ['planner', 'art-director', 'sound-designer', 'programmer', 'reviewer']);
+  assert.deepEqual(kept.map((r) => r.step), ['planner', 'sound-designer', 'programmer', 'reviewer']);
   assert.equal((await w.db.get(`select verdict from reviews where game_id = ? and by_kind = 'ai'`, made.id))!.verdict, 'approve');
   // Only what is new comes back when the page names the last line it has.
   assert.equal((await w.call('GET', `/api/studio/jobs/${made.job}?after=${events[events.length - 1].id}`, undefined, w.creator)).body.events.length, 0);
@@ -335,8 +335,8 @@ test('with "all by itself" off every step waits for the creator; a step that was
   let w = await world();
   const made = await w.call('POST', '/api/studio/games', { idea: 'Catch falling stars with a basket', category: 'arcade', orientation: 'portrait', auto: false }, w.creator);
   const board = async () => (await w.call('GET', `/api/studio/games/${made.body.id}/board`, undefined, w.creator)).body;
-  // Three stops: the pictures, the sounds and the program are made side by side and start together.
-  for (const part of ['art', 'assets', 'build']) {
+  // Two stops: before the art, the sound and the program, which start together, and before the build.
+  for (const part of ['lines', 'build']) {
     assert.equal(await w.worker.once(), true);
     const b = await board();
     assert.equal(b.flow.wait, part);
@@ -361,50 +361,69 @@ test('with "all by itself" off every step waits for the creator; a step that was
   const flow = async () => (await w.call('GET', `/api/studio/games/${second.id}/board`, undefined, w.creator)).body.flow;
   let f = await flow();
   for (let i = 0; i < 100 && !f.soon; i++) { await new Promise((r) => setTimeout(r, 20)); f = await flow(); }
-  assert.equal(f.soon?.part, 'art');
+  assert.equal(f.soon?.part, 'lines');
   assert.ok(f.soon.leftMs > 0 && f.soon.leftMs <= 700);
   assert.equal((await w.call('POST', `/api/studio/games/${second.id}/flow`, { do: 'pause' }, w.creator)).status, 200);
   await running;
   f = await flow();
-  assert.equal(f.wait, 'art');
-  assert.equal(w.models.calls.some((c) => c.step === 'art'), false);
+  assert.equal(f.wait, 'lines');
+  assert.equal(w.models.calls.some((c) => c.step === 'sound' || c.step === 'programmer'), false);
 });
 
-test('one step is made again with the creator\'s words; the steps after it are out of date until the creator goes on', async () => {
+test('one of the three lines is made again with the creator\'s words: only that one, then the build; a new design makes all three again', async () => {
   const w = await world();
+  await w.call('POST', '/api/admin/settings', { values: { gen_pictures: 'on' } }, w.admin);
   const made = await w.make();
   const board = async () => (await w.call('GET', `/api/studio/games/${made.id}/board`, undefined, w.creator)).body;
   const afterFirst = await w.balance();
-  const calls = w.models.calls.length;
+  let calls = w.models.calls.length;
+  const since = () => { const out = w.models.calls.slice(calls).map((c) => c.step); calls = w.models.calls.length; return out; };
 
   const again = await w.call('POST', `/api/studio/games/${made.id}/rerun`, { part: 'art', note: 'Everything in warm autumn colours' }, w.creator);
   assert.equal(again.status, 201);
   assert.equal(again.body.version, 2);
   assert.equal(await w.worker.once(), true);
   let b = await board();
-  // Only the art list was made; the run waits, and what stands after the list is marked out of date.
-  assert.deepEqual(w.models.calls.slice(calls).map((c) => c.step), ['art']);
-  assert.equal(b.flow.wait, 'assets');
-  assert.deepEqual(b.flow.stale, ['assets', 'code']);
+  // Only the art was made: its direction and its pictures. The sounds and the program stand; the run waits before the build.
+  assert.deepEqual(since(), ['art', 'image', 'image', 'image', 'image']);
+  assert.equal(b.flow.wait, 'build');
+  assert.deepEqual(b.flow.stale, []);
   assert.equal(b.flow.notes.art, 'Everything in warm autumn colours');
   assert.match(String((await w.db.get(`select body from prompts where job_id = ? and step = 'art-director' order by id desc limit 1`, made.job))!.body), /warm autumn colours/);
   assert.equal(await w.balance(), afterFirst);
+  for (const [step, code] of [['plan', 'done'], ['sound', 'made'], ['code', 'done'], ['art', 'made']]) assert.equal(b.jobs[0].events.filter((e: any) => e.step === step && e.code === code).length, 1, `${step} ${code}`);
 
-  // The creator keeps the pictures and sounds as they are and goes on at the program.
-  const mid = w.models.calls.length;
-  assert.equal((await w.call('POST', `/api/studio/games/${made.id}/flow`, { do: 'go', from: 'code' }, w.creator)).status, 200);
+  assert.equal((await w.call('POST', `/api/studio/games/${made.id}/flow`, { do: 'go' }, w.creator)).status, 200);
   assert.equal(await w.worker.once(), true);
   b = await board();
   assert.equal(b.jobs[0].status, 'done');
-  assert.deepEqual(b.flow.stale, []);
-  const later = w.models.calls.slice(mid).map((c) => c.step);
-  assert.equal(later.includes('programmer'), true);
-  assert.equal(later.some((s) => s === 'image' || s === 'sound' || s === 'art' || s === 'planner'), false);
+  assert.deepEqual(since(), ['reviewer']);
   // Charged once more, for what was added only.
-  const added = afterFirst - (await w.balance());
-  assert.ok(added > 0);
+  assert.ok(afterFirst - (await w.balance()) > 0);
   assert.equal(existsSync(join(w.studio, '.versions', made.id, 'v2', 'main.ts')), true);
   assert.equal((await w.db.all(`select 1 as x from credit_ledger where ref = ?`, `job:${made.job}`)).length, 2);
+
+  // The sounds alone.
+  assert.equal((await w.call('POST', `/api/studio/games/${made.id}/rerun`, { part: 'sound', note: 'Softer, like wind chimes' }, w.creator)).status, 201);
+  assert.equal(await w.worker.once(), true);
+  assert.deepEqual(since(), ['sound']);
+  assert.match(String((await w.db.get(`select body from prompts where job_id = ? and step = 'sound-designer' order by id desc limit 1`, made.job))!.body), /wind chimes/);
+  assert.equal((await board()).flow.wait, 'build');
+
+  // A new design while it waits: everything made from the old one is out of date, and the three start together again.
+  assert.equal((await w.call('POST', `/api/studio/games/${made.id}/rerun`, { part: 'plan', note: 'Catch falling leaves with a hat' }, w.creator)).status, 201);
+  assert.equal(await w.worker.once(), true);
+  b = await board();
+  assert.deepEqual(since(), ['planner']);
+  assert.equal(b.flow.wait, 'lines');
+  assert.deepEqual(b.flow.stale, ['code']);
+  assert.equal((await w.call('POST', `/api/studio/games/${made.id}/flow`, { do: 'go' }, w.creator)).status, 200);
+  assert.equal(await w.worker.once(), true);
+  b = await board();
+  assert.equal(b.jobs[0].status, 'done');
+  assert.deepEqual(since().sort(), ['art', 'image', 'image', 'image', 'image', 'programmer', 'reviewer', 'sound']);
+  assert.deepEqual(b.flow.stale, []);
+  assert.deepEqual(b.plan.pictures.map((i: any) => i.class), ['game', 'game', 'ui', 'fx']);
 });
 
 test('pictures, sounds and the program are made side by side; a picture that fails gets a stand-in and the game still builds', async () => {
@@ -414,7 +433,7 @@ test('pictures, sounds and the program are made side by side; a picture that fai
   const made = await w.make();
   const r = await w.job(made.job);
   assert.equal(r.job.status, 'done');
-  // The program was asked for before the pictures were there: it is told of the files by the art list.
+  // The program was asked for before the pictures were there: it is told of the files by the design.
   const order = w.models.calls.map((c) => c.step);
   assert.ok(order.indexOf('programmer') < order.lastIndexOf('image'), order.join(' '));
   assert.match(seen[0], /"file": "img\/star\.png"/);
@@ -433,7 +452,7 @@ test('pictures, sounds and the program are made side by side; a picture that fai
   assert.equal(r.events.filter((e) => (e.step === 'art' && e.code === 'made') || (e.step === 'code' && e.code === 'done')).length, 2);
 });
 
-test('when the sounds fail and the program was finished, the next try makes the pictures and sounds only', async () => {
+test('when the sounds fail and the program was finished, the next try makes the sounds only', async () => {
   let bad = true;
   const w = await world({ answer: (step) => (bad && step === 'sound' ? 'not an answer' : undefined) });
   const made = await w.make();
