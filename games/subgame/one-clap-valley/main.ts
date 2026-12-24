@@ -17,6 +17,8 @@ let desk: Desk | null = null, play: Play | null = null, sounding: Sounding | nul
 
 const spawn = (ctx: Ctx, image: string, x: number, y: number, w: number, h: number, layer: number): Actor => ctx.world.spawn({ x, y, image, size: { width: w, height: h }, layer });
 /** What lies beside the page on a wide screen. */
+/** A long name without spaces breaks where a reader would break it, never before its last character. */
+const twoLines = (n: string): string => n.length < 7 || n.includes(' ') ? n : n.replace(/^(.{2,}?[的のな])(?=.{2})|^(.{5})/, '$1$2\n');
 function ground0(ctx: Ctx, color = '#d9c9a6'): void { ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: 4000, height: 2400, color }, layer: -20 }); }
 /** On the hour the valley of that hour claps by itself, wherever the player is, except at work in a valley. */
 let lastHour = new Date().getHours();
@@ -74,7 +76,7 @@ async function gate(ctx: Ctx): Promise<void> {
   spawn(ctx, 'opening', 0, 0, 720, 1280, 0); const veil = ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: 720, height: 1280, color: '#f6eedb' }, layer: 1 }); veil.alpha = 0.62;
   desk = new Desk(ctx, theme()); const s = desk.sheet(40), go = (m: Mode): void => ctx.goto('play', m);
   s.back = () => ctx.goto('title');
-  s.text(-330, 594, w.path, 40, { font: 'title', at: 'left' }); s.pic('foot', -318, 548, 17, 20); s.text(-302, 548, w.pathSub(solved), 23, { at: 'left', color: '#7a6a5a' });
+  s.text(-330, 594, w.path, 40, { font: 'title', at: 'left' }); s.pic('foot', -318, 548, 17, 20); s.text(-302, 548, w.pathSub(solved), 25, { at: 'left', color: '#7a6a5a' });
   s.pic('pebble', 186, 594, 32, 32); s.text(208, 594, String(keep.stones), 26, { at: 'left', font: 'number' });
   s.button(312, 594, 70, 64, 'side', '', () => ctx.goto('title'), { icon: 'gate' });
   let waiting = 0;
@@ -83,24 +85,24 @@ async function gate(ctx: Ctx): Promise<void> {
     if (!d && open) waiting++;
     // The path winds from one to the next.
     if (i) { const pr = Math.floor((i - 1) / 4), pc = pr % 2 ? 3 - ((i - 1) % 4) : (i - 1) % 4, px = -264 + pc * 176, py = 436 - pr * 152; for (let k = 1; k <= 3; k++) { const f = spawn(ctx, 'foot', px + ((x - px) * k) / 4, py + ((y - py) * k) / 4 - (row === pr ? 52 : 6), 13, 15, 3); f.alpha = d ? 0.85 : 0.22; f.angle = row !== pr ? 180 : x > px ? -90 : 90; f.y += k % 2 ? 4 : -4; } }
-    const p = s.plate(open ? (d ? 'slot' : 'lit') : 'slot', x, y, 146, 134, 1), who = s.pic('who-' + q.id, x, y + 14, 88, 105, 2); p.alpha = open ? 1 : 0.5; who.alpha = open ? 1 : 0.16;
+    const p = s.plate(open ? (d ? 'slot' : 'lit') : 'slot', x, y, 162, 138, 1), who = s.pic('who-' + q.id, x, y + 14, 88, 105, 2); p.alpha = open ? 1 : 0.5; who.alpha = open ? 1 : 0.16;
     const parts = [p, who];
-    if (d) { parts.push(s.pic('tick', x + 52, y + 44, 30, 30, 3), s.text(x, y - 51, `${d.least} / ${q.least}`, 20, { font: 'number', color: d.least <= q.least ? '#a5502f' : '#7a6a5a' })); if (d.least < q.least) parts.push(s.pic('pebble', x + 44, y - 50, 18, 18, 3)); }
-    else { const t = s.text(x, y - 51, open ? at(ctx, GUESTS[q.id].name) : String(i + 1), open ? 18 : 20); if (t.width > 134) t.scaleX = t.scaleY = 134 / t.width; if (!open) t.alpha = 0.4; parts.push(t); }
-    const h = s.hot(x, y, 146, 134, parts, () => go({ kind: 'ask', i }));
+    if (d) { parts.push(s.pic('tick', x + 52, y + 44, 30, 30, 3), s.text(x, y - 51, `${d.least} / ${q.least}`, 25, { font: 'number', color: d.least <= q.least ? '#a5502f' : '#7a6a5a' })); if (d.least < q.least) parts.push(s.pic('pebble', x + 54, y - 50, 22, 22, 3)); }
+    else { const t = s.text(x, y - 51, open ? twoLines(at(ctx, GUESTS[q.id].name)) : String(i + 1), 25, { width: 156 }); if (t.height > 44) { t.y = y - 40; t.scaleX = t.scaleY = 0.92; who.y = y + 28; who.scaleX = who.scaleY = 0.72; } if (!open) t.alpha = 0.4; parts.push(t); }
+    const h = s.hot(x, y, 162, 138, parts, () => go({ kind: 'ask', i }));
     if (!open) h.off = true; else if (!d && waiting === 1) s.first = s.hots.indexOf(h);
   });
-  s.text(-330, -276, w.landsHead, 22, { at: 'left', color: '#7a6a5a' });
+  s.text(-330, -276, w.landsHead, 25, { at: 'left', color: '#7a6a5a' });
   LANDS.forEach((l, i) => {
     const x = -290 + i * 116, y = -348, on = solved >= l.after, icon = { plain: 'stone', brook: 'puddle', rocks: 'oldslant', bamboo: 'bamboo', moon: 'halo', shore: 'ripple' }[l.land];
-    const p = s.plate('slot', x, y, 108, 112, 1), a = s.pic(icon, x, y + 14, 58, 58, 2), t = s.text(x, y - 36, on ? w.lands[l.land] : w.opensAt(l.after), on ? 20 : 17); if (t.width > 98) t.scaleX = t.scaleY = 98 / t.width;
+    const p = s.plate('slot', x, y, 108, 112, 1), a = s.pic(icon, x, y + 14, 58, 58, 2), t = s.text(x, y - 36, on ? w.lands[l.land] : w.opensAt(l.after), 25); if (t.width > 104) t.scaleX = t.scaleY = 104 / t.width;
     if (!on) for (const q of [p, a, t]) q.alpha = 0.4;
     s.hot(x, y, 108, 112, [p, a, t], () => go({ kind: 'free', land: l.land })).off = !on;
   });
   // Somebody comes by once each time the game is opened on a new day.
   const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
   if (solved >= 2 && (!keep.hum || keep.hum.day !== day)) { keep.hum = { day, want: humming(keep.own, () => ctx.random.next()).want, done: false, line: day }; delete keep.at.hum; store(ctx, keep); }
-  const wide = (x: number, icon: string, label: string, fn: () => void, on: boolean): void => { const b = s.button(x, -466, 222, 92, 'side', label, fn, { icon, size: 24 }); if (!on) s.able(b, false); };
+  const wide = (x: number, icon: string, label: string, fn: () => void, on: boolean): void => { const b = s.button(x, -466, 222, 92, 'side', label, fn, { icon, size: 25 }); if (!on) s.able(b, false); };
   wide(-236, 'clock', w.clock, () => ctx.goto('clock'), solved >= 1);
   wide(0, 'shoe', keep.hum?.done ? w.passerDone : w.passer, () => go({ kind: 'hum' }), !!keep.hum && !keep.hum.done);
   wide(236, 'tag', w.hear, () => nameIn(ctx, go), solved >= 1);
@@ -110,7 +112,7 @@ async function gate(ctx: Ctx): Promise<void> {
 }
 function nameIn(ctx: Ctx, go: (m: Mode) => void): void {
   const w = words(ctx), s = desk!.over();
-  s.plate('paper', 0, 150, 620, 330); s.text(0, 262, w.nameIn, 28, { font: 'title' }); const bad = s.text(0, 110, w.nameHint, 21, { color: '#8a7a6a' });
+  s.plate('paper', 0, 150, 620, 330); s.text(0, 262, w.nameIn, 28, { font: 'title' }); const bad = s.text(0, 110, w.nameHint, 25, { color: '#8a7a6a' });
   const field = ctx.ui.input({ anchor: 'center', dy: 184, width: 540, height: 60, size: 27, max: 26, background: '#fffaf0', color: ink, onEnter: () => use() });
   const shut = (): void => { field.remove(); s.close(); }, use = (): void => { const want = fromName(field.value); if (!want) { bad.setText(w.nameBad); hear(ctx, 'no'); return; } const name = field.value.toUpperCase(); shut(); go({ kind: 'name', want, name }); };
   s.back = shut; s.button(-140, 42, 230, 76, 'side', w.close === 'Good' ? 'Back' : w.close === 'よし' ? 'もどる' : '返回', shut); s.button(140, 42, 230, 76, 'main', w.close, use, { color: '#fff8ea' }); field.focus();
@@ -123,7 +125,7 @@ async function clock(ctx: Ctx): Promise<void> {
   spawn(ctx, 'opening', 0, 0, 720, 1280, 0); const veil = ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: 720, height: 1280, color: '#f6eedb' }, layer: 1 }); veil.alpha = 0.7;
   desk = new Desk(ctx, theme()); const s = desk.sheet(40), full = keep.hours.filter((h) => h && count(unprint(keep.at['hour-' + keep.hours.indexOf(h)] ?? ''))).length;
   s.back = () => ctx.goto('gate');
-  s.text(0, 584, w.clockHead, 42, { font: 'title' }); s.text(0, 530, full === 12 ? w.twelve : w.clockText, 23, { color: '#7a6a5a', width: 640 });
+  s.text(0, 584, w.clockHead, 42, { font: 'title' }); s.text(0, 530, full === 12 ? w.twelve : w.clockText, 25, { color: '#7a6a5a', width: 640 });
   s.plate('paper', 0, 76, 690, 690, 0); const now = new Date(), hand = ctx.world.spawn({ x: 0, y: 76, shape: { kind: 'rect', width: 7, height: 150, color: '#b7573a', radius: 3 }, layer: 43 }); s.put(hand);
   const point = (h: number): void => { const a = (h / 12) * Math.PI * 2; hand.x = Math.sin(a) * 70; hand.y = 76 + Math.cos(a) * 70; hand.angle = (-h / 12) * 360; }; point((now.getHours() % 12) + now.getMinutes() / 60);
   s.pic('stone', 0, 76, 84, 84, 6);
@@ -137,7 +139,7 @@ async function clock(ctx: Ctx): Promise<void> {
     const { x, y } = spots[h], o = keep.hours[h], cells = unprint(keep.at['hour-' + h] ?? ''), parts = [s.plate(o ? 'lit' : 'slot', x, y, 112, 116, 1)];
     plates.push(parts[0]);
     if (o) { const g = ground(o.land); cells.forEach((c, i) => { const f = c || (g.fixed[i] === 'w' ? '' : g.fixed[i]), px = x + ((i % COLS) - 4) * 75 * S, py = y + 6 - (Math.floor(i / COLS) - 5.5) * 75 * S * 0.8; if (f) parts.push(s.put(ctx.world.spawn({ x: px, y: py, shape: { kind: 'circle', radius: 3.6, color: { D: '#b7573a', B: '#7fa04e', L: '#d6a03a', F: '#4f8a44', w: '#7fb2c9' }[f as 'D'] ?? '#8d867a' }, layer: 44 }))); else if (i % 2 === 0) parts.push(s.put(ctx.world.spawn({ x: px, y: py, shape: { kind: 'circle', radius: 1, color: '#c9bda4' }, layer: 43 }))); }); }
-    parts.push(s.text(x - 36, y + 42, String(h || 12), 20, { font: 'number', color: '#8a5a3a' }));
+    parts.push(s.text(x - 36, y + 42, String(h || 12), 25, { font: 'number', color: '#8a5a3a' }));
     s.hot(x, y, 112, 116, parts, () => hourSheet(ctx, h, keep, () => { queue = []; turn = -1; sounding!.stop(); listen(h); }));
   }
   const day = s.button(0, -390, 340, 96, 'main', w.day, () => { if (sounding!.busy || queue.length) { queue = []; sounding!.stop(); next(); return; } if (!keep.hours.some(Boolean)) { warn.setText(w.dayNone); return; } queue = Array.from({ length: 12 }, (_, i) => i); label(true); next(); }, { size: 30, color: '#fff8ea', font: 'title' }), warn = s.text(0, -308, '', 23, { color: '#a5502f' });

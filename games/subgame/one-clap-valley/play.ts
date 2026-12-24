@@ -117,7 +117,7 @@ export class Play {
     const { base: s, w } = this;
     if (this.want) {
       this.who = this.ctx.world.spawn({ x: -296, y: 566, image: 'who-' + this.guest, size: { width: 142, height: 170 }, layer: 34 });
-      this.bubble = s.plate('bubble', 24, 592, 500, 84); this.bubbleText = s.text(30, 592, '', 23, { width: 452 });
+      this.bubble = s.plate('bubble', 24, 592, 500, 84); this.bubbleText = s.text(30, 592, '', 25, { width: 460 });
       this.speak(this.say!.ask);
       s.plate('strip', 52, 515, 556, 62);
       const last = this.want[this.want.length - 1].t; this.perBeat = Math.min(26, 500 / Math.max(16, last + 2)); this.x0 = -196;
@@ -129,17 +129,17 @@ export class Play {
       const m = this.mode; s.text(-316, 588, m.kind === 'hour' ? `${w.hour(m.h || 12)}  ${w.lands[this.terrain]}` : w.lands[this.terrain], 27, { at: 'left', font: 'title' });
       this.perBeat = 560 / LONGEST; this.x0 = -316; this.head = s.put(this.ctx.world.spawn({ x: this.x0, y: 548, shape: { kind: 'rect', width: 3, height: 40, color: '#4f93b0', radius: 1.5 }, layer: 44 })); this.head.alpha = 0;
     }
-    s.pic('pebble', 274, 512 + (this.want ? -2 : 6), 30, 30, 5); this.stones = s.text(312, 0, '', 22, { at: 'left', font: 'number' }); this.stones.y = 512 + (this.want ? -2 : 6);
+    s.pic('pebble', 274, 512 + (this.want ? -2 : 6), 30, 30, 5); this.stones = s.text(312, 0, '', 25, { at: 'left', font: 'number' }); this.stones.y = 512 + (this.want ? -2 : 6);
     if (this.want) { this.stones.y = 535; s.parts[s.parts.length - 2].x = 0; s.parts[s.parts.length - 2].visible = false; this.stones.visible = false; }
     // Only what one has or can buy stands on the shelf, as large as there is room for.
     this.shelf = TRAY.filter((p) => this.open(p)); this.wide = Math.min(124, Math.floor(698 / this.shelf.length)); const pic = Math.min(62, this.wide - 14);
-    this.shelf.forEach((p, i) => { const x = this.slotX(i); this.slots.push({ plate: s.plate('slot', x, TRAY_Y, this.wide - 4, 94), pic: s.pic(PIC[p], x, TRAY_Y + 13, pic, pic, 2), count: s.text(x, TRAY_Y - 30, '', 21, { font: 'number' }), price: s.text(x + 9, TRAY_Y - 30, '', 19, { color: '#8a5a3a', font: 'number' }), bead: s.pic('pebble', x - 14, TRAY_Y - 30, 19, 19, 3) }); });
-    const small = (x: number, icon: string, label: string, fn: () => void): Hot => { const parts = [s.plate('side', x, -582, 112, 92, 2), s.pic(icon, x, -569, 40, 40, 4), s.text(x, -607, label, 19)], t = parts[2]; if (t.width > 92) t.scaleX = t.scaleY = 92 / t.width; const h = s.hot(x, -582, 112, 92, parts, fn); this.buttons.push(h); return h; };
-    if (this.want) small(-296, 'ear', w.again, () => this.humAgain()); else small(-296, 'gate', w.gate, () => this.leave());
-    small(-180, 'sack', w.back, () => this.clearAll());
-    this.buttons.push(s.button(0, -580, 232, 100, 'main', w.clap, () => this.clap(), { size: 38, color: '#fff8ea', icon: 'clap', font: 'title' }));
-    if (this.want) small(180, 'sign', w.ask, () => this.askWay()); else small(180, 'tag', w.name, () => this.nameSheet());
-    small(296, 'rest', w.pause, () => this.pause());
+    this.shelf.forEach((p, i) => { const x = this.slotX(i); this.slots.push({ plate: s.plate('slot', x, TRAY_Y, this.wide - 4, 94), pic: s.pic(PIC[p], x, TRAY_Y + 13, pic, pic, 2), count: s.text(x, TRAY_Y - 30, '', 26, { font: 'number' }), price: s.text(x + 12, TRAY_Y - 30, '', 25, { color: '#8a5a3a', font: 'number' }), bead: s.pic('pebble', x - 17, TRAY_Y - 30, 22, 22, 3) }); });
+    const small = (x: number, icon: string, label: string, fn: () => void): Hot => { const parts = [s.plate('side', x, -582, 118, 100, 2), s.pic(icon, x, -562, 42, 42, 4), s.text(x, -606, label, 25)], t = parts[2]; if (t.width > 102) t.scaleX = t.scaleY = 102 / t.width; const h = s.hot(x, -582, 118, 100, parts, fn); this.buttons.push(h); return h; };
+    if (this.want) small(-299, 'ear', w.again, () => this.humAgain()); else small(-299, 'gate', w.gate, () => this.leave());
+    small(-178, 'sack', w.back, () => this.clearAll());
+    this.buttons.push(s.button(0, -580, 224, 100, 'main', w.clap, () => this.clap(), { size: 38, color: '#fff8ea', icon: 'clap', font: 'title' }));
+    if (this.want) small(178, 'sign', w.ask, () => this.askWay()); else small(178, 'tag', w.name, () => this.nameSheet());
+    small(299, 'rest', w.pause, () => this.pause());
     s.first = 2;
   }
   private slotX(i: number): number { return (i - (this.shelf.length - 1) / 2) * this.wide; }
@@ -256,8 +256,8 @@ export class Play {
   private card(i: number): void {
     const p = this.shelf[i], s = this.desk.over(), info = this.w.pieces[p], on = this.open(p);
     s.back = () => s.close();
-    s.plate('paper', 0, -40, 560, 430); s.pic(PIC[p], 0, 92, 110, 110, 3); s.text(0, 16, info.name, 32, { font: 'title' }); s.text(0, -40, info.what, 24, { width: 460 });
-    s.pic('pebble', -150, -106, 28, 28, 4); s.text(-130, -106, String(this.keep.stones), 23, { at: 'left', font: 'number' }); s.text(150, -106, this.w.have(this.keep.own[p] ?? 0), 23);
+    s.plate('paper', 0, -40, 560, 430); s.pic(PIC[p], 0, 92, 110, 110, 3); s.text(0, 16, info.name, 32, { font: 'title' }); s.text(0, -40, info.what, 25, { width: 460 });
+    s.pic('pebble', -150, -106, 28, 28, 4); s.text(-130, -106, String(this.keep.stones), 25, { at: 'left', font: 'number' }); s.text(150, -106, this.w.have(this.keep.own[p] ?? 0), 25);
     s.button(-140, -178, 200, 76, 'side', this.w.close, () => s.close());
     const b = s.button(120, -178, 270, 76, 'main', on ? `${this.w.buy}  ${PRICE[p]}` : this.w.notYet(FROM[p] - 1), () => { this.keep.stones -= PRICE[p]; this.keep.own[p] = (this.keep.own[p] ?? 0) + 1; store(this.ctx, this.keep); hear(this.ctx, 'coin'); s.close(); this.paintBag(); }, { icon: on ? 'pebble' : undefined, color: '#fff8ea', size: 26 });
     s.able(b, on && this.keep.stones >= PRICE[p]); s.first = on && this.keep.stones >= PRICE[p] ? 1 : 0;
@@ -291,7 +291,7 @@ export class Play {
     s.plate('paper', 0, 40, 580, h); let y = 40 + h / 2 - 84;
     s.pic('who-' + this.guest, 0, 40 + h / 2 + 44, 150, 180, 3); s.text(0, y, this.say!.done, 27, { width: 490 }); y -= 66;
     if (got) { s.pic('pebble', -70, y, 36, 36, 4); s.text(16, y, w.reward(got), 27, { color: '#a5502f' }); hear(this.ctx, 'coin'); y -= 48; }
-    for (const l of lines) { s.text(0, y, l, 23, { width: 500, color: '#6a5c50' }); y -= 38; }
+    for (const l of lines) { s.text(0, y, l, 25, { width: 500, color: '#6a5c50' }); y -= 38; }
     const by = 40 - h / 2 + 62;
     s.button(-140, by, 240, 78, 'side', w.stay, () => { s.close(); this.stayOn(); }, { size: 25 });
     s.button(140, by, 260, 78, 'main', w.next, () => this.ctx.goto(all ? 'end' : 'gate'), { size: 26, color: '#fff8ea' }); s.first = 1;

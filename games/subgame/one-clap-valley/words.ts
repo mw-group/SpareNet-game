@@ -16,7 +16,7 @@ export const GUESTS: Record<string, { name: T3; ask: T3; idle: T3; done: T3 }> =
   grinder: { name: ['The knife grinder', '研ぎ屋', '磨刀匠'], ask: ['Push, push, push. All the same, or the blade goes wavy.', 'しゅ、しゅ、しゅ。間がそろわないと刃が波うつ。', '一下，一下，再一下。不匀，刀口就成波浪了。'], idle: ['That grey stone sends the sound home again.', 'あの灰色の石は、音を来た道へ返すよ。', '那块灰石头，会让声音原路回来。'], done: ['Sharp enough to split a yawn.', 'あくびも二つに切れそうだ。', '这刀，哈欠都能切成两半。'] },
   ferry: { name: ['The ferryman', '渡し守', '摆渡人'], ask: ['Quick two, wait for the current, quick two.', 'ちょんちょん、流れを待って、ちょんちょん。', '快两下，等水推一推，再快两下。'], idle: ['Going out and coming back, you pass the same pole twice.', '行きと帰りで、同じ杭を二度通るもんだ。', '一去一回，同一根桩子要过两遍。'], done: ['Hop in. We are across already.', '乗りな。もう向こう岸だ。', '上船吧。哎，已经到了。'] },
   tofu: { name: ['The tofu seller', '豆腐屋', '卖豆腐的'], ask: ['Low, dry, low. Then every door knows it is me.', '低く、かわいた音、また低く。それでどの家も気づく。', '低的，脆的，低的。这么一响，家家都知道是我。'], idle: ['The dry one is the bamboo.', 'かわいた音は竹だよ。', '脆的那声，是竹筒。'], done: ['Sold out by the third door.', '三軒目で売り切れた。', '走到第三家就卖光了。'] },
-  pupil: { name: ['A pupil, late', '遅刻しそうな子', '快迟到的小学生'], ask: ['Shoe, skip, skip, gate! That is how I run.', 'くつ、とん、とん、門！こうやって走るの。', '踩、蹦、蹦、到校门！我就这么跑。'], idle: ['The skips are close together.', 'とんとんは、すぐ続けて。', '那两下蹦，是挨着的。'], done: ['I was not late. The bell was early.', 'ぼくは遅れてない。鐘が早いんだ。', '不是我迟到，是钟早了。'] },
+  pupil: { name: ['A pupil, late', '遅刻する子', '快迟到的小学生'], ask: ['Shoe, skip, skip, gate! That is how I run.', 'くつ、とん、とん、門！こうやって走るの。', '踩、蹦、蹦、到校门！我就这么跑。'], idle: ['The skips are close together.', 'とんとんは、すぐ続けて。', '那两下蹦，是挨着的。'], done: ['I was not late. The bell was early.', 'ぼくは遅れてない。鐘が早いんだ。', '不是我迟到，是钟早了。'] },
   bride: { name: ['The wedding party', 'お嫁入りの列', '接亲的'], ask: ['His side, her side, his side, her side. Nobody may push.', '婿さん、嫁さん、婿さん、嫁さん。押さないで。', '男家一声，女家一声，轮着来，谁也别抢。'], idle: ['Two voices, taking turns.', '二つの声が、かわりばんこ。', '两种声音，一替一声。'], done: ['Now everybody cries at the same time.', 'さあ、みんないっしょに泣いた。', '好了，这回大家一起哭。'] },
   limp: { name: ['Uncle Long-Short', '長短のおじさん', '跛脚伯'], ask: ['Long leg, short leg. I have walked this way for sixty years.', '長い足、短い足。六十年、この歩き方だ。', '一步长，一步短。我这么走了六十年。'], idle: ['Long, short, long. Do not tidy me up.', '長い、短い、長い。直さんでいい。', '长、短、长。别给我扶正了。'], done: ['Yes, that is me coming home.', 'そうそう、わしが帰ってくる音だ。', '对，这就是我回家的声音。'] },
   twins: { name: ['The twins', 'ふたご', '双胞胎'], ask: ['We say it together. Both of us. Together!', 'いっしょに言うの。ふたりで。いっしょに！', '我们一起说。两个人，一起！'], idle: ['Same moment. She is never first.', 'おなじとき。先なんてないよ。', '同一下！谁也不许先。'], done: ['That was me. No, that was me.', 'いまのわたし。ちがう、わたし。', '刚才是我。不对，是我。'] },
@@ -58,7 +58,7 @@ export interface Words {
 const ZH: Words = {
   title: '一声谷', blurb: '拍一下手，剩下的让山谷去说。', tapStone: '点一下那块石头。', enter: '走进山谷', goOn: '回到山谷', settings: '设置', help: '玩法',
   helpLines: ['拍一下手，声音往四个方向走出去，一格八分之一秒。碰到罐子、竹筒、铜铃，它们就响。放得远，就响得晚。', '来客会哼一段节奏。把东西拖到格子里，拍手听听，和他哼的一样就成了。没有时间限制，也不会输。', '声音每走四格、每碰一样东西都会轻一点，轻到没了就停下。', '长按一格，只听经过那里的声音。', '键盘：方向键移动，空格拿起和放下，C 拍手，X 转方向，Z 收回，H 再听一遍。手柄：摇杆，A 拿放，X 拍手，B 收回，Y 转方向。'],
-  clap: '拍手', again: '再听一遍', back: '全收回', ask: '问路', gate: '谷口', pause: '歇一会儿', resume: '接着摆', music: '风声', on: '开', off: '关', leave: '回谷口',
+  clap: '拍手', again: '再听', back: '全收回', ask: '问路', gate: '谷口', pause: '歇会儿', resume: '接着摆', music: '风声', on: '开', off: '关', leave: '回谷口',
   path: '谷口小路', pathSub: (n) => `${n} 串脚印`, lands: { plain: '平谷', brook: '溪谷', rocks: '石林', bamboo: '竹谷', moon: '月谷', shore: '海口' }, landsHead: '随便摆的空谷', opensAt: (n) => `${n} 位后`, clock: '十二个整点', passer: '过路人', passerDone: '过路人走了', hear: '听谷名',
   pieces: {
     D: { name: '陶罐', what: '声音经过，“咚”一声，接着往前走。' }, B: { name: '竹筒', what: '声音经过，“嗒”一声，接着往前走。' }, L: { name: '铜铃', what: '声音经过，“叮”一声，接着往前走。' }, R: { name: '回石', what: '让声音掉头，原路走回去。' },
@@ -76,7 +76,7 @@ const ZH: Words = {
 const JA: Words = {
   title: 'ひと打ちの谷', blurb: '手をひとつ打つ。あとは谷が話してくれる。', tapStone: '石をたたいてみて。', enter: '谷へ入る', goOn: '谷へもどる', settings: '設定', help: '遊び方',
   helpLines: ['手を打つと、音が四方へ歩きだします。ひとマス八分の一秒。壺や竹や鈴に当たると鳴ります。遠くに置けば、遅く鳴ります。', 'お客さんが節を口ずさみます。ものをマスに置き、手を打ってみて、同じ節になればできあがり。時間制限も負けもありません。', '音は四マス歩くたび、何かに当たるたびに小さくなり、消えると止まります。', 'マスを長く押すと、そこを通った音だけが聞こえます。', 'キー：矢印で移動、スペースで持つ・置く、Cで打つ、Xで向き、Zでしまう、Hでもう一度。パッド：スティック、Aで持つ・置く、Xで打つ、Bでしまう、Yで向き。'],
-  clap: '打つ', again: 'もう一度', back: '全部しまう', ask: '道をきく', gate: '谷の口', pause: 'ひと休み', resume: 'つづける', music: '風の音', on: 'オン', off: 'オフ', leave: '谷の口へ',
+  clap: '打つ', again: 'もう一度', back: 'しまう', ask: '道をきく', gate: '谷の口', pause: 'ひと休み', resume: 'つづける', music: '風の音', on: 'オン', off: 'オフ', leave: '谷の口へ',
   path: '谷の口の小道', pathSub: (n) => `足あと ${n}`, lands: { plain: '平らな谷', brook: '小川の谷', rocks: '石の林', bamboo: '竹の谷', moon: '月の谷', shore: '海の口' }, landsHead: '好きに並べる谷', opensAt: (n) => `${n}人のあと`, clock: '十二の正時', passer: '通りすがり', passerDone: 'もう行った', hear: '谷の名をきく',
   pieces: {
     D: { name: '壺', what: '音が通ると「とん」。音はそのまま進む。' }, B: { name: '竹筒', what: '音が通ると「かっ」。音はそのまま進む。' }, L: { name: '鈴', what: '音が通ると「ちん」。音はそのまま進む。' }, R: { name: '返し石', what: '音をくるりと返し、来た道をもどらせる。' },
@@ -94,7 +94,7 @@ const JA: Words = {
 const EN: Words = {
   title: 'One Clap Valley', blurb: 'Clap once. Let the valley say the rest.', tapStone: 'Tap the stone.', enter: 'Into the valley', goOn: 'Back to the valley', settings: 'Settings', help: 'How to play',
   helpLines: ['Clap, and the sound walks off in four directions, an eighth of a second for each square. Jars, bamboo and bells ring as it passes. Farther is later.', 'A guest hums a rhythm. Drag things onto the squares, clap and listen. When it sounds the same, it is done. No clock, no losing.', 'Every four squares and every thing it meets make the sound a little fainter, until it is gone.', 'Hold a square to hear only the sounds that came past it.', 'Keys: arrows move, Space takes and sets, C claps, X turns, Z takes back, H hums again. Gamepad: stick, A takes and sets, X claps, B takes back, Y turns.'],
-  clap: 'Clap', again: 'Hum again', back: 'Clear all', ask: 'Ask the way', gate: 'Gate', pause: 'Rest', resume: 'Go on', music: 'Wind', on: 'On', off: 'Off', leave: 'To the gate',
+  clap: 'Clap', again: 'Again', back: 'Clear', ask: 'Ask', gate: 'Gate', pause: 'Rest', resume: 'Go on', music: 'Wind', on: 'On', off: 'Off', leave: 'To the gate',
   path: 'The path at the gate', pathSub: (n) => (n === 1 ? '1 trail of footprints' : `${n} trails of footprints`), lands: { plain: 'Plain', brook: 'Brook', rocks: 'Rocks', bamboo: 'Bamboo', moon: 'Moon', shore: 'Shore' }, landsHead: 'Empty valleys to play in', opensAt: (n) => `after ${n}`, clock: 'Twelve hours', passer: 'Passer-by', passerDone: 'Walked on', hear: 'Valley name',
   pieces: {
     D: { name: 'Jar', what: 'Rings low as the sound passes. The sound walks on.' }, B: { name: 'Bamboo', what: 'Knocks dry as the sound passes. The sound walks on.' }, L: { name: 'Bell', what: 'Rings bright as the sound passes. The sound walks on.' }, R: { name: 'Back stone', what: 'Sends the sound back the way it came.' },
