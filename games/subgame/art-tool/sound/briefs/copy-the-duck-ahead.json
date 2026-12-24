@@ -1,0 +1,140 @@
+{
+ "game": "copy-the-duck-ahead",
+ "about": "A quiet morning by the water. One thinks for a while, then a line of ducklings waddles off and each copies the one ahead, not quite right. Cosy, a little funny, never childish.",
+ "zh": "跟着前面那只学：早上水边，一队小鸭",
+ "music": [
+  {
+   "name": "walk",
+   "seconds": 20,
+   "mood": "LOOP. A walk behind somebody one likes: easy steps, a tune one could hum after hearing it once, much air. Becomes quiet when the ducklings go home.",
+   "zh": "走路的歌"
+  },
+  {
+   "name": "water",
+   "seconds": 6,
+   "mood": "LOOP under the music: water at a bank.",
+   "zh": "水声"
+  }
+ ],
+ "effects": [
+  {
+   "name": "pat",
+   "seconds": 0.09,
+   "when": "many times in a row",
+   "does": "One small wet foot on the ground; the game plays them quickly at five heights.",
+   "zh": "脚掌"
+  },
+  {
+   "name": "quack",
+   "seconds": 0.2,
+   "when": "often",
+   "does": "A duckling says something; played higher and lower for each.",
+   "zh": "小鸭叫"
+  },
+  {
+   "name": "mother",
+   "seconds": 0.5,
+   "when": "at every start",
+   "does": "Mother: come along.",
+   "zh": "妈妈叫"
+  },
+  {
+   "name": "learn",
+   "seconds": 0.6,
+   "when": "often",
+   "does": "A duckling has copied something: a small surprised hop.",
+   "zh": "学会一样"
+  },
+  {
+   "name": "splash",
+   "seconds": 0.6,
+   "when": "often",
+   "does": "A foot in the water.",
+   "zh": "下水"
+  },
+  {
+   "name": "lift",
+   "seconds": 0.25,
+   "when": "often",
+   "does": "A duckling is picked up.",
+   "zh": "拿起"
+  },
+  {
+   "name": "drop",
+   "seconds": 0.25,
+   "when": "often",
+   "does": "And put down.",
+   "zh": "放下"
+  },
+  {
+   "name": "basket",
+   "seconds": 0.4,
+   "when": "at the end of a brood",
+   "does": "A wicker basket creaks.",
+   "zh": "篮子"
+  },
+  {
+   "name": "done",
+   "seconds": 1.9,
+   "when": "at the end of a brood",
+   "does": "They go to a good home: glad, a little wistful.",
+   "zh": "送走"
+  },
+  {
+   "name": "star",
+   "seconds": 1,
+   "when": "often",
+   "does": "A star.",
+   "zh": "星"
+  },
+  {
+   "name": "fish",
+   "seconds": 0.4,
+   "when": "now and then",
+   "does": "A small fish as thanks.",
+   "zh": "小鱼"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.9,
+   "when": "rarely",
+   "does": "A new tool.",
+   "zh": "买到"
+  },
+  {
+   "name": "rain",
+   "seconds": 2.6,
+   "when": "rarely",
+   "does": "A short soft rain; the week starts again, nobody minds.",
+   "zh": "下雨"
+  },
+  {
+   "name": "page",
+   "seconds": 0.35,
+   "when": "often",
+   "does": "Back to yesterday: a sheet of paper is turned.",
+   "zh": "退回"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.2,
+   "when": "on every button",
+   "does": "A finger on card.",
+   "zh": "按钮"
+  },
+  {
+   "name": "move",
+   "seconds": 0.1,
+   "when": "often",
+   "does": "The line closes up.",
+   "zh": "换位置"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.3,
+   "when": "rarely",
+   "does": "Not yet.",
+   "zh": "还不行"
+  }
+ ]
+}
