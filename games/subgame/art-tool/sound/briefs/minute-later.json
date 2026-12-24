@@ -1,0 +1,79 @@
+{
+ "title": "A Minute Later",
+ "game": "A small model town in the early morning. Five people walk their rounds, one place a minute. The player turns little clocks so that some leave later, until the ones who always miss each other meet. No failing, no time limit.",
+ "player": "Looks, thinks, pulls the sun along a bar and watches the same morning forwards and backwards many times. Then lets it run once and hears what the two say to each other.",
+ "mood": "Six in the morning: quiet, clear, a little tender. Humour without noise.",
+ "music": [
+  {
+   "name": "song",
+   "seconds": 90,
+   "what": "The air of an early morning, much room in it. It must leave space above, because the notes of the places ring over it all the time: it stays in C major (or its five notes C D E G A) and never gets dense.",
+   "zh": "全部地方"
+  }
+ ],
+ "effects": [
+  {
+   "name": "note",
+   "seconds": 0.8,
+   "often": "about three a second while the morning runs",
+   "what": "One clear, soft tone, C5, that fades by itself. The game plays it at other heights: every place in town has its own, so each person’s round is a small melody. Two who meet sound the same tone together.",
+   "zh": "走到一处"
+  },
+  {
+   "name": "meet",
+   "seconds": 1.2,
+   "often": "every 30 s",
+   "what": "Two people stop: the moment the ear has been waiting for. The same C5, fuller, opens up and stays a moment. The game plays it at the height of the place.",
+   "zh": "碰面"
+  },
+  {
+   "name": "tick",
+   "seconds": 0.1,
+   "often": "many times",
+   "what": "A small clock is turned one step.",
+   "zh": "拨钟"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "A finger on a small stone.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "That does not go. Friendly.",
+   "zh": "不行"
+  },
+  {
+   "name": "say",
+   "seconds": 0.3,
+   "often": "every 5 s in a talk",
+   "what": "Somebody says a word without words; the game plays it higher for the child, lower for the men.",
+   "zh": "说话"
+  },
+  {
+   "name": "dawn",
+   "seconds": 1.2,
+   "often": "every minute",
+   "what": "The morning begins.",
+   "zh": "天亮了"
+  },
+  {
+   "name": "won",
+   "seconds": 1.8,
+   "often": "every 3 min",
+   "what": "A window is lit. Warm, no fanfare.",
+   "zh": "一扇窗亮了"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.6,
+   "often": "now and then",
+   "what": "A new thing is set down in the town.",
+   "zh": "添了东西"
+  }
+ ]
+}

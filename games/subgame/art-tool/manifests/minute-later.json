@@ -1,0 +1,1149 @@
+{
+ "style": "A small paper-model town on a round table base, low-poly: every body is made of a few flat facets, each facet one flat colour, slightly different from its neighbour. Seen from above at a corner, always the same angle, no perspective. Early morning light from the lower left: faces turned to it are warm and light, faces turned away go into cool violet, never grey or black. Clear friendly colours, no outlines, no textures, no gloss. Original design, no logos, no writing, no letters or digits.",
+ "items": [
+  {
+   "name": "p0",
+   "file": "assets/art/p0.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Bell of the flower shop: young woman, brown bob with a cream flower in it, coral coat, white apron. stands, from the front. It stands at the point 37, 102 of a picture 74 by 110."
+  },
+  {
+   "name": "p0_a",
+   "file": "assets/art/p0_a.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Bell of the flower shop: young woman, brown bob with a cream flower in it, coral coat, white apron. walks, one foot forward. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p0_b",
+   "file": "assets/art/p0_b.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Bell of the flower shop: young woman, brown bob with a cream flower in it, coral coat, white apron. walks, the other foot forward. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p0_ok",
+   "file": "assets/art/p0_ok.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Bell of the flower shop: young woman, brown bob with a cream flower in it, coral coat, white apron. stands and laughs with closed eyes. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p0_back",
+   "file": "assets/art/p0_back.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Bell of the flower shop: young woman, brown bob with a cream flower in it, coral coat, white apron. stands, seen from behind. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p0_backa",
+   "file": "assets/art/p0_backa.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Bell of the flower shop: young woman, brown bob with a cream flower in it, coral coat, white apron. walks, seen from behind, one foot forward. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p0_backb",
+   "file": "assets/art/p0_backb.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Bell of the flower shop: young woman, brown bob with a cream flower in it, coral coat, white apron. walks, seen from behind, the other foot forward. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "f0",
+   "file": "assets/art/f0.png",
+   "size": "240x260",
+   "prompt": "Head and shoulders from the front: Bell of the flower shop: young woman, brown bob with a cream flower in it, coral coat, white apron. Looks friendly.",
+   "ref": "p0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "f0_ok",
+   "file": "assets/art/f0_ok.png",
+   "size": "240x260",
+   "prompt": "Head and shoulders from the front: Bell of the flower shop: young woman, brown bob with a cream flower in it, coral coat, white apron. Looks laughs with closed eyes.",
+   "ref": "f0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "f0_hm",
+   "file": "assets/art/f0_hm.png",
+   "size": "240x260",
+   "prompt": "Head and shoulders from the front: Bell of the flower shop: young woman, brown bob with a cream flower in it, coral coat, white apron. Looks cross: brows down, mouth down.",
+   "ref": "f0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p1",
+   "file": "assets/art/p1.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Joe the postman: stout, blue cap with a dark peak and golden badge, grey moustache, blue coat, red bag on a strap. stands, from the front. It stands at the point 37, 102 of a picture 74 by 110."
+  },
+  {
+   "name": "p1_a",
+   "file": "assets/art/p1_a.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Joe the postman: stout, blue cap with a dark peak and golden badge, grey moustache, blue coat, red bag on a strap. walks, one foot forward. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p1",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p1_b",
+   "file": "assets/art/p1_b.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Joe the postman: stout, blue cap with a dark peak and golden badge, grey moustache, blue coat, red bag on a strap. walks, the other foot forward. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p1",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p1_ok",
+   "file": "assets/art/p1_ok.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Joe the postman: stout, blue cap with a dark peak and golden badge, grey moustache, blue coat, red bag on a strap. stands and laughs with closed eyes. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p1",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p1_back",
+   "file": "assets/art/p1_back.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Joe the postman: stout, blue cap with a dark peak and golden badge, grey moustache, blue coat, red bag on a strap. stands, seen from behind. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p1",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p1_backa",
+   "file": "assets/art/p1_backa.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Joe the postman: stout, blue cap with a dark peak and golden badge, grey moustache, blue coat, red bag on a strap. walks, seen from behind, one foot forward. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p1",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p1_backb",
+   "file": "assets/art/p1_backb.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Joe the postman: stout, blue cap with a dark peak and golden badge, grey moustache, blue coat, red bag on a strap. walks, seen from behind, the other foot forward. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p1",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "f1",
+   "file": "assets/art/f1.png",
+   "size": "240x260",
+   "prompt": "Head and shoulders from the front: Joe the postman: stout, blue cap with a dark peak and golden badge, grey moustache, blue coat, red bag on a strap. Looks friendly.",
+   "ref": "p1",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "f1_ok",
+   "file": "assets/art/f1_ok.png",
+   "size": "240x260",
+   "prompt": "Head and shoulders from the front: Joe the postman: stout, blue cap with a dark peak and golden badge, grey moustache, blue coat, red bag on a strap. Looks laughs with closed eyes.",
+   "ref": "f1",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "f1_hm",
+   "file": "assets/art/f1_hm.png",
+   "size": "240x260",
+   "prompt": "Head and shoulders from the front: Joe the postman: stout, blue cap with a dark peak and golden badge, grey moustache, blue coat, red bag on a strap. Looks cross: brows down, mouth down.",
+   "ref": "f1",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p2",
+   "file": "assets/art/p2.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Otto who minds the clock: tall and thin, dark brown skin, black curly hair, round cream glasses, mustard coat, wine-red tie, a watch chain. stands, from the front. It stands at the point 37, 102 of a picture 74 by 110."
+  },
+  {
+   "name": "p2_a",
+   "file": "assets/art/p2_a.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Otto who minds the clock: tall and thin, dark brown skin, black curly hair, round cream glasses, mustard coat, wine-red tie, a watch chain. walks, one foot forward. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p2",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p2_b",
+   "file": "assets/art/p2_b.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Otto who minds the clock: tall and thin, dark brown skin, black curly hair, round cream glasses, mustard coat, wine-red tie, a watch chain. walks, the other foot forward. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p2",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p2_ok",
+   "file": "assets/art/p2_ok.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Otto who minds the clock: tall and thin, dark brown skin, black curly hair, round cream glasses, mustard coat, wine-red tie, a watch chain. stands and laughs with closed eyes. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p2",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p2_back",
+   "file": "assets/art/p2_back.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Otto who minds the clock: tall and thin, dark brown skin, black curly hair, round cream glasses, mustard coat, wine-red tie, a watch chain. stands, seen from behind. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p2",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p2_backa",
+   "file": "assets/art/p2_backa.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Otto who minds the clock: tall and thin, dark brown skin, black curly hair, round cream glasses, mustard coat, wine-red tie, a watch chain. walks, seen from behind, one foot forward. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p2",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p2_backb",
+   "file": "assets/art/p2_backb.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Otto who minds the clock: tall and thin, dark brown skin, black curly hair, round cream glasses, mustard coat, wine-red tie, a watch chain. walks, seen from behind, the other foot forward. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p2",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "f2",
+   "file": "assets/art/f2.png",
+   "size": "240x260",
+   "prompt": "Head and shoulders from the front: Otto who minds the clock: tall and thin, dark brown skin, black curly hair, round cream glasses, mustard coat, wine-red tie, a watch chain. Looks friendly.",
+   "ref": "p2",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "f2_ok",
+   "file": "assets/art/f2_ok.png",
+   "size": "240x260",
+   "prompt": "Head and shoulders from the front: Otto who minds the clock: tall and thin, dark brown skin, black curly hair, round cream glasses, mustard coat, wine-red tie, a watch chain. Looks laughs with closed eyes.",
+   "ref": "f2",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "f2_hm",
+   "file": "assets/art/f2_hm.png",
+   "size": "240x260",
+   "prompt": "Head and shoulders from the front: Otto who minds the clock: tall and thin, dark brown skin, black curly hair, round cream glasses, mustard coat, wine-red tie, a watch chain. Looks cross: brows down, mouth down.",
+   "ref": "f2",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p3",
+   "file": "assets/art/p3.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Granny May: short, white hair with a bun, half-moon glasses, violet dress, pale pink shawl, a basket with one loaf. stands, from the front. It stands at the point 37, 102 of a picture 74 by 110."
+  },
+  {
+   "name": "p3_a",
+   "file": "assets/art/p3_a.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Granny May: short, white hair with a bun, half-moon glasses, violet dress, pale pink shawl, a basket with one loaf. walks, one foot forward. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p3",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p3_b",
+   "file": "assets/art/p3_b.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Granny May: short, white hair with a bun, half-moon glasses, violet dress, pale pink shawl, a basket with one loaf. walks, the other foot forward. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p3",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p3_ok",
+   "file": "assets/art/p3_ok.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Granny May: short, white hair with a bun, half-moon glasses, violet dress, pale pink shawl, a basket with one loaf. stands and laughs with closed eyes. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p3",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p3_back",
+   "file": "assets/art/p3_back.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Granny May: short, white hair with a bun, half-moon glasses, violet dress, pale pink shawl, a basket with one loaf. stands, seen from behind. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p3",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p3_backa",
+   "file": "assets/art/p3_backa.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Granny May: short, white hair with a bun, half-moon glasses, violet dress, pale pink shawl, a basket with one loaf. walks, seen from behind, one foot forward. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p3",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p3_backb",
+   "file": "assets/art/p3_backb.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Granny May: short, white hair with a bun, half-moon glasses, violet dress, pale pink shawl, a basket with one loaf. walks, seen from behind, the other foot forward. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p3",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "f3",
+   "file": "assets/art/f3.png",
+   "size": "240x260",
+   "prompt": "Head and shoulders from the front: Granny May: short, white hair with a bun, half-moon glasses, violet dress, pale pink shawl, a basket with one loaf. Looks friendly.",
+   "ref": "p3",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "f3_ok",
+   "file": "assets/art/f3_ok.png",
+   "size": "240x260",
+   "prompt": "Head and shoulders from the front: Granny May: short, white hair with a bun, half-moon glasses, violet dress, pale pink shawl, a basket with one loaf. Looks laughs with closed eyes.",
+   "ref": "f3",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "f3_hm",
+   "file": "assets/art/f3_hm.png",
+   "size": "240x260",
+   "prompt": "Head and shoulders from the front: Granny May: short, white hair with a bun, half-moon glasses, violet dress, pale pink shawl, a basket with one loaf. Looks cross: brows down, mouth down.",
+   "ref": "f3",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p4",
+   "file": "assets/art/p4.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Pip: small school child, yellow rain hat, green coat with yellow straps. stands, from the front. It stands at the point 37, 102 of a picture 74 by 110."
+  },
+  {
+   "name": "p4_a",
+   "file": "assets/art/p4_a.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Pip: small school child, yellow rain hat, green coat with yellow straps. walks, one foot forward. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p4",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p4_b",
+   "file": "assets/art/p4_b.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Pip: small school child, yellow rain hat, green coat with yellow straps. walks, the other foot forward. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p4",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p4_ok",
+   "file": "assets/art/p4_ok.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Pip: small school child, yellow rain hat, green coat with yellow straps. stands and laughs with closed eyes. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p4",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p4_back",
+   "file": "assets/art/p4_back.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Pip: small school child, yellow rain hat, green coat with yellow straps. stands, seen from behind. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p4",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p4_backa",
+   "file": "assets/art/p4_backa.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Pip: small school child, yellow rain hat, green coat with yellow straps. walks, seen from behind, one foot forward. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p4",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "p4_backb",
+   "file": "assets/art/p4_backb.png",
+   "size": "222x330",
+   "prompt": "Whole figure, feet on the lower edge: Pip: small school child, yellow rain hat, green coat with yellow straps. walks, seen from behind, the other foot forward. It stands at the point 37, 102 of a picture 74 by 110.",
+   "ref": "p4",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "f4",
+   "file": "assets/art/f4.png",
+   "size": "240x260",
+   "prompt": "Head and shoulders from the front: Pip: small school child, yellow rain hat, green coat with yellow straps. Looks friendly.",
+   "ref": "p4",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "f4_ok",
+   "file": "assets/art/f4_ok.png",
+   "size": "240x260",
+   "prompt": "Head and shoulders from the front: Pip: small school child, yellow rain hat, green coat with yellow straps. Looks laughs with closed eyes.",
+   "ref": "f4",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "f4_hm",
+   "file": "assets/art/f4_hm.png",
+   "size": "240x260",
+   "prompt": "Head and shoulders from the front: Pip: small school child, yellow rain hat, green coat with yellow straps. Looks cross: brows down, mouth down.",
+   "ref": "f4",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "r0",
+   "file": "assets/art/r0.png",
+   "size": "120x108",
+   "prompt": "A coral shoe with an open lace. It stands at the point 30, 40 of a picture 60 by 54."
+  },
+  {
+   "name": "r1",
+   "file": "assets/art/r1.png",
+   "size": "120x120",
+   "prompt": "A sitting orange cat, seen from the front. It stands at the point 30, 50 of a picture 60 by 60."
+  },
+  {
+   "name": "r2",
+   "file": "assets/art/r2.png",
+   "size": "120x88",
+   "prompt": "A pair of round glasses. It stands at the point 30, 26 of a picture 60 by 44."
+  },
+  {
+   "name": "r3",
+   "file": "assets/art/r3.png",
+   "size": "128x120",
+   "prompt": "A turquoise kettle with steam. It stands at the point 30, 46 of a picture 64 by 60."
+  },
+  {
+   "name": "r4",
+   "file": "assets/art/r4.png",
+   "size": "100x116",
+   "prompt": "One green striped sock. It stands at the point 25, 46 of a picture 50 by 58."
+  },
+  {
+   "name": "K",
+   "file": "assets/art/K.png",
+   "size": "340x380",
+   "prompt": "The bakery: cream walls, coral roof with chimney, striped awning, a round sign with a loaf. It stands at the point 85, 126 of a picture 170 by 190."
+  },
+  {
+   "name": "P",
+   "file": "assets/art/P.png",
+   "size": "360x360",
+   "prompt": "The post office: mint walls, teal roof, an envelope on the gable, a red pillar box in front. It stands at the point 84, 118 of a picture 180 by 180."
+  },
+  {
+   "name": "T",
+   "file": "assets/art/T.png",
+   "size": "280x620",
+   "prompt": "The clock tower: tall, pale violet stone, violet pointed roof with a golden ball, a round clock on both visible sides that shows the same time. It stands at the point 70, 260 of a picture 140 by 310."
+  },
+  {
+   "name": "W",
+   "file": "assets/art/W.png",
+   "size": "200x260",
+   "prompt": "The well: round stone wall, two posts, small blue roof, a bucket. It stands at the point 50, 98 of a picture 100 by 130."
+  },
+  {
+   "name": "B",
+   "file": "assets/art/B.png",
+   "size": "460x380",
+   "prompt": "An arched bridge of sand-coloured stone that begins at the upper right and goes down to the lower left, four posts, two with lamps. It stands at the point 184, 56 of a picture 230 by 190."
+  },
+  {
+   "name": "F",
+   "file": "assets/art/F.png",
+   "size": "340x340",
+   "prompt": "A wooden jetty from the upper left to the lower right, on posts, with a sign of a sailing boat. It stands at the point 50, 74 of a picture 170 by 170."
+  },
+  {
+   "name": "S",
+   "file": "assets/art/S.png",
+   "size": "340x360",
+   "prompt": "The old bookshop, closed: grey-green walls, grey-violet roof, shutters down. It stands at the point 85, 120 of a picture 170 by 180."
+  },
+  {
+   "name": "S_on",
+   "file": "assets/art/S_on.png",
+   "size": "340x360",
+   "prompt": "The bookshop open again: spring-green walls, wine-red roof, books in the lit window. It stands at the point 85, 120 of a picture 170 by 180."
+  },
+  {
+   "name": "K_w",
+   "file": "assets/art/K_w.png",
+   "size": "340x380",
+   "prompt": "The bakery: cream walls, coral roof with chimney, striped awning, a round sign with a loaf. The roof is covered with snow. It stands at the point 85, 126 of a picture 170 by 190.",
+   "ref": "K",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "P_w",
+   "file": "assets/art/P_w.png",
+   "size": "360x360",
+   "prompt": "The post office: mint walls, teal roof, an envelope on the gable, a red pillar box in front. The roof is covered with snow. It stands at the point 84, 118 of a picture 180 by 180.",
+   "ref": "P",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "T_w",
+   "file": "assets/art/T_w.png",
+   "size": "280x620",
+   "prompt": "The clock tower: tall, pale violet stone, violet pointed roof with a golden ball, a round clock on both visible sides that shows the same time. The roof is covered with snow. It stands at the point 70, 260 of a picture 140 by 310.",
+   "ref": "T",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "W_w",
+   "file": "assets/art/W_w.png",
+   "size": "200x260",
+   "prompt": "The well: round stone wall, two posts, small blue roof, a bucket. The roof is covered with snow. It stands at the point 50, 98 of a picture 100 by 130.",
+   "ref": "W",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "B_w",
+   "file": "assets/art/B_w.png",
+   "size": "460x380",
+   "prompt": "An arched bridge of sand-coloured stone that begins at the upper right and goes down to the lower left, four posts, two with lamps. The roof is covered with snow. It stands at the point 184, 56 of a picture 230 by 190.",
+   "ref": "B",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "F_w",
+   "file": "assets/art/F_w.png",
+   "size": "340x340",
+   "prompt": "A wooden jetty from the upper left to the lower right, on posts, with a sign of a sailing boat. The roof is covered with snow. It stands at the point 50, 74 of a picture 170 by 170.",
+   "ref": "F",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "S_w",
+   "file": "assets/art/S_w.png",
+   "size": "340x360",
+   "prompt": "The old bookshop, closed: grey-green walls, grey-violet roof, shutters down. The roof is covered with snow. It stands at the point 85, 120 of a picture 170 by 180.",
+   "ref": "S",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "S_on_w",
+   "file": "assets/art/S_on_w.png",
+   "size": "340x360",
+   "prompt": "The bookshop open again: spring-green walls, wine-red roof, books in the lit window. The roof is covered with snow. It stands at the point 85, 120 of a picture 170 by 180.",
+   "ref": "S_on",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h0",
+   "file": "assets/art/h0.png",
+   "size": "240x280",
+   "prompt": "A small pink house with a blue roof. It stands at the point 60, 100 of a picture 120 by 140."
+  },
+  {
+   "name": "h0_w",
+   "file": "assets/art/h0_w.png",
+   "size": "240x280",
+   "prompt": "A small pink house with a blue roof. The roof is covered with snow. It stands at the point 60, 100 of a picture 120 by 140.",
+   "ref": "h0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h1",
+   "file": "assets/art/h1.png",
+   "size": "240x280",
+   "prompt": "A small yellow house with a red roof. It stands at the point 60, 100 of a picture 120 by 140."
+  },
+  {
+   "name": "h1_w",
+   "file": "assets/art/h1_w.png",
+   "size": "240x280",
+   "prompt": "A small yellow house with a red roof. The roof is covered with snow. It stands at the point 60, 100 of a picture 120 by 140.",
+   "ref": "h1",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "h2",
+   "file": "assets/art/h2.png",
+   "size": "240x280",
+   "prompt": "A small pale blue house with a green roof. It stands at the point 60, 100 of a picture 120 by 140."
+  },
+  {
+   "name": "h2_w",
+   "file": "assets/art/h2_w.png",
+   "size": "240x280",
+   "prompt": "A small pale blue house with a green roof. The roof is covered with snow. It stands at the point 60, 100 of a picture 120 by 140.",
+   "ref": "h2",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "boat",
+   "file": "assets/art/boat.png",
+   "size": "340x340",
+   "prompt": "The ferry: a red boat with a white and red sail, seen from the same corner. It stands at the point 80, 128 of a picture 170 by 170."
+  },
+  {
+   "name": "bar",
+   "file": "assets/art/bar.png",
+   "size": "220x160",
+   "prompt": "A red and white barrier on two wooden trestles: the bridge is closed. It stands at the point 55, 62 of a picture 110 by 80."
+  },
+  {
+   "name": "tree0",
+   "file": "assets/art/tree0.png",
+   "size": "200x260",
+   "prompt": "A round tree in spring. It stands at the point 50, 116 of a picture 100 by 130."
+  },
+  {
+   "name": "pine0",
+   "file": "assets/art/pine0.png",
+   "size": "160x260",
+   "prompt": "A fir tree in spring. It stands at the point 40, 116 of a picture 80 by 130."
+  },
+  {
+   "name": "tree1",
+   "file": "assets/art/tree1.png",
+   "size": "200x260",
+   "prompt": "A round tree in summer. It stands at the point 50, 116 of a picture 100 by 130.",
+   "ref": "tree0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "pine1",
+   "file": "assets/art/pine1.png",
+   "size": "160x260",
+   "prompt": "A fir tree in summer. It stands at the point 40, 116 of a picture 80 by 130.",
+   "ref": "pine0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "tree2",
+   "file": "assets/art/tree2.png",
+   "size": "200x260",
+   "prompt": "A round tree in autumn. It stands at the point 50, 116 of a picture 100 by 130.",
+   "ref": "tree0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "pine2",
+   "file": "assets/art/pine2.png",
+   "size": "160x260",
+   "prompt": "A fir tree in autumn. It stands at the point 40, 116 of a picture 80 by 130.",
+   "ref": "pine0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "tree3",
+   "file": "assets/art/tree3.png",
+   "size": "200x260",
+   "prompt": "A round tree in winter with snow. It stands at the point 50, 116 of a picture 100 by 130.",
+   "ref": "tree0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "pine3",
+   "file": "assets/art/pine3.png",
+   "size": "160x260",
+   "prompt": "A fir tree in winter with snow. It stands at the point 40, 116 of a picture 80 by 130.",
+   "ref": "pine0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "t_bench",
+   "file": "assets/art/t_bench.png",
+   "size": "248x260",
+   "prompt": "One thing for the town: a blue bench. It stands at the point 62, 104 of a picture 124 by 130."
+  },
+  {
+   "name": "t_flowers",
+   "file": "assets/art/t_flowers.png",
+   "size": "248x260",
+   "prompt": "One thing for the town: a wooden box full of flowers. It stands at the point 62, 104 of a picture 124 by 130."
+  },
+  {
+   "name": "t_lamp",
+   "file": "assets/art/t_lamp.png",
+   "size": "248x260",
+   "prompt": "One thing for the town: a street lamp. It stands at the point 62, 104 of a picture 124 by 130."
+  },
+  {
+   "name": "t_washing",
+   "file": "assets/art/t_washing.png",
+   "size": "248x260",
+   "prompt": "One thing for the town: a washing line with three pieces. It stands at the point 62, 104 of a picture 124 by 130."
+  },
+  {
+   "name": "t_chime",
+   "file": "assets/art/t_chime.png",
+   "size": "248x260",
+   "prompt": "One thing for the town: a glass wind chime on a post. It stands at the point 62, 104 of a picture 124 by 130."
+  },
+  {
+   "name": "t_dinghy",
+   "file": "assets/art/t_dinghy.png",
+   "size": "248x260",
+   "prompt": "One thing for the town: an old turquoise boat full of flowers. It stands at the point 62, 104 of a picture 124 by 130."
+  },
+  {
+   "name": "t_barrel",
+   "file": "assets/art/t_barrel.png",
+   "size": "248x260",
+   "prompt": "One thing for the town: a rain barrel. It stands at the point 62, 104 of a picture 124 by 130."
+  },
+  {
+   "name": "t_birds",
+   "file": "assets/art/t_birds.png",
+   "size": "248x260",
+   "prompt": "One thing for the town: a bird house on a pole with a blue bird. It stands at the point 62, 104 of a picture 124 by 130."
+  },
+  {
+   "name": "t_signpost",
+   "file": "assets/art/t_signpost.png",
+   "size": "248x260",
+   "prompt": "One thing for the town: a signpost with two arrows. It stands at the point 62, 104 of a picture 124 by 130."
+  },
+  {
+   "name": "t_table",
+   "file": "assets/art/t_table.png",
+   "size": "248x260",
+   "prompt": "One thing for the town: a round table with a cup and two stools. It stands at the point 62, 104 of a picture 124 by 130."
+  },
+  {
+   "name": "t_books",
+   "file": "assets/art/t_books.png",
+   "size": "248x260",
+   "prompt": "One thing for the town: a small cart full of books. It stands at the point 62, 104 of a picture 124 by 130."
+  },
+  {
+   "name": "t_arch",
+   "file": "assets/art/t_arch.png",
+   "size": "248x260",
+   "prompt": "One thing for the town: an arch of roses. It stands at the point 62, 104 of a picture 124 by 130."
+  },
+  {
+   "name": "t_swing",
+   "file": "assets/art/t_swing.png",
+   "size": "248x260",
+   "prompt": "One thing for the town: a swing. It stands at the point 62, 104 of a picture 124 by 130."
+  },
+  {
+   "name": "t_spring",
+   "file": "assets/art/t_spring.png",
+   "size": "248x260",
+   "prompt": "One thing for the town: a small round fountain. It stands at the point 62, 104 of a picture 124 by 130."
+  },
+  {
+   "name": "isle0",
+   "file": "assets/art/isle0.png",
+   "size": "1440x1320",
+   "prompt": "The ground of the town in spring, no houses: a round island on a low violet base, a paved square in the middle, a strip of meadow round it, a river along the front edge from left to right."
+  },
+  {
+   "name": "isle1",
+   "file": "assets/art/isle1.png",
+   "size": "1440x1320",
+   "prompt": "The ground of the town in summer, no houses: a round island on a low violet base, a paved square in the middle, a strip of meadow round it, a river along the front edge from left to right.",
+   "ref": "isle0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "isle2",
+   "file": "assets/art/isle2.png",
+   "size": "1440x1320",
+   "prompt": "The ground of the town in autumn, no houses: a round island on a low violet base, a paved square in the middle, a strip of meadow round it, a river along the front edge from left to right.",
+   "ref": "isle0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "isle3",
+   "file": "assets/art/isle3.png",
+   "size": "1440x1320",
+   "prompt": "The ground of the town in winter with snow, no houses: a round island on a low violet base, a paved square in the middle, a strip of meadow round it, a river along the front edge from left to right.",
+   "ref": "isle0",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "sky0",
+   "file": "assets/art/sky0.png",
+   "size": "720x1280",
+   "prompt": "Morning sky in spring as very large, very quiet facets, light at the lower part. Tall picture."
+  },
+  {
+   "name": "sky1",
+   "file": "assets/art/sky1.png",
+   "size": "720x1280",
+   "prompt": "Morning sky in summer as very large, very quiet facets, light at the lower part. Tall picture."
+  },
+  {
+   "name": "sky2",
+   "file": "assets/art/sky2.png",
+   "size": "720x1280",
+   "prompt": "Morning sky in autumn as very large, very quiet facets, light at the lower part. Tall picture."
+  },
+  {
+   "name": "sky3",
+   "file": "assets/art/sky3.png",
+   "size": "720x1280",
+   "prompt": "Morning sky in winter with snow as very large, very quiet facets, light at the lower part. Tall picture."
+  },
+  {
+   "name": "shade",
+   "file": "assets/art/shade.png",
+   "size": "400x128",
+   "prompt": "A soft dark violet shadow, half transparent: begins exactly in the middle of the picture and lies to the right, the left half is empty. The game turns and stretches it."
+  },
+  {
+   "name": "blob",
+   "file": "assets/art/blob.png",
+   "size": "140x68",
+   "prompt": "A small round half transparent shadow."
+  },
+  {
+   "name": "puff",
+   "file": "assets/art/puff.png",
+   "size": "80x80",
+   "prompt": "A little cloud of smoke."
+  },
+  {
+   "name": "wish",
+   "file": "assets/art/wish.png",
+   "size": "452x272",
+   "prompt": "A white cloud of facets, a calm empty middle: faces lie on it."
+  },
+  {
+   "name": "wish_ok",
+   "file": "assets/art/wish_ok.png",
+   "size": "452x272",
+   "prompt": "The same cloud, golden, with a golden rim: the wish comes true.",
+   "ref": "wish",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "wish_no",
+   "file": "assets/art/wish_no.png",
+   "size": "452x272",
+   "prompt": "The same cloud, grey-violet: these two should not meet.",
+   "ref": "wish",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "wish_bad",
+   "file": "assets/art/wish_bad.png",
+   "size": "452x272",
+   "prompt": "The grey-violet cloud with a coral rim.",
+   "ref": "wish",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "wish_blank",
+   "file": "assets/art/wish_blank.png",
+   "size": "452x272",
+   "prompt": "The same cloud, pale blue-grey: nobody has written anything on it.",
+   "ref": "wish",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "heart",
+   "file": "assets/art/heart.png",
+   "size": "100x88",
+   "prompt": "A coral heart."
+  },
+  {
+   "name": "cross",
+   "file": "assets/art/cross.png",
+   "size": "100x100",
+   "prompt": "A golden flash: a quarrel."
+  },
+  {
+   "name": "ask",
+   "file": "assets/art/ask.png",
+   "size": "120x140",
+   "prompt": "A question mark drawn as a shape."
+  },
+  {
+   "name": "i_B",
+   "file": "assets/art/i_B.png",
+   "size": "288x288",
+   "prompt": "A round sign with cream rim, inside the bridge, small and clear.",
+   "ref": "B",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "i_K",
+   "file": "assets/art/i_K.png",
+   "size": "288x288",
+   "prompt": "A round sign with cream rim, inside the bakery, small and clear.",
+   "ref": "K",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "i_P",
+   "file": "assets/art/i_P.png",
+   "size": "288x288",
+   "prompt": "A round sign with cream rim, inside the post office, small and clear.",
+   "ref": "P",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "i_T",
+   "file": "assets/art/i_T.png",
+   "size": "288x288",
+   "prompt": "A round sign with cream rim, inside the clock tower, small and clear.",
+   "ref": "T",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "i_W",
+   "file": "assets/art/i_W.png",
+   "size": "288x288",
+   "prompt": "A round sign with cream rim, inside the well, small and clear.",
+   "ref": "W",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "i_F",
+   "file": "assets/art/i_F.png",
+   "size": "288x288",
+   "prompt": "A round sign with cream rim, inside the ferry with its sail, small and clear.",
+   "ref": "boat",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "i_S",
+   "file": "assets/art/i_S.png",
+   "size": "288x288",
+   "prompt": "A round sign with cream rim, inside the bookshop, small and clear.",
+   "ref": "S_on",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "btn_main",
+   "file": "assets/art/btn_main.png",
+   "size": "680x220",
+   "prompt": "A wide coral button like a cut stone with bevelled edge. Empty: words go on it."
+  },
+  {
+   "name": "btn_main_on",
+   "file": "assets/art/btn_main_on.png",
+   "size": "680x220",
+   "prompt": "A wide coral button like a cut stone with bevelled edge, with a cream rim: chosen. Empty: words go on it.",
+   "ref": "btn_main",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "btn_side",
+   "file": "assets/art/btn_side.png",
+   "size": "680x220",
+   "prompt": "A wide blue-violet button like a cut stone with bevelled edge. Empty: words go on it."
+  },
+  {
+   "name": "btn_side_on",
+   "file": "assets/art/btn_side_on.png",
+   "size": "680x220",
+   "prompt": "A wide blue-violet button like a cut stone with bevelled edge, with a cream rim: chosen. Empty: words go on it.",
+   "ref": "btn_side",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "btn_good",
+   "file": "assets/art/btn_good.png",
+   "size": "680x220",
+   "prompt": "A wide teal button like a cut stone with bevelled edge. Empty: words go on it."
+  },
+  {
+   "name": "btn_good_on",
+   "file": "assets/art/btn_good_on.png",
+   "size": "680x220",
+   "prompt": "A wide teal button like a cut stone with bevelled edge, with a cream rim: chosen. Empty: words go on it.",
+   "ref": "btn_good",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "panel",
+   "file": "assets/art/panel.png",
+   "size": "1440x1000",
+   "prompt": "A dark blue board with a lighter upper edge, very quiet."
+  },
+  {
+   "name": "plate",
+   "file": "assets/art/plate.png",
+   "size": "1280x160",
+   "prompt": "A dark blue sign with cut corners, empty."
+  },
+  {
+   "name": "sheet",
+   "file": "assets/art/sheet.png",
+   "size": "1280x960",
+   "prompt": "A large cream board with cut corners, empty, very quiet."
+  },
+  {
+   "name": "say",
+   "file": "assets/art/say.png",
+   "size": "1240x340",
+   "prompt": "A cream speech board with cut corners, empty."
+  },
+  {
+   "name": "card",
+   "file": "assets/art/card.png",
+   "size": "272x504",
+   "prompt": "A blue card with cut corners, empty."
+  },
+  {
+   "name": "card_on",
+   "file": "assets/art/card_on.png",
+   "size": "272x504",
+   "prompt": "The same card, lighter, with a cream rim: chosen.",
+   "ref": "card",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "dial",
+   "file": "assets/art/dial.png",
+   "size": "208x208",
+   "prompt": "A clock face with golden rim, six marks, the top one coral, no hands."
+  },
+  {
+   "name": "pin",
+   "file": "assets/art/pin.png",
+   "size": "32x152",
+   "prompt": "A coral clock hand that points up; its turning point is exactly in the middle of the picture."
+  },
+  {
+   "name": "time",
+   "file": "assets/art/time.png",
+   "size": "1320x80",
+   "prompt": "A long flat bar with pointed ends, blue on dark."
+  },
+  {
+   "name": "sun",
+   "file": "assets/art/sun.png",
+   "size": "168x168",
+   "prompt": "A little sun with ten points: the knob of the bar."
+  },
+  {
+   "name": "dot_ok",
+   "file": "assets/art/dot_ok.png",
+   "size": "72x72",
+   "prompt": "A golden bead with a dark rim."
+  },
+  {
+   "name": "dot",
+   "file": "assets/art/dot.png",
+   "size": "48x48",
+   "prompt": "A pale small bead with a dark rim."
+  },
+  {
+   "name": "dot_no",
+   "file": "assets/art/dot_no.png",
+   "size": "72x72",
+   "prompt": "A coral ring with a dark middle."
+  },
+  {
+   "name": "spot",
+   "file": "assets/art/spot.png",
+   "size": "220x120",
+   "prompt": "A white flat ring on the ground."
+  },
+  {
+   "name": "step",
+   "file": "assets/art/step.png",
+   "size": "80x48",
+   "prompt": "A white flat oval."
+  },
+  {
+   "name": "star",
+   "file": "assets/art/star.png",
+   "size": "140x168",
+   "prompt": "A golden lantern in the shape of a star, hanging."
+  },
+  {
+   "name": "star_off",
+   "file": "assets/art/star_off.png",
+   "size": "140x168",
+   "prompt": "The same lantern, dark blue, not lit.",
+   "ref": "star",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "pause",
+   "file": "assets/art/pause.png",
+   "size": "160x160",
+   "prompt": "A cream round stone with two bars."
+  },
+  {
+   "name": "undo",
+   "file": "assets/art/undo.png",
+   "size": "120x120",
+   "prompt": "A cream arrow that turns back."
+  },
+  {
+   "name": "tie",
+   "file": "assets/art/tie.png",
+   "size": "120x120",
+   "prompt": "Two rings joined by a short cord, golden and cream."
+  },
+  {
+   "name": "lock",
+   "file": "assets/art/lock.png",
+   "size": "120x132",
+   "prompt": "A closed lock."
+  },
+  {
+   "name": "hand",
+   "file": "assets/art/hand.png",
+   "size": "180x220",
+   "prompt": "A cream hand that points up with one finger."
+  },
+  {
+   "name": "drop",
+   "file": "assets/art/drop.png",
+   "size": "20x80",
+   "prompt": "A thin streak of rain."
+  },
+  {
+   "name": "flake",
+   "file": "assets/art/flake.png",
+   "size": "32x32",
+   "prompt": "A snow flake as one small facet."
+  },
+  {
+   "name": "win_on",
+   "file": "assets/art/win_on.png",
+   "size": "192x232",
+   "prompt": "The same window, warm light inside.",
+   "ref": "win",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "win",
+   "file": "assets/art/win.png",
+   "size": "192x232",
+   "prompt": "A window, evening blue."
+  },
+  {
+   "name": "win_off",
+   "file": "assets/art/win_off.png",
+   "size": "192x232",
+   "prompt": "The same window with closed shutters.",
+   "ref": "win",
+   "refUse": "same thing, same size and place in the picture, only the named change"
+  },
+  {
+   "name": "win_ring",
+   "file": "assets/art/win_ring.png",
+   "size": "224x264",
+   "prompt": "Only a coral frame."
+  },
+  {
+   "name": "house",
+   "file": "assets/art/house.png",
+   "size": "1050x1356",
+   "prompt": "The front of a tall house: a violet roof 124 high, then four storeys, each in its own colour (pink 268 high, green 168, ochre 168, blue 168), a white moulding above each. No windows: the game puts them in."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": "1280x720",
+   "prompt": "The whole town in spring in early light, in front Bell and Joe who finally meet and laugh, a heart between them, the cat beside them, clouds and sun."
+  }
+ ]
+}

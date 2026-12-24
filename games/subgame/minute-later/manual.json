@@ -1,0 +1,77 @@
+{
+  "en": {
+    "goal": "Every morning people in a small town miss each other by a minute. Let some of them leave a little later, until the ones in the clouds meet.",
+    "steps": [
+      "Everybody walks a round of their own, one place a minute, for twelve minutes. Tap a face to see the round.",
+      "The clouds show today's wishes: who, and at which place. In a grey cloud are two people who should not meet today.",
+      "Tap the little clock of a person: they leave a minute later and wait at their first place.",
+      "Drag the sun on the bar and watch the morning, forwards and backwards. A golden dot is a wish that comes true, a red ring a meeting that should not be.",
+      "When it looks right, press “Let it be morning”. If it was not right, the same morning simply comes again.",
+      "One cloud is empty: a wish nobody told. If it comes true too, you get a second star lamp."
+    ],
+    "controls": [
+      { "input": "Tap a clock, or drag it up and down", "does": "Leave later or earlier" },
+      { "input": "Tap a face or a person", "does": "Show the round; two people can be chosen" },
+      { "input": "Drag the sun; A and D; pad LB and RB", "does": "Move through the morning" },
+      { "input": "Arrow keys, pad stick", "does": "Left and right choose a person, up and down turn the clock" },
+      { "input": "Space or Enter, pad A", "does": "Let it be morning" },
+      { "input": "Z, X, C; pad X, Y, RT", "does": "One step back, second person, cord" },
+      { "input": "Esc, pad Start", "does": "Pause" }
+    ],
+    "tips": [
+      "What counts is the difference between two people. If all leave later together, hardly anything changes.",
+      "A round of three and a round of four places meet in a different place every time. Look at the later minutes too.",
+      "Star lamps buy a bench, a swing or a fountain, and you say where they stand."
+    ]
+  },
+  "ja": {
+    "goal": "小さな町で、毎朝あと一分ですれちがう人たち。だれかを少しおくれて出発させて、雲の中の二人を会わせてあげましょう。",
+    "steps": [
+      "みんな自分の道をぐるぐる歩きます。一分にひとつの場所、ぜんぶで十二分。顔をタップすると道が見えます。",
+      "雲は今日の願い。だれとだれが、どこで会うか。灰色の雲の二人は、今日は会わせないで。",
+      "その人の小さな時計をタップすると、一分おくれて出ます。それまでは最初の場所で待っています。",
+      "太陽を左右にひくと、朝が進んだりもどったり。金の点は願いがかなう時、赤い輪は会ってはいけない二人が会う時です。",
+      "よさそうなら「朝にする」。ちがっていても、同じ朝がもう一度くるだけです。",
+      "白紙の雲は、だれも言わなかった願い。それもかなうと、星あかりがもうひとつ。"
+    ],
+    "controls": [
+      { "input": "時計をタップ、または上下にひく", "does": "おそく出る、早く出る" },
+      { "input": "顔や人をタップ", "does": "道を見る。二人までえらべる" },
+      { "input": "太陽をひく、A と D、パッドの LB と RB", "does": "朝を進める、もどす" },
+      { "input": "矢印キー、スティック", "does": "左右で人、上下で時計" },
+      { "input": "スペースか Enter、パッドの A", "does": "朝にする" },
+      { "input": "Z・X・C、パッドの X・Y・RT", "does": "ひとつもどす、二人目、ひも" },
+      { "input": "Esc、パッドの Start", "does": "ひとやすみ" }
+    ],
+    "tips": [
+      "大事なのは二人の差。みんなでおくれても、ほとんど変わりません。",
+      "三つの道と四つの道の人は、回るたびに会う場所が変わります。あとの時間も見てみましょう。",
+      "星あかりでベンチやぶらんこ、ふんすいが置けます。場所はあなたが決めます。"
+    ]
+  },
+  "zh": {
+    "goal": "小城里总有人每天早上差一分钟错过。让其中几位晚一点出门，叫云里的那两位碰上面。",
+    "steps": [
+      "每个人反复走自己的圈，一分钟走一站，一共十二分钟。点头像，看他怎么走。",
+      "云里是今天的愿望：谁和谁，在哪儿碰面。灰云里的两位，今天别让他们碰见。",
+      "点一个人的小钟，他就晚一分钟出门，出门以前在第一站等着。",
+      "拖时间条上的太阳，早晨跟着往前往后走。金点是愿望成了，红圈是不该碰见的碰见了。",
+      "看着对了，就按“天亮了”。不对也没关系，同一个早晨会再来一遍。",
+      "有一朵云是空白的，那是没人说出口的愿望。碰巧也成全了，就多一盏星灯。"
+    ],
+    "controls": [
+      { "input": "点小钟，或者上下拖它", "does": "晚一点、早一点出门" },
+      { "input": "点头像或者点人", "does": "看他走的圈，最多选两位" },
+      { "input": "拖太阳；A 和 D；手柄 LB 和 RB", "does": "让早晨往前往后走" },
+      { "input": "方向键、手柄摇杆", "does": "左右选人，上下转钟" },
+      { "input": "空格或回车、手柄 A", "does": "天亮了" },
+      { "input": "Z、X、C；手柄 X、Y、RT", "does": "退一步、选第二位、绳子" },
+      { "input": "Esc、手柄 Start", "does": "暂停" }
+    ],
+    "tips": [
+      "要紧的是两个人之间差几分钟，大家一起晚，几乎等于没变。",
+      "走三站的人和走四站的人，每一圈碰上的地方都不一样，后面几分钟也要看。",
+      "星灯可以换长椅、秋千、小喷泉，放在哪儿由你定。"
+    ]
+  }
+}

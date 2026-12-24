@@ -1,0 +1,7 @@
+{
+  "sign-ja": { "from": "rampart", "to": "fonts/sign-ja.ttf", "files": ["words.ts"], "extra": "0123456789" },
+  "body-ja": { "from": "mochiypop", "to": "fonts/body-ja.ttf", "files": ["words.ts", "lines.ts"], "extra": "−…·+=–" },
+  "sign-zh": { "from": "zcoolhuangyou", "to": "fonts/sign-zh.ttf", "files": ["words.ts"], "extra": "0123456789" },
+  "body-zh": { "from": "notosanssc", "to": "fonts/body-zh.ttf", "files": ["words.ts", "lines.ts"], "weight": 600, "extra": "−…·+=–" },
+  "num": { "from": "fredoka", "to": "fonts/num.ttf", "files": [], "weight": 600, "extra": "×+/…−%–“”’·:" }
+}
