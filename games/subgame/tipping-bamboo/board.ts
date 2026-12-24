@@ -111,7 +111,7 @@ export class Board {
         for (let i = 0; i < p.c; i++) { const x = cx - w / 2 + 14 + i * step; h.add(s.dot(x, y, 4.6, '#5a6a5c', z + 0.6)); const d = h.add(s.dot(x, y, 4.6, PALE, z + 0.7)); d.visible = false; live.pips.push(d); }
       }
       if (p?.k === 'B') {
-        live.label = h.add(s.text(n.x, n.y - 48 * k, ' ', Math.max(17, 22 * k), CREAM, z + 0.7));
+        live.label = h.add(s.text(n.x, n.y - 48 * k, ' ', Math.max(19, 22 * k), CREAM, z + 0.7));
         if (p.soft) h.add(s.dot(n.x, n.y + 10 * k, 13 * k, '#7f9a3f', z + 0.6));
         if (o.sand) for (let i = 0; i < 8; i++) { const d = h.add(s.dot(0, n.y - 72 * k, 4, CREAM, z + 0.7)); d.visible = false; live.dots.push(d); }
       }

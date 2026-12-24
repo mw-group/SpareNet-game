@@ -50,7 +50,7 @@ export function cornerScene(ctx: Ctx, data?: unknown): void {
     let pipe = 0, over = i >= 0 && g.done[i], idle = 0, tool: Tool = 'T', size = i === 0 ? 3 : 4, word: Actor | null = null, saying = '';
     const other = { flow: d.free && has(g, 'pipe') ? new Flow(copy(g.free[1])) : null, clock: 0 };
     const store = (): void => { if (d.free) g.free[pipe] = copy(board.tree); else if (i >= 0 && !g.done[i]) g.trees[i] = copy(board.tree); };
-    const board: Board = new Board(s, { x: 0, w: 690, top: top - tall - 44, bottom: -262, tree: i >= 0 ? g.trees[i] : d.free ? g.free[0] : null, wish: wish, sand: has(g, 'sand'), book: has(g, 'book'), snow: snow, changed: () => { store(); save(ctx); row(); idle = 0; line(''); showMarks(); }, tapped: tap, rang: check });
+    const board: Board = new Board(s, { x: 0, w: 690, top: top - tall - (d.free && has(g, 'pipe') ? 122 : 44), bottom: -262, tree: i >= 0 ? g.trees[i] : d.free ? g.free[0] : null, wish: wish, sand: has(g, 'sand'), book: has(g, 'book'), snow: snow, changed: () => { store(); save(ctx); row(); idle = 0; line(''); showMarks(); }, tapped: tap, rang: check });
     function line(t: string, color = CREAM): void { if (t === saying) return; saying = t; word?.kill(); word = t ? s.text(0, -326, t, 26, color, Z.hud) : null; }
     function showMarks(): void { const p = board.progress(); marks.forEach((m, n) => m.forEach((v, k) => { v.visible = k < p[n]; })); }
     function tap(w: Way): void {
@@ -205,7 +205,7 @@ export function cornerScene(ctx: Ctx, data?: unknown): void {
           h.add(s.sign(-210, y + 26, s.say('plan', n + 1), 30, INK, Z.menu + 1));
           h.add(s.text(-210, y - 18, p ? every(p).filter((v) => v.part?.c).map((v) => String(v.part!.c)).join(' - ') : s.say('blank'), 21, SOFT, Z.menu + 1));
           h.add(s.button({ x: 10, y: y, w: 190, h: 70, label: s.say('keep'), size: 23, layer: Z.menu + 2, tag: 'keep', go: () => { g.plans[i][n] = copy(board.tree); save(ctx); draw(); } }));
-          h.add(s.button({ x: 212, y: y, w: 190, h: 70, label: s.say('put'), size: 23, main: true, off: !p, layer: Z.menu + 2, tag: 'put', go: () => { shut(); board.change(copy(p)); } }));
+          h.add(s.button({ x: 212, y: y, w: 190, h: 70, label: s.say('put'), size: 23, main: !!p, off: !p, layer: Z.menu + 2, tag: 'put', go: () => { shut(); board.change(copy(p)); } }));
         });
         h.add(s.button({ x: 0, y: -250, w: 260, h: 72, label: s.say('shut'), layer: Z.menu + 2, tag: 'shut', go: shut }));
         s.lead('shut');

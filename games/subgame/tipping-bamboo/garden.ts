@@ -36,7 +36,7 @@ export function titleScene(ctx: Ctx): void {
     ground(ctx, g); dark(s, g); air(s, g);
     s.box(0, 0, 1200, 1800, '#121b14', Z.far + 1).alpha = 0.34;
     ctx.audio.loop(g.night ? 'night' : 'day', { volume: 0.4 });
-    s.sign(0, 372, s.say('title'), s.lang === 'en' ? 62 : 88, CREAM, Z.hud); s.text(0, 288, s.say('tagline'), 27, CREAM, Z.hud);
+    s.sign(0, 372, s.say('title'), s.lang === 'en' ? 52 : 88, CREAM, Z.hud); s.text(0, 288, s.say('tagline'), 27, CREAM, Z.hud);
     // One bamboo that fills, tips, and starts again: the whole game in one picture.
     const glow = pic(ctx, 'glow', 60, -196, Z.thing, 3.4); glow.alpha = 0.35;
     pic(ctx, 'pipe', -40, 176, Z.tree + 2, 1.7); pic(ctx, 'knock', -190, -76, Z.tree, 1.5); pic(ctx, 'legs', -78, -50, Z.tree, 1.75); pic(ctx, 'bowl', 44, -206, Z.tree, 1.9);
@@ -77,7 +77,7 @@ export function gardenScene(ctx: Ctx, data?: unknown): void {
     let slow = { corner: -1, way: '', every: 0 };
     g.done.forEach((v, i) => { if (v) for (const [w, b] of Object.entries(settled(g.trees[i], 400))) if (b && b.every > slow.every) slow = { corner: i, way: w, every: b.every }; });
 
-    const moss = s.text(-330, 596, '', 34, CREAM, Z.hud, { align: 'left', font: 'title' }); let shown = -1;
+    const moss = s.text(-330, 596, '', 34, CREAM, Z.hud, { align: 'left', font: 'title', room: 380 }); let shown = -1;
     s.text(-330, 556, s.say('perMin', Math.round(rate(g) * 60)), 21, '#d5dfb0', Z.hud, { align: 'left' });
     // Everything that runs is heard, each corner from its own place, and never more than a few at once.
     let budget = 0;

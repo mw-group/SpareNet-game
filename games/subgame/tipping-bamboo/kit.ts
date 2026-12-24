@@ -129,9 +129,9 @@ export class Stage {
   box(x: number, y: number, w: number, h: number, color: string, layer: number, radius = 0): Actor { return this.ctx.world.spawn({ x: x, y: y, shape: { kind: 'rect', width: w, height: h, color: color, radius: radius }, layer: layer }); }
   dot(x: number, y: number, r: number, color: string, layer: number): Actor { return this.ctx.world.spawn({ x: x, y: y, shape: { kind: 'circle', radius: r, color: color }, layer: layer }); }
   panel(x: number, y: number, w: number, h: number, layer: number, style: Face = PAPER): Actor { return this.sk.panel({ x: x, y: y, width: w, height: h, layer: layer, style: style }); }
-  /** `align` left starts at x; `width` breaks the lines. */
-  text(x: number, y: number, text: string, size: number, color: string, layer: number, o: { align?: 'left' | 'center'; width?: number; font?: string; dark?: boolean } = {}): Actor {
-    const t = o.width ? wrap(text, size, o.width) : text, long = Math.max(...t.split('\n').map((l) => lengthOf(l, size))), box = o.align === 'left' ? long * 1.1 + size : 0, light = color === CREAM || color === AMBER || color === PALE;
+  /** `align` left starts at x; `width` breaks the lines; `room` keeps space for words that change. */
+  text(x: number, y: number, text: string, size: number, color: string, layer: number, o: { align?: 'left' | 'center'; width?: number; font?: string; dark?: boolean; room?: number } = {}): Actor {
+    const t = o.width ? wrap(text, size, o.width) : text, long = Math.max(...t.split('\n').map((l) => lengthOf(l, size))), box = o.room ?? (o.align === 'left' ? long * 1.1 + size : 0), light = color === CREAM || color === AMBER || color === PALE;
     return this.ctx.world.spawn({ x: x + box / 2, y: y, layer: layer, text: { text: t, size: size, color: color, font: o.font ?? 'body', align: o.align ?? 'center', ...(box ? { width: box } : {}), ...(light && !o.dark ? { shadow: { color: '#0a100ccc', dy: -2, blur: 5 } } : {}) } });
   }
   sign(x: number, y: number, text: string, size: number, color: string, layer: number): Actor { return this.text(x, y, text, size, color, layer, { font: 'title' }); }
