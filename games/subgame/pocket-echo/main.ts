@@ -39,7 +39,7 @@ export default defineGame({
         dress(ctx); sky(ctx); ctx.audio.loop('wind', { volume: 0.25 }); const lang = langOf(ctx), k = load(ctx), p = (page = new Page(ctx, 40).awake()); echo = new Echo(ctx, 6); const w = new Array<number>(36).fill(0); [[0, 1, 7], [1, 2, 4], [2, 0, 5], [0, 3, 3], [3, 4, 6], [4, 5, 2], [5, 0, 4], [2, 4, 1]].forEach(([a, b, v]) => { w[a * 6 + b] = v; }); echo.show(w);
         let i = 0; const song = [0, 1, 2, 0, 3, 4, 5]; ctx.time.every(0.9, () => { const a = song[i % 7], b = song[(i + 1) % 7]; echo?.light(b, a); i++; });
         p.text(0, 512, say(T.title, lang), lang === 'zh' ? 112 : lang === 'ja' ? 78 : 104, PAL.cream, { font: 'title', room: 660, outline: { color: '#2a2468', width: 12 }, shadow: { color: '#0a0e30', dy: -7, blur: 4 } }); p.text(0, 396, say(T.under, lang), 28, '#dbe4ff', { room: 650, outline: { color: '#1a2152', width: 6 } });
-        p.button(0, -376, 420, 108, say(T.start, lang), () => { if (k.at === 0) ctx.goto('night', { no: 0 }); else ctx.goto('valley'); }, 'main', 42); p.button(0, -504, 300, 80, say(T.how, lang), () => { page?.kill(); page = how(ctx, () => ctx.goto('title')); }, 'side', 30);
+        p.button(0, -376, 420, 108, say(T.start, lang), () => { if (k.at === 0) ctx.goto('night', { no: 0 }); else ctx.goto('valley'); }, 'main', 42); p.button(0, -504, 300, 80, say(T.how, lang), () => { page?.kill(); page = how(ctx, () => ctx.goto('title')); }, 'side', 30); if (ctx.input.device !== 'touch') p.point();
       },
       update(_c, dt) { echo?.update(dt); page?.update(dt); }, leave() { clear(); echo = null; },
     },
