@@ -1,18 +1,17 @@
 // Creator studio: make a game from one sentence, manage games and assets, see credit and earnings.
 
 import {
-  ChartColumn, Check, CircleDashed, Code2, Eye, EyeOff, FileAudio, FileImage, FileJson, Film, Hammer, ImagePlus, Lightbulb, Loader, Music, Palette, Pencil,
-  Play, Search, Send, Sparkles, Upload, Wand2, Workflow, type LucideIcon,
+  ChartColumn, Eye, EyeOff, FileAudio, FileImage, FileJson, Film, ImagePlus, Music, Search, Send, Sparkles, Upload, Wand2, Workflow, type LucideIcon,
 } from 'lucide-react';
 import { useBoards } from '../store/board';
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { useSession } from '../account';
 import { api, errorText, useApi } from '../api';
 import { CATEGORIES, STATUS_TONE, categoryName, day, statusName, usd, type Game, type GameStatus } from '../data';
 import { MAX_TAGS, TagPicker, type Tag } from '../tags';
 import { compact, useLang, useT, type Key, type T } from '../i18n';
 import { navigate } from '../router';
-import { Button, Card, Cover, Empty, Field, Modal, PageHead, Pager, Pill, Select, Stat, Table, cx, inputClass, toast, usePaged } from '../ui';
+import { Button, Card, Cover, Empty, Field, Modal, PageHead, Pager, Pill, Select, Stat, Switch, Table, cx, inputClass, toast, usePaged } from '../ui';
 
 interface Job { id: number; game_id: string; kind: string; status: 'queued' | 'running' | 'done' | 'failed'; step: string | null; error: string | null }
 /** One line of what a job did. The server sends a code; the words are ours, in the reader's language. */
@@ -20,7 +19,7 @@ export interface JobEvent { id: number; step: string; code: string; data: Record
 
 const EVENT_TEXT: Record<string, Key> = {
   'plan.start': 'job.planStart', 'plan.done': 'job.planDone', 'plan.read': 'job.planRead',
-  'art.start': 'job.artStart', 'art.listed': 'job.artListed', 'art.image': 'job.artImage', 'art.image_failed': 'job.artImageFailed',
+  'art.start': 'job.artStart', 'art.listed': 'job.artListed', 'art.image': 'job.artImage', 'art.image_failed': 'job.artImageFailed', 'art.cover': 'job.artCover', 'art.cover_failed': 'job.artCoverFailed',
   'art.sounds': 'job.artSounds', 'art.sound_failed': 'job.artSoundFailed',
   'sound.start': 'job.soundStart', 'sound.sounds': 'job.artSounds', 'sound.sound_failed': 'job.artSoundFailed',
   'code.start': 'job.codeStart', 'code.check': 'job.codeCheck', 'code.fix': 'job.codeFix',
@@ -43,38 +42,35 @@ export function eventText(e: JobEvent, t: T, lang: string): string | null {
 
 // ───────── New game ─────────
 
-interface Step { id: string; icon: LucideIcon; title: string; detail: string; who: string }
-
-function steps(t: T): Step[] {
-  return [
-    { id: 'plan', icon: Lightbulb, title: t('studio.plan'), detail: t('studio.rulesGoalsDifficultyCurve'), who: 'Claude' },
-    { id: 'art', icon: Palette, title: t('studio.artAndSound'), detail: t('studio.charactersBackgroundsEffects'), who: 'OpenAI' },
-    { id: 'code', icon: Code2, title: t('common.program'), detail: t('studio.gameCodeWrittenAgainst'), who: 'Claude' },
-    { id: 'build', icon: Hammer, title: t('studio.build'), detail: t('studio.packagedForWebPhone'), who: t('studio.buildServer') },
-    { id: 'try', icon: Play, title: t('studio.tryIt'), detail: t('studio.playItYourselfThen'), who: t('studio.you') },
-  ];
-}
-
 // Starting points offered under the idea box; the texts are in the language files.
 const IDEAS: Key[] = ['studio.ideaFox', 'studio.ideaCafe', 'studio.ideaMeteors', 'studio.ideaGarden'];
 
 export function CreatePage() {
   const t = useT();
   const { reload, me } = useSession();
-  const estimate = useApi<{ lowMicro: number; highMicro: number; measured: number }>('/studio/estimate').data;
+  const estimate = useApi<{ lowMicro: number; highMicro: number; measured: number; choices?: { pictures: boolean; sound: boolean; picturesLowMicro: number; picturesHighMicro: number } }>('/studio/estimate').data;
+  const { pictures, setChoice } = useBoards();
+  // A choice counts only while its service is open.
+  const withPictures = pictures && !!estimate?.choices?.pictures;
+  const cost = estimate && { low: estimate.lowMicro + (withPictures ? estimate.choices!.picturesLowMicro : 0), high: estimate.highMicro + (withPictures ? estimate.choices!.picturesHighMicro : 0) };
+  const [asking, setAsking] = useState(false);
   // A sentence typed on the home page waits here, once.
   const [idea, setIdea] = useState(() => { try { const kept = sessionStorage.getItem('mw.idea') ?? ''; sessionStorage.removeItem('mw.idea'); return kept; } catch { return ''; } });
   const [category, setCategory] = useState('casual');
   const [tags, setTags] = useState<Tag[]>([]);
   const [orientation, setOrientation] = useState('portrait');
   const [busy, setBusy] = useState(false);
-  const list = steps(t);
 
-  const start = async () => {
+  // Nothing is generated before the creator has seen what will be made and what it is likely to cost, and said yes.
+  const ask = () => {
     if (idea.trim().length < 4) { toast(t('studio.describeYourGameFirst'), true); return; }
+    setAsking(true);
+  };
+  const start = async () => {
     setBusy(true);
     try {
-      const made = await api<{ id: string; job: number }>('/studio/games', { idea: idea.trim(), category, tags, orientation, auto: useBoards.getState().auto });
+      const made = await api<{ id: string; job: number }>('/studio/games', { idea: idea.trim(), category, tags, orientation, auto: useBoards.getState().auto, pictures: withPictures, sound: false });
+      setAsking(false);
       reload();
       // Straight to the game's workbench, where every step can be watched.
       navigate('/studio/games/' + made.id);
@@ -100,6 +96,16 @@ export function CreatePage() {
           <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1"><span className="font-medium">{t('common.tags')}</span><span className="text-[13px] text-dim">{t('studio.tagsHint')}</span></div>
           <TagPicker value={tags} max={MAX_TAGS} disabled={locked} onChange={setTags} />
         </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2" data-choices>
+          <div className="rounded-xl border border-line p-3 sm:p-4" data-choice="pictures">
+            <Switch on={withPictures} onChange={(on) => setChoice({ pictures: on })} disabled={locked || !estimate?.choices?.pictures} label={t('studio.usePictureModel')} />
+            <p className="mt-2 text-[13px] text-dim">{t(estimate && !estimate.choices?.pictures ? 'studio.picturesClosed' : withPictures ? 'studio.usePictureModelOn' : 'studio.usePictureModelOff')}</p>
+          </div>
+          <div className="rounded-xl border border-line p-3 sm:p-4" data-choice="sound">
+            <div className="flex flex-wrap items-center gap-2"><Switch on={false} onChange={(on) => setChoice({ sound: on })} disabled label={t('studio.useSoundModel')} /><Pill>{t('studio.comingSoon')}</Pill></div>
+            <p className="mt-2 text-[13px] text-dim">{t('studio.useSoundModelHint')}</p>
+          </div>
+        </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-2">
             <Select value={category} onChange={setCategory} label={t('studio.type')} className="w-56" options={CATEGORIES.map((c) => ({ value: c, label: categoryName(c, t) }))} />
@@ -110,27 +116,36 @@ export function CreatePage() {
           </div>
           <div className="flex items-center gap-3">
             <span className="max-w-72 text-[13px] text-dim" data-estimate>
-              {estimate ? t('studio.likelyCost', { low: usd(estimate.lowMicro), high: usd(estimate.highMicro), credit: usd(me?.creditMicro ?? 0) }) : t('studio.theCostIsTaken')}
+              {cost ? t('studio.likelyCost', { low: usd(cost.low), high: usd(cost.high), credit: usd(me?.creditMicro ?? 0) }) : t('studio.theCostIsTaken')}
               {estimate && estimate.measured < 3 && <span className="block text-mute">{t('studio.likelyCostRough')}</span>}
-              {estimate && (me?.creditMicro ?? 0) < estimate.lowMicro && <span className="block text-warn">{t('studio.creditMayNotLast')}</span>}
+              {cost && (me?.creditMicro ?? 0) < cost.low && <span className="block text-warn">{t('studio.creditMayNotLast')}</span>}
             </span>
-            <Button kind="primary" size="lg" disabled={locked} onClick={start}><Wand2 size={18} />{t('studio.generate')}</Button>
+            <Button kind="primary" size="lg" disabled={locked} onClick={ask} data-action="generate"><Wand2 size={18} />{t('studio.generate')}</Button>
           </div>
         </div>
         <p className="mt-3 text-[13px] text-mute" data-prompt-notice>{t('studio.whatYouWriteHere')}</p>
       </Card>
 
-      <h2 className="mb-3 mt-8 text-lg font-semibold">{t('studio.howYourGameGets')}</h2>
-      <div className="grid gap-3 md:grid-cols-5">
-        {list.map((s, i) => (
-          <Card key={s.id} className="p-4">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-soft text-dim"><s.icon size={20} /></span>
-            <div className="mt-3 font-medium"><span className="num mr-1.5 text-mute">{i + 1}</span>{s.title}</div>
-            <div className="mt-1 text-[13px] text-dim">{s.detail}</div>
-            <div className="mt-3 text-xs text-mute">{s.who}</div>
-          </Card>
-        ))}
-      </div>
+      {asking && (
+        <Modal title={t('studio.confirmTitle')} onClose={() => setAsking(false)} onSubmit={start}
+          footer={<><Button onClick={() => setAsking(false)}>{t('common.cancel')}</Button><Button kind="primary" type="submit" disabled={busy} data-action="confirm-generate"><Wand2 size={16} />{t('studio.confirmGo')}</Button></>}>
+          <dl className="space-y-3 text-[14px]" data-confirm>
+            {([
+              [t('studio.confirmIdea'), <span className="whitespace-pre-wrap break-words">{idea.trim()}</span>],
+              [t('studio.type'), categoryName(CATEGORIES.find((c) => c === category) ?? 'casual', t)],
+              [t('studio.screen'), t(orientation === 'landscape' ? 'common.landscape' : 'common.portrait')],
+              [t('studio.confirmPictures'), t(withPictures ? 'studio.modelPro' : 'studio.modelCode')],
+              [t('studio.confirmSound'), t('studio.modelSynth')],
+              [t('studio.confirmCost'), cost ? t('studio.confirmCostRange', { low: usd(cost.low), high: usd(cost.high) }) : t('studio.theCostIsTaken')],
+              [t('studio.confirmCredit'), usd(me?.creditMicro ?? 0)],
+            ] as [string, ReactNode][]).map(([name, value]) => (
+              <div key={name} className="flex gap-4"><dt className="w-24 shrink-0 text-mute">{name}</dt><dd className="min-w-0 flex-1">{value}</dd></div>
+            ))}
+          </dl>
+          <p className="mt-4 text-[13px] text-dim">{t('studio.confirmNote')}</p>
+          {cost && (me?.creditMicro ?? 0) < cost.low && <p className="mt-1 text-[13px] text-warn">{t('studio.creditMayNotLast')}</p>}
+        </Modal>
+      )}
     </>
   );
 }
