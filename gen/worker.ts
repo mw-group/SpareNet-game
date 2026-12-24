@@ -167,11 +167,8 @@ export function startWorker(o: WorkerOptions) {
         }
       },
     };
-    // The creator chooses whether pictures come from the image model, at the start and later on the workbench.
-    // A game from before that choice existed has it on.
-    const chose = await db.get(`select e.data from job_events e join jobs j on j.id = e.job_id where j.game_id = ? and e.step = 'flow' and e.code = 'opts' order by e.id desc limit 1`, job.game_id);
-    const wanted = chose ? JSON.parse(String(chose.data)).pictures !== false : true;
-    if (!o.models.image || !wanted) io.models = { text: o.models.text };
+    // Every game gets its pictures from the image model. Where none is connected the game is drawn with shapes in code.
+    if (!o.models.image) io.models = { text: o.models.text };
 
     // An edit that fails must leave the game exactly as it was.
     if (job.kind === 'edit' && existsSync(dir)) { mkdirSync(join(studio, '.undo'), { recursive: true }); cpSync(dir, backup, { recursive: true }); }
@@ -236,9 +233,8 @@ export function startWorker(o: WorkerOptions) {
   }
 
   /**
-   * Puts what the professional models made for a game into its creator's asset library, where it can be used for
-   * other games too. Only that: shapes drawn in code and synthesised sounds stay with their game. Every picture
-   * file of a game comes from the image model, as does its cover; a stand-in for a picture that failed is left out.
+   * Puts the pictures of a game and its cover into its creator's asset library, where they can be used for other
+   * games too. Synthesised sounds stay with their game. A stand-in for a picture that failed is left out.
    */
   async function shelve(owner: string, gameId: string, dir: string, at: string): Promise<void> {
     let made: Asset[] = [];
