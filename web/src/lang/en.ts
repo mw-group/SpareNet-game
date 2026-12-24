@@ -933,6 +933,21 @@ export const en = {
   'board.tidy': 'Arrange neatly again',
   'board.cannotOpen': 'This workbench could not be opened. The game may belong to another account, or it no longer exists.',
   'board.sub': 'Everything that made this game. Drag the canvas to move, scroll to zoom, drag a card by its top to place it yourself.',
+  'board.madeAgain': 'Made again: {name}',
+  'board.broughtBack': 'Earlier take brought back: {name}',
+  'board.makeAgain': 'Make it again',
+  'board.programKept': 'The program stays as it is.',
+  'board.changeProgram': 'Ask for a change',
+  'board.sayHowItShouldBe': 'Say how it should be first.',
+  'board.wordsForPicture': 'The words this picture is drawn from. Change them and make it again.',
+  'board.wordsForSound': 'The words this sound is made from. Change them and make it again.',
+  'board.costPicture': 'Costs at most about {cost}.',
+  'board.costSound': 'Costs roughly {low} to {high} (a rough figure, not measured yet).',
+  'board.redoKeepsOld': 'Only this one is made again; the program is not touched and the game is built once more. The current one is kept below, so you can go back.',
+  'board.picturesOff': 'Making pictures is switched off at the moment.',
+  'board.earlierTakes': 'Earlier takes',
+  'board.useThisOne': 'Use this one',
+  'board.useOldIsFree': 'Going back costs nothing; the game is only built again.',
 };
 
 export type Key = keyof typeof en;
