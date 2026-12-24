@@ -56,7 +56,7 @@ export async function anthropicText(keyFile = KEY_FILES.anthropic): Promise<Mode
       messages: req.turns as never,
     } as never).finalMessage();
     if (message.stop_reason === 'refusal') throw new Declined('the model declined this request');
-    if (message.stop_reason === 'max_tokens') throw new Error('the answer was cut off at the length limit');
+    if (message.stop_reason === 'max_tokens') throw new Error(`the answer was cut off at the length limit of ${req.maxTokens} tokens`);
     const u = message.usage as unknown as Record<string, number | null | undefined>;
     return {
       text: message.content.filter((b) => b.type === 'text').map((b) => (b as { text: string }).text).join(''),

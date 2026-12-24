@@ -59,7 +59,11 @@ const FENCE = '`'.repeat(3);
 const MAX_PICTURES = 8, MAX_SOUNDS = 8, FIX_ROUNDS = 2, REPAIR_ROUNDS = 2;
 const NAME = /^[a-z0-9][a-z0-9-]{0,39}$/;
 /** The longest answer each step may give, in tokens (thinking included). It bounds what one call can cost. */
-const MAX_TOKENS: Record<string, number> = { planner: 8000, 'art-director': 8000, 'sound-designer': 8000, programmer: 32000, editor: 32000, 'self-check': 32000, reviewer: 6000 };
+// The upper length of one answer. The model's thinking counts into it, so it is far above what the answer itself
+// needs: at 8000 the art list of the first real runs was cut off before its JSON was complete.
+const MAX_TOKENS: Record<string, number> = { planner: 20000, 'art-director': 20000, 'sound-designer': 16000, programmer: 40000, editor: 40000, 'self-check': 40000, reviewer: 12000 };
+// How hard a step thinks. Lists and verdicts need less of it than a design or a program.
+const EFFORT: Record<string, 'low' | 'medium' | 'high'> = { planner: 'high', 'art-director': 'medium', 'sound-designer': 'medium', programmer: 'high', editor: 'high', 'self-check': 'high', reviewer: 'medium' };
 const BANNED = ['window', 'document', 'fetch', 'eval', 'localStorage', 'setTimeout', 'setInterval', 'Math.random', 'globalThis', 'XMLHttpRequest', 'Date'];
 
 const texts = (v: unknown, standard = ''): Texts => {
@@ -88,7 +92,7 @@ async function ask(io: Io, step: string, model: string, system: string, turns: T
   if (ceiling === null) throw new Stop('service', `no price is known for the model "${model}", so it is not called`);
   io.reserve(ceiling);
   let answer;
-  try { answer = await io.models.text({ model, system, turns, maxTokens }); }
+  try { answer = await io.models.text({ model, system, turns, maxTokens, effort: EFFORT[step.split(':')[0]] ?? 'high' }); }
   catch (e) {
     // What a failed call cost is not known; the whole reserved amount is counted, to stay on the safe side.
     io.spend(ceiling, ceiling);

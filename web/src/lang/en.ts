@@ -256,6 +256,7 @@ export const en = {
   'adminOps.noLongerRecommended': 'No longer recommended',
   'adminOps.featuredRowReordered': 'Featured row reordered',
   'adminOps.creatorSuspended': 'Creator suspended',
+  'adminOps.jobFailed': 'Generation failed',
   'adminOps.creatorRestored': 'Creator restored',
   'adminOps.settingChanged': 'Setting changed',
   'adminOps.promptFlagged': 'Prompt flagged',

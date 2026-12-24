@@ -257,6 +257,7 @@ export const ja: Texts = {
   'adminOps.noLongerRecommended': 'おすすめから外す',
   'adminOps.featuredRowReordered': 'おすすめの並び替え',
   'adminOps.creatorSuspended': 'クリエイターを停止',
+  'adminOps.jobFailed': '生成に失敗',
   'adminOps.creatorRestored': 'クリエイターを再開',
   'adminOps.settingChanged': '設定を変更',
   'adminOps.promptFlagged': 'プロンプトを問題ありに',

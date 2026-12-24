@@ -120,6 +120,8 @@ export function startWorker(o: WorkerOptions) {
       if (job.kind === 'edit' && existsSync(backup)) { rmSync(dir, { recursive: true, force: true }); cpSync(backup, dir, { recursive: true }); }
       await db.run(`insert into job_events(job_id, step, code, data, at) values (?, ?, 'failed', ?, ?)`, job.id, 'build', JSON.stringify({ why: failure?.code ?? 'service' }), at);
       await db.run(`update jobs set status = 'failed', error = ?, cost_micro = ?, updated_at = ? where id = ?`, failure?.code ?? 'service', spent, at, job.id);
+      // The words of the fault are for staff only (the company's log page); the creator sees the kind of fault.
+      await db.run(`insert into audit(at, user_id, action, target, detail) values (?, null, 'job_failed', ?, ?)`, at, String(job.id), `${failure?.code ?? 'service'}: ${failure?.message ?? ''}`.slice(0, 500));
     } else {
       const charged = Math.ceil(spent * markup);
       if (outcome.changed) {

@@ -244,6 +244,7 @@ function actionName(action: string, t: T): string {
     case 'prompt_flagged': return t('adminOps.promptFlagged');
     case 'prompt_ok': return t('adminOps.promptReadFine');
     case 'prompt_unmarked': return t('adminOps.promptMarkRemoved');
+    case 'job_failed': return t('adminOps.jobFailed');
     default: return action;
   }
 }

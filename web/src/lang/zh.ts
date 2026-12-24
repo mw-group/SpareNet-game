@@ -257,6 +257,7 @@ export const zh: Texts = {
   'adminOps.noLongerRecommended': '取消推荐',
   'adminOps.featuredRowReordered': '调整推荐顺序',
   'adminOps.creatorSuspended': '停用创作者',
+  'adminOps.jobFailed': '生成失败',
   'adminOps.creatorRestored': '恢复创作者',
   'adminOps.settingChanged': '修改设置',
   'adminOps.promptFlagged': '提示词标为有问题',
