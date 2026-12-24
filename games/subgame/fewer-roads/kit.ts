@@ -65,6 +65,9 @@ export class Sheet {
 
 export interface ButtonLook { look?: string; size?: number; icon?: string; back?: boolean; first?: boolean; quiet?: boolean }
 
+/** Nothing to read is smaller: 24 are 13 pixels on a phone 390 wide. */
+const SMALL = 24;
+
 export class Stage {
   readonly ctx: Ctx;
   readonly lang: Lang;
@@ -150,7 +153,7 @@ export class Stage {
   /** Reading text, broken into lines. `y` is the middle, or the top edge with `top`. */
   text(x: number, y: number, text: string, size: number, color: string, layer: number, o: { width?: number; align?: 'left' | 'center'; top?: boolean; max?: number } = {}): { actor: Actor; height: number } {
     const width = o.width ?? 640;
-    let s = size, lines = wrap(text, s, width);
+    let s = Math.max(SMALL, size), lines = wrap(text, s, width);
     while (o.max && lines.length > o.max && s > 15) { s -= 1; lines = wrap(text, s, width); }
     // Centred lines are made about equally long, so that no single word is left over at the end.
     if (o.align !== 'left' && lines.length > 1) {

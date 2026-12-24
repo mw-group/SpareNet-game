@@ -97,9 +97,9 @@ class Play {
     for (const h of used) {
       const p = houseAt(this.order.map, h);
       s.pic('house' + h, p.x, p.y + 10, L.house, 0.92);
-      const name = say(HOUSES[h], s.lang), w = Math.max(56, name.length * (s.lang ? 21 : 11) + 22);
-      s.plate('pill', p.x, p.y - 45, w, 27, L.house + 1);
-      s.text(p.x, p.y - 42, name, 19, INK, L.house + 2, { width: 200 });
+      const name = say(HOUSES[h], s.lang), w = Math.max(56, name.length * (s.lang ? 25 : 13.5) + 22);
+      s.plate('pill', p.x, p.y - 47, w, 33, L.house + 1);
+      s.text(p.x, p.y - 44, name, 24, INK, L.house + 2, { width: 200 });
     }
     // Small flags where each crowd is going, stacked when several go to the same place.
     const at = new Map<number, number>();
@@ -147,7 +147,7 @@ class Play {
   private speak(who: string, text: string): void {
     const s = this.s;
     for (const a of this.speech) a.kill();
-    const face = s.pic(who, -276, -436, L.text, 0.86), paper = s.plate('note', 74, -436, 542, 116, L.panel + 1), t = s.text(74, -434, text, 26, INK, L.text, { width: 496, max: 3 }).actor;
+    const face = s.pic(who, -276, -436, L.text, 0.86), paper = s.plate('note', 74, -436, 542, 116, L.panel + 1), t = s.text(74, -434, text, 28, INK, L.text, { width: 500, max: 3 }).actor;
     this.speech = [face, paper, t];
     void s.fade([face, paper, t], 0.2);
   }
@@ -353,8 +353,7 @@ class Play {
     rows.forEach((w, i) => {
       const v = y + h / 2 - 72 - i * 50, on = i < used.length;
       w.nodes.forEach((h1, j) => { const x = -306 + j * 62, p = s.pic('house' + h1, x, v, LOOK + 1, 0.42); if (!on) p.alpha = 0.45; if (j) s.box(x - 31, v - 2, 12, 4, on ? TRIP[trip] : FADED, LOOK + 1, 2); });
-      s.print(on ? 270 : 200, v, this.say('minutes', minutes(long(w))), 26, on ? INK : FADED, LOOK + 1, 130);
-      if (!on) s.text(304, v, this.say('empty'), 16, FADED, LOOK + 1, { width: 76, max: 1 });
+      s.print(270, v, this.say('minutes', minutes(long(w))), 26, on ? INK : FADED, LOOK + 1, 130);
     });
     s.text(0, y - h / 2 + 22, this.say(used.length > 1 ? 'equal' : 'oneWay'), 19, FADED, LOOK + 1, { width: 650, max: 1 });
     this.viewActors = s.sheet.actors.slice(keep);
@@ -372,7 +371,7 @@ class Play {
     const s = this.s;
     this.town.roads.forEach((_r, i) => {
       const m = this.roads.middle(i), used = [i * 2, i * 2 + 1].filter((a) => this.day.load[a] > 0.02), arcs = used.length ? used : [i * 2], text = this.signs.has(i) && this.phase !== 'plan' ? '' : arcs.map((a) => String(Math.round(this.day.time[a]))).join('|');
-      if (!this.tags[i]) { const p = this.tagPlace(i, m); this.tagPlates[i] = s.plate('pill', p.x, p.y, 46, 27, L.label); this.tags[i] = s.text(p.x, p.y + 3, '00', 19, INK, L.label + 1, { width: 60 }).actor; }
+      if (!this.tags[i]) { const p = this.tagPlace(i, m); this.tagPlates[i] = s.plate('pill', p.x, p.y, 50, 33, L.label); this.tags[i] = s.text(p.x, p.y + 3, '00', 19, INK, L.label + 1, { width: 60 }).actor; }
       this.tags[i].setText(text || ' ');
       this.tagPlates[i].visible = !!text;
     });
@@ -383,13 +382,13 @@ class Play {
     if (this.cardRoad === r) return;
     this.hideCard();
     this.cardRoad = r;
-    const s = this.s, [a, b, base] = this.town.roads[r], m = this.roads.middle(r), keep = s.sheet.actors.length, x = clamp(m.x, -205, 205), up = m.y < MAP.y ? 1 : -1, y = m.y + up * 104, arcs = [r * 2, r * 2 + 1].filter((c) => this.day.load[c] > 0.02), shut = this.tries.length ? this.tries[this.tries.length - 1].shut.includes(r) : false;
+    const s = this.s, [a, b, base] = this.town.roads[r], m = this.roads.middle(r), keep = s.sheet.actors.length, x = clamp(m.x, -194, 194), up = m.y < MAP.y ? 1 : -1, y = m.y + up * 104, arcs = [r * 2, r * 2 + 1].filter((c) => this.day.load[c] > 0.02), shut = this.tries.length ? this.tries[this.tries.length - 1].shut.includes(r) : false;
     const lines = shut ? [this.say('closed')] : arcs.length ? arcs.map((c) => this.say('nowCars', minutes(this.day.load[c]).replace('.0', ''), minutes(this.day.time[c]).replace('.0', ''))) : [this.say('empty')];
-    const h = 74 + lines.length * 32;
-    s.plate('note', x, y, 290, h, L.card);
-    s.text(x, y + h / 2 - 26, `${say(HOUSES[a], s.lang)} – ${say(HOUSES[b], s.lang)}`, 21, INK, L.card + 1, { width: 270, max: 1 });
-    lines.forEach((t, i) => s.text(x, y + h / 2 - 58 - i * 32, t, 24, BRICK, L.card + 1, { width: 270, max: 1 }));
-    s.text(x, y - h / 2 + 20, this.say('ifEmpty', base), 18, FADED, L.card + 1, { width: 270, max: 1 });
+    const h = 86 + lines.length * 32;
+    s.plate('note', x, y, 316, h, L.card);
+    s.text(x, y + h / 2 - 26, `${say(HOUSES[a], s.lang)} – ${say(HOUSES[b], s.lang)}`, 21, INK, L.card + 1, { width: 290, max: 1 });
+    lines.forEach((t, i) => s.text(x, y + h / 2 - 58 - i * 32, t, 24, BRICK, L.card + 1, { width: 290, max: 1 }));
+    s.text(x, y - h / 2 + 23, this.say('ifEmpty', base), 18, FADED, L.card + 1, { width: 290, max: 1 });
     this.card = s.sheet.actors.slice(keep);
   }
   private hideCard(): void { for (const a of this.card) a.kill(); this.card = []; this.cardRoad = -1; }
