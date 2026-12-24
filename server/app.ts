@@ -139,6 +139,15 @@ function publicGame(g: Row, extra: Record<string, unknown> = {}) {
 }
 const GAME_COLUMNS = `g.*, u.name as creator, u.email as owner_email, (select count(*) from likes l where l.game_id = g.id) as likes`;
 
+// What making one picture or sound again is likely to cost us, in millionths of a dollar: the most a picture can
+// cost, and a rough range for the one model call that writes a sound. Nothing here was measured yet.
+const REDO_COST = { image: 200_000, soundLow: 100_000, soundHigh: 400_000 };
+/** What a request asked to make again, read from the step it was written down with. */
+function redoOf(step: unknown): { kind: string; name: string; use: number | null } | null {
+  const m = /^redo:(image|sound|music):([a-z0-9][a-z0-9-]{0,39})(?::use:(\d+))?$/.exec(String(step ?? ''));
+  return m ? { kind: m[1], name: m[2], use: m[3] ? Number(m[3]) : null } : null;
+}
+
 export async function handle(req: Request, deps: Deps): Promise<Response> {
   try {
     return await route(req, deps);
@@ -642,7 +651,8 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     need(g && (g.owner_id === u.id || u.role === 'admin'), 404, 'no_game', 'This game does not exist.');
     const markup = 1 + Number(await setting('markup_percent')) / 100;
     const jobs = await db.all(`select j.id, j.kind, j.status, j.step, j.error, j.cost_micro, j.created_at, j.updated_at,
-      (select p.body from prompts p where p.job_id = j.id and p.source = 'creator' order by p.id limit 1) as ask
+      (select p.body from prompts p where p.job_id = j.id and p.source = 'creator' order by p.id limit 1) as ask,
+      (select p.step from prompts p where p.job_id = j.id and p.source = 'creator' order by p.id limit 1) as ask_step
       from jobs j where j.game_id = ? and j.kind in ('generate', 'edit') order by j.id`, id);
     const events = await db.all(`select e.id, e.job_id, e.step, e.code, e.data, e.at from job_events e join jobs j on j.id = e.job_id where j.game_id = ? order by e.id`, id);
     const read = async (path: string): Promise<Row | null> => {
@@ -650,14 +660,14 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       if (!bytes) return null;
       try { const v = JSON.parse(new TextDecoder().decode(bytes)); return v && typeof v === 'object' ? v : null; } catch { return null; }
     };
-    const plan = await read('.gen/plan.json'), art = await read('.gen/art.json'), assets = await read('.gen/assets.json');
+    const plan = await read('.gen/plan.json'), art = await read('.gen/art.json'), assets = await read('.gen/assets.json'), old = await read('.gen/old.json');
     const rows = (v: unknown) => (Array.isArray(v) ? (v.filter((x) => x && typeof x === 'object').slice(0, 40) as Row[]) : []);
     const music = art?.music && typeof art.music === 'object' ? (art.music as Row) : null;
     return json({
       game: publicGame(g),
       creditMicro: await balance(String(g.owner_id)),
       jobs: jobs.map((j) => ({
-        id: j.id, kind: j.kind, status: j.status, step: j.step, error: j.error, ask: j.ask ?? '', costMicro: Math.ceil(Number(j.cost_micro) * markup), created: j.created_at, updated: j.updated_at,
+        id: j.id, kind: j.kind, status: j.status, step: j.step, error: j.error, ask: j.ask ?? '', redo: redoOf(j.ask_step), costMicro: Math.ceil(Number(j.cost_micro) * markup), created: j.created_at, updated: j.updated_at,
         events: events.filter((e) => e.job_id === j.id).map((e) => ({ id: e.id, step: e.step, code: e.code, data: JSON.parse(String(e.data)), at: e.at })),
       })),
       // Only what a creator reads: the design in short, the list of pictures and sounds. Never the program.
@@ -667,9 +677,12 @@ async function route(req: Request, deps: Deps): Promise<Response> {
         images: rows(art.images).map((i) => ({ name: i.name, for: i.for, prompt: i.prompt })), sounds: rows(art.sounds).map((s) => ({ name: s.name, for: s.for, prompt: s.prompt })),
         music: music && { name: music.name, for: music.for, prompt: music.prompt } },
       assets: rows(assets).map((a) => ({ kind: a.kind, name: a.name, file: a.file })),
+      // Earlier takes of pictures and sounds that were made again, and what making one again is likely to cost.
+      old: rows(old).map((o) => ({ kind: o.kind, name: o.name, k: o.k, prompt: o.prompt, file: o.file })),
+      redo: { pictures: (await setting('gen_pictures')) === 'on', imageMicro: Math.ceil(REDO_COST.image * markup), soundLowMicro: Math.ceil(REDO_COST.soundLow * markup), soundHighMicro: Math.ceil(REDO_COST.soundHigh * markup) },
     });
   }
-  if ((m = match('GET', /^\/api\/studio\/games\/([a-z0-9-]+)\/files\/(assets\/[a-z0-9_-]+(?:\/[a-z0-9_-]+)*\.(png|wav))$/))) {
+  if ((m = match('GET', /^\/api\/studio\/games\/([a-z0-9-]+)\/files\/((?:assets|old)\/[a-z0-9_-]+(?:\/[a-z0-9_-]+)*\.(png|wav))$/))) {
     const u = signedIn();
     const g = await db.get(`select owner_id from games where id = ?`, m[1]);
     need(g && (g.owner_id === u.id || u.role === 'admin'), 404, 'no_game', 'This game does not exist.');
@@ -706,6 +719,37 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     await db.run(`insert into jobs(user_id, game_id, kind, created_at, updated_at) values (?, ?, 'edit', ?, ?)`, u.id, m[1], now, now);
     const job = await db.get(`select id from jobs where game_id = ? order by id desc limit 1`, m[1]);
     await logPrompt(db, { gameId: m[1], userId: u.id, version: n, jobId: Number(job!.id), source: 'creator', step: 'edit', body: ask }, now);
+    return json({ ok: true, job: job!.id, version: n }, 201);
+  }
+  // One picture or sound made again from changed words, or an earlier take of it brought back. It runs as an
+  // edit whose request names what to redo; the generation worker reads that name from the request's step.
+  if ((m = match('POST', /^\/api\/studio\/games\/([a-z0-9-]+)\/redo$/))) {
+    const u = creator();
+    const id = m[1], b = await body(req);
+    const kind = str(b.kind, 10), name = str(b.name, 40), use = b.use === undefined || b.use === null ? null : Math.floor(Number(b.use));
+    need(kind === 'image' || kind === 'sound' || kind === 'music', 400, 'bad_kind', 'Only a picture or a sound can be made again.');
+    need(await db.get(`select 1 as x from games where id = ? and owner_id = ?`, id, u.id), 404, 'no_game', 'This game does not exist.');
+    need(!(await db.get(`select 1 as x from jobs where game_id = ? and status in ('queued', 'running')`, id)), 409, 'busy', 'Wait until the current run of this game has finished.');
+    need(await balance(u.id) > 0, 402, 'no_credit', 'Your creation credit is used up.');
+    const list = async (path: string): Promise<Row[]> => {
+      const bytes = await deps.studioFile?.(id, path);
+      try { const v = bytes ? JSON.parse(new TextDecoder().decode(bytes)) : null; return Array.isArray(v) ? v : []; } catch { return []; }
+    };
+    need((await list('.gen/assets.json')).some((a) => a.kind === kind && a.name === name), 404, 'no_asset', 'This picture or sound is not part of the game.');
+    let prompt = str(b.prompt, 1000);
+    if (use === null) {
+      need(prompt.length >= 4, 400, 'no_ask', 'Say what it should be like first.');
+      need(kind !== 'image' || (await setting('gen_pictures')) === 'on', 400, 'no_pictures', 'Making pictures is switched off.');
+    } else {
+      const old = (await list('.gen/old.json')).find((o) => o.kind === kind && o.name === name && o.k === use);
+      need(old, 404, 'no_take', 'This earlier take does not exist.');
+      prompt = String(old.prompt ?? '');
+    }
+    const n = Number((await db.get(`select coalesce(max(n), 0) as n from versions where game_id = ?`, id))!.n) + 1;
+    await db.run(`insert into versions(game_id, n, prompt, created_at) values (?, ?, ?, ?)`, id, n, `[${kind} ${name}] ${prompt}`.slice(0, 2000), now);
+    await db.run(`insert into jobs(user_id, game_id, kind, created_at, updated_at) values (?, ?, 'edit', ?, ?)`, u.id, id, now, now);
+    const job = await db.get(`select id from jobs where game_id = ? order by id desc limit 1`, id);
+    await logPrompt(db, { gameId: id, userId: u.id, version: n, jobId: Number(job!.id), source: 'creator', step: `redo:${kind}:${name}${use === null ? '' : ':use:' + use}`, body: prompt }, now);
     return json({ ok: true, job: job!.id, version: n }, 201);
   }
   if ((m = match('GET', /^\/api\/studio\/games\/([a-z0-9-]+)\/versions$/))) {
