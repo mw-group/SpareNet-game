@@ -7,10 +7,11 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { spawn, spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { COLUMNS, missingColumns } from '../shared/migrate.mjs';
 import { relay } from '../../server/relay.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -22,6 +23,7 @@ const servers = [];
 function run(worker, ...args) {
   const r = spawnSync(wrangler, [...args, '--local', '--persist-to', state], { cwd: join(root, worker), env, encoding: 'utf8' });
   if (r.status !== 0) throw new Error(`wrangler ${args.join(' ')}\n${r.stdout}${r.stderr}`);
+  return r.stdout;
 }
 
 async function start(worker, port, vars = {}) {
@@ -142,7 +144,21 @@ try {
     const back = spawnSync(process.execPath, [join(root, 'upload.mjs'), 'demo', '--version', 'v2', ...twice.slice(1)], { env, encoding: 'utf8' });
     assert.equal(back.status, 0, back.stdout + back.stderr);
   });
-  run('site', 'd1', 'execute', 'game-db', '--file', '../../server/schema.sql', '--yes');
+  await test('database: new columns are added to tables that are there already', async () => {
+    const schema = readFileSync(join(root, '..', 'server', 'schema.sql'), 'utf8');
+    // A database from before two of today's columns and one table.
+    const old = schema.replace(/^ *markup_percent integer,$/m, '').replace(/^ *tags +text not null default '',$/m, '').replace(/create table if not exists topups[^;]*;/, '').replace(/create index if not exists topups_user[^;]*;/, '');
+    const file = join(state, 'old.sql'), more = join(state, 'more.sql');
+    writeFileSync(file, old);
+    run('site', 'd1', 'execute', 'game-db', '--file', file, '--yes');
+    const columns = () => { const t = run('site', 'd1', 'execute', 'game-db', '--json', '--command', COLUMNS); return JSON.parse(t.slice(t.indexOf('[')))[0].results; };
+    const added = missingColumns(schema, columns());
+    assert.deepEqual(added, ['alter table users add column markup_percent INTEGER;', "alter table games add column tags TEXT not null default '';"]);
+    writeFileSync(more, added.join('\n'));
+    run('site', 'd1', 'execute', 'game-db', '--file', more, '--yes');
+    run('site', 'd1', 'execute', 'game-db', '--file', '../../server/schema.sql', '--yes');
+    assert.deepEqual(missingColumns(schema, columns()), []);
+  });
   // One after another: they share one state folder, and two that start at once can lock each other out.
   const play = await start('play', 18801, { CONFIG: '{"ads":{"provider":"adsense","frequency":"120s"}}' });
   const site = await start('site', 18802, { GATE_USER: 'me', GATE_PASS: 'pä:ss' });

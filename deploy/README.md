@@ -71,7 +71,8 @@ npx wrangler queues create game-jobs
 
 ## 还没定或没做的
 
-- 第一次发布以后，`schema.sql` 给已有的表加的列不会自动出现在线上，要另外写迁移步骤。
+- 发布时会自动给线上已有的表补上 `schema.sql` 里新增的列和新表（`shared/migrate.mjs`）。改名、删除或修改已有的列不会处理，要另外写步骤。
+- 银行卡充值：在 `deploy/site` 里用 `wrangler secret put` 放 `STRIPE_KEY`（Stripe 的 secret key）和 `STRIPE_NOTICE_SECRET`（webhook 签名密钥）后开通，不放就显示“尚未开通”。通知地址 `https://nendory.com/api/pay/notice`；密码保护打开时 Stripe 的通知进不来，充值要等作者从付款页回到网站时才到账。
 - 生成任务（`gen/worker.ts`）的线上运行：需要 Workers Paid，还没做。
 - 素材上传：接口还没有。头像存在 D1 里，不需要 R2。
 - 线上第一个管理员：登录一次以后，要在 D1 里把他的 `role` 改成 `admin`。

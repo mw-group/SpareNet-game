@@ -17,6 +17,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { engineState } from '../tools/engine-state.mjs';
+import { COLUMNS, missingColumns } from './shared/migrate.mjs';
 import { WRANGLER } from './shared/wrangler.mjs';
 import { seed } from '../server/seed.ts';
 
@@ -91,7 +92,13 @@ if (!config.includes(id)) {
 const temp = mkdtempSync(join(tmpdir(), 'game-release-'));
 const seedFile = join(temp, 'seed.sql');
 writeFileSync(seedFile, run(process.execPath, [join(here, 'seed-sql.mjs')]).text);
-for (const file of [join(root, 'server', 'schema.sql'), seedFile]) wrangler(['d1', 'execute', 'game-db', '--remote', '--yes', '--file', file], { cwd: siteDir });
+const schemaFile = join(root, 'server', 'schema.sql');
+const asked = wrangler(['d1', 'execute', 'game-db', '--remote', '--yes', '--json', '--command', COLUMNS], { cwd: siteDir }).text;
+const columnFile = join(temp, 'columns.sql');
+const added = missingColumns(readFileSync(schemaFile, 'utf8'), JSON.parse(asked.slice(asked.indexOf('[')))[0].results);
+if (added.length) { console.log(added.join('\n')); writeFileSync(columnFile, added.join('\n')); }
+// Columns first: an index in the schema may already use a new one.
+for (const file of [...(added.length ? [columnFile] : []), schemaFile, seedFile]) wrangler(['d1', 'execute', 'game-db', '--remote', '--yes', '--file', file], { cwd: siteDir });
 rmSync(temp, { recursive: true });
 
 // Read by Vite itself, so that games and website can never disagree about the settings.
