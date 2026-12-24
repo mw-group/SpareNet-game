@@ -1,0 +1,203 @@
+{
+ "title": "Seven Between Us",
+ "game": "A small town at noon where people duel with toy guns for each other's hats. The whole street shares seven corks. Whoever misses hands his cork to somebody else.",
+ "player": "Counts all the time: how many do I have, who has the others? Has to hear who picked something up, who is about to shoot and where a cork rolls, because the eyes are elsewhere.",
+ "mood": "Hot, dusty, funny. A duel that everybody takes very seriously although only hats fly.",
+ "music": [
+  {
+   "name": "song",
+   "seconds": 100,
+   "what": "Title, towns, shop and the first two streets of a town. A lazy noon in a small town with something up its sleeve: unhurried, a wink, room for the small sounds of the corks.",
+   "zh": "标题、铺子和前两条街"
+  },
+  {
+   "name": "fast",
+   "seconds": 70,
+   "what": "The third street of a town, hat day and the odd streets. The same town, now everybody has come out: quick steps, still grinning, never threatening.",
+   "zh": "第三条街、赶集日"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "A knuckle on a wooden sign.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "Not enough buttons, not open yet. Friendly.",
+   "zh": "现在不行"
+  },
+  {
+   "name": "pick",
+   "seconds": 0.15,
+   "often": "every 2 s",
+   "what": "A cork goes into a pocket: a small bright click one is glad about. Played lower and softer when somebody else picks one up; one must hear the difference.",
+   "count": 2,
+   "zh": "捡起塞子"
+  },
+  {
+   "name": "pop",
+   "seconds": 0.15,
+   "often": "every 2 s",
+   "what": "A cork leaves a toy gun: plop! Light, comical, bearable a thousand times.",
+   "count": 3,
+   "zh": "开枪"
+  },
+  {
+   "name": "hat",
+   "seconds": 0.25,
+   "often": "every 3 s",
+   "what": "The cork hits a hat, felt and straw, no pain.",
+   "count": 3,
+   "zh": "打中帽子"
+  },
+  {
+   "name": "boing",
+   "seconds": 0.5,
+   "often": "every 3 s",
+   "what": "The hat sails through the air, spinning. This should make one smile each time.",
+   "zh": "帽子飞起来"
+  },
+  {
+   "name": "ouch",
+   "seconds": 0.35,
+   "often": "now and then",
+   "what": "Qiqi has lost a hat: startled and a bit offended.",
+   "count": 2,
+   "zh": "七七掉帽子"
+  },
+  {
+   "name": "tock",
+   "seconds": 0.12,
+   "often": "often",
+   "what": "A cork bounces off wood.",
+   "count": 3,
+   "zh": "塞子碰墙"
+  },
+  {
+   "name": "brim",
+   "seconds": 0.25,
+   "often": "every 4 s",
+   "what": "A hat brim flips up: somebody takes aim. A quiet warning that cuts through everything else.",
+   "zh": "帽檐翘起"
+  },
+  {
+   "name": "spur",
+   "seconds": 0.25,
+   "often": "often from town 4",
+   "what": "The same warning for the quick hand: a spur rings. Shorter and sharper, one has half the time.",
+   "zh": "快手的马刺"
+  },
+  {
+   "name": "shield",
+   "seconds": 0.25,
+   "often": "in some towns",
+   "what": "The cork bounces off a parasol, cloth stretched tight.",
+   "zh": "阳伞弹开"
+  },
+  {
+   "name": "step",
+   "seconds": 0.15,
+   "often": "often",
+   "what": "Somebody comes into the street on sand.",
+   "zh": "有人进街"
+  },
+  {
+   "name": "roll",
+   "seconds": 0.35,
+   "often": "every 4 s",
+   "what": "She rolls over the ground, cloth and dust.",
+   "count": 2,
+   "zh": "翻滚"
+  },
+  {
+   "name": "catch",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "A flying cork caught in mid-roll: the finest thing one can do here.",
+   "zh": "接住塞子"
+  },
+  {
+   "name": "spill",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "Several corks fall out of a pocket and hop over the ground.",
+   "zh": "塞子掉一地"
+  },
+  {
+   "name": "fall",
+   "seconds": 0.4,
+   "often": "in one town",
+   "what": "A stack of wooden hat blocks tips over.",
+   "zh": "帽模倒下"
+  },
+  {
+   "name": "look",
+   "seconds": 0.3,
+   "often": "now and then",
+   "what": "The donkey lifts its head: mind, you hold them too long.",
+   "zh": "驴抬头"
+  },
+  {
+   "name": "bray",
+   "seconds": 0.9,
+   "often": "now and then",
+   "what": "The donkey brays: it tells on you.",
+   "zh": "驴叫"
+  },
+  {
+   "name": "bell",
+   "seconds": 1.2,
+   "often": "every 20 s in one town",
+   "what": "The little station bell: three seconds until the train.",
+   "zh": "火车要来"
+  },
+  {
+   "name": "train",
+   "seconds": 1.6,
+   "often": "every 20 s in one town",
+   "what": "A small train hurries through the street, from one side to the other.",
+   "zh": "小火车"
+  },
+  {
+   "name": "street",
+   "seconds": 0.7,
+   "often": "every 40 hats on hat day",
+   "what": "The rule of the street changes: everybody look up.",
+   "zh": "换规矩"
+  },
+  {
+   "name": "won",
+   "seconds": 1.8,
+   "often": "every minute",
+   "what": "The street is empty, hats lie about. She bows: good day to you all.",
+   "zh": "赢了一条街"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.5,
+   "often": "now and then",
+   "what": "Bareheaded. Droll, not sad; one presses Again at once.",
+   "zh": "帽子没了"
+  },
+  {
+   "name": "badge",
+   "seconds": 0.6,
+   "often": "at most once per town",
+   "what": "The donkey hands over a medal.",
+   "zh": "驴徽章"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.4,
+   "often": "once per town",
+   "what": "Buttons on the counter, the thing is hers.",
+   "zh": "买东西"
+  }
+ ]
+}

@@ -1,0 +1,1659 @@
+{
+ "style": "Pixel art on a strict grid: one drawn square is exactly 4 x 4 pixels of the file, no half squares, no blur, no gradients, no anti-aliasing. A small sun-bleached town at noon: pale yellow earth (#ecca8c), wooden houses in faded blue (#7fa6b8) and faded pink (#d99a9a), short shadows; every figure and thing has a one-square outline in dark plum (#2e1a38). Bright red (#ff2f2a) belongs to the corks alone. Three to four shades for each colour, light from the upper left. Funny and friendly, nobody is hurt, no blood, no real weapons: the guns are wooden toys that shoot corks. Original design, no logos, no writing.",
+ "items": [
+  {
+   "name": "ground0",
+   "file": "assets/art/ground0.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The whole playing field seen from above, at noon, pale yellow earth: empty ground with faint wheel tracks in the middle, 128 px wide boardwalks with houses at the left and right edge, a dark plum bar 68 px high along the top for the signs."
+  },
+  {
+   "name": "ground1",
+   "file": "assets/art/ground1.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The whole playing field seen from above, in the afternoon, orange earth: empty ground with faint wheel tracks in the middle, 128 px wide boardwalks with houses at the left and right edge, a dark plum bar 68 px high along the top for the signs."
+  },
+  {
+   "name": "ground2",
+   "file": "assets/art/ground2.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The whole playing field seen from above, after rain, grey green earth, damp: empty ground with faint wheel tracks in the middle, 128 px wide boardwalks with houses at the left and right edge, a dark plum bar 68 px high along the top for the signs."
+  },
+  {
+   "name": "ground3",
+   "file": "assets/art/ground3.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The whole playing field seen from above, in the evening, violet earth, lit windows: empty ground with faint wheel tracks in the middle, 128 px wide boardwalks with houses at the left and right edge, a dark plum bar 68 px high along the top for the signs."
+  },
+  {
+   "name": "roof_a0",
+   "file": "assets/art/roof_a0.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "One square piece of shingle roof from above, at noon; pieces join on all sides."
+  },
+  {
+   "name": "front_a0",
+   "file": "assets/art/front_a0.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "The lower edge of a house from above: a strip of roof, below it a wall of faded blue boards with a small window, at noon; pieces join left and right."
+  },
+  {
+   "name": "roof_a1",
+   "file": "assets/art/roof_a1.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "One square piece of shingle roof from above, in the afternoon; pieces join on all sides."
+  },
+  {
+   "name": "front_a1",
+   "file": "assets/art/front_a1.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "The lower edge of a house from above: a strip of roof, below it a wall of faded blue boards with a small window, in the afternoon; pieces join left and right."
+  },
+  {
+   "name": "roof_a2",
+   "file": "assets/art/roof_a2.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "One square piece of shingle roof from above, after rain; pieces join on all sides."
+  },
+  {
+   "name": "front_a2",
+   "file": "assets/art/front_a2.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "The lower edge of a house from above: a strip of roof, below it a wall of faded blue boards with a small window, after rain; pieces join left and right."
+  },
+  {
+   "name": "roof_a3",
+   "file": "assets/art/roof_a3.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "One square piece of shingle roof from above, in the evening; pieces join on all sides."
+  },
+  {
+   "name": "front_a3",
+   "file": "assets/art/front_a3.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "The lower edge of a house from above: a strip of roof, below it a wall of faded blue boards with a small window, in the evening; pieces join left and right."
+  },
+  {
+   "name": "roof_b0",
+   "file": "assets/art/roof_b0.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "One square piece of shingle roof from above, at noon; pieces join on all sides."
+  },
+  {
+   "name": "front_b0",
+   "file": "assets/art/front_b0.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "The lower edge of a house from above: a strip of roof, below it a wall of faded pink boards with a small window, at noon; pieces join left and right."
+  },
+  {
+   "name": "roof_b1",
+   "file": "assets/art/roof_b1.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "One square piece of shingle roof from above, in the afternoon; pieces join on all sides."
+  },
+  {
+   "name": "front_b1",
+   "file": "assets/art/front_b1.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "The lower edge of a house from above: a strip of roof, below it a wall of faded pink boards with a small window, in the afternoon; pieces join left and right."
+  },
+  {
+   "name": "roof_b2",
+   "file": "assets/art/roof_b2.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "One square piece of shingle roof from above, after rain; pieces join on all sides."
+  },
+  {
+   "name": "front_b2",
+   "file": "assets/art/front_b2.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "The lower edge of a house from above: a strip of roof, below it a wall of faded pink boards with a small window, after rain; pieces join left and right."
+  },
+  {
+   "name": "roof_b3",
+   "file": "assets/art/roof_b3.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "One square piece of shingle roof from above, in the evening; pieces join on all sides."
+  },
+  {
+   "name": "front_b3",
+   "file": "assets/art/front_b3.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "The lower edge of a house from above: a strip of roof, below it a wall of faded pink boards with a small window, in the evening; pieces join left and right."
+  },
+  {
+   "name": "barrel",
+   "file": "assets/art/barrel.png",
+   "size": [
+    64,
+    80
+   ],
+   "prompt": "A wooden water barrel with two iron hoops, seen a little from above, water in it."
+  },
+  {
+   "name": "trough",
+   "file": "assets/art/trough.png",
+   "size": [
+    64,
+    68
+   ],
+   "prompt": "A wooden horse trough full of water."
+  },
+  {
+   "name": "post",
+   "file": "assets/art/post.png",
+   "size": [
+    64,
+    96
+   ],
+   "prompt": "A porch post with a pale cap."
+  },
+  {
+   "name": "crate",
+   "file": "assets/art/crate.png",
+   "size": [
+    64,
+    76
+   ],
+   "prompt": "A wooden packing crate, top and front visible."
+  },
+  {
+   "name": "well",
+   "file": "assets/art/well.png",
+   "size": [
+    128,
+    96
+   ],
+   "prompt": "A low round stone well, two street cells wide, dark water inside."
+  },
+  {
+   "name": "well_big",
+   "file": "assets/art/well_big.png",
+   "size": [
+    128,
+    160
+   ],
+   "prompt": "The same well, twice as deep: a wide round stone rim with dark water."
+  },
+  {
+   "name": "linen",
+   "file": "assets/art/linen.png",
+   "size": [
+    64,
+    96
+   ],
+   "prompt": "A white bed sheet on a line with two pegs."
+  },
+  {
+   "name": "fence",
+   "file": "assets/art/fence.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "One piece of a low picket fence; pieces join left and right."
+  },
+  {
+   "name": "slant",
+   "file": "assets/art/slant.png",
+   "size": [
+    64,
+    80
+   ],
+   "prompt": "One slanted board from lower left to upper right; pieces join."
+  },
+  {
+   "name": "mirror",
+   "file": "assets/art/mirror.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A mirror wall panel in a golden frame; pieces join left and right."
+  },
+  {
+   "name": "forms",
+   "file": "assets/art/forms.png",
+   "size": [
+    64,
+    88
+   ],
+   "prompt": "A stack of wooden hat blocks on a stand, looks as if it could tip over."
+  },
+  {
+   "name": "stall",
+   "file": "assets/art/stall.png",
+   "size": [
+    64,
+    96
+   ],
+   "prompt": "A market stall with a blue and white striped awning and fruit."
+  },
+  {
+   "name": "rail",
+   "file": "assets/art/rail.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "One piece of railway track from left to right, sleepers and two rails; pieces join."
+  },
+  {
+   "name": "gutter",
+   "file": "assets/art/gutter.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "One piece of a stone gutter with running water; pieces join."
+  },
+  {
+   "name": "porch",
+   "file": "assets/art/porch.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "One piece of wooden floor boards; pieces join."
+  },
+  {
+   "name": "slope",
+   "file": "assets/art/slope.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "Two faint chevrons that point to the left: the ground slopes that way. Empty behind them."
+  },
+  {
+   "name": "bench",
+   "file": "assets/art/bench.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A long wooden bench, front view; pieces join left and right."
+  },
+  {
+   "name": "engine",
+   "file": "assets/art/engine.png",
+   "size": [
+    184,
+    104
+   ],
+   "prompt": "A little toy-like steam engine, green boiler, brass cab, drives to the left, side view."
+  },
+  {
+   "name": "wagon",
+   "file": "assets/art/wagon.png",
+   "size": [
+    136,
+    80
+   ],
+   "prompt": "A small open wooden wagon for the same train, side view."
+  },
+  {
+   "name": "lantern",
+   "file": "assets/art/lantern.png",
+   "size": [
+    40,
+    56
+   ],
+   "prompt": "A paper lantern that glows warm."
+  },
+  {
+   "name": "light",
+   "file": "assets/art/light.png",
+   "size": [
+    288,
+    288
+   ],
+   "prompt": "A round pool of warm lantern light in five flat steps, half see-through."
+  },
+  {
+   "name": "hat_me",
+   "file": "assets/art/hat_me.png",
+   "size": [
+    72,
+    40
+   ],
+   "prompt": "Only the hat, front view: a yellow hat with a blue ribbon and a big white feather. Known by its outline from far away."
+  },
+  {
+   "name": "hat_folk",
+   "file": "assets/art/hat_folk.png",
+   "size": [
+    72,
+    40
+   ],
+   "prompt": "Only the hat, front view: a flat straw hat. Known by its outline from far away."
+  },
+  {
+   "name": "hat_stout",
+   "file": "assets/art/hat_stout.png",
+   "size": [
+    72,
+    40
+   ],
+   "prompt": "Only the hat, front view: a round brown bowler hat. Known by its outline from far away."
+  },
+  {
+   "name": "hat_quick",
+   "file": "assets/art/hat_quick.png",
+   "size": [
+    72,
+    40
+   ],
+   "prompt": "Only the hat, front view: a wide black hat with a dented crown and a golden band. Known by its outline from far away."
+  },
+  {
+   "name": "hat_thief",
+   "file": "assets/art/hat_thief.png",
+   "size": [
+    72,
+    40
+   ],
+   "prompt": "Only the hat, front view: a slouched green cap. Known by its outline from far away."
+  },
+  {
+   "name": "hat_parasol",
+   "file": "assets/art/hat_parasol.png",
+   "size": [
+    72,
+    40
+   ],
+   "prompt": "Only the hat, front view: a flat lilac hat with a white flower. Known by its outline from far away."
+  },
+  {
+   "name": "hat_twogun",
+   "file": "assets/art/hat_twogun.png",
+   "size": [
+    72,
+    40
+   ],
+   "prompt": "Only the hat, front view: a big white hat with a blue band. Known by its outline from far away."
+  },
+  {
+   "name": "hat_hatter",
+   "file": "assets/art/hat_hatter.png",
+   "size": [
+    72,
+    40
+   ],
+   "prompt": "Only the hat, front view: a tall teal hat with a price tag. Known by its outline from far away."
+  },
+  {
+   "name": "hat_twin",
+   "file": "assets/art/hat_twin.png",
+   "size": [
+    72,
+    40
+   ],
+   "prompt": "Only the hat, front view: a pink bonnet with a white bow. Known by its outline from far away."
+  },
+  {
+   "name": "hat_mayor",
+   "file": "assets/art/hat_mayor.png",
+   "size": [
+    72,
+    40
+   ],
+   "prompt": "Only the hat, front view: a tall dark top hat with a golden buckle. Known by its outline from far away."
+  },
+  {
+   "name": "me_d0",
+   "file": "assets/art/me_d0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "Qiqi, a girl of twelve, brown hair to the shoulders, blue dress with a white bib, brown boots, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 1 of 2.",
+   "align": "bottom"
+  },
+  {
+   "name": "me_d1",
+   "file": "assets/art/me_d1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "Qiqi, a girl of twelve, brown hair to the shoulders, blue dress with a white bib, brown boots, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 2 of 2.",
+   "ref": "me_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "me_s0",
+   "file": "assets/art/me_s0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "Qiqi, a girl of twelve, brown hair to the shoulders, blue dress with a white bib, brown boots, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 1 of 2.",
+   "ref": "me_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "me_s1",
+   "file": "assets/art/me_s1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "Qiqi, a girl of twelve, brown hair to the shoulders, blue dress with a white bib, brown boots, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 2 of 2.",
+   "ref": "me_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "me_u0",
+   "file": "assets/art/me_u0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "Qiqi, a girl of twelve, brown hair to the shoulders, blue dress with a white bib, brown boots, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 1 of 2.",
+   "ref": "me_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "me_u1",
+   "file": "assets/art/me_u1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "Qiqi, a girl of twelve, brown hair to the shoulders, blue dress with a white bib, brown boots, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 2 of 2.",
+   "ref": "me_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "folk_d0",
+   "file": "assets/art/folk_d0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a neighbour, light brown jacket, violet trousers, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 1 of 2.",
+   "align": "bottom"
+  },
+  {
+   "name": "folk_d1",
+   "file": "assets/art/folk_d1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a neighbour, light brown jacket, violet trousers, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 2 of 2.",
+   "ref": "folk_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "folk_s0",
+   "file": "assets/art/folk_s0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a neighbour, light brown jacket, violet trousers, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 1 of 2.",
+   "ref": "folk_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "folk_s1",
+   "file": "assets/art/folk_s1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a neighbour, light brown jacket, violet trousers, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 2 of 2.",
+   "ref": "folk_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "folk_u0",
+   "file": "assets/art/folk_u0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a neighbour, light brown jacket, violet trousers, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 1 of 2.",
+   "ref": "folk_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "folk_u1",
+   "file": "assets/art/folk_u1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a neighbour, light brown jacket, violet trousers, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 2 of 2.",
+   "ref": "folk_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "stout_d0",
+   "file": "assets/art/stout_d0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a very round baker in a red brown coat with golden buttons, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 1 of 2.",
+   "align": "bottom"
+  },
+  {
+   "name": "stout_d1",
+   "file": "assets/art/stout_d1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a very round baker in a red brown coat with golden buttons, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 2 of 2.",
+   "ref": "stout_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "stout_s0",
+   "file": "assets/art/stout_s0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a very round baker in a red brown coat with golden buttons, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 1 of 2.",
+   "ref": "stout_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "stout_s1",
+   "file": "assets/art/stout_s1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a very round baker in a red brown coat with golden buttons, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 2 of 2.",
+   "ref": "stout_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "stout_u0",
+   "file": "assets/art/stout_u0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a very round baker in a red brown coat with golden buttons, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 1 of 2.",
+   "ref": "stout_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "stout_u1",
+   "file": "assets/art/stout_u1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a very round baker in a red brown coat with golden buttons, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 2 of 2.",
+   "ref": "stout_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "quick_d0",
+   "file": "assets/art/quick_d0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a thin man with a black beard, dark violet coat, golden scarf, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 1 of 2.",
+   "align": "bottom"
+  },
+  {
+   "name": "quick_d1",
+   "file": "assets/art/quick_d1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a thin man with a black beard, dark violet coat, golden scarf, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 2 of 2.",
+   "ref": "quick_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "quick_s0",
+   "file": "assets/art/quick_s0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a thin man with a black beard, dark violet coat, golden scarf, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 1 of 2.",
+   "ref": "quick_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "quick_s1",
+   "file": "assets/art/quick_s1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a thin man with a black beard, dark violet coat, golden scarf, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 2 of 2.",
+   "ref": "quick_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "quick_u0",
+   "file": "assets/art/quick_u0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a thin man with a black beard, dark violet coat, golden scarf, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 1 of 2.",
+   "ref": "quick_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "quick_u1",
+   "file": "assets/art/quick_u1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a thin man with a black beard, dark violet coat, golden scarf, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 2 of 2.",
+   "ref": "quick_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "thief_d0",
+   "file": "assets/art/thief_d0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a pickpocket in a green jacket with a green eye mask, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 1 of 2.",
+   "align": "bottom"
+  },
+  {
+   "name": "thief_d1",
+   "file": "assets/art/thief_d1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a pickpocket in a green jacket with a green eye mask, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 2 of 2.",
+   "ref": "thief_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "thief_s0",
+   "file": "assets/art/thief_s0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a pickpocket in a green jacket with a green eye mask, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 1 of 2.",
+   "ref": "thief_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "thief_s1",
+   "file": "assets/art/thief_s1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a pickpocket in a green jacket with a green eye mask, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 2 of 2.",
+   "ref": "thief_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "thief_u0",
+   "file": "assets/art/thief_u0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a pickpocket in a green jacket with a green eye mask, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 1 of 2.",
+   "ref": "thief_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "thief_u1",
+   "file": "assets/art/thief_u1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a pickpocket in a green jacket with a green eye mask, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 2 of 2.",
+   "ref": "thief_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "parasol_d0",
+   "file": "assets/art/parasol_d0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a lady in a long violet dress, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 1 of 2.",
+   "align": "bottom"
+  },
+  {
+   "name": "parasol_d1",
+   "file": "assets/art/parasol_d1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a lady in a long violet dress, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 2 of 2.",
+   "ref": "parasol_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "parasol_s0",
+   "file": "assets/art/parasol_s0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a lady in a long violet dress, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 1 of 2.",
+   "ref": "parasol_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "parasol_s1",
+   "file": "assets/art/parasol_s1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a lady in a long violet dress, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 2 of 2.",
+   "ref": "parasol_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "parasol_u0",
+   "file": "assets/art/parasol_u0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a lady in a long violet dress, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 1 of 2.",
+   "ref": "parasol_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "parasol_u1",
+   "file": "assets/art/parasol_u1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a lady in a long violet dress, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 2 of 2.",
+   "ref": "parasol_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "twogun_d0",
+   "file": "assets/art/twogun_d0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a man with a blond moustache, blue coat, pale trousers, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 1 of 2.",
+   "align": "bottom"
+  },
+  {
+   "name": "twogun_d1",
+   "file": "assets/art/twogun_d1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a man with a blond moustache, blue coat, pale trousers, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 2 of 2.",
+   "ref": "twogun_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "twogun_s0",
+   "file": "assets/art/twogun_s0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a man with a blond moustache, blue coat, pale trousers, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 1 of 2.",
+   "ref": "twogun_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "twogun_s1",
+   "file": "assets/art/twogun_s1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a man with a blond moustache, blue coat, pale trousers, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 2 of 2.",
+   "ref": "twogun_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "twogun_u0",
+   "file": "assets/art/twogun_u0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a man with a blond moustache, blue coat, pale trousers, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 1 of 2.",
+   "ref": "twogun_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "twogun_u1",
+   "file": "assets/art/twogun_u1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a man with a blond moustache, blue coat, pale trousers, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 2 of 2.",
+   "ref": "twogun_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "hatter_d0",
+   "file": "assets/art/hatter_d0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "the hatter, red hair, teal coat, golden scarf, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 1 of 2.",
+   "align": "bottom"
+  },
+  {
+   "name": "hatter_d1",
+   "file": "assets/art/hatter_d1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "the hatter, red hair, teal coat, golden scarf, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 2 of 2.",
+   "ref": "hatter_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "hatter_s0",
+   "file": "assets/art/hatter_s0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "the hatter, red hair, teal coat, golden scarf, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 1 of 2.",
+   "ref": "hatter_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "hatter_s1",
+   "file": "assets/art/hatter_s1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "the hatter, red hair, teal coat, golden scarf, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 2 of 2.",
+   "ref": "hatter_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "hatter_u0",
+   "file": "assets/art/hatter_u0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "the hatter, red hair, teal coat, golden scarf, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 1 of 2.",
+   "ref": "hatter_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "hatter_u1",
+   "file": "assets/art/hatter_u1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "the hatter, red hair, teal coat, golden scarf, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 2 of 2.",
+   "ref": "hatter_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "twin_d0",
+   "file": "assets/art/twin_d0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "one of two twin sisters, blond, pink dress, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 1 of 2.",
+   "align": "bottom"
+  },
+  {
+   "name": "twin_d1",
+   "file": "assets/art/twin_d1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "one of two twin sisters, blond, pink dress, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 2 of 2.",
+   "ref": "twin_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "twin_s0",
+   "file": "assets/art/twin_s0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "one of two twin sisters, blond, pink dress, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 1 of 2.",
+   "ref": "twin_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "twin_s1",
+   "file": "assets/art/twin_s1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "one of two twin sisters, blond, pink dress, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 2 of 2.",
+   "ref": "twin_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "twin_u0",
+   "file": "assets/art/twin_u0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "one of two twin sisters, blond, pink dress, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 1 of 2.",
+   "ref": "twin_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "twin_u1",
+   "file": "assets/art/twin_u1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "one of two twin sisters, blond, pink dress, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 2 of 2.",
+   "ref": "twin_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "mayor_d0",
+   "file": "assets/art/mayor_d0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "the mayor, wide, white beard, dark blue coat with golden buttons, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 1 of 2.",
+   "align": "bottom"
+  },
+  {
+   "name": "mayor_d1",
+   "file": "assets/art/mayor_d1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "the mayor, wide, white beard, dark blue coat with golden buttons, WITHOUT a hat (hats are laid on top in the game), seen from the front, big head, short body, step 2 of 2.",
+   "ref": "mayor_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "mayor_s0",
+   "file": "assets/art/mayor_s0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "the mayor, wide, white beard, dark blue coat with golden buttons, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 1 of 2.",
+   "ref": "mayor_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "mayor_s1",
+   "file": "assets/art/mayor_s1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "the mayor, wide, white beard, dark blue coat with golden buttons, WITHOUT a hat (hats are laid on top in the game), seen from the side, walks to the right, big head, short body, step 2 of 2.",
+   "ref": "mayor_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "mayor_u0",
+   "file": "assets/art/mayor_u0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "the mayor, wide, white beard, dark blue coat with golden buttons, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 1 of 2.",
+   "ref": "mayor_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "mayor_u1",
+   "file": "assets/art/mayor_u1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "the mayor, wide, white beard, dark blue coat with golden buttons, WITHOUT a hat (hats are laid on top in the game), seen from behind, big head, short body, step 2 of 2.",
+   "ref": "mayor_d0",
+   "refUse": "the same person, same clothes, same size",
+   "align": "bottom"
+  },
+  {
+   "name": "gun",
+   "file": "assets/art/gun.png",
+   "size": [
+    56,
+    32
+   ],
+   "prompt": "A small wooden toy gun with a wide brass muzzle, empty, points to the right."
+  },
+  {
+   "name": "gun_full",
+   "file": "assets/art/gun_full.png",
+   "size": [
+    64,
+    32
+   ],
+   "prompt": "The same toy gun with a red cork in the muzzle."
+  },
+  {
+   "name": "parasol",
+   "file": "assets/art/parasol.png",
+   "size": [
+    40,
+    112
+   ],
+   "prompt": "A striped violet and white parasol seen from the side, opened to the right like a shield, handle on the left."
+  },
+  {
+   "name": "parasol_shut",
+   "file": "assets/art/parasol_shut.png",
+   "size": [
+    88,
+    28
+   ],
+   "prompt": "The same parasol folded, point to the right."
+  },
+  {
+   "name": "cork",
+   "file": "assets/art/cork.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "A round bright red cork with a pale rim: the most important thing in the game, must shine out of every picture."
+  },
+  {
+   "name": "cork_off",
+   "file": "assets/art/cork_off.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "The same cork as a dark empty place."
+  },
+  {
+   "name": "shine",
+   "file": "assets/art/shine.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A thin white ring, empty inside."
+  },
+  {
+   "name": "dot",
+   "file": "assets/art/dot.png",
+   "size": [
+    12,
+    12
+   ],
+   "prompt": "One cream square."
+  },
+  {
+   "name": "dot_red",
+   "file": "assets/art/dot_red.png",
+   "size": [
+    24,
+    24
+   ],
+   "prompt": "A small red dot with a pale rim."
+  },
+  {
+   "name": "end",
+   "file": "assets/art/end.png",
+   "size": [
+    56,
+    40
+   ],
+   "prompt": "A flat cream ring on the ground, seen at an angle: here the cork will stop."
+  },
+  {
+   "name": "aim",
+   "file": "assets/art/aim.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "Four cream corner marks round an empty middle."
+  },
+  {
+   "name": "brim",
+   "file": "assets/art/brim.png",
+   "size": [
+    36,
+    52
+   ],
+   "prompt": "A red exclamation mark with a pale rim."
+  },
+  {
+   "name": "shadow",
+   "file": "assets/art/shadow.png",
+   "size": [
+    64,
+    24
+   ],
+   "prompt": "A soft flat oval shadow in dark plum."
+  },
+  {
+   "name": "star",
+   "file": "assets/art/star.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "A small golden star."
+  },
+  {
+   "name": "donkey0",
+   "file": "assets/art/donkey0.png",
+   "size": [
+    144,
+    124
+   ],
+   "prompt": "A grey donkey with a red saddle cloth, the referee of the town, stands and looks to the right, bored."
+  },
+  {
+   "name": "donkey1",
+   "file": "assets/art/donkey1.png",
+   "size": [
+    144,
+    124
+   ],
+   "prompt": "The same donkey, head up, ears up: it has noticed something."
+  },
+  {
+   "name": "donkey2",
+   "file": "assets/art/donkey2.png",
+   "size": [
+    144,
+    124
+   ],
+   "prompt": "The same donkey braying, mouth wide open."
+  },
+  {
+   "name": "btn_main",
+   "file": "assets/art/btn_main.png",
+   "size": [
+    320,
+    96
+   ],
+   "prompt": "A wide wooden sign board as a button, red, empty."
+  },
+  {
+   "name": "btn_main_on",
+   "file": "assets/art/btn_main_on.png",
+   "size": [
+    320,
+    96
+   ],
+   "prompt": "A wide wooden sign board as a button, red, empty. The chosen state: a little brighter with a cream line inside the edge."
+  },
+  {
+   "name": "btn_side",
+   "file": "assets/art/btn_side.png",
+   "size": [
+    320,
+    96
+   ],
+   "prompt": "The same board, violet."
+  },
+  {
+   "name": "btn_side_on",
+   "file": "assets/art/btn_side_on.png",
+   "size": [
+    320,
+    96
+   ],
+   "prompt": "The same board, violet. The chosen state: a little brighter with a cream line inside the edge."
+  },
+  {
+   "name": "btn_good",
+   "file": "assets/art/btn_good.png",
+   "size": [
+    320,
+    96
+   ],
+   "prompt": "The same board, green."
+  },
+  {
+   "name": "btn_good_on",
+   "file": "assets/art/btn_good_on.png",
+   "size": [
+    320,
+    96
+   ],
+   "prompt": "The same board, green. The chosen state: a little brighter with a cream line inside the edge."
+  },
+  {
+   "name": "sheet",
+   "file": "assets/art/sheet.png",
+   "size": [
+    600,
+    560
+   ],
+   "prompt": "A big sheet of pale paper with ragged edges, two nails at the top, empty."
+  },
+  {
+   "name": "sheet_s",
+   "file": "assets/art/sheet_s.png",
+   "size": [
+    680,
+    184
+   ],
+   "prompt": "The same paper, wide and low, empty."
+  },
+  {
+   "name": "sheet_t",
+   "file": "assets/art/sheet_t.png",
+   "size": [
+    336,
+    368
+   ],
+   "prompt": "The same paper, almost square, empty."
+  },
+  {
+   "name": "poster",
+   "file": "assets/art/poster.png",
+   "size": [
+    176,
+    208
+   ],
+   "prompt": "A small poster of the same paper, empty."
+  },
+  {
+   "name": "poster_on",
+   "file": "assets/art/poster_on.png",
+   "size": [
+    176,
+    208
+   ],
+   "prompt": "The same poster with a red frame line."
+  },
+  {
+   "name": "poster_shut",
+   "file": "assets/art/poster_shut.png",
+   "size": [
+    176,
+    208
+   ],
+   "prompt": "The same poster as a dull violet board, shut."
+  },
+  {
+   "name": "plate",
+   "file": "assets/art/plate.png",
+   "size": [
+    680,
+    64
+   ],
+   "prompt": "A dark plum strip, slightly see-through, for signs over the game."
+  },
+  {
+   "name": "plate_s",
+   "file": "assets/art/plate_s.png",
+   "size": [
+    160,
+    56
+   ],
+   "prompt": "The same strip, short."
+  },
+  {
+   "name": "plate_t",
+   "file": "assets/art/plate_t.png",
+   "size": [
+    680,
+    104
+   ],
+   "prompt": "The same strip, twice as high."
+  },
+  {
+   "name": "dark",
+   "file": "assets/art/dark.png",
+   "size": [
+    32,
+    32
+   ],
+   "prompt": "A plain dark plum square."
+  },
+  {
+   "name": "stick",
+   "file": "assets/art/stick.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A round half see-through base for the thumb with four small arrows."
+  },
+  {
+   "name": "knob",
+   "file": "assets/art/knob.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "A round cream knob."
+  },
+  {
+   "name": "pad_pop",
+   "file": "assets/art/pad_pop.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "A big round red button: a toy gun shoots a cork."
+  },
+  {
+   "name": "pad_roll",
+   "file": "assets/art/pad_roll.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A round blue button: an arrow that goes round in a circle."
+  },
+  {
+   "name": "pad_pop_on",
+   "file": "assets/art/pad_pop_on.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "A big round red button: a toy gun shoots a cork. The chosen state: a little brighter with a cream line inside the edge."
+  },
+  {
+   "name": "pad_roll_on",
+   "file": "assets/art/pad_roll_on.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A round blue button: an arrow that goes round in a circle. The chosen state: a little brighter with a cream line inside the edge."
+  },
+  {
+   "name": "hand",
+   "file": "assets/art/hand.png",
+   "size": [
+    80,
+    96
+   ],
+   "prompt": "A cream hand with one finger pointing up, red cuff."
+  },
+  {
+   "name": "pause",
+   "file": "assets/art/pause.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "Two upright cream bars."
+  },
+  {
+   "name": "lock",
+   "file": "assets/art/lock.png",
+   "size": [
+    56,
+    64
+   ],
+   "prompt": "A small brass padlock."
+  },
+  {
+   "name": "back",
+   "file": "assets/art/back.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "A cream arrow to the left."
+  },
+  {
+   "name": "coin",
+   "file": "assets/art/coin.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "A blue button with four holes: the money of the town."
+  },
+  {
+   "name": "medal",
+   "file": "assets/art/medal.png",
+   "size": [
+    60,
+    72
+   ],
+   "prompt": "A golden medal with a donkey head on a red ribbon."
+  },
+  {
+   "name": "medal_off",
+   "file": "assets/art/medal_off.png",
+   "size": [
+    60,
+    72
+   ],
+   "prompt": "The empty place of that medal."
+  },
+  {
+   "name": "mark",
+   "file": "assets/art/mark.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "A green round seal with a white tick."
+  },
+  {
+   "name": "part_band",
+   "file": "assets/art/part_band.png",
+   "size": [
+    96,
+    88
+   ],
+   "prompt": "Three yellow hats stacked on a red band."
+  },
+  {
+   "name": "part_shoes",
+   "file": "assets/art/part_shoes.png",
+   "size": [
+    96,
+    88
+   ],
+   "prompt": "A brown boot with speed lines."
+  },
+  {
+   "name": "part_roll",
+   "file": "assets/art/part_roll.png",
+   "size": [
+    96,
+    88
+   ],
+   "prompt": "A blue arrow in a circle round a yellow ball."
+  },
+  {
+   "name": "part_pocket",
+   "file": "assets/art/part_pocket.png",
+   "size": [
+    96,
+    88
+   ],
+   "prompt": "A blue pocket with two red corks looking out."
+  },
+  {
+   "name": "part_ricochet",
+   "file": "assets/art/part_ricochet.png",
+   "size": [
+    96,
+    88
+   ],
+   "prompt": "A red line that bounces off a wall, a cork at its end."
+  },
+  {
+   "name": "mirror_glass",
+   "file": "assets/art/mirror_glass.png",
+   "size": [
+    160,
+    224
+   ],
+   "prompt": "A tall standing mirror in a brass frame, empty glass."
+  },
+  {
+   "name": "street",
+   "file": "assets/art/street.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The main street of the town at noon, front view: a row of wooden houses with false fronts, blank sign boards, a boardwalk, wide empty sandy ground in front, blue sky above."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The cover: in the same street Qiqi, a girl in a blue dress with four yellow hats stacked on her head, fires a toy gun from the left; a red cork has just knocked the black hat off a bearded man, it sails through the air; a stout man with two hats, a man in a straw hat and the mayor with six top hats look on; red corks lie about. Leave the sky calm."
+  }
+ ]
+}

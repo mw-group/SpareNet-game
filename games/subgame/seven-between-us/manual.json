@@ -1,0 +1,77 @@
+{
+  "en": {
+    "goal": "People in Hat Town duel with cork guns: knock off his hats and he walks home. The whole street has only seven corks, and everybody shares them. Miss, and somebody picks yours up and shoots it at you.",
+    "steps": [
+      "Walk over a cork to pick it up. You can hold two, and each one makes you a little slower.",
+      "Shoot the one who has a cork. His hat flies off, and what he held falls at his feet.",
+      "Before he shoots, the brim of his hat goes up. That is the moment to roll.",
+      "A cork stays in the street. Think where it will stop: near you, or near him?",
+      "The circles above count all seven: yours on the left, those that lie about in the middle, theirs on the right.",
+      "A town has three streets. After each street you find one hat again. Without hats you start this street again and keep your buttons."
+    ],
+    "controls": [
+      { "input": "Left thumb, WASD, left stick", "does": "Walk" },
+      { "input": "Red button, J, RT", "does": "Shoot at the nearest one" },
+      { "input": "Hold and drag the red button, mouse, right stick", "does": "Aim: dots show where the cork will go" },
+      { "input": "Blue button, Space, pad A", "does": "Roll. Nothing hits you, and you pick up what you touch" },
+      { "input": "Esc or P, pad Start", "does": "Pause" }
+    ],
+    "tips": [
+      "Holding corks is a defence: what you hold cannot be shot at you. But hold your pockets full for twelve seconds and the donkey tells on you.",
+      "Shoot close to a wall. If you miss, the cork comes back to you, and you may catch it.",
+      "Roll into a cork that flies at you and you catch it.",
+      "The parasol lady folds her parasol when she aims. Shoot then, or bounce a cork into her back.",
+      "Parts from the shop can be taken off again for nothing."
+    ]
+  },
+  "ja": {
+    "goal": "帽子の町では、コルク銃で決闘する。帽子をぜんぶ落とせば勝ちで、相手は歩いて帰る。通りにある弾はぜんぶで七つ、みんなで使う。はずした弾は、だれかが拾ってこちらを撃つ。",
+    "steps": [
+      "弾の上を歩けば拾える。二つまで持てて、持つほど少しおそくなる。",
+      "弾を持っている人をねらおう。帽子がとび、持っていた弾が足もとに落ちる。",
+      "撃つ前に、相手の帽子のつばが上がる。そのときにころがろう。",
+      "弾は通りにのこる。どこで止まるかを考えて撃とう。自分の近くか、相手の近くか。",
+      "上の丸は七つの弾。左が自分、まん中が地面、右がほかの人の分。",
+      "一つの町に通りは三本。通りが終わると帽子が一つもどる。帽子がなくなったら、その通りをやりなおす。ボタンはそのまま。"
+    ],
+    "controls": [
+      { "input": "左の親指、WASD、左スティック", "does": "歩く" },
+      { "input": "赤いボタン、J、RT", "does": "近い人を撃つ" },
+      { "input": "赤いボタンをおしたまま動かす、マウス、右スティック", "does": "ねらう。弾の通る道が点で見える" },
+      { "input": "青いボタン、スペース、パッドのA", "does": "ころがる。その間は当たらず、ふれた弾を拾う" },
+      { "input": "Esc か P、パッドのスタート", "does": "ひとやすみ" }
+    ],
+    "tips": [
+      "弾を持っているだけでも守りになる。ただし、いっぱいに持ったまま12秒たつと、ロバに言いつけられる。",
+      "かべの近くで撃とう。はずれても弾がもどってきて、そのままとれる。",
+      "飛んでくる弾に、ころがってぶつかると、とれる。",
+      "日がさの婦人は、ねらうときに日がさをとじる。そのときか、かべにはねさせて背中をねらおう。",
+      "店で買ったものは、いつでもただではずせる。"
+    ]
+  },
+  "zh": {
+    "goal": "帽子镇的人用软木塞枪决斗，帽子掉光的人就回家。整条街一共只有七颗塞子，大家共用。你打空的那颗，会被别人捡去打你。",
+    "steps": [
+      "走过去就捡起塞子。最多拿两颗，拿着走得稍慢。",
+      "先打手里有塞子的人：帽子飞了，他拿着的塞子掉在脚边。",
+      "他开枪之前帽檐会翘起来，这就是滚开的时候。",
+      "塞子打出去还留在街上。先想它会停在哪儿：你旁边，还是他旁边？",
+      "上面七个圆就是七颗塞子：左边是你的，中间在地上，右边在别人手里。",
+      "一个镇三条街。过一条街捡回一顶帽子。帽子掉光，这条街重来，纽扣都留着。"
+    ],
+    "controls": [
+      { "input": "左手拇指、WASD、左摇杆", "does": "走路" },
+      { "input": "红色按钮、J、RT", "does": "打最近的人" },
+      { "input": "按住红色按钮拖动、鼠标、右摇杆", "does": "瞄准，小点画出塞子的路线" },
+      { "input": "蓝色按钮、空格、手柄 A", "does": "翻滚。滚的时候打不中，碰到的塞子顺手捡起" },
+      { "input": "Esc 或 P、手柄 Start", "does": "歇一下" }
+    ],
+    "tips": [
+      "攥着塞子也是防守：在你手里，他就没得打。可是拿满 12 秒不打，驴会告状。",
+      "靠近墙的时候开枪，打空了塞子会弹回来，还能接住。",
+      "朝着飞来的塞子滚过去，就能接住它。",
+      "阳伞夫人瞄准时要收伞，趁那一下打；或者让塞子弹墙，打她背后。",
+      "铺子里买的东西随时可以脱下，不要钱。"
+    ]
+  }
+}
