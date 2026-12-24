@@ -1,0 +1,169 @@
+{
+ "title": "Turn Only What Matters",
+ "zh": "只翻要紧的",
+ "game": "only-what-matters",
+ "files": [
+  {
+   "name": "n0",
+   "file": "assets/sfx/n0.wav",
+   "seconds": 0.9,
+   "heard": "seven times a minute",
+   "prompt": "One stroke on a small wooden xylophone, dry, friendly. Step 1 of eight, upwards, G major with five tones.",
+   "zh": "客人进门 1"
+  },
+  {
+   "name": "n1",
+   "file": "assets/sfx/n1.wav",
+   "seconds": 0.9,
+   "heard": "seven times a minute",
+   "prompt": "One stroke on a small wooden xylophone, dry, friendly. Step 2 of eight, upwards, G major with five tones.",
+   "zh": "客人进门 2"
+  },
+  {
+   "name": "n2",
+   "file": "assets/sfx/n2.wav",
+   "seconds": 0.9,
+   "heard": "seven times a minute",
+   "prompt": "One stroke on a small wooden xylophone, dry, friendly. Step 3 of eight, upwards, G major with five tones.",
+   "zh": "客人进门 3"
+  },
+  {
+   "name": "n3",
+   "file": "assets/sfx/n3.wav",
+   "seconds": 0.9,
+   "heard": "seven times a minute",
+   "prompt": "One stroke on a small wooden xylophone, dry, friendly. Step 4 of eight, upwards, G major with five tones.",
+   "zh": "客人进门 4"
+  },
+  {
+   "name": "n4",
+   "file": "assets/sfx/n4.wav",
+   "seconds": 0.9,
+   "heard": "seven times a minute",
+   "prompt": "One stroke on a small wooden xylophone, dry, friendly. Step 5 of eight, upwards, G major with five tones.",
+   "zh": "客人进门 5"
+  },
+  {
+   "name": "n5",
+   "file": "assets/sfx/n5.wav",
+   "seconds": 0.9,
+   "heard": "seven times a minute",
+   "prompt": "One stroke on a small wooden xylophone, dry, friendly. Step 6 of eight, upwards, G major with five tones.",
+   "zh": "客人进门 6"
+  },
+  {
+   "name": "n6",
+   "file": "assets/sfx/n6.wav",
+   "seconds": 0.9,
+   "heard": "seven times a minute",
+   "prompt": "One stroke on a small wooden xylophone, dry, friendly. Step 7 of eight, upwards, G major with five tones.",
+   "zh": "客人进门 7"
+  },
+  {
+   "name": "n7",
+   "file": "assets/sfx/n7.wav",
+   "seconds": 0.9,
+   "heard": "seven times a minute",
+   "prompt": "One stroke on a small wooden xylophone, dry, friendly. Step 8 of eight, upwards, G major with five tones.",
+   "zh": "客人进门 8"
+  },
+  {
+   "name": "sour",
+   "file": "assets/sfx/sour.wav",
+   "seconds": 1.1,
+   "heard": "now and then",
+   "prompt": "One stroke on a small wooden xylophone, dry, friendly. The wrong bar: two neighbours at once. One hears half a second early that this guest should not have got in. Funny.",
+   "zh": "走音"
+  },
+  {
+   "name": "cloth",
+   "file": "assets/sfx/cloth.wav",
+   "seconds": 0.34,
+   "heard": "often",
+   "prompt": "A cloth is lifted off a card.",
+   "zh": "掀布"
+  },
+  {
+   "name": "huh",
+   "file": "assets/sfx/huh.wav",
+   "seconds": 0.36,
+   "heard": "now and then",
+   "prompt": "Somebody says a small puzzled “hm?”. No word.",
+   "zh": "嗯？"
+  },
+  {
+   "name": "tea",
+   "file": "assets/sfx/tea.wav",
+   "seconds": 0.9,
+   "heard": "now and then",
+   "prompt": "Tea is poured, a cup is put down.",
+   "zh": "倒茶"
+  },
+  {
+   "name": "door",
+   "file": "assets/sfx/door.wav",
+   "seconds": 1.1,
+   "heard": "once a minute",
+   "prompt": "An old wooden door creaks open and knocks against the wall.",
+   "zh": "开门"
+  },
+  {
+   "name": "tock",
+   "file": "assets/sfx/tock.wav",
+   "seconds": 0.5,
+   "heard": "once in the game",
+   "prompt": "A wooden sign is hung on a nail.",
+   "zh": "换牌子"
+  },
+  {
+   "name": "oops",
+   "file": "assets/sfx/oops.wav",
+   "seconds": 1.5,
+   "heard": "now and then",
+   "prompt": "Things fall over inside the house, one after the other, nothing breaks.",
+   "zh": "闯祸"
+  },
+  {
+   "name": "cat",
+   "file": "assets/sfx/cat.wav",
+   "seconds": 0.55,
+   "heard": "now and then",
+   "prompt": "The old cat, one short tired miaow.",
+   "zh": "老猫"
+  },
+  {
+   "name": "home",
+   "file": "assets/sfx/home.wav",
+   "seconds": 2.2,
+   "heard": "once a minute",
+   "prompt": "One stroke on a small wooden xylophone, dry, friendly. Six strokes upwards: everybody is in bed.",
+   "zh": "都睡下了"
+  },
+  {
+   "name": "lost",
+   "file": "assets/sfx/lost.wav",
+   "seconds": 1.8,
+   "heard": "now and then",
+   "prompt": "One stroke on a small wooden xylophone, dry, friendly. Four strokes downwards.",
+   "zh": "客人走了"
+  },
+  {
+   "name": "room",
+   "file": "assets/sfx/room.wav",
+   "seconds": 1.6,
+   "heard": "ten times in the game",
+   "prompt": "A room that was closed for long is opened, three strokes.",
+   "zh": "开房间"
+  },
+  {
+   "name": "tap",
+   "file": "assets/sfx/tap.wav",
+   "seconds": 0.07,
+   "heard": "often",
+   "prompt": "A small wooden click.",
+   "zh": "按钮"
+  }
+ ],
+ "music": [],
+ "note": "No music: one thinks. The guests walking in play the tune, one stroke each. All sounds are computed now by sound/make.py."
+}

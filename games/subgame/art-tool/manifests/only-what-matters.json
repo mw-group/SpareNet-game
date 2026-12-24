@@ -1,0 +1,1505 @@
+{
+ "game": "only-what-matters",
+ "style": "Flat pixel pictures on a grid, one cell = 4 by 4 pixels, no half cells, no soft edges, no dot patterns. Four warm colours (cream, amber, orange, brick red) with browns, against night blue; a dark outline of one cell round every figure. Warm inn, cold night, dry humour. No text, no logo. Original design, not resembling any existing character or brand.",
+ "note": "All pictures of the names j.* are the same as i.* in one blue colour, made by the program. Cards, signs and words stay with the program.",
+ "items": [
+  {
+   "name": "hall",
+   "file": "assets/img/hall.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Night outside a mountain inn, 320 by 180 cells: deep blue sky with stars and a thin moon, two blue mountains, a line of black firs; the lower half is a porch of dark brown boards, calm; at the right the front of the inn with a small red roof and a tall open door full of warm light."
+  },
+  {
+   "name": "front",
+   "file": "assets/img/front.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The same inn from the front at night, 320 by 180 cells: long red roof, sand-coloured walls with brown posts, two floors for ten windows (the windows come separately), blank wall below them; at the right only sky and a hill."
+  },
+  {
+   "name": "g.0",
+   "file": "assets/img/g-0.png",
+   "size": [
+    136,
+    184
+   ],
+   "prompt": "Guest of the inn, whole figure from the front, feet at the bottom edge, 34 by 46 cells: a round ball of brown fur. Calm, dry face, small mouth. Funny because so serious. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.1",
+   "file": "assets/img/g-1.png",
+   "size": [
+    136,
+    184
+   ],
+   "prompt": "Guest of the inn, whole figure from the front, feet at the bottom edge, 34 by 46 cells: a pale blue ghost who walks through walls. Calm, dry face, small mouth. Funny because so serious. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.2",
+   "file": "assets/img/g-2.png",
+   "size": [
+    136,
+    184
+   ],
+   "prompt": "Guest of the inn, whole figure from the front, feet at the bottom edge, 34 by 46 cells: a bookkeeper with three white heads and one blue coat. Calm, dry face, small mouth. Funny because so serious. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.3",
+   "file": "assets/img/g-3.png",
+   "size": [
+    136,
+    184
+   ],
+   "prompt": "Guest of the inn, whole figure from the front, feet at the bottom edge, 34 by 46 cells: a dark blue cat standing upright who says he is no cat, red collar. Calm, dry face, small mouth. Funny because so serious. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.4",
+   "file": "assets/img/g-4.png",
+   "size": [
+    136,
+    184
+   ],
+   "prompt": "Guest of the inn, whole figure from the front, feet at the bottom edge, 34 by 46 cells: an old umbrella with one large eye and one leg. Calm, dry face, small mouth. Funny because so serious. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.5",
+   "file": "assets/img/g-5.png",
+   "size": [
+    136,
+    184
+   ],
+   "prompt": "Guest of the inn, whole figure from the front, feet at the bottom edge, 34 by 46 cells: a tanuki with a leaf on his head. Calm, dry face, small mouth. Funny because so serious. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.6",
+   "file": "assets/img/g-6.png",
+   "size": [
+    136,
+    184
+   ],
+   "prompt": "Guest of the inn, whole figure from the front, feet at the bottom edge, 34 by 46 cells: a kappa, green, water in the dish on his head. Calm, dry face, small mouth. Funny because so serious. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.7",
+   "file": "assets/img/g-7.png",
+   "size": [
+    136,
+    184
+   ],
+   "prompt": "Guest of the inn, whole figure from the front, feet at the bottom edge, 34 by 46 cells: an owl with huge yellow eyes. Calm, dry face, small mouth. Funny because so serious. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.8",
+   "file": "assets/img/g-8.png",
+   "size": [
+    136,
+    184
+   ],
+   "prompt": "Guest of the inn, whole figure from the front, feet at the bottom edge, 34 by 46 cells: a lady with a very long neck, red dress. Calm, dry face, small mouth. Funny because so serious. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.9",
+   "file": "assets/img/g-9.png",
+   "size": [
+    136,
+    184
+   ],
+   "prompt": "Guest of the inn, whole figure from the front, feet at the bottom edge, 34 by 46 cells: a paper lantern with eyes and an open mouth. Calm, dry face, small mouth. Funny because so serious. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.10",
+   "file": "assets/img/g-10.png",
+   "size": [
+    136,
+    184
+   ],
+   "prompt": "Guest of the inn, whole figure from the front, feet at the bottom edge, 34 by 46 cells: a small red oni with one horn and tiger belt. Calm, dry face, small mouth. Funny because so serious. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.11",
+   "file": "assets/img/g-11.png",
+   "size": [
+    136,
+    184
+   ],
+   "prompt": "Guest of the inn, whole figure from the front, feet at the bottom edge, 34 by 46 cells: a snail. Calm, dry face, small mouth. Funny because so serious. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.12",
+   "file": "assets/img/g-12.png",
+   "size": [
+    136,
+    184
+   ],
+   "prompt": "Guest of the inn, whole figure from the front, feet at the bottom edge, 34 by 46 cells: a daruma. Calm, dry face, small mouth. Funny because so serious. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.13",
+   "file": "assets/img/g-13.png",
+   "size": [
+    136,
+    184
+   ],
+   "prompt": "Guest of the inn, whole figure from the front, feet at the bottom edge, 34 by 46 cells: a crow in a buttoned coat. Calm, dry face, small mouth. Funny because so serious. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.14",
+   "file": "assets/img/g-14.png",
+   "size": [
+    136,
+    184
+   ],
+   "prompt": "Guest of the inn, whole figure from the front, feet at the bottom edge, 34 by 46 cells: a big drop of water. Calm, dry face, small mouth. Funny because so serious. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.15",
+   "file": "assets/img/g-15.png",
+   "size": [
+    136,
+    184
+   ],
+   "prompt": "Guest of the inn, whole figure from the front, feet at the bottom edge, 34 by 46 cells: a ball of soot. Calm, dry face, small mouth. Funny because so serious. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.16",
+   "file": "assets/img/g-16.png",
+   "size": [
+    136,
+    184
+   ],
+   "prompt": "Guest of the inn, whole figure from the front, feet at the bottom edge, 34 by 46 cells: a bat hanging head down. Calm, dry face, small mouth. Funny because so serious. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.17",
+   "file": "assets/img/g-17.png",
+   "size": [
+    136,
+    184
+   ],
+   "prompt": "Guest of the inn, whole figure from the front, feet at the bottom edge, 34 by 46 cells: a flat orange creature one foot high with eyes on stalks. Calm, dry face, small mouth. Funny because so serious. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.18",
+   "file": "assets/img/g-18.png",
+   "size": [
+    136,
+    184
+   ],
+   "prompt": "Guest of the inn, whole figure from the front, feet at the bottom edge, 34 by 46 cells: a green bookworm with square glasses. Calm, dry face, small mouth. Funny because so serious. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.19",
+   "file": "assets/img/g-19.png",
+   "size": [
+    136,
+    184
+   ],
+   "prompt": "Guest of the inn, whole figure from the front, feet at the bottom edge, 34 by 46 cells: a snowman with a top hat. Calm, dry face, small mouth. Funny because so serious. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.20",
+   "file": "assets/img/g-20.png",
+   "size": [
+    136,
+    184
+   ],
+   "prompt": "Guest of the inn, whole figure from the front, feet at the bottom edge, 34 by 46 cells: a mushroom. Calm, dry face, small mouth. Funny because so serious. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.21",
+   "file": "assets/img/g-21.png",
+   "size": [
+    136,
+    184
+   ],
+   "prompt": "Guest of the inn, whole figure from the front, feet at the bottom edge, 34 by 46 cells: a mirror with a face in it. Calm, dry face, small mouth. Funny because so serious. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.22",
+   "file": "assets/img/g-22.png",
+   "size": [
+    136,
+    184
+   ],
+   "prompt": "Guest of the inn, whole figure from the front, feet at the bottom edge, 34 by 46 cells: a brass bell with a face. Calm, dry face, small mouth. Funny because so serious. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g.23",
+   "file": "assets/img/g-23.png",
+   "size": [
+    136,
+    184
+   ],
+   "prompt": "Guest of the inn, whole figure from the front, feet at the bottom edge, 34 by 46 cells: a white rabbit with a moon on its belly. Calm, dry face, small mouth. Funny because so serious. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.fur",
+   "file": "assets/img/i-fur.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a tuft of shedding fur, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.hat",
+   "file": "assets/img/i-hat.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a red top hat, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.child",
+   "file": "assets/img/i-child.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a small child, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.ground",
+   "file": "assets/img/i-ground.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a house, ground floor lit, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.attic",
+   "file": "assets/img/i-attic.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a house, attic lit, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.owl",
+   "file": "assets/img/i-owl.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "an owl awake, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.shoes",
+   "file": "assets/img/i-shoes.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a soft blue shoe, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.slippers",
+   "file": "assets/img/i-slippers.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a pair of slippers with rabbit ears, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.fire",
+   "file": "assets/img/i-fire.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a flame, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.stone",
+   "file": "assets/img/i-stone.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a chair of stone, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.badge",
+   "file": "assets/img/i-badge.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a red name badge, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.circle",
+   "file": "assets/img/i-circle.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a red circle drawn on a card, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.even",
+   "file": "assets/img/i-even.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a dice with four, two pairs, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.umbrella",
+   "file": "assets/img/i-umbrella.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a red umbrella, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.wings",
+   "file": "assets/img/i-wings.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a pair of white wings, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.paid",
+   "file": "assets/img/i-paid.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a coin, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.key",
+   "file": "assets/img/i-key.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a key, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.toothless",
+   "file": "assets/img/i-toothless.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "an open mouth without teeth, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.porridge",
+   "file": "assets/img/i-porridge.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a steaming bowl, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.shadow",
+   "file": "assets/img/i-shadow.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "somebody whose shadow falls left, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.left",
+   "file": "assets/img/i-left.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "two chairs, the left one lit, arrow, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.shell",
+   "file": "assets/img/i-shell.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a snail shell, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.tub",
+   "file": "assets/img/i-tub.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a wooden tub of water, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.feet",
+   "file": "assets/img/i-feet.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a washed foot with drops, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.socks",
+   "file": "assets/img/i-socks.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "red socks, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.cook",
+   "file": "assets/img/i-cook.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a cook's hat, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.queue",
+   "file": "assets/img/i-queue.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "three people in a queue, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.rainborn",
+   "file": "assets/img/i-rainborn.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a cradle star under a rain cloud, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.tail",
+   "file": "assets/img/i-tail.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a curled tail, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.wet",
+   "file": "assets/img/i-wet.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "drops of water, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.spark",
+   "file": "assets/img/i-spark.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a flash, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.sing",
+   "file": "assets/img/i-sing.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "two notes, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.next",
+   "file": "assets/img/i-next.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "two doors side by side, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.sugar",
+   "file": "assets/img/i-sugar.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "cubes of sugar, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.salt",
+   "file": "assets/img/i-salt.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a salt shaker, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.greeted",
+   "file": "assets/img/i-greeted.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a waving hand, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.desk",
+   "file": "assets/img/i-desk.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a black cat asleep on a counter, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.counter",
+   "file": "assets/img/i-counter.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a bell on a counter, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.single",
+   "file": "assets/img/i-single.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a single bed, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.snore",
+   "file": "assets/img/i-snore.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "Z Z, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.horn",
+   "file": "assets/img/i-horn.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "two horns, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.bell",
+   "file": "assets/img/i-bell.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a small bell, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.ticket",
+   "file": "assets/img/i-ticket.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a ticket torn once, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.stamp",
+   "file": "assets/img/i-stamp.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a rubber stamp, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.clear",
+   "file": "assets/img/i-clear.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "an outline of somebody, empty, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.listed",
+   "file": "assets/img/i-listed.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "an open guest book, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.big",
+   "file": "assets/img/i-big.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a giant beside a small one, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.heavy",
+   "file": "assets/img/i-heavy.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a weight, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.back",
+   "file": "assets/img/i-back.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a door at the back, arrow left, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.stripe",
+   "file": "assets/img/i-stripe.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a striped shirt, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.hop",
+   "file": "assets/img/i-hop.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "one leg hopping, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.turn",
+   "file": "assets/img/i-turn.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "an arrow turning round once, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.dark",
+   "file": "assets/img/i-dark.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "two frightened eyes in the dark, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.alone",
+   "file": "assets/img/i-alone.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "one person alone, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.lamp",
+   "file": "assets/img/i-lamp.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a lit lantern, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.knife",
+   "file": "assets/img/i-knife.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a knife, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.bow",
+   "file": "assets/img/i-bow.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a bow with arrow, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.scale",
+   "file": "assets/img/i-scale.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "fish scales, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.broom",
+   "file": "assets/img/i-broom.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a small broom, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.wood",
+   "file": "assets/img/i-wood.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a tree, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.water",
+   "file": "assets/img/i-water.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "waves, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.button",
+   "file": "assets/img/i-button.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a round button, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.old",
+   "file": "assets/img/i-old.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "an old man with stick and beard, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.deny",
+   "file": "assets/img/i-deny.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a speech bubble with a cross, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.ramp",
+   "file": "assets/img/i-ramp.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a slope, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.mud",
+   "file": "assets/img/i-mud.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "mud splashing, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.wipe",
+   "file": "assets/img/i-wipe.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "feet on a doormat, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.climb",
+   "file": "assets/img/i-climb.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "somebody climbing a wall, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.through",
+   "file": "assets/img/i-through.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "somebody halfway through a wall, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.sign",
+   "file": "assets/img/i-sign.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a signature with a quill, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.three",
+   "file": "assets/img/i-three.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "three heads, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.hungry",
+   "file": "assets/img/i-hungry.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "an empty plate, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.breakfast",
+   "file": "assets/img/i-breakfast.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "three eggs, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.spring",
+   "file": "assets/img/i-spring.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "the sign for a hot spring, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.hair",
+   "file": "assets/img/i-hair.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "hair full of foam, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.towel",
+   "file": "assets/img/i-towel.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a towel round a head, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.drink",
+   "file": "assets/img/i-drink.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a bottle, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.snack",
+   "file": "assets/img/i-snack.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a skewer of dumplings, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.hands",
+   "file": "assets/img/i-hands.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "washing hands, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.leave",
+   "file": "assets/img/i-leave.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a suitcase, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.givekey",
+   "file": "assets/img/i-givekey.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a key handed back, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.paw",
+   "file": "assets/img/i-paw.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a print of a hand on paper, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.lost",
+   "file": "assets/img/i-lost.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a glove, only its outline, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.found",
+   "file": "assets/img/i-found.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a glove, found, sparkling, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.stay",
+   "file": "assets/img/i-stay.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "three moons, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.birthday",
+   "file": "assets/img/i-birthday.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a cake with candles, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.discount",
+   "file": "assets/img/i-discount.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a price tag cut, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.regular",
+   "file": "assets/img/i-regular.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a heart, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.porter",
+   "file": "assets/img/i-porter.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a porter's cap, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.reads",
+   "file": "assets/img/i-reads.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "an eye that looks closely, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i.boss",
+   "file": "assets/img/i-boss.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "a crown, 16 by 16 cells in a field of 20, clear at 40 pixels, no words. Also used struck out with a red line for \"has not\", so the lower right corner may be covered. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "r.0",
+   "file": "assets/img/r-0.png",
+   "size": [
+    136,
+    112
+   ],
+   "prompt": "Seen through a window, 34 by 28 cells: a room with a dripping tap and water on the floor."
+  },
+  {
+   "name": "r.1",
+   "file": "assets/img/r-1.png",
+   "size": [
+    136,
+    112
+   ],
+   "prompt": "Seen through a window, 34 by 28 cells: a room that is a chimney with a small fire."
+  },
+  {
+   "name": "r.2",
+   "file": "assets/img/r-2.png",
+   "size": [
+    136,
+    112
+   ],
+   "prompt": "Seen through a window, 34 by 28 cells: a room with a bed hanging from the ceiling."
+  },
+  {
+   "name": "r.3",
+   "file": "assets/img/r-3.png",
+   "size": [
+    136,
+    112
+   ],
+   "prompt": "Seen through a window, 34 by 28 cells: a room one foot high with a tiny door."
+  },
+  {
+   "name": "r.4",
+   "file": "assets/img/r-4.png",
+   "size": [
+    136,
+    112
+   ],
+   "prompt": "Seen through a window, 34 by 28 cells: a room with nothing but bookshelves."
+  },
+  {
+   "name": "r.5",
+   "file": "assets/img/r-5.png",
+   "size": [
+    136,
+    112
+   ],
+   "prompt": "Seen through a window, 34 by 28 cells: a room of ice."
+  },
+  {
+   "name": "r.6",
+   "file": "assets/img/r-6.png",
+   "size": [
+    136,
+    112
+   ],
+   "prompt": "Seen through a window, 34 by 28 cells: a room with grass and mushrooms."
+  },
+  {
+   "name": "r.7",
+   "file": "assets/img/r-7.png",
+   "size": [
+    136,
+    112
+   ],
+   "prompt": "Seen through a window, 34 by 28 cells: a room with two mirrors."
+  },
+  {
+   "name": "r.8",
+   "file": "assets/img/r-8.png",
+   "size": [
+    136,
+    112
+   ],
+   "prompt": "Seen through a window, 34 by 28 cells: a room inside a bell tower."
+  },
+  {
+   "name": "r.9",
+   "file": "assets/img/r-9.png",
+   "size": [
+    136,
+    112
+   ],
+   "prompt": "Seen through a window, 34 by 28 cells: a room with a window in the roof and the moon."
+  },
+  {
+   "name": "cloth",
+   "file": "assets/img/cloth.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A blue cloth pinned over a card, two brass pins; shown half transparent. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "plate",
+   "file": "assets/img/plate.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "An empty cream card in a brown frame. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "off",
+   "file": "assets/img/off.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "The same card in blue, asleep. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ask",
+   "file": "assets/img/ask.png",
+   "size": [
+    40,
+    56
+   ],
+   "prompt": "A yellow question mark. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "no",
+   "file": "assets/img/no.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "Two thin red strokes from corner to corner, one way only. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/img/tick.png",
+   "size": [
+    56,
+    48
+   ],
+   "prompt": "A yellow tick. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "frown",
+   "file": "assets/img/frown.png",
+   "size": [
+    72,
+    64
+   ],
+   "prompt": "An orange round face, frowning. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "calm",
+   "file": "assets/img/calm.png",
+   "size": [
+    72,
+    64
+   ],
+   "prompt": "The same face, blue, calm. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/img/coin.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "A coin. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tea",
+   "file": "assets/img/tea.png",
+   "size": [
+    64,
+    56
+   ],
+   "prompt": "A steaming cup of tea. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pause",
+   "file": "assets/img/pause.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "Two upright bars. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lampon",
+   "file": "assets/img/lampon.png",
+   "size": [
+    80,
+    104
+   ],
+   "prompt": "A hanging lantern, lit. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "arrow",
+   "file": "assets/img/arrow.png",
+   "size": [
+    72,
+    48
+   ],
+   "prompt": "A yellow arrow to the right. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "arrowb",
+   "file": "assets/img/arrowb.png",
+   "size": [
+    96,
+    48
+   ],
+   "prompt": "A yellow arrow with two heads. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "plus",
+   "file": "assets/img/plus.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "A plus. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "or",
+   "file": "assets/img/or.png",
+   "size": [
+    32,
+    56
+   ],
+   "prompt": "Two slanting strokes. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ban",
+   "file": "assets/img/ban.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A red ring with a stroke through it. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    72,
+    80
+   ],
+   "prompt": "A white hand pointing up with one finger. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pen",
+   "file": "assets/img/pen.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A red pen. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "host",
+   "file": "assets/img/host.png",
+   "size": [
+    160,
+    176
+   ],
+   "prompt": "The landlady, a very small stern beaver behind a book, red shawl. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cat",
+   "file": "assets/img/cat.png",
+   "size": [
+    112,
+    104
+   ],
+   "prompt": "The old orange cat of the inn, walking left, looking satisfied. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "win",
+   "file": "assets/img/win.png",
+   "size": [
+    152,
+    128
+   ],
+   "prompt": "A dark window with brown frame. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "winon",
+   "file": "assets/img/winon.png",
+   "size": [
+    152,
+    128
+   ],
+   "prompt": "The same window, lit, empty. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "moon",
+   "file": "assets/img/moon.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A full yellow moon. Only this, nothing behind it.",
+   "transparent": true
+  }
+ ]
+}

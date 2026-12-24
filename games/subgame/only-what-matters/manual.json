@@ -1,0 +1,98 @@
+{
+ "en": {
+  "goal": "Let everybody into the inn who keeps to the sign, and ask nobody without need.",
+  "steps": [
+   "Read the sign. Every guest shows only a part, the rest is under a cloth.",
+   "Try both in your head: he has it, he has it not. Fine both times? Leave him alone.",
+   "If one of the two would break the rule, hold the cloth down to ask.",
+   "Nothing left to ask? Open the door."
+  ],
+  "controls": [
+   {
+    "input": "Hold a cloth; arrows and Space held; stick and A held",
+    "does": "Ask"
+   },
+   {
+    "input": "Tap a guest; X",
+    "does": "Note “no need to ask”"
+   },
+   {
+    "input": "The door button; Enter or O; Y",
+    "does": "Open the door"
+   },
+   {
+    "input": "Esc, P or Start",
+    "does": "Stop"
+   }
+  ],
+  "tips": [
+   "Two frowns are forgiven, the third is not.",
+   "Not sure? One question too many is cheaper than one too few.",
+   "The picture on the sign decides, the words only help."
+  ]
+ },
+ "ja": {
+  "goal": "札の決まりを守る客だけを、宿に入れます。いらないことは、きかずに。",
+  "steps": [
+   "札を読みます。客が見せるのはいちぶだけ。のこりは布の下。",
+   "あるとき、ないとき、両方ためして、どちらでもいいなら、きかない。",
+   "どちらかで決まりをやぶるなら、布を長おしして、きく。",
+   "きくことがなくなったら、とびらをあける。"
+  ],
+  "controls": [
+   {
+    "input": "布を長おし。矢印とスペース長おし。スティックとA長おし",
+    "does": "きく"
+   },
+   {
+    "input": "客をおす。X",
+    "does": "「きかなくていい」と印をつける"
+   },
+   {
+    "input": "とびらのボタン。EnterかO。Y",
+    "does": "とびらをあける"
+   },
+   {
+    "input": "Esc、P、Start ボタン",
+    "does": "とめる"
+   }
+  ],
+  "tips": [
+   "むっとされるのは、二回まで。",
+   "まよったら、一つ多くきくほうが、一つきかないより安い。",
+   "札は、絵のほうが正しい。言葉は手伝い。"
+  ]
+ },
+ "zh": {
+  "goal": "让守规矩的客人都进旅馆，不该问的一句也别问。",
+  "steps": [
+   "先看牌子。每位客人只露一部分，剩下的蒙着布。",
+   "在心里把“有”和“没有”都试一遍，怎么都不犯规就别问。",
+   "有一种会犯规，就按住那块布问他。",
+   "没有要问的了，开门。"
+  ],
+  "controls": [
+   {
+    "input": "按住布；方向键加按住空格；摇杆加按住 A",
+    "does": "问"
+   },
+   {
+    "input": "点客人；X",
+    "does": "记一笔“不用问”"
+   },
+   {
+    "input": "开门按钮；回车或 O；Y",
+    "does": "开门"
+   },
+   {
+    "input": "Esc、P 或 Start",
+    "does": "停下"
+   }
+  ],
+  "tips": [
+   "皱眉忍得下两回，第三回就都走了。",
+   "拿不准的时候，多问一句比漏问一句划算。",
+   "牌子以图为准，字是帮忙的。"
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "title": { "from": "mochiypop", "to": "fonts/title.ttf", "files": ["words.ts"] },
+ "title-zh": { "from": "zcoolkuaile", "to": "fonts/title-zh.ttf", "files": ["words.ts"] },
+ "title-en": { "from": "titan", "to": "fonts/title-en.ttf", "files": ["words.ts"] },
+ "text": { "from": "notosansjp", "weight": 700, "to": "fonts/text.ttf" },
+ "text-zh": { "from": "notosanssc", "weight": 700, "to": "fonts/text-zh.ttf" }
+}
