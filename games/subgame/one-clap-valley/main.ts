@@ -9,7 +9,7 @@ import { Desk } from './desk';
 import { BEAT, COLS, LANDS, REQUESTS, clap, count, fromName, ground, humming, unprint, type Land } from './rules';
 import { MUSIC, SOUNDS, hear, wind } from './sounds';
 import { fresh, load, store, type Kept } from './store';
-import { Play, Sounding, helpSheet, theme, type Mode } from './play';
+import { Play, Sounding, groundOf, helpSheet, theme, type Mode } from './play';
 import { GUESTS, at, words } from './words';
 
 const ink = '#4a3f37';
@@ -190,7 +190,7 @@ export default defineGame({
     title: page(title), gate: page(gate), clock: page(clock), end: page(end),
     play: {
       controls: 'none',
-      enter(ctx, data) { wipe(); ground0(ctx); const mode = (data as Mode | undefined) ?? { kind: 'ask', i: 0 }; const me = visit; void prepare(ctx, ALL).then(() => { if (me === visit) play = new Play(ctx, mode); }); wind(ctx, load(ctx).wind); },
+      enter(ctx, data) { wipe(); ground0(ctx); const mode = (data as Mode | undefined) ?? { kind: 'ask', i: 0 }; const me = visit; void prepare(ctx, [groundOf(mode), ...ALL]).then(() => { if (me === visit) play = new Play(ctx, mode); }); wind(ctx, load(ctx).wind); },
       update(_, dt) { play?.update(dt); },
     },
   },

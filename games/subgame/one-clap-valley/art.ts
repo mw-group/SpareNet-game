@@ -94,7 +94,8 @@ function person(b: Brush, o: Who, seed: number): void {
   }
 }
 
-function backdrop(b: Brush): void {
+/** The field of squares; the first guests get a smaller piece of it with larger squares. */
+function backdrop(b: Brush, cols = 9, rows = 12, side = 75): void {
   const r = dice(9);
   b.lay(b.all(), (x, y) => { const n = cloud(x, y, 90, 2), f = noise(x * 3, y, 7, 5), k = 0.965 + n * 0.05 + f * 0.018; return [244 * k, 235 * k, 216 * k, 1]; });
   // Sky and hills behind the guests.
@@ -109,9 +110,10 @@ function backdrop(b: Brush): void {
   b.wash(b.shape(field), { from: '#c3cf98', to: '#a9bd80', a: [0, 480], b: [0, -430] }, 0.86, { seed: 4, spots: 0.5, rim: 16 });
   for (let i = 0; i < 46; i++) { const x = (r() - 0.5) * 690, y = -420 + r() * 890, s = 4 + r() * 5; for (const k of [-1, 0, 1]) line(b, [[x + k * 3, y], [x + k * 5.5, y + s]], 1.5, 0.35, i + k, PAL.deep); }
   // Corners of the squares: small pencil crosses, a faint line between them.
-  for (let c = 0; c <= 9; c++) b.lay(b.line([[-337.5 + c * 75, 478], [-337.5 + c * 75, -422]], 1.3), '#6a7a4c', 0.2, { grain: 0.6 });
-  for (let k = 0; k <= 12; k++) b.lay(b.line([[-337.5, 478 - k * 75], [337.5, 478 - k * 75]], 1.3), '#6a7a4c', 0.2, { grain: 0.6 });
-  for (let c = 0; c <= 9; c++) for (let k = 0; k <= 12; k++) { const x = -337.5 + c * 75, y = 478 - k * 75; line(b, [[x - 5, y], [x + 5, y]], 1.6, 0.5, c + k); line(b, [[x, y - 5], [x, y + 5]], 1.6, 0.5, c + k + 3); }
+  const x0 = (-cols * side) / 2, y0 = 28 + (rows * side) / 2;
+  for (let c = 0; c <= cols; c++) b.lay(b.line([[x0 + c * side, y0], [x0 + c * side, y0 - rows * side]], 1.3), '#6a7a4c', 0.2, { grain: 0.6 });
+  for (let k = 0; k <= rows; k++) b.lay(b.line([[x0, y0 - k * side], [-x0, y0 - k * side]], 1.3), '#6a7a4c', 0.2, { grain: 0.6 });
+  for (let c = 0; c <= cols; c++) for (let k = 0; k <= rows; k++) { const x = x0 + c * side, y = y0 - k * side; line(b, [[x - 5, y], [x + 5, y]], 1.6, 0.5, c + k); line(b, [[x, y - 5], [x, y + 5]], 1.6, 0.5, c + k + 3); }
   // The kraft paper at the foot, torn along its upper edge.
   const torn: Pt[] = []; for (let x = -370; x <= 370; x += 6) torn.push([x, -436 + (noise(x, 0, 22, 8) - 0.5) * 9 + (noise(x, 0, 5, 9) - 0.5) * 4]);
   const page = b.shape([...torn, [370, -650], [-370, -650]]);
@@ -139,7 +141,9 @@ function titlePage(b: Brush): void {
 const slant = (b: Brush, color: string): void => { shade(b, 0, -8, 34, 20); rock(b, blob([[-28, -27], [-16, -29], [28, 15], [28, 27], [15, 29], [-29, -15]]), color, 5); line(b, [[-16, -10], [12, 18]], 2, 0.5, 4); };
 const icon = (f: Draw): Item => ({ w: 60, h: 60, draw: f });
 const ITEMS: Record<string, Item> = {
-  valley: { w: 720, h: 1280, scale: 1, draw: backdrop },
+  valley: { w: 720, h: 1280, scale: 1, draw: (b) => backdrop(b) },
+  'valley-7x8': { w: 720, h: 1280, scale: 1, draw: (b) => backdrop(b, 7, 8, 96) },
+  'valley-7x9': { w: 720, h: 1280, scale: 1, draw: (b) => backdrop(b, 7, 9, 96) },
   opening: { w: 720, h: 1280, scale: 1, draw: titlePage },
   brook: { w: 740, h: 84, scale: 1.5, draw: (b) => { const p = shape(740, 62); b.wash(b.shape(p), '#86b4c8', 0.8, { rim: 10, seed: 3 }); for (let i = 0; i < 16; i++) { const x = -350 + i * 46, y = ((i * 37) % 30) - 15; line(b, curve([[x, y], [x + 12, y + 4], [x + 26, y]]), 1.8, 0.45, i, '#4c7a92'); } line(b, p.slice(0, p.length / 2), 2, 0.5, 2); line(b, p.slice(p.length / 2), 2, 0.5, 5); } },
   surf: { w: 720, h: 940, scale: 1, draw: (b) => { const m = b.cut(b.shape(box(0, 0, 720, 940)), b.shape(shaky2(box(0, 0, 684, 908, 18)))); b.wash(m, '#7fb0c6', 0.9, { rim: 5, seed: 7 }); outline(b, shaky2(box(0, 0, 680, 904, 18)), 2.4, 3); } },
@@ -219,7 +223,8 @@ export async function prepare(ctx: Ctx, names: string[], step?: (part: number) =
     if (i % 3 === 2 || it.w > 300) await ctx.time.wait(0.001);
   }
 }
-export const ALL = Object.keys(ITEMS);
+/** All but the grounds of the valleys, which are painted when one goes there. */
+export const ALL = Object.keys(ITEMS).filter((n) => !n.startsWith('valley'));
 export const sizeOf = (name: string): { w: number; h: number } => ITEMS[name];
 /** Plates that come as files are cut in nine, so that one file serves every size. */
 export const nine = (kind: string): Face | undefined => (FILES.includes('plate-' + kind) ? { image: 'plate-' + kind, inset: 48, scale: 0.5 } : undefined);
