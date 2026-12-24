@@ -89,7 +89,7 @@ function friendCode(): string {
 }
 
 /** What the company can change without a release. Values are stored as text; these are the defaults. */
-export const SETTINGS: Record<string, { kind: 'text' | 'number'; value: string; min?: number; max?: number }> = {
+export const SETTINGS: Record<string, { kind: 'text' | 'number' | 'ips'; value: string; min?: number; max?: number }> = {
   model_plan: { kind: 'text', value: 'claude-opus-5-5' },
   model_code: { kind: 'text', value: 'claude-opus-5-5' },
   model_review: { kind: 'text', value: 'claude-opus-5-5' },
@@ -106,10 +106,38 @@ export const SETTINGS: Record<string, { kind: 'text' | 'number'; value: string; 
   // All generations together stop when our model costs reach this much, in US dollars. Raised by hand when it is reached.
   gen_total_limit_usd: { kind: 'number', value: '10', min: 0, max: 100000 },
   invite_credit_usd: { kind: 'number', value: '50', min: 0, max: 10000 },
+  // The addresses company accounts may come from, separated by commas. Empty means any address.
+  admin_ips: { kind: 'ips', value: '' },
 };
 const isCategory = (c: string): c is Category => (CATEGORIES as readonly string[]).includes(c);
 
-interface User { id: string; email: string; name: string; role: 'player' | 'creator' | 'admin'; banned_at: string | null; birth: string | null; bio: string }
+/** The three kinds of company account. A company account without a level is a super admin. */
+export const ADMIN_LEVELS = ['super', 'ops', 'finance'] as const;
+export type AdminLevel = (typeof ADMIN_LEVELS)[number];
+/**
+ * Who may read and who may change each part of the admin, by the first word after /api/admin/.
+ * Super admins may do everything, so they are not listed. A part that is missing here is for super admins only.
+ */
+export const ADMIN_RIGHTS: Record<string, { read: AdminLevel[]; write: AdminLevel[] }> = {
+  overview: { read: ['ops', 'finance'], write: [] },
+  dashboard: { read: ['ops', 'finance'], write: [] },
+  games: { read: ['ops'], write: ['ops'] },
+  featured: { read: ['ops'], write: ['ops'] },
+  comments: { read: ['ops'], write: ['ops'] },
+  users: { read: ['ops'], write: ['ops'] },
+  jobs: { read: ['ops'], write: ['ops'] },
+  prompts: { read: ['ops'], write: ['ops'] },
+  creators: { read: ['ops', 'finance'], write: ['ops', 'finance'] },
+  invites: { read: [], write: ['ops', 'finance'] },
+  vouchers: { read: ['finance'], write: ['finance'] },
+  usage: { read: ['finance'], write: [] },
+};
+const levelOf = (u: { admin_level: string | null }): AdminLevel => (u.admin_level === 'ops' || u.admin_level === 'finance' ? u.admin_level : 'super');
+/** The parts of the admin an account of this level may open. */
+export const adminParts = (level: AdminLevel): string[] =>
+  level === 'super' ? [...Object.keys(ADMIN_RIGHTS), 'settings', 'admins', 'log'] : Object.keys(ADMIN_RIGHTS).filter((k) => ADMIN_RIGHTS[k].read.includes(level));
+
+interface User { id: string; email: string; name: string; role: 'player' | 'creator' | 'admin'; admin_level: string | null; banned_at: string | null; birth: string | null; bio: string }
 
 /** Age ratings: for everyone, or from 12, 15 or 18 years. */
 export const RATINGS = ['all', '12', '15', '18'];
@@ -165,6 +193,8 @@ async function body(req: Request): Promise<Record<string, unknown>> {
   try { const v = JSON.parse(text || '{}'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
   catch { throw new Fail(400, 'bad_json', 'The request body is not valid JSON.'); }
 }
+/** The addresses of a comma-separated list, lower case, without blanks. */
+const ipList = (v: string): string[] => v.toLowerCase().split(/[\s,]+/).filter(Boolean);
 const str = (v: unknown, max: number): string => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
 /** The size a game was designed for; a game that names none has the standard of its orientation. */
@@ -297,12 +327,36 @@ async function route(req: Request, deps: Deps): Promise<Response> {
 
   const sessionToken = cookie(req, 'mw_session');
   const me = sessionToken
-    ? await db.get<User>(`select u.id, u.email, u.name, u.role, u.banned_at, u.birth, u.bio from sessions s join users u on u.id = s.user_id where s.token = ? and s.expires_at > ?`, sessionToken, now)
+    ? await db.get<User>(`select u.id, u.email, u.name, u.role, u.admin_level, u.banned_at, u.birth, u.bio from sessions s join users u on u.id = s.user_id where s.token = ? and s.expires_at > ?`, sessionToken, now)
     : undefined;
-  const user = me && !me.banned_at ? me : undefined;
+  const ip = deps.ip ? deps.ip(req) : req.headers.get('cf-connecting-ip');
+  /** Company accounts may be tied to the company's own addresses. With an empty list any address will do. */
+  const adminIpOk = async () => {
+    const list = ipList(String((await db.get(`select value from settings where key = 'admin_ips'`))?.value ?? ''));
+    return list.length === 0 || (!!ip && list.includes(ip.toLowerCase()));
+  };
+  // From another address a company account counts as signed out.
+  const user = me && !me.banned_at && (me.role !== 'admin' || await adminIpOk()) ? me : undefined;
   const signedIn = (): User => { need(user, 401, 'sign_in', 'Please sign in first.'); return user; };
-  const creator = (): User => { const u = signedIn(); need(u.role !== 'player', 403, 'not_creator', 'Creating games is by invitation for now.'); return u; };
-  const admin = (): User => { const u = signedIn(); need(u.role === 'admin', 403, 'not_admin', 'This page is for the company only.'); return u; };
+  const creator = (): User => {
+    const u = signedIn();
+    // Company accounts look after the site. They do not make games.
+    need(u.role !== 'admin', 403, 'admin_no_create', 'Company accounts cannot create games.');
+    need(u.role !== 'player', 403, 'not_creator', 'Creating games is by invitation for now.');
+    return u;
+  };
+  const level: AdminLevel | null = user?.role === 'admin' ? levelOf(user) : null;
+  /** The caller must be a company account whose level may use this part of the admin. `only` narrows one route further. */
+  const admin = (only?: AdminLevel): User => {
+    const u = signedIn();
+    need(u.role === 'admin' && level, 403, 'not_admin', 'This page is for the company only.');
+    if (level !== 'super') {
+      const rights = ADMIN_RIGHTS[path.split('/')[3] ?? ''];
+      const may = rights ? (method === 'GET' || method === 'HEAD' ? rights.read : rights.write) : [];
+      need(may.includes(level) && (!only || only === level), 403, 'no_right', 'Your company account may not do this.');
+    }
+    return u;
+  };
 
   const startSession = async (userId: string) => {
     const t = token();
@@ -314,14 +368,17 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   /** Find the local user for an account, creating it on first sign-in. */
   const enter = async (account: { id: string; email: string; name: string }) => {
     const known = await db.get<User>(`select id, email, name, role, banned_at from users where id = ?`, account.id);
-    if (known) { need(!known.banned_at, 403, 'banned', 'This account has been suspended.'); return known; }
+    if (known) {
+      need(!known.banned_at, 403, 'banned', 'This account has been suspended.');
+      need(known.role !== 'admin' || await adminIpOk(), 403, 'admin_ip', 'Company accounts can only sign in from the company network.');
+      return known;
+    }
     const country = deps.country?.(req) ?? null;
     need(!country || !SIGNUP_BLOCKED.has(country), 403, 'region', 'Sign-up is not available in your region yet. You can still play every game.');
     await db.run(`insert into users(id, email, name, role, country, created_at) values (?, ?, ?, 'player', ?, ?)`, account.id, account.email, account.name || account.email.split('@')[0], country, now);
     await record('sign_up', account.id, country ?? '', account.id);
     return (await db.get<User>(`select id, email, name, role, banned_at from users where id = ?`, account.id))!;
   };
-  const ip = deps.ip ? deps.ip(req) : req.headers.get('cf-connecting-ip');
   /** Allow `max` calls of one kind per caller in each window. Callers we cannot tell apart are not limited. */
   const limit = async (name: string, max: number, seconds: number, who: string | null = user?.id ?? ip) => {
     if (!who) return;
@@ -418,7 +475,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   if (is('GET', '/api/me')) {
     const site = { devLogin: !!deps.devLogin, accounts: deps.verifyAccount && deps.accounts ? deps.accounts : null };
     if (!user) return json({ user: null, ...site });
-    return json({ user: { id: user.id, email: user.email, name: user.name, role: user.role, bio: user.bio ?? '', birth: user.birth, age: ageOf(user.birth, now), avatar: await avatarOf(user.id), creditMicro: user.role === 'player' ? 0 : await balance(user.id) }, ...site });
+    return json({ user: { id: user.id, email: user.email, name: user.name, role: user.role, level, parts: level ? adminParts(level) : [], bio: user.bio ?? '', birth: user.birth, age: ageOf(user.birth, now), avatar: await avatarOf(user.id), creditMicro: user.role === 'creator' ? await balance(user.id) : 0 }, ...site });
   }
   if (is('POST', '/api/auth/session')) {
     need(deps.verifyAccount, 501, 'no_accounts', 'Account sign-in is not set up on this server.');
@@ -534,6 +591,8 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   }
   if ((m = match('POST', /^\/api\/games\/([a-z0-9-]+)\/play$/))) {
     await openTo(m[1]);
+    // A company account trying a game out is not a play.
+    if (user?.role === 'admin') return json({ ok: true });
     await db.run(`update games set plays = plays + 1 where id = ? and status = 'listed'`, m[1]);
     await db.run(`insert into plays(game_id, user_id, at) values (?, ?, ?)`, m[1], user?.id ?? null, now);
     return json({ ok: true });
@@ -1122,13 +1181,13 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     await record('feature_order', null, [...new Set(ids as string[])].join(' '));
     return json({ ok: true, count: n });
   }
-  if ((m = match('POST', /^\/api\/admin\/creators\/([A-Za-z0-9_-]+)\/suspend$/))) {
+  if ((m = match('POST', /^\/api\/admin\/(?:creators|users)\/([A-Za-z0-9_-]+)\/suspend$/))) {
     const a = admin();
     const on = (await body(req)).on === true;
     need(m[1] !== a.id, 400, 'self', 'You cannot suspend yourself.');
     // Only this service's own record changes. The shared account system is never written to.
     const hit = await db.run(`update users set banned_at = ? where id = ? and role != 'admin'`, on ? now : null, m[1]);
-    need(hit === 1, 404, 'no_user', 'This creator does not exist.');
+    need(hit === 1, 404, 'no_user', 'This account does not exist.');
     if (on) await db.run(`delete from sessions where user_id = ?`, m[1]);
     await record(on ? 'suspend' : 'restore', m[1]);
     return json({ ok: true });
@@ -1141,11 +1200,13 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       (select coalesce(sum(share_micro), 0) from earnings_ledger e where e.user_id = u.id and e.source != 'payout') as earned_micro
       from users u where u.role = 'creator' order by u.created_at desc`);
     const invites = await db.all(`select code, email, credit_micro, created_at, used_at from invites order by created_at desc limit 200`);
+    // Operations sees who the creators are, not their money.
+    if (level === 'ops') return json({ creators: creators.map((c) => ({ ...c, markup_percent: null, credit_micro: null, earned_micro: null })), invites: invites.map((i) => ({ ...i, credit_micro: null })), markupPercent: null });
     return json({ creators, invites, markupPercent: Number(await setting('markup_percent')) });
   }
   // A creator's own markup: a number of percent, or null to go back to the site's.
   if ((m = match('POST', /^\/api\/admin\/creators\/([\w-]{1,64})\/markup$/))) {
-    admin();
+    admin('finance');
     const raw = (await body(req)).percent;
     const percent = raw === null || raw === undefined || raw === '' ? null : Number(raw);
     const d = SETTINGS.markup_percent;
@@ -1215,6 +1276,13 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       if (d.kind === 'number') {
         const n = Number(value);
         need(value !== '' && Number.isFinite(n) && n >= (d.min ?? -Infinity) && n <= (d.max ?? Infinity), 400, 'bad_settings', `${key} must be a number between ${d.min} and ${d.max}.`);
+      } else if (d.kind === 'ips') {
+        const list = ipList(String(raw ?? ''));
+        need(list.every((a) => /^[0-9a-f.:]{2,45}$/.test(a)) && list.length <= 50, 400, 'bad_settings', `${key} is a list of addresses separated by commas.`);
+        // Never let the list shut out the person who is saving it.
+        need(list.length === 0 || !ip || list.includes(ip.toLowerCase()), 400, 'own_ip', `The list must contain the address you are on now (${ip}).`);
+        changes.push([key, list.join(',')]);
+        continue;
       } else {
         need(/^[A-Za-z0-9._:\/-]*$/.test(value), 400, 'bad_settings', `${key} may only hold letters, digits and . _ : / -`);
       }
@@ -1303,6 +1371,108 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     admin();
     const rows = await db.all(`select a.id, a.at, a.action, a.target, a.detail, u.name as by_name, u.email as by_email from audit a left join users u on u.id = a.user_id order by a.id desc limit 500`);
     return json({ log: rows });
+  }
+
+  // ───── every account, for operations ─────
+  if (is('GET', '/api/admin/users')) {
+    admin();
+    const q = str(url.searchParams.get('q'), 80).toLowerCase();
+    const role = url.searchParams.get('role');
+    const size = [10, 20, 50, 100].includes(Number(url.searchParams.get('size'))) ? Number(url.searchParams.get('size')) : 20;
+    const page = Math.max(1, Math.floor(Number(url.searchParams.get('page'))) || 1);
+    const by = ({ name: 'u.name collate nocase', email: 'u.email collate nocase', role: 'u.role', created: 'u.created_at' } as Record<string, string>)[url.searchParams.get('sort') ?? ''] ?? 'u.created_at';
+    const dir = url.searchParams.get('dir') === 'asc' ? 'asc' : 'desc';
+    const where: string[] = [], args: (string | number)[] = [];
+    if (q) { where.push(`(lower(u.name) like ? or lower(u.email) like ?)`); args.push(`%${q}%`, `%${q}%`); }
+    if (role === 'player' || role === 'creator' || role === 'admin') { where.push(`u.role = ?`); args.push(role); }
+    const cond = where.length ? `where ${where.join(' and ')}` : '';
+    const total = Number((await db.get(`select count(*) as n from users u ${cond}`, ...args))!.n);
+    const users = await db.all(`select u.id, u.email, u.name, u.role, u.admin_level, u.country, u.created_at, u.banned_at,
+      (select count(*) from games g where g.owner_id = u.id) as games,
+      (select count(*) from plays p where p.user_id = u.id) as plays
+      from users u ${cond} order by ${by} ${dir}, u.id limit ? offset ?`, ...args, size, (page - 1) * size);
+    return json({ users, total, page, size });
+  }
+
+  // ───── company accounts, for super admins ─────
+  if (is('GET', '/api/admin/admins')) {
+    admin();
+    const rows = await db.all(`select id, email, name, admin_level, created_at from users where role = 'admin' order by created_at`);
+    return json({ admins: rows.map((r) => ({ id: r.id, email: r.email, name: r.name, level: levelOf({ admin_level: r.admin_level as string | null }), created_at: r.created_at })) });
+  }
+  // Gives an existing account a company level, or changes the level it has. Super admins are not made here.
+  if (is('POST', '/api/admin/admins')) {
+    const a = admin();
+    const b = await body(req);
+    const email = str(b.email, 200).toLowerCase();
+    const to = b.level === 'ops' || b.level === 'finance' ? b.level : null;
+    need(to, 400, 'bad_level', 'Choose operations or finance.');
+    const u = await db.get<Row>(`select id, role, admin_level, banned_at from users where lower(email) = ?`, email);
+    need(u, 404, 'no_user', 'No account has this e-mail address. The person signs in once first.');
+    need(u.id !== a.id, 400, 'self', 'You cannot change your own level.');
+    need(!u.banned_at, 400, 'banned', 'This account has been suspended.');
+    // A creator's games and credit stay with a creator account: company work gets an account of its own.
+    need(u.role !== 'creator', 400, 'is_creator', 'A creator account cannot become a company account. Use another account.');
+    need(u.role !== 'admin' || u.admin_level === 'ops' || u.admin_level === 'finance', 400, 'is_super', 'A super admin is not changed here.');
+    await db.run(`update users set role = 'admin', admin_level = ? where id = ?`, to, u.id);
+    await record(u.role === 'admin' ? 'admin_level' : 'admin_add', String(u.id), to);
+    return json({ ok: true });
+  }
+  if ((m = match('POST', /^\/api\/admin\/admins\/([\w-]{1,64})\/remove$/))) {
+    const a = admin();
+    need(m[1] !== a.id, 400, 'self', 'You cannot remove yourself.');
+    const hit = await db.run(`update users set role = 'player', admin_level = null where id = ? and role = 'admin' and admin_level in ('ops', 'finance')`, m[1]);
+    need(hit === 1, 404, 'no_user', 'This company account does not exist, or it is a super admin.');
+    await db.run(`delete from sessions where user_id = ?`, m[1]);
+    await record('admin_remove', m[1]);
+    return json({ ok: true });
+  }
+
+  // ───── the figures behind the overview charts ─────
+  if (is('GET', '/api/admin/dashboard')) {
+    admin();
+    const days = [7, 30, 90].includes(Number(url.searchParams.get('days'))) ? Number(url.searchParams.get('days')) : 30;
+    const people = level !== 'finance', money = level !== 'ops';
+    // Days are counted in Japan time. `from` is the first moment of the first day shown, `before` the same for the period before it.
+    const JST = 9 * 3_600_000, DAY = 86_400_000;
+    const today = Math.floor((Date.parse(now) + JST) / DAY);
+    const iso = (day: number) => new Date(day * DAY - JST).toISOString();
+    const from = iso(today - days + 1), before = iso(today - 2 * days + 1);
+    const names = Array.from({ length: days }, (_, i) => new Date((today - days + 1 + i) * DAY).toISOString().slice(0, 10));
+    const DAY_OF = (column: string) => `substr(datetime(${column}, '+9 hours'), 1, 10)`;
+    /** One figure per day of the period, and its total in the period before. */
+    const series = async (table: string, column: string, value: string, cond = '1 = 1') => {
+      const rows = await db.all(`select ${DAY_OF(column)} as day, ${value} as n from ${table} where ${column} >= ? and ${cond} group by day`, from);
+      const at = new Map(rows.map((r) => [String(r.day), Number(r.n) || 0]));
+      const was = Number((await db.get(`select ${value} as n from ${table} where ${column} >= ? and ${column} < ? and ${cond}`, before, from))?.n) || 0;
+      const perDay = names.map((d) => at.get(d) ?? 0);
+      const sum = perDay.reduce((a, b) => a + b, 0);
+      // Growth against the period before, in percent. Null when there is nothing to compare with.
+      return { perDay, sum, was, growth: was > 0 ? Math.round(((sum - was) / was) * 1000) / 10 : null };
+    };
+    const out: Record<string, unknown> = { days, names, people: null, money: null };
+    if (people) {
+      const fresh = await series('users', 'created_at', 'count(*)');
+      const total = Number((await db.get(`select count(*) as n from users`))!.n);
+      let running = total - fresh.sum;
+      out.people = {
+        totalUsers: total, newUsers: fresh, usersSoFar: fresh.perDay.map((n) => (running += n)),
+        plays: await series('plays', 'at', 'count(*)'),
+        players: await series('plays', 'at', 'count(distinct user_id)', 'user_id is not null'),
+        jobsDone: await series('jobs', 'created_at', 'count(*)', `status = 'done'`),
+        jobsFailed: await series('jobs', 'created_at', 'count(*)', `status = 'failed'`),
+        gamesMade: await series('games', 'created_at', 'count(*)'),
+      };
+    }
+    if (money) {
+      out.money = {
+        income: await series('credit_ledger', 'at', 'coalesce(sum(delta_micro), 0)', `reason = 'topup'`),
+        usage: await series('credit_ledger', 'at', 'coalesce(-sum(delta_micro), 0)', `delta_micro < 0`),
+        cost: await series('jobs', 'created_at', 'coalesce(sum(cost_micro), 0)'),
+        top: await db.all(`select u.name, u.email, -sum(c.delta_micro) as micro from credit_ledger c join users u on u.id = c.user_id where c.delta_micro < 0 and c.at >= ? group by c.user_id order by micro desc limit 10`, from),
+      };
+    }
+    return json(out);
   }
 
   throw new Fail(404, 'not_found', 'Not found.');

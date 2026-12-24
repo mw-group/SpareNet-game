@@ -131,7 +131,7 @@ test('a Japanese sentence gives the game its Japanese title; pictures are drawn 
   const mine = ((await w.call('GET', '/api/studio/assets', undefined, w.creator)).body.assets as any[]).filter((x) => x.preview);
   assert.deepEqual(mine.map((x) => x.name).sort(), ['basket', 'cover', 'heart', 'icon', 'spark', 'star']);
   assert.ok(mine.every((x) => x.kind === 'image' && x.used === 1 && x.bytes > 0 && x.game === 'ほしあつめ（テスト）'));
-  assert.equal((await w.call('GET', `/api/studio/assets/${mine[0].id}/file`, undefined, w.admin)).status, 404);
+  assert.equal((await w.call('GET', `/api/studio/assets/${mine[0].id}/file`, undefined, w.admin)).status, 403);
   assert.deepEqual([...readFileSync(join(w.studio, made.id, 'assets', 'img', 'star.png')).subarray(0, 4)], [137, 80, 78, 71]);
   assert.equal((await w.db.get(`select title from games where id = ?`, made.id))!.title, 'ほしあつめ（テスト）');
 });
@@ -278,7 +278,7 @@ test('one sound is made again from changed words, the old take is kept and can b
   // Not for a thing the game does not have, not with empty words, and not with words too short.
   assert.equal((await w.call('POST', `/api/studio/games/${made.id}/redo`, { kind: 'sound', name: 'nothing', prompt: 'a soft bell' }, w.creator)).body.error, 'no_asset');
   assert.equal((await w.call('POST', `/api/studio/games/${made.id}/redo`, { kind: 'sound', name: 'catch', prompt: '' }, w.creator)).body.error, 'no_ask');
-  assert.equal((await w.call('POST', `/api/studio/games/${made.id}/redo`, { kind: 'sound', name: 'catch', prompt: 'a soft bell' }, w.admin)).status, 404);
+  assert.equal((await w.call('POST', `/api/studio/games/${made.id}/redo`, { kind: 'sound', name: 'catch', prompt: 'a soft bell' }, w.admin)).status, 403);
 
   const asked = await w.call('POST', `/api/studio/games/${made.id}/redo`, { kind: 'sound', name: 'catch', prompt: 'a soft bell, higher' }, w.creator);
   assert.equal(asked.status, 201);
@@ -342,7 +342,7 @@ test('a failed generation is tried again from the part that failed; the parts be
   const callsThen = w.models.calls.length;
 
   // Another creator's game, and a run that did not fail, cannot be sent again.
-  assert.equal((await w.call('POST', `/api/studio/games/${made.id}/retry`, {}, w.admin)).status, 404);
+  assert.equal((await w.call('POST', `/api/studio/games/${made.id}/retry`, {}, w.admin)).status, 403);
   bad = false;
   const again = await w.call('POST', `/api/studio/games/${made.id}/retry`, {}, w.creator);
   assert.equal(again.status, 200);
@@ -378,7 +378,7 @@ test('with "all by itself" off every step waits for the creator; a step that was
     assert.equal(b.flow.auto, false);
     // A waiting run is not taken up by itself, and nothing else can be asked of the game meanwhile.
     assert.equal(await w.worker.once(), false);
-    assert.equal((await w.call('POST', `/api/studio/games/${made.body.id}/flow`, { do: 'go' }, w.admin)).status, 404);
+    assert.equal((await w.call('POST', `/api/studio/games/${made.body.id}/flow`, { do: 'go' }, w.admin)).status, 403);
     assert.equal((await w.call('POST', `/api/studio/games/${made.body.id}/flow`, { do: 'go' }, w.creator)).status, 200);
   }
   assert.equal(await w.worker.once(), true);

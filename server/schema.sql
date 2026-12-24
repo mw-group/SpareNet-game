@@ -14,6 +14,8 @@ create table if not exists users (
   bio         text not null default '',
   -- A creator's own markup in percent, set by the company. Null means the site's markup applies.
   markup_percent integer,
+  -- For company accounts: 'ops' or 'finance'. Null on a company account means super admin.
+  admin_level text,
   created_at  text not null
 );
 

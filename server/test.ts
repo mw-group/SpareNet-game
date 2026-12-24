@@ -228,7 +228,7 @@ test('studio: idea to draft, review, listing, recommending, taking down', async 
   assert.deepEqual([edit.status, edit.body.version], [201, 2]);
   const hist = (await call('GET', `/api/studio/games/${id}/versions`, undefined, nova)).body;
   assert.deepEqual([hist.versions.length, hist.job.kind, hist.job.status], [2, 'edit', 'queued']);
-  assert.equal((await call('GET', `/api/studio/games/${id}/versions`, undefined, admin)).status, 404);
+  assert.equal((await call('GET', `/api/studio/games/${id}/versions`, undefined, admin)).status, 403);
 
   // Every prompt of the project is kept for the company: the creator's words, and what the pipeline sends to a model.
   await logPrompt(db, { gameId: id, userId: String((await db.get(`select owner_id from games where id = ?`, id))!.owner_id), version: 2, source: 'pipeline', step: 'planner', model: 'test-model', body: 'x'.repeat(100_050) });
@@ -663,7 +663,7 @@ test('top-up: closed without a payment service; with one the credit arrives once
   assert.equal((await credit()).balanceMicro, start);
   pay.refuse = false;
   // Someone else's payment, or an invented one, is not known.
-  assert.equal((await call('POST', '/api/studio/topup/confirm', { session }, await login('admin@dev.local'))).status, 404);
+  assert.equal((await call('POST', '/api/studio/topup/confirm', { session }, await login('admin@dev.local'))).status, 403);
   assert.equal((await call('POST', '/api/studio/topup/confirm', { session: 'cs_made_up' }, nova)).status, 404);
   r = await call('POST', '/api/studio/topup/confirm', { session }, nova);
   assert.deepEqual([r.body.paid, r.body.addedMicro, r.body.balanceMicro], [true, 12_500_000, start + 12_500_000]);
@@ -709,4 +709,79 @@ test('Stripe: the payment page is asked for in US cents, a paid page is read, a 
   assert.equal(await pay.notice!(payload, good, new Date(now.getTime() + 301_000)), null);
   const other = JSON.stringify({ type: 'charge.refunded', data: { object: { id: 'ch_1' } } });
   assert.equal(await pay.notice!(other, `t=${t},v1=${await noticeSignature('whsec_x', t, other)}`, now), null);
+});
+
+test('company accounts: three levels, each refused outside its own part; admins do not create and their plays do not count', async () => {
+  const { db, call, login } = await world();
+  const boss = await login('admin@dev.local'), nova = await login('nova@dev.local');
+  assert.equal((await call('GET', '/api/me', undefined, boss)).body.user.level, 'super');
+  // Only an account that exists and is not a creator can be given a level, and only by a super admin.
+  assert.equal((await call('POST', '/api/admin/admins', { email: 'nobody@dev.local', level: 'ops' }, boss)).status, 404);
+  assert.equal((await call('POST', '/api/admin/admins', { email: 'nova@dev.local', level: 'ops' }, boss)).status, 400);
+  assert.equal((await call('POST', '/api/admin/admins', { email: 'player@dev.local', level: 'super' }, boss)).status, 400);
+  assert.equal((await call('POST', '/api/admin/admins', { email: 'admin@dev.local', level: 'ops' }, boss)).status, 400);
+  await login('money@dev.local');
+  assert.equal((await call('POST', '/api/admin/admins', { email: 'player@dev.local', level: 'ops' }, boss)).status, 200);
+  assert.equal((await call('POST', '/api/admin/admins', { email: 'money@dev.local', level: 'finance' }, boss)).status, 200);
+  const ops = await login('player@dev.local'), money = await login('money@dev.local');
+  let r = await call('GET', '/api/me', undefined, ops);
+  assert.equal(r.body.user.level, 'ops');
+  assert.ok(r.body.user.parts.includes('games') && !r.body.user.parts.includes('vouchers') && !r.body.user.parts.includes('admins'));
+  // Operations: games and users, no money, no settings.
+  assert.equal((await call('GET', '/api/admin/games', undefined, ops)).status, 200);
+  assert.equal((await call('GET', '/api/admin/users', undefined, ops)).status, 200);
+  assert.equal((await call('GET', '/api/admin/vouchers', undefined, ops)).status, 403);
+  assert.equal((await call('GET', '/api/admin/usage', undefined, ops)).status, 403);
+  assert.equal((await call('GET', '/api/admin/settings', undefined, ops)).status, 403);
+  assert.equal((await call('GET', '/api/admin/admins', undefined, ops)).status, 403);
+  assert.equal((await call('GET', '/api/admin/log', undefined, ops)).status, 403);
+  assert.equal((await call('POST', '/api/admin/creators/dev-nova/markup', { percent: 50 }, ops)).status, 403);
+  r = await call('GET', '/api/admin/creators', undefined, ops);
+  assert.equal(r.body.creators.find((c: any) => c.id === 'dev-nova').credit_micro, null);
+  r = await call('GET', '/api/admin/dashboard?days=7', undefined, ops);
+  assert.equal(r.body.money, null);
+  assert.equal(r.body.people.newUsers.perDay.length, 7);
+  assert.equal(r.body.people.usersSoFar[6], r.body.people.totalUsers);
+  // Finance: money, no games.
+  assert.equal((await call('GET', '/api/admin/vouchers', undefined, money)).status, 200);
+  assert.equal((await call('GET', '/api/admin/games', undefined, money)).status, 403);
+  assert.equal((await call('GET', '/api/admin/users', undefined, money)).status, 403);
+  assert.equal((await call('POST', '/api/admin/creators/dev-nova/markup', { percent: 50 }, money)).status, 200);
+  r = await call('GET', '/api/admin/dashboard', undefined, money);
+  assert.equal(r.body.people, null);
+  assert.equal(r.body.days, 30);
+  assert.equal(r.body.money.usage.perDay.length, 30);
+  // The users list: search, paging, sorting.
+  r = await call('GET', '/api/admin/users?q=NOVA&size=20', undefined, boss);
+  assert.deepEqual(r.body.users.map((u: any) => u.email), ['nova@dev.local']);
+  r = await call('GET', '/api/admin/users?sort=email&dir=asc&role=admin', undefined, boss);
+  assert.deepEqual(r.body.users.map((u: any) => u.email), ['admin@dev.local', 'money@dev.local', 'player@dev.local']);
+  // A company account does not create, and trying a game is not a play.
+  assert.equal((await call('POST', '/api/studio/games', { prompt: 'a game about a cat and a ball of wool' }, boss)).status, 403);
+  await call('POST', '/api/games/meteor/play', {}, ops);
+  assert.equal(Number(((await db.get(`select plays from games where id = 'meteor'`)) as any).plays), 0);
+  await call('POST', '/api/games/meteor/play', {}, nova);
+  assert.equal(Number(((await db.get(`select plays from games where id = 'meteor'`)) as any).plays), 1);
+  // Taking the level away signs the account out and makes it a player again.
+  assert.equal((await call('POST', '/api/admin/admins/dev-admin/remove', {}, boss)).status, 400);
+  const opsId = (await call('GET', '/api/me', undefined, ops)).body.user.id;
+  assert.equal((await call('POST', `/api/admin/admins/${opsId}/remove`, {}, boss)).status, 200);
+  assert.equal((await call('GET', '/api/me', undefined, ops)).body.user, null);
+  assert.equal((await call('GET', '/api/admin/admins', undefined, boss)).body.admins.length, 2);
+});
+
+test('company accounts can be tied to the company addresses; the list cannot shut out the person saving it', async () => {
+  const { call, login } = await world({ ip: (req) => req.headers.get('x-test-ip') });
+  const from = (ip: string) => ({ 'x-test-ip': ip });
+  const boss = await login('admin@dev.local'), nova = await login('nova@dev.local');
+  assert.equal((await call('POST', '/api/admin/settings', { values: { admin_ips: '203.0.113.9' } }, boss, from('198.51.100.1'))).status, 400);
+  assert.equal((await call('POST', '/api/admin/settings', { values: { admin_ips: 'not an address' } }, boss, from('198.51.100.1'))).status, 400);
+  assert.equal((await call('POST', '/api/admin/settings', { values: { admin_ips: '198.51.100.1, 2001:DB8::1' } }, boss, from('198.51.100.1'))).status, 200);
+  assert.equal((await call('GET', '/api/admin/overview', undefined, boss, from('198.51.100.1'))).status, 200);
+  assert.equal((await call('GET', '/api/admin/overview', undefined, boss, from('2001:db8::1'))).status, 200);
+  // From elsewhere the session counts as signed out and signing in is refused. Other accounts are not touched.
+  assert.equal((await call('GET', '/api/admin/overview', undefined, boss, from('203.0.113.9'))).status, 401);
+  assert.equal((await call('GET', '/api/me', undefined, boss, from('203.0.113.9'))).body.user, null);
+  assert.equal((await call('POST', '/api/auth/dev-login', { email: 'admin@dev.local' }, undefined, from('203.0.113.9'))).status, 403);
+  assert.equal((await call('GET', '/api/me', undefined, nova, from('203.0.113.9'))).body.user.email, 'nova@dev.local');
 });
