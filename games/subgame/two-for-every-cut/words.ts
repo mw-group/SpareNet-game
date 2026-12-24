@@ -22,6 +22,7 @@ export const WORDS: Record<string, Line> = {
   resume: ['Go on', 'つづける', '接着剪'],
   toTitle: ['Front page', '最初の画面', '回封面'],
   paused: ['A short rest', 'ひと休み', '歇一会儿'],
+  alone: ['It grows by itself. Bring it to the shining pots.', 'ひとりでに伸びる。光る鉢まで連れていこう。', '它自己会长。带它长到发亮的花盆那里。'],
   first: ['One cut, two shoots. You don\'t get to pick one.', '切れば二本。片方だけ、とはいかない。', '剪一刀长两枝，不能只要一枝。'],
   tapTip: ['Tap the shoot to see. Tap it again to cut.', '枝先にふれると先が見える。もう一度で切る。', '点枝头看看会怎样，再点一次就剪。'],
   keyTip: ['Left and right choose. Space cuts, Enter lets it grow.', '左右でえらぶ。スペースで切る、エンターで伸ばす。', '左右键挑枝头，空格剪，回车由它长。'],

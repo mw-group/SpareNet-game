@@ -49,7 +49,7 @@ export function play(s: Stage, data: unknown): void {
   let heads: Actor[] = [], drop: Actor | null = null, kudzuHead: Actor | null = null;
   const showHeads = (): void => {
     for (const a of heads) a.kill();
-    heads = g.tips.map((t, i) => { const [x, y] = tipAt(v, g, i); return s.pic(g.lives(t) ? 'tip' : 'tip-shut', x, y, 18, { w: 58 * k, angle: angleOf(t.d) }); });
+    heads = g.tips.map((t, i) => { const [x, y] = tipAt(v, g, i); return s.pic(g.lives(t) ? 'tip' : 'tip-shut', x, y, 18, { w: 82 * k, angle: angleOf(t.d) }); });
     const n = g.next();
     if (n >= 0) { const [x, y] = tipAt(v, g, n); drop ??= s.pic('drop', x, y, 19, { w: 24 * Math.max(0.8, k) }); drop.visible = true; drop.x = x + 8 * k; drop.y = y - 26 * k; } else if (drop) drop.visible = false;
     if (g.kudzu) { const [x, y] = v.xy(g.kudzu.x, g.kudzu.y); kudzuHead ??= s.pic('tip-kudzu', x, y, 13, { w: 62 * k }); kudzuHead.x = x + DX[g.kudzu.d] * 14 * k; kudzuHead.y = y + DY[g.kudzu.d] * 14 * k; kudzuHead.angle = angleOf(g.kudzu.d); }
@@ -211,7 +211,7 @@ export function play(s: Stage, data: unknown): void {
     plants.redraw(plants.segs.length);
     // The heads as they stand after the cut and before growing.
     for (const h of heads) h.kill(); heads = [];
-    heads = before.tips.map((t, i) => { const [x, y] = tipAt(v, before, i); return s.pic(before.lives(t) ? 'tip' : 'tip-shut', x, y, 18, { w: 58 * k, angle: angleOf(t.d) }); });
+    heads = before.tips.map((t, i) => { const [x, y] = tipAt(v, before, i); return s.pic(before.lives(t) ? 'tip' : 'tip-shut', x, y, 18, { w: 82 * k, angle: angleOf(t.d) }); });
     if (drop) drop.visible = false;
     for (const q of log) {
       const grey = q.kind === 'kudzu', up = q.kind === 'kudzu' ? greySeg : tipSeg[q.tip];
@@ -341,9 +341,10 @@ export function play(s: Stage, data: unknown): void {
       const h = new Garden(l); let n = 0; for (const c of l.way) { const a = wayAct(c); if (a && 'cut' in a) { const t = h.tips[a.cut], [x, y] = v.xy(t.x, t.y); s.pic('cat', x + v.cell * 0.62, y + 10 * k, 20, { w: 62 * k }); break; } h.play(a); n++; }
       hear(ctx, 'meow', { volume: 0.6 }); tell(2, s.say('catTip') + (n ? ' ' + s.say('catWait', n) : ''), 9);
     } else if (!d.past && index === 0) {
-      // The very first wall: a hand shows the one thing to touch, until it is touched.
+      // The very first wall: it grows once by itself, then a hand shows the one thing to touch, until it is touched.
+      tell(0, s.say('alone'), 3); await s.wait(1.2); await act(null);
       const [hx, hy] = tipAt(v, g, 0), hand = s.pic('hand', hx + 6, hy - 58, 32, { w: 96 });
-      s.each(() => { if (!hand.alive) return; const t = (s.now % 1.4) / 1.4, q = t < 0.3 ? t / 0.3 : t < 0.5 ? 1 : 1 - (t - 0.5) * 2; hand.x = hx + 26 - 20 * q; hand.y = hy - 84 + 26 * q; if (pick >= 0 || acts.length) hand.kill(); });
+      s.each(() => { if (!hand.alive) return; const t = (s.now % 1.4) / 1.4, q = t < 0.3 ? t / 0.3 : t < 0.5 ? 1 : 1 - (t - 0.5) * 2; hand.x = hx + 26 - 20 * q; hand.y = hy - 84 + 26 * q; if (pick >= 0 || acts.length > 1) hand.kill(); });
       tell(0, s.say('first'), 6); await s.wait(5.5); if (acts.length < 2) tell(1, s.say(s.ctx.input.device === 'touch' ? 'tapTip' : s.ctx.input.device === 'pad' ? 'padTip' : 'keyTip'), 9); }
     else if (!d.past && LESSONS[index + 1]) tell(LESSONS[index + 1][0], LESSONS[index + 1][1][s.lang], 8);
   };

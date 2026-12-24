@@ -22,7 +22,7 @@ export const nextWall = (s: Saved): number => { for (let i = 0; i < 24; i++) if 
 // ───────── A wall and what hangs on it ─────────
 export class WallView {
   readonly cell: number; readonly x0: number; readonly y0: number;
-  readonly pots = new Map<number, Actor>(); readonly panes = new Map<number, Actor>(); readonly flowers = new Map<number, Actor>();
+  readonly pots = new Map<number, Actor>(); readonly panes = new Map<number, Actor>(); readonly flowers = new Map<number, Actor>(); readonly halos = new Map<number, Actor>();
   constructor(readonly s: Stage, readonly w: number, readonly h: number, cy: number, maxW: number, maxH: number) {
     this.cell = Math.min(maxW / w, maxH / h, 88);
     this.x0 = -w * this.cell / 2; this.y0 = cy - h * this.cell / 2;
@@ -36,6 +36,8 @@ export class WallView {
   furnish(l: Wall, glaze: number): void {
     const k = this.cell / 100;
     for (const c of l.stones) { const [x, y] = this.at(c); this.s.pic('stone', x, y, 6, { w: 100 * k }); }
+    // What the player wants stands in light: the pots glow, one after the other a little more.
+    l.pots.forEach((c, i) => { const [x, y] = this.at(c), g = this.s.pic('goal', x, y, 7, { w: 210 * k }); this.halos.set(c, g); this.s.each(() => { if (g.alive) g.alpha = 0.78 + 0.22 * Math.sin(this.s.now * 2.2 - i); }); });
     for (const c of l.windows) { const [x, y] = this.at(c); this.panes.set(c, this.s.pic('pane', x, y, 14, { w: 104 * k })); }
     for (const c of l.pots) { const [x, y] = this.at(c); this.pots.set(c, this.s.pic('pot-' + glaze, x, y - 4 * k, 15, { w: 92 * k })); }
     const [rx, ry] = this.xy(l.w >> 1, 0);

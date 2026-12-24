@@ -240,6 +240,7 @@ export const ART: Record<string, Art> = {
     s.put(all(720, 1280), (x, y) => [255, 246, 220, 0.2 * smooth((y / 900 - x / 700) + 0.4)], { mode: 'atop' });
     s.put(box(0, -640, 760, 120), wash(C.soil, { size: 50 })); s.put(box(0, -578, 760, 20), C.leaf, { soft: 12, alpha: 0.5 }); s.grain(0.03);
   } },
+  goal: { w: 210, h: 210, k: 1, draw: (s) => { s.put(circle(0, 0, 104), glow(0, 0, 100, '#fff6c8', '#fff0a800')); s.put(circle(0, 0, 58), '#fffbe0', { soft: 26, alpha: 0.7 }); } },
   pane: { w: 104, h: 104, draw: (s) => pane(s, 0) },
   'pane-lit': { w: 104, h: 104, draw: (s) => pane(s, 1) },
   shutter: { w: 104, h: 104, draw: (s) => { shade(s, box(0, 0, 88, 84, 7), 2, -4, 0.35, 5); for (const q of [-1, 1]) { const f = box(q * 21, 1, 41, 80, 4); brush(s, f, wash('#8da39a', { size: 18, rim: 4 })); for (let y = -30; y < 36; y += 9) s.put(box(q * 21, y, 31, 3, 1), C.ink, { alpha: 0.28 }); } brush(s, box(0, -43, 96, 9, 4), '#e6cfae'); } },
