@@ -1,0 +1,131 @@
+{
+  "en": {
+    "goal": "Cross the mountain by wearing the right face at the right moment, and let four old grudges do the fighting.",
+    "steps": [
+      "Ox hates crow, crow hates monkey, monkey hates otter, otter hates ox.",
+      "Wear a face and that clan follows you. Lead them close to the ones they hate, or to whoever is after you.",
+      "The clan that hates your face comes for you. With your own face everybody does, but only then can you swing the stick.",
+      "A face worn too long sticks for six seconds. Take it off in time.",
+      "Clear three fields and walk through the gate. Friends who are still with you bring twice the pinecones and get a seat at the long table.",
+      "At the crossroads look at the signpost, choose two faces, and spend pinecones on carving, lacquer or legs."
+    ],
+    "controls": [
+      {
+        "input": "Left side: drag",
+        "does": "Walk"
+      },
+      {
+        "input": "Two round buttons",
+        "does": "Put on face one or two; again to take it off"
+      },
+      {
+        "input": "Large button",
+        "does": "Stick, or the move of the face you wear"
+      },
+      {
+        "input": "Arrows or WASD",
+        "does": "Walk"
+      },
+      {
+        "input": "Z, X, C or Space, Esc",
+        "does": "Face one, face two, act, pause"
+      },
+      {
+        "input": "Gamepad: stick, X, B, A, Start",
+        "does": "Walk, face one, face two, act, pause"
+      }
+    ],
+    "tips": [
+      "Change faces just before a blow and it hits air; the other one stands puzzled for two seconds.",
+      "Your friends sit down when you stand still for two seconds.",
+      "The Big Bull never touches an ox. That does not help you.",
+      "If you are stuck, take two other faces, or lead more people home from an earlier stretch."
+    ]
+  },
+  "ja": {
+    "goal": "いま誰の顔でいるかをえらび、四つの家の古い恨みに働いてもらって、山をこえよう。",
+    "steps": [
+      "牛は烏を、烏は猿を、猿は獺を、獺は牛を恨んでいます。",
+      "顔をかぶると、その一族がついてきます。恨む相手や、追ってくる相手のそばへ連れていきましょう。",
+      "かぶった顔を恨む一族は、こちらへ向かってきます。素顔だと全員に追われますが、棒をふれるのは素顔のときだけです。",
+      "長くかぶると、顔が六秒はずれなくなります。早めにはずしましょう。",
+      "三つの空き地をかたづけて門を出ます。最後までいっしょの仲間は、松ぼっくりを倍くれて、長い食卓の席につきます。",
+      "辻では立て札を見て顔を二つえらび、松ぼっくりで彫り、漆、足腰をきたえます。"
+    ],
+    "controls": [
+      {
+        "input": "画面の左をなぞる",
+        "does": "歩く"
+      },
+      {
+        "input": "丸いボタン二つ",
+        "does": "顔をかぶる。もう一度押すとはずす"
+      },
+      {
+        "input": "大きいボタン",
+        "does": "棒をふる。顔があるときは、その顔の動作"
+      },
+      {
+        "input": "矢印キー、WASD",
+        "does": "歩く"
+      },
+      {
+        "input": "Z、X、C かスペース、Esc",
+        "does": "一つめの顔、二つめの顔、動作、ひと休み"
+      },
+      {
+        "input": "ゲームパッド：スティック、X、B、A、Start",
+        "does": "歩く、一つめの顔、二つめの顔、動作、ひと休み"
+      }
+    ],
+    "tips": [
+      "なぐられる直前に顔を替えると空ぶりし、相手は二秒とまどいます。",
+      "二秒立ちどまると、仲間はすわってしまいます。",
+      "大牛は、牛の顔には手を出しません。でも、それだけでは勝てません。",
+      "行きづまったら、別の顔を二つ持っていくか、前の道でもっと多くの人を連れて帰りましょう。"
+    ]
+  },
+  "zh": {
+    "goal": "看准时候换脸，让四家的旧仇替你打架，翻过这座山。",
+    "steps": [
+      "牛恨鸦，鸦恨猴，猴恨獭，獭恨牛。",
+      "戴上哪家的脸，哪家就跟着你走。带他们走近仇家，或者走近追你的人。",
+      "恨这张脸的那家会来追你。露着真脸谁都追你，可也只有这时候才能挥棍子。",
+      "一张脸戴太久会粘住六秒，要早点摘。",
+      "清完三片空地，走出栅门。一直跟着你的同伴给双份松果，还会坐上村口的长桌。",
+      "在路口先看木牌，挑两张脸，再用松果练雕工、上漆、练腿脚。"
+    ],
+    "controls": [
+      {
+        "input": "左边拖动",
+        "does": "走路"
+      },
+      {
+        "input": "两个圆按钮",
+        "does": "戴上第一张、第二张脸，再按一次摘下"
+      },
+      {
+        "input": "大按钮",
+        "does": "挥棍子；戴着脸时，是那一家的动作"
+      },
+      {
+        "input": "方向键或 WASD",
+        "does": "走路"
+      },
+      {
+        "input": "Z、X、C 或空格、Esc",
+        "does": "第一张脸、第二张脸、动手、歇一会儿"
+      },
+      {
+        "input": "手柄：摇杆、X、B、A、Start",
+        "does": "走路、第一张脸、第二张脸、动手、歇一会儿"
+      }
+    ],
+    "tips": [
+      "对方出手前一刻换脸，那一下就打空，他还要愣两秒。",
+      "你站着两秒不动，同伴就坐下了。",
+      "大牛公不打牛。可光戴牛脸也赢不了他。",
+      "走不过去，就换两张脸再去，或者回前面的路多带几个人回家。"
+    ]
+  }
+}

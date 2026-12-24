@@ -1,0 +1,254 @@
+{
+  "title": "Whose Face Today",
+  "zh": "今天戴谁的脸",
+  "game": "A cartoon action game seen from above. Four clans in animal masks hate each other in a ring. A small child puts on the mask of one clan: those people follow the child and rush at whoever they hate, while the clan that hates them comes running. The skill is to change faces at the right moment. Whoever is beaten just loses the mask and turns back into a villager.",
+  "player": "Anybody from ten up, on a phone, for three minutes at a time.",
+  "mood": "A village quarrel in which nobody remembers how it began: loud, comic, warm at heart.",
+  "music": [
+    {
+      "name": "low",
+      "seconds": 37,
+      "what": "The lower half of the mountain: a light-footed tune with a hop in it that one can run to for three minutes without tiring. It must leave room for many small wooden knocks and loop without a seam.",
+      "zh": "山下六段"
+    },
+    {
+      "name": "high",
+      "seconds": 42,
+      "what": "The upper half, near the tree line and in the fog: the same people, but fewer notes, a little uneasy, still walking. Loops without a seam.",
+      "zh": "山上六段"
+    }
+  ],
+  "effects": [
+    {
+      "name": "tap",
+      "seconds": 0.08,
+      "often": "on every button",
+      "what": "You touch a wooden button.",
+      "zh": "按钮"
+    },
+    {
+      "name": "move",
+      "seconds": 0.05,
+      "often": "many times in a row with keys",
+      "what": "The frame moves on by one place. Hardly there.",
+      "zh": "选框移动"
+    },
+    {
+      "name": "no",
+      "seconds": 0.24,
+      "often": "seldom",
+      "what": "Not enough pinecones. Kind, no buzzer.",
+      "zh": "不够"
+    },
+    {
+      "name": "buy",
+      "seconds": 0.7,
+      "often": "every few minutes",
+      "what": "The mask maker has carved something better.",
+      "zh": "买下"
+    },
+    {
+      "name": "hit",
+      "seconds": 0.25,
+      "often": "up to four times a second",
+      "what": "A soft wooden knock on somebody in a costume. Comic, never painful.",
+      "zh": "打中"
+    },
+    {
+      "name": "ouch",
+      "seconds": 0.24,
+      "often": "a few times a minute",
+      "what": "The child is hit: dull, short.",
+      "zh": "挨打"
+    },
+    {
+      "name": "mask",
+      "seconds": 0.6,
+      "often": "about ten times a minute",
+      "what": "A wooden mask is knocked off, spins and lands. The reward of the game.",
+      "zh": "面具落地"
+    },
+    {
+      "name": "lost",
+      "seconds": 0.7,
+      "often": "a few times a minute",
+      "what": "One of my friends is beaten and gone.",
+      "zh": "同伴倒下"
+    },
+    {
+      "name": "cone",
+      "seconds": 0.2,
+      "often": "about ten times a minute",
+      "what": "A pinecone falls into the bag.",
+      "zh": "松果"
+    },
+    {
+      "name": "off",
+      "seconds": 0.4,
+      "often": "several times a minute",
+      "what": "I take the mask off, there is my own face.",
+      "zh": "摘下脸"
+    },
+    {
+      "name": "on-ox",
+      "seconds": 0.7,
+      "often": "several times a minute",
+      "what": "I put on the ox: a clack of wood and a short low ox voice.",
+      "zh": "戴牛脸"
+    },
+    {
+      "name": "on-crow",
+      "seconds": 0.7,
+      "often": "several times a minute",
+      "what": "I put on the crow: a clack and one rough caw.",
+      "zh": "戴鸦脸"
+    },
+    {
+      "name": "on-ape",
+      "seconds": 0.7,
+      "often": "several times a minute",
+      "what": "I put on the monkey: a clack and a quick double hoot.",
+      "zh": "戴猴脸"
+    },
+    {
+      "name": "on-otter",
+      "seconds": 0.7,
+      "often": "several times a minute",
+      "what": "I put on the otter: a clack and a small high chirp.",
+      "zh": "戴獭脸"
+    },
+    {
+      "name": "got",
+      "seconds": 1.6,
+      "often": "seldom",
+      "what": "A new face is mine.",
+      "zh": "得到新脸"
+    },
+    {
+      "name": "miss",
+      "seconds": 0.5,
+      "often": "now and then",
+      "what": "I changed faces in the last moment and the blow stops in mid-air: \"Family?\"",
+      "zh": "翻脸"
+    },
+    {
+      "name": "stuck",
+      "seconds": 0.5,
+      "often": "now and then",
+      "what": "The mask will not come off.",
+      "zh": "粘住"
+    },
+    {
+      "name": "come",
+      "seconds": 0.6,
+      "often": "now and then",
+      "what": "Two people at the edge have heard about me and come.",
+      "zh": "场边来人"
+    },
+    {
+      "name": "act-ox",
+      "seconds": 0.8,
+      "often": "every five seconds",
+      "what": "I stamp, and all my oxen charge. The strongest sound.",
+      "zh": "牛跺脚"
+    },
+    {
+      "name": "act-crow",
+      "seconds": 0.35,
+      "often": "every four seconds",
+      "what": "I call and the flock dives.",
+      "zh": "鸦俯冲"
+    },
+    {
+      "name": "act-ape",
+      "seconds": 0.4,
+      "often": "every three seconds",
+      "what": "I throw a fruit.",
+      "zh": "猴扔果子"
+    },
+    {
+      "name": "act-otter",
+      "seconds": 0.55,
+      "often": "every four seconds",
+      "what": "I splash water over the ground.",
+      "zh": "獭泼水"
+    },
+    {
+      "name": "swing",
+      "seconds": 0.2,
+      "often": "once a second at times",
+      "what": "The stick cuts the air.",
+      "zh": "挥棍"
+    },
+    {
+      "name": "throw",
+      "seconds": 0.16,
+      "often": "many times a minute",
+      "what": "Somebody throws something small.",
+      "zh": "扔东西"
+    },
+    {
+      "name": "open",
+      "seconds": 1.4,
+      "often": "three times per trip",
+      "what": "The field is clear, the wooden gate opens.",
+      "zh": "栅门开"
+    },
+    {
+      "name": "gate",
+      "seconds": 0.7,
+      "often": "twice per trip",
+      "what": "A few steps into the next field.",
+      "zh": "走进下一片"
+    },
+    {
+      "name": "down",
+      "seconds": 1.1,
+      "often": "seldom",
+      "what": "The child sits down, tired. Not sad.",
+      "zh": "倒下"
+    },
+    {
+      "name": "steal",
+      "seconds": 0.6,
+      "often": "seldom",
+      "what": "Somebody has taken my face.",
+      "zh": "脸被偷"
+    },
+    {
+      "name": "crash",
+      "seconds": 1.2,
+      "often": "seldom",
+      "what": "A bridge post breaks.",
+      "zh": "桥柱断"
+    },
+    {
+      "name": "flood",
+      "seconds": 2.6,
+      "often": "seldom",
+      "what": "The sluice opens and a wave runs across the field.",
+      "zh": "放水"
+    },
+    {
+      "name": "crowd",
+      "seconds": 2.0,
+      "often": "twice in the game",
+      "what": "A whole village arrives, all talking.",
+      "zh": "村民来了"
+    },
+    {
+      "name": "home",
+      "seconds": 2.4,
+      "often": "every three minutes",
+      "what": "We are home, the masks come off.",
+      "zh": "到家"
+    },
+    {
+      "name": "fan",
+      "seconds": 1.1,
+      "often": "seldom",
+      "what": "A villager fans the child awake.",
+      "zh": "扇扇子"
+    }
+  ]
+}

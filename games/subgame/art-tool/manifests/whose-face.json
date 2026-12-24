@@ -1,0 +1,1119 @@
+{
+  "style": "Style: a bold flat cartoon, like cut-out poster shapes: one thick dark violet-black outline of even weight, flat colours with a single darker shape for the shade, no gradients, no texture. Few strong colours: lacquer red, ink blue, golden yellow, teal, cream white, warm wood brown, dark violet-black line. Funny, a little cross, never scary; nobody is hurt, no blood. No text, no letters, no numbers, no logo, no signature.",
+  "items": [
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A mountain at sunset in flat bold cut-out shapes: rows of wine red, violet and deep blue hills under an orange sky with a big pale sun. In front a small child in a white shirt with a red belt holds a carved red ox mask half in front of the face and grins; behind the child three people in ox costumes run forward cheerfully, on the other side a flock of people in crow costumes stops short in surprise. A yellow monkey mask and a teal otter mask hang on a wooden post."
+    },
+    {
+      "name": "title",
+      "file": "assets/img/title.png",
+      "size": [
+        1440,
+        2560
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "The first picture of a portrait game: layered hills at sunset, wine red, violet, deep blue, a big pale sun in the upper middle, a few pointed dark pines at both edges, a pale path that winds from the lower edge to the middle. The upper quarter is calm sky for a title."
+    },
+    {
+      "name": "ground-grass",
+      "file": "assets/img/ground-grass.png",
+      "size": [
+        2240,
+        2880
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "The ground of a play field seen from straight above, 14 by 18 metres: a grassy pass, light green, with a pale path. Large calm flat shapes, low contrast, because figures walk on it; a path runs from the lower middle to the upper middle. Along the upper edge a dark band with an opening of 3 metres in the middle for a gate. No objects one could bump into."
+    },
+    {
+      "name": "ground-straw",
+      "file": "assets/img/ground-straw.png",
+      "size": [
+        2240,
+        2880
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "The ground of a play field seen from straight above, 14 by 18 metres: a threshing floor of beaten pale earth with straw. Large calm flat shapes, low contrast, because figures walk on it; a path runs from the lower middle to the upper middle. Along the upper edge a dark band with an opening of 3 metres in the middle for a gate. No objects one could bump into."
+    },
+    {
+      "name": "ground-orchard",
+      "file": "assets/img/ground-orchard.png",
+      "size": [
+        2240,
+        2880
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "The ground of a play field seen from straight above, 14 by 18 metres: an orchard floor, warm green with fallen leaves and a few fruits. Large calm flat shapes, low contrast, because figures walk on it; a path runs from the lower middle to the upper middle. Along the upper edge a dark band with an opening of 3 metres in the middle for a gate. No objects one could bump into."
+    },
+    {
+      "name": "ground-bridge",
+      "file": "assets/img/ground-bridge.png",
+      "size": [
+        2240,
+        2880
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "The ground of a play field seen from straight above, 14 by 18 metres: the wide planks of an old wooden bridge, water at the lower edge. Large calm flat shapes, low contrast, because figures walk on it; a path runs from the lower middle to the upper middle. Along the upper edge a dark band with an opening of 3 metres in the middle for a gate. No objects one could bump into."
+    },
+    {
+      "name": "ground-pool",
+      "file": "assets/img/ground-pool.png",
+      "size": [
+        2240,
+        2880
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "The ground of a play field seen from straight above, 14 by 18 metres: a green shore with a round pool in the upper left. Large calm flat shapes, low contrast, because figures walk on it; a path runs from the lower middle to the upper middle. Along the upper edge a dark band with an opening of 3 metres in the middle for a gate. No objects one could bump into."
+    },
+    {
+      "name": "ground-market",
+      "file": "assets/img/ground-market.png",
+      "size": [
+        2240,
+        2880
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "The ground of a play field seen from straight above, 14 by 18 metres: the worn paving of a village market, pale terracotta. Large calm flat shapes, low contrast, because figures walk on it; a path runs from the lower middle to the upper middle. Along the upper edge a dark band with an opening of 3 metres in the middle for a gate. No objects one could bump into."
+    },
+    {
+      "name": "ground-cliff",
+      "file": "assets/img/ground-cliff.png",
+      "size": [
+        2240,
+        2880
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "The ground of a play field seen from straight above, 14 by 18 metres: pale grey rock with feathers. Large calm flat shapes, low contrast, because figures walk on it; a path runs from the lower middle to the upper middle. Along the upper edge a dark band with an opening of 3 metres in the middle for a gate. No objects one could bump into."
+    },
+    {
+      "name": "ground-stage",
+      "file": "assets/img/ground-stage.png",
+      "size": [
+        2240,
+        2880
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "The ground of a play field seen from straight above, 14 by 18 metres: the violet boards of an open-air theatre stage with lanterns at the edge. Large calm flat shapes, low contrast, because figures walk on it; a path runs from the lower middle to the upper middle. Along the upper edge a dark band with an opening of 3 metres in the middle for a gate. No objects one could bump into."
+    },
+    {
+      "name": "ground-ditch",
+      "file": "assets/img/ground-ditch.png",
+      "size": [
+        2240,
+        2880
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "The ground of a play field seen from straight above, 14 by 18 metres: damp dark green earth with a dry stone ditch across the middle. Large calm flat shapes, low contrast, because figures walk on it; a path runs from the lower middle to the upper middle. Along the upper edge a dark band with an opening of 3 metres in the middle for a gate. No objects one could bump into."
+    },
+    {
+      "name": "ground-graves",
+      "file": "assets/img/ground-graves.png",
+      "size": [
+        2240,
+        2880
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "The ground of a play field seen from straight above, 14 by 18 metres: a quiet bluish meadow with old mounds. Large calm flat shapes, low contrast, because figures walk on it; a path runs from the lower middle to the upper middle. Along the upper edge a dark band with an opening of 3 metres in the middle for a gate. No objects one could bump into."
+    },
+    {
+      "name": "ground-fog",
+      "file": "assets/img/ground-fog.png",
+      "size": [
+        2240,
+        2880
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "The ground of a play field seen from straight above, 14 by 18 metres: a mountain top, pale blue-green, foggy. Large calm flat shapes, low contrast, because figures walk on it; a path runs from the lower middle to the upper middle. Along the upper edge a dark band with an opening of 3 metres in the middle for a gate. No objects one could bump into."
+    },
+    {
+      "name": "ground-summit",
+      "file": "assets/img/ground-summit.png",
+      "size": [
+        2240,
+        2880
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "The ground of a play field seen from straight above, 14 by 18 metres: the village square before a feast, warm orange. Large calm flat shapes, low contrast, because figures walk on it; a path runs from the lower middle to the upper middle. Along the upper edge a dark band with an opening of 3 metres in the middle for a gate. No objects one could bump into."
+    },
+    {
+      "name": "me",
+      "file": "assets/img/me.png",
+      "size": [
+        384,
+        470
+      ],
+      "transparent": true,
+      "prompt": "Whole figure from the front, seen slightly from above, standing, feet at the lower edge, both feet visible, no ground shadow. The body of a child of eight without a head: white shirt, dark red belt, bare knees, sandals; the neck ends at 60 percent of the height, because a face is laid on top."
+    },
+    {
+      "name": "me-up",
+      "file": "assets/img/me-up.png",
+      "size": [
+        384,
+        470
+      ],
+      "transparent": true,
+      "prompt": "The same body, both arms lifted to strike."
+    },
+    {
+      "name": "ox",
+      "file": "assets/img/ox.png",
+      "size": [
+        340,
+        360
+      ],
+      "transparent": true,
+      "prompt": "Whole figure from the front, seen slightly from above, standing, feet at the lower edge, both feet visible, no ground shadow. A villager dressed as an ox: broad and square, a heavy head with two pale horns, a white blaze, a pink muzzle, a heavy red coat with a pale belt. Main colour brick red. Funny, a little cross."
+    },
+    {
+      "name": "ox-up",
+      "file": "assets/img/ox-up.png",
+      "size": [
+        340,
+        360
+      ],
+      "transparent": true,
+      "prompt": "The same ox person, both arms lifted, about to strike, mouth open."
+    },
+    {
+      "name": "elder-ox",
+      "file": "assets/img/elder-ox.png",
+      "size": [
+        450,
+        480
+      ],
+      "transparent": true,
+      "prompt": "Whole figure from the front, seen slightly from above, standing, feet at the lower edge, both feet visible, no ground shadow. An old and important villager dressed as an ox: broad and square, a heavy head with two pale horns, a white blaze, a pink muzzle, a heavy red coat with a pale belt, with a small golden crown and long white eyebrows. Main colour brick red."
+    },
+    {
+      "name": "elder-ox-up",
+      "file": "assets/img/elder-ox-up.png",
+      "size": [
+        450,
+        480
+      ],
+      "transparent": true,
+      "prompt": "The same old ox, both arms lifted."
+    },
+    {
+      "name": "folk-ox",
+      "file": "assets/img/folk-ox.png",
+      "size": [
+        300,
+        375
+      ],
+      "transparent": true,
+      "prompt": "Whole figure from the front, seen slightly from above, standing, feet at the lower edge, both feet visible, no ground shadow. A villager without a mask: farmer in a pale blue jacket with a pointed straw hat, relieved, smiling."
+    },
+    {
+      "name": "face-ox",
+      "file": "assets/img/face-ox.png",
+      "size": [
+        312,
+        312
+      ],
+      "transparent": true,
+      "prompt": "A carved and lacquered wooden mask of an ox from the front, main colour brick red, bold simple shapes, clear at 40 pixels."
+    },
+    {
+      "name": "crow",
+      "file": "assets/img/crow.png",
+      "size": [
+        340,
+        360
+      ],
+      "transparent": true,
+      "prompt": "Whole figure from the front, seen slightly from above, standing, feet at the lower edge, both feet visible, no ground shadow. A villager dressed as an crow: small and pointed, ruffled feathers on the head, an orange beak, big round pale eyes, a dark blue feather cape with a lighter hem. Main colour ink blue. Funny, a little cross."
+    },
+    {
+      "name": "crow-up",
+      "file": "assets/img/crow-up.png",
+      "size": [
+        340,
+        360
+      ],
+      "transparent": true,
+      "prompt": "The same crow person, both arms lifted, about to strike, mouth open."
+    },
+    {
+      "name": "elder-crow",
+      "file": "assets/img/elder-crow.png",
+      "size": [
+        450,
+        480
+      ],
+      "transparent": true,
+      "prompt": "Whole figure from the front, seen slightly from above, standing, feet at the lower edge, both feet visible, no ground shadow. An old and important villager dressed as an crow: small and pointed, ruffled feathers on the head, an orange beak, big round pale eyes, a dark blue feather cape with a lighter hem, with a small golden crown and long white eyebrows. Main colour ink blue."
+    },
+    {
+      "name": "elder-crow-up",
+      "file": "assets/img/elder-crow-up.png",
+      "size": [
+        450,
+        480
+      ],
+      "transparent": true,
+      "prompt": "The same old crow, both arms lifted."
+    },
+    {
+      "name": "folk-crow",
+      "file": "assets/img/folk-crow.png",
+      "size": [
+        300,
+        375
+      ],
+      "transparent": true,
+      "prompt": "Whole figure from the front, seen slightly from above, standing, feet at the lower edge, both feet visible, no ground shadow. A villager without a mask: woman in a mauve jacket, hair in a bun, relieved, smiling."
+    },
+    {
+      "name": "face-crow",
+      "file": "assets/img/face-crow.png",
+      "size": [
+        312,
+        312
+      ],
+      "transparent": true,
+      "prompt": "A carved and lacquered wooden mask of an crow from the front, main colour ink blue, bold simple shapes, clear at 40 pixels."
+    },
+    {
+      "name": "ape",
+      "file": "assets/img/ape.png",
+      "size": [
+        340,
+        360
+      ],
+      "transparent": true,
+      "prompt": "Whole figure from the front, seen slightly from above, standing, feet at the lower edge, both feet visible, no ground shadow. A villager dressed as an monkey: round, large round ears, a pale face, a golden wrap with a pale belly. Main colour golden yellow. Funny, a little cross."
+    },
+    {
+      "name": "ape-up",
+      "file": "assets/img/ape-up.png",
+      "size": [
+        340,
+        360
+      ],
+      "transparent": true,
+      "prompt": "The same monkey person, both arms lifted, about to strike, mouth open."
+    },
+    {
+      "name": "elder-ape",
+      "file": "assets/img/elder-ape.png",
+      "size": [
+        450,
+        480
+      ],
+      "transparent": true,
+      "prompt": "Whole figure from the front, seen slightly from above, standing, feet at the lower edge, both feet visible, no ground shadow. An old and important villager dressed as an monkey: round, large round ears, a pale face, a golden wrap with a pale belly, with a small golden crown and long white eyebrows. Main colour golden yellow."
+    },
+    {
+      "name": "elder-ape-up",
+      "file": "assets/img/elder-ape-up.png",
+      "size": [
+        450,
+        480
+      ],
+      "transparent": true,
+      "prompt": "The same old monkey, both arms lifted."
+    },
+    {
+      "name": "folk-ape",
+      "file": "assets/img/folk-ape.png",
+      "size": [
+        300,
+        375
+      ],
+      "transparent": true,
+      "prompt": "Whole figure from the front, seen slightly from above, standing, feet at the lower edge, both feet visible, no ground shadow. A villager without a mask: young man in a light green jacket with a headband, relieved, smiling."
+    },
+    {
+      "name": "face-ape",
+      "file": "assets/img/face-ape.png",
+      "size": [
+        312,
+        312
+      ],
+      "transparent": true,
+      "prompt": "A carved and lacquered wooden mask of an monkey from the front, main colour golden yellow, bold simple shapes, clear at 40 pixels."
+    },
+    {
+      "name": "otter",
+      "file": "assets/img/otter.png",
+      "size": [
+        340,
+        360
+      ],
+      "transparent": true,
+      "prompt": "Whole figure from the front, seen slightly from above, standing, feet at the lower edge, both feet visible, no ground shadow. A villager dressed as an otter: long and slim, small ears, white whiskers, a pale muzzle, a teal jacket with a lighter hem and a long tail. Main colour teal. Funny, a little cross."
+    },
+    {
+      "name": "otter-up",
+      "file": "assets/img/otter-up.png",
+      "size": [
+        340,
+        360
+      ],
+      "transparent": true,
+      "prompt": "The same otter person, both arms lifted, about to strike, mouth open."
+    },
+    {
+      "name": "elder-otter",
+      "file": "assets/img/elder-otter.png",
+      "size": [
+        450,
+        480
+      ],
+      "transparent": true,
+      "prompt": "Whole figure from the front, seen slightly from above, standing, feet at the lower edge, both feet visible, no ground shadow. An old and important villager dressed as an otter: long and slim, small ears, white whiskers, a pale muzzle, a teal jacket with a lighter hem and a long tail, with a small golden crown and long white eyebrows. Main colour teal."
+    },
+    {
+      "name": "elder-otter-up",
+      "file": "assets/img/elder-otter-up.png",
+      "size": [
+        450,
+        480
+      ],
+      "transparent": true,
+      "prompt": "The same old otter, both arms lifted."
+    },
+    {
+      "name": "folk-otter",
+      "file": "assets/img/folk-otter.png",
+      "size": [
+        300,
+        375
+      ],
+      "transparent": true,
+      "prompt": "Whole figure from the front, seen slightly from above, standing, feet at the lower edge, both feet visible, no ground shadow. A villager without a mask: old man in an ochre jacket, grey beard, relieved, smiling."
+    },
+    {
+      "name": "face-otter",
+      "file": "assets/img/face-otter.png",
+      "size": [
+        312,
+        312
+      ],
+      "transparent": true,
+      "prompt": "A carved and lacquered wooden mask of an otter from the front, main colour teal, bold simple shapes, clear at 40 pixels."
+    },
+    {
+      "name": "face-oxape",
+      "file": "assets/img/face-oxape.png",
+      "size": [
+        312,
+        312
+      ],
+      "transparent": true,
+      "prompt": "A wooden mask, left half red ox with one horn, right half golden monkey with one ear, a clean seam in the middle."
+    },
+    {
+      "name": "face-crowotter",
+      "file": "assets/img/face-crowotter.png",
+      "size": [
+        312,
+        312
+      ],
+      "transparent": true,
+      "prompt": "A wooden mask, left half dark blue crow, right half teal otter with whiskers, a clean seam in the middle."
+    },
+    {
+      "name": "face-own",
+      "file": "assets/img/face-own.png",
+      "size": [
+        312,
+        312
+      ],
+      "transparent": true,
+      "prompt": "The face of a cheerful child of eight from the front: dark tuft of hair, round cheeks, small dot eyes, a small smile. No mask."
+    },
+    {
+      "name": "face-none",
+      "file": "assets/img/face-none.png",
+      "size": [
+        312,
+        312
+      ],
+      "transparent": true,
+      "prompt": "A blank smooth white wooden mask without eyes and without mouth."
+    },
+    {
+      "name": "bull",
+      "file": "assets/img/bull.png",
+      "size": [
+        750,
+        810
+      ],
+      "transparent": true,
+      "prompt": "Whole figure from the front, seen slightly from above, standing, feet at the lower edge, both feet visible, no ground shadow. A huge man dressed as an ox, twice as broad as anyone else, dark red, enormous horns, rope belt."
+    },
+    {
+      "name": "bull-up",
+      "file": "assets/img/bull-up.png",
+      "size": [
+        750,
+        810
+      ],
+      "transparent": true,
+      "prompt": "The same huge ox, head lowered, about to run."
+    },
+    {
+      "name": "two-ape",
+      "file": "assets/img/two-ape.png",
+      "size": [
+        660,
+        780
+      ],
+      "transparent": true,
+      "prompt": "Whole figure from the front, seen slightly from above, standing, feet at the lower edge, both feet visible, no ground shadow. A tall theatre lady in a long gown, the left half of it golden, the right half teal, wearing a large golden monkey mask in front."
+    },
+    {
+      "name": "two-otter",
+      "file": "assets/img/two-otter.png",
+      "size": [
+        660,
+        780
+      ],
+      "transparent": true,
+      "prompt": "The same theatre lady turned round: now a large teal otter mask is in front."
+    },
+    {
+      "name": "nobody",
+      "file": "assets/img/nobody.png",
+      "size": [
+        480,
+        660
+      ],
+      "transparent": true,
+      "prompt": "Whole figure from the front, seen slightly from above, standing, feet at the lower edge, both feet visible, no ground shadow. A tall slim figure in a long pale grey-violet robe, no head, because a face is laid on top."
+    },
+    {
+      "name": "nobody-up",
+      "file": "assets/img/nobody-up.png",
+      "size": [
+        480,
+        660
+      ],
+      "transparent": true,
+      "prompt": "The same robe, both sleeves lifted."
+    },
+    {
+      "name": "stick",
+      "file": "assets/img/stick.png",
+      "size": [
+        96,
+        288
+      ],
+      "transparent": true,
+      "prompt": "A short knotty walking stick, upright."
+    },
+    {
+      "name": "swing",
+      "file": "assets/img/swing.png",
+      "size": [
+        600,
+        390
+      ],
+      "transparent": true,
+      "prompt": "One broad pale arc of a swung stick, opening upwards, fading at its ends."
+    },
+    {
+      "name": "fruit",
+      "file": "assets/img/fruit.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "One round orange fruit with a leaf."
+    },
+    {
+      "name": "stone",
+      "file": "assets/img/stone.png",
+      "size": [
+        132,
+        132
+      ],
+      "transparent": true,
+      "prompt": "One small grey throwing stone."
+    },
+    {
+      "name": "gate",
+      "file": "assets/img/gate.png",
+      "size": [
+        810,
+        390
+      ],
+      "transparent": true,
+      "prompt": "A closed low wooden gate between two red-brown posts, from the front."
+    },
+    {
+      "name": "gate-open",
+      "file": "assets/img/gate-open.png",
+      "size": [
+        810,
+        390
+      ],
+      "transparent": true,
+      "prompt": "The same gate, both wings open, the way is free."
+    },
+    {
+      "name": "lump-rock",
+      "file": "assets/img/lump-rock.png",
+      "size": [
+        510,
+        450
+      ],
+      "transparent": true,
+      "prompt": "A big smooth round grey boulder."
+    },
+    {
+      "name": "lump-tree",
+      "file": "assets/img/lump-tree.png",
+      "size": [
+        570,
+        600
+      ],
+      "transparent": true,
+      "prompt": "A round low fruit tree with orange fruits."
+    },
+    {
+      "name": "lump-hay",
+      "file": "assets/img/lump-hay.png",
+      "size": [
+        510,
+        480
+      ],
+      "transparent": true,
+      "prompt": "A round stack of hay with a red band."
+    },
+    {
+      "name": "lump-crate",
+      "file": "assets/img/lump-crate.png",
+      "size": [
+        480,
+        480
+      ],
+      "transparent": true,
+      "prompt": "A big wooden market crate full of greens."
+    },
+    {
+      "name": "lump-drum",
+      "file": "assets/img/lump-drum.png",
+      "size": [
+        480,
+        510
+      ],
+      "transparent": true,
+      "prompt": "A big standing red theatre drum."
+    },
+    {
+      "name": "lump-grave",
+      "file": "assets/img/lump-grave.png",
+      "size": [
+        450,
+        510
+      ],
+      "transparent": true,
+      "prompt": "An old round gravestone with moss, friendly, not scary."
+    },
+    {
+      "name": "pillar",
+      "file": "assets/img/pillar.png",
+      "size": [
+        390,
+        540
+      ],
+      "transparent": true,
+      "prompt": "A thick wooden bridge post with a rope around it."
+    },
+    {
+      "name": "broken",
+      "file": "assets/img/broken.png",
+      "size": [
+        420,
+        360
+      ],
+      "transparent": true,
+      "prompt": "The same post, broken off low, splinters beside it."
+    },
+    {
+      "name": "sluice",
+      "file": "assets/img/sluice.png",
+      "size": [
+        450,
+        510
+      ],
+      "transparent": true,
+      "prompt": "A small wooden sluice gate in a frame, water drops at its sides."
+    },
+    {
+      "name": "wave",
+      "file": "assets/img/wave.png",
+      "size": [
+        660,
+        1200
+      ],
+      "transparent": true,
+      "prompt": "A tall front of a flood wave moving to the right, white foam at its right edge."
+    },
+    {
+      "name": "splash",
+      "file": "assets/img/splash.png",
+      "size": [
+        780,
+        600
+      ],
+      "transparent": true,
+      "prompt": "A shallow puddle of splashed water from above."
+    },
+    {
+      "name": "ring-foe",
+      "file": "assets/img/ring-foe.png",
+      "size": [
+        90,
+        75
+      ],
+      "transparent": true,
+      "prompt": "A small red triangle pointing down."
+    },
+    {
+      "name": "warn",
+      "file": "assets/img/warn.png",
+      "size": [
+        90,
+        162
+      ],
+      "transparent": true,
+      "prompt": "One bold orange exclamation mark with a dark outline."
+    },
+    {
+      "name": "star",
+      "file": "assets/img/star.png",
+      "size": [
+        180,
+        180
+      ],
+      "transparent": true,
+      "prompt": "A yellow star of impact."
+    },
+    {
+      "name": "puff",
+      "file": "assets/img/puff.png",
+      "size": [
+        300,
+        240
+      ],
+      "transparent": true,
+      "prompt": "A small pale cloud of dust."
+    },
+    {
+      "name": "mark",
+      "file": "assets/img/mark.png",
+      "size": [
+        300,
+        162
+      ],
+      "transparent": true,
+      "prompt": "A flat dashed orange target ring lying on the ground."
+    },
+    {
+      "name": "dizzy",
+      "file": "assets/img/dizzy.png",
+      "size": [
+        180,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Three small yellow stars in a flat circle."
+    },
+    {
+      "name": "cone",
+      "file": "assets/img/cone.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "One brown pinecone, the money of the game."
+    },
+    {
+      "name": "heart",
+      "file": "assets/img/heart.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "A red heart."
+    },
+    {
+      "name": "ring-ox",
+      "file": "assets/img/ring-ox.png",
+      "size": [
+        300,
+        162
+      ],
+      "transparent": true,
+      "prompt": "A flat ring lying on the ground, seen at a slant, in brick red, with a dark outline, empty inside."
+    },
+    {
+      "name": "ring-crow",
+      "file": "assets/img/ring-crow.png",
+      "size": [
+        300,
+        162
+      ],
+      "transparent": true,
+      "prompt": "A flat ring lying on the ground, seen at a slant, in ink blue, with a dark outline, empty inside."
+    },
+    {
+      "name": "ring-ape",
+      "file": "assets/img/ring-ape.png",
+      "size": [
+        300,
+        162
+      ],
+      "transparent": true,
+      "prompt": "A flat ring lying on the ground, seen at a slant, in golden yellow, with a dark outline, empty inside."
+    },
+    {
+      "name": "ring-otter",
+      "file": "assets/img/ring-otter.png",
+      "size": [
+        300,
+        162
+      ],
+      "transparent": true,
+      "prompt": "A flat ring lying on the ground, seen at a slant, in teal, with a dark outline, empty inside."
+    },
+    {
+      "name": "ring-oxape",
+      "file": "assets/img/ring-oxape.png",
+      "size": [
+        300,
+        162
+      ],
+      "transparent": true,
+      "prompt": "A flat ring lying on the ground, seen at a slant, in orange red, with a dark outline, empty inside."
+    },
+    {
+      "name": "ring-crowotter",
+      "file": "assets/img/ring-crowotter.png",
+      "size": [
+        300,
+        162
+      ],
+      "transparent": true,
+      "prompt": "A flat ring lying on the ground, seen at a slant, in dark teal, with a dark outline, empty inside."
+    },
+    {
+      "name": "ring-own",
+      "file": "assets/img/ring-own.png",
+      "size": [
+        300,
+        162
+      ],
+      "transparent": true,
+      "prompt": "A flat ring lying on the ground, seen at a slant, in cream white, with a dark outline, empty inside."
+    },
+    {
+      "name": "i-ox",
+      "file": "assets/img/i-ox.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, bold flat shapes with a dark outline, clear at 40 pixels: a hoof that stamps, with lines of dust."
+    },
+    {
+      "name": "i-crow",
+      "file": "assets/img/i-crow.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, bold flat shapes with a dark outline, clear at 40 pixels: an open beak that calls, three sound arcs."
+    },
+    {
+      "name": "i-ape",
+      "file": "assets/img/i-ape.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, bold flat shapes with a dark outline, clear at 40 pixels: a flying fruit with lines of speed."
+    },
+    {
+      "name": "i-otter",
+      "file": "assets/img/i-otter.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, bold flat shapes with a dark outline, clear at 40 pixels: three splashing drops."
+    },
+    {
+      "name": "i-own",
+      "file": "assets/img/i-own.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, bold flat shapes with a dark outline, clear at 40 pixels: a swung stick."
+    },
+    {
+      "name": "walk",
+      "file": "assets/img/walk.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, bold flat shapes with a dark outline, clear at 40 pixels: two brown footprints."
+    },
+    {
+      "name": "chisel",
+      "file": "assets/img/chisel.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, bold flat shapes with a dark outline, clear at 40 pixels: a carving knife."
+    },
+    {
+      "name": "lacquer",
+      "file": "assets/img/lacquer.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, bold flat shapes with a dark outline, clear at 40 pixels: a small pot of red lacquer with a brush."
+    },
+    {
+      "name": "back",
+      "file": "assets/img/back.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, bold flat shapes with a dark outline, clear at 40 pixels: an arrow to the left."
+    },
+    {
+      "name": "pause",
+      "file": "assets/img/pause.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, bold flat shapes with a dark outline, clear at 40 pixels: two upright bars."
+    },
+    {
+      "name": "lock",
+      "file": "assets/img/lock.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, bold flat shapes with a dark outline, clear at 40 pixels: a closed padlock."
+    },
+    {
+      "name": "badge",
+      "file": "assets/img/badge.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, bold flat shapes with a dark outline, clear at 40 pixels: a round golden medal with four coloured dots."
+    },
+    {
+      "name": "arrow",
+      "file": "assets/img/arrow.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, bold flat shapes with a dark outline, clear at 40 pixels: a bold arrow to the right."
+    },
+    {
+      "name": "table",
+      "file": "assets/img/table.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, bold flat shapes with a dark outline, clear at 40 pixels: a long table with bowls."
+    },
+    {
+      "name": "sign",
+      "file": "assets/img/sign.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "A small icon for a button, bold flat shapes with a dark outline, clear at 40 pixels: a wooden signpost."
+    },
+    {
+      "name": "plate-main",
+      "file": "assets/img/plate-main.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "A wide lacquer-red button with a dark outline and a darker lower edge. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-side",
+      "file": "assets/img/plate-side.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "The same button in cream. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-wood",
+      "file": "assets/img/plate-wood.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "A wide wooden board with a few lines of grain and a dark outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-paper",
+      "file": "assets/img/plate-paper.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "A large cream sheet with rounded corners and a dark outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-slot",
+      "file": "assets/img/plate-slot.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "A small cream card with rounded corners and a dark outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-lit",
+      "file": "assets/img/plate-lit.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "The same card in warm yellow. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-shut",
+      "file": "assets/img/plate-shut.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "The same card in greyish violet. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-bar",
+      "file": "assets/img/plate-bar.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "A long flat empty container of a bar, dark, rounded ends. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-bubble",
+      "file": "assets/img/plate-bubble.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "A cream speech bubble with its tip in the middle of the lower edge. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-round",
+      "file": "assets/img/plate-round.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "A round cream button. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-round-lit",
+      "file": "assets/img/plate-round-lit.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "The same round button in yellow with a thicker outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-round-act",
+      "file": "assets/img/plate-round-act.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "The same round button in orange. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-focus",
+      "file": "assets/img/plate-focus.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Only a frame: a thick yellow line with dark edges around an empty transparent middle. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    }
+  ]
+}
