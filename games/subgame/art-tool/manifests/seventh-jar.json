@@ -20,7 +20,8 @@
     1280,
     500
    ],
-   "prompt": "A small town on soft green hills seen through a window in the morning, a slim bell tower with a clock a little left of the middle, five houses with red-brown roofs, much pale blue sky with thin clouds."
+   "prompt": "A small town on soft green hills seen through a window in the morning, a slim bell tower with a clock a little left of the middle, five houses with red-brown roofs, much pale blue sky with thin clouds.",
+   "transparent": false
   },
   {
    "name": "oven",
@@ -571,6 +572,16 @@
    ],
    "prompt": "Three curling lines of warm wind. Only this one thing, nothing behind it.",
    "transparent": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "A windowsill in an old bakery at dawn, seen from the front. Five preserving jars of living dough stand side by side, each risen to another height; the one in the middle is larger and nearer, an old linen cloth with a red string over it, and its dough stands highest. The one at the far right has sunk and has an old ticket glued on. In front three small loaves with different cuts and a wooden flour spoon. Behind the glass soft roofs and first light."
   }
  ]
 }
