@@ -179,7 +179,7 @@ const page = (enter: (ctx: Ctx) => Promise<void>) => ({
 });
 export default defineGame({
   screen: { width: 720, height: 1280, orientation: 'portrait' },
-  assets: { images: IMAGES, fonts: { title: { ja: 'fonts/title-ja.ttf', zh: 'fonts/title-zh.ttf', en: 'fonts/title-ja.ttf' }, text: 'fonts/text.ttf', number: 'fonts/number.ttf' }, sounds: SOUNDS, music: MUSIC },
+  assets: { images: IMAGES, fonts: { title: { ja: 'fonts/title-ja.ttf', zh: 'fonts/title-zh.ttf', en: 'fonts/text.ttf' }, text: 'fonts/text.ttf', number: 'fonts/number.ttf' }, sounds: SOUNDS, music: MUSIC },
   // In the order of a gamepad's buttons: A, X, B, Y, RB.
   actions: {
     move: { kind: 'stick', label: '+', keys: 'both' }, ok: { kind: 'button', label: 'A', keys: ['Space', 'Enter', 'NumpadEnter'] }, clap: { kind: 'button', label: 'X', keys: ['KeyC'] }, back: { kind: 'button', label: 'B', keys: ['KeyZ', 'Backspace'] },

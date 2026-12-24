@@ -123,10 +123,10 @@ export class Play {
       const m = this.mode; s.text(-316, 588, m.kind === 'hour' ? `${w.hour(m.h || 12)}  ${w.lands[this.terrain]}` : w.lands[this.terrain], 27, { at: 'left', font: 'title' });
       this.perBeat = 560 / LONGEST; this.x0 = -316; this.head = s.put(this.ctx.world.spawn({ x: this.x0, y: 548, shape: { kind: 'rect', width: 3, height: 40, color: '#4f93b0', radius: 1.5 }, layer: 44 })); this.head.alpha = 0;
     }
-    s.pic('pebble', 288, 512 + (this.want ? -2 : 6), 30, 30, 5); this.stones = s.text(306, 0, '', 22, { at: 'left', font: 'number' }); this.stones.y = 512 + (this.want ? -2 : 6);
+    s.pic('pebble', 274, 512 + (this.want ? -2 : 6), 30, 30, 5); this.stones = s.text(312, 0, '', 22, { at: 'left', font: 'number' }); this.stones.y = 512 + (this.want ? -2 : 6);
     if (this.want) { this.stones.y = 535; s.parts[s.parts.length - 2].x = 0; s.parts[s.parts.length - 2].visible = false; this.stones.visible = false; }
     TRAY.forEach((p, i) => { const x = TRAY_X(i); this.slots.push({ plate: s.plate('slot', x, TRAY_Y, 74, 92), pic: s.pic(PIC[p], x, TRAY_Y + 12, 56, 56, 2), count: s.text(x, TRAY_Y - 30, '', 21, { font: 'number' }), price: s.text(x + 9, TRAY_Y - 30, '', 19, { color: '#8a5a3a', font: 'number' }), bead: s.pic('pebble', x - 14, TRAY_Y - 30, 19, 19, 3) }); });
-    const small = (x: number, icon: string, label: string, fn: () => void): Hot => { const parts = [s.plate('side', x, -582, 112, 92, 2), s.pic(icon, x, -569, 40, 40, 4), s.text(x, -607, label, 19)], t = parts[2]; if (t.width > 100) t.scaleX = t.scaleY = 100 / t.width; const h = s.hot(x, -582, 112, 92, parts, fn); this.buttons.push(h); return h; };
+    const small = (x: number, icon: string, label: string, fn: () => void): Hot => { const parts = [s.plate('side', x, -582, 112, 92, 2), s.pic(icon, x, -569, 40, 40, 4), s.text(x, -607, label, 19)], t = parts[2]; if (t.width > 92) t.scaleX = t.scaleY = 92 / t.width; const h = s.hot(x, -582, 112, 92, parts, fn); this.buttons.push(h); return h; };
     if (this.want) small(-296, 'ear', w.again, () => this.humAgain()); else small(-296, 'gate', w.gate, () => this.leave());
     small(-180, 'sack', w.back, () => this.clearAll());
     this.buttons.push(s.button(0, -580, 232, 100, 'main', w.clap, () => this.clap(), { size: 38, color: '#fff8ea', icon: 'clap', font: 'title' }));

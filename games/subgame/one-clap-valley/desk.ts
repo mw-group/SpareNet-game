@@ -66,7 +66,7 @@ export class Desk {
   private lean = 0; private leanX = 0; private leanY = 0;
   /** The press that opened a sheet must not press it at once. */
   private fresh = 0;
-  constructor(readonly ctx: Ctx, readonly theme: Theme, private names = { move: 'move', ok: 'ok', back: 'back' }) {}
+  constructor(readonly ctx: Ctx, readonly theme: Theme, private names = { move: 'move', ok: 'ok', back: 'back', shut: 'pause' }) {}
   get top(): Sheet | undefined { return this.stack[this.stack.length - 1]; }
   sheet(layer = 100 + this.stack.length * 20): Sheet { const s = new Sheet(this, layer); this.stack.push(s); this.moved(); return s; }
   /** A sheet that darkens what lies under it. */
@@ -118,7 +118,7 @@ export class Desk {
       for (let i = s.hots.length - 1; i >= 0; i--) { const h = s.hots[i]; if (!h.off && Math.abs(p.x - h.x) <= h.w / 2 && Math.abs(p.y - h.y) <= h.h / 2) { h.home = h.parts.map((a) => a.y); this.held = h; return true; } }
       return false;
     }
-    if (input.pressed(this.names.back) && s.back) { this.theme.hear(this.ctx, 'tap'); s.back(); return true; }
+    if ((input.pressed(this.names.back) || input.pressed(this.names.shut)) && s.back) { this.theme.hear(this.ctx, 'tap'); s.back(); return true; }
     if (!walking) return false;
     const d = this.step(dt);
     if (d || input.pressed(this.names.ok)) Desk.keyed = true;
