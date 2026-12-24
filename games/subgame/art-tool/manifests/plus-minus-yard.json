@@ -1,0 +1,1393 @@
+{
+ "style": "Cartoon game art with one hand behind all of it: thick rounded ink outlines in dark plum (#2b2130), flat body colours with a single soft light from the upper left and a darker lower edge, a little rust and scratches, no texture noise. A colour code that must never break: scrap that lies about is slate grey (#565a6b), whatever walks is orange (#f28a2e), a plus is red (#e5432f) with little horns, a minus is blue (#2f86e8) with notches. Side view, everything stands on the ground line at the lower edge of its picture. Friendly machines, nobody bleeds. Original design, no logos, no writing.",
+ "items": [
+  {
+   "name": "barrel",
+   "file": "assets/art/barrel.png",
+   "size": [
+    88,
+    100
+   ],
+   "prompt": "A small dented steel oil barrel, slate grey, one brass cap.",
+   "align": "bottom"
+  },
+  {
+   "name": "barrel_flat",
+   "file": "assets/art/barrel_flat.png",
+   "size": [
+    100,
+    44
+   ],
+   "prompt": "The same barrel stamped flat like a coin, seen from the side.",
+   "ref": "assets/art/barrel.png",
+   "refUse": "same thing, same size and place, only what the text names is different"
+  },
+  {
+   "name": "engine",
+   "file": "assets/art/engine.png",
+   "size": [
+    116,
+    104
+   ],
+   "prompt": "An old car engine block, slate grey, three cylinders on top, a pulley wheel at the right, a brass bolt.",
+   "align": "bottom"
+  },
+  {
+   "name": "car",
+   "file": "assets/art/car.png",
+   "size": [
+    256,
+    128
+   ],
+   "prompt": "An old round family car without number plate, slate grey, no driver, headlight pale yellow, facing right. The heaviest loved thing of the yard.",
+   "align": "bottom"
+  },
+  {
+   "name": "pipe",
+   "file": "assets/art/pipe.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "A concrete pipe seen from its round end, light grey ring with a dark hole; it will be turned while it rolls, so no light that gives away what is up."
+  },
+  {
+   "name": "cube",
+   "file": "assets/art/cube.png",
+   "size": [
+    164,
+    160
+   ],
+   "prompt": "A car pressed into a cube: slate grey, folds, a crushed headlight.",
+   "align": "bottom"
+  },
+  {
+   "name": "dog0",
+   "file": "assets/art/dog0.png",
+   "size": [
+    148,
+    120
+   ],
+   "prompt": "Plier Dog, a small orange dog whose head is a pair of pliers; facing right, walking, left foot in front.",
+   "align": "bottom"
+  },
+  {
+   "name": "drum0",
+   "file": "assets/art/drum0.png",
+   "size": [
+    132,
+    156
+   ],
+   "prompt": "Drum Man, an orange oil drum with a face, a lid as a hat, thin legs; facing right, walking, left foot in front.",
+   "align": "bottom"
+  },
+  {
+   "name": "dozer0",
+   "file": "assets/art/dozer0.png",
+   "size": [
+    252,
+    188
+   ],
+   "prompt": "Dozer, a low heavy orange bulldozer with eyes and a shovel in front; facing right, walking, left foot in front.",
+   "align": "bottom"
+  },
+  {
+   "name": "rubber0",
+   "file": "assets/art/rubber0.png",
+   "size": [
+    132,
+    148
+   ],
+   "prompt": "Tyre Boy, a black tyre with an orange face in the hole and short legs; facing right, walking, left foot in front.",
+   "align": "bottom"
+  },
+  {
+   "name": "plusbot0",
+   "file": "assets/art/plusbot0.png",
+   "size": [
+    140,
+    168
+   ],
+   "prompt": "Ever-Plus, an orange robot that was born with a red plus on its chest; facing right, walking, left foot in front.",
+   "align": "bottom"
+  },
+  {
+   "name": "rat0",
+   "file": "assets/art/rat0.png",
+   "size": [
+    120,
+    88
+   ],
+   "prompt": "Wire Rat, a tiny orange rat with a copper wire tail; facing right, walking, left foot in front.",
+   "align": "bottom"
+  },
+  {
+   "name": "dog1",
+   "file": "assets/art/dog1.png",
+   "size": [
+    148,
+    120
+   ],
+   "prompt": "Plier Dog, a small orange dog whose head is a pair of pliers; facing right, walking, right foot in front.",
+   "ref": "assets/art/dog0.png",
+   "refUse": "same thing, same size and place, only what the text names is different",
+   "align": "bottom"
+  },
+  {
+   "name": "drum1",
+   "file": "assets/art/drum1.png",
+   "size": [
+    132,
+    156
+   ],
+   "prompt": "Drum Man, an orange oil drum with a face, a lid as a hat, thin legs; facing right, walking, right foot in front.",
+   "ref": "assets/art/drum0.png",
+   "refUse": "same thing, same size and place, only what the text names is different",
+   "align": "bottom"
+  },
+  {
+   "name": "dozer1",
+   "file": "assets/art/dozer1.png",
+   "size": [
+    252,
+    188
+   ],
+   "prompt": "Dozer, a low heavy orange bulldozer with eyes and a shovel in front; facing right, walking, right foot in front.",
+   "ref": "assets/art/dozer0.png",
+   "refUse": "same thing, same size and place, only what the text names is different",
+   "align": "bottom"
+  },
+  {
+   "name": "rubber1",
+   "file": "assets/art/rubber1.png",
+   "size": [
+    132,
+    148
+   ],
+   "prompt": "Tyre Boy, a black tyre with an orange face in the hole and short legs; facing right, walking, right foot in front.",
+   "ref": "assets/art/rubber0.png",
+   "refUse": "same thing, same size and place, only what the text names is different",
+   "align": "bottom"
+  },
+  {
+   "name": "plusbot1",
+   "file": "assets/art/plusbot1.png",
+   "size": [
+    140,
+    168
+   ],
+   "prompt": "Ever-Plus, an orange robot that was born with a red plus on its chest; facing right, walking, right foot in front.",
+   "ref": "assets/art/plusbot0.png",
+   "refUse": "same thing, same size and place, only what the text names is different",
+   "align": "bottom"
+  },
+  {
+   "name": "rat1",
+   "file": "assets/art/rat1.png",
+   "size": [
+    120,
+    88
+   ],
+   "prompt": "Wire Rat, a tiny orange rat with a copper wire tail; facing right, walking, right foot in front.",
+   "ref": "assets/art/rat0.png",
+   "refUse": "same thing, same size and place, only what the text names is different",
+   "align": "bottom"
+  },
+  {
+   "name": "dog2",
+   "file": "assets/art/dog2.png",
+   "size": [
+    148,
+    120
+   ],
+   "prompt": "Plier Dog, a small orange dog whose head is a pair of pliers; facing right, lifted off its feet and dazed: crosses for eyes, legs dangling.",
+   "ref": "assets/art/dog0.png",
+   "refUse": "same thing, same size and place, only what the text names is different",
+   "align": "bottom"
+  },
+  {
+   "name": "drum2",
+   "file": "assets/art/drum2.png",
+   "size": [
+    132,
+    156
+   ],
+   "prompt": "Drum Man, an orange oil drum with a face, a lid as a hat, thin legs; facing right, lifted off its feet and dazed: crosses for eyes, legs dangling.",
+   "ref": "assets/art/drum0.png",
+   "refUse": "same thing, same size and place, only what the text names is different",
+   "align": "bottom"
+  },
+  {
+   "name": "dozer2",
+   "file": "assets/art/dozer2.png",
+   "size": [
+    252,
+    188
+   ],
+   "prompt": "Dozer, a low heavy orange bulldozer with eyes and a shovel in front; facing right, lifted off its feet and dazed: crosses for eyes, legs dangling.",
+   "ref": "assets/art/dozer0.png",
+   "refUse": "same thing, same size and place, only what the text names is different",
+   "align": "bottom"
+  },
+  {
+   "name": "rubber2",
+   "file": "assets/art/rubber2.png",
+   "size": [
+    132,
+    148
+   ],
+   "prompt": "Tyre Boy, a black tyre with an orange face in the hole and short legs; facing right, lifted off its feet and dazed: crosses for eyes, legs dangling.",
+   "ref": "assets/art/rubber0.png",
+   "refUse": "same thing, same size and place, only what the text names is different",
+   "align": "bottom"
+  },
+  {
+   "name": "plusbot2",
+   "file": "assets/art/plusbot2.png",
+   "size": [
+    140,
+    168
+   ],
+   "prompt": "Ever-Plus, an orange robot that was born with a red plus on its chest; facing right, lifted off its feet and dazed: crosses for eyes, legs dangling.",
+   "ref": "assets/art/plusbot0.png",
+   "refUse": "same thing, same size and place, only what the text names is different",
+   "align": "bottom"
+  },
+  {
+   "name": "rat2",
+   "file": "assets/art/rat2.png",
+   "size": [
+    120,
+    88
+   ],
+   "prompt": "Wire Rat, a tiny orange rat with a copper wire tail; facing right, lifted off its feet and dazed: crosses for eyes, legs dangling.",
+   "ref": "assets/art/rat0.png",
+   "refUse": "same thing, same size and place, only what the text names is different",
+   "align": "bottom"
+  },
+  {
+   "name": "tower",
+   "file": "assets/art/tower.png",
+   "size": [
+    160,
+    356
+   ],
+   "prompt": "A magnet tower: orange machine with a grumpy face at the foot, a tall steel mast, a horseshoe magnet on top.",
+   "align": "bottom"
+  },
+  {
+   "name": "truck_full",
+   "file": "assets/art/truck_full.png",
+   "size": [
+    328,
+    232
+   ],
+   "prompt": "A heavy orange tipper truck with grim eyes in the windscreen, facing right, the bed heaped with grey engines.",
+   "align": "bottom"
+  },
+  {
+   "name": "truck_empty",
+   "file": "assets/art/truck_empty.png",
+   "size": [
+    328,
+    232
+   ],
+   "prompt": "The same truck with an empty bed.",
+   "ref": "assets/art/truck_full.png",
+   "refUse": "same thing, same size and place, only what the text names is different",
+   "align": "bottom"
+  },
+  {
+   "name": "truck_hurt",
+   "file": "assets/art/truck_hurt.png",
+   "size": [
+    328,
+    232
+   ],
+   "prompt": "The same truck, empty, dazed: crosses for eyes, a bent bonnet.",
+   "ref": "assets/art/truck_full.png",
+   "refUse": "same thing, same size and place, only what the text names is different",
+   "align": "bottom"
+  },
+  {
+   "name": "press_shut",
+   "file": "assets/art/press_shut.png",
+   "size": [
+    420,
+    460
+   ],
+   "prompt": "The first great machine, a car press as a fat orange face: heavy steel jaws shut, small angry eyes, hydraulic arms left and right.",
+   "align": "bottom"
+  },
+  {
+   "name": "press_open",
+   "file": "assets/art/press_open.png",
+   "size": [
+    420,
+    460
+   ],
+   "prompt": "The same press with its mouth wide open, dark red inside, a tongue of conveyor belt.",
+   "ref": "assets/art/press_shut.png",
+   "refUse": "same thing, same size and place, only what the text names is different",
+   "align": "bottom"
+  },
+  {
+   "name": "press_hurt",
+   "file": "assets/art/press_hurt.png",
+   "size": [
+    420,
+    460
+   ],
+   "prompt": "The same press struck: eyes squeezed shut, a bolt flying.",
+   "ref": "assets/art/press_shut.png",
+   "refUse": "same thing, same size and place, only what the text names is different",
+   "align": "bottom"
+  },
+  {
+   "name": "crane",
+   "file": "assets/art/crane.png",
+   "size": [
+    280,
+    524
+   ],
+   "prompt": "The second great machine, an orange tower crane with a face in its cabin and two short arms.",
+   "align": "bottom"
+  },
+  {
+   "name": "crane_hurt",
+   "file": "assets/art/crane_hurt.png",
+   "size": [
+    280,
+    524
+   ],
+   "prompt": "The same crane struck, leaning back, eyes shut.",
+   "ref": "assets/art/crane.png",
+   "refUse": "same thing, same size and place, only what the text names is different",
+   "align": "bottom"
+  },
+  {
+   "name": "hook",
+   "file": "assets/art/hook.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A big crane hook with a horseshoe magnet, seen from the front."
+  },
+  {
+   "name": "beam",
+   "file": "assets/art/beam.png",
+   "size": [
+    1360,
+    92
+   ],
+   "prompt": "A long orange steel girder with cross bracing, seen from the side, tiles left to right."
+  },
+  {
+   "name": "coil_plus",
+   "file": "assets/art/coil_plus.png",
+   "size": [
+    180,
+    320
+   ],
+   "prompt": "A transformer of the power plant: orange box with an angry face, a stack of ceramic rings on top that ends in a red ball.",
+   "align": "bottom"
+  },
+  {
+   "name": "coil_minus",
+   "file": "assets/art/coil_minus.png",
+   "size": [
+    180,
+    320
+   ],
+   "prompt": "The same transformer with a blue ball.",
+   "ref": "assets/art/coil_plus.png",
+   "refUse": "same thing, same size and place, only what the text names is different",
+   "align": "bottom"
+  },
+  {
+   "name": "coil_dead",
+   "file": "assets/art/coil_dead.png",
+   "size": [
+    180,
+    320
+   ],
+   "prompt": "The same transformer burnt out: grey, ball cracked, eyes closed, a wisp of smoke.",
+   "ref": "assets/art/coil_plus.png",
+   "refUse": "same thing, same size and place, only what the text names is different",
+   "align": "bottom"
+  },
+  {
+   "name": "furnace_shut",
+   "file": "assets/art/furnace_shut.png",
+   "size": [
+    300,
+    368
+   ],
+   "prompt": "The last great machine, a furnace: big orange body, two chimneys, iron doors shut over the fire, angry eyes.",
+   "align": "bottom"
+  },
+  {
+   "name": "furnace_open",
+   "file": "assets/art/furnace_open.png",
+   "size": [
+    300,
+    368
+   ],
+   "prompt": "The same furnace with its doors open, fire glowing inside.",
+   "ref": "assets/art/furnace_shut.png",
+   "refUse": "same thing, same size and place, only what the text names is different",
+   "align": "bottom"
+  },
+  {
+   "name": "plus",
+   "file": "assets/art/plus.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "The sign PLUS: a red shield with two little horns, a fat cream plus."
+  },
+  {
+   "name": "minus",
+   "file": "assets/art/minus.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "The sign MINUS: a blue shield with two notches, a fat cream minus."
+  },
+  {
+   "name": "aura_plus",
+   "file": "assets/art/aura_plus.png",
+   "size": [
+    320,
+    320
+   ],
+   "prompt": "A soft round red glow, fully faded at the edge."
+  },
+  {
+   "name": "aura_minus",
+   "file": "assets/art/aura_minus.png",
+   "size": [
+    320,
+    320
+   ],
+   "prompt": "A soft round blue glow, fully faded at the edge."
+  },
+  {
+   "name": "aim",
+   "file": "assets/art/aim.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Four short curved cream strokes that make a broken circle, for choosing a thing."
+  },
+  {
+   "name": "dot_plus",
+   "file": "assets/art/dot_plus.png",
+   "size": [
+    28,
+    28
+   ],
+   "prompt": "One pale red dot with an ink rim."
+  },
+  {
+   "name": "dot_minus",
+   "file": "assets/art/dot_minus.png",
+   "size": [
+    28,
+    28
+   ],
+   "prompt": "One pale blue dot with an ink rim."
+  },
+  {
+   "name": "dot_line",
+   "file": "assets/art/dot_line.png",
+   "size": [
+    24,
+    24
+   ],
+   "prompt": "One cream dot with an ink rim."
+  },
+  {
+   "name": "shadow",
+   "file": "assets/art/shadow.png",
+   "size": [
+    240,
+    52
+   ],
+   "prompt": "A soft flat oval shadow."
+  },
+  {
+   "name": "weight",
+   "file": "assets/art/weight.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "One small brass scale weight."
+  },
+  {
+   "name": "ring_plus1",
+   "file": "assets/art/ring_plus1.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A ring in red, 1 of twelve parts drawn, starting at the top and running clockwise."
+  },
+  {
+   "name": "ring_minus1",
+   "file": "assets/art/ring_minus1.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A ring in blue, 1 of twelve parts drawn, starting at the top and running clockwise."
+  },
+  {
+   "name": "ring_plus2",
+   "file": "assets/art/ring_plus2.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A ring in red, 2 of twelve parts drawn, starting at the top and running clockwise."
+  },
+  {
+   "name": "ring_minus2",
+   "file": "assets/art/ring_minus2.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A ring in blue, 2 of twelve parts drawn, starting at the top and running clockwise."
+  },
+  {
+   "name": "ring_plus3",
+   "file": "assets/art/ring_plus3.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A ring in red, 3 of twelve parts drawn, starting at the top and running clockwise."
+  },
+  {
+   "name": "ring_minus3",
+   "file": "assets/art/ring_minus3.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A ring in blue, 3 of twelve parts drawn, starting at the top and running clockwise."
+  },
+  {
+   "name": "ring_plus4",
+   "file": "assets/art/ring_plus4.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A ring in red, 4 of twelve parts drawn, starting at the top and running clockwise."
+  },
+  {
+   "name": "ring_minus4",
+   "file": "assets/art/ring_minus4.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A ring in blue, 4 of twelve parts drawn, starting at the top and running clockwise."
+  },
+  {
+   "name": "ring_plus5",
+   "file": "assets/art/ring_plus5.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A ring in red, 5 of twelve parts drawn, starting at the top and running clockwise."
+  },
+  {
+   "name": "ring_minus5",
+   "file": "assets/art/ring_minus5.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A ring in blue, 5 of twelve parts drawn, starting at the top and running clockwise."
+  },
+  {
+   "name": "ring_plus6",
+   "file": "assets/art/ring_plus6.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A ring in red, 6 of twelve parts drawn, starting at the top and running clockwise."
+  },
+  {
+   "name": "ring_minus6",
+   "file": "assets/art/ring_minus6.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A ring in blue, 6 of twelve parts drawn, starting at the top and running clockwise."
+  },
+  {
+   "name": "ring_plus7",
+   "file": "assets/art/ring_plus7.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A ring in red, 7 of twelve parts drawn, starting at the top and running clockwise."
+  },
+  {
+   "name": "ring_minus7",
+   "file": "assets/art/ring_minus7.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A ring in blue, 7 of twelve parts drawn, starting at the top and running clockwise."
+  },
+  {
+   "name": "ring_plus8",
+   "file": "assets/art/ring_plus8.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A ring in red, 8 of twelve parts drawn, starting at the top and running clockwise."
+  },
+  {
+   "name": "ring_minus8",
+   "file": "assets/art/ring_minus8.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A ring in blue, 8 of twelve parts drawn, starting at the top and running clockwise."
+  },
+  {
+   "name": "ring_plus9",
+   "file": "assets/art/ring_plus9.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A ring in red, 9 of twelve parts drawn, starting at the top and running clockwise."
+  },
+  {
+   "name": "ring_minus9",
+   "file": "assets/art/ring_minus9.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A ring in blue, 9 of twelve parts drawn, starting at the top and running clockwise."
+  },
+  {
+   "name": "ring_plus10",
+   "file": "assets/art/ring_plus10.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A ring in red, 10 of twelve parts drawn, starting at the top and running clockwise."
+  },
+  {
+   "name": "ring_minus10",
+   "file": "assets/art/ring_minus10.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A ring in blue, 10 of twelve parts drawn, starting at the top and running clockwise."
+  },
+  {
+   "name": "ring_plus11",
+   "file": "assets/art/ring_plus11.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A ring in red, 11 of twelve parts drawn, starting at the top and running clockwise."
+  },
+  {
+   "name": "ring_minus11",
+   "file": "assets/art/ring_minus11.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A ring in blue, 11 of twelve parts drawn, starting at the top and running clockwise."
+  },
+  {
+   "name": "ring_plus12",
+   "file": "assets/art/ring_plus12.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A ring in red, 12 of twelve parts drawn, starting at the top and running clockwise."
+  },
+  {
+   "name": "ring_minus12",
+   "file": "assets/art/ring_minus12.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A ring in blue, 12 of twelve parts drawn, starting at the top and running clockwise."
+  },
+  {
+   "name": "gate",
+   "file": "assets/art/gate.png",
+   "size": [
+    464,
+    420
+   ],
+   "prompt": "A double wooden yard gate, seen straight on, with a lintel striped yellow and black; room on each wing for steel plates."
+  },
+  {
+   "name": "plate",
+   "file": "assets/art/plate.png",
+   "size": [
+    128,
+    68
+   ],
+   "prompt": "One steel plate with four bolts."
+  },
+  {
+   "name": "seat",
+   "file": "assets/art/seat.png",
+   "size": [
+    220,
+    168
+   ],
+   "prompt": "The steel mount the gun turns on."
+  },
+  {
+   "name": "gun0",
+   "file": "assets/art/gun0.png",
+   "size": [
+    120,
+    216
+   ],
+   "prompt": "The gun: a stubby tube of thick coils with a horseshoe as its muzzle, pointing up; coat of plum paint. Same shape in all six coats."
+  },
+  {
+   "name": "gun1",
+   "file": "assets/art/gun1.png",
+   "size": [
+    120,
+    216
+   ],
+   "prompt": "The gun: a stubby tube of thick coils with a horseshoe as its muzzle, pointing up; coat of green paint. Same shape in all six coats.",
+   "ref": "assets/art/gun0.png",
+   "refUse": "same thing, same size and place, only what the text names is different"
+  },
+  {
+   "name": "gun2",
+   "file": "assets/art/gun2.png",
+   "size": [
+    120,
+    216
+   ],
+   "prompt": "The gun: a stubby tube of thick coils with a horseshoe as its muzzle, pointing up; coat of red paint. Same shape in all six coats.",
+   "ref": "assets/art/gun0.png",
+   "refUse": "same thing, same size and place, only what the text names is different"
+  },
+  {
+   "name": "gun3",
+   "file": "assets/art/gun3.png",
+   "size": [
+    120,
+    216
+   ],
+   "prompt": "The gun: a stubby tube of thick coils with a horseshoe as its muzzle, pointing up; coat of blue paint. Same shape in all six coats.",
+   "ref": "assets/art/gun0.png",
+   "refUse": "same thing, same size and place, only what the text names is different"
+  },
+  {
+   "name": "gun4",
+   "file": "assets/art/gun4.png",
+   "size": [
+    120,
+    216
+   ],
+   "prompt": "The gun: a stubby tube of thick coils with a horseshoe as its muzzle, pointing up; coat of teal paint. Same shape in all six coats.",
+   "ref": "assets/art/gun0.png",
+   "refUse": "same thing, same size and place, only what the text names is different"
+  },
+  {
+   "name": "gun5",
+   "file": "assets/art/gun5.png",
+   "size": [
+    120,
+    216
+   ],
+   "prompt": "The gun: a stubby tube of thick coils with a horseshoe as its muzzle, pointing up; coat of gold paint. Same shape in all six coats.",
+   "ref": "assets/art/gun0.png",
+   "refUse": "same thing, same size and place, only what the text names is different"
+  },
+  {
+   "name": "aman_calm",
+   "file": "assets/art/aman_calm.png",
+   "size": [
+    220,
+    240
+   ],
+   "prompt": "A-Man, the old gatekeeper, head and shoulders: purple cap with a brass button, white moustache, green coat, looks to the right, calm."
+  },
+  {
+   "name": "aman_happy",
+   "file": "assets/art/aman_happy.png",
+   "size": [
+    220,
+    240
+   ],
+   "prompt": "The same old man laughing with closed eyes.",
+   "ref": "assets/art/aman_calm.png",
+   "refUse": "same thing, same size and place, only what the text names is different"
+  },
+  {
+   "name": "aman_sad",
+   "file": "assets/art/aman_sad.png",
+   "size": [
+    220,
+    240
+   ],
+   "prompt": "The same old man, cap pulled down, sad.",
+   "ref": "assets/art/aman_calm.png",
+   "refUse": "same thing, same size and place, only what the text names is different"
+  },
+  {
+   "name": "aman_wide",
+   "file": "assets/art/aman_wide.png",
+   "size": [
+    220,
+    240
+   ],
+   "prompt": "The same old man startled, eyes wide.",
+   "ref": "assets/art/aman_calm.png",
+   "refUse": "same thing, same size and place, only what the text names is different"
+  },
+  {
+   "name": "zero0",
+   "file": "assets/art/zero0.png",
+   "size": [
+    148,
+    192
+   ],
+   "prompt": "Zero, a pocket calculator that lives: cream case, small red lamp on top, six buttons; green face on its dark screen: blank and dull."
+  },
+  {
+   "name": "zero1",
+   "file": "assets/art/zero1.png",
+   "size": [
+    148,
+    192
+   ],
+   "prompt": "Zero, a pocket calculator that lives: cream case, small red lamp on top, six buttons; green face on its dark screen: a small smile.",
+   "ref": "assets/art/zero0.png",
+   "refUse": "same thing, same size and place, only what the text names is different"
+  },
+  {
+   "name": "zero2",
+   "file": "assets/art/zero2.png",
+   "size": [
+    148,
+    192
+   ],
+   "prompt": "Zero, a pocket calculator that lives: cream case, small red lamp on top, six buttons; green face on its dark screen: a wide laugh.",
+   "ref": "assets/art/zero0.png",
+   "refUse": "same thing, same size and place, only what the text names is different"
+  },
+  {
+   "name": "zero3",
+   "file": "assets/art/zero3.png",
+   "size": [
+    148,
+    192
+   ],
+   "prompt": "Zero, a pocket calculator that lives: cream case, small red lamp on top, six buttons; green face on its dark screen: a wink.",
+   "ref": "assets/art/zero0.png",
+   "refUse": "same thing, same size and place, only what the text names is different"
+  },
+  {
+   "name": "zero4",
+   "file": "assets/art/zero4.png",
+   "size": [
+    148,
+    192
+   ],
+   "prompt": "Zero, a pocket calculator that lives: cream case, small red lamp on top, six buttons; green face on its dark screen: plus and minus for eyes.",
+   "ref": "assets/art/zero0.png",
+   "refUse": "same thing, same size and place, only what the text names is different"
+  },
+  {
+   "name": "zero5",
+   "file": "assets/art/zero5.png",
+   "size": [
+    148,
+    192
+   ],
+   "prompt": "Zero, a pocket calculator that lives: cream case, small red lamp on top, six buttons; green face on its dark screen: stars for eyes.",
+   "ref": "assets/art/zero0.png",
+   "refUse": "same thing, same size and place, only what the text names is different"
+  },
+  {
+   "name": "yard0",
+   "file": "assets/art/yard0.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "prompt": "The scrap yard at dusk: orange sky, first stars, a moon, two lamp posts, a plank fence, heaps of cars as dark hills behind it, a little town far off, bare sandy ground with tyre marks and two puddles in the lower third. Empty in the middle: the game puts the gate there.",
+   "fill": true
+  },
+  {
+   "name": "yard1",
+   "file": "assets/art/yard1.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "prompt": "The same yard in deep blue night, the lamps bright.",
+   "ref": "assets/art/yard0.png",
+   "refUse": "same thing, same size and place, only what the text names is different",
+   "fill": true
+  },
+  {
+   "name": "yard2",
+   "file": "assets/art/yard2.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "prompt": "The same yard in early light, pink and pale blue, mist on the ground.",
+   "ref": "assets/art/yard0.png",
+   "refUse": "same thing, same size and place, only what the text names is different",
+   "fill": true
+  },
+  {
+   "name": "dark",
+   "file": "assets/art/dark.png",
+   "size": [
+    128,
+    72
+   ],
+   "prompt": "A flat dark blue veil, darker at the edges."
+  },
+  {
+   "name": "belt",
+   "file": "assets/art/belt.png",
+   "size": [
+    400,
+    52
+   ],
+   "prompt": "A piece of conveyor belt seen from the side with yellow arrows to the right, tiles left to right."
+  },
+  {
+   "name": "cable",
+   "file": "assets/art/cable.png",
+   "size": [
+    24,
+    400
+   ],
+   "prompt": "A piece of steel cable, straight down, tiles."
+  },
+  {
+   "name": "claw",
+   "file": "assets/art/claw.png",
+   "size": [
+    160,
+    92
+   ],
+   "prompt": "A two-armed claw of a crane, closed round something, from the front."
+  },
+  {
+   "name": "tin",
+   "file": "assets/art/tin.png",
+   "size": [
+    1240,
+    340
+   ],
+   "prompt": "A big red enamel sign, bent and a little rusty, four bolts, empty."
+  },
+  {
+   "name": "tin_small",
+   "file": "assets/art/tin_small.png",
+   "size": [
+    840,
+    184
+   ],
+   "prompt": "A small blue-grey enamel sign, two bolts, empty."
+  },
+  {
+   "name": "board",
+   "file": "assets/art/board.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "prompt": "The yard at night behind three washing lines, calm, no things in front: background for fifteen tags.",
+   "fill": true
+  },
+  {
+   "name": "bench",
+   "file": "assets/art/bench.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "prompt": "A workbench from above, dark worn planks, a few scratches; calm, no tools.",
+   "fill": true
+  },
+  {
+   "name": "book",
+   "file": "assets/art/book.png",
+   "size": [
+    2160,
+    1120
+   ],
+   "prompt": "An open squared notebook with a ring binding at the left, empty cream page."
+  },
+  {
+   "name": "card",
+   "file": "assets/art/card.png",
+   "size": [
+    1240,
+    1120
+   ],
+   "prompt": "A cream time card with a red upper edge, a punched hole and faint lines, empty."
+  },
+  {
+   "name": "bubble",
+   "file": "assets/art/bubble.png",
+   "size": [
+    840,
+    192
+   ],
+   "prompt": "A speech bubble, cream, its tail at the lower left."
+  },
+  {
+   "name": "strip",
+   "file": "assets/art/strip.png",
+   "size": [
+    840,
+    108
+   ],
+   "prompt": "A dark plum bar with round ends, slightly see-through."
+  },
+  {
+   "name": "strip_s",
+   "file": "assets/art/strip_s.png",
+   "size": [
+    340,
+    100
+   ],
+   "prompt": "The same bar, short."
+  },
+  {
+   "name": "strip_l",
+   "file": "assets/art/strip_l.png",
+   "size": [
+    1960,
+    108
+   ],
+   "prompt": "The same bar, very long."
+  },
+  {
+   "name": "slab",
+   "file": "assets/art/slab.png",
+   "size": [
+    940,
+    248
+   ],
+   "prompt": "The same bar as a flat board with round corners."
+  },
+  {
+   "name": "hand",
+   "file": "assets/art/hand.png",
+   "size": [
+    168,
+    200
+   ],
+   "prompt": "A cream work glove with one finger pointing up, a red cuff."
+  },
+  {
+   "name": "btn_main",
+   "file": "assets/art/btn_main.png",
+   "size": [
+    520,
+    152
+   ],
+   "prompt": "A wide pressed-steel button, red, thick lower edge, light along the top, empty."
+  },
+  {
+   "name": "btn_main_on",
+   "file": "assets/art/btn_main_on.png",
+   "size": [
+    520,
+    152
+   ],
+   "prompt": "The same red button chosen: a cream line runs inside its edge.",
+   "ref": "assets/art/btn_main.png",
+   "refUse": "same thing, same size and place, only what the text names is different"
+  },
+  {
+   "name": "btn_side",
+   "file": "assets/art/btn_side.png",
+   "size": [
+    520,
+    152
+   ],
+   "prompt": "A wide pressed-steel button, blue-grey, thick lower edge, light along the top, empty."
+  },
+  {
+   "name": "btn_side_on",
+   "file": "assets/art/btn_side_on.png",
+   "size": [
+    520,
+    152
+   ],
+   "prompt": "The same blue-grey button chosen: a cream line runs inside its edge.",
+   "ref": "assets/art/btn_side.png",
+   "refUse": "same thing, same size and place, only what the text names is different"
+  },
+  {
+   "name": "btn_good",
+   "file": "assets/art/btn_good.png",
+   "size": [
+    520,
+    152
+   ],
+   "prompt": "A wide pressed-steel button, green, thick lower edge, light along the top, empty."
+  },
+  {
+   "name": "btn_good_on",
+   "file": "assets/art/btn_good_on.png",
+   "size": [
+    520,
+    152
+   ],
+   "prompt": "The same green button chosen: a cream line runs inside its edge.",
+   "ref": "assets/art/btn_good.png",
+   "refUse": "same thing, same size and place, only what the text names is different"
+  },
+  {
+   "name": "tag_open",
+   "file": "assets/art/tag_open.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "A luggage tag with cut upper corners and a hole, cream cardboard, empty."
+  },
+  {
+   "name": "tag_shut",
+   "file": "assets/art/tag_shut.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "A luggage tag with cut upper corners and a hole, grey cardboard, dull, empty.",
+   "ref": "assets/art/tag_open.png",
+   "refUse": "same thing, same size and place, only what the text names is different"
+  },
+  {
+   "name": "tag_boss",
+   "file": "assets/art/tag_boss.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "A luggage tag with cut upper corners and a hole, red cardboard, empty.",
+   "ref": "assets/art/tag_open.png",
+   "refUse": "same thing, same size and place, only what the text names is different"
+  },
+  {
+   "name": "tag_next",
+   "file": "assets/art/tag_next.png",
+   "size": [
+    300,
+    248
+   ],
+   "prompt": "A luggage tag with cut upper corners and a hole, cream cardboard with a warm glowing edge, empty.",
+   "ref": "assets/art/tag_open.png",
+   "refUse": "same thing, same size and place, only what the text names is different"
+  },
+  {
+   "name": "star",
+   "file": "assets/art/star.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A gold star with round points."
+  },
+  {
+   "name": "star_off",
+   "file": "assets/art/star_off.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "The same star in dark grey.",
+   "ref": "assets/art/star.png",
+   "refUse": "same thing, same size and place, only what the text names is different"
+  },
+  {
+   "name": "lock",
+   "file": "assets/art/lock.png",
+   "size": [
+    80,
+    88
+   ],
+   "prompt": "A small brass padlock."
+  },
+  {
+   "name": "copper",
+   "file": "assets/art/copper.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A coil of copper wire, seen from above."
+  },
+  {
+   "name": "round",
+   "file": "assets/art/round.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A round steel button, blue-grey, light rim above."
+  },
+  {
+   "name": "round_red",
+   "file": "assets/art/round_red.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "The same button in red."
+  },
+  {
+   "name": "pause",
+   "file": "assets/art/pause.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "Two upright cream bars."
+  },
+  {
+   "name": "turn",
+   "file": "assets/art/turn.png",
+   "size": [
+    108,
+    108
+   ],
+   "prompt": "Two cream arrows chasing each other in a circle."
+  },
+  {
+   "name": "spade",
+   "file": "assets/art/spade.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "A cream arrow pointing down on a line: put into the ground."
+  },
+  {
+   "name": "wire",
+   "file": "assets/art/wire.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "The cream sign for earth: a stem on three shorter and shorter lines."
+  },
+  {
+   "name": "part_coil",
+   "file": "assets/art/part_coil.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "Picture of a part for the gun: a copper coil."
+  },
+  {
+   "name": "part_load",
+   "file": "assets/art/part_load.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "Picture of a part for the gun: three signs in a row with an arrow under them."
+  },
+  {
+   "name": "part_hold",
+   "file": "assets/art/part_hold.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "Picture of a part for the gun: a clock."
+  },
+  {
+   "name": "part_plates",
+   "file": "assets/art/part_plates.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "Picture of a part for the gun: three stacked steel plates."
+  },
+  {
+   "name": "part_again",
+   "file": "assets/art/part_again.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "Picture of a part for the gun: two arrows in a circle."
+  },
+  {
+   "name": "part_earth",
+   "file": "assets/art/part_earth.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "Picture of a part for the gun: the sign for earth on a green disc."
+  },
+  {
+   "name": "part_chain",
+   "file": "assets/art/part_chain.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "Picture of a part for the gun: two chain links."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "fill": true,
+   "prompt": "Cover. Night-orange scrap yard. A grey family car with a red plus over it hurtles from the upper left down onto an orange plier dog with a blue minus over it; a dotted line that goes from red to blue joins the two; an orange drum man at the right sees it coming, eyes wide; the gun with its horseshoe muzzle small at the gate behind. Everything reads at the size of a stamp. No writing."
+  }
+ ]
+}

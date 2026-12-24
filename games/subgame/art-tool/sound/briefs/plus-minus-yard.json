@@ -1,0 +1,183 @@
+{
+ "title": "Plus Minus Yard",
+ "game": "A scrap yard at dusk. Old machines march on the gate from both sides, and the gun cannot hurt them: it puts a plus or a minus on things, by turns, and what carries opposite signs flies together. The player decides what crashes into what.",
+ "player": "Shoots every 0.7 s for two to three minutes, always thinking one shot ahead: which two, how far apart, plus or minus next. Has to hear the sign that went out and how hard the crash was without looking.",
+ "mood": "Cartoon scrap, dry humour, warm evening. Loud where it crashes, relaxed in between. Nobody suffers.",
+ "music": [
+  {
+   "name": "song",
+   "seconds": 90,
+   "what": "Title, menus and most yards. Evening work one likes: a swing in it that carries a rhythm of two (plus, minus) without forcing the player into it. Leaves room for crashes; can run for an hour.",
+   "zh": "傍晚的拆车场"
+  },
+  {
+   "name": "boss",
+   "seconds": 80,
+   "what": "The fourth wave of every yard and the three great machines. The same tune with its sleeves rolled up: faster, fuller, a little cheeky. Joins the first one without a break.",
+   "zh": "第四波和大机器"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "You press a steel button that gives a little.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "Not now, not here. Friendly, never a scolding buzzer.",
+   "zh": "现在不行"
+  },
+  {
+   "name": "plus",
+   "seconds": 0.2,
+   "often": "every 1.5 s",
+   "what": "The gun fires a plus. The player hears without looking which sign has just gone: this one goes up, bright and warm.",
+   "count": 2,
+   "zh": "打出正号"
+  },
+  {
+   "name": "minus",
+   "seconds": 0.2,
+   "often": "every 1.5 s",
+   "what": "The gun fires a minus: same gun, goes down, cool and round. Together with the plus it makes a pair one never tires of.",
+   "count": 2,
+   "zh": "打出负号"
+  },
+  {
+   "name": "fly",
+   "seconds": 0.45,
+   "often": "often",
+   "what": "Two things have found each other and rush together. Tension that grows until the crash cuts it off.",
+   "count": 2,
+   "zh": "两样东西飞向对方"
+  },
+  {
+   "name": "hit",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A light crash: a barrel against a dog. Tin, almost funny.",
+   "count": 3,
+   "zh": "轻轻一撞"
+  },
+  {
+   "name": "mid",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A good crash: an engine block lands.",
+   "count": 3,
+   "zh": "撞得不错"
+  },
+  {
+   "name": "big",
+   "seconds": 0.8,
+   "often": "the reward, a few times a minute",
+   "what": "The crash the player has been building up to: a whole car. Heavy, wide, with small parts raining down after it. The best sound of the game.",
+   "count": 2,
+   "zh": "狠狠一撞"
+  },
+  {
+   "name": "boing",
+   "seconds": 0.35,
+   "often": "now and then",
+   "what": "Two equal signs throw each other off, or a sign slips off rubber.",
+   "zh": "弹开"
+  },
+  {
+   "name": "dead",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "A machine falls into its parts: nuts, springs, a lid that spins to rest. Never a cry.",
+   "count": 3,
+   "zh": "机器散架"
+  },
+  {
+   "name": "bigdead",
+   "seconds": 2.0,
+   "often": "rare",
+   "what": "One of the great machines gives up: groans, holds a moment, comes down.",
+   "zh": "大机器倒下"
+  },
+  {
+   "name": "gate",
+   "seconds": 0.7,
+   "often": "now and then",
+   "what": "A plate is knocked off the gate. A shock, one looks up at once.",
+   "zh": "门板掉了"
+  },
+  {
+   "name": "near",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "A machine stands before the gate. A warning that is heard under all the crashes, never shrill.",
+   "zh": "到门口了"
+  },
+  {
+   "name": "spill",
+   "seconds": 0.9,
+   "often": "rare",
+   "what": "A truck loses its load of engines.",
+   "zh": "车斗倒空"
+  },
+  {
+   "name": "flip",
+   "seconds": 0.6,
+   "often": "rare",
+   "what": "The power plant changes its sign: everything that is under way turns round.",
+   "zh": "正负翻过来"
+  },
+  {
+   "name": "earth",
+   "seconds": 0.7,
+   "often": "now and then",
+   "what": "A marked thing lets go all its force at once, and the yard round it is swept.",
+   "zh": "力一次放完"
+  },
+  {
+   "name": "steal",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "The rat takes a sign and is pleased with itself.",
+   "zh": "老鼠偷号"
+  },
+  {
+   "name": "wave",
+   "seconds": 1.0,
+   "often": "four times a yard",
+   "what": "The next lot is coming up the road.",
+   "zh": "下一波来了"
+  },
+  {
+   "name": "win",
+   "seconds": 2.5,
+   "often": "once a yard",
+   "what": "The gate is shut and the lamps go out one by one. Tired and content.",
+   "zh": "收工"
+  },
+  {
+   "name": "lose",
+   "seconds": 2.0,
+   "often": "now and then",
+   "what": "They are off to town. A shrug, not a tragedy.",
+   "zh": "跑镇上去了"
+  },
+  {
+   "name": "star",
+   "seconds": 0.4,
+   "often": "up to three in a row",
+   "what": "A star is stamped on the time card; the game raises it with every further one.",
+   "zh": "一颗星"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.6,
+   "often": "now and then",
+   "what": "A part is screwed onto the gun and sits.",
+   "zh": "装上改装"
+  }
+ ]
+}

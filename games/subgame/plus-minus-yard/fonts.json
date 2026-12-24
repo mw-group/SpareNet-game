@@ -1,0 +1,51 @@
+{
+  "sign-ja": {
+    "from": "delagothic",
+    "to": "fonts/sign-ja.ttf",
+    "files": [
+      "words.ts"
+    ]
+  },
+  "body-ja": {
+    "from": "mochiypop",
+    "to": "fonts/body-ja.ttf",
+    "files": [
+      "words.ts"
+    ]
+  },
+  "sign-en": {
+    "from": "bangers",
+    "to": "fonts/sign-en.ttf",
+    "files": [
+      "words.ts"
+    ]
+  },
+  "body-en": {
+    "from": "fredoka",
+    "to": "fonts/body-en.ttf",
+    "files": [
+      "words.ts"
+    ],
+    "weight": 600
+  },
+  "sign-zh": {
+    "from": "zcoolhuangyou",
+    "to": "fonts/sign-zh.ttf",
+    "files": [
+      "words.ts"
+    ]
+  },
+  "body-zh": {
+    "from": "zcoolkuaile",
+    "to": "fonts/body-zh.ttf",
+    "files": [
+      "words.ts"
+    ]
+  },
+  "num": {
+    "from": "lilita",
+    "to": "fonts/num.ttf",
+    "files": [],
+    "extra": "×–"
+  }
+}

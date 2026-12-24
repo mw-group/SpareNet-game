@@ -1,0 +1,74 @@
+{
+  "en": {
+    "goal": "Keep the runaway machines from breaking through the gate. Your gun breaks nothing: it puts a plus or a minus on things, and the signs do the rest.",
+    "steps": [
+      "Tap a thing to mark it. Shots go plus, minus, plus, minus. The next sign stands over the gun.",
+      "A plus and a minus fly at each other and crash. Two equal signs push each other away.",
+      "The farther apart and the heavier they are, the harder they hit. Use the scrap: engines, pipes, and the cars on the cranes.",
+      "Every machine that reaches the gate takes one plate. No plates left, and the yard is lost.",
+      "Copper wire buys parts for the gun at the workbench. There are 15 yards with three stars each, a book of 30 six-shot yards, and the night shift."
+    ],
+    "controls": [
+      { "input": "Tap or click a thing", "does": "Put the next sign on it" },
+      { "input": "Hold on empty ground, S, pad X", "does": "Waste one shot to skip a sign" },
+      { "input": "Tap the muzzle, F, pad Y", "does": "Turn the next sign round, three times a wave" },
+      { "input": "Left and right, then Space; pad right stick, then A or RT", "does": "Choose a thing and fire" },
+      { "input": "G, pad RB", "does": "Earth wire, once you own it: a marked thing lets all its force go" },
+      { "input": "Esc or P, pad Start", "does": "Pause" }
+    ],
+    "tips": [
+      "Before you fire, the dotted line shows where the thing would fly.",
+      "A car on a crane falls on whatever stands under it with the other sign.",
+      "One sign on a machine and the other on another machine hurts both.",
+      "If one plate is left, pushing a machine away is safer than breaking it."
+    ]
+  },
+  "ja": {
+    "goal": "暴れだした機械から門を守ろう。この銃はなにも壊さない。＋か−の記号をつけるだけで、あとは記号が働く。",
+    "steps": [
+      "ものをたたくと記号がつく。＋、−、＋、−と交互に出る。つぎの記号は銃の上に見える。",
+      "＋と−は引きあって、ぶつかる。同じ記号は、はじきあう。",
+      "遠いほど、重いほど、強くぶつかる。エンジン、土管、クレーンの車を使おう。",
+      "機械が門に着くと、門板が一枚なくなる。ぜんぶなくなったら負け。",
+      "銅線は、作業台で銃の部品になる。現場は15、星は三つずつ。六発の問題が30問と、夜勤もある。"
+    ],
+    "controls": [
+      { "input": "ものをタップ、クリック", "does": "つぎの記号をつける" },
+      { "input": "地面を長おし、S、パッドのX", "does": "一発を捨てて、記号をひとつ飛ばす" },
+      { "input": "銃口をタップ、F、パッドのY", "does": "つぎの記号を裏返す（一波に三回）" },
+      { "input": "左右キーとスペース、パッドの右スティックとAかRT", "does": "ものを選んで撃つ" },
+      { "input": "G、パッドのRB", "does": "アース（手に入れてから）：記号の力を一気に放す" },
+      { "input": "Esc か P、パッドのStart", "does": "ひとやすみ" }
+    ],
+    "tips": [
+      "撃つ前に、点線がどこへ飛ぶかを教えてくれる。",
+      "クレーンの車は、反対の記号のものが下に来ると落ちる。",
+      "機械どうしに＋と−をつければ、両方が傷つく。",
+      "門板が残り一枚なら、壊すより、はじき飛ばすほうが安全。"
+    ]
+  },
+  "zh": {
+    "goal": "别让乱跑的机器冲破大门。这把枪打不坏任何东西，只给东西贴上正号或负号，剩下的交给记号。",
+    "steps": [
+      "点哪样东西，就给它贴上记号。一枪正，一枪负，轮着来，下一个是什么写在枪口上面。",
+      "一正一负会飞到一起，撞上。两个同号会互相弹开。",
+      "离得越远、东西越重，撞得越狠。场上的发动机、水泥管、吊着的旧车都能用。",
+      "机器走到门前就撞掉一格门板，门板没了这一场就输了。",
+      "铜线可以在工作台给枪换零件。一共 15 个场子，每个三颗星，还有 30 道六发子弹的题和夜班。"
+    ],
+    "controls": [
+      { "input": "点一下或单击", "does": "给它贴上下一个记号" },
+      { "input": "长按空地，S，手柄 X", "does": "打掉一发，换下一个号" },
+      { "input": "点枪口，F，手柄 Y", "does": "把下一个号翻过来，每波三次" },
+      { "input": "左右键加空格；手柄右摇杆加 A 或 RT", "does": "选东西，开枪" },
+      { "input": "G，手柄 RB", "does": "地线（买了以后）：带号的东西把力一次放完" },
+      { "input": "Esc 或 P，手柄 Start", "does": "暂停" }
+    ],
+    "tips": [
+      "开枪以前，虚线会告诉你它往哪儿飞。",
+      "吊着的车贴了号，等异号的东西走到下面就掉下来。",
+      "两台机器一正一负，撞上以后两台都受伤。",
+      "门板只剩一格时，把它弹开比打坏它稳当。"
+    ]
+  }
+}
