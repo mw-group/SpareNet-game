@@ -1,0 +1,175 @@
+{
+ "title": "The Air Went Upstairs",
+ "zh": "气在楼上",
+ "game": "A puzzle in a sunken ferry cut open from the side. Air climbs, water falls; doors opened in the right order decide which room can be breathed in. 24 dives, no clock, no monsters.",
+ "player": "Someone who stands still, looks, and thinks two doors ahead.",
+ "mood": "Under water everything is dull and near; as soon as there is air the sound becomes bright. Never frightening.",
+ "music": [
+  {
+   "name": "quay",
+   "seconds": 70,
+   "what": "The pier: accordion, a little wind, unhurried.",
+   "zh": "码头"
+  },
+  {
+   "name": "deep",
+   "seconds": 70,
+   "what": "In the ship: low strings, single accordion notes from far above, much room between them.",
+   "zh": "船里"
+  }
+ ],
+ "loops": [
+  {
+   "name": "under",
+   "seconds": 6,
+   "what": "Under water: low rumble and small bubbles. Louder while the diver is in water.",
+   "zh": "水里"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A small wet wooden button.",
+   "count": 1,
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "Not possible. Dull, friendly.",
+   "count": 1,
+   "zh": "不行"
+  },
+  {
+   "name": "open",
+   "seconds": 0.35,
+   "often": "very often",
+   "what": "An iron wheel is turned and a watertight door swings open.",
+   "count": 1,
+   "zh": "开门"
+  },
+  {
+   "name": "shut",
+   "seconds": 0.35,
+   "often": "very often",
+   "what": "The same door falls shut and is locked.",
+   "count": 1,
+   "zh": "关门"
+  },
+  {
+   "name": "rise",
+   "seconds": 0.8,
+   "often": "often, the main sound of the game",
+   "what": "Air rushes up through a hatch: a string of gurgles from low to high. The game lowers it for a lot of air.",
+   "count": 1,
+   "zh": "气往上跑"
+  },
+  {
+   "name": "slosh",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "Water levels out between two rooms.",
+   "count": 1,
+   "zh": "水晃平"
+  },
+  {
+   "name": "swim",
+   "seconds": 0.35,
+   "often": "very often",
+   "what": "One stroke under water, muffled.",
+   "count": 1,
+   "zh": "划水"
+  },
+  {
+   "name": "step",
+   "seconds": 0.2,
+   "often": "very often",
+   "what": "A rubber boot on wet planks.",
+   "count": 1,
+   "zh": "走一步"
+  },
+  {
+   "name": "scoop",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "A bucket is pushed under a ceiling and catches air.",
+   "count": 1,
+   "zh": "舀气"
+  },
+  {
+   "name": "pour",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "A bucket lets its air go under water.",
+   "count": 1,
+   "zh": "放气"
+  },
+  {
+   "name": "got",
+   "seconds": 0.6,
+   "often": "every dive",
+   "what": "Something is found: two warm notes.",
+   "count": 1,
+   "zh": "拿到东西"
+  },
+  {
+   "name": "undo",
+   "seconds": 0.25,
+   "often": "often",
+   "what": "Everything goes back a moment.",
+   "count": 1,
+   "zh": "退一步"
+  },
+  {
+   "name": "rope",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "A rope is pulled twice, far above a ring rattles.",
+   "count": 1,
+   "zh": "拉绳子"
+  },
+  {
+   "name": "shell",
+   "seconds": 0.3,
+   "often": "every dive",
+   "what": "A small shell is laid on wood.",
+   "count": 1,
+   "zh": "星贝"
+  },
+  {
+   "name": "win",
+   "seconds": 1.6,
+   "often": "every dive",
+   "what": "Out of the water: light, air, a short happy phrase.",
+   "count": 1,
+   "zh": "出水"
+  },
+  {
+   "name": "bell",
+   "seconds": 1.2,
+   "often": "rarely",
+   "what": "A brass ship's bell, once.",
+   "count": 1,
+   "zh": "铜铃"
+  },
+  {
+   "name": "gull",
+   "seconds": 0.8,
+   "often": "rarely",
+   "what": "One gull, near.",
+   "count": 1,
+   "zh": "海鸥"
+  },
+  {
+   "name": "reed",
+   "seconds": 0.6,
+   "often": "rarely",
+   "what": "One chord of an accordion with water in it.",
+   "count": 1,
+   "zh": "手风琴"
+  }
+ ]
+}

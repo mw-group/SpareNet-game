@@ -1,0 +1,176 @@
+{
+  "en": {
+    "goal": "Fetch what lies in the sunken ferry and come back to the ladder, always with a room to breathe in.",
+    "steps": [
+      "Air climbs, water falls. Every open door and hatch lets both of them move; rooms joined on one deck share their air evenly.",
+      "Tap the room next to you to go there. Tap a yellow door beside you to open or close it.",
+      "A room is good to breathe in when the air reaches the white marks on its walls. In water you have three breaths: every step uses one, and the last must bring you to air.",
+      "Take the thing, then return to the ladder with the green arrow.",
+      "Later there is a pail: it carries three shares of air, even downwards."
+    ],
+    "controls": [
+      {
+        "input": "Tap a room",
+        "does": "Go there"
+      },
+      {
+        "input": "Tap a yellow door",
+        "does": "Open or close it"
+      },
+      {
+        "input": "Hold a door, or rest the mouse on it",
+        "does": "See where the air would go"
+      },
+      {
+        "input": "Arrow keys",
+        "does": "Go"
+      },
+      {
+        "input": "Shift and arrow keys",
+        "does": "Open or close the door on that side"
+      },
+      {
+        "input": "X and arrow keys",
+        "does": "Look ahead"
+      },
+      {
+        "input": "Space",
+        "does": "Pail"
+      },
+      {
+        "input": "Z, R, H",
+        "does": "Take one back, start over, pull the rope"
+      },
+      {
+        "input": "Gamepad: stick; A and stick; Y and stick",
+        "does": "Go; door; look ahead"
+      },
+      {
+        "input": "Gamepad: X, B",
+        "does": "Pail, take one back"
+      }
+    ],
+    "tips": [
+      "Close a door behind the air to keep it.",
+      "Sometimes the right door is one you never walk through.",
+      "Taking back is free, as often as you like.",
+      "The rope shows the way, but then the third shell is not given."
+    ]
+  },
+  "ja": {
+    "goal": "沈んだ渡し船から忘れ物を取り、息のできる部屋をたどって、はしごまでもどります。",
+    "steps": [
+      "空気はのぼり、水はおります。開いた扉やハッチを通って、どちらも動きます。同じ階でつながった部屋は、空気を同じだけ分けあいます。",
+      "隣の部屋にふれると、そこへ行きます。黄色い扉は、となりにいるときだけ開け閉めできます。",
+      "空気が壁の白い印までとどいていれば、息ができます。水の中の息は三つ。ひとつ動くとひとつ減り、最後のひとつは空気のある部屋へ行くためのものです。",
+      "忘れ物を取ったら、緑の矢印のはしごへ。",
+      "とちゅうからバケツが使えます。空気を三つぶん、下の階へも運べます。"
+    ],
+    "controls": [
+      {
+        "input": "部屋にふれる",
+        "does": "そこへ行く"
+      },
+      {
+        "input": "黄色い扉にふれる",
+        "does": "開ける、閉める"
+      },
+      {
+        "input": "扉を長押し、マウスをのせる",
+        "does": "空気の行き先を見る"
+      },
+      {
+        "input": "矢印キー",
+        "does": "行く"
+      },
+      {
+        "input": "Shiftと矢印",
+        "does": "そちらの扉を開け閉め"
+      },
+      {
+        "input": "Xと矢印",
+        "does": "行き先を見る"
+      },
+      {
+        "input": "スペース",
+        "does": "バケツ"
+      },
+      {
+        "input": "Z・R・H",
+        "does": "ひとつもどす・はじめから・ロープ"
+      },
+      {
+        "input": "ゲームパッド：スティック、A＋スティック、Y＋スティック",
+        "does": "行く、扉、行き先を見る"
+      },
+      {
+        "input": "ゲームパッド：X、B",
+        "does": "バケツ、ひとつもどす"
+      }
+    ],
+    "tips": [
+      "空気が来たら扉を閉める。そうすれば逃げません。",
+      "自分は通らない扉を開けるのが、正しいこともあります。",
+      "もどすのは何回でもただです。",
+      "ロープは道を教えてくれます。そのかわり、三つ目の貝はもらえません。"
+    ]
+  },
+  "zh": {
+    "goal": "到沉了的渡船里取回东西，一路踩着能喘气的房间，回到梯子那儿。",
+    "steps": [
+      "气往上走，水往下来。开着的门和舱口，它们都会过去；同一层打通的几间，气平分。",
+      "点隔壁的房间就走过去。黄色的门要站在旁边那间才能开关。",
+      "气到了墙上白色的记号，那间就能喘。水里只有三口气，做一件事用一口，最后一口只能用来走进有气的房间。",
+      "拿到东西，回到有绿箭头的梯子。",
+      "后来有了桶，一次装三份气，能带到低处去。"
+    ],
+    "controls": [
+      {
+        "input": "点房间",
+        "does": "走过去"
+      },
+      {
+        "input": "点黄色的门",
+        "does": "开、关"
+      },
+      {
+        "input": "长按门，或把鼠标停在门上",
+        "does": "先看气会往哪儿跑"
+      },
+      {
+        "input": "方向键",
+        "does": "走"
+      },
+      {
+        "input": "Shift 加方向键",
+        "does": "开关那边的门"
+      },
+      {
+        "input": "X 加方向键",
+        "does": "预看"
+      },
+      {
+        "input": "空格",
+        "does": "用桶"
+      },
+      {
+        "input": "Z、R、H",
+        "does": "退一步、重来、拉绳子"
+      },
+      {
+        "input": "手柄：摇杆；A 加摇杆；Y 加摇杆",
+        "does": "走；开关门；预看"
+      },
+      {
+        "input": "手柄：X、B",
+        "does": "用桶、退一步"
+      }
+    ],
+    "tips": [
+      "气过来以后把门关上，就留住了。",
+      "有时候该开的，是一扇你根本不走的门。",
+      "退一步不扣东西，几次都行。",
+      "绳子会指路，只是那一趟没有第三枚星贝。"
+    ]
+  }
+}
