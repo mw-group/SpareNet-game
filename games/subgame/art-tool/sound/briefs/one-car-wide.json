@@ -1,0 +1,115 @@
+{
+ "title": "One Car Wide",
+ "zh": "只够一辆车",
+ "game": "A delivery van goes up a mountain road at night. The road is one car wide; one has to wait in the right bay.",
+ "player": "Reads the lights, drives from bay to bay, holds still while others pass.",
+ "mood": "Night on a big mountain. Tension while something heavy comes near, relief when it has passed.",
+ "music": [],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.09,
+   "often": "now and then",
+   "what": "A key on a page.",
+   "zh": "按键"
+  },
+  {
+   "name": "bay",
+   "seconds": 0.6,
+   "often": "every half minute",
+   "what": "Wheels leave the road and stand; the mountain is large and quiet.",
+   "zh": "停进凹处"
+  },
+  {
+   "name": "thanks",
+   "seconds": 1.1,
+   "often": "every half minute",
+   "what": "Two flashes of light: somebody is grateful. Small and warm.",
+   "zh": "闪灯道谢"
+  },
+  {
+   "name": "meet",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "Nose to nose. A held breath, not an alarm.",
+   "zh": "碰上了"
+  },
+  {
+   "name": "horn",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "A small polite horn.",
+   "zh": "喇叭"
+  },
+  {
+   "name": "answer",
+   "seconds": 1.2,
+   "often": "now and then",
+   "what": "The same from far away, with the valley around it.",
+   "zh": "雾里的回声"
+  },
+  {
+   "name": "dig",
+   "seconds": 0.8,
+   "often": "every few minutes",
+   "what": "The whole village digs, heavy earth, good mood.",
+   "zh": "挖凹处"
+  },
+  {
+   "name": "done",
+   "seconds": 2.2,
+   "often": "after a trip",
+   "what": "Delivered. Relief, no fanfare.",
+   "zh": "送到"
+  },
+  {
+   "name": "late",
+   "seconds": 1.5,
+   "often": "now and then",
+   "what": "Delivered, only late. Kind.",
+   "zh": "晚到"
+  },
+  {
+   "name": "page",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "A page.",
+   "zh": "翻页"
+  },
+  {
+   "name": "bell",
+   "seconds": 5,
+   "often": "once",
+   "what": "The bell on the summit rings a single time and goes far.",
+   "zh": "山顶的钟"
+  },
+  {
+   "name": "pass",
+   "seconds": 2.4,
+   "often": "every half minute",
+   "what": "Something heavy passes close by; one hears whether it is light or heavy.",
+   "zh": "错车"
+  },
+  {
+   "name": "night",
+   "seconds": 12,
+   "often": "loop",
+   "what": "Insects far below, a little wind.",
+   "zh": "夜里的山"
+  },
+  {
+   "name": "drive",
+   "seconds": 3,
+   "often": "loop",
+   "what": "A small old engine climbing, content.",
+   "zh": "上坡"
+  },
+  {
+   "name": "reverse",
+   "seconds": 3,
+   "often": "loop while backing up",
+   "what": "A little embarrassed, never shrill.",
+   "zh": "倒车"
+  }
+ ]
+}

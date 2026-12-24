@@ -1,0 +1,995 @@
+{
+ "style": "Pen line with thin watercolour at night: a mountain seen from across the valley, blue and violet washes, the lamps are the brightest thing in every picture. Calm, warm, no paper texture frame.",
+ "items": [
+  {
+   "name": "person0",
+   "file": "assets/img/person0.png",
+   "size": [
+    184,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "old lady with silver hair, violet dress, whole figure from the front, warm smile, holding a glowing paper lantern"
+  },
+  {
+   "name": "parcel0",
+   "file": "assets/img/parcel0.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "medicine case with a red cross, small object, clear outline, readable at 40 pixels"
+  },
+  {
+   "name": "drawing0",
+   "file": "assets/img/drawing0.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "child's crayon drawing on a square of white paper: medicine case with a red cross under a sun"
+  },
+  {
+   "name": "person1",
+   "file": "assets/img/person1.png",
+   "size": [
+    184,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "school child with a satchel, whole figure from the front, warm smile, holding a glowing paper lantern"
+  },
+  {
+   "name": "parcel1",
+   "file": "assets/img/parcel1.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "brown school satchel, small object, clear outline, readable at 40 pixels"
+  },
+  {
+   "name": "drawing1",
+   "file": "assets/img/drawing1.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "child's crayon drawing on a square of white paper: brown school satchel under a sun"
+  },
+  {
+   "name": "person2",
+   "file": "assets/img/person2.png",
+   "size": [
+    184,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "man reading a newspaper, whole figure from the front, warm smile, holding a glowing paper lantern"
+  },
+  {
+   "name": "parcel2",
+   "file": "assets/img/parcel2.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "stack of newspapers, small object, clear outline, readable at 40 pixels"
+  },
+  {
+   "name": "drawing2",
+   "file": "assets/img/drawing2.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "child's crayon drawing on a square of white paper: stack of newspapers under a sun"
+  },
+  {
+   "name": "person3",
+   "file": "assets/img/person3.png",
+   "size": [
+    184,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "mill worker in a cap, whole figure from the front, warm smile, holding a glowing paper lantern"
+  },
+  {
+   "name": "parcel3",
+   "file": "assets/img/parcel3.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "covered soup pot, small object, clear outline, readable at 40 pixels"
+  },
+  {
+   "name": "drawing3",
+   "file": "assets/img/drawing3.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "child's crayon drawing on a square of white paper: covered soup pot under a sun"
+  },
+  {
+   "name": "person4",
+   "file": "assets/img/person4.png",
+   "size": [
+    184,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "market woman, whole figure from the front, warm smile, holding a glowing paper lantern"
+  },
+  {
+   "name": "parcel4",
+   "file": "assets/img/parcel4.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "basket of vegetables, small object, clear outline, readable at 40 pixels"
+  },
+  {
+   "name": "drawing4",
+   "file": "assets/img/drawing4.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "child's crayon drawing on a square of white paper: basket of vegetables under a sun"
+  },
+  {
+   "name": "person5",
+   "file": "assets/img/person5.png",
+   "size": [
+    184,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "shepherd, whole figure from the front, warm smile, holding a glowing paper lantern"
+  },
+  {
+   "name": "parcel5",
+   "file": "assets/img/parcel5.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "sack of salt for the sheep, small object, clear outline, readable at 40 pixels"
+  },
+  {
+   "name": "drawing5",
+   "file": "assets/img/drawing5.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "child's crayon drawing on a square of white paper: sack of salt for the sheep under a sun"
+  },
+  {
+   "name": "person6",
+   "file": "assets/img/person6.png",
+   "size": [
+    184,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "man at a gate in the fog, whole figure from the front, warm smile, holding a glowing paper lantern"
+  },
+  {
+   "name": "parcel6",
+   "file": "assets/img/parcel6.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "storm lamp, small object, clear outline, readable at 40 pixels"
+  },
+  {
+   "name": "drawing6",
+   "file": "assets/img/drawing6.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "child's crayon drawing on a square of white paper: storm lamp under a sun"
+  },
+  {
+   "name": "person7",
+   "file": "assets/img/person7.png",
+   "size": [
+    184,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bride, whole figure from the front, warm smile, holding a glowing paper lantern"
+  },
+  {
+   "name": "parcel7",
+   "file": "assets/img/parcel7.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "wedding gift with a bow, small object, clear outline, readable at 40 pixels"
+  },
+  {
+   "name": "drawing7",
+   "file": "assets/img/drawing7.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "child's crayon drawing on a square of white paper: wedding gift with a bow under a sun"
+  },
+  {
+   "name": "person8",
+   "file": "assets/img/person8.png",
+   "size": [
+    184,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "country doctor, whole figure from the front, warm smile, holding a glowing paper lantern"
+  },
+  {
+   "name": "parcel8",
+   "file": "assets/img/parcel8.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "doctor's bag, small object, clear outline, readable at 40 pixels"
+  },
+  {
+   "name": "drawing8",
+   "file": "assets/img/drawing8.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "child's crayon drawing on a square of white paper: doctor's bag under a sun"
+  },
+  {
+   "name": "person9",
+   "file": "assets/img/person9.png",
+   "size": [
+    184,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "grandmother of a big family, whole figure from the front, warm smile, holding a glowing paper lantern"
+  },
+  {
+   "name": "parcel9",
+   "file": "assets/img/parcel9.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bundle of rice dumplings, small object, clear outline, readable at 40 pixels"
+  },
+  {
+   "name": "drawing9",
+   "file": "assets/img/drawing9.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "child's crayon drawing on a square of white paper: bundle of rice dumplings under a sun"
+  },
+  {
+   "name": "person10",
+   "file": "assets/img/person10.png",
+   "size": [
+    184,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bird keeper, whole figure from the front, warm smile, holding a glowing paper lantern"
+  },
+  {
+   "name": "parcel10",
+   "file": "assets/img/parcel10.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bird house, small object, clear outline, readable at 40 pixels"
+  },
+  {
+   "name": "drawing10",
+   "file": "assets/img/drawing10.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "child's crayon drawing on a square of white paper: bird house under a sun"
+  },
+  {
+   "name": "person11",
+   "file": "assets/img/person11.png",
+   "size": [
+    184,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "little monk, whole figure from the front, warm smile, holding a glowing paper lantern"
+  },
+  {
+   "name": "parcel11",
+   "file": "assets/img/parcel11.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bronze bell, small object, clear outline, readable at 40 pixels"
+  },
+  {
+   "name": "drawing11",
+   "file": "assets/img/drawing11.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "child's crayon drawing on a square of white paper: bronze bell under a sun"
+  },
+  {
+   "name": "sky0",
+   "file": "assets/img/sky0.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "night sky, blue evening with a warm rim at the horizon, soft watercolour washes"
+  },
+  {
+   "name": "valley0",
+   "file": "assets/img/valley0.png",
+   "size": [
+    2560,
+    840
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "far valley at the foot of the mountain with a few tiny village lights, blue evening with a warm rim at the horizon"
+  },
+  {
+   "name": "terrace0-0",
+   "file": "assets/img/terrace0-0.png",
+   "size": [
+    2560,
+    840
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one terrace of a steep mountain with a one-lane road with white kerb stones on its upper edge and a hairpin at the right end, rock and bushes below, blue evening with a warm rim at the horizon; road at exactly the same place as in the painted version"
+  },
+  {
+   "name": "terrace0-1",
+   "file": "assets/img/terrace0-1.png",
+   "size": [
+    2560,
+    840
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one terrace of a steep mountain with a one-lane road with white kerb stones on its upper edge and a hairpin at the right end, rock and bushes below, blue evening with a warm rim at the horizon; road at exactly the same place as in the painted version"
+  },
+  {
+   "name": "leafy0",
+   "file": "assets/img/leafy0.png",
+   "size": [
+    180,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small round leafy tree, blue evening with a warm rim at the horizon"
+  },
+  {
+   "name": "fir0",
+   "file": "assets/img/fir0.png",
+   "size": [
+    140,
+    220
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small fir tree, blue evening with a warm rim at the horizon"
+  },
+  {
+   "name": "cave0",
+   "file": "assets/img/cave0.png",
+   "size": [
+    488,
+    224
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "rounded rock gallery over a mountain road with two window openings, blue evening with a warm rim at the horizon"
+  },
+  {
+   "name": "sky1",
+   "file": "assets/img/sky1.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "night sky, violet hour, soft watercolour washes"
+  },
+  {
+   "name": "valley1",
+   "file": "assets/img/valley1.png",
+   "size": [
+    2560,
+    840
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "far valley at the foot of the mountain with a few tiny village lights, violet hour"
+  },
+  {
+   "name": "terrace1-0",
+   "file": "assets/img/terrace1-0.png",
+   "size": [
+    2560,
+    840
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one terrace of a steep mountain with a one-lane road with white kerb stones on its upper edge and a hairpin at the right end, rock and bushes below, violet hour; road at exactly the same place as in the painted version"
+  },
+  {
+   "name": "terrace1-1",
+   "file": "assets/img/terrace1-1.png",
+   "size": [
+    2560,
+    840
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one terrace of a steep mountain with a one-lane road with white kerb stones on its upper edge and a hairpin at the right end, rock and bushes below, violet hour; road at exactly the same place as in the painted version"
+  },
+  {
+   "name": "leafy1",
+   "file": "assets/img/leafy1.png",
+   "size": [
+    180,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small round leafy tree, violet hour"
+  },
+  {
+   "name": "fir1",
+   "file": "assets/img/fir1.png",
+   "size": [
+    140,
+    220
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small fir tree, violet hour"
+  },
+  {
+   "name": "cave1",
+   "file": "assets/img/cave1.png",
+   "size": [
+    488,
+    224
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "rounded rock gallery over a mountain road with two window openings, violet hour"
+  },
+  {
+   "name": "sky2",
+   "file": "assets/img/sky2.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "night sky, deep night with stars and moon, soft watercolour washes"
+  },
+  {
+   "name": "valley2",
+   "file": "assets/img/valley2.png",
+   "size": [
+    2560,
+    840
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "far valley at the foot of the mountain with a few tiny village lights, deep night with stars and moon"
+  },
+  {
+   "name": "terrace2-0",
+   "file": "assets/img/terrace2-0.png",
+   "size": [
+    2560,
+    840
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one terrace of a steep mountain with a one-lane road with white kerb stones on its upper edge and a hairpin at the right end, rock and bushes below, deep night with stars and moon; road at exactly the same place as in the painted version"
+  },
+  {
+   "name": "terrace2-1",
+   "file": "assets/img/terrace2-1.png",
+   "size": [
+    2560,
+    840
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one terrace of a steep mountain with a one-lane road with white kerb stones on its upper edge and a hairpin at the right end, rock and bushes below, deep night with stars and moon; road at exactly the same place as in the painted version"
+  },
+  {
+   "name": "leafy2",
+   "file": "assets/img/leafy2.png",
+   "size": [
+    180,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small round leafy tree, deep night with stars and moon"
+  },
+  {
+   "name": "fir2",
+   "file": "assets/img/fir2.png",
+   "size": [
+    140,
+    220
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small fir tree, deep night with stars and moon"
+  },
+  {
+   "name": "cave2",
+   "file": "assets/img/cave2.png",
+   "size": [
+    488,
+    224
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "rounded rock gallery over a mountain road with two window openings, deep night with stars and moon"
+  },
+  {
+   "name": "bay",
+   "file": "assets/img/bay.png",
+   "size": [
+    256,
+    112
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "half-round passing bay built of pale stone on the valley side of a road, seen from the front, white kerb stones"
+  },
+  {
+   "name": "bay-own",
+   "file": "assets/img/bay-own.png",
+   "size": [
+    256,
+    112
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "the same passing bay, freshly dug, warm yellow earth"
+  },
+  {
+   "name": "sign",
+   "file": "assets/img/sign.png",
+   "size": [
+    84,
+    148
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "round blue sign with a white P on a post"
+  },
+  {
+   "name": "sign-own",
+   "file": "assets/img/sign-own.png",
+   "size": [
+    84,
+    148
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "round yellow sign with a dark P on a post"
+  },
+  {
+   "name": "van",
+   "file": "assets/img/van.png",
+   "size": [
+    276,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small red delivery van with a cream box, side view, heading right, driver visible"
+  },
+  {
+   "name": "bus",
+   "file": "assets/img/bus.png",
+   "size": [
+    402,
+    234
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "old cream and blue country bus with two rows of lit windows, side view, heading right, woman driver"
+  },
+  {
+   "name": "timber",
+   "file": "assets/img/timber.png",
+   "size": [
+    516,
+    198
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "green timber truck with long logs, side view, heading right"
+  },
+  {
+   "name": "sheep",
+   "file": "assets/img/sheep.png",
+   "size": [
+    390,
+    186
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a shepherd with a lantern and five sheep walking, side view, heading right"
+  },
+  {
+   "name": "bike",
+   "file": "assets/img/bike.png",
+   "size": [
+    150,
+    186
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "cyclist with a small lamp, side view, heading right"
+  },
+  {
+   "name": "house",
+   "file": "assets/img/house.png",
+   "size": [
+    340,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small mountain house with lit windows, front view"
+  },
+  {
+   "name": "temple",
+   "file": "assets/img/temple.png",
+   "size": [
+    360,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small open temple with a bronze bell inside, red posts"
+  },
+  {
+   "name": "shop",
+   "file": "assets/img/shop.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "wall of twelve wooden pigeonholes, 4 columns by 3 rows, in a dim shop; night window with the mountain at the right; pigeonholes at exactly the same places as in the painted version"
+  },
+  {
+   "name": "spade",
+   "file": "assets/img/spade.png",
+   "size": [
+    180,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "spade with a wooden handle"
+  },
+  {
+   "name": "mist",
+   "file": "assets/img/mist.png",
+   "size": [
+    2560,
+    480
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "wide soft bank of fog, transparent at all edges"
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    180,
+    216
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "white pointing hand, simple"
+  },
+  {
+   "name": "thanks",
+   "file": "assets/img/thanks.png",
+   "size": [
+    100,
+    100
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small warm flash of headlights, round star of light"
+  },
+  {
+   "name": "thanks-off",
+   "file": "assets/img/thanks-off.png",
+   "size": [
+    100,
+    100
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small empty ring"
+  },
+  {
+   "name": "mark",
+   "file": "assets/img/mark.png",
+   "size": [
+    68,
+    68
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small red diamond marker"
+  },
+  {
+   "name": "beam",
+   "file": "assets/img/beam.png",
+   "size": [
+    300,
+    140
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "soft cone of warm headlight, transparent"
+  },
+  {
+   "name": "glow",
+   "file": "assets/img/glow.png",
+   "size": [
+    240,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "soft round warm glow, transparent"
+  },
+  {
+   "name": "car0",
+   "file": "assets/img/car0.png",
+   "size": [
+    276,
+    180
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small round old mustard car, side view, heading right, driver visible"
+  },
+  {
+   "name": "car1",
+   "file": "assets/img/car1.png",
+   "size": [
+    276,
+    180
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small round old teal car, side view, heading right, driver visible"
+  },
+  {
+   "name": "car2",
+   "file": "assets/img/car2.png",
+   "size": [
+    276,
+    180
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small round old pink car, side view, heading right, driver visible"
+  },
+  {
+   "name": "car3",
+   "file": "assets/img/car3.png",
+   "size": [
+    276,
+    180
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small round old green car, side view, heading right, driver visible"
+  },
+  {
+   "name": "up",
+   "file": "assets/img/up.png",
+   "size": [
+    80,
+    80
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "plain cream icon: arrow up"
+  },
+  {
+   "name": "down",
+   "file": "assets/img/down.png",
+   "size": [
+    80,
+    80
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "plain cream icon: arrow down"
+  },
+  {
+   "name": "pause",
+   "file": "assets/img/pause.png",
+   "size": [
+    80,
+    80
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "plain cream icon: pause"
+  },
+  {
+   "name": "fast",
+   "file": "assets/img/fast.png",
+   "size": [
+    80,
+    80
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "plain cream icon: two arrows to the right"
+  },
+  {
+   "name": "horn",
+   "file": "assets/img/horn.png",
+   "size": [
+    80,
+    80
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "plain cream icon: horn with sound waves"
+  },
+  {
+   "name": "clock",
+   "file": "assets/img/clock.png",
+   "size": [
+    80,
+    80
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "plain cream icon: clock"
+  },
+  {
+   "name": "go",
+   "file": "assets/img/go.png",
+   "size": [
+    80,
+    80
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "plain cream icon: arrow up"
+  },
+  {
+   "name": "back",
+   "file": "assets/img/back.png",
+   "size": [
+    80,
+    80
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "plain cream icon: arrow back"
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    1280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A steep mountain at night seen from across the valley, one narrow road zigzagging up in five terraces, a small red delivery van waiting in a stone passing bay while a bus with two rows of lit windows comes down, a temple with a bronze bell on the summit."
+  }
+ ]
+}
