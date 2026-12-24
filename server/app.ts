@@ -58,8 +58,9 @@ export const SETTINGS: Record<string, { kind: 'text' | 'number'; value: string; 
   run_limit_usd: { kind: 'number', value: '30', min: 0.1, max: 1000 },
   // All generations together stop when our model costs reach this much, in US dollars. Raised by hand when it is reached.
   gen_total_limit_usd: { kind: 'number', value: '10', min: 0, max: 100000 },
-  // 'on': pictures are drawn by the image model. 'off': games are drawn with shapes in code, which costs far less.
-  gen_pictures: { kind: 'text', value: 'off' },
+  // The switch for the whole service. 'on': a creator may choose the image model for a game's pictures and cover.
+  // 'off': every game is drawn with shapes in code, whatever its creator chose.
+  gen_pictures: { kind: 'text', value: 'on' },
   invite_credit_usd: { kind: 'number', value: '50', min: 0, max: 10000 },
 };
 const isCategory = (c: string): c is Category => (CATEGORIES as readonly string[]).includes(c);
@@ -635,17 +636,32 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     await logPrompt(db, { gameId: id, userId: u.id, version: 1, jobId: Number(job!.id), source: 'creator', step: 'idea', body: idea }, now);
     // A creator who switched "all by itself" off confirms each step; the worker reads that from the job's notes.
     if (b.auto === false) await db.run(`insert into job_events(job_id, step, code, data, at) values (?, 'flow', 'auto', '{"on":false}', ?)`, job!.id, now);
+    // What the creator chose for this game: pictures from the image model or drawn in code. There is no sound
+    // service yet, so sounds are always synthesised; the choice is kept for when there is one.
+    const chosen = { pictures: b.pictures === true && (await setting('gen_pictures')) === 'on', sound: false };
+    await db.run(`insert into job_events(job_id, step, code, data, at) values (?, 'flow', 'opts', ?, ?)`, job!.id, JSON.stringify(chosen), now);
     return json({ ok: true, id, job: job!.id }, 201);
   }
   // What making a game is likely to cost, shown before the creator starts. From what finished runs did cost once
   // there are a few; until then a rough range that nothing was measured for.
+  // Whether a game's pictures come from the image model: the service's switch, and what its creator chose at the
+  // start. A game from before there was that choice follows the switch alone.
+  const drawsPictures = async (gameId: string): Promise<boolean> => {
+    if ((await setting('gen_pictures')) !== 'on') return false;
+    const chose = await db.get(`select e.data from job_events e join jobs j on j.id = e.job_id where j.game_id = ? and e.step = 'flow' and e.code = 'opts' order by e.id desc limit 1`, gameId);
+    return chose ? JSON.parse(String(chose.data)).pictures === true : true;
+  };
   if (is('GET', '/api/studio/estimate')) {
     creator();
     const markup = 1 + Number(await setting('markup_percent')) / 100;
+    // The two choices on the start page. Pictures from the image model add to the cost: between a handful and the
+    // most a game may have, and the cover. No sound service is connected yet.
+    const choices = { pictures: (await setting('gen_pictures')) === 'on', sound: false,
+      picturesLowMicro: Math.ceil(5 * REDO_COST.image * markup), picturesHighMicro: Math.ceil(19 * REDO_COST.image * markup) };
     const done = await db.all(`select cost_micro from jobs where kind = 'generate' and status = 'done' and cost_micro > 0 order by id desc limit 20`);
-    if (done.length < 3) return json({ lowMicro: 2_000_000, highMicro: 5_000_000, measured: done.length });
+    if (done.length < 3) return json({ lowMicro: 2_000_000, highMicro: 5_000_000, measured: done.length, choices });
     const costs = done.map((j) => Number(j.cost_micro) * markup).sort((a, b) => a - b);
-    return json({ lowMicro: Math.round(costs[0]), highMicro: Math.round(costs[costs.length - 1]), measured: done.length });
+    return json({ lowMicro: Math.round(costs[0]), highMicro: Math.round(costs[costs.length - 1]), measured: done.length, choices });
   }
   // The workbench of one game: every run that made or changed it, step by step, with what the steps produced.
   if ((m = match('GET', /^\/api\/studio\/games\/([a-z0-9-]+)\/board$/))) {
@@ -683,6 +699,8 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const look = plan?.look && typeof plan.look === 'object' ? (plan.look as Row) : {};
     return json({
       game: publicGame(g),
+      // The cover picture, once the art step made one.
+      cover: !!(await deps.studioFile?.(id, 'cover.png')),
       creditMicro: await balance(String(g.owner_id)),
       flow: { job: main?.id ?? null, auto: said('auto') ? JSON.parse(String(said('auto')!.data)).on !== false : true, wait: waits, soon: soon && { part: String(soon.part), leftMs: Math.max(0, Date.parse(String(soon.until)) - Date.parse(now)) }, stale,
         notes: { plan: str(notes.plan, 2000), art: str(notes.art, 2000), sound: str(notes.sound, 2000), code: str(notes.code, 2000) } },
@@ -703,10 +721,10 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       assets: rows(assets).map((a) => ({ kind: a.kind, name: a.name, file: a.file, placeholder: a.placeholder === true })),
       // Earlier takes of pictures and sounds that were made again, and what making one again is likely to cost.
       old: rows(old).map((o) => ({ kind: o.kind, name: o.name, k: o.k, prompt: o.prompt, file: o.file })),
-      redo: { pictures: (await setting('gen_pictures')) === 'on', imageMicro: Math.ceil(REDO_COST.image * markup), soundLowMicro: Math.ceil(REDO_COST.soundLow * markup), soundHighMicro: Math.ceil(REDO_COST.soundHigh * markup) },
+      redo: { pictures: await drawsPictures(id), imageMicro: Math.ceil(REDO_COST.image * markup), soundLowMicro: Math.ceil(REDO_COST.soundLow * markup), soundHighMicro: Math.ceil(REDO_COST.soundHigh * markup) },
     });
   }
-  if ((m = match('GET', /^\/api\/studio\/games\/([a-z0-9-]+)\/files\/((?:assets|old)\/[a-z0-9_-]+(?:\/[a-z0-9_-]+)*\.(png|wav))$/))) {
+  if ((m = match('GET', /^\/api\/studio\/games\/([a-z0-9-]+)\/files\/((?:(?:assets|old)\/[a-z0-9_-]+(?:\/[a-z0-9_-]+)*|cover)\.(png|wav))$/))) {
     const u = signedIn();
     const g = await db.get(`select owner_id from games where id = ?`, m[1]);
     need(g && (g.owner_id === u.id || u.role === 'admin'), 404, 'no_game', 'This game does not exist.');
@@ -720,7 +738,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     need(job, 404, 'no_job', 'This job does not exist.');
     // The page asks again every moment with the number of the last line it has, and gets only what is new.
     const after = Number(url.searchParams.get('after')) || 0;
-    const events = await db.all(`select id, step, code, data, at from job_events where job_id = ? and id > ? order by id limit 200`, Number(job.id), after);
+    const events = await db.all(`select id, step, code, data, at from job_events where job_id = ? and id > ? and step != 'flow' order by id limit 200`, Number(job.id), after);
     return json({ job, events: events.map((e) => ({ ...e, data: JSON.parse(String(e.data)) })) });
   }
   if ((m = match('POST', /^\/api\/studio\/games\/([a-z0-9-]+)\/submit$/))) {
@@ -763,7 +781,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     let prompt = str(b.prompt, 1000);
     if (use === null) {
       need(prompt.length >= 4, 400, 'no_ask', 'Say what it should be like first.');
-      need(kind !== 'image' || (await setting('gen_pictures')) === 'on', 400, 'no_pictures', 'Making pictures is switched off.');
+      need(kind !== 'image' || (await drawsPictures(id)), 400, 'no_pictures', 'Making pictures is switched off.');
     } else {
       const old = (await list('.gen/old.json')).find((o) => o.kind === kind && o.name === name && o.k === use);
       need(old, 404, 'no_take', 'This earlier take does not exist.');
