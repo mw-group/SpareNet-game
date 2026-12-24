@@ -172,7 +172,7 @@ for (let i = 0; i < 7; i++) MAKE['key.' + i] = () => key(i);
 for (let m = 0; m < 3; m++) MAKE['li.' + m] = () => { const p = new Pic(260, 280, 1.5); figure(p, LI, m, 0, 4); return p; };
 for (let i = 0; i < 23; i++) for (let m = 0; m < 2; m++) MAKE[`guest.${i}.${m}`] = () => guest(i, m);
 for (let i = 0; i < 12; i++) MAKE['month.' + i] = () => month(i);
-[red, blue, green].forEach((c, i) => { MAKE['cover.' + i] = () => cover(c); });
+[red, blue, green].forEach((c, i) => { MAKE['album.' + i] = () => cover(c); });
 
 const made = new Set<string>();
 /** The picture's name for the engine; painted the first time it is asked for. */

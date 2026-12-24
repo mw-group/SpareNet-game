@@ -10,7 +10,8 @@
     720,
     1280
    ],
-   "prompt": "Portrait: a small town square by day, coloured houses, a clock tower. In front hangs a very large torn calendar page with a red band and two metal rings, its upper half empty for the title; below it old Li, laughing, bald, round glasses, white moustache, green cardigan. The lowest quarter is plain ground for buttons."
+   "prompt": "Portrait: a small town square by day, coloured houses, a clock tower. In front hangs a very large torn calendar page with a red band and two metal rings, its upper half empty for the title; below it old Li, laughing, bald, round glasses, white moustache, green cardigan. The lowest quarter is plain ground for buttons.",
+   "transparent": false
   },
   {
    "name": "room",
@@ -19,7 +20,8 @@
     720,
     1280
    ],
-   "prompt": "Portrait: above a pale blue plastered wall, below (from 55 % down) a wooden table top. Calm everywhere, papers and keys lie on it."
+   "prompt": "Portrait: above a pale blue plastered wall, below (from 55 % down) a wooden table top. Calm everywhere, papers and keys lie on it.",
+   "transparent": false
   },
   {
    "name": "square.0",
@@ -28,7 +30,8 @@
     720,
     1280
    ],
-   "prompt": "Portrait: the same square with houses, clock tower, a tree and bunting: early morning, low sun. The same drawing four times, only light and colours change. Lower half open ground."
+   "prompt": "Portrait: the same square with houses, clock tower, a tree and bunting: early morning, low sun. The same drawing four times, only light and colours change. Lower half open ground.",
+   "transparent": false
   },
   {
    "name": "square.1",
@@ -37,7 +40,10 @@
     720,
     1280
    ],
-   "prompt": "Portrait: the same square with houses, clock tower, a tree and bunting: bright noon. The same drawing four times, only light and colours change. Lower half open ground."
+   "prompt": "Portrait: the same square with houses, clock tower, a tree and bunting: bright noon. The same drawing four times, only light and colours change. Lower half open ground.",
+   "ref": "square.0",
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "square.2",
@@ -46,7 +52,10 @@
     720,
     1280
    ],
-   "prompt": "Portrait: the same square with houses, clock tower, a tree and bunting: evening, red sky, first windows lit. The same drawing four times, only light and colours change. Lower half open ground."
+   "prompt": "Portrait: the same square with houses, clock tower, a tree and bunting: evening, red sky, first windows lit. The same drawing four times, only light and colours change. Lower half open ground.",
+   "ref": "square.0",
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "square.3",
@@ -55,7 +64,10 @@
     720,
     1280
    ],
-   "prompt": "Portrait: the same square with houses, clock tower, a tree and bunting: night, moon, chain of lamps, warm windows. The same drawing four times, only light and colours change. Lower half open ground."
+   "prompt": "Portrait: the same square with houses, clock tower, a tree and bunting: night, moon, chain of lamps, warm windows. The same drawing four times, only light and colours change. Lower half open ground.",
+   "ref": "square.0",
+   "refUse": "same",
+   "transparent": false
   },
   {
    "name": "table",
@@ -124,8 +136,10 @@
     96,
     74
    ],
-   "prompt": "The same, golden, with a red band and a pin. Only this, nothing behind it.",
-   "transparent": true
+   "prompt": "The small calendar slip, golden, with a red band and a pin. Only this, nothing behind it.",
+   "transparent": true,
+   "ref": "slip",
+   "refUse": "same"
   },
   {
    "name": "goal",
@@ -134,8 +148,10 @@
     96,
     74
    ],
-   "prompt": "The same with a red crayon circle. Only this, nothing behind it.",
-   "transparent": true
+   "prompt": "The small calendar slip with a red crayon circle. Only this, nothing behind it.",
+   "transparent": true,
+   "ref": "slip",
+   "refUse": "same"
   },
   {
    "name": "year",
@@ -144,8 +160,10 @@
     96,
     74
    ],
-   "prompt": "The same with a blue band. Only this, nothing behind it.",
-   "transparent": true
+   "prompt": "The small calendar slip with a blue band. Only this, nothing behind it.",
+   "transparent": true,
+   "ref": "slip",
+   "refUse": "same"
   },
   {
    "name": "yleap",
@@ -154,8 +172,10 @@
     96,
     74
    ],
-   "prompt": "The same, pale red, with a red band. Only this, nothing behind it.",
-   "transparent": true
+   "prompt": "The small calendar slip, pale red, with a red band. Only this, nothing behind it.",
+   "transparent": true,
+   "ref": "slip",
+   "refUse": "same"
   },
   {
    "name": "ghost",
@@ -204,8 +224,10 @@
     330,
     86
    ],
-   "prompt": "The same from behind, darker, three dots. Only this, nothing behind it.",
-   "transparent": true
+   "prompt": "The same note from behind, darker, three dots. Only this, nothing behind it.",
+   "transparent": true,
+   "ref": "note",
+   "refUse": "same"
   },
   {
    "name": "card0",
@@ -224,8 +246,10 @@
     170,
     200
    ],
-   "prompt": "The same turned over: red band, empty. Only this, nothing behind it.",
-   "transparent": true
+   "prompt": "The same month card turned over: red band, empty. Only this, nothing behind it.",
+   "transparent": true,
+   "ref": "card0",
+   "refUse": "same"
   },
   {
    "name": "mark",
@@ -264,8 +288,10 @@
     56,
     56
    ],
-   "prompt": "The same, not yet won: a thin brown line. Only this, nothing behind it.",
-   "transparent": true
+   "prompt": "The same blue circle, not yet won: a thin brown line. Only this, nothing behind it.",
+   "transparent": true,
+   "ref": "blue",
+   "refUse": "same"
   },
   {
    "name": "dot0",
@@ -505,7 +531,9 @@
     280
    ],
    "prompt": "Bust from the front, a milkman with a blue cap and a bottle, delighted. The same person in both pictures. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "guest.0.0",
+   "refUse": "same"
   },
   {
    "name": "guest.1.0",
@@ -525,7 +553,9 @@
     280
    ],
    "prompt": "Bust from the front, a night watchman with a woollen cap and a lantern, delighted. The same person in both pictures. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "guest.1.0",
+   "refUse": "same"
   },
   {
    "name": "guest.2.0",
@@ -545,7 +575,9 @@
     280
    ],
    "prompt": "Bust from the front, a girl with pigtails and a piece of piano keyboard, delighted. The same person in both pictures. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "guest.2.0",
+   "refUse": "same"
   },
   {
    "name": "guest.3.0",
@@ -565,7 +597,9 @@
     280
    ],
    "prompt": "Bust from the front, an old doll maker with a bun and glasses, a small doll, delighted. The same person in both pictures. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "guest.3.0",
+   "refUse": "same"
   },
   {
    "name": "guest.4.0",
@@ -585,7 +619,9 @@
     280
    ],
    "prompt": "Bust from the front, a curly-haired young person with a crayon heart, delighted. The same person in both pictures. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "guest.4.0",
+   "refUse": "same"
   },
   {
    "name": "guest.5.0",
@@ -605,7 +641,9 @@
     280
    ],
    "prompt": "Bust from the front, a gardener with a straw hat and a seedling, delighted. The same person in both pictures. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "guest.5.0",
+   "refUse": "same"
   },
   {
    "name": "guest.6.0",
@@ -625,7 +663,9 @@
     280
    ],
    "prompt": "Bust from the front, a calligrapher with a grey beard and a brush, delighted. The same person in both pictures. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "guest.6.0",
+   "refUse": "same"
   },
   {
    "name": "guest.7.0",
@@ -645,7 +685,9 @@
     280
    ],
    "prompt": "Bust from the front, an air conditioner repairman with a cap and a fan, delighted. The same person in both pictures. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "guest.7.0",
+   "refUse": "same"
   },
   {
    "name": "guest.8.0",
@@ -665,7 +707,9 @@
     280
    ],
    "prompt": "Bust from the front, a young driver with glasses and a steering wheel, delighted. The same person in both pictures. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "guest.8.0",
+   "refUse": "same"
   },
   {
    "name": "guest.9.0",
@@ -685,7 +729,9 @@
     280
    ],
    "prompt": "Bust from the front, a man with a moustache and a removal box, delighted. The same person in both pictures. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "guest.9.0",
+   "refUse": "same"
   },
   {
    "name": "guest.10.0",
@@ -705,7 +751,9 @@
     280
    ],
    "prompt": "Bust from the front, a runner with a number on the shirt, delighted. The same person in both pictures. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "guest.10.0",
+   "refUse": "same"
   },
   {
    "name": "guest.11.0",
@@ -725,7 +773,9 @@
     280
    ],
    "prompt": "Bust from the front, a schoolboy with a cap and a satchel, delighted. The same person in both pictures. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "guest.11.0",
+   "refUse": "same"
   },
   {
    "name": "guest.12.0",
@@ -745,7 +795,9 @@
     280
    ],
    "prompt": "Bust from the front, a woman with a wedding ring, delighted. The same person in both pictures. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "guest.12.0",
+   "refUse": "same"
   },
   {
    "name": "guest.13.0",
@@ -765,7 +817,9 @@
     280
    ],
    "prompt": "Bust from the front, a noodle cook with a bowl, delighted. The same person in both pictures. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "guest.13.0",
+   "refUse": "same"
   },
   {
    "name": "guest.14.0",
@@ -785,7 +839,9 @@
     280
    ],
    "prompt": "Bust from the front, old twin sisters side by side, one laughing, one not, delighted. The same person in both pictures. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "guest.14.0",
+   "refUse": "same"
   },
   {
    "name": "guest.15.0",
@@ -805,7 +861,9 @@
     280
    ],
    "prompt": "Bust from the front, a retired teacher with a book, delighted. The same person in both pictures. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "guest.15.0",
+   "refUse": "same"
   },
   {
    "name": "guest.16.0",
@@ -825,7 +883,9 @@
     280
    ],
    "prompt": "Bust from the front, an old lady with curls and a birthday cake, delighted. The same person in both pictures. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "guest.16.0",
+   "refUse": "same"
   },
   {
    "name": "guest.17.0",
@@ -845,7 +905,9 @@
     280
    ],
    "prompt": "Bust from the front, a clock mender with a round clock, delighted. The same person in both pictures. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "guest.17.0",
+   "refUse": "same"
   },
   {
    "name": "guest.18.0",
@@ -865,7 +927,9 @@
     280
    ],
    "prompt": "Bust from the front, a bookseller with a beard and a book with a ticket in it, delighted. The same person in both pictures. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "guest.18.0",
+   "refUse": "same"
   },
   {
    "name": "guest.19.0",
@@ -885,7 +949,9 @@
     280
    ],
    "prompt": "Bust from the front, a grandmother with a red headscarf and a letter, delighted. The same person in both pictures. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "guest.19.0",
+   "refUse": "same"
   },
   {
    "name": "guest.20.0",
@@ -905,7 +971,9 @@
     280
    ],
    "prompt": "Bust from the front, a person with an old photograph, delighted. The same person in both pictures. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "guest.20.0",
+   "refUse": "same"
   },
   {
    "name": "guest.21.0",
@@ -925,7 +993,9 @@
     280
    ],
    "prompt": "Bust from the front, the oldest guest, white beard, straw hat, stick, delighted. The same person in both pictures. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "guest.21.0",
+   "refUse": "same"
   },
   {
    "name": "guest.22.0",
@@ -945,7 +1015,9 @@
     280
    ],
    "prompt": "Bust from the front, a child with a satchel, delighted. The same person in both pictures. Only this, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "guest.22.0",
+   "refUse": "same"
   },
   {
    "name": "month.0",
@@ -954,7 +1026,8 @@
     230,
     230
    ],
-   "prompt": "Small square picture for one month: a hut in the snow. Clear at 80 pixels."
+   "prompt": "Small square picture for one month: a hut in the snow. Clear at 80 pixels.",
+   "transparent": false
   },
   {
    "name": "month.1",
@@ -963,7 +1036,8 @@
     230,
     230
    ],
-   "prompt": "Small square picture for one month: plum blossom. Clear at 80 pixels."
+   "prompt": "Small square picture for one month: plum blossom. Clear at 80 pixels.",
+   "transparent": false
   },
   {
    "name": "month.2",
@@ -972,7 +1046,8 @@
     230,
     230
    ],
-   "prompt": "Small square picture for one month: a kite. Clear at 80 pixels."
+   "prompt": "Small square picture for one month: a kite. Clear at 80 pixels.",
+   "transparent": false
   },
   {
    "name": "month.3",
@@ -981,7 +1056,8 @@
     230,
     230
    ],
-   "prompt": "Small square picture for one month: a cherry tree. Clear at 80 pixels."
+   "prompt": "Small square picture for one month: a cherry tree. Clear at 80 pixels.",
+   "transparent": false
   },
   {
    "name": "month.4",
@@ -990,7 +1066,8 @@
     230,
     230
    ],
-   "prompt": "Small square picture for one month: seedlings. Clear at 80 pixels."
+   "prompt": "Small square picture for one month: seedlings. Clear at 80 pixels.",
+   "transparent": false
   },
   {
    "name": "month.5",
@@ -999,7 +1076,8 @@
     230,
     230
    ],
-   "prompt": "Small square picture for one month: a red umbrella in the rain. Clear at 80 pixels."
+   "prompt": "Small square picture for one month: a red umbrella in the rain. Clear at 80 pixels.",
+   "transparent": false
   },
   {
    "name": "month.6",
@@ -1008,7 +1086,8 @@
     230,
     230
    ],
-   "prompt": "Small square picture for one month: a slice of watermelon. Clear at 80 pixels."
+   "prompt": "Small square picture for one month: a slice of watermelon. Clear at 80 pixels.",
+   "transparent": false
   },
   {
    "name": "month.7",
@@ -1017,7 +1096,8 @@
     230,
     230
    ],
-   "prompt": "Small square picture for one month: a sailing boat. Clear at 80 pixels."
+   "prompt": "Small square picture for one month: a sailing boat. Clear at 80 pixels.",
+   "transparent": false
   },
   {
    "name": "month.8",
@@ -1026,7 +1106,8 @@
     230,
     230
    ],
-   "prompt": "Small square picture for one month: full moon and pampas grass. Clear at 80 pixels."
+   "prompt": "Small square picture for one month: full moon and pampas grass. Clear at 80 pixels.",
+   "transparent": false
   },
   {
    "name": "month.9",
@@ -1035,7 +1116,8 @@
     230,
     230
    ],
-   "prompt": "Small square picture for one month: maple leaves. Clear at 80 pixels."
+   "prompt": "Small square picture for one month: maple leaves. Clear at 80 pixels.",
+   "transparent": false
   },
   {
    "name": "month.10",
@@ -1044,7 +1126,8 @@
     230,
     230
    ],
-   "prompt": "Small square picture for one month: persimmons on a branch. Clear at 80 pixels."
+   "prompt": "Small square picture for one month: persimmons on a branch. Clear at 80 pixels.",
+   "transparent": false
   },
   {
    "name": "month.11",
@@ -1053,11 +1136,12 @@
     230,
     230
    ],
-   "prompt": "Small square picture for one month: a candle at night. Clear at 80 pixels."
+   "prompt": "Small square picture for one month: a candle at night. Clear at 80 pixels.",
+   "transparent": false
   },
   {
-   "name": "cover.0",
-   "file": "assets/img/cover-0.png",
+   "name": "album.0",
+   "file": "assets/img/album-0.png",
    "size": [
     300,
     380
@@ -1066,8 +1150,8 @@
    "transparent": true
   },
   {
-   "name": "cover.1",
-   "file": "assets/img/cover-1.png",
+   "name": "album.1",
+   "file": "assets/img/album-1.png",
    "size": [
     300,
     380
@@ -1076,14 +1160,24 @@
    "transparent": true
   },
   {
-   "name": "cover.2",
-   "file": "assets/img/cover-2.png",
+   "name": "album.2",
+   "file": "assets/img/album-2.png",
    "size": [
     300,
     380
    ],
    "prompt": "A home-made calendar book, green, an empty label, seven small coloured dots. Only this, nothing behind it.",
    "transparent": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "A small town square by day with bunting. Behind a wooden table with a red cloth sits old Li, bald, round glasses, white moustache, laughing; beside him a milkman with a blue cap and a grandmother with a bun and a doll, laughing too. A large torn calendar page with a sailing boat leans on the table. On the red cloth seven small round discs in seven colours, all empty."
   }
  ]
 }
