@@ -1,0 +1,164 @@
+{
+  "en": {
+    "goal": "Fold red paper, snip and open it, so that it has exactly the holes of the pattern in the window.",
+    "steps": [
+      "Pull a yellow grip across the paper to fold it, up to three times. All folds come before the first snip.",
+      "Choose scissors, turn or flip them, put them on the paper and snip. Every layer gets the hole: one fold makes two, two folds four, three folds eight.",
+      "Pull the white grip to open one layer. Then you can snip again, through fewer layers.",
+      "When the paper is open and the holes are right, it goes into the window. You have two snips more than necessary."
+    ],
+    "controls": [
+      {
+        "input": "Drag or tap a yellow grip",
+        "does": "Fold"
+      },
+      {
+        "input": "Drag or tap the white grip",
+        "does": "Open one layer"
+      },
+      {
+        "input": "Finger: drag the scissors, tap them or the button",
+        "does": "Snip"
+      },
+      {
+        "input": "Mouse: move, click; wheel or right button",
+        "does": "Snip; turn"
+      },
+      {
+        "input": "Arrow keys, Space",
+        "does": "Move the scissors, snip"
+      },
+      {
+        "input": "R, F, 1 to 4",
+        "does": "Turn, flip, choose scissors"
+      },
+      {
+        "input": "C, then Space; U; Z",
+        "does": "Fold; open one layer; take one back"
+      },
+      {
+        "input": "G, L",
+        "does": "Larger pattern; hold it against the window"
+      },
+      {
+        "input": "Gamepad: stick, A, X, Y, B",
+        "does": "Move, snip, turn, open, menu"
+      }
+    ],
+    "tips": [
+      "The white line on the pattern shows which part you hold in your hand.",
+      "What is there only once is cut last, when the paper is fully open.",
+      "A snip along a fold becomes one large hole.",
+      "After four wrong papers somebody behind the window points to a piece.",
+      "Taking back costs nothing, as often as you like."
+    ]
+  },
+  "ja": {
+    "goal": "赤い紙を折って、切って、ひらいて、窓のもようとぴったり同じ穴をあけます。",
+    "steps": [
+      "黄色いつまみを反対側まで引くと、紙が折れます。三回まで。折るのは、最初に切る前だけです。",
+      "はさみをえらび、まわしたり裏返したりして紙に置き、切ります。重なった紙ぜんぶに穴があくので、一回折れば二つ、二回で四つ、三回で八つ。",
+      "白いつまみを引くと、一枚ひらきます。そこでまた切ると、穴の数は少なくなります。",
+      "ぜんぶひらいて、もようと同じなら窓に貼れます。必要な回数より二回多く切れます。"
+    ],
+    "controls": [
+      {
+        "input": "黄色いつまみを引く、ふれる",
+        "does": "折る"
+      },
+      {
+        "input": "白いつまみを引く、ふれる",
+        "does": "一枚ひらく"
+      },
+      {
+        "input": "指：はさみを動かし、はさみかボタンにふれる",
+        "does": "切る"
+      },
+      {
+        "input": "マウス：動かしてクリック、ホイールか右ボタン",
+        "does": "切る、まわす"
+      },
+      {
+        "input": "矢印キー、スペース",
+        "does": "はさみを動かす、切る"
+      },
+      {
+        "input": "R・F・1〜4",
+        "does": "まわす・裏返す・はさみをえらぶ"
+      },
+      {
+        "input": "Cのあとスペース、U、Z",
+        "does": "折る、一枚ひらく、ひとつもどす"
+      },
+      {
+        "input": "G・L",
+        "does": "もようを大きく・窓にかざす"
+      },
+      {
+        "input": "ゲームパッド：スティック、A、X、Y、B",
+        "does": "動かす、切る、まわす、ひらく、メニュー"
+      }
+    ],
+    "tips": [
+      "もようの白い線は、いま手に持っている部分です。",
+      "ひとつしかない穴は、ぜんぶひらいてから切ります。",
+      "折り目にそって切ると、大きな一つの穴になります。",
+      "四回まちがえると、窓の中の人が指さして教えてくれます。",
+      "もどすのは何回でもただです。"
+    ]
+  },
+  "zh": {
+    "goal": "把红纸折一折、剪几刀再打开，洞要和窗上的花样一模一样。",
+    "steps": [
+      "拉住黄色圆扣往对边拖就折好了，最多折三次。要折的都得在第一刀以前折完。",
+      "选一把剪刀，转一转或翻个面，放到纸上剪。叠着的每一层都会有洞：折一次两个，折两次四个，折三次八个。",
+      "拉白色圆扣打开一层，再剪就只穿过剩下的几层。",
+      "全打开以后和花样一样，就能贴上窗。给的刀数比最少的多两刀。"
+    ],
+    "controls": [
+      {
+        "input": "拖或点黄色圆扣",
+        "does": "折"
+      },
+      {
+        "input": "拖或点白色圆扣",
+        "does": "打开一层"
+      },
+      {
+        "input": "手指：拖剪刀，再点剪刀或按钮",
+        "does": "剪"
+      },
+      {
+        "input": "鼠标：移动、单击；滚轮或右键",
+        "does": "剪；转方向"
+      },
+      {
+        "input": "方向键、空格",
+        "does": "移动剪刀、剪"
+      },
+      {
+        "input": "R、F、1 到 4",
+        "does": "转、翻面、换剪刀"
+      },
+      {
+        "input": "C 再按空格；U；Z",
+        "does": "折；打开一层；退一步"
+      },
+      {
+        "input": "G、L",
+        "does": "放大花样；举到窗前"
+      },
+      {
+        "input": "手柄：摇杆、A、X、Y、B",
+        "does": "移动、剪、转、打开、菜单"
+      }
+    ],
+    "tips": [
+      "花样上的白线，圈出的是你手里拿着的那一块。",
+      "只有一个的洞，等全打开以后再剪。",
+      "贴着折边剪，打开就连成一个大洞。",
+      "剪错四张以后，窗里的人会指一块给你看。",
+      "退回去不花刀数，几次都行。"
+    ]
+  }
+}

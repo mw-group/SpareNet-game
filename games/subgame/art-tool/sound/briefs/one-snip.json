@@ -1,0 +1,129 @@
+{
+ "title": "Fold, Fold, Snip",
+ "zh": "折几下，剪一刀",
+ "game": "A calm puzzle: red paper is folded up to three times, cut with small scissors and opened again, until it matches the pattern of a window. 36 windows in a street of twelve houses light up one by one.",
+ "player": "Someone who thinks quietly and then cannot wait to open the paper. Nothing hurries.",
+ "mood": "Snow outside, lamplight inside; far away a piano, a pot, two old sisters who disagree.",
+ "music": [
+  {
+   "name": "snow",
+   "seconds": 90,
+   "what": "A quiet winter evening, slow and roomy, warm in the low notes; must not cover the sounds of the paper. The more windows are lit the warmer it may feel, but one piece is enough.",
+   "zh": "雪夜的街"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A small button of thick card.",
+   "count": 1,
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "It does not work here. Dull and friendly.",
+   "count": 1,
+   "zh": "不行"
+  },
+  {
+   "name": "snip",
+   "seconds": 0.25,
+   "often": "very often, the main sound of the game",
+   "what": "One clean cut of good scissors through paper. The game lowers the pitch for thick paper, so it must bear 0.7 to 1.1. It should make one want to cut again.",
+   "count": 3,
+   "zh": "剪"
+  },
+  {
+   "name": "fold",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "Stiff paper is laid over and the fold is pressed with a nail.",
+   "count": 2,
+   "zh": "折"
+  },
+  {
+   "name": "open1",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "Two layers come apart: light, dry rustle.",
+   "count": 2,
+   "zh": "打开最后一层"
+  },
+  {
+   "name": "open2",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "Four layers come apart: fuller rustle.",
+   "count": 2,
+   "zh": "打开第二层"
+  },
+  {
+   "name": "open3",
+   "seconds": 0.7,
+   "often": "often",
+   "what": "Eight layers come apart: thick, slow rustle.",
+   "count": 2,
+   "zh": "打开第三层"
+  },
+  {
+   "name": "scrap",
+   "seconds": 0.5,
+   "often": "after every snip",
+   "what": "Small pieces of paper sail down and land.",
+   "count": 2,
+   "zh": "纸屑落下"
+  },
+  {
+   "name": "page",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "A sheet is taken away and a new one laid down.",
+   "count": 1,
+   "zh": "换纸"
+  },
+  {
+   "name": "pencil",
+   "seconds": 0.3,
+   "often": "now and then",
+   "what": "A coloured pencil hatches one square.",
+   "count": 2,
+   "zh": "彩铅笔"
+  },
+  {
+   "name": "hang",
+   "seconds": 0.4,
+   "often": "every window",
+   "what": "Thin paper is stroked flat on cold glass.",
+   "count": 1,
+   "zh": "贴上窗"
+  },
+  {
+   "name": "lamp",
+   "seconds": 0.8,
+   "often": "every window",
+   "what": "The filament of a lamp begins to ring very softly, warm.",
+   "count": 1,
+   "zh": "灯亮"
+  },
+  {
+   "name": "star",
+   "seconds": 1.0,
+   "often": "a few times",
+   "what": "Something new has come. Small and glad.",
+   "count": 1,
+   "zh": "得到新东西"
+  },
+  {
+   "name": "win",
+   "seconds": 1.6,
+   "often": "every window",
+   "what": "The light comes through: short, warm, a little proud.",
+   "count": 1,
+   "zh": "对上了"
+  }
+ ]
+}
