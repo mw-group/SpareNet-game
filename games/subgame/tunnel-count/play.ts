@@ -19,7 +19,7 @@ export class Ride {
   private held = -1; private heldUsed = false; private open: [number, number] | null = null; private hearing: number[] = []; private lastTap = -9; private gaveHalf = false; private time = 0; private night = 0; private hole = 1; private slide = 0; private shiftX = 0; private early = 0; private warm = 0;
   private lands: Actor[] = []; private rocks: Actor[] = []; private veil!: Actor; private who!: Actor; private body!: Actor; private cover!: Actor; private lampA!: Actor; private drops: Actor[] = []; private beatA!: Actor; private glowA!: Actor; private mood = -1; private strip!: { train: Actor; x: number; w: number }; private bar!: Actor; private barW = 380;
   private hint: { p: Actor; t: Actor | null; key: string; until: number; icon: Actor | null } | null = null; private lines: Actor[] = []; private linesTo = 0; private finger: Actor | null = null; private hand: Actor | null = null; private brew: Actor | null = null; private tail: Actor | null = null; private pops: Lit[] = [];
-  private loops: Record<string, { volume: number; stop(f?: number): void }> = {}; private rolls: { volume: number; stop(f?: number): void }; private echoes: number[] = []; private frogAt = 3; private bottleGlow: Actor | null = null; private lost = false; private told = new Set<string>(); private count: Actor | null = null;
+  private loops: Record<string, { volume: number; stop(f?: number): void }> = {}; private rolls: { volume: number; stop(f?: number): void }; private echoes: number[] = []; private frogAt = 3; private bottleGlow: Actor | null = null; private lost = false; private frozen = false; private told = new Set<string>(); private count: Actor | null = null;
 
   constructor(private ctx: Ctx, readonly job: Job) {
     this.lang = langOf(ctx); const s = job.stretch; this.oil = job.oil; this.way = job.no < 0 ? { mouths: [{ n: lastTunnel(0), start: LEAD_IN - 1 }], paces: wayOf(s).paces.slice(0, 1), end: 1e9 } : wayOf(s); this.page = new Page(ctx, 60); this.build();
@@ -80,7 +80,7 @@ export class Ride {
     const ran = ranFrom(d.trail); if (this.sleep <= 0 || (cost >= 20 && (!this.fallen || cost >= (this.verdicts[this.fallen.tunnel]?.cost ?? 0)))) this.fallen = { tunnel: this.at, ran };
     ctx.platform.event('tunnel', { stretch: this.job.no + 1, tunnel: this.at + 1, beats: m.n, ms: v.ms, fault: v.fault ?? '', oil: this.oil });
     // The two lines: where the song is, and where the hand was.
-    for (const a of this.lines) a.kill(); this.lines = []; const top = this.job.shut ? 84 : 30, far = v.fault ? (v.fault === 'over' ? -205 : 205) : clamp(v.ms * 1.05, -205, 205), exact = !v.fault && Math.abs(v.ms) <= 45, bad = cost >= 20, gx = 0;
+    for (const a of this.lines) a.kill(); this.lines = []; const top = this.job.shut ? 84 : 48, far = v.fault ? (v.fault === 'over' ? -205 : 205) : clamp(v.ms * 1.05, -205, 205), exact = !v.fault && Math.abs(v.ms) <= 45, bad = cost >= 20, gx = 0;
     const lineAt = (x: number, c: string, w: number): Actor => { const a = ctx.world.spawn({ x, y: Y.window, layer: top, shape: { kind: 'rect', width: w, height: 226, color: c, radius: w / 2 } }), g = ctx.world.spawn({ x, y: Y.window, image: pic(ctx, 'white'), layer: top - 0.5 }); g.angle = 90; a.alpha = g.alpha = 0; void a.tween({ alpha: 1 }, 0.12); void g.tween({ alpha: 0.75 }, 0.12); this.lines.push(a, g); return a; };
     lineAt(gx, PAL.honey, 9); lineAt(exact ? v.ms * 0.35 : far, '#ffffff', 7); const text = say(v.fault ? T[v.fault] : exact ? T.exact : v.ms < 0 ? T.early : T.late, lang, Math.abs(v.ms)) + (v.extra ? '  ' + say(T.extra, lang, v.extra) : ''), p = sk.panel({ x: 0, y: 236, width: 500, height: 72, style: 'hint', layer: top + 2 }), t = write(ctx, cost ? -50 : 0, 237, text, 36, exact ? '#ffe08a' : PAL.cream, top + 4, { room: cost ? 350 : 460 }); this.lines.push(p, t); if (cost) this.lines.push(write(ctx, 188, 237, '−' + cost, 38, '#ff9a78', top + 4, { font: 'title' })); this.linesTo = this.time + (this.job.stretch.light < 8 ? 1.9 : 2.7);
     if (exact) { ctx.audio.play(this.at % 2 ? 'hums' : 'hum', { volume: 0.8 }); this.flare(0, Y.window, 1.4, 1.1, 29); } else if (this.sleep <= 0) { ctx.audio.play('huh'); ctx.audio.play('yawn', { volume: 0.8 }); } else ctx.audio.play(bad ? 'huh' : 'stir', { volume: bad ? 0.8 : 0.7 });
@@ -91,7 +91,7 @@ export class Ride {
 
   /** `live`: false while a sheet lies over the game. */
   update(dt: number, live: boolean): void {
-    const { rails } = this, { input } = this.ctx; this.time += dt; if (!this.ended) rails.update(!!this.dark && !this.open); const b = rails.beat;
+    if (this.frozen) return; const { rails } = this, { input } = this.ctx; this.time += dt; if (!this.ended) rails.update(!!this.dark && !this.open); const b = rails.beat;
     // Under wireless headphones the first bars are too short for anybody who has not begun yet: the first tunnel waits.
     if (this.job.teach && this.at === 0 && !this.dark && this.mouth && b > this.mouth.start - 2.5 && this.warm < 5 && this.mouth.start < 44) { for (const m of this.way.mouths) m.start += 4; this.way.end += 4; }
     const press = live && !this.ended && b > -0.6 && (input.pressed('a') || input.pressed('ok') || (input.pointer.pressed && input.pointer.y < 540)); if (press) this.tap(input.pressed('a') ? input.age('a') : input.pressed('ok') ? input.age('ok') : input.age());
@@ -129,6 +129,8 @@ export class Ride {
   get stars(): number { return this.ended === 'there' ? starsOf(this.sleep) : 0; }
   /** How uneven the hand was, in parts of a beat. */
   get uneven(): number { const w = this.wobble; return w.length < 5 ? 0 : Math.sqrt(w.reduce((a, v) => a + v * v, 0) / w.length); }
+  /** Everything stands still and is silent; only the picture stays. */
+  halt(): void { this.frozen = true; this.rails.stop(0.15); this.stopNoise(); }
   dispose(): void { this.rails.stop(0.1); this.stopNoise(); this.hush(); this.page.kill(); for (const a of [...this.all, ...this.lines]) if (a.alive) a.kill(); }
 }
 export type { Noise };

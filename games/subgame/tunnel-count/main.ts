@@ -18,9 +18,9 @@ function jobOf(ctx: Ctx, d: Data): Job {
   return { no: d.no, stretch: STRETCHES[d.no], oil: k.oil, worn: k.worn, shut: !!d.shut, teach: d.no === 0 && k.best[0] === 0, shift: k.shift };
 }
 function pause(ctx: Ctx): void {
-  if (sheet || !ride) return; const lang = langOf(ctx), p = (sheet = new Page(ctx, 200)); ctx.platform.mayLeave(true); const shut = (): void => { ctx.platform.mayLeave(false); ctx.goto('ride', data); };
+  if (sheet || !ride) return; corner?.kill(); corner = null; const lang = langOf(ctx), p = (sheet = new Page(ctx, 200)); ctx.platform.mayLeave(true); const shut = (): void => { ctx.platform.mayLeave(false); ctx.goto('ride', data); };
   // A ride cannot be taken up in the middle of a tunnel: whoever stops begins the stretch anew.
-  ride.dispose(); ride = null; p.shade(0.6); p.panel(0, 0, 600, 640); p.text(0, 234, say(T.paused, lang), 52, '#b23a2c', { font: 'title', room: 540 }); p.button(0, 108, 440, 112, say(T.again, lang), shut, 'main', 40); p.button(0, -24, 440, 92, say(T.how, lang), () => { p.kill(); sheet = how(ctx, () => { sheet?.kill(); sheet = null; back(ctx); }); }, 'side', 32); p.button(0, -140, 440, 92, say(T.quit, lang), () => ctx.goto('map'), 'side', 32); p.back = shut; if (ctx.input.device !== 'touch') p.point();
+  ride.halt(); p.shade(0.6); p.panel(0, 0, 600, 640); p.text(0, 234, say(T.paused, lang), 52, '#b23a2c', { font: 'title', room: 540 }); p.button(0, 108, 440, 112, say(T.again, lang), shut, 'main', 40); p.button(0, -24, 440, 92, say(T.how, lang), () => { p.kill(); sheet = how(ctx, () => { sheet?.kill(); sheet = null; back(ctx); }); }, 'side', 32); p.button(0, -140, 440, 92, say(T.quit, lang), () => ctx.goto('map'), 'side', 32); p.back = shut; if (ctx.input.device !== 'touch') p.point();
 }
 function back(ctx: Ctx): void { ctx.goto('ride', data); }
 function over(ctx: Ctx): void {
