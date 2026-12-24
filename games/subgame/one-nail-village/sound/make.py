@@ -53,7 +53,8 @@ def loop(name, bpm, tune, chords):
         else: at(b * 3 + 1.5, pot(320, 0.03, 0.08)); at(b * 3 + 2, pot(270, 0.03, 0.09))
         if b % 8 == 7: at(b * 3 + 1, rope(0.9, 24, 44, 0.12))
         for p, m in tune[b]: at(b * 3 + p, tongue(N(m), 0.4 if p == 0 else 0.32, 0.5))
-    x[:4 * SR] += x[n:n + 4 * SR]; x = x[:n]; tmp = f'/tmp/p10-{name}.wav'; write(tmp, x / np.abs(x).max() * 0.6)
+    x[:4 * SR] += x[n:n + 4 * SR]; x = np.roll(x[:n], int(0.06 * SR));  # The loop point lies in the fading of the last note, not on the first stroke.
+    tmp = f'/tmp/p10-{name}.wav'; write(tmp, x / np.abs(x).max() * 0.6)
     subprocess.run(['/opt/homebrew/bin/ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-b:a', '80k', str(OUT / f'{name}.mp3')], check=True)
 C, F, G, a, d, e = (48, 64, 67), (41, 60, 65), (43, 59, 62), (45, 60, 64), (50, 65, 69), (52, 64, 67)
 P1 = [[(0, 79), (2, 76)], [(0, 72), (1.5, 74), (2, 76)], [(0, 77), (2, 74)], [(0, 71)], [(0, 76), (2, 72)], [(0, 69), (1.5, 71), (2, 72)], [(0, 74), (1, 71), (2, 67)], [(0, 72)]]

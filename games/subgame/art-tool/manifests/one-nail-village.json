@@ -185,7 +185,9 @@
         336
       ],
       "transparent": true,
-      "prompt": "The same garden box with blue-green plants. A small ring at the top in the middle, by which it hangs; a wooden floor board at the bottom. Seen straight from the front, roof slightly from above. The door is dark, because tiny people stand in front of it."
+      "prompt": "The same garden box with blue-green plants. A small ring at the top in the middle, by which it hangs; a wooden floor board at the bottom. Seen straight from the front, roof slightly from above. The door is dark, because tiny people stand in front of it.",
+      "ref": "garden",
+      "refUse": "same"
     },
     {
       "name": "hen",
@@ -205,7 +207,9 @@
         336
       ],
       "transparent": true,
-      "prompt": "The same henhouse with a golden hen on its roof. A small ring at the top in the middle, by which it hangs; a wooden floor board at the bottom. Seen straight from the front, roof slightly from above. The door is dark, because tiny people stand in front of it."
+      "prompt": "The same henhouse with a golden hen on its roof. A small ring at the top in the middle, by which it hangs; a wooden floor board at the bottom. Seen straight from the front, roof slightly from above. The door is dark, because tiny people stand in front of it.",
+      "ref": "hen",
+      "refUse": "same"
     },
     {
       "name": "tailor",
@@ -1185,7 +1189,9 @@
         288
       ],
       "transparent": true,
-      "prompt": "The same card in warm yellow. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+      "prompt": "The same card in warm yellow. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle.",
+      "ref": "plate-slot",
+      "refUse": "same"
     },
     {
       "name": "plate-grey",
@@ -1195,7 +1201,9 @@
         288
       ],
       "transparent": true,
-      "prompt": "The same card in grey violet. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+      "prompt": "The same card in grey violet. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle.",
+      "ref": "plate-slot",
+      "refUse": "same"
     },
     {
       "name": "plate-green",
@@ -1245,7 +1253,9 @@
         288
       ],
       "transparent": true,
-      "prompt": "The same pill in orange. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+      "prompt": "The same pill in orange. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle.",
+      "ref": "plate-orange",
+      "refUse": "same"
     },
     {
       "name": "plate-tray",
