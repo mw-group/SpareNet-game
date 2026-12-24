@@ -1,0 +1,45 @@
+// All texts in three languages; every language is written for itself.
+import type { Ctx } from '../../../engine/api/core';
+
+export type T3 = { en: string; ja: string; zh: string };
+export const t3 = (en: string, ja: string, zh: string): T3 => ({ en, ja, zh });
+export const say = (ctx: Ctx, t: T3, ...v: (string | number)[]): string => (t[ctx.platform.lang as keyof T3] ?? t.en).replace(/\{(\d)\}/g, (_, i: string) => String(v[Number(i)] ?? ''));
+
+export const W = {
+  title: t3('Compass\nLegs', 'コンパス足の\n与一', '圆规腿'), blurb: t3('One foot stays. The rest of you is a swing.', '片足は軸。残りはぜんぶ、ぶん回し。', '一只脚站着，其余的都甩出去。'),
+  go: t3('Go', '出発', '出门'), onward: t3('Next road', 'つぎの道', '下一条路'), again: t3('Again', 'もう一回', '再来'), shop: t3('Clog shop', 'はきもの屋', '鞋铺'), day: t3("Today's road", '今日の道', '今日的路'), roads: t3('Crossroads', '辻', '路口'), sets: t3('Settings', '設定', '设置'), ok: t3('OK', 'よし', '好'), yes: t3('Yes', 'はい', '好'), no: t3('No', 'やめる', '不要'), pause: t3('A breather', 'ひと休み', '歇口气'), goOn: t3('Carry on', 'つづける', '接着走'), music: t3('Music', '音楽', '音乐'), on: t3('on', 'あり', '开'), off: t3('off', 'なし', '关'), reset: t3('Start over from road 1', '最初からやり直す', '从第一条路重新开始'), sure: t3('Roads, stamps and coins will be gone.', '道も判子もお金も消えます。', '走过的路、章和鞋钱都会没有。'), toTitle: t3('Title page', 'はじめの画面', '回到标题'),
+  tap: t3('Tap to put your foot down.', 'タップで、足をつく。', '点一下，脚落地。'), key: t3('Space puts your foot down.', 'スペースで、足をつく。', '按空格，脚落地。'), hold: t3('Hold. Longer leg. Let go to land.', '押しつづけると足がのびる。はなすと着地。', '按住，腿变长。松开就落。'), wall: t3('A wall turns you round. Use it.', '塀に当たると逆回り。わざと当てるのも手。', '碰墙就反着转。故意碰也行。'), ink: t3('Step on every ink spot.', '墨だまりは、ぜんぶ踏んでいく。', '每个墨点都要踩到。'), bug: t3('Swing at the beetles. Never step on one.', '甲虫は、ぶん回す足で蹴る。踏むのはだめ。', '甩着的脚去踢甲虫，别踩上去。'), mud: t3('Mud holds you 1.6 seconds. Then you sink.', 'ぬかるみは1.6秒まで。あとは沈む。', '软泥只站得住 1.6 秒，久了就陷。'), lock: t3('Step on the key. The gate opens.', '鍵を踏めば、戸が開く。', '踩到钥匙，门就开。'), left: t3('Not yet: something is left on the way.', 'まだ。道に残しものがある。', '还不行，路上有没收完的。'),
+  done: t3('Steps {0}, slips {1}.', '{0}歩、すべったのは{1}回。', '{0} 步，滑了 {1} 次。'), wet: t3('Wet to the knees. Once more?', 'ひざまでびしょぬれ。もう一回？', '湿到膝盖了。再来？'), sec: t3('{0} s', '{0}秒', '{0} 秒'), steps: t3('Steps', '歩数', '步数'), slips: t3('Slips', 'すべり', '滑'), time: t3('Time', '時間', '用时'), few: t3('Few steps', '歩かずの判', '省脚章'), dry: t3('Dry trousers', '濡れずの判', '干裤子章'), need: t3('{0} steps or fewer', '{0}歩以内', '不超过 {0} 步'), needDry: t3('not one slip', '一度もすべらず', '一次也不滑'), best: t3('Best', '自己最高', '最好'), notYet: t3('Not walked yet', 'まだ歩いていない', '还没走过'), noteOf: t3('A note from the lamp seller', '灯り屋の書きつけ', '卖灯人的纸条'), noteLater: t3('A note hangs at the end of this road.', 'この道の終わりに、書きつけがある。', '走到头，那里挂着一张纸条。'),
+  guide: t3('First three steps', 'はじめの三歩', '看头三步'), guideOn: t3('Three steps drawn', '三歩を描いた', '头三步画好了'), half: t3('A road you know pays half.', '歩いた道は、お代半分。', '走过的路，鞋钱减半。'),
+  sole: t3('Wider soles', '幅広の歯', '宽鞋底'), soleDo: t3('Lands even when it misses by a little.', 'ちょっと外れても、立てる。', '落脚差一点，也算踩着。'), pants: t3('Thick trousers', '厚手の股引', '厚裤子'), pantsDo: t3('One more slip on every road.', 'どの道でも、もう一度すべれる。', '每条路多能滑一次。'), later: t3('See me again after two soles.', '歯を二枚広げたら、また見て。', '鞋底有两档以后再看我。'), full: t3('Nothing better to be had', 'これ以上のものはない', '没有更好的了'), clogs: t3('Straps, for stamps', '鼻緒は、判子の数で', '花样，攒章来换'), stamps: t3('Stamps {0}/40', '判子 {0}/40', '章 {0}/40'), nextClog: t3('Next pair at {0} stamps', '次の一足は判子{0}個で', '攒到 {0} 个章，换下一双'), level: t3('Now {0} of 4', '今は{0}枚目（4枚まで）', '现在 {0} 档，共 4 档'),
+  dayText: t3('Three maps, the same for everyone today. Each slip costs 2.4 seconds.', '地図三枚、今日は世界中おなじ。すべると2.4秒たされる。', '三张图，今天全世界都一样。滑一次加 2.4 秒。'), dayOpen: t3("Today's road opens after road 11.", '今日の道は、11番の道のあとで。', '走完第 11 条路，开“今日的路”。'), week: t3('Last seven days', 'この七日', '这七天'), dayPay: t3('First walk of the day: 15 coins', 'その日の一回目は15文', '每天头一趟：15 文'), newBest: t3('Faster than before', '今までで一番はやい', '比以前快'), marks: t3('Pale clogs are your best walk.', '薄い足あとは、自分の一番。', '淡脚印是自己最好的一趟。'), opened: t3('New at the crossroads: ', '辻に出たもの：', '路口多了：'),
+  y1: t3("I can't stand still. Never learned how.", 'じっと立つのだけ、習いそびれた。', '站着不动这一样，我一直没学会。'), y2: t3('Straight roads make me dizzy.', 'まっすぐな道のほうが、目が回るよ。', '直路我反倒头晕。'), y3: t3("Hold the lamp. I'm coming round. And round.", '灯り、消さないで。今回ってく。いや、もう一回り。', '灯先别灭，我这就转过来。再转一圈。'),
+  hint1: t3('Look two steps ahead.', '二歩先を見る。', '看两步以后。'), hint2: t3('Missed the moment? The foot comes round again.', '逃しても、足はまた回ってくる。', '错过了也不要紧，脚还会转回来。'), hint3: t3('A slip costs less time than a whole turn.', '一度すべるほうが、ひと回り待つより早い。', '滑一次，比等一整圈还省时间。'),
+};
+export const ROADN: T3[] = [t3('Out the Door', '出かける', '出门'), t3('Ink on the Mats', 'むしろに墨', '席上的墨点'), t3('Over the Ditch', 'みぞ越え', '过沟'), t3('How Long Is the Bridge', '橋はどこまで', '桥有多长'), t3('Three Ditches', 'みぞ三つ', '三道沟'), t3('Broken Bridge', '切れた橋', '断桥'), t3('The Wall Pushes Back', '塀に押し返される', '墙会推你回来'), t3('Excuse Me, Beetles', '甲虫、ちょっと失礼', '甲虫让路'), t3('Ink Alley', '墨の小路', '墨水巷'), t3("Don't Linger", '長居はできない', '别站太久'), t3("Where's the Key", '鍵はどこ', '钥匙在哪'), t3('Mud and Walls', '泥と塀', '泥和墙'), t3('Two Keys', '鍵ふたつ', '两把钥匙'), t3('Old Roads, One Breath', 'なじみの道を一息で', '旧路连跑'), t3('The Night Market Opens', '夜市、はじまる', '夜市开张'), t3('Who Shut the Gate', '戸を閉めたのは誰', '谁把门关了'), t3('Under the Oilcloth', '油紙の屋根の下', '油布棚'), t3('One-Post Bridge', '一本杭の橋', '单桩桥'), t3('The Bridge Again', 'もう一度、橋へ', '再过一次桥'), t3('The Last Lamp', '最後の灯り', '最后一盏灯')];
+/** What hangs at the end of each road: together they are one long letter. */
+export const NOTES: T3[] = [
+  t3('Yoichi! One pair of new clogs, to my stall, before the market closes. Try not to go in circles.', '与一へ。新しい下駄を一足、夜市がしまう前に店まで。寄り道と、ぐるぐるは、ほどほどに。', '与一：新木屐一双，夜市收摊前送到我摊上。路上少转圈。'),
+  t3('The ink maker trips on that mat every evening. Bring his spots along on your soles.', '墨屋は毎晩あのむしろで転ぶ。こぼれた墨は、歯にくっつけて持ってきておくれ。', '墨铺老板每晚都在那张席上摔一跤。洒的墨，你用鞋底捎来。'),
+  t3('I used to jump that ditch. Now I walk round it. Takes me all of Tuesday.', 'あのみぞ、昔は飛んだものだ。今は回り道で、まる一日かかる。', '那条沟我从前一跳就过。如今绕着走，要走一整天。'),
+  t3('Nobody has counted the planks. The man who tried fell asleep at forty.', '橋板を数えきった者はいない。数えた男は、四十枚目で寝てしまった。', '桥板没人数清过。有人数到四十，睡着了。'),
+  t3('I hear you before I see you. Clack, and then nothing, and then clack.', 'カタ、しーん、カタ。姿より先に音でわかる。', '咔，没声，咔。人没到，我就知道是你。'),
+  t3('The bridge is not broken. It is resting in the middle.', 'あの橋は切れたんじゃない。まん中が休んでいるだけさ。', '那桥没断，是中间那段在歇着。'),
+  t3('Walls are honest. They tell you at once.', '塀は正直だよ。その場で教えてくれる。', '墙最老实，不行就当场告诉你。'),
+  t3('Mind the beetles. They were here first.', '甲虫は先客だ。ていねいに蹴っておくれ。', '甲虫是先来的，踢的时候客气点。'),
+  t3('Somebody wrote “straight ahead” on that corner. He never came back to rub it out.', 'あの角に「まっすぐ」と書いたやつがいる。消しに戻ってはこなかった。', '有人在那个拐角写了“直走”。后来也没见他回来擦。'),
+  t3('That mud has two sandals and a kettle of mine.', 'あの泥には、うちの草履が片方ずつ二つと、やかんが入っている。', '那片泥里有我两只草鞋、一把水壶。'),
+  t3('The key lies in the open so that thieves think it is a trick.', '鍵は道のまん中に置いてある。泥棒は、かえって怪しんで拾わない。', '钥匙就放在路当中。小偷看了，反倒不敢捡。'),
+  t3('The frying has begun. If you smell sweet potato, you are on the right road.', '揚げ物が始まった。芋のにおいがしたら、その道で合っている。', '炸货下锅了。闻到红薯味，路就没走错。'),
+  t3('Two gates, two keys, one gatekeeper. He has gone to buy squid.', '戸が二つ、鍵が二つ、番人はひとり。今、いか焼きを買いに行っている。', '两道门，两把钥匙，一个看门的。他买烤鱿鱼去了。'),
+  t3('Children draw your footprints in chalk and jump along. Not one gets to the end.', '子どもらが、あんたの足あとを白墨でなぞって遊ぶ。最後まで行けた子はいない。', '孩子们照你的脚印画了粉笔印，跳着玩。没一个跳得到头。'),
+  t3('All the lamps are lit. Thirty-one. I counted twice, there was nothing else to do.', '灯りは全部ついた。三十一。ひまなので二回数えた。', '灯都点上了，三十一盏。闲着没事，数了两遍。'),
+  t3('Whoever shut the gate says he was only leaning on it.', '戸を閉めた者に聞いたら、寄りかかっただけだと。', '问了是谁关的门。他说他只是靠了一下。'),
+  t3('Rain on the oilcloth sounds like applause. Come through before it stops.', '油紙に落ちる雨は、拍手に似ている。やまないうちに通っておいで。', '雨打油布，像有人鼓掌。趁没停，快过来。'),
+  t3('Seven lamps sold. People ask who the stool is for. I say: nobody who sits.', '七つ売れた。その腰かけは誰のだと聞かれる。座らないやつのだ、と答えておく。', '卖了七盏。有人问凳子给谁留的。我说，给一个不坐的人。'),
+  t3('One lamp left. I told everyone it is broken.', '最後のひとつは、壊れてるってことにしてある。', '还剩一盏。我跟人都说它坏了。'),
+  t3('There you are. Clack.', '来たね。カタ。', '来了。咔。'),
+];
+/** The meeting under the last lamp: who speaks, what. */
+export const END: [0 | 1, T3][] = [[0, t3('Your clogs. New ones. I only wore the road.', '下駄、お待ち。新品だよ。すり減ったのは道のほう。', '你的木屐，新的。磨旧的是路。')], [1, t3('They are not for me. Look at yours.', 'わたしのじゃない。自分の足を見てごらん。', '不是我要。你看看自己脚上那双。')], [0, t3('… How did you know the size?', '……よく大きさがわかったね。', '……你怎么知道我穿多大？')], [1, t3('Twenty roads of footprints. Hold still, I will light the lamp.', '足あとなら、道二十本ぶん見た。じっとして。灯りをつけるから。', '脚印看了二十条路了。站好，我点灯。')], [0, t3("I can't stand still.", 'じっと立つのだけは、', '站着不动这一样……')], [1, t3('You are doing it.', '立ってるよ、今。', '你这不是站着吗。')]];
+export const CLOGN: T3[] = [t3('Red', '赤', '大红'), t3('Pine', '松', '松绿'), t3('Mustard', 'からし', '芥黄'), t3('Rain', '雨', '雨蓝'), t3('Peach', '桃', '桃花'), t3('Wisteria', '藤', '藤紫'), t3('Snow', '雪', '雪白'), t3('Midnight', '真夜中', '半夜'), t3('Lamplight', '灯り', '灯火')];

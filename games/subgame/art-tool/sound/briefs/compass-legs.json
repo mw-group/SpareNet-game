@@ -1,0 +1,177 @@
+{
+  "title": "Compass Legs",
+  "zh": "圆规腿",
+  "game": "A one-button game seen from above. A man with very long legs stands on one foot while the other swings round without stopping; a press puts it down and he goes on turning on that one. He crosses mats, bridges and mud over still water on his way to a night market.",
+  "player": "Anybody from eight up, on a phone or a computer, a minute at a time.",
+  "mood": "A warm evening, light and a little lopsided. Falling in is only wet and funny.",
+  "music": [
+    {
+      "name": "market",
+      "seconds": 40,
+      "what": "One loop: a night market heard from across the water, people far away, something frying, a small lurching tune that seems to turn on one foot. It becomes quieter from road to road as the evening gets late. It must leave room for the clogs, whose steps make a rhythm of their own. No seam.",
+      "zh": "隔着水听见的夜市"
+    },
+    {
+      "name": "crickets",
+      "seconds": 24,
+      "what": "The last road and the end: the market has gone home, only insects, and very seldom one single note.",
+      "zh": "收摊以后，只剩虫鸣"
+    }
+  ],
+  "effects": [
+    {
+      "name": "tap",
+      "seconds": 0.1,
+      "often": "on every button",
+      "what": "A button is pressed.",
+      "zh": "按钮"
+    },
+    {
+      "name": "move",
+      "seconds": 0.06,
+      "often": "many times in a row",
+      "what": "The frame moves to the next button.",
+      "zh": "选下一个"
+    },
+    {
+      "name": "no",
+      "seconds": 0.32,
+      "often": "now and then",
+      "what": "Not enough coins. Kind.",
+      "zh": "不够"
+    },
+    {
+      "name": "step-mat",
+      "seconds": 0.3,
+      "often": "up to twice a second",
+      "what": "The most important sounds are the four steps: a wooden clog comes down exactly in the moment of the press. Here on a straw mat or earth, dry and soft.",
+      "zh": "木屐落在席子上"
+    },
+    {
+      "name": "step-plank",
+      "seconds": 0.5,
+      "often": "up to twice a second",
+      "what": "The same on planks over water, hollow.",
+      "zh": "落在桥板上"
+    },
+    {
+      "name": "step-stone",
+      "seconds": 0.3,
+      "often": "up to twice a second",
+      "what": "The same on stone, bright and short. Several in a row are played a little higher each time.",
+      "zh": "落在石头上"
+    },
+    {
+      "name": "step-mud",
+      "seconds": 0.4,
+      "often": "up to once a second",
+      "what": "The same in mud, it sucks.",
+      "zh": "落在泥里"
+    },
+    {
+      "name": "splash",
+      "seconds": 0.9,
+      "often": "now and then",
+      "what": "One leg falls into the water up to the knee.",
+      "zh": "噗通"
+    },
+    {
+      "name": "hey",
+      "seconds": 0.34,
+      "often": "together with the splash",
+      "what": "Yoichi says a short “eh”. Surprised, not hurt.",
+      "zh": "哎"
+    },
+    {
+      "name": "ripple",
+      "seconds": 0.3,
+      "often": "now and then",
+      "what": "The foot only touches the water; it is not decided yet.",
+      "zh": "点了一下水"
+    },
+    {
+      "name": "stretch",
+      "seconds": 0.42,
+      "often": "every few seconds on wide ditches",
+      "what": "The leg grows longer, a little rubbery.",
+      "zh": "腿伸长"
+    },
+    {
+      "name": "wall",
+      "seconds": 0.3,
+      "often": "now and then",
+      "what": "The swinging foot knocks against a low wall and turns back.",
+      "zh": "碰墙"
+    },
+    {
+      "name": "bug",
+      "seconds": 0.7,
+      "often": "seldom",
+      "what": "A beetle is kicked away and flies off, offended, unhurt.",
+      "zh": "甲虫飞走"
+    },
+    {
+      "name": "ink",
+      "seconds": 0.4,
+      "often": "seldom",
+      "what": "The clog steps into a spot of ink.",
+      "zh": "踩到墨点"
+    },
+    {
+      "name": "key",
+      "seconds": 1,
+      "often": "seldom",
+      "what": "A key is stepped on, a wooden gate opens far away.",
+      "zh": "钥匙，门开了"
+    },
+    {
+      "name": "lamp",
+      "seconds": 1.6,
+      "often": "two to four times a minute",
+      "what": "The lamp at the end of a map is reached.",
+      "zh": "走到灯下"
+    },
+    {
+      "name": "rope",
+      "seconds": 1,
+      "often": "once a minute",
+      "what": "He swings on a rope to the next map.",
+      "zh": "抓着绳子荡过去"
+    },
+    {
+      "name": "coins",
+      "seconds": 0.8,
+      "often": "once a minute",
+      "what": "Coins fall into a straw hat.",
+      "zh": "鞋钱落进草帽"
+    },
+    {
+      "name": "stamp",
+      "seconds": 0.3,
+      "often": "seldom",
+      "what": "A seal is pressed on a wooden sign.",
+      "zh": "盖章"
+    },
+    {
+      "name": "wring",
+      "seconds": 1.1,
+      "often": "now and then",
+      "what": "He sits down and wrings out his trousers.",
+      "zh": "拧裤脚"
+    },
+    {
+      "name": "win",
+      "seconds": 2,
+      "often": "once a minute",
+      "what": "A road is done.",
+      "zh": "走到了"
+    },
+    {
+      "name": "end",
+      "seconds": 5.6,
+      "often": "once in the whole game",
+      "what": "Under the last lamp he stands still for the first time.",
+      "zh": "他第一次站住了"
+    }
+  ]
+}

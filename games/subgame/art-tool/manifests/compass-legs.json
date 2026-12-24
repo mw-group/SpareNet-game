@@ -1,0 +1,1224 @@
+{
+  "style": "Style: true low resolution pixel art, 16 pixels to one square of ground, every pixel a sharp square, no blur, no gradients, few colours. A Japanese country night market by the water at dusk, seen from above and a little from the south. Dark outline #14162b. Water #1f3f73 to #17264d, straw #dcb566, wood #8a5a38, stone #7f8aa6, indigo #4d4f96, lantern orange #ff9b42, cream #fff3d0. The reddest thing of all is #ea3f3a: the clogs. Funny and warm. No text, no letters, no logo, no signature.",
+  "items": [
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Pixel art, dusk. A calm dark blue pond in front of a row of night market stalls with striped awnings and paper lanterns. In front, large, a funny young man on a straw mat: red wooden clogs, indigo short kimono, white headband, very long thin legs spread wide like a pair of compasses; one foot stands in a chalk ring, the other swings round and leaves a pale arc. On the far right one glowing lamp on a post on a small wooden pier."
+    },
+    {
+      "name": "floor-mat",
+      "file": "assets/img/floor-mat.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Pixel art ground tile, 16 pixels wide, seen from above, fits to itself on all four sides: a straw mat, straw yellow, woven in short strokes."
+    },
+    {
+      "name": "floor-plank",
+      "file": "assets/img/floor-plank.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Pixel art ground tile, 16 pixels wide, seen from above, fits to itself on all four sides: four wooden planks across with small nails."
+    },
+    {
+      "name": "floor-stone",
+      "file": "assets/img/floor-stone.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Pixel art ground tile, 16 pixels wide, seen from above, fits to itself on all four sides: grey-blue paving stones of different width."
+    },
+    {
+      "name": "floor-yard",
+      "file": "assets/img/floor-yard.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Pixel art ground tile, 16 pixels wide, seen from above, fits to itself on all four sides: trodden earth, pinkish brown, a few pebbles."
+    },
+    {
+      "name": "floor-board",
+      "file": "assets/img/floor-board.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Pixel art ground tile, 16 pixels wide, seen from above, fits to itself on all four sides: market floor in two tones of brick red squares."
+    },
+    {
+      "name": "mud",
+      "file": "assets/img/mud.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Pixel art ground tile, 16 pixels wide, seen from above, fits to itself on all four sides: dark violet-brown wet mud with a few shiny lines."
+    },
+    {
+      "name": "wall",
+      "file": "assets/img/wall.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Pixel art ground tile, 16 pixels wide, seen from above, fits to itself on all four sides: a low white wall with a cap of indigo roof tiles, seen from above and in front."
+    },
+    {
+      "name": "gate",
+      "file": "assets/img/gate.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Pixel art ground tile, 16 pixels wide, seen from above, fits to itself on all four sides: a closed wooden gate with a golden lock and an orange beam."
+    },
+    {
+      "name": "opened",
+      "file": "assets/img/opened.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Pixel art ground tile, 16 pixels wide, seen from above, fits to itself on all four sides: the same gate open: only the two posts at the sides."
+    },
+    {
+      "name": "ink",
+      "file": "assets/img/ink.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a blot of black ink with a cream edge."
+    },
+    {
+      "name": "beetle",
+      "file": "assets/img/beetle.png",
+      "size": [
+        150,
+        140
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a round shiny green beetle from above."
+    },
+    {
+      "name": "key",
+      "file": "assets/img/key.png",
+      "size": [
+        150,
+        110
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a big golden key lying on its side."
+    },
+    {
+      "name": "lamp",
+      "file": "assets/img/lamp.png",
+      "size": [
+        170,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a glowing orange paper lantern on a wooden post."
+    },
+    {
+      "name": "dull",
+      "file": "assets/img/dull.png",
+      "size": [
+        170,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: the same lantern, unlit, grey."
+    },
+    {
+      "name": "post",
+      "file": "assets/img/post.png",
+      "size": [
+        130,
+        200
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a small wooden signpost."
+    },
+    {
+      "name": "lily",
+      "file": "assets/img/lily.png",
+      "size": [
+        90,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a dark teal lily pad."
+    },
+    {
+      "name": "reed",
+      "file": "assets/img/reed.png",
+      "size": [
+        70,
+        110
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: three dark reeds."
+    },
+    {
+      "name": "seller",
+      "file": "assets/img/seller.png",
+      "size": [
+        260,
+        340
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: The lamp seller: an old person with a straw hat and a white beard, violet coat, orange sash, from the front, calm."
+    },
+    {
+      "name": "cicada",
+      "file": "assets/img/cicada.png",
+      "size": [
+        50,
+        50
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a tiny yellow light."
+    },
+    {
+      "name": "man-0",
+      "file": "assets/img/man-0.png",
+      "size": [
+        180,
+        240
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: Yoichi without arms and legs, from behind: big head, black hair with a knot, white headband tied with a red bow, indigo short kimono, orange sash. The lowest pixel is the hip."
+    },
+    {
+      "name": "man-1",
+      "file": "assets/img/man-1.png",
+      "size": [
+        180,
+        240
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: the same Yoichi, from the side, looking right."
+    },
+    {
+      "name": "man-2",
+      "file": "assets/img/man-2.png",
+      "size": [
+        180,
+        240
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: the same Yoichi, from the front."
+    },
+    {
+      "name": "man-wet",
+      "file": "assets/img/man-wet.png",
+      "size": [
+        240,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: the same Yoichi sitting, soaked, drops around him, not hurt, only annoyed."
+    },
+    {
+      "name": "clog-0-0",
+      "file": "assets/img/clog-0-0.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, bright red with a cream strap, its toe pointing right."
+    },
+    {
+      "name": "clog-0-1",
+      "file": "assets/img/clog-0-1.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, bright red with a cream strap, its toe pointing down right."
+    },
+    {
+      "name": "clog-0-2",
+      "file": "assets/img/clog-0-2.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, bright red with a cream strap, its toe pointing down."
+    },
+    {
+      "name": "clog-0-3",
+      "file": "assets/img/clog-0-3.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, bright red with a cream strap, its toe pointing down left."
+    },
+    {
+      "name": "clog-0-4",
+      "file": "assets/img/clog-0-4.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, bright red with a cream strap, its toe pointing left."
+    },
+    {
+      "name": "clog-0-5",
+      "file": "assets/img/clog-0-5.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, bright red with a cream strap, its toe pointing up left."
+    },
+    {
+      "name": "clog-0-6",
+      "file": "assets/img/clog-0-6.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, bright red with a cream strap, its toe pointing up."
+    },
+    {
+      "name": "clog-0-7",
+      "file": "assets/img/clog-0-7.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, bright red with a cream strap, its toe pointing up right."
+    },
+    {
+      "name": "clog-1-0",
+      "file": "assets/img/clog-1-0.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, pine green with a pale yellow strap, its toe pointing right."
+    },
+    {
+      "name": "clog-1-1",
+      "file": "assets/img/clog-1-1.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, pine green with a pale yellow strap, its toe pointing down right."
+    },
+    {
+      "name": "clog-1-2",
+      "file": "assets/img/clog-1-2.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, pine green with a pale yellow strap, its toe pointing down."
+    },
+    {
+      "name": "clog-1-3",
+      "file": "assets/img/clog-1-3.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, pine green with a pale yellow strap, its toe pointing down left."
+    },
+    {
+      "name": "clog-1-4",
+      "file": "assets/img/clog-1-4.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, pine green with a pale yellow strap, its toe pointing left."
+    },
+    {
+      "name": "clog-1-5",
+      "file": "assets/img/clog-1-5.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, pine green with a pale yellow strap, its toe pointing up left."
+    },
+    {
+      "name": "clog-1-6",
+      "file": "assets/img/clog-1-6.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, pine green with a pale yellow strap, its toe pointing up."
+    },
+    {
+      "name": "clog-1-7",
+      "file": "assets/img/clog-1-7.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, pine green with a pale yellow strap, its toe pointing up right."
+    },
+    {
+      "name": "clog-2-0",
+      "file": "assets/img/clog-2-0.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, mustard with a wine red strap, its toe pointing right."
+    },
+    {
+      "name": "clog-2-1",
+      "file": "assets/img/clog-2-1.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, mustard with a wine red strap, its toe pointing down right."
+    },
+    {
+      "name": "clog-2-2",
+      "file": "assets/img/clog-2-2.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, mustard with a wine red strap, its toe pointing down."
+    },
+    {
+      "name": "clog-2-3",
+      "file": "assets/img/clog-2-3.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, mustard with a wine red strap, its toe pointing down left."
+    },
+    {
+      "name": "clog-2-4",
+      "file": "assets/img/clog-2-4.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, mustard with a wine red strap, its toe pointing left."
+    },
+    {
+      "name": "clog-2-5",
+      "file": "assets/img/clog-2-5.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, mustard with a wine red strap, its toe pointing up left."
+    },
+    {
+      "name": "clog-2-6",
+      "file": "assets/img/clog-2-6.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, mustard with a wine red strap, its toe pointing up."
+    },
+    {
+      "name": "clog-2-7",
+      "file": "assets/img/clog-2-7.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, mustard with a wine red strap, its toe pointing up right."
+    },
+    {
+      "name": "clog-3-0",
+      "file": "assets/img/clog-3-0.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, rain blue with a cream strap, its toe pointing right."
+    },
+    {
+      "name": "clog-3-1",
+      "file": "assets/img/clog-3-1.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, rain blue with a cream strap, its toe pointing down right."
+    },
+    {
+      "name": "clog-3-2",
+      "file": "assets/img/clog-3-2.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, rain blue with a cream strap, its toe pointing down."
+    },
+    {
+      "name": "clog-3-3",
+      "file": "assets/img/clog-3-3.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, rain blue with a cream strap, its toe pointing down left."
+    },
+    {
+      "name": "clog-3-4",
+      "file": "assets/img/clog-3-4.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, rain blue with a cream strap, its toe pointing left."
+    },
+    {
+      "name": "clog-3-5",
+      "file": "assets/img/clog-3-5.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, rain blue with a cream strap, its toe pointing up left."
+    },
+    {
+      "name": "clog-3-6",
+      "file": "assets/img/clog-3-6.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, rain blue with a cream strap, its toe pointing up."
+    },
+    {
+      "name": "clog-3-7",
+      "file": "assets/img/clog-3-7.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, rain blue with a cream strap, its toe pointing up right."
+    },
+    {
+      "name": "clog-4-0",
+      "file": "assets/img/clog-4-0.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, peach pink with a black strap, its toe pointing right."
+    },
+    {
+      "name": "clog-4-1",
+      "file": "assets/img/clog-4-1.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, peach pink with a black strap, its toe pointing down right."
+    },
+    {
+      "name": "clog-4-2",
+      "file": "assets/img/clog-4-2.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, peach pink with a black strap, its toe pointing down."
+    },
+    {
+      "name": "clog-4-3",
+      "file": "assets/img/clog-4-3.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, peach pink with a black strap, its toe pointing down left."
+    },
+    {
+      "name": "clog-4-4",
+      "file": "assets/img/clog-4-4.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, peach pink with a black strap, its toe pointing left."
+    },
+    {
+      "name": "clog-4-5",
+      "file": "assets/img/clog-4-5.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, peach pink with a black strap, its toe pointing up left."
+    },
+    {
+      "name": "clog-4-6",
+      "file": "assets/img/clog-4-6.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, peach pink with a black strap, its toe pointing up."
+    },
+    {
+      "name": "clog-4-7",
+      "file": "assets/img/clog-4-7.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, peach pink with a black strap, its toe pointing up right."
+    },
+    {
+      "name": "clog-5-0",
+      "file": "assets/img/clog-5-0.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, wisteria violet with a pale yellow strap, its toe pointing right."
+    },
+    {
+      "name": "clog-5-1",
+      "file": "assets/img/clog-5-1.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, wisteria violet with a pale yellow strap, its toe pointing down right."
+    },
+    {
+      "name": "clog-5-2",
+      "file": "assets/img/clog-5-2.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, wisteria violet with a pale yellow strap, its toe pointing down."
+    },
+    {
+      "name": "clog-5-3",
+      "file": "assets/img/clog-5-3.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, wisteria violet with a pale yellow strap, its toe pointing down left."
+    },
+    {
+      "name": "clog-5-4",
+      "file": "assets/img/clog-5-4.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, wisteria violet with a pale yellow strap, its toe pointing left."
+    },
+    {
+      "name": "clog-5-5",
+      "file": "assets/img/clog-5-5.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, wisteria violet with a pale yellow strap, its toe pointing up left."
+    },
+    {
+      "name": "clog-5-6",
+      "file": "assets/img/clog-5-6.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, wisteria violet with a pale yellow strap, its toe pointing up."
+    },
+    {
+      "name": "clog-5-7",
+      "file": "assets/img/clog-5-7.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, wisteria violet with a pale yellow strap, its toe pointing up right."
+    },
+    {
+      "name": "clog-6-0",
+      "file": "assets/img/clog-6-0.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, snow white with a red strap, its toe pointing right."
+    },
+    {
+      "name": "clog-6-1",
+      "file": "assets/img/clog-6-1.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, snow white with a red strap, its toe pointing down right."
+    },
+    {
+      "name": "clog-6-2",
+      "file": "assets/img/clog-6-2.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, snow white with a red strap, its toe pointing down."
+    },
+    {
+      "name": "clog-6-3",
+      "file": "assets/img/clog-6-3.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, snow white with a red strap, its toe pointing down left."
+    },
+    {
+      "name": "clog-6-4",
+      "file": "assets/img/clog-6-4.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, snow white with a red strap, its toe pointing left."
+    },
+    {
+      "name": "clog-6-5",
+      "file": "assets/img/clog-6-5.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, snow white with a red strap, its toe pointing up left."
+    },
+    {
+      "name": "clog-6-6",
+      "file": "assets/img/clog-6-6.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, snow white with a red strap, its toe pointing up."
+    },
+    {
+      "name": "clog-6-7",
+      "file": "assets/img/clog-6-7.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, snow white with a red strap, its toe pointing up right."
+    },
+    {
+      "name": "clog-7-0",
+      "file": "assets/img/clog-7-0.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, midnight blue with an orange strap, its toe pointing right."
+    },
+    {
+      "name": "clog-7-1",
+      "file": "assets/img/clog-7-1.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, midnight blue with an orange strap, its toe pointing down right."
+    },
+    {
+      "name": "clog-7-2",
+      "file": "assets/img/clog-7-2.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, midnight blue with an orange strap, its toe pointing down."
+    },
+    {
+      "name": "clog-7-3",
+      "file": "assets/img/clog-7-3.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, midnight blue with an orange strap, its toe pointing down left."
+    },
+    {
+      "name": "clog-7-4",
+      "file": "assets/img/clog-7-4.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, midnight blue with an orange strap, its toe pointing left."
+    },
+    {
+      "name": "clog-7-5",
+      "file": "assets/img/clog-7-5.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, midnight blue with an orange strap, its toe pointing up left."
+    },
+    {
+      "name": "clog-7-6",
+      "file": "assets/img/clog-7-6.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, midnight blue with an orange strap, its toe pointing up."
+    },
+    {
+      "name": "clog-7-7",
+      "file": "assets/img/clog-7-7.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, midnight blue with an orange strap, its toe pointing up right."
+    },
+    {
+      "name": "clog-8-0",
+      "file": "assets/img/clog-8-0.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, lamp orange with a white strap, its toe pointing right."
+    },
+    {
+      "name": "clog-8-1",
+      "file": "assets/img/clog-8-1.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, lamp orange with a white strap, its toe pointing down right."
+    },
+    {
+      "name": "clog-8-2",
+      "file": "assets/img/clog-8-2.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, lamp orange with a white strap, its toe pointing down."
+    },
+    {
+      "name": "clog-8-3",
+      "file": "assets/img/clog-8-3.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, lamp orange with a white strap, its toe pointing down left."
+    },
+    {
+      "name": "clog-8-4",
+      "file": "assets/img/clog-8-4.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, lamp orange with a white strap, its toe pointing left."
+    },
+    {
+      "name": "clog-8-5",
+      "file": "assets/img/clog-8-5.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, lamp orange with a white strap, its toe pointing up left."
+    },
+    {
+      "name": "clog-8-6",
+      "file": "assets/img/clog-8-6.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, lamp orange with a white strap, its toe pointing up."
+    },
+    {
+      "name": "clog-8-7",
+      "file": "assets/img/clog-8-7.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: one wooden clog from above, lamp orange with a white strap, its toe pointing up right."
+    },
+    {
+      "name": "pause",
+      "file": "assets/img/pause.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: two upright bars."
+    },
+    {
+      "name": "back",
+      "file": "assets/img/back.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: an arrow to the left."
+    },
+    {
+      "name": "coin",
+      "file": "assets/img/coin.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: a golden coin with a square hole."
+    },
+    {
+      "name": "lock",
+      "file": "assets/img/lock.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: a closed padlock."
+    },
+    {
+      "name": "pants",
+      "file": "assets/img/pants.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: a pair of dry indigo trousers."
+    },
+    {
+      "name": "wetpants",
+      "file": "assets/img/wetpants.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: the same trousers pale blue and dripping."
+    },
+    {
+      "name": "sole",
+      "file": "assets/img/sole.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: a red clog from the side on two wooden teeth."
+    },
+    {
+      "name": "day",
+      "file": "assets/img/day.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: a calendar leaf."
+    },
+    {
+      "name": "map",
+      "file": "assets/img/map.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: a small map with a winding red line."
+    },
+    {
+      "name": "go",
+      "file": "assets/img/go.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: a triangle to the right."
+    },
+    {
+      "name": "again",
+      "file": "assets/img/again.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: an arrow in a circle."
+    },
+    {
+      "name": "stamp-f1",
+      "file": "assets/img/stamp-f1.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: a red round seal with the print of one clog."
+    },
+    {
+      "name": "stamp-f0",
+      "file": "assets/img/stamp-f0.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: the same seal in grey."
+    },
+    {
+      "name": "stamp-d1",
+      "file": "assets/img/stamp-d1.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: a red round seal with a pair of trousers."
+    },
+    {
+      "name": "stamp-d0",
+      "file": "assets/img/stamp-d0.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: the same seal in grey."
+    },
+    {
+      "name": "plate-main",
+      "file": "assets/img/plate-main.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. A wide red button. Dark outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-side",
+      "file": "assets/img/plate-side.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. A wide blue button. Dark outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-paper",
+      "file": "assets/img/plate-paper.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. A large indigo sheet, plain middle. Dark outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-slot",
+      "file": "assets/img/plate-slot.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. A small blue card. Dark outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-lit",
+      "file": "assets/img/plate-lit.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. The same card in lantern orange. Dark outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-grey",
+      "file": "assets/img/plate-grey.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. The same card, dark and dull. Dark outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-wood",
+      "file": "assets/img/plate-wood.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. A wooden board with a little grain. Dark outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-strip",
+      "file": "assets/img/plate-strip.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. A dark blue bar. Dark outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-gold",
+      "file": "assets/img/plate-gold.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. A golden button. Dark outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-focus",
+      "file": "assets/img/plate-focus.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. Only a pale yellow frame, empty and transparent inside. Dark outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "en": {
+    "goal": "Swing Yoichi over the water, foot by foot, to the lamp at the top of every map.",
+    "steps": [
+      "One foot stands, the other swings round. Press, and the swinging foot comes down at that very moment. Now that one stands and the other swings.",
+      "Hold the button and the leg grows from two squares to more than three. Let go to land.",
+      "A foot in the water is a slip. Three slips on one road, and you wring out your trousers and begin that road again.",
+      "Walls turn the swing round. Beetles must be kicked by the swinging foot, ink spots must be stepped on, a key opens the gate, and mud holds you for 1.6 seconds.",
+      "The lamp burns as soon as nothing is left to do on the way."
+    ],
+    "controls": [
+      {
+        "input": "Tap anywhere",
+        "does": "Put the foot down"
+      },
+      {
+        "input": "Hold, then let go",
+        "does": "Longer leg, then land"
+      },
+      {
+        "input": "Space, Z or Enter",
+        "does": "The same with the keyboard, also held"
+      },
+      {
+        "input": "Esc or P",
+        "does": "A breather"
+      },
+      {
+        "input": "Gamepad A",
+        "does": "Put the foot down, hold for the longer leg"
+      },
+      {
+        "input": "Gamepad Start",
+        "does": "A breather"
+      }
+    ],
+    "tips": [
+      "Look two steps ahead: the foot that stands now starts its swing from behind you.",
+      "Missed the moment? The foot comes round again in 2.4 seconds.",
+      "The bright ring under the swinging foot is ground, the blue one is water.",
+      "Wider soles help more than thick trousers."
+    ]
+  },
+  "ja": {
+    "goal": "与一の足をぶん回して、水の上を一歩ずつ、地図のいちばん上の灯りまで。",
+    "steps": [
+      "片足が立ち、もう片足が回ります。押したその瞬間に、回っている足が地面につきます。今度はその足が軸になり、前の足が回ります。",
+      "押しつづけると、足が二ますから三ます少々までのびます。はなすと着地します。",
+      "水に足をつくと「すべり」一回。一本の道で三回すべると、股引をしぼって道のはじめから。",
+      "塀に当たると逆回り。甲虫は回す足で蹴り、墨は踏み、鍵を踏めば戸が開きます。ぬかるみに立てるのは1.6秒まで。",
+      "道に残しものがなくなると、灯りがつきます。"
+    ],
+    "controls": [
+      {
+        "input": "どこでもタップ",
+        "does": "足をつく"
+      },
+      {
+        "input": "押しつづけて、はなす",
+        "does": "足をのばして着地"
+      },
+      {
+        "input": "スペース、Z、Enter",
+        "does": "キーボードでも同じ。長押しも"
+      },
+      {
+        "input": "Esc、P",
+        "does": "ひと休み"
+      },
+      {
+        "input": "ゲームパッドのA",
+        "does": "足をつく。長押しで足がのびる"
+      },
+      {
+        "input": "ゲームパッドのStart",
+        "does": "ひと休み"
+      }
+    ],
+    "tips": [
+      "二歩先を見ましょう。今立っている足は、次に背中のほうから回りだします。",
+      "逃しても大丈夫。足は2.4秒でまた回ってきます。",
+      "回っている足の下の輪が、明るければ地面、青ければ水です。",
+      "股引より、まず幅広の歯を。"
+    ]
+  },
+  "zh": {
+    "goal": "一步一步把与一甩过水面，走到每张图最上面那盏灯。",
+    "steps": [
+      "一只脚站着，另一只脚绕着它转。按下去的那一刻，转着的脚就落地，换它站着，原来那只甩起来。",
+      "按住不放，腿从两格伸到三格多，松开就落。",
+      "脚落进水里算滑一次。一条路上滑满三次，就拧拧裤脚，从这条路的头上再来。",
+      "碰到墙会反着转。甲虫要用甩着的脚踢开，墨点要踩到，踩了钥匙门才开，软泥只站得住 1.6 秒。",
+      "路上没有要收的东西了，灯就亮。"
+    ],
+    "controls": [
+      {
+        "input": "点屏幕任意处",
+        "does": "脚落地"
+      },
+      {
+        "input": "按住再松开",
+        "does": "腿伸长，然后落地"
+      },
+      {
+        "input": "空格、Z、回车",
+        "does": "键盘上一样，也能按住"
+      },
+      {
+        "input": "Esc、P",
+        "does": "歇口气"
+      },
+      {
+        "input": "手柄 A",
+        "does": "落脚，按住伸腿"
+      },
+      {
+        "input": "手柄 Start",
+        "does": "歇口气"
+      }
+    ],
+    "tips": [
+      "看两步以后：现在站着的脚，下一步会从背后甩起来。",
+      "错过了不要紧，2.4 秒后脚又转回来。",
+      "甩着的脚下面那个圈，亮的是地，蓝的是水。",
+      "先买宽鞋底，比厚裤子划算。"
+    ]
+  }
+}
