@@ -242,6 +242,35 @@ function silentWav(seconds = 0.2): Uint8Array {
   return new Uint8Array(out);
 }
 
+/**
+ * The cover the site's lists show for the game: one wide picture, kept as cover.png beside the game's files, from
+ * where the build takes it. Only with a picture service; a game without a cover keeps its two colours.
+ */
+async function cover(io: Io, plan: Plan, style: string, look: { palette: unknown[]; view: string }): Promise<void> {
+  const image = io.models.image;
+  if (!image) return;
+  try {
+    const prompt = [
+      `Cover picture for the game "${plan.title.en}": ${plan.blurb.en}`,
+      'One inviting scene that shows what the player does, with the main character or object large and clear in the middle and the game world behind it.',
+      style && `Drawn this way: ${style}`, look.view && `View: ${look.view}.`,
+      look.palette.length ? `Colours: ${JSON.stringify(look.palette)}.` : '',
+      'Wide picture, 3:2. No text, no letters, no logo, no interface elements, no frame.',
+    ].filter(Boolean).join('\n');
+    await io.prompt('image', io.model.image, prompt);
+    io.reserve(IMAGE_CEILING_MICRO);
+    let answer;
+    try { answer = await image({ model: io.model.image, prompt, width: 1536, height: 1024, transparent: false }); }
+    catch (e) { io.spend(IMAGE_CEILING_MICRO, IMAGE_CEILING_MICRO, true); throw e; }
+    io.spend(answer.costMicro, IMAGE_CEILING_MICRO);
+    writeFileSync(join(io.dir, 'cover.png'), answer.png);
+    await io.note({ step: 'art', code: 'cover' });
+  } catch (e) {
+    if (e instanceof Stop) throw e;
+    await io.note({ step: 'art', code: 'cover_failed' });
+  }
+}
+
 async function pictures(io: Io, asks: ImageAsk[], step: StepId): Promise<Asset[]> {
   const made: Asset[] = [];
   const image = io.models.image;
@@ -512,7 +541,7 @@ export async function generate(io: Io, input: { idea: string; category: string; 
     const asks = drawn.map((i): ImageAsk => ({ ...i, file: `img/${i.name}.png`, frames: 1, prompt: words.get(i.name) ?? `${i.for || i.name}. ${style} Only this object, no people, no scenery, no text.` }));
     intoArt({ style, palette: needs.look.palette, view: needs.look.view, shapes: needs.shapes, images: asks });
     await io.note({ step: 'art', code: 'listed', data: { images: asks.length } });
-    const images = await pictures(io, asks, 'art');
+    const [images] = await Promise.all([pictures(io, asks, 'art'), cover(io, thePlan, style, needs.look)]);
     intoAssets((a) => a.kind === 'image', images);
     finish('art');
     await io.note({ step: 'art', code: 'made', data: { n: images.length } });

@@ -167,7 +167,11 @@ export function startWorker(o: WorkerOptions) {
         }
       },
     };
-    if (!o.models.image || (await setting('gen_pictures')) !== 'on') io.models = { text: o.models.text };
+    // The creator chose at the start whether pictures come from the image model; a game from before that choice
+    // existed follows the staff setting alone, which stays the switch for the whole service.
+    const chose = await db.get(`select e.data from job_events e join jobs j on j.id = e.job_id where j.game_id = ? and e.step = 'flow' and e.code = 'opts' order by e.id desc limit 1`, job.game_id);
+    const wanted = chose ? JSON.parse(String(chose.data)).pictures === true : true;
+    if (!o.models.image || !wanted || (await setting('gen_pictures')) !== 'on') io.models = { text: o.models.text };
 
     // An edit that fails must leave the game exactly as it was.
     if (job.kind === 'edit' && existsSync(dir)) { mkdirSync(join(studio, '.undo'), { recursive: true }); cpSync(dir, backup, { recursive: true }); }

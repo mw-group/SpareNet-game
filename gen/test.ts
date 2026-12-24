@@ -39,9 +39,11 @@ async function world(fake: FakeOptions & { countdownMs?: number } = {}, build?: 
   const builds: string[] = [];
   const worker = startWorker({ db, root, models, studio, countdownMs: fake.countdownMs ?? 0, log: (l) => { if (process.env.GEN_TEST_LOG) console.log(l); }, build: build ?? (async (id) => { builds.push(id); return { ok: true, log: 'built' }; }) });
   const creator = await login('nova@dev.local'), admin = await login('admin@dev.local');
+  // These tests start with the picture service closed, and open it where pictures are what they are about.
+  await call('POST', '/api/admin/settings', { values: { gen_pictures: 'off' } }, admin);
   /** Queues a new game and, unless told otherwise, has the worker run it. */
-  const make = async (idea = 'Catch falling stars with a basket', run = true) => {
-    const made = await call('POST', '/api/studio/games', { idea, category: 'arcade', orientation: 'portrait' }, creator);
+  const make = async (idea = 'Catch falling stars with a basket', run = true, pictures = true) => {
+    const made = await call('POST', '/api/studio/games', { idea, category: 'arcade', orientation: 'portrait', pictures }, creator);
     assert.equal(made.status, 201);
     if (run) assert.equal(await worker.once(), true);
     return made.body as { id: string; job: number };
@@ -92,7 +94,14 @@ test('a Japanese sentence gives the game its Japanese title; pictures are drawn 
   await w.call('POST', '/api/admin/settings', { values: { gen_pictures: 'on' } }, w.admin);
   const made = await w.make('かごで星をあつめるゲーム');
   assert.equal((await w.job(made.job)).job.status, 'done');
-  assert.equal(w.models.calls.filter((c) => c.step === 'image').length, 4);
+  // Four pictures for the game, and the cover the site's lists show.
+  assert.equal(w.models.calls.filter((c) => c.step === 'image').length, 5);
+  assert.deepEqual([...readFileSync(join(w.studio, made.id, 'cover.png')).subarray(0, 4)], [137, 80, 78, 71]);
+  // A creator who chose not to use the image model gets none of that, though the service is open.
+  const plain = await w.make('Catch falling leaves with a hat', true, false);
+  assert.equal((await w.job(plain.job)).job.status, 'done');
+  assert.equal(w.models.calls.filter((c) => c.step === 'image').length, 5);
+  assert.equal(existsSync(join(w.studio, plain.id, 'cover.png')), false);
   assert.deepEqual([...readFileSync(join(w.studio, made.id, 'assets', 'img', 'star.png')).subarray(0, 4)], [137, 80, 78, 71]);
   assert.equal((await w.db.get(`select title from games where id = ?`, made.id))!.title, 'ほしあつめ（テスト）');
 });
@@ -333,7 +342,7 @@ test('a failed generation is tried again from the part that failed; the parts be
 
 test('with "all by itself" off every step waits for the creator; a step that was announced can be stopped', async () => {
   let w = await world();
-  const made = await w.call('POST', '/api/studio/games', { idea: 'Catch falling stars with a basket', category: 'arcade', orientation: 'portrait', auto: false }, w.creator);
+  const made = await w.call('POST', '/api/studio/games', { idea: 'Catch falling stars with a basket', category: 'arcade', orientation: 'portrait', auto: false, pictures: true }, w.creator);
   const board = async () => (await w.call('GET', `/api/studio/games/${made.body.id}/board`, undefined, w.creator)).body;
   // Two stops: before the art, the sound and the program, which start together, and before the build.
   for (const part of ['lines', 'build']) {
@@ -385,7 +394,7 @@ test('one of the three lines is made again with the creator\'s words: only that 
   assert.equal(await w.worker.once(), true);
   let b = await board();
   // Only the art was made: its direction and its pictures. The sounds and the program stand; the run waits before the build.
-  assert.deepEqual(since(), ['art', 'image', 'image', 'image', 'image']);
+  assert.deepEqual(since(), ['art', 'image', 'image', 'image', 'image', 'image']);
   assert.equal(b.flow.wait, 'build');
   assert.deepEqual(b.flow.stale, []);
   assert.equal(b.flow.notes.art, 'Everything in warm autumn colours');
@@ -421,7 +430,7 @@ test('one of the three lines is made again with the creator\'s words: only that 
   assert.equal(await w.worker.once(), true);
   b = await board();
   assert.equal(b.jobs[0].status, 'done');
-  assert.deepEqual(since().sort(), ['art', 'image', 'image', 'image', 'image', 'programmer', 'reviewer', 'sound']);
+  assert.deepEqual(since().sort(), ['art', 'image', 'image', 'image', 'image', 'image', 'programmer', 'reviewer', 'sound']);
   assert.deepEqual(b.flow.stale, []);
   assert.deepEqual(b.plan.pictures.map((i: any) => i.class), ['game', 'game', 'ui', 'fx']);
 });
