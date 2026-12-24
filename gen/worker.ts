@@ -10,7 +10,7 @@
 import { spawn } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { logPrompt, SETTINGS } from '../server/app.ts';
+import { logPrompt, markupOf, SETTINGS } from '../server/app.ts';
 import type { Db } from '../server/db.ts';
 import type { Models } from './models.ts';
 import { edit, finishedParts, generate, Pause, redo, redoStore, resumeAt, Stop, type Asset, type Gate, type Io, type Note, type Notes, type Outcome, type Part } from './pipeline.ts';
@@ -70,7 +70,8 @@ export function startWorker(o: WorkerOptions) {
     const file = <T,>(name: string, or: T): T => { try { return existsSync(join(dir, '.gen', name)) ? (JSON.parse(readFileSync(join(dir, '.gen', name), 'utf8')) as T) : or; } catch { return or; } };
     const put = (name: string, value: unknown) => { mkdirSync(join(dir, '.gen'), { recursive: true }); writeFileSync(join(dir, '.gen', name), JSON.stringify(value) + '\n'); };
 
-    const markup = 1 + Number(await setting('markup_percent')) / 100;
+    // The creator's own markup when the company set one, otherwise the site's.
+    const markup = (await markupOf(db, job.user_id)).times;
     const runLimit = usdToMicro(await setting('run_limit_usd')), totalLimit = usdToMicro(await setting('gen_total_limit_usd'));
     const before = Number((await db.get(`select coalesce(sum(cost_micro), 0) as n from jobs where id != ?`, job.id))!.n);
     const credit = Number((await db.get(`select coalesce(sum(delta_micro), 0) as n from credit_ledger where user_id = ?`, job.user_id))!.n);

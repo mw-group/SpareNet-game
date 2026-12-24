@@ -79,8 +79,8 @@ test('a queued job runs without anyone starting it and becomes a playable draft'
   assert.equal(game.playable, true);
   assert.equal(game.status, 'draft');
   assert.equal(game.title, 'Star Catcher (test)');
-  // Four calls of 0.01 dollars each, no markup.
-  assert.equal(before - (await w.balance()), 40_000);
+  // Four calls of 0.01 dollars each cost us 0.04; the creator pays twice that (the site's markup of 100 percent).
+  assert.equal(before - (await w.balance()), 80_000);
   const listed = (await w.call('GET', '/api/admin/jobs', undefined, w.admin)).body;
   assert.equal(listed.jobs[0].cost_micro, 40_000);
   assert.equal(listed.spentMicro, 40_000);
@@ -214,7 +214,7 @@ test('a change request makes a second version; a failed change leaves the game a
   const second = readFileSync(join(w.studio, made.id, 'main.ts'), 'utf8');
   assert.match(second, /changed: Make the stars slower/);
   assert.equal(readFileSync(join(w.studio, '.versions', made.id, 'v1', 'main.ts'), 'utf8'), first);
-  assert.equal((await w.db.get(`select cost_micro from versions where game_id = ? and n = 2`, made.id))!.cost_micro, 20_000);
+  assert.equal((await w.db.get(`select cost_micro from versions where game_id = ? and n = 2`, made.id))!.cost_micro, 40_000);
 
   // The next change never passes the checks.
   const bad = JSON.stringify({ summary: { en: 'x' }, files: [{ path: 'main.ts', content: 'export default 1 as never as { x: typeof window };\n' }], assets_needed: [], changed: true });
@@ -506,4 +506,18 @@ test('when the sounds fail and the program was finished, the next try makes the 
   assert.equal(later.some((s) => s === 'programmer' || s === 'planner' || s === 'art'), false);
   // The program's notes of the first try are still on the board.
   assert.equal(b.jobs[0].events.filter((e: any) => e.step === 'code' && e.code === 'done').length, 1);
+});
+
+test('a creator with an own markup pays by it; without one the site markup applies', async () => {
+  const w = await world();
+  // Half the site's markup for this creator: 0.04 of cost is charged as 0.06.
+  assert.equal((await w.call('POST', '/api/admin/creators/dev-nova/markup', { percent: 50 }, w.admin)).status, 200);
+  let before = await w.balance();
+  await w.make();
+  assert.equal(before - (await w.balance()), 60_000);
+  // Back to the site's figure.
+  assert.equal((await w.call('POST', '/api/admin/creators/dev-nova/markup', { percent: null }, w.admin)).status, 200);
+  before = await w.balance();
+  await w.make('Stack boxes as high as you can');
+  assert.equal(before - (await w.balance()), 80_000);
 });
