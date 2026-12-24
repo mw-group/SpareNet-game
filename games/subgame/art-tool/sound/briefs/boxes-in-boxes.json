@@ -1,0 +1,169 @@
+{
+ "title": "Boxes in Boxes",
+ "zh": "盒中盒小铺",
+ "game": "A calm packing puzzle in a tiny box shop: smaller boxes go into larger ones, red seals are torn to take them apart, guests take what is on their card. 30 shops, one a day, own shops.",
+ "player": "Someone who thinks quietly for a few minutes at a time. The best sound is the box falling into place.",
+ "mood": "An old wooden shop in the afternoon, tea, a cat.",
+ "music": [
+  {
+   "name": "shop",
+   "seconds": 100,
+   "what": "Always the same room: unhurried, plenty of silence between the notes, warm, a little curious. Must not cover the clack of the boxes.",
+   "zh": "小铺午后"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "very often",
+   "what": "A button of light wood is pressed.",
+   "count": 1,
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "It does not fit. Friendly and dull, not a buzzer.",
+   "count": 1,
+   "zh": "放不进"
+  },
+  {
+   "name": "clack1",
+   "seconds": 0.2,
+   "often": "very often",
+   "what": "The smallest box falls into place, light and dry. Clack 1 to 3 belong together like one family.",
+   "count": 3,
+   "zh": "小盒子入座"
+  },
+  {
+   "name": "clack2",
+   "seconds": 0.25,
+   "often": "very often",
+   "what": "A middle box falls into place.",
+   "count": 3,
+   "zh": "中盒子入座"
+  },
+  {
+   "name": "clack3",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "The largest box falls into place, round and deep.",
+   "count": 3,
+   "zh": "大盒子入座"
+  },
+  {
+   "name": "lift",
+   "seconds": 0.15,
+   "often": "very often",
+   "what": "A box is lifted off wood.",
+   "count": 2,
+   "zh": "拿起"
+  },
+  {
+   "name": "tear",
+   "seconds": 0.35,
+   "often": "often",
+   "what": "A small paper seal is torn, short and satisfying.",
+   "count": 3,
+   "zh": "撕封条"
+  },
+  {
+   "name": "undo",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A step is taken back, softly.",
+   "count": 1,
+   "zh": "退一步"
+  },
+  {
+   "name": "drop1",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "New boxes are set down on the tray.",
+   "count": 1,
+   "zh": "新货一"
+  },
+  {
+   "name": "drop2",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "The same, a little lower.",
+   "count": 1,
+   "zh": "新货二"
+  },
+  {
+   "name": "give",
+   "seconds": 0.6,
+   "often": "every guest",
+   "what": "A box goes over the counter: thanks without words.",
+   "count": 1,
+   "zh": "交货"
+  },
+  {
+   "name": "stick",
+   "seconds": 0.2,
+   "often": "three times at the end",
+   "what": "A bamboo stick is put down; rises in pitch in the game.",
+   "count": 1,
+   "zh": "竹筹"
+  },
+  {
+   "name": "star",
+   "seconds": 1.0,
+   "often": "ten times in the game",
+   "what": "Something very small and dear appears.",
+   "count": 1,
+   "zh": "纪念物"
+  },
+  {
+   "name": "win",
+   "seconds": 1.6,
+   "often": "at the end of every shop",
+   "what": "The shelf is empty: contented, short.",
+   "count": 1,
+   "zh": "收工"
+  },
+  {
+   "name": "meow",
+   "seconds": 0.6,
+   "often": "now and then",
+   "what": "One short friendly question of a cat.",
+   "count": 3,
+   "zh": "猫叫"
+  },
+  {
+   "name": "purr",
+   "seconds": 1.5,
+   "often": "rarely",
+   "what": "The cat is content.",
+   "count": 1,
+   "zh": "呼噜"
+  },
+  {
+   "name": "page",
+   "seconds": 0.3,
+   "often": "now and then",
+   "what": "A new paper is pasted on.",
+   "count": 1,
+   "zh": "换花纸"
+  },
+  {
+   "name": "lamp",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "A paper lantern is lit.",
+   "count": 1,
+   "zh": "点灯"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.5,
+   "often": "rarely",
+   "what": "Bamboo sticks are counted out on wood.",
+   "count": 1,
+   "zh": "换东西"
+  }
+ ]
+}

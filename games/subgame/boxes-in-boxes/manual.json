@@ -1,0 +1,149 @@
+{
+  "en": {
+    "goal": "Pack boxes into boxes until every guest has got exactly what is on the card and the shelf is empty.",
+    "steps": [
+      "A smaller box goes into a larger one. A box inside a box takes no place on the shelf.",
+      "The card at the top shows the wish, and to its right what is delivered afterwards. Below it wait the next guests.",
+      "Every filled box has a red seal. Tear it to take the box apart; for that one place must be free.",
+      "The wish must match exactly: the same numbers, the same colours, nothing more."
+    ],
+    "controls": [
+      {
+        "input": "Drag a box",
+        "does": "Into another one, or up to the guest"
+      },
+      {
+        "input": "Tap one box, then another",
+        "does": "Packs the first into the second"
+      },
+      {
+        "input": "Tap a filled box, then “Tear”",
+        "does": "Takes it apart at the seal"
+      },
+      {
+        "input": "Arrow keys, Space",
+        "does": "Choose a place, pick up, pack"
+      },
+      {
+        "input": "1, 2, 3",
+        "does": "Tear the first, second or third seal"
+      },
+      {
+        "input": "Enter",
+        "does": "Hand over the finished box"
+      },
+      {
+        "input": "Z",
+        "does": "Undo"
+      },
+      {
+        "input": "Gamepad: stick, A, X, Y, B",
+        "does": "Choose, pack, undo, hand over, menu"
+      }
+    ],
+    "tips": [
+      "Read the cards from the back: the last guest decides what may be used up.",
+      "Putting a box away in the wrong box and tearing it later is often the shortest way.",
+      "Three tallies are for tearing no more than needed, never for speed. Undo costs nothing.",
+      "If you sit still for three minutes, the cat comes and helps."
+    ]
+  },
+  "ja": {
+    "goal": "箱を箱に入れて、どのお客さんにも札の絵とぴったり同じ箱を渡し、たなを空にします。",
+    "steps": [
+      "小さい箱は大きい箱に入ります。入れた箱は、たなの場所をとりません。",
+      "上の札がほしい箱、その右があとから届く荷です。下には、つぎのお客さんが並んでいます。",
+      "入れた箱には赤い封がつきます。切ると分かれますが、空いた場所がひとついります。",
+      "番号も色も、札とぴったり同じでないと渡せません。"
+    ],
+    "controls": [
+      {
+        "input": "箱を引っぱる",
+        "does": "ほかの箱へ入れる、お客さんに渡す"
+      },
+      {
+        "input": "箱をひとつ、つづけてもうひとつふれる",
+        "does": "はじめの箱を、つぎの箱に入れる"
+      },
+      {
+        "input": "入れた箱にふれて「切る」",
+        "does": "封のところで分ける"
+      },
+      {
+        "input": "矢印キー、スペース",
+        "does": "場所をえらぶ、持つ、入れる"
+      },
+      {
+        "input": "1・2・3",
+        "does": "外から一、二、三枚目の封を切る"
+      },
+      {
+        "input": "Enter",
+        "does": "できた箱を渡す"
+      },
+      {
+        "input": "Z",
+        "does": "ひとつもどす"
+      },
+      {
+        "input": "ゲームパッド：スティック、A、X、Y、B",
+        "does": "えらぶ、入れる、もどす、渡す、メニュー"
+      }
+    ],
+    "tips": [
+      "いちばん後ろの札から読むと、使ってはいけない箱が見えてきます。",
+      "ちがう箱にしまっておいて、あとで封を切るのが近道のことも。",
+      "竹札三枚は、封をむだに切らなかったしるし。急ぐ必要はなく、もどすのも自由です。",
+      "三分じっとしていると、ねこが助けに来ます。"
+    ]
+  },
+  "zh": {
+    "goal": "把盒子装进盒子，让每位客人拿到和牌子上一模一样的，最后把架子清空。",
+    "steps": [
+      "小盒子能装进大盒子，装进去的盒子不占架子上的地方。",
+      "最上面的牌子是客人要的，右边是随后送来的货，下面排着后几位客人。",
+      "装好的盒子上有红封条，撕开就能拆，不过得先有一个空格。",
+      "号数、颜色都要一样，多一只也不行。"
+    ],
+    "controls": [
+      {
+        "input": "拖动盒子",
+        "does": "装进别的盒子，或者交给客人"
+      },
+      {
+        "input": "先点一只，再点另一只",
+        "does": "把前一只装进后一只"
+      },
+      {
+        "input": "点装好的盒子，再点“撕开”",
+        "does": "从封条那里拆开"
+      },
+      {
+        "input": "方向键、空格",
+        "does": "选格子、拿起、装进去"
+      },
+      {
+        "input": "1、2、3",
+        "does": "撕从外往里第一、二、三条封条"
+      },
+      {
+        "input": "回车",
+        "does": "把装好的盒子交出去"
+      },
+      {
+        "input": "Z",
+        "does": "退一步"
+      },
+      {
+        "input": "手柄：摇杆、A、X、Y、B",
+        "does": "选择、装、退一步、交货、菜单"
+      }
+    ],
+    "tips": [
+      "从最后一张牌子往前看，就知道哪只盒子不能先用掉。",
+      "先装错，等一下再撕开，常常反而是近路。",
+      "三根竹筹看的是有没有多撕封条，不看快慢，退回也不扣。",
+      "三分钟没动，猫会过来帮忙。"
+    ]
+  }
+}
