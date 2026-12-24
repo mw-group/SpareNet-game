@@ -1,0 +1,146 @@
+{
+ "title": "Glow Way Home",
+ "game": "A calm running game seen from above, one and a half minutes a run. A girl runs into a mine with a lamp and pours glowing powder where she will need it. At the bottom the lamp goes out, and she runs back in the dark with only the powder and her memory.",
+ "player": "Listens as much as looks. On the way back the sounds tell whether he is on light or on memory. Often on a phone, in the evening.",
+ "music": [
+  {
+   "name": "cave",
+   "seconds": 80,
+   "what": "On the way in and in the village: setting out with a lamp in the hand, curious, light on the feet, at home under the earth. It stops entirely when the lamp goes out and comes back when the entrance is in sight: then it has to feel like coming home.",
+   "zh": "曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "on every button",
+   "what": "You press a small stone button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "now and then",
+   "what": "Not now, kindly.",
+   "zh": "不行"
+  },
+  {
+   "name": "move",
+   "seconds": 0.12,
+   "often": "about every two seconds",
+   "what": "She hops over into the next lane. Tiny.",
+   "zh": "换道"
+  },
+  {
+   "name": "step",
+   "seconds": 0.12,
+   "often": "five times in two seconds, the whole run",
+   "what": "One quick footstep of a child on stone in a passage. In the dark it is nearly the only sound; it says: you are moving.",
+   "count": 4,
+   "zh": "脚步"
+  },
+  {
+   "name": "pour",
+   "seconds": 0.5,
+   "often": "eight to fifteen times a run",
+   "what": "A handful of powder runs between the fingers onto the floor. A good decision.",
+   "count": 2,
+   "zh": "撒粉"
+  },
+  {
+   "name": "empty",
+   "seconds": 0.4,
+   "often": "once a run",
+   "what": "The bag is empty: a limp flap of leather.",
+   "zh": "粉袋空了"
+  },
+  {
+   "name": "pick",
+   "seconds": 0.25,
+   "often": "about ten times a run",
+   "what": "She snatches a small glowing stone while running.",
+   "count": 2,
+   "zh": "捡灯石"
+  },
+  {
+   "name": "hit",
+   "seconds": 0.3,
+   "often": "when it goes wrong",
+   "what": "She runs into something: dull, short, not painful.",
+   "count": 2,
+   "zh": "撞到"
+  },
+  {
+   "name": "spill",
+   "seconds": 0.6,
+   "often": "right after it",
+   "what": "Some stones roll out of the basket and away into the dark.",
+   "zh": "灯石滚落"
+  },
+  {
+   "name": "dark",
+   "seconds": 1.5,
+   "often": "once a run, the turning point",
+   "what": "The lamp goes out slowly, one breath long. It gets quiet and attentive, never frightening.",
+   "zh": "灯灭"
+  },
+  {
+   "name": "safe",
+   "seconds": 0.4,
+   "often": "on every lit place on the way back",
+   "what": "Very soft and reassuring: you are on your own line. Places without powder stay silent.",
+   "count": 4,
+   "zh": "踩在光上"
+  },
+  {
+   "name": "whistle",
+   "seconds": 1.2,
+   "often": "once or twice a run",
+   "what": "She blows a whistle and the echo shows her the next opening.",
+   "zh": "吹哨"
+  },
+  {
+   "name": "bridge",
+   "seconds": 0.7,
+   "often": "in some caves",
+   "what": "The rope bridge tears behind her.",
+   "zh": "桥断"
+  },
+  {
+   "name": "fall",
+   "seconds": 1,
+   "often": "in some caves",
+   "what": "Rock comes down behind her, further away than it sounds.",
+   "zh": "塌石"
+  },
+  {
+   "name": "home",
+   "seconds": 1.6,
+   "often": "at the end of a good run",
+   "what": "Out into the light, the village is there.",
+   "zh": "到家"
+  },
+  {
+   "name": "carried",
+   "seconds": 1,
+   "often": "after a lost run",
+   "what": "Two neighbours come with a stretcher, good-natured.",
+   "zh": "被抬回来"
+  },
+  {
+   "name": "lamp",
+   "seconds": 0.9,
+   "often": "once a cave, fifteen in a row at the end",
+   "what": "A lamp is lit in a window that has been dark for long, and somebody looks up.",
+   "zh": "灯亮"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "Stones are counted onto the counter of the stall.",
+   "zh": "买东西"
+  }
+ ]
+}

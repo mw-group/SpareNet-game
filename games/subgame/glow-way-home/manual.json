@@ -1,0 +1,68 @@
+{
+  "en": {
+    "goal": "Run into the cave, fetch lamp stone, and find the way back in the dark with enough of it for the village.",
+    "steps": [
+      "Going in, your lamp shows everything. Change lanes to get past pits, beams and pillars.",
+      "Hold to pour glowing powder. One handful lights one place for the way back.",
+      "At the bottom the lamp goes out. Left stays left: follow the glow, and remember the places without it.",
+      "The powder never lasts. Spend it where only one lane is open, and near the entrance, which you will have forgotten by then.",
+      "A rope bridge breaks behind you: come back where the arrow points. In a draught the powder drifts one lane to the right, the way does not. Long cracks fall, the short one holds."
+    ],
+    "controls": [
+      { "input": "Swipe left or right / Left, Right or A, D / stick or d-pad", "does": "Change lanes" },
+      { "input": "Hold anywhere / hold Space or the mouse button / hold A on a gamepad", "does": "Pour powder" },
+      { "input": "Whistle at the lower right / E / X on a gamepad", "does": "Show the next opening, once you own it" },
+      { "input": "Menu button / Esc / Y on a gamepad", "does": "Pause; the lane lines can be made brighter there" }
+    ],
+    "tips": [
+      "You can swipe without letting go of the powder.",
+      "A cave never changes. The dots at the right edge show how far you are, and in red where you bumped last time.",
+      "Say three places in a row like a sentence: left, left, middle.",
+      "From cave ten on, every handful left over is worth a stone."
+    ]
+  },
+  "ja": {
+    "goal": "穴の底から灯石を持ち帰ります。帰り道はまっくら。村のぶんが足りれば、つぎの穴へ。",
+    "steps": [
+      "行きはランプで見えます。あな、はり、石の柱をよけて道をかえます。",
+      "押しているあいだ、光る粉をまきます。一回ぶんで一か所、帰り道が光ります。",
+      "底につくとランプが消えます。左は左のまま。光をたどり、光のない所は思い出して走ります。",
+      "粉は足りません。道が一本だけの所と、入口の近くに使いましょう。先に忘れるのは入口のほうです。",
+      "つり橋は渡ると切れます。帰りは矢印の道へ。風の所では粉だけが右へ一本ずれます。長いひびの下はくずれ、短いひびの下は通れます。"
+    ],
+    "controls": [
+      { "input": "左右にすべらせる / 左右キー、A・D / スティック、十字キー", "does": "道をかえる" },
+      { "input": "画面を押しつづける / スペースかマウスのボタン / ゲームパッドのA", "does": "粉をまく" },
+      { "input": "右下の笛 / E / ゲームパッドのX", "does": "次の通り道を見る（買ったあと）" },
+      { "input": "メニュー / Esc / ゲームパッドのY", "does": "ひと休み。道の線を明るくもできます" }
+    ],
+    "tips": [
+      "粉をまいたまま、指をすべらせて道をかえられます。",
+      "同じ穴は何度入っても同じ。右はしの点が進みぐあいで、赤いのは前にぶつかった所です。",
+      "三か所ずつ「左、左、まんなか」と声に出すとおぼえやすくなります。",
+      "十番目の穴からは、のこした粉も灯石になります。"
+    ]
+  },
+  "zh": {
+    "goal": "跑进洞底取灯石，再摸黑跑回来，带够村里要的数。",
+    "steps": [
+      "去的时候有灯，看得见坑、木梁和石柱，换条道绕过去。",
+      "按住就撒荧光粉，一把照亮一处，留给回来的自己看。",
+      "到了洞底灯就灭了。左边还是左边：有光的地方跟着光，没光的地方靠记。",
+      "粉总是不够。只剩一条道的地方、洞口附近的地方先撒，洞口那几处隔得最久，最容易忘。",
+      "绳桥走过就断，回来走箭头指的那条。有风的地方，粉往右飘一条道，路没有变。长裂缝底下会塌，短裂缝底下能走。"
+    ],
+    "controls": [
+      { "input": "左右滑 / 左右箭头或 A、D / 摇杆或十字键", "does": "换道" },
+      { "input": "按住屏幕 / 按住空格或鼠标键 / 按住手柄 A", "does": "撒粉" },
+      { "input": "右下角的哨子 / E / 手柄 X", "does": "看见下一处的路（买了以后）" },
+      { "input": "菜单按钮 / Esc / 手柄 Y", "does": "歇一下，也能把道线调亮" }
+    ],
+    "tips": [
+      "撒着粉也能滑，手指不用抬起来。",
+      "同一个洞每次都一样。右边那排点是走到哪了，红点是上回撞到的地方。",
+      "三处三处地念，“左，左，中”，比一处一处记容易。",
+      "从第十个洞起，剩下的粉也能换灯石。"
+    ]
+  }
+}

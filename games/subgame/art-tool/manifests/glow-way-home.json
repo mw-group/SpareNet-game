@@ -1,0 +1,853 @@
+{
+ "style": "Scratchboard picture: a board covered in deep blue-black ink, and the light scratched out of it line by line with a needle; fine parallel cuts follow the form, denser where it is lighter, a thin bright scratched edge. Palette: night #0a1428, deep blue #122544, blue #24466f, pale scratch #b9d3dd, lamp amber #ffb648, cream #fff0cf, powder green #a8f58c, coat red #c8452f. Green belongs to the glowing powder only. Seen from above and a little from the front, light from the upper left. Quiet, warm, a little funny, original. No text, no letters, no logo, no frame.",
+ "items": [
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "prompt": "Cover picture. A dark cave seen from above. The girl: eleven years old, short dark blue hair in two bunches with red ties, a wide straw hat in lamp amber, a coral-red coat runs towards us down a long bending line of warm green glowing powder that begins far behind her; in her arms a wicker basket full of glowing amber crystals, in her face relief and a little pride. Around her only half a step of light; out of the dark on both sides just the scratched edges of a pit and a broken rope bridge. The upper third stays calm for a title. No letters."
+  },
+  {
+   "name": "floor",
+   "file": "assets/floor.png",
+   "size": [
+    720,
+    660
+   ],
+   "prompt": "The floor of a mine passage seen straight from above, deep blue, fine diagonal cuts, small stones; along the left and right edge big rounded rocks as walls. Middle 520 units free and calm. The upper and lower edge fit together without a seam."
+  },
+  {
+   "name": "dash",
+   "file": "assets/dash.png",
+   "size": [
+    8,
+    34
+   ],
+   "prompt": "One short upright pale blue dash of chalk. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "shade",
+   "file": "assets/shade.png",
+   "size": [
+    1000,
+    1700
+   ],
+   "prompt": "A mask of darkness: night blue at the edges, a big soft clear oval a little above the middle, completely transparent there."
+  },
+  {
+   "name": "ring",
+   "file": "assets/ring.png",
+   "size": [
+    340,
+    340
+   ],
+   "prompt": "A soft round glimmer of cold pale blue light, brightest in the middle, fading to nothing. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "warm",
+   "file": "assets/warm.png",
+   "size": [
+    460,
+    460
+   ],
+   "prompt": "A soft round glow of lamp light in amber, fading to nothing. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "pit",
+   "file": "assets/pit.png",
+   "size": [
+    184,
+    124
+   ],
+   "prompt": "A round deep hole in the floor with a pale stone rim. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "beam",
+   "file": "assets/beam.png",
+   "size": [
+    196,
+    124
+   ],
+   "prompt": "A fallen mine beam of warm brown wood lying across two posts, nails in it. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "pillar",
+   "file": "assets/pillar.png",
+   "size": [
+    160,
+    164
+   ],
+   "prompt": "A group of pointed grey-blue stalagmites. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "chasm",
+   "file": "assets/chasm.png",
+   "size": [
+    680,
+    158
+   ],
+   "prompt": "A wide crack that runs across the whole passage from left to right, black inside, pale stone edge at the top. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "bridge",
+   "file": "assets/bridge.png",
+   "size": [
+    140,
+    200
+   ],
+   "prompt": "A short rope bridge seen from above, nine worn planks between two ropes, running from bottom to top. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "bridge-broken",
+   "file": "assets/bridge-broken.png",
+   "size": [
+    140,
+    200
+   ],
+   "prompt": "The same bridge torn in the middle: two planks left above, one below, loose rope ends. Only this one thing, transparent background, nothing else.",
+   "ref": "bridge",
+   "refUse": "same"
+  },
+  {
+   "name": "plank",
+   "file": "assets/plank.png",
+   "size": [
+    110,
+    180
+   ],
+   "prompt": "Two broad planks side by side, held by two cross bars, running from bottom to top. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "arrow",
+   "file": "assets/arrow.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "A wooden signpost with an arrow board that points to the right, the brightest wood of all, cream edge. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "cloth",
+   "file": "assets/cloth.png",
+   "size": [
+    150,
+    120
+   ],
+   "prompt": "A torn red cloth on a pole, streaming to the right in the wind. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "gust",
+   "file": "assets/gust.png",
+   "size": [
+    260,
+    60
+   ],
+   "prompt": "Three long thin pale strokes of wind blowing to the right. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "crack-long",
+   "file": "assets/crack-long.png",
+   "size": [
+    190,
+    150
+   ],
+   "prompt": "A slab of rock hanging from the roof with one long jagged crack right through it, glowing thinly amber, small stones falling from it. One sees at once: it will come down. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "crack-short",
+   "file": "assets/crack-short.png",
+   "size": [
+    190,
+    150
+   ],
+   "prompt": "The same slab, but with only one tiny crack at its upper edge: it holds. Only this one thing, transparent background, nothing else.",
+   "ref": "crack-long",
+   "refUse": "same"
+  },
+  {
+   "name": "rubble",
+   "file": "assets/rubble.png",
+   "size": [
+    204,
+    130
+   ],
+   "prompt": "A heap of fallen rocks that blocks one lane. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "glint",
+   "file": "assets/glint.png",
+   "size": [
+    130,
+    40
+   ],
+   "prompt": "Three short pale strokes, the last light on a wet edge. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "ore",
+   "file": "assets/ore.png",
+   "size": [
+    78,
+    78
+   ],
+   "prompt": "A small cluster of three glowing amber crystals. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "ore-big",
+   "file": "assets/ore-big.png",
+   "size": [
+    260,
+    250
+   ],
+   "prompt": "A big cluster of five tall glowing amber crystals, warm light around it. Only this one thing, transparent background, nothing else.",
+   "ref": "ore",
+   "refUse": "same"
+  },
+  {
+   "name": "heart",
+   "file": "assets/heart.png",
+   "size": [
+    300,
+    320
+   ],
+   "prompt": "The heart of the lamp: one big drop-shaped crystal glowing from inside, cream in the middle, amber at the edge. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "mouth",
+   "file": "assets/mouth.png",
+   "size": [
+    720,
+    420
+   ],
+   "prompt": "Light that falls in from the entrance at the lower edge: a warm half circle with soft uneven rays, fading to nothing upward. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "eye",
+   "file": "assets/eye.png",
+   "size": [
+    120,
+    100
+   ],
+   "prompt": "A round stone in the wall with an eye carved into it, slit pupil, pale. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "back",
+   "file": "assets/back.png",
+   "size": [
+    88,
+    128
+   ],
+   "prompt": "The girl: eleven years old, short dark blue hair in two bunches with red ties, a wide straw hat in lamp amber, a coral-red coat, seen from behind and above, running away from us; head, hat, coat. Arms, boots, lamp and bag are pictures of their own. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "front",
+   "file": "assets/front.png",
+   "size": [
+    88,
+    128
+   ],
+   "prompt": "The same girl from the front, running towards us, a lamp strap across the coat, small smile. Arms, boots and basket are pictures of their own. Only this one thing, transparent background, nothing else.",
+   "ref": "back",
+   "refUse": "same"
+  },
+  {
+   "name": "front-oops",
+   "file": "assets/front-oops.png",
+   "size": [
+    88,
+    128
+   ],
+   "prompt": "The same, eyes pressed shut, mouth a small o: she has just bumped into something. Only this one thing, transparent background, nothing else.",
+   "ref": "front",
+   "refUse": "same"
+  },
+  {
+   "name": "front-glad",
+   "file": "assets/front-glad.png",
+   "size": [
+    88,
+    128
+   ],
+   "prompt": "The same, laughing with closed eyes. Only this one thing, transparent background, nothing else.",
+   "ref": "front",
+   "refUse": "same"
+  },
+  {
+   "name": "boot",
+   "file": "assets/boot.png",
+   "size": [
+    32,
+    40
+   ],
+   "prompt": "One small brown boot seen from above, toe up. Only this one thing, transparent background, nothing else.",
+   "ref": "back",
+   "refUse": "style"
+  },
+  {
+   "name": "sleeve",
+   "file": "assets/sleeve.png",
+   "size": [
+    24,
+    40
+   ],
+   "prompt": "One short hanging arm: coral-red sleeve, small hand at the lower end. Only this one thing, transparent background, nothing else.",
+   "ref": "back",
+   "refUse": "style"
+  },
+  {
+   "name": "lantern",
+   "file": "assets/lantern.png",
+   "size": [
+    40,
+    54
+   ],
+   "prompt": "A small miner's lamp with a burning flame, soft glow. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "lantern-off",
+   "file": "assets/lantern-off.png",
+   "size": [
+    40,
+    54
+   ],
+   "prompt": "The same lamp, gone out, cold blue. Only this one thing, transparent background, nothing else.",
+   "ref": "lantern",
+   "refUse": "same"
+  },
+  {
+   "name": "bag-3",
+   "file": "assets/bag-3.png",
+   "size": [
+    52,
+    58
+   ],
+   "prompt": "The powder bag she wears on her back: brown leather, full and round, glowing green powder at the opening. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "bag-2",
+   "file": "assets/bag-2.png",
+   "size": [
+    52,
+    58
+   ],
+   "prompt": "The powder bag she wears on her back: brown leather, two thirds full. Only this one thing, transparent background, nothing else.",
+   "ref": "bag-3",
+   "refUse": "same"
+  },
+  {
+   "name": "bag-1",
+   "file": "assets/bag-1.png",
+   "size": [
+    52,
+    58
+   ],
+   "prompt": "The powder bag she wears on her back: brown leather, nearly empty, a little green left. Only this one thing, transparent background, nothing else.",
+   "ref": "bag-3",
+   "refUse": "same"
+  },
+  {
+   "name": "bag-0",
+   "file": "assets/bag-0.png",
+   "size": [
+    52,
+    58
+   ],
+   "prompt": "The powder bag she wears on her back: brown leather, empty and limp, no light. Only this one thing, transparent background, nothing else.",
+   "ref": "bag-3",
+   "refUse": "same"
+  },
+  {
+   "name": "basket",
+   "file": "assets/basket.png",
+   "size": [
+    70,
+    60
+   ],
+   "prompt": "A wicker basket full of amber crystals. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "burrow-off",
+   "file": "assets/burrow-off.png",
+   "size": [
+    206,
+    176
+   ],
+   "prompt": "A small house dug into the rock, an arched window, all dark, cold blue. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "burrow-on",
+   "file": "assets/burrow-on.png",
+   "size": [
+    206,
+    176
+   ],
+   "prompt": "The same house with warm lamp light in the window. Only this one thing, transparent background, nothing else.",
+   "ref": "burrow-off",
+   "refUse": "same"
+  },
+  {
+   "name": "lamp-off",
+   "file": "assets/lamp-off.png",
+   "size": [
+    70,
+    92
+   ],
+   "prompt": "A hanging lantern, dark. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "lamp-on",
+   "file": "assets/lamp-on.png",
+   "size": [
+    70,
+    92
+   ],
+   "prompt": "The same lantern burning, warm glow. Only this one thing, transparent background, nothing else.",
+   "ref": "lamp-off",
+   "refUse": "same"
+  },
+  {
+   "name": "aunt",
+   "file": "assets/aunt.png",
+   "size": [
+    150,
+    170
+   ],
+   "prompt": "Aunt Moth who keeps the glowing beetles: an old woman with white hair in a bun, amber glasses, a shawl like grey-violet moth wings, a green glowing jar in her hands, calm. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "bar",
+   "file": "assets/bar.png",
+   "size": [
+    150,
+    170
+   ],
+   "prompt": "Old Bar, a retired miner: bald under a leather cap with a small lamp, big cream moustache and beard, blue jacket, sitting, counting on his fingers. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    90,
+    110
+   ],
+   "prompt": "A cartoon hand, index finger stretched upward, red cuff, thin dark edge. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "m-clean",
+   "file": "assets/m-clean.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A small round medal: an amber crystal under a curved line, amber rim. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "m-save",
+   "file": "assets/m-save.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A small round medal: three green dots, green rim. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "m-none",
+   "file": "assets/m-none.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "An empty circle scratched in blue. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "shard",
+   "file": "assets/shard.png",
+   "size": [
+    60,
+    70
+   ],
+   "prompt": "One splinter of the lamp heart, amber and cream. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "grain-0",
+   "file": "assets/grain-0.png",
+   "size": [
+    74,
+    60
+   ],
+   "prompt": "One pinch of glowing powder on the floor seen from above: a few bright crumbs in a soft green glow. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "grain-1",
+   "file": "assets/grain-1.png",
+   "size": [
+    74,
+    60
+   ],
+   "prompt": "One pinch of glowing powder on the floor seen from above: a few bright crumbs in a soft pale gold glow. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "grain-2",
+   "file": "assets/grain-2.png",
+   "size": [
+    74,
+    60
+   ],
+   "prompt": "One pinch of glowing powder on the floor seen from above: a few bright crumbs in a soft pale violet glow. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-tint-0",
+   "file": "assets/i-tint-0.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A round drop of colour, green, with a small highlight. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-tint-1",
+   "file": "assets/i-tint-1.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A round drop of colour, pale gold, with a small highlight. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-tint-2",
+   "file": "assets/i-tint-2.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A round drop of colour, pale violet, with a small highlight. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "folk-0",
+   "file": "assets/folk-0.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "Head and shoulders of an old miner with a white beard, green jacket, woken up just now, friendly, looking at us. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "folk-1",
+   "file": "assets/folk-1.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "Head and shoulders of a woman with brown hair in a bun, orange dress, woken up just now, friendly, looking at us. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "folk-2",
+   "file": "assets/folk-2.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "Head and shoulders of a black-haired woman with long hair, blue dress, woken up just now, friendly, looking at us. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "folk-3",
+   "file": "assets/folk-3.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "Head and shoulders of a girl with red curly bunches, violet jumper, woken up just now, friendly, looking at us. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "folk-4",
+   "file": "assets/folk-4.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "Head and shoulders of a dark-skinned man with short black hair, striped red shirt, woken up just now, friendly, looking at us. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "folk-5",
+   "file": "assets/folk-5.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "Head and shoulders of an old woman with long cream hair, blue shawl, woken up just now, friendly, looking at us. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "folk-6",
+   "file": "assets/folk-6.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "Head and shoulders of a man with a brown beard and an olive cap, woken up just now, friendly, looking at us. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "folk-7",
+   "file": "assets/folk-7.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "Head and shoulders of a blonde girl with bunches, wine-red dress, woken up just now, friendly, looking at us. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "folk-8",
+   "file": "assets/folk-8.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "Head and shoulders of an old woman with a white bun, blue dress, woken up just now, friendly, looking at us. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "folk-9",
+   "file": "assets/folk-9.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "Head and shoulders of a boy with black curls, orange shirt, a goldfish glass in his hands, woken up just now, friendly, looking at us. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "folk-10",
+   "file": "assets/folk-10.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "Head and shoulders of a dark-skinned man with a teal cap, woken up just now, friendly, looking at us. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "folk-11",
+   "file": "assets/folk-11.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "Head and shoulders of a woman with long auburn hair, green dress, woken up just now, friendly, looking at us. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "folk-12",
+   "file": "assets/folk-12.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "Head and shoulders of an old man with grey hair and a red cap, woken up just now, friendly, looking at us. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "folk-13",
+   "file": "assets/folk-13.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "Head and shoulders of a young man with black hair, violet shirt, a paint brush in his hand, woken up just now, friendly, looking at us. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "folk-14",
+   "file": "assets/folk-14.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "Head and shoulders of an old man with a cream beard, yellow jacket, woken up just now, friendly, looking at us. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-bag",
+   "file": "assets/i-bag.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "Small sign: the powder bag, round and full, green light at its opening. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-lid",
+   "file": "assets/i-lid.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "Small sign: a woven wicker lid with a knob. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-hat",
+   "file": "assets/i-hat.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "Small sign: a miner's hard hat in amber. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-whistle",
+   "file": "assets/i-whistle.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "Small sign: a round brass whistle with three small lines of sound. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-bag2",
+   "file": "assets/i-bag2.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "Small sign: two powder bags side by side. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-tin",
+   "file": "assets/i-tin.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "Small sign: a shining tin lid with a knob. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-whistle2",
+   "file": "assets/i-whistle2.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "Small sign: two brass whistles, one above the other. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-bag3",
+   "file": "assets/i-bag3.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "Small sign: a big leather powder bag with a red seam. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-menu",
+   "file": "assets/i-menu.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "Small sign: three thick cream-coloured strokes below each other. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "Small sign: a cream-coloured arrow head pointing left. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-stall",
+   "file": "assets/i-stall.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "Small sign: a small market stall with a red and cream awning. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-well",
+   "file": "assets/i-well.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "Small sign: a stone well with a small roof. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-ore",
+   "file": "assets/i-ore.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "Small sign: a cluster of three amber crystals. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-powder",
+   "file": "assets/i-powder.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "Small sign: the powder bag, small and simple. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "plate-main",
+   "file": "assets/plate-main.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "An empty wide button in lamp amber with fine horizontal cuts, darker lower edge, cream rim, rounded corners. Nine-slice: corners 30 px. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "plate-quiet",
+   "file": "assets/plate-quiet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in deep blue with pale cuts. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-round",
+   "file": "assets/plate-round.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A round button in deep blue, pale rim. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-sheet",
+   "file": "assets/plate-sheet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A big calm panel in night blue, faint slanting cuts toward the corners, double pale line as rim. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-card",
+   "file": "assets/plate-card.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat small panel in deep blue with a thin pale rim. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-tag",
+   "file": "assets/plate-tag.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A dark, nearly plain strip with a thin blue rim, for white words. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same"
+  }
+ ]
+}
