@@ -74,6 +74,7 @@ export const WORDS: Record<string, Line> = {
   empty: ['Empty', 'あき', '空着'],
   end1: ['Every pot on the street is in bloom.', '通りの鉢が、ぜんぶ咲いた。', '整条街的花盆都开了。'],
   end2: ['Left it a mess, did you? Good. So do I. Come in for tea.', '散らかったねえ。いいの、うちもだから。お茶にしよう。', '长乱了吧？没事，我家也乱。进来喝杯茶。'],
+  endAll: ['All 24 neighbours have watered it. Nobody is counting your turns any more.', '二十四軒、みんなが水をくれた。もう、だれも回数を数えていない。', '二十四家都来浇过水，没有人再数你的轮数了。'],
   end3: ['{0} of 24 neighbours have watered it. The others are still counting your turns.', '二十四軒のうち{0}軒が水をくれた。のこりは、まだ回数を数えている。', '二十四家里有 {0} 家来浇过水，剩下的还在数你的轮数。'],
   h1: ['Two sides, two pots.', '二本になる。鉢も二つ。', '两枝，正好两盆。'],
 };

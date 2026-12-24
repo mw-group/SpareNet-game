@@ -49,7 +49,7 @@ export function title(s: Stage): void {
   const n = nextWall(saved), fin = WALLS.every((_, i) => saved.best[i]);
   s.button({ x: 0, y: -150, w: 440, h: 118, label: s.say(fin ? 'again24' : 'play', n + 1), icon: 'i-cut', id: 'start', size: 44, layer: 12, go: () => (fin ? ctx.goto('street') : ctx.goto('play', { wall: n })) });
   s.button({ x: 0, y: -280, w: 380, h: 88, label: s.say('street'), kind: 'quiet', id: 'street', layer: 12, go: () => ctx.goto('street') });
-  s.button({ x: -98, y: -388, w: 184, h: 84, label: s.say('own'), kind: 'quiet', id: 'own', size: 28, layer: 12, go: () => ctx.goto('own') });
+  s.button({ x: -98, y: -388, w: 184, h: 84, label: s.say('own'), kind: 'quiet', id: 'own', size: s.lang === 0 ? 24 : 28, layer: 12, go: () => ctx.goto('own') });
   s.button({ x: 98, y: -388, w: 184, h: 84, label: s.say('help'), kind: 'quiet', id: 'help', size: 28, layer: 12, go: () => helpSheet(s) });
   s.pic('petal', -30, -482, 12, { w: 44 }); s.sign(String(saved.petals), 24, -482, 34, { layer: 12, outline: { color: '#fffaf0', width: 5 } });
 }
@@ -78,7 +78,7 @@ export function street(s: Stage, data: unknown): void {
   }
   s.button({ x: -236, y: -566, w: 210, h: 88, label: s.say('toTitle'), kind: 'quiet', id: 'title', size: 28, go: () => ctx.goto('title') });
   s.button({ x: 0, y: -566, w: 230, h: 88, label: s.say('shed'), id: 'shed', size: 32, go: () => shed(s) });
-  s.button({ x: 236, y: -566, w: 210, h: 88, label: s.say('own'), kind: 'quiet', id: 'own', size: 28, go: () => ctx.goto('own') });
+  s.button({ x: 236, y: -566, w: 210, h: 88, label: s.say('own'), kind: 'quiet', id: 'own', size: s.lang === 0 ? 24 : 28, go: () => ctx.goto('own') });
   s.scope.back = () => ctx.goto('title');
   s.scope.at = s.scope.hots[at] ?? null;
   if ((data as { finale?: boolean } | undefined)?.finale) void finale(s, saved.watered.filter(Boolean).length);
@@ -90,7 +90,7 @@ async function finale(s: Stage, n: number): Promise<void> {
   s.pic('head-0', -150, 150, 43, { w: 200 }); s.pic('head-1', 30, 140, 43, { w: 170 }); s.pic('cat', 190, 136, 43, { w: 150 });
   s.sign(s.say('end1'), 0, 8, 38, { fit: 560, layer: 43, color: '#4f7540' });
   s.text(fold(s.say('end2'), 26, 540), 0, -64, 26, { layer: 43, fit: 560 });
-  s.text(fold(s.say('end3', n), 22, 540), 0, -140, 22, { layer: 43, fit: 560, color: '#8c746a' });
+  s.text(fold(s.say(n >= 24 ? 'endAll' : 'end3', n), 25, 540), 0, -138, 25, { layer: 43, fit: 560, color: '#8c746a' });
   s.button({ x: 0, y: -236, w: 300, h: 88, label: s.say('close'), id: 'close', go: () => o.close() });
 }
 

@@ -30,7 +30,7 @@ export function play(s: Stage, data: unknown): void {
   const days: Actor[] = [];
   const dayW = Math.min(40, 600 / l.turns);
   for (let i = 0; i < l.turns; i++) days.push(s.pic('day', (i - (l.turns - 1) / 2) * dayW, TOP - 62, 20, { w: 38 }));
-  const left = s.text(s.say('turns', l.turns), 344, TOP + 6, 24, { align: 'right' });
+  const left = s.text(s.say('turns', l.turns), 344, TOP + 7, 34, { align: 'right', fit: 230 });
   const showDays = (): void => { days.forEach((a, i) => { const gone = i < g.turn; if (gone && !a.state['gone']) { a.state['gone'] = true; a.setImage(look(ctx, 'day-gone')); s.fx.burst({ image: undefined, look: 'leaf', count: 1, life: 0.9, speed: 40, gravity: 160, size: 22, color: '#d8b04a', spin: 160, alpha: [1, 1, 0] }, a.x, a.y); } }); left.setText(s.say('turns', g.left)); };
 
   // ── Somebody says something
@@ -313,8 +313,9 @@ export function play(s: Stage, data: unknown): void {
     if (finale) s.button({ x: 0, y: -262, w: 520, h: 96, label: s.say('street'), id: 'next', go: () => ctx.goto('street', { finale: true }) });
     else if (more) s.button({ x: 0, y: -262, w: 520, h: 96, label: s.say('next'), id: 'next', go: () => (isOpen(saved, index + 1) ? ctx.goto('play', { wall: index + 1 }) : leave()) });
     else s.button({ x: 0, y: -262, w: 520, h: 96, label: s.say(own ? 'own' : 'street'), id: 'next', go: () => leave() });
-    s.button({ x: -134, y: -368, w: 252, h: 84, label: s.say('again'), kind: 'quiet', id: 'again', go: () => again(false) });
-    s.button({ x: 134, y: -368, w: 252, h: 84, label: s.say(own ? 'toTitle' : 'street'), kind: 'quiet', id: 'street', go: () => (own ? ctx.goto('title') : leave()) });
+    const alone = !own && !more; // the big button already leads to the street
+    s.button({ x: alone ? 0 : -134, y: -368, w: 252, h: 84, label: s.say('again'), kind: 'quiet', id: 'again', go: () => again(false) });
+    if (!alone) s.button({ x: 134, y: -368, w: 252, h: 84, label: s.say(own ? 'toTitle' : 'street'), kind: 'quiet', id: 'street', go: () => (own ? ctx.goto('title') : leave()) });
     if (s.byKeys) s.focus('next');
   }
   const leave = (): void => ctx.goto(own ? 'own' : 'street');
