@@ -65,7 +65,7 @@ export function gardenScene(ctx: Ctx, data?: unknown): void {
     g.done.forEach((done, i) => {
       const { x, y } = SPOT(i);
       pic(ctx, done ? 'spot-done' : may[i] ? 'spot-open' : 'spot-shut', x, y, Z.thing + i * 0.01, may[i] ? 0.95 : 0.8);
-      if (may[i]) s.text(x, y - 48, s.line(CORNERS[i].name), s.lang === 'en' ? 18 : 21, done ? '#e3e8c8' : CREAM, Z.hud);
+      if (may[i]) s.text(x, y - 48, s.line(CORNERS[i].name), s.lang === 'en' ? 21 : 24, done ? '#e3e8c8' : CREAM, Z.hud);
       if (!done && may[i]) { const a = pic(ctx, 'glow', x, y + 4, Z.thing + 1, 0.8); s.each(() => { a.alpha = 0.45 + 0.3 * Math.sin(ctx.time.now * 1.6 + i); }); }
       s.spot({ x: x, y: y - 8, w: 150, h: 118, layer: Z.thing, tag: done ? 'done' : may[i] ? 'open' : '', alive: () => true, go: () => { if (may[i]) { hear(ctx, 'tap'); ctx.goto('corner', { corner: i }); } else { hear(ctx, 'nope', { volume: 0.4 }); s.float(x, y + 30, s.say('locked'), 23, AMBER); } } });
     });
@@ -78,7 +78,7 @@ export function gardenScene(ctx: Ctx, data?: unknown): void {
     g.done.forEach((v, i) => { if (v) for (const [w, b] of Object.entries(settled(g.trees[i], 400))) if (b && b.every > slow.every) slow = { corner: i, way: w, every: b.every }; });
 
     const moss = s.text(-330, 596, '', 34, CREAM, Z.hud, { align: 'left', font: 'title', room: 380 }); let shown = -1;
-    s.text(-330, 556, s.say('perMin', Math.round(rate(g) * 60)), 21, '#d5dfb0', Z.hud, { align: 'left' });
+    s.text(-330, 556, s.say('perMin', Math.round(rate(g) * 60)), 25, '#d5dfb0', Z.hud, { align: 'left' });
     // Everything that runs is heard, each corner from its own place, and never more than a few at once.
     let budget = 0;
     s.each((dt) => {
@@ -112,7 +112,7 @@ export function gardenScene(ctx: Ctx, data?: unknown): void {
     if (has(g, 'tea')) below.push({ label: s.say('tea'), tag: 'tea', go: () => ctx.goto('tea') });
     const w = Math.min(330, 690 / below.length - 8);
     below.forEach((b, i) => s.button({ x: (i - (below.length - 1) / 2) * (w + 8), y: -582, w: w, h: 80, label: b.label, size: 25, main: i === 0 && GOODS.some((v) => !has(g, v.id) && g.moss >= v.cost), layer: Z.hud, tag: b.tag, go: b.go }));
-    s.button({ x: 288, y: 588, w: 120, h: 62, label: s.say('photo'), size: 23, layer: Z.hud, tag: 'photo', go: () => { void ctx.platform.photo({ name: 'garden' }); } });
+    s.button({ x: 288, y: 588, w: 120, h: 62, label: s.say('photo'), size: 26, layer: Z.hud, tag: 'photo', go: () => { void ctx.platform.photo({ name: 'garden' }); } });
     s.onBack = () => { save(ctx); ctx.goto('title'); };
     s.lead(n < 24 ? 'open' : 'goods');
     if ((data as { all?: boolean } | undefined)?.all) void s.ask(s.say('sound'), s.say('stone'), [s.say('shut')]);
@@ -136,12 +136,12 @@ export function goodsScene(ctx: Ctx): void {
         const y = 466 - i * 92, own = has(g, v.id), can = g.moss >= v.cost, w = GOOD[v.id]; if (can) could.add(v.id);
         h.add(s.box(0, y, 690, 84, own ? '#4b5b36' : '#2d382e', Z.hud, 10)); h.add(s.box(0, y - 43, 690, 4, '#6a5238', Z.hud + 1));
         h.add(s.text(-326, y + 17, s.line(w.name), 27, own ? CREAM : '#dcd6c0', Z.hud + 1, { align: 'left' }));
-        const t = s.line(w.text), size = Math.min(20, 470 / Math.max(1, [...t].reduce((a, c) => a + (c >= '\u2e80' ? 1 : 0.5), 0)));
-        h.add(s.text(-326, y - 17, t, Math.max(15.5, size), '#b9c0a4', Z.hud + 1, { align: 'left' }));
+        const t = s.line(w.text), size = Math.min(24, 512 / Math.max(1, [...t].reduce((a, c) => a + (c >= '\u2e80' ? 1 : 0.5), 0)));
+        h.add(s.text(-326, y - 17, t, Math.max(17, size), '#b9c0a4', Z.hud + 1, { align: 'left' }));
         const season = v.id === 'maple' || v.id === 'snow', on = season ? g.season === v.id : g.night;
         if (!own) h.add(s.button({ x: 268, y: y, w: 140, h: 64, label: String(v.cost), main: can, off: !can, size: 27, layer: Z.hud + 2, tag: can ? 'buy' : 'dear', go: () => { if (buy(ctx, g, v.id)) { ctx.platform.event('buy', { what: v.id }); hear(ctx, 'solved', { volume: 0.5 }); s.fx.burst({ look: 'leaf', count: 18, life: [0.7, 1.4], speed: [60, 190], drag: 2, size: [15, 5], color: ['#9bb657', '#c9d68c'], pickColor: true, alpha: [0, 1, 0], spin: [40, 160] }, 268, y); draw(); } } }));
         else if (season || v.id === 'lamp') h.add(s.button({ x: 268, y: y, w: 140, h: 64, label: s.say(on ? 'off' : 'on'), size: 24, layer: Z.hud + 2, tag: 'switch', go: () => { if (season) g.season = on ? 'summer' : (v.id as 'maple' | 'snow'); else g.night = !on; save(ctx); draw(); } }));
-        else h.add(s.text(268, y, s.say('yours'), 22, '#c9d68c', Z.hud + 1));
+        else h.add(s.text(268, y, s.say('yours'), 25, '#c9d68c', Z.hud + 1));
       });
     };
     draw(); s.lead('buy');
@@ -157,7 +157,7 @@ export function teaScene(ctx: Ctx): void {
     const at = (i: number): { x: number; y: number } => { const p = SPOT(i); return { x: p.x * 0.8, y: p.y * 0.88 + 88 }; };
     flows.forEach((f, i) => { if (f) { const p = at(i); pic(ctx, 'spot-done', p.x, p.y, Z.thing, 0.55); } });
     s.box(0, 0, 1200, 1800, '#0c1218', Z.thing + 1).alpha = 0.18;
-    const clock = s.text(0, -560, '0:00', 44, CREAM, Z.hud, { font: 'title' }); s.text(0, -500, all ? s.say('together') : s.say('tea'), 25, '#d9cfae', Z.hud);
+    const clock = s.text(0, -560, '0:00', 44, CREAM, Z.hud, { font: 'title' }); s.text(0, -500, all ? s.say('together') : s.say('tea'), 28, '#efe6c6', Z.hud);
     s.button({ x: -300, y: 588, w: 84, h: 64, label: '<', size: 34, layer: Z.hud, tag: 'back', go: () => ctx.goto('garden') }); s.onBack = () => ctx.goto('garden');
     let part = 0, t = 0, budget = 0, hold = 0; const quick: Button = s.button({ x: 180, y: 588, w: 300, h: 62, label: s.say('hurry'), size: 24, layer: Z.hud, tag: 'hurry', go: () => { hold = 2; } });
     s.each((dt) => {

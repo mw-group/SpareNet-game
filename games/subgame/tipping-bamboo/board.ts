@@ -80,7 +80,7 @@ export class Board {
     h.clear(); this.live = {}; this.log = {}; this.right = {};
     this.beats = settled(this.tree); this.match = matched(this.beats, o.wish);
     if (this.chosen !== null && !at(this.tree, this.chosen)) this.chosen = null;
-    const { nodes, gap, wide } = arrange(this.tree, o.x, o.w, o.top - 98, o.bottom + 8, 215), k = clamp(Math.min(wide / 148, gap / 126), 0.52, 1.6), by: Record<Way, Node> = {};
+    const { nodes, gap, wide } = arrange(this.tree, o.x, o.w, o.top - 98, o.bottom + 8, 240), k = clamp(Math.min(wide / 148, gap / 126), 0.52, 1.8), by: Record<Way, Node> = {};
     this.scale = k;
     for (const n of nodes) by[n.way] = n;
     const add = (name: string, x: number, y: number, z: number, scale = k): Actor => h.add(pic(ctx, name, x, y, z, scale));
@@ -95,7 +95,7 @@ export class Board {
         g.scaleX = Math.hypot(bx - ax, end - ay) / 112; g.scaleY = k;
         g.angle = (Math.atan((end - ay) / (bx - ax)) * 180) / Math.PI;
       });
-      if (!p) add('hole', n.x, n.y, z, clamp(k, 0.75, 1.15));
+      if (!p) add('hole', n.x, n.y, z, clamp(k, 0.85, 1.5));
       else if (p.k === 'T') {
         const long = tubeSize(p.c).long, px = n.x - long * 0.5 * k;
         add('knock', px - long * 0.5 * k, n.y - 34 * k, z, k * 0.8); add('legs', px, n.y - 26 * k, z);
@@ -107,15 +107,15 @@ export class Board {
       if (p && p.c) {
         // How full it is: one point for every spoon.
         const cx = p.k === 'T' ? n.x - tubeSize(p.c).long * 0.5 * k : n.x, y = n.y - 70 * k, step = 13, w = p.c * step;
-        h.add(s.box(cx, y, w + 40, 24, '#16201acc', z + 0.5, 12)); h.add(s.text(cx - w / 2 - 5, y + 1, String(p.c), 21, CREAM, z + 0.7, { dark: true }));
+        h.add(s.box(cx, y, w + 44, 30, '#16201acc', z + 0.5, 12)); h.add(s.text(cx - w / 2 - 5, y + 1, String(p.c), 25, CREAM, z + 0.7, { dark: true }));
         for (let i = 0; i < p.c; i++) { const x = cx - w / 2 + 14 + i * step; h.add(s.dot(x, y, 4.6, '#5a6a5c', z + 0.6)); const d = h.add(s.dot(x, y, 4.6, PALE, z + 0.7)); d.visible = false; live.pips.push(d); }
       }
       if (p?.k === 'B') {
-        live.label = h.add(s.text(n.x, n.y - 48 * k, ' ', Math.max(19, 22 * k), CREAM, z + 0.7));
+        live.label = h.add(s.text(n.x, n.y - 48 * k, ' ', Math.max(23, 25 * k), CREAM, z + 0.7));
         if (p.soft) h.add(s.dot(n.x, n.y + 10 * k, 13 * k, '#7f9a3f', z + 0.6));
         if (o.sand) for (let i = 0; i < 8; i++) { const d = h.add(s.dot(0, n.y - 72 * k, 4, CREAM, z + 0.7)); d.visible = false; live.dots.push(d); }
       }
-      if (o.book && p && minutes[n.way]) h.add(s.text(n.x + (p.k === 'B' ? 0 : 62 * k), n.y + (p.k === 'B' ? 44 : -4) * k, s.say('average', Math.round(minutes[n.way] / 1.2) / 10), 18, '#dfe7c4', z + 0.8));
+      if (o.book && p && minutes[n.way]) h.add(s.text(n.x + (p.k === 'B' ? 0 : 62 * k), n.y + (p.k === 'B' ? 44 : -4) * k, s.say('average', Math.round(minutes[n.way] / 1.2) / 10), 23, '#dfe7c4', z + 0.8));
       if (p) { const r = h.add(s.box(n.x - (p.k === 'T' ? tubeSize(p.c).long * 0.4 * k : 0), n.y - 6, 150 * k, 96 * k, '#e8a55355', z - 0.6, 20)); r.visible = n.way === this.chosen; live.ring = r; }
       const x = p?.k === 'T' ? n.x - tubeSize(p.c).long * 0.35 * k : n.x;
       ways.set(s.spot({ x: x, y: n.y, w: Math.min(wide, 150 * Math.max(k, 0.8)), h: Math.min(gap, 112), layer: Z.tree + 5, tag: p ? 'part' : 'hole', grab: true, go: () => this.o.tapped?.(n.way), alive: () => this.live[n.way] === live }), n.way);

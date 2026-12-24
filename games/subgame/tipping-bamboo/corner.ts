@@ -4,7 +4,7 @@
 import type { Actor, Ctx } from '../../../engine/api/core';
 import { forget, pic, SEASONS } from './art';
 import { arrange, Board, paintAll, ways, type Tool } from './board';
-import { AMBER, clamp, CREAM, GREEN, Heap, INK, SLATE, SOFT, Stage, wrap, Z, type Button } from './kit';
+import { AMBER, clamp, CREAM, GREEN, Heap, INK, lengthOf, SLATE, SOFT, Stage, wrap, Z, type Button } from './kit';
 import { at, bowls, BOX, copy, daily, every, Flow, heard, SIZES, WAYS, WISHES, type Beat, type Tree, type Way } from './rules';
 import { hear } from './sounds';
 import { count, grow, has, load, rate, save, solve, TONES, toneOf } from './state';
@@ -32,26 +32,26 @@ export function cornerScene(ctx: Ctx, data?: unknown): void {
 
   function begin(): void {
     // ───────── the wish ─────────
-    const note = i >= 0 ? s.line(CORNERS[i].wish) : s.say(d.free ? (has(g, 'pipe') ? 'freeNote' : 'freeOne') : 'dayWish'), said = wrap(note, 25, 560), lines = said.split('\n').length, tall = 34 + lines * 32 + wish.length * 34 + (wish.length ? 10 : 0), top = 536;
+    const note = i >= 0 ? s.line(CORNERS[i].wish) : s.say(d.free ? (has(g, 'pipe') ? 'freeNote' : 'freeOne') : 'dayWish'), said = wrap(note, 28, 590), lines = said.split('\n').length, tall = 34 + lines * 36 + wish.length * 34 + (wish.length ? 10 : 0), top = 536;
     s.sign(0, 588, i >= 0 ? s.line(CORNERS[i].name) : s.say(d.free ? 'free' : 'day'), 38, CREAM, Z.hud);
     s.panel(0, top - tall / 2, 640, tall, Z.hud);
-    s.text(0, top - 18 - lines * 16, said, 25, INK, Z.hud + 1);
+    s.text(0, top - 18 - lines * 18, said, 28, INK, Z.hud + 1);
     const marks: Actor[][] = [], span = wish.length ? Math.max(24, Math.max(...wish.map((b) => b.every)) * 2.1) : 1;
     wish.forEach((b, n) => {
-      const y = top - 40 - lines * 32 - n * 34, x0 = -196, w = 290, m: Actor[] = [];
+      const y = top - 40 - lines * 36 - n * 34, x0 = -196, w = 290, m: Actor[] = [];
       s.box(x0 + w / 2, y, w, 2, '#a8946b', Z.hud + 1);
       for (let t = 0; t <= span; t += b.every) s.dot(x0 + (t / span) * w, y, Math.min(2.6 + b.m * 0.62, Math.max(2.2, ((b.every / span) * w) / 2 - 0.6)), '#5c4a30', Z.hud + 2);
-      s.text(208, y + 1, `${s.say('wish', b.every)} · ${s.say('spoons', b.m)}`, 22, INK, Z.hud + 1);
+      s.text(208, y + 1, `${s.say('wish', b.every)} · ${s.say('spoons', b.m)}`, 25, INK, Z.hud + 1);
       for (let k = 0; k < heard(b); k++) { s.dot(-294 + k * 24, y, 8, '#c9b88f', Z.hud + 1); const v = s.dot(-294 + k * 24, y, 7, '#7c9440', Z.hud + 2); v.visible = false; m.push(v); }
       marks.push(m);
     });
 
     // ───────── the water ─────────
-    let pipe = 0, over = i >= 0 && g.done[i], idle = 0, tool: Tool = 'T', size = i === 0 ? 3 : 4, word: Actor | null = null, saying = '';
+    let pipe = 0, over = i >= 0 && g.done[i], idle = 0, tool: Tool = 'T', size = i === 0 ? 3 : 4, word: Heap | null = null, saying = '';
     const other = { flow: d.free && has(g, 'pipe') ? new Flow(copy(g.free[1])) : null, clock: 0 };
     const store = (): void => { if (d.free) g.free[pipe] = copy(board.tree); else if (i >= 0 && !g.done[i]) g.trees[i] = copy(board.tree); };
     const board: Board = new Board(s, { x: 0, w: 690, top: top - tall - (d.free && has(g, 'pipe') ? 122 : 44), bottom: -262, tree: i >= 0 ? g.trees[i] : d.free ? g.free[0] : null, wish: wish, sand: has(g, 'sand'), book: has(g, 'book'), snow: snow, changed: () => { store(); save(ctx); row(); idle = 0; line(''); showMarks(); }, tapped: tap, rang: check });
-    function line(t: string, color = CREAM): void { if (t === saying) return; saying = t; word?.kill(); word = t ? s.text(0, -326, t, 26, color, Z.hud) : null; }
+    function line(t: string, color = CREAM): void { if (t === saying) return; saying = t; word?.clear(); word = null; if (!t) return; const size = Math.min(29, 640 / Math.max(1, lengthOf(t, 1))), h = (word = new Heap()); h.add(s.panel(0, -326, Math.min(690, lengthOf(t, size) + 56), 54, Z.hud, SLATE)); h.add(s.text(0, -326, t, size, color, Z.hud + 1)); }
     function showMarks(): void { const p = board.progress(); marks.forEach((m, n) => m.forEach((v, k) => { v.visible = k < p[n]; })); }
     function tap(w: Way): void {
       if (at(board.tree, w)) { board.choose(board.chosen === w ? null : w); hear(ctx, 'tap', { volume: 0.4 }); row(); return; }
@@ -88,7 +88,7 @@ export function cornerScene(ctx: Ctx, data?: unknown): void {
         const face = h.add(s.panel(x, y, w, 118, Z.hud, on ? { ...edge, color: '#8a9c50', color2: '#66783a', edgeColor: '#3b4a20', gloss: 0.1, border: { color: '#cbd59a', width: 2 } } : { ...SLATE, ...edge, edgeColor: '#141b15' }));
         const a = h.add(pic(ctx, picture(k, 4), x, y - 14, Z.hud + 1, k === 'T' || k === 'L' ? 0.95 : 0.8));
         if (k === 'T') a.angle = 12; if (k === 'L') a.angle = 10;
-        h.add(s.text(x, y + 38, s.say(k), 23, CREAM, Z.hud + 2));
+        h.add(s.text(x, y + 38, s.say(k), 26, CREAM, Z.hud + 2));
         grabs.set(s.spot({ x: x, y: y, w: w, h: 118, layer: Z.hud, tag: 'tool' + k, grab: true, alive: () => face.alive, go: () => pickTool(k) }), k);
         return h;
       });
@@ -155,7 +155,7 @@ export function cornerScene(ctx: Ctx, data?: unknown): void {
     s.button({ x: -300, y: 588, w: 84, h: 64, label: '<', size: 34, layer: Z.hud, tag: 'back', go: leave });
     s.onBack = leave;
     if (answer) s.button({ x: 300, y: 588, w: 84, h: 64, label: '?', size: 34, layer: Z.hud, tag: 'hint', go: hints });
-    else s.button({ x: 284, y: 588, w: 128, h: 64, label: s.say('leave'), size: 22, layer: Z.hud, tag: 'clear', go: () => { void s.ask(s.say('sure'), '', [s.say('yes'), s.say('no')]).then((n) => { if (!n) board.change(null); }); } });
+    else s.button({ x: 284, y: 588, w: 128, h: 64, label: s.say('leave'), size: 25, layer: Z.hud, tag: 'clear', go: () => { void s.ask(s.say('sure'), '', [s.say('yes'), s.say('no')]).then((n) => { if (!n) board.change(null); }); } });
     if (i >= 0 && has(g, 'plan')) s.button({ x: 204, y: 588, w: 92, h: 64, label: s.say('plans'), size: 24, layer: Z.hud, tag: 'plans', go: plans });
     if (d.free && has(g, 'pipe')) {
       let tabs: Button[] = [];
@@ -188,7 +188,7 @@ export function cornerScene(ctx: Ctx, data?: unknown): void {
           } else { h.add(s.dot(v.x, v.y, 22, '#cbbd96', Z.menu + 2)); h.add(s.text(v.x, v.y + 1, '?', 25, SOFT, z)); }
         }
         const more = n < order.length;
-        h.add(s.text(0, -272, s.say(more ? 'hintText' : 'hintAll'), 23, SOFT, Z.menu + 1));
+        h.add(s.text(0, -272, s.say(more ? 'hintText' : 'hintAll'), 25, SOFT, Z.menu + 1));
         if (more) h.add(s.button({ x: -160, y: -344, w: 290, h: 72, label: s.say('hintMore'), layer: Z.menu + 4, tag: 'more', go: () => { n++; hear(ctx, 'grow'); draw(); } }));
         h.add(s.button({ x: more ? 160 : 0, y: -344, w: 290, h: 72, label: s.say('shut'), main: true, layer: Z.menu + 4, tag: 'shut', go: shut }));
         s.lead('shut');
@@ -203,9 +203,9 @@ export function cornerScene(ctx: Ctx, data?: unknown): void {
         [0, 1, 2].forEach((n) => {
           const y = 220 - n * 150, p = g.plans[i][n];
           h.add(s.sign(-210, y + 26, s.say('plan', n + 1), 30, INK, Z.menu + 1));
-          h.add(s.text(-210, y - 18, p ? every(p).filter((v) => v.part?.c).map((v) => String(v.part!.c)).join(' - ') : s.say('blank'), 21, SOFT, Z.menu + 1));
-          h.add(s.button({ x: 10, y: y, w: 190, h: 70, label: s.say('keep'), size: 23, layer: Z.menu + 2, tag: 'keep', go: () => { g.plans[i][n] = copy(board.tree); save(ctx); draw(); } }));
-          h.add(s.button({ x: 212, y: y, w: 190, h: 70, label: s.say('put'), size: 23, main: !!p, off: !p, layer: Z.menu + 2, tag: 'put', go: () => { shut(); board.change(copy(p)); } }));
+          h.add(s.text(-210, y - 18, p ? every(p).filter((v) => v.part?.c).map((v) => String(v.part!.c)).join(' - ') : s.say('blank'), 25, SOFT, Z.menu + 1));
+          h.add(s.button({ x: 10, y: y, w: 190, h: 70, label: s.say('keep'), size: 26, layer: Z.menu + 2, tag: 'keep', go: () => { g.plans[i][n] = copy(board.tree); save(ctx); draw(); } }));
+          h.add(s.button({ x: 212, y: y, w: 190, h: 70, label: s.say('put'), size: 26, main: !!p, off: !p, layer: Z.menu + 2, tag: 'put', go: () => { shut(); board.change(copy(p)); } }));
         });
         h.add(s.button({ x: 0, y: -250, w: 260, h: 72, label: s.say('shut'), layer: Z.menu + 2, tag: 'shut', go: shut }));
         s.lead('shut');
