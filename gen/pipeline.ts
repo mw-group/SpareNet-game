@@ -63,7 +63,9 @@ const NAME = /^[a-z0-9][a-z0-9-]{0,39}$/;
 /** The longest answer each step may give, in tokens (thinking included). It bounds what one call can cost. */
 // The upper length of one answer. The model's thinking counts into it, so it is far above what the answer itself
 // needs: at 8000 the art list of the first real runs was cut off before its JSON was complete.
-const MAX_TOKENS: Record<string, number> = { planner: 20000, 'art-director': 20000, 'sound-designer': 16000, programmer: 40000, editor: 40000, 'self-check': 40000, reviewer: 12000 };
+// A whole program plus its thinking did not fit into 40000 either (real run 4), so the program steps get the
+// model's full answer length. Only what is really written is charged.
+const MAX_TOKENS: Record<string, number> = { planner: 20000, 'art-director': 20000, 'sound-designer': 16000, programmer: 128000, editor: 128000, 'self-check': 128000, reviewer: 12000 };
 // How hard a step thinks. Lists and verdicts need less of it than a design or a program.
 const EFFORT: Record<string, 'low' | 'medium' | 'high'> = { planner: 'high', 'art-director': 'medium', 'sound-designer': 'medium', programmer: 'high', editor: 'high', 'self-check': 'high', reviewer: 'medium' };
 const BANNED = ['window', 'document', 'fetch', 'eval', 'localStorage', 'setTimeout', 'setInterval', 'Math.random', 'globalThis', 'XMLHttpRequest', 'Date'];
