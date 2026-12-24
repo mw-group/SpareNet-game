@@ -247,9 +247,9 @@ for (let i = 0; i <= OPENING; i++) {
 }
 // Buds: at rest, and with the colour that shows where rings are going to meet.
 const warm = (p: Pic, c: string): void => { p.fill(oval(0, 0, 26), { at: [0, 0], r: 26, stops: [[0, c + 'aa'], [1, c + '00']] }); };
-add('bud', 60, 60, (p) => flower(p, 0, '#b9a3a6', '#8d7480', C.gold));
+add('bud', 60, 60, (p) => flower(p, 0, '#dcb8d6', '#b184b4', C.gold));
 add('bud-warm', 60, 60, (p) => { warm(p, '#ffd9c0'); flower(p, 0.06, '#f6b4b2', '#c9657a', C.gold); });
-add('bud-lily', 60, 60, (p) => flower(p, 0, '#c9cdbb', '#8f9a80', C.gold));
+add('bud-lily', 60, 60, (p) => flower(p, 0, '#dde3c8', '#a6b48e', C.gold));
 add('bud-lily-warm', 60, 60, (p) => { warm(p, '#fff3c0'); flower(p, 0.06, '#fffbe6', '#cdbf86', C.gold); });
 /** The five ponds, and 5: the white one. */
 for (let i = 0; i < 6; i++) add(`pond-${i}`, BACK.width, BACK.height, (p) => pond(p, i), 1.1);
@@ -284,7 +284,7 @@ add('cover', 836, 470.5, (p) => {
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const x = (i - w / 2) / k, y = (j - h / 2) / k, c = cloud(x * 0.008 + 3, y * 0.012), m = Math.min(1, Math.max(0, 1 - Math.hypot(x / 520, (y + 10) / 300) + (c - 0.5) * 0.5)), f = (noise(x, y) - 0.5) * 0.03, o = (j * w + i) * 4; d[o] = 0.13 + 0.16 * m + f; d[o + 1] = 0.34 + 0.2 * m + f; d[o + 2] = 0.38 + 0.17 * m + f; d[o + 3] = 1; }
   for (const x of [-250, 250]) for (let i = 0; i < 6; i++) { const r = 34 + i * 43.2; p.line(oval(x, 60, r, r * 0.86), '#e8f6f0', 3.4 - i * 0.35, { a: 0.85 - i * 0.11 }); p.line(oval(x, 60, r - 9, (r - 9) * 0.86), '#e8f6f0', 1.4, { a: 0.32 - i * 0.04 }); }
   for (const [x, y, r] of [[-370, -190, 60], [-300, -214, 40], [385, -186, 66], [-392, 214, 54], [372, 222, 60], [300, 236, 36]]) pad(p, x, y, r, x + y, C.leaf, 0.78);
-  p.at(-128, -128, 0, 1.7, 1.7, () => flower(p, 0.06, '#f6b4b2', '#c9657a', C.gold)); p.at(150, -146, 0, 1.5, 1.5, () => flower(p, 0, '#b9a3a6', '#8d7480', C.gold));
+  p.at(-128, -128, 0, 1.7, 1.7, () => flower(p, 0.06, '#f6b4b2', '#c9657a', C.gold)); p.at(150, -146, 0, 1.5, 1.5, () => flower(p, 0, '#dcb8d6', '#b184b4', C.gold));
   p.at(0, 22, 0, 4.3, 4.3, () => flower(p, 1, '#fbd0cd', C.rose, C.gold, 0.9));
   p.at(-250, 40, 0, 2.5, 2.5, () => frog(p, 'bean', 'knock')); p.at(250, 40, 0, 2.5, 2.5, () => frog(p, 'ripple', 'sit'));
 });

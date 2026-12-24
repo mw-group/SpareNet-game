@@ -8,7 +8,7 @@ import { LAYER, Notes, encode, keptOf, sk, store, write, type Kept, type Store }
 import { NAMES, PICTURES_OF, T, TALK, WAYS, langOf, say, type Lang } from './words';
 
 export const WHITE = 5;
-const FROG = 86, BUD = 76, BLOOM = 104, BANK = -386, IDS = Object.keys(FROGS) as FrogId[];
+const FROG = 86, BUD = 112, BLOOM = 128, BANK = -386, IDS = Object.keys(FROGS) as FrogId[];
 interface BudView { a: Actor; glow: string; open: number; kind: string; hold: number; shown: string }
 interface FrogView { a: Actor; f: Frog; pose: string; since: number }
 interface Zone { x: number; y: number; w: number; h: number; fn: () => void; grab?: FrogId }
