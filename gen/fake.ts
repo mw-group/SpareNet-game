@@ -51,7 +51,7 @@ import { defineGame, type Ctx } from '${api}/core';
 
 // ${label}
 export default defineGame({
-  screen: { width: 540, height: 960, orientation: 'portrait' },
+  screen: { width: 540, height: 960, orientation: 'portrait', fill: true },
   assets: { sounds: { catch: 'sfx/catch.wav' } },
   actions: {},
   start: 'play',
