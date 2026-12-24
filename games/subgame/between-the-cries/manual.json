@@ -1,0 +1,86 @@
+{
+ "en": {
+  "goal": "Call enough people to your bun stall in the moments when the neighbours are silent.",
+  "steps": [
+   "Each neighbour cries in rounds of his own. Listen for the beats that stay empty.",
+   "Tap a line to cry it. The red squares are its beats: all must fit into the gap.",
+   "Longer lines call more people. After each you need breath.",
+   "Starting right behind a neighbour brings half as many again."
+  ],
+  "controls": [
+   {
+    "input": "Tap a line; 1 to 5; A, X, B, Y, RB",
+    "does": "Cry"
+   },
+   {
+    "input": "Q or LB, then a line",
+    "does": "Swap a line, costs two beats"
+   },
+   {
+    "input": "Esc, P or Start",
+    "does": "Stop"
+   }
+  ],
+  "tips": [
+   "The ribbon shows only what has been. Look how the last round went.",
+   "Grey lines are longer than any gap of the day.",
+   "Sold too little? You still earn a few coins. Buy something first."
+  ]
+ },
+ "ja": {
+  "goal": "おとなりが黙っているすきまに、さけんで、お客をよびます。",
+  "steps": [
+   "おとなりは、それぞれの拍でくりかえしさけびます。だれも声を出さない拍を聞きとって。",
+   "せりふをおすと、さけびます。赤い四角の数が拍の数。すきまに、ぜんぶ入れること。",
+   "長いほど、人がきます。そのあとは息つぎ。",
+   "おとなりが言いおわった瞬間につづけると、五わり増し。"
+  ],
+  "controls": [
+   {
+    "input": "せりふをタップ。1〜5。A、X、B、Y、RB",
+    "does": "さけぶ"
+   },
+   {
+    "input": "Q か LB のあと、せりふ",
+    "does": "一句かえる（二拍かかる）"
+   },
+   {
+    "input": "Esc、P、Start ボタン",
+    "does": "とめる"
+   }
+  ],
+  "tips": [
+   "下の帯は、すんだことだけ。ひとまわり前を見て。",
+   "灰色のせりふは、その日のすきまより長い。",
+   "足りなくても、すこしはかせげます。さきに買いものを。"
+  ]
+ },
+ "zh": {
+  "goal": "趁隔壁都不出声的时候喊，把客人招到你的包子摊来。",
+  "steps": [
+   "隔壁各按各的圈子喊，听出谁都不喊的那几拍。",
+   "点一句就喊。红方块有几个就是几拍，要全塞进缝里。",
+   "句子越长，招来的人越多，喊完要换气。",
+   "隔壁刚说完就接上，多来一半。"
+  ],
+  "controls": [
+   {
+    "input": "点句子；1 到 5；A、X、B、Y、RB",
+    "does": "喊"
+   },
+   {
+    "input": "Q 或 LB，再选一句",
+    "does": "换一句，花两拍"
+   },
+   {
+    "input": "Esc、P 或 Start",
+    "does": "停下"
+   }
+  ],
+  "tips": [
+   "带子上只有喊过的，看看上一圈是怎么走的。",
+   "灰的句子比当天最大的缝还长。",
+   "没卖够也有几枚钱，先去添点东西再来。"
+  ]
+ }
+}

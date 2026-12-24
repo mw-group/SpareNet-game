@@ -1,0 +1,832 @@
+{
+ "game": "between-the-cries",
+ "style": "Collage of cut paper: every shape is cut with scissors from thick coloured paper with a fine fibre, slightly uneven edges, a thin white cut edge and a small soft shadow under each layer. Loud and cheerful: poster red, sun yellow, teal, cobalt blue, raspberry, warm white. Small eyes, round red cheeks. No text, no logo. Original design, not resembling any existing character or brand.",
+ "note": "Cards, ribbon, words and the now-line stay with the program. missing ones of the 13 small signs are drawn by the program under the same name.",
+ "items": [
+  {
+   "name": "street.0",
+   "file": "assets/img/street-0.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "prompt": "Wide picture: a morning street, yellow sky, orange roofs. Five houses in a row, bunting and red lanterns on a line above, three clouds; the lower half is pavement of large pale stones, calm, because cards lie on it. No people, no writing on signs."
+  },
+  {
+   "name": "street.1",
+   "file": "assets/img/street-1.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "prompt": "Wide picture: a street by the canal, pale blue sky, teal roofs. Five houses in a row, bunting and red lanterns on a line above, three clouds; the lower half is pavement of large pale stones, calm, because cards lie on it. No people, no writing on signs."
+  },
+  {
+   "name": "street.2",
+   "file": "assets/img/street-2.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "prompt": "Wide picture: a street at noon in spring, pink sky, raspberry roofs. Five houses in a row, bunting and red lanterns on a line above, three clouds; the lower half is pavement of large pale stones, calm, because cards lie on it. No people, no writing on signs."
+  },
+  {
+   "name": "street.3",
+   "file": "assets/img/street-3.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "prompt": "Wide picture: a street beside gardens, light green sky, green roofs. Five houses in a row, bunting and red lanterns on a line above, three clouds; the lower half is pavement of large pale stones, calm, because cards lie on it. No people, no writing on signs."
+  },
+  {
+   "name": "street.4",
+   "file": "assets/img/street-4.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "prompt": "Wide picture: the street on a feast evening, orange sky, red roofs, big pale sun. Five houses in a row, bunting and red lanterns on a line above, three clouds; the lower half is pavement of large pale stones, calm, because cards lie on it. No people, no writing on signs."
+  },
+  {
+   "name": "sell.0.0",
+   "file": "assets/img/sell-0-0.png",
+   "size": [
+    640,
+    680
+   ],
+   "prompt": "Half figure behind a stall, from the front: a big fishmonger, red headband, black moustache, worried brows, blue shirt, three fish on a blue board; mouth shut, breathing. Same place and size in both pictures of a pair. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sell.0.1",
+   "file": "assets/img/sell-0-1.png",
+   "size": [
+    640,
+    680
+   ],
+   "prompt": "Half figure behind a stall, from the front: a big fishmonger, red headband, black moustache, worried brows, blue shirt, three fish on a blue board; crying out with the mouth as wide as it goes, one hand beside it, eyes squeezed shut; the open mouth must be seen at once at 100 pixels. Same place and size in both pictures of a pair. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sell.1.0",
+   "file": "assets/img/sell-1-0.png",
+   "size": [
+    640,
+    680
+   ],
+   "prompt": "Half figure behind a stall, from the front: an old knife grinder with a brown cap and white beard, violet shirt, a grindstone and a knife; mouth shut, breathing. Same place and size in both pictures of a pair. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sell.1.1",
+   "file": "assets/img/sell-1-1.png",
+   "size": [
+    640,
+    680
+   ],
+   "prompt": "Half figure behind a stall, from the front: an old knife grinder with a brown cap and white beard, violet shirt, a grindstone and a knife; crying out with the mouth as wide as it goes, one hand beside it, eyes squeezed shut; the open mouth must be seen at once at 100 pixels. Same place and size in both pictures of a pair. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sell.2.0",
+   "file": "assets/img/sell-2-0.png",
+   "size": [
+    640,
+    680
+   ],
+   "prompt": "Half figure behind a stall, from the front: a girl selling tofu, two buns of black hair, white apron, blocks of tofu on a green board, a small brass horn; mouth shut, breathing. Same place and size in both pictures of a pair. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sell.2.1",
+   "file": "assets/img/sell-2-1.png",
+   "size": [
+    640,
+    680
+   ],
+   "prompt": "Half figure behind a stall, from the front: a girl selling tofu, two buns of black hair, white apron, blocks of tofu on a green board, a small brass horn; crying out with the mouth as wide as it goes, one hand beside it, eyes squeezed shut; the open mouth must be seen at once at 100 pixels. Same place and size in both pictures of a pair. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sell.3.0",
+   "file": "assets/img/sell-3-0.png",
+   "size": [
+    640,
+    680
+   ],
+   "prompt": "Half figure behind a stall, from the front: a fruit man with curly hair, orange shirt, a pile of pears, melons and apples; mouth shut, breathing. Same place and size in both pictures of a pair. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sell.3.1",
+   "file": "assets/img/sell-3-1.png",
+   "size": [
+    640,
+    680
+   ],
+   "prompt": "Half figure behind a stall, from the front: a fruit man with curly hair, orange shirt, a pile of pears, melons and apples; crying out with the mouth as wide as it goes, one hand beside it, eyes squeezed shut; the open mouth must be seen at once at 100 pixels. Same place and size in both pictures of a pair. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sell.4.0",
+   "file": "assets/img/sell-4-0.png",
+   "size": [
+    640,
+    680
+   ],
+   "prompt": "Half figure behind a stall, from the front: a stern cloth seller, yellow glasses, black hair pinned up, plum dress, four rolls of cloth; mouth shut, breathing. Same place and size in both pictures of a pair. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sell.4.1",
+   "file": "assets/img/sell-4-1.png",
+   "size": [
+    640,
+    680
+   ],
+   "prompt": "Half figure behind a stall, from the front: a stern cloth seller, yellow glasses, black hair pinned up, plum dress, four rolls of cloth; crying out with the mouth as wide as it goes, one hand beside it, eyes squeezed shut; the open mouth must be seen at once at 100 pixels. Same place and size in both pictures of a pair. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sell.5.0",
+   "file": "assets/img/sell-5-0.png",
+   "size": [
+    640,
+    680
+   ],
+   "prompt": "Half figure behind a stall, from the front: a large white goose with angry brows and a red collar on a wooden crate; mouth shut, breathing. Same place and size in both pictures of a pair. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sell.5.1",
+   "file": "assets/img/sell-5-1.png",
+   "size": [
+    640,
+    680
+   ],
+   "prompt": "Half figure behind a stall, from the front: a large white goose with angry brows and a red collar on a wooden crate; crying out with the mouth as wide as it goes, one hand beside it, eyes squeezed shut; the open mouth must be seen at once at 100 pixels. Same place and size in both pictures of a pair. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sell.6.0",
+   "file": "assets/img/sell-6-0.png",
+   "size": [
+    640,
+    680
+   ],
+   "prompt": "Half figure behind a stall, from the front: a tinker with a black beard and grey cap, brown apron, pan and hammer; mouth shut, breathing. Same place and size in both pictures of a pair. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sell.6.1",
+   "file": "assets/img/sell-6-1.png",
+   "size": [
+    640,
+    680
+   ],
+   "prompt": "Half figure behind a stall, from the front: a tinker with a black beard and grey cap, brown apron, pan and hammer; crying out with the mouth as wide as it goes, one hand beside it, eyes squeezed shut; the open mouth must be seen at once at 100 pixels. Same place and size in both pictures of a pair. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sell.7.0",
+   "file": "assets/img/sell-7-0.png",
+   "size": [
+    640,
+    680
+   ],
+   "prompt": "Half figure behind a stall, from the front: a freckled sweet seller with red hair, violet board, four lollies; mouth shut, breathing. Same place and size in both pictures of a pair. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sell.7.1",
+   "file": "assets/img/sell-7-1.png",
+   "size": [
+    640,
+    680
+   ],
+   "prompt": "Half figure behind a stall, from the front: a freckled sweet seller with red hair, violet board, four lollies; crying out with the mouth as wide as it goes, one hand beside it, eyes squeezed shut; the open mouth must be seen at once at 100 pixels. Same place and size in both pictures of a pair. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sell.8.0",
+   "file": "assets/img/sell-8-0.png",
+   "size": [
+    640,
+    680
+   ],
+   "prompt": "Half figure behind a stall, from the front: a choir of three in robes with song sheets, the middle one in red; mouth shut, breathing. Same place and size in both pictures of a pair. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sell.8.1",
+   "file": "assets/img/sell-8-1.png",
+   "size": [
+    640,
+    680
+   ],
+   "prompt": "Half figure behind a stall, from the front: a choir of three in robes with song sheets, the middle one in red; crying out with the mouth as wide as it goes, one hand beside it, eyes squeezed shut; the open mouth must be seen at once at 100 pixels. Same place and size in both pictures of a pair. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sell.9.0",
+   "file": "assets/img/sell-9-0.png",
+   "size": [
+    640,
+    680
+   ],
+   "prompt": "Half figure behind a stall, from the front: a very shy rag man, half hidden behind a cart with bundles, a small bell on it; mouth shut, breathing. Same place and size in both pictures of a pair. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sell.9.1",
+   "file": "assets/img/sell-9-1.png",
+   "size": [
+    640,
+    680
+   ],
+   "prompt": "Half figure behind a stall, from the front: a very shy rag man, half hidden behind a cart with bundles, a small bell on it; crying out with the mouth as wide as it goes, one hand beside it, eyes squeezed shut; the open mouth must be seen at once at 100 pixels. Same place and size in both pictures of a pair. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "me.0",
+   "file": "assets/img/me-0.png",
+   "size": [
+    640,
+    680
+   ],
+   "prompt": "The young bun seller behind a red counter: white cap with red band, yellow shirt, white apron, a tower of steamer baskets on the left with buns on top, buns on the right; mouth shut, looking forward, ready. The same person at the same place in all three. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "me.1",
+   "file": "assets/img/me-1.png",
+   "size": [
+    640,
+    680
+   ],
+   "prompt": "The young bun seller behind a red counter: white cap with red band, yellow shirt, white apron, a tower of steamer baskets on the left with buns on top, buns on the right; crying out, mouth wide open, one hand beside it. The same person at the same place in all three. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "me.2",
+   "file": "assets/img/me-2.png",
+   "size": [
+    640,
+    680
+   ],
+   "prompt": "The young bun seller behind a red counter: white cap with red band, yellow shirt, white apron, a tower of steamer baskets on the left with buns on top, buns on the right; breathing in, cheeks round, mouth small. The same person at the same place in all three. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.0",
+   "file": "assets/img/p-0.png",
+   "size": [
+    192,
+    248
+   ],
+   "prompt": "A small customer from the waist up, facing us, glad: black hair, violet coat. Very simple, seen at 80 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.1",
+   "file": "assets/img/p-1.png",
+   "size": [
+    192,
+    248
+   ],
+   "prompt": "A small customer from the waist up, facing us, glad: a high bun, orange coat. Very simple, seen at 80 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.2",
+   "file": "assets/img/p-2.png",
+   "size": [
+    192,
+    248
+   ],
+   "prompt": "A small customer from the waist up, facing us, glad: grey hair, green coat. Very simple, seen at 80 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.3",
+   "file": "assets/img/p-3.png",
+   "size": [
+    192,
+    248
+   ],
+   "prompt": "A small customer from the waist up, facing us, glad: a yellow headband, blue coat. Very simple, seen at 80 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.4",
+   "file": "assets/img/p-4.png",
+   "size": [
+    192,
+    248
+   ],
+   "prompt": "A small customer from the waist up, facing us, glad: brown hair, teal coat. Very simple, seen at 80 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.5",
+   "file": "assets/img/p-5.png",
+   "size": [
+    192,
+    248
+   ],
+   "prompt": "A small customer from the waist up, facing us, glad: red hair, pink coat. Very simple, seen at 80 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.6",
+   "file": "assets/img/p-6.png",
+   "size": [
+    192,
+    248
+   ],
+   "prompt": "A small customer from the waist up, facing us, glad: a cap, brown coat. Very simple, seen at 80 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.7",
+   "file": "assets/img/p-7.png",
+   "size": [
+    192,
+    248
+   ],
+   "prompt": "A small customer from the waist up, facing us, glad: a child with short hair, yellow coat. Very simple, seen at 80 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.0",
+   "file": "assets/img/gift-0.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a bunch of spring onions, simple, clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.1",
+   "file": "assets/img/gift-1.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a shiny steamer lid, simple, clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.2",
+   "file": "assets/img/gift-2.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a paper fan, simple, clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.3",
+   "file": "assets/img/gift-3.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a goldfish in a round glass, simple, clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.4",
+   "file": "assets/img/gift-4.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a stool with three legs, simple, clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.5",
+   "file": "assets/img/gift-5.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a whetstone, simple, clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.6",
+   "file": "assets/img/gift-6.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a pear, simple, clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.7",
+   "file": "assets/img/gift-7.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a string of chillies, simple, clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.8",
+   "file": "assets/img/gift-8.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a small bell, simple, clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.9",
+   "file": "assets/img/gift-9.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a red ribbon in a bow, simple, clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.10",
+   "file": "assets/img/gift-10.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a goose feather, simple, clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.11",
+   "file": "assets/img/gift-11.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a slice of melon, simple, clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.12",
+   "file": "assets/img/gift-12.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a tofu horn of brass, simple, clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.13",
+   "file": "assets/img/gift-13.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "one goose egg, simple, clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.14",
+   "file": "assets/img/gift-14.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a blue coat button, simple, clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.15",
+   "file": "assets/img/gift-15.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a wrapped sweet, simple, clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.16",
+   "file": "assets/img/gift-16.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a mended ladle, simple, clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.17",
+   "file": "assets/img/gift-17.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a kite, simple, clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.18",
+   "file": "assets/img/gift-18.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a pot with a patch, simple, clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.19",
+   "file": "assets/img/gift-19.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a new apron, simple, clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.20",
+   "file": "assets/img/gift-20.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a page of music, simple, clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.21",
+   "file": "assets/img/gift-21.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a lantern, simple, clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.22",
+   "file": "assets/img/gift-22.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a teacup, simple, clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.23",
+   "file": "assets/img/gift-23.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a cat, simple, clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gift.24",
+   "file": "assets/img/gift-24.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "a flower, simple, clear at 40 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tile.0",
+   "file": "assets/img/tile-0.png",
+   "size": [
+    72,
+    80
+   ],
+   "prompt": "A tile of coloured paper with a pattern of round dots in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart."
+  },
+  {
+   "name": "tile.1",
+   "file": "assets/img/tile-1.png",
+   "size": [
+    72,
+    80
+   ],
+   "prompt": "A tile of coloured paper with a pattern of slanting stripes in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart."
+  },
+  {
+   "name": "tile.2",
+   "file": "assets/img/tile-2.png",
+   "size": [
+    72,
+    80
+   ],
+   "prompt": "A tile of coloured paper with a pattern of a horn shape in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart."
+  },
+  {
+   "name": "tile.3",
+   "file": "assets/img/tile-3.png",
+   "size": [
+    72,
+    80
+   ],
+   "prompt": "A tile of coloured paper with a pattern of small triangles in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart."
+  },
+  {
+   "name": "tile.4",
+   "file": "assets/img/tile-4.png",
+   "size": [
+    72,
+    80
+   ],
+   "prompt": "A tile of coloured paper with a pattern of crosses in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart."
+  },
+  {
+   "name": "tile.5",
+   "file": "assets/img/tile-5.png",
+   "size": [
+    72,
+    80
+   ],
+   "prompt": "A tile of coloured paper with a pattern of one round dot in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart."
+  },
+  {
+   "name": "tile.6",
+   "file": "assets/img/tile-6.png",
+   "size": [
+    72,
+    80
+   ],
+   "prompt": "A tile of coloured paper with a pattern of slanting stripes, wide in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart."
+  },
+  {
+   "name": "tile.7",
+   "file": "assets/img/tile-7.png",
+   "size": [
+    72,
+    80
+   ],
+   "prompt": "A tile of coloured paper with a pattern of lengthwise stripes in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart."
+  },
+  {
+   "name": "tile.8",
+   "file": "assets/img/tile-8.png",
+   "size": [
+    72,
+    80
+   ],
+   "prompt": "A tile of coloured paper with a pattern of waves in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart."
+  },
+  {
+   "name": "tile.9",
+   "file": "assets/img/tile-9.png",
+   "size": [
+    72,
+    80
+   ],
+   "prompt": "A tile of coloured paper with a pattern of small bells in lighter tone, joins on to itself left and right; this neighbour's colour as in his clothes. The pattern alone must tell the ten apart."
+  },
+  {
+   "name": "bun",
+   "file": "assets/img/bun.png",
+   "size": [
+    128,
+    120
+   ],
+   "prompt": "One steamed bun. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/img/coin.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "A round coin with a square hole. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "one",
+   "file": "assets/img/one.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "The dark outline of one person, head and shoulders, readable at 24 pixels. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/img/tick.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "A tick. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "swap",
+   "file": "assets/img/swap.png",
+   "size": [
+    128,
+    112
+   ],
+   "prompt": "Two arrows in opposite directions. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "burst",
+   "file": "assets/img/burst.png",
+   "size": [
+    720,
+    440
+   ],
+   "prompt": "A flat yellow star with fourteen points, empty in the middle for words. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    180,
+    220
+   ],
+   "prompt": "A hand pointing. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ear",
+   "file": "assets/img/ear.png",
+   "size": [
+    152,
+    152
+   ],
+   "prompt": "A small round sign with a loudspeaker. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pause",
+   "file": "assets/img/pause.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "Two upright bars. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "box",
+   "file": "assets/img/box.png",
+   "size": [
+    220,
+    220
+   ],
+   "prompt": "A wooden crate with an arrow up. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tea",
+   "file": "assets/img/tea.png",
+   "size": [
+    220,
+    220
+   ],
+   "prompt": "A cup of hot tea. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mind",
+   "file": "assets/img/mind.png",
+   "size": [
+    220,
+    220
+   ],
+   "prompt": "Five coloured paper cards held as a fan. Only this, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cheek",
+   "file": "assets/img/cheek.png",
+   "size": [
+    220,
+    220
+   ],
+   "prompt": "A cheeky round face, tongue out. Only this, nothing behind it.",
+   "transparent": true
+  }
+ ]
+}

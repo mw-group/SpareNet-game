@@ -1,0 +1,7 @@
+{
+ "title": { "from": "rocknroll", "to": "fonts/title.ttf", "files": ["words.ts"] },
+ "title-zh": { "from": "notosanssc", "weight": 900, "to": "fonts/title-zh.ttf", "files": ["words.ts"] },
+ "title-en": { "from": "lilita", "to": "fonts/title-en.ttf", "files": ["words.ts"] },
+ "text": { "from": "notosansjp", "weight": 700, "to": "fonts/text.ttf" },
+ "text-zh": { "from": "notosanssc", "weight": 700, "to": "fonts/text-zh.ttf" }
+}

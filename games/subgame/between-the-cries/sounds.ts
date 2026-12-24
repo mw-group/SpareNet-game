@@ -1,0 +1,2 @@
+// Sounds are computed by sound/make.py. What each one is for stands in art-tool/sound/briefs/between-the-cries.json.
+export const SOUNDS: Record<string, string> = Object.fromEntries([...Array.from({ length: 10 }, (_, i) => 'cry' + i), 'me1', 'me2', 'me3', 'me4', 'me5', 'me6', 'tick', 'tock', 'come', 'tail', 'drown', 'breath', 'puff', 'swap', 'tap', 'buy', 'won', 'lost'].map((n) => [n, `sfx/${n}.wav`]));

@@ -1,0 +1,233 @@
+{
+ "title": "Between the Cries",
+ "zh": "叫卖声的缝",
+ "game": "between-the-cries",
+ "files": [
+  {
+   "name": "cry0",
+   "file": "assets/sfx/cry0.wav",
+   "seconds": 1.9,
+   "heard": "several times in ten seconds",
+   "prompt": "In time with 110 beats a minute, in D, five tones, dry. Cry of the fishmonger: three beats, the last one long and rising, a big rough voice. No real words, a cartoon voice. It must be known by ear alone.",
+   "zh": "隔壁0"
+  },
+  {
+   "name": "cry1",
+   "file": "assets/sfx/cry1.wav",
+   "seconds": 1.4,
+   "heard": "several times in ten seconds",
+   "prompt": "In time with 110 beats a minute, in D, five tones, dry. Cry of the knife grinder: two beats, dragged, an old voice. No real words, a cartoon voice. It must be known by ear alone.",
+   "zh": "隔壁1"
+  },
+  {
+   "name": "cry2",
+   "file": "assets/sfx/cry2.wav",
+   "seconds": 0.55,
+   "heard": "several times in ten seconds",
+   "prompt": "In time with 110 beats a minute, in D, five tones, dry. Cry of the tofu girl: one beat, one toot. No real words, a cartoon voice. It must be known by ear alone.",
+   "zh": "隔壁2"
+  },
+  {
+   "name": "cry3",
+   "file": "assets/sfx/cry3.wav",
+   "seconds": 1.4,
+   "heard": "several times in ten seconds",
+   "prompt": "In time with 110 beats a minute, in D, five tones, dry. Cry of the fruit man: two beats, quick, four syllables. No real words, a cartoon voice. It must be known by ear alone.",
+   "zh": "隔壁3"
+  },
+  {
+   "name": "cry4",
+   "file": "assets/sfx/cry4.wav",
+   "seconds": 3,
+   "heard": "several times in ten seconds",
+   "prompt": "In time with 110 beats a minute, in D, five tones, dry. Cry of the cloth seller: five beats, very even, a proud high voice, many syllables. No real words, a cartoon voice. It must be known by ear alone.",
+   "zh": "隔壁4"
+  },
+  {
+   "name": "cry5",
+   "file": "assets/sfx/cry5.wav",
+   "seconds": 0.6,
+   "heard": "several times in ten seconds",
+   "prompt": "In time with 110 beats a minute, in D, five tones, dry. Cry of the goose: one beat, one honk. No real words, a cartoon voice. It must be known by ear alone.",
+   "zh": "隔壁5"
+  },
+  {
+   "name": "cry6",
+   "file": "assets/sfx/cry6.wav",
+   "seconds": 1.8,
+   "heard": "several times in ten seconds",
+   "prompt": "In time with 110 beats a minute, in D, five tones, dry. Cry of the tinker: three beats, three knocks on a pan. No real words, a cartoon voice. It must be known by ear alone.",
+   "zh": "隔壁6"
+  },
+  {
+   "name": "cry7",
+   "file": "assets/sfx/cry7.wav",
+   "seconds": 1.4,
+   "heard": "several times in ten seconds",
+   "prompt": "In time with 110 beats a minute, in D, five tones, dry. Cry of the sweet seller: two beats, a teasing question. No real words, a cartoon voice. It must be known by ear alone.",
+   "zh": "隔壁7"
+  },
+  {
+   "name": "cry8",
+   "file": "assets/sfx/cry8.wav",
+   "seconds": 4.6,
+   "heard": "several times in ten seconds",
+   "prompt": "In time with 110 beats a minute, in D, five tones, dry. Cry of the choir: eight beats, one long chord on “ah”, a little out of tune. No real words, a cartoon voice. It must be known by ear alone.",
+   "zh": "隔壁8"
+  },
+  {
+   "name": "cry9",
+   "file": "assets/sfx/cry9.wav",
+   "seconds": 1.2,
+   "heard": "several times in ten seconds",
+   "prompt": "In time with 110 beats a minute, in D, five tones, dry. Cry of the rag man: two beats, a small bell. No real words, a cartoon voice. It must be known by ear alone.",
+   "zh": "隔壁9"
+  },
+  {
+   "name": "me1",
+   "file": "assets/sfx/me1.wav",
+   "seconds": 0.8,
+   "heard": "often",
+   "prompt": "In time with 110 beats a minute, in D, five tones, dry. The bun seller cries for exactly 1 beat. A young, bright voice, no real words; ends clearly at the end of the last beat.",
+   "zh": "自己喊 1 拍"
+  },
+  {
+   "name": "me2",
+   "file": "assets/sfx/me2.wav",
+   "seconds": 1.34,
+   "heard": "often",
+   "prompt": "In time with 110 beats a minute, in D, five tones, dry. The bun seller cries for exactly 2 beats. A young, bright voice, no real words; ends clearly at the end of the last beat.",
+   "zh": "自己喊 2 拍"
+  },
+  {
+   "name": "me3",
+   "file": "assets/sfx/me3.wav",
+   "seconds": 1.89,
+   "heard": "often",
+   "prompt": "In time with 110 beats a minute, in D, five tones, dry. The bun seller cries for exactly 3 beats. A young, bright voice, no real words; ends clearly at the end of the last beat.",
+   "zh": "自己喊 3 拍"
+  },
+  {
+   "name": "me4",
+   "file": "assets/sfx/me4.wav",
+   "seconds": 2.43,
+   "heard": "often",
+   "prompt": "In time with 110 beats a minute, in D, five tones, dry. The bun seller cries for exactly 4 beats. A young, bright voice, no real words; ends clearly at the end of the last beat.",
+   "zh": "自己喊 4 拍"
+  },
+  {
+   "name": "me5",
+   "file": "assets/sfx/me5.wav",
+   "seconds": 2.98,
+   "heard": "often",
+   "prompt": "In time with 110 beats a minute, in D, five tones, dry. The bun seller cries for exactly 5 beats. A young, bright voice, no real words; ends clearly at the end of the last beat.",
+   "zh": "自己喊 5 拍"
+  },
+  {
+   "name": "me6",
+   "file": "assets/sfx/me6.wav",
+   "seconds": 3.52,
+   "heard": "often",
+   "prompt": "In time with 110 beats a minute, in D, five tones, dry. The bun seller cries for exactly 6 beats. A young, bright voice, no real words; ends clearly at the end of the last beat.",
+   "zh": "自己喊 6 拍"
+  },
+  {
+   "name": "tick",
+   "file": "assets/sfx/tick.wav",
+   "seconds": 0.07,
+   "heard": "every beat",
+   "prompt": "A soft tick, below everything else.",
+   "zh": "拍子"
+  },
+  {
+   "name": "tock",
+   "file": "assets/sfx/tock.wav",
+   "seconds": 0.09,
+   "heard": "every fourth beat",
+   "prompt": "The first beat of four.",
+   "zh": "重拍"
+  },
+  {
+   "name": "come",
+   "file": "assets/sfx/come.wav",
+   "seconds": 0.5,
+   "heard": "often",
+   "prompt": "Quick feet come running over stone.",
+   "zh": "人来了"
+  },
+  {
+   "name": "tail",
+   "file": "assets/sfx/tail.wav",
+   "seconds": 1,
+   "heard": "often",
+   "prompt": "You took over exactly when the neighbour ended.",
+   "zh": "接得正好"
+  },
+  {
+   "name": "drown",
+   "file": "assets/sfx/drown.wav",
+   "seconds": 1,
+   "heard": "now and then",
+   "prompt": "Your voice goes under in the noise. Funny, not sad.",
+   "zh": "被盖住"
+  },
+  {
+   "name": "breath",
+   "file": "assets/sfx/breath.wav",
+   "seconds": 0.34,
+   "heard": "often",
+   "prompt": "A quick breath in.",
+   "zh": "吸气"
+  },
+  {
+   "name": "puff",
+   "file": "assets/sfx/puff.wav",
+   "seconds": 0.14,
+   "heard": "now and then",
+   "prompt": "Not yet, no air left.",
+   "zh": "没气"
+  },
+  {
+   "name": "swap",
+   "file": "assets/sfx/swap.wav",
+   "seconds": 0.35,
+   "heard": "now and then",
+   "prompt": "One paper card for another.",
+   "zh": "换一句"
+  },
+  {
+   "name": "tap",
+   "file": "assets/sfx/tap.wav",
+   "seconds": 0.08,
+   "heard": "often",
+   "prompt": "A button of paper.",
+   "zh": "按钮"
+  },
+  {
+   "name": "buy",
+   "file": "assets/sfx/buy.wav",
+   "seconds": 0.8,
+   "heard": "now and then",
+   "prompt": "Coins on a counter.",
+   "zh": "买"
+  },
+  {
+   "name": "won",
+   "file": "assets/sfx/won.wav",
+   "seconds": 3,
+   "heard": "once a minute",
+   "prompt": "Everybody in the street sings one bar together.",
+   "zh": "卖完"
+  },
+  {
+   "name": "lost",
+   "file": "assets/sfx/lost.wav",
+   "seconds": 1.5,
+   "heard": "now and then",
+   "prompt": "Four falling notes, one shrug.",
+   "zh": "没卖完"
+  }
+ ],
+ "music": [],
+ "note": "No music on purpose: the street is the score. Everything is on one grid of 110 beats a minute and in one key, so any three neighbours fit together. Voices must be right on the beat from the first millisecond. All sounds are computed now by sound/make.py."
+}
