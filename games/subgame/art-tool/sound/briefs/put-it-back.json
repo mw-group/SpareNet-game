@@ -1,0 +1,279 @@
+{
+ "title": "The Burglar Who Gave Back",
+ "game": "A boy climbs into a sleeping house with a heavy bag and puts everything his master once stole back in its place, before the morning. Every sound he makes can wake somebody. With each thing the bag gets lighter and he gets faster.",
+ "player": "Sneaks at first, holds the breath, and laughs at the end when he runs through the house with an empty bag.",
+ "mood": "Friendly night, tiptoe comedy, never frightening. The house is quiet, so each small sound counts.",
+ "music": [
+  {
+   "name": "band0",
+   "seconds": 8,
+   "mood": "LOOP. A full bag: heavy, slow, sneaking steps, one voice alone.",
+   "zh": "满袋"
+  },
+  {
+   "name": "band1",
+   "seconds": 8,
+   "mood": "LOOP of exactly the same length and key, laid over the first: a little pulse, the first quarter is back.",
+   "zh": "还了四分之一"
+  },
+  {
+   "name": "band2",
+   "seconds": 8,
+   "mood": "LOOP, over the first two: short cheeky answers.",
+   "zh": "还了一半"
+  },
+  {
+   "name": "band3",
+   "seconds": 8,
+   "mood": "LOOP, over the first three: something bright and light.",
+   "zh": "还了四分之三"
+  },
+  {
+   "name": "band4",
+   "seconds": 8,
+   "mood": "LOOP, over all: the tune itself, only complete when the bag is empty; it makes one want to run.",
+   "zh": "空袋"
+  }
+ ],
+ "note": "The five loops must fit exactly on each other.",
+ "effects": [
+  {
+   "name": "step",
+   "seconds": 0.15,
+   "often": "all the time",
+   "what": "One soft step on boards; the game plays it deeper and louder with a heavy bag.",
+   "zh": "脚步"
+  },
+  {
+   "name": "land",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "Landing with something heavy on the back.",
+   "zh": "落地"
+  },
+  {
+   "name": "hop",
+   "seconds": 0.18,
+   "often": "often",
+   "what": "A light jump.",
+   "zh": "跳"
+  },
+  {
+   "name": "home",
+   "seconds": 0.9,
+   "often": "the reward",
+   "what": "A thing stands in its old place again: small, warm, final. Played higher with every thing.",
+   "zh": "放回原处"
+  },
+  {
+   "name": "free",
+   "seconds": 0.8,
+   "often": "once a house",
+   "what": "Everything is back.",
+   "zh": "都还了"
+  },
+  {
+   "name": "pick",
+   "seconds": 0.16,
+   "often": "now and then",
+   "what": "Picked up.",
+   "zh": "拿起"
+  },
+  {
+   "name": "down",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "Put on the floor.",
+   "zh": "搁下"
+  },
+  {
+   "name": "rustle",
+   "seconds": 0.22,
+   "often": "often",
+   "what": "Searching in the bag.",
+   "zh": "换东西"
+  },
+  {
+   "name": "mumble",
+   "seconds": 0.75,
+   "often": "often",
+   "what": "Somebody turns over and mumbles.",
+   "zh": "翻身"
+  },
+  {
+   "name": "sit",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "Somebody sits up in bed: hm?",
+   "zh": "坐起来"
+  },
+  {
+   "name": "bark",
+   "seconds": 0.25,
+   "often": "rarely",
+   "what": "One bark of a kind dog.",
+   "zh": "狗叫"
+  },
+  {
+   "name": "meow",
+   "seconds": 0.7,
+   "often": "rarely",
+   "what": "A cat that smells fish.",
+   "zh": "猫叫"
+  },
+  {
+   "name": "clatter",
+   "seconds": 1,
+   "often": "rarely",
+   "what": "A pile of wooden shoe lasts falls over.",
+   "zh": "木楦倒了"
+  },
+  {
+   "name": "ring",
+   "seconds": 1,
+   "often": "rarely",
+   "what": "The alarm clock in the bag goes off.",
+   "zh": "闹钟"
+  },
+  {
+   "name": "chirp",
+   "seconds": 0.5,
+   "often": "rarely",
+   "what": "The bird in the bag chirps.",
+   "zh": "鸟叫"
+  },
+  {
+   "name": "chime",
+   "seconds": 1,
+   "often": "rarely",
+   "what": "Wind bells in the bag touch.",
+   "zh": "风铃"
+  },
+  {
+   "name": "lamp",
+   "seconds": 0.2,
+   "often": "rarely",
+   "what": "A lamp switches itself on.",
+   "zh": "灯亮"
+  },
+  {
+   "name": "strike",
+   "seconds": 4,
+   "often": "in one house",
+   "what": "The great clock strikes; it covers all other sounds.",
+   "zh": "大钟"
+  },
+  {
+   "name": "snore",
+   "seconds": 1.5,
+   "often": "in one house",
+   "what": "A tremendous snore, funny.",
+   "zh": "打鼾"
+  },
+  {
+   "name": "lift",
+   "seconds": 2.6,
+   "often": "in some houses",
+   "what": "An old lift runs.",
+   "zh": "电梯"
+  },
+  {
+   "name": "wind",
+   "seconds": 2.4,
+   "often": "in some houses",
+   "what": "A gust at the windows.",
+   "zh": "风"
+  },
+  {
+   "name": "door",
+   "seconds": 0.35,
+   "often": "once a house",
+   "what": "The back door, softly.",
+   "zh": "后门"
+  },
+  {
+   "name": "slide",
+   "seconds": 0.9,
+   "often": "once a house",
+   "what": "Down the washing line.",
+   "zh": "顺绳滑下"
+  },
+  {
+   "name": "rooster",
+   "seconds": 1.5,
+   "often": "on losing",
+   "what": "A rooster, proud, not mocking.",
+   "zh": "鸡叫"
+  },
+  {
+   "name": "smash",
+   "seconds": 1,
+   "often": "rarely",
+   "what": "Porcelain breaks.",
+   "zh": "摔碎"
+  },
+  {
+   "name": "caught",
+   "seconds": 0.55,
+   "often": "on losing",
+   "what": "Seen!",
+   "zh": "被看见"
+  },
+  {
+   "name": "morning",
+   "seconds": 2,
+   "often": "once a house",
+   "what": "The sun comes up, everybody has slept well.",
+   "zh": "早上"
+  },
+  {
+   "name": "stamp",
+   "seconds": 0.22,
+   "often": "often",
+   "what": "A stamp is pressed on paper.",
+   "zh": "盖章"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "Good sleep earned.",
+   "zh": "好觉"
+  },
+  {
+   "name": "learn",
+   "seconds": 0.8,
+   "often": "ten times",
+   "what": "A new skill.",
+   "zh": "学会"
+  },
+  {
+   "name": "photo",
+   "seconds": 0.3,
+   "often": "rarely",
+   "what": "A camera.",
+   "zh": "拍照"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.18,
+   "often": "on every button",
+   "what": "A finger on enamel.",
+   "zh": "按钮"
+  },
+  {
+   "name": "move",
+   "seconds": 0.1,
+   "often": "with keys",
+   "what": "The choice moves on.",
+   "zh": "移动"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.6,
+   "often": "rarely",
+   "what": "Not yet.",
+   "zh": "还不行"
+  }
+ ]
+}

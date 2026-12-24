@@ -1,0 +1,2246 @@
+{
+ "style": "Flat enamel-sign look: large plain colour fields, one even thick midnight blue outline (about a twentieth of the picture), one lighter edge at the upper left and one darker at the lower right, no gradients, no texture. Warm rooms, navy night. No text, no numbers, no logo, no border.",
+ "items": [
+  {
+   "name": "h-tip0",
+   "file": "assets/h-tip0.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "The boy: about twelve, grey cap, grey clothes, long orange scarf over the mouth, dark hair, seen from the right side. He on tiptoe, one finger at the lips (frame 1 of a loop). Whole figure, feet at the lower edge, no bag (it is a picture of its own). Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-tip1",
+   "file": "assets/h-tip1.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "The boy: about twelve, grey cap, grey clothes, long orange scarf over the mouth, dark hair, seen from the right side. He on tiptoe, one finger at the lips (frame 2 of a loop). Whole figure, feet at the lower edge, no bag (it is a picture of its own). Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-jump",
+   "file": "assets/h-jump.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "The boy: about twelve, grey cap, grey clothes, long orange scarf over the mouth, dark hair, seen from the right side. He jumps up, knees drawn in. Whole figure, feet at the lower edge, no bag (it is a picture of its own). Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-fall",
+   "file": "assets/h-fall.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "The boy: about twelve, grey cap, grey clothes, long orange scarf over the mouth, dark hair, seen from the right side. He falls, both arms out. Whole figure, feet at the lower edge, no bag (it is a picture of its own). Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-climb0",
+   "file": "assets/h-climb0.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "The boy: about twelve, grey cap, grey clothes, long orange scarf over the mouth, dark hair, seen from the right side. He seen climbing, both hands up (frame 1 of a loop). Whole figure, feet at the lower edge, no bag (it is a picture of its own). Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-climb1",
+   "file": "assets/h-climb1.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "The boy: about twelve, grey cap, grey clothes, long orange scarf over the mouth, dark hair, seen from the right side. He seen climbing, both hands up (frame 2 of a loop). Whole figure, feet at the lower edge, no bag (it is a picture of its own). Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-give",
+   "file": "assets/h-give.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "The boy: about twelve, grey cap, grey clothes, long orange scarf over the mouth, dark hair, seen from the right side. He puts something down in front with both hands. Whole figure, feet at the lower edge, no bag (it is a picture of its own). Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-stand",
+   "file": "assets/h-stand.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "The boy: about twelve, grey cap, grey clothes, long orange scarf over the mouth, dark hair, seen from the right side. He stands and waits, hand at the strap. Whole figure, feet at the lower edge, no bag (it is a picture of its own). Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-freeze",
+   "file": "assets/h-freeze.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "The boy: about twelve, grey cap, grey clothes, long orange scarf over the mouth, dark hair, seen from the right side. He stands quite still with both arms stretched out like a coat stand, eyes shut. Whole figure, feet at the lower edge, no bag (it is a picture of its own). Only this object, no people, no scenery."
+  },
+  {
+   "name": "bag",
+   "file": "assets/bag.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A bulging cloth sack, tied at the top right with a red band, one teal patch. Drawn full; the game makes it larger or smaller. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dog",
+   "file": "assets/dog.png",
+   "size": [
+    232,
+    160
+   ],
+   "prompt": "A brown and white dog, standing, looks to the right. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dog-bark",
+   "file": "assets/dog-bark.png",
+   "size": [
+    232,
+    160
+   ],
+   "prompt": "The same dog barking. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dog-sleep",
+   "file": "assets/dog-sleep.png",
+   "size": [
+    232,
+    160
+   ],
+   "prompt": "The same dog asleep on its red blanket. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cat",
+   "file": "assets/cat.png",
+   "size": [
+    168,
+    140
+   ],
+   "prompt": "A dark blue cat walking to the right, yellow eyes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cat-sit",
+   "file": "assets/cat-sit.png",
+   "size": [
+    168,
+    140
+   ],
+   "prompt": "The same cat lying asleep. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bird",
+   "file": "assets/bird.png",
+   "size": [
+    80,
+    72
+   ],
+   "prompt": "A small yellow bird on nothing, looks to the right. Only this object, no people, no scenery."
+  },
+  {
+   "name": "ladder",
+   "file": "assets/ladder.png",
+   "size": [
+    120,
+    480
+   ],
+   "prompt": "A wooden ladder, straight, to be stretched between two floors. Only this object, no people, no scenery."
+  },
+  {
+   "name": "chest",
+   "file": "assets/chest.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "A tall wooden cupboard with two doors, flat top to stand on. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hatch",
+   "file": "assets/hatch.png",
+   "size": [
+    300,
+    52
+   ],
+   "prompt": "A flap of boards in a ceiling, seen from the side, thin. Only this object, no people, no scenery."
+  },
+  {
+   "name": "shelf",
+   "file": "assets/shelf.png",
+   "size": [
+    168,
+    52
+   ],
+   "prompt": "A short wall shelf with two brackets. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lampion",
+   "file": "assets/lampion.png",
+   "size": [
+    140,
+    180
+   ],
+   "prompt": "A hanging lamp with a red shade. Only this object, no people, no scenery."
+  },
+  {
+   "name": "window",
+   "file": "assets/window.png",
+   "size": [
+    192,
+    220
+   ],
+   "prompt": "A window with a cream frame, night and moon outside. Only this object, no people, no scenery."
+  },
+  {
+   "name": "frame",
+   "file": "assets/frame.png",
+   "size": [
+    140,
+    120
+   ],
+   "prompt": "A small picture in a gold frame. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leafpot",
+   "file": "assets/leafpot.png",
+   "size": [
+    140,
+    200
+   ],
+   "prompt": "A green plant in a blue pot. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sofa",
+   "file": "assets/sofa.png",
+   "size": [
+    300,
+    160
+   ],
+   "prompt": "A plum-coloured sofa. Only this object, no people, no scenery."
+  },
+  {
+   "name": "desk",
+   "file": "assets/desk.png",
+   "size": [
+    280,
+    160
+   ],
+   "prompt": "A wooden desk with drawers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "barrel",
+   "file": "assets/barrel.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "A barrel. Only this object, no people, no scenery."
+  },
+  {
+   "name": "door",
+   "file": "assets/door.png",
+   "size": [
+    180,
+    340
+   ],
+   "prompt": "A teal back door. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sheet",
+   "file": "assets/sheet.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "A bed sheet hung to dry on a line, wide enough to hide a child. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lasts",
+   "file": "assets/lasts.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A heap of wooden shoe lasts, stacked. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lasts-x",
+   "file": "assets/lasts-x.png",
+   "size": [
+    260,
+    80
+   ],
+   "prompt": "The same wooden lasts, fallen over the floor. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sensor",
+   "file": "assets/sensor.png",
+   "size": [
+    100,
+    140
+   ],
+   "prompt": "A round lamp on a wall that switches itself on, now dark. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sensor-on",
+   "file": "assets/sensor-on.png",
+   "size": [
+    100,
+    140
+   ],
+   "prompt": "The same lamp, lit. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tallclock",
+   "file": "assets/tallclock.png",
+   "size": [
+    180,
+    460
+   ],
+   "prompt": "A tall standing clock, without its pendulum. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bob",
+   "file": "assets/bob.png",
+   "size": [
+    60,
+    320
+   ],
+   "prompt": "The pendulum of that clock. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lift",
+   "file": "assets/lift.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "An open cage lift with a golden frame. Only this object, no people, no scenery."
+  },
+  {
+   "name": "chute",
+   "file": "assets/chute.png",
+   "size": [
+    180,
+    140
+   ],
+   "prompt": "A laundry flap in the wall, open. Only this object, no people, no scenery."
+  },
+  {
+   "name": "drops",
+   "file": "assets/drops.png",
+   "size": [
+    180,
+    60
+   ],
+   "prompt": "A few drops of water on a floor. Only this object, no people, no scenery."
+  },
+  {
+   "name": "scenery",
+   "file": "assets/scenery.png",
+   "size": [
+    180,
+    480
+   ],
+   "prompt": "A flat piece of stage scenery with a ladder painted on it. Only this object, no people, no scenery."
+  },
+  {
+   "name": "rabbit",
+   "file": "assets/rabbit.png",
+   "size": [
+    220,
+    220
+   ],
+   "prompt": "A round patch of warm light with the shadow of a rabbit made by two hands. Only this object, no people, no scenery."
+  },
+  {
+   "name": "z",
+   "file": "assets/z.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A small letter-like sleep sign, one zigzag. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bang",
+   "file": "assets/bang.png",
+   "size": [
+    100,
+    120
+   ],
+   "prompt": "A white bubble with one red stroke of surprise. Only this object, no people, no scenery."
+  },
+  {
+   "name": "moon",
+   "file": "assets/moon.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "A full cream moon with three soft spots. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sun",
+   "file": "assets/sun.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "A flat red morning sun. Only this object, no people, no scenery."
+  },
+  {
+   "name": "rooster",
+   "file": "assets/rooster.png",
+   "size": [
+    220,
+    240
+   ],
+   "prompt": "A white rooster with a red comb and teal tail, head raised to crow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sleep",
+   "file": "assets/sleep.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A golden coin with a sleeping face: good sleep, the money of the game. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stamp",
+   "file": "assets/stamp.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A round red ink stamp, empty inside. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stamp-off",
+   "file": "assets/stamp-off.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Its empty place, only a thin ring. Only this object, no people, no scenery."
+  },
+  {
+   "name": "s-dark",
+   "file": "assets/s-dark.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "A cream crescent moon, simple, for the stamp. Only this object, no people, no scenery."
+  },
+  {
+   "name": "s-quiet",
+   "file": "assets/s-quiet.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "A cream sleep zigzag for the stamp. Only this object, no people, no scenery."
+  },
+  {
+   "name": "s-neat",
+   "file": "assets/s-neat.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "A cream tick for the stamp. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    100,
+    120
+   ],
+   "prompt": "A closed padlock, pale blue. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-walk0",
+   "file": "assets/h-walk0.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "The boy: about twelve, grey cap, grey clothes, long orange scarf over the mouth, dark hair, seen from the right side. He walks to the right, bent a little forward, holding a strap over the shoulder (frame 1 of a loop). Whole figure, feet at the lower edge, no bag (it is a picture of its own). Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-walk1",
+   "file": "assets/h-walk1.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "The boy: about twelve, grey cap, grey clothes, long orange scarf over the mouth, dark hair, seen from the right side. He walks to the right, bent a little forward, holding a strap over the shoulder (frame 2 of a loop). Whole figure, feet at the lower edge, no bag (it is a picture of its own). Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-walk2",
+   "file": "assets/h-walk2.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "The boy: about twelve, grey cap, grey clothes, long orange scarf over the mouth, dark hair, seen from the right side. He walks to the right, bent a little forward, holding a strap over the shoulder (frame 3 of a loop). Whole figure, feet at the lower edge, no bag (it is a picture of its own). Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-walk3",
+   "file": "assets/h-walk3.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "The boy: about twelve, grey cap, grey clothes, long orange scarf over the mouth, dark hair, seen from the right side. He walks to the right, bent a little forward, holding a strap over the shoulder (frame 4 of a loop). Whole figure, feet at the lower edge, no bag (it is a picture of its own). Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-walk4",
+   "file": "assets/h-walk4.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "The boy: about twelve, grey cap, grey clothes, long orange scarf over the mouth, dark hair, seen from the right side. He walks to the right, bent a little forward, holding a strap over the shoulder (frame 5 of a loop). Whole figure, feet at the lower edge, no bag (it is a picture of its own). Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-walk5",
+   "file": "assets/h-walk5.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "The boy: about twelve, grey cap, grey clothes, long orange scarf over the mouth, dark hair, seen from the right side. He walks to the right, bent a little forward, holding a strap over the shoulder (frame 6 of a loop). Whole figure, feet at the lower edge, no bag (it is a picture of its own). Only this object, no people, no scenery."
+  },
+  {
+   "name": "bed-deaf-a",
+   "file": "assets/bed-deaf-a.png",
+   "size": [
+    340,
+    248
+   ],
+   "prompt": "A low wooden bed from the side with an old woman in a night cap, asleep on the back under the blanket. Same bed and size in all. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bed-deaf-b",
+   "file": "assets/bed-deaf-b.png",
+   "size": [
+    340,
+    248
+   ],
+   "prompt": "A low wooden bed from the side with an old woman in a night cap, turned over, blanket pulled up. Same bed and size in all. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bed-deaf-up",
+   "file": "assets/bed-deaf-up.png",
+   "size": [
+    340,
+    248
+   ],
+   "prompt": "A low wooden bed from the side with an old woman in a night cap, sitting up, wide awake, looking to the right. Same bed and size in all. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bed-normal-a",
+   "file": "assets/bed-normal-a.png",
+   "size": [
+    340,
+    248
+   ],
+   "prompt": "A low wooden bed from the side with a man with a moustache, asleep on the back under the blanket. Same bed and size in all. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bed-normal-b",
+   "file": "assets/bed-normal-b.png",
+   "size": [
+    340,
+    248
+   ],
+   "prompt": "A low wooden bed from the side with a man with a moustache, turned over, blanket pulled up. Same bed and size in all. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bed-normal-up",
+   "file": "assets/bed-normal-up.png",
+   "size": [
+    340,
+    248
+   ],
+   "prompt": "A low wooden bed from the side with a man with a moustache, sitting up, wide awake, looking to the right. Same bed and size in all. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bed-light-a",
+   "file": "assets/bed-light-a.png",
+   "size": [
+    340,
+    248
+   ],
+   "prompt": "A low wooden bed from the side with a woman with red hair, asleep on the back under the blanket. Same bed and size in all. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bed-light-b",
+   "file": "assets/bed-light-b.png",
+   "size": [
+    340,
+    248
+   ],
+   "prompt": "A low wooden bed from the side with a woman with red hair, turned over, blanket pulled up. Same bed and size in all. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bed-light-up",
+   "file": "assets/bed-light-up.png",
+   "size": [
+    340,
+    248
+   ],
+   "prompt": "A low wooden bed from the side with a woman with red hair, sitting up, wide awake, looking to the right. Same bed and size in all. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bed-child-a",
+   "file": "assets/bed-child-a.png",
+   "size": [
+    340,
+    248
+   ],
+   "prompt": "A low wooden bed from the side with a fair-haired child, asleep on the back under the blanket. Same bed and size in all. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bed-child-b",
+   "file": "assets/bed-child-b.png",
+   "size": [
+    340,
+    248
+   ],
+   "prompt": "A low wooden bed from the side with a fair-haired child, turned over, blanket pulled up. Same bed and size in all. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bed-child-up",
+   "file": "assets/bed-child-up.png",
+   "size": [
+    340,
+    248
+   ],
+   "prompt": "A low wooden bed from the side with a fair-haired child, sitting up, wide awake, looking to the right. Same bed and size in all. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bed-snore-a",
+   "file": "assets/bed-snore-a.png",
+   "size": [
+    340,
+    248
+   ],
+   "prompt": "A low wooden bed from the side with a heavy man with dark hair, asleep on the back under the blanket. Same bed and size in all. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bed-snore-b",
+   "file": "assets/bed-snore-b.png",
+   "size": [
+    340,
+    248
+   ],
+   "prompt": "A low wooden bed from the side with a heavy man with dark hair, turned over, blanket pulled up. Same bed and size in all. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bed-snore-up",
+   "file": "assets/bed-snore-up.png",
+   "size": [
+    340,
+    248
+   ],
+   "prompt": "A low wooden bed from the side with a heavy man with dark hair, sitting up, wide awake, looking to the right. Same bed and size in all. Only this object, no people, no scenery."
+  },
+  {
+   "name": "walk0-0",
+   "file": "assets/walk0-0.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "Somebody who is up at night, from the right side, a candle held in front: a cook with a tall white hat. Step 1 of 4. Only this object, no people, no scenery."
+  },
+  {
+   "name": "walk0-1",
+   "file": "assets/walk0-1.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "Somebody who is up at night, from the right side, a candle held in front: a cook with a tall white hat. Step 2 of 4. Only this object, no people, no scenery."
+  },
+  {
+   "name": "walk0-2",
+   "file": "assets/walk0-2.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "Somebody who is up at night, from the right side, a candle held in front: a cook with a tall white hat. Step 3 of 4. Only this object, no people, no scenery."
+  },
+  {
+   "name": "walk0-3",
+   "file": "assets/walk0-3.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "Somebody who is up at night, from the right side, a candle held in front: a cook with a tall white hat. Step 4 of 4. Only this object, no people, no scenery."
+  },
+  {
+   "name": "walk1-0",
+   "file": "assets/walk1-0.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "Somebody who is up at night, from the right side, a candle held in front: a man in blue with a flat cap. Step 1 of 4. Only this object, no people, no scenery."
+  },
+  {
+   "name": "walk1-1",
+   "file": "assets/walk1-1.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "Somebody who is up at night, from the right side, a candle held in front: a man in blue with a flat cap. Step 2 of 4. Only this object, no people, no scenery."
+  },
+  {
+   "name": "walk1-2",
+   "file": "assets/walk1-2.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "Somebody who is up at night, from the right side, a candle held in front: a man in blue with a flat cap. Step 3 of 4. Only this object, no people, no scenery."
+  },
+  {
+   "name": "walk1-3",
+   "file": "assets/walk1-3.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "Somebody who is up at night, from the right side, a candle held in front: a man in blue with a flat cap. Step 4 of 4. Only this object, no people, no scenery."
+  },
+  {
+   "name": "walk2-0",
+   "file": "assets/walk2-0.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "Somebody who is up at night, from the right side, a candle held in front: a nurse in green. Step 1 of 4. Only this object, no people, no scenery."
+  },
+  {
+   "name": "walk2-1",
+   "file": "assets/walk2-1.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "Somebody who is up at night, from the right side, a candle held in front: a nurse in green. Step 2 of 4. Only this object, no people, no scenery."
+  },
+  {
+   "name": "walk2-2",
+   "file": "assets/walk2-2.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "Somebody who is up at night, from the right side, a candle held in front: a nurse in green. Step 3 of 4. Only this object, no people, no scenery."
+  },
+  {
+   "name": "walk2-3",
+   "file": "assets/walk2-3.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "Somebody who is up at night, from the right side, a candle held in front: a nurse in green. Step 4 of 4. Only this object, no people, no scenery."
+  },
+  {
+   "name": "walk3-0",
+   "file": "assets/walk3-0.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "Somebody who is up at night, from the right side, a candle held in front: an old watchman in brown, eyes half shut. Step 1 of 4. Only this object, no people, no scenery."
+  },
+  {
+   "name": "walk3-1",
+   "file": "assets/walk3-1.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "Somebody who is up at night, from the right side, a candle held in front: an old watchman in brown, eyes half shut. Step 2 of 4. Only this object, no people, no scenery."
+  },
+  {
+   "name": "walk3-2",
+   "file": "assets/walk3-2.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "Somebody who is up at night, from the right side, a candle held in front: an old watchman in brown, eyes half shut. Step 3 of 4. Only this object, no people, no scenery."
+  },
+  {
+   "name": "walk3-3",
+   "file": "assets/walk3-3.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "Somebody who is up at night, from the right side, a candle held in front: an old watchman in brown, eyes half shut. Step 4 of 4. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-soles",
+   "file": "assets/k-soles.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Small sign for a skill: a soft slipper boot. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-rope",
+   "file": "assets/k-rope.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Small sign for a skill: a coil of rope. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-cotton",
+   "file": "assets/k-cotton.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Small sign for a skill: a branch of cotton. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-strap",
+   "file": "assets/k-strap.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Small sign for a skill: a leather shoulder strap. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-knees",
+   "file": "assets/k-knees.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Small sign for a skill: a knee pad. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-gloves",
+   "file": "assets/k-gloves.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Small sign for a skill: a red glove. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-memory",
+   "file": "assets/k-memory.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Small sign for a skill: a brain, friendly. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-tiptoe",
+   "file": "assets/k-tiptoe.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Small sign for a skill: a foot on tiptoe. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-shadow",
+   "file": "assets/k-shadow.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Small sign for a skill: the shadow of a rabbit made with two hands. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-still",
+   "file": "assets/k-still.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Small sign for a skill: an old master sitting quite still. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-kettle",
+   "file": "assets/i-kettle.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: kettle. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-yarn",
+   "file": "assets/i-yarn.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: yarn. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-photo",
+   "file": "assets/i-photo.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: photo. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-pin",
+   "file": "assets/i-pin.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: pin. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-apron",
+   "file": "assets/i-apron.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: apron. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-scale",
+   "file": "assets/i-scale.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: scale. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-blocks",
+   "file": "assets/i-blocks.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: blocks. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-whistle",
+   "file": "assets/i-whistle.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: whistle. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-pillow",
+   "file": "assets/i-pillow.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: pillow. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-trumpet",
+   "file": "assets/i-trumpet.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: trumpet. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-knife",
+   "file": "assets/i-knife.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: knife. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-apron.2",
+   "file": "assets/i-apron.2.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: apron, second colour. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-boot",
+   "file": "assets/i-boot.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: boot. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-photo.2",
+   "file": "assets/i-photo.2.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: photo, second colour. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-blanket",
+   "file": "assets/i-blanket.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: blanket. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-bones",
+   "file": "assets/i-bones.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: bones. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-radio",
+   "file": "assets/i-radio.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: radio. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-vase",
+   "file": "assets/i-vase.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: vase. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-chess0",
+   "file": "assets/i-chess0.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: chess 0. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-chess1",
+   "file": "assets/i-chess1.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: chess 1. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-chess2",
+   "file": "assets/i-chess2.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: chess 2. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-chess3",
+   "file": "assets/i-chess3.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: chess 3. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-chess4",
+   "file": "assets/i-chess4.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: chess 4. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-helm",
+   "file": "assets/i-helm.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: helm. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-lantern",
+   "file": "assets/i-lantern.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: lantern. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-shellbox",
+   "file": "assets/i-shellbox.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: shellbox. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-anchor",
+   "file": "assets/i-anchor.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: anchor. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-rocker",
+   "file": "assets/i-rocker.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: rocker. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-telescope",
+   "file": "assets/i-telescope.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: telescope. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-chart",
+   "file": "assets/i-chart.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: chart. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-bell",
+   "file": "assets/i-bell.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: bell. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-fishscale",
+   "file": "assets/i-fishscale.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: fishscale. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-boots",
+   "file": "assets/i-boots.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: boots. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-pick",
+   "file": "assets/i-pick.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: pick. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-abacus",
+   "file": "assets/i-abacus.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: abacus. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-luckycat",
+   "file": "assets/i-luckycat.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: luckycat. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-flags",
+   "file": "assets/i-flags.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: flags. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-ticketbox",
+   "file": "assets/i-ticketbox.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: ticketbox. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-thermos",
+   "file": "assets/i-thermos.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: thermos. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-cushion",
+   "file": "assets/i-cushion.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: cushion. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-clock",
+   "file": "assets/i-clock.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: clock. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-paints",
+   "file": "assets/i-paints.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: paints. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-ruler",
+   "file": "assets/i-ruler.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: ruler. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-gold",
+   "file": "assets/i-gold.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: gold. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-hat",
+   "file": "assets/i-hat.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: hat. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-ladder",
+   "file": "assets/i-ladder.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: ladder. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-iron",
+   "file": "assets/i-iron.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: iron. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-tub",
+   "file": "assets/i-tub.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: tub. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-hangers",
+   "file": "assets/i-hangers.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: hangers. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-soap",
+   "file": "assets/i-soap.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: soap. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-mirror",
+   "file": "assets/i-mirror.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: mirror. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-tableclock",
+   "file": "assets/i-tableclock.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: tableclock. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-lamp",
+   "file": "assets/i-lamp.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: lamp. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-glass",
+   "file": "assets/i-glass.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: glass. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-screws",
+   "file": "assets/i-screws.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: screws. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-springs",
+   "file": "assets/i-springs.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: springs. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-alarm",
+   "file": "assets/i-alarm.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: alarm. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-cage",
+   "file": "assets/i-cage.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: cage. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-seedjar",
+   "file": "assets/i-seedjar.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: seedjar. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-perch",
+   "file": "assets/i-perch.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: perch. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-stool",
+   "file": "assets/i-stool.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: stool. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-book",
+   "file": "assets/i-book.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: book. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-globe",
+   "file": "assets/i-globe.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: globe. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-accordion",
+   "file": "assets/i-accordion.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: accordion. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-trophy",
+   "file": "assets/i-trophy.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: trophy. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-album",
+   "file": "assets/i-album.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: album. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-chime0",
+   "file": "assets/i-chime0.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: chime 0. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-chime1",
+   "file": "assets/i-chime1.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: chime 1. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-chime2",
+   "file": "assets/i-chime2.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: chime 2. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-chime3",
+   "file": "assets/i-chime3.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: chime 3. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-chime4",
+   "file": "assets/i-chime4.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: chime 4. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-drawer",
+   "file": "assets/i-drawer.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: drawer. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-skates",
+   "file": "assets/i-skates.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: skates. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-medals",
+   "file": "assets/i-medals.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: medals. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-gramophone",
+   "file": "assets/i-gramophone.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: gramophone. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-rug",
+   "file": "assets/i-rug.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: rug. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-stone",
+   "file": "assets/i-stone.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: stone. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-crown",
+   "file": "assets/i-crown.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: crown. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-sword",
+   "file": "assets/i-sword.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: sword. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-footlight",
+   "file": "assets/i-footlight.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: footlight. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-rope",
+   "file": "assets/i-rope.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: rope. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-mask",
+   "file": "assets/i-mask.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: mask. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-propbox",
+   "file": "assets/i-propbox.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: propbox. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-fan",
+   "file": "assets/i-fan.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: fan. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-sewing",
+   "file": "assets/i-sewing.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: sewing. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-fishbowl",
+   "file": "assets/i-fishbowl.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: fishbowl. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-mailbox",
+   "file": "assets/i-mailbox.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: mailbox. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-stool.2",
+   "file": "assets/i-stool.2.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: stool, second colour. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-cane",
+   "file": "assets/i-cane.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: cane. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-suitcase",
+   "file": "assets/i-suitcase.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: suitcase. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-record",
+   "file": "assets/i-record.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: record. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-jar",
+   "file": "assets/i-jar.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: jar. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-board",
+   "file": "assets/i-board.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: board. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-calendar",
+   "file": "assets/i-calendar.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: calendar. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-pan",
+   "file": "assets/i-pan.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: pan. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-umbrella",
+   "file": "assets/i-umbrella.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: umbrella. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-plant",
+   "file": "assets/i-plant.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: plant. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-chessboard",
+   "file": "assets/i-chessboard.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: chessboard. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-plate",
+   "file": "assets/i-plate.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: plate. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-teapot",
+   "file": "assets/i-teapot.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: teapot. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-ladder.2",
+   "file": "assets/i-ladder.2.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: ladder, second colour. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-plugs",
+   "file": "assets/i-plugs.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: plugs. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-radio.2",
+   "file": "assets/i-radio.2.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: radio, second colour. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-dumbbell",
+   "file": "assets/i-dumbbell.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: dumbbell. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-bookend",
+   "file": "assets/i-bookend.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: bookend. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-kettle.2",
+   "file": "assets/i-kettle.2.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: kettle, second colour. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-shoebox",
+   "file": "assets/i-shoebox.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: shoebox. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-quilt",
+   "file": "assets/i-quilt.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: quilt. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-steth",
+   "file": "assets/i-steth.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: steth. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-medbox",
+   "file": "assets/i-medbox.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: medbox. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-lunch",
+   "file": "assets/i-lunch.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: lunch. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-heater",
+   "file": "assets/i-heater.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: heater. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-doll",
+   "file": "assets/i-doll.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: doll. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-curtain",
+   "file": "assets/i-curtain.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: curtain. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-bucket",
+   "file": "assets/i-bucket.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: bucket. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-deckchair",
+   "file": "assets/i-deckchair.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: deckchair. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-plantstand",
+   "file": "assets/i-plantstand.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: plantstand. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-antenna",
+   "file": "assets/i-antenna.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: antenna. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-pigeon",
+   "file": "assets/i-pigeon.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: pigeon. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-kite",
+   "file": "assets/i-kite.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: kite. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-keys",
+   "file": "assets/i-keys.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: keys. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-horn",
+   "file": "assets/i-horn.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: horn. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-gatelamp",
+   "file": "assets/i-gatelamp.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: gatelamp. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-bootrack",
+   "file": "assets/i-bootrack.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: bootrack. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-book.2",
+   "file": "assets/i-book.2.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: book, second colour. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-tag",
+   "file": "assets/i-tag.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: tag. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-stand",
+   "file": "assets/i-stand.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: stand. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-plates",
+   "file": "assets/i-plates.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: plates. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-pot",
+   "file": "assets/i-pot.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: pot. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-knives",
+   "file": "assets/i-knives.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: knives. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-spices",
+   "file": "assets/i-spices.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: spices. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-salt",
+   "file": "assets/i-salt.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: salt. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-books",
+   "file": "assets/i-books.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: books. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-inkstone",
+   "file": "assets/i-inkstone.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: inkstone. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-chessclock",
+   "file": "assets/i-chessclock.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: chessclock. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-painting",
+   "file": "assets/i-painting.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: painting. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-bust",
+   "file": "assets/i-bust.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: bust. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-easel",
+   "file": "assets/i-easel.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: easel. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-cards",
+   "file": "assets/i-cards.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: cards. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-candle",
+   "file": "assets/i-candle.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: candle. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-lantern.2",
+   "file": "assets/i-lantern.2.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: lantern, second colour. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-suitcase.2",
+   "file": "assets/i-suitcase.2.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: suitcase, second colour. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-rope.2",
+   "file": "assets/i-rope.2.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: rope, second colour. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-boots.2",
+   "file": "assets/i-boots.2.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: boots, second colour. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-hat.2",
+   "file": "assets/i-hat.2.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: hat, second colour. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-cage.2",
+   "file": "assets/i-cage.2.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: cage, second colour. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-painting.2",
+   "file": "assets/i-painting.2.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: painting, second colour. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-tiger",
+   "file": "assets/i-tiger.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: tiger. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-umbrella.2",
+   "file": "assets/i-umbrella.2.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "One thing that was stolen and comes back: umbrella, second colour. Seen from the front, large in the picture, clear outline, because the pale mark on the wall is made from its shape. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    900
+   ],
+   "prompt": "A boy in grey with a long orange scarf walks over red roof tiles in front of an enormous cream moon, bent under a sack three times his size, out of which an umbrella, a kettle and an alarm clock look. Navy night, a few lit windows far below. Flat colours, thick midnight outline. No text."
+  }
+ ]
+}
