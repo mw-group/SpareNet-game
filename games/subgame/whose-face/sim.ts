@@ -114,7 +114,8 @@ export class Sim {
     if (villager) { m.x = x; m.y = y; m.mine = true; }
     this.mobs.push(m); return m;
   }
-  private steal(b: Mob): void { const i = this.faces.findIndex((f, k) => f && !this.lost[k]); if (i < 0) return; const f = this.faces[i]!; this.lost[i] = true; b.stolen = f; b.clan = clansOf(f)[0]; if (this.face === f) this.wear(null); this.news.push({ k: 'steal', f }); }
+  /** The one without a face takes a whole face if there is one: a half one does not fit. */
+  private steal(b: Mob): void { let i = this.faces.findIndex((f, k) => f && !this.lost[k] && clansOf(f).length === 1); if (i < 0) i = this.faces.findIndex((f, k) => f && !this.lost[k]); if (i < 0) return; const f = this.faces[i]!; this.lost[i] = true; b.stolen = f; b.clan = clansOf(f)[0]; if (this.face === f) this.wear(null); this.news.push({ k: 'steal', f }); }
 
   // Faces.
   private press(i: number): void {

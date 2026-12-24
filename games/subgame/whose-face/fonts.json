@@ -1,5 +1,5 @@
 {
-  "title-ja": { "from": "rampart", "to": "fonts/title-ja.ttf" },
+  "title-ja": { "from": "delagothic", "to": "fonts/title-ja.ttf" },
   "title-zh": { "from": "zcoolkuaile", "to": "fonts/title-zh.ttf" },
   "title-en": { "from": "lilita", "to": "fonts/title-en.ttf", "extra": "×/✓" },
   "text-ja": { "from": "mochiypop", "to": "fonts/text-ja.ttf" },
