@@ -1,0 +1,182 @@
+{
+ "title": "Feed It First",
+ "game": "A child climbs a mountain with six rice balls and a mallet. Beasts sit in the clearings. A thin one is no trouble and worth nothing; a fat one carries an armful of horns, and it was you who made it fat. The old monk at the gate counts what you bring.",
+ "player": "Holds one more rice ball and hesitates. Feeding must be so pleasant that people give one too many; the blows are round and friendly, and what is hit laughs.",
+ "music": [
+  {
+   "name": "walk",
+   "seconds": 70,
+   "what": "Climbing a mountain on a warm morning with lunch in the bag: unhurried, a little cheeky, room for the sounds of eating. Closes without a seam.",
+   "zh": "曲子"
+  },
+  {
+   "name": "hill",
+   "seconds": 60,
+   "what": "High up, wind, one can see everything one has walked. The last road and the big ones. (Not in the game yet: walk is used.)",
+   "zh": "曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "feed",
+   "seconds": 0.45,
+   "often": "very often",
+   "what": "A big beast swallows a rice ball in one gulp. Everybody should want to hear it again. The most important sound of the game.",
+   "count": 3,
+   "zh": "喂一个"
+  },
+  {
+   "name": "grow",
+   "seconds": 0.5,
+   "often": "very often",
+   "what": "It swells one size, soft and round. The third time deeper and wider.",
+   "zh": "胖一圈"
+  },
+  {
+   "name": "knock",
+   "seconds": 0.25,
+   "often": "hundreds of times",
+   "what": "A wooden mallet on a small wool belly: dry, short, friendly.",
+   "count": 3,
+   "zh": "打在瘦的上"
+  },
+  {
+   "name": "thud",
+   "seconds": 0.35,
+   "often": "hundreds of times",
+   "what": "The same mallet on a very fat belly: deep, it wobbles after.",
+   "count": 3,
+   "zh": "打在胖的上"
+  },
+  {
+   "name": "swing",
+   "seconds": 0.2,
+   "often": "hundreds of times",
+   "what": "The mallet through the air, nothing hit yet.",
+   "count": 3,
+   "zh": "挥槌"
+  },
+  {
+   "name": "roll",
+   "seconds": 0.35,
+   "often": "often",
+   "what": "A child rolls over the grass.",
+   "count": 2,
+   "zh": "滚开"
+  },
+  {
+   "name": "hurt",
+   "seconds": 0.35,
+   "often": "now and then",
+   "what": "The child is pushed over. Ouch, surprised, no pain.",
+   "count": 2,
+   "zh": "被扑到"
+  },
+  {
+   "name": "land",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "Something very heavy comes down on grass.",
+   "count": 2,
+   "zh": "兽落地"
+  },
+  {
+   "name": "dash",
+   "seconds": 0.45,
+   "often": "often",
+   "what": "A beast rushes past.",
+   "zh": "兽冲过去"
+  },
+  {
+   "name": "bump",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "It has run its head against a tree and sees stars.",
+   "zh": "兽撞树上"
+  },
+  {
+   "name": "tell",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A deep breath before the jump. It is the warning, so it must be heard through everything.",
+   "zh": "兽鼓肚子"
+  },
+  {
+   "name": "laugh",
+   "seconds": 0.9,
+   "often": "after every fight",
+   "what": "A huge beast sits down and laughs. Different sizes of the same beast.",
+   "zh": "认输，笑"
+  },
+  {
+   "name": "horn",
+   "seconds": 0.2,
+   "often": "very often",
+   "what": "An amber bead drops into the bag. Many of them in a row should feel rich.",
+   "zh": "角进口袋"
+  },
+  {
+   "name": "drop",
+   "seconds": 0.2,
+   "often": "at every gate, up to fifty in a row",
+   "what": "A horn falls into the wooden box, the monk counts.",
+   "zh": "角落进箱子"
+  },
+  {
+   "name": "eat",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "The child eats a rice ball itself, content and a little guilty.",
+   "zh": "自己吃"
+  },
+  {
+   "name": "gate",
+   "seconds": 1.4,
+   "often": "at every gate",
+   "what": "A heavy wooden gate moves.",
+   "zh": "山门"
+  },
+  {
+   "name": "won",
+   "seconds": 1.6,
+   "often": "at gates and tea houses",
+   "what": "Enough. A small bright turn.",
+   "zh": "够了"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.4,
+   "often": "now and then",
+   "what": "Lying down in the grass: tomorrow again.",
+   "zh": "躺下了"
+  },
+  {
+   "name": "bell",
+   "seconds": 4,
+   "often": "once in the game",
+   "what": "The great bell on the top, rung with a rice mallet, over the whole valley.",
+   "zh": "山顶的钟"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A charm is tied on, a cup put on the shelf.",
+   "zh": "买东西"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "on every button",
+   "what": "A finger on felt.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "now and then",
+   "what": "That will not do.",
+   "zh": "不行"
+  }
+ ]
+}

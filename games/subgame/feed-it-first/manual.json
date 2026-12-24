@@ -1,0 +1,116 @@
+{
+ "en": {
+  "goal": "Walk up the mountain road, clearing by clearing, and hand the old monk enough horns at the gate.",
+  "steps": [
+   "A beast sits in every clearing. Its horns fall off when it gives up: a thin one drops 1, a round one 4, a rounder one 8, a full one 13. The big one drops double.",
+   "Before the first blow, throw it up to three rice balls. Each one makes it fatter and tougher; a full one hits for one heart more.",
+   "It swells up before it attacks and the ground turns red where it will land. Step or roll out of it, then hit.",
+   "Rice also heals: eat one yourself for two hearts. You have to stand still for a second.",
+   "Every fourth clearing has a tea house with rest, rice and one charm for horns. From the fourth road on a small gate halfway wants its share too.",
+   "If you fall or bring too few horns, the same road gives you one more rice ball next time, four at most."
+  ],
+  "controls": [
+   {
+    "input": "Drag anywhere / arrow keys / left stick",
+    "does": "Walk"
+   },
+   {
+    "input": "Tap or red button / J, Space / X",
+    "does": "Walk up and hit; the first blow starts the fight"
+   },
+   {
+    "input": "Flick or blue button / K / A",
+    "does": "Roll"
+   },
+   {
+    "input": "Yellow button or drag a rice ball onto the beast / F / Y",
+    "does": "Feed"
+   },
+   {
+    "input": "Eat button or drag a rice ball onto yourself / E / B",
+    "does": "Eat"
+   }
+  ],
+  "tips": [
+   "Look at the hearts, the rice and how many horns are missing before every single beast.",
+   "A goat or a rice thief is worth feeding, a bear hardly ever.",
+   "Two rice balls are the best bargain while the road is still long; three just before a tea house."
+  ]
+ },
+ "ja": {
+  "goal": "空き地をひとつずつ抜けて山道を登り、山門の和尚に、足りるだけの角を渡す。",
+  "steps": [
+   "空き地ごとに、けものが一匹。降参すると角が落ちる。やせは1本、ころは4本、まるは8本、まんぷくは13本。大将は倍。",
+   "打つ前なら、おにぎりを三つまで投げられる。ひとつごとに太って、しぶとくなる。まんぷくの一撃は、心ひとつぶん重い。",
+   "襲う前にふくらみ、落ちてくる場所が赤くなる。歩くか転がって出てから、打つ。",
+   "おにぎりは薬でもある。自分で食べると心がふたつ戻る。そのあいだ一秒は動けない。",
+   "四つごとに茶屋がある。休んで、おにぎりをもらい、角でお守りをひとつ買える。四つめの道からは、途中の小さな門でも角がいる。",
+   "倒れたり角が足りなかったりすると、同じ道でおにぎりが一つ増える。四つまで。"
+  ],
+  "controls": [
+   {
+    "input": "画面をなぞる／矢印キー／左スティック",
+    "does": "歩く"
+   },
+   {
+    "input": "軽く押す・赤いボタン／Ｊ、スペース／Ｘ",
+    "does": "近づいて打つ。最初の一打ちで、はじまり"
+   },
+   {
+    "input": "はじく・青いボタン／Ｋ／Ａ",
+    "does": "転がる"
+   },
+   {
+    "input": "黄色いボタン、またはおにぎりをけものへ運ぶ／Ｆ／Ｙ",
+    "does": "食わす"
+   },
+   {
+    "input": "食べるボタン、またはおにぎりを自分へ運ぶ／Ｅ／Ｂ",
+    "does": "食べる"
+   }
+  ],
+  "tips": [
+   "一匹ごとに、心と、おにぎりと、足りない角の数を見てから決める。",
+   "はねやぎと飯どろぼうは食わせがいがある。ぐうたら熊は、たいてい割に合わない。",
+   "先が長いうちは二つがお得。茶屋の手前なら三つ。"
+  ]
+ },
+ "zh": {
+  "goal": "一处一处走完山路，到山门给老和尚交够角。",
+  "steps": [
+   "每处空地有一只兽。它认输时角会掉：瘦的 1 只，小胖 4 只，中胖 8 只，大胖 13 只，大王加倍。",
+   "开打以前可以扔饭团给它，最多三个。每喂一个，它胖一圈，也更耐打；喂满的，一下多打掉一颗心。",
+   "它动手前会鼓起肚子，地上发红的地方就是它要落的地方。走开或翻滚，再打。",
+   "饭团也是药：自己吃一个补两颗心，要站着嚼一秒。",
+   "每走四处有一间茶屋：歇脚，拿饭团，用角换一样护符。第四条路起，半路还有一道小门，也要交角。",
+   "倒下了，或者角不够，同一条路下次多带一个饭团，最多四个。"
+  ],
+  "controls": [
+   {
+    "input": "在屏幕上拖动／方向键／左摇杆",
+    "does": "走"
+   },
+   {
+    "input": "轻点或红按钮／J、空格／X",
+    "does": "走过去打；第一槌算开打"
+   },
+   {
+    "input": "快划或蓝按钮／K／A",
+    "does": "翻滚"
+   },
+   {
+    "input": "黄按钮，或把饭团拖给兽／F／Y",
+    "does": "喂"
+   },
+   {
+    "input": "“吃”按钮，或把饭团拖给自己／E／B",
+    "does": "吃"
+   }
+  ],
+  "tips": [
+   "每一只兽面前，先看心、看饭团、看还差几只角。",
+   "跳羊和偷饭猴值得喂，懒熊大多不划算。",
+   "路还长时喂两个最合算，离茶屋只差一步时喂三个。"
+  ]
+ }
+}

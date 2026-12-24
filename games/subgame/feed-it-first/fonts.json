@@ -1,0 +1,30 @@
+{
+ "sign": {
+  "from": "fredoka",
+  "to": "sign.ttf",
+  "weight": 700
+ },
+ "sign-ja": {
+  "from": "notosansjp", "weight": 900,
+  "to": "sign-ja.ttf",
+  "extra": "\u00d7+"
+ },
+ "sign-zh": {
+  "from": "notosanssc",
+  "to": "sign-zh.ttf",
+  "weight": 900,
+  "extra": "\u00d7+"
+ },
+ "body": {
+  "from": "notosanssc",
+  "to": "body.ttf",
+  "weight": 600,
+  "extra": "\u00d7"
+ },
+ "body-ja": {
+  "from": "notosansjp",
+  "to": "body-ja.ttf",
+  "weight": 600,
+  "extra": "\u00d7"
+ }
+}
