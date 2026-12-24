@@ -67,7 +67,7 @@ export function mapSheet(s: Stage, o: O): void {
   const whistle = (g: number): void => {
     const to = r.guests[g].to, from = now; hear(ctx, 'reed', { volume: 0.5 }); plan = null;
     lay(() => { r.ways.forEach((l, i) => l.forEach((w) => { if (can[from][i] && can[w.to][to]) seg(at(i), at(w.to), 22, '#f0a030', z + 0.9); })); const p = at(to), q = s.box(p.x, p.y, 92, 92, FRUIT, z + 4.4, 46); q.alpha = 0.7; });
-    show(() => { s.plate('say', 0, -472, 700, 130, z + 5); s.pic('guest' + r.guests[g].who, -290, -462, z + 6, 1); s.text(50, -472, t('reedText', o.who(g), o.name(to)), 28, INK, z + 6, { width: 520, max: 3 }); });
+    show(() => { s.plate('say', 0, -472, 700, 130, z + 5); s.pic('guest' + r.guests[g].who, -290, -462, z + 6, 1); s.text(50, -472, t('reedText', s.lang ? o.who(g) : o.who(g).toLowerCase(), s.lang || to < r.ways.length - 1 ? o.name(to) : 'the sea'), 28, INK, z + 6, { width: 520, max: 3 }); });
   };
   r.ways.forEach((_w, i) => {
     const p = at(i), live = can[now][i], a = s.pic(i === now ? 'spotNow' : i === r.ways.length - 1 ? 'spotSea' : path.includes(i) ? 'spotWas' : 'spot', p.x, p.y, z + 5, 0.84), l = s.text(p.x, p.y, o.name(i), 32, i === now || i === r.ways.length - 1 ? CREAM : INK, z + 6, { width: 60, max: 1 }).actor;

@@ -28,7 +28,7 @@ export function playScene(ctx: Ctx, data: unknown): void {
   let run = ctx.save.get<Run | null>('run', null);
   const k = given?.river ?? run?.river ?? 0;
   if (!run || run.river !== k || given?.fresh) run = { river: k, trail: [], came: begin(), now: begin() };
-  const R = run, r = RIVERS[k], sea = r.ways.length - 1, pilot = new Pilot(r), name = (i: number): string => letter(k, i, s.lang), who = (g: number): string => say(FOLK[r.guests[g].who].name, s.lang);
+  const R = run, r = RIVERS[k], sea = r.ways.length - 1, pilot = new Pilot(r), name = (i: number): string => letter(k, i, s.lang), who = (g: number): string => say(FOLK[r.guests[g].who].name, s.lang), low = (x: string): string => (s.lang ? x : x[0].toLowerCase() + x.slice(1));
   if (R.now.at === sea) { ctx.goto('sea', { river: k }); return; }
   clear(ctx, 'land' + k, 'stream' + k);
   ctx.audio.music(null, { fade: 1 });
@@ -41,7 +41,7 @@ export function playScene(ctx: Ctx, data: unknown): void {
   const keep = (): void => ctx.save.set('run', R);
   const into = (sheet: Sheet, fn: () => void): Sheet => { const below = s.sheet; s.sheet = sheet; fn(); s.sheet = below; return sheet; };
   const ways = (): Way[] => r.ways[R.now.at].slice().sort((a, b) => side[a.to] - side[b.to]);
-  const tell = (text: string, face = -1): void => { talk.kill(); talk = into(new Sheet(), () => { s.plate('say', 0, -494, 690, 92, Z.hud); s.pic(face < 0 ? 'azhou' : 'guest' + face, -292, -478, Z.text, 0.95); s.text(48, -494, text, 28, INK, Z.text, { width: 556, max: 2 }); }); };
+  const tell = (text: string, face = -1): void => { talk.kill(); talk = into(new Sheet(), () => { const long = text.length > (s.lang ? 44 : 84); s.plate('say', 0, -494, 690, long ? 104 : 92, Z.hud); s.pic(face < 0 ? 'azhou' : 'guest' + face, -292, -478, Z.text, 0.95); s.text(48, -494, text, long ? 25 : 28, INK, Z.text, { width: 560, max: long ? 3 : 2 }); }); };
 
   // ───────── What one sees at a landing ─────────
 
@@ -118,7 +118,7 @@ export function playScene(ctx: Ctx, data: unknown): void {
     const here = ways(); if (busy || !here[i]) return;
     lane = i; hear(ctx, 'tap', { volume: 0.5 }); draw(); showLoss(trip(r, R.now, here[i]));
     const next = go(r, R.now, here[i]);
-    if (next?.off.length) tell(t('wouldOff', next.off.map(who).join(s.lang ? '、' : ', ')), r.guests[next.off[0]].who); else if (!teach()) talk.kill();
+    if (next?.off.length) tell(t('wouldOff', next.off.map((g) => low(who(g))).join(s.lang ? '、' : ', ')), r.guests[next.off[0]].who); else if (!teach()) talk.kill();
   };
   /** Red lines on what would break. */
   const showLoss = (q: Trip): void => {
@@ -203,10 +203,10 @@ export function playScene(ctx: Ctx, data: unknown): void {
       if (lake && wood >= 0) { tell(t('hintLast', lake, name(wood))); return; }
     }
     const q = pilot.step(R.now)!, parts: string[] = [];
-    for (const c of q.cuts) parts.push(t('hintCut', say(W[c], s.lang)));
-    for (const c of WOODS) if (q.leave[c]) parts.push(t('hintLeave', say(W[c], s.lang)) + (q.leave[c] > 1 ? ' ×' + q.leave[c] : ''));
-    for (const g of q.board) parts.push(t('hintBoard', who(g)));
-    parts.push(t('hintGo', name(q.to))); tell(parts.join(s.lang ? '、' : ', ') + (s.lang ? '。' : '.'));
+    for (const c of q.cuts) parts.push(t('hintCut', low(say(W[c], s.lang))));
+    for (const c of WOODS) if (q.leave[c]) parts.push(t('hintLeave', low(say(W[c], s.lang))) + (q.leave[c] > 1 ? ' ×' + q.leave[c] : ''));
+    for (const g of q.board) parts.push(t('hintBoard', low(who(g))));
+    parts.push(t('hintGo', name(q.to))); const line = parts.join(s.lang ? '、' : ', '); tell(line[0].toUpperCase() + line.slice(1) + (s.lang ? '。' : '.'));
   };
   let finger: Actor | null = null;
   const point = (x: number, y: number): void => { const f = finger = board0.add(s.pic('finger', x + 10, y - 46, Z.raft + 9, 1)); let c = 0; board0.add(ctx.world.spawn({ x: 0, y: 0, update: (_a, dt) => { if (!f.alive) return; c += dt; f.y = y - 46 + Math.max(0, Math.sin(c * 3)) * 12; } })); };

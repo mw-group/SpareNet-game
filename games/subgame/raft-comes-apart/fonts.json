@@ -1,5 +1,6 @@
 {
   "sign-ja": { "from": "yujiboku", "to": "sign-ja.ttf" },
+  "sign-en": { "from": "kaiseitokumin", "to": "sign-en.ttf" },
   "sign-zh": { "from": "mashanzheng", "to": "sign-zh.ttf" },
   "body-ja": { "from": "kaiseitokumin", "to": "body-ja.ttf" },
   "body-zh": { "from": "notoserifsc", "weight": 600, "to": "body-zh.ttf" }

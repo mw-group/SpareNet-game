@@ -87,7 +87,7 @@ export default defineGame({
   screen: { width: WIDE, height: H, orientation: 'portrait' },
   assets: {
     images: FILES, sounds: SOUNDS, music: {},
-    fonts: { sign: { ja: 'sign-ja.ttf', en: 'sign-ja.ttf', zh: 'sign-zh.ttf' }, body: { ja: 'body-ja.ttf', en: 'body-ja.ttf', zh: 'body-zh.ttf' } },
+    fonts: { sign: { ja: 'sign-ja.ttf', en: 'sign-en.ttf', zh: 'sign-zh.ttf' }, body: { ja: 'body-ja.ttf', en: 'body-ja.ttf', zh: 'body-zh.ttf' } },
   },
   actions: {
     // The first four are A, X, B and Y of a gamepad.

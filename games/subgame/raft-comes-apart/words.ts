@@ -10,7 +10,7 @@ export const W: Record<string, T> = {
   undo: ['Back', 'もどす', '退一步'], map: ['River', '川の図', '河图'], think: ['Azhou?', '阿舟に', '问阿舟'],
   days: ['{0} days', 'あと{0}日', '还有{0}天'], cut: ['Cut: 1 day', '伐る：1日', '砍：一天'], cutNo: ['Two a landing', '一か所で二本', '一站砍两次'],
   ok: ['It fits', '通れる', '过得去'], breaks: ['{0} pine will break', '松が{0}本くだける', '要碎{0}根松木'], scatter: ['the bamboo is lost', '竹はぜんぶ流れる', '竹子全散'],
-  wide: ['{0} too wide', '丸太{0}本ぶん、広すぎる', '宽了{0}格'], small: ['{0} short for the waves', '波に、松か樫があと{0}本', '压不住浪，还差{0}根'], lift: ['{0} short of lift', '浮きが{0}たりない', '还差{0}份浮力'], seat: ['{0} without a seat', '席が{0}つたりない', '还差{0}个座'], reef: ['Not enough to break', 'くだける松がたりない', '松木不够碎'], day: ['No day left', '日がのこっていない', '天数用完了'],
+  wide: ['Too wide by {0}', '丸太{0}本ぶん、広すぎる', '宽了{0}格'], small: ['{0} short for the waves', '波に、松か樫があと{0}本', '压不住浪，还差{0}根'], lift: ['{0} short of lift', '浮きが{0}たりない', '还差{0}份浮力'], seat: ['{0} without a seat', '席が{0}つたりない', '还差{0}个座'], reef: ['Not enough to break', 'くだける松がたりない', '松木不够碎'], day: ['No day left', '日がのこっていない', '天数用完了'],
   float: ['Lift', '浮き', '浮力'],
   tipOak: ['The gap is one log wide and three long. Untie the oak and leave it here.', 'すきまは丸太一本の幅で、長さは三本。樫をほどいて、ここに置いていこう。', '这道缝一根木头宽，三根长。把橡木解下来，留在这儿。'],
   tipWay: ['Three logs now. Tap the narrow way on the left.', '丸太は三本。左の細い水路にふれて。', '剩三根了。点左边那条窄的。'],
