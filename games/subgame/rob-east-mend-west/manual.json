@@ -1,0 +1,128 @@
+{
+ "en": {
+  "goal": "Keep a small desert town through its nights. There are never more bricks than at the start: you can only take a layer from one piece of wall and put it on another. What runs over the wall costs sacks of corn. Ten sacks, twenty towns.",
+  "steps": [
+   "Drag a layer from one piece of wall to another, or tap the two pieces one after the other. Every piece it travels past costs one cart.",
+   "By day the attackers watch. Their arrows show where they would go now, and every layer you move can change their minds. Use that.",
+   "Press Nightfall and the arrows stay as they are. A few carts are left: put the last layers where the attackers will really arrive.",
+   "A piece stops as many attackers as it has layers. A tower helps its own piece and both neighbours. Whoever is left over carries off one sack each.",
+   "Bulls take the lowest piece of the whole town, mice the highest. Snails take the lowest of the three pieces in front of them, foxes the lowest of the three on the far side. Ducklings follow the biggest band.",
+   "The sacks you keep fill the town store. There you find six helpers, one of whom may come along, and flags for the gate."
+  ],
+  "controls": [
+   {
+    "input": "Drag or tap / arrow keys and Space / stick and A",
+    "does": "Move a layer"
+   },
+   {
+    "input": "Red button / Enter / X",
+    "does": "Nightfall, then let them come"
+   },
+   {
+    "input": "Turned arrow / Z",
+    "does": "Take the last move back"
+   },
+   {
+    "input": "Tap a camp / Tab",
+    "does": "What this band likes"
+   },
+   {
+    "input": "Tap a night at the top",
+    "does": "Look at a later night"
+   },
+   {
+    "input": "Round button at the top right / Esc / B",
+    "does": "Pause"
+   }
+  ],
+  "tips": [
+   "Make one piece far too low, near your high ones, and let the bulls want it. After dark, fill it up.",
+   "A high wall is a present for the mice. Give them one they cannot get over.",
+   "After a bad night you can go back to any morning."
+  ]
+ },
+ "ja": {
+  "goal": "砂漠の小さな町を、夜が明けるまで守る。れんがは、はじめにある分だけ。ある壁から一段とって、別の壁に積むことしかできない。壁をこえられると、麦の袋を持っていかれる。袋は十、町は二十。",
+  "steps": [
+   "一段引っぱって、別の壁へ置く。壁を順におしてもいい。ひとつとなりへ動かすごとに、荷車を一台使う。",
+   "昼のあいだ、敵はこちらを見ている。矢印は「いま行くならここ」。一段動かすたびに気が変わるので、それを使って誘いこむ。",
+   "日が暮れると、矢印はもう変わらない。残ったわずかな荷車で、本当に来る場所へ積み足す。",
+   "壁は、段の数だけ敵を止める。塔は、立っている壁と両どなりを助ける。あふれた敵は、ひとり一袋ずつ持っていく。",
+   "牛は町でいちばん低い壁、ねずみはいちばん高い壁。かたつむりは目の前の三つで低い壁、きつねは反対側の三つで低い壁。あひるの子は、いちばん人の多い隊についていく。",
+   "残した袋は町のくらに入る。六人の手伝いからひとり連れていけるし、門に旗も立てられる。"
+  ],
+  "controls": [
+   {
+    "input": "引っぱる、またはおす／左右とスペース／スティックとA",
+    "does": "れんがを一段動かす"
+   },
+   {
+    "input": "赤いボタン／Enter／X",
+    "does": "日が暮れる、そして敵を迎える"
+   },
+   {
+    "input": "もどる矢印／Z",
+    "does": "ひとつ戻す"
+   },
+   {
+    "input": "野営をおす／Tab",
+    "does": "その隊のくせを見る"
+   },
+   {
+    "input": "上にならぶ夜をおす",
+    "does": "先の夜の敵を見る"
+   },
+   {
+    "input": "右上の丸いボタン／Esc／B",
+    "does": "ひと休み"
+   }
+  ],
+  "tips": [
+   "高い壁のとなりに、わざと低いところを作る。牛が来ると決めたら、暗くなってから積む。",
+   "高い壁は、ねずみへの招待状。こえられない高さで待つ。",
+   "うまくいかなかった夜は、好きな朝からやり直せる。"
+  ]
+ },
+ "zh": {
+  "goal": "守住沙漠里的小城，一直守到天亮。砖不会变多，只能从这段墙拿一层，放到那段墙上。敌人翻过来几个，就扛走几袋粮。一共十袋粮，二十座城。",
+  "steps": [
+   "把一层砖从这段拖到那段，也可以先后点两段。每挪过一段，用掉一车。",
+   "白天敌人在看。箭头是他们现在想去的地方，你搬一层，他们可能就改主意。把他们骗到你想要的地方。",
+   "按“天黑”，箭头就定住了。手里还剩几车，补到他们真正要来的那一段。",
+   "一段墙有几层，就挡几个。塔楼帮自己这段和左右两段。挡不住的，一人扛走一袋。",
+   "蛮牛撞全城最矮的一段，田鼠钻最高的一段。蜗牛只看眼前三段里最矮的，狐狸专挑背面三段里最矮的，小鸭跟着人最多的那队走。",
+   "剩下的粮归城里的仓，可以请六位帮手，每次带一位，还能给城门插旗。"
+  ],
+  "controls": [
+   {
+    "input": "拖动或点两下／左右键加空格／摇杆加 A",
+    "does": "搬一层砖"
+   },
+   {
+    "input": "红色按钮／Enter／X",
+    "does": "天黑，再按一次让他们来"
+   },
+   {
+    "input": "回头箭头／Z",
+    "does": "放回去"
+   },
+   {
+    "input": "点营地／Tab",
+    "does": "看这一队的脾气"
+   },
+   {
+    "input": "点上面的某一夜",
+    "does": "提前看那一夜来谁"
+   },
+   {
+    "input": "右上圆按钮／Esc／B",
+    "does": "歇一下"
+   }
+  ],
+  "tips": [
+   "在高墙旁边故意留一段矮的，等牛认准了，天黑再补上。",
+   "墙越高田鼠越喜欢，那就给它一段翻不过去的。",
+   "哪一夜没守好，可以回到任何一个早上重来。"
+  ]
+ }
+}

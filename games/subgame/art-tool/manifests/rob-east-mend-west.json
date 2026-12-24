@@ -1,0 +1,1166 @@
+{
+ "style": "Printed tin toys from a toy box, laid out on a tray that shows a desert. Every thing is pressed tin with rounded edges, a thin dark navy seam all round, one soft band of light across the upper third, tiny scratches at the edges. Seven colours: sand, brick red, teal, cream, navy, corn yellow, and grey blue for mice. Seen slightly from above, light from the upper left. Friendly and funny; the enemies are toy animals on wheels, nobody is hurt, no weapons.",
+ "items": [
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "prompt": "Cover picture. A tiny round desert town with a teal roofed barn stands inside a ring of low red tin brick walls. One wall piece is much too low, and a happy band of red tin bulls on wheels rolls towards it. Behind the wall a girl in a yellow dress carries one layer of bricks over her head from the high piece to the low one. Evening sun, long shadows, palms. Title space at the top left empty.",
+   "transparent": false
+  },
+  {
+   "name": "ground-0",
+   "file": "assets/ground-0.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "The empty play tray from above, upright: yellow sand under the midday sun. A teal and cream checked tin border runs round the edge. In the middle, a little above the centre, a pale upright oval place for a town with a thin teal line inside it and a light brown trodden road round it. A few flat dune lines outside. No walls, no houses, no plants, no letters. The oval lies exactly as in the picture it replaces.",
+   "transparent": false
+  },
+  {
+   "name": "ground-1",
+   "file": "assets/ground-1.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "The empty play tray from above, upright: rose coloured evening sand. A teal and cream checked tin border runs round the edge. In the middle, a little above the centre, a pale upright oval place for a town with a thin teal line inside it and a light brown trodden road round it. A few flat dune lines outside. No walls, no houses, no plants, no letters. The oval lies exactly as in the picture it replaces.",
+   "ref": "ground-0",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "ground-2",
+   "file": "assets/ground-2.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "The empty play tray from above, upright: pale grey blue salt flat. A teal and cream checked tin border runs round the edge. In the middle, a little above the centre, a pale upright oval place for a town with a thin teal line inside it and a light brown trodden road round it. A few flat dune lines outside. No walls, no houses, no plants, no letters. The oval lies exactly as in the picture it replaces.",
+   "ref": "ground-0",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "ground-3",
+   "file": "assets/ground-3.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "The empty play tray from above, upright: violet red rock sand before night. A teal and cream checked tin border runs round the edge. In the middle, a little above the centre, a pale upright oval place for a town with a thin teal line inside it and a light brown trodden road round it. A few flat dune lines outside. No walls, no houses, no plants, no letters. The oval lies exactly as in the picture it replaces.",
+   "ref": "ground-0",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "front",
+   "file": "assets/front.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "Picture for the first page, upright: the upper half is calm sand sky for a title; in the middle a big teal roofed barn between four little houses and two palms; below it a large pale round place, empty, where the game puts walls and bulls; the lowest fifth is calm. Teal and cream checked border.",
+   "transparent": false
+  },
+  {
+   "name": "chart",
+   "file": "assets/chart.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "The desert as a map, upright: twenty small empty trodden spots joined by one cream dotted road that winds from the bottom left upwards in five bends to a blue pond at the top left. Palms and cactuses between. Same course of the road as the picture it replaces. No numbers, no towns, no letters. Teal and cream checked border.",
+   "transparent": false
+  },
+  {
+   "name": "brick-a-6",
+   "file": "assets/brick-a-6.png",
+   "size": [
+    142,
+    46
+   ],
+   "prompt": "One long flat layer of a brick wall seen from the front and a little from above: brick red pressed tin with printed joints, four round studs on top so that layers can be stacked.  Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "brick-b-6",
+   "file": "assets/brick-b-6.png",
+   "size": [
+    142,
+    46
+   ],
+   "prompt": "The same layer with the printed joints moved by half a brick, for the next row. Only this one thing, transparent background, nothing else.",
+   "ref": "brick-a-6",
+   "refUse": "same"
+  },
+  {
+   "name": "foot-6",
+   "file": "assets/foot-6.png",
+   "size": [
+    168,
+    56
+   ],
+   "prompt": "The low corn yellow tin base on which a wall piece stands, empty, with a narrow rim. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "glow-6",
+   "file": "assets/glow-6.png",
+   "size": [
+    194,
+    100
+   ],
+   "prompt": "A soft yellow shine in the shape of that base, to mark a chosen wall piece. No hard edge. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "fake-6",
+   "file": "assets/fake-6.png",
+   "size": [
+    146,
+    62
+   ],
+   "prompt": "Two brick layers painted on a cream cloth that hangs on two small sticks: a funny fake wall, one can see it is painted. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "rags-6",
+   "file": "assets/rags-6.png",
+   "size": [
+    150,
+    60
+   ],
+   "prompt": "Old patched cloths, violet and cream, thrown over the front of a wall so that it looks low. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "brick-a-8",
+   "file": "assets/brick-a-8.png",
+   "size": [
+    132,
+    46
+   ],
+   "prompt": "One long flat layer of a brick wall seen from the front and a little from above: brick red pressed tin with printed joints, four round studs on top so that layers can be stacked. The same layer, shorter.  Only this one thing, transparent background, nothing else.",
+   "ref": "brick-a-6",
+   "refUse": "same"
+  },
+  {
+   "name": "brick-b-8",
+   "file": "assets/brick-b-8.png",
+   "size": [
+    132,
+    46
+   ],
+   "prompt": "The same layer with the printed joints moved by half a brick, for the next row. Only this one thing, transparent background, nothing else.",
+   "ref": "brick-a-8",
+   "refUse": "same"
+  },
+  {
+   "name": "foot-8",
+   "file": "assets/foot-8.png",
+   "size": [
+    158,
+    56
+   ],
+   "prompt": "The low corn yellow tin base on which a wall piece stands, empty, with a narrow rim. Only this one thing, transparent background, nothing else.",
+   "ref": "foot-6",
+   "refUse": "same"
+  },
+  {
+   "name": "glow-8",
+   "file": "assets/glow-8.png",
+   "size": [
+    184,
+    100
+   ],
+   "prompt": "A soft yellow shine in the shape of that base, to mark a chosen wall piece. No hard edge. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "fake-8",
+   "file": "assets/fake-8.png",
+   "size": [
+    136,
+    62
+   ],
+   "prompt": "Two brick layers painted on a cream cloth that hangs on two small sticks: a funny fake wall, one can see it is painted. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "rags-8",
+   "file": "assets/rags-8.png",
+   "size": [
+    140,
+    60
+   ],
+   "prompt": "Old patched cloths, violet and cream, thrown over the front of a wall so that it looks low. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "brick-a-10",
+   "file": "assets/brick-a-10.png",
+   "size": [
+    120,
+    46
+   ],
+   "prompt": "One long flat layer of a brick wall seen from the front and a little from above: brick red pressed tin with printed joints, four round studs on top so that layers can be stacked. The same layer, shorter.  Only this one thing, transparent background, nothing else.",
+   "ref": "brick-a-6",
+   "refUse": "same"
+  },
+  {
+   "name": "brick-b-10",
+   "file": "assets/brick-b-10.png",
+   "size": [
+    120,
+    46
+   ],
+   "prompt": "The same layer with the printed joints moved by half a brick, for the next row. Only this one thing, transparent background, nothing else.",
+   "ref": "brick-a-10",
+   "refUse": "same"
+  },
+  {
+   "name": "foot-10",
+   "file": "assets/foot-10.png",
+   "size": [
+    146,
+    56
+   ],
+   "prompt": "The low corn yellow tin base on which a wall piece stands, empty, with a narrow rim. Only this one thing, transparent background, nothing else.",
+   "ref": "foot-6",
+   "refUse": "same"
+  },
+  {
+   "name": "glow-10",
+   "file": "assets/glow-10.png",
+   "size": [
+    172,
+    100
+   ],
+   "prompt": "A soft yellow shine in the shape of that base, to mark a chosen wall piece. No hard edge. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "fake-10",
+   "file": "assets/fake-10.png",
+   "size": [
+    124,
+    62
+   ],
+   "prompt": "Two brick layers painted on a cream cloth that hangs on two small sticks: a funny fake wall, one can see it is painted. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "rags-10",
+   "file": "assets/rags-10.png",
+   "size": [
+    128,
+    60
+   ],
+   "prompt": "Old patched cloths, violet and cream, thrown over the front of a wall so that it looks low. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "brick-a-12",
+   "file": "assets/brick-a-12.png",
+   "size": [
+    110,
+    46
+   ],
+   "prompt": "One long flat layer of a brick wall seen from the front and a little from above: brick red pressed tin with printed joints, four round studs on top so that layers can be stacked. The same layer, shorter.  Only this one thing, transparent background, nothing else.",
+   "ref": "brick-a-6",
+   "refUse": "same"
+  },
+  {
+   "name": "brick-b-12",
+   "file": "assets/brick-b-12.png",
+   "size": [
+    110,
+    46
+   ],
+   "prompt": "The same layer with the printed joints moved by half a brick, for the next row. Only this one thing, transparent background, nothing else.",
+   "ref": "brick-a-12",
+   "refUse": "same"
+  },
+  {
+   "name": "foot-12",
+   "file": "assets/foot-12.png",
+   "size": [
+    136,
+    56
+   ],
+   "prompt": "The low corn yellow tin base on which a wall piece stands, empty, with a narrow rim. Only this one thing, transparent background, nothing else.",
+   "ref": "foot-6",
+   "refUse": "same"
+  },
+  {
+   "name": "glow-12",
+   "file": "assets/glow-12.png",
+   "size": [
+    162,
+    100
+   ],
+   "prompt": "A soft yellow shine in the shape of that base, to mark a chosen wall piece. No hard edge. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "fake-12",
+   "file": "assets/fake-12.png",
+   "size": [
+    114,
+    62
+   ],
+   "prompt": "Two brick layers painted on a cream cloth that hangs on two small sticks: a funny fake wall, one can see it is painted. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "rags-12",
+   "file": "assets/rags-12.png",
+   "size": [
+    118,
+    60
+   ],
+   "prompt": "Old patched cloths, violet and cream, thrown over the front of a wall so that it looks low. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "bull",
+   "file": "assets/bull.png",
+   "size": [
+    104,
+    88
+   ],
+   "prompt": "A wind-up tin toy on four small wheels: a red bull with a cream printed saddle and short horns, cheerful and stubborn. From the side, facing left, standing. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "bull-sit",
+   "file": "assets/bull-sit.png",
+   "size": [
+    104,
+    88
+   ],
+   "prompt": "The same toy: it has bumped into a wall and sits on its bottom, eyes round, a little dizzy, not hurt. Only this one thing, transparent background, nothing else.",
+   "ref": "bull",
+   "refUse": "cast"
+  },
+  {
+   "name": "snail",
+   "file": "assets/snail.png",
+   "size": [
+    104,
+    88
+   ],
+   "prompt": "A wind-up tin toy on four small wheels: a green snail with a round cream and brown shell, half asleep. From the side, facing left, creeping. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "snail-sit",
+   "file": "assets/snail-sit.png",
+   "size": [
+    104,
+    88
+   ],
+   "prompt": "The same toy: it has bumped into a wall and sits on its bottom, eyes round, a little dizzy, not hurt. Only this one thing, transparent background, nothing else.",
+   "ref": "snail",
+   "refUse": "cast"
+  },
+  {
+   "name": "mouse",
+   "file": "assets/mouse.png",
+   "size": [
+    104,
+    88
+   ],
+   "prompt": "A wind-up tin toy on four small wheels: a grey blue mouse with a yellow miner helmet, curious. From the side, facing left, standing. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "mouse-sit",
+   "file": "assets/mouse-sit.png",
+   "size": [
+    104,
+    88
+   ],
+   "prompt": "The same toy: it has bumped into a wall and sits on its bottom, eyes round, a little dizzy, not hurt. Only this one thing, transparent background, nothing else.",
+   "ref": "mouse",
+   "refUse": "cast"
+  },
+  {
+   "name": "duck",
+   "file": "assets/duck.png",
+   "size": [
+    104,
+    88
+   ],
+   "prompt": "A wind-up tin toy on four small wheels: a corn yellow duckling with a red neckerchief, looks for somebody to follow. From the side, facing left, standing. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "duck-sit",
+   "file": "assets/duck-sit.png",
+   "size": [
+    104,
+    88
+   ],
+   "prompt": "The same toy: it has bumped into a wall and sits on its bottom, eyes round, a little dizzy, not hurt. Only this one thing, transparent background, nothing else.",
+   "ref": "duck",
+   "refUse": "cast"
+  },
+  {
+   "name": "fox",
+   "file": "assets/fox.png",
+   "size": [
+    104,
+    88
+   ],
+   "prompt": "A wind-up tin toy on four small wheels: an orange fox with a teal scarf, sly smile, big tail. From the side, facing left, standing. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "fox-sit",
+   "file": "assets/fox-sit.png",
+   "size": [
+    104,
+    88
+   ],
+   "prompt": "The same toy: it has bumped into a wall and sits on its bottom, eyes round, a little dizzy, not hurt. Only this one thing, transparent background, nothing else.",
+   "ref": "fox",
+   "refUse": "cast"
+  },
+  {
+   "name": "dash-bull",
+   "file": "assets/dash-bull.png",
+   "size": [
+    30,
+    26
+   ],
+   "prompt": "One small brick red angle mark, points to the right, dark seam. Many of them make a dotted way on the ground. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "dart-bull",
+   "file": "assets/dart-bull.png",
+   "size": [
+    58,
+    58
+   ],
+   "prompt": "A thick brick red arrow head, points to the right, notched at the back, dark seam. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "dash-snail",
+   "file": "assets/dash-snail.png",
+   "size": [
+    30,
+    26
+   ],
+   "prompt": "One small green angle mark, points to the right, dark seam. Many of them make a dotted way on the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "dash-bull",
+   "refUse": "same"
+  },
+  {
+   "name": "dart-snail",
+   "file": "assets/dart-snail.png",
+   "size": [
+    58,
+    58
+   ],
+   "prompt": "A thick green arrow head, points to the right, notched at the back, dark seam. Only this one thing, transparent background, nothing else.",
+   "ref": "dart-bull",
+   "refUse": "same"
+  },
+  {
+   "name": "dash-mouse",
+   "file": "assets/dash-mouse.png",
+   "size": [
+    30,
+    26
+   ],
+   "prompt": "One small grey blue angle mark, points to the right, dark seam. Many of them make a dotted way on the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "dash-bull",
+   "refUse": "same"
+  },
+  {
+   "name": "dart-mouse",
+   "file": "assets/dart-mouse.png",
+   "size": [
+    58,
+    58
+   ],
+   "prompt": "A thick grey blue arrow head, points to the right, notched at the back, dark seam. Only this one thing, transparent background, nothing else.",
+   "ref": "dart-bull",
+   "refUse": "same"
+  },
+  {
+   "name": "dash-duck",
+   "file": "assets/dash-duck.png",
+   "size": [
+    30,
+    26
+   ],
+   "prompt": "One small corn yellow angle mark, points to the right, dark seam. Many of them make a dotted way on the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "dash-bull",
+   "refUse": "same"
+  },
+  {
+   "name": "dart-duck",
+   "file": "assets/dart-duck.png",
+   "size": [
+    58,
+    58
+   ],
+   "prompt": "A thick corn yellow arrow head, points to the right, notched at the back, dark seam. Only this one thing, transparent background, nothing else.",
+   "ref": "dart-bull",
+   "refUse": "same"
+  },
+  {
+   "name": "dash-fox",
+   "file": "assets/dash-fox.png",
+   "size": [
+    30,
+    26
+   ],
+   "prompt": "One small orange angle mark, points to the right, dark seam. Many of them make a dotted way on the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "dash-bull",
+   "refUse": "same"
+  },
+  {
+   "name": "dart-fox",
+   "file": "assets/dart-fox.png",
+   "size": [
+    58,
+    58
+   ],
+   "prompt": "A thick orange arrow head, points to the right, notched at the back, dark seam. Only this one thing, transparent background, nothing else.",
+   "ref": "dart-bull",
+   "refUse": "same"
+  },
+  {
+   "name": "camp",
+   "file": "assets/camp.png",
+   "size": [
+    116,
+    92
+   ],
+   "prompt": "A small round tent, red and cream stripes, a pennant on top, open entrance. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "fire",
+   "file": "assets/fire.png",
+   "size": [
+    44,
+    48
+   ],
+   "prompt": "A small camp fire on two logs, tin flames in yellow and orange. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "warm",
+   "file": "assets/warm.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A round warm orange light on the ground at night, very soft edge, fades to nothing. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "key",
+   "file": "assets/key.png",
+   "size": [
+    30,
+    34
+   ],
+   "prompt": "The cream butterfly key of a wind-up toy. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "tower",
+   "file": "assets/tower.png",
+   "size": [
+    62,
+    84
+   ],
+   "prompt": "A small watch tower on four thin legs: teal roof, red cabin, one window. Stands on top of a wall. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "tower-big",
+   "file": "assets/tower-big.png",
+   "size": [
+    82,
+    104
+   ],
+   "prompt": "A larger watch tower: corn yellow cabin with two windows, teal roof, flag. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "barn",
+   "file": "assets/barn.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "The town barn from the front: red walls, white crossed door, wide teal roof with a round sign that shows an ear of corn. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "house-0",
+   "file": "assets/house-0.png",
+   "size": [
+    74,
+    88
+   ],
+   "prompt": "A small white desert house with a teal dome, two dark windows. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "house-1",
+   "file": "assets/house-1.png",
+   "size": [
+    74,
+    88
+   ],
+   "prompt": "A small sand coloured shop with a flat red roof and a teal awning, two dark windows. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "house-2",
+   "file": "assets/house-2.png",
+   "size": [
+    74,
+    88
+   ],
+   "prompt": "A narrow cream house with a pointed red tower, two dark windows. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "well",
+   "file": "assets/well.png",
+   "size": [
+    60,
+    64
+   ],
+   "prompt": "A round stone well with a little red roof and blue water. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "lit",
+   "file": "assets/lit.png",
+   "size": [
+    14,
+    18
+   ],
+   "prompt": "One small window, warm yellow, lit from inside. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "unlit",
+   "file": "assets/unlit.png",
+   "size": [
+    14,
+    18
+   ],
+   "prompt": "The same small window, dark navy. Only this one thing, transparent background, nothing else.",
+   "ref": "lit",
+   "refUse": "same"
+  },
+  {
+   "name": "palm",
+   "file": "assets/palm.png",
+   "size": [
+    90,
+    80
+   ],
+   "prompt": "A tin palm, teal green leaves, curved trunk. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "cactus",
+   "file": "assets/cactus.png",
+   "size": [
+    60,
+    66
+   ],
+   "prompt": "A small cactus with one arm and a red flower. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "kid",
+   "file": "assets/kid.png",
+   "size": [
+    70,
+    96
+   ],
+   "prompt": "The girl who guards the town: hair in a high knot, bright yellow dress like a tin cone, big calm eyes. From the front, whole figure. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "town",
+   "file": "assets/town.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "A tiny town on the map: a ring of red wall with a gate and a teal dome behind it. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "town-shut",
+   "file": "assets/town-shut.png",
+   "size": [
+    76,
+    72
+   ],
+   "prompt": "The same tiny town in grey, gate closed, no dome. Only this one thing, transparent background, nothing else.",
+   "ref": "town",
+   "refUse": "same"
+  },
+  {
+   "name": "stamp",
+   "file": "assets/stamp.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "An empty round rubber stamp print: two red rings, a little worn. Nothing inside, no letters. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "pole",
+   "file": "assets/pole.png",
+   "size": [
+    60,
+    84
+   ],
+   "prompt": "A bare thin flag pole. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "flag-0",
+   "file": "assets/flag-0.png",
+   "size": [
+    60,
+    84
+   ],
+   "prompt": "A brick red pennant with a cream dot on a thin pole, blows to the right. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "flag-1",
+   "file": "assets/flag-1.png",
+   "size": [
+    60,
+    84
+   ],
+   "prompt": "A teal square flag on a thin pole, blows to the right. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "flag-2",
+   "file": "assets/flag-2.png",
+   "size": [
+    60,
+    84
+   ],
+   "prompt": "A corn yellow swallow tail with a navy line on a thin pole, blows to the right. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "flag-3",
+   "file": "assets/flag-3.png",
+   "size": [
+    60,
+    84
+   ],
+   "prompt": "A green pennant with a cream line on a thin pole, blows to the right. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "flag-4",
+   "file": "assets/flag-4.png",
+   "size": [
+    60,
+    84
+   ],
+   "prompt": "An orange square flag with a cream square on a thin pole, blows to the right. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "flag-5",
+   "file": "assets/flag-5.png",
+   "size": [
+    60,
+    84
+   ],
+   "prompt": "A navy pennant with three yellow dots on a thin pole, blows to the right. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "flag-6",
+   "file": "assets/flag-6.png",
+   "size": [
+    60,
+    84
+   ],
+   "prompt": "A cream square flag with a red cross made of two lines on a thin pole, blows to the right. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "flag-7",
+   "file": "assets/flag-7.png",
+   "size": [
+    60,
+    84
+   ],
+   "prompt": "A grey blue swallow tail on a thin pole, blows to the right. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "flag-8",
+   "file": "assets/flag-8.png",
+   "size": [
+    60,
+    84
+   ],
+   "prompt": "A red and cream striped flag on a thin pole, blows to the right. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "flag-9",
+   "file": "assets/flag-9.png",
+   "size": [
+    60,
+    84
+   ],
+   "prompt": "A violet pennant with a yellow sun on a thin pole, blows to the right. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "flag-10",
+   "file": "assets/flag-10.png",
+   "size": [
+    60,
+    84
+   ],
+   "prompt": "A teal flag with a white brick on a thin pole, blows to the right. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "flag-11",
+   "file": "assets/flag-11.png",
+   "size": [
+    60,
+    84
+   ],
+   "prompt": "A cream flag with an ear of corn on a thin pole, blows to the right. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "aid-shift",
+   "file": "assets/aid-shift.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "Ton the night watchman: navy cone coat, green cap, small lantern. From the front, whole figure, body like a simple tin cone. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "aid-paint",
+   "file": "assets/aid-paint.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "Suna the painter: cream coat with colour spots, red cap, long brush. From the front, whole figure, body like a simple tin cone. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "aid-rags",
+   "file": "assets/aid-rags.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "The rag woman: violet shawl over the head, patched cloths over one arm. From the front, whole figure, body like a simple tin cone. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "aid-soup",
+   "file": "assets/aid-soup.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "The cook Iron-Head: white cap, a teal pot in both hands, moustache. From the front, whole figure, body like a simple tin cone. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "aid-lamp",
+   "file": "assets/aid-lamp.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "Hota: young woman in a red dress who holds up a yellow lantern. From the front, whole figure, body like a simple tin cone. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "aid-mason",
+   "file": "assets/aid-mason.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "Old Lou the mason: white beard, yellow helmet, teal coat, two bricks under one arm. From the front, whole figure, body like a simple tin cone. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-cart",
+   "file": "assets/i-cart.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A teal tin cart full of bricks, from the side. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-spent",
+   "file": "assets/i-spent.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "The same cart, empty and grey. Only this one thing, transparent background, nothing else.",
+   "ref": "i-cart",
+   "refUse": "same"
+  },
+  {
+   "name": "i-sack",
+   "file": "assets/i-sack.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A round cream sack of corn, tied with a red ribbon, an ear of corn printed on it. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-gone",
+   "file": "assets/i-gone.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "Only the thin outline of that sack: it has been taken. Only this one thing, transparent background, nothing else.",
+   "ref": "i-sack",
+   "refUse": "same"
+  },
+  {
+   "name": "i-moon",
+   "file": "assets/i-moon.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A corn yellow half moon. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-sun",
+   "file": "assets/i-sun.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A corn yellow sun with short rays. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-hold",
+   "file": "assets/i-hold.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A small teal plate with two cream lines, one above the other: enough. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-miss",
+   "file": "assets/i-miss.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A brick red triangle with rounded corners, empty inside, room for one digit. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A cream angle that points left. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-pause",
+   "file": "assets/i-pause.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "Two cream bars. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-undo",
+   "file": "assets/i-undo.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A cream arrow that turns back to the left. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-ear",
+   "file": "assets/i-ear.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "One upright ear of corn, yellow. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-slip",
+   "file": "assets/i-slip.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A cream paper note with a torn lower edge, three grey lines and a red seal. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-flag",
+   "file": "assets/i-flag.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A small red pennant on a pole. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-next",
+   "file": "assets/i-next.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A cream angle that points right. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-code",
+   "file": "assets/i-code.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "Five small cream squares in a row, like number wheels. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "i-hand",
+   "file": "assets/i-hand.png",
+   "size": [
+    72,
+    84
+   ],
+   "prompt": "A white glove, one finger up, red cuff: shows where to put the finger. Only this one thing, transparent background, nothing else."
+  },
+  {
+   "name": "plate-main",
+   "file": "assets/plate-main.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "An empty wide button of pressed tin: brick red, dark seam, light band in the upper third, darker lower edge, rounded corners with a tiny rivet at each side. Stretches: corners 30 px. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-quiet",
+   "file": "assets/plate-quiet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in teal. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-gold",
+   "file": "assets/plate-gold.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in corn yellow. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-round",
+   "file": "assets/plate-round.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in teal, no rivets. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-card",
+   "file": "assets/plate-card.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat cream tin card with a dark seam. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-on",
+   "file": "assets/plate-on.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same card in light yellow: chosen. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-tag",
+   "file": "assets/plate-tag.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat navy tin label for light letters. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-say",
+   "file": "assets/plate-say.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A cream paper label with a dark line, for spoken words. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-hit",
+   "file": "assets/plate-hit.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A small brick red tin label for a cream number. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-done",
+   "file": "assets/plate-done.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A small corn yellow tin label for a dark number. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-sheet",
+   "file": "assets/plate-sheet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A big cream tin sheet, wide teal rim, a small screw in each corner. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-gatewall",
+   "file": "assets/plate-gatewall.png",
+   "size": [
+    580,
+    250
+   ],
+   "prompt": "A piece of the town wall from the front, brick red tin, with one big round gate in the middle, yellow frame, dark inside. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  }
+ ]
+}

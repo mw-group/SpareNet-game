@@ -1,0 +1,180 @@
+{
+ "title": "Rob East, Mend West",
+ "game": "A small desert town has only so many bricks. By day the player moves layers of wall from one place to another while the attackers outside watch and change their minds; at nightfall they have decided, a last layer is moved, and then all of them roll against the wall. The attackers are wind-up tin animals who take corn and politely leave receipts. In the end they bring everything back and the wall becomes a long table.",
+ "player": "Thinks quietly by day, grins when the arrows turn round, holds the breath for ten seconds at night, laughs when they all sit down.",
+ "mood": "A sun-baked toy town that takes its siege with humour. Dry air, long shadows, sly quiet before the wheels start to roll.",
+ "music": [
+  {
+   "name": "day",
+   "seconds": 80,
+   "what": "A sleepy, sunny desert town with something mischievous in the air. It accompanies thinking: calm, light, never in a hurry, and still nice after half an hour. Closes without a seam.",
+   "zh": "曲子"
+  },
+  {
+   "name": "night",
+   "seconds": 60,
+   "what": "The same town after dark, tin animals waiting behind the fires. A little tense and a little silly, quiet enough that one hears wheels coming. Closes without a seam.",
+   "zh": "曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "lift",
+   "seconds": 0.2,
+   "often": "very often",
+   "what": "One layer of tin bricks comes off its studs.",
+   "zh": "拿起一层砖"
+  },
+  {
+   "name": "put",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "That layer snaps onto another wall. The most frequent sound of the game: must feel good a hundred times.",
+   "count": 3,
+   "zh": "砖放上去"
+  },
+  {
+   "name": "turn",
+   "seconds": 0.25,
+   "often": "often",
+   "what": "The attackers have seen it and turn round: heads and wheels swing to another side.",
+   "zh": "箭头转向"
+  },
+  {
+   "name": "dusk",
+   "seconds": 1.2,
+   "often": "often",
+   "what": "The sun is gone, the town goes quiet.",
+   "zh": "天黑"
+  },
+  {
+   "name": "lock",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "The attackers have made up their minds: a small, final click.",
+   "zh": "主意定了"
+  },
+  {
+   "name": "wind",
+   "seconds": 0.7,
+   "often": "often",
+   "what": "A tin toy is wound up, several at once.",
+   "zh": "上发条"
+  },
+  {
+   "name": "roll",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "Small tin wheels on sand. Comes many times while they march, so it is soft.",
+   "count": 2,
+   "zh": "轮子滚"
+  },
+  {
+   "name": "thud",
+   "seconds": 0.35,
+   "often": "often",
+   "what": "A whole band of light tin toys runs into a brick wall at once. Funny, not violent.",
+   "count": 3,
+   "zh": "撞墙"
+  },
+  {
+   "name": "sit",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "They all bounce back and sit down, surprised.",
+   "zh": "坐了个屁股墩"
+  },
+  {
+   "name": "safe",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "The night is over and nothing is missing.",
+   "zh": "一袋没丢"
+  },
+  {
+   "name": "hop",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "One of them jumps over the wall, pleased with itself.",
+   "count": 2,
+   "zh": "翻过墙"
+  },
+  {
+   "name": "sack",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A sack of corn is thrown on a back.",
+   "zh": "扛走一袋"
+  },
+  {
+   "name": "page",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "A paper note is left behind and unfolds.",
+   "zh": "留下借条"
+  },
+  {
+   "name": "sigh",
+   "seconds": 0.7,
+   "often": "sometimes",
+   "what": "The town counts its sacks and sighs. Small, forgiving.",
+   "zh": "叹口气"
+  },
+  {
+   "name": "dawn",
+   "seconds": 1.4,
+   "often": "often",
+   "what": "Morning: light, a door opens, there is still tea.",
+   "zh": "天亮"
+  },
+  {
+   "name": "gift",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "Somebody comes to help.",
+   "zh": "帮手来了"
+  },
+  {
+   "name": "stamp",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "A rubber stamp on tin.",
+   "zh": "盖章"
+  },
+  {
+   "name": "undo",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "The brick goes back where it was.",
+   "zh": "放回去"
+  },
+  {
+   "name": "won",
+   "seconds": 2,
+   "often": "sometimes",
+   "what": "The town has been kept through all nights. Doors open, people come out.",
+   "zh": "守住了"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.6,
+   "often": "sometimes",
+   "what": "The last sack is gone. A shrug: tomorrow again.",
+   "zh": "粮空了"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "very often",
+   "what": "A finger on a tin button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "That does not work, there are not enough carts. Friendly.",
+   "zh": "不行"
+  }
+ ]
+}

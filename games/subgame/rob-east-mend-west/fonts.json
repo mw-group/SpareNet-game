@@ -1,0 +1,8 @@
+{
+ "sign": { "from": "cherrybomb", "to": "sign.ttf", "extra": "×+−/·" },
+ "sign-ja": { "from": "delagothic", "to": "sign-ja.ttf", "extra": "×+−/·" },
+ "sign-zh": { "from": "zcoolkuaile", "to": "sign-zh.ttf", "extra": "×+−/·" },
+ "body": { "from": "notosanssc", "to": "body.ttf", "weight": 700, "extra": "×+−/·" },
+ "body-ja": { "from": "notosansjp", "to": "body-ja.ttf", "weight": 700, "extra": "×+−/·" },
+ "body-en": { "from": "fredoka", "to": "body-en.ttf", "weight": 600, "extra": "×+−/·" }
+}
