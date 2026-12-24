@@ -107,11 +107,20 @@ console.log(`${games.filter((g) => g.no.startsWith(want)).length} games read, ${
 if (index) {
   const lines = ['# 100 款新游戏的提示词', '', `用户 12-24 要求写下并保留，只写不做。写法见 [要求.md](要求.md)。现有 ${games.length} 款。这一页由 \`node check.mjs --index\` 生成。`, '',
     '规模：小 = 后台有希望直接生成；中 = 要人盯着做；大 = 要分几次做。', ''];
+  const zh = { arcade: '街机', action: '动作', shooter: '射击', puzzle: '益智', runner: '跑酷', racing: '竞速', sports: '体育', strategy: '策略', rpg: '角色扮演 RPG', arpg: '动作角色扮演 ARPG', adventure: '冒险', simulation: '模拟经营', board: '棋牌桌游', rhythm: '音乐节奏', dressup: '换装', raising: '养成', horror: '恐怖', sandbox: '沙盒', party: '派对', educational: '教育', casual: '休闲' };
+  // The first sentences of the pitch, as many as fit into about 75 characters.
+  const pitch = (file) => {
+    const text = (readFileSync(join(here, file), 'utf8').split(/^### 一句话\s*$/m)[1] ?? '').trim().split('\n')[0].replace(/\|/g, '/');
+    const parts = text.match(/[^。？！]+[。？！][”』」]?/g) ?? [text];
+    let out = parts[0];
+    for (const part of parts.slice(1)) { if (out.length + part.length > 75) break; out += part; }
+    return out;
+  };
   const size = { small: '小', medium: '中', large: '大' };
   for (const cat of CATEGORIES) {
     const of = games.filter((g) => g.category === cat); if (!of.length) continue;
-    lines.push(`## ${cat}（${of.length} 款）`, '', '| 编号 | 中文 | English | 日本語 | 规模 | 一局 | 全部 |', '|---|---|---|---|---|---|---|');
-    for (const g of of) lines.push(`| ${g.no} | [${g.title.zh}](${g.file}) | ${g.title.en} | ${g.title.ja} | ${size[g.scope]} | ${g.minutes_per_round} 分钟 | ${g.hours_total} 小时 |`);
+    lines.push(`## ${zh[cat] ?? cat}（${of.length} 款）`, '', '| 编号 | 名字 | 好玩在哪 | 规模 | 一局 | 全部 |', '|---|---|---|---|---|---|');
+    for (const g of of) lines.push(`| ${g.no} | [${g.title.zh}](${g.file})<br>${g.title.en}<br>${g.title.ja} | ${pitch(g.file)} | ${size[g.scope]} | ${g.minutes_per_round} 分钟 | ${g.hours_total} 小时 |`);
     lines.push('');
   }
   writeFileSync(join(here, 'README.md'), lines.join('\n'));
