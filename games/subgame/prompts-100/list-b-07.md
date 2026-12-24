@@ -8,7 +8,7 @@
 | 0714 | keep-it-talking | 别让屋子静下来 | Keep the House Talking | しずかにさせないで | horror | small | 一到四人同屏。屋里太静，楼下的那位就上一级台阶；太吵，楼上的那位就翻身。水壶、收音机、木地板都会慢慢没声，要轮着把声音续上。 |
 | 0715 | chop-a-tune | 切成一首歌 | Chop a Tune | 切ってうたって | rhythm | small | 不是按拍子点：听一句节奏，把一根萝卜切成那样的长短，下锅时它会照你切的样子唱出来。时间变成尺寸。 |
 | 0716 | early-is-on-time | 早一点才正好 | Early Is On Time | 早打ちの岸 | rhythm | medium | 鼓在湖上，听众在岸上，声音走得慢。船越漂越远，就要打得越早，让每一声都在同一刻上岸。 |
-| 0717 | slower-slower | 越拍越慢 | Slower, Slower | だんだんゆっくり | rhythm | small | 没有谱子，拍子是你定的，怀里的小家伙跟着你呼吸。一点一点慢下来，慢得太急它会醒，太缓天就亮了。 |
+| 0717 | slower-slower | 越拍越慢 | Slower, Slower | だんだんゆっくり | rhythm | small | 没有谱子，拍子是你定的，怀里的小家伙跟着你呼吸。什么时候敢慢，看她松开的小拳头；慢得太急会惊，太缓天就亮了。 |
 | 0718 | between-the-cries | 叫卖声的缝 | Between the Cries | 売り声のすきま | rhythm | small | 早市上人人都在吆喝。听清一圈里哪里空着，从手上挑一句长短正好的，喊进那道缝里。 |
 | 0719 | seconds-to-the-quake | 数到第二下 | Count to the Second Wave | ふたつめの波まで | educational | medium | 地震先来一下轻的，再来一下重的，中间隔几秒就知道多远。三个站画三个圈找到它，再赶在第二下之前告诉来得及的地方。 |
 | 0720 | only-what-matters | 只翻要紧的 | Turn Only What Matters | めくるのは、どれ | educational | small | 妖怪旅馆每晚挂一条规矩，门口的客人各只露出一半。要确认没人犯规，最少得问谁？问多了客人皱眉，问漏了一地毛。 |
