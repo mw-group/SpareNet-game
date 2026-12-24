@@ -19,9 +19,9 @@ export const DAYS: Day[] = [
 export const GIFTS = { free: 6, long: 14, masters: 24, all: 36 };
 /** The long day: who comes as number n, what they want and how many seconds they wait. Three who left end it. */
 export function visitor(n: number, rnd: () => number): { set: number[]; wait: number } {
-  const one = Math.max(0.2, 0.7 - n * 0.05), top = n < 6 ? 4 : 5, wait = Math.max(18, 45 - n * 1.5);
+  const one = Math.max(0.2, 0.7 - n * 0.05), top = n < 6 ? 4 : 5, wait = Math.max(20, 45 - n * 1.2);
   if (rnd() < one) return { set: [Math.floor(rnd() * top)], wait };
   const pairs = [[0, 2], [1, 3], [1, 2], [2, 3], [0, 1], [3, 4], [2, 4]], sets = [...pairs.slice(0, n < 6 ? 5 : 7), ...(n > 8 ? [[0, 1, 2], [1, 2, 3], [1, 3, 4]] : [])]; return { set: sets[Math.floor(rnd() * sets.length)], wait };
 }
 /** How many boards stand in the street at once. */
-export const crowd = (n: number): number => (n < 2 ? 1 : n < 6 ? 2 : n < 12 ? 3 : 4);
+export const crowd = (n: number): number => (n < 2 ? 1 : n < 9 ? 2 : n < 18 ? 3 : 4);

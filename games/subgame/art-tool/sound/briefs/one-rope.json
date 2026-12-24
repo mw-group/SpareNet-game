@@ -1,0 +1,82 @@
+{
+ "title": "One Rope, Five Bells",
+ "zh": "一根绳，五口钟",
+ "game": "One button pulls one rope, and five bells swing in their own time. Whoever is pulled at the right moment climbs until it rings. Boards in the street say which bells must ring together.",
+ "player": "They listen more than they look. A day takes half a minute to a minute and a half.",
+ "mood": "Funny and warm, a small town that looks up.",
+ "music": [],
+ "effects": [
+  {
+   "name": "ring",
+   "seconds": 2.5,
+   "often": "all the time",
+   "what": "The five bells, ring1 small to ring5 very big. The heart of the game: any of them may sound at the same moment and must be beautiful together, like one family. The biggest is felt in the chest.",
+   "zh": "五口钟响",
+   "count": 5
+  },
+  {
+   "name": "tick",
+   "seconds": 0.12,
+   "often": "all the time",
+   "what": "A bell passes its lowest point: a short soft knock, each bell with its own height, so that one can play with closed eyes.",
+   "zh": "荡过最低点的“嗒”",
+   "count": 5
+  },
+  {
+   "name": "pull",
+   "seconds": 0.3,
+   "often": "all the time",
+   "what": "One pull on the rope, dull and close, never louder than the ticks.",
+   "zh": "拉绳"
+  },
+  {
+   "name": "hold",
+   "seconds": 0.6,
+   "often": "now and then",
+   "what": "The rope is held fast, everything goes quiet.",
+   "zh": "抓住绳子"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "now and then",
+   "what": "A wooden button. Also the portrait knocking the beat.",
+   "zh": "按钮、老师傅敲拍子"
+  },
+  {
+   "name": "dove",
+   "seconds": 0.9,
+   "often": "now and then",
+   "what": "A dove is startled and flies up.",
+   "zh": "鸽子惊飞"
+  },
+  {
+   "name": "window",
+   "seconds": 0.8,
+   "often": "now and then",
+   "what": "A window lights up, somebody has heard it.",
+   "zh": "亮窗"
+  },
+  {
+   "name": "done",
+   "seconds": 2.5,
+   "often": "now and then",
+   "what": "The whole street has heard the bells: the year's nicest second, warm and bright.",
+   "zh": "敲成一天"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.6,
+   "often": "now and then",
+   "what": "People go home. Not sad, not a scolding.",
+   "zh": "人散了"
+  },
+  {
+   "name": "wind",
+   "seconds": 8,
+   "often": "now and then",
+   "what": "Inside the tower: a little wind, wood, far voices. Runs in a loop and must leave the ticks clear.",
+   "zh": "塔里的风声（循环）"
+  }
+ ]
+}

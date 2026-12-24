@@ -1,0 +1,2051 @@
+{
+ "style": "Modern linocut print: few flat inks, thick slightly uneven black outlines, light cut out with a gouge in short tapering strokes, no gradients, faint printing grain. Ink black (#1b1720), cream (#f7e9c8), vermilion (#d9462a), mustard (#efb234), teal (#1f6462), dark blue (#2b3f73), pale jade (#a9cfc2). No text, no letters, no logo. ",
+ "items": [
+  {
+   "name": "sky-morning",
+   "file": "assets/img/sky-morning.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A pale peach morning sky with rays cut around the sun or moon, three flat clouds, and two rows of simple gabled house silhouettes in the lower third. No people, the middle stays calm."
+  },
+  {
+   "name": "sky-noon",
+   "file": "assets/img/sky-noon.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A jade green noon sky with rays cut around the sun or moon, three flat clouds, and two rows of simple gabled house silhouettes in the lower third. No people, the middle stays calm."
+  },
+  {
+   "name": "sky-evening",
+   "file": "assets/img/sky-evening.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A vermilion evening with a low yellow sun sky with rays cut around the sun or moon, three flat clouds, and two rows of simple gabled house silhouettes in the lower third. No people, the middle stays calm."
+  },
+  {
+   "name": "sky-autumn",
+   "file": "assets/img/sky-autumn.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A mustard yellow autumn day with a red sun sky with rays cut around the sun or moon, three flat clouds, and two rows of simple gabled house silhouettes in the lower third. No people, the middle stays calm."
+  },
+  {
+   "name": "sky-snow",
+   "file": "assets/img/sky-snow.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A grey blue snowy day sky with rays cut around the sun or moon, three flat clouds, and two rows of simple gabled house silhouettes in the lower third. No people, the middle stays calm."
+  },
+  {
+   "name": "sky-night",
+   "file": "assets/img/sky-night.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A deep blue night with a crescent moon and few stars sky with rays cut around the sun or moon, three flat clouds, and two rows of simple gabled house silhouettes in the lower third. No people, the middle stays calm."
+  },
+  {
+   "name": "street",
+   "file": "assets/img/street.png",
+   "size": [
+    1440,
+    460
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A dark cobbled street seen from the front, its upper edge slightly curved. Empty."
+  },
+  {
+   "name": "street-snow",
+   "file": "assets/img/street-snow.png",
+   "size": [
+    1440,
+    460
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same street under white snow."
+  },
+  {
+   "name": "tower",
+   "file": "assets/img/tower.png",
+   "size": [
+    1120,
+    2020
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A tall narrow bell tower cut open like a chest of drawers, seen exactly from the front: vermilion curved tile roof with a gold ball, cream brick walls, dark empty inside, four brown beams, a small red ringer's room at the bottom. No bells, no rope."
+  },
+  {
+   "name": "tower-snow",
+   "file": "assets/img/tower-snow.png",
+   "size": [
+    1120,
+    2020
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same tower with snow on the roof."
+  },
+  {
+   "name": "paper",
+   "file": "assets/img/paper.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A calm violet night sky with small stars only along the top. Empty."
+  },
+  {
+   "name": "bell0",
+   "file": "assets/img/bell0.png",
+   "size": [
+    208,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A tiny pale yellow bell hanging from a short black stem, asleep, closed eyes, tiny smile. The stem touches the middle of the upper edge."
+  },
+  {
+   "name": "bell0-sing",
+   "file": "assets/img/bell0-sing.png",
+   "size": [
+    208,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same bell, tiny pale yellow bell, awake and singing with round eyes and an open mouth. Same size and place."
+  },
+  {
+   "name": "bell0-dim",
+   "file": "assets/img/bell0-dim.png",
+   "size": [
+    208,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same sleeping bell, tiny pale yellow bell, in deep violet shadow. Same size and place."
+  },
+  {
+   "name": "sign0",
+   "file": "assets/img/sign0.png",
+   "size": [
+    162,
+    162
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same bell, tiny pale yellow bell, without a face, as a small sign."
+  },
+  {
+   "name": "arc0",
+   "file": "assets/img/arc0.png",
+   "size": [
+    258,
+    70
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A thin violet arc with a black edge, a slice of a circle, like the scale of an instrument."
+  },
+  {
+   "name": "bell1",
+   "file": "assets/img/bell1.png",
+   "size": [
+    248,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small jade green teacup-shaped bell hanging from a short black stem, asleep, closed eyes, tiny smile. The stem touches the middle of the upper edge."
+  },
+  {
+   "name": "bell1-sing",
+   "file": "assets/img/bell1-sing.png",
+   "size": [
+    248,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same bell, small jade green teacup-shaped bell, awake and singing with round eyes and an open mouth. Same size and place."
+  },
+  {
+   "name": "bell1-dim",
+   "file": "assets/img/bell1-dim.png",
+   "size": [
+    248,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same sleeping bell, small jade green teacup-shaped bell, in deep violet shadow. Same size and place."
+  },
+  {
+   "name": "sign1",
+   "file": "assets/img/sign1.png",
+   "size": [
+    162,
+    162
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same bell, small jade green teacup-shaped bell, without a face, as a small sign."
+  },
+  {
+   "name": "arc1",
+   "file": "assets/img/arc1.png",
+   "size": [
+    292,
+    74
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A thin violet arc with a black edge, a slice of a circle, like the scale of an instrument."
+  },
+  {
+   "name": "bell2",
+   "file": "assets/img/bell2.png",
+   "size": [
+    302,
+    302
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A vermilion medium bell hanging from a short black stem, asleep, closed eyes, tiny smile. The stem touches the middle of the upper edge."
+  },
+  {
+   "name": "bell2-sing",
+   "file": "assets/img/bell2-sing.png",
+   "size": [
+    302,
+    302
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same bell, vermilion medium bell, awake and singing with round eyes and an open mouth. Same size and place."
+  },
+  {
+   "name": "bell2-dim",
+   "file": "assets/img/bell2-dim.png",
+   "size": [
+    302,
+    302
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same sleeping bell, vermilion medium bell, in deep violet shadow. Same size and place."
+  },
+  {
+   "name": "sign2",
+   "file": "assets/img/sign2.png",
+   "size": [
+    162,
+    162
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same bell, vermilion medium bell, without a face, as a small sign."
+  },
+  {
+   "name": "arc2",
+   "file": "assets/img/arc2.png",
+   "size": [
+    338,
+    78
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A thin violet arc with a black edge, a slice of a circle, like the scale of an instrument."
+  },
+  {
+   "name": "bell3",
+   "file": "assets/img/bell3.png",
+   "size": [
+    372,
+    372
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A dark blue big-bellied bell hanging from a short black stem, asleep, closed eyes, tiny smile. The stem touches the middle of the upper edge."
+  },
+  {
+   "name": "bell3-sing",
+   "file": "assets/img/bell3-sing.png",
+   "size": [
+    372,
+    372
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same bell, dark blue big-bellied bell, awake and singing with round eyes and an open mouth. Same size and place."
+  },
+  {
+   "name": "bell3-dim",
+   "file": "assets/img/bell3-dim.png",
+   "size": [
+    372,
+    372
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same sleeping bell, dark blue big-bellied bell, in deep violet shadow. Same size and place."
+  },
+  {
+   "name": "sign3",
+   "file": "assets/img/sign3.png",
+   "size": [
+    162,
+    162
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same bell, dark blue big-bellied bell, without a face, as a small sign."
+  },
+  {
+   "name": "arc3",
+   "file": "assets/img/arc3.png",
+   "size": [
+    396,
+    86
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A thin violet arc with a black edge, a slice of a circle, like the scale of an instrument."
+  },
+  {
+   "name": "bell4",
+   "file": "assets/img/bell4.png",
+   "size": [
+    486,
+    486
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A huge dark brown bell with a white moustache hanging from a short black stem, asleep, closed eyes, tiny smile. The stem touches the middle of the upper edge."
+  },
+  {
+   "name": "bell4-sing",
+   "file": "assets/img/bell4-sing.png",
+   "size": [
+    486,
+    486
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same bell, huge dark brown bell with a white moustache, awake and singing with round eyes and an open mouth. Same size and place."
+  },
+  {
+   "name": "bell4-dim",
+   "file": "assets/img/bell4-dim.png",
+   "size": [
+    486,
+    486
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same sleeping bell, huge dark brown bell with a white moustache, in deep violet shadow. Same size and place."
+  },
+  {
+   "name": "sign4",
+   "file": "assets/img/sign4.png",
+   "size": [
+    162,
+    162
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same bell, huge dark brown bell with a white moustache, without a face, as a small sign."
+  },
+  {
+   "name": "arc4",
+   "file": "assets/img/arc4.png",
+   "size": [
+    494,
+    96
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A thin violet arc with a black edge, a slice of a circle, like the scale of an instrument."
+  },
+  {
+   "name": "tao-stand",
+   "file": "assets/img/tao-stand.png",
+   "size": [
+    360,
+    408
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An apprentice bell ringer, about twelve, small black topknot, red jacket, cream apron, blue trousers, standing, both hands on a rope above the head. The rope itself is not drawn."
+  },
+  {
+   "name": "tao-pull",
+   "file": "assets/img/tao-pull.png",
+   "size": [
+    360,
+    408
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An apprentice bell ringer, about twelve, small black topknot, red jacket, cream apron, blue trousers, hanging on the rope with both hands, feet off the floor, eyes narrowed. The rope itself is not drawn."
+  },
+  {
+   "name": "tao-hold",
+   "file": "assets/img/tao-hold.png",
+   "size": [
+    360,
+    408
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An apprentice bell ringer, about twelve, small black topknot, red jacket, cream apron, blue trousers, standing, holding the rope tightly to the chest. The rope itself is not drawn."
+  },
+  {
+   "name": "tao-glad",
+   "file": "assets/img/tao-glad.png",
+   "size": [
+    360,
+    408
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An apprentice bell ringer, about twelve, small black topknot, red jacket, cream apron, blue trousers, both arms thrown up, laughing. The rope itself is not drawn."
+  },
+  {
+   "name": "dove-sleep",
+   "file": "assets/img/dove-sleep.png",
+   "size": [
+    160,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A cream white dove asleep, seen from the side."
+  },
+  {
+   "name": "dove-fly",
+   "file": "assets/img/dove-fly.png",
+   "size": [
+    160,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dove awake with one wing raised."
+  },
+  {
+   "name": "master0",
+   "file": "assets/img/master0.png",
+   "size": [
+    200,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A framed portrait of an old man with a pale green beard, stern."
+  },
+  {
+   "name": "master0-glad",
+   "file": "assets/img/master0-glad.png",
+   "size": [
+    200,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same framed portrait of an old man with a pale green beard, smiling with closed eyes."
+  },
+  {
+   "name": "master1",
+   "file": "assets/img/master1.png",
+   "size": [
+    200,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A framed portrait of a woman with a black bun, stern."
+  },
+  {
+   "name": "master1-glad",
+   "file": "assets/img/master1-glad.png",
+   "size": [
+    200,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same framed portrait of a woman with a black bun, smiling with closed eyes."
+  },
+  {
+   "name": "master2",
+   "file": "assets/img/master2.png",
+   "size": [
+    200,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A framed portrait of a man with a red cap and a black moustache, stern."
+  },
+  {
+   "name": "master2-glad",
+   "file": "assets/img/master2-glad.png",
+   "size": [
+    200,
+    232
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same framed portrait of a man with a red cap and a black moustache, smiling with closed eyes."
+  },
+  {
+   "name": "person0",
+   "file": "assets/img/person0.png",
+   "size": [
+    160,
+    224
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "Half figure of a round townsperson from the front, blue coat and yellow top hat, looking up in wonder."
+  },
+  {
+   "name": "person0-glad",
+   "file": "assets/img/person0-glad.png",
+   "size": [
+    160,
+    224
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same townsperson, blue coat and yellow top hat, laughing."
+  },
+  {
+   "name": "person1",
+   "file": "assets/img/person1.png",
+   "size": [
+    160,
+    224
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "Half figure of a round townsperson from the front, red coat and green cap, looking up in wonder."
+  },
+  {
+   "name": "person1-glad",
+   "file": "assets/img/person1-glad.png",
+   "size": [
+    160,
+    224
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same townsperson, red coat and green cap, laughing."
+  },
+  {
+   "name": "person2",
+   "file": "assets/img/person2.png",
+   "size": [
+    160,
+    224
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "Half figure of a round townsperson from the front, teal coat and red top hat, looking up in wonder."
+  },
+  {
+   "name": "person2-glad",
+   "file": "assets/img/person2-glad.png",
+   "size": [
+    160,
+    224
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same townsperson, teal coat and red top hat, laughing."
+  },
+  {
+   "name": "person3",
+   "file": "assets/img/person3.png",
+   "size": [
+    160,
+    224
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "Half figure of a round townsperson from the front, brown coat and pale cap, looking up in wonder."
+  },
+  {
+   "name": "person3-glad",
+   "file": "assets/img/person3-glad.png",
+   "size": [
+    160,
+    224
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same townsperson, brown coat and pale cap, laughing."
+  },
+  {
+   "name": "person4",
+   "file": "assets/img/person4.png",
+   "size": [
+    160,
+    224
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "Half figure of a round townsperson from the front, black coat and cream top hat, looking up in wonder."
+  },
+  {
+   "name": "person4-glad",
+   "file": "assets/img/person4-glad.png",
+   "size": [
+    160,
+    224
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same townsperson, black coat and cream top hat, laughing."
+  },
+  {
+   "name": "house0-shut",
+   "file": "assets/img/house0-shut.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, all in dusky violet, three dark windows."
+  },
+  {
+   "name": "house0-0",
+   "file": "assets/img/house0-0.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house0-7, flat hipped roof; windows from left to right dark, dark, dark."
+  },
+  {
+   "name": "house0-1",
+   "file": "assets/img/house0-1.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house0-7, flat hipped roof; windows from left to right lit yellow with a person's shadow, dark, dark."
+  },
+  {
+   "name": "house0-2",
+   "file": "assets/img/house0-2.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house0-7, flat hipped roof; windows from left to right dark, lit yellow with a person's shadow, dark."
+  },
+  {
+   "name": "house0-3",
+   "file": "assets/img/house0-3.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house0-7, flat hipped roof; windows from left to right lit yellow with a person's shadow, lit yellow with a person's shadow, dark."
+  },
+  {
+   "name": "house0-4",
+   "file": "assets/img/house0-4.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house0-7, flat hipped roof; windows from left to right dark, dark, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house0-5",
+   "file": "assets/img/house0-5.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house0-7, flat hipped roof; windows from left to right lit yellow with a person's shadow, dark, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house0-6",
+   "file": "assets/img/house0-6.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house0-7, flat hipped roof; windows from left to right dark, lit yellow with a person's shadow, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house0-7",
+   "file": "assets/img/house0-7.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house0-7, flat hipped roof; windows from left to right lit yellow with a person's shadow, lit yellow with a person's shadow, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house1-shut",
+   "file": "assets/img/house1-shut.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, all in dusky violet, three dark windows."
+  },
+  {
+   "name": "house1-0",
+   "file": "assets/img/house1-0.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house1-7, gabled roof; windows from left to right dark, dark, dark."
+  },
+  {
+   "name": "house1-1",
+   "file": "assets/img/house1-1.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house1-7, gabled roof; windows from left to right lit yellow with a person's shadow, dark, dark."
+  },
+  {
+   "name": "house1-2",
+   "file": "assets/img/house1-2.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house1-7, gabled roof; windows from left to right dark, lit yellow with a person's shadow, dark."
+  },
+  {
+   "name": "house1-3",
+   "file": "assets/img/house1-3.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house1-7, gabled roof; windows from left to right lit yellow with a person's shadow, lit yellow with a person's shadow, dark."
+  },
+  {
+   "name": "house1-4",
+   "file": "assets/img/house1-4.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house1-7, gabled roof; windows from left to right dark, dark, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house1-5",
+   "file": "assets/img/house1-5.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house1-7, gabled roof; windows from left to right lit yellow with a person's shadow, dark, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house1-6",
+   "file": "assets/img/house1-6.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house1-7, gabled roof; windows from left to right dark, lit yellow with a person's shadow, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house1-7",
+   "file": "assets/img/house1-7.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house1-7, gabled roof; windows from left to right lit yellow with a person's shadow, lit yellow with a person's shadow, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house2-shut",
+   "file": "assets/img/house2-shut.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, all in dusky violet, three dark windows."
+  },
+  {
+   "name": "house2-0",
+   "file": "assets/img/house2-0.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house2-7, rounded roof; windows from left to right dark, dark, dark."
+  },
+  {
+   "name": "house2-1",
+   "file": "assets/img/house2-1.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house2-7, rounded roof; windows from left to right lit yellow with a person's shadow, dark, dark."
+  },
+  {
+   "name": "house2-2",
+   "file": "assets/img/house2-2.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house2-7, rounded roof; windows from left to right dark, lit yellow with a person's shadow, dark."
+  },
+  {
+   "name": "house2-3",
+   "file": "assets/img/house2-3.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house2-7, rounded roof; windows from left to right lit yellow with a person's shadow, lit yellow with a person's shadow, dark."
+  },
+  {
+   "name": "house2-4",
+   "file": "assets/img/house2-4.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house2-7, rounded roof; windows from left to right dark, dark, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house2-5",
+   "file": "assets/img/house2-5.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house2-7, rounded roof; windows from left to right lit yellow with a person's shadow, dark, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house2-6",
+   "file": "assets/img/house2-6.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house2-7, rounded roof; windows from left to right dark, lit yellow with a person's shadow, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house2-7",
+   "file": "assets/img/house2-7.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house2-7, rounded roof; windows from left to right lit yellow with a person's shadow, lit yellow with a person's shadow, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house3-shut",
+   "file": "assets/img/house3-shut.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, all in dusky violet, three dark windows."
+  },
+  {
+   "name": "house3-0",
+   "file": "assets/img/house3-0.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house3-7, flat hipped roof; windows from left to right dark, dark, dark."
+  },
+  {
+   "name": "house3-1",
+   "file": "assets/img/house3-1.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house3-7, flat hipped roof; windows from left to right lit yellow with a person's shadow, dark, dark."
+  },
+  {
+   "name": "house3-2",
+   "file": "assets/img/house3-2.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house3-7, flat hipped roof; windows from left to right dark, lit yellow with a person's shadow, dark."
+  },
+  {
+   "name": "house3-3",
+   "file": "assets/img/house3-3.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house3-7, flat hipped roof; windows from left to right lit yellow with a person's shadow, lit yellow with a person's shadow, dark."
+  },
+  {
+   "name": "house3-4",
+   "file": "assets/img/house3-4.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house3-7, flat hipped roof; windows from left to right dark, dark, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house3-5",
+   "file": "assets/img/house3-5.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house3-7, flat hipped roof; windows from left to right lit yellow with a person's shadow, dark, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house3-6",
+   "file": "assets/img/house3-6.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house3-7, flat hipped roof; windows from left to right dark, lit yellow with a person's shadow, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house3-7",
+   "file": "assets/img/house3-7.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house3-7, flat hipped roof; windows from left to right lit yellow with a person's shadow, lit yellow with a person's shadow, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house4-shut",
+   "file": "assets/img/house4-shut.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, all in dusky violet, three dark windows."
+  },
+  {
+   "name": "house4-0",
+   "file": "assets/img/house4-0.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house4-7, gabled roof; windows from left to right dark, dark, dark."
+  },
+  {
+   "name": "house4-1",
+   "file": "assets/img/house4-1.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house4-7, gabled roof; windows from left to right lit yellow with a person's shadow, dark, dark."
+  },
+  {
+   "name": "house4-2",
+   "file": "assets/img/house4-2.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house4-7, gabled roof; windows from left to right dark, lit yellow with a person's shadow, dark."
+  },
+  {
+   "name": "house4-3",
+   "file": "assets/img/house4-3.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house4-7, gabled roof; windows from left to right lit yellow with a person's shadow, lit yellow with a person's shadow, dark."
+  },
+  {
+   "name": "house4-4",
+   "file": "assets/img/house4-4.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house4-7, gabled roof; windows from left to right dark, dark, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house4-5",
+   "file": "assets/img/house4-5.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house4-7, gabled roof; windows from left to right lit yellow with a person's shadow, dark, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house4-6",
+   "file": "assets/img/house4-6.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house4-7, gabled roof; windows from left to right dark, lit yellow with a person's shadow, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house4-7",
+   "file": "assets/img/house4-7.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house4-7, gabled roof; windows from left to right lit yellow with a person's shadow, lit yellow with a person's shadow, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house5-shut",
+   "file": "assets/img/house5-shut.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, all in dusky violet, three dark windows."
+  },
+  {
+   "name": "house5-0",
+   "file": "assets/img/house5-0.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house5-7, rounded roof; windows from left to right dark, dark, dark."
+  },
+  {
+   "name": "house5-1",
+   "file": "assets/img/house5-1.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house5-7, rounded roof; windows from left to right lit yellow with a person's shadow, dark, dark."
+  },
+  {
+   "name": "house5-2",
+   "file": "assets/img/house5-2.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house5-7, rounded roof; windows from left to right dark, lit yellow with a person's shadow, dark."
+  },
+  {
+   "name": "house5-3",
+   "file": "assets/img/house5-3.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house5-7, rounded roof; windows from left to right lit yellow with a person's shadow, lit yellow with a person's shadow, dark."
+  },
+  {
+   "name": "house5-4",
+   "file": "assets/img/house5-4.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house5-7, rounded roof; windows from left to right dark, dark, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house5-5",
+   "file": "assets/img/house5-5.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house5-7, rounded roof; windows from left to right lit yellow with a person's shadow, dark, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house5-6",
+   "file": "assets/img/house5-6.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house5-7, rounded roof; windows from left to right dark, lit yellow with a person's shadow, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house5-7",
+   "file": "assets/img/house5-7.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house5-7, rounded roof; windows from left to right lit yellow with a person's shadow, lit yellow with a person's shadow, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house6-shut",
+   "file": "assets/img/house6-shut.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, all in dusky violet, three dark windows."
+  },
+  {
+   "name": "house6-0",
+   "file": "assets/img/house6-0.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house6-7, flat hipped roof; windows from left to right dark, dark, dark."
+  },
+  {
+   "name": "house6-1",
+   "file": "assets/img/house6-1.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house6-7, flat hipped roof; windows from left to right lit yellow with a person's shadow, dark, dark."
+  },
+  {
+   "name": "house6-2",
+   "file": "assets/img/house6-2.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house6-7, flat hipped roof; windows from left to right dark, lit yellow with a person's shadow, dark."
+  },
+  {
+   "name": "house6-3",
+   "file": "assets/img/house6-3.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house6-7, flat hipped roof; windows from left to right lit yellow with a person's shadow, lit yellow with a person's shadow, dark."
+  },
+  {
+   "name": "house6-4",
+   "file": "assets/img/house6-4.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house6-7, flat hipped roof; windows from left to right dark, dark, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house6-5",
+   "file": "assets/img/house6-5.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house6-7, flat hipped roof; windows from left to right lit yellow with a person's shadow, dark, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house6-6",
+   "file": "assets/img/house6-6.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house6-7, flat hipped roof; windows from left to right dark, lit yellow with a person's shadow, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house6-7",
+   "file": "assets/img/house6-7.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house6-7, flat hipped roof; windows from left to right lit yellow with a person's shadow, lit yellow with a person's shadow, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house7-shut",
+   "file": "assets/img/house7-shut.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, all in dusky violet, three dark windows."
+  },
+  {
+   "name": "house7-0",
+   "file": "assets/img/house7-0.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house7-7, gabled roof; windows from left to right dark, dark, dark."
+  },
+  {
+   "name": "house7-1",
+   "file": "assets/img/house7-1.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house7-7, gabled roof; windows from left to right lit yellow with a person's shadow, dark, dark."
+  },
+  {
+   "name": "house7-2",
+   "file": "assets/img/house7-2.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house7-7, gabled roof; windows from left to right dark, lit yellow with a person's shadow, dark."
+  },
+  {
+   "name": "house7-3",
+   "file": "assets/img/house7-3.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house7-7, gabled roof; windows from left to right lit yellow with a person's shadow, lit yellow with a person's shadow, dark."
+  },
+  {
+   "name": "house7-4",
+   "file": "assets/img/house7-4.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house7-7, gabled roof; windows from left to right dark, dark, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house7-5",
+   "file": "assets/img/house7-5.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house7-7, gabled roof; windows from left to right lit yellow with a person's shadow, dark, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house7-6",
+   "file": "assets/img/house7-6.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house7-7, gabled roof; windows from left to right dark, lit yellow with a person's shadow, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house7-7",
+   "file": "assets/img/house7-7.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house7-7, gabled roof; windows from left to right lit yellow with a person's shadow, lit yellow with a person's shadow, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house8-shut",
+   "file": "assets/img/house8-shut.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, all in dusky violet, three dark windows."
+  },
+  {
+   "name": "house8-0",
+   "file": "assets/img/house8-0.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house8-7, rounded roof; windows from left to right dark, dark, dark."
+  },
+  {
+   "name": "house8-1",
+   "file": "assets/img/house8-1.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house8-7, rounded roof; windows from left to right lit yellow with a person's shadow, dark, dark."
+  },
+  {
+   "name": "house8-2",
+   "file": "assets/img/house8-2.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house8-7, rounded roof; windows from left to right dark, lit yellow with a person's shadow, dark."
+  },
+  {
+   "name": "house8-3",
+   "file": "assets/img/house8-3.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house8-7, rounded roof; windows from left to right lit yellow with a person's shadow, lit yellow with a person's shadow, dark."
+  },
+  {
+   "name": "house8-4",
+   "file": "assets/img/house8-4.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house8-7, rounded roof; windows from left to right dark, dark, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house8-5",
+   "file": "assets/img/house8-5.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house8-7, rounded roof; windows from left to right lit yellow with a person's shadow, dark, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house8-6",
+   "file": "assets/img/house8-6.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house8-7, rounded roof; windows from left to right dark, lit yellow with a person's shadow, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house8-7",
+   "file": "assets/img/house8-7.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house8-7, rounded roof; windows from left to right lit yellow with a person's shadow, lit yellow with a person's shadow, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house9-shut",
+   "file": "assets/img/house9-shut.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, all in dusky violet, three dark windows."
+  },
+  {
+   "name": "house9-0",
+   "file": "assets/img/house9-0.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house9-7, flat hipped roof; windows from left to right dark, dark, dark."
+  },
+  {
+   "name": "house9-1",
+   "file": "assets/img/house9-1.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house9-7, flat hipped roof; windows from left to right lit yellow with a person's shadow, dark, dark."
+  },
+  {
+   "name": "house9-2",
+   "file": "assets/img/house9-2.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house9-7, flat hipped roof; windows from left to right dark, lit yellow with a person's shadow, dark."
+  },
+  {
+   "name": "house9-3",
+   "file": "assets/img/house9-3.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house9-7, flat hipped roof; windows from left to right lit yellow with a person's shadow, lit yellow with a person's shadow, dark."
+  },
+  {
+   "name": "house9-4",
+   "file": "assets/img/house9-4.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house9-7, flat hipped roof; windows from left to right dark, dark, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house9-5",
+   "file": "assets/img/house9-5.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house9-7, flat hipped roof; windows from left to right lit yellow with a person's shadow, dark, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house9-6",
+   "file": "assets/img/house9-6.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house9-7, flat hipped roof; windows from left to right dark, lit yellow with a person's shadow, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house9-7",
+   "file": "assets/img/house9-7.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house9-7, flat hipped roof; windows from left to right lit yellow with a person's shadow, lit yellow with a person's shadow, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house10-shut",
+   "file": "assets/img/house10-shut.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, all in dusky violet, three dark windows."
+  },
+  {
+   "name": "house10-0",
+   "file": "assets/img/house10-0.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house10-7, gabled roof; windows from left to right dark, dark, dark."
+  },
+  {
+   "name": "house10-1",
+   "file": "assets/img/house10-1.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house10-7, gabled roof; windows from left to right lit yellow with a person's shadow, dark, dark."
+  },
+  {
+   "name": "house10-2",
+   "file": "assets/img/house10-2.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house10-7, gabled roof; windows from left to right dark, lit yellow with a person's shadow, dark."
+  },
+  {
+   "name": "house10-3",
+   "file": "assets/img/house10-3.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house10-7, gabled roof; windows from left to right lit yellow with a person's shadow, lit yellow with a person's shadow, dark."
+  },
+  {
+   "name": "house10-4",
+   "file": "assets/img/house10-4.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house10-7, gabled roof; windows from left to right dark, dark, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house10-5",
+   "file": "assets/img/house10-5.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house10-7, gabled roof; windows from left to right lit yellow with a person's shadow, dark, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house10-6",
+   "file": "assets/img/house10-6.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house10-7, gabled roof; windows from left to right dark, lit yellow with a person's shadow, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house10-7",
+   "file": "assets/img/house10-7.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house10-7, gabled roof; windows from left to right lit yellow with a person's shadow, lit yellow with a person's shadow, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house11-shut",
+   "file": "assets/img/house11-shut.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, all in dusky violet, three dark windows."
+  },
+  {
+   "name": "house11-0",
+   "file": "assets/img/house11-0.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house11-7, rounded roof; windows from left to right dark, dark, dark."
+  },
+  {
+   "name": "house11-1",
+   "file": "assets/img/house11-1.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house11-7, rounded roof; windows from left to right lit yellow with a person's shadow, dark, dark."
+  },
+  {
+   "name": "house11-2",
+   "file": "assets/img/house11-2.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house11-7, rounded roof; windows from left to right dark, lit yellow with a person's shadow, dark."
+  },
+  {
+   "name": "house11-3",
+   "file": "assets/img/house11-3.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house11-7, rounded roof; windows from left to right lit yellow with a person's shadow, lit yellow with a person's shadow, dark."
+  },
+  {
+   "name": "house11-4",
+   "file": "assets/img/house11-4.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house11-7, rounded roof; windows from left to right dark, dark, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house11-5",
+   "file": "assets/img/house11-5.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house11-7, rounded roof; windows from left to right lit yellow with a person's shadow, dark, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house11-6",
+   "file": "assets/img/house11-6.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house11-7, rounded roof; windows from left to right dark, lit yellow with a person's shadow, lit yellow with a person's shadow."
+  },
+  {
+   "name": "house11-7",
+   "file": "assets/img/house11-7.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small town house from the front, colours as in house11-7, rounded roof; windows from left to right lit yellow with a person's shadow, lit yellow with a person's shadow, lit yellow with a person's shadow."
+  },
+  {
+   "name": "board2",
+   "file": "assets/img/board2.png",
+   "size": [
+    244,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A blank beige wooden board on a pole, wide enough for 2 signs."
+  },
+  {
+   "name": "board2-on",
+   "file": "assets/img/board2-on.png",
+   "size": [
+    244,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same blank board in bright cream with a red frame."
+  },
+  {
+   "name": "board2-done",
+   "file": "assets/img/board2-done.png",
+   "size": [
+    244,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same blank board, glowing yellow."
+  },
+  {
+   "name": "board3",
+   "file": "assets/img/board3.png",
+   "size": [
+    340,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A blank beige wooden board on a pole, wide enough for 3 signs."
+  },
+  {
+   "name": "board3-on",
+   "file": "assets/img/board3-on.png",
+   "size": [
+    340,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same blank board in bright cream with a red frame."
+  },
+  {
+   "name": "board3-done",
+   "file": "assets/img/board3-done.png",
+   "size": [
+    340,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same blank board, glowing yellow."
+  },
+  {
+   "name": "board4",
+   "file": "assets/img/board4.png",
+   "size": [
+    436,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A blank beige wooden board on a pole, wide enough for 4 signs."
+  },
+  {
+   "name": "board4-on",
+   "file": "assets/img/board4-on.png",
+   "size": [
+    436,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same blank board in bright cream with a red frame."
+  },
+  {
+   "name": "board4-done",
+   "file": "assets/img/board4-done.png",
+   "size": [
+    436,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same blank board, glowing yellow."
+  },
+  {
+   "name": "star",
+   "file": "assets/img/star.png",
+   "size": [
+    102,
+    102
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A golden five-pointed star with a black outline."
+  },
+  {
+   "name": "dot",
+   "file": "assets/img/dot.png",
+   "size": [
+    66,
+    66
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A cream dot with a black outline."
+  },
+  {
+   "name": "rope",
+   "file": "assets/img/rope.png",
+   "size": [
+    40,
+    1960
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A straight vertical piece of thick hemp rope, black edges, can be continued up and down."
+  },
+  {
+   "name": "fuse",
+   "file": "assets/img/fuse.png",
+   "size": [
+    940,
+    48
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A straight horizontal fuse cord made of twisted hemp with round ends."
+  },
+  {
+   "name": "spark",
+   "file": "assets/img/spark.png",
+   "size": [
+    108,
+    108
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A red and yellow burning spark, star shaped."
+  },
+  {
+   "name": "wave",
+   "file": "assets/img/wave.png",
+   "size": [
+    440,
+    440
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A thin ring of short golden strokes, empty inside."
+  },
+  {
+   "name": "window-on",
+   "file": "assets/img/window-on.png",
+   "size": [
+    280,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An arched window, lit yellow, a happy person in red looking out."
+  },
+  {
+   "name": "window-off",
+   "file": "assets/img/window-off.png",
+   "size": [
+    280,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same arched window, dark, with a cross bar."
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    200,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A cream hand with a pointing finger, upwards, black outline."
+  },
+  {
+   "name": "couple",
+   "file": "assets/img/couple.png",
+   "size": [
+    248,
+    244
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A bride and a groom side by side, holding flowers, smiling with closed eyes."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    1280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A bell tower cut open on a vermilion evening with rays around the sun: five bells of different size and colour swing, a small apprentice in a red jacket hangs on the single rope with both feet in the air, below the townspeople look up. The upper third stays calm for the title."
+  }
+ ]
+}
