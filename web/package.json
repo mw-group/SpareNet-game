@@ -14,6 +14,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-nice-avatar": "1.5.0",
+    "recharts": "^3.11.3",
     "zustand": "^5.1.1"
   },
   "devDependencies": {
