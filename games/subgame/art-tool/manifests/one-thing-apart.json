@@ -1,0 +1,765 @@
+{
+ "style": "Flat printed poster of a small town on a feast day, 1960s screen-print manner: no outlines, big plain geometric shapes, one single hard shade on the right side of every body, no gradients, no texture. Palette: navy #1b2450, coral #e9503e, blue #2f6fd0, sunflower #f7b92c, white #fffdf6, pale aqua #c9ebe8, peach #ffd3c2, teal #1f9a94, pink #f58fa0. No text, no logo. Original design.",
+ "items": [
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "prompt": "Six little musicians walk in a line from right to left down a feast-day street, each differing from the one before by exactly one thing: hat, coat, instrument or pet. White round signs between their feet. Rays of teal behind, bunting above, coloured houses. The upper third stays calm for a title.",
+   "transparent": false
+  },
+  {
+   "name": "body-0",
+   "file": "assets/body-0.png",
+   "size": [
+    124,
+    190
+   ],
+   "prompt": "A small musician without hat and without instrument, seen from the front: round head, red coat with four white stripes, navy trousers and boots, a calm small smile. All parts of a musician lie on the same sheet of 124 x 190 and must fit on each other: soles at 9 px above the lower edge, body in the middle, head 50 px wide around 78 px below the upper edge, hat above it.",
+   "transparent": true
+  },
+  {
+   "name": "body-0-glad",
+   "file": "assets/body-0-glad.png",
+   "size": [
+    124,
+    190
+   ],
+   "prompt": "A small musician without hat and without instrument, seen from the front: round head, red coat with four white stripes, navy trousers and boots, laughing, eyes closed in arcs. All parts of a musician lie on the same sheet of 124 x 190 and must fit on each other: soles at 9 px above the lower edge, body in the middle, head 50 px wide around 78 px below the upper edge, hat above it.",
+   "transparent": true,
+   "ref": "assets/body-0.png",
+   "refUse": "same figure, same size, same place; only coat and face change"
+  },
+  {
+   "name": "body-0-hmm",
+   "file": "assets/body-0-hmm.png",
+   "size": [
+    124,
+    190
+   ],
+   "prompt": "A small musician without hat and without instrument, seen from the front: round head, red coat with four white stripes, navy trousers and boots, frowning, brows drawn together. All parts of a musician lie on the same sheet of 124 x 190 and must fit on each other: soles at 9 px above the lower edge, body in the middle, head 50 px wide around 78 px below the upper edge, hat above it.",
+   "transparent": true,
+   "ref": "assets/body-0.png",
+   "refUse": "same figure, same size, same place; only coat and face change"
+  },
+  {
+   "name": "body-1",
+   "file": "assets/body-1.png",
+   "size": [
+    124,
+    190
+   ],
+   "prompt": "A small musician without hat and without instrument, seen from the front: round head, blue coat with white dots, navy trousers and boots, a calm small smile. All parts of a musician lie on the same sheet of 124 x 190 and must fit on each other: soles at 9 px above the lower edge, body in the middle, head 50 px wide around 78 px below the upper edge, hat above it.",
+   "transparent": true,
+   "ref": "assets/body-0.png",
+   "refUse": "same figure, same size, same place; only coat and face change"
+  },
+  {
+   "name": "body-1-glad",
+   "file": "assets/body-1-glad.png",
+   "size": [
+    124,
+    190
+   ],
+   "prompt": "A small musician without hat and without instrument, seen from the front: round head, blue coat with white dots, navy trousers and boots, laughing, eyes closed in arcs. All parts of a musician lie on the same sheet of 124 x 190 and must fit on each other: soles at 9 px above the lower edge, body in the middle, head 50 px wide around 78 px below the upper edge, hat above it.",
+   "transparent": true,
+   "ref": "assets/body-0.png",
+   "refUse": "same figure, same size, same place; only coat and face change"
+  },
+  {
+   "name": "body-1-hmm",
+   "file": "assets/body-1-hmm.png",
+   "size": [
+    124,
+    190
+   ],
+   "prompt": "A small musician without hat and without instrument, seen from the front: round head, blue coat with white dots, navy trousers and boots, frowning, brows drawn together. All parts of a musician lie on the same sheet of 124 x 190 and must fit on each other: soles at 9 px above the lower edge, body in the middle, head 50 px wide around 78 px below the upper edge, hat above it.",
+   "transparent": true,
+   "ref": "assets/body-0.png",
+   "refUse": "same figure, same size, same place; only coat and face change"
+  },
+  {
+   "name": "body-2",
+   "file": "assets/body-2.png",
+   "size": [
+    124,
+    190
+   ],
+   "prompt": "A small musician without hat and without instrument, seen from the front: round head, plain yellow coat with three navy buttons, navy trousers and boots, a calm small smile. All parts of a musician lie on the same sheet of 124 x 190 and must fit on each other: soles at 9 px above the lower edge, body in the middle, head 50 px wide around 78 px below the upper edge, hat above it.",
+   "transparent": true,
+   "ref": "assets/body-0.png",
+   "refUse": "same figure, same size, same place; only coat and face change"
+  },
+  {
+   "name": "body-2-glad",
+   "file": "assets/body-2-glad.png",
+   "size": [
+    124,
+    190
+   ],
+   "prompt": "A small musician without hat and without instrument, seen from the front: round head, plain yellow coat with three navy buttons, navy trousers and boots, laughing, eyes closed in arcs. All parts of a musician lie on the same sheet of 124 x 190 and must fit on each other: soles at 9 px above the lower edge, body in the middle, head 50 px wide around 78 px below the upper edge, hat above it.",
+   "transparent": true,
+   "ref": "assets/body-0.png",
+   "refUse": "same figure, same size, same place; only coat and face change"
+  },
+  {
+   "name": "body-2-hmm",
+   "file": "assets/body-2-hmm.png",
+   "size": [
+    124,
+    190
+   ],
+   "prompt": "A small musician without hat and without instrument, seen from the front: round head, plain yellow coat with three navy buttons, navy trousers and boots, frowning, brows drawn together. All parts of a musician lie on the same sheet of 124 x 190 and must fit on each other: soles at 9 px above the lower edge, body in the middle, head 50 px wide around 78 px below the upper edge, hat above it.",
+   "transparent": true,
+   "ref": "assets/body-0.png",
+   "refUse": "same figure, same size, same place; only coat and face change"
+  },
+  {
+   "name": "hat-0",
+   "file": "assets/hat-0.png",
+   "size": [
+    124,
+    190
+   ],
+   "prompt": "Only a round bowler hat, navy with a pink band, where the head of the musician is. All parts of a musician lie on the same sheet of 124 x 190 and must fit on each other: soles at 9 px above the lower edge, body in the middle, head 50 px wide around 78 px below the upper edge, hat above it.",
+   "transparent": true,
+   "ref": "assets/body-0.png",
+   "refUse": "for size and place"
+  },
+  {
+   "name": "spare-0",
+   "file": "assets/spare-0.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "a round bowler hat, navy with a pink band, alone.",
+   "transparent": true,
+   "ref": "assets/hat-0.png",
+   "refUse": "the same hat"
+  },
+  {
+   "name": "hat-1",
+   "file": "assets/hat-1.png",
+   "size": [
+    124,
+    190
+   ],
+   "prompt": "Only a pointed cone hat with pink dots and a white pompom, navy with a pink band, where the head of the musician is. All parts of a musician lie on the same sheet of 124 x 190 and must fit on each other: soles at 9 px above the lower edge, body in the middle, head 50 px wide around 78 px below the upper edge, hat above it.",
+   "transparent": true,
+   "ref": "assets/body-0.png",
+   "refUse": "for size and place"
+  },
+  {
+   "name": "spare-1",
+   "file": "assets/spare-1.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "a pointed cone hat with pink dots and a white pompom, navy with a pink band, alone.",
+   "transparent": true,
+   "ref": "assets/hat-1.png",
+   "refUse": "the same hat"
+  },
+  {
+   "name": "hat-2",
+   "file": "assets/hat-2.png",
+   "size": [
+    124,
+    190
+   ],
+   "prompt": "Only a tall top hat, navy with a pink band, where the head of the musician is. All parts of a musician lie on the same sheet of 124 x 190 and must fit on each other: soles at 9 px above the lower edge, body in the middle, head 50 px wide around 78 px below the upper edge, hat above it.",
+   "transparent": true,
+   "ref": "assets/body-0.png",
+   "refUse": "for size and place"
+  },
+  {
+   "name": "spare-2",
+   "file": "assets/spare-2.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "a tall top hat, navy with a pink band, alone.",
+   "transparent": true,
+   "ref": "assets/hat-2.png",
+   "refUse": "the same hat"
+  },
+  {
+   "name": "tool-0",
+   "file": "assets/tool-0.png",
+   "size": [
+    124,
+    190
+   ],
+   "prompt": "Only a white drum with teal zigzag and rims, two sticks, both hands, held before the chest so that the coat stays visible under it. All parts of a musician lie on the same sheet of 124 x 190 and must fit on each other: soles at 9 px above the lower edge, body in the middle, head 50 px wide around 78 px below the upper edge, hat above it.",
+   "transparent": true,
+   "ref": "assets/body-0.png",
+   "refUse": "for size and place"
+  },
+  {
+   "name": "tool-1",
+   "file": "assets/tool-1.png",
+   "size": [
+    124,
+    190
+   ],
+   "prompt": "Only a white flute held sideways to the right, two hands, held before the chest so that the coat stays visible under it. All parts of a musician lie on the same sheet of 124 x 190 and must fit on each other: soles at 9 px above the lower edge, body in the middle, head 50 px wide around 78 px below the upper edge, hat above it.",
+   "transparent": true,
+   "ref": "assets/body-0.png",
+   "refUse": "for size and place"
+  },
+  {
+   "name": "tool-2",
+   "file": "assets/tool-2.png",
+   "size": [
+    124,
+    190
+   ],
+   "prompt": "Only a small accordion with pink and white bellows between navy sides, both hands, held before the chest so that the coat stays visible under it. All parts of a musician lie on the same sheet of 124 x 190 and must fit on each other: soles at 9 px above the lower edge, body in the middle, head 50 px wide around 78 px below the upper edge, hat above it.",
+   "transparent": true,
+   "ref": "assets/body-0.png",
+   "refUse": "for size and place"
+  },
+  {
+   "name": "pet-0",
+   "file": "assets/pet-0.png",
+   "size": [
+    124,
+    190
+   ],
+   "prompt": "Only a small brown dog, sitting, at the lower right beside the boots, about 36 px high. All parts of a musician lie on the same sheet of 124 x 190 and must fit on each other: soles at 9 px above the lower edge, body in the middle, head 50 px wide around 78 px below the upper edge, hat above it.",
+   "transparent": true,
+   "ref": "assets/body-0.png",
+   "refUse": "for size and place"
+  },
+  {
+   "name": "pet-1",
+   "file": "assets/pet-1.png",
+   "size": [
+    124,
+    190
+   ],
+   "prompt": "Only a small teal bird, standing, at the lower right beside the boots, about 36 px high. All parts of a musician lie on the same sheet of 124 x 190 and must fit on each other: soles at 9 px above the lower edge, body in the middle, head 50 px wide around 78 px below the upper edge, hat above it.",
+   "transparent": true,
+   "ref": "assets/body-0.png",
+   "refUse": "for size and place"
+  },
+  {
+   "name": "pet-2",
+   "file": "assets/pet-2.png",
+   "size": [
+    124,
+    190
+   ],
+   "prompt": "Only a small white cat, sitting, at the lower right beside the boots, about 36 px high. All parts of a musician lie on the same sheet of 124 x 190 and must fit on each other: soles at 9 px above the lower edge, body in the middle, head 50 px wide around 78 px below the upper edge, hat above it.",
+   "transparent": true,
+   "ref": "assets/body-0.png",
+   "refUse": "for size and place"
+  },
+  {
+   "name": "link-0",
+   "file": "assets/link-0.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A white round sign with a navy bowler hat on it.",
+   "transparent": true
+  },
+  {
+   "name": "link-1",
+   "file": "assets/link-1.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A white round sign with a red striped coat on it.",
+   "transparent": true
+  },
+  {
+   "name": "link-2",
+   "file": "assets/link-2.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A white round sign with a teal music note on it.",
+   "transparent": true
+  },
+  {
+   "name": "link-3",
+   "file": "assets/link-3.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A white round sign with a brown paw on it.",
+   "transparent": true
+  },
+  {
+   "name": "flag-first",
+   "file": "assets/flag-first.png",
+   "size": [
+    60,
+    100
+   ],
+   "prompt": "A coral pennant on a navy pole, flying to the right.",
+   "transparent": true
+  },
+  {
+   "name": "flag-last",
+   "file": "assets/flag-last.png",
+   "size": [
+    60,
+    100
+   ],
+   "prompt": "A teal swallow-tailed flag on a navy pole, flying to the left.",
+   "transparent": true
+  },
+  {
+   "name": "halo",
+   "file": "assets/halo.png",
+   "size": [
+    124,
+    40
+   ],
+   "prompt": "A flat yellow ring on the ground with a pale middle.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "halo-pick",
+   "file": "assets/halo-pick.png",
+   "size": [
+    124,
+    40
+   ],
+   "prompt": "A flat navy ring on the ground with a yellow middle.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "gap",
+   "file": "assets/gap.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "Eight short yellow rays round an empty middle.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "string",
+   "file": "assets/string.png",
+   "size": [
+    16,
+    8
+   ],
+   "prompt": "A plain white bar, stretched by the game into a string.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "string-dark",
+   "file": "assets/string-dark.png",
+   "size": [
+    16,
+    8
+   ],
+   "prompt": "A plain pale blue bar.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "note",
+   "file": "assets/note.png",
+   "size": [
+    40,
+    56
+   ],
+   "prompt": "A navy quaver.",
+   "transparent": true
+  },
+  {
+   "name": "note-2",
+   "file": "assets/note-2.png",
+   "size": [
+    40,
+    56
+   ],
+   "prompt": "A coral crotchet.",
+   "transparent": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "A plain gold coin.",
+   "transparent": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    56,
+    64
+   ],
+   "prompt": "A white padlock.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "A white tick on a teal disc.",
+   "transparent": true
+  },
+  {
+   "name": "star",
+   "file": "assets/star.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "A yellow five-pointed star.",
+   "transparent": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A white hand with a pointing finger.",
+   "transparent": true
+  },
+  {
+   "name": "i-pause",
+   "file": "assets/i-pause.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "Two upright white bars.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A white triangle pointing left.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "i-next",
+   "file": "assets/i-next.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A white triangle pointing right.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "i-point",
+   "file": "assets/i-point.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A small navy and yellow triangle pointing down.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "i-undo",
+   "file": "assets/i-undo.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A white arrow bending back.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "i-net",
+   "file": "assets/i-net.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "Five yellow dots joined by white lines.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "confetti-0",
+   "file": "assets/confetti-0.png",
+   "size": [
+    24,
+    24
+   ],
+   "prompt": "One scrap of coral paper.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "confetti-1",
+   "file": "assets/confetti-1.png",
+   "size": [
+    24,
+    24
+   ],
+   "prompt": "One scrap of yellow paper.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "confetti-2",
+   "file": "assets/confetti-2.png",
+   "size": [
+    24,
+    24
+   ],
+   "prompt": "One scrap of blue paper.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "confetti-3",
+   "file": "assets/confetti-3.png",
+   "size": [
+    24,
+    24
+   ],
+   "prompt": "One scrap of white paper.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "confetti-4",
+   "file": "assets/confetti-4.png",
+   "size": [
+    24,
+    24
+   ],
+   "prompt": "One scrap of pink paper.",
+   "transparent": true,
+   "plain": true
+  },
+  {
+   "name": "keeper-0",
+   "file": "assets/keeper-0.png",
+   "size": [
+    190,
+    230
+   ],
+   "prompt": "Bust of the baker with a tall hat and a long loaf, friendly, seen from the front, cut off straight at the lower edge.",
+   "transparent": true
+  },
+  {
+   "name": "keeper-1",
+   "file": "assets/keeper-1.png",
+   "size": [
+    190,
+    230
+   ],
+   "prompt": "Bust of two twins with brown hair, one in red, one in blue, with a bucket between them, friendly, seen from the front, cut off straight at the lower edge.",
+   "transparent": true
+  },
+  {
+   "name": "keeper-2",
+   "file": "assets/keeper-2.png",
+   "size": [
+    190,
+    230
+   ],
+   "prompt": "Bust of the old bell ringer with a grey beard, red cap and a hand bell, friendly, seen from the front, cut off straight at the lower edge.",
+   "transparent": true
+  },
+  {
+   "name": "keeper-3",
+   "file": "assets/keeper-3.png",
+   "size": [
+    190,
+    230
+   ],
+   "prompt": "Bust of the umbrella seller under a red and white umbrella, friendly, seen from the front, cut off straight at the lower edge.",
+   "transparent": true
+  },
+  {
+   "name": "keeper-4",
+   "file": "assets/keeper-4.png",
+   "size": [
+    190,
+    230
+   ],
+   "prompt": "Bust of the angler with a green hat and a rod with a blue fish, friendly, seen from the front, cut off straight at the lower edge.",
+   "transparent": true
+  },
+  {
+   "name": "keeper-5",
+   "file": "assets/keeper-5.png",
+   "size": [
+    190,
+    230
+   ],
+   "prompt": "Bust of the toll keeper with a white beard and a peaked cap, friendly, seen from the front, cut off straight at the lower edge.",
+   "transparent": true
+  },
+  {
+   "name": "keeper-6",
+   "file": "assets/keeper-6.png",
+   "size": [
+    190,
+    230
+   ],
+   "prompt": "Bust of the mayor with a top hat, moustache and chain of office, friendly, seen from the front, cut off straight at the lower edge.",
+   "transparent": true
+  },
+  {
+   "name": "street-0",
+   "file": "assets/street-0.png",
+   "size": [
+    1440,
+    190
+   ],
+   "prompt": "A row of small houses with plain windows and bunting, hazy and pale so that dark hats stay clear before them; each of the seven streets has its own three colours. Transparent above the roofs.",
+   "transparent": true
+  },
+  {
+   "name": "street-1",
+   "file": "assets/street-1.png",
+   "size": [
+    1440,
+    190
+   ],
+   "prompt": "A row of small houses with plain windows and bunting, hazy and pale so that dark hats stay clear before them; each of the seven streets has its own three colours. Transparent above the roofs.",
+   "transparent": true,
+   "ref": "assets/street-0.png",
+   "refUse": "same haze, same size of houses"
+  },
+  {
+   "name": "street-2",
+   "file": "assets/street-2.png",
+   "size": [
+    1440,
+    190
+   ],
+   "prompt": "A row of small houses with plain windows and bunting, hazy and pale so that dark hats stay clear before them; each of the seven streets has its own three colours. Transparent above the roofs.",
+   "transparent": true,
+   "ref": "assets/street-0.png",
+   "refUse": "same haze, same size of houses"
+  },
+  {
+   "name": "street-3",
+   "file": "assets/street-3.png",
+   "size": [
+    1440,
+    190
+   ],
+   "prompt": "A row of small houses with plain windows and bunting, hazy and pale so that dark hats stay clear before them; each of the seven streets has its own three colours. Transparent above the roofs.",
+   "transparent": true,
+   "ref": "assets/street-0.png",
+   "refUse": "same haze, same size of houses"
+  },
+  {
+   "name": "street-4",
+   "file": "assets/street-4.png",
+   "size": [
+    1440,
+    190
+   ],
+   "prompt": "A row of small houses with plain windows and bunting, hazy and pale so that dark hats stay clear before them; each of the seven streets has its own three colours. Transparent above the roofs.",
+   "transparent": true,
+   "ref": "assets/street-0.png",
+   "refUse": "same haze, same size of houses"
+  },
+  {
+   "name": "street-5",
+   "file": "assets/street-5.png",
+   "size": [
+    1440,
+    190
+   ],
+   "prompt": "A row of small houses with plain windows and bunting, hazy and pale so that dark hats stay clear before them; each of the seven streets has its own three colours. Transparent above the roofs.",
+   "transparent": true,
+   "ref": "assets/street-0.png",
+   "refUse": "same haze, same size of houses"
+  },
+  {
+   "name": "street-6",
+   "file": "assets/street-6.png",
+   "size": [
+    1440,
+    190
+   ],
+   "prompt": "A row of small houses with plain windows and bunting, hazy and pale so that dark hats stay clear before them; each of the seven streets has its own three colours. Transparent above the roofs.",
+   "transparent": true,
+   "ref": "assets/street-0.png",
+   "refUse": "same haze, same size of houses"
+  },
+  {
+   "name": "bg-play",
+   "file": "assets/bg-play.png",
+   "size": [
+    1440,
+    800
+   ],
+   "prompt": "Top fifth: sky. Below it a pale aqua street with a dashed middle line, a white kerb at 54 % of the height, and a peach square with faint wide paving rings. Empty.",
+   "transparent": false
+  },
+  {
+   "name": "bg-town",
+   "file": "assets/bg-town.png",
+   "size": [
+    1440,
+    800
+   ],
+   "prompt": "Yellow rays from the middle of the lower half, two close yellows.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "bg-title",
+   "file": "assets/bg-title.png",
+   "size": [
+    1440,
+    800
+   ],
+   "prompt": "Teal rays, two close teals, below a peach pavement with a white kerb.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "bg-night",
+   "file": "assets/bg-night.png",
+   "size": [
+    1440,
+    800
+   ],
+   "prompt": "The same town at night: deep blue sky, stars, a yellow crescent at the upper right, violet street below.",
+   "transparent": false
+  }
+ ]
+}

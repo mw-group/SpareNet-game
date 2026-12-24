@@ -1,0 +1,137 @@
+{
+ "title": "One Thing Apart",
+ "game": "A puzzle about putting a town band into a line in which two neighbours differ by exactly one thing. Once it stands, the band marches and plays: every musician has one bar, and from bar to bar exactly one thing in the tune changes.",
+ "player": "Someone who shifts small figures about, thinks, laughs at a frown, and wants to hear what the finished line sounds like.",
+ "mood": "A bright feast day in a small town, a band that plays charmingly but not perfectly. The tune the player makes is the star; everything else keeps out of its way.",
+ "music": [
+  {
+   "name": "festival",
+   "seconds": 90,
+   "what": "Title, town and thinking. The day of the feast, heard from a side street: people hang out flags. Light, with much air; falls silent when the parade plays.",
+   "zh": "过节那天的小镇"
+  }
+ ],
+ "effects": [
+  {
+   "name": "n-drum",
+   "seconds": 0.55,
+   "often": "in every bar",
+   "what": "One note, C5, of the musician with the drum: wooden bars struck with a small mallet. The game plays it from half an octave lower to an octave higher.",
+   "zh": "鼓手的旋律，一个 C5"
+  },
+  {
+   "name": "n-flute",
+   "seconds": 0.6,
+   "often": "in every bar",
+   "what": "One note, C5, of the flute player, slightly breathy.",
+   "zh": "笛子，一个 C5"
+  },
+  {
+   "name": "n-squeeze",
+   "seconds": 0.6,
+   "often": "in every bar",
+   "what": "One note, C5, of the player with the squeezed box, two reeds not quite in tune.",
+   "zh": "手风琴，一个 C5"
+  },
+  {
+   "name": "n-bass",
+   "seconds": 0.5,
+   "often": "in every bar",
+   "what": "One low note, C3, plucked: what the band walks on.",
+   "zh": "走路的低音，一个 C3"
+  },
+  {
+   "name": "n-snare",
+   "seconds": 0.14,
+   "often": "in every bar",
+   "what": "One light stroke of a small snare.",
+   "zh": "小军鼓"
+  },
+  {
+   "name": "n-dog",
+   "seconds": 0.5,
+   "often": "in every bar",
+   "what": "The dog has the last word: one low blown C3, like a bark on a big horn.",
+   "zh": "狗：大号嘣"
+  },
+  {
+   "name": "n-bird",
+   "seconds": 0.3,
+   "often": "in every bar",
+   "what": "The bird has the last word: two very quick high notes.",
+   "zh": "鸟：两个快高音"
+  },
+  {
+   "name": "n-cat",
+   "seconds": 0.55,
+   "often": "in every bar",
+   "what": "The cat has the last word: a blown note sliding down into C4.",
+   "zh": "猫：滑下来的一声"
+  },
+  {
+   "name": "put",
+   "seconds": 0.15,
+   "often": "often",
+   "what": "Somebody takes a place in the line; both nod.",
+   "count": 2,
+   "zh": "站进队里"
+  },
+  {
+   "name": "lift",
+   "seconds": 0.15,
+   "often": "often",
+   "what": "Somebody is picked up.",
+   "zh": "拿起"
+  },
+  {
+   "name": "cut",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "The line is parted.",
+   "zh": "断开"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "Two do not fit; they frown at each other, it is funny, not bad.",
+   "zh": "对不上"
+  },
+  {
+   "name": "cheer",
+   "seconds": 2,
+   "often": "after a parade",
+   "what": "A small street claps and calls.",
+   "zh": "街上的人叫好"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.3,
+   "often": "after a parade",
+   "what": "Coins fall into a hat.",
+   "zh": "硬币进帽子"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.9,
+   "often": "five times",
+   "what": "A street is cleared.",
+   "zh": "让路"
+  },
+  {
+   "name": "page",
+   "seconds": 0.12,
+   "often": "often",
+   "what": "The choice moves on.",
+   "zh": "换一位"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "on every button",
+   "what": "A plain button.",
+   "zh": "按钮"
+  }
+ ],
+ "zh": "玩家排出来的曲子是主角，别的都让着它。"
+}

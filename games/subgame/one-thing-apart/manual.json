@@ -1,0 +1,200 @@
+{
+ "en": {
+  "goal": "Put all musicians into one line in which two neighbours always differ by exactly one thing: hat, coat, instrument or pet.",
+  "steps": [
+   "Drag one musician beside another. If exactly one thing differs they stay together, and a sign between them shows which.",
+   "Touch a musician to see who would fit beside them. The button with strings draws it for everybody.",
+   "Make several short pieces first and join them later. A piece turns round by itself when only that fits.",
+   "Flags say who has to go first or last. In a ring the last must meet the first as well.",
+   "When everybody stands in one line, press March. The parade plays: hat, coat, instrument and pet each rule one part of the tune."
+  ],
+  "controls": [
+   {
+    "input": "Drag one at the end of a line",
+    "does": "Take them alone"
+   },
+   {
+    "input": "Drag one in the middle",
+    "does": "Move the whole piece"
+   },
+   {
+    "input": "Tap one, then another",
+    "does": "Bring the first beside the second"
+   },
+   {
+    "input": "Tap the sign between two",
+    "does": "Part the line there"
+   },
+   {
+    "input": "Arrow keys and Enter",
+    "does": "Walk from one to the next, choose, join"
+   },
+   {
+    "input": "X",
+    "does": "Take out or part"
+   },
+   {
+    "input": "Z",
+    "does": "Undo"
+   },
+   {
+    "input": "T",
+    "does": "Strings for all"
+   },
+   {
+    "input": "H",
+    "does": "Ask the shopkeeper"
+   },
+   {
+    "input": "E",
+    "does": "March"
+   },
+   {
+    "input": "Esc",
+    "does": "Pause"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick: walk, A: choose and join, X: part, B: undo, Y: strings, Start: pause"
+   }
+  ],
+  "tips": [
+   "Somebody with only one possible neighbour stands at an end.",
+   "Somebody with only two has both sides settled already. Join those three first.",
+   "If one musician alone connects two crowds, cross that bridge once.",
+   "Asking costs a quarter of the coins, never more than half."
+  ]
+ },
+ "ja": {
+  "goal": "楽隊の全員を一列に並べます。となりどうしのちがいは、帽子・服・楽器・動物のうち、いつもちょうど一つです。",
+  "steps": [
+   "一人をだれかのとなりへ動かします。ちがいがちょうど一つなら並び、間のしるしがどれかを示します。",
+   "さわると、だれととなりになれるか分かります。ひものボタンを押すと、全員分が見えます。",
+   "短い列をいくつか作って、あとでつなげられます。向きが合わなければ、列は自分で回ります。",
+   "旗は先頭と最後を決めています。輪のときは、最後の人と最初の人もとなりになります。",
+   "全員が一列になったら出発。帽子、服、楽器、動物が、それぞれ曲の一つの部分を受け持ちます。"
+  ],
+  "controls": [
+   {
+    "input": "列のはしの人をドラッグ",
+    "does": "その人だけを動かす"
+   },
+   {
+    "input": "列の途中の人をドラッグ",
+    "does": "列ごと動かす"
+   },
+   {
+    "input": "一人、つぎに別の人をタップ",
+    "does": "先の人をとなりへ"
+   },
+   {
+    "input": "間のしるしをタップ",
+    "does": "そこで切る"
+   },
+   {
+    "input": "矢印キーとEnter",
+    "does": "となりへ移る、えらぶ、つなぐ"
+   },
+   {
+    "input": "X",
+    "does": "外す、切る"
+   },
+   {
+    "input": "Z",
+    "does": "一つ戻す"
+   },
+   {
+    "input": "T",
+    "does": "全員のひも"
+   },
+   {
+    "input": "H",
+    "does": "店の人に聞く"
+   },
+   {
+    "input": "E",
+    "does": "出発"
+   },
+   {
+    "input": "Esc",
+    "does": "一時停止"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティック：移る、A：えらぶ・つなぐ、X：切る、B：戻す、Y：ひも、Start：一時停止"
+   }
+  ],
+  "tips": [
+   "となりになれる相手が一人だけの人は、列のはしです。",
+   "相手が二人だけの人は、両どなりがもう決まっています。先にその三人をつなぎましょう。",
+   "二つの群れをつなぐ人が一人だけなら、その橋を渡るのは一度きりです。",
+   "聞くとお代が四分の一へります。半分は必ず残ります。"
+  ]
+ },
+ "zh": {
+  "goal": "把所有乐手排成一条队，挨着的两位永远正好只差一样：帽子、衣服、乐器或者宠物。",
+  "steps": [
+   "把一位拖到另一位身边。正好差一样就站到一起，中间的圆牌写着差的是哪样。",
+   "点一位，看谁能挨着他。牵绳的按钮把所有人的都画出来。",
+   "可以先排几小段，再接起来。只有掉头才接得上时，它会自己掉头。",
+   "旗子规定谁领头、谁收尾。围成一圈时，最后一位也要接得上第一位。",
+   "全部站成一条就按出发。帽子、衣服、乐器、宠物各管曲子里的一件事。"
+  ],
+  "controls": [
+   {
+    "input": "拖队伍两头的人",
+    "does": "只带走他一个"
+   },
+   {
+    "input": "拖队伍中间的人",
+    "does": "整段一起走"
+   },
+   {
+    "input": "先点一位，再点另一位",
+    "does": "把前一位带到后一位身边"
+   },
+   {
+    "input": "点两人之间的圆牌",
+    "does": "从那里断开"
+   },
+   {
+    "input": "方向键和回车",
+    "does": "走到下一位、选中、接上"
+   },
+   {
+    "input": "X",
+    "does": "拿出来，或从这里断开"
+   },
+   {
+    "input": "Z",
+    "does": "退一步"
+   },
+   {
+    "input": "T",
+    "does": "牵上全部的绳"
+   },
+   {
+    "input": "H",
+    "does": "问店家"
+   },
+   {
+    "input": "E",
+    "does": "出发"
+   },
+   {
+    "input": "Esc",
+    "does": "暂停"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆走动，A 选中和接上，X 断开，B 退，Y 牵绳，Start 暂停"
+   }
+  ],
+  "tips": [
+   "只有一位能挨着他的人，一定站在队头或队尾。",
+   "只有两位能挨着他的人，左右早就定了，先把这三位接好。",
+   "两群人只靠一个人相连，那就是桥，只能过一次。",
+   "问一次少四分之一硬币，最少留一半。"
+  ]
+ }
+}
