@@ -6,7 +6,7 @@
 | 0202 | plus-minus-yard | Plus Minus Yard / プラスマイナス解体所 / 正负拆车场 | shooter | 小 | 枪本身不伤人，只给废铁和机器打上正号或负号，异号相撞、同号弹开，用场上的东西打场上的东西 |
 | 0203 | line-over-mast | Line Over the Mast / 嵐へ、もう一本 / 向风暴里打一根线 | shooter | 中 | 海边救生站的射手，算着风和浪把救生索打过遇难船的桅杆，再把人一个个拉回来 |
 | 0204 | loaded-sentence | Loaded Sentence / 言の葉リロード / 一句话一梭子 | shooter | 中 | 弹匣是一句话：名词是子弹，形容词改变后面的词，标点决定停顿和齐射；肉鸽 |
-| 0205 | six-takes | Six Takes of Me / 六人のわたし / 第六个我 | shooter | 小 | 同一个 20 秒重来六遍，前几遍的自己照原样再打一次，用六个自己配合清掉一间房 |
+| 0205 | seven-between-us | Seven Between Us / 弾はぜんぶで七つ / 一共只有七颗 | shooter | 小 | 整条街只有七颗软木塞，打出去的谁捡到谁用：现在打，还是攥着不给别人（原来的《第六个我》和 0101、0301 都是“刚才的自己再来一遍”，换掉了） |
 | 0206 | what-to-burn | What Shall We Burn / 今夜は何を燃やす / 今晚烧什么 | horror | 中 | 雪封的山屋，三十个长夜，火不能灭；能烧的只剩家里的东西，烧掉什么就失去什么，门外的东西会来问 |
 | 0207 | walk-like-them | Walk Like Them / まねて歩け / 照他们那样走 | horror | 小 | 混在一条不是人的队伍里过街，看他们怎么停、怎么低头、怎么让路，学得像才走得过去 |
 | 0208 | until-it-looks-up | Until It Looks Up / 顔が上がるまえに / 别等他抬头 | horror | 小 | 暗房里冲洗照片，洗得越久线索越清楚，照片里的他也走得越近；用手挡光，在他抬头之前停下 |
