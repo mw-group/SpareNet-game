@@ -1098,6 +1098,7 @@ export const zh: Texts = {
   'staff.companyAddresses': '允许公司账号登录的地址',
   'staff.companyAddressesHint': '地址或网段用逗号分隔，例如 203.0.113.5、2001:db8:1:2::/64。IPv6 地址会变，请填 /64 网段。留空表示不限制。名单必须包含你当前的地址。',
   'staff.logAdded': '添加公司账号',
+  'staff.logListed': '按公司名单成为超级管理员',
   'staff.logLevel': '修改公司等级',
   'staff.logRemoved': '移除公司账号',
   'staff.chartAccounts': '账号',

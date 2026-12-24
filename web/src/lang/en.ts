@@ -1097,6 +1097,7 @@ export const en = {
   'staff.companyAddresses': 'Addresses company accounts may come from',
   'staff.companyAddressesHint': 'Addresses or networks separated by commas, such as 203.0.113.5 or 2001:db8:1:2::/64. IPv6 addresses change, so list the /64 network. Empty means any address. The list must contain the address you are on.',
   'staff.logAdded': 'Company account added',
+  'staff.logListed': 'Super admin from the company list',
   'staff.logLevel': 'Company level changed',
   'staff.logRemoved': 'Company account removed',
   'staff.chartAccounts': 'Accounts',

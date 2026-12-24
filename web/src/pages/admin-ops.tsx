@@ -248,6 +248,7 @@ function actionName(action: string, t: T): string {
     case 'prompt_unmarked': return t('adminOps.promptMarkRemoved');
     case 'job_failed': return t('adminOps.jobFailed');
     case 'admin_add': return t('staff.logAdded');
+    case 'admin_listed': return t('staff.logListed');
     case 'admin_level': return t('staff.logLevel');
     case 'admin_remove': return t('staff.logRemoved');
     default: return action;

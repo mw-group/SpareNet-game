@@ -792,3 +792,25 @@ test('company accounts can be tied to the company addresses; the list cannot shu
   assert.equal((await call('GET', '/api/admin/overview', undefined, boss, from('198.51.101.1'))).status, 401);
   assert.equal((await call('POST', '/api/admin/settings', { values: { admin_ips: '198.51.100.0/2' } }, boss, from('198.51.100.1'))).status, 400);
 });
+
+test('a listed address is a super admin from its first sign-in', async () => {
+  const { db, call, login } = await world({ superAdmins: ['boss@dev.local', 'player@dev.local', 'nova@dev.local'] });
+  // A new account.
+  const boss = await login('boss@dev.local');
+  const me = (await call('GET', '/api/me', undefined, boss)).body;
+  assert.equal(me.user.role, 'admin');
+  assert.equal(me.user.level, 'super');
+  assert.equal((await call('GET', '/api/admin/admins', undefined, boss)).status, 200);
+  // An account that existed as a player.
+  const player = await login('player@dev.local');
+  assert.equal((await call('GET', '/api/me', undefined, player)).body.user.level, 'super');
+  // A creator keeps its account as it is.
+  const nova = await login('nova@dev.local');
+  assert.equal((await call('GET', '/api/me', undefined, nova)).body.user.role, 'creator');
+  // Nobody else is touched.
+  const other = await login('other@dev.local');
+  assert.equal((await call('GET', '/api/me', undefined, other)).body.user.role, 'player');
+  // A suspended listed account stays out.
+  await db.run(`update users set banned_at = '2026-01-01' where email = 'boss@dev.local'`);
+  assert.equal((await call('POST', '/api/auth/dev-login', { email: 'boss@dev.local' })).status, 403);
+});

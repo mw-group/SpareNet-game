@@ -1098,6 +1098,7 @@ export const ja: Texts = {
   'staff.companyAddresses': '会社アカウントを許可するアドレス',
   'staff.companyAddressesHint': 'アドレスまたはネットワークをカンマ区切りで（例 203.0.113.5、2001:db8:1:2::/64）。IPv6 は変わるので /64 のネットワークで書きます。空欄はどこからでも可。いまのアドレスを含めてください。',
   'staff.logAdded': '会社アカウント追加',
+  'staff.logListed': '会社リストによるスーパー管理者',
   'staff.logLevel': '会社レベル変更',
   'staff.logRemoved': '会社アカウント削除',
   'staff.chartAccounts': 'アカウント',

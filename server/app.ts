@@ -3,6 +3,7 @@
 
 import type { Db, Row, Value } from './db.ts';
 import { CATEGORIES, cleanTags, packTags, unpackTags, type Category } from './taxonomy.ts';
+import { SUPER_ADMINS } from './config.ts';
 
 export interface Deps {
   db: Db;
@@ -10,6 +11,8 @@ export interface Deps {
   verifyAccount?: (token: string) => Promise<{ id: string; email: string; name: string } | null>;
   /** Address and publishable key of the account system, handed to the browser so it can show the sign-in form. */
   accounts?: { url: string; key: string };
+  /** E-mail addresses that are super admins from their first sign-in on. Defaults to the list in config.ts. */
+  superAdmins?: string[];
   /** Development only: sign in by e-mail alone, without the account system. Never set in production. */
   devLogin?: boolean;
   /** Two-letter country of the caller, when the platform knows it. */
@@ -394,7 +397,14 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   };
   /** Find the local user for an account, creating it on first sign-in. */
   const enter = async (account: { id: string; email: string; name: string }) => {
-    const known = await db.get<User>(`select id, email, name, role, banned_at from users where id = ?`, account.id);
+    let known = await db.get<User>(`select id, email, name, role, admin_level, banned_at from users where id = ?`, account.id);
+    // A listed address is a super admin. A creator keeps its games and credit, so it is left as it is.
+    const listed = (deps.superAdmins ?? SUPER_ADMINS).includes(account.email.toLowerCase());
+    if (known && listed && !known.banned_at && known.role !== 'creator' && (known.role !== 'admin' || known.admin_level)) {
+      await db.run(`update users set role = 'admin', admin_level = null where id = ?`, known.id);
+      await record('admin_listed', known.id, '', known.id);
+      known = { ...known, role: 'admin', admin_level: null };
+    }
     if (known) {
       need(!known.banned_at, 403, 'banned', 'This account has been suspended.');
       need(known.role !== 'admin' || await adminIpOk(), 403, 'admin_ip', 'Company accounts can only sign in from the company network.');
@@ -404,6 +414,11 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     need(!country || !SIGNUP_BLOCKED.has(country), 403, 'region', 'Sign-up is not available in your region yet. You can still play every game.');
     await db.run(`insert into users(id, email, name, role, country, created_at) values (?, ?, ?, 'player', ?, ?)`, account.id, account.email, account.name || account.email.split('@')[0], country, now);
     await record('sign_up', account.id, country ?? '', account.id);
+    if (listed) {
+      need(await adminIpOk(), 403, 'admin_ip', 'Company accounts can only sign in from the company network.');
+      await db.run(`update users set role = 'admin', admin_level = null where id = ?`, account.id);
+      await record('admin_listed', account.id, '', account.id);
+    }
     return (await db.get<User>(`select id, email, name, role, banned_at from users where id = ?`, account.id))!;
   };
   /** Allow `max` calls of one kind per caller in each window. Callers we cannot tell apart are not limited. */
