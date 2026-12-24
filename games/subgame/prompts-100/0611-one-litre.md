@@ -152,7 +152,7 @@
 | 没过 | 油没了，搭一段车回去 | ガス欠。乗せてもらって帰ろう | Dry. Someone gave you a lift home |
 | 再来 | 再加一升 | もう一リットル | Another litre |
 
-- 老康：“别踩，再等等。……好，过去了。”／「まだ踏むな。……ほら、越えた。」／"Not yet. Wait for it. There, she's over."；“刹车不要钱？那是你刚烧的油。”／「ブレーキはタダじゃない。さっきのガソリンだ。」／"Brakes aren't free. That's petrol you just burned."；“你爸在这儿总要停一回。”／「お前の父さんは、ここで必ず止まった。」／"Your dad always stalled right here."
+- 老康：“别踩，再等一下。……好，过去了。”／「まだ踏むな。……ほら、越えた。」／"Not yet. Wait for it. There, she's over."；“刹车不要钱？那是你刚烧的油。”／「ブレーキはタダじゃない。さっきのガソリンだ。」／"Brakes aren't free. That's petrol you just burned."；“你爸在这儿总要停一回。”／「お前の父さんは、ここで必ず止まった。」／"Your dad always stalled right here."
 - 秦老师傅：“我不快。我就是没停过。”／「速くはない。止まらんだけだ。」／"I'm not fast. I just don't stop."；“坡是借给你的，下去就还你。”／「坂は預けるもんだ。下りで返ってくる。」／"A hill's a savings bank. You get it back going down."；“今天你比我省。明天再说。”／「今日は負けた。明日はわからん。」／"You beat me today. Ask me again tomorrow."
 - 小冯：“我先到了！……油呢？”／「一番乗り！……あれ、ガソリンは？」／"First! ...Where's my petrol?"；“坡底那个牌子是昨天才有的吧？”／「あの標識、昨日はなかったよね？」／"That sign wasn't there yesterday, was it?"；“分我十毫升。五毫升。”／「10ミリだけ分けて。5ミリでいい。」／"Lend me ten mil. Five."
 
