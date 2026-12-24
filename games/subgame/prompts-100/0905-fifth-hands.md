@@ -13,18 +13,18 @@
     { "stage": 1, "minutes": 14, "power": 160, "challenge": 103, "income": 4, "spend": 4, "new": "一年十二个月，每月一件事；种下第一棵树" },
     { "stage": 2, "minutes": 26, "power": 170, "challenge": 116, "income": 4, "spend": 4, "new": "滚石走得快，箭要先给它" },
     { "stage": 3, "minutes": 40, "power": 180, "challenge": 120, "income": 4, "spend": 4, "new": "头一个冬天；选一个孩子接手" },
-    { "stage": 4, "minutes": 54, "power": 400, "challenge": 260, "income": 4, "spend": 4, "new": "二十五年后：上一代的树长到齐腰，教过的手艺还在" },
-    { "stage": 5, "minutes": 66, "power": 400, "challenge": 269, "income": 4, "spend": 4, "new": "手艺带着孩子的脾气，变了样" },
-    { "stage": 6, "minutes": 80, "power": 400, "challenge": 272, "income": 4, "spend": 4, "new": "驮碑：背着刻字的石头，字可以读" },
-    { "stage": 7, "minutes": 94, "power": 580, "challenge": 379, "income": 4, "spend": 4, "new": "蜂子满坡，树能挡住整条路" },
-    { "stage": 8, "minutes": 107, "power": 580, "challenge": 381, "income": 4, "spend": 4, "new": "忘了的手艺可以从碑上重新学" },
-    { "stage": 9, "minutes": 122, "power": 580, "challenge": 410, "income": 4, "spend": 4, "new": "三条路同时来人" },
-    { "stage": 10, "minutes": 136, "power": 730, "challenge": 474, "income": 4, "spend": 4, "new": "大树可以砍，换一年的木料，也可以留给孙子" },
-    { "stage": 11, "minutes": 149, "power": 730, "challenge": 521, "income": 4, "spend": 4, "new": "滚石成群，专门绕开树" },
-    { "stage": 12, "minutes": 165, "power": 730, "challenge": 522, "income": 4, "spend": 4, "new": "翻山来了，两回合走一步，锣赶不动" },
-    { "stage": 13, "minutes": 180, "power": 830, "challenge": 556, "income": 4, "spend": 4, "new": "第五代读得懂所有的碑" },
-    { "stage": 14, "minutes": 194, "power": 830, "challenge": 558, "income": 4, "spend": 4, "new": "可以拆掉一条路上的东西，把路让出来" },
-    { "stage": 15, "minutes": 215, "power": 830, "challenge": 620, "income": 4, "spend": 4, "new": "最后一冬：两座翻山，守住还是让路" }
+    { "stage": 4, "minutes": 54, "power": 400, "challenge": 260, "income": 5, "spend": 5, "new": "二十五年后：上一代的树长到齐腰，教过的手艺还在" },
+    { "stage": 5, "minutes": 66, "power": 400, "challenge": 269, "income": 5, "spend": 5, "new": "手艺带着孩子的脾气，变了样" },
+    { "stage": 6, "minutes": 80, "power": 400, "challenge": 272, "income": 5, "spend": 5, "new": "驮碑：背着刻字的石头，字可以读" },
+    { "stage": 7, "minutes": 94, "power": 580, "challenge": 379, "income": 5, "spend": 5, "new": "蜂子满坡，树能挡住整条路" },
+    { "stage": 8, "minutes": 107, "power": 580, "challenge": 381, "income": 5, "spend": 5, "new": "忘了的手艺可以从碑上重新学" },
+    { "stage": 9, "minutes": 122, "power": 580, "challenge": 410, "income": 5, "spend": 5, "new": "三条路同时来人" },
+    { "stage": 10, "minutes": 136, "power": 730, "challenge": 474, "income": 5, "spend": 5, "new": "大树可以砍，换一年的木料，也可以留给孙子" },
+    { "stage": 11, "minutes": 149, "power": 730, "challenge": 521, "income": 5, "spend": 5, "new": "滚石成群，专门绕开树" },
+    { "stage": 12, "minutes": 165, "power": 730, "challenge": 522, "income": 5, "spend": 5, "new": "翻山来了，两回合走一步，锣赶不动" },
+    { "stage": 13, "minutes": 180, "power": 830, "challenge": 556, "income": 5, "spend": 5, "new": "第五代读得懂所有的碑" },
+    { "stage": 14, "minutes": 194, "power": 830, "challenge": 558, "income": 5, "spend": 5, "new": "可以拆掉一条路上的东西，把路让出来" },
+    { "stage": 15, "minutes": 215, "power": 830, "challenge": 620, "income": 5, "spend": 5, "new": "最后一冬：两座翻山，守住还是让路" }
   ]
 }
 ```
@@ -72,7 +72,7 @@
 3. 收拾（约 1 分钟）：读新来的碑，修或不修。
 4. 冬天那场之后，在两个孩子里选一个接手，写一句话留给他。翻过二十五年：树长高、墙塌掉一些、路边多出或少了几间屋，约 30 秒，不能跳得太快，因为这是全作最重要的一段画面。
 
-屋子倒光，那一季提前结束，石人穿村而过。人都躲进了地窖，没有人受伤。下一代少一次帮工，仅此而已。
+屋子倒光，那一季提前结束，石人穿村而过。人都躲进了地窖，没有人受伤。下一代少一两个帮工月，仅此而已。
 
 ### 内容清单
 
@@ -163,7 +163,7 @@
 
 ### 数据设计
 
-**月份**：每代 12 个月，每季 4 个；上一代三场守路倒的屋子一共不超过 10 间，来年开春多 1 个帮工月。曲线里的收入和花费就是月份，一个月做一件，不能存。
+**月份**：每代 12 个月，每季 4 个；上一代三场守路剩下的屋子加起来每满 10 间，下一代多 1 个帮工月，最多 3 个，三季各添一个。曲线里的收入和花费就是月份，一个月做一件，不能存。
 
 **传手艺**
 
@@ -189,7 +189,7 @@
 | 最后一冬剩几间 | 9.8 | 7.0 | 4.3 |
 | 最后一冬守不住的比例 | 0% | 11% | 30% |
 
-守不住最后一冬的，从秋天之后重过四个月再打，平均再试一次就过，所以三种人都看得到结尾。帮工月、脾气、砍树和让路这几样没有放进模拟，做的时候要补上，尤其是“急”的头三回合。
+守不住最后一冬的，从秋天之后重过四个月再打，平均再试一次就过，所以三种人都看得到结尾。脾气、砍树和让路这几样没有放进模拟，做的时候要补上，尤其是“急”的头三回合。
 
 ### 难度怎样上升
 
