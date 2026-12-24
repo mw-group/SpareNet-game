@@ -3,7 +3,7 @@ import type { Actor, Ctx } from '../../../engine/api/core';
 import { CELL, CREAM, forget, GOLD, H, HUE, INK, PALE, W as WIDE } from './art';
 import { clamp, easeBoth, easeOut, Stage } from './kit';
 import { LEVELS } from './levels';
-import { closed, kindsOf, solve, spent, step, TURN, walk, type Level, type Walk } from './rules';
+import { closed, encode, kindsOf, solve, spent, step, TURN, walk, type Level, type Walk } from './rules';
 import { hear, stride } from './sounds';
 import { PEOPLE, PLACES, say, TALK, W } from './words';
 
@@ -30,8 +30,8 @@ export function carrying(ctx: Ctx, s: Stage, pick: (x: number, y: number) => [st
 export const langOf = (ctx: Ctx): number => { const l = ctx.platform.lang.slice(0, 2); return l === 'ja' ? 1 : l === 'zh' ? 2 : 0; };
 export const best = (ctx: Ctx): Record<string, number> => ctx.save.get<Record<string, number>>('best', {});
 
-interface Kept { marks: number[]; other: number[] | null; fails: number; tips: number }
-const ALL = 9, FAR = 18, DRAFT = 27;
+interface Kept { marks: number[]; other: number[] | null; fails: number; tips: number; map?: string }
+const ALL = 9, FAR = 15, DRAFT = 24;
 
 class Play {
   readonly s: Stage;
@@ -69,7 +69,7 @@ class Play {
     const s = this.s = new Stage(ctx), l = this.level = order.level, n = l.walkers.length;
     s.menu = false;
     this.no = closed(l);
-    const kept = ctx.save.get<Kept | null>('at-' + order.id, null);
+    const found = ctx.save.get<Kept | null>('at-' + order.id, null), kept = found?.map === encode(l) ? found : null; // A sheet begun on an older form of this map is not used.
     this.marks = kept?.marks ?? l.marks.slice(); this.other = kept?.other ?? null; this.fails = kept?.fails ?? 0; this.tips = kept?.tips ?? 0;
     s.pic('ground', 0, 0, L.back);
     s.pic('sheet', 0, MID, L.sheet);
@@ -124,7 +124,7 @@ class Play {
     ctx.platform.event('level_start', { level: order.id });
   }
   private say(key: string, ...v: (string | number)[]): string { return say(W[key], this.s.lang, ...v); }
-  private keep(): void { this.ctx.save.set('at-' + this.order.id, { marks: this.marks, other: this.other, fails: this.fails, tips: this.tips } as Kept); }
+  private keep(): void { this.ctx.save.set('at-' + this.order.id, { marks: this.marks, other: this.other, fails: this.fails, tips: this.tips, map: encode(this.level) } as Kept); }
 
   // ───────── The screen ─────────
 
@@ -202,7 +202,7 @@ class Play {
   }
   private greet(): void {
     const m = this.order.map, h = W['h' + m], l = this.level;
-    if (h && !this.fails) { const who = ({ 2: 1, 16: 2, 22: 3, 23: 4 } as Record<number, number>)[m]; this.speak(who ?? (m < 2 ? 0 : -1), say(h, this.s.lang)); return; }
+    if (h && !this.fails) { const who = ({ 2: 1, 12: 2, 18: 3, 21: 4 } as Record<number, number>)[m]; this.speak(who ?? (m < 2 ? 0 : -1), say(h, this.s.lang)); return; }
     const w = l.walkers[(Math.max(m, 0) + this.fails) % l.walkers.length].who;
     this.speak(w, say(TALK[w][(Math.max(m, 0) * 2 + this.fails) % 5], this.s.lang));
   }
@@ -361,9 +361,9 @@ class Play {
       for (let i = 0; i < 2; i++) s.pic(i < got ? 'stamp' : 'nostamp', -308 + i * 54, top - 64, T, 1.1);
       const y = -500, next = m >= 0 && m < 35 ? m + 1 : -1;
       if (next > 0) s.button(0, y, 430, 98, this.say('next'), T, 'next', () => { void ctx.platform.ads.break().then(() => ctx.goto('play', orderOf(ctx, next))); }, { look: 'primary', size: 40, first: true });
-      else s.button(0, y, 430, 98, this.say(m === 35 ? 'toCountry' : 'back'), T, 'next', () => ctx.goto(order.back), { look: 'primary', size: 38, first: true });
-      s.button(-166, -598, 300, 72, this.say('again'), T, 'again2', () => ctx.goto('play', order), { size: 26 });
-      s.button(166, -598, 300, 72, this.say(m >= 0 ? 'toCountry' : 'back'), T, 'country', () => ctx.goto(order.back), { size: 26, back: true });
+      else s.button(0, y, 430, 98, this.say(m === 35 ? 'toCountry' : 'back'), T, 'next', () => ctx.goto(order.back), { look: 'primary', size: 38, first: true, back: true });
+      s.button(next > 0 ? -166 : 0, -598, 300, 72, this.say('again'), T, 'again2', () => ctx.goto('play', order), { size: 26 });
+      if (next > 0) s.button(166, -598, 300, 72, this.say('toCountry'), T, 'country', () => ctx.goto(order.back), { size: 26, back: true });
       const mine = s.sheet.actors.slice(all0), ys = mine.map((a) => a.y);
       void s.run(0.35, (k) => mine.forEach((a, i) => { if (a.alive) a.y = ys[i] - 300 * (1 - easeOut(k)); }));
       const z = sealed.scaleX; void s.run(0.25, (k) => { if (sealed.alive) sealed.scaleX = sealed.scaleY = z * (1.6 - 0.6 * easeOut(k)); }, 0.35).then(() => hear(ctx, 'stamp', { volume: 0.7 }));
