@@ -107,7 +107,9 @@
     232,
     160
    ],
-   "prompt": "The same dog barking. Only this object, no people, no scenery."
+   "prompt": "The same dog barking. Only this object, no people, no scenery.",
+   "ref": "dog",
+   "refUse": "cast"
   },
   {
    "name": "dog-sleep",
@@ -116,7 +118,9 @@
     232,
     160
    ],
-   "prompt": "The same dog asleep on its red blanket. Only this object, no people, no scenery."
+   "prompt": "The same dog asleep on its red blanket. Only this object, no people, no scenery.",
+   "ref": "dog",
+   "refUse": "cast"
   },
   {
    "name": "cat",
@@ -134,7 +138,9 @@
     168,
     140
    ],
-   "prompt": "The same cat lying asleep. Only this object, no people, no scenery."
+   "prompt": "The same cat lying asleep. Only this object, no people, no scenery.",
+   "ref": "cat",
+   "refUse": "cast"
   },
   {
    "name": "bird",
@@ -278,7 +284,9 @@
     260,
     80
    ],
-   "prompt": "The same wooden lasts, fallen over the floor. Only this object, no people, no scenery."
+   "prompt": "The same wooden lasts, fallen over the floor. Only this object, no people, no scenery.",
+   "ref": "lasts",
+   "refUse": "cast"
   },
   {
    "name": "sensor",
@@ -296,7 +304,9 @@
     100,
     140
    ],
-   "prompt": "The same lamp, lit. Only this object, no people, no scenery."
+   "prompt": "The same lamp, lit. Only this object, no people, no scenery.",
+   "ref": "sensor",
+   "refUse": "same"
   },
   {
    "name": "tallclock",
@@ -2240,7 +2250,8 @@
     1200,
     900
    ],
-   "prompt": "A boy in grey with a long orange scarf walks over red roof tiles in front of an enormous cream moon, bent under a sack three times his size, out of which an umbrella, a kettle and an alarm clock look. Navy night, a few lit windows far below. Flat colours, thick midnight outline. No text."
+   "prompt": "A boy in grey with a long orange scarf walks over red roof tiles in front of an enormous cream moon, bent under a sack three times his size, out of which an umbrella, a kettle and an alarm clock look. Navy night, a few lit windows far below. Flat colours, thick midnight outline. No text.",
+   "transparent": false
   }
  ]
 }

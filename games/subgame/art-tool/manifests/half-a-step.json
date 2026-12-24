@@ -26,7 +26,9 @@
     300,
     420
    ],
-   "prompt": "The same tag, dark, turned to its back. Only this object, no people, no scenery."
+   "prompt": "The same tag, dark, turned to its back. Only this object, no people, no scenery.",
+   "ref": "tag",
+   "refUse": "same"
   },
   {
    "name": "seal",
@@ -116,7 +118,9 @@
     540,
     580
    ],
-   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it stands ready, front foot half a step ahead, both hands together in front of the belt as if holding a sword that rises forward at thirty degrees. Only this object, no people, no scenery."
+   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it stands ready, front foot half a step ahead, both hands together in front of the belt as if holding a sword that rises forward at thirty degrees. Only this object, no people, no scenery.",
+   "ref": "me-ready",
+   "refUse": "same"
   },
   {
    "name": "me-in",
@@ -143,7 +147,9 @@
     540,
     580
    ],
-   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it slides forward half a step, weight on the front foot. Only this object, no people, no scenery."
+   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it slides forward half a step, weight on the front foot. Only this object, no people, no scenery.",
+   "ref": "me-in",
+   "refUse": "same"
   },
   {
    "name": "me-out",
@@ -170,7 +176,9 @@
     540,
     580
    ],
-   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it slides back half a step, upper body drawn back. Only this object, no people, no scenery."
+   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it slides back half a step, upper body drawn back. Only this object, no people, no scenery.",
+   "ref": "me-out",
+   "refUse": "same"
   },
   {
    "name": "me-lift",
@@ -197,7 +205,9 @@
     540,
     580
    ],
-   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it both hands high above the head, shoulder up, about to strike. Only this object, no people, no scenery."
+   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it both hands high above the head, shoulder up, about to strike. Only this object, no people, no scenery.",
+   "ref": "me-lift",
+   "refUse": "same"
   },
   {
    "name": "me-fake",
@@ -224,7 +234,9 @@
     540,
     580
    ],
-   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it hands lifted only as high as the forehead, a little lower than for a real strike. Only this object, no people, no scenery."
+   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it hands lifted only as high as the forehead, a little lower than for a real strike. Only this object, no people, no scenery.",
+   "ref": "me-fake",
+   "refUse": "same"
   },
   {
    "name": "me-strike",
@@ -251,7 +263,9 @@
     540,
     580
    ],
-   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it in a deep lunge, both arms stretched forward at shoulder height. Only this object, no people, no scenery."
+   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it in a deep lunge, both arms stretched forward at shoulder height. Only this object, no people, no scenery.",
+   "ref": "me-strike",
+   "refUse": "same"
   },
   {
    "name": "me-miss",
@@ -278,7 +292,9 @@
     540,
     580
    ],
-   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it after a strike that fell short: deep lunge, hands low, surprised. Only this object, no people, no scenery."
+   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it after a strike that fell short: deep lunge, hands low, surprised. Only this object, no people, no scenery.",
+   "ref": "me-miss",
+   "refUse": "same"
   },
   {
    "name": "me-cross",
@@ -305,7 +321,9 @@
     540,
     580
    ],
-   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it presses forward with the hands at chest height. Only this object, no people, no scenery."
+   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it presses forward with the hands at chest height. Only this object, no people, no scenery.",
+   "ref": "me-cross",
+   "refUse": "same"
   },
   {
    "name": "me-stumble",
@@ -332,7 +350,9 @@
     540,
     580
    ],
-   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it falls forward after pressing against nothing. Only this object, no people, no scenery."
+   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it falls forward after pressing against nothing. Only this object, no people, no scenery.",
+   "ref": "me-stumble",
+   "refUse": "same"
   },
   {
    "name": "me-hit",
@@ -359,7 +379,9 @@
     540,
     580
    ],
-   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it is touched on the shoulder and leans back, hands low; not hurt, only surprised. Only this object, no people, no scenery."
+   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it is touched on the shoulder and leans back, hands low; not hurt, only surprised. Only this object, no people, no scenery.",
+   "ref": "me-hit",
+   "refUse": "same"
   },
   {
    "name": "me-bow",
@@ -386,7 +408,9 @@
     540,
     580
    ],
-   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it bows politely, feet together, hands low at the side. Only this object, no people, no scenery."
+   "prompt": "The same black body in a robe that reaches the floor and hides the feet; it bows politely, feet together, hands low at the side. Only this object, no people, no scenery.",
+   "ref": "me-bow",
+   "refUse": "same"
   },
   {
    "name": "head-1",
@@ -674,7 +698,8 @@
     1280,
     530
    ],
-   "prompt": "Wide picture behind a fight, calm in the middle where the two stand: a river in the early morning, reeds at both sides, a pale sun, everything in one teal green. The lowest tenth is hidden by the floor. The whole picture is filled to its edges, no people, no text."
+   "prompt": "Wide picture behind a fight, calm in the middle where the two stand: a river in the early morning, reeds at both sides, a pale sun, everything in one teal green. The lowest tenth is hidden by the floor. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "hall1",
@@ -683,7 +708,8 @@
     1280,
     530
    ],
-   "prompt": "Wide picture behind a fight, calm in the middle where the two stand: a small theatre stage, vermilion curtain, paper lanterns. The lowest tenth is hidden by the floor. The whole picture is filled to its edges, no people, no text."
+   "prompt": "Wide picture behind a fight, calm in the middle where the two stand: a small theatre stage, vermilion curtain, paper lanterns. The lowest tenth is hidden by the floor. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "hall2",
@@ -692,7 +718,8 @@
     1280,
     530
    ],
-   "prompt": "Wide picture behind a fight, calm in the middle where the two stand: a winter day behind an open hall, snow, one dark tree at each side, one ice blue. The lowest tenth is hidden by the floor. The whole picture is filled to its edges, no people, no text."
+   "prompt": "Wide picture behind a fight, calm in the middle where the two stand: a winter day behind an open hall, snow, one dark tree at each side, one ice blue. The lowest tenth is hidden by the floor. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "hall3",
@@ -701,7 +728,8 @@
     1280,
     530
    ],
-   "prompt": "Wide picture behind a fight, calm in the middle where the two stand: a long corridor at night with a row of paper lamps, one amber. The lowest tenth is hidden by the floor. The whole picture is filled to its edges, no people, no text."
+   "prompt": "Wide picture behind a fight, calm in the middle where the two stand: a long corridor at night with a row of paper lamps, one amber. The lowest tenth is hidden by the floor. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "hall4",
@@ -710,7 +738,8 @@
     1280,
     530
    ],
-   "prompt": "Wide picture behind a fight, calm in the middle where the two stand: mountains one behind the other at dusk, a huge pale moon, one violet. The lowest tenth is hidden by the floor. The whole picture is filled to its edges, no people, no text."
+   "prompt": "Wide picture behind a fight, calm in the middle where the two stand: mountains one behind the other at dusk, a huge pale moon, one violet. The lowest tenth is hidden by the floor. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "k-breath",
@@ -791,7 +820,8 @@
     1200,
     900
    ],
-   "prompt": "Colour woodcut poster: on vermilion red before a huge yellow sun a young person in white with a blue head band and an old teacher in black with a white beard face each other on a wooden floor of light and dark boards, two bamboo swords whose tips almost touch. Between the tips a gap as wide as a finger. Large empty red at the top for a title. No text."
+   "prompt": "Colour woodcut poster: on vermilion red before a huge yellow sun a young person in white with a blue head band and an old teacher in black with a white beard face each other on a wooden floor of light and dark boards, two bamboo swords whose tips almost touch. Between the tips a gap as wide as a finger. Large empty red at the top for a title. No text.",
+   "transparent": false
   }
  ]
 }

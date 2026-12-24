@@ -71,7 +71,9 @@
     128,
     128
    ],
-   "prompt": "The same star, only its pencil line. Only this object, no people, no scenery."
+   "prompt": "The same star, only its pencil line. Only this object, no people, no scenery.",
+   "ref": "star",
+   "refUse": "same"
   },
   {
    "name": "sheet",
@@ -98,7 +100,9 @@
     220,
     160
    ],
-   "prompt": "The same goose, wings down. Only this object, no people, no scenery."
+   "prompt": "The same goose, wings down. Only this object, no people, no scenery.",
+   "ref": "goose",
+   "refUse": "same"
   },
   {
    "name": "finger",
@@ -125,7 +129,8 @@
     1600,
     900
    ],
-   "prompt": "The whole sky of spring: pale green, pink. Very calm wash, light in the middle, so that lines and pictures can stand in front of it. No sun, no ground. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The whole sky of spring: pale green, pink. Very calm wash, light in the middle, so that lines and pictures can stand in front of it. No sun, no ground. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "land0",
@@ -170,7 +175,8 @@
     1600,
     900
    ],
-   "prompt": "The whole sky of summer: bright blue, deep green. Very calm wash, light in the middle, so that lines and pictures can stand in front of it. No sun, no ground. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The whole sky of summer: bright blue, deep green. Very calm wash, light in the middle, so that lines and pictures can stand in front of it. No sun, no ground. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "land1",
@@ -215,7 +221,8 @@
     1600,
     900
    ],
-   "prompt": "The whole sky of autumn: orange grey, straw. Very calm wash, light in the middle, so that lines and pictures can stand in front of it. No sun, no ground. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The whole sky of autumn: orange grey, straw. Very calm wash, light in the middle, so that lines and pictures can stand in front of it. No sun, no ground. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "land2",
@@ -260,7 +267,8 @@
     1600,
     900
    ],
-   "prompt": "The whole sky of winter: white, blue grey, pale rose. Very calm wash, light in the middle, so that lines and pictures can stand in front of it. No sun, no ground. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The whole sky of winter: white, blue grey, pale rose. Very calm wash, light in the middle, so that lines and pictures can stand in front of it. No sun, no ground. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "land3",
@@ -1529,7 +1537,8 @@
     1200,
     900
    ],
-   "prompt": "A child stands small on a green hill at the lower left and holds a string that rises across the whole picture to a red and paper white diamond kite. The red line that the kite has flown goes up and down through the sky like a melody and turns into the outline of hills, a tree and a sun. Watercolour and pencil, pale spring colours, much air. No text."
+   "prompt": "A child stands small on a green hill at the lower left and holds a string that rises across the whole picture to a red and paper white diamond kite. The red line that the kite has flown goes up and down through the sky like a melody and turns into the outline of hills, a tree and a sun. Watercolour and pencil, pale spring colours, much air. No text.",
+   "transparent": false
   }
  ]
 }

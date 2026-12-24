@@ -17,7 +17,9 @@
     280,
     460
    ],
-   "prompt": "The same guest from the FRONT, waiting politely: short dark hair and round glasses, red coat, cream scarf with a red check. Only this object, no people, no scenery."
+   "prompt": "The same guest from the FRONT, waiting politely: short dark hair and round glasses, red coat, cream scarf with a red check. Only this object, no people, no scenery.",
+   "ref": "b-R0",
+   "refUse": "cast"
   },
   {
    "name": "b-R1",
@@ -35,7 +37,9 @@
     280,
     460
    ],
-   "prompt": "The same guest from the FRONT, waiting politely: long dark straight hair, brown skin, red coat, cream scarf with a red check. Only this object, no people, no scenery."
+   "prompt": "The same guest from the FRONT, waiting politely: long dark straight hair, brown skin, red coat, cream scarf with a red check. Only this object, no people, no scenery.",
+   "ref": "b-R1",
+   "refUse": "cast"
   },
   {
    "name": "b-R2",
@@ -53,7 +57,9 @@
     280,
     460
    ],
-   "prompt": "The same guest from the FRONT, waiting politely: ginger hair in a high bun, red coat, cream scarf with a red check. Only this object, no people, no scenery."
+   "prompt": "The same guest from the FRONT, waiting politely: ginger hair in a high bun, red coat, cream scarf with a red check. Only this object, no people, no scenery.",
+   "ref": "b-R2",
+   "refUse": "cast"
   },
   {
    "name": "b-R3",
@@ -71,7 +77,9 @@
     280,
     460
    ],
-   "prompt": "The same guest from the FRONT, waiting politely: bald with grey hair at the sides, red coat, cream scarf with a red check. Only this object, no people, no scenery."
+   "prompt": "The same guest from the FRONT, waiting politely: bald with grey hair at the sides, red coat, cream scarf with a red check. Only this object, no people, no scenery.",
+   "ref": "b-R3",
+   "refUse": "cast"
   },
   {
    "name": "b-R4",
@@ -89,7 +97,9 @@
     280,
     460
    ],
-   "prompt": "The same guest from the FRONT, waiting politely: curly red-brown hair, red coat, cream scarf with a red check. Only this object, no people, no scenery."
+   "prompt": "The same guest from the FRONT, waiting politely: curly red-brown hair, red coat, cream scarf with a red check. Only this object, no people, no scenery.",
+   "ref": "b-R4",
+   "refUse": "cast"
   },
   {
    "name": "b-R5",
@@ -107,7 +117,9 @@
     280,
     460
    ],
-   "prompt": "The same guest from the FRONT, waiting politely: wavy black hair in a knot, red coat, cream scarf with a red check. Only this object, no people, no scenery."
+   "prompt": "The same guest from the FRONT, waiting politely: wavy black hair in a knot, red coat, cream scarf with a red check. Only this object, no people, no scenery.",
+   "ref": "b-R5",
+   "refUse": "cast"
   },
   {
    "name": "b-R6",
@@ -125,7 +137,9 @@
     280,
     460
    ],
-   "prompt": "The same guest from the FRONT, waiting politely: a very tall top hat with a band in the pattern of the scarf, red coat, cream scarf with a red check. Only this object, no people, no scenery."
+   "prompt": "The same guest from the FRONT, waiting politely: a very tall top hat with a band in the pattern of the scarf, red coat, cream scarf with a red check. Only this object, no people, no scenery.",
+   "ref": "b-R6",
+   "refUse": "cast"
   },
   {
    "name": "b-R7",
@@ -143,7 +157,9 @@
     280,
     460
    ],
-   "prompt": "The same guest from the FRONT, waiting politely: a small child with two bunches of hair or a bobble cap, red coat, cream scarf with a red check. Only this object, no people, no scenery."
+   "prompt": "The same guest from the FRONT, waiting politely: a small child with two bunches of hair or a bobble cap, red coat, cream scarf with a red check. Only this object, no people, no scenery.",
+   "ref": "b-R7",
+   "refUse": "cast"
   },
   {
    "name": "knot-R",
@@ -179,7 +195,9 @@
     280,
     460
    ],
-   "prompt": "The same guest from the FRONT, waiting politely: short dark hair and round glasses, blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery."
+   "prompt": "The same guest from the FRONT, waiting politely: short dark hair and round glasses, blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery.",
+   "ref": "b-B0",
+   "refUse": "cast"
   },
   {
    "name": "b-B1",
@@ -197,7 +215,9 @@
     280,
     460
    ],
-   "prompt": "The same guest from the FRONT, waiting politely: long dark straight hair, brown skin, blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery."
+   "prompt": "The same guest from the FRONT, waiting politely: long dark straight hair, brown skin, blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery.",
+   "ref": "b-B1",
+   "refUse": "cast"
   },
   {
    "name": "b-B2",
@@ -215,7 +235,9 @@
     280,
     460
    ],
-   "prompt": "The same guest from the FRONT, waiting politely: ginger hair in a high bun, blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery."
+   "prompt": "The same guest from the FRONT, waiting politely: ginger hair in a high bun, blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery.",
+   "ref": "b-B2",
+   "refUse": "cast"
   },
   {
    "name": "b-B3",
@@ -233,7 +255,9 @@
     280,
     460
    ],
-   "prompt": "The same guest from the FRONT, waiting politely: bald with grey hair at the sides, blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery."
+   "prompt": "The same guest from the FRONT, waiting politely: bald with grey hair at the sides, blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery.",
+   "ref": "b-B3",
+   "refUse": "cast"
   },
   {
    "name": "b-B4",
@@ -251,7 +275,9 @@
     280,
     460
    ],
-   "prompt": "The same guest from the FRONT, waiting politely: curly red-brown hair, blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery."
+   "prompt": "The same guest from the FRONT, waiting politely: curly red-brown hair, blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery.",
+   "ref": "b-B4",
+   "refUse": "cast"
   },
   {
    "name": "b-B5",
@@ -269,7 +295,9 @@
     280,
     460
    ],
-   "prompt": "The same guest from the FRONT, waiting politely: wavy black hair in a knot, blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery."
+   "prompt": "The same guest from the FRONT, waiting politely: wavy black hair in a knot, blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery.",
+   "ref": "b-B5",
+   "refUse": "cast"
   },
   {
    "name": "b-B6",
@@ -287,7 +315,9 @@
     280,
     460
    ],
-   "prompt": "The same guest from the FRONT, waiting politely: a very tall top hat with a band in the pattern of the scarf, blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery."
+   "prompt": "The same guest from the FRONT, waiting politely: a very tall top hat with a band in the pattern of the scarf, blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery.",
+   "ref": "b-B6",
+   "refUse": "cast"
   },
   {
    "name": "b-B7",
@@ -305,7 +335,9 @@
     280,
     460
    ],
-   "prompt": "The same guest from the FRONT, waiting politely: a small child with two bunches of hair or a bobble cap, blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery."
+   "prompt": "The same guest from the FRONT, waiting politely: a small child with two bunches of hair or a bobble cap, blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery.",
+   "ref": "b-B7",
+   "refUse": "cast"
   },
   {
    "name": "knot-B",
@@ -341,7 +373,9 @@
     280,
     460
    ],
-   "prompt": "The same guest from the FRONT, waiting politely: short dark hair and round glasses, mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery."
+   "prompt": "The same guest from the FRONT, waiting politely: short dark hair and round glasses, mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery.",
+   "ref": "b-Y0",
+   "refUse": "cast"
   },
   {
    "name": "b-Y1",
@@ -359,7 +393,9 @@
     280,
     460
    ],
-   "prompt": "The same guest from the FRONT, waiting politely: long dark straight hair, brown skin, mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery."
+   "prompt": "The same guest from the FRONT, waiting politely: long dark straight hair, brown skin, mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery.",
+   "ref": "b-Y1",
+   "refUse": "cast"
   },
   {
    "name": "b-Y2",
@@ -377,7 +413,9 @@
     280,
     460
    ],
-   "prompt": "The same guest from the FRONT, waiting politely: ginger hair in a high bun, mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery."
+   "prompt": "The same guest from the FRONT, waiting politely: ginger hair in a high bun, mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery.",
+   "ref": "b-Y2",
+   "refUse": "cast"
   },
   {
    "name": "b-Y3",
@@ -395,7 +433,9 @@
     280,
     460
    ],
-   "prompt": "The same guest from the FRONT, waiting politely: bald with grey hair at the sides, mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery."
+   "prompt": "The same guest from the FRONT, waiting politely: bald with grey hair at the sides, mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery.",
+   "ref": "b-Y3",
+   "refUse": "cast"
   },
   {
    "name": "b-Y4",
@@ -413,7 +453,9 @@
     280,
     460
    ],
-   "prompt": "The same guest from the FRONT, waiting politely: curly red-brown hair, mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery."
+   "prompt": "The same guest from the FRONT, waiting politely: curly red-brown hair, mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery.",
+   "ref": "b-Y4",
+   "refUse": "cast"
   },
   {
    "name": "b-Y5",
@@ -431,7 +473,9 @@
     280,
     460
    ],
-   "prompt": "The same guest from the FRONT, waiting politely: wavy black hair in a knot, mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery."
+   "prompt": "The same guest from the FRONT, waiting politely: wavy black hair in a knot, mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery.",
+   "ref": "b-Y5",
+   "refUse": "cast"
   },
   {
    "name": "b-Y6",
@@ -449,7 +493,9 @@
     280,
     460
    ],
-   "prompt": "The same guest from the FRONT, waiting politely: a very tall top hat with a band in the pattern of the scarf, mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery."
+   "prompt": "The same guest from the FRONT, waiting politely: a very tall top hat with a band in the pattern of the scarf, mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery.",
+   "ref": "b-Y6",
+   "refUse": "cast"
   },
   {
    "name": "b-Y7",
@@ -467,7 +513,9 @@
     280,
     460
    ],
-   "prompt": "The same guest from the FRONT, waiting politely: a small child with two bunches of hair or a bobble cap, mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery."
+   "prompt": "The same guest from the FRONT, waiting politely: a small child with two bunches of hair or a bobble cap, mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery.",
+   "ref": "b-Y7",
+   "refUse": "cast"
   },
   {
    "name": "knot-Y",
@@ -521,7 +569,9 @@
     268,
     184
    ],
-   "prompt": "The same seat in bright violet with a pale edge: free for you. Only this object, no people, no scenery."
+   "prompt": "The same seat in bright violet with a pale edge: free for you. Only this object, no people, no scenery.",
+   "ref": "seat",
+   "refUse": "same"
   },
   {
    "name": "seat-R",
@@ -530,7 +580,9 @@
     268,
     184
    ],
-   "prompt": "The same seat with a cover: red coat, cream scarf with a red check. Only this object, no people, no scenery."
+   "prompt": "The same seat with a cover: red coat, cream scarf with a red check. Only this object, no people, no scenery.",
+   "ref": "seat",
+   "refUse": "same"
   },
   {
    "name": "seat-B",
@@ -539,7 +591,9 @@
     268,
     184
    ],
-   "prompt": "The same seat with a cover: blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery."
+   "prompt": "The same seat with a cover: blue coat, white scarf with blue slanting stripes. Only this object, no people, no scenery.",
+   "ref": "seat",
+   "refUse": "same"
   },
   {
    "name": "seat-Y",
@@ -548,7 +602,9 @@
     268,
     184
    ],
-   "prompt": "The same seat with a cover: mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery."
+   "prompt": "The same seat with a cover: mustard coat, yellow scarf with brown dots. Only this object, no people, no scenery.",
+   "ref": "seat",
+   "refUse": "same"
   },
   {
    "name": "seat-no",
@@ -557,7 +613,9 @@
     268,
     184
    ],
-   "prompt": "The same seat, very dark, with a crossed ribbon. Only this object, no people, no scenery."
+   "prompt": "The same seat, very dark, with a crossed ribbon. Only this object, no people, no scenery.",
+   "ref": "seat",
+   "refUse": "same"
   },
   {
    "name": "bubble",
@@ -602,7 +660,8 @@
     980,
     720
    ],
-   "prompt": "The dark plum floor of a theatre hall seen from the balcony, a faint cone of light. Calm: a hundred seats stand on it. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The dark plum floor of a theatre hall seen from the balcony, a faint cone of light. Calm: a hundred seats stand on it. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "wall",
@@ -611,7 +670,8 @@
     340,
     760
    ],
-   "prompt": "Teal wallpaper with small diamonds and one golden pipe at the left edge, tiles sideways. The whole picture is filled to its edges, no people, no text."
+   "prompt": "Teal wallpaper with small diamonds and one golden pipe at the left edge, tiles sideways. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "valance0",
@@ -1196,7 +1256,8 @@
     1200,
     900
    ],
-   "prompt": "A dark theatre hall from the balcony: three rows of round heads from behind with checked, striped and dotted scarves; in the middle an empty bright violet seat, and a woman with a red checked scarf about to sit beside two relatives who already turn to her. Red curtain with golden scallops above. Free dark ground at the top for a title. No text."
+   "prompt": "A dark theatre hall from the balcony: three rows of round heads from behind with checked, striped and dotted scarves; in the middle an empty bright violet seat, and a woman with a red checked scarf about to sit beside two relatives who already turn to her. Red curtain with golden scallops above. Free dark ground at the top for a title. No text.",
+   "transparent": false
   }
  ]
 }

@@ -80,7 +80,8 @@
     720,
     1280
    ],
-   "prompt": "Striped wallpaper, wide upright stripes in two close tints, one soft beam of sunlight falling from the upper left; mint, early morning. Calm: things stand in front of it. The whole picture is filled to its edges, no people, no text."
+   "prompt": "Striped wallpaper, wide upright stripes in two close tints, one soft beam of sunlight falling from the upper left; mint, early morning. Calm: things stand in front of it. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "wall1",
@@ -89,7 +90,8 @@
     720,
     1280
    ],
-   "prompt": "Striped wallpaper, wide upright stripes in two close tints, one soft beam of sunlight falling from the upper left; mint and lemon, forenoon. Calm: things stand in front of it. The whole picture is filled to its edges, no people, no text."
+   "prompt": "Striped wallpaper, wide upright stripes in two close tints, one soft beam of sunlight falling from the upper left; mint and lemon, forenoon. Calm: things stand in front of it. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "wall2",
@@ -98,7 +100,8 @@
     720,
     1280
    ],
-   "prompt": "Striped wallpaper, wide upright stripes in two close tints, one soft beam of sunlight falling from the upper left; peach, afternoon. Calm: things stand in front of it. The whole picture is filled to its edges, no people, no text."
+   "prompt": "Striped wallpaper, wide upright stripes in two close tints, one soft beam of sunlight falling from the upper left; peach, afternoon. Calm: things stand in front of it. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "wall3",
@@ -107,7 +110,8 @@
     720,
     1280
    ],
-   "prompt": "Striped wallpaper, wide upright stripes in two close tints, one soft beam of sunlight falling from the upper left; rose, late afternoon. Calm: things stand in front of it. The whole picture is filled to its edges, no people, no text."
+   "prompt": "Striped wallpaper, wide upright stripes in two close tints, one soft beam of sunlight falling from the upper left; rose, late afternoon. Calm: things stand in front of it. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "wall4",
@@ -116,7 +120,8 @@
     720,
     1280
    ],
-   "prompt": "Striped wallpaper, wide upright stripes in two close tints, one soft beam of sunlight falling from the upper left; dusky pink and apricot, closing time. Calm: things stand in front of it. The whole picture is filled to its edges, no people, no text."
+   "prompt": "Striped wallpaper, wide upright stripes in two close tints, one soft beam of sunlight falling from the upper left; dusky pink and apricot, closing time. Calm: things stand in front of it. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "counter",
@@ -152,7 +157,9 @@
     514,
     684
    ],
-   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text.",
+   "ref": "jar-4x5",
+   "refUse": "part"
   },
   {
    "name": "jar-4x6",
@@ -170,7 +177,9 @@
     514,
     796
    ],
-   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text.",
+   "ref": "jar-4x6",
+   "refUse": "part"
   },
   {
    "name": "jar-4x7",
@@ -188,7 +197,9 @@
     483,
     854
    ],
-   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text.",
+   "ref": "jar-4x7",
+   "refUse": "part"
   },
   {
    "name": "jar-4x8",
@@ -206,7 +217,9 @@
     431,
     854
    ],
-   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text.",
+   "ref": "jar-4x8",
+   "refUse": "part"
   },
   {
    "name": "jar-4x9",
@@ -224,7 +237,9 @@
     390,
     854
    ],
-   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text.",
+   "ref": "jar-4x9",
+   "refUse": "part"
   },
   {
    "name": "jar-5x5",
@@ -242,7 +257,9 @@
     626,
     684
    ],
-   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text.",
+   "ref": "jar-5x5",
+   "refUse": "part"
   },
   {
    "name": "jar-5x6",
@@ -260,7 +277,9 @@
     626,
     796
    ],
-   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text.",
+   "ref": "jar-5x6",
+   "refUse": "part"
   },
   {
    "name": "jar-5x7",
@@ -278,7 +297,9 @@
     587,
     854
    ],
-   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text.",
+   "ref": "jar-5x7",
+   "refUse": "part"
   },
   {
    "name": "jar-5x8",
@@ -296,7 +317,9 @@
     522,
     854
    ],
-   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text.",
+   "ref": "jar-5x8",
+   "refUse": "part"
   },
   {
    "name": "jar-5x9",
@@ -314,7 +337,9 @@
     472,
     854
    ],
-   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text.",
+   "ref": "jar-5x9",
+   "refUse": "part"
   },
   {
    "name": "jar-6x5",
@@ -332,7 +357,9 @@
     676,
     632
    ],
-   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text.",
+   "ref": "jar-6x5",
+   "refUse": "part"
   },
   {
    "name": "jar-6x6",
@@ -350,7 +377,9 @@
     676,
     734
    ],
-   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text.",
+   "ref": "jar-6x6",
+   "refUse": "part"
   },
   {
    "name": "jar-6x7",
@@ -368,7 +397,9 @@
     676,
     836
    ],
-   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text.",
+   "ref": "jar-6x7",
+   "refUse": "part"
   },
   {
    "name": "jar-6x8",
@@ -386,7 +417,9 @@
     614,
     854
    ],
-   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text.",
+   "ref": "jar-6x8",
+   "refUse": "part"
   },
   {
    "name": "jar-6x9",
@@ -404,7 +437,9 @@
     553,
     854
    ],
-   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text.",
+   "ref": "jar-6x9",
+   "refUse": "part"
   },
   {
    "name": "jar-7x5",
@@ -422,7 +457,9 @@
     676,
     560
    ],
-   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text.",
+   "ref": "jar-7x5",
+   "refUse": "part"
   },
   {
    "name": "jar-7x6",
@@ -440,7 +477,9 @@
     676,
     647
    ],
-   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text.",
+   "ref": "jar-7x6",
+   "refUse": "part"
   },
   {
    "name": "jar-7x7",
@@ -458,7 +497,9 @@
     676,
     734
    ],
-   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text.",
+   "ref": "jar-7x7",
+   "refUse": "part"
   },
   {
    "name": "jar-7x8",
@@ -476,7 +517,9 @@
     676,
     821
    ],
-   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text.",
+   "ref": "jar-7x8",
+   "refUse": "part"
   },
   {
    "name": "jar-7x9",
@@ -494,7 +537,9 @@
     634,
     854
    ],
-   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The front of the same jar as a separate layer: only the thick glass lip and two long gleams, everything else transparent. The whole picture is filled to its edges, no people, no text.",
+   "ref": "jar-7x9",
+   "refUse": "part"
   },
   {
    "name": "mini1",
@@ -773,7 +818,9 @@
     232,
     300
    ],
-   "prompt": "The same small jar in dull mauve, closed, with a cream padlock on it. Only this object, no people, no scenery."
+   "prompt": "The same small jar in dull mauve, closed, with a cream padlock on it. Only this object, no people, no scenery.",
+   "ref": "mini1",
+   "refUse": "same"
   },
   {
    "name": "empty",
@@ -782,7 +829,9 @@
     232,
     300
    ],
-   "prompt": "The same small jar with a blue lid, empty. Only this object, no people, no scenery."
+   "prompt": "The same small jar with a blue lid, empty. Only this object, no people, no scenery.",
+   "ref": "mini1",
+   "refUse": "same"
   },
   {
    "name": "bag0",
@@ -800,7 +849,9 @@
     300,
     340
    ],
-   "prompt": "The same bag closed with a ribbon bow, cream with red stripes. Only this object, no people, no scenery."
+   "prompt": "The same bag closed with a ribbon bow, cream with red stripes. Only this object, no people, no scenery.",
+   "ref": "bag0",
+   "refUse": "cast"
   },
   {
    "name": "bag1",
@@ -818,7 +869,9 @@
     300,
     340
    ],
-   "prompt": "The same bag closed with a ribbon bow, mint with green dots. Only this object, no people, no scenery."
+   "prompt": "The same bag closed with a ribbon bow, mint with green dots. Only this object, no people, no scenery.",
+   "ref": "bag1",
+   "refUse": "cast"
   },
   {
    "name": "bag2",
@@ -836,7 +889,9 @@
     300,
     340
    ],
-   "prompt": "The same bag closed with a ribbon bow, yellow with red slanting stripes. Only this object, no people, no scenery."
+   "prompt": "The same bag closed with a ribbon bow, yellow with red slanting stripes. Only this object, no people, no scenery.",
+   "ref": "bag2",
+   "refUse": "cast"
   },
   {
    "name": "bag3",
@@ -854,7 +909,9 @@
     300,
     340
    ],
-   "prompt": "The same bag closed with a ribbon bow, pale blue with blue stripes. Only this object, no people, no scenery."
+   "prompt": "The same bag closed with a ribbon bow, pale blue with blue stripes. Only this object, no people, no scenery.",
+   "ref": "bag3",
+   "refUse": "cast"
   },
   {
    "name": "bag4",
@@ -872,7 +929,9 @@
     300,
     340
    ],
-   "prompt": "The same bag closed with a ribbon bow, lilac with a violet grid. Only this object, no people, no scenery."
+   "prompt": "The same bag closed with a ribbon bow, lilac with a violet grid. Only this object, no people, no scenery.",
+   "ref": "bag4",
+   "refUse": "cast"
   },
   {
    "name": "bag5",
@@ -890,7 +949,9 @@
     300,
     340
    ],
-   "prompt": "The same bag closed with a ribbon bow, pink with dark hearts. Only this object, no people, no scenery."
+   "prompt": "The same bag closed with a ribbon bow, pink with dark hearts. Only this object, no people, no scenery.",
+   "ref": "bag5",
+   "refUse": "cast"
   },
   {
    "name": "gold",
@@ -1061,7 +1122,9 @@
     120,
     120
    ],
-   "prompt": "The same wrapper, empty and crumpled, dark red. Only this object, no people, no scenery."
+   "prompt": "The same wrapper, empty and crumpled, dark red. Only this object, no people, no scenery.",
+   "ref": "sugar",
+   "refUse": "cast"
   },
   {
    "name": "hand",
@@ -1160,7 +1223,8 @@
     1200,
     900
    ],
-   "prompt": "A tall glass jar full of shining coloured glass sweets on a cherry-red counter; beside it a child with dark bobbed hair, a yellow clip and a cream apron, both cheeks full, looking innocent; a gold paper bag with a red bow half filled. Mint striped wallpaper with a beam of morning sun. Free wall at the top for a title. No text."
+   "prompt": "A tall glass jar full of shining coloured glass sweets on a cherry-red counter; beside it a child with dark bobbed hair, a yellow clip and a cream apron, both cheeks full, looking innocent; a gold paper bag with a red bow half filled. Mint striped wallpaper with a beam of morning sun. Free wall at the top for a title. No text.",
+   "transparent": false
   }
  ]
 }

@@ -11,21 +11,24 @@
    "seconds": 2,
    "often": "half of all time",
    "what": "LOOP. A child hums G with closed mouth, warm, close. Its speed is changed all the time, from C to the high c.",
-   "zh": "我的哼声"
+   "zh": "我的哼声",
+   "loop": true
   },
   {
    "name": "wind",
    "seconds": 2,
    "often": "half of all time",
    "what": "LOOP. The wind hums the same G: airy, breath more than voice, from further away.",
-   "zh": "风的哼声"
+   "zh": "风的哼声",
+   "loop": true
   },
   {
    "name": "far",
    "seconds": 2,
    "often": "in three songs",
    "what": "LOOP. Somebody else hums on the next hill, soft, with the air between.",
-   "zh": "远处的人"
+   "zh": "远处的人",
+   "loop": true
   },
   {
    "name": "pluck",
@@ -109,28 +112,32 @@
    "seconds": 8,
    "often": "always, very quiet",
    "what": "LOOP. Spring: light wind in new grass, one bird far away.",
-   "zh": "四季的风"
+   "zh": "四季的风",
+   "loop": true
   },
   {
    "name": "air1",
    "seconds": 8,
    "often": "always, very quiet",
    "what": "LOOP. Summer: warm air, insects at a distance.",
-   "zh": "四季的风"
+   "zh": "四季的风",
+   "loop": true
   },
   {
    "name": "air2",
    "seconds": 8,
    "often": "always, very quiet",
    "what": "LOOP. Autumn: dry grass, a slower wind.",
-   "zh": "四季的风"
+   "zh": "四季的风",
+   "loop": true
   },
   {
    "name": "air3",
    "seconds": 8,
    "often": "always, very quiet",
    "what": "LOOP. Winter: almost silence, snow air.",
-   "zh": "四季的风"
+   "zh": "四季的风",
+   "loop": true
   },
   {
    "name": "tap",

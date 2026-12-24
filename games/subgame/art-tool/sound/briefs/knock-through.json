@@ -1,12 +1,14 @@
 {
- "game": "knock-through",
- "about": "An old inn of small rooms by the sea, one year long. Warm, dry humour, no hurry. Knocking a wall out must feel wonderful, so that one does it once too often.",
+ "title": "Knock It Through",
  "zh": "敲掉一堵墙：海边客栈的一年",
+ "game": "An old inn of small rooms by the sea, one year long. Warm, dry humour, no hurry. Knocking a wall out must feel wonderful, so that one does it once too often.",
+ "player": "Somebody who does sums with rooms and coins and then knocks a wall out because it feels so good.",
+ "mood": "Warm, dry humour, no hurry, the sea always near.",
  "music": [
   {
    "name": "song",
    "seconds": 23,
-   "mood": "LOOP. Evening in the inn, somebody plays for themselves two rooms away. Leaves room for the sea.",
+   "what": "LOOP. Evening in the inn, somebody plays for themselves two rooms away. Leaves room for the sea.",
    "zh": "客栈的晚上"
   }
  ],
@@ -14,127 +16,129 @@
   {
    "name": "waves",
    "seconds": 8,
-   "when": "always, LOOP",
-   "does": "The bay under the house, calm.",
-   "zh": "海浪"
+   "often": "always, LOOP",
+   "what": "The bay under the house, calm.",
+   "zh": "海浪",
+   "loop": true
   },
   {
    "name": "rain",
    "seconds": 5,
-   "when": "in June and September, LOOP",
-   "does": "Rain on the roof, one is glad to be inside.",
-   "zh": "雨"
+   "often": "in June and September, LOOP",
+   "what": "Rain on the roof, one is glad to be inside.",
+   "zh": "雨",
+   "loop": true
   },
   {
    "name": "crack",
    "seconds": 0.4,
-   "when": "often",
-   "does": "The hammer meets the wall: one dry blow. Half a second of silence follows.",
+   "often": "often",
+   "what": "The hammer meets the wall: one dry blow. Half a second of silence follows.",
    "zh": "咔"
   },
   {
    "name": "crumble",
    "seconds": 1.3,
-   "when": "often",
-   "does": "And then it all comes down, a small wall, pleased with itself. The best sound of the game.",
+   "often": "often",
+   "what": "And then it all comes down, a small wall, pleased with itself. The best sound of the game.",
    "zh": "哗"
   },
   {
    "name": "trowel",
    "seconds": 0.9,
-   "when": "sometimes",
-   "does": "A wall is put back, patiently.",
+   "often": "sometimes",
+   "what": "A wall is put back, patiently.",
    "zh": "砌墙"
   },
   {
    "name": "bell",
    "seconds": 1,
-   "when": "every morning",
-   "does": "Somebody stands at the door.",
+   "often": "every morning",
+   "what": "Somebody stands at the door.",
    "zh": "门铃"
   },
   {
    "name": "come",
    "seconds": 0.7,
-   "when": "very often",
-   "does": "A party goes up to its room and settles.",
+   "often": "very often",
+   "what": "A party goes up to its room and settles.",
    "zh": "住下"
   },
   {
    "name": "coin",
    "seconds": 0.5,
-   "when": "very often",
-   "does": "Paid for all the nights.",
+   "often": "very often",
+   "what": "Paid for all the nights.",
    "zh": "铜板"
   },
   {
    "name": "lamps",
    "seconds": 1.7,
-   "when": "every evening",
-   "does": "The lamps go out.",
+   "often": "every evening",
+   "what": "The lamps go out.",
    "zh": "歇了"
   },
   {
    "name": "morning",
    "seconds": 1.3,
-   "when": "every morning",
-   "does": "A new day.",
+   "often": "every morning",
+   "what": "A new day.",
    "zh": "早上"
   },
   {
    "name": "page",
    "seconds": 0.6,
-   "when": "monthly",
-   "does": "A page of the ledger turns.",
+   "often": "monthly",
+   "what": "A page of the ledger turns.",
    "zh": "翻页"
   },
   {
    "name": "cheer",
    "seconds": 2.9,
-   "when": "monthly",
-   "does": "The month was enough.",
+   "often": "monthly",
+   "what": "The month was enough.",
    "zh": "够了"
   },
   {
    "name": "short",
    "seconds": 2,
-   "when": "sometimes",
-   "does": "Not quite enough. Try again, no harm.",
+   "often": "sometimes",
+   "what": "Not quite enough. Try again, no harm.",
    "zh": "差一点"
   },
   {
    "name": "gift",
    "seconds": 1.5,
-   "when": "rarely",
-   "does": "Somebody left something behind.",
+   "often": "rarely",
+   "what": "Somebody left something behind.",
    "zh": "留下东西"
   },
   {
    "name": "knocks",
    "seconds": 2.2,
-   "when": "once a year",
-   "does": "Three soft knocks on a wall at midnight. Somebody has waited long for them.",
+   "often": "once a year",
+   "what": "Three soft knocks on a wall at midnight. Somebody has waited long for them.",
    "zh": "三下叩墙"
   },
   {
    "name": "nope",
    "seconds": 0.4,
-   "when": "sometimes",
-   "does": "That will not do. Friendly.",
+   "often": "sometimes",
+   "what": "That will not do. Friendly.",
    "zh": "不行"
   },
   {
    "name": "tap",
    "seconds": 0.1,
-   "when": "very often",
-   "does": "A card or a button.",
+   "often": "very often",
+   "what": "A card or a button.",
    "zh": "按钮"
   },
   {
    "name": "move",
    "seconds": 0.07,
-   "when": "very often",
-   "does": "The mark moves on, for keys and gamepad.",
+   "often": "very often",
+   "what": "The mark moves on, for keys and gamepad.",
    "zh": "移动"
   }
  ]

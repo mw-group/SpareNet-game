@@ -251,7 +251,8 @@
     900,
     1600
    ],
-   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top a dry stone wall with leaves, in early summer, fresh green. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top a dry stone wall with leaves, in early summer, fresh green. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "place1-summer",
@@ -260,7 +261,8 @@
     900,
     1600
    ],
-   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top a bamboo fence, in early summer, fresh green. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top a bamboo fence, in early summer, fresh green. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "place2-summer",
@@ -269,7 +271,8 @@
     900,
     1600
    ],
-   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top the wooden edge of a veranda and paper doors, in early summer, fresh green. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top the wooden edge of a veranda and paper doors, in early summer, fresh green. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "map-summer",
@@ -278,7 +281,8 @@
     900,
     1600
    ],
-   "prompt": "An old Japanese moss garden from high above with one narrow stream that winds in six rows from the upper left to the bottom; the course of the stream stays exactly as in the painted picture, in early summer, fresh green. The whole picture is filled to its edges, no people, no text."
+   "prompt": "An old Japanese moss garden from high above with one narrow stream that winds in six rows from the upper left to the bottom; the course of the stream stays exactly as in the painted picture, in early summer, fresh green. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "place0-maple",
@@ -287,7 +291,8 @@
     900,
     1600
    ],
-   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top a dry stone wall with leaves, in autumn, red and orange maple leaves scattered. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top a dry stone wall with leaves, in autumn, red and orange maple leaves scattered. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "place1-maple",
@@ -296,7 +301,8 @@
     900,
     1600
    ],
-   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top a bamboo fence, in autumn, red and orange maple leaves scattered. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top a bamboo fence, in autumn, red and orange maple leaves scattered. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "place2-maple",
@@ -305,7 +311,8 @@
     900,
     1600
    ],
-   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top the wooden edge of a veranda and paper doors, in autumn, red and orange maple leaves scattered. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top the wooden edge of a veranda and paper doors, in autumn, red and orange maple leaves scattered. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "map-maple",
@@ -314,7 +321,8 @@
     900,
     1600
    ],
-   "prompt": "An old Japanese moss garden from high above with one narrow stream that winds in six rows from the upper left to the bottom; the course of the stream stays exactly as in the painted picture, in autumn, red and orange maple leaves scattered. The whole picture is filled to its edges, no people, no text."
+   "prompt": "An old Japanese moss garden from high above with one narrow stream that winds in six rows from the upper left to the bottom; the course of the stream stays exactly as in the painted picture, in autumn, red and orange maple leaves scattered. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "place0-snow",
@@ -323,7 +331,8 @@
     900,
     1600
    ],
-   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top a dry stone wall with leaves, in winter, a thin uneven layer of snow, moss showing through. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top a dry stone wall with leaves, in winter, a thin uneven layer of snow, moss showing through. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "place1-snow",
@@ -332,7 +341,8 @@
     900,
     1600
    ],
-   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top a bamboo fence, in winter, a thin uneven layer of snow, moss showing through. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top a bamboo fence, in winter, a thin uneven layer of snow, moss showing through. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "place2-snow",
@@ -341,7 +351,8 @@
     900,
     1600
    ],
-   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top the wooden edge of a veranda and paper doors, in winter, a thin uneven layer of snow, moss showing through. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top the wooden edge of a veranda and paper doors, in winter, a thin uneven layer of snow, moss showing through. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "map-snow",
@@ -350,7 +361,8 @@
     900,
     1600
    ],
-   "prompt": "An old Japanese moss garden from high above with one narrow stream that winds in six rows from the upper left to the bottom; the course of the stream stays exactly as in the painted picture, in winter, a thin uneven layer of snow, moss showing through. The whole picture is filled to its edges, no people, no text."
+   "prompt": "An old Japanese moss garden from high above with one narrow stream that winds in six rows from the upper left to the bottom; the course of the stream stays exactly as in the painted picture, in winter, a thin uneven layer of snow, moss showing through. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "tea",
@@ -359,7 +371,8 @@
     900,
     1600
    ],
-   "prompt": "The view from inside a dark tea room: open paper doors at both sides, tatami below, a dark beam above, and through the opening the same garden with its winding stream at dusk; the stream stays exactly as in the painted picture. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The view from inside a dark tea room: open paper doors at both sides, tatami below, a dark beam above, and through the opening the same garden with its winding stream at dusk; the stream stays exactly as in the painted picture. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "cover",
@@ -368,7 +381,8 @@
     1200,
     900
    ],
-   "prompt": "A thick bamboo tube tips over and pours a clear arc of water into an old stone basin, ripples and a few drops in the air, deep green moss and grey stones around, soft morning light through leaves. Large, close, calm, the tube runs across the picture. No people, no text."
+   "prompt": "A thick bamboo tube tips over and pours a clear arc of water into an old stone basin, ripples and a few drops in the air, deep green moss and grey stones around, soft morning light through leaves. Large, close, calm, the tube runs across the picture. No people, no text.",
+   "transparent": false
   }
  ]
 }

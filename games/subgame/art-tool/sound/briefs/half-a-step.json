@@ -1,42 +1,44 @@
 {
- "game": "half-a-step",
- "about": "Two people with bamboo swords on a wooden floor. Half a minute of waiting, one blow. There is no music and there are no drums: the quiet is the tension. Everything is close, dry and wooden; when a sword goes up even the air outside falls silent.",
+ "title": "Half a Step",
  "zh": "半步：没有音乐，安静就是紧张",
+ "game": "Two people with bamboo swords on a wooden floor. Half a minute of waiting, one blow. There is no music and there are no drums: the quiet is the tension. Everything is close, dry and wooden; when a sword goes up even the air outside falls silent.",
+ "player": "Somebody who waits longer than is comfortable, listens for the sleeve of the other, and strikes once.",
+ "mood": "Quiet, strict, a little afraid; every sound close, dry and wooden, great spaces between them.",
  "music": [
   {
    "name": "air0",
    "seconds": 7,
-   "mood": "LOOP, not music but the air of a hall: the river outside, water near, some drops.",
+   "what": "LOOP, not music but the air of a hall: the river outside, water near, some drops.",
    "zh": "河"
   },
   {
    "name": "air1",
    "seconds": 7,
-   "mood": "LOOP, not music but the air of a hall: an empty small theatre in the daytime, wood that settles.",
+   "what": "LOOP, not music but the air of a hall: an empty small theatre in the daytime, wood that settles.",
    "zh": "戏台"
   },
   {
    "name": "air2",
    "seconds": 7,
-   "mood": "LOOP, not music but the air of a hall: wind over snow.",
+   "what": "LOOP, not music but the air of a hall: wind over snow.",
    "zh": "雪"
   },
   {
    "name": "air3",
    "seconds": 7,
-   "mood": "LOOP, not music but the air of a hall: a corridor at night, a cricket now and then.",
+   "what": "LOOP, not music but the air of a hall: a corridor at night, a cricket now and then.",
    "zh": "灯"
   },
   {
    "name": "air4",
    "seconds": 7,
-   "mood": "LOOP, not music but the air of a hall: wind on a mountain, far birds.",
+   "what": "LOOP, not music but the air of a hall: wind on a mountain, far birds.",
    "zh": "山"
   },
   {
    "name": "breaths",
    "seconds": 4,
-   "mood": "LOOP at the last point: two people breathe, not in step.",
+   "what": "LOOP at the last point: two people breathe, not in step.",
    "zh": "两个人的呼吸"
   }
  ],
@@ -44,127 +46,127 @@
   {
    "name": "step",
    "seconds": 0.4,
-   "when": "all the time",
-   "does": "Half a step of a bare foot on boards.",
+   "often": "all the time",
+   "what": "Half a step of a bare foot on boards.",
    "zh": "半步"
   },
   {
    "name": "slide",
    "seconds": 0.34,
-   "when": "in the winter hall",
-   "does": "A foot slides on wax.",
+   "often": "in the winter hall",
+   "what": "A foot slides on wax.",
    "zh": "滑"
   },
   {
    "name": "lift",
    "seconds": 0.3,
-   "when": "all the time",
-   "does": "The sleeve when a sword goes up: this is what one listens for.",
+   "often": "all the time",
+   "what": "The sleeve when a sword goes up: this is what one listens for.",
    "zh": "抬肩"
   },
   {
    "name": "air",
    "seconds": 0.34,
-   "when": "often",
-   "does": "A sword that hits nothing, close to the face.",
+   "often": "often",
+   "what": "A sword that hits nothing, close to the face.",
    "zh": "打空"
   },
   {
    "name": "hit",
    "seconds": 0.8,
-   "when": "the reward",
-   "does": "A clean blow of bamboo on cloth: crisp, not painful.",
+   "often": "the reward",
+   "what": "A clean blow of bamboo on cloth: crisp, not painful.",
    "zh": "打中"
   },
   {
    "name": "cross",
    "seconds": 0.6,
-   "when": "now and then",
-   "does": "Two bamboo swords meet.",
+   "often": "now and then",
+   "what": "Two bamboo swords meet.",
    "zh": "相碰"
   },
   {
    "name": "slip",
    "seconds": 0.3,
-   "when": "now and then",
-   "does": "One sword slides off the other.",
+   "often": "now and then",
+   "what": "One sword slides off the other.",
    "zh": "松"
   },
   {
    "name": "part",
    "seconds": 0.4,
-   "when": "now and then",
-   "does": "Two swords part.",
+   "often": "now and then",
+   "what": "Two swords part.",
    "zh": "分开"
   },
   {
    "name": "gasp",
    "seconds": 0.55,
-   "when": "now and then",
-   "does": "Out of breath.",
+   "often": "now and then",
+   "what": "Out of breath.",
    "zh": "喘"
   },
   {
    "name": "block",
    "seconds": 1.5,
-   "when": "at the start",
-   "does": "One woodblock: begin.",
+   "often": "at the start",
+   "what": "One woodblock: begin.",
    "zh": "木鱼"
   },
   {
    "name": "fan",
    "seconds": 0.6,
-   "when": "at every point",
-   "does": "The fan of the referee opens.",
+   "often": "at every point",
+   "what": "The fan of the referee opens.",
    "zh": "扇子"
   },
   {
    "name": "tag",
    "seconds": 0.5,
-   "when": "on every tag",
-   "does": "A wooden tag against wood.",
+   "often": "on every tag",
+   "what": "A wooden tag against wood.",
    "zh": "木札"
   },
   {
    "name": "write",
    "seconds": 0.7,
-   "when": "on losing",
-   "does": "A brush writes one line.",
+   "often": "on losing",
+   "what": "A brush writes one line.",
    "zh": "写字"
   },
   {
    "name": "seal",
    "seconds": 0.5,
-   "when": "on three to nil",
-   "does": "A seal is pressed.",
+   "often": "on three to nil",
+   "what": "A seal is pressed.",
    "zh": "盖印"
   },
   {
    "name": "learn",
    "seconds": 1.5,
-   "when": "eight times",
-   "does": "A new step is learned; the only sound that is almost a melody.",
+   "often": "eight times",
+   "what": "A new step is learned; the only sound that is almost a melody.",
    "zh": "学会"
   },
   {
    "name": "tap",
    "seconds": 0.3,
-   "when": "on every button",
-   "does": "A knuckle on wood.",
+   "often": "on every button",
+   "what": "A knuckle on wood.",
    "zh": "按钮"
   },
   {
    "name": "move",
    "seconds": 0.06,
-   "when": "with keys",
-   "does": "The choice moves on.",
+   "often": "with keys",
+   "what": "The choice moves on.",
    "zh": "移动"
   },
   {
    "name": "nope",
    "seconds": 0.4,
-   "when": "rarely",
-   "does": "Not yet.",
+   "often": "rarely",
+   "what": "That does not work now: a short friendly no, never a punishment.",
    "zh": "还不行"
   }
  ]

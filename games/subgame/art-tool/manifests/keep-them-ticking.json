@@ -8,7 +8,8 @@
     900,
     1600
    ],
-   "prompt": "The inside wall of an old clock shop: dark green striped wallpaper, a wide wooden window with two panes that are completely transparent, a wooden sill below it, under it a long dark wooden beam, a wooden floor at the very bottom. The large green wall in the middle stays empty. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The inside wall of an old clock shop: dark green striped wallpaper, a wide wooden window with two panes that are completely transparent, a wooden sill below it, under it a long dark wooden beam, a wooden floor at the very bottom. The large green wall in the middle stays empty. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "sky-night",
@@ -26,7 +27,9 @@
     760,
     330
    ],
-   "prompt": "The same small old town at dawn, every house and the clock tower at exactly the same place: light blue sky, peach light at the horizon, violet houses. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The same small old town at dawn, every house and the clock tower at exactly the same place: light blue sky, peach light at the horizon, violet houses. The whole picture is filled to its edges, no people, no text.",
+   "ref": "sky-night",
+   "refUse": "same"
   },
   {
    "name": "rope",
@@ -161,7 +164,8 @@
     900,
     1600
    ],
-   "prompt": "A small old town at night on a steep hill: at the top a tall blue clock tower with a red roof under the stars, below it five empty terraces one above the other, each with a pale cobbled path. The terraces stay empty. The whole picture is filled to its edges, no people, no text."
+   "prompt": "A small old town at night on a steep hill: at the top a tall blue clock tower with a red roof under the stars, below it five empty terraces one above the other, each with a pale cobbled path. The terraces stay empty. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "face-calm",
@@ -377,7 +381,8 @@
     1200,
     900
    ],
-   "prompt": "A twelve year old girl with brown hair in two buns pulls three thick ropes at once; on the ropes hang five cartoon clocks with faces, a yellow kitchen clock, a violet owl clock, a pink dress clock, a lilac sleepy clock with a nightcap and a small stone tower clock, all laughing except the sleepy one. Dark green shop wall, night window. Large, close, lively. No text."
+   "prompt": "A twelve year old girl with brown hair in two buns pulls three thick ropes at once; on the ropes hang five cartoon clocks with faces, a yellow kitchen clock, a violet owl clock, a pink dress clock, a lilac sleepy clock with a nightcap and a small stone tower clock, all laughing except the sleepy one. Dark green shop wall, night window. Large, close, lively. No text.",
+   "transparent": false
   }
  ]
 }

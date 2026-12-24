@@ -8,7 +8,8 @@
     1700,
     760
    ],
-   "prompt": "A bay seen from a hill, winter: snow on the hill, pale sun. Sea on the right, hill on the left. Calm: an inn stands before it. The whole picture is filled to its edges, no people, no text."
+   "prompt": "A bay seen from a hill, winter: snow on the hill, pale sun. Sea on the right, hill on the left. Calm: an inn stands before it. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "sky1",
@@ -17,7 +18,8 @@
     1700,
     760
    ],
-   "prompt": "A bay seen from a hill, spring: green hill, pink trees, soft morning. Sea on the right, hill on the left. Calm: an inn stands before it. The whole picture is filled to its edges, no people, no text."
+   "prompt": "A bay seen from a hill, spring: green hill, pink trees, soft morning. Sea on the right, hill on the left. Calm: an inn stands before it. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "sky2",
@@ -26,7 +28,8 @@
     1700,
     760
    ],
-   "prompt": "A bay seen from a hill, summer: deep green, clear water. Sea on the right, hill on the left. Calm: an inn stands before it. The whole picture is filled to its edges, no people, no text."
+   "prompt": "A bay seen from a hill, summer: deep green, clear water. Sea on the right, hill on the left. Calm: an inn stands before it. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "sky3",
@@ -35,7 +38,8 @@
     1700,
     760
    ],
-   "prompt": "A bay seen from a hill, autumn: orange sky, red trees. Sea on the right, hill on the left. Calm: an inn stands before it. The whole picture is filled to its edges, no people, no text."
+   "prompt": "A bay seen from a hill, autumn: orange sky, red trees. Sea on the right, hill on the left. Calm: an inn stands before it. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "roof",
@@ -188,7 +192,9 @@
     300,
     300
    ],
-   "prompt": "The same beam with a broken hole in the middle and a ladder leading down through it. Only this object, no people, no scenery."
+   "prompt": "The same beam with a broken hole in the middle and a ladder leading down through it. Only this object, no people, no scenery.",
+   "ref": "floor",
+   "refUse": "same"
   },
   {
    "name": "chunk0",
@@ -854,7 +860,8 @@
     1200,
     900
    ],
-   "prompt": "An old inn by the sea cut open like a doll's house: small rooms with different wallpapers, a scholar reading in one, a player in a paper crown turning a somersault in another; in the middle the innkeeper with yellow cap has just knocked a hole into a wall, plaster lumps fly, and two guests on both sides look at each other through it. Sea and pink spring hills behind. Free sky at the top for a title. No text."
+   "prompt": "An old inn by the sea cut open like a doll's house: small rooms with different wallpapers, a scholar reading in one, a player in a paper crown turning a somersault in another; in the middle the innkeeper with yellow cap has just knocked a hole into a wall, plaster lumps fly, and two guests on both sides look at each other through it. Sea and pink spring hills behind. Free sky at the top for a title. No text.",
+   "transparent": false
   }
  ]
 }

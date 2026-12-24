@@ -17,7 +17,9 @@
     300,
     248
    ],
-   "prompt": "The same sleeper as sleep0, eyes half open now, mouth a flat line. Only this object, no people, no scenery."
+   "prompt": "The same sleeper as sleep0, eyes half open now, mouth a flat line. Only this object, no people, no scenery.",
+   "ref": "sleep0",
+   "refUse": "same"
   },
   {
    "name": "up0",
@@ -44,7 +46,9 @@
     300,
     248
    ],
-   "prompt": "The same sleeper as sleep1, eyes half open now, mouth a flat line. Only this object, no people, no scenery."
+   "prompt": "The same sleeper as sleep1, eyes half open now, mouth a flat line. Only this object, no people, no scenery.",
+   "ref": "sleep1",
+   "refUse": "same"
   },
   {
    "name": "up1",
@@ -71,7 +75,9 @@
     300,
     248
    ],
-   "prompt": "The same sleeper as sleep2, eyes half open now, mouth a flat line. Only this object, no people, no scenery."
+   "prompt": "The same sleeper as sleep2, eyes half open now, mouth a flat line. Only this object, no people, no scenery.",
+   "ref": "sleep2",
+   "refUse": "same"
   },
   {
    "name": "up2",
@@ -98,7 +104,9 @@
     300,
     248
    ],
-   "prompt": "The same sleeper as sleep3, eyes half open now, mouth a flat line. Only this object, no people, no scenery."
+   "prompt": "The same sleeper as sleep3, eyes half open now, mouth a flat line. Only this object, no people, no scenery.",
+   "ref": "sleep3",
+   "refUse": "same"
   },
   {
    "name": "up3",
@@ -125,7 +133,9 @@
     300,
     248
    ],
-   "prompt": "The same sleeper as sleep4, eyes half open now, mouth a flat line. Only this object, no people, no scenery."
+   "prompt": "The same sleeper as sleep4, eyes half open now, mouth a flat line. Only this object, no people, no scenery.",
+   "ref": "sleep4",
+   "refUse": "same"
   },
   {
    "name": "up4",
@@ -152,7 +162,9 @@
     300,
     248
    ],
-   "prompt": "The same sleeper as sleep5, eyes half open now, mouth a flat line. Only this object, no people, no scenery."
+   "prompt": "The same sleeper as sleep5, eyes half open now, mouth a flat line. Only this object, no people, no scenery.",
+   "ref": "sleep5",
+   "refUse": "same"
   },
   {
    "name": "up5",
@@ -179,7 +191,9 @@
     300,
     248
    ],
-   "prompt": "The same sleeper as sleep6, eyes half open now, mouth a flat line. Only this object, no people, no scenery."
+   "prompt": "The same sleeper as sleep6, eyes half open now, mouth a flat line. Only this object, no people, no scenery.",
+   "ref": "sleep6",
+   "refUse": "same"
   },
   {
    "name": "up6",
@@ -206,7 +220,9 @@
     300,
     248
    ],
-   "prompt": "The same sleeper as sleep7, eyes half open now, mouth a flat line. Only this object, no people, no scenery."
+   "prompt": "The same sleeper as sleep7, eyes half open now, mouth a flat line. Only this object, no people, no scenery.",
+   "ref": "sleep7",
+   "refUse": "same"
   },
   {
    "name": "up7",
@@ -233,7 +249,9 @@
     300,
     248
    ],
-   "prompt": "The same sleeper as sleep8, eyes half open now, mouth a flat line. Only this object, no people, no scenery."
+   "prompt": "The same sleeper as sleep8, eyes half open now, mouth a flat line. Only this object, no people, no scenery.",
+   "ref": "sleep8",
+   "refUse": "same"
   },
   {
    "name": "up8",
@@ -260,7 +278,9 @@
     300,
     248
    ],
-   "prompt": "The same sleeper as sleep9, eyes half open now, mouth a flat line. Only this object, no people, no scenery."
+   "prompt": "The same sleeper as sleep9, eyes half open now, mouth a flat line. Only this object, no people, no scenery.",
+   "ref": "sleep9",
+   "refUse": "same"
   },
   {
    "name": "up9",
@@ -287,7 +307,9 @@
     300,
     248
    ],
-   "prompt": "The baby, one moment before crying, eyes half open. Only this object, no people, no scenery."
+   "prompt": "The baby, one moment before crying, eyes half open. Only this object, no people, no scenery.",
+   "ref": "sleep10",
+   "refUse": "same"
   },
   {
    "name": "up10",
@@ -314,7 +336,9 @@
     280,
     280
    ],
-   "prompt": "The same window, lit warm yellow from inside, a soft glow around the frame. Only this object, no people, no scenery."
+   "prompt": "The same window, lit warm yellow from inside, a soft glow around the frame. Only this object, no people, no scenery.",
+   "ref": "win-n",
+   "refUse": "same"
   },
   {
    "name": "win-x",
@@ -323,7 +347,9 @@
     280,
     280
    ],
-   "prompt": "The same window, black, three crooked boards nailed across. Only this object, no people, no scenery."
+   "prompt": "The same window, black, three crooked boards nailed across. Only this object, no people, no scenery.",
+   "ref": "win-n",
+   "refUse": "same"
   },
   {
    "name": "drape",
@@ -368,7 +394,9 @@
     148,
     88
    ],
-   "prompt": "The same label in lamp yellow, a little wider. Only this object, no people, no scenery."
+   "prompt": "The same label in lamp yellow, a little wider. Only this object, no people, no scenery.",
+   "ref": "tag",
+   "refUse": "same"
   },
   {
    "name": "wave",
@@ -485,7 +513,8 @@
     1700,
     760
    ],
-   "prompt": "Night over a town: four wide bands of violet, a white sickle moon at the left, few stars, two rows of roofs as shapes. The whole picture is filled to its edges, no people, no text."
+   "prompt": "Night over a town: four wide bands of violet, a white sickle moon at the left, few stars, two rows of roofs as shapes. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false
   },
   {
    "name": "sky-d",
@@ -494,7 +523,10 @@
     1700,
     760
    ],
-   "prompt": "The same town at sunrise: bands from violet to pink to pale yellow, three round clouds, the same two rows of roofs. The whole picture is filled to its edges, no people, no text."
+   "prompt": "The same town at sunrise: bands from violet to pink to pale yellow, three round clouds, the same two rows of roofs. The whole picture is filled to its edges, no people, no text.",
+   "transparent": false,
+   "ref": "sky",
+   "refUse": "same"
   },
   {
    "name": "street",
@@ -566,7 +598,9 @@
     128,
     112
    ],
-   "prompt": "The same whistle as a dark shape. Only this object, no people, no scenery."
+   "prompt": "The same whistle as a dark shape. Only this object, no people, no scenery.",
+   "ref": "whistle",
+   "refUse": "same"
   },
   {
    "name": "fist",
@@ -737,7 +771,9 @@
     220,
     180
    ],
-   "prompt": "The same tiny house with a red roof, all windows lit. Only this object, no people, no scenery."
+   "prompt": "The same tiny house with a red roof, all windows lit. Only this object, no people, no scenery.",
+   "ref": "home",
+   "refUse": "same"
   },
   {
    "name": "crowd",
@@ -746,7 +782,9 @@
     900,
     230
    ],
-   "prompt": "Seven of the same people standing side by side, each holding up something long: broom, mop, fishing rod, ladle on a stick. All look up and smile. The whole picture is filled to its edges, no people, no text."
+   "prompt": "Seven of the same people standing side by side, each holding up something long: broom, mop, fishing rod, ladle on a stick. All look up and smile. The whole picture is filled to its edges, no people, no text.",
+   "ref": "up0",
+   "refUse": "cast"
   },
   {
    "name": "me-sleep",
@@ -773,7 +811,8 @@
     1200,
     900
    ],
-   "prompt": "A house front at night in thick ink lines, violet, twelve windows: five lit bright yellow, in them a trumpeter, a cook with a flying fish, a woman with curlers and a pan, a lady dancing, a girl quarrelling with a goose; in the dark ones people sleep with pointed caps. Below, the small window knocker with red cap and yellow scarf reaches up to one dark window with a very long bamboo pole. Free sky at the top for a title. No text."
+   "prompt": "A house front at night in thick ink lines, violet, twelve windows: five lit bright yellow, in them a trumpeter, a cook with a flying fish, a woman with curlers and a pan, a lady dancing, a girl quarrelling with a goose; in the dark ones people sleep with pointed caps. Below, the small window knocker with red cap and yellow scarf reaches up to one dark window with a very long bamboo pole. Free sky at the top for a title. No text.",
+   "transparent": false
   }
  ]
 }

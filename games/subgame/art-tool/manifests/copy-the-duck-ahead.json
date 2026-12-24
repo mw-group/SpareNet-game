@@ -17,7 +17,9 @@
     104,
     100
    ],
-   "prompt": "The same foot in bright blue, wet, three drops around it. Only this object, no people, no scenery."
+   "prompt": "The same foot in bright blue, wet, three drops around it. Only this object, no people, no scenery.",
+   "ref": "foot",
+   "refUse": "same"
   },
   {
    "name": "collar",
@@ -62,7 +64,9 @@
     340,
     340
    ],
-   "prompt": "The same head with open beak. Only this object, no people, no scenery."
+   "prompt": "The same head with open beak. Only this object, no people, no scenery.",
+   "ref": "mh",
+   "refUse": "same"
   },
   {
    "name": "basket",
@@ -107,7 +111,9 @@
     168,
     92
    ],
-   "prompt": "The same stone in cream white. Only this object, no people, no scenery."
+   "prompt": "The same stone in cream white. Only this object, no people, no scenery.",
+   "ref": "step",
+   "refUse": "same"
   },
   {
    "name": "step-gone",
@@ -116,7 +122,9 @@
     168,
     92
    ],
-   "prompt": "The same stone in yellow. Only this object, no people, no scenery."
+   "prompt": "The same stone in yellow. Only this object, no people, no scenery.",
+   "ref": "step",
+   "refUse": "same"
   },
   {
    "name": "cloud",
@@ -206,7 +214,9 @@
     128,
     128
    ],
-   "prompt": "The same sign switched off: pale grey round with a grey ring and one slanting line: two waves (goes into the water). Only this object, no people, no scenery."
+   "prompt": "The same sign switched off: pale grey round with a grey ring and one slanting line: two waves (goes into the water). Only this object, no people, no scenery.",
+   "ref": "t0",
+   "refUse": "same"
   },
   {
    "name": "t1",
@@ -224,7 +234,9 @@
     128,
     128
    ],
-   "prompt": "The same sign switched off: pale grey round with a grey ring and one slanting line: a loop of straw rope (keeps in line). Only this object, no people, no scenery."
+   "prompt": "The same sign switched off: pale grey round with a grey ring and one slanting line: a loop of straw rope (keeps in line). Only this object, no people, no scenery.",
+   "ref": "t1",
+   "refUse": "same"
   },
   {
    "name": "t2",
@@ -242,7 +254,9 @@
     128,
     128
    ],
-   "prompt": "The same sign switched off: pale grey round with a grey ring and one slanting line: an open beak with two arcs of sound (calls). Only this object, no people, no scenery."
+   "prompt": "The same sign switched off: pale grey round with a grey ring and one slanting line: an open beak with two arcs of sound (calls). Only this object, no people, no scenery.",
+   "ref": "t2",
+   "refUse": "same"
   },
   {
    "name": "t3",
@@ -260,7 +274,9 @@
     128,
     128
    ],
-   "prompt": "The same sign switched off: pale grey round with a grey ring and one slanting line: a pebble with something small under it (turns stones over). Only this object, no people, no scenery."
+   "prompt": "The same sign switched off: pale grey round with a grey ring and one slanting line: a pebble with something small under it (turns stones over). Only this object, no people, no scenery.",
+   "ref": "t3",
+   "refUse": "same"
   },
   {
    "name": "b0",
@@ -287,7 +303,9 @@
     260,
     180
    ],
-   "prompt": "The same head, sunny yellow, with the beak wide open, calling. Only this object, no people, no scenery."
+   "prompt": "The same head, sunny yellow, with the beak wide open, calling. Only this object, no people, no scenery.",
+   "ref": "h0",
+   "refUse": "same"
   },
   {
    "name": "b1",
@@ -314,7 +332,9 @@
     260,
     180
    ],
-   "prompt": "The same head, warm orange, with the beak wide open, calling. Only this object, no people, no scenery."
+   "prompt": "The same head, warm orange, with the beak wide open, calling. Only this object, no people, no scenery.",
+   "ref": "h1",
+   "refUse": "same"
   },
   {
    "name": "b2",
@@ -341,7 +361,9 @@
     260,
     180
    ],
-   "prompt": "The same head, cream white, with the beak wide open, calling. Only this object, no people, no scenery."
+   "prompt": "The same head, cream white, with the beak wide open, calling. Only this object, no people, no scenery.",
+   "ref": "h2",
+   "refUse": "same"
   },
   {
    "name": "b3",
@@ -368,7 +390,9 @@
     260,
     180
    ],
-   "prompt": "The same head, hazel brown, with the beak wide open, calling. Only this object, no people, no scenery."
+   "prompt": "The same head, hazel brown, with the beak wide open, calling. Only this object, no people, no scenery.",
+   "ref": "h3",
+   "refUse": "same"
   },
   {
    "name": "b4",
@@ -395,7 +419,9 @@
     260,
     180
    ],
-   "prompt": "The same head, sky blue, with the beak wide open, calling. Only this object, no people, no scenery."
+   "prompt": "The same head, sky blue, with the beak wide open, calling. Only this object, no people, no scenery.",
+   "ref": "h4",
+   "refUse": "same"
   },
   {
    "name": "b5",
@@ -422,7 +448,9 @@
     260,
     180
    ],
-   "prompt": "The same head, rose pink, with the beak wide open, calling. Only this object, no people, no scenery."
+   "prompt": "The same head, rose pink, with the beak wide open, calling. Only this object, no people, no scenery.",
+   "ref": "h5",
+   "refUse": "same"
   },
   {
    "name": "g0",
@@ -881,7 +909,8 @@
     1200,
     900
    ],
-   "prompt": "Cut paper: a white mother duck with a straw hat walks along a green bank, four ducklings of different colours close behind her, each lifting the same foot as the one ahead, the last one the wrong foot. Teal water, pink hills, a big pale sun. Free sky at the top for a title. No text."
+   "prompt": "Cut paper: a white mother duck with a straw hat walks along a green bank, four ducklings of different colours close behind her, each lifting the same foot as the one ahead, the last one the wrong foot. Teal water, pink hills, a big pale sun. Free sky at the top for a title. No text.",
+   "transparent": false
   }
  ]
 }

@@ -7,31 +7,31 @@
   {
    "name": "band0",
    "seconds": 8,
-   "mood": "LOOP. A full bag: heavy, slow, sneaking steps, one voice alone.",
+   "what": "LOOP. A full bag: heavy, slow, sneaking steps, one voice alone.",
    "zh": "满袋"
   },
   {
    "name": "band1",
    "seconds": 8,
-   "mood": "LOOP of exactly the same length and key, laid over the first: a little pulse, the first quarter is back.",
+   "what": "LOOP of exactly the same length and key, laid over the first: a little pulse, the first quarter is back.",
    "zh": "还了四分之一"
   },
   {
    "name": "band2",
    "seconds": 8,
-   "mood": "LOOP, over the first two: short cheeky answers.",
+   "what": "LOOP, over the first two: short cheeky answers.",
    "zh": "还了一半"
   },
   {
    "name": "band3",
    "seconds": 8,
-   "mood": "LOOP, over the first three: something bright and light.",
+   "what": "LOOP, over the first three: something bright and light.",
    "zh": "还了四分之三"
   },
   {
    "name": "band4",
    "seconds": 8,
-   "mood": "LOOP, over all: the tune itself, only complete when the bag is empty; it makes one want to run.",
+   "what": "LOOP, over all: the tune itself, only complete when the bag is empty; it makes one want to run.",
    "zh": "空袋"
   }
  ],
@@ -216,7 +216,7 @@
    "name": "caught",
    "seconds": 0.55,
    "often": "on losing",
-   "what": "Seen!",
+   "what": "Seen by the owner of the house! A fright that makes one laugh; the visit is over.",
    "zh": "被看见"
   },
   {
@@ -251,7 +251,7 @@
    "name": "photo",
    "seconds": 0.3,
    "often": "rarely",
-   "what": "A camera.",
+   "what": "A camera takes the memory of this house.",
    "zh": "拍照"
   },
   {
@@ -272,7 +272,7 @@
    "name": "nope",
    "seconds": 0.6,
    "often": "rarely",
-   "what": "Not yet.",
+   "what": "That does not work now: a short friendly no, never a punishment.",
    "zh": "还不行"
   }
  ]
