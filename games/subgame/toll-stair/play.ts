@@ -81,7 +81,7 @@ export class Climb {
     const { s } = this, { ctx } = s, c = this.f.cards[i];
     if (this.state !== 'fight' || !c) return;
     if (c.down) { hear(ctx, 'nope', { volume: 0.4 }); this.hint(s.word('hintTurn'), 3); return; }
-    this.state = 'busy'; this.fast = false; this.shuffle?.kill(); this.shuffle = null; this.cur = this.cur >= 0 ? i : -1; this.hover = -1; this.clearMarks(); this.finger.visible = false; if (this.hintT > 0) this.hint('', 0);
+    this.state = 'busy'; this.fast = false; this.shuffle?.kill(); this.shuffle = null; this.cur = this.cur >= 0 ? i : -1; this.hover = -1; this.clearMarks(); this.finger.visible = false; this.hint('', 0);
     const before = this.f.hp, d: Done = turn(this.f, i); this.trip.fight = over(this.f) ? null : copy(this.f); if (!over(this.f)) { this.trip.hp = this.f.hp; this.keep(); this.trip.hp = before; } const leaf = this.leaves[i], q = (): number => this.fast ? 0.4 : 1, sk = skill(c.id), front = this.bodies[d.hits[0]?.foe ?? 0];
     let hp = before;
     // The card leaps up, the heavier the slower.
@@ -138,7 +138,7 @@ export class Climb {
     this.slot = s.pic(s.art.get('slot'), 0, DOOR + 128, L.door + 1); this.slot.alpha = 0; await s.run(0.3, (k) => { if (this.slot) this.slot.alpha = k; });
     void this.say(s.line(DOORS[trip.floor][0]), 3.2);
     // The later doors say who waits below.
-    if (trip.floor >= 6) { const text = [1, 2].filter((k) => trip.floor + k < 10).map((k) => { const id = trip.crowd[trip.floor + k]; return s.word('next', s.line(FOES[id])) + '  ' + s.word('beats', KINDS[id].one[0].beats.join('·')); }).join('\n'); for (const a of s.tag(64, 584, text, 24, L.hud, 'dark', 412)) this.below.add(a); }
+    if (trip.floor >= 6) { const text = [1, 2].filter((k) => trip.floor + k < 10).map((k) => { const id = trip.crowd[trip.floor + k]; return s.word('next', s.line(FOES[id])) + '  ' + KINDS[id].one[0].beats.join('·'); }).join('\n'); for (const a of s.tag(64, 584, text, 24, L.hud, 'dark', 412)) this.below.add(a); }
     this.state = 'door'; this.chosen = -1; this.marked = '';
     if (trip.floor === 0 && s.kept.trips === 0 || !s.kept.told.includes('door')) { this.hint(s.word('hintDoor'), 30); if (!s.kept.told.includes('door')) { s.kept.told.push('door'); s.save(); } }
   }
@@ -244,7 +244,7 @@ export class Climb {
       if (this.state === 'gift') this.cur = this.cur < 0 ? 0 : st.x > 0 ? 1 : 0;
       else if (this.state === 'side') { const can = sides(this.trip.cards, this.chosen), want = st.x > 0 || st.y < 0 ? 1 : -1; if (can.includes(want)) this.cur = this.chosen + want; }
       else if (this.cur < 0) this.cur = Math.max(0, this.state === 'fight' ? this.f.cards.findIndex((c) => !c.down) : 0);
-      else { const a = this.leaves[this.cur].box; let best = -1, far = 1e9; this.leaves.forEach((l, i) => { if (i === this.cur) return; const x = l.box.x - a.x, y = l.box.y - a.y, along = x * st.x + y * st.y, side = Math.abs(x * st.y - y * st.x); if (along > 12 && along + side * 2 < far) { far = along + side * 2; best = i; } }); if (best >= 0) this.cur = best; }
+      else { const a = this.leaves[this.cur].box; let best = -1, far = 1e9; this.leaves.forEach((l, i) => { if (i === this.cur || this.state === 'fight' && this.f.cards[i].down) return; const x = l.box.x - a.x, y = l.box.y - a.y, along = x * st.x + y * st.y, side = Math.abs(x * st.y - y * st.x); if (along > 12 && along + side * 2 < far) { far = along + side * 2; best = i; } }); if (best >= 0) this.cur = best; }
     } else if (ok) {
       if (this.cur < 0) this.cur = this.state === 'fight' ? Math.max(0, this.f.cards.findIndex((c) => !c.down)) : this.state === 'side' ? this.chosen + sides(this.trip.cards, this.chosen)[0] : 0;
       else if (this.state === 'fight') void this.use(this.cur); else if (this.state === 'door') this.put(this.cur); else if (this.state === 'side') void this.give((this.cur - this.chosen) as -1 | 1); else void this.accept(this.cur);
@@ -278,7 +278,7 @@ export class Climb {
     }
     this.bodies.forEach((b, i) => this.body(b, i, dt));
     this.preview();
-    const on = this.cur >= 0 && !s.deep && this.state !== 'busy' ? (this.state === 'gift' ? this.gifts : this.leaves)[this.cur] : undefined; (this.state === 'gift' ? this.gifts : this.leaves).forEach((l) => { if (this.state !== 'side' && !this.held && this.state !== 'busy') l.lift = l === on ? 14 : this.lesson && l.lift === 14 && l.id === 'arms' && this.hintT > 0 ? 14 : 0; });
+    const on = this.cur >= 0 && !s.deep && this.state !== 'busy' ? (this.state === 'gift' ? this.gifts : this.leaves)[this.cur] : undefined; (this.state === 'gift' ? this.gifts : this.leaves).forEach((l) => { if (this.state !== 'side' && !this.held && this.state !== 'busy') l.lift = l === on ? 20 : this.lesson && l.lift === 14 && l.id === 'arms' && this.hintT > 0 ? 14 : 0; });
     if (this.state === 'side') this.leaves.forEach((l, i) => { if (i !== this.chosen && !l.hidden) l.lift = i === this.cur ? 26 : 10; });
     if (this.hintT > 0) { this.hintT -= dt; if (this.hintT <= 0) { this.tell(''); this.marked = ''; } }
     this.teach();
@@ -286,7 +286,7 @@ export class Climb {
   private body(b: Body, i: number, dt: number): void {
     const o = this.f.foes[i], t = this.slow + i * 1.7, y = FEET + 150 * b.k, gone = b.gone; b.hurt = Math.max(0, b.hurt - dt * 4);
     b.img.scaleX = b.k * (1 + 0.1 * b.hurt); b.img.scaleY = b.k * (1 + Math.sin(t * 1.6) * 0.008 - 0.12 * b.hurt); b.img.y = y - 150 * b.k * 0.12 * b.hurt - 34 * b.hop - 60 * gone; b.img.angle = -gone * 24; if (gone || b.img.alpha < 1 && this.state !== 'busy') b.img.alpha = 1 - gone;
-    const live = o.hp > 0, bt = beat(o), at = Math.min(292, b.x + 122 * b.k); b.bubble.visible = b.num.visible = live && this.state !== 'busy' || live && b.hop > 0; b.bubble.x = b.num.x = at; b.bubble.y = y + 160 * b.k; b.num.y = b.bubble.y - 1; b.bubble.scaleX = b.bubble.scaleY = Math.max(0.78, b.k) * (bt >= 9 ? 1.18 : 1); const hard = bt >= 9 ? 'beat-hard' : 'beat'; if (b.shown !== o.i * 1000 + bt) { b.shown = o.i * 1000 + bt; b.num.setText(String(bt)); b.bubble.setImage(this.s.art.get(hard)); const list = o.beats.length > 1 ? o.beats.map((_, k) => o.beats[(o.i + k) % o.beats.length]).slice(1, 4) : []; b.beats.setText(list.length ? (this.s.lang === 'en' ? 'then ' : this.s.lang === 'ja' ? '次 ' : '再 ') + list.join(' ') : ''); }
+    const live = o.hp > 0, bt = beat(o), at = Math.min(292, b.x + 122 * b.k); b.bubble.visible = b.num.visible = live && this.state !== 'busy' || live && b.hop > 0; b.bubble.x = b.num.x = at; b.bubble.y = y + 160 * b.k; b.num.y = b.bubble.y - 1; b.bubble.scaleX = b.bubble.scaleY = Math.max(0.78, b.k) * (bt >= 9 ? 1.18 : 1); const hard = bt >= 9 ? 'beat-hard' : 'beat'; if (b.shown !== o.i * 1000 + bt) { b.shown = o.i * 1000 + bt; b.num.setText(String(bt)); b.bubble.setImage(this.s.art.get(hard)); const list = o.beats.length > 1 ? o.beats.map((_, k) => o.beats[(o.i + k) % o.beats.length]).slice(1, 4) : []; b.beats.setText(list.length ? (this.s.lang === 'en' ? 'then ' : this.s.lang === 'ja' ? '次 ' : '再 ') + list.join(' · ') : ''); }
     const w = b.bar[2], k = clamp(o.hp / o.max, 0, 1), full = Math.min(200, 186 * b.k + 40) - 6; w.scaleX += (Math.max(0.001, k) - w.scaleX) * Math.min(1, dt * 12); w.x = b.x - full / 2 * (1 - w.scaleX); b.hp.setText(num(Math.max(0, o.hp))); for (const a of [...b.bar, b.hp, b.beats]) a.visible = live; b.fire.visible = live && o.burn > 0; if (b.shell) b.shell.visible = live && o.shell > 0;
   }
   /** The very first trip: a fingertip shows what to touch, until it has been done once. */

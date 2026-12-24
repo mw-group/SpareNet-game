@@ -32,7 +32,7 @@ export function title(ctx: Ctx): void {
       const news = IDS.filter((id) => skill(id).from === kept.steps); if (news.length) learn(news); if (ctx.input.device !== 'touch') s.lead('down');
     } })); else shop.add(s.button({ x: 0, y: -306, w: 560, h: 92, label: s.word(waits?.up ? 'upOn' : 'up'), size: 36, layer: L.hud + 1, tag: 'up', off: !!waits && !waits.up, go: () => go(true) }));
   };
-  const learn = (ids: typeof IDS): void => { const h = new Heap(); h.add(s.plate('warm', 0, 100, 600, 250, L.talk)); h.add(s.text(0, 196, s.word('learned', ids.map((id) => s.line(NAMES[id])).join(s.lang === 'en' ? ', ' : '、')), 27, C.ink, L.talk + 1)); ids.forEach((id, i) => { const p = h.add(s.pic(art.get(id), (i - (ids.length - 1) / 2) * 200, 82, L.talk + 1)); void s.run(0.4, (k) => { p.scaleX = p.scaleY = easeBack(k); }); }); void s.wait(4).then(() => h.clear()); };
+  const learn = (ids: typeof IDS): void => { const h = new Heap(); h.add(s.plate('warm', 0, 100, 600, 250, L.talk)); h.add(s.text(0, 180, s.word('learned', ids.map((id) => s.line(NAMES[id])).join(s.lang === 'en' ? ', ' : '、')), 27, C.ink, L.talk + 1)); ids.forEach((id, i) => { const p = h.add(s.pic(art.get(id), (i - (ids.length - 1) / 2) * 200, 74, L.talk + 1)); void s.run(0.4, (k) => { p.scaleX = p.scaleY = easeBack(k); }); }); void s.wait(4).then(() => h.clear()); };
   show();
   s.button({ x: -92, y: -470, w: 456, h: 128, label: s.word(waits && !up ? 'on' : 'down'), kind: 'main', color: C.paper, size: 42, off: up, layer: L.hud, tag: 'down', go: () => go(false) });
   s.button({ x: 236, y: -470, w: 170, h: 128, label: `${kept.seals.length}/20`, note: s.word('seals'), size: 38, layer: L.hud, tag: 'seals', go: () => ctx.goto('seals') });

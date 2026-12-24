@@ -1,0 +1,204 @@
+{
+ "title": "The Toll Stair",
+ "game": "Ten landings down a strange stairwell. On each one old household thing fights you with numbers you can see; then a door takes one of the things you know and gives its weight to another. At the bottom you meet yourself with what you left.",
+ "player": "Someone who plans ahead and does not like to let go of things.",
+ "mood": "Printed paper, dry humour, a little solemn. Lower down it gets darker and stiller, but never frightening.",
+ "music": [
+  {
+   "name": "top",
+   "seconds": 80,
+   "what": "The top of the stairs and the upper five floors. Curious, dry, steady as steps; leaves room for thinking.",
+   "zh": "楼上的曲子"
+  },
+  {
+   "name": "deep",
+   "seconds": 80,
+   "what": "The lower five floors. The same steps with less and less around them, wide and dark, still warm at the bottom.",
+   "zh": "楼下的曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "A flat wooden button is pressed.",
+   "zh": "按钮"
+  },
+  {
+   "name": "move",
+   "seconds": 0.1,
+   "often": "moving the choice",
+   "what": "The choice goes from one card to the next, very light.",
+   "zh": "换一张"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "something cannot be done",
+   "what": "A short dull refusal, polite.",
+   "zh": "不行"
+  },
+  {
+   "name": "hit1",
+   "seconds": 0.25,
+   "often": "a light thing strikes",
+   "what": "A small blow against wood or tin.",
+   "zh": "轻打"
+  },
+  {
+   "name": "hit2",
+   "seconds": 0.3,
+   "often": "a middle blow",
+   "what": "The same, with some weight.",
+   "zh": "中打"
+  },
+  {
+   "name": "hit3",
+   "seconds": 0.4,
+   "often": "a heavy blow",
+   "what": "Heavy: several things in one.",
+   "zh": "重打"
+  },
+  {
+   "name": "hit4",
+   "seconds": 0.5,
+   "often": "the heaviest blow, one to three times in a fight",
+   "what": "All that was given up lies in it. Deep and short, never shrill.",
+   "zh": "最重的一下"
+  },
+  {
+   "name": "guard",
+   "seconds": 0.3,
+   "often": "a blow is caught",
+   "what": "Something solid takes a blow and holds.",
+   "zh": "挡住"
+  },
+  {
+   "name": "heal",
+   "seconds": 0.6,
+   "often": "strength comes back",
+   "what": "A breath that does you good.",
+   "zh": "回力气"
+  },
+  {
+   "name": "ouch1",
+   "seconds": 0.25,
+   "often": "being hit, three kinds",
+   "what": "A figure takes a small knock, no voice of pain.",
+   "zh": "挨打一"
+  },
+  {
+   "name": "ouch2",
+   "seconds": 0.25,
+   "often": "being hit",
+   "what": "As before, a little lower.",
+   "zh": "挨打二"
+  },
+  {
+   "name": "ouch3",
+   "seconds": 0.25,
+   "often": "being hit",
+   "what": "As before, a little drier.",
+   "zh": "挨打三"
+  },
+  {
+   "name": "page",
+   "seconds": 0.2,
+   "often": "every card that turns over",
+   "what": "A stiff printed card is turned.",
+   "zh": "翻牌"
+  },
+  {
+   "name": "fresh",
+   "seconds": 0.4,
+   "often": "all cards turn back at once",
+   "what": "A whole row of stiff cards turns face up, one after another, quickly.",
+   "zh": "全翻回来"
+  },
+  {
+   "name": "step",
+   "seconds": 0.5,
+   "often": "going on to the next floor",
+   "what": "A few steps down a wooden stair.",
+   "zh": "下楼"
+  },
+  {
+   "name": "door",
+   "seconds": 0.6,
+   "often": "the door comes",
+   "what": "A heavy door settles in its frame, waiting.",
+   "zh": "门来了"
+  },
+  {
+   "name": "slot",
+   "seconds": 0.35,
+   "often": "a card goes into the slot",
+   "what": "Stiff card slides into a slot and stops.",
+   "zh": "塞进门里"
+  },
+  {
+   "name": "give",
+   "seconds": 0.7,
+   "often": "the weight goes over to the neighbour",
+   "what": "Something becomes heavier: small pieces gather into one.",
+   "zh": "份量归过去"
+  },
+  {
+   "name": "open",
+   "seconds": 0.6,
+   "often": "the door opens",
+   "what": "An old door opens inwards.",
+   "zh": "开门"
+  },
+  {
+   "name": "fall",
+   "seconds": 0.6,
+   "often": "a foe is beaten",
+   "what": "The figure folds up and is only an old thing again. Not cruel.",
+   "zh": "对手倒了"
+  },
+  {
+   "name": "burn",
+   "seconds": 0.4,
+   "often": "an ember bites",
+   "what": "A small ember flares.",
+   "zh": "慢火"
+  },
+  {
+   "name": "horn",
+   "seconds": 0.6,
+   "often": "the horn is used",
+   "what": "One short call that makes the next thing bigger.",
+   "zh": "号角"
+  },
+  {
+   "name": "lay",
+   "seconds": 0.7,
+   "often": "a new step is laid",
+   "what": "A heavy tread is set down and fits.",
+   "zh": "铺台阶"
+  },
+  {
+   "name": "bell",
+   "seconds": 0.4,
+   "often": "bells are counted",
+   "what": "One small bell.",
+   "zh": "铃铛"
+  },
+  {
+   "name": "found",
+   "seconds": 2.5,
+   "often": "at the bottom, and a seal",
+   "what": "Something small and long lost is found. Quiet, warm, not a fanfare.",
+   "zh": "找到了"
+  },
+  {
+   "name": "lost",
+   "seconds": 2,
+   "often": "the trip ends early",
+   "what": "Going back up again, tired but not sad.",
+   "zh": "回到上面"
+  }
+ ]
+}

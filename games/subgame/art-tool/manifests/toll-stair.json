@@ -1,0 +1,760 @@
+{
+ "game": "toll-stair",
+ "style": "Hand-printed linocut in few flat inks: dark ink blue (#20243a), cream paper (#f3e6c8), brick red (#dc4a2c), plus one tint for the wall. Bold shapes, visible gouge strokes, slightly uneven edges, no gradients, no text, no letters, no logo, no border. Original design.",
+ "items": [
+  {
+   "name": "hall",
+   "file": "assets/hall.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "Looking straight down a square stairwell: ten square floors one inside the other, each a different colour from pale yellow through orange, green and blue to dark night with a few stars, small red doors here and there.",
+   "transparent": false
+  },
+  {
+   "name": "door",
+   "file": "assets/door.png",
+   "size": [
+    720,
+    1128
+   ],
+   "prompt": "A red door seen from the front, two upper and two lower panels, a pair of patient eyes in the middle, a wide letter slot area left empty below the eyes. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "slot",
+   "file": "assets/slot.png",
+   "size": [
+    600,
+    360
+   ],
+   "prompt": "A warm glowing empty rectangular opening with a dark frame. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mark",
+   "file": "assets/mark.png",
+   "size": [
+    216,
+    216
+   ],
+   "prompt": "A round red ink stamp, empty inside. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "spot",
+   "file": "assets/spot.png",
+   "size": [
+    216,
+    216
+   ],
+   "prompt": "A round pale empty place with a dashed rim. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "beat",
+   "file": "assets/beat.png",
+   "size": [
+    312,
+    264
+   ],
+   "prompt": "An empty cream speech bubble, point at the lower left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "beat-hard",
+   "file": "assets/beat-hard.png",
+   "size": [
+    312,
+    264
+   ],
+   "prompt": "The same speech bubble in red. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "beat",
+   "refUse": "same"
+  },
+  {
+   "name": "star",
+   "file": "assets/star.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "A red burst star. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g-hit",
+   "file": "assets/g-hit.png",
+   "size": [
+    125,
+    125
+   ],
+   "prompt": "A small red eight-pointed star. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g-all",
+   "file": "assets/g-all.png",
+   "size": [
+    125,
+    125
+   ],
+   "prompt": "Three tiny red stars. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g-block",
+   "file": "assets/g-block.png",
+   "size": [
+    125,
+    125
+   ],
+   "prompt": "A small dark shield. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g-heal",
+   "file": "assets/g-heal.png",
+   "size": [
+    125,
+    125
+   ],
+   "prompt": "A small green cross. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g-less",
+   "file": "assets/g-less.png",
+   "size": [
+    125,
+    125
+   ],
+   "prompt": "A dark arrow pointing down. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g-burn",
+   "file": "assets/g-burn.png",
+   "size": [
+    125,
+    125
+   ],
+   "prompt": "A tiny flame. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g-horn",
+   "file": "assets/g-horn.png",
+   "size": [
+    125,
+    125
+   ],
+   "prompt": "A small red multiplication cross. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "shell",
+   "file": "assets/shell.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "A small ribbed sea shell. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bell",
+   "file": "assets/bell.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "A small golden bell. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "step",
+   "file": "assets/step.png",
+   "size": [
+    360,
+    106
+   ],
+   "prompt": "One red stair tread seen from the front. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "step-none",
+   "file": "assets/step-none.png",
+   "size": [
+    360,
+    106
+   ],
+   "prompt": "The dashed outline of the same tread. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "step",
+   "refUse": "same"
+  },
+  {
+   "name": "pause",
+   "file": "assets/pause.png",
+   "size": [
+    106,
+    106
+   ],
+   "prompt": "Two upright dark bars. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "left",
+   "file": "assets/left.png",
+   "size": [
+    106,
+    106
+   ],
+   "prompt": "A dark chevron pointing left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "arrow",
+   "file": "assets/arrow.png",
+   "size": [
+    216,
+    168
+   ],
+   "prompt": "A thick red arrow to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/finger.png",
+   "size": [
+    168,
+    192
+   ],
+   "prompt": "A small hand with the index finger pointing up. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wall-0",
+   "file": "assets/wall-0.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A stair landing seen from the front, tall picture: wall with pale yellow paper with dots, a small window at the upper left whose light grows less from floor to floor (this is floor 1 of 6), stairs coming down on the right, plank floor from 49 to 56 percent of the height, everything below 56 percent one calm flat dark ink panel. Nobody there, no door.",
+   "transparent": false
+  },
+  {
+   "name": "wall-1",
+   "file": "assets/wall-1.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A stair landing seen from the front, tall picture: wall with orange paper with small lozenges, a small window at the upper left whose light grows less from floor to floor (this is floor 2 of 6), stairs coming down on the right, plank floor from 49 to 56 percent of the height, everything below 56 percent one calm flat dark ink panel. Nobody there, no door.",
+   "transparent": false,
+   "ref": "wall-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall-2",
+   "file": "assets/wall-2.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A stair landing seen from the front, tall picture: wall with pale green paper with crosses, a small window at the upper left whose light grows less from floor to floor (this is floor 3 of 6), stairs coming down on the right, plank floor from 49 to 56 percent of the height, everything below 56 percent one calm flat dark ink panel. Nobody there, no door.",
+   "transparent": false,
+   "ref": "wall-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall-3",
+   "file": "assets/wall-3.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A stair landing seen from the front, tall picture: wall with grey-blue paper with waves, a small window at the upper left whose light grows less from floor to floor (this is floor 4 of 6), stairs coming down on the right, plank floor from 49 to 56 percent of the height, everything below 56 percent one calm flat dark ink panel. Nobody there, no door.",
+   "transparent": false,
+   "ref": "wall-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall-4",
+   "file": "assets/wall-4.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A stair landing seen from the front, tall picture: wall with deep blue paper with diamonds, a small window at the upper left whose light grows less from floor to floor (this is floor 5 of 6), stairs coming down on the right, plank floor from 49 to 56 percent of the height, everything below 56 percent one calm flat dark ink panel. Nobody there, no door.",
+   "transparent": false,
+   "ref": "wall-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall-5",
+   "file": "assets/wall-5.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A stair landing seen from the front, tall picture: wall with dark violet night without paper, a few tiny stars, a small window at the upper left whose light grows less from floor to floor (this is floor 6 of 6), stairs coming down on the right, plank floor from 49 to 56 percent of the height, everything below 56 percent one calm flat dark ink panel. Nobody there, no door.",
+   "transparent": false,
+   "ref": "wall-0",
+   "refUse": "same"
+  },
+  {
+   "name": "foe-sill",
+   "file": "assets/foe-sill.png",
+   "size": [
+    816,
+    912
+   ],
+   "prompt": "A stern hooded doorkeeper sitting on a wooden door sill, red cap, broom in the hand. Whole figure from the front, feet near the lower edge, a thin cream rim all round. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "foe-ring",
+   "file": "assets/foe-ring.png",
+   "size": [
+    816,
+    912
+   ],
+   "prompt": "An iron door ring with an angry face on its plate. Whole figure from the front, feet near the lower edge, a thin cream rim all round. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "foe-stool",
+   "file": "assets/foe-stool.png",
+   "size": [
+    816,
+    912
+   ],
+   "prompt": "A knife grinder's stool with a grindstone on top, two eyes under the seat, sparks. Whole figure from the front, feet near the lower edge, a thin cream rim all round. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "foe-crane",
+   "file": "assets/foe-crane.png",
+   "size": [
+    816,
+    912
+   ],
+   "prompt": "A proud folded paper crane. Whole figure from the front, feet near the lower edge, a thin cream rim all round. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "foe-letterbox",
+   "file": "assets/foe-letterbox.png",
+   "size": [
+    816,
+    912
+   ],
+   "prompt": "An angry red tin letterbox on a post with a letter in its mouth, thick tin. Whole figure from the front, feet near the lower edge, a thin cream rim all round. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "foe-counter",
+   "file": "assets/foe-counter.png",
+   "size": [
+    816,
+    912
+   ],
+   "prompt": "A pawnshop counter with tired eyes behind its bars. Whole figure from the front, feet near the lower edge, a thin cream rim all round. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "foe-slipper",
+   "file": "assets/foe-slipper.png",
+   "size": [
+    816,
+    912
+   ],
+   "prompt": "One cross slipper standing upright. Whole figure from the front, feet near the lower edge, a thin cream rim all round. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "foe-pole",
+   "file": "assets/foe-pole.png",
+   "size": [
+    816,
+    912
+   ],
+   "prompt": "A clothes-drying pole with a red cloth that has a face and an arm. Whole figure from the front, feet near the lower edge, a thin cream rim all round. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "foe-boiler",
+   "file": "assets/foe-boiler.png",
+   "size": [
+    816,
+    912
+   ],
+   "prompt": "An old boiler with a barred red mouth and a chimney. Whole figure from the front, feet near the lower edge, a thin cream rim all round. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "foe-twin",
+   "file": "assets/foe-twin.png",
+   "size": [
+    816,
+    912
+   ],
+   "prompt": "One half of a pair of folding doors with one eye. Whole figure from the front, feet near the lower edge, a thin cream rim all round. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "foe-clock",
+   "file": "assets/foe-clock.png",
+   "size": [
+    816,
+    912
+   ],
+   "prompt": "An alarm clock with two red bells and wide eyes. Whole figure from the front, feet near the lower edge, a thin cream rim all round. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "foe-umbrella",
+   "file": "assets/foe-umbrella.png",
+   "size": [
+    816,
+    912
+   ],
+   "prompt": "A closed umbrella with a sulking face. Whole figure from the front, feet near the lower edge, a thin cream rim all round. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "foe-mill",
+   "file": "assets/foe-mill.png",
+   "size": [
+    816,
+    912
+   ],
+   "prompt": "A stone hand mill with heavy lids. Whole figure from the front, feet near the lower edge, a thin cream rim all round. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "foe-abacus",
+   "file": "assets/foe-abacus.png",
+   "size": [
+    816,
+    912
+   ],
+   "prompt": "A big abacus on feet, two beads are its eyes. Whole figure from the front, feet near the lower edge, a thin cream rim all round. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "foe-chair",
+   "file": "assets/foe-chair.png",
+   "size": [
+    816,
+    912
+   ],
+   "prompt": "An old cane chair with red eyes in the back and a red cushion. Whole figure from the front, feet near the lower edge, a thin cream rim all round. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "foe-drum",
+   "file": "assets/foe-drum.png",
+   "size": [
+    816,
+    912
+   ],
+   "prompt": "A stone drum seat with an angry face. Whole figure from the front, feet near the lower edge, a thin cream rim all round. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "foe-lamp",
+   "file": "assets/foe-lamp.png",
+   "size": [
+    816,
+    912
+   ],
+   "prompt": "A night lamp on a stand with a calm white flame that has a face. Whole figure from the front, feet near the lower edge, a thin cream rim all round. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "foe-hall",
+   "file": "assets/foe-hall.png",
+   "size": [
+    816,
+    912
+   ],
+   "prompt": "A tall corridor clock with a face for a dial and a swinging red pendulum. Whole figure from the front, feet near the lower edge, a thin cream rim all round. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "foe-you",
+   "file": "assets/foe-you.png",
+   "size": [
+    816,
+    912
+   ],
+   "prompt": "A quiet hooded child with a red scarf, plain pale face, one hand held out. Whole figure from the front, feet near the lower edge, a thin cream rim all round. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "punch",
+   "file": "assets/punch.png",
+   "size": [
+    326,
+    326
+   ],
+   "prompt": "A fist pushing to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sweep",
+   "file": "assets/sweep.png",
+   "size": [
+    326,
+    326
+   ],
+   "prompt": "A wide arc of a sweeping kick. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tap",
+   "file": "assets/tap.png",
+   "size": [
+    326,
+    326
+   ],
+   "prompt": "Three dots, each with tiny rays. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hammer",
+   "file": "assets/hammer.png",
+   "size": [
+    326,
+    326
+   ],
+   "prompt": "A heavy hammer, three red drops of sweat. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "arms",
+   "file": "assets/arms.png",
+   "size": [
+    326,
+    326
+   ],
+   "prompt": "Two crossed forearms. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gate",
+   "file": "assets/gate.png",
+   "size": [
+    326,
+    326
+   ],
+   "prompt": "A small spiked iron gate. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "breath",
+   "file": "assets/breath.png",
+   "size": [
+    326,
+    326
+   ],
+   "prompt": "Three curls of breath. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "borrow",
+   "file": "assets/borrow.png",
+   "size": [
+    326,
+    326
+   ],
+   "prompt": "A curved arrow turning back from a red ball. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ash",
+   "file": "assets/ash.png",
+   "size": [
+    326,
+    326
+   ],
+   "prompt": "A little box with ash flying out. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ember",
+   "file": "assets/ember.png",
+   "size": [
+    326,
+    326
+   ],
+   "prompt": "A small steady flame. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hook",
+   "file": "assets/hook.png",
+   "size": [
+    326,
+    326
+   ],
+   "prompt": "A barbed hook. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "horn",
+   "file": "assets/horn.png",
+   "size": [
+    326,
+    326
+   ],
+   "prompt": "A curved horn with sound marks. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "shade",
+   "file": "assets/shade.png",
+   "size": [
+    326,
+    326
+   ],
+   "prompt": "A tall hat that throws a red shadow. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sleeve",
+   "file": "assets/sleeve.png",
+   "size": [
+    326,
+    326
+   ],
+   "prompt": "A long flowing sleeve. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "echo",
+   "file": "assets/echo.png",
+   "size": [
+    326,
+    326
+   ],
+   "prompt": "A fist with two echo lines behind. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "crack",
+   "file": "assets/crack.png",
+   "size": [
+    326,
+    326
+   ],
+   "prompt": "A dark shell with a red crack. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "curl",
+   "file": "assets/curl.png",
+   "size": [
+    326,
+    326
+   ],
+   "prompt": "A tight spiral. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tea",
+   "file": "assets/tea.png",
+   "size": [
+    326,
+    326
+   ],
+   "prompt": "A cup of cold tea. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "rain",
+   "file": "assets/rain.png",
+   "size": [
+    326,
+    326
+   ],
+   "prompt": "Many short drops of rain. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sulk",
+   "file": "assets/sulk.png",
+   "size": [
+    326,
+    326
+   ],
+   "prompt": "A red sulking face. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "find-hit",
+   "file": "assets/find-hit.png",
+   "size": [
+    456,
+    456
+   ],
+   "prompt": "An unwound old alarm clock. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "find-guard",
+   "file": "assets/find-guard.png",
+   "size": [
+    456,
+    456
+   ],
+   "prompt": "A plain old key. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "find-mend",
+   "file": "assets/find-mend.png",
+   "size": [
+    456,
+    456
+   ],
+   "prompt": "A tiny open box with a milk tooth. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "find-less",
+   "file": "assets/find-less.png",
+   "size": [
+    456,
+    456
+   ],
+   "prompt": "Half a red crayon. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "find-slow",
+   "file": "assets/find-slow.png",
+   "size": [
+    456,
+    456
+   ],
+   "prompt": "An unfinished postcard. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "A red door with a pair of patient eyes in the middle of a stair landing, a hand pushes a card with a hammer on it into its warm slot; a hooded child with a red scarf on the left, a stern doorkeeper with a red cap on the right, small cards with a fist, a flame and crossed arms in the air. Linocut in ink blue, cream and brick red."
+  }
+ ]
+}
