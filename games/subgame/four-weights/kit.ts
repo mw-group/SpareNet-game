@@ -19,7 +19,7 @@ export function text(ctx: Ctx, x: number, y: number, words: string, size: number
 export const EDGE = { color: KEY, width: 6 };
 
 /** Heavier iron is bigger, as iron is. */
-export const sizeOf = (w: number): number => 62 + 40 * Math.cbrt(w / 30);
+export const sizeOf = (w: number): number => 84 + 38 * Math.cbrt(w / 30);
 /** A weight: the iron and its number. */
 export const iron = (ctx: Ctx, w: number, x: number, y: number, layer: number, k = 1): Actor[] => { const z = sizeOf(w) * k; return [pic(ctx, 'iron', x, y, layer, { width: z, height: z }), text(ctx, x, y - z * 0.17, String(w), z * 0.42, layer + 0.05, { font: 'num', color: '#fff3c0', outline: { color: KEY, width: 5 } })]; };
 /** Board, bright board, writing. */
