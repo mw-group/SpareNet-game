@@ -87,7 +87,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same street under white snow."
+   "prompt": "The same street under white snow.",
+   "ref": "street",
+   "refUse": "same"
   },
   {
    "name": "tower",
@@ -109,7 +111,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same tower with snow on the roof."
+   "prompt": "The same tower with snow on the roof.",
+   "ref": "tower",
+   "refUse": "same"
   },
   {
    "name": "paper",
@@ -142,7 +146,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same bell, tiny pale yellow bell, awake and singing with round eyes and an open mouth. Same size and place."
+   "prompt": "The same bell, tiny pale yellow bell, awake and singing with round eyes and an open mouth. Same size and place.",
+   "ref": "bell0",
+   "refUse": "same"
   },
   {
    "name": "bell0-dim",
@@ -153,7 +159,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same sleeping bell, tiny pale yellow bell, in deep violet shadow. Same size and place."
+   "prompt": "The same sleeping bell, tiny pale yellow bell, in deep violet shadow. Same size and place.",
+   "ref": "bell0",
+   "refUse": "same"
   },
   {
    "name": "sign0",
@@ -164,7 +172,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same bell, tiny pale yellow bell, without a face, as a small sign."
+   "prompt": "The same bell, tiny pale yellow bell, without a face, as a small sign.",
+   "ref": "bell0",
+   "refUse": "same"
   },
   {
    "name": "arc0",
@@ -197,7 +207,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same bell, small jade green teacup-shaped bell, awake and singing with round eyes and an open mouth. Same size and place."
+   "prompt": "The same bell, small jade green teacup-shaped bell, awake and singing with round eyes and an open mouth. Same size and place.",
+   "ref": "bell1",
+   "refUse": "same"
   },
   {
    "name": "bell1-dim",
@@ -208,7 +220,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same sleeping bell, small jade green teacup-shaped bell, in deep violet shadow. Same size and place."
+   "prompt": "The same sleeping bell, small jade green teacup-shaped bell, in deep violet shadow. Same size and place.",
+   "ref": "bell1",
+   "refUse": "same"
   },
   {
    "name": "sign1",
@@ -219,7 +233,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same bell, small jade green teacup-shaped bell, without a face, as a small sign."
+   "prompt": "The same bell, small jade green teacup-shaped bell, without a face, as a small sign.",
+   "ref": "bell1",
+   "refUse": "same"
   },
   {
    "name": "arc1",
@@ -252,7 +268,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same bell, vermilion medium bell, awake and singing with round eyes and an open mouth. Same size and place."
+   "prompt": "The same bell, vermilion medium bell, awake and singing with round eyes and an open mouth. Same size and place.",
+   "ref": "bell2",
+   "refUse": "same"
   },
   {
    "name": "bell2-dim",
@@ -263,7 +281,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same sleeping bell, vermilion medium bell, in deep violet shadow. Same size and place."
+   "prompt": "The same sleeping bell, vermilion medium bell, in deep violet shadow. Same size and place.",
+   "ref": "bell2",
+   "refUse": "same"
   },
   {
    "name": "sign2",
@@ -274,7 +294,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same bell, vermilion medium bell, without a face, as a small sign."
+   "prompt": "The same bell, vermilion medium bell, without a face, as a small sign.",
+   "ref": "bell2",
+   "refUse": "same"
   },
   {
    "name": "arc2",
@@ -307,7 +329,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same bell, dark blue big-bellied bell, awake and singing with round eyes and an open mouth. Same size and place."
+   "prompt": "The same bell, dark blue big-bellied bell, awake and singing with round eyes and an open mouth. Same size and place.",
+   "ref": "bell3",
+   "refUse": "same"
   },
   {
    "name": "bell3-dim",
@@ -318,7 +342,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same sleeping bell, dark blue big-bellied bell, in deep violet shadow. Same size and place."
+   "prompt": "The same sleeping bell, dark blue big-bellied bell, in deep violet shadow. Same size and place.",
+   "ref": "bell3",
+   "refUse": "same"
   },
   {
    "name": "sign3",
@@ -329,7 +355,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same bell, dark blue big-bellied bell, without a face, as a small sign."
+   "prompt": "The same bell, dark blue big-bellied bell, without a face, as a small sign.",
+   "ref": "bell3",
+   "refUse": "same"
   },
   {
    "name": "arc3",
@@ -362,7 +390,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same bell, huge dark brown bell with a white moustache, awake and singing with round eyes and an open mouth. Same size and place."
+   "prompt": "The same bell, huge dark brown bell with a white moustache, awake and singing with round eyes and an open mouth. Same size and place.",
+   "ref": "bell4",
+   "refUse": "same"
   },
   {
    "name": "bell4-dim",
@@ -373,7 +403,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same sleeping bell, huge dark brown bell with a white moustache, in deep violet shadow. Same size and place."
+   "prompt": "The same sleeping bell, huge dark brown bell with a white moustache, in deep violet shadow. Same size and place.",
+   "ref": "bell4",
+   "refUse": "same"
   },
   {
    "name": "sign4",
@@ -384,7 +416,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same bell, huge dark brown bell with a white moustache, without a face, as a small sign."
+   "prompt": "The same bell, huge dark brown bell with a white moustache, without a face, as a small sign.",
+   "ref": "bell4",
+   "refUse": "same"
   },
   {
    "name": "arc4",
@@ -461,7 +495,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same dove awake with one wing raised."
+   "prompt": "The same dove awake with one wing raised.",
+   "ref": "dove-sleep",
+   "refUse": "same"
   },
   {
    "name": "master0",
@@ -483,7 +519,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same framed portrait of an old man with a pale green beard, smiling with closed eyes."
+   "prompt": "The same framed portrait of an old man with a pale green beard, smiling with closed eyes.",
+   "ref": "master0",
+   "refUse": "same"
   },
   {
    "name": "master1",
@@ -505,7 +543,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same framed portrait of a woman with a black bun, smiling with closed eyes."
+   "prompt": "The same framed portrait of a woman with a black bun, smiling with closed eyes.",
+   "ref": "master1",
+   "refUse": "same"
   },
   {
    "name": "master2",
@@ -527,7 +567,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same framed portrait of a man with a red cap and a black moustache, smiling with closed eyes."
+   "prompt": "The same framed portrait of a man with a red cap and a black moustache, smiling with closed eyes.",
+   "ref": "master2",
+   "refUse": "same"
   },
   {
    "name": "person0",
@@ -549,7 +591,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same townsperson, blue coat and yellow top hat, laughing."
+   "prompt": "The same townsperson, blue coat and yellow top hat, laughing.",
+   "ref": "person0",
+   "refUse": "same"
   },
   {
    "name": "person1",
@@ -571,7 +615,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same townsperson, red coat and green cap, laughing."
+   "prompt": "The same townsperson, red coat and green cap, laughing.",
+   "ref": "person1",
+   "refUse": "same"
   },
   {
    "name": "person2",
@@ -593,7 +639,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same townsperson, teal coat and red top hat, laughing."
+   "prompt": "The same townsperson, teal coat and red top hat, laughing.",
+   "ref": "person2",
+   "refUse": "same"
   },
   {
    "name": "person3",
@@ -615,7 +663,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same townsperson, brown coat and pale cap, laughing."
+   "prompt": "The same townsperson, brown coat and pale cap, laughing.",
+   "ref": "person3",
+   "refUse": "same"
   },
   {
    "name": "person4",
@@ -637,7 +687,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same townsperson, black coat and cream top hat, laughing."
+   "prompt": "The same townsperson, black coat and cream top hat, laughing.",
+   "ref": "person4",
+   "refUse": "same"
   },
   {
    "name": "house0-shut",
@@ -1847,7 +1899,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same blank board in bright cream with a red frame."
+   "prompt": "The same blank board in bright cream with a red frame.",
+   "ref": "board2",
+   "refUse": "same"
   },
   {
    "name": "board2-done",
@@ -1858,7 +1912,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same blank board, glowing yellow."
+   "prompt": "The same blank board, glowing yellow.",
+   "ref": "board2",
+   "refUse": "same"
   },
   {
    "name": "board3",
@@ -1880,7 +1936,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same blank board in bright cream with a red frame."
+   "prompt": "The same blank board in bright cream with a red frame.",
+   "ref": "board3",
+   "refUse": "same"
   },
   {
    "name": "board3-done",
@@ -1891,7 +1949,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same blank board, glowing yellow."
+   "prompt": "The same blank board, glowing yellow.",
+   "ref": "board3",
+   "refUse": "same"
   },
   {
    "name": "board4",
@@ -1913,7 +1973,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same blank board in bright cream with a red frame."
+   "prompt": "The same blank board in bright cream with a red frame.",
+   "ref": "board4",
+   "refUse": "same"
   },
   {
    "name": "board4-done",
@@ -1924,7 +1986,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same blank board, glowing yellow."
+   "prompt": "The same blank board, glowing yellow.",
+   "ref": "board4",
+   "refUse": "same"
   },
   {
    "name": "star",
@@ -2012,7 +2076,9 @@
    ],
    "transparent": true,
    "plain": false,
-   "prompt": "The same arched window, dark, with a cross bar."
+   "prompt": "The same arched window, dark, with a cross bar.",
+   "ref": "window-on",
+   "refUse": "same"
   },
   {
    "name": "hand",

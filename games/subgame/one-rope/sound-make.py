@@ -3,7 +3,7 @@
 import numpy as np, wave, os
 R=32000; out=os.path.join(os.path.dirname(os.path.abspath(__file__)),'assets','sfx'); os.makedirs(out,exist_ok=True); rng=np.random.default_rng(5); T=lambda s:np.arange(int(R*s))/R
 def save(n,x,peak,fade=.03):
-    k=int(R*fade); x=x.copy(); x[-k:]*=np.linspace(1,0,k); x=x/np.abs(x).max()*peak; w=wave.open(f'{out}/{n}.wav','wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(R); w.writeframes((x*32767).astype('<i2').tobytes()); w.close()
+    k=int(R*fade); x=x.copy(); x[len(x)-k:]*=np.linspace(1,0,k); x=x/np.abs(x).max()*peak; w=wave.open(f'{out}/{n}.wav','wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(R); w.writeframes((x*32767).astype('<i2').tobytes()); w.close()
 def band(x,lo,hi): f=np.fft.rfft(x); q=np.fft.rfftfreq(len(x),1/R); return np.fft.irfft(f/(1+(lo/np.maximum(q,1))**4)/(1+(q/hi)**4),len(x))
 def room(x,s=1.1,wet=.2): n=int(R*s); ir=band(rng.normal(size=n)*np.exp(-np.arange(n)/R/(s/5)),150,3500); ir/=np.sqrt((ir**2).sum()); L=len(x)+n; return np.concatenate([x,np.zeros(n)])+np.fft.irfft(np.fft.rfft(x,L)*np.fft.rfft(ir,L),L)*wet
 def bell(f,d,s,deep):
@@ -25,4 +25,4 @@ def seq(notes,gap,s,d=.5):
     for k,f in enumerate(notes): t=T(s-k*gap); x[int(R*k*gap):int(R*k*gap)+len(t)]+=(np.sin(2*np.pi*f*t)+.3*np.sin(4*np.pi*f*t))*np.exp(-t/d)*(1-np.exp(-t/.004))
     return room(x)
 save('window',seq((659.26,880),.09,.8,.18),.35); save('done',seq((220,329.63,440,523.25,659.26,880),.11,2.4,.7),.55,.3); save('lost',seq((330,261.6,220),.2,1.6,.3),.35)
-t=T(8); x=band(rng.normal(size=len(t)),120,700); x*=.6+.4*np.sin(2*np.pi*t/8*2+1)**2; k=R; x[:k]=x[:k]*np.linspace(0,1,k)+x[-k:]*np.linspace(1,0,k); save('wind',x[:-k],.16,.001)
+t=T(8); x=band(rng.normal(size=len(t)),120,700); x*=.6+.4*np.sin(2*np.pi*t/8*2+1)**2; k=R; x[:k]=x[:k]*np.linspace(0,1,k)+x[-k:]*np.linspace(1,0,k); save('wind',x[:-k],.16,0)
