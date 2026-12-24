@@ -58,8 +58,8 @@ export class Play {
       const q = h.picture(-340 + 560 * 0.25, 606, 'star', 40, 40, 1.5); q.alpha = 1; this.burn(1);
       d.calls.forEach((c, k) => this.add(c, d.doves?.[k] ?? null, 0, (k - (d.calls.length - 1) / 2) * Math.min(224, 660 / d.calls.length)));
       if (d.wait) { prepare(ctx, ['couple']); this.couple = ctx.world.spawn({ x: -430, y: -582, image: 'couple', layer: 5.5 }); }
-      this.knocks = mem.tries[i] > 3 && !((mem.windows[i] ?? 0) & 1); this.card(`${w.day(i + 1)}  ${w.names[i]}`, w.intro[i]);
-      if (i === 0 && !mem.windows[0]) ctx.time.after(3.6, () => this.teach()); else if (i === 1 && !mem.windows[1]) ctx.time.after(3.8, () => this.say(w.tipHold, 5)); else if (i === 2 && !mem.windows[2]) ctx.time.after(3.8, () => this.say(w.tipBoard, 5));
+      this.knocks = mem.tries[i] > 3 && !((mem.windows[i] ?? 0) & 1); this.card(`${w.day(i + 1)}  ${w.names[i]}`, i === 0 && !mem.windows[0] ? pick(ctx, w.tipPull) : w.intro[i]);
+      if (i === 0 && !mem.windows[0]) this.teach(); else if (i === 1 && !mem.windows[1]) ctx.time.after(3.8, () => this.say(w.tipHold, 5)); else if (i === 2 && !mem.windows[2]) ctx.time.after(3.8, () => this.say(w.tipBoard, 5));
       else if (this.knocks) ctx.time.after(3.8, () => this.say(w.tipKnock, 5)); else if ((mem.tries[i] ?? 0) === 2) ctx.time.after(3.8, () => this.say(w.tipSlow, 4));
       this.choose(0);
     } else if (long) {
@@ -116,7 +116,7 @@ export class Play {
   private once(key: string, text: string, seconds = 5): void { if (this.hinted.has(key)) return; this.hinted.add(key); this.say(text, seconds); }
   /** The first day shows with a hand at which moment to pull. */
   private teach(): void {
-    if (this.done) return; this.say(this.w.tipPull, 14); const hand = this.ctx.world.spawn({ x: 74, y: FLOOR + 60, image: 'hand', size: { width: 92, height: 98 }, layer: 20 }); let shown = 0; this.helper = (dt) => { if (this.pulls > 4 || this.done) { hand.kill(); this.helper = null; return; } shown -= dt; if (this.guide.now(this.tower, this.view.set, 0.2)) shown = 0.28; hand.scaleX = hand.scaleY = shown > 0 ? 0.8 : 1; hand.y = FLOOR + (shown > 0 ? 46 : 60); };
+    const p = new Panel(this.ctx, 19, 0), word = p.text(196, FLOOR + 72, this.w.now, 40, { color: PAL.cream, font: 'title' }), tag = p.plate(196, FLOOR + 72, word.width + 44, 72, 'strip'); this.ctx.time.after(3.5, () => { if (this.helper) this.say(this.w.tipPull, 40); }); const hand = this.ctx.world.spawn({ x: 74, y: FLOOR + 60, image: 'hand', size: { width: 92, height: 98 }, layer: 20 }); let shown = 0; this.helper = (dt) => { if (this.pulls > 4 || this.done) { hand.kill(); p.close(); this.helper = null; this.strip?.close(); this.strip = null; return; } shown -= dt; if (this.guide.now(this.tower, this.view.set, 0.2)) shown = 0.34; word.alpha = tag.alpha = shown > 0 ? 1 : 0; hand.scaleX = hand.scaleY = shown > 0 ? 0.8 : 1; hand.y = FLOOR + (shown > 0 ? 46 : 60); };
   }
   private guide = new Ringer();
   private helper: ((dt: number) => void) | null = null;
