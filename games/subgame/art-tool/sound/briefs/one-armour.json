@@ -1,0 +1,198 @@
+{
+  "title": "One Armour, Four Friends",
+  "zh": "一副盔甲四个人",
+  "game": "Four children share one suit of armour and pass the pieces round while a list says who will be hit next.",
+  "player": "Anybody from eight up, on a phone or a computer, two minutes at a time.",
+  "mood": "A very small brass band that takes itself seriously. Funny, warm, never threatening.",
+  "music": [
+    {
+      "name": "march",
+      "seconds": 37,
+      "what": "A little parade march for a tuba, a trumpet and plucked strings, 104 beats a minute, F major, a bit clumsy. No seam.",
+      "zh": "小小的进行曲，有点笨拙"
+    },
+    {
+      "name": "fire",
+      "seconds": 24,
+      "what": "A camp fire crackles, crickets, a few plucked notes with long gaps. No seam.",
+      "zh": "篝火、蛐蛐，偶尔拨几下弦"
+    }
+  ],
+  "effects": [
+    {
+      "name": "tap",
+      "seconds": 0.1,
+      "often": "on every button",
+      "what": "A small wooden tick.",
+      "zh": "按钮"
+    },
+    {
+      "name": "move",
+      "seconds": 0.06,
+      "often": "many times in a row",
+      "what": "The mark moves on.",
+      "zh": "换一样"
+    },
+    {
+      "name": "no",
+      "seconds": 0.3,
+      "often": "now and then",
+      "what": "Not possible. Kind.",
+      "zh": "不行"
+    },
+    {
+      "name": "lift",
+      "seconds": 0.2,
+      "often": "very often",
+      "what": "A piece of armour is picked up.",
+      "zh": "拿起来"
+    },
+    {
+      "name": "sword",
+      "seconds": 1,
+      "often": "often",
+      "what": "The four must be told apart with closed eyes. The sword changes hands: a clear high ring.",
+      "zh": "剑，叮"
+    },
+    {
+      "name": "shield",
+      "seconds": 0.5,
+      "often": "often",
+      "what": "The shield: a dull heavy clonk.",
+      "zh": "盾，咚"
+    },
+    {
+      "name": "boots",
+      "seconds": 0.4,
+      "often": "often",
+      "what": "The boots, much too big: two flaps.",
+      "zh": "靴子，啪嗒啪嗒"
+    },
+    {
+      "name": "helm",
+      "seconds": 1.1,
+      "often": "often",
+      "what": "The helmet: a hollow sound with an echo inside.",
+      "zh": "头盔，嗡嗡响"
+    },
+    {
+      "name": "undo",
+      "seconds": 0.3,
+      "often": "often",
+      "what": "One step back.",
+      "zh": "退一步"
+    },
+    {
+      "name": "slash",
+      "seconds": 0.9,
+      "often": "every turn",
+      "what": "The sword hits clay: a swing, a ring, a soft thud.",
+      "zh": "砍中"
+    },
+    {
+      "name": "miss",
+      "seconds": 0.5,
+      "often": "now and then",
+      "what": "A swing into the air.",
+      "zh": "砍空"
+    },
+    {
+      "name": "clank",
+      "seconds": 0.9,
+      "often": "every turn",
+      "what": "The shield stops a blow.",
+      "zh": "当，挡住了"
+    },
+    {
+      "name": "ouch",
+      "seconds": 0.6,
+      "often": "often",
+      "what": "A soft thump and a small surprised voice. It does not hurt much.",
+      "zh": "哎哟"
+    },
+    {
+      "name": "jump",
+      "seconds": 0.4,
+      "often": "now and then",
+      "what": "Boots hop over a broom.",
+      "zh": "跳过去"
+    },
+    {
+      "name": "scare",
+      "seconds": 1.1,
+      "often": "now and then",
+      "what": "A silly ghost voice.",
+      "zh": "呜——"
+    },
+    {
+      "name": "sand",
+      "seconds": 0.9,
+      "often": "now and then",
+      "what": "A gust of sand from left to right.",
+      "zh": "一阵沙"
+    },
+    {
+      "name": "hide",
+      "seconds": 0.5,
+      "often": "now and then",
+      "what": "Something slips into its shell.",
+      "zh": "缩进壳里"
+    },
+    {
+      "name": "mend",
+      "seconds": 0.9,
+      "often": "now and then",
+      "what": "A thread is pulled through, four rising notes.",
+      "zh": "补上了"
+    },
+    {
+      "name": "rest",
+      "seconds": 0.8,
+      "often": "now and then",
+      "what": "A deep sigh.",
+      "zh": "歇口气"
+    },
+    {
+      "name": "win",
+      "seconds": 2,
+      "often": "once every two minutes",
+      "what": "The brass band is proud.",
+      "zh": "赢了"
+    },
+    {
+      "name": "lose",
+      "seconds": 1.7,
+      "often": "now and then",
+      "what": "Three falling notes and everybody sits down.",
+      "zh": "一起坐下"
+    },
+    {
+      "name": "coins",
+      "seconds": 0.9,
+      "often": "after every fight",
+      "what": "A few coins fall into a cup.",
+      "zh": "几枚钱"
+    },
+    {
+      "name": "stamp",
+      "seconds": 0.35,
+      "often": "now and then",
+      "what": "A stamp comes down.",
+      "zh": "盖章"
+    },
+    {
+      "name": "repair",
+      "seconds": 1.3,
+      "often": "five times in all",
+      "what": "Hammer, hammer, and it shines.",
+      "zh": "补好一块"
+    },
+    {
+      "name": "end",
+      "seconds": 5,
+      "often": "once",
+      "what": "The whole little band plays the last line of the march.",
+      "zh": "结尾"
+    }
+  ]
+}

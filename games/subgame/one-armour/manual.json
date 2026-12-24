@@ -1,0 +1,164 @@
+{
+  "en": {
+    "goal": "Four friends share one suit of armour. Hand the pieces round and beat twenty stubborn opponents.",
+    "steps": [
+      "The stickers at the top say who will be hit next, how, and how hard. The yellow one comes now.",
+      "Drag a piece to a friend on the left or the right. Two passes a turn, two pieces at most for each.",
+      "Whoever holds the sword strikes. Press Done, and then the opponent does what its sticker says.",
+      "Shield stops a chop, boots jump over a sweep, the helmet helps against ghosts and sand.",
+      "When one of you has no hearts left, all sit down together and try again with the same list."
+    ],
+    "controls": [
+      {
+        "input": "Drag a piece",
+        "does": "Pass it to a neighbour"
+      },
+      {
+        "input": "Tap a sticker",
+        "does": "Read what it does"
+      },
+      {
+        "input": "Arrow keys or W, A, S, D",
+        "does": "Choose a piece"
+      },
+      {
+        "input": "Z or Enter, then an arrow",
+        "does": "Lift it and pass it"
+      },
+      {
+        "input": "Space",
+        "does": "Done"
+      },
+      {
+        "input": "X or Backspace",
+        "does": "Take a pass back"
+      },
+      {
+        "input": "C",
+        "does": "Ask Winter"
+      },
+      {
+        "input": "Esc or P",
+        "does": "A short break"
+      },
+      {
+        "input": "Gamepad stick, A, X, B, Y, Start",
+        "does": "The same with a gamepad"
+      }
+    ],
+    "tips": [
+      "Before you press Done, the pale part of each bar shows what this turn will cost.",
+      "Look two stickers ahead: the shield needs two passes to get across.",
+      "Sword and boots on the same friend strike deeper.",
+      "Win in the smallest number of turns and you get a stamp."
+    ]
+  },
+  "ja": {
+    "goal": "ひとつのよろいを四人で分けあい、まわしながら、二十の相手に勝ちます。",
+    "steps": [
+      "上の札は、次にだれが、何で、どれだけやられるか。黄色い札が今の手です。",
+      "よろいは、となりの友だちへ引っぱって渡します。一手に二度まで、一人が持てるのは二つまで。",
+      "剣を持つ人が斬ります。「よし」を押すと、そのあと相手が札のとおりに動きます。",
+      "盾は斬られるのを受け、靴は足ばらいを跳びこえ、かぶとはおどかしと砂に強い。",
+      "だれかの命がなくなったら、みんなで座って、同じ札でもう一回。"
+    ],
+    "controls": [
+      {
+        "input": "よろいを引っぱる",
+        "does": "となりへ渡す"
+      },
+      {
+        "input": "札を押す",
+        "does": "意味を読む"
+      },
+      {
+        "input": "矢印キー、W・A・S・D",
+        "does": "よろいを選ぶ"
+      },
+      {
+        "input": "Zか Enter、つぎに矢印",
+        "does": "持ちあげて渡す"
+      },
+      {
+        "input": "スペース",
+        "does": "よし"
+      },
+      {
+        "input": "X、Backspace",
+        "does": "ひとつもどす"
+      },
+      {
+        "input": "C",
+        "does": "フユに聞く"
+      },
+      {
+        "input": "Esc、P",
+        "does": "ひと休み"
+      },
+      {
+        "input": "ゲームパッドのスティック、A・X・B・Y・Start",
+        "does": "同じことができます"
+      }
+    ],
+    "tips": [
+      "「よし」の前に、減る命がうすい色で見えています。",
+      "二枚先まで見ておくと、盾が間に合います。向かいまでは二度かかるので。",
+      "剣と靴を同じ人が持つと、深く斬れます。",
+      "いちばん少ない手数で勝つと、印がもらえます。"
+    ]
+  },
+  "zh": {
+    "goal": "四个朋友只有一副盔甲。递来递去地用，打赢二十只倔脾气的怪。",
+    "steps": [
+      "上面的牌子写着接下来打谁、怎么打、多重。黄色那张是这一回合。",
+      "把装备拖给左边或右边的朋友。一回合递两次，一个人最多拿两件。",
+      "剑在谁手里谁砍。按“好了”，砍完它再照牌子动手。",
+      "盾挡砍，靴子躲扫，头盔不怕吓也不怕沙。",
+      "谁的命没了，大家就一起坐下，照原来的单子再来。"
+    ],
+    "controls": [
+      {
+        "input": "拖一件装备",
+        "does": "递给旁边的人"
+      },
+      {
+        "input": "点一下牌子",
+        "does": "看它是什么意思"
+      },
+      {
+        "input": "方向键，W、A、S、D",
+        "does": "选装备"
+      },
+      {
+        "input": "Z 或回车，再按方向键",
+        "does": "拿起来，递过去"
+      },
+      {
+        "input": "空格",
+        "does": "好了"
+      },
+      {
+        "input": "X、退格",
+        "does": "退一步"
+      },
+      {
+        "input": "C",
+        "does": "问阿冬"
+      },
+      {
+        "input": "Esc、P",
+        "does": "歇一会儿"
+      },
+      {
+        "input": "手柄摇杆、A、X、B、Y、Start",
+        "does": "手柄上一样"
+      }
+    ],
+    "tips": [
+      "按“好了”之前，命条上发白的一截就是这回合要掉的。",
+      "往后多看两张牌子，盾送到对面要递两次。",
+      "剑和靴子在同一个人身上，砍得更深。",
+      "用最少的回合打赢，能得一枚章。"
+    ]
+  }
+}

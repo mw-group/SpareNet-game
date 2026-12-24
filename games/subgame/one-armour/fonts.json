@@ -1,0 +1,9 @@
+{
+  "title-ja": { "from": "mochiypop", "to": "fonts/title-ja.ttf" },
+  "title-zh": { "from": "zcoolkuaile", "to": "fonts/title-zh.ttf" },
+  "title-en": { "from": "cherrybomb", "to": "fonts/title-en.ttf" },
+  "text-ja": { "from": "mochiypop", "to": "fonts/text-ja.ttf", "extra": "½−" },
+  "text-zh": { "from": "notosanssc", "to": "fonts/text-zh.ttf", "weight": 800, "extra": "½−" },
+  "text-en": { "from": "fredoka", "weight": 600, "to": "fonts/text-en.ttf", "extra": "½−" },
+  "number": { "from": "fredoka", "weight": 700, "to": "fonts/number.ttf", "extra": "½−+×/0123456789" }
+}

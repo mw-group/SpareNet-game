@@ -1,0 +1,981 @@
+{
+  "style": "Style: small figures of modelling clay photographed in a dark studio. Round soft shapes with fingerprints and pressed seams, one warm lamp from the upper left, a cool violet light from behind, soft shadow. Only the four pieces of armour are of real shiny metal. No outlines. Colours: night violet #2a1838, violet #6a4aa8, coral #ff6b4f, sun yellow #ffc93c, teal #2f8f86, cream #fff0d8, steel #c8d2e0. Funny and friendly, nothing sharp looks dangerous, no blood. No text, no letters, no numbers, no logo, no signature.",
+  "items": [
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Four clay children on a round wooden plate share one suit of armour: a girl in pink with the sword, a boy with a straw hat behind the shield, one with a yellow scarf in much too big boots, a thin tall one in a blue striped shirt under the helmet. Behind them a big friendly potato with sprouts looks down at them. Violet hills, three small houses."
+    },
+    {
+      "name": "pal-0",
+      "file": "assets/img/pal-0.png",
+      "size": [
+        190,
+        240
+      ],
+      "transparent": true,
+      "prompt": "Full figure from the front, short legs, round head without a face and without a hat, arms a little away from the body: a small girl in a pink dress with white dots, two brown buns."
+    },
+    {
+      "name": "hat-0",
+      "file": "assets/img/hat-0.png",
+      "size": [
+        190,
+        250
+      ],
+      "transparent": true,
+      "prompt": "Only a white daisy on the head, at the place where it sits on the figure pal-0, everything else empty."
+    },
+    {
+      "name": "mug-0",
+      "file": "assets/img/mug-0.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Round portrait on a coloured disc, head with its hat, friendly face: a small girl in a pink dress with white dots, two brown buns, a white daisy on the head."
+    },
+    {
+      "name": "pal-1",
+      "file": "assets/img/pal-1.png",
+      "size": [
+        190,
+        240
+      ],
+      "transparent": true,
+      "prompt": "Full figure from the front, short legs, round head without a face and without a hat, arms a little away from the body: a round boy with dark skin, yellow shirt and blue dungarees."
+    },
+    {
+      "name": "hat-1",
+      "file": "assets/img/hat-1.png",
+      "size": [
+        190,
+        250
+      ],
+      "transparent": true,
+      "prompt": "Only a wide straw hat with a red band, at the place where it sits on the figure pal-1, everything else empty."
+    },
+    {
+      "name": "mug-1",
+      "file": "assets/img/mug-1.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Round portrait on a coloured disc, head with its hat, friendly face: a round boy with dark skin, yellow shirt and blue dungarees, a wide straw hat with a red band."
+    },
+    {
+      "name": "pal-2",
+      "file": "assets/img/pal-2.png",
+      "size": [
+        190,
+        240
+      ],
+      "transparent": true,
+      "prompt": "Full figure from the front, short legs, round head without a face and without a hat, arms a little away from the body: a boy with spiky red-brown hair, orange coat, long yellow scarf."
+    },
+    {
+      "name": "hat-2",
+      "file": "assets/img/hat-2.png",
+      "size": [
+        190,
+        250
+      ],
+      "transparent": true,
+      "prompt": "Only the spiky fringe of red-brown hair, at the place where it sits on the figure pal-2, everything else empty."
+    },
+    {
+      "name": "mug-2",
+      "file": "assets/img/mug-2.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Round portrait on a coloured disc, head with its hat, friendly face: a boy with spiky red-brown hair, orange coat, long yellow scarf, the spiky fringe of red-brown hair."
+    },
+    {
+      "name": "pal-3",
+      "file": "assets/img/pal-3.png",
+      "size": [
+        190,
+        240
+      ],
+      "transparent": true,
+      "prompt": "Full figure from the front, short legs, round head without a face and without a hat, arms a little away from the body: a tall thin one with a red nose and a blue and white striped shirt."
+    },
+    {
+      "name": "hat-3",
+      "file": "assets/img/hat-3.png",
+      "size": [
+        190,
+        250
+      ],
+      "transparent": true,
+      "prompt": "Only a blue knitted cap with a white bobble, at the place where it sits on the figure pal-3, everything else empty."
+    },
+    {
+      "name": "mug-3",
+      "file": "assets/img/mug-3.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Round portrait on a coloured disc, head with its hat, friendly face: a tall thin one with a red nose and a blue and white striped shirt, a blue knitted cap with a white bobble."
+    },
+    {
+      "name": "mien-ok",
+      "file": "assets/img/mien-ok.png",
+      "size": [
+        100,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Only a face, no head: calm, two black eyes with a white glint, a small smile."
+    },
+    {
+      "name": "mien-proud",
+      "file": "assets/img/mien-proud.png",
+      "size": [
+        100,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Only a face, no head: eyes closed upwards in joy, open laughing mouth."
+    },
+    {
+      "name": "mien-ouch",
+      "file": "assets/img/mien-ouch.png",
+      "size": [
+        100,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Only a face, no head: eyes pressed together like > <, round open mouth."
+    },
+    {
+      "name": "mien-shaky",
+      "file": "assets/img/mien-shaky.png",
+      "size": [
+        100,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Only a face, no head: big round eyes looking sideways, a wavy mouth."
+    },
+    {
+      "name": "sword",
+      "file": "assets/img/sword.png",
+      "size": [
+        70,
+        170
+      ],
+      "transparent": true,
+      "prompt": "a short broad sword, polished steel, golden guard, red grip, upright. Shiny metal, the only shiny thing in the game."
+    },
+    {
+      "name": "shield",
+      "file": "assets/img/shield.png",
+      "size": [
+        120,
+        130
+      ],
+      "transparent": true,
+      "prompt": "a kite shield, steel rim, red field with a golden cross. Shiny metal, the only shiny thing in the game."
+    },
+    {
+      "name": "boots",
+      "file": "assets/img/boots.png",
+      "size": [
+        130,
+        80
+      ],
+      "transparent": true,
+      "prompt": "a pair of steel boots, much too big, side by side, from the front. Shiny metal, the only shiny thing in the game."
+    },
+    {
+      "name": "helm",
+      "file": "assets/img/helm.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "a round steel helmet, open in front, golden band, a red plume. Shiny metal, the only shiny thing in the game."
+    },
+    {
+      "name": "suit-0",
+      "file": "assets/img/suit-0.png",
+      "size": [
+        200,
+        270
+      ],
+      "transparent": true,
+      "prompt": "The empty suit of armour on a wooden stand, dented, straps hanging, one shoulder missing. Same size and place in all five."
+    },
+    {
+      "name": "suit-1",
+      "file": "assets/img/suit-1.png",
+      "size": [
+        200,
+        270
+      ],
+      "transparent": true,
+      "prompt": "The empty suit of armour on a wooden stand, the belt buckle repaired. Same size and place in all five."
+    },
+    {
+      "name": "suit-2",
+      "file": "assets/img/suit-2.png",
+      "size": [
+        200,
+        270
+      ],
+      "transparent": true,
+      "prompt": "The empty suit of armour on a wooden stand, both shoulders repaired. Same size and place in all five."
+    },
+    {
+      "name": "suit-3",
+      "file": "assets/img/suit-3.png",
+      "size": [
+        200,
+        270
+      ],
+      "transparent": true,
+      "prompt": "The empty suit of armour on a wooden stand, the collar repaired. Same size and place in all five."
+    },
+    {
+      "name": "suit-4",
+      "file": "assets/img/suit-4.png",
+      "size": [
+        200,
+        270
+      ],
+      "transparent": true,
+      "prompt": "The empty suit of armour on a wooden stand, complete and polished, with a red cape. Same size and place in all five."
+    },
+    {
+      "name": "foe-0",
+      "file": "assets/img/foe-0.png",
+      "size": [
+        340,
+        340
+      ],
+      "transparent": true,
+      "prompt": "A big potato with three green sprouts and small feet, from the front, full of character, friendly and stubborn, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-1",
+      "file": "assets/img/foe-1.png",
+      "size": [
+        340,
+        340
+      ],
+      "transparent": true,
+      "prompt": "A three-legged stool, from the front, full of character, friendly and stubborn, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-2",
+      "file": "assets/img/foe-2.png",
+      "size": [
+        340,
+        340
+      ],
+      "transparent": true,
+      "prompt": "A broom with a red scarf, from the front, full of character, friendly and stubborn, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-3",
+      "file": "assets/img/foe-3.png",
+      "size": [
+        340,
+        340
+      ],
+      "transparent": true,
+      "prompt": "A stubborn white goat with curled horns, from the front, full of character, friendly and stubborn, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-4",
+      "file": "assets/img/foe-4.png",
+      "size": [
+        340,
+        340
+      ],
+      "transparent": true,
+      "prompt": "An old stone statue of a sitting animal with moss on its head, from the front, full of character, friendly and stubborn, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-5",
+      "file": "assets/img/foe-5.png",
+      "size": [
+        340,
+        340
+      ],
+      "transparent": true,
+      "prompt": "A white goose with two long necks, from the front, full of character, friendly and stubborn, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-6",
+      "file": "assets/img/foe-6.png",
+      "size": [
+        340,
+        340
+      ],
+      "transparent": true,
+      "prompt": "A scarecrow in a patched blue coat, from the front, full of character, friendly and stubborn, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-7",
+      "file": "assets/img/foe-7.png",
+      "size": [
+        340,
+        340
+      ],
+      "transparent": true,
+      "prompt": "A black witch pot full of green bubbling soup, from the front, full of character, friendly and stubborn, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-8",
+      "file": "assets/img/foe-8.png",
+      "size": [
+        340,
+        340
+      ],
+      "transparent": true,
+      "prompt": "A wooden block with two cleavers, from the front, full of character, friendly and stubborn, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-9",
+      "file": "assets/img/foe-9.png",
+      "size": [
+        340,
+        340
+      ],
+      "transparent": true,
+      "prompt": "A pink snail with a violet shell, from the front, full of character, friendly and stubborn, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-10",
+      "file": "assets/img/foe-10.png",
+      "size": [
+        340,
+        340
+      ],
+      "transparent": true,
+      "prompt": "A red crab with a can opener for a claw, from the front, full of character, friendly and stubborn, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-11",
+      "file": "assets/img/foe-11.png",
+      "size": [
+        340,
+        340
+      ],
+      "transparent": true,
+      "prompt": "A violet pendulum clock, from the front, full of character, friendly and stubborn, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-12",
+      "file": "assets/img/foe-12.png",
+      "size": [
+        340,
+        340
+      ],
+      "transparent": true,
+      "prompt": "A whirl of straw and wind, from the front, full of character, friendly and stubborn, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-13",
+      "file": "assets/img/foe-13.png",
+      "size": [
+        340,
+        340
+      ],
+      "transparent": true,
+      "prompt": "A mole with goggles and shovel hands, from the front, full of character, friendly and stubborn, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-14",
+      "file": "assets/img/foe-14.png",
+      "size": [
+        340,
+        340
+      ],
+      "transparent": true,
+      "prompt": "An iron anvil on a tree stump, from the front, full of character, friendly and stubborn, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-15",
+      "file": "assets/img/foe-15.png",
+      "size": [
+        340,
+        340
+      ],
+      "transparent": true,
+      "prompt": "A teddy bear with seams and a needle, from the front, full of character, friendly and stubborn, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-16",
+      "file": "assets/img/foe-16.png",
+      "size": [
+        340,
+        340
+      ],
+      "transparent": true,
+      "prompt": "A small stone bridge with a round arch, from the front, full of character, friendly and stubborn, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-17",
+      "file": "assets/img/foe-17.png",
+      "size": [
+        340,
+        340
+      ],
+      "transparent": true,
+      "prompt": "A crooked empty house, from the front, full of character, friendly and stubborn, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-18",
+      "file": "assets/img/foe-18.png",
+      "size": [
+        340,
+        340
+      ],
+      "transparent": true,
+      "prompt": "An iron-bound tax chest full of papers, from the front, full of character, friendly and stubborn, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "foe-19",
+      "file": "assets/img/foe-19.png",
+      "size": [
+        340,
+        340
+      ],
+      "transparent": true,
+      "prompt": "An old king with a white beard, golden crown, red cloak and a staff, from the front, full of character, friendly and stubborn, WITHOUT eyes and mouth: the face is laid over it by the game. Feet at the lower edge."
+    },
+    {
+      "name": "glare-ok",
+      "file": "assets/img/glare-ok.png",
+      "size": [
+        180,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Only a face, no head: two round eyes looking down, a small mouth."
+    },
+    {
+      "name": "glare-mad",
+      "file": "assets/img/glare-mad.png",
+      "size": [
+        180,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Only a face, no head: the same eyes under slanted brows, a mouth with two teeth."
+    },
+    {
+      "name": "glare-ouch",
+      "file": "assets/img/glare-ouch.png",
+      "size": [
+        180,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Only a face, no head: eyes pressed together, open mouth."
+    },
+    {
+      "name": "glare-sleep",
+      "file": "assets/img/glare-sleep.png",
+      "size": [
+        180,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Only a face, no head: closed eyes, a small round mouth."
+    },
+    {
+      "name": "glare-shy",
+      "file": "assets/img/glare-shy.png",
+      "size": [
+        180,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Only a face, no head: eyes looking aside, red cheeks, a small wavy mouth."
+    },
+    {
+      "name": "land-0",
+      "file": "assets/img/land-0.png",
+      "size": [
+        720,
+        1280
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Upright scene of clay: violet hills with three small houses, dusk. In the upper third the hills; at y 380 of 1280 from the top nothing important. In the middle a low small oval pedestal for the opponent, below it a large round plate of light clay on which four figures stand. Calm lowest tenth."
+    },
+    {
+      "name": "land-1",
+      "file": "assets/img/land-1.png",
+      "size": [
+        720,
+        1280
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Upright scene of clay: dark green hills with round trees. In the upper third the hills; at y 380 of 1280 from the top nothing important. In the middle a low small oval pedestal for the opponent, below it a large round plate of light clay on which four figures stand. Calm lowest tenth."
+    },
+    {
+      "name": "land-2",
+      "file": "assets/img/land-2.png",
+      "size": [
+        720,
+        1280
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Upright scene of clay: a dark red hall with stone pillars and torches. In the upper third the hills; at y 380 of 1280 from the top nothing important. In the middle a low small oval pedestal for the opponent, below it a large round plate of light clay on which four figures stand. Calm lowest tenth."
+    },
+    {
+      "name": "land-3",
+      "file": "assets/img/land-3.png",
+      "size": [
+        720,
+        1280
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Upright scene of clay: a night-blue river with a bridge and stars. In the upper third the hills; at y 380 of 1280 from the top nothing important. In the middle a low small oval pedestal for the opponent, below it a large round plate of light clay on which four figures stand. Calm lowest tenth."
+    },
+    {
+      "name": "land-4",
+      "file": "assets/img/land-4.png",
+      "size": [
+        720,
+        1280
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Upright scene of clay: pink and orange dunes with cactuses and a low sun. In the upper third the hills; at y 380 of 1280 from the top nothing important. In the middle a low small oval pedestal for the opponent, below it a large round plate of light clay on which four figures stand. Calm lowest tenth."
+    },
+    {
+      "name": "k-chop",
+      "file": "assets/img/k-chop.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 28 pixels: a kitchen cleaver."
+    },
+    {
+      "name": "k-sweep",
+      "file": "assets/img/k-sweep.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 28 pixels: a broom sweeping."
+    },
+    {
+      "name": "k-pierce",
+      "file": "assets/img/k-pierce.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 28 pixels: an arrow through a dark shield."
+    },
+    {
+      "name": "k-scare",
+      "file": "assets/img/k-scare.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 28 pixels: a small white ghost with open mouth."
+    },
+    {
+      "name": "k-sand",
+      "file": "assets/img/k-sand.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 28 pixels: a flying heap of sand."
+    },
+    {
+      "name": "k-hide",
+      "file": "assets/img/k-hide.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 28 pixels: a violet shell."
+    },
+    {
+      "name": "k-mend",
+      "file": "assets/img/k-mend.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 28 pixels: a needle with green thread."
+    },
+    {
+      "name": "k-rest",
+      "file": "assets/img/k-rest.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 28 pixels: two letters z, pale blue."
+    },
+    {
+      "name": "heart",
+      "file": "assets/img/heart.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 28 pixels: a red heart."
+    },
+    {
+      "name": "coin",
+      "file": "assets/img/coin.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 28 pixels: a gold coin with a square hole."
+    },
+    {
+      "name": "stamp",
+      "file": "assets/img/stamp.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 28 pixels: a round red stamp with a tick."
+    },
+    {
+      "name": "nostamp",
+      "file": "assets/img/nostamp.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 28 pixels: the empty grey outline of the same stamp."
+    },
+    {
+      "name": "pause",
+      "file": "assets/img/pause.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 28 pixels: two upright bars."
+    },
+    {
+      "name": "back",
+      "file": "assets/img/back.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 28 pixels: an arrow to the left."
+    },
+    {
+      "name": "undo",
+      "file": "assets/img/undo.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 28 pixels: an arrow that turns back."
+    },
+    {
+      "name": "lock",
+      "file": "assets/img/lock.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 28 pixels: a closed padlock."
+    },
+    {
+      "name": "dot",
+      "file": "assets/img/dot.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 28 pixels: a green clay ball."
+    },
+    {
+      "name": "nodot",
+      "file": "assets/img/nodot.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 28 pixels: an empty dark hollow of the same size."
+    },
+    {
+      "name": "hand",
+      "file": "assets/img/hand.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 28 pixels: an open white hand with one pointing finger."
+    },
+    {
+      "name": "oil",
+      "file": "assets/img/oil.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 28 pixels: a small violet bottle with a yellow label."
+    },
+    {
+      "name": "hide",
+      "file": "assets/img/hide.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 28 pixels: a piece of brown leather with stitches."
+    },
+    {
+      "name": "meal",
+      "file": "assets/img/meal.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 28 pixels: a red bowl of hot soup."
+    },
+    {
+      "name": "star",
+      "file": "assets/img/star.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 28 pixels: a yellow star."
+    },
+    {
+      "name": "clank",
+      "file": "assets/img/clank.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 28 pixels: a pale spiky flash."
+    },
+    {
+      "name": "bump",
+      "file": "assets/img/bump.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Icon, clear at 28 pixels: an orange and yellow star of a blow."
+    },
+    {
+      "name": "fire",
+      "file": "assets/img/fire.png",
+      "size": [
+        200,
+        200
+      ],
+      "transparent": true,
+      "prompt": "A camp fire on crossed logs, front view."
+    },
+    {
+      "name": "shade",
+      "file": "assets/img/shade.png",
+      "size": [
+        200,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A soft flat dark oval, only a shadow."
+    },
+    {
+      "name": "ring-hit",
+      "file": "assets/img/ring-hit.png",
+      "size": [
+        220,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A flat red ring on the ground, empty inside."
+    },
+    {
+      "name": "ring-go",
+      "file": "assets/img/ring-go.png",
+      "size": [
+        220,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A flat green ring on the ground, empty inside."
+    },
+    {
+      "name": "ring-pick",
+      "file": "assets/img/ring-pick.png",
+      "size": [
+        170,
+        170
+      ],
+      "transparent": true,
+      "prompt": "A round golden ring, empty inside."
+    },
+    {
+      "name": "plate-main",
+      "file": "assets/img/plate-main.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Coral slab of clay with soft rounded edges and a few fingerprints. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-side",
+      "file": "assets/img/plate-side.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Violet slab of clay with soft rounded edges and a few fingerprints. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-paper",
+      "file": "assets/img/plate-paper.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Cream slab of clay with soft rounded edges and a few fingerprints. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-lit",
+      "file": "assets/img/plate-lit.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Golden yellow slab of clay with soft rounded edges and a few fingerprints. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-slot",
+      "file": "assets/img/plate-slot.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Beige slab of clay with soft rounded edges and a few fingerprints. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-grey",
+      "file": "assets/img/plate-grey.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Grey violet slab of clay with soft rounded edges and a few fingerprints. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-strip",
+      "file": "assets/img/plate-strip.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Nearly black violet slab of clay with soft rounded edges and a few fingerprints. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-card",
+      "file": "assets/img/plate-card.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "White slab of clay with soft rounded edges and a few fingerprints. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-now",
+      "file": "assets/img/plate-now.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pale yellow slab of clay with soft rounded edges and a few fingerprints. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-dark",
+      "file": "assets/img/plate-dark.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Very dark violet slab of clay with soft rounded edges and a few fingerprints. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-focus",
+      "file": "assets/img/plate-focus.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Only a golden frame, empty and transparent inside slab of clay with soft rounded edges and a few fingerprints. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    }
+  ]
+}
