@@ -1,0 +1,7 @@
+{
+  "title-en": { "from": "titan", "to": "fonts/title-en.ttf" },
+  "title-ja": { "from": "delagothic", "to": "fonts/title-ja.ttf" },
+  "title-zh": { "from": "notoserifsc", "weight": 900, "to": "fonts/title-zh.ttf" },
+  "text-ja": { "from": "notosansjp", "weight": 700, "to": "fonts/text-ja.ttf" },
+  "text-zh": { "from": "notosanssc", "weight": 700, "to": "fonts/text-zh.ttf" }
+}
