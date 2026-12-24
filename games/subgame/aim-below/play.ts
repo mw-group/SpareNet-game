@@ -38,6 +38,8 @@ export class Play {
     lake.lamps.forEach(([x, d], i) => {
       const kind = (i * 3 + n * 2) % 7;
       const lamp: Lamp = { x: x, d: d, kind: kind, on: looking ? 1 : 0, lit: looking, glow: s.pic(art.get('glow'), 0, 0, L.glow), clear: s.pic(art.get('clear'), 0, 0, L.glow + 1), post: s.pic(art.get('post'), 0, 0, L.post), body: s.pic(art.get((looking ? 'lit-' : 'lamp-') + kind), 0, 0, L.lamp) };
+      // An unlit lamp has a pale shimmer round it, so that it is seen at once what is meant.
+      if (!looking) { const h = s.pic(art.get('halo'), 0, 0, L.lamp - 2, { width: 170, height: 170 }); s.each(() => { h.x = lamp.body.x; h.y = lamp.body.y; h.alpha = lamp.lit ? 0 : (0.75 + 0.15 * Math.sin(this.time * 1.4 + i)) * (1 - this.dry); }); }
       if (looking) { lamp.ghost = s.pic(art.get('lamp-' + kind), 0, 0, L.lamp - 1); lamp.ghost.alpha = 0; lamp.dots = [0, 1, 2, 3, 4, 5].map(() => s.dot(0, 0, 2.2, C.cream, L.lamp - 2)); }
       // What was lit in an earlier try stays marked at its true place.
       else if (kept.lit[n] >> i & 1) lamp.mark = s.pic(art.get('mark'), px(x), py(d), L.lamp - 1);
@@ -74,8 +76,9 @@ export class Play {
 
   private top(): void {
     const { s } = this, lake = this.lake;
-    s.text(0, 332, `${this.n + 1}  ${s.line(lake.name)}`, 36, C.cream, L.hud, { line: C.pencil, width: 5 });
-    s.text(0, 293, `${s.line(WATER_NAMES[lake.water])} · ${s.line(WATER_LIES[lake.water])}`, 25, C.cream, L.hud, { line: C.pencil, width: 4 });
+    // On a plate of its own: the sky behind is too light for pale letters.
+    const name = `${this.n + 1}  ${s.line(lake.name)}`, about = `${s.line(WATER_NAMES[lake.water])} · ${s.line(WATER_LIES[lake.water])}`, wide = Math.min(800, Math.max(lengthOf(name, 38), lengthOf(about, 28)) + 70);
+    s.plate('button', 0, 304, wide, 98, L.hud - 1); s.text(0, 325, name, 38, C.pencil, L.hud); s.text(0, 283, about, 28, C.slate, L.hud);
     if (this.looking) return;
     s.button({ x: 596, y: 320, w: 66, h: 62, icon: s.art.get('pause'), iconSize: 34, layer: L.hud, tag: 'pause', go: () => this.pause() });
     s.button({ x: 518, y: 320, w: 66, h: 62, icon: s.art.get('again'), iconSize: 36, layer: L.hud, tag: 'retry', go: () => this.restart() });
