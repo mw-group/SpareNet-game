@@ -22,7 +22,8 @@ function titleScene(ctx: Ctx): void {
   s.plate('dark', -300, -72, 600, 104, L.hud);
   s.text(-300, -72, t('intro'), 27, CREAM, L.text, { width: 570, max: 3 });
   s.button(-300, -204, 440, 112, n && next >= 0 ? t('goOn', next + 1) : t(n ? 'ships' : 'start'), L.hud, 'start', () => { if (next < 0) ctx.goto('ships'); else ctx.goto('play', { ship: next }); }, { look: 'primary', size: 44, first: true });
-  if (n) { s.button(-414, -312, 212, 78, t('ships'), L.hud, 'ships', () => ctx.goto('ships'), { size: 28 }); s.button(-186, -312, 212, 78, t('shed'), L.hud, 'shed', () => ctx.goto('shed'), { size: 28 }); }
+  if (n && next >= 0) s.button(-414, -312, 212, 78, t('ships'), L.hud, 'ships', () => ctx.goto('ships'), { size: 28 });
+  if (n) { s.button(next < 0 ? -300 : -186, -312, next < 0 ? 440 : 212, 78, t('shed'), L.hud, 'shed', () => ctx.goto('shed'), { size: 28 }); }
   // Bubbles from the wreck.
   for (let i = 0; i < 7; i++) { const a = s.pic('airBubble', 0, 0, L.ship, 0.6 + (i % 3) * 0.4), x = 180 + i * 62; let c = i * 1.3; s.sheet.add(ctx.world.spawn({ x: 0, y: 0, update: (_q, dt) => { c = (c + dt * 0.55) % 9; a.x = x + Math.sin(c * 2 + i) * 12; a.y = -120 + c * 34; a.visible = a.y < 140; } })); }
 }
