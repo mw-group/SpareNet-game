@@ -1,0 +1,576 @@
+{
+ "game": "seventh-jar",
+ "style": "Watercolour with a loose dark brown pen line, painted on paper: pigment gathered at the edges, light in the middle, visible grain, never glossy. Cream, wheat yellow, brick red, olive green, glass in pale teal, ink brown. Calm early morning light. No text, no letters, no logo, no border. Original design, not resembling any existing character or brand.",
+ "note": "The dough itself (art.ts dough, husk), the small memory marks (bit.*), flour heaps, flames, steam, glow, needle and weather particles stay painted by the program: they change every moment. room needs its window empty, jar.* need clear glass.",
+ "items": [
+  {
+   "name": "room",
+   "file": "assets/img/room.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "prompt": "The inside wall of a small old bakery, seen straight from the front, upright format: cream plaster; in the upper third one wide wooden window, its two panes left completely empty (transparent), a deep wooden sill under it; below the middle the front edge of a long wooden table; plaster again under it and a strip of dark floorboards at the bottom. Nothing stands anywhere.",
+   "transparent": true
+  },
+  {
+   "name": "sky",
+   "file": "assets/img/sky.png",
+   "size": [
+    1280,
+    500
+   ],
+   "prompt": "A small town on soft green hills seen through a window in the morning, a slim bell tower with a clock a little left of the middle, five houses with red-brown roofs, much pale blue sky with thin clouds."
+  },
+  {
+   "name": "oven",
+   "file": "assets/img/oven.png",
+   "size": [
+    860,
+    600
+   ],
+   "prompt": "A round-topped brick bread oven from the front, brick red, a stone arch around the dark open mouth, a stone ledge under it. No fire, no bread. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "table",
+   "file": "assets/img/table.png",
+   "size": [
+    1440,
+    840
+   ],
+   "prompt": "A long wooden table top seen from its end, running away upward and a little narrower there, empty, long grain. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "jar.back",
+   "file": "assets/img/jar-back.png",
+   "size": [
+    264,
+    392
+   ],
+   "prompt": "The back half of a preserving jar: one even pale teal shape of a jar without lid, flat, very light, with a soft shadow on the ground. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "jar.0",
+   "file": "assets/img/jar-0.png",
+   "size": [
+    264,
+    392
+   ],
+   "prompt": "An empty preserving jar of clear glass from the front, a white porcelain lid with a knob. Only the outline, the lid and a few white shines are painted, the middle of the glass is fully transparent. All seven jars have exactly the same outline and place in the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "jar.1",
+   "file": "assets/img/jar-1.png",
+   "size": [
+    264,
+    392
+   ],
+   "prompt": "An empty preserving jar of clear glass from the front, a flat wooden lid and a red rubber ring around the neck. Only the outline, the lid and a few white shines are painted, the middle of the glass is fully transparent. All seven jars have exactly the same outline and place in the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "jar.2",
+   "file": "assets/img/jar-2.png",
+   "size": [
+    264,
+    392
+   ],
+   "prompt": "An empty preserving jar of clear glass from the front, an olive green lid and a very thick bottom. Only the outline, the lid and a few white shines are painted, the middle of the glass is fully transparent. All seven jars have exactly the same outline and place in the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "jar.3",
+   "file": "assets/img/jar-3.png",
+   "size": [
+    264,
+    392
+   ],
+   "prompt": "An empty preserving jar of clear glass from the front, a blue and white checked cloth tied over it with a string. Only the outline, the lid and a few white shines are painted, the middle of the glass is fully transparent. All seven jars have exactly the same outline and place in the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "jar.4",
+   "file": "assets/img/jar-4.png",
+   "size": [
+    264,
+    392
+   ],
+   "prompt": "An empty preserving jar of clear glass from the front, a copper-coloured lid and a small chip in the rim of the glass at the right. Only the outline, the lid and a few white shines are painted, the middle of the glass is fully transparent. All seven jars have exactly the same outline and place in the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "jar.5",
+   "file": "assets/img/jar-5.png",
+   "size": [
+    264,
+    392
+   ],
+   "prompt": "An empty preserving jar of clear glass from the front, a blue lid with one cream line and an old boat ticket glued to the glass at the lower right. Only the outline, the lid and a few white shines are painted, the middle of the glass is fully transparent. All seven jars have exactly the same outline and place in the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "jar.6",
+   "file": "assets/img/jar-6.png",
+   "size": [
+    264,
+    392
+   ],
+   "prompt": "An empty preserving jar of clear glass from the front, a linen cloth tied with a red string, old. Only the outline, the lid and a few white shines are painted, the middle of the glass is fully transparent. All seven jars have exactly the same outline and place in the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "loaf.0",
+   "file": "assets/img/loaf-0.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "Bread: a round house loaf with one cut, seen from the front and slightly above, soft shadow under it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "loaf.1",
+   "file": "assets/img/loaf-1.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "Bread: a high cloudlike white bun, seen from the front and slightly above, soft shadow under it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "loaf.2",
+   "file": "assets/img/loaf-2.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "Bread: a dark square rye brick with three slanted cuts, seen from the front and slightly above, soft shadow under it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "loaf.3",
+   "file": "assets/img/loaf-3.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "Bread: a very dark oval sourdough with two long cuts, seen from the front and slightly above, soft shadow under it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "loaf.4",
+   "file": "assets/img/loaf-4.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "Bread: an oval whole-grain loaf with three furrows, seen from the front and slightly above, soft shadow under it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "loaf.5",
+   "file": "assets/img/loaf-5.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "Bread: a loaf shaped like an ear of wheat, seen from the front and slightly above, soft shadow under it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "loaf.6",
+   "file": "assets/img/loaf-6.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "Bread: a stack of three thin pale flat breads, seen from the front and slightly above, soft shadow under it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "loaf.7",
+   "file": "assets/img/loaf-7.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "Bread: a slim long stick loaf with five cuts, seen from the front and slightly above, soft shadow under it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "loaf.8",
+   "file": "assets/img/loaf-8.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "Bread: a round loaf, half light, half dark, seen from the front and slightly above, soft shadow under it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "loaf.9",
+   "file": "assets/img/loaf-9.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "Bread: three small round loaves grown together, seen from the front and slightly above, soft shadow under it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "loaf.10",
+   "file": "assets/img/loaf-10.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "Bread: a round loaf with a cross cut, seen from the front and slightly above, soft shadow under it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "loaf.11",
+   "file": "assets/img/loaf-11.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "Bread: a loaf tied like a bow, seen from the front and slightly above, soft shadow under it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "loaf.12",
+   "file": "assets/img/loaf-12.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "Bread: a loaf like a small tower, seen from the front and slightly above, soft shadow under it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "loaf.13",
+   "file": "assets/img/loaf-13.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "Bread: a grey-brown oval loaf dusted with white flour, seen from the front and slightly above, soft shadow under it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "loaf.14",
+   "file": "assets/img/loaf-14.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "Bread: a dark square loaf like a rolled ticket, seen from the front and slightly above, soft shadow under it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "loaf.15",
+   "file": "assets/img/loaf-15.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "Bread: a brown oval loaf with an ear of wheat cut into its crust, seen from the front and slightly above, soft shadow under it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "loaf.16",
+   "file": "assets/img/loaf-16.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "Bread: a plain oval loaf, seen from the front and slightly above, soft shadow under it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "loaf.17",
+   "file": "assets/img/loaf-17.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "Bread: a flat hard rusk, seen from the front and slightly above, soft shadow under it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.bero",
+   "file": "assets/img/p-bero.png",
+   "size": [
+    340,
+    380
+   ],
+   "prompt": "Head and shoulders from the front, friendly, cut off straight at the bottom: a carpenter with brown beard, flat cap, pencil behind the ear, moss green jacket. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.sara",
+   "file": "assets/img/p-sara.png",
+   "size": [
+    340,
+    380
+   ],
+   "prompt": "Head and shoulders from the front, friendly, cut off straight at the bottom: a schoolteacher with dark brown bun and round glasses, blue-grey dress. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.ollo",
+   "file": "assets/img/p-ollo.png",
+   "size": [
+    340,
+    380
+   ],
+   "prompt": "Head and shoulders from the front, friendly, cut off straight at the bottom: an old ferryman with white beard, red knitted cap, dark blue sweater, weathered skin. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.mia",
+   "file": "assets/img/p-mia.png",
+   "size": [
+    340,
+    380
+   ],
+   "prompt": "Head and shoulders from the front, friendly, cut off straight at the bottom: a bride-to-be with long copper hair, a white flower in it, cream blouse. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.grim",
+   "file": "assets/img/p-grim.png",
+   "size": [
+    340,
+    380
+   ],
+   "prompt": "Head and shoulders from the front, friendly, cut off straight at the bottom: a bald old miller with grey side hair and a big grey moustache, flour-coloured coat. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.tata",
+   "file": "assets/img/p-tata.png",
+   "size": [
+    340,
+    380
+   ],
+   "prompt": "Head and shoulders from the front, friendly, cut off straight at the bottom: a woman who mends the bell tower, brown skin, long black hair, yellow headband, brick red shirt. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.bean",
+   "file": "assets/img/p-bean.png",
+   "size": [
+    340,
+    380
+   ],
+   "prompt": "Head and shoulders from the front, friendly, cut off straight at the bottom: a boy of five with messy brown hair and a yellow sweater. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p.gran",
+   "file": "assets/img/p-gran.png",
+   "size": [
+    340,
+    380
+   ],
+   "prompt": "Head and shoulders from the front, friendly, cut off straight at the bottom: a grandmother with white hair in a bun, round glasses, eyes closed in a smile, plum-coloured cardigan. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bag.w",
+   "file": "assets/img/bag-w.png",
+   "size": [
+    260,
+    300
+   ],
+   "prompt": "An open cream linen sack of white flour with a round pale patch, from the front. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bag.r",
+   "file": "assets/img/bag-r.png",
+   "size": [
+    260,
+    300
+   ],
+   "prompt": "An open grey-brown sack of dark rye flour with three strokes on it, from the front. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bag.g",
+   "file": "assets/img/bag-g.png",
+   "size": [
+    260,
+    300
+   ],
+   "prompt": "An open golden sack of whole-grain flour with a wheat ear on it, from the front. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bag.c",
+   "file": "assets/img/bag-c.png",
+   "size": [
+    260,
+    300
+   ],
+   "prompt": "A blue enamel jug full of cold water, from the front. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "spoon",
+   "file": "assets/img/spoon.png",
+   "size": [
+    260,
+    160
+   ],
+   "prompt": "A wooden scoop, its bowl at the lower left, the handle to the upper right, empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "clock",
+   "file": "assets/img/clock.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "A round kitchen clock with a wooden rim and twelve strokes, no numbers, no hands. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "letter",
+   "file": "assets/img/letter.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "A closed cream envelope with a red wax seal. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "stamp",
+   "file": "assets/img/stamp.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A postage stamp with a small loaf on it, no letters or numbers. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    180,
+    220
+   ],
+   "prompt": "A pale hand pointing up with one finger, drawn simply. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/img/coin.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "One copper coin, a ring pressed into it, no letters or numbers. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sour",
+   "file": "assets/img/sour.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "A slice of lemon. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "scent",
+   "file": "assets/img/scent.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "One ear of wheat. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "soft",
+   "file": "assets/img/soft.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "One drop of water. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "big",
+   "file": "assets/img/big.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "One round high bun. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "early",
+   "file": "assets/img/early.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "Half a rising sun over a line. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sun",
+   "file": "assets/img/sun.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A small sun with rays. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "rain",
+   "file": "assets/img/rain.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A small rain cloud with three drops. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "snow",
+   "file": "assets/img/snow.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "One snowflake. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "south",
+   "file": "assets/img/south.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "Three curling lines of warm wind. Only this one thing, nothing behind it.",
+   "transparent": true
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "title": "The Seventh Jar",
+ "zh": "第七罐面种",
+ "game": "A small bakery at dawn. You feed jars of living dough, watch their tops rise, and bake each one at the moment it lies flat. One morning lasts three minutes; twelve orders lead to the jar everybody calls dead.",
+ "player": "Somebody who wants a quiet quarter of an hour, watching and choosing, phone in one hand.",
+ "mood": "Early kitchen, warm, patient, a little funny.",
+ "music": [
+  {
+   "name": "morning",
+   "seconds": 90,
+   "what": "Plays under a morning in the kitchen, from darkness to full day. Must leave room for the breath of each jar; calm at the start, a little more awake toward the end. Goes round.",
+   "zh": "早晨的厨房"
+  },
+  {
+   "name": "evening",
+   "seconds": 60,
+   "what": "After closing: counting coins, reading a letter. Slower, tired and content. Goes round.",
+   "zh": "关门以后"
+  }
+ ],
+ "effects": [
+  {
+   "name": "puff1",
+   "seconds": 0.5,
+   "often": "up to three times a morning",
+   "what": "The dough in jar 1 has reached its top: one very soft breath out, on its own tone. The most important sound of the game; must be known with closed eyes.",
+   "zh": "第一罐到顶的一声“噗”"
+  },
+  {
+   "name": "puff2",
+   "seconds": 0.5,
+   "often": "up to three times a morning",
+   "what": "The same breath for jar 2, on another tone, so that every jar can be told apart by ear.",
+   "zh": "第 2 罐到顶的一声"
+  },
+  {
+   "name": "puff3",
+   "seconds": 0.5,
+   "often": "up to three times a morning",
+   "what": "The same breath for jar 3, on another tone, so that every jar can be told apart by ear.",
+   "zh": "第 3 罐到顶的一声"
+  },
+  {
+   "name": "puff4",
+   "seconds": 0.5,
+   "often": "up to three times a morning",
+   "what": "The same breath for jar 4, on another tone, so that every jar can be told apart by ear.",
+   "zh": "第 4 罐到顶的一声"
+  },
+  {
+   "name": "puff5",
+   "seconds": 0.5,
+   "often": "up to three times a morning",
+   "what": "The same breath for jar 5, on another tone, so that every jar can be told apart by ear.",
+   "zh": "第 5 罐到顶的一声"
+  },
+  {
+   "name": "puff6",
+   "seconds": 0.5,
+   "often": "up to three times a morning",
+   "what": "The same breath for jar 6, on another tone, so that every jar can be told apart by ear.",
+   "zh": "第 6 罐到顶的一声"
+  },
+  {
+   "name": "puff7",
+   "seconds": 0.5,
+   "often": "up to three times a morning",
+   "what": "The same breath for jar 7, on another tone, so that every jar can be told apart by ear.",
+   "zh": "第 7 罐到顶的一声"
+  },
+  {
+   "name": "pour",
+   "seconds": 0.55,
+   "often": "every feeding",
+   "what": "A scoop of flour falls into a glass jar.",
+   "zh": "倒一勺粉"
+  },
+  {
+   "name": "water",
+   "seconds": 0.6,
+   "often": "every feeding with water",
+   "what": "A little cold water runs into a glass jar.",
+   "zh": "倒一勺水"
+  },
+  {
+   "name": "oven",
+   "seconds": 0.7,
+   "often": "every loaf",
+   "what": "A loaf is pushed into a brick oven, a dull iron door.",
+   "zh": "进炉"
+  },
+  {
+   "name": "crust1",
+   "seconds": 0.7,
+   "often": "a poor loaf",
+   "what": "A loaf comes out; its crust crackles for half a second.",
+   "zh": "出炉，差的"
+  },
+  {
+   "name": "crust2",
+   "seconds": 1.4,
+   "often": "a good loaf",
+   "what": "The same, crackling longer.",
+   "zh": "出炉，好的"
+  },
+  {
+   "name": "crust3",
+   "seconds": 2.5,
+   "often": "a perfect loaf",
+   "what": "The same, a long rich crackling that dies away slowly.",
+   "zh": "出炉，正好的"
+  },
+  {
+   "name": "dry",
+   "seconds": 0.3,
+   "often": "a ruined loaf, a refused press",
+   "what": "Two dull knocks on hard bread.",
+   "zh": "成了面包干"
+  },
+  {
+   "name": "bell",
+   "seconds": 3,
+   "often": "three times a morning",
+   "what": "A bell tower far away strikes once.",
+   "zh": "钟楼敲一下"
+  },
+  {
+   "name": "door",
+   "seconds": 0.9,
+   "often": "once a morning",
+   "what": "A shop door opens, its little bell rings.",
+   "zh": "开店门"
+  },
+  {
+   "name": "set",
+   "seconds": 0.15,
+   "often": "often",
+   "what": "A jar or a loaf is set down on wood.",
+   "zh": "放下罐子"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "very often",
+   "what": "A small wooden tap for buttons.",
+   "zh": "按钮"
+  },
+  {
+   "name": "page",
+   "seconds": 0.35,
+   "often": "now and then",
+   "what": "A page of a thick book is turned.",
+   "zh": "翻一页图鉴"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.8,
+   "often": "now and then",
+   "what": "Coins are put on wood, something new stands there.",
+   "zh": "买下东西"
+  },
+  {
+   "name": "crack",
+   "seconds": 0.8,
+   "often": "eight times in the whole game",
+   "what": "A dry crust splits, something warm under it.",
+   "zh": "干壳裂一道缝"
+  },
+  {
+   "name": "woke",
+   "seconds": 2.6,
+   "often": "once, and for solved cards",
+   "what": "The dead jar takes its first breath. Quiet wonder, not triumph.",
+   "zh": "第七罐醒了"
+  },
+  {
+   "name": "done",
+   "seconds": 2,
+   "often": "a filled order",
+   "what": "The order leaves the shop: content, short.",
+   "zh": "订单送走"
+  },
+  {
+   "name": "soon",
+   "seconds": 1.2,
+   "often": "an order not filled",
+   "what": "Not today; friendly, no reproach.",
+   "zh": "差一点"
+  },
+  {
+   "name": "feast",
+   "seconds": 7,
+   "often": "once",
+   "what": "People sit down at a long table: warmth of a full room.",
+   "zh": "长桌坐满"
+  },
+  {
+   "name": "rain",
+   "seconds": 4,
+   "often": "loop",
+   "loop": true,
+   "what": "Steady rain outside a closed window.",
+   "zh": "窗外的雨"
+  }
+ ],
+ "note": "There is no music yet: the game is quiet until it comes. All effects are computed now by sound/make.py."
+}

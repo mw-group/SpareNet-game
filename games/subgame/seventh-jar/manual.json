@@ -1,0 +1,122 @@
+{
+ "en": {
+  "goal": "Feed jars of living dough, watch their tops, and bake each one at the moment it lies flat. The best loaves of a morning fill the order.",
+  "steps": [
+   "Give a jar one spoon. Its dough begins to rise.",
+   "A round top is still climbing. A flat top is ready: tap the jar and it goes into the oven. A hollow top is past it.",
+   "There is one oven and it holds one loaf. Feed the jars at different times so that they do not peak together.",
+   "A jar remembers its last eight spoons. White makes big loaves, rye is quick and sour, whole grain smells good, water keeps the top flat for longer. Guests ask for a taste by name.",
+   "If the order is not filled you keep the money and the jars and try again the next day. The last letter tells you how to wake the seventh jar."
+  ],
+  "controls": [
+   {
+    "input": "Tap a jar, or arrows and Space (gamepad: left stick and A)",
+    "does": "Bake"
+   },
+   {
+    "input": "Drag a sack onto a jar, or tap the sack and then the jar; keys 1 to 4 (X and A)",
+    "does": "Feed"
+   },
+   {
+    "input": "Drag a jar to the oven side or the window; up and down keys",
+    "does": "Quicker or slower"
+   },
+   {
+    "input": "Hold the clock, or F (RT)",
+    "does": "Time runs three times as fast"
+   },
+   {
+    "input": "Enter (Y)",
+    "does": "Open the shop"
+   },
+   {
+    "input": "Esc, P or Start",
+    "does": "Pause"
+   }
+  ],
+  "tips": [
+   "Water is the patient spoon: with four of them the flat top lasts almost three times as long.",
+   "A jar kept back today, only fed, is a jar with a new character tomorrow."
+  ]
+ },
+ "ja": {
+  "goal": "生きているパン種に粉をやり、頭が平らになった瞬間に窯へ入れます。その朝のよくできたパンで、大きな注文をまかないます。",
+  "steps": [
+   "瓶にひとさじやると、生地がふくらみはじめます。",
+   "頭が丸いうちは途中。平らになったら瓶をタップして窯へ。へこんだら行きすぎです。",
+   "窯はひとつ、入るのは一個。頂上が重ならないよう、粉をやる時間をずらします。",
+   "瓶はさいごの八さじをおぼえています。白い粉は大きく、ライ麦は早くて酸っぱく、全粒粉は香りよく、水は平らな時間を長くします。味を名ざしで頼む人もいます。",
+   "注文に届かなくても、お金も瓶もそのまま、次の日にもう一度。さいごの手紙に、七つめの瓶の起こし方があります。"
+  ],
+  "controls": [
+   {
+    "input": "瓶をタップ。矢印とスペース（左スティックと A）",
+    "does": "窯へ"
+   },
+   {
+    "input": "粉の袋を瓶へ引く。袋、瓶の順にタップ。1から4（X と A）",
+    "does": "粉をやる"
+   },
+   {
+    "input": "瓶を窯のそばや窓辺へ引く。上下キー",
+    "does": "早く、ゆっくり"
+   },
+   {
+    "input": "時計を押しつづける。F（RT）",
+    "does": "時間が三倍で進む"
+   },
+   {
+    "input": "Enter（Y）",
+    "does": "開店"
+   },
+   {
+    "input": "Esc、P、Start ボタン",
+    "does": "一時停止"
+   }
+  ],
+  "tips": [
+   "水は待ってくれる粉。四さじで、平らな時間が三倍近くになります。",
+   "今日は焼かずに粉だけやった瓶は、明日ちがう性格になっています。"
+  ]
+ },
+ "zh": {
+  "goal": "喂活的面种，看它涨，在面顶变平的那一刻送进炉。一个早晨里最好的几只面包，凑成一张大订单。",
+  "steps": [
+   "喂罐子一勺，面就开始涨。",
+   "面顶鼓着是还在涨；平了就点罐子送进炉；凹下去是过了。",
+   "炉子只有一座，一次一只。把喂的时间错开，别让它们一起到顶。",
+   "罐子只记得最近八勺。白面让面包大，黑麦涨得快又酸，全麦香，凉水让平顶停得久。有的客人会点名要某种口味。",
+   "没凑够也没关系，钱和罐子都留着，第二天再来。最后一封信里写着怎么喂活第七罐。"
+  ],
+  "controls": [
+   {
+    "input": "点罐子；方向键和空格（左摇杆和 A）",
+    "does": "送进炉"
+   },
+   {
+    "input": "把粉袋拖到罐上，或先点粉袋再点罐；1 到 4（X 和 A）",
+    "does": "喂粉"
+   },
+   {
+    "input": "把罐子拖到炉边或窗台；上下键",
+    "does": "快一点、慢一点"
+   },
+   {
+    "input": "按住右下的钟；F（RT）",
+    "does": "时间走三倍快"
+   },
+   {
+    "input": "回车（Y）",
+    "does": "开门"
+   },
+   {
+    "input": "Esc、P 或 Start",
+    "does": "暂停"
+   }
+  ],
+  "tips": [
+   "凉水最耐等：有四勺水的罐子，平顶能停将近三倍久。",
+   "今天只喂不烤的罐子，明天就换了一副脾气。"
+  ]
+ }
+}
