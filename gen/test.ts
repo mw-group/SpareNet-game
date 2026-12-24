@@ -293,3 +293,40 @@ test('a picture that cannot be made again leaves the game as it was', async () =
   assert.deepEqual(b.old, []);
   assert.ok(!existsSync(join(w.studio, made.id, 'old')));
 });
+
+test('a failed generation is tried again from the part that failed; the parts before it are kept and paid once', async () => {
+  const broken = `main.ts\n${FENCE}ts\nimport { defineGame } from '../../../engine/api/core';\nconst n: number = 'three';\nexport default defineGame(window as never);\n${FENCE}`;
+  let bad = true;
+  const w = await world({ answer: (step) => (bad && step === 'programmer' ? broken : undefined) });
+  const before = await w.balance();
+  const made = await w.make();
+  let r = await w.job(made.job);
+  assert.equal(r.job.status, 'failed');
+  assert.equal(await w.balance(), before);
+  const planned = readFileSync(join(w.studio, made.id, '.gen', 'plan.json'), 'utf8');
+  const callsThen = w.models.calls.length;
+
+  // Another creator's game, and a run that did not fail, cannot be sent again.
+  assert.equal((await w.call('POST', `/api/studio/games/${made.id}/retry`, {}, w.admin)).status, 404);
+  bad = false;
+  const again = await w.call('POST', `/api/studio/games/${made.id}/retry`, {}, w.creator);
+  assert.equal(again.status, 200);
+  assert.equal(again.body.job, made.job);
+  assert.equal((await w.call('POST', `/api/studio/games/${made.id}/retry`, {}, w.creator)).body.error, 'busy');
+  assert.equal(await w.worker.once(), true);
+
+  r = await w.job(made.job);
+  assert.equal(r.job.status, 'done');
+  assert.equal(readFileSync(join(w.studio, made.id, '.gen', 'plan.json'), 'utf8'), planned);
+  const later = w.models.calls.slice(callsThen).map((c) => c.step);
+  assert.equal(later.some((s) => s === 'planner' || s === 'art-director' || s === 'sound-designer'), false);
+  assert.equal(later.filter((s) => s === 'programmer').length, 1);
+  // The board shows each step once, and nothing of the failure.
+  for (const [step, code] of [['plan', 'done'], ['art', 'listed'], ['code', 'start']]) assert.equal(r.events.filter((e) => e.step === step && e.code === code).length, 1, `${step} ${code}`);
+  assert.equal(r.events.some((e) => e.code === 'failed'), false);
+  assert.deepEqual(w.builds, [made.id]);
+  // The creator pays for the plan and the lists once, and for the program that was kept.
+  const paid = before - (await w.balance());
+  assert.ok(paid > 0);
+  assert.equal((await w.call('POST', `/api/studio/games/${made.id}/retry`, {}, w.creator)).body.error, 'no_retry');
+});

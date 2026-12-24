@@ -8,12 +8,12 @@
 // - A run that ends without a game charges the creator nothing and leaves the game as it was.
 
 import { spawn } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { logPrompt, SETTINGS } from '../server/app.ts';
 import type { Db } from '../server/db.ts';
 import type { Models } from './models.ts';
-import { edit, generate, redo, Stop, type Io, type Note, type Outcome } from './pipeline.ts';
+import { edit, generate, redo, resumeAt, Stop, type Io, type Note, type Outcome, type Part } from './pipeline.ts';
 
 export interface WorkerOptions {
   db: Db;
@@ -65,7 +65,25 @@ export function startWorker(o: WorkerOptions) {
     const before = Number((await db.get(`select coalesce(sum(cost_micro), 0) as n from jobs where id != ?`, job.id))!.n);
     const credit = Number((await db.get(`select coalesce(sum(delta_micro), 0) as n from credit_ledger where user_id = ?`, job.user_id))!.n);
     const deadline = Date.now() + (o.maxMinutes ?? 30) * 60_000;
-    let spent = 0, reserved = 0;
+    // A generation that failed and was sent again goes on where it stopped. What the tries before cost stays in the
+    // company's count; the creator pays for the calls that gave something, which are counted beside the game.
+    const paidFile = join(dir, '.gen', 'paid.json');
+    const earlier = job.kind === 'generate' ? await db.get(`select id from job_events where job_id = ? order by id limit 1`, job.id) : null;
+    let from: Part = 'plan';
+    if (earlier) {
+      from = resumeAt(dir);
+      // The notes of the part that is done again, and of all after it, are taken away: the board shows them anew.
+      const first = from === 'assets'
+        ? await db.get(`select id + 1 as id from job_events where job_id = ? and step = 'art' and code = 'listed' order by id limit 1`, job.id)
+        : await db.get(`select id from job_events where job_id = ? and step = ? order by id limit 1`, job.id, from);
+      const cut = first ?? await db.get(`select id from job_events where job_id = ? and code = 'failed' order by id limit 1`, job.id);
+      if (from === 'plan') await db.run(`delete from job_events where job_id = ?`, job.id);
+      else if (cut) await db.run(`delete from job_events where job_id = ? and id >= ?`, job.id, Number(cut.id));
+      log(`job ${job.id} (generate ${job.game_id}) goes on at: ${from}`);
+    }
+    const carried = earlier ? Number((await db.get(`select cost_micro as n from jobs where id = ?`, job.id))?.n ?? 0) : 0;
+    let good = earlier && from !== 'plan' && existsSync(paidFile) ? Number(JSON.parse(readFileSync(paidFile, 'utf8')).micro ?? 0) : 0;
+    let spent = carried, reserved = 0;
     // Writes to the database are queued one after the other, so that the pipeline never waits for the books.
     let books: Promise<unknown> = Promise.resolve();
     const later = (work: () => Promise<unknown>) => { books = books.then(work).catch((e) => log(`job ${job.id}: bookkeeping failed: ${(e as Error).message}`)); };
@@ -93,13 +111,16 @@ export function startWorker(o: WorkerOptions) {
         if (Math.ceil(would * markup) > credit) throw new Stop('credit');
         reserved += micro;
       },
-      spend(micro, held) {
+      spend(micro, held, lost) {
         reserved -= held;
         spent += micro;
+        if (!lost) good += micro;
         const sum = spent;
         later(() => db.run(`update jobs set cost_micro = ? where id = ?`, sum, job.id));
       },
       build: () => build(job.game_id, dir),
+      // What the finished parts cost is written beside them, so that a later try charges them once and nothing that was thrown away.
+      partDone() { if (job.kind === 'generate') writeFileSync(paidFile, JSON.stringify({ micro: good }) + '\n'); },
     };
     if (!o.models.image || (await setting('gen_pictures')) !== 'on') io.models = { text: o.models.text };
 
@@ -111,7 +132,7 @@ export function startWorker(o: WorkerOptions) {
       const again = /^redo:(image|sound|music):([a-z0-9][a-z0-9-]{0,39})(?::use:(\d+))?$/.exec(String(asked?.step ?? ''));
       outcome = again ? await redo(io, { kind: again[1] as 'image' | 'sound' | 'music', name: again[2], prompt: words, use: again[3] ? Number(again[3]) : undefined })
         : job.kind === 'edit' ? await edit(io, { ask: words })
-        : await generate(io, { idea: words, category: String(game?.category ?? 'casual'), orientation: game?.orientation === 'landscape' ? 'landscape' : 'portrait' });
+        : await generate(io, { idea: words, category: String(game?.category ?? 'casual'), orientation: game?.orientation === 'landscape' ? 'landscape' : 'portrait' }, from);
     } catch (e) {
       failure = e instanceof Stop ? e : new Stop('service', (e as Error)?.message ?? String(e));
       log(`job ${job.id} (${job.kind} ${job.game_id}) stopped: ${failure.code}: ${failure.message.slice(0, 300)}`);
@@ -126,7 +147,7 @@ export function startWorker(o: WorkerOptions) {
       // The words of the fault are for staff only (the company's log page); the creator sees the kind of fault.
       await db.run(`insert into audit(at, user_id, action, target, detail) values (?, null, 'job_failed', ?, ?)`, at, String(job.id), `${failure?.code ?? 'service'}: ${failure?.message ?? ''}`.slice(0, 500));
     } else {
-      const charged = Math.ceil(spent * markup);
+      const charged = Math.ceil(good * markup);
       if (outcome.changed) {
         // Each version that built is kept beside the game, so that an earlier one can be brought back later.
         cpSync(dir, join(studio, '.versions', job.game_id, `v${version}`), { recursive: true });

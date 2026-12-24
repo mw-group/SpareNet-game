@@ -32,7 +32,9 @@ export interface Io {
    */
   reserve(micro: number): void;
   /** Called after every call with what it did cost and what had been reserved for it. */
-  spend(micro: number, reserved: number): void;
+  spend(micro: number, reserved: number, lost?: boolean): void;
+  /** Called when a part of a first generation has left its result behind. */
+  partDone?(): void;
   build(): Promise<{ ok: boolean; log: string }>;
 }
 
@@ -63,8 +65,6 @@ const NAME = /^[a-z0-9][a-z0-9-]{0,39}$/;
 /** The longest answer each step may give, in tokens (thinking included). It bounds what one call can cost. */
 // The upper length of one answer. The model's thinking counts into it, so it is far above what the answer itself
 // needs: at 8000 the art list of the first real runs was cut off before its JSON was complete.
-// A whole program plus its thinking did not fit into 40000 either (real run 4), so the program steps get the
-// model's full answer length. Only what is really written is charged.
 const MAX_TOKENS: Record<string, number> = { planner: 20000, 'art-director': 20000, 'sound-designer': 16000, programmer: 128000, editor: 128000, 'self-check': 128000, reviewer: 12000 };
 // How hard a step thinks. Lists and verdicts need less of it than a design or a program.
 const EFFORT: Record<string, 'low' | 'medium' | 'high'> = { planner: 'high', 'art-director': 'medium', 'sound-designer': 'medium', programmer: 'high', editor: 'high', 'self-check': 'high', reviewer: 'medium' };
@@ -99,7 +99,7 @@ async function ask(io: Io, step: string, model: string, system: string, turns: T
   try { answer = await io.models.text({ model, system, turns, maxTokens, effort: EFFORT[step.split(':')[0]] ?? 'high' }); }
   catch (e) {
     // What a failed call cost is not known; the whole reserved amount is counted, to stay on the safe side.
-    io.spend(ceiling, ceiling);
+    io.spend(ceiling, ceiling, true);
     throw e instanceof Declined ? new Stop('declined', e.message) : e;
   }
   io.spend(answer.costMicro, ceiling);
@@ -219,7 +219,7 @@ async function pictures(io: Io, asks: ImageAsk[], step: StepId): Promise<Asset[]
         io.reserve(IMAGE_CEILING_MICRO);
         let answer;
         try { answer = await image({ model: io.model.image, prompt: a.prompt, width: a.width, height: a.height, transparent: a.transparent }); }
-        catch (e) { io.spend(IMAGE_CEILING_MICRO, IMAGE_CEILING_MICRO); throw e; }
+        catch (e) { io.spend(IMAGE_CEILING_MICRO, IMAGE_CEILING_MICRO, true); throw e; }
         io.spend(answer.costMicro, IMAGE_CEILING_MICRO);
         const file = `img/${a.name}.png`;
         mkdirSync(join(io.dir, 'assets', 'img'), { recursive: true });
@@ -331,11 +331,27 @@ async function review(io: Io, plan: Plan, assets: Asset[]): Promise<Review | nul
 
 // ───── the two jobs ─────
 
-/** A new game from the creator's sentence. */
-export async function generate(io: Io, input: { idea: string; category: string; orientation: 'landscape' | 'portrait' }): Promise<Outcome> {
+/** The parts of a first generation, in their order. Each leaves a file behind when it is done. */
+const PARTS = ['plan', 'art', 'assets', 'code', 'build'] as const;
+export type Part = (typeof PARTS)[number];
+/** Where a generation that stopped half way goes on: the first part whose result is not on this machine. */
+export function resumeAt(dir: string): Part {
+  const has = (name: string) => existsSync(join(dir, '.gen', name));
+  return !has('plan.json') ? 'plan' : !has('art.json') ? 'art' : !has('assets.json') ? 'assets' : !has('code.json') || !existsSync(join(dir, 'main.ts')) ? 'code' : 'build';
+}
+
+/**
+ * A new game from the creator's sentence. `from` names the part to start with when an earlier try of the same
+ * job stopped later than the beginning: what the parts before it left behind is used as it is and not paid again.
+ */
+export async function generate(io: Io, input: { idea: string; category: string; orientation: 'landscape' | 'portrait' }, from: Part = 'plan'): Promise<Outcome> {
   const p = prompts(io.root);
   mkdirSync(io.dir, { recursive: true });
+  const done = (part: Part) => PARTS.indexOf(part) < PARTS.indexOf(from);
+  let plan = done('plan') ? kept<Plan>(io, 'plan.json') : null, art = done('art') ? kept<Art>(io, 'art.json') : null;
+  let assets = done('assets') ? kept<Asset[]>(io, 'assets.json') : null;
 
+  if (!plan) {
   await io.note({ step: 'plan', code: 'start' });
   const planned = await askJson(io, 'planner', io.model.plan, p.planner(), [{ role: 'user',
     content: `The creator's sentence:\n${input.idea}\n\nThe creator chose the category "${input.category}" and the orientation "${input.orientation}". Keep both.` }]);
@@ -344,15 +360,18 @@ export async function generate(io: Io, input: { idea: string; category: string; 
   const standard = input.orientation === 'portrait' ? [540, 960] : [960, 540];
   const w = Math.round(Number(size.width)), h = Math.round(Number(size.height));
   const fits = w >= 320 && h >= 320 && w <= 1920 && h <= 1920 && (w > h) === (input.orientation === 'landscape');
-  const plan: Plan = {
+  plan = {
     ...raw, title: texts(raw.title, 'Untitled'), blurb: texts(raw.blurb), orientation: input.orientation,
     category: CATEGORIES.includes(String(raw.category)) ? String(raw.category) : input.category,
     design: fits ? { width: w, height: h } : { width: standard[0], height: standard[1] },
     modules: (Array.isArray(raw.modules) ? raw.modules.map(String) : []).filter((m) => p.modules.includes(m)),
   };
   keep(io, 'plan.json', plan);
+  io.partDone?.();
   await io.note({ step: 'plan', code: 'done', data: { title: plan.title.en, ...plan.title } });
+  }
 
+  if (!art) {
   await io.note({ step: 'art', code: 'start' });
   const limits = ['## Limits of this version', `- Every picture is a single frame: "frames" is 1, no sprite sheets. Movement is shown by the program (moving, turning, squashing).`,
     `- At most ${MAX_PICTURES} pictures and ${MAX_SOUNDS} sounds.`, '- Sounds are synthesised from simple tones, so describe sounds that tones and noise can make; no voices, no real instruments.',
@@ -360,17 +379,24 @@ export async function generate(io: Io, input: { idea: string; category: string; 
   const directed = await askJson(io, 'art-director', io.model.plan, p.art(), [{ role: 'user', content: `## Design\n${JSON.stringify(plan, null, 2)}\n\n${limits}` }]);
   const none = new Set<string>();
   const m = directed.value.music as Art['music'];
-  const art: Art = {
+  art = {
     style: String(directed.value.style ?? ''), view: String(directed.value.view ?? ''), palette: list(directed.value.palette), shapes: list(directed.value.shapes),
     images: imageAsks(directed.value.images, none), sounds: soundAsks(directed.value.sounds, none),
     music: m && typeof m === 'object' && typeof m.prompt === 'string' ? { ...m, name: NAME.test(m.name) ? m.name : 'theme', for: String(m.for ?? 'background') } : null,
   };
   keep(io, 'art.json', art);
+  io.partDone?.();
   await io.note({ step: 'art', code: 'listed', data: { images: io.models.image ? art.images.length : 0, sounds: art.sounds.length + (art.music ? 1 : 0) } });
+  }
+  if (!assets) {
   const [images, audio] = await Promise.all([pictures(io, art.images, 'art'), sounds(io, plan, art.sounds, art.music, 'art')]);
-  const assets = [...images, ...audio];
+  assets = [...images, ...audio];
   keep(io, 'assets.json', assets);
+  io.partDone?.();
+  }
 
+  if (!done('code')) {
+  const images = assets.filter((a) => a.kind === 'image');
   await io.note({ step: 'code', code: 'start' });
   const missing = art.images.filter((i) => !images.some((a) => a.name === i.name)).map((i) => ({ for: i.for, how: `no picture exists; draw it with shapes, about ${i.width}x${i.height}` }));
   const turns: Turn[] = [{ role: 'user', content: [
@@ -394,6 +420,9 @@ export async function generate(io: Io, input: { idea: string; category: string; 
     write(io, filesIn(again.text).filter((f) => f.content.trim()));
     return true;
   });
+  keep(io, 'code.json', { checked: true });
+  io.partDone?.();
+  }
 
   await built(io, plan);
   return { plan, assets, review: await review(io, plan, assets), changed: true, summary: null };
