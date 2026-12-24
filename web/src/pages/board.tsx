@@ -5,7 +5,7 @@
 // short row below. Curved lines with arrow heads show the order. The program itself is never shown, only what was
 // done to it.
 
-import { Check, CircleAlert, CircleDashed, Code2, Hammer, Lightbulb, Loader, MessageSquareText, Music, Palette, Pause, Pencil, Play, RefreshCw, Send, ShieldCheck, StepForward, Undo2, Volume2, type LucideIcon } from 'lucide-react';
+import { Check, CircleAlert, CircleDashed, Code2, Hammer, Lightbulb, Loader, MessageSquareText, Music, Palette, PanelRightClose, PanelRightOpen, Pause, Pencil, Play, RefreshCw, Send, ShieldCheck, StepForward, Undo2, Volume2, type LucideIcon } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useSession } from '../account';
 import { ApiError, api, errorText } from '../api';
@@ -24,13 +24,11 @@ type Kind = 'image' | 'sound' | 'music';
 interface Old { kind: Kind; name: string; k: number; prompt: string; file: string }
 interface Board {
   game: Game; cover?: boolean; creditMicro: number; jobs: Run[];
-  /** Whether the professional models make this game's pictures and sounds, and whether a sound model is connected at all. */
-  choice?: { pictures: boolean; sound: boolean }; soundService?: boolean;
   plan: { title?: Texts; blurb?: Texts; loop?: string; end?: string; score?: string; difficulty?: string; actions: { name?: string; does?: string }[]; scenes: { name?: string; what?: string }[]; pictures?: Item[]; sounds?: Item[] } | null;
   art: { style?: string; view?: string; palette: { hex?: string; role?: string }[]; images: Item[]; sounds: Item[]; music: Item | null } | null;
   assets: { kind: string; name: string; file: string; placeholder?: boolean }[];
   old: Old[];
-  redo: { pictures: boolean; imageMicro: number; soundLowMicro: number; soundHighMicro: number };
+  redo: { imageMicro: number; soundLowMicro: number; soundHighMicro: number };
   /** How the first generation stands between its steps. */
   flow: { job: number | null; auto: boolean; wait: Gate | null; soon: { part: Gate; leftMs: number } | null; stale: Part[]; notes: { plan: string; art: string; sound: string; code: string } };
 }
@@ -48,6 +46,8 @@ const STAGES = ['plan', 'art', 'sound', 'code', 'build'] as const;
 type Stage = (typeof STAGES)[number];
 // One set of sizes and gaps for the whole canvas: cards of a kind are all the same size, cards in a block stand GAP apart, blocks BLOCK apart.
 const GAP = 40, BLOCK = 140, TITLE = 60;
+// Cards that stand one under the other in a column of the first run keep this much air between them.
+const AIR = 48;
 const CARD = { ask: { w: 300, h: 220 }, plan: { w: 360, h: 420 }, art: { w: 340, h: 420 }, code: { w: 340, h: 300 }, build: { w: 340, h: 300 }, review: { w: 300, h: 240 } };
 const TILE = { w: 160, h: 170 }, SOUND = { w: 260, h: 56 };
 const TILES_WIDE = 3 * TILE.w + 2 * GAP;
@@ -58,6 +58,19 @@ const GROUPS: { id: 'game' | 'ui' | 'fx'; name: Parameters<T>[0]; cols: number }
   { id: 'game', name: 'board.gameArt', cols: 4 }, { id: 'ui', name: 'board.uiArt', cols: 3 }, { id: 'fx', name: 'board.effects', cols: 2 },
 ];
 const TILE_BORDER: Record<Tone, string> = { wait: 'border-line', now: 'border-pri', done: 'border-line', bad: 'border-err' };
+// A card is given its size, not measured (so the canvas can draw at once). The height a text needs is worked out
+// from its length: kana and kanji are a full letter wide, other letters about half.
+const LINE_TALL = 21, HEAD_TALL = 49, PAD = 24;
+const rowsOf = (text: string | undefined, width: number, size = 13) => (text ?? '').split('\n').reduce((n, line) => {
+  let units = 0;
+  for (const ch of line) units += ch.charCodeAt(0) > 0x2e7f ? 1 : 0.56;
+  return n + Math.max(1, Math.ceil((units * size) / width));
+}, 0);
+/** The height of one labelled fact on a card of this inner width; nothing when it has no text. */
+const factTall = (text: string | undefined, width: number) => (text ? 8 + 18 + rowsOf(text, width) * LINE_TALL : 0);
+const clamp = (v: number, low: number, high: number) => Math.max(low, Math.min(high, v));
+/** A screen size as its ratio, 540 by 960 as "9:16". */
+const ratioOf = (w: number, h: number) => { const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a); const g = gcd(w, h) || 1; return `${w / g}:${h / g}`; };
 const active = (r: Run) => r.status === 'queued' || r.status === 'running';
 
 /** How far a run is: the tone of each of its stages. */
@@ -140,6 +153,11 @@ export function BoardPage({ id }: { id: string }) {
   const [detail, setDetail] = useState<Open | null>(null);
   const [note, setNote] = useState('');
   const auto = useBoards((s) => s.auto), setAuto = useBoards((s) => s.setAuto);
+  const chat = useBoards((s) => s.chat), setChat = useBoards((s) => s.setChat);
+  // The card the canvas is asked to bring into view, from a press on a line of the requests.
+  const [look, setLook] = useState<{ id: string; n: number } | null>(null);
+  const see = useCallback((card: string) => setLook((l) => ({ id: card, n: (l?.n ?? 0) + 1 })), []);
+  const talk = useRef<HTMLDivElement>(null);
   // When the step that was announced starts by itself, by this device's clock.
   const [startsAt, setStartsAt] = useState(0);
   const [, tick] = useState(0);
@@ -172,6 +190,9 @@ export function BoardPage({ id }: { id: string }) {
   }, [startsAt]);
 
   const working = !!board?.jobs.some(active);
+  // The newest request is kept in view.
+  const asked = board?.jobs.length ?? 0;
+  useEffect(() => { if (chat && talk.current) talk.current.scrollTop = talk.current.scrollHeight; }, [asked, chat]);
   const lastStatus = board?.jobs[board.jobs.length - 1]?.status;
   // The credit in the page frame follows once a run has been paid for.
   useEffect(() => { if (lastStatus === 'done') reloadMe(); }, [lastStatus, reloadMe]);
@@ -188,9 +209,9 @@ export function BoardPage({ id }: { id: string }) {
     try { await api(`/studio/games/${id}/redo`, what); setShown(null); setTurn((n) => n + 1); }
     catch (e) { toast(errorText(e, t), true); } finally { setBusy(false); }
   }, [id, t]);
-  const flowDo = useCallback(async (what: Record<string, unknown>, stay = false) => {
+  const flowDo = useCallback(async (what: Record<string, unknown>) => {
     setBusy(true);
-    try { await api(`/studio/games/${id}/flow`, what); if (!stay) setDetail(null); setTurn((n) => n + 1); }
+    try { await api(`/studio/games/${id}/flow`, what); setDetail(null); setTurn((n) => n + 1); }
     catch (e) { toast(errorText(e, t), true); } finally { setBusy(false); }
   }, [id, t]);
   const switchAuto = useCallback((on: boolean) => { setAuto(on); void flowDo({ do: 'auto', on }); }, [setAuto, flowDo]);
@@ -257,18 +278,29 @@ export function BoardPage({ id }: { id: string }) {
       // Where the cards of this run stand. The first run: four columns from left to right, the idea over the design,
       // then art, sound and program one under the other, then the build over the game, then the review.
       // A change: one row.
-      const clamp = (v: number, low: number, high: number) => Math.max(low, Math.min(high, v));
-      const artTall = clamp(49 + 230 + (board.cover ? 90 : 0) + groups.reduce((n, g) => n + 34 + Math.ceil(g.items.length / 4) * (MINI + 8), 0), CARD.code.h, 720);
+      // How tall each card of the first run has to be for what it shows.
+      const say0 = (v?: Texts) => v?.[lang] ?? v?.en ?? '';
+      const inner = (w: number) => w - PAD - 8;
+      const linesOf = (stage: string) => run.events.filter((e) => e.step === stage).length;
+      const faultTall = (stage: Stage) => (tone[stage] === 'bad' ? 120 : 0);
+      const askTall = clamp(HEAD_TALL + PAD + rowsOf(run.ask, inner(CARD.ask.w)) * LINE_TALL + 34, 130, 360);
+      const planTall = !plan || tone.plan !== 'done' ? 200 + faultTall('plan') : clamp(HEAD_TALL + PAD + 26 + rowsOf(say0(plan.title), inner(CARD.plan.w), 16) * 2 + rowsOf(say0(plan.blurb), inner(CARD.plan.w)) * LINE_TALL
+        + [plan.loop, plan.end, plan.difficulty, plan.actions.map((a) => a.does).filter(Boolean).join(' / '), ' '].reduce((n, text) => n + factTall(text, inner(CARD.plan.w)), 0) + 12, 220, 680);
+      const artReady = !!art && (!!listed || tone.art === 'done' || stale('art'));
+      const artTall = !artReady ? 200 + faultTall('art') : clamp(HEAD_TALL + PAD + factTall(art!.style, inner(COLUMN)) + factTall(art!.view, inner(COLUMN)) + (art!.palette.length ? 38 : 0) + (wanted.length === 0 ? 30 : 0)
+        + (board.cover ? 96 : 0) + groups.reduce((n, g) => n + 34 + Math.ceil(g.items.length / 4) * (MINI + 8), 0) + faultTall('art') + 12, 200, 820);
+      const codeTall = clamp(HEAD_TALL + PAD + Math.max(1, linesOf('code')) * 26 + 52 + faultTall('code'), 150, 420);
+      const buildTall = clamp(HEAD_TALL + PAD + Math.max(1, linesOf('build')) * 26 + 24 + faultTall('build'), 150, 420);
       const soundTall = clamp(49 + 28 + sounds.length * 52, 160, 420);
       const X = { ask: 0, plan: 0, art: 0, tiles: 0, code: 0, build: 0, play: 0, review: 0 };
       const Y = { ask: y, plan: y, art: y, sound: y, code: y, build: y, play: y };
       if (first) {
-        Y.plan = y + CARD.ask.h + GAP;
+        Y.plan = y + askTall + AIR;
         X.art = X.code = Math.max(CARD.ask.w, CARD.plan.w) + BLOCK;
-        Y.sound = y + artTall + GAP;
-        Y.code = soundOn ? Y.sound + soundTall + GAP : Y.sound;
+        Y.sound = y + artTall + AIR;
+        Y.code = soundOn ? Y.sound + soundTall + AIR : Y.sound;
         X.build = X.play = X.art + COLUMN + BLOCK;
-        Y.play = y + CARD.build.h + GAP;
+        Y.play = y + buildTall + AIR;
         X.review = X.play + Math.max(CARD.build.w, playW) + BLOCK;
       } else {
         X.plan = step(CARD.ask.w);
@@ -289,7 +321,7 @@ export function BoardPage({ id }: { id: string }) {
         </div>
       );
 
-      nodes.push({ id: k + 'ask', x: X.ask, y, ...CARD.ask, tone: 'done', content: (
+      nodes.push({ id: k + 'ask', x: X.ask, y, w: CARD.ask.w, h: first ? askTall : CARD.ask.h, tone: 'done', content: (
         <>
           <Head icon={first ? Lightbulb : run.redo ? (run.redo.use === null ? RefreshCw : Undo2) : Pencil} tone="done"
             title={first ? t('board.idea') : run.redo ? t(run.redo.use === null ? 'board.madeAgain' : 'board.broughtBack', { name: run.redo.name }) : t('board.change', { n: index + 1 })} />
@@ -300,7 +332,7 @@ export function BoardPage({ id }: { id: string }) {
         </>
       ) });
 
-      nodes.push({ id: k + 'plan', x: X.plan, y: Y.plan, w: CARD.plan.w, h: small ? CARD.ask.h : CARD.plan.h, tone: tone.plan, content: (
+      nodes.push({ id: k + 'plan', x: X.plan, y: Y.plan, w: CARD.plan.w, h: small ? CARD.ask.h : planTall, tone: tone.plan, content: (
         <>
           <Head icon={MessageSquareText} title={t('studio.plan')} tone={tone.plan} />
           <Body onOpen={plan ? see('plan', first) : undefined}>
@@ -360,7 +392,6 @@ export function BoardPage({ id }: { id: string }) {
               <>
                 <Fact label={t('board.style')}>{art.style}</Fact>
                 <Fact label={t('board.view')}>{art.view}</Fact>
-                <Fact label={t('board.model')}><span data-model="pictures">{t(board?.choice?.pictures === false ? 'studio.modelCode' : 'studio.modelPro')}</span></Fact>
                 {art.palette.length > 0 && <div className="mt-2 flex flex-wrap gap-1.5">{art.palette.map((c, i) => <span key={i} title={c.role} className="h-6 w-6 rounded-md border border-line" style={{ background: /^#[0-9a-f]{3,8}$/i.test(c.hex ?? '') ? c.hex : 'transparent' }} />)}</div>}
                 {wanted.length === 0 && <div className="mt-2 text-mute">{t('board.drawnWithShapes')}</div>}
                 {board?.cover && <Fact label={t('board.cover')}><img src={`/api/studio/games/${id}/files/cover.png?v=${stamp}`} alt="" data-cover draggable={false} className="mt-1 aspect-[3/2] h-16 rounded-md border border-line object-cover" /></Fact>}
@@ -400,17 +431,17 @@ export function BoardPage({ id }: { id: string }) {
       const tilesTall = first ? 0 : Math.max(0, imagesTall + Math.ceil(sounds.length / 2) * (SOUND.h + GAP / 2) - (sounds.length ? GAP / 2 : GAP));
       const tiles = nodes.filter((n) => n.id.startsWith(k + 'img-') || n.id.startsWith(k + 'snd-')).map((n) => n.id.slice(k.length));
 
-      nodes.push({ id: k + 'code', x: X.code, y: Y.code, w: first ? COLUMN : CARD.code.w, h: CARD.code.h, tone: tone.code, content: (
+      nodes.push({ id: k + 'code', x: X.code, y: Y.code, w: first ? COLUMN : CARD.code.w, h: first ? codeTall : CARD.code.h, tone: tone.code, content: (
         <>
           <Head icon={Code2} title={t('common.program')} tone={tone.code} right={first ? old('code') : null} />
           <Body onOpen={plan ? see('code', first) : undefined}>
             {tone.code === 'wait' ? <Waiting text={t('board.notYet')} /> : <Lines run={run} steps={['code']} />}
-            {run.id === lastRun.id && game.playable && !working && <Button size="sm" className="mt-3" data-action="change-program" onClick={() => askBox.current?.focus()}><Pencil size={15} />{t('board.changeProgram')}</Button>}
+            {run.id === lastRun.id && game.playable && !working && <Button size="sm" className="mt-3" data-action="change-program" onClick={() => { setChat(true); setTimeout(() => askBox.current?.focus(), 50); }}><Pencil size={15} />{t('board.changeProgram')}</Button>}
             {fault('code')}
           </Body>
         </>
       ) });
-      nodes.push({ id: k + 'build', x: X.build, y: Y.build, ...CARD.build, tone: tone.build, content: (
+      nodes.push({ id: k + 'build', x: X.build, y: Y.build, w: CARD.build.w, h: first ? buildTall : CARD.build.h, tone: tone.build, content: (
         <>
           <Head icon={Hammer} title={t('studio.build')} tone={tone.build} />
           <Body onOpen={plan ? see('build', first) : undefined}>
@@ -431,13 +462,13 @@ export function BoardPage({ id }: { id: string }) {
         line('code', 'build');
       }
 
-      let tall = first ? Math.max(Y.plan + CARD.plan.h, Y.code + CARD.code.h) - y : Math.max(CARD.ask.h, CARD.code.h, tilesTall);
+      let tall = first ? Math.max(Y.plan + planTall, Y.code + codeTall) - y : Math.max(CARD.ask.h, CARD.code.h, tilesTall);
       if (index === 0) {
         // The game and its review belong to the whole board, so they stand at the end of the first row; the newest build leads to them.
         const ready = game.playable && lastRun.status !== 'running';
         nodes.push({ id: 'play', x: X.play, y: Y.play, w: playW, h: playH, tone: ready ? 'done' : 'wait', content: (
           <>
-            <Head icon={Play} title={t('studio.tryIt')} tone={ready ? 'done' : 'wait'} right={ready ? <button type="button" className="text-xs text-pri hover:underline" onClick={() => navigate('/g/' + game.id)}>{t('board.openGamePage')}</button> : null} />
+            <Head icon={Play} title={t('studio.tryIt')} tone={ready ? 'done' : 'wait'} right={<><span className="num rounded-full bg-soft px-2 py-0.5 text-xs text-dim" data-ratio>{ratioOf(gw, gh)}</span>{ready ? <button type="button" className="text-xs text-pri hover:underline" onClick={() => navigate('/g/' + game.id)}>{t('board.openGamePage')}</button> : null}</>} />
             <div className={cx(OWN_WHEEL, 'nodrag h-[calc(100%-49px)] bg-black')}>
               {ready ? <iframe key={lastRun.id + lastRun.status} data-board-game src={playUrl(game.id, 'index.html') + '?v=' + lastRun.id} title={game.title} allow="fullscreen; gamepad; autoplay" sandbox="allow-scripts allow-same-origin allow-pointer-lock" className="h-full w-full border-0" />
                 : <div className="flex h-full items-center justify-center p-4 text-center text-[13px] text-mute">{working ? t('board.playWhenBuilt') : t('studio.notBuiltYet')}</div>}
@@ -466,7 +497,7 @@ export function BoardPage({ id }: { id: string }) {
     }
 
     return { nodes, edges, titles };
-  }, [board, lang, t, file, listen, submit, working, open, busy, retry]);
+  }, [board, lang, t, file, listen, submit, working, open, busy, retry, setChat]);
 
   if (!board) {
     if (!error) return <Empty>{t('common.loading')}</Empty>;
@@ -510,13 +541,52 @@ export function BoardPage({ id }: { id: string }) {
             </>}
         </div>
       )}
-      <Canvas id={'game5:' + id} nodes={nodes} edges={edges} titles={titles} className="min-h-0 flex-1" />
-      <form className="flex items-end gap-2" onSubmit={(e) => { e.preventDefault(); void send(); }}>
-        <textarea ref={askBox} value={ask} onChange={(e) => setAsk(e.target.value)} rows={1} maxLength={2000} disabled={working || busy || !board.game.playable} data-board-ask
-          onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(); } }}
-          placeholder={working ? t('board.waitForThisRun') : board.game.playable ? t('board.askForAChange') : t('board.changeAfterFirstBuild')} className={cx(inputClass, 'h-11 min-h-11 flex-1 resize-none py-2.5')} />
-        <Button kind="primary" type="submit" disabled={working || busy || !board.game.playable}><Send size={16} />{t('studio.sendToTheAi')}</Button>
-      </form>
+      <div className="flex min-h-0 flex-1 gap-3 max-lg:flex-col">
+        <Canvas id={'game6:' + id} nodes={nodes} edges={edges} titles={titles} look={look ?? undefined} className="min-h-0 min-w-0 flex-1 max-lg:min-h-[420px]" />
+        {chat ? (
+          <aside className="flex w-[360px] shrink-0 flex-col overflow-hidden rounded-2xl border border-line bg-card max-lg:max-h-[70vh] max-lg:w-full" data-board-chat>
+            <div className="flex items-center justify-between gap-2 border-b border-line px-3 py-2.5">
+              <span className="font-medium">{t('board.chat')}</span>
+              <button type="button" aria-label={t('board.chatHide')} title={t('board.chatHide')} onClick={() => setChat(false)} className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-dim hover:bg-soft hover:text-ink" data-action="chat-hide"><PanelRightClose size={17} /></button>
+            </div>
+            {/* Everything that was asked for this game, oldest first: the idea, each step made again, each change. */}
+            <div ref={talk} className="min-h-0 flex-1 space-y-4 overflow-y-auto p-3 text-[13px]" data-chat-list>
+              {board.jobs.map((run, index) => {
+                const first = run.kind === 'generate';
+                const again = first ? (['plan', 'art', 'sound', 'code'] as const).filter((part) => board.flow.notes[part]) : [];
+                return (
+                  <div key={run.id} className="space-y-2" data-chat-run={run.id}>
+                    <button type="button" title={t('board.chatShowOnBoard')} onClick={() => see(`r${run.id}-ask`)} className="ml-6 block rounded-2xl rounded-br-md bg-pri-s px-3 py-2 text-left hover:bg-pri/25" data-chat-ask>
+                      <span className="block text-xs text-mute">{first ? t('board.idea') : run.redo ? t(run.redo.use === null ? 'board.madeAgain' : 'board.broughtBack', { name: run.redo.name }) : t('board.change', { n: index + 1 })}</span>
+                      <span className="whitespace-pre-wrap break-words text-ink">{run.ask}</span>
+                    </button>
+                    {again.map((part) => (
+                      <button key={part} type="button" title={t('board.chatShowOnBoard')} onClick={() => see(`r${run.id}-${part}`)} className="ml-6 block rounded-2xl rounded-br-md bg-pri-s px-3 py-2 text-left hover:bg-pri/25" data-chat-step={part}>
+                        <span className="block text-xs text-mute">{t('board.chatStep', { step: t(PART_NAME[part]) })}</span>
+                        <span className="whitespace-pre-wrap break-words text-ink">{board.flow.notes[part]}</span>
+                      </button>
+                    ))}
+                    <div className="mr-6 flex flex-wrap items-center gap-2" data-chat-result>
+                      <Pill tone={run.status === 'done' ? 'ok' : run.status === 'failed' ? 'err' : run.status === 'running' ? 'pri' : 'neutral'}>{t(run.status === 'done' ? 'board.chatDone' : run.status === 'failed' ? 'board.chatFailed' : run.status === 'running' ? 'board.chatRunning' : 'board.chatWaiting')}</Pill>
+                      <span className="num text-xs text-mute">{usd(run.costMicro)}</span>
+                      {run.status === 'failed' && <span className="basis-full text-err">{t(ERROR_TEXT[run.error ?? ''] ?? 'studio.theGenerationFailedNothing')}</span>}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <form className="space-y-2 border-t border-line p-3" onSubmit={(e) => { e.preventDefault(); void send(); }}>
+              <textarea ref={askBox} value={ask} onChange={(e) => setAsk(e.target.value)} rows={3} maxLength={2000} disabled={working || busy || !board.game.playable} data-board-ask
+                onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(); } }}
+                placeholder={working ? t('board.waitForThisRun') : board.game.playable ? t('board.askForAChange') : t('board.changeAfterFirstBuild')} className={cx(inputClass, 'h-auto w-full resize-none py-2')} />
+              <Button kind="primary" type="submit" className="w-full" disabled={working || busy || !board.game.playable}><Send size={16} />{t('studio.sendToTheAi')}</Button>
+            </form>
+          </aside>
+        ) : (
+          <button type="button" aria-label={t('board.chatShow')} title={t('board.chatShow')} onClick={() => setChat(true)} data-action="chat-show"
+            className="inline-flex w-10 shrink-0 items-start justify-center rounded-2xl border border-line bg-card pt-3 text-dim hover:text-ink max-lg:h-10 max-lg:w-full max-lg:items-center max-lg:pt-0"><PanelRightOpen size={17} /></button>
+        )}
+      </div>
       {detail && (() => {
         const { plan, art, flow } = board;
         const waiting = !!flow.wait, free = !working || waiting;
@@ -538,19 +608,6 @@ export function BoardPage({ id }: { id: string }) {
                   <Fact label={t('board.needed')}>{(plan.pictures?.length ?? 0) + (plan.sounds?.length ?? 0) > 0 ? <ul className="list-disc pl-5" data-needed>{[...(plan.pictures ?? []), ...(plan.sounds ?? [])].map((x) => <li key={x.name}><span className="text-ink">{x.name}</span> {x.for}</li>)}</ul> : null}</Fact>
                 </div>
               )}
-              {(detail === 'art' || detail === 'sound') && (() => {
-                // The professional model of this line, switched on or off again after the start.
-                const which = detail === 'art' ? 'pictures' : 'sound';
-                const on = board.choice?.[which] !== false;
-                return (
-                  <div className="mb-4 rounded-xl border border-line p-3" data-choice={which}>
-                    <Switch on={on} disabled={busy} onChange={(next) => void flowDo({ do: 'opts', [which]: next }, true)} label={t(which === 'pictures' ? 'studio.usePictureModel' : 'studio.useSoundModel')} />
-                    <p className="mt-2 text-[13px] text-dim">{t(which === 'pictures' ? (on ? 'studio.usePictureModelOn' : 'studio.usePictureModelOff') : on ? 'studio.useSoundModelOn' : 'studio.useSoundModelOff')}</p>
-                    {which === 'sound' && on && !board.soundService && <p className="mt-1 text-[13px] text-mute">{t('studio.soundNotConnected')}</p>}
-                    <p className="mt-1 text-xs text-mute">{t('board.switchHint')}{which === 'pictures' && on ? ' ' + t('board.switchHintPlan') : ''}</p>
-                  </div>
-                );
-              })()}
               {detail === 'art' && art && (
                 <div className="text-[14px]">
                   <Fact label={t('board.style')}>{art.style}</Fact>
@@ -590,7 +647,7 @@ export function BoardPage({ id }: { id: string }) {
         const { kind, item } = shown;
         const now = board.assets.find((a) => a.name === item.name && (kind === 'image' ? a.kind === 'image' : a.kind !== 'image'));
         const olds = board.old.filter((o) => o.kind === kind && o.name === item.name);
-        const blocked = working || busy || (kind === 'image' && !board.redo.pictures);
+        const blocked = working || busy;
         return (
           <Modal title={item.name} onClose={() => setShown(null)} wide footer={<Button onClick={() => setShown(null)}>{t('common.close')}</Button>}>
             {kind === 'image'
@@ -607,7 +664,7 @@ export function BoardPage({ id }: { id: string }) {
                 {kind === 'image' ? t('board.costPicture', { cost: usd(board.redo.imageMicro) }) : t('board.costSound', { low: usd(board.redo.soundLowMicro), high: usd(board.redo.soundHighMicro) })}
               </span>
             </div>
-            <p className="mt-1.5 text-xs text-mute">{t(working ? 'board.waitForThisRun' : kind === 'image' && !board.redo.pictures ? 'board.picturesOff' : 'board.redoKeepsOld')}</p>
+            <p className="mt-1.5 text-xs text-mute">{t(working ? 'board.waitForThisRun' : 'board.redoKeepsOld')}</p>
 
             {olds.length > 0 && (
               <div className="mt-5 border-t border-line pt-4" data-old-takes>

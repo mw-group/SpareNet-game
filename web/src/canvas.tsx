@@ -59,7 +59,8 @@ const Title = memo(function Title({ data }: NodeProps<FlowNode<{ text: string }>
 });
 const TYPES = { card: Card, title: Title };
 
-export function Canvas({ id, nodes, edges, titles = [], className }: { id: string; nodes: CanvasNode[]; edges: CanvasEdge[]; titles?: CanvasTitle[]; className?: string }) {
+/** `look`: the card to bring into the middle of the view; `n` changes with every request, so the same card can be asked for twice. */
+export function Canvas({ id, nodes, edges, titles = [], className, look }: { id: string; nodes: CanvasNode[]; edges: CanvasEdge[]; titles?: CanvasTitle[]; className?: string; look?: { id: string; n: number } }) {
   const t = useT();
   const narrow = useNarrow();
   const saved = useBoards((s) => s.places[id]) ?? NO_PLACES;
@@ -107,6 +108,11 @@ export function Canvas({ id, nodes, edges, titles = [], className }: { id: strin
     setMoving({});
   }, [id, put]);
   const whole = useCallback(() => { void flow.current?.fitView({ padding: 0.08, maxZoom: 1, duration: 500 }); }, []);
+  useEffect(() => {
+    const n = look && shown.current.find((x) => x.id === look.id);
+    if (!n || !flow.current) return;
+    void flow.current.setCenter(n.position.x + (n.width ?? 0) / 2, n.position.y + (n.height ?? 0) / 2, { zoom: Math.max(flow.current.getZoom(), 0.6), duration: 500 });
+  }, [look]);
   const neat = useCallback(() => { setMoving({}); tidy(id); setTimeout(whole, 50); }, [id, tidy, whole]);
   // A new row of cards (a change was asked for) is brought into view.
   const count = nodes.length;
