@@ -9,7 +9,7 @@
   "category": "action",
   "tags": [
     "solo",
-    "duo",
+    "coop",
     "hand-drawn",
     "2d",
     "side",
