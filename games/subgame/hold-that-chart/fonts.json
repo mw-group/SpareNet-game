@@ -1,0 +1,8 @@
+{
+  "sign-ja": { "from": "kaiseitokumin", "to": "fonts/sign-ja.ttf", "files": ["words.ts", "thirty.ts", "daily.ts"], "extra": "0123456789" },
+  "body-ja": { "from": "notosansjp", "to": "fonts/body-ja.ttf", "files": ["words.ts", "thirty.ts", "daily.ts"], "weight": 600, "extra": "−…·+=–" },
+  "body-en": { "from": "notosanssc", "to": "fonts/body-en.ttf", "files": [], "weight": 600, "extra": "·×…−+=–“”’" },
+  "sign-zh": { "from": "notoserifsc", "to": "fonts/sign-zh.ttf", "files": ["words.ts", "thirty.ts", "daily.ts"], "weight": 900, "extra": "0123456789" },
+  "body-zh": { "from": "notosanssc", "to": "fonts/body-zh.ttf", "files": ["words.ts", "thirty.ts", "daily.ts"], "weight": 600, "extra": "−…·+=–" },
+  "num": { "from": "notoserifsc", "to": "fonts/num.ttf", "files": [], "weight": 900, "extra": "×+/…−%–“”’·:" }
+}

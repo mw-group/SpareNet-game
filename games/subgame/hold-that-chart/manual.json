@@ -1,0 +1,128 @@
+{
+  "en": {
+    "goal": "You check the charts of a small-town newspaper. Every number is true, but some pictures give a wrong idea. Pull them honest and decide whether the headline still holds.",
+    "steps": [
+      "Look at the headline, then at the chart. Does the axis start at zero? Is something missing?",
+      "Pull the red handles on the axes, or switch to the other way of drawing. You can always move them back.",
+      "From day two on you can ask the reporter. A question costs one drop of ink; asking the same thing again is free.",
+      "Some charts are fine as they are. Changing those fools people too.",
+      "Then decide about the headline: run it, one word is too loud, or that is not what it says.",
+      "In the evening the neighbours look at the page. If not too many are fooled, the next day opens. Otherwise only the charts that were wrong come back."
+    ],
+    "controls": [
+      {
+        "input": "Drag a red handle",
+        "does": "Move the axis or the years"
+      },
+      {
+        "input": "Touch a switch, a question, a decision",
+        "does": "Choose it"
+      },
+      {
+        "input": "Arrow keys, pad stick",
+        "does": "Go from one thing to the next"
+      },
+      {
+        "input": "Space or Enter, pad A",
+        "does": "Choose; take or let go of a handle, then move it with the arrows"
+      },
+      {
+        "input": "Tab or X, pad X",
+        "does": "Next handle or switch"
+      },
+      {
+        "input": "Esc, pad Start",
+        "does": "Pause"
+      }
+    ],
+    "tips": [
+      "First guess what the honest chart will look like, then pull.",
+      "Ink you do not spend can print a chart you like in colour, 12 drops each.",
+      "After day ten there is a new chart every day, and ten headlines for which you may draw loud yourself."
+    ]
+  },
+  "ja": {
+    "goal": "小さな町の新聞社で、グラフを見る係です。数字はぜんぶ本当。でも、絵が勘ちがいをさそうことがあります。正直な形に直して、見出しがそのままでいいか決めましょう。",
+    "steps": [
+      "まず見出し、つぎにグラフを見ます。軸はゼロから？ 足りないものは？",
+      "軸の赤いつまみを引くか、別の描き方に切りかえます。いつでも元にもどせます。",
+      "二日目からは、記者に質問できます。質問ひとつでインク一滴。同じ質問は二度目からただです。",
+      "はじめから正直なグラフもあります。それを変えると、かえって勘ちがいのもとです。",
+      "そのあと見出しを決めます。このままのせる、ひとこと大げさ、そうは言っていない、の三つです。",
+      "夕方、ご近所が紙面を見にきます。勘ちがいする人が少なければ、つぎの日へ。多いときは、おかしかったグラフだけがもどってきます。"
+    ],
+    "controls": [
+      {
+        "input": "赤いつまみを引く",
+        "does": "軸や年を動かす"
+      },
+      {
+        "input": "切りかえ、質問、見出しの三つにタッチ",
+        "does": "えらぶ"
+      },
+      {
+        "input": "矢印キー、スティック",
+        "does": "つぎの場所へ動く"
+      },
+      {
+        "input": "スペースか Enter、パッドの A",
+        "does": "えらぶ。つまみは、つかむ・はなす。つかんだら矢印で動かす"
+      },
+      {
+        "input": "Tab か X、パッドの X",
+        "does": "つぎのつまみへ"
+      },
+      {
+        "input": "Esc、パッドの Start",
+        "does": "ひとやすみ"
+      }
+    ],
+    "tips": [
+      "直した形を先に予想してから、引いてみましょう。",
+      "のこったインク12滴で、好きなグラフを一枚カラーで刷れます。",
+      "十日目のあとは、毎日あたらしい一枚と、自分で大げさに描く十の見出しがあります。"
+    ]
+  },
+  "zh": {
+    "goal": "你在小镇报馆里专门看图。数全是真的，可是有的图会让人看错。把图拖老实，再决定标题还站不站得住。",
+    "steps": [
+      "先看标题，再看图。轴从零开始吗？少了什么没给你看？",
+      "拖轴上的红把手，或者换成另一种画法。什么时候都能退回去。",
+      "第二天起可以问记者，问一句一滴墨，同一句再问不要墨。",
+      "有的图本来就老实，乱改反而会让人看错。",
+      "然后定标题：登，改一个词，图上不是这么说的，三选一。",
+      "傍晚街坊来看报。看错的人不多，就到下一天；多了，只有不对的那几张会送回来重看。"
+    ],
+    "controls": [
+      {
+        "input": "拖红把手",
+        "does": "动轴，或者拉开年份"
+      },
+      {
+        "input": "点开关、问题、三个决定",
+        "does": "选它"
+      },
+      {
+        "input": "方向键、手柄摇杆",
+        "does": "从一样走到另一样"
+      },
+      {
+        "input": "空格或回车、手柄 A",
+        "does": "选；把手是抓住和放开，抓住以后用方向键拖"
+      },
+      {
+        "input": "Tab 或 X、手柄 X",
+        "does": "下一个把手"
+      },
+      {
+        "input": "Esc、手柄 Start",
+        "does": "暂停"
+      }
+    ],
+    "tips": [
+      "先猜老实的样子，再动手。",
+      "省下来的墨，12 滴可以把一张喜欢的图印成彩色。",
+      "十天以后，每天有一张新图，还有十个标题等你自己画得吓人。"
+    ]
+  }
+}

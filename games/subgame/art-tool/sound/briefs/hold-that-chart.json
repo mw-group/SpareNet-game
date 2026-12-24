@@ -1,0 +1,129 @@
+{
+ "title": "Hold That Chart",
+ "game": "At the desk of a small-town paper: charts that look wrong although every number is true are pulled honest by hand, the reporter is asked, the headline is decided. No clock, no school.",
+ "player": "Looks for a while, has a suspicion, pulls the axis slowly and watches a sensation become an ordinary piece of news. Decides, and in the evening sees who believed what.",
+ "mood": "An old newspaper office in the late afternoon: ink, paper, a press that turns quietly in the next room. Dry humour.",
+ "music": [
+  {
+   "name": "song",
+   "seconds": 80,
+   "what": "Company for reading and thinking: light, curious, a little sly, never in a hurry. The slow turning of the press may be felt in it.",
+   "zh": "全部地方"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "A finger on wood.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "That does not go. Friendly.",
+   "zh": "不行"
+  },
+  {
+   "name": "pull",
+   "seconds": 0.15,
+   "often": "many times in a row while a handle is pulled",
+   "what": "A pencil makes a short stroke on paper. The game plays it a little higher or lower along the way.",
+   "zh": "拖轴"
+  },
+  {
+   "name": "zero",
+   "seconds": 0.2,
+   "often": "every 20 s",
+   "what": "The axis clicks into its end: this is where it belongs.",
+   "zh": "拖到头"
+  },
+  {
+   "name": "flip",
+   "seconds": 0.3,
+   "often": "every 20 s",
+   "what": "The sheet is turned over to another drawing.",
+   "zh": "换画法"
+  },
+  {
+   "name": "ask",
+   "seconds": 0.3,
+   "often": "every 20 s",
+   "what": "The reporter leafs through his pad.",
+   "zh": "问记者"
+  },
+  {
+   "name": "say",
+   "seconds": 0.3,
+   "often": "every 10 s",
+   "what": "Somebody says a word or two, without real words.",
+   "count": 3,
+   "zh": "说话"
+  },
+  {
+   "name": "type",
+   "seconds": 0.25,
+   "often": "every 20 s",
+   "what": "Lead type is set: one dry, final clack.",
+   "zh": "标题排好"
+  },
+  {
+   "name": "fine",
+   "seconds": 0.6,
+   "often": "every 40 s",
+   "what": "Page is right: the press runs a little quicker for a moment. No fanfare.",
+   "zh": "对了"
+  },
+  {
+   "name": "hm",
+   "seconds": 0.5,
+   "often": "every minute",
+   "what": "The reporter is not convinced. Not a wrong-answer sound.",
+   "zh": "还不对"
+  },
+  {
+   "name": "press",
+   "seconds": 1.5,
+   "often": "every 4 minutes",
+   "what": "The press starts and throws out the first copies.",
+   "zh": "开印"
+  },
+  {
+   "name": "step",
+   "seconds": 0.25,
+   "often": "three times in the evening",
+   "what": "People come up to the board on stone.",
+   "zh": "街坊走来"
+  },
+  {
+   "name": "huh",
+   "seconds": 0.4,
+   "often": "up to eight times in the evening",
+   "what": "A neighbour is taken in: astonished, a little silly.",
+   "zh": "被骗了"
+  },
+  {
+   "name": "won",
+   "seconds": 1.4,
+   "often": "every 4 minutes",
+   "what": "A true front page.",
+   "zh": "头版是真的"
+  },
+  {
+   "name": "lost",
+   "seconds": 1,
+   "often": "now and then",
+   "what": "A letter from a reader lies on the desk.",
+   "zh": "读者来信"
+  },
+  {
+   "name": "ink",
+   "seconds": 0.3,
+   "often": "now and then",
+   "what": "A drop falls into the ink pot.",
+   "zh": "得到墨"
+  }
+ ]
+}

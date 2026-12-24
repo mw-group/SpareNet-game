@@ -1,0 +1,31 @@
+// Flat poster paint on newsprint, as papers printed it in the fifties: shapes without outlines, a dry brush that leaves streaks, a second colour that sits a little beside the first.
+export interface Pen {
+  fillStyle: string; strokeStyle: string; lineWidth: number; lineCap: string; lineJoin: string; globalAlpha: number;
+  save(): void; restore(): void; translate(x: number, y: number): void; rotate(a: number): void; scale(x: number, y: number): void;
+  beginPath(): void; closePath(): void; moveTo(x: number, y: number): void; lineTo(x: number, y: number): void; quadraticCurveTo(a: number, b: number, x: number, y: number): void; fill(): void; stroke(): void; clip(): void; fillRect(x: number, y: number, w: number, h: number): void;
+}
+export const TAU = Math.PI * 2, INK = '#2c2a34', NEWS = '#f1e9d8', PAGE = '#e2d6be', BRICK = '#c4503a', RIVER = '#5f8aa6', MIST = '#bcd0d3', SAND = '#dfb980', DUSK = '#3f566b';
+export type Path = number[];
+const wave = (s: number): number => { const v = Math.sin(s * 12.9898) * 43758.5453; return v - Math.floor(v); };
+export const rect = (x: number, y: number, w: number, h: number): Path => [x, y, x + w, y, x + w, y + h, x, y + h];
+export const oval = (x: number, y: number, r: number, ry = r, n = 20, from = 0, to = 1): Path => Array.from({ length: (n + (to - from < 1 ? 1 : 0)) * 2 }, (_, i) => { const a = (from + ((to - from) * Math.floor(i / 2)) / n) * TAU; return i % 2 ? y + Math.sin(a) * ry : x + Math.cos(a) * r; });
+/** Corners rounded a little unevenly, as cut from memory. */
+export const slab = (x: number, y: number, w: number, h: number, r: number): Path => { const o: Path = []; for (const [cx, cy, a] of [[x + w - r, y + r, -0.25], [x + w - r, y + h - r, 0], [x + r, y + h - r, 0.25], [x + r, y + r, 0.5]]) for (let i = 0; i <= 4; i++) { const t = (a + i / 16) * TAU; o.push(cx + Math.cos(t) * r, cy + Math.sin(t) * r); } return o; };
+export function trace(c: Pen, p: Path): void { c.beginPath(); c.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]); c.closePath(); }
+/** A soft closed line through the middles of the edges. */
+export function bend(c: Pen, p: Path): void { const n = p.length, m = (i: number): [number, number] => [(p[i % n] + p[(i + 2) % n]) / 2, (p[(i + 1) % n] + p[(i + 3) % n]) / 2]; c.beginPath(); c.moveTo(...m(0)); for (let i = 2; i <= n; i += 2) c.quadraticCurveTo(p[i % n], p[(i + 1) % n], ...m(i)); c.closePath(); }
+export const flat = (c: Pen, p: Path, color: string, soft = false): void => { (soft ? bend : trace)(c, p); c.fillStyle = color; c.fill(); };
+const box = (p: Path): [number, number, number, number] => { let a = 1e9, b = 1e9, x = -1e9, y = -1e9; for (let i = 0; i < p.length; i += 2) { a = Math.min(a, p[i]); x = Math.max(x, p[i]); b = Math.min(b, p[i + 1]); y = Math.max(y, p[i + 1]); } return [a, b, x, y]; };
+/** The dry brush: streaks in one direction, thicker towards one side (`side` -1 left or top, 1 right or bottom, 0 everywhere). */
+export function dry(c: Pen, p: Path, color: string, o: { angle?: number; much?: number; len?: number; thick?: number; side?: number; alpha?: number; soft?: boolean; seed?: number } = {}): void {
+  const [x, y, X, Y] = box(p), w = X - x, h = Y - y, a = o.angle ?? 0, len = o.len ?? 60, seed = o.seed ?? x + y, n = Math.min(900, Math.round(((w * h) / (len * 7)) * (o.much ?? 0.5))), ca = Math.cos(a * TAU), sa = Math.sin(a * TAU), across = Math.abs(ca) > 0.7; c.save(); (o.soft ? bend : trace)(c, p); c.clip(); c.fillStyle = color; const al = (o.alpha ?? 1) * c.globalAlpha;
+  for (let i = 0; i < n; i++) { let u = wave(seed + i * 1.37), v = wave(seed + i * 2.71 + 5); if (o.side) { const s = o.side > 0 ? 1 - Math.pow(wave(i * 3.3 + seed), 2.4) : Math.pow(wave(i * 3.3 + seed), 2.4); if (across) v = s; else u = s; } const l = len * (0.3 + wave(i * 5.1 + seed)), t = (o.thick ?? 2) * (0.4 + wave(i * 7.7)), px = x + u * w, py = y + v * h, bx = (ca * l) / 2, by = (sa * l) / 2, nx = (-sa * t) / 2, ny = (ca * t) / 2; c.globalAlpha = al * (0.45 + wave(i * 9.1) * 0.55); c.beginPath(); c.moveTo(px - bx, py - by); c.lineTo(px + nx, py + ny); c.lineTo(px + bx, py + by); c.lineTo(px - nx, py - ny); c.closePath(); c.fill(); }
+  c.restore();
+}
+export function specks(c: Pen, p: Path, color: string, much = 1, size = 1.6, alpha = 0.6, soft = false): void { const [x, y, X, Y] = box(p), n = Math.min(1400, Math.round((((X - x) * (Y - y)) / 700) * much)); c.save(); (soft ? bend : trace)(c, p); c.clip(); c.fillStyle = color; c.globalAlpha = alpha * c.globalAlpha; for (let i = 0; i < n; i++) { const s = size * (0.5 + wave(i * 3 + x)); c.fillRect(x + wave(i * 7 + y) * (X - x), y + wave(i * 5 + x) * (Y - y), s, s); } c.restore(); }
+/** Paint with everything: colour, dry streaks in a second tone, worn specks. */
+export function paint1(c: Pen, p: Path, color: string, tone?: string, o: Parameters<typeof dry>[3] = {}): void { flat(c, p, color, o.soft); if (tone) dry(c, p, tone, { much: 0.9, ...o }); specks(c, p, NEWS, 0.5, 1.5, 0.35, o.soft); }
+export function line(c: Pen, w: number, p: Path, color = INK, round = true): void { c.beginPath(); c.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]); c.strokeStyle = color; c.lineWidth = w; c.lineCap = round ? 'round' : 'butt'; c.lineJoin = 'round'; c.stroke(); }
+export function curve(c: Pen, w: number, x: number, y: number, a: number, b: number, X: number, Y: number, color = INK): void { c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(a, b, X, Y); c.strokeStyle = color; c.lineWidth = w; c.lineCap = 'round'; c.stroke(); }
+/** Columns of print that nobody can read. */
+export function columns(c: Pen, x: number, y: number, w: number, h: number, n: number, color: string, alpha = 0.5): void { const g = 14, cw = (w - g * (n - 1)) / n; c.save(); c.fillStyle = color; for (let k = 0; k < n; k++) { let q = y; let i = k * 31; while (q < y + h - 3) { i++; const head = wave(i * 2.3 + x) < 0.05, t = head ? 9 : 3.4, end = wave(i * 4.7) < 0.14 ? 0.35 + wave(i) * 0.5 : 0.97; c.globalAlpha = alpha * (head ? 1 : 0.65); let u = 0; while (u < cw * end) { const l = Math.min(cw * end - u, 9 + wave(i * 11 + u) * 26); c.fillRect(x + k * (cw + g) + u, q, l, t); u += l + 4; } q += head ? 17 : 9; } } c.restore(); }
