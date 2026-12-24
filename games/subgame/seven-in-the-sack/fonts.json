@@ -1,0 +1,36 @@
+{
+  "title-ja": {
+    "from": "kaiseitokumin",
+    "to": "fonts/title-ja.ttf"
+  },
+  "title-zh": {
+    "from": "notoserifsc",
+    "to": "fonts/title-zh.ttf",
+    "weight": 900
+  },
+  "title-en": {
+    "from": "pressstart",
+    "to": "fonts/title-en.ttf"
+  },
+  "text-ja": {
+    "from": "dotgothic",
+    "to": "fonts/text-ja.ttf",
+    "extra": "−×→"
+  },
+  "text-zh": {
+    "from": "notoserifsc",
+    "to": "fonts/text-zh.ttf",
+    "weight": 700,
+    "extra": "−×→"
+  },
+  "text-en": {
+    "from": "dotgothic",
+    "to": "fonts/text-en.ttf",
+    "extra": "−×→’“”"
+  },
+  "number": {
+    "from": "pressstart",
+    "to": "fonts/number.ttf",
+    "extra": "0123456789/+-."
+  }
+}
