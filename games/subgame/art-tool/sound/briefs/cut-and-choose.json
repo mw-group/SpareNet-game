@@ -1,0 +1,145 @@
+{
+ "title": "You Cut, I Choose",
+ "game": "One person cuts a cake into two pieces, the other one chooses first. Whoever knows what the other one loves eats better. Fifteen guests come to the table one after the other; two people can also share one phone.",
+ "player": "Thinks quietly about one line for half a minute, then holds the breath for a second while the other one reaches for a piece.",
+ "mood": "An afternoon in a warm kitchen, somebody is waiting to eat; quiet, a little secret excitement.",
+ "music": [
+  {
+   "name": "kitchen",
+   "seconds": 60,
+   "what": "Title, guests and the visit itself. Warm, unhurried, a little curious, steps on tiptoe; much air, never in the way of thinking. Loops without a seam.",
+   "zh": "厨房里的下午，安静，有点偷偷的兴奋"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "every button",
+   "what": "A finger on soft clay.",
+   "count": 1,
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "This does not work, friendly, not a scolding.",
+   "count": 1,
+   "zh": "不行"
+  },
+  {
+   "name": "line",
+   "seconds": 0.2,
+   "often": "once a cut",
+   "what": "A line is drawn with a fingertip across icing.",
+   "count": 1,
+   "zh": "划线"
+  },
+  {
+   "name": "cut",
+   "seconds": 0.6,
+   "often": "10 a visit",
+   "what": "The knife goes through soft sponge: slow, tender, satisfying, a tiny touch on the plate at the end.",
+   "count": 1,
+   "zh": "切下去，绵软"
+  },
+  {
+   "name": "plop",
+   "seconds": 0.3,
+   "often": "6 a visit",
+   "what": "A whole cake is set down on the cloth.",
+   "count": 1,
+   "zh": "放下蛋糕"
+  },
+  {
+   "name": "slide",
+   "seconds": 0.4,
+   "often": "12 a visit",
+   "what": "A piece of cake on a plate is drawn over cloth towards somebody.",
+   "count": 1,
+   "zh": "拿走一块"
+  },
+  {
+   "name": "bite1-3",
+   "seconds": 0.25,
+   "often": "30 a visit",
+   "what": "A small soft bite, three that differ.",
+   "count": 3,
+   "zh": "咬一口"
+  },
+  {
+   "name": "yum",
+   "seconds": 0.4,
+   "often": "6 a visit",
+   "what": "Somebody meets the favourite taste: a short happy hum without a voice that could be a man or a woman; the game changes the pitch for each guest.",
+   "count": 1,
+   "zh": "吃到最爱"
+  },
+  {
+   "name": "meh",
+   "seconds": 0.4,
+   "often": "5 a visit",
+   "what": "Something stays at the rim: a little breath, polite.",
+   "count": 1,
+   "zh": "不爱吃"
+  },
+  {
+   "name": "spoon",
+   "seconds": 0.4,
+   "often": "rarely",
+   "what": "Sprinkles fall on icing.",
+   "count": 1,
+   "zh": "撒糖、对调"
+  },
+  {
+   "name": "page",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "A card is turned.",
+   "count": 1,
+   "zh": "翻卡"
+  },
+  {
+   "name": "reveal",
+   "seconds": 0.6,
+   "often": "6 a visit",
+   "what": "The own points appear: a small light. At the end the same as the moment of: so that is what you like!",
+   "count": 1,
+   "zh": "原来爱吃这个"
+  },
+  {
+   "name": "win",
+   "seconds": 1.2,
+   "often": "once a visit",
+   "what": "A visit that did both of them good.",
+   "count": 1,
+   "zh": "过关"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.2,
+   "often": "sometimes",
+   "what": "They knew you better: a smile, no defeat.",
+   "count": 1,
+   "zh": "没到"
+  },
+  {
+   "name": "both",
+   "seconds": 1.5,
+   "often": "once at the end",
+   "what": "Everybody is full and happy.",
+   "count": 1,
+   "zh": "双双满意、片尾"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.6,
+   "often": "rarely",
+   "what": "Candy papers rustle, something new is in the hand.",
+   "count": 1,
+   "zh": "换到东西"
+  }
+ ],
+ "zh": "厨房里的下午，有人等着吃。刀切下去要绵、要满足；对方伸手去拿的那一秒几乎没有声音。"
+}

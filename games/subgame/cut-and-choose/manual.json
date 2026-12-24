@@ -1,0 +1,134 @@
+{
+ "en": {
+  "goal": "One cuts the cake, the other chooses first. Find out what your guest loves, and cut so that both of you are glad and you eat better than half.",
+  "steps": [
+   "Draw a line across the cake. The numbers show what each side is worth to you.",
+   "Your guest takes the side that they like better. You get the other one.",
+   "Watch them eat: the favourite goes first, what they dislike stays on the plate. Your notes remember it.",
+   "Later the guest cuts and you choose. They watch you as well.",
+   "Eat well enough and the next guest comes. Candy papers buy tools; you may take two along."
+  ],
+  "controls": [
+   {
+    "input": "Drag across the cake",
+    "does": "Draw the cut; drag its ends to correct it"
+   },
+   {
+    "input": "Tap Cut",
+    "does": "Cut"
+   },
+   {
+    "input": "Tap a piece",
+    "does": "Take it"
+   },
+   {
+    "input": "Mouse",
+    "does": "The same with the button held"
+   },
+   {
+    "input": "Arrow keys, Enter",
+    "does": "Turn and move the knife, cut; choose a piece"
+   },
+   {
+    "input": "Gamepad stick, A",
+    "does": "Turn and move the knife, cut; choose a piece"
+   },
+   {
+    "input": "Esc or P",
+    "does": "Tea break"
+   }
+  ],
+  "tips": [
+   "Two equal halves give you only 50. Put what they love on one side and what you love on the other.",
+   "Two on one phone: each looks at a secret taste, then you take turns cutting six cakes."
+  ]
+ },
+ "ja": {
+  "goal": "一人がケーキを切り、もう一人が先にえらびます。お客さんの好物を見ぬいて、半分よりおいしく食べましょう。",
+  "steps": [
+   "ケーキに線をひきます。数字は、それぞれが自分にとってどれくらいおいしいか。",
+   "お客さんは、自分の好きなほうを取ります。残りが自分の分です。",
+   "食べ方を見ましょう。好物から食べて、きらいな物は皿に残します。メモは次も残ります。",
+   "やがて、お客さんが切って自分がえらぶ番も来ます。こちらの好みも見られています。",
+   "目標に届くと次のお客さんが来ます。包み紙で道具とこうかんでき、二つまで持っていけます。"
+  ],
+  "controls": [
+   {
+    "input": "ケーキの上をなぞる",
+    "does": "線をひく。両はしを動かして直せる"
+   },
+   {
+    "input": "「切る」をおす",
+    "does": "切る"
+   },
+   {
+    "input": "一切れをタップ",
+    "does": "それをもらう"
+   },
+   {
+    "input": "マウス",
+    "does": "ボタンをおしたまま同じ動き"
+   },
+   {
+    "input": "矢印キー、Enter",
+    "does": "ナイフを回す・動かす、切る、えらぶ"
+   },
+   {
+    "input": "ゲームパッドのスティック、A",
+    "does": "ナイフを回す・動かす、切る、えらぶ"
+   },
+   {
+    "input": "Esc か P",
+    "does": "ひと休み"
+   }
+  ],
+  "tips": [
+   "きっちり半分では50点だけ。相手の好物を片方へ、自分の好物をもう片方へ。",
+   "二人で一台：それぞれ秘密の好みを見てから、六つのケーキをかわりばんこに切ります。"
+  ]
+ },
+ "zh": {
+  "goal": "一个人切蛋糕，另一个人先挑。看出客人最爱吃什么，切得两个人都高兴，自己还比一半吃得更值。",
+  "steps": [
+   "在蛋糕上划一条线。数字是每一边在你心里值多少。",
+   "客人会拿自己更爱的那边，剩下的归你。",
+   "看对方怎么吃：最爱的先吃，不爱的留在盘边。小本子会一直记着。",
+   "后来换客人切、你来挑，对方也在看你爱吃什么。",
+   "吃得够值，下一位客人就来。糖纸能换小道具，每次带两样。"
+  ],
+  "controls": [
+   {
+    "input": "手指划过蛋糕",
+    "does": "划出切线，拖两头可以再调"
+   },
+   {
+    "input": "点“切”",
+    "does": "切下去"
+   },
+   {
+    "input": "点一块蛋糕",
+    "does": "拿走这块"
+   },
+   {
+    "input": "鼠标",
+    "does": "按住拖动，一样的"
+   },
+   {
+    "input": "方向键、回车",
+    "does": "转刀、移刀，切下去；也用来挑"
+   },
+   {
+    "input": "手柄摇杆、A",
+    "does": "转刀、移刀，切下去；也用来挑"
+   },
+   {
+    "input": "Esc 或 P",
+    "does": "先喝口茶"
+   }
+  ],
+  "tips": [
+   "切成一样大，只有 50 分。把对方爱吃的切到一边，你爱吃的留在另一边。",
+   "两个人一部手机：各看一眼自己的秘密口味，然后轮流切六只蛋糕。"
+  ]
+ }
+}

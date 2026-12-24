@@ -1,0 +1,1006 @@
+{
+ "style": "Soft modelling clay, made by hand: rounded thick shapes, gentle thumb marks, matte with one soft highlight, light from the upper left, soft violet shadow below. Colours: powder blue, butter yellow, cherry red, cocoa brown, cream, leaf green, dark plum for lines and words. Every topping has its own outline and is known by its shape alone. No text, no brands, no outlines in black.",
+ "items": [
+  {
+   "name": "bit-0",
+   "file": "assets/bit-0.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Strawberry, pointed, green leaves, seen from above.",
+   "transparent": true
+  },
+  {
+   "name": "bit-1",
+   "file": "assets/bit-1.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Square piece of chocolate, two by two.",
+   "transparent": true
+  },
+  {
+   "name": "bit-2",
+   "file": "assets/bit-2.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Rose of pink piped cream, round spiral.",
+   "transparent": true
+  },
+  {
+   "name": "bit-3",
+   "file": "assets/bit-3.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Half a walnut, two lobes.",
+   "transparent": true
+  },
+  {
+   "name": "bit-4",
+   "file": "assets/bit-4.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Purple sugar star (konpeito) with round spikes.",
+   "transparent": true
+  },
+  {
+   "name": "house",
+   "file": "assets/house.png",
+   "size": [
+    380,
+    380
+   ],
+   "prompt": "Small gingerbread house of chocolate with white icing, seen slightly from the front, sits on a cake.",
+   "transparent": true
+  },
+  {
+   "name": "plate",
+   "file": "assets/plate.png",
+   "size": [
+    760,
+    360
+   ],
+   "prompt": "Empty flat plate, slightly from above.",
+   "transparent": true
+  },
+  {
+   "name": "knife",
+   "file": "assets/knife.png",
+   "size": [
+    172,
+    840
+   ],
+   "prompt": "Cake knife standing upright, blade above, red handle below.",
+   "transparent": true
+  },
+  {
+   "name": "knob",
+   "file": "assets/knob.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "Round yellow clay button to hold, soft light ring around it.",
+   "transparent": true
+  },
+  {
+   "name": "dot",
+   "file": "assets/dot.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "Tiny white clay ball.",
+   "transparent": true
+  },
+  {
+   "name": "tail",
+   "file": "assets/tail.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Pointed tail of a speech bubble, pointing up.",
+   "transparent": true
+  },
+  {
+   "name": "ring",
+   "file": "assets/ring.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "Dotted ring that marks a place.",
+   "transparent": true
+  },
+  {
+   "name": "i-pause",
+   "file": "assets/i-pause.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Sign for pause, two bars.",
+   "transparent": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Triangle pointing left.",
+   "transparent": true
+  },
+  {
+   "name": "i-next",
+   "file": "assets/i-next.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Triangle pointing right.",
+   "transparent": true
+  },
+  {
+   "name": "i-lock",
+   "file": "assets/i-lock.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Padlock.",
+   "transparent": true
+  },
+  {
+   "name": "heart",
+   "file": "assets/heart.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Small red heart.",
+   "transparent": true
+  },
+  {
+   "name": "rim",
+   "file": "assets/rim.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Small grey sign for left over, a ring with a slash.",
+   "transparent": true
+  },
+  {
+   "name": "candy",
+   "file": "assets/candy.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Sweet in a pink striped paper.",
+   "transparent": true
+  },
+  {
+   "name": "both",
+   "file": "assets/both.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Two hearts leaning on each other, red and pink.",
+   "transparent": true
+  },
+  {
+   "name": "fork",
+   "file": "assets/fork.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Small dessert fork.",
+   "transparent": true
+  },
+  {
+   "name": "ask",
+   "file": "assets/ask.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Question mark.",
+   "transparent": true
+  },
+  {
+   "name": "cake-no",
+   "file": "assets/cake-no.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "Small pale blue ball: a cake still to come.",
+   "transparent": true
+  },
+  {
+   "name": "cake-you",
+   "file": "assets/cake-you.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "The same ball in red: I cut.",
+   "transparent": true
+  },
+  {
+   "name": "cake-they",
+   "file": "assets/cake-they.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "The same ball in blue: they cut.",
+   "transparent": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    220,
+    240
+   ],
+   "prompt": "Pointing hand with one finger out, from above.",
+   "transparent": true
+  },
+  {
+   "name": "recipe",
+   "file": "assets/recipe.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Old recipe card with a little cake drawn on it, corners bent, no readable words.",
+   "transparent": true
+  },
+  {
+   "name": "tool-0",
+   "file": "assets/tool-0.png",
+   "size": [
+    232,
+    232
+   ],
+   "prompt": "Small spoon with coloured sprinkles, on a round flat clay disc.",
+   "transparent": true
+  },
+  {
+   "name": "tool-1",
+   "file": "assets/tool-1.png",
+   "size": [
+    232,
+    232
+   ],
+   "prompt": "Long thin fork, on a round flat clay disc.",
+   "transparent": true
+  },
+  {
+   "name": "tool-2",
+   "file": "assets/tool-2.png",
+   "size": [
+    232,
+    232
+   ],
+   "prompt": "Cake knife with a wavy lace edge, on a round flat clay disc.",
+   "transparent": true
+  },
+  {
+   "name": "tool-3",
+   "file": "assets/tool-3.png",
+   "size": [
+    232,
+    232
+   ],
+   "prompt": "Red spotted napkin draped as a dome, on a round flat clay disc.",
+   "transparent": true
+  },
+  {
+   "name": "tool-4",
+   "file": "assets/tool-4.png",
+   "size": [
+    232,
+    232
+   ],
+   "prompt": "Cake turntable with two arrows going round, on a round flat clay disc.",
+   "transparent": true
+  },
+  {
+   "name": "tool-5",
+   "file": "assets/tool-5.png",
+   "size": [
+    232,
+    232
+   ],
+   "prompt": "Little blue notebook, on a round flat clay disc.",
+   "transparent": true
+  },
+  {
+   "name": "tool-6",
+   "file": "assets/tool-6.png",
+   "size": [
+    232,
+    232
+   ],
+   "prompt": "Baking tins, round and ring, on a round flat clay disc.",
+   "transparent": true
+  },
+  {
+   "name": "who-0-calm",
+   "file": "assets/who-0-calm.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Girl of about eight, two black hair buns with red ties, butter yellow jumper. Head and shoulders from the front, cut off straight at the chest. calm, friendly small smile, looks at the cake. The same head, size and place in all three faces of this person.",
+   "transparent": true
+  },
+  {
+   "name": "who-0-yum",
+   "file": "assets/who-0-yum.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Girl of about eight, two black hair buns with red ties, butter yellow jumper. Head and shoulders from the front, cut off straight at the chest. eyes closed with delight, mouth open in a wide laugh, tasting the favourite thing. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-0-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-0-meh",
+   "file": "assets/who-0-meh.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Girl of about eight, two black hair buns with red ties, butter yellow jumper. Head and shoulders from the front, cut off straight at the chest. polite but not keen, one eyebrow raised, crooked mouth. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-0-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-1-calm",
+   "file": "assets/who-1-calm.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Teenage paper boy, brown hair, green cap, freckles, light blue jacket. Head and shoulders from the front, cut off straight at the chest. calm, friendly small smile, looks at the cake. The same head, size and place in all three faces of this person.",
+   "transparent": true
+  },
+  {
+   "name": "who-1-yum",
+   "file": "assets/who-1-yum.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Teenage paper boy, brown hair, green cap, freckles, light blue jacket. Head and shoulders from the front, cut off straight at the chest. eyes closed with delight, mouth open in a wide laugh, tasting the favourite thing. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-1-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-1-meh",
+   "file": "assets/who-1-meh.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Teenage paper boy, brown hair, green cap, freckles, light blue jacket. Head and shoulders from the front, cut off straight at the chest. polite but not keen, one eyebrow raised, crooked mouth. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-1-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-2-calm",
+   "file": "assets/who-2-calm.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Dressmaker of about sixty, hair pinned up in a knot, round golden glasses, yellow measuring tape round the neck, violet blouse. Head and shoulders from the front, cut off straight at the chest. calm, friendly small smile, looks at the cake. The same head, size and place in all three faces of this person.",
+   "transparent": true
+  },
+  {
+   "name": "who-2-yum",
+   "file": "assets/who-2-yum.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Dressmaker of about sixty, hair pinned up in a knot, round golden glasses, yellow measuring tape round the neck, violet blouse. Head and shoulders from the front, cut off straight at the chest. eyes closed with delight, mouth open in a wide laugh, tasting the favourite thing. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-2-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-2-meh",
+   "file": "assets/who-2-meh.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Dressmaker of about sixty, hair pinned up in a knot, round golden glasses, yellow measuring tape round the neck, violet blouse. Head and shoulders from the front, cut off straight at the chest. polite but not keen, one eyebrow raised, crooked mouth. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-2-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-3-calm",
+   "file": "assets/who-3-calm.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Quiet carpenter of about fifty, full brown beard, white headband, pencil behind the ear, grey green shirt. Head and shoulders from the front, cut off straight at the chest. calm, friendly small smile, looks at the cake. The same head, size and place in all three faces of this person.",
+   "transparent": true
+  },
+  {
+   "name": "who-3-yum",
+   "file": "assets/who-3-yum.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Quiet carpenter of about fifty, full brown beard, white headband, pencil behind the ear, grey green shirt. Head and shoulders from the front, cut off straight at the chest. eyes closed with delight, mouth open in a wide laugh, tasting the favourite thing. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-3-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-3-meh",
+   "file": "assets/who-3-meh.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Quiet carpenter of about fifty, full brown beard, white headband, pencil behind the ear, grey green shirt. Head and shoulders from the front, cut off straight at the chest. polite but not keen, one eyebrow raised, crooked mouth. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-3-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-4-calm",
+   "file": "assets/who-4-calm.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Twin boy one, dark blue hair with one tuft bending to the left, red jumper. Head and shoulders from the front, cut off straight at the chest. calm, friendly small smile, looks at the cake. The same head, size and place in all three faces of this person.",
+   "transparent": true
+  },
+  {
+   "name": "who-4-yum",
+   "file": "assets/who-4-yum.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Twin boy one, dark blue hair with one tuft bending to the left, red jumper. Head and shoulders from the front, cut off straight at the chest. eyes closed with delight, mouth open in a wide laugh, tasting the favourite thing. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-4-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-4-meh",
+   "file": "assets/who-4-meh.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Twin boy one, dark blue hair with one tuft bending to the left, red jumper. Head and shoulders from the front, cut off straight at the chest. polite but not keen, one eyebrow raised, crooked mouth. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-4-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-5-calm",
+   "file": "assets/who-5-calm.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Twin boy two, exactly the same face, tuft bending to the right, blue jumper. Head and shoulders from the front, cut off straight at the chest. calm, friendly small smile, looks at the cake. The same head, size and place in all three faces of this person.",
+   "transparent": true
+  },
+  {
+   "name": "who-5-yum",
+   "file": "assets/who-5-yum.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Twin boy two, exactly the same face, tuft bending to the right, blue jumper. Head and shoulders from the front, cut off straight at the chest. eyes closed with delight, mouth open in a wide laugh, tasting the favourite thing. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-5-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-5-meh",
+   "file": "assets/who-5-meh.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Twin boy two, exactly the same face, tuft bending to the right, blue jumper. Head and shoulders from the front, cut off straight at the chest. polite but not keen, one eyebrow raised, crooked mouth. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-5-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-6-calm",
+   "file": "assets/who-6-calm.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Dentist of about fifty, almost bald, grey hair at the sides, round head mirror, white coat, mint tie. Head and shoulders from the front, cut off straight at the chest. calm, friendly small smile, looks at the cake. The same head, size and place in all three faces of this person.",
+   "transparent": true
+  },
+  {
+   "name": "who-6-yum",
+   "file": "assets/who-6-yum.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Dentist of about fifty, almost bald, grey hair at the sides, round head mirror, white coat, mint tie. Head and shoulders from the front, cut off straight at the chest. eyes closed with delight, mouth open in a wide laugh, tasting the favourite thing. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-6-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-6-meh",
+   "file": "assets/who-6-meh.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Dentist of about fifty, almost bald, grey hair at the sides, round head mirror, white coat, mint tie. Head and shoulders from the front, cut off straight at the chest. polite but not keen, one eyebrow raised, crooked mouth. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-6-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-7-calm",
+   "file": "assets/who-7-calm.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Climber of about thirty, tanned, red bobble hat with white rim, orange jacket. Head and shoulders from the front, cut off straight at the chest. calm, friendly small smile, looks at the cake. The same head, size and place in all three faces of this person.",
+   "transparent": true
+  },
+  {
+   "name": "who-7-yum",
+   "file": "assets/who-7-yum.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Climber of about thirty, tanned, red bobble hat with white rim, orange jacket. Head and shoulders from the front, cut off straight at the chest. eyes closed with delight, mouth open in a wide laugh, tasting the favourite thing. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-7-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-7-meh",
+   "file": "assets/who-7-meh.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Climber of about thirty, tanned, red bobble hat with white rim, orange jacket. Head and shoulders from the front, cut off straight at the chest. polite but not keen, one eyebrow raised, crooked mouth. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-7-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-8-calm",
+   "file": "assets/who-8-calm.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Florist of about twenty five, long wavy ginger hair, pink flower in it, leaf green apron. Head and shoulders from the front, cut off straight at the chest. calm, friendly small smile, looks at the cake. The same head, size and place in all three faces of this person.",
+   "transparent": true
+  },
+  {
+   "name": "who-8-yum",
+   "file": "assets/who-8-yum.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Florist of about twenty five, long wavy ginger hair, pink flower in it, leaf green apron. Head and shoulders from the front, cut off straight at the chest. eyes closed with delight, mouth open in a wide laugh, tasting the favourite thing. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-8-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-8-meh",
+   "file": "assets/who-8-meh.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Florist of about twenty five, long wavy ginger hair, pink flower in it, leaf green apron. Head and shoulders from the front, cut off straight at the chest. polite but not keen, one eyebrow raised, crooked mouth. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-8-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-9-calm",
+   "file": "assets/who-9-calm.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Old sea captain, white full beard, white cap with a small golden star, navy coat. Head and shoulders from the front, cut off straight at the chest. calm, friendly small smile, looks at the cake. The same head, size and place in all three faces of this person.",
+   "transparent": true
+  },
+  {
+   "name": "who-9-yum",
+   "file": "assets/who-9-yum.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Old sea captain, white full beard, white cap with a small golden star, navy coat. Head and shoulders from the front, cut off straight at the chest. eyes closed with delight, mouth open in a wide laugh, tasting the favourite thing. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-9-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-9-meh",
+   "file": "assets/who-9-meh.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Old sea captain, white full beard, white cap with a small golden star, navy coat. Head and shoulders from the front, cut off straight at the chest. polite but not keen, one eyebrow raised, crooked mouth. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-9-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-10-calm",
+   "file": "assets/who-10-calm.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Theatre clown, orange curls at both sides, tiny blue top hat, red nose, lilac costume. Head and shoulders from the front, cut off straight at the chest. calm, friendly small smile, looks at the cake. The same head, size and place in all three faces of this person.",
+   "transparent": true
+  },
+  {
+   "name": "who-10-yum",
+   "file": "assets/who-10-yum.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Theatre clown, orange curls at both sides, tiny blue top hat, red nose, lilac costume. Head and shoulders from the front, cut off straight at the chest. eyes closed with delight, mouth open in a wide laugh, tasting the favourite thing. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-10-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-10-meh",
+   "file": "assets/who-10-meh.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Theatre clown, orange curls at both sides, tiny blue top hat, red nose, lilac costume. Head and shoulders from the front, cut off straight at the chest. polite but not keen, one eyebrow raised, crooked mouth. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-10-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-11-calm",
+   "file": "assets/who-11-calm.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Antique dealer of about fifty five, sleek black hair, monocle on a golden chain, dark plum suit. Head and shoulders from the front, cut off straight at the chest. calm, friendly small smile, looks at the cake. The same head, size and place in all three faces of this person.",
+   "transparent": true
+  },
+  {
+   "name": "who-11-yum",
+   "file": "assets/who-11-yum.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Antique dealer of about fifty five, sleek black hair, monocle on a golden chain, dark plum suit. Head and shoulders from the front, cut off straight at the chest. eyes closed with delight, mouth open in a wide laugh, tasting the favourite thing. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-11-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-11-meh",
+   "file": "assets/who-11-meh.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Antique dealer of about fifty five, sleek black hair, monocle on a golden chain, dark plum suit. Head and shoulders from the front, cut off straight at the chest. polite but not keen, one eyebrow raised, crooked mouth. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-11-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-12-calm",
+   "file": "assets/who-12-calm.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Painter of about thirty, blond bob, wine red beret, dab of blue paint on the cheek, teal smock. Head and shoulders from the front, cut off straight at the chest. calm, friendly small smile, looks at the cake. The same head, size and place in all three faces of this person.",
+   "transparent": true
+  },
+  {
+   "name": "who-12-yum",
+   "file": "assets/who-12-yum.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Painter of about thirty, blond bob, wine red beret, dab of blue paint on the cheek, teal smock. Head and shoulders from the front, cut off straight at the chest. eyes closed with delight, mouth open in a wide laugh, tasting the favourite thing. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-12-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-12-meh",
+   "file": "assets/who-12-meh.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Painter of about thirty, blond bob, wine red beret, dab of blue paint on the cheek, teal smock. Head and shoulders from the front, cut off straight at the chest. polite but not keen, one eyebrow raised, crooked mouth. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-12-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-13-calm",
+   "file": "assets/who-13-calm.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Father of about forty, short dark hair, moustache, brown jumper. Head and shoulders from the front, cut off straight at the chest. calm, friendly small smile, looks at the cake. The same head, size and place in all three faces of this person.",
+   "transparent": true
+  },
+  {
+   "name": "who-13-yum",
+   "file": "assets/who-13-yum.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Father of about forty, short dark hair, moustache, brown jumper. Head and shoulders from the front, cut off straight at the chest. eyes closed with delight, mouth open in a wide laugh, tasting the favourite thing. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-13-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-13-meh",
+   "file": "assets/who-13-meh.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Father of about forty, short dark hair, moustache, brown jumper. Head and shoulders from the front, cut off straight at the chest. polite but not keen, one eyebrow raised, crooked mouth. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-13-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-14-calm",
+   "file": "assets/who-14-calm.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Mother of about forty, big brown curls, pink cardigan. Head and shoulders from the front, cut off straight at the chest. calm, friendly small smile, looks at the cake. The same head, size and place in all three faces of this person.",
+   "transparent": true
+  },
+  {
+   "name": "who-14-yum",
+   "file": "assets/who-14-yum.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Mother of about forty, big brown curls, pink cardigan. Head and shoulders from the front, cut off straight at the chest. eyes closed with delight, mouth open in a wide laugh, tasting the favourite thing. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-14-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-14-meh",
+   "file": "assets/who-14-meh.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Mother of about forty, big brown curls, pink cardigan. Head and shoulders from the front, cut off straight at the chest. polite but not keen, one eyebrow raised, crooked mouth. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-14-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-15-calm",
+   "file": "assets/who-15-calm.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Toddler of about two, one single curl on the head, big eyes, mint romper. Head and shoulders from the front, cut off straight at the chest. calm, friendly small smile, looks at the cake. The same head, size and place in all three faces of this person.",
+   "transparent": true
+  },
+  {
+   "name": "who-15-yum",
+   "file": "assets/who-15-yum.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Toddler of about two, one single curl on the head, big eyes, mint romper. Head and shoulders from the front, cut off straight at the chest. eyes closed with delight, mouth open in a wide laugh, tasting the favourite thing. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-15-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-15-meh",
+   "file": "assets/who-15-meh.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Toddler of about two, one single curl on the head, big eyes, mint romper. Head and shoulders from the front, cut off straight at the chest. polite but not keen, one eyebrow raised, crooked mouth. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-15-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-16-calm",
+   "file": "assets/who-16-calm.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Pastry teacher of about forty five, tall white chef hat, dark hair, white jacket, small red scarf. Head and shoulders from the front, cut off straight at the chest. calm, friendly small smile, looks at the cake. The same head, size and place in all three faces of this person.",
+   "transparent": true
+  },
+  {
+   "name": "who-16-yum",
+   "file": "assets/who-16-yum.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Pastry teacher of about forty five, tall white chef hat, dark hair, white jacket, small red scarf. Head and shoulders from the front, cut off straight at the chest. eyes closed with delight, mouth open in a wide laugh, tasting the favourite thing. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-16-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-16-meh",
+   "file": "assets/who-16-meh.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Pastry teacher of about forty five, tall white chef hat, dark hair, white jacket, small red scarf. Head and shoulders from the front, cut off straight at the chest. polite but not keen, one eyebrow raised, crooked mouth. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-16-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-17-calm",
+   "file": "assets/who-17-calm.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Grandmother of about eighty, white hair in a bun, brown glasses, lilac shawl over a plum dress. Head and shoulders from the front, cut off straight at the chest. calm, friendly small smile, looks at the cake. The same head, size and place in all three faces of this person.",
+   "transparent": true
+  },
+  {
+   "name": "who-17-yum",
+   "file": "assets/who-17-yum.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Grandmother of about eighty, white hair in a bun, brown glasses, lilac shawl over a plum dress. Head and shoulders from the front, cut off straight at the chest. eyes closed with delight, mouth open in a wide laugh, tasting the favourite thing. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-17-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "who-17-meh",
+   "file": "assets/who-17-meh.png",
+   "size": [
+    520,
+    700
+   ],
+   "prompt": "Grandmother of about eighty, white hair in a bun, brown glasses, lilac shawl over a plum dress. Head and shoulders from the front, cut off straight at the chest. polite but not keen, one eyebrow raised, crooked mouth. The same head, size and place in all three faces of this person.",
+   "transparent": true,
+   "ref": "assets/who-17-calm.png",
+   "refUse": "the same person, same head, same clothes, same place in the picture; only the face changes"
+  },
+  {
+   "name": "cloth-0",
+   "file": "assets/cloth-0.png",
+   "size": [
+    760,
+    1480
+   ],
+   "prompt": "Table seen from above and the wall behind it: the lower four fifths a plain powder blue cloth of clay with a regular pattern of tiny raised dots, very calm; above it the rolled edge of the table and pale vertical stripes of a wall. Nothing on the table, nobody there.",
+   "plain": true
+  },
+  {
+   "name": "cloth-1",
+   "file": "assets/cloth-1.png",
+   "size": [
+    760,
+    1480
+   ],
+   "prompt": "Table seen from above and the wall behind it: the lower four fifths a plain apricot cloth of clay with a regular pattern of tiny raised dots, very calm; above it the rolled edge of the table and pale vertical stripes of a wall. Nothing on the table, nobody there.",
+   "plain": true
+  },
+  {
+   "name": "cloth-2",
+   "file": "assets/cloth-2.png",
+   "size": [
+    760,
+    1480
+   ],
+   "prompt": "Table seen from above and the wall behind it: the lower four fifths a plain pistachio cloth of clay with a regular pattern of tiny raised dots, very calm; above it the rolled edge of the table and pale vertical stripes of a wall. Nothing on the table, nobody there.",
+   "plain": true
+  },
+  {
+   "name": "cloth-3",
+   "file": "assets/cloth-3.png",
+   "size": [
+    760,
+    1480
+   ],
+   "prompt": "Table seen from above and the wall behind it: the lower four fifths a plain lilac cloth of clay with a regular pattern of tiny raised dots, very calm; above it the rolled edge of the table and pale vertical stripes of a wall. Nothing on the table, nobody there.",
+   "plain": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "prompt": "A round clay cake seen from above, just cut in two halves that move apart, strawberries all on the left half, walnuts all on the right one; a knife stands in the gap. Left and right of it the girl with two hair buns and the boy in the blue jumper, both laughing with closed eyes. Powder blue cloth. No words."
+  }
+ ]
+}
