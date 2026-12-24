@@ -1,0 +1,9 @@
+{
+  "title-ja": { "from": "mochiypop", "to": "fonts/title-ja.ttf" },
+  "title-zh": { "from": "zcoolhuangyou", "to": "fonts/title-zh.ttf" },
+  "title-en": { "from": "titan", "to": "fonts/title-en.ttf" },
+  "text-ja": { "from": "rocknroll", "to": "fonts/text-ja.ttf", "extra": "−–×+/" },
+  "text-zh": { "from": "notosanssc", "to": "fonts/text-zh.ttf", "weight": 700, "extra": "−–×+/" },
+  "text-en": { "from": "fredoka", "to": "fonts/text-en.ttf", "weight": 600, "extra": "−–’“”×+/" },
+  "number": { "from": "fredoka", "to": "fonts/number.ttf", "weight": 600, "extra": "0123456789/+−–×. " }
+}

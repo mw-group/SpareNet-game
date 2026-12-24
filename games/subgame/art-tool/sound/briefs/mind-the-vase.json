@@ -1,0 +1,261 @@
+{
+  "title": "Mind the Vase",
+  "zh": "别砸那只花瓶",
+  "game": "A strong removal woman defends other people's furniture against thieves, and the only thing she can throw is the furniture. Everything breaks after a few throws and is paid for from the deposit.",
+  "player": "Anybody from eight up, on a phone or a computer, about two minutes at a time.",
+  "mood": "A bustling comedy at night. The fear is for the vase, never for people.",
+  "music": [
+    {
+      "name": "work",
+      "seconds": 29,
+      "what": "One loop while the thieves come and go: busy, bouncing, on tiptoe, a tune for people who carry things and have no hand free. Leaves room for the furniture. No seam.",
+      "zh": "搬家时忙忙碌碌的调子"
+    },
+    {
+      "name": "street",
+      "seconds": 20,
+      "what": "One loop for the pages between the jobs: evening, the van stands in front of the house, somebody sits on the step and rests. Slow and friendly.",
+      "zh": "活干完了，坐在台阶上歇着"
+    }
+  ],
+  "effects": [
+    {
+      "name": "tap",
+      "seconds": 0.1,
+      "often": "on every button",
+      "what": "A button of thick paper is pressed.",
+      "zh": "按钮"
+    },
+    {
+      "name": "move",
+      "seconds": 0.06,
+      "often": "many times in a row",
+      "what": "The frame moves to the next button or the next thing.",
+      "zh": "换一件"
+    },
+    {
+      "name": "no",
+      "seconds": 0.3,
+      "often": "now and then",
+      "what": "Nothing here to pick up, or not enough coins. Kind.",
+      "zh": "不行"
+    },
+    {
+      "name": "grab",
+      "seconds": 0.22,
+      "often": "every two seconds",
+      "what": "A light thing is picked up.",
+      "zh": "抄起来"
+    },
+    {
+      "name": "heave",
+      "seconds": 0.5,
+      "often": "every few seconds",
+      "what": "A heavy thing is lifted, a short “hup”.",
+      "zh": "嘿哟，搬起来"
+    },
+    {
+      "name": "whoosh",
+      "seconds": 0.26,
+      "often": "every two seconds",
+      "what": "It flies.",
+      "zh": "扔出去"
+    },
+    {
+      "name": "put",
+      "seconds": 0.3,
+      "often": "now and then",
+      "what": "It is put down again, carefully.",
+      "zh": "放下"
+    },
+    {
+      "name": "hit-cushion",
+      "seconds": 0.4,
+      "often": "very often",
+      "what": "The ten hits must be told apart with closed eyes. A cushion in the face: soft, a little air.",
+      "zh": "噗，靠垫"
+    },
+    {
+      "name": "hit-books",
+      "seconds": 0.35,
+      "often": "very often",
+      "what": "A bundle of books: many flat slaps in one.",
+      "zh": "啪，书捆"
+    },
+    {
+      "name": "hit-pot",
+      "seconds": 1,
+      "often": "often",
+      "what": "A copper pot rings.",
+      "zh": "当，铜锅"
+    },
+    {
+      "name": "hit-board",
+      "seconds": 0.4,
+      "often": "often",
+      "what": "A washboard, the ribs rattle.",
+      "zh": "嗒啦，洗衣板"
+    },
+    {
+      "name": "hit-chair",
+      "seconds": 0.4,
+      "often": "often",
+      "what": "A wooden chair, dry.",
+      "zh": "咚，木椅"
+    },
+    {
+      "name": "hit-rug",
+      "seconds": 0.5,
+      "often": "often",
+      "what": "A rolled carpet, heavy and dusty.",
+      "zh": "闷闷的，地毯卷"
+    },
+    {
+      "name": "hit-lamp",
+      "seconds": 0.6,
+      "often": "now and then",
+      "what": "A floor lamp, thin metal and a trembling shade.",
+      "zh": "落地灯"
+    },
+    {
+      "name": "hit-tank",
+      "seconds": 0.8,
+      "often": "now and then",
+      "what": "A fish tank, thick glass and water.",
+      "zh": "鱼缸"
+    },
+    {
+      "name": "hit-chest",
+      "seconds": 0.7,
+      "often": "now and then",
+      "what": "A chest, very heavy, the drawers rattle after it.",
+      "zh": "矮柜"
+    },
+    {
+      "name": "hit-vase",
+      "seconds": 0.3,
+      "often": "seldom",
+      "what": "The vase only touches somebody: one tiny clear sound. After it half a second of silence, in which everybody holds their breath.",
+      "zh": "花瓶碰到人，然后全场安静"
+    },
+    {
+      "name": "break-wood",
+      "seconds": 0.9,
+      "often": "now and then",
+      "what": "A wooden thing falls apart in a neat row.",
+      "zh": "木头散架"
+    },
+    {
+      "name": "break-glass",
+      "seconds": 1,
+      "often": "seldom",
+      "what": "Lamp or tank breaks, round pieces, not sharp.",
+      "zh": "玻璃碎"
+    },
+    {
+      "name": "break-soft",
+      "seconds": 0.6,
+      "often": "now and then",
+      "what": "Books or a carpet come undone.",
+      "zh": "书散了"
+    },
+    {
+      "name": "break-vase",
+      "seconds": 1.8,
+      "often": "seldom",
+      "what": "After the silence: the vase. Long, clear, almost beautiful, and expensive.",
+      "zh": "花瓶碎了"
+    },
+    {
+      "name": "red",
+      "seconds": 0.3,
+      "often": "often",
+      "what": "A crack turns red: once more and it is bought.",
+      "zh": "裂纹变红"
+    },
+    {
+      "name": "come",
+      "seconds": 0.35,
+      "often": "every three seconds",
+      "what": "Soles on the doorstep.",
+      "zh": "有人进门"
+    },
+    {
+      "name": "steal",
+      "seconds": 0.5,
+      "often": "now and then",
+      "what": "A thief lifts a parcel. Hurry.",
+      "zh": "抱起一件"
+    },
+    {
+      "name": "lost",
+      "seconds": 0.9,
+      "often": "now and then",
+      "what": "He is out of the door with it.",
+      "zh": "丢了一件"
+    },
+    {
+      "name": "run",
+      "seconds": 0.7,
+      "often": "every few seconds",
+      "what": "A thief has had enough and runs.",
+      "zh": "跑了"
+    },
+    {
+      "name": "hmm",
+      "seconds": 0.55,
+      "often": "seldom",
+      "what": "The customer in the next room says “hm?”",
+      "zh": "客人在隔壁“嗯？”"
+    },
+    {
+      "name": "card",
+      "seconds": 0.25,
+      "often": "once a minute",
+      "what": "A cardboard card is laid down.",
+      "zh": "放下一张卡"
+    },
+    {
+      "name": "coins",
+      "seconds": 0.9,
+      "often": "once every two minutes",
+      "what": "The wage is counted.",
+      "zh": "数工钱"
+    },
+    {
+      "name": "stamp",
+      "seconds": 0.35,
+      "often": "seldom",
+      "what": "The star for a clean job.",
+      "zh": "干净章"
+    },
+    {
+      "name": "clear",
+      "seconds": 1.2,
+      "often": "once a minute",
+      "what": "A room is quiet again.",
+      "zh": "一间搬好了"
+    },
+    {
+      "name": "done",
+      "seconds": 2.2,
+      "often": "once every two minutes",
+      "what": "The job is done.",
+      "zh": "做成了"
+    },
+    {
+      "name": "fail",
+      "seconds": 1.8,
+      "often": "now and then",
+      "what": "The deposit is gone. Rueful, not sad.",
+      "zh": "押金赔光了"
+    },
+    {
+      "name": "end",
+      "seconds": 4.6,
+      "often": "once in the whole game",
+      "what": "The town gives her a new van.",
+      "zh": "全镇送的新车"
+    }
+  ]
+}

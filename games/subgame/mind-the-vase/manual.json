@@ -1,0 +1,167 @@
+{
+  "en": {
+    "goal": "Get through three rooms of a house without throwing away the whole deposit.",
+    "steps": [
+      "Thieves come in at the left, take crates from the pile on the right and carry them out. Every crate that leaves costs you.",
+      "Walk to a thing: the one with the white rim is the one you grab. Press again and it flies at the most urgent thief.",
+      "Everything survives a few throws. A red crack means that the next one breaks it, and you pay what is on the tag. The cushion never breaks.",
+      "After the first and the second room you pick one of three tricks for the rest of the job.",
+      "If the bill grows larger than the deposit, the job is over at once."
+    ],
+    "controls": [
+      {
+        "input": "Left half of the screen",
+        "does": "Slide a finger to walk"
+      },
+      {
+        "input": "Big red button",
+        "does": "Grab, then throw"
+      },
+      {
+        "input": "Round arrows",
+        "does": "Point at another thing"
+      },
+      {
+        "input": "Arrow down",
+        "does": "Put it down"
+      },
+      {
+        "input": "Arrow keys or A, D",
+        "does": "Walk"
+      },
+      {
+        "input": "Z, Space or Enter",
+        "does": "Grab, then throw"
+      },
+      {
+        "input": "X / C",
+        "does": "Another thing / put it down"
+      },
+      {
+        "input": "Esc or P",
+        "does": "A short break"
+      },
+      {
+        "input": "Gamepad stick, A, X, B, Start",
+        "does": "The same with a gamepad"
+      }
+    ],
+    "tips": [
+      "The crack is worth more than the hit: use up the free throws of several things before you break one.",
+      "A pot on the head halves everything lighter than a chair.",
+      "Whoever carries a crate to the door comes first.",
+      "A clean job, with little damage, brings an old story over tea.",
+      "In the shop, buy the padded cloth early."
+    ]
+  },
+  "ja": {
+    "goal": "家の三部屋を、保証金を使い切らずに片づけます。",
+    "steps": [
+      "泥棒は左の戸口から来て、右の荷物を持ち出します。外に出た荷物は弁償です。",
+      "品物のそばへ歩くと、白くふちどられた品がつかめます。もう一度押すと、いちばん急ぐ相手へ飛びます。",
+      "品物は何回か投げられます。ひびが赤くなったら次で壊れ、値札の分を払います。座布団だけは壊れません。",
+      "一部屋目と二部屋目のあとで、三つの手からひとつ選びます。",
+      "弁償が保証金を超えると、その場でおしまいです。"
+    ],
+    "controls": [
+      {
+        "input": "画面の左半分",
+        "does": "指をすべらせて歩く"
+      },
+      {
+        "input": "大きい赤いボタン",
+        "does": "つかむ、投げる"
+      },
+      {
+        "input": "丸い矢印",
+        "does": "となりの品にかえる"
+      },
+      {
+        "input": "下向きの矢印",
+        "does": "おろす"
+      },
+      {
+        "input": "矢印キー、A・D",
+        "does": "歩く"
+      },
+      {
+        "input": "Z、スペース、Enter",
+        "does": "つかむ、投げる"
+      },
+      {
+        "input": "X/C",
+        "does": "となりの品/おろす"
+      },
+      {
+        "input": "Esc、P",
+        "does": "一服"
+      },
+      {
+        "input": "ゲームパッドのスティック、A、X、B、Start",
+        "does": "ゲームパッドでも同じ"
+      }
+    ],
+    "tips": [
+      "一つを壊すより、いくつもの品の「タダの回」を先に使いましょう。",
+      "頭に鍋の泥棒には、椅子より軽い品は半分しかこたえません。",
+      "荷物を抱えて戸口へ向かう相手が先です。",
+      "弁償が少ない「きれいな仕事」には、お茶と昔話がつきます。",
+      "道具屋では、早めに当て布を。"
+    ]
+  },
+  "zh": {
+    "goal": "搬完一家的三间屋，别把押金赔光。",
+    "steps": [
+      "贼从左边的门进来，抱走右边那堆箱子。抱出门一件，就赔一件。",
+      "走到东西旁边，镶白边的那件就是会抄起来的。再按一下，它就飞向最急的那个贼。",
+      "每样东西能砸几次。裂纹变红，就是再砸一次就坏，坏了照价签赔。只有靠垫砸不坏。",
+      "第一间、第二间搬完，各从三个手法里挑一个，管到这单做完。",
+      "赔的比押金多，这单当场就完了。"
+    ],
+    "controls": [
+      {
+        "input": "屏幕左半边",
+        "does": "手指左右滑，走路"
+      },
+      {
+        "input": "红色大按钮",
+        "does": "抄起来，再按扔出去"
+      },
+      {
+        "input": "圆箭头",
+        "does": "换旁边那一件"
+      },
+      {
+        "input": "向下的箭头",
+        "does": "放下"
+      },
+      {
+        "input": "方向键，A、D",
+        "does": "走路"
+      },
+      {
+        "input": "Z、空格、回车",
+        "does": "抄，扔"
+      },
+      {
+        "input": "X / C",
+        "does": "换一件 / 放下"
+      },
+      {
+        "input": "Esc、P",
+        "does": "歇一会儿"
+      },
+      {
+        "input": "手柄摇杆、A、X、B、Start",
+        "does": "手柄上一样"
+      }
+    ],
+    "tips": [
+      "先把每样东西不要钱的那几次用掉，再考虑砸坏哪一件。",
+      "头上扣锅的贼，比椅子轻的东西只算一半。",
+      "抱着箱子往门口走的，先砸他。",
+      "赔得少就有干净章，客人还会请你喝茶，讲一段旧事。",
+      "工具铺里，软垫布早点买。"
+    ]
+  }
+}

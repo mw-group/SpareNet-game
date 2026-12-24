@@ -1,0 +1,1379 @@
+{
+  "style": "Style: a paper theatre. Everything is cut from coloured paper with scissors: slightly crooked straight cuts, fine paper grain, a thin pale cut edge, a soft shadow just below each layer. No outlines, no gradients on things. Colours: navy #26284a, cream #fff6e0, coral red #ee6352, teal #2a9d8f, golden yellow #f7b538, wood brown #b9713f, violet #6b6f9c. Prices are always red or cream. Funny, warm, nobody is ever hurt. No text, no letters, no numbers, no logo, no signature.",
+  "items": [
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A room at night made of cut paper, violet wallpaper, a big window. In the middle Mabel, a broad cheerful removal woman with a red headband, white shirt and teal apron, holds a white vase with a blue flower high above her head and looks frightened at it. On the left two thieves in striped shirts run away, one with a dizzy face. On the floor a chair, a copper pot, a cushion, a floor lamp, each with a small blank paper tag. On the right a pile of parcels."
+    },
+    {
+      "name": "it-cushion",
+      "file": "assets/img/it-cushion.png",
+      "size": [
+        108,
+        86
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: a red and cream striped cushion with yellow corner buttons, from the front, standing on the lower edge of the picture."
+    },
+    {
+      "name": "lit-cushion",
+      "file": "assets/img/lit-cushion.png",
+      "size": [
+        128,
+        106
+      ],
+      "transparent": true,
+      "prompt": "Only the outline of this thing filled with pure white, 10 pixels larger all round, soft edge: a red and cream striped cushion with yellow corner buttons."
+    },
+    {
+      "name": "bits-cushion",
+      "file": "assets/img/bits-cushion.png",
+      "size": [
+        108,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: large round-cornered harmless pieces of this thing, lying in a neat row: a red and cream striped cushion with yellow corner buttons."
+    },
+    {
+      "name": "it-books",
+      "file": "assets/img/it-books.png",
+      "size": [
+        96,
+        92
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: a bundle of colourful books tied with string, from the front, standing on the lower edge of the picture."
+    },
+    {
+      "name": "lit-books",
+      "file": "assets/img/lit-books.png",
+      "size": [
+        116,
+        112
+      ],
+      "transparent": true,
+      "prompt": "Only the outline of this thing filled with pure white, 10 pixels larger all round, soft edge: a bundle of colourful books tied with string."
+    },
+    {
+      "name": "bits-books",
+      "file": "assets/img/bits-books.png",
+      "size": [
+        96,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: large round-cornered harmless pieces of this thing, lying in a neat row: a bundle of colourful books tied with string."
+    },
+    {
+      "name": "it-pot",
+      "file": "assets/img/it-pot.png",
+      "size": [
+        114,
+        82
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: a copper pot with two ears, from the front, standing on the lower edge of the picture."
+    },
+    {
+      "name": "lit-pot",
+      "file": "assets/img/lit-pot.png",
+      "size": [
+        134,
+        102
+      ],
+      "transparent": true,
+      "prompt": "Only the outline of this thing filled with pure white, 10 pixels larger all round, soft edge: a copper pot with two ears."
+    },
+    {
+      "name": "bits-pot",
+      "file": "assets/img/bits-pot.png",
+      "size": [
+        114,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: large round-cornered harmless pieces of this thing, lying in a neat row: a copper pot with two ears."
+    },
+    {
+      "name": "it-board",
+      "file": "assets/img/it-board.png",
+      "size": [
+        84,
+        120
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: a wooden washboard with a ribbed metal plate, from the front, standing on the lower edge of the picture."
+    },
+    {
+      "name": "lit-board",
+      "file": "assets/img/lit-board.png",
+      "size": [
+        104,
+        140
+      ],
+      "transparent": true,
+      "prompt": "Only the outline of this thing filled with pure white, 10 pixels larger all round, soft edge: a wooden washboard with a ribbed metal plate."
+    },
+    {
+      "name": "bits-board",
+      "file": "assets/img/bits-board.png",
+      "size": [
+        84,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: large round-cornered harmless pieces of this thing, lying in a neat row: a wooden washboard with a ribbed metal plate."
+    },
+    {
+      "name": "it-chair",
+      "file": "assets/img/it-chair.png",
+      "size": [
+        108,
+        138
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: a wooden chair with a teal seat, from the front, standing on the lower edge of the picture."
+    },
+    {
+      "name": "lit-chair",
+      "file": "assets/img/lit-chair.png",
+      "size": [
+        128,
+        158
+      ],
+      "transparent": true,
+      "prompt": "Only the outline of this thing filled with pure white, 10 pixels larger all round, soft edge: a wooden chair with a teal seat."
+    },
+    {
+      "name": "bits-chair",
+      "file": "assets/img/bits-chair.png",
+      "size": [
+        108,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: large round-cornered harmless pieces of this thing, lying in a neat row: a wooden chair with a teal seat."
+    },
+    {
+      "name": "it-rug",
+      "file": "assets/img/it-rug.png",
+      "size": [
+        166,
+        76
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: a rolled red carpet lying on its side, a spiral at the end, from the front, standing on the lower edge of the picture."
+    },
+    {
+      "name": "lit-rug",
+      "file": "assets/img/lit-rug.png",
+      "size": [
+        186,
+        96
+      ],
+      "transparent": true,
+      "prompt": "Only the outline of this thing filled with pure white, 10 pixels larger all round, soft edge: a rolled red carpet lying on its side, a spiral at the end."
+    },
+    {
+      "name": "bits-rug",
+      "file": "assets/img/bits-rug.png",
+      "size": [
+        166,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: large round-cornered harmless pieces of this thing, lying in a neat row: a rolled red carpet lying on its side, a spiral at the end."
+    },
+    {
+      "name": "it-lamp",
+      "file": "assets/img/it-lamp.png",
+      "size": [
+        100,
+        192
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: a floor lamp with a yellow pleated shade, from the front, standing on the lower edge of the picture."
+    },
+    {
+      "name": "lit-lamp",
+      "file": "assets/img/lit-lamp.png",
+      "size": [
+        120,
+        212
+      ],
+      "transparent": true,
+      "prompt": "Only the outline of this thing filled with pure white, 10 pixels larger all round, soft edge: a floor lamp with a yellow pleated shade."
+    },
+    {
+      "name": "bits-lamp",
+      "file": "assets/img/bits-lamp.png",
+      "size": [
+        100,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: large round-cornered harmless pieces of this thing, lying in a neat row: a floor lamp with a yellow pleated shade."
+    },
+    {
+      "name": "it-tank",
+      "file": "assets/img/it-tank.png",
+      "size": [
+        136,
+        116
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: an empty fish tank with some water, gravel and a green plant, from the front, standing on the lower edge of the picture."
+    },
+    {
+      "name": "lit-tank",
+      "file": "assets/img/lit-tank.png",
+      "size": [
+        156,
+        136
+      ],
+      "transparent": true,
+      "prompt": "Only the outline of this thing filled with pure white, 10 pixels larger all round, soft edge: an empty fish tank with some water, gravel and a green plant."
+    },
+    {
+      "name": "bits-tank",
+      "file": "assets/img/bits-tank.png",
+      "size": [
+        136,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: large round-cornered harmless pieces of this thing, lying in a neat row: an empty fish tank with some water, gravel and a green plant."
+    },
+    {
+      "name": "it-chest",
+      "file": "assets/img/it-chest.png",
+      "size": [
+        152,
+        124
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: a low chest with four drawers and brass knobs, from the front, standing on the lower edge of the picture."
+    },
+    {
+      "name": "lit-chest",
+      "file": "assets/img/lit-chest.png",
+      "size": [
+        172,
+        144
+      ],
+      "transparent": true,
+      "prompt": "Only the outline of this thing filled with pure white, 10 pixels larger all round, soft edge: a low chest with four drawers and brass knobs."
+    },
+    {
+      "name": "bits-chest",
+      "file": "assets/img/bits-chest.png",
+      "size": [
+        152,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: large round-cornered harmless pieces of this thing, lying in a neat row: a low chest with four drawers and brass knobs."
+    },
+    {
+      "name": "it-vase",
+      "file": "assets/img/it-vase.png",
+      "size": [
+        100,
+        140
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: a white vase with blue bands and one blue flower, from the front, standing on the lower edge of the picture."
+    },
+    {
+      "name": "lit-vase",
+      "file": "assets/img/lit-vase.png",
+      "size": [
+        120,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Only the outline of this thing filled with pure white, 10 pixels larger all round, soft edge: a white vase with blue bands and one blue flower."
+    },
+    {
+      "name": "bits-vase",
+      "file": "assets/img/bits-vase.png",
+      "size": [
+        100,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: large round-cornered harmless pieces of this thing, lying in a neat row: a white vase with blue bands and one blue flower."
+    },
+    {
+      "name": "head-man",
+      "file": "assets/img/head-man.png",
+      "size": [
+        112,
+        112
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, only the head, looking right. The person: Mabel: broad cheerful face, dark bun, red headband with a knot; white shirt, teal apron with a yellow pocket; dark trousers, red shoes."
+    },
+    {
+      "name": "head-man-x",
+      "file": "assets/img/head-man-x.png",
+      "size": [
+        112,
+        112
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, only the head, dizzy: crosses for eyes, open mouth. The person: Mabel: broad cheerful face, dark bun, red headband with a knot; white shirt, teal apron with a yellow pocket; dark trousers, red shoes."
+    },
+    {
+      "name": "head-man-o",
+      "file": "assets/img/head-man-o.png",
+      "size": [
+        112,
+        112
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, only the head, worried, a drop of sweat. The person: Mabel: broad cheerful face, dark bun, red headband with a knot; white shirt, teal apron with a yellow pocket; dark trousers, red shoes."
+    },
+    {
+      "name": "body-man",
+      "file": "assets/img/body-man.png",
+      "size": [
+        108,
+        104
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, only the body without arms, legs and head. The person: Mabel: broad cheerful face, dark bun, red headband with a knot; white shirt, teal apron with a yellow pocket; dark trousers, red shoes."
+    },
+    {
+      "name": "arm-man",
+      "file": "assets/img/arm-man.png",
+      "size": [
+        48,
+        118
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, one arm hanging down, the shoulder at the upper edge, the hand open. The person: Mabel: broad cheerful face, dark bun, red headband with a knot; white shirt, teal apron with a yellow pocket; dark trousers, red shoes."
+    },
+    {
+      "name": "leg-man",
+      "file": "assets/img/leg-man.png",
+      "size": [
+        66,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, one leg with its shoe, the hip at the upper edge. The person: Mabel: broad cheerful face, dark bun, red headband with a knot; white shirt, teal apron with a yellow pocket; dark trousers, red shoes."
+    },
+    {
+      "name": "head-thief",
+      "file": "assets/img/head-thief.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, only the head, looking right. The person: a thief: navy cap with a red bobble, black eye mask; navy and white striped shirt."
+    },
+    {
+      "name": "head-thief-x",
+      "file": "assets/img/head-thief-x.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, only the head, dizzy: crosses for eyes, open mouth. The person: a thief: navy cap with a red bobble, black eye mask; navy and white striped shirt."
+    },
+    {
+      "name": "body-thief",
+      "file": "assets/img/body-thief.png",
+      "size": [
+        84,
+        92
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, only the body without arms, legs and head. The person: a thief: navy cap with a red bobble, black eye mask; navy and white striped shirt."
+    },
+    {
+      "name": "arm-thief",
+      "file": "assets/img/arm-thief.png",
+      "size": [
+        48,
+        104
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, one arm hanging down, the shoulder at the upper edge, the hand open. The person: a thief: navy cap with a red bobble, black eye mask; navy and white striped shirt."
+    },
+    {
+      "name": "leg-thief",
+      "file": "assets/img/leg-thief.png",
+      "size": [
+        66,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, one leg with its shoe, the hip at the upper edge. The person: a thief: navy cap with a red bobble, black eye mask; navy and white striped shirt."
+    },
+    {
+      "name": "head-quick",
+      "file": "assets/img/head-quick.png",
+      "size": [
+        92,
+        92
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, only the head, looking right. The person: a thin fast thief: golden yellow cap with a peak, black eye mask; narrow striped shirt, red scarf, long legs."
+    },
+    {
+      "name": "head-quick-x",
+      "file": "assets/img/head-quick-x.png",
+      "size": [
+        92,
+        92
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, only the head, dizzy: crosses for eyes, open mouth. The person: a thin fast thief: golden yellow cap with a peak, black eye mask; narrow striped shirt, red scarf, long legs."
+    },
+    {
+      "name": "body-quick",
+      "file": "assets/img/body-quick.png",
+      "size": [
+        64,
+        96
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, only the body without arms, legs and head. The person: a thin fast thief: golden yellow cap with a peak, black eye mask; narrow striped shirt, red scarf, long legs."
+    },
+    {
+      "name": "arm-quick",
+      "file": "assets/img/arm-quick.png",
+      "size": [
+        48,
+        108
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, one arm hanging down, the shoulder at the upper edge, the hand open. The person: a thin fast thief: golden yellow cap with a peak, black eye mask; narrow striped shirt, red scarf, long legs."
+    },
+    {
+      "name": "leg-quick",
+      "file": "assets/img/leg-quick.png",
+      "size": [
+        66,
+        106
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, one leg with its shoe, the hip at the upper edge. The person: a thin fast thief: golden yellow cap with a peak, black eye mask; narrow striped shirt, red scarf, long legs."
+    },
+    {
+      "name": "head-fat",
+      "file": "assets/img/head-fat.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, only the head, looking right. The person: a very round thief: plum curly hair, black eye mask; violet and pink striped shirt, golden belt."
+    },
+    {
+      "name": "head-fat-x",
+      "file": "assets/img/head-fat-x.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, only the head, dizzy: crosses for eyes, open mouth. The person: a very round thief: plum curly hair, black eye mask; violet and pink striped shirt, golden belt."
+    },
+    {
+      "name": "body-fat",
+      "file": "assets/img/body-fat.png",
+      "size": [
+        128,
+        112
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, only the body without arms, legs and head. The person: a very round thief: plum curly hair, black eye mask; violet and pink striped shirt, golden belt."
+    },
+    {
+      "name": "arm-fat",
+      "file": "assets/img/arm-fat.png",
+      "size": [
+        48,
+        102
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, one arm hanging down, the shoulder at the upper edge, the hand open. The person: a very round thief: plum curly hair, black eye mask; violet and pink striped shirt, golden belt."
+    },
+    {
+      "name": "leg-fat",
+      "file": "assets/img/leg-fat.png",
+      "size": [
+        66,
+        82
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, one leg with its shoe, the hip at the upper edge. The person: a very round thief: plum curly hair, black eye mask; violet and pink striped shirt, golden belt."
+    },
+    {
+      "name": "head-potty",
+      "file": "assets/img/head-potty.png",
+      "size": [
+        110,
+        108
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, only the head, looking right. The person: a thief with a steel pot on the head down to the eyes; orange and brown striped shirt."
+    },
+    {
+      "name": "head-potty-x",
+      "file": "assets/img/head-potty-x.png",
+      "size": [
+        110,
+        108
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, only the head, dizzy: crosses for eyes, open mouth. The person: a thief with a steel pot on the head down to the eyes; orange and brown striped shirt."
+    },
+    {
+      "name": "body-potty",
+      "file": "assets/img/body-potty.png",
+      "size": [
+        90,
+        92
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, only the body without arms, legs and head. The person: a thief with a steel pot on the head down to the eyes; orange and brown striped shirt."
+    },
+    {
+      "name": "arm-potty",
+      "file": "assets/img/arm-potty.png",
+      "size": [
+        48,
+        104
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, one arm hanging down, the shoulder at the upper edge, the hand open. The person: a thief with a steel pot on the head down to the eyes; orange and brown striped shirt."
+    },
+    {
+      "name": "leg-potty",
+      "file": "assets/img/leg-potty.png",
+      "size": [
+        66,
+        88
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, one leg with its shoe, the hip at the upper edge. The person: a thief with a steel pot on the head down to the eyes; orange and brown striped shirt."
+    },
+    {
+      "name": "head-pair",
+      "file": "assets/img/head-pair.png",
+      "size": [
+        92,
+        92
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, only the head, looking right. The person: one of two thieves who carry together: blue cap with a red bobble, black eye mask; blue and white striped shirt."
+    },
+    {
+      "name": "head-pair-x",
+      "file": "assets/img/head-pair-x.png",
+      "size": [
+        92,
+        92
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, only the head, dizzy: crosses for eyes, open mouth. The person: one of two thieves who carry together: blue cap with a red bobble, black eye mask; blue and white striped shirt."
+    },
+    {
+      "name": "body-pair",
+      "file": "assets/img/body-pair.png",
+      "size": [
+        74,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, only the body without arms, legs and head. The person: one of two thieves who carry together: blue cap with a red bobble, black eye mask; blue and white striped shirt."
+    },
+    {
+      "name": "arm-pair",
+      "file": "assets/img/arm-pair.png",
+      "size": [
+        48,
+        106
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, one arm hanging down, the shoulder at the upper edge, the hand open. The person: one of two thieves who carry together: blue cap with a red bobble, black eye mask; blue and white striped shirt."
+    },
+    {
+      "name": "leg-pair",
+      "file": "assets/img/leg-pair.png",
+      "size": [
+        66,
+        92
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, one leg with its shoe, the hip at the upper edge. The person: one of two thieves who carry together: blue cap with a red bobble, black eye mask; blue and white striped shirt."
+    },
+    {
+      "name": "head-boss",
+      "file": "assets/img/head-boss.png",
+      "size": [
+        124,
+        128
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, only the head, looking right. The person: the boss of the thieves: navy hat with a red band, eye mask, moustache; navy suit, red tie, golden buttons."
+    },
+    {
+      "name": "head-boss-x",
+      "file": "assets/img/head-boss-x.png",
+      "size": [
+        124,
+        128
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, only the head, dizzy: crosses for eyes, open mouth. The person: the boss of the thieves: navy hat with a red band, eye mask, moustache; navy suit, red tie, golden buttons."
+    },
+    {
+      "name": "body-boss",
+      "file": "assets/img/body-boss.png",
+      "size": [
+        120,
+        132
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, only the body without arms, legs and head. The person: the boss of the thieves: navy hat with a red band, eye mask, moustache; navy suit, red tie, golden buttons."
+    },
+    {
+      "name": "arm-boss",
+      "file": "assets/img/arm-boss.png",
+      "size": [
+        48,
+        122
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, one arm hanging down, the shoulder at the upper edge, the hand open. The person: the boss of the thieves: navy hat with a red band, eye mask, moustache; navy suit, red tie, golden buttons."
+    },
+    {
+      "name": "leg-boss",
+      "file": "assets/img/leg-boss.png",
+      "size": [
+        66,
+        96
+      ],
+      "transparent": true,
+      "prompt": "Cut paper puppet part, one leg with its shoe, the hip at the upper edge. The person: the boss of the thieves: navy hat with a red band, eye mask, moustache; navy suit, red tie, golden buttons."
+    },
+    {
+      "name": "room-0",
+      "file": "assets/img/room-0.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A room at night, seen flat from the front like a paper theatre, cut paper, home of a retired teacher: yellow striped wallpaper, long bookshelves, a small framed picture. On the far left an open door with the night and a yellow van outside, the wall ends 96 pixels below the middle, then a plank floor with an oval rug. Nothing stands on the floor. The strip on top, 76 pixels, stays calm."
+    },
+    {
+      "name": "room-1",
+      "file": "assets/img/room-1.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A room at night, seen flat from the front like a paper theatre, cut paper, home of a tailor: rose wallpaper, rolls of cloth, a dress form, a big pair of scissors on the wall. On the far left an open door with the night and a yellow van outside, the wall ends 96 pixels below the middle, then a plank floor with an oval rug. Nothing stands on the floor. The strip on top, 76 pixels, stays calm."
+    },
+    {
+      "name": "room-2",
+      "file": "assets/img/room-2.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A room at night, seen flat from the front like a paper theatre, cut paper, home of a noodle shop: teal boards, red banners without letters, bowls on a shelf. On the far left an open door with the night and a yellow van outside, the wall ends 96 pixels below the middle, then a plank floor with an oval rug. Nothing stands on the floor. The strip on top, 76 pixels, stays calm."
+    },
+    {
+      "name": "room-3",
+      "file": "assets/img/room-3.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A room at night, seen flat from the front like a paper theatre, cut paper, home of a photo studio: violet wallpaper, framed portraits without faces, a camera on three legs. On the far left an open door with the night and a yellow van outside, the wall ends 96 pixels below the middle, then a plank floor with an oval rug. Nothing stands on the floor. The strip on top, 76 pixels, stays calm."
+    },
+    {
+      "name": "room-4",
+      "file": "assets/img/room-4.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A room at night, seen flat from the front like a paper theatre, cut paper, home of a fish keeper: blue tiles, fish prints, nets and shells. On the far left an open door with the night and a yellow van outside, the wall ends 96 pixels below the middle, then a plank floor with an oval rug. Nothing stands on the floor. The strip on top, 76 pixels, stays calm."
+    },
+    {
+      "name": "room-5",
+      "file": "assets/img/room-5.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A room at night, seen flat from the front like a paper theatre, cut paper, home of three generations: pink wallpaper, a clock, children's drawings, a family of slippers. On the far left an open door with the night and a yellow van outside, the wall ends 96 pixels below the middle, then a plank floor with an oval rug. Nothing stands on the floor. The strip on top, 76 pixels, stays calm."
+    },
+    {
+      "name": "room-6",
+      "file": "assets/img/room-6.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A room at night, seen flat from the front like a paper theatre, cut paper, home of an antique dealer: dark green wallpaper, masks, plates and clocks of all sizes. On the far left an open door with the night and a yellow van outside, the wall ends 96 pixels below the middle, then a plank floor with an oval rug. Nothing stands on the floor. The strip on top, 76 pixels, stays calm."
+    },
+    {
+      "name": "room-7",
+      "file": "assets/img/room-7.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A room at night, seen flat from the front like a paper theatre, cut paper, home of a theatre troupe: wine red curtain, a laughing and a crying mask, spotlights. On the far left an open door with the night and a yellow van outside, the wall ends 96 pixels below the middle, then a plank floor with an oval rug. Nothing stands on the floor. The strip on top, 76 pixels, stays calm."
+    },
+    {
+      "name": "room-8",
+      "file": "assets/img/room-8.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A room at night, seen flat from the front like a paper theatre, cut paper, home of a hotel: brown panels, a board with keys, a bell. On the far left an open door with the night and a yellow van outside, the wall ends 96 pixels below the middle, then a plank floor with an oval rug. Nothing stands on the floor. The strip on top, 76 pixels, stays calm."
+    },
+    {
+      "name": "room-9",
+      "file": "assets/img/room-9.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A room at night, seen flat from the front like a paper theatre, cut paper, home of a library: tall shelves full of books, a ladder, a lamp. On the far left an open door with the night and a yellow van outside, the wall ends 96 pixels below the middle, then a plank floor with an oval rug. Nothing stands on the floor. The strip on top, 76 pixels, stays calm."
+    },
+    {
+      "name": "room-10",
+      "file": "assets/img/room-10.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A room at night, seen flat from the front like a paper theatre, cut paper, home of a botanic garden: glass roof, big leaves, hanging pots. On the far left an open door with the night and a yellow van outside, the wall ends 96 pixels below the middle, then a plank floor with an oval rug. Nothing stands on the floor. The strip on top, 76 pixels, stays calm."
+    },
+    {
+      "name": "room-11",
+      "file": "assets/img/room-11.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A room at night, seen flat from the front like a paper theatre, cut paper, home of the mayor: gold striped wallpaper, a portrait, a flag without signs, a chandelier. On the far left an open door with the night and a yellow van outside, the wall ends 96 pixels below the middle, then a plank floor with an oval rug. Nothing stands on the floor. The strip on top, 76 pixels, stays calm."
+    },
+    {
+      "name": "street",
+      "file": "assets/img/street.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A street at sunset of cut paper: seven narrow houses in different colours with lit windows, low hills and a pale sun behind, a wide empty violet road in front."
+    },
+    {
+      "name": "pile-0",
+      "file": "assets/img/pile-0.png",
+      "size": [
+        220,
+        290
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: no colourful parcels piled against a wall."
+    },
+    {
+      "name": "pile-1",
+      "file": "assets/img/pile-1.png",
+      "size": [
+        220,
+        290
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: 2 colourful parcels piled against a wall."
+    },
+    {
+      "name": "pile-2",
+      "file": "assets/img/pile-2.png",
+      "size": [
+        220,
+        290
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: 3 colourful parcels piled against a wall."
+    },
+    {
+      "name": "pile-3",
+      "file": "assets/img/pile-3.png",
+      "size": [
+        220,
+        290
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: 4 colourful parcels piled against a wall."
+    },
+    {
+      "name": "pile-4",
+      "file": "assets/img/pile-4.png",
+      "size": [
+        220,
+        290
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: 5 colourful parcels piled against a wall."
+    },
+    {
+      "name": "pile-5",
+      "file": "assets/img/pile-5.png",
+      "size": [
+        220,
+        290
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: 6 colourful parcels piled against a wall."
+    },
+    {
+      "name": "pile-6",
+      "file": "assets/img/pile-6.png",
+      "size": [
+        220,
+        290
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: 7 colourful parcels piled against a wall."
+    },
+    {
+      "name": "pile-7",
+      "file": "assets/img/pile-7.png",
+      "size": [
+        220,
+        290
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: 8 colourful parcels piled against a wall."
+    },
+    {
+      "name": "van-new",
+      "file": "assets/img/van-new.png",
+      "size": [
+        400,
+        190
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: a brand new shining red and yellow removal van with a big star on its side, looking right."
+    },
+    {
+      "name": "van-000000000000",
+      "file": "assets/img/van-000000000000.png",
+      "size": [
+        400,
+        190
+      ],
+      "transparent": true,
+      "prompt": "Cut paper: an old beige removal van, looking right, its side empty. The patches of the van are drawn by the program, one name for every pattern of twelve digits."
+    },
+    {
+      "name": "trick-wrist",
+      "file": "assets/img/trick-wrist.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 60 pixels: a strong bent arm."
+    },
+    {
+      "name": "trick-fast",
+      "file": "assets/img/trick-fast.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 60 pixels: two hands with short lines of speed."
+    },
+    {
+      "name": "trick-gloves",
+      "file": "assets/img/trick-gloves.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 60 pixels: a pair of white cotton gloves."
+    },
+    {
+      "name": "trick-rope",
+      "file": "assets/img/trick-rope.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 60 pixels: a coil of rope."
+    },
+    {
+      "name": "trick-knack",
+      "file": "assets/img/trick-knack.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 60 pixels: a hand that balances a chair on one finger."
+    },
+    {
+      "name": "trick-kitchen",
+      "file": "assets/img/trick-kitchen.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 60 pixels: a copper pot and a washboard."
+    },
+    {
+      "name": "trick-pillow",
+      "file": "assets/img/trick-pillow.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 60 pixels: two cushions that fly."
+    },
+    {
+      "name": "trick-heavy",
+      "file": "assets/img/trick-heavy.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 60 pixels: a chest on a shoulder."
+    },
+    {
+      "name": "trick-scare",
+      "file": "assets/img/trick-scare.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 60 pixels: the dizzy head of a thief."
+    },
+    {
+      "name": "trick-farewell",
+      "file": "assets/img/trick-farewell.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 60 pixels: a waving hand in front of an open door."
+    },
+    {
+      "name": "pause",
+      "file": "assets/img/pause.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 24 pixels: two upright bars."
+    },
+    {
+      "name": "back",
+      "file": "assets/img/back.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 24 pixels: an arrow to the left."
+    },
+    {
+      "name": "coin",
+      "file": "assets/img/coin.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 24 pixels: a golden coin with a square hole."
+    },
+    {
+      "name": "star",
+      "file": "assets/img/star.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 24 pixels: a golden star."
+    },
+    {
+      "name": "nostar",
+      "file": "assets/img/nostar.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 24 pixels: the same star in grey violet."
+    },
+    {
+      "name": "lock",
+      "file": "assets/img/lock.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 24 pixels: a closed golden padlock."
+    },
+    {
+      "name": "belt",
+      "file": "assets/img/belt.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 24 pixels: a teal back belt with a yellow buckle."
+    },
+    {
+      "name": "cloth",
+      "file": "assets/img/cloth.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 24 pixels: a red and cream checked padded cloth."
+    },
+    {
+      "name": "shoes",
+      "file": "assets/img/shoes.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 24 pixels: a blue shoe with a thick white sole."
+    },
+    {
+      "name": "swap",
+      "file": "assets/img/swap.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 24 pixels: two round arrows."
+    },
+    {
+      "name": "down",
+      "file": "assets/img/down.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 24 pixels: an arrow down to a line."
+    },
+    {
+      "name": "hand",
+      "file": "assets/img/hand.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 24 pixels: an open cream-coloured hand."
+    },
+    {
+      "name": "arrow",
+      "file": "assets/img/arrow.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 24 pixels: a big red arrow that points down, cream edge."
+    },
+    {
+      "name": "crack",
+      "file": "assets/img/crack.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 24 pixels: a dark zigzag crack."
+    },
+    {
+      "name": "crackred",
+      "file": "assets/img/crackred.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 24 pixels: the same crack, red and wider."
+    },
+    {
+      "name": "tag",
+      "file": "assets/img/tag.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 24 pixels: an empty paper price tag with a hole on the right."
+    },
+    {
+      "name": "tagred",
+      "file": "assets/img/tagred.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 24 pixels: the same tag, red."
+    },
+    {
+      "name": "dizzy",
+      "file": "assets/img/dizzy.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 24 pixels: five small stars in a ring."
+    },
+    {
+      "name": "puff",
+      "file": "assets/img/puff.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 24 pixels: a small cream cloud."
+    },
+    {
+      "name": "bang",
+      "file": "assets/img/bang.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 24 pixels: a yellow star with many points, empty middle."
+    },
+    {
+      "name": "sack",
+      "file": "assets/img/sack.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 24 pixels: a tied cloth sack."
+    },
+    {
+      "name": "crate",
+      "file": "assets/img/crate.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 24 pixels: a parcel with a strip of tape."
+    },
+    {
+      "name": "face",
+      "file": "assets/img/face.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 24 pixels: the masked head of a thief."
+    },
+    {
+      "name": "bill",
+      "file": "assets/img/bill.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 24 pixels: a small bill with three lines, no letters."
+    },
+    {
+      "name": "again",
+      "file": "assets/img/again.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 24 pixels: an arrow in a circle."
+    },
+    {
+      "name": "tea",
+      "file": "assets/img/tea.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Cut paper icon, clear at 24 pixels: a teal cup of green tea with steam."
+    },
+    {
+      "name": "plate-main",
+      "file": "assets/img/plate-main.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Red piece of paper cut by hand with scissors, slightly crooked, soft shadow below. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-side",
+      "file": "assets/img/plate-side.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Teal piece of paper cut by hand with scissors, slightly crooked, soft shadow below. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-paper",
+      "file": "assets/img/plate-paper.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Cream piece of paper cut by hand with scissors, slightly crooked, soft shadow below. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-lit",
+      "file": "assets/img/plate-lit.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Golden yellow piece of paper cut by hand with scissors, slightly crooked, soft shadow below. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-slot",
+      "file": "assets/img/plate-slot.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Sand-coloured piece of paper cut by hand with scissors, slightly crooked, soft shadow below. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-grey",
+      "file": "assets/img/plate-grey.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Grey violet piece of paper cut by hand with scissors, slightly crooked, soft shadow below. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-dark",
+      "file": "assets/img/plate-dark.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Navy piece of paper cut by hand with scissors, slightly crooked, soft shadow below. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-bar",
+      "file": "assets/img/plate-bar.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Navy, thin cream edge piece of paper cut by hand with scissors, slightly crooked, soft shadow below. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-kraft",
+      "file": "assets/img/plate-kraft.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Brown cardboard frame around a cream sheet, two pieces of tape at the upper corners piece of paper cut by hand with scissors, slightly crooked, soft shadow below. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-focus",
+      "file": "assets/img/plate-focus.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Only a golden frame, empty and transparent inside piece of paper cut by hand with scissors, slightly crooked, soft shadow below. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    }
+  ]
+}
