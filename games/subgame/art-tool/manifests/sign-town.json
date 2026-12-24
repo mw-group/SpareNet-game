@@ -1,0 +1,3896 @@
+{
+  "style": "Style: clean pixel art like a serious little picture-book map, 24 pixels to one street square, every pixel a sharp square, no blur, no gradients, one dark plum outline (#2b2138) around every thing. Light from above. Colours: pale paper road #f1dfb8, brick red #d05a43, mustard #efb23c, slate blue #5b7ea6, teal #3f9184, violet #8a5a94, cream #fffaf0. People are the darkest and most colourful things on the road and are seen first. Funny because everybody is so serious. No text, no letters, no logo, no signature.",
+  "items": [
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Pixel art. A sunny little town from above and a little from the south, pale paper-coloured roads, houses with brick red, mustard and slate blue roofs. One big wooden sign with a face and an arrow stands at a corner; behind it a long solemn queue of small people, chins up, some with bread, a milk bottle or flowers on their heads, walks round and round the same block. A goose ignores the sign. The mayor with a black top hat and white moustache watches proudly."
+    },
+    {
+      "name": "i-B",
+      "file": "assets/img/i-B.png",
+      "size": [
+        156,
+        156
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon: a long loaf of bread. The outline must be unlike all other goods, clear at 22 pixels, because people carry it on their heads."
+    },
+    {
+      "name": "i-M",
+      "file": "assets/img/i-M.png",
+      "size": [
+        156,
+        156
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon: a tall milk bottle. The outline must be unlike all other goods, clear at 22 pixels, because people carry it on their heads."
+    },
+    {
+      "name": "i-E",
+      "file": "assets/img/i-E.png",
+      "size": [
+        156,
+        156
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon: a white egg. The outline must be unlike all other goods, clear at 22 pixels, because people carry it on their heads."
+    },
+    {
+      "name": "i-L",
+      "file": "assets/img/i-L.png",
+      "size": [
+        156,
+        156
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon: a square letter with a red seal. The outline must be unlike all other goods, clear at 22 pixels, because people carry it on their heads."
+    },
+    {
+      "name": "i-P",
+      "file": "assets/img/i-P.png",
+      "size": [
+        156,
+        156
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon: a brown parcel with a blue ribbon. The outline must be unlike all other goods, clear at 22 pixels, because people carry it on their heads."
+    },
+    {
+      "name": "i-T",
+      "file": "assets/img/i-T.png",
+      "size": [
+        156,
+        156
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon: a roll of violet cloth. The outline must be unlike all other goods, clear at 22 pixels, because people carry it on their heads."
+    },
+    {
+      "name": "i-F",
+      "file": "assets/img/i-F.png",
+      "size": [
+        156,
+        156
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon: a bunch of three flowers. The outline must be unlike all other goods, clear at 22 pixels, because people carry it on their heads."
+    },
+    {
+      "name": "i-C",
+      "file": "assets/img/i-C.png",
+      "size": [
+        156,
+        156
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon: three lumps of coal. The outline must be unlike all other goods, clear at 22 pixels, because people carry it on their heads."
+    },
+    {
+      "name": "i-W",
+      "file": "assets/img/i-W.png",
+      "size": [
+        156,
+        156
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon: a wooden bucket of water. The outline must be unlike all other goods, clear at 22 pixels, because people carry it on their heads."
+    },
+    {
+      "name": "i-K",
+      "file": "assets/img/i-K.png",
+      "size": [
+        156,
+        156
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon: the head and shoulders of a cheerful child. The outline must be unlike all other goods, clear at 22 pixels, because people carry it on their heads."
+    },
+    {
+      "name": "i-O",
+      "file": "assets/img/i-O.png",
+      "size": [
+        156,
+        156
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon: a round can of lamp oil. The outline must be unlike all other goods, clear at 22 pixels, because people carry it on their heads."
+    },
+    {
+      "name": "who-*",
+      "file": "assets/img/who-*.png",
+      "size": [
+        132,
+        132
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, only the symbol: a plain friendly face (everybody)."
+    },
+    {
+      "name": "s-*0",
+      "file": "assets/img/s-*0.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, cream board, red arrow. On the left half a plain friendly face (everybody), on the right half a fat arrow pointing up. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-*1",
+      "file": "assets/img/s-*1.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, cream board, red arrow. On the left half a plain friendly face (everybody), on the right half a fat arrow pointing right. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-*2",
+      "file": "assets/img/s-*2.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, cream board, red arrow. On the left half a plain friendly face (everybody), on the right half a fat arrow pointing down. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-*3",
+      "file": "assets/img/s-*3.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, cream board, red arrow. On the left half a plain friendly face (everybody), on the right half a fat arrow pointing left. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "who-0",
+      "file": "assets/img/who-0.png",
+      "size": [
+        132,
+        132
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, only the symbol: two open empty hands (people who carry nothing)."
+    },
+    {
+      "name": "s-00",
+      "file": "assets/img/s-00.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, pale blue board, blue arrow. On the left half two open empty hands (people who carry nothing), on the right half a fat arrow pointing up. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-01",
+      "file": "assets/img/s-01.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, pale blue board, blue arrow. On the left half two open empty hands (people who carry nothing), on the right half a fat arrow pointing right. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-02",
+      "file": "assets/img/s-02.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, pale blue board, blue arrow. On the left half two open empty hands (people who carry nothing), on the right half a fat arrow pointing down. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-03",
+      "file": "assets/img/s-03.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, pale blue board, blue arrow. On the left half two open empty hands (people who carry nothing), on the right half a fat arrow pointing left. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "who-%",
+      "file": "assets/img/who-%.png",
+      "size": [
+        132,
+        132
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, only the symbol: two footprints, one pale and one dark (taking turns)."
+    },
+    {
+      "name": "s-%0",
+      "file": "assets/img/s-%0.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, pale violet board, violet arrow. On the left half two footprints, one pale and one dark (taking turns), on the right half a fat arrow pointing up. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-%1",
+      "file": "assets/img/s-%1.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, pale violet board, violet arrow. On the left half two footprints, one pale and one dark (taking turns), on the right half a fat arrow pointing right. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-%2",
+      "file": "assets/img/s-%2.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, pale violet board, violet arrow. On the left half two footprints, one pale and one dark (taking turns), on the right half a fat arrow pointing down. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-%3",
+      "file": "assets/img/s-%3.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, pale violet board, violet arrow. On the left half two footprints, one pale and one dark (taking turns), on the right half a fat arrow pointing left. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "who-B",
+      "file": "assets/img/who-B.png",
+      "size": [
+        132,
+        132
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, only the symbol: a long loaf of bread."
+    },
+    {
+      "name": "s-B0",
+      "file": "assets/img/s-B0.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a long loaf of bread, on the right half a fat arrow pointing up. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-B1",
+      "file": "assets/img/s-B1.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a long loaf of bread, on the right half a fat arrow pointing right. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-B2",
+      "file": "assets/img/s-B2.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a long loaf of bread, on the right half a fat arrow pointing down. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-B3",
+      "file": "assets/img/s-B3.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a long loaf of bread, on the right half a fat arrow pointing left. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "who-M",
+      "file": "assets/img/who-M.png",
+      "size": [
+        132,
+        132
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, only the symbol: a tall milk bottle."
+    },
+    {
+      "name": "s-M0",
+      "file": "assets/img/s-M0.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a tall milk bottle, on the right half a fat arrow pointing up. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-M1",
+      "file": "assets/img/s-M1.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a tall milk bottle, on the right half a fat arrow pointing right. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-M2",
+      "file": "assets/img/s-M2.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a tall milk bottle, on the right half a fat arrow pointing down. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-M3",
+      "file": "assets/img/s-M3.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a tall milk bottle, on the right half a fat arrow pointing left. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "who-E",
+      "file": "assets/img/who-E.png",
+      "size": [
+        132,
+        132
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, only the symbol: a white egg."
+    },
+    {
+      "name": "s-E0",
+      "file": "assets/img/s-E0.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a white egg, on the right half a fat arrow pointing up. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-E1",
+      "file": "assets/img/s-E1.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a white egg, on the right half a fat arrow pointing right. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-E2",
+      "file": "assets/img/s-E2.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a white egg, on the right half a fat arrow pointing down. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-E3",
+      "file": "assets/img/s-E3.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a white egg, on the right half a fat arrow pointing left. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "who-L",
+      "file": "assets/img/who-L.png",
+      "size": [
+        132,
+        132
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, only the symbol: a square letter with a red seal."
+    },
+    {
+      "name": "s-L0",
+      "file": "assets/img/s-L0.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a square letter with a red seal, on the right half a fat arrow pointing up. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-L1",
+      "file": "assets/img/s-L1.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a square letter with a red seal, on the right half a fat arrow pointing right. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-L2",
+      "file": "assets/img/s-L2.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a square letter with a red seal, on the right half a fat arrow pointing down. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-L3",
+      "file": "assets/img/s-L3.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a square letter with a red seal, on the right half a fat arrow pointing left. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "who-P",
+      "file": "assets/img/who-P.png",
+      "size": [
+        132,
+        132
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, only the symbol: a brown parcel with a blue ribbon."
+    },
+    {
+      "name": "s-P0",
+      "file": "assets/img/s-P0.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a brown parcel with a blue ribbon, on the right half a fat arrow pointing up. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-P1",
+      "file": "assets/img/s-P1.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a brown parcel with a blue ribbon, on the right half a fat arrow pointing right. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-P2",
+      "file": "assets/img/s-P2.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a brown parcel with a blue ribbon, on the right half a fat arrow pointing down. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-P3",
+      "file": "assets/img/s-P3.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a brown parcel with a blue ribbon, on the right half a fat arrow pointing left. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "who-T",
+      "file": "assets/img/who-T.png",
+      "size": [
+        132,
+        132
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, only the symbol: a roll of violet cloth."
+    },
+    {
+      "name": "s-T0",
+      "file": "assets/img/s-T0.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a roll of violet cloth, on the right half a fat arrow pointing up. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-T1",
+      "file": "assets/img/s-T1.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a roll of violet cloth, on the right half a fat arrow pointing right. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-T2",
+      "file": "assets/img/s-T2.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a roll of violet cloth, on the right half a fat arrow pointing down. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-T3",
+      "file": "assets/img/s-T3.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a roll of violet cloth, on the right half a fat arrow pointing left. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "who-F",
+      "file": "assets/img/who-F.png",
+      "size": [
+        132,
+        132
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, only the symbol: a bunch of three flowers."
+    },
+    {
+      "name": "s-F0",
+      "file": "assets/img/s-F0.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a bunch of three flowers, on the right half a fat arrow pointing up. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-F1",
+      "file": "assets/img/s-F1.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a bunch of three flowers, on the right half a fat arrow pointing right. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-F2",
+      "file": "assets/img/s-F2.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a bunch of three flowers, on the right half a fat arrow pointing down. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-F3",
+      "file": "assets/img/s-F3.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a bunch of three flowers, on the right half a fat arrow pointing left. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "who-C",
+      "file": "assets/img/who-C.png",
+      "size": [
+        132,
+        132
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, only the symbol: three lumps of coal."
+    },
+    {
+      "name": "s-C0",
+      "file": "assets/img/s-C0.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half three lumps of coal, on the right half a fat arrow pointing up. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-C1",
+      "file": "assets/img/s-C1.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half three lumps of coal, on the right half a fat arrow pointing right. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-C2",
+      "file": "assets/img/s-C2.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half three lumps of coal, on the right half a fat arrow pointing down. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-C3",
+      "file": "assets/img/s-C3.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half three lumps of coal, on the right half a fat arrow pointing left. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "who-W",
+      "file": "assets/img/who-W.png",
+      "size": [
+        132,
+        132
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, only the symbol: a wooden bucket of water."
+    },
+    {
+      "name": "s-W0",
+      "file": "assets/img/s-W0.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a wooden bucket of water, on the right half a fat arrow pointing up. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-W1",
+      "file": "assets/img/s-W1.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a wooden bucket of water, on the right half a fat arrow pointing right. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-W2",
+      "file": "assets/img/s-W2.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a wooden bucket of water, on the right half a fat arrow pointing down. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-W3",
+      "file": "assets/img/s-W3.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a wooden bucket of water, on the right half a fat arrow pointing left. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "who-K",
+      "file": "assets/img/who-K.png",
+      "size": [
+        132,
+        132
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, only the symbol: the head and shoulders of a cheerful child."
+    },
+    {
+      "name": "s-K0",
+      "file": "assets/img/s-K0.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half the head and shoulders of a cheerful child, on the right half a fat arrow pointing up. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-K1",
+      "file": "assets/img/s-K1.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half the head and shoulders of a cheerful child, on the right half a fat arrow pointing right. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-K2",
+      "file": "assets/img/s-K2.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half the head and shoulders of a cheerful child, on the right half a fat arrow pointing down. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-K3",
+      "file": "assets/img/s-K3.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half the head and shoulders of a cheerful child, on the right half a fat arrow pointing left. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "who-O",
+      "file": "assets/img/who-O.png",
+      "size": [
+        132,
+        132
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, only the symbol: a round can of lamp oil."
+    },
+    {
+      "name": "s-O0",
+      "file": "assets/img/s-O0.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a round can of lamp oil, on the right half a fat arrow pointing up. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-O1",
+      "file": "assets/img/s-O1.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a round can of lamp oil, on the right half a fat arrow pointing right. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-O2",
+      "file": "assets/img/s-O2.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a round can of lamp oil, on the right half a fat arrow pointing down. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "s-O3",
+      "file": "assets/img/s-O3.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a wooden street sign on one post, honey yellow board, brown arrow. On the left half a round can of lamp oil, on the right half a fat arrow pointing left. The arrow takes nearly half of the board."
+    },
+    {
+      "name": "fix-*0",
+      "file": "assets/img/fix-*0.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "The sign with the plain face and an arrow pointing up, but the board is grey with four nails: it cannot be moved."
+    },
+    {
+      "name": "fix-*1",
+      "file": "assets/img/fix-*1.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "The sign with the plain face and an arrow pointing right, but the board is grey with four nails: it cannot be moved."
+    },
+    {
+      "name": "fix-*2",
+      "file": "assets/img/fix-*2.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "The sign with the plain face and an arrow pointing down, but the board is grey with four nails: it cannot be moved."
+    },
+    {
+      "name": "fix-*3",
+      "file": "assets/img/fix-*3.png",
+      "size": [
+        312,
+        288
+      ],
+      "transparent": true,
+      "prompt": "The sign with the plain face and an arrow pointing left, but the board is grey with four nails: it cannot be moved."
+    },
+    {
+      "name": "p-0-0000",
+      "file": "assets/img/p-0-0000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a young man, brown hair, red coat, from behind, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-0-0010",
+      "file": "assets/img/p-0-0010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a young man, brown hair, red coat, from behind, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-0-0100",
+      "file": "assets/img/p-0-0100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a young man, brown hair, red coat, from behind, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-0-0110",
+      "file": "assets/img/p-0-0110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a young man, brown hair, red coat, from behind, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-0-1000",
+      "file": "assets/img/p-0-1000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a young man, brown hair, red coat, from the side, walking to the right, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-0-1010",
+      "file": "assets/img/p-0-1010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a young man, brown hair, red coat, from the side, walking to the right, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-0-1100",
+      "file": "assets/img/p-0-1100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a young man, brown hair, red coat, from the side, walking to the right, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-0-1110",
+      "file": "assets/img/p-0-1110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a young man, brown hair, red coat, from the side, walking to the right, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-0-2000",
+      "file": "assets/img/p-0-2000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a young man, brown hair, red coat, from the front, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-0-2010",
+      "file": "assets/img/p-0-2010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a young man, brown hair, red coat, from the front, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-0-2100",
+      "file": "assets/img/p-0-2100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a young man, brown hair, red coat, from the front, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-0-2110",
+      "file": "assets/img/p-0-2110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a young man, brown hair, red coat, from the front, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-1-0000",
+      "file": "assets/img/p-1-0000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a girl, long black hair, mustard coat, from behind, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-1-0010",
+      "file": "assets/img/p-1-0010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a girl, long black hair, mustard coat, from behind, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-1-0100",
+      "file": "assets/img/p-1-0100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a girl, long black hair, mustard coat, from behind, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-1-0110",
+      "file": "assets/img/p-1-0110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a girl, long black hair, mustard coat, from behind, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-1-1000",
+      "file": "assets/img/p-1-1000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a girl, long black hair, mustard coat, from the side, walking to the right, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-1-1010",
+      "file": "assets/img/p-1-1010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a girl, long black hair, mustard coat, from the side, walking to the right, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-1-1100",
+      "file": "assets/img/p-1-1100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a girl, long black hair, mustard coat, from the side, walking to the right, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-1-1110",
+      "file": "assets/img/p-1-1110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a girl, long black hair, mustard coat, from the side, walking to the right, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-1-2000",
+      "file": "assets/img/p-1-2000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a girl, long black hair, mustard coat, from the front, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-1-2010",
+      "file": "assets/img/p-1-2010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a girl, long black hair, mustard coat, from the front, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-1-2100",
+      "file": "assets/img/p-1-2100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a girl, long black hair, mustard coat, from the front, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-1-2110",
+      "file": "assets/img/p-1-2110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a girl, long black hair, mustard coat, from the front, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-2-0000",
+      "file": "assets/img/p-2-0000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man, black hair in a knot, green coat, from behind, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-2-0010",
+      "file": "assets/img/p-2-0010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man, black hair in a knot, green coat, from behind, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-2-0100",
+      "file": "assets/img/p-2-0100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man, black hair in a knot, green coat, from behind, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-2-0110",
+      "file": "assets/img/p-2-0110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man, black hair in a knot, green coat, from behind, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-2-1000",
+      "file": "assets/img/p-2-1000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man, black hair in a knot, green coat, from the side, walking to the right, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-2-1010",
+      "file": "assets/img/p-2-1010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man, black hair in a knot, green coat, from the side, walking to the right, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-2-1100",
+      "file": "assets/img/p-2-1100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man, black hair in a knot, green coat, from the side, walking to the right, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-2-1110",
+      "file": "assets/img/p-2-1110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man, black hair in a knot, green coat, from the side, walking to the right, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-2-2000",
+      "file": "assets/img/p-2-2000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man, black hair in a knot, green coat, from the front, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-2-2010",
+      "file": "assets/img/p-2-2010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man, black hair in a knot, green coat, from the front, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-2-2100",
+      "file": "assets/img/p-2-2100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man, black hair in a knot, green coat, from the front, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-2-2110",
+      "file": "assets/img/p-2-2110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man, black hair in a knot, green coat, from the front, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-3-0000",
+      "file": "assets/img/p-3-0000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a boy, ginger short hair, slate blue coat, from behind, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-3-0010",
+      "file": "assets/img/p-3-0010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a boy, ginger short hair, slate blue coat, from behind, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-3-0100",
+      "file": "assets/img/p-3-0100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a boy, ginger short hair, slate blue coat, from behind, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-3-0110",
+      "file": "assets/img/p-3-0110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a boy, ginger short hair, slate blue coat, from behind, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-3-1000",
+      "file": "assets/img/p-3-1000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a boy, ginger short hair, slate blue coat, from the side, walking to the right, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-3-1010",
+      "file": "assets/img/p-3-1010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a boy, ginger short hair, slate blue coat, from the side, walking to the right, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-3-1100",
+      "file": "assets/img/p-3-1100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a boy, ginger short hair, slate blue coat, from the side, walking to the right, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-3-1110",
+      "file": "assets/img/p-3-1110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a boy, ginger short hair, slate blue coat, from the side, walking to the right, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-3-2000",
+      "file": "assets/img/p-3-2000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a boy, ginger short hair, slate blue coat, from the front, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-3-2010",
+      "file": "assets/img/p-3-2010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a boy, ginger short hair, slate blue coat, from the front, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-3-2100",
+      "file": "assets/img/p-3-2100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a boy, ginger short hair, slate blue coat, from the front, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-3-2110",
+      "file": "assets/img/p-3-2110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a boy, ginger short hair, slate blue coat, from the front, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-4-0000",
+      "file": "assets/img/p-4-0000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: an old man, white hair, violet coat, from behind, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-4-0010",
+      "file": "assets/img/p-4-0010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: an old man, white hair, violet coat, from behind, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-4-0100",
+      "file": "assets/img/p-4-0100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: an old man, white hair, violet coat, from behind, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-4-0110",
+      "file": "assets/img/p-4-0110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: an old man, white hair, violet coat, from behind, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-4-1000",
+      "file": "assets/img/p-4-1000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: an old man, white hair, violet coat, from the side, walking to the right, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-4-1010",
+      "file": "assets/img/p-4-1010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: an old man, white hair, violet coat, from the side, walking to the right, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-4-1100",
+      "file": "assets/img/p-4-1100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: an old man, white hair, violet coat, from the side, walking to the right, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-4-1110",
+      "file": "assets/img/p-4-1110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: an old man, white hair, violet coat, from the side, walking to the right, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-4-2000",
+      "file": "assets/img/p-4-2000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: an old man, white hair, violet coat, from the front, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-4-2010",
+      "file": "assets/img/p-4-2010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: an old man, white hair, violet coat, from the front, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-4-2100",
+      "file": "assets/img/p-4-2100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: an old man, white hair, violet coat, from the front, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-4-2110",
+      "file": "assets/img/p-4-2110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: an old man, white hair, violet coat, from the front, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-5-0000",
+      "file": "assets/img/p-5-0000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a dark-skinned child, short black hair, orange coat, from behind, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-5-0010",
+      "file": "assets/img/p-5-0010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a dark-skinned child, short black hair, orange coat, from behind, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-5-0100",
+      "file": "assets/img/p-5-0100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a dark-skinned child, short black hair, orange coat, from behind, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-5-0110",
+      "file": "assets/img/p-5-0110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a dark-skinned child, short black hair, orange coat, from behind, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-5-1000",
+      "file": "assets/img/p-5-1000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a dark-skinned child, short black hair, orange coat, from the side, walking to the right, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-5-1010",
+      "file": "assets/img/p-5-1010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a dark-skinned child, short black hair, orange coat, from the side, walking to the right, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-5-1100",
+      "file": "assets/img/p-5-1100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a dark-skinned child, short black hair, orange coat, from the side, walking to the right, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-5-1110",
+      "file": "assets/img/p-5-1110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a dark-skinned child, short black hair, orange coat, from the side, walking to the right, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-5-2000",
+      "file": "assets/img/p-5-2000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a dark-skinned child, short black hair, orange coat, from the front, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-5-2010",
+      "file": "assets/img/p-5-2010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a dark-skinned child, short black hair, orange coat, from the front, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-5-2100",
+      "file": "assets/img/p-5-2100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a dark-skinned child, short black hair, orange coat, from the front, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-5-2110",
+      "file": "assets/img/p-5-2110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a dark-skinned child, short black hair, orange coat, from the front, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-6-0000",
+      "file": "assets/img/p-6-0000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a girl, long golden hair, green coat, from behind, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-6-0010",
+      "file": "assets/img/p-6-0010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a girl, long golden hair, green coat, from behind, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-6-0100",
+      "file": "assets/img/p-6-0100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a girl, long golden hair, green coat, from behind, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-6-0110",
+      "file": "assets/img/p-6-0110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a girl, long golden hair, green coat, from behind, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-6-1000",
+      "file": "assets/img/p-6-1000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a girl, long golden hair, green coat, from the side, walking to the right, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-6-1010",
+      "file": "assets/img/p-6-1010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a girl, long golden hair, green coat, from the side, walking to the right, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-6-1100",
+      "file": "assets/img/p-6-1100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a girl, long golden hair, green coat, from the side, walking to the right, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-6-1110",
+      "file": "assets/img/p-6-1110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a girl, long golden hair, green coat, from the side, walking to the right, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-6-2000",
+      "file": "assets/img/p-6-2000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a girl, long golden hair, green coat, from the front, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-6-2010",
+      "file": "assets/img/p-6-2010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a girl, long golden hair, green coat, from the front, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-6-2100",
+      "file": "assets/img/p-6-2100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a girl, long golden hair, green coat, from the front, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-6-2110",
+      "file": "assets/img/p-6-2110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a girl, long golden hair, green coat, from the front, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-7-0000",
+      "file": "assets/img/p-7-0000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, brown hair in a knot, pink coat, from behind, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-7-0010",
+      "file": "assets/img/p-7-0010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, brown hair in a knot, pink coat, from behind, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-7-0100",
+      "file": "assets/img/p-7-0100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, brown hair in a knot, pink coat, from behind, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-7-0110",
+      "file": "assets/img/p-7-0110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, brown hair in a knot, pink coat, from behind, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-7-1000",
+      "file": "assets/img/p-7-1000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, brown hair in a knot, pink coat, from the side, walking to the right, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-7-1010",
+      "file": "assets/img/p-7-1010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, brown hair in a knot, pink coat, from the side, walking to the right, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-7-1100",
+      "file": "assets/img/p-7-1100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, brown hair in a knot, pink coat, from the side, walking to the right, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-7-1110",
+      "file": "assets/img/p-7-1110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, brown hair in a knot, pink coat, from the side, walking to the right, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-7-2000",
+      "file": "assets/img/p-7-2000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, brown hair in a knot, pink coat, from the front, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-7-2010",
+      "file": "assets/img/p-7-2010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, brown hair in a knot, pink coat, from the front, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-7-2100",
+      "file": "assets/img/p-7-2100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, brown hair in a knot, pink coat, from the front, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-7-2110",
+      "file": "assets/img/p-7-2110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, brown hair in a knot, pink coat, from the front, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-8-0000",
+      "file": "assets/img/p-8-0000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man with a yellow straw hat, green coat, from behind, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-8-0010",
+      "file": "assets/img/p-8-0010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man with a yellow straw hat, green coat, from behind, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-8-0100",
+      "file": "assets/img/p-8-0100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man with a yellow straw hat, green coat, from behind, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-8-0110",
+      "file": "assets/img/p-8-0110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man with a yellow straw hat, green coat, from behind, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-8-1000",
+      "file": "assets/img/p-8-1000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man with a yellow straw hat, green coat, from the side, walking to the right, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-8-1010",
+      "file": "assets/img/p-8-1010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man with a yellow straw hat, green coat, from the side, walking to the right, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-8-1100",
+      "file": "assets/img/p-8-1100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man with a yellow straw hat, green coat, from the side, walking to the right, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-8-1110",
+      "file": "assets/img/p-8-1110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man with a yellow straw hat, green coat, from the side, walking to the right, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-8-2000",
+      "file": "assets/img/p-8-2000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man with a yellow straw hat, green coat, from the front, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-8-2010",
+      "file": "assets/img/p-8-2010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man with a yellow straw hat, green coat, from the front, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-8-2100",
+      "file": "assets/img/p-8-2100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man with a yellow straw hat, green coat, from the front, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-8-2110",
+      "file": "assets/img/p-8-2110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man with a yellow straw hat, green coat, from the front, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-9-0000",
+      "file": "assets/img/p-9-0000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, long black hair, white coat, from behind, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-9-0010",
+      "file": "assets/img/p-9-0010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, long black hair, white coat, from behind, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-9-0100",
+      "file": "assets/img/p-9-0100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, long black hair, white coat, from behind, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-9-0110",
+      "file": "assets/img/p-9-0110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, long black hair, white coat, from behind, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-9-1000",
+      "file": "assets/img/p-9-1000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, long black hair, white coat, from the side, walking to the right, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-9-1010",
+      "file": "assets/img/p-9-1010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, long black hair, white coat, from the side, walking to the right, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-9-1100",
+      "file": "assets/img/p-9-1100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, long black hair, white coat, from the side, walking to the right, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-9-1110",
+      "file": "assets/img/p-9-1110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, long black hair, white coat, from the side, walking to the right, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-9-2000",
+      "file": "assets/img/p-9-2000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, long black hair, white coat, from the front, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-9-2010",
+      "file": "assets/img/p-9-2010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, long black hair, white coat, from the front, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-9-2100",
+      "file": "assets/img/p-9-2100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, long black hair, white coat, from the front, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-9-2110",
+      "file": "assets/img/p-9-2110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, long black hair, white coat, from the front, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-10-0000",
+      "file": "assets/img/p-10-0000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a postman, blue cap, blue coat, from behind, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-10-0010",
+      "file": "assets/img/p-10-0010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a postman, blue cap, blue coat, from behind, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-10-0100",
+      "file": "assets/img/p-10-0100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a postman, blue cap, blue coat, from behind, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-10-0110",
+      "file": "assets/img/p-10-0110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a postman, blue cap, blue coat, from behind, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-10-1000",
+      "file": "assets/img/p-10-1000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a postman, blue cap, blue coat, from the side, walking to the right, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-10-1010",
+      "file": "assets/img/p-10-1010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a postman, blue cap, blue coat, from the side, walking to the right, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-10-1100",
+      "file": "assets/img/p-10-1100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a postman, blue cap, blue coat, from the side, walking to the right, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-10-1110",
+      "file": "assets/img/p-10-1110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a postman, blue cap, blue coat, from the side, walking to the right, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-10-2000",
+      "file": "assets/img/p-10-2000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a postman, blue cap, blue coat, from the front, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-10-2010",
+      "file": "assets/img/p-10-2010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a postman, blue cap, blue coat, from the front, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-10-2100",
+      "file": "assets/img/p-10-2100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a postman, blue cap, blue coat, from the front, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-10-2110",
+      "file": "assets/img/p-10-2110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a postman, blue cap, blue coat, from the front, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-11-0000",
+      "file": "assets/img/p-11-0000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, red-brown hair in a knot, violet coat, from behind, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-11-0010",
+      "file": "assets/img/p-11-0010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, red-brown hair in a knot, violet coat, from behind, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-11-0100",
+      "file": "assets/img/p-11-0100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, red-brown hair in a knot, violet coat, from behind, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-11-0110",
+      "file": "assets/img/p-11-0110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, red-brown hair in a knot, violet coat, from behind, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-11-1000",
+      "file": "assets/img/p-11-1000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, red-brown hair in a knot, violet coat, from the side, walking to the right, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-11-1010",
+      "file": "assets/img/p-11-1010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, red-brown hair in a knot, violet coat, from the side, walking to the right, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-11-1100",
+      "file": "assets/img/p-11-1100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, red-brown hair in a knot, violet coat, from the side, walking to the right, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-11-1110",
+      "file": "assets/img/p-11-1110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, red-brown hair in a knot, violet coat, from the side, walking to the right, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-11-2000",
+      "file": "assets/img/p-11-2000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, red-brown hair in a knot, violet coat, from the front, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-11-2010",
+      "file": "assets/img/p-11-2010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, red-brown hair in a knot, violet coat, from the front, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-11-2100",
+      "file": "assets/img/p-11-2100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, red-brown hair in a knot, violet coat, from the front, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-11-2110",
+      "file": "assets/img/p-11-2110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, red-brown hair in a knot, violet coat, from the front, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-12-0000",
+      "file": "assets/img/p-12-0000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a dark-skinned woman, long black hair, red coat, from behind, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-12-0010",
+      "file": "assets/img/p-12-0010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a dark-skinned woman, long black hair, red coat, from behind, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-12-0100",
+      "file": "assets/img/p-12-0100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a dark-skinned woman, long black hair, red coat, from behind, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-12-0110",
+      "file": "assets/img/p-12-0110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a dark-skinned woman, long black hair, red coat, from behind, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-12-1000",
+      "file": "assets/img/p-12-1000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a dark-skinned woman, long black hair, red coat, from the side, walking to the right, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-12-1010",
+      "file": "assets/img/p-12-1010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a dark-skinned woman, long black hair, red coat, from the side, walking to the right, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-12-1100",
+      "file": "assets/img/p-12-1100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a dark-skinned woman, long black hair, red coat, from the side, walking to the right, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-12-1110",
+      "file": "assets/img/p-12-1110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a dark-skinned woman, long black hair, red coat, from the side, walking to the right, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-12-2000",
+      "file": "assets/img/p-12-2000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a dark-skinned woman, long black hair, red coat, from the front, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-12-2010",
+      "file": "assets/img/p-12-2010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a dark-skinned woman, long black hair, red coat, from the front, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-12-2100",
+      "file": "assets/img/p-12-2100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a dark-skinned woman, long black hair, red coat, from the front, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-12-2110",
+      "file": "assets/img/p-12-2110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a dark-skinned woman, long black hair, red coat, from the front, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-13-0000",
+      "file": "assets/img/p-13-0000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a cook with a red cap, sand-coloured coat, from behind, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-13-0010",
+      "file": "assets/img/p-13-0010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a cook with a red cap, sand-coloured coat, from behind, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-13-0100",
+      "file": "assets/img/p-13-0100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a cook with a red cap, sand-coloured coat, from behind, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-13-0110",
+      "file": "assets/img/p-13-0110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a cook with a red cap, sand-coloured coat, from behind, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-13-1000",
+      "file": "assets/img/p-13-1000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a cook with a red cap, sand-coloured coat, from the side, walking to the right, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-13-1010",
+      "file": "assets/img/p-13-1010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a cook with a red cap, sand-coloured coat, from the side, walking to the right, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-13-1100",
+      "file": "assets/img/p-13-1100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a cook with a red cap, sand-coloured coat, from the side, walking to the right, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-13-1110",
+      "file": "assets/img/p-13-1110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a cook with a red cap, sand-coloured coat, from the side, walking to the right, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-13-2000",
+      "file": "assets/img/p-13-2000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a cook with a red cap, sand-coloured coat, from the front, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-13-2010",
+      "file": "assets/img/p-13-2010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a cook with a red cap, sand-coloured coat, from the front, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-13-2100",
+      "file": "assets/img/p-13-2100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a cook with a red cap, sand-coloured coat, from the front, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-13-2110",
+      "file": "assets/img/p-13-2110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a cook with a red cap, sand-coloured coat, from the front, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-14-0000",
+      "file": "assets/img/p-14-0000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, black hair in a knot, light blue coat, from behind, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-14-0010",
+      "file": "assets/img/p-14-0010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, black hair in a knot, light blue coat, from behind, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-14-0100",
+      "file": "assets/img/p-14-0100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, black hair in a knot, light blue coat, from behind, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-14-0110",
+      "file": "assets/img/p-14-0110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, black hair in a knot, light blue coat, from behind, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-14-1000",
+      "file": "assets/img/p-14-1000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, black hair in a knot, light blue coat, from the side, walking to the right, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-14-1010",
+      "file": "assets/img/p-14-1010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, black hair in a knot, light blue coat, from the side, walking to the right, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-14-1100",
+      "file": "assets/img/p-14-1100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, black hair in a knot, light blue coat, from the side, walking to the right, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-14-1110",
+      "file": "assets/img/p-14-1110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, black hair in a knot, light blue coat, from the side, walking to the right, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-14-2000",
+      "file": "assets/img/p-14-2000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, black hair in a knot, light blue coat, from the front, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-14-2010",
+      "file": "assets/img/p-14-2010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, black hair in a knot, light blue coat, from the front, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-14-2100",
+      "file": "assets/img/p-14-2100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, black hair in a knot, light blue coat, from the front, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-14-2110",
+      "file": "assets/img/p-14-2110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, black hair in a knot, light blue coat, from the front, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-15-0000",
+      "file": "assets/img/p-15-0000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man, short brown hair, moss green coat, from behind, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-15-0010",
+      "file": "assets/img/p-15-0010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man, short brown hair, moss green coat, from behind, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-15-0100",
+      "file": "assets/img/p-15-0100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man, short brown hair, moss green coat, from behind, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-15-0110",
+      "file": "assets/img/p-15-0110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man, short brown hair, moss green coat, from behind, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-15-1000",
+      "file": "assets/img/p-15-1000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man, short brown hair, moss green coat, from the side, walking to the right, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-15-1010",
+      "file": "assets/img/p-15-1010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man, short brown hair, moss green coat, from the side, walking to the right, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-15-1100",
+      "file": "assets/img/p-15-1100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man, short brown hair, moss green coat, from the side, walking to the right, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-15-1110",
+      "file": "assets/img/p-15-1110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man, short brown hair, moss green coat, from the side, walking to the right, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-15-2000",
+      "file": "assets/img/p-15-2000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man, short brown hair, moss green coat, from the front, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-15-2010",
+      "file": "assets/img/p-15-2010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man, short brown hair, moss green coat, from the front, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-15-2100",
+      "file": "assets/img/p-15-2100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man, short brown hair, moss green coat, from the front, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-15-2110",
+      "file": "assets/img/p-15-2110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a man, short brown hair, moss green coat, from the front, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-16-0000",
+      "file": "assets/img/p-16-0000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, ginger hair in a knot, black coat, from behind, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-16-0010",
+      "file": "assets/img/p-16-0010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, ginger hair in a knot, black coat, from behind, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-16-0100",
+      "file": "assets/img/p-16-0100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, ginger hair in a knot, black coat, from behind, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-16-0110",
+      "file": "assets/img/p-16-0110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, ginger hair in a knot, black coat, from behind, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-16-1000",
+      "file": "assets/img/p-16-1000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, ginger hair in a knot, black coat, from the side, walking to the right, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-16-1010",
+      "file": "assets/img/p-16-1010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, ginger hair in a knot, black coat, from the side, walking to the right, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-16-1100",
+      "file": "assets/img/p-16-1100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, ginger hair in a knot, black coat, from the side, walking to the right, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-16-1110",
+      "file": "assets/img/p-16-1110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, ginger hair in a knot, black coat, from the side, walking to the right, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-16-2000",
+      "file": "assets/img/p-16-2000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, ginger hair in a knot, black coat, from the front, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-16-2010",
+      "file": "assets/img/p-16-2010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, ginger hair in a knot, black coat, from the front, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-16-2100",
+      "file": "assets/img/p-16-2100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, ginger hair in a knot, black coat, from the front, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-16-2110",
+      "file": "assets/img/p-16-2110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a woman, ginger hair in a knot, black coat, from the front, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-17-0000",
+      "file": "assets/img/p-17-0000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a baker with a white cap, red coat, from behind, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-17-0010",
+      "file": "assets/img/p-17-0010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a baker with a white cap, red coat, from behind, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-17-0100",
+      "file": "assets/img/p-17-0100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a baker with a white cap, red coat, from behind, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-17-0110",
+      "file": "assets/img/p-17-0110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a baker with a white cap, red coat, from behind, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-17-1000",
+      "file": "assets/img/p-17-1000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a baker with a white cap, red coat, from the side, walking to the right, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-17-1010",
+      "file": "assets/img/p-17-1010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a baker with a white cap, red coat, from the side, walking to the right, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-17-1100",
+      "file": "assets/img/p-17-1100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a baker with a white cap, red coat, from the side, walking to the right, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-17-1110",
+      "file": "assets/img/p-17-1110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a baker with a white cap, red coat, from the side, walking to the right, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-17-2000",
+      "file": "assets/img/p-17-2000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a baker with a white cap, red coat, from the front, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-17-2010",
+      "file": "assets/img/p-17-2010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a baker with a white cap, red coat, from the front, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-17-2100",
+      "file": "assets/img/p-17-2100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a baker with a white cap, red coat, from the front, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-17-2110",
+      "file": "assets/img/p-17-2110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a baker with a white cap, red coat, from the front, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-18-0000",
+      "file": "assets/img/p-18-0000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a bride, brown hair in a knot, yellow coat, from behind, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-18-0010",
+      "file": "assets/img/p-18-0010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a bride, brown hair in a knot, yellow coat, from behind, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-18-0100",
+      "file": "assets/img/p-18-0100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a bride, brown hair in a knot, yellow coat, from behind, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-18-0110",
+      "file": "assets/img/p-18-0110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a bride, brown hair in a knot, yellow coat, from behind, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-18-1000",
+      "file": "assets/img/p-18-1000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a bride, brown hair in a knot, yellow coat, from the side, walking to the right, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-18-1010",
+      "file": "assets/img/p-18-1010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a bride, brown hair in a knot, yellow coat, from the side, walking to the right, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-18-1100",
+      "file": "assets/img/p-18-1100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a bride, brown hair in a knot, yellow coat, from the side, walking to the right, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-18-1110",
+      "file": "assets/img/p-18-1110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a bride, brown hair in a knot, yellow coat, from the side, walking to the right, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-18-2000",
+      "file": "assets/img/p-18-2000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a bride, brown hair in a knot, yellow coat, from the front, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-18-2010",
+      "file": "assets/img/p-18-2010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a bride, brown hair in a knot, yellow coat, from the front, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-18-2100",
+      "file": "assets/img/p-18-2100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a bride, brown hair in a knot, yellow coat, from the front, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-18-2110",
+      "file": "assets/img/p-18-2110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a bride, brown hair in a knot, yellow coat, from the front, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-19-0000",
+      "file": "assets/img/p-19-0000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a night watchman, green cap, slate blue coat, from behind, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-19-0010",
+      "file": "assets/img/p-19-0010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a night watchman, green cap, slate blue coat, from behind, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-19-0100",
+      "file": "assets/img/p-19-0100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a night watchman, green cap, slate blue coat, from behind, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-19-0110",
+      "file": "assets/img/p-19-0110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a night watchman, green cap, slate blue coat, from behind, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-19-1000",
+      "file": "assets/img/p-19-1000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a night watchman, green cap, slate blue coat, from the side, walking to the right, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-19-1010",
+      "file": "assets/img/p-19-1010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a night watchman, green cap, slate blue coat, from the side, walking to the right, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-19-1100",
+      "file": "assets/img/p-19-1100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a night watchman, green cap, slate blue coat, from the side, walking to the right, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-19-1110",
+      "file": "assets/img/p-19-1110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a night watchman, green cap, slate blue coat, from the side, walking to the right, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-19-2000",
+      "file": "assets/img/p-19-2000.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a night watchman, green cap, slate blue coat, from the front, step 1 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-19-2010",
+      "file": "assets/img/p-19-2010.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a night watchman, green cap, slate blue coat, from the front, step 1 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "p-19-2100",
+      "file": "assets/img/p-19-2100.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a night watchman, green cap, slate blue coat, from the front, step 2 of 2, one empty hand swung high."
+    },
+    {
+      "name": "p-19-2110",
+      "file": "assets/img/p-19-2110.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art, two heads high, chin lifted, very serious: a night watchman, green cap, slate blue coat, from the front, step 2 of 2, both hands above the head to hold something (the thing itself is not drawn)."
+    },
+    {
+      "name": "goose-00",
+      "file": "assets/img/goose-00.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a white goose with an orange beak, from behind, step 1 of 2. It does not care."
+    },
+    {
+      "name": "goose-01",
+      "file": "assets/img/goose-01.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a white goose with an orange beak, from behind, step 2 of 2. It does not care."
+    },
+    {
+      "name": "goose-10",
+      "file": "assets/img/goose-10.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a white goose with an orange beak, walking to the right, step 1 of 2. It does not care."
+    },
+    {
+      "name": "goose-11",
+      "file": "assets/img/goose-11.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a white goose with an orange beak, walking to the right, step 2 of 2. It does not care."
+    },
+    {
+      "name": "goose-20",
+      "file": "assets/img/goose-20.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a white goose with an orange beak, from the front, step 1 of 2. It does not care."
+    },
+    {
+      "name": "goose-21",
+      "file": "assets/img/goose-21.png",
+      "size": [
+        220,
+        270
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: a white goose with an orange beak, from the front, step 2 of 2. It does not care."
+    },
+    {
+      "name": "mayor",
+      "file": "assets/img/mayor.png",
+      "size": [
+        340,
+        360
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. The mayor, head and shoulders: black top hat with a golden band, white moustache, dark blue coat, red tie."
+    },
+    {
+      "name": "take",
+      "file": "assets/img/take.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. A golden mat on the road: things are taken here."
+    },
+    {
+      "name": "give",
+      "file": "assets/img/give.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. A brick red door mat."
+    },
+    {
+      "name": "give-ok",
+      "file": "assets/img/give-ok.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. The same door mat in green: enough has come."
+    },
+    {
+      "name": "lamp",
+      "file": "assets/img/lamp.png",
+      "size": [
+        120,
+        240
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. A small street lamp, unlit, grey glass."
+    },
+    {
+      "name": "lamp-l0",
+      "file": "assets/img/lamp-l0.png",
+      "size": [
+        120,
+        240
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. The same lamp, lit, yellow."
+    },
+    {
+      "name": "lamp-l1",
+      "file": "assets/img/lamp-l1.png",
+      "size": [
+        120,
+        240
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. The same lamp, lit, light blue."
+    },
+    {
+      "name": "lamp-l2",
+      "file": "assets/img/lamp-l2.png",
+      "size": [
+        120,
+        240
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. The same lamp, lit, pink."
+    },
+    {
+      "name": "glow",
+      "file": "assets/img/glow.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. A round yellow glow of light in four clear steps, no outline."
+    },
+    {
+      "name": "spot",
+      "file": "assets/img/spot.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. A dashed white square frame, empty inside."
+    },
+    {
+      "name": "hand",
+      "file": "assets/img/hand.png",
+      "size": [
+        192,
+        216
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. A white pointing hand, finger up."
+    },
+    {
+      "name": "tile-house",
+      "file": "assets/img/tile-house.png",
+      "size": [
+        280,
+        280
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. One small house with a red roof."
+    },
+    {
+      "name": "tile-pond",
+      "file": "assets/img/tile-pond.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. A square piece of water."
+    },
+    {
+      "name": "tile-bridge",
+      "file": "assets/img/tile-bridge.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. A wooden plank bridge over water."
+    },
+    {
+      "name": "tile-land",
+      "file": "assets/img/tile-land.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. A tiny map with four coloured houses."
+    },
+    {
+      "name": "roof-r0",
+      "file": "assets/img/roof-r0.png",
+      "size": [
+        492,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: three small houses in a row with roofs in brick red, mustard, slate blue."
+    },
+    {
+      "name": "roof-r1",
+      "file": "assets/img/roof-r1.png",
+      "size": [
+        492,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: three small houses in a row with roofs in pink, vanilla, mint."
+    },
+    {
+      "name": "roof-r2",
+      "file": "assets/img/roof-r2.png",
+      "size": [
+        492,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: three small houses in a row with roofs in violet, teal, orange."
+    },
+    {
+      "name": "roof-r3",
+      "file": "assets/img/roof-r3.png",
+      "size": [
+        492,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: three small houses in a row with roofs in dark blue, dark red, sand."
+    },
+    {
+      "name": "tree-t0",
+      "file": "assets/img/tree-t0.png",
+      "size": [
+        252,
+        108
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: three round trees in a row, green."
+    },
+    {
+      "name": "tree-t1",
+      "file": "assets/img/tree-t1.png",
+      "size": [
+        252,
+        108
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: three round trees in a row, cherry blossom pink."
+    },
+    {
+      "name": "tree-t2",
+      "file": "assets/img/tree-t2.png",
+      "size": [
+        252,
+        108
+      ],
+      "transparent": true,
+      "prompt": "Pixel art: three round trees in a row, autumn orange."
+    },
+    {
+      "name": "pause",
+      "file": "assets/img/pause.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: two upright bars."
+    },
+    {
+      "name": "back",
+      "file": "assets/img/back.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: arrow to the left."
+    },
+    {
+      "name": "fast",
+      "file": "assets/img/fast.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: two triangles to the right."
+    },
+    {
+      "name": "play",
+      "file": "assets/img/play.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: a triangle to the right."
+    },
+    {
+      "name": "stop",
+      "file": "assets/img/stop.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: a square."
+    },
+    {
+      "name": "bin",
+      "file": "assets/img/bin.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: a dustbin."
+    },
+    {
+      "name": "tick",
+      "file": "assets/img/tick.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: a green tick."
+    },
+    {
+      "name": "lock",
+      "file": "assets/img/lock.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: a closed padlock."
+    },
+    {
+      "name": "foot",
+      "file": "assets/img/foot.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: two footprints pointing up."
+    },
+    {
+      "name": "dial",
+      "file": "assets/img/dial.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: a sundial."
+    },
+    {
+      "name": "ghost",
+      "file": "assets/img/ghost.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: a pale ghost."
+    },
+    {
+      "name": "ring",
+      "file": "assets/img/ring.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: a golden bell."
+    },
+    {
+      "name": "num",
+      "file": "assets/img/num.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: the figures one and two."
+    },
+    {
+      "name": "draft",
+      "file": "assets/img/draft.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: two sheets of paper."
+    },
+    {
+      "name": "coin",
+      "file": "assets/img/coin.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: a copper coin with a square hole."
+    },
+    {
+      "name": "sun",
+      "file": "assets/img/sun.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: a sun."
+    },
+    {
+      "name": "moon",
+      "file": "assets/img/moon.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: a moon."
+    },
+    {
+      "name": "star",
+      "file": "assets/img/star.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: a star."
+    },
+    {
+      "name": "cam",
+      "file": "assets/img/cam.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: a camera."
+    },
+    {
+      "name": "w-wall",
+      "file": "assets/img/w-wall.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: a piece of brick wall."
+    },
+    {
+      "name": "w-folk",
+      "file": "assets/img/w-folk.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: two people face to face."
+    },
+    {
+      "name": "w-sign",
+      "file": "assets/img/w-sign.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: a small sign."
+    },
+    {
+      "name": "w-shrug",
+      "file": "assets/img/w-shrug.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: somebody shrugging."
+    },
+    {
+      "name": "w-hat",
+      "file": "assets/img/w-hat.png",
+      "size": [
+        168,
+        168
+      ],
+      "transparent": true,
+      "prompt": "Pixel art icon, clear at 24 pixels: a top hat."
+    },
+    {
+      "name": "plate-main",
+      "file": "assets/img/plate-main.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. A wide brick red button. Dark outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-side",
+      "file": "assets/img/plate-side.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. A wide cream button. Dark outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-paper",
+      "file": "assets/img/plate-paper.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. A large cream sheet, plain middle. Dark outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-slot",
+      "file": "assets/img/plate-slot.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. A small sand-coloured card. Dark outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-lit",
+      "file": "assets/img/plate-lit.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. The same card in bright yellow. Dark outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-grey",
+      "file": "assets/img/plate-grey.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. The same card in grey violet. Dark outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-green",
+      "file": "assets/img/plate-green.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. A green button. Dark outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-dark",
+      "file": "assets/img/plate-dark.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. A dark blue button. Dark outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-board",
+      "file": "assets/img/plate-board.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. A dark green school blackboard with a wooden frame, a little chalk dust. Dark outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-wood",
+      "file": "assets/img/plate-wood.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. A long wooden shelf. Dark outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    },
+    {
+      "name": "plate-focus",
+      "file": "assets/img/plate-focus.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pixel art. Only a thick yellow frame, empty and transparent inside. Dark outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, straight even edges, an even plain middle."
+    }
+  ]
+}

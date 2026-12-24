@@ -1,0 +1,152 @@
+{
+  "en": {
+    "goal": "Put up signs so that every door has received enough by evening and all lamps are lit.",
+    "steps": [
+      "People walk straight on. At a wall they turn right. Empty hands take something at a stall and leave it at a door that wants it.",
+      "A sign says who and which way. Drag it from the shelf onto the road.",
+      "Press “Morning” and watch the day. The small picture beside somebody shows why they turned: a sign, a wall, or somebody in the way.",
+      "If something is missing in the evening, change a sign and begin the morning again. Nothing can be lost.",
+      "“Take turns”: the first goes straight, the second turns, the third goes straight. Everybody who leaves the square is counted."
+    ],
+    "controls": [
+      {
+        "input": "Drag a sign",
+        "does": "Put it up, move it, or take it off the map"
+      },
+      {
+        "input": "Tap a sign",
+        "does": "Write it anew: who, which way, take down"
+      },
+      {
+        "input": "Swipe across a sign",
+        "does": "Turn its arrow"
+      },
+      {
+        "input": "Morning / Stop",
+        "does": "Begin the day, stand still; the arrow beside it runs fast, also while held"
+      },
+      {
+        "input": "Tap a person",
+        "does": "Their footprints, once you own the powder"
+      },
+      {
+        "input": "Arrows, Space, Z, X, Enter, F, Backspace, Esc",
+        "does": "Square, put up, who, which way, morning, fast, take down, pause"
+      },
+      {
+        "input": "Mouse wheel",
+        "does": "Who, for the sign under the pointer"
+      },
+      {
+        "input": "Gamepad: A, LB, X, Y, RB, B, Start",
+        "does": "Put up, who, which way, morning, fast, take down, pause"
+      }
+    ],
+    "tips": [
+      "Watch a day without any sign first. Then you know where everybody comes by.",
+      "Think of the way back: people with empty hands obey as well.",
+      "Three tasks are always open. Do another one first.",
+      "The mayor shows the first person who goes another way than in his own solution. Yours may be a different one."
+    ]
+  },
+  "ja": {
+    "goal": "札を立てて、日暮れまでにどの戸口にも数がそろうようにし、あかりをぜんぶつけよう。",
+    "steps": [
+      "人はまっすぐ歩き、壁では右へ曲がります。手ぶらなら店で品物を取り、ほしがる戸口に置いていきます。",
+      "札には「だれが」「どちらへ」が書いてあります。棚から道の上へ引っぱって立てます。",
+      "「朝にする」で一日が始まります。人の横の小さな絵が、曲がったわけです。札か、壁か、前に人がいたか。",
+      "日暮れに足りなければ、札を直して朝からもう一度。何もなくなりません。",
+      "「かわりばんこ」は、一人目がまっすぐ、二人目が曲がり、三人目はまっすぐ。そこを出た人はみんな数えます。"
+    ],
+    "controls": [
+      {
+        "input": "札を引っぱる",
+        "does": "立てる、動かす、外へ出してはずす"
+      },
+      {
+        "input": "札をタップ",
+        "does": "だれが・どちらへ・はずす、を書きかえる"
+      },
+      {
+        "input": "札の上でさっと払う",
+        "does": "矢印の向きを変える"
+      },
+      {
+        "input": "朝にする／止める",
+        "does": "一日を始める、止める。となりの矢印は早送り（押している間も）"
+      },
+      {
+        "input": "人をタップ",
+        "does": "足あと（粉を買ってから）"
+      },
+      {
+        "input": "方向キー、スペース、Z、X、Enter、F、Backspace、Esc",
+        "does": "マス、立てる、だれが、どちらへ、朝、早送り、はずす、ひとやすみ"
+      },
+      {
+        "input": "マウスのホイール",
+        "does": "指している札の「だれが」"
+      },
+      {
+        "input": "ゲームパッド：A、LB、X、Y、RB、B、Start",
+        "does": "立てる、だれが、どちらへ、朝、早送り、はずす、ひとやすみ"
+      }
+    ],
+    "tips": [
+      "まず札なしで一日ながめると、だれがどこを通るかわかります。",
+      "帰り道のことも考えて。手ぶらの人も札に従います。",
+      "用事はいつも三つ開いています。別のから片づけても大丈夫。",
+      "町長は、自分の答えとちがう道へ行く最初の人を教えてくれます。あなたの答えは別でもかまいません。"
+    ]
+  },
+  "zh": {
+    "goal": "立牌子，让每扇门到天黑时都收够数，把灯全点亮。",
+    "steps": [
+      "人只会一直往前走，撞墙就往右拐。空着手经过摊子就拿一份，走到要它的门口就放下。",
+      "牌子写两件事：谁，往哪边。从架子上拖到路上立好。",
+      "按“天亮”看一天。人旁边冒出来的小图，就是他拐弯的原因：牌子、墙，或者前面有人。",
+      "天黑还不够，就改一块牌子，从早上再来。什么都不会丢。",
+      "“轮着来”：头一个直走，第二个拐弯，第三个又直走。从这格走出去的人个个都算。"
+    ],
+    "controls": [
+      {
+        "input": "拖牌子",
+        "does": "立好、挪地方，拖出镇外就收回"
+      },
+      {
+        "input": "点牌子",
+        "does": "改写：谁、往哪边、收掉"
+      },
+      {
+        "input": "在牌子上划一下",
+        "does": "换箭头方向"
+      },
+      {
+        "input": "天亮 / 停",
+        "does": "开始一天、停下来；旁边的双箭头是快放，按住也行"
+      },
+      {
+        "input": "点一个人",
+        "does": "看他的脚印（买了脚印粉以后）"
+      },
+      {
+        "input": "方向键、空格、Z、X、回车、F、退格、Esc",
+        "does": "选格子、立牌子、换谁、换方向、天亮、快放、收掉、歇一会儿"
+      },
+      {
+        "input": "鼠标滚轮",
+        "does": "换指着的那块牌子的“谁”"
+      },
+      {
+        "input": "手柄：A、LB、X、Y、RB、B、Start",
+        "does": "立牌子、换谁、换方向、天亮、快放、收掉、歇一会儿"
+      }
+    ],
+    "tips": [
+      "先什么都不放，看一天，就知道谁从哪儿过。",
+      "别忘了回程：空着手的人也照牌子做。",
+      "总有三件事同时开着，先办别的也行。",
+      "请教镇长，他会指出头一个跟他的办法走得不一样的人。你的办法可以跟他不同。"
+    ]
+  }
+}

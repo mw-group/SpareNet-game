@@ -1,0 +1,9 @@
+{
+  "title-ja": { "from": "dotgothic", "to": "fonts/title-ja.ttf" },
+  "title-zh": { "from": "zcoolkuaile", "to": "fonts/title-zh.ttf" },
+  "title-en": { "from": "pressstart", "to": "fonts/title-en.ttf" },
+  "text-ja": { "from": "dotgothic", "to": "fonts/text-ja.ttf", "extra": "↑→↓←−★✓–" },
+  "text-zh": { "from": "notosanssc", "to": "fonts/text-zh.ttf", "weight": 700, "extra": "↑→↓←−★✓–" },
+  "text-en": { "from": "dotgothic", "to": "fonts/text-en.ttf", "extra": "↑→↓←−★✓–’“”" },
+  "number": { "from": "dotgothic", "to": "fonts/number.ttf", "extra": "0123456789/+−★–" }
+}

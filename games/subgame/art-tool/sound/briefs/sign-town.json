@@ -1,0 +1,191 @@
+{
+  "title": "A Town That Reads Signs",
+  "zh": "照牌子办事的镇",
+  "game": "A funny thinking game seen from above. Small people walk straight on for ever and do exactly what the street signs say. The player puts up signs, presses Morning and watches the whole day go wrong or right.",
+  "player": "Anybody from eight up, on a phone or a computer, a few minutes at a time.",
+  "mood": "Dry and friendly. Everybody is completely serious, that is why it is funny. Nobody is ever laughed at.",
+  "music": [
+    {
+      "name": "parade",
+      "seconds": 32,
+      "what": "One loop: a very serious small town band on its way through the streets, 120 beats a minute, so that two steps fall on one beat. Proud and a little too important. It runs for a long time while people think, so it stays small and leaves room for steps and wooden knocks. No seam.",
+      "zh": "一支很认真的小镇乐队"
+    },
+    {
+      "name": "crickets",
+      "seconds": 16,
+      "what": "The evening after a day that did not work out: only insects and a far bell. Peaceful, not sad, not mocking.",
+      "zh": "没办成的晚上，只有虫声"
+    }
+  ],
+  "effects": [
+    {
+      "name": "tap",
+      "seconds": 0.1,
+      "often": "on every button",
+      "what": "A button is pressed.",
+      "zh": "按钮"
+    },
+    {
+      "name": "move",
+      "seconds": 0.06,
+      "often": "many times in a row",
+      "what": "The cursor moves to the next square. Hardly there.",
+      "zh": "光标走一格"
+    },
+    {
+      "name": "no",
+      "seconds": 0.34,
+      "often": "now and then",
+      "what": "This does not go here. Kind.",
+      "zh": "不行"
+    },
+    {
+      "name": "pick",
+      "seconds": 0.2,
+      "often": "several times a minute",
+      "what": "A sign is taken into the hand.",
+      "zh": "拿起牌子"
+    },
+    {
+      "name": "plant",
+      "seconds": 0.4,
+      "often": "several times a minute",
+      "what": "A wooden post is pushed into the ground.",
+      "zh": "立好牌子"
+    },
+    {
+      "name": "turnsign",
+      "seconds": 0.26,
+      "often": "several times a minute",
+      "what": "The arrow of a sign is turned to another side.",
+      "zh": "转箭头"
+    },
+    {
+      "name": "pull",
+      "seconds": 0.3,
+      "often": "now and then",
+      "what": "A post is pulled out again.",
+      "zh": "收牌子"
+    },
+    {
+      "name": "nod",
+      "seconds": 0.24,
+      "often": "up to twice a second",
+      "what": "The most important sound: somebody reads the sign and nods once, wooden and obedient.",
+      "zh": "看牌子，点一下头"
+    },
+    {
+      "name": "step1",
+      "seconds": 0.16,
+      "often": "up to four times a second",
+      "what": "Many small shoes make one step together. Three different ones follow each other and make a rhythm. Very quiet.",
+      "zh": "脚步"
+    },
+    {
+      "name": "step2",
+      "seconds": 0.16,
+      "often": "up to four times a second",
+      "what": "Many small shoes make one step together. Three different ones follow each other and make a rhythm. Very quiet.",
+      "zh": "脚步"
+    },
+    {
+      "name": "step3",
+      "seconds": 0.16,
+      "often": "up to four times a second",
+      "what": "Many small shoes make one step together. Three different ones follow each other and make a rhythm. Very quiet.",
+      "zh": "脚步"
+    },
+    {
+      "name": "take",
+      "seconds": 0.22,
+      "often": "up to once a second",
+      "what": "A thing is lifted onto the head.",
+      "zh": "拿起一份货"
+    },
+    {
+      "name": "give",
+      "seconds": 0.34,
+      "often": "up to once a second",
+      "what": "A thing is put down at the door that wants it.",
+      "zh": "送到门口"
+    },
+    {
+      "name": "lamp",
+      "seconds": 2.2,
+      "often": "one to four times a day",
+      "what": "The lamp at a door is lit, because enough has come. Warm.",
+      "zh": "门灯亮了"
+    },
+    {
+      "name": "morning",
+      "seconds": 1.5,
+      "often": "once a minute",
+      "what": "A new day begins, a short signal of the band.",
+      "zh": "天亮"
+    },
+    {
+      "name": "evening",
+      "seconds": 2.0,
+      "often": "once a minute",
+      "what": "The day is over, something is still missing. Friendly.",
+      "zh": "天黑，还差一点"
+    },
+    {
+      "name": "good",
+      "seconds": 2.4,
+      "often": "after a solved task",
+      "what": "All lamps are lit.",
+      "zh": "灯都亮了"
+    },
+    {
+      "name": "coins",
+      "seconds": 0.8,
+      "often": "now and then",
+      "what": "A few coppers.",
+      "zh": "铜板"
+    },
+    {
+      "name": "shrug",
+      "seconds": 0.7,
+      "often": "seldom",
+      "what": "Nobody has moved for a while; the first one shrugs and turns round.",
+      "zh": "耸耸肩，掉头"
+    },
+    {
+      "name": "honk",
+      "seconds": 0.5,
+      "often": "seldom",
+      "what": "The goose has something to say.",
+      "zh": "鹅叫一声"
+    },
+    {
+      "name": "excuse",
+      "seconds": 0.24,
+      "often": "now and then",
+      "what": "Somebody moves in: a small hello.",
+      "zh": "有人搬来"
+    },
+    {
+      "name": "bell",
+      "seconds": 1.4,
+      "often": "now and then",
+      "what": "A doorbell: somebody has waited in vain.",
+      "zh": "门铃"
+    },
+    {
+      "name": "halt",
+      "seconds": 0.4,
+      "often": "now and then",
+      "what": "The whole band stops in the middle of a bar.",
+      "zh": "停"
+    },
+    {
+      "name": "end",
+      "seconds": 5.2,
+      "often": "once in the whole game",
+      "what": "The mayor hangs his hat on the player’s door. Solemn, warm, and a little bit silly.",
+      "zh": "镇长交出帽子"
+    }
+  ]
+}
