@@ -35,7 +35,7 @@ export function playScene(ctx: Ctx, job?: Job): void {
   // ── Above ──
   let state: 'play' | 'serve' | 'sheet' | 'end' = 'play';
   s.button(-306, 640, 84, 84, '', 'dark', L.hud, 'pause', () => pause(), 'i-pause');
-  s.sign(0, 644, friend ? s.say('friend') : s.say('table', index + 1), 46, GOLD, L.hud);
+  s.sign(-40, 644, friend ? s.say('friend') : s.say('table', index + 1), friend ? Math.min(46, 340 / s.wide(s.say('friend'))) : 46, GOLD, L.hud);
   s.sheet(262, 640, 158, 66, L.hud, '#1c1636');
   s.pic('coin', 212, 640, L.hud + 1);
   let parts = 5, wrong = 0;
