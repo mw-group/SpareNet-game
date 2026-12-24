@@ -1,0 +1,149 @@
+{
+ "en": {
+  "goal": "Fish through a hole in the ice for fourteen nights. Whatever fits through the hole can come through, not only fish.",
+  "steps": [
+   "Hold the saw to make the hole wider. The ice closes it again, slowly.",
+   "Tap a depth to let the line down. When the float goes under and stays, tap the water to pull. A fish wider than the hole is lost.",
+   "Before a guest comes, the fish stop biting; then there is a sign. About eleven seconds later it reaches in. Fill the hole with snow until it is narrower than the guest.",
+   "If it gets in, it takes the fish on the ice, half the tub and the lamp. If something gets in without a lamp, the night begins again.",
+   "Bring up as many shares as the board says. What is over buys better tools in the evening."
+  ],
+  "controls": [
+   {
+    "input": "Hold the saw; A (X)",
+    "does": "Make the hole wider"
+   },
+   {
+    "input": "Tap a depth; 1 to 4, or arrows and Space (stick and A)",
+    "does": "Let the line down"
+   },
+   {
+    "input": "Tap the water; Space (A)",
+    "does": "Pull"
+   },
+   {
+    "input": "Scissors; S (B)",
+    "does": "Cut the line"
+   },
+   {
+    "input": "Pail; D (Y)",
+    "does": "Fill the hole with snow"
+   },
+   {
+    "input": "Shovel; G (LB)",
+    "does": "Get new snow"
+   },
+   {
+    "input": "Tub; F (RB)",
+    "does": "Put the fish away"
+   },
+   {
+    "input": "Esc, P or Start",
+    "does": "Pause"
+   }
+  ],
+  "tips": [
+   "The board tells who comes tonight. Nine centimetres is enough for the Finger, thirty-three for the Shoulder.",
+   "A float that goes down exactly once a second is no fish. Cut the line, or just wait.",
+   "You need not finish what you are pulling. Scissors are faster."
+  ]
+ },
+ "ja": {
+  "goal": "氷にあけた穴で、十四夜、魚を釣ります。穴を通れる大きさなら、魚でなくても上がってきます。",
+  "steps": [
+   "のこぎりを押しつづけると、穴が広がります。氷は、少しずつ穴をふさぎます。",
+   "深さを押すと、糸がおります。うきが沈んだままになったら、水を押して引きます。穴より太い魚は、上がれません。",
+   "だれか来る前、魚はくわなくなり、つぎに、しるしがあります。十一秒ほどで、手がのびてきます。相手の幅より細くなるまで、雪で埋めます。",
+   "入られると、氷の上の魚、桶の半分、灯をとられます。灯のないときに入られたら、その夜は、はじめから。",
+   "板に書かれた数だけ釣ります。あまった分は、夕方、そりの人の道具と替えられます。"
+  ],
+  "controls": [
+   {
+    "input": "のこぎりを押しつづける。A（X）",
+    "does": "穴を広げる"
+   },
+   {
+    "input": "深さを押す。1から4、または矢印とスペース（スティックとA）",
+    "does": "糸をおろす"
+   },
+   {
+    "input": "水を押す。スペース（A）",
+    "does": "引く"
+   },
+   {
+    "input": "はさみ。S（B）",
+    "does": "糸を切る"
+   },
+   {
+    "input": "バケツ。D（Y）",
+    "does": "雪で埋める"
+   },
+   {
+    "input": "シャベル。G（LB）",
+    "does": "雪をとってくる"
+   },
+   {
+    "input": "桶。F（RB）",
+    "does": "魚をしまう"
+   },
+   {
+    "input": "Esc、P、Start ボタン",
+    "does": "一時停止"
+   }
+  ],
+  "tips": [
+   "今夜だれが来るかは、板に出ています。「ゆび」は九センチ、「かた」は三十三センチで通れます。",
+   "一秒に一度、きっちり沈むうきは、魚ではありません。糸を切るか、ただ待ちます。",
+   "ひとつにこだわらないこと。はさみのほうが速い。"
+  ]
+ },
+ "zh": {
+  "goal": "在冰洞边钓十四夜的鱼。过得了洞的都会上来，不只是鱼。",
+  "steps": [
+   "按住锯子，洞变宽。冰自己会慢慢合拢。",
+   "点一层水放线。浮子沉下去不起来了，点水提线。比洞宽的鱼上不来。",
+   "有谁要来，鱼先不咬，然后有征兆，再过十一秒左右伸进来。往洞里填雪，填到比它窄。",
+   "被伸进来，冰上的鱼、半桶鱼和灯都没了。没有灯又被伸进来，这一夜重来。",
+   "钓够牌子上的份数。多出来的，傍晚跟雪橇换工具。"
+  ],
+  "controls": [
+   {
+    "input": "按住锯子；A（X）",
+    "does": "把洞锯宽"
+   },
+   {
+    "input": "点一层水；1 到 4，或方向键加空格（摇杆加 A）",
+    "does": "放线"
+   },
+   {
+    "input": "点水；空格（A）",
+    "does": "提线"
+   },
+   {
+    "input": "剪刀；S（B）",
+    "does": "剪线"
+   },
+   {
+    "input": "雪桶；D（Y）",
+    "does": "填雪"
+   },
+   {
+    "input": "铲子；G（LB）",
+    "does": "去门口铲雪"
+   },
+   {
+    "input": "木桶；F（RB）",
+    "does": "把鱼收好"
+   },
+   {
+    "input": "Esc、P 或 Start",
+    "does": "暂停"
+   }
+  ],
+  "tips": [
+   "今晚谁会来，木牌上写着。九厘米“指”就过得来，“肩”要三十三厘米。",
+   "浮子一秒一下、匀得很，那不是鱼。剪线，或者干等着。",
+   "别舍不得一条鱼，剪刀最快。"
+  ]
+ }
+}

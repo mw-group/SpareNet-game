@@ -1,0 +1,2 @@
+// Sounds are computed by sound/make.py. What each one is for stands in art-tool/sound/briefs/hole-you-cut.json.
+export const SOUNDS: Record<string, string> = Object.fromEntries(['tap', 'dull', 'saw', 'splash', 'nibble', 'under', 'reel', 'bump', 'flop', 'fill', 'shovel', 'store', 'cut', 'bubbles', 'sink', 'glow', 'groan', 'press', 'gone', 'polite', 'lampout', 'over', 'dawn', 'buy', 'wind', 'lake'].map((n) => [n, `sfx/${n}.wav`]));

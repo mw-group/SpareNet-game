@@ -1,0 +1,203 @@
+{
+ "title": "The Hole You Cut",
+ "zh": "洞有多大",
+ "game": "You sit in a hut on a frozen lake and saw a hole. The wider it is, the bigger the fish, and the bigger whatever else comes through. Fourteen nights.",
+ "player": "Somebody who likes to be uneasy rather than startled. Should be playable with closed eyes by ear.",
+ "mood": "Small warm room above, endless cold water below. Quiet. No sudden loud sound anywhere.",
+ "music": [
+  {
+   "name": "end",
+   "seconds": 50,
+   "what": "Only for the end: the sledge drives past many lit huts. Relief, a little strange still.",
+   "zh": "结尾"
+  }
+ ],
+ "effects": [
+  {
+   "name": "saw",
+   "seconds": 1,
+   "often": "often, held",
+   "what": "A long saw goes through thick ice, two and a half strokes a second. Goes round without a seam.",
+   "zh": "锯冰",
+   "loop": true
+  },
+  {
+   "name": "splash",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "The hook drops into the hole.",
+   "zh": "放线"
+  },
+  {
+   "name": "nibble",
+   "seconds": 0.35,
+   "often": "often",
+   "what": "A fish touches the bait: tiny, uneven.",
+   "zh": "试咬"
+  },
+  {
+   "name": "under",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "The float goes under and stays.",
+   "zh": "浮子沉下去"
+  },
+  {
+   "name": "polite",
+   "seconds": 2.4,
+   "often": "now and then",
+   "what": "The float goes down and up exactly once a second: the same small sound three times, much too even. Must be told from the nibble with closed eyes.",
+   "zh": "太有礼貌的浮子"
+  },
+  {
+   "name": "reel",
+   "seconds": 1.2,
+   "often": "often",
+   "what": "Line comes in by hand.",
+   "zh": "收线"
+  },
+  {
+   "name": "bump",
+   "seconds": 0.9,
+   "often": "now and then",
+   "what": "A fish that is too wide knocks against the ice from below, twice.",
+   "zh": "撞冰"
+  },
+  {
+   "name": "flop",
+   "seconds": 0.8,
+   "often": "often",
+   "what": "A wet fish lands on the ice.",
+   "zh": "鱼落在冰上"
+  },
+  {
+   "name": "fill",
+   "seconds": 1.6,
+   "often": "often",
+   "what": "A pail of snow falls into the hole.",
+   "zh": "填雪"
+  },
+  {
+   "name": "shovel",
+   "seconds": 3.6,
+   "often": "often",
+   "what": "Three shovels of snow at the door.",
+   "zh": "铲雪"
+  },
+  {
+   "name": "store",
+   "seconds": 1.2,
+   "often": "often",
+   "what": "Fish go into the wooden tub, lid on.",
+   "zh": "收进桶"
+  },
+  {
+   "name": "cut",
+   "seconds": 0.6,
+   "often": "now and then",
+   "what": "The line is cut and springs back.",
+   "zh": "剪线"
+  },
+  {
+   "name": "bubbles",
+   "seconds": 4,
+   "often": "one of four signs",
+   "what": "Fine bubbles run up the ice wall, more and more. The Finger.",
+   "zh": "征兆：细泡"
+  },
+  {
+   "name": "sink",
+   "seconds": 4,
+   "often": "one of four signs",
+   "what": "The water in the hole sinks away: a low pull downwards. The Palm.",
+   "zh": "征兆：水面下沉"
+  },
+  {
+   "name": "glow",
+   "seconds": 5,
+   "often": "one of four signs",
+   "what": "Something gets light far below: a thin high shimmer that comes nearer. The Face.",
+   "zh": "征兆：水底发亮"
+  },
+  {
+   "name": "groan",
+   "seconds": 4,
+   "often": "one of four signs",
+   "what": "The ice groans once under the boots, then creaks. The Shoulder. Deep but never sudden or loud.",
+   "zh": "征兆：冰面闷响"
+  },
+  {
+   "name": "press",
+   "seconds": 1.8,
+   "often": "several times a night",
+   "what": "It leans against the hole from below and cannot pass.",
+   "zh": "堵在洞口"
+  },
+  {
+   "name": "gone",
+   "seconds": 1.6,
+   "often": "several times a night",
+   "what": "It sinks back.",
+   "zh": "退下去"
+  },
+  {
+   "name": "lampout",
+   "seconds": 2.4,
+   "often": "when it gets in",
+   "what": "The lamp goes out, wind comes in. No shock.",
+   "zh": "灯灭"
+  },
+  {
+   "name": "over",
+   "seconds": 3,
+   "often": "when a night is lost",
+   "what": "Everything becomes still and dark.",
+   "zh": "这一夜完了"
+  },
+  {
+   "name": "dawn",
+   "seconds": 4.2,
+   "often": "every night",
+   "what": "Morning over the lake, sledge bells far away.",
+   "zh": "天亮"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.8,
+   "often": "nine times",
+   "what": "Something is bought from the sledge.",
+   "zh": "换东西"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.09,
+   "often": "often",
+   "what": "A button of wood.",
+   "zh": "按钮"
+  },
+  {
+   "name": "dull",
+   "seconds": 0.2,
+   "often": "now and then",
+   "what": "A press that does nothing.",
+   "zh": "按了没用"
+  },
+  {
+   "name": "lake",
+   "seconds": 8,
+   "often": "loop",
+   "what": "Under the ice: very low, now and then the ice sings far away. It stops when a guest is near, and that silence is the first warning.",
+   "zh": "冰下的湖",
+   "loop": true
+  },
+  {
+   "name": "wind",
+   "seconds": 8,
+   "often": "loop",
+   "what": "Wind around the hut.",
+   "zh": "屋外的风",
+   "loop": true
+  }
+ ],
+ "note": "All sounds are computed now by sound/make.py. There is no music yet, on purpose none during a night."
+}

@@ -1,0 +1,495 @@
+{
+ "game": "hole-you-cut",
+ "style": "Pixel art: true square pixels, one cell is a half centimetre of the lake and all pictures share one grid (the file is eight times the cells). Few colours: warm wood browns, lamp yellow and one red coat above; blue-black, ice blue and dead grey-green below. Shading by dot patterns, no soft gradients, no outlines except one dark cell around people and things. Quiet horror without blood, teeth or shock. No text, no letters, no logo. Original design, not resembling any existing character or brand.",
+ "note": "Light, hole, ruler, notches, water level, bubbles, cracks and buttons stay with the program: they are measured, not painted. The program lights the pictures itself, so paint them in even daylight.",
+ "items": [
+  {
+   "name": "room",
+   "file": "assets/img/room.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "prompt": "Cut-away view, upright: upper half the inside of a tiny wooden fishing hut on a frozen lake at night (plank wall, small window right with night sky and two far huts, a shelf with a radio), then a slab of ice exactly between 46 and 55 percent of the height, below it black-blue water growing darker. No person, no lamp, no hole: the game cuts it."
+  },
+  {
+   "name": "outside",
+   "file": "assets/img/outside.png",
+   "size": [
+    1440,
+    2560
+   ],
+   "prompt": "Upright: starry winter night, soft hills, a snow edge at 40 percent of the height, everything below is deep water growing black. Empty."
+  },
+  {
+   "name": "keeper.sit",
+   "file": "assets/img/keeper-sit.png",
+   "size": [
+    528,
+    608
+   ],
+   "prompt": "A small person in a red fur-rimmed hooded coat, dark trousers, brown boots, seen from the right side, on a wooden crate: sits, both hands forward holding a rod (the rod is a picture of its own). Size, place and crate the same in all pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "keeper.pull0",
+   "file": "assets/img/keeper-pull0.png",
+   "size": [
+    528,
+    608
+   ],
+   "prompt": "A small person in a red fur-rimmed hooded coat, dark trousers, brown boots, seen from the right side, on a wooden crate: pulls the rod up, hands before the face. Size, place and crate the same in all pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "keeper.pull1",
+   "file": "assets/img/keeper-pull1.png",
+   "size": [
+    528,
+    608
+   ],
+   "prompt": "A small person in a red fur-rimmed hooded coat, dark trousers, brown boots, seen from the right side, on a wooden crate: the same, hands a little lower. Size, place and crate the same in all pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "keeper.saw0",
+   "file": "assets/img/keeper-saw0.png",
+   "size": [
+    528,
+    608
+   ],
+   "prompt": "A small person in a red fur-rimmed hooded coat, dark trousers, brown boots, seen from the right side, on a wooden crate: kneels and pushes a long saw down, hands forward. Size, place and crate the same in all pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "keeper.saw1",
+   "file": "assets/img/keeper-saw1.png",
+   "size": [
+    528,
+    608
+   ],
+   "prompt": "A small person in a red fur-rimmed hooded coat, dark trousers, brown boots, seen from the right side, on a wooden crate: the same, hands lower. Size, place and crate the same in all pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "keeper.pour",
+   "file": "assets/img/keeper-pour.png",
+   "size": [
+    528,
+    608
+   ],
+   "prompt": "A small person in a red fur-rimmed hooded coat, dark trousers, brown boots, seen from the right side, on a wooden crate: holds both hands forward and high, tipping a pail (a picture of its own). Size, place and crate the same in all pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "keeper.store",
+   "file": "assets/img/keeper-store.png",
+   "size": [
+    528,
+    608
+   ],
+   "prompt": "A small person in a red fur-rimmed hooded coat, dark trousers, brown boots, seen from the right side, on a wooden crate: bends forward, hands low. Size, place and crate the same in all pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "keeper.fear",
+   "file": "assets/img/keeper-fear.png",
+   "size": [
+    528,
+    608
+   ],
+   "prompt": "A small person in a red fur-rimmed hooded coat, dark trousers, brown boots, seen from the right side, on a wooden crate: leans back, eyes wide open, a hand before the mouth. Size, place and crate the same in all pictures. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.0",
+   "file": "assets/img/guest-0.png",
+   "size": [
+    144,
+    1200
+   ],
+   "prompt": "Something from under the ice, grey-green, quiet and uncanny: one very long pale finger pointing straight up, three joints, a yellowed nail; it fills the whole width. The width in the picture is its true width. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.1",
+   "file": "assets/img/guest-1.png",
+   "size": [
+    272,
+    1360
+   ],
+   "prompt": "Something from under the ice, grey-green, quiet and uncanny: one long pale hand on a thin arm, fingers together pointing up; the palm fills the whole width. The width in the picture is its true width. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.2",
+   "file": "assets/img/guest-2.png",
+   "size": [
+    400,
+    1200
+   ],
+   "prompt": "Something from under the ice, grey-green, quiet and uncanny: a pale oval face on a long neck, hair hanging wet over it, two large black hollow eyes with a tiny spark, a thin straight mouth; calm, not grimacing, no teeth, no blood; the head fills the whole width. The width in the picture is its true width. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.3",
+   "file": "assets/img/guest-3.png",
+   "size": [
+    528,
+    1280
+   ],
+   "prompt": "Something from under the ice, grey-green, quiet and uncanny: only a huge dark wet shoulder rising like a hill, no head to be seen; it fills the whole width. The width in the picture is its true width. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "guest.4",
+   "file": "assets/img/guest-4.png",
+   "size": [
+    320,
+    1360
+   ],
+   "prompt": "Something from under the ice, grey-green, quiet and uncanny: a green spotted fish, head up, sewn with white thread onto the end of a thin pale arm that comes from below. The width in the picture is its true width. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "fish.0",
+   "file": "assets/img/fish-0.png",
+   "size": [
+    384,
+    112
+   ],
+   "prompt": "A needle-thin silver blue fish, side view, head to the right, mouth nearly shut. Its height fills the whole picture: that is its true width. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "fish.1",
+   "file": "assets/img/fish-1.png",
+   "size": [
+    416,
+    192
+   ],
+   "prompt": "A white silvery fish, side view, head to the right, mouth nearly shut. Its height fills the whole picture: that is its true width. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "fish.2",
+   "file": "assets/img/fish-2.png",
+   "size": [
+    544,
+    272
+   ],
+   "prompt": "A olive fish with dark spots, side view, head to the right, mouth nearly shut. Its height fills the whole picture: that is its true width. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "fish.3",
+   "file": "assets/img/fish-3.png",
+   "size": [
+    672,
+    368
+   ],
+   "prompt": "A green striped perch, side view, head to the right, mouth nearly shut. Its height fills the whole picture: that is its true width. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "fish.4",
+   "file": "assets/img/fish-4.png",
+   "size": [
+    800,
+    480
+   ],
+   "prompt": "A old brown carp, round belly, side view, head to the right, mouth nearly shut. Its height fills the whole picture: that is its true width. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "fish.5",
+   "file": "assets/img/fish-5.png",
+   "size": [
+    1040,
+    608
+   ],
+   "prompt": "A huge violet-black catfish-like king with two whiskers, side view, head to the right, mouth nearly shut. Its height fills the whole picture: that is its true width. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "rod",
+   "file": "assets/img/rod.png",
+   "size": [
+    496,
+    368
+   ],
+   "prompt": "A short ice-fishing rod, handle lower left, tip upper right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "saw",
+   "file": "assets/img/saw.png",
+   "size": [
+    128,
+    528
+   ],
+   "prompt": "A long upright ice saw, handle on top, teeth to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pail",
+   "file": "assets/img/pail.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A tin pail heaped with snow. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pail0",
+   "file": "assets/img/pail0.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "The same pail, empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tub0",
+   "file": "assets/img/tub0.png",
+   "size": [
+    320,
+    272
+   ],
+   "prompt": "A low wooden tub with iron hoops, empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tub1",
+   "file": "assets/img/tub1.png",
+   "size": [
+    320,
+    272
+   ],
+   "prompt": "The same tub with a few fish tails looking out. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tub2",
+   "file": "assets/img/tub2.png",
+   "size": [
+    320,
+    272
+   ],
+   "prompt": "The same tub full of fish. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lantern1",
+   "file": "assets/img/lantern1.png",
+   "size": [
+    208,
+    320
+   ],
+   "prompt": "A hanging brass lantern, burning warm. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lantern0",
+   "file": "assets/img/lantern0.png",
+   "size": [
+    208,
+    320
+   ],
+   "prompt": "The same lantern, out, dark glass. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "float",
+   "file": "assets/img/float.png",
+   "size": [
+    72,
+    136
+   ],
+   "prompt": "A red and white fishing float, upright. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hook",
+   "file": "assets/img/hook.png",
+   "size": [
+    56,
+    80
+   ],
+   "prompt": "A tiny hook with a red bead. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "scissors",
+   "file": "assets/img/scissors.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Open scissors, red handles below. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "shovel",
+   "file": "assets/img/shovel.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small snow shovel with snow on it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sledge",
+   "file": "assets/img/sledge.png",
+   "size": [
+    960,
+    480
+   ],
+   "prompt": "A dog sledge with sacks and one grey dog; a young person in a green coat stands by it, friendly, in a hurry. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hut",
+   "file": "assets/img/hut.png",
+   "size": [
+    272,
+    224
+   ],
+   "prompt": "A tiny snow-covered wooden hut, window lit. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hut0",
+   "file": "assets/img/hut0.png",
+   "size": [
+    272,
+    224
+   ],
+   "prompt": "The same hut, window dark. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    160,
+    192
+   ],
+   "prompt": "A white hand pointing up with one finger. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/img/lock.png",
+   "size": [
+    112,
+    128
+   ],
+   "prompt": "A brass padlock. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sign.0",
+   "file": "assets/img/sign-0.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A sign cut into a wooden board: a finger. One colour, pale yellow, very simple, readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sign.1",
+   "file": "assets/img/sign-1.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A sign cut into a wooden board: a hand. One colour, pale yellow, very simple, readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sign.2",
+   "file": "assets/img/sign-2.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A sign cut into a wooden board: a face with two holes. One colour, pale yellow, very simple, readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sign.3",
+   "file": "assets/img/sign-3.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A sign cut into a wooden board: a round shoulder. One colour, pale yellow, very simple, readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sign.4",
+   "file": "assets/img/sign-4.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A sign cut into a wooden board: a fish with two stitches. One colour, pale yellow, very simple, readable at 20 pixels. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "item.0",
+   "file": "assets/img/item-0.png",
+   "size": [
+    224,
+    192
+   ],
+   "prompt": "A hand saw, small icon. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "item.1",
+   "file": "assets/img/item-1.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A snow pail, small icon. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "item.2",
+   "file": "assets/img/item-2.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A forked wooden rod rest, small icon. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "item.3",
+   "file": "assets/img/item-3.png",
+   "size": [
+    200,
+    176
+   ],
+   "prompt": "A wooden tub with an iron chain around it, small icon. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "item.4",
+   "file": "assets/img/item-4.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A glowing round bait with a hook, small icon. Only this one thing, nothing behind it.",
+   "transparent": true
+  }
+ ]
+}
