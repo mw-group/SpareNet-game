@@ -20,9 +20,28 @@ export function title(ctx: Ctx, go: Go): View {
   const fresh = !k.night && !k.met.length; menu.button(35, 236, 110, 30, fresh ? say(T.start, lang) : k.ended ? say(T.more, lang) : `${say(T.go, lang)}  ${say(T.night, lang, Math.min(14, k.night + 1))}`, () => go(k.ended ? 'more' : fresh ? 'night' : 'dusk', fresh ? { kind: 'night', no: 0 } : { no: k.night }), 'main', 38); menu.button(35, 274, k.met.length ? 53 : 110, 24, say(T.how, lang), () => go('how'), 'side', 28); if (k.met.length) menu.button(92, 274, 53, 24, say(T.book, lang), () => go('book'), 'side', 28);
   return { menu, draw(s, t) { night(ctx, s, t, () => { const h = pic(ctx, 'hut'); s.put(h, 73, 101); s.rect(84, 128, 12, 16, 0x16303f, true); s.rect(84, 128, 1, 14, 0xe4f1ee, true); s.rect(95, 128, 1, 14, 0xe4f1ee, true); for (let i = 0; i < 60; i++) { const w = 6 + i * 0.35; s.rect(MID - w, 142 + i, w * 2, 1, 0xffc65a, true, Math.max(0, 0.26 - i * 0.0045)); } const f = pic(ctx, 'guest.2'), y = 176 + Math.sin(t * 0.4) * 5; s.put(f, MID - 25, y, { by: 0.62, tint: 0x0c2438, shine: true, y1: 232 }); }); menu.draw(s); s.show(1, 0, 1, [], true); } };
 }
+/** The four rules, each with a small picture of the lake cut open: what fits, who is coming, snow, and the dark. */
 export function how(ctx: Ctx, done: () => void): View {
-  const lang = langOf(ctx), menu = new Menu(ctx, 60), d = ctx.input.device; menu.plate(3, 14, 174, 262, 'dull'); menu.text(MID, 26, say(T.how, lang), 44, PAL.glow, { font: 'title', room: 600 }); let y = 42;
-  ([T.how1, T.how2, T.how3, T.how4, d === 'touch' ? T.keysT : d === 'pad' ? T.keysP : T.keysK] as Line[]).forEach((l, i) => { const a = menu.text(MID, 100, say(l, lang), 30, i === 4 ? PAL.lamp : PAL.text, { wrap: 650, align: 'left' }); const h = a.height / 4; a.y = (160 - y - h / 2) * 4; y += h + 9; }); menu.button(45, 284, 90, 28, say(T.back, lang), done, 'main', 34); menu.back = done; return { menu, draw(s, t) { night(ctx, s, t, () => undefined); menu.draw(s); s.show(1, 0, 1, [], true); } };
+  const lang = langOf(ctx), menu = new Menu(ctx, 60), d = ctx.input.device, TOP_ROW = 40, ROW = 51, BOX = 56; menu.plate(3, 8, 174, 272, 'dull'); menu.text(MID, 23, say(T.how, lang), 44, PAL.glow, { font: 'title', room: 600 });
+  ([T.how1, T.how2, T.how3, T.how4] as Line[]).forEach((l, i) => { const a = menu.text(MID, 100, say(l, lang), lang === 0 ? 25 : 28, PAL.text, { wrap: 420, align: 'left' }), high = (ROW - 4) * 4, k = Math.min(1, high / a.height); a.scaleX = a.scaleY = k; a.x = (BOX + 14 - 90) * 4 + (a.width * k) / 2; a.y = (160 - TOP_ROW - ROW * i - (ROW - 4) / 2) * 4; });
+  menu.text(MID, 261, say(d === 'touch' ? T.keysT : d === 'pad' ? T.keysP : T.keysK, lang), 27, PAL.lamp, { wrap: 660 }); menu.button(45, 284, 90, 28, say(T.back, lang), done, 'main', 34); menu.back = done;
+  const fit = (name: string, w: number, h: number, turn: '' | 'up' = ''): ReturnType<typeof pic> => { const o = pic(ctx, name, turn); return pic(ctx, name, turn, Math.min(1, Math.floor(Math.min(w / o.w, h / o.h) * 20) / 20)); };
+  return { menu, draw(s, t) {
+    night(ctx, s, t, () => undefined); menu.draw(s);
+    const beat = (Math.sin(t * 2) + 1) / 2, x0 = 8, x1 = x0 + BOX, ice = 15, deep = 9;
+    /** Air, a slab of ice with holes in it (middle and half width of each), and water, inside row `i`; returns its upper edge. */
+    const cut = (i: number, holes: [number, number][]): number => { const y = TOP_ROW + ROW * i; s.rect(x0 - 1, y - 1, BOX + 2, ROW - 2, 0x31465c, true); s.rect(x0, y, BOX, ROW - 4, 0x2d1811, true); s.rect(x0, y + ice, BOX, ROW - 4 - ice, 0x12384c, true); s.rect(x0, y + ice, BOX, deep, 0x9cc4d4, true); s.rect(x0, y + ice, BOX, 2, 0xe4f1ee, true); for (const [m, half] of holes) s.rect(x0 + m - half, y + ice, half * 2, deep, 0x12384c, true); return y; };
+    const inside = (y: number): { shine: true; x0: number; x1: number; y0: number; y1: number } => ({ shine: true, x0, x1, y0: y, y1: y + ROW - 4 });
+    // 1: a hole too narrow, the fish stays below; one wide enough, the fish comes up.
+    let y = cut(0, [[14, 3], [42, 8]]); const big = fit('fish.1', 13, 25, 'up'); s.put(big, x0 + 14 - big.w / 2, y + ice + deep + 1 + beat, inside(y)); s.put(big, x0 + 42 - big.w / 2, y + 9 - beat * 5, inside(y)); s.line(x0 + 10, y + 4, x0 + 18, y + 12, 0xc4422f, true); s.line(x0 + 18, y + 4, x0 + 10, y + 12, 0xc4422f, true);
+    // 2: the fish are gone, bubbles rise, somebody is on the way; eleven lights go out one after the other.
+    y = cut(1, [[28, 11]]); const who = fit('guest.2', 22, 30), near = (t % 6) / 6; s.put(who, x0 + 28 - who.w / 2, y + 40 - near * 16, { ...inside(y), y0: y + ice + deep, by: 0.45 - near * 0.4, tint: 0x0c2438 }); for (let i = 0; i < 11; i++) s.rect(x0 + 6 + i * 4, y + 5, 2, 3, i < 11 - Math.floor(near * 11) ? 0xffc65a : 0x4a2f22, true);
+    // 3: snow makes the hole narrower than the one below it.
+    const half = 11 - Math.floor((t % 4) * 1.6); y = cut(2, [[28, Math.max(5, half)]]); for (const e of [-1, 1]) { const w = 11 - Math.max(5, half); s.rect(e < 0 ? x0 + 17 : x0 + 39 - w, y + ice + 1, w, deep - 1, 0xffffff, true); } const pail = fit('pail', 14, 13); s.put(pail, x0 + 3, y + 1, inside(y)); for (let i = 0; i < 5; i++) s.dot(x0 + 18 + ((i * 7 + t * 9) % 9), y + 5 + ((i * 5 + t * 14) % 10), 0xffffff, true); s.put(who, x0 + 28 - who.w / 2, y + ice + deep + 2 + beat, { ...inside(y), y0: y + ice + deep });
+    // 4: it was here: the lamp is out, the tub half empty.
+    y = cut(3, [[28, 11]]); const off = fit('lantern0', 14, 15), tub = fit('tub0', 17, 14); s.put(off, x0 + 3, y, inside(y)); s.put(tub, x1 - tub.w - 2, y + ice - tub.h, inside(y)); const face = fit('guest.2', 20, 34); s.put(face, x0 + 28 - face.w / 2, y + 5 + beat * 2, inside(y));
+    s.show(1, 0, 1, [], true);
+  } };
 }
 export function dusk(ctx: Ctx, go: Go, no: number): View {
   const lang = langOf(ctx), k = load(ctx), def = NIGHTS[no], menu = new Menu(ctx); menu.text(MID, 10, say(T.night, lang, no + 1), 50 * big(lang), PAL.glow, { font: 'title', room: 420 });

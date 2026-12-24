@@ -10,7 +10,8 @@
     1440,
     2560
    ],
-   "prompt": "Cut-away view, upright: upper half the inside of a tiny wooden fishing hut on a frozen lake at night (plank wall, small window right with night sky and two far huts, a shelf with a radio), then a slab of ice exactly between 46 and 55 percent of the height, below it black-blue water growing darker. No person, no lamp, no hole: the game cuts it."
+   "prompt": "Cut-away view, upright: upper half the inside of a tiny wooden fishing hut on a frozen lake at night (plank wall, small window right with night sky and two far huts, a shelf with a radio), then a slab of ice exactly between 46 and 55 percent of the height, below it black-blue water growing darker. No person, no lamp, no hole: the game cuts it.",
+   "transparent": false
   },
   {
    "name": "outside",
@@ -19,7 +20,8 @@
     1440,
     2560
    ],
-   "prompt": "Upright: starry winter night, soft hills, a snow edge at 40 percent of the height, everything below is deep water growing black. Empty."
+   "prompt": "Upright: starry winter night, soft hills, a snow edge at 40 percent of the height, everything below is deep water growing black. Empty.",
+   "transparent": false
   },
   {
    "name": "keeper.sit",
@@ -39,7 +41,9 @@
     608
    ],
    "prompt": "A small person in a red fur-rimmed hooded coat, dark trousers, brown boots, seen from the right side, on a wooden crate: pulls the rod up, hands before the face. Size, place and crate the same in all pictures. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "keeper.sit",
+   "refUse": "cast"
   },
   {
    "name": "keeper.pull1",
@@ -49,7 +53,9 @@
     608
    ],
    "prompt": "A small person in a red fur-rimmed hooded coat, dark trousers, brown boots, seen from the right side, on a wooden crate: the same, hands a little lower. Size, place and crate the same in all pictures. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "keeper.sit",
+   "refUse": "cast"
   },
   {
    "name": "keeper.saw0",
@@ -59,7 +65,9 @@
     608
    ],
    "prompt": "A small person in a red fur-rimmed hooded coat, dark trousers, brown boots, seen from the right side, on a wooden crate: kneels and pushes a long saw down, hands forward. Size, place and crate the same in all pictures. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "keeper.sit",
+   "refUse": "cast"
   },
   {
    "name": "keeper.saw1",
@@ -69,7 +77,9 @@
     608
    ],
    "prompt": "A small person in a red fur-rimmed hooded coat, dark trousers, brown boots, seen from the right side, on a wooden crate: the same, hands lower. Size, place and crate the same in all pictures. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "keeper.sit",
+   "refUse": "cast"
   },
   {
    "name": "keeper.pour",
@@ -79,7 +89,9 @@
     608
    ],
    "prompt": "A small person in a red fur-rimmed hooded coat, dark trousers, brown boots, seen from the right side, on a wooden crate: holds both hands forward and high, tipping a pail (a picture of its own). Size, place and crate the same in all pictures. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "keeper.sit",
+   "refUse": "cast"
   },
   {
    "name": "keeper.store",
@@ -89,7 +101,9 @@
     608
    ],
    "prompt": "A small person in a red fur-rimmed hooded coat, dark trousers, brown boots, seen from the right side, on a wooden crate: bends forward, hands low. Size, place and crate the same in all pictures. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "keeper.sit",
+   "refUse": "cast"
   },
   {
    "name": "keeper.fear",
@@ -99,7 +113,9 @@
     608
    ],
    "prompt": "A small person in a red fur-rimmed hooded coat, dark trousers, brown boots, seen from the right side, on a wooden crate: leans back, eyes wide open, a hand before the mouth. Size, place and crate the same in all pictures. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "keeper.sit",
+   "refUse": "cast"
   },
   {
    "name": "guest.0",
@@ -249,7 +265,9 @@
     192
    ],
    "prompt": "The same pail, empty. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "pail",
+   "refUse": "same"
   },
   {
    "name": "tub0",
@@ -269,7 +287,9 @@
     272
    ],
    "prompt": "The same tub with a few fish tails looking out. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "tub0",
+   "refUse": "same"
   },
   {
    "name": "tub2",
@@ -279,7 +299,9 @@
     272
    ],
    "prompt": "The same tub full of fish. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "tub0",
+   "refUse": "same"
   },
   {
    "name": "lantern1",
@@ -299,7 +321,9 @@
     320
    ],
    "prompt": "The same lantern, out, dark glass. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "lantern1",
+   "refUse": "same"
   },
   {
    "name": "float",
@@ -369,7 +393,9 @@
     224
    ],
    "prompt": "The same hut, window dark. Only this one thing, nothing behind it.",
-   "transparent": true
+   "transparent": true,
+   "ref": "hut",
+   "refUse": "same"
   },
   {
    "name": "hand",
@@ -490,6 +516,16 @@
    ],
    "prompt": "A glowing round bait with a hook, small icon. Only this one thing, nothing behind it.",
    "transparent": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "Cut through a hut on a frozen lake at night: above, a small person in a red fur-rimmed coat sits on a crate and leans back in fright under a lantern; in the middle a hole in the ice, and up through it comes a pale, long, quiet face with black eyes and wet hair, just as wide as the hole. At the right a tub of fish. Dark blue water below. Uneasy, no blood, no teeth."
   }
  ]
 }
