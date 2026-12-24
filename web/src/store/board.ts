@@ -13,10 +13,9 @@ interface Boards {
   /** Whether a generation goes from step to step by itself. Off: the creator confirms each step. */
   auto: boolean;
   setAuto: (auto: boolean) => void;
-  /** What the creator chose last on the start page: the professional models for pictures and for sounds. On unless switched off. */
-  pictures: boolean;
-  sound: boolean;
-  setChoice: (choice: { pictures?: boolean; sound?: boolean }) => void;
+  /** Whether the list of requests stands open beside the canvas. */
+  chat: boolean;
+  setChat: (chat: boolean) => void;
 }
 
 export const useBoards = create<Boards>()(
@@ -25,13 +24,11 @@ export const useBoards = create<Boards>()(
       places: {},
       auto: true,
       setAuto: (auto) => set({ auto }),
-      pictures: true,
-      sound: true,
-      setChoice: (choice) => set(choice),
+      chat: true,
+      setChat: (chat) => set({ chat }),
       put: (canvas, moved) => set((s) => ({ places: { ...s.places, [canvas]: { ...s.places[canvas], ...moved } } })),
       tidy: (canvas) => set((s) => { const { [canvas]: _gone, ...rest } = s.places; return { places: rest }; }),
     }),
-    // Version 2: both professional models are on by default; what an earlier version kept as "off" was never chosen.
-    { name: 'nendory.boards', version: 2, migrate: (kept) => ({ ...(kept as Boards), pictures: true, sound: true }) },
+    { name: 'nendory.boards' },
   ),
 );

@@ -61,7 +61,6 @@ export function errorText(e: unknown, t: T): string {
     case 'friends_full': return t('api.yourFriendsListIs');
     case 'no_request': return t('api.thisRequestIsNo');
     case 'busy': return t('board.waitForThisRun');
-    case 'no_pictures': return t('board.picturesOff');
     case 'internal': return t('api.somethingWentWrongOn');
     default: return e.message;
   }

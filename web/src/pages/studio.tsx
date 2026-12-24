@@ -48,11 +48,8 @@ const IDEAS: Key[] = ['studio.ideaFox', 'studio.ideaCafe', 'studio.ideaMeteors',
 export function CreatePage() {
   const t = useT();
   const { reload, me } = useSession();
-  const estimate = useApi<{ lowMicro: number; highMicro: number; measured: number; choices?: { soundService: boolean; picturesLowMicro: number; picturesHighMicro: number } }>('/studio/estimate').data;
-  const { pictures: withPictures, sound: withSound, setChoice } = useBoards();
-  // No professional sound model may be connected yet; the choice is kept and the page says what happens meanwhile.
-  const soundService = estimate?.choices?.soundService === true;
-  const cost = estimate && { low: estimate.lowMicro + (withPictures ? estimate.choices?.picturesLowMicro ?? 0 : 0), high: estimate.highMicro + (withPictures ? estimate.choices?.picturesHighMicro ?? 0 : 0) };
+  const estimate = useApi<{ lowMicro: number; highMicro: number; measured: number }>('/studio/estimate').data;
+  const cost = estimate && { low: estimate.lowMicro, high: estimate.highMicro };
   const [asking, setAsking] = useState(false);
   // A sentence typed on the home page waits here, once.
   const [idea, setIdea] = useState(() => { try { const kept = sessionStorage.getItem('mw.idea') ?? ''; sessionStorage.removeItem('mw.idea'); return kept; } catch { return ''; } });
@@ -69,7 +66,7 @@ export function CreatePage() {
   const start = async () => {
     setBusy(true);
     try {
-      const made = await api<{ id: string; job: number }>('/studio/games', { idea: idea.trim(), category, tags, orientation, auto: useBoards.getState().auto, pictures: withPictures, sound: withSound });
+      const made = await api<{ id: string; job: number }>('/studio/games', { idea: idea.trim(), category, tags, orientation, auto: useBoards.getState().auto });
       setAsking(false);
       reload();
       // Straight to the game's workbench, where every step can be watched.
@@ -96,23 +93,12 @@ export function CreatePage() {
           <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1"><span className="font-medium">{t('common.tags')}</span><span className="text-[13px] text-dim">{t('studio.tagsHint')}</span></div>
           <TagPicker value={tags} max={MAX_TAGS} disabled={locked} onChange={setTags} />
         </div>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2" data-choices>
-          <div className="rounded-xl border border-line p-3 sm:p-4" data-choice="pictures">
-            <Switch on={withPictures} onChange={(on) => setChoice({ pictures: on })} disabled={locked} label={t('studio.usePictureModel')} />
-            <p className="mt-2 text-[13px] text-dim">{t(withPictures ? 'studio.usePictureModelOn' : 'studio.usePictureModelOff')}</p>
-          </div>
-          <div className="rounded-xl border border-line p-3 sm:p-4" data-choice="sound">
-            <Switch on={withSound} onChange={(on) => setChoice({ sound: on })} disabled={locked} label={t('studio.useSoundModel')} />
-            <p className="mt-2 text-[13px] text-dim">{t(withSound ? 'studio.useSoundModelOn' : 'studio.useSoundModelOff')}</p>
-            {withSound && estimate && !soundService && <p className="mt-1 text-[13px] text-mute" data-sound-note>{t('studio.soundNotConnected')}</p>}
-          </div>
-        </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-2">
             <Select value={category} onChange={setCategory} label={t('studio.type')} className="w-56" options={CATEGORIES.map((c) => ({ value: c, label: categoryName(c, t) }))} />
-            <Select value={orientation} onChange={setOrientation} label={t('studio.screen')} className="w-48" options={[
-              { value: 'portrait', label: t('common.portrait') },
-              { value: 'landscape', label: t('common.landscape') },
+            <Select value={orientation} onChange={setOrientation} label={t('studio.screen')} className="w-72" options={[
+              { value: 'portrait', label: t('studio.ratioPortrait') },
+              { value: 'landscape', label: t('studio.ratioLandscape') },
             ]} />
           </div>
           <div className="flex items-center gap-3">
@@ -134,9 +120,9 @@ export function CreatePage() {
             {([
               [t('studio.confirmIdea'), <span className="whitespace-pre-wrap break-words">{idea.trim()}</span>],
               [t('studio.type'), categoryName(CATEGORIES.find((c) => c === category) ?? 'casual', t)],
-              [t('studio.screen'), t(orientation === 'landscape' ? 'common.landscape' : 'common.portrait')],
-              [t('studio.confirmPictures'), t(withPictures ? 'studio.modelPro' : 'studio.modelCode')],
-              [t('studio.confirmSound'), t(!withSound ? 'studio.modelSynth' : soundService ? 'studio.modelPro' : 'studio.modelProSoon')],
+              [t('studio.screen'), t(orientation === 'landscape' ? 'studio.ratioLandscape' : 'studio.ratioPortrait')],
+              [t('studio.confirmPictures'), t('studio.modelPro')],
+              [t('studio.confirmSound'), t('studio.modelSynth')],
               [t('studio.confirmCost'), cost ? t('studio.confirmCostRange', { low: usd(cost.low), high: usd(cost.high) }) : t('studio.theCostIsTaken')],
               [t('studio.confirmCredit'), usd(me?.creditMicro ?? 0)],
             ] as [string, ReactNode][]).map(([name, value]) => (
