@@ -6,19 +6,23 @@
 |---|---|---|---|
 | `site/` | sparenets-game-site | 网站页面（`web/dist`）和接口（`server/app.ts`），上线前要输密码 | nendory.com |
 | `play/` | sparenets-game-play | 运行游戏，联机房间（`/net/`），给游戏的广告设置（`config.json`）；不带登录和付款 | 买域名之前用免费的 workers.dev 地址 |
-| `builder/` | sparenets-game-builder | 从队列取任务，在容器里编译游戏 | 没有对外地址 |
+| `builder/` | sparenets-game-builder | 生成服务：在容器里跑完整的生成流程（`gen/`），包括编译 | 没有对外地址 |
 
-用到的资源：R2 桶 `game-projects`（私有，工程文件）、`game-builds`（编译好的游戏），队列 `game-jobs`，D1 数据库 `game-db`。
+用到的资源：R2 桶 `game-projects`（私有，工作台里每个游戏的工程文件）、`game-builds`（编译好的游戏），D1 数据库 `game-db`。
 
 ## 数据怎么放
 
-- `game-projects/blobs/<sha256>`：文件内容，相同内容只存一份。
-- `game-projects/games/<游戏>/<版本>.json`：这个版本由哪些文件组成，`{ "files": { "main.ts": "<sha256>", "assets/a.png": "<sha256>" } }`。
-- `game-projects/games/<游戏>/<版本>.build.json`：编译状态。`state` 是 `building`、`ready` 或 `failed`；`seconds` 是用掉的容器秒数，扣费用；`fault` 说明失败原因在游戏代码（`game`）还是我们这边（`service`）。
+- `game-projects/studio/<游戏>/<路径>`：一个工作台游戏的全部文件，`.gen/` 里是生成过程的记录。
 - `game-builds/<游戏>/<版本>/…`：编译结果，写好后不再改。
 - `game-builds/<游戏>/current`：内容是现在发布的版本号。发布和回退只改这一个文件。
 
-网站要编译一个版本：先存好前两项，再往队列 `game-jobs` 发 `{ "game": "...", "version": "..." }`。游戏和版本名只能用小写字母、数字和 `-`。
+## 生成服务
+
+1. 网站把任务写进 D1 的 `jobs`，再叫醒 `builder`（service binding，没有公网地址）。另外每 5 分钟检查一次有没有漏掉的任务。
+2. `builder` 启动一个容器，运行 `gen/hosted.ts`，把排队的任务一个个做完。约 90 秒没有新任务，容器自己退出，不再计费。同时只有一个容器。
+3. 容器没有外网，也没有任何密钥。它只能访问三个内部地址，都由 `builder/src/index.ts` 回答：`gen.internal`（数据库和两个桶）、`anthropic.internal`、`openai.internal`（转给模型服务，密钥在这一步才加上）。
+
+容器放在北美，因为模型服务会拒绝来自亚洲部分地区的请求。没有 `ANTHROPIC_API_KEY` 时任务一直排队；没有 `OPENAI_API_KEY` 时游戏用图形画，不生成图片。
 
 ## 联机房间
 
@@ -36,7 +40,7 @@
 cd deploy && npm install
 npm run check
 npm test               # 网站、游戏运行和联机；要先在 web/ 里 npm run build
-npm run test:builder   # 编译服务；要先启动 Docker
+npm run test:builder   # 生成服务，用不花钱的替身模型；要先启动 Docker
 ```
 
 ## 发布网站和游戏
@@ -57,26 +61,23 @@ cd deploy && node release.mjs
 
 本机编译好的游戏（`dist/<游戏>`）用 `node upload.mjs <游戏>` 上线，全部传完才切换到新版本。脚本、模型、WAV 等文件先压缩好再上传，因为 Cloudflare 不会自动压缩 `.bin` 和 `.wav`。
 
-## 发布编译服务
+## 发布生成服务
 
-需要 Workers Paid 和 Docker，网站接上生成功能之前用不到：
+需要 Workers Paid，本机要启动 Docker：
 
 ```
-npx wrangler r2 bucket create game-projects
-npx wrangler queues create game-jobs
-(cd builder && npx wrangler deploy)
+node release.mjs --site --builder
 ```
 
-引擎（`engine/`）或 `tools/build.mjs` 改了以后，要重新发布 `builder/`，线上编译才会用新版本。
+第一次发布之后，在 `deploy/builder` 里放密钥：`wrangler secret put ANTHROPIC_API_KEY` 和 `wrangler secret put OPENAI_API_KEY`。
+
+`engine/`、`gen/`、`prompts/`、`server/` 或 `tools/build.mjs` 改了以后，要加 `--builder` 重新发布，线上生成才会用新版本。正在做的任务最多有 30 分钟时间做完。
 
 ## 还没定或没做的
 
 - 发布时会自动给线上已有的表补上 `schema.sql` 里新增的列和新表（`shared/migrate.mjs`）。改名、删除或修改已有的列不会处理，要另外写步骤。
 - 银行卡充值：在 `deploy/site` 里用 `wrangler secret put` 放 `STRIPE_KEY`（Stripe 的 secret key）和 `STRIPE_NOTICE_SECRET`（webhook 签名密钥）后开通，不放就显示“尚未开通”。通知地址 `https://nendory.com/api/pay/notice`；密码保护打开时 Stripe 的通知进不来，充值要等作者从付款页回到网站时才到账。
-- 生成任务（`gen/worker.ts`）的线上运行：需要 Workers Paid，还没做。
 - 素材上传：接口还没有。头像存在 D1 里，不需要 R2。
-- 线上第一个管理员：登录一次以后，要在 D1 里把他的 `role` 改成 `admin`。
-
+- 线上管理员：`server/config.ts` 的 `SUPER_ADMINS` 里的账号，登录后自动成为超级管理员。
 - 游戏运行域名：买好以后在 `play/wrangler.jsonc` 加 `routes`，把 `workers_dev` 改成 `false`。
-- 网站还不能发起编译：接上生成功能时，在 `site/wrangler.jsonc` 加上桶 `game-projects` 和队列 `game-jobs`。
 - 游戏运行地址没有密码：浏览器不允许在内嵌页面里弹密码框。不能被搜索引擎收录，也只能嵌在我们的网站里，但知道地址的人可以直接打开。

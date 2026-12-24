@@ -13,6 +13,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COLUMNS, missingColumns } from '../shared/migrate.mjs';
 import { relay } from '../../server/relay.ts';
+import { MOVED_FIRST, OLD_INDEXES, OLD_TABLES, renames } from '../../server/tables.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const wrangler = join(root, 'node_modules', '.bin', 'wrangler');
@@ -144,20 +145,28 @@ try {
     const back = spawnSync(process.execPath, [join(root, 'upload.mjs'), 'demo', '--version', 'v2', ...twice.slice(1)], { env, encoding: 'utf8' });
     assert.equal(back.status, 0, back.stdout + back.stderr);
   });
-  await test('database: new columns are added to tables that are there already', async () => {
+  await test('database: tables get their new names, columns that came later are added, the data stays', async () => {
     const schema = readFileSync(join(root, '..', 'server', 'schema.sql'), 'utf8');
-    // A database from before two of today's columns and one table.
-    const old = schema.replace(/^ *markup_percent integer,$/m, '').replace(/^ *tags +text not null default '',$/m, '').replace(/create table if not exists topups[^;]*;/, '').replace(/create index if not exists topups_user[^;]*;/, '');
+    // A database from before the names began with game_, two of today's columns and one table.
+    const now = schema.replace(/^ *markup_percent integer,$/m, '').replace(/^ *tags +text not null default '',$/m, '').replace(/create table if not exists game_topups[^;]*;/, '').replace(/create index if not exists game_topups_user[^;]*;/, '');
+    const old = [...MOVED_FIRST.map(([was, is]) => [is, `!${was}`]), ...OLD_TABLES.map((t) => [`game_${t}`, t]), ...OLD_INDEXES.map((t) => [`game_${t}`, t])]
+      .reduce((text, [is, was]) => text.replace(new RegExp(`(?<![!\\w])${is}\\b`, 'g'), was), now).replaceAll('!', '');
     const file = join(state, 'old.sql'), more = join(state, 'more.sql');
-    writeFileSync(file, old);
+    writeFileSync(file, `${old}\ninsert into users(id, email, name, created_at) values ('u1', 'a@test.local', 'Aki', '2026-01-01');`);
     run('site', 'd1', 'execute', 'game-db', '--file', file, '--yes');
     const columns = () => { const t = run('site', 'd1', 'execute', 'game-db', '--json', '--command', COLUMNS); return JSON.parse(t.slice(t.indexOf('[')))[0].results; };
+    const steps = () => renames([...new Set(columns().map((c) => c.t))]);
+    writeFileSync(more, steps().map((line) => line + ';').join('\n'));
+    run('site', 'd1', 'execute', 'game-db', '--file', more, '--yes');
+    assert.deepEqual(steps(), []);
     const added = missingColumns(schema, columns());
-    assert.deepEqual(added, ['alter table users add column markup_percent INTEGER;', "alter table games add column tags TEXT not null default '';"]);
+    assert.deepEqual(added, ['alter table game_users add column markup_percent INTEGER;', "alter table game_games add column tags TEXT not null default '';"]);
     writeFileSync(more, added.join('\n'));
     run('site', 'd1', 'execute', 'game-db', '--file', more, '--yes');
     run('site', 'd1', 'execute', 'game-db', '--file', '../../server/schema.sql', '--yes');
     assert.deepEqual(missingColumns(schema, columns()), []);
+    assert.deepEqual([...new Set(columns().map((c) => c.t))].filter((t) => !t.startsWith('game_') && t !== 'd1_migrations'), []);
+    assert.match(run('site', 'd1', 'execute', 'game-db', '--json', '--command', 'select email from game_users'), /a@test\.local/);
   });
   // One after another: they share one state folder, and two that start at once can lock each other out.
   const play = await start('play', 18801, { CONFIG: '{"ads":{"provider":"adsense","frequency":"120s"}}' });

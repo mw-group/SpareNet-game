@@ -1,6 +1,14 @@
 *
+!package.json
+!package-lock.json
 !tools/setup-cocos.mjs
 !tools/build.mjs
+!tools/engine-state.mjs
+!tools/fonts.mjs
+!tools/shrink.mjs
+!tools/manual.mjs
 !engine
-!examples/jump.ts
-!deploy/builder/container/server.mjs
+!examples
+!server
+!prompts
+!gen

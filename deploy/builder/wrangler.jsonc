@@ -1,4 +1,4 @@
-// Game build service: takes jobs from a queue, builds in a container, writes the result to R2.
+// Generation service: one container runs the whole pipeline (models, type check, Cocos build), one job after the other.
 {
   "$schema": "../node_modules/wrangler/config-schema.json",
   "name": "sparenets-game-builder",
@@ -13,8 +13,12 @@
       "image": "./Dockerfile",
       "image_build_context": "../..",
       "instance_type": "standard-2",
-      // Upper limit on containers running (and costing money) at the same time.
-      "max_instances": 3
+      // Jobs run one after the other; a second container would take the first one's running job for a lost one.
+      "max_instances": 1,
+      // The model providers refuse requests from some places in Asia.
+      "constraints": { "regions": ["ENAM", "WNAM"] },
+      // A new image waits this many seconds for a running job to finish.
+      "rollout_active_grace_period": 1800
     }
   ],
   "durable_objects": { "bindings": [{ "name": "BUILDER", "class_name": "Builder" }] },
@@ -23,7 +27,8 @@
     { "binding": "PROJECTS", "bucket_name": "game-projects" },
     { "binding": "BUILDS", "bucket_name": "game-builds" }
   ],
-  "queues": {
-    "consumers": [{ "queue": "game-jobs", "max_batch_size": 1, "max_batch_timeout": 0, "max_retries": 2, "max_concurrency": 3 }]
-  }
+  // The same database as site/wrangler.jsonc.
+  "d1_databases": [{ "binding": "DB", "database_name": "game-db", "database_id": "17cb6adf-bef9-408e-ae27-1a5f9f63b711" }],
+  // The website wakes the container itself; this finds jobs whose call was lost or whose container died.
+  "triggers": { "crons": ["*/5 * * * *"] }
 }

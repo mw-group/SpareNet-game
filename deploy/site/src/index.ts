@@ -1,14 +1,20 @@
 // Entry of the website Worker: password gate, then the API, then the pages.
+import { studioFrom } from '../../../gen/api';
 import { handle } from '../../../server/app';
 import { supabaseAccounts } from '../../../server/accounts';
 import { ACCOUNTS } from '../../../server/config';
 import { stripePay } from '../../../server/stripe';
-import { openD1 } from './d1';
+import { openD1 } from '../../shared/d1';
+import { fileStore } from '../../shared/store';
 import { gate, type GateEnv } from './gate';
 
 interface Env extends GateEnv {
   ASSETS: Fetcher;
   DB: D1Database;
+  /** What the generation keeps for each studio game: studio/<game>/<path>. */
+  PROJECTS: R2Bucket;
+  /** The generation service (builder/src/index.ts, class Wake). */
+  BUILDER: { wake(): Promise<void> };
   /** Stripe's secret API key. Without it card payments are not open. */
   STRIPE_KEY?: string;
   /** The signing secret of the notice address /api/pay/notice. */
@@ -16,7 +22,7 @@ interface Env extends GateEnv {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const refused = await gate(req, env);
     if (refused) return refused;
     if (!new URL(req.url).pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
@@ -27,6 +33,9 @@ export default {
       accounts: ACCOUNTS,
       verifyAccount: supabaseAccounts(ACCOUNTS.url, ACCOUNTS.key),
       country: (r) => (r.cf?.country as string | undefined) ?? null,
+      ...studioFrom(fileStore(env.PROJECTS)),
+      // A lost call does no harm: the service looks for waiting jobs by itself every five minutes.
+      wake: () => ctx.waitUntil(env.BUILDER.wake().catch((e) => console.error('the generation service was not woken:', e))),
       pay: payKey ? stripePay(() => payKey, noticeSecret ? () => noticeSecret : undefined) : undefined,
     });
   },

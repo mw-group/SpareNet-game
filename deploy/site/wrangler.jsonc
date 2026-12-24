@@ -17,6 +17,9 @@
   },
   // release.mjs adds the database_id after it has created the database.
   "d1_databases": [{ "binding": "DB", "database_name": "game-db", "database_id": "17cb6adf-bef9-408e-ae27-1a5f9f63b711" }],
+  "r2_buckets": [{ "binding": "PROJECTS", "bucket_name": "game-projects" }],
+  // The generation service must be published first (builder/).
+  "services": [{ "binding": "BUILDER", "service": "sparenets-game-builder", "entrypoint": "Wake" }],
   "vars": {
     // "on": visitors must enter GATE_USER / GATE_PASS (both are secrets). "off": the site is public.
     "GATE": "on"

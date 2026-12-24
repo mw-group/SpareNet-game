@@ -2,6 +2,8 @@
 //
 //   node release.mjs            everything: storage, database, website, games
 //   node release.mjs --site     without the games
+//   --builder in addition       also the generation service (builder/); needs Docker running. Do this after a change
+//                               of engine/, gen/, prompts/, server/ or tools/build.mjs, and once before the first release
 //
 // Advertising is taken from web/.env.local (see web/.env.example): the website, the games and ads.txt
 // all follow it. Games are built only when their files or the engine changed since the last build, and
@@ -9,7 +11,7 @@
 //
 // Uses the Cloudflare login of wrangler on this computer. The website stays closed (503) until
 // its user name and password are set. This script asks for them when it runs in a terminal, and
-// otherwise says how to set them; wrangler sends them straight to Cloudflare, they are never stored here. The build service (builder/) is not part of this.
+// otherwise says how to set them; wrangler sends them straight to Cloudflare, they are never stored here.
 
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -20,6 +22,7 @@ import { engineState } from '../tools/engine-state.mjs';
 import { COLUMNS, missingColumns } from './shared/migrate.mjs';
 import { WRANGLER } from './shared/wrangler.mjs';
 import { seed } from '../server/seed.ts';
+import { renames } from '../server/tables.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
@@ -27,7 +30,7 @@ const siteDir = join(here, 'site');
 const SITE = 'https://nendory.com';
 // The launch games are the ones the seed puts into the database.
 const GAMES = [];
-await seed({ run: async (sql, id) => { if (/into games\b/.test(sql)) GAMES.push(id); return 1; } });
+await seed({ run: async (sql, id) => { if (/into game_games\b/.test(sql)) GAMES.push(id); return 1; } });
 const folder = (game) => ['games', 'games/subgame'].map((d) => join(root, d, game)).find((d) => existsSync(join(d, 'main.ts')));
 
 /** The newest change among a game's own files; hidden folders and Python caches do not count. */
@@ -75,10 +78,39 @@ if (accounts.length !== 1 && !process.env.CLOUDFLARE_ACCOUNT_ID) {
 }
 console.log(`account: ${accounts.find((a) => a.id === process.env.CLOUDFLARE_ACCOUNT_ID)?.name ?? accounts[0]?.name}`);
 
-say('storage for the games (R2 bucket game-builds)');
-const bucket = wrangler(['r2', 'bucket', 'create', 'game-builds'], { may: true });
-if (!bucket.ok && !/already exists|10004/i.test(bucket.out)) fail(`the bucket was not created:\n${bucket.out}`);
+say('storage for the games (R2 buckets game-builds and game-projects)');
+for (const name of ['game-builds', 'game-projects']) {
+  const bucket = wrangler(['r2', 'bucket', 'create', name], { may: true });
+  if (!bucket.ok && !/already exists|10004/i.test(bucket.out)) fail(`the bucket ${name} was not created:\n${bucket.out}`);
+}
 
+// Read by Vite itself, so that games and website can never disagree about the settings.
+const { loadEnv } = await import(pathToFileURL(join(root, 'web', 'node_modules', 'vite', 'dist', 'node', 'index.js')).href);
+const ad = loadEnv('production', join(root, 'web'), 'VITE_AD');
+const adsense = ad.VITE_AD_PROVIDER === 'adsense' && /^ca-pub-\d{6,20}$/.test(ad.VITE_ADSENSE_CLIENT ?? '');
+const gameConfig = adsense ? { ads: { provider: 'adsense', client: ad.VITE_ADSENSE_CLIENT, test: ad.VITE_AD_TEST === 'on', frequency: ad.VITE_AD_FREQUENCY || '120s' } } : {};
+
+say('address for playing games');
+console.log(adsense ? `advertising: AdSense ${ad.VITE_ADSENSE_CLIENT}${ad.VITE_AD_TEST === 'on' ? ', test ads' : ''}` : 'advertising: none');
+const play = /https:\/\/sparenets-game-play\.[a-z0-9.-]+\.workers\.dev/.exec(wrangler(['deploy', '--var', `CONFIG:${JSON.stringify(gameConfig)}`], { cwd: join(here, 'play') }).out)?.[0];
+if (!play) fail('wrangler did not print the workers.dev address of sparenets-game-play.');
+console.log(play);
+
+// Before the website, which is bound to it.
+if (process.argv.includes('--builder')) {
+  say('generation service (the first image takes 10 to 20 minutes)');
+  if (!run('docker', ['info'], { may: true }).ok) fail('Docker is not running. Start it and run this again.');
+  wrangler(['deploy'], { cwd: join(here, 'builder') });
+  const known = wrangler(['secret', 'list', '--format', 'json'], { cwd: join(here, 'builder') }).text;
+  for (const name of ['ANTHROPIC_API_KEY', 'OPENAI_API_KEY']) if (!known.includes(`"${name}"`)) console.log(`not set yet: run "wrangler secret put ${name}" in deploy/builder`);
+}
+
+say('website');
+run('npm', ['run', 'build'], { cwd: join(root, 'web'), env: { VITE_PLAY_ORIGIN: play, VITE_SITE_NAME: 'Nendory' } });
+// Names the companies allowed to sell advertising on this address. The last field is Google's own fixed id.
+if (adsense) writeFileSync(join(root, 'web', 'dist', 'ads.txt'), `google.com, ${ad.VITE_ADSENSE_CLIENT.slice(3)}, DIRECT, f08c47fec0942fa0\n`);
+
+// As late as possible: between new names in the database and the new website the old website finds no tables.
 say('database (D1 game-db)');
 const findDb = () => { const t = wrangler(['d1', 'list', '--json']).text; return JSON.parse(t.slice(t.indexOf('['))).find((d) => d.name === 'game-db')?.uuid; };
 if (!findDb()) wrangler(['d1', 'create', 'game-db', '--location', 'apac']);
@@ -93,30 +125,27 @@ const temp = mkdtempSync(join(tmpdir(), 'game-release-'));
 const seedFile = join(temp, 'seed.sql');
 writeFileSync(seedFile, run(process.execPath, [join(here, 'seed-sql.mjs')]).text);
 const schemaFile = join(root, 'server', 'schema.sql');
-const asked = wrangler(['d1', 'execute', 'game-db', '--remote', '--yes', '--json', '--command', COLUMNS], { cwd: siteDir }).text;
+const online = () => { const t = wrangler(['d1', 'execute', 'game-db', '--remote', '--yes', '--json', '--command', COLUMNS], { cwd: siteDir }).text; return JSON.parse(t.slice(t.indexOf('[')))[0].results; };
+let there = online();
+const renamed = renames([...new Set(there.map((row) => row.t))]);
+if (renamed.length) {
+  // Kept beside the builds, outside git: it holds the accounts.
+  const copy = join(root, '.work', `game-db-${new Date().toISOString().replace(/[:.]/g, '-')}.sql`);
+  wrangler(['d1', 'export', 'game-db', '--remote', '--output', copy], { cwd: siteDir });
+  if (!statSync(copy).size) fail('the copy of the database is empty; nothing was changed.');
+  console.log(`tables get their new names (${renamed.length} steps); a copy from before is in ${copy}`);
+  const file = join(temp, 'renames.sql');
+  writeFileSync(file, renamed.map((line) => line + ';').join('\n'));
+  wrangler(['d1', 'execute', 'game-db', '--remote', '--yes', '--file', file], { cwd: siteDir });
+  there = online();
+}
 const columnFile = join(temp, 'columns.sql');
-const added = missingColumns(readFileSync(schemaFile, 'utf8'), JSON.parse(asked.slice(asked.indexOf('[')))[0].results);
+const added = missingColumns(readFileSync(schemaFile, 'utf8'), there);
 if (added.length) { console.log(added.join('\n')); writeFileSync(columnFile, added.join('\n')); }
 // Columns first: an index in the schema may already use a new one.
 for (const file of [...(added.length ? [columnFile] : []), schemaFile, seedFile]) wrangler(['d1', 'execute', 'game-db', '--remote', '--yes', '--file', file], { cwd: siteDir });
 rmSync(temp, { recursive: true });
 
-// Read by Vite itself, so that games and website can never disagree about the settings.
-const { loadEnv } = await import(pathToFileURL(join(root, 'web', 'node_modules', 'vite', 'dist', 'node', 'index.js')).href);
-const ad = loadEnv('production', join(root, 'web'), 'VITE_AD');
-const adsense = ad.VITE_AD_PROVIDER === 'adsense' && /^ca-pub-\d{6,20}$/.test(ad.VITE_ADSENSE_CLIENT ?? '');
-const gameConfig = adsense ? { ads: { provider: 'adsense', client: ad.VITE_ADSENSE_CLIENT, test: ad.VITE_AD_TEST === 'on', frequency: ad.VITE_AD_FREQUENCY || '120s' } } : {};
-
-say('address for playing games');
-console.log(adsense ? `advertising: AdSense ${ad.VITE_ADSENSE_CLIENT}${ad.VITE_AD_TEST === 'on' ? ', test ads' : ''}` : 'advertising: none');
-const play = /https:\/\/sparenets-game-play\.[a-z0-9.-]+\.workers\.dev/.exec(wrangler(['deploy', '--var', `CONFIG:${JSON.stringify(gameConfig)}`], { cwd: join(here, 'play') }).out)?.[0];
-if (!play) fail('wrangler did not print the workers.dev address of sparenets-game-play.');
-console.log(play);
-
-say('website');
-run('npm', ['run', 'build'], { cwd: join(root, 'web'), env: { VITE_PLAY_ORIGIN: play, VITE_SITE_NAME: 'Nendory' } });
-// Names the companies allowed to sell advertising on this address. The last field is Google's own fixed id.
-if (adsense) writeFileSync(join(root, 'web', 'dist', 'ads.txt'), `google.com, ${ad.VITE_ADSENSE_CLIENT.slice(3)}, DIRECT, f08c47fec0942fa0\n`);
 wrangler(['deploy'], { cwd: siteDir });
 
 const listed = wrangler(['secret', 'list', '--format', 'json'], { cwd: siteDir }).text;
