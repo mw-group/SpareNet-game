@@ -1,0 +1,374 @@
+{
+ "style": "Realistic painted game picture, seen from the front and a little from above, soft daylight from the upper left, wet natural surfaces, calm muted colours (moss green, stone grey, fresh bamboo yellow-green, cream), no outline, no text, no logo, no border.",
+ "items": [
+  {
+   "name": "pipe",
+   "file": "assets/pipe.png",
+   "size": [
+    300,
+    140
+   ],
+   "prompt": "A thin fresh bamboo water spout lying almost level, coming from the left, its open cut end at the right pointing slightly down, dark inside. Only this object, no people, no scenery."
+  },
+  {
+   "name": "legs",
+   "file": "assets/legs.png",
+   "size": [
+    140,
+    148
+   ],
+   "prompt": "A small stand of two short dry bamboo posts tied with one dark cross stick, a soft shadow at its feet. Only this object, no people, no scenery."
+  },
+  {
+   "name": "knock",
+   "file": "assets/knock.png",
+   "size": [
+    128,
+    88
+   ],
+   "prompt": "A flat grey river stone with a little moss, a soft shadow below. Only this object, no people, no scenery."
+  },
+  {
+   "name": "split",
+   "file": "assets/split.png",
+   "size": [
+    248,
+    176
+   ],
+   "prompt": "A wedge-shaped grey stone like a small roof, two carved runnels with water running down to the left and to the right from its top; the left runnel ends a little lower. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bowl",
+   "file": "assets/bowl.png",
+   "size": [
+    232,
+    140
+   ],
+   "prompt": "A round old stone water basin seen from the front and slightly above, dark clear water inside with one soft reflection, moss at its foot. Only this object, no people, no scenery."
+  },
+  {
+   "name": "gutter",
+   "file": "assets/gutter.png",
+   "size": [
+    240,
+    40
+   ],
+   "prompt": "A thin half bamboo channel lying exactly level, seen from the side, its light cut edge on top. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spot-shut",
+   "file": "assets/spot-shut.png",
+   "size": [
+    192,
+    140
+   ],
+   "prompt": "A plain mossy grey stone, dull, seen from above at an angle, a soft shadow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spot-open",
+   "file": "assets/spot-open.png",
+   "size": [
+    220,
+    200
+   ],
+   "prompt": "A light grey stone with a small empty hollow on top, seen from above at an angle, a soft shadow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spot-done",
+   "file": "assets/spot-done.png",
+   "size": [
+    232,
+    200
+   ],
+   "prompt": "A tiny garden corner on a cushion of thick green moss: a small stone basin with water and a small bamboo tube tipping into it, seen from above at an angle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "koi",
+   "file": "assets/koi.png",
+   "size": [
+    140,
+    68
+   ],
+   "prompt": "One white and orange carp seen from straight above, swimming to the right. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lantern",
+   "file": "assets/lantern.png",
+   "size": [
+    180,
+    260
+   ],
+   "prompt": "An old grey Japanese stone lantern with warm light in its window, seen from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "guest0",
+   "file": "assets/guest0.png",
+   "size": [
+    240,
+    300
+   ],
+   "prompt": "A baker with a white cap sitting, seen from behind, cream coat. Only this person, no scenery. Only this object, no people, no scenery."
+  },
+  {
+   "name": "guest1",
+   "file": "assets/guest1.png",
+   "size": [
+    200,
+    260
+   ],
+   "prompt": "A child in a blue and white striped shirt sitting, two drumsticks in the hands, seen from behind. Only this person, no scenery. Only this object, no people, no scenery."
+  },
+  {
+   "name": "guest2",
+   "file": "assets/guest2.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "An old gardener with a wide straw hat sitting, green jacket, seen from behind. Only this person, no scenery. Only this object, no people, no scenery."
+  },
+  {
+   "name": "chair",
+   "file": "assets/chair.png",
+   "size": [
+    200,
+    180
+   ],
+   "prompt": "A low wooden garden bench with bamboo legs, seen from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tube2",
+   "file": "assets/tube2.png",
+   "size": [
+    222,
+    80
+   ],
+   "prompt": "One very short and thin fresh bamboo tube of a Japanese deer-scarer lying exactly level, closed round end at the left, at the right cut slantwise from above so that it is open upward, a dark wooden ring round its middle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "swing2",
+   "file": "assets/swing2.png",
+   "size": [
+    260,
+    109
+   ],
+   "prompt": "One very short and thin half bamboo trough lying exactly level, open upward, both ends closed, one small wooden wall standing in its middle, a dark wooden pin below it. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tube3",
+   "file": "assets/tube3.png",
+   "size": [
+    252,
+    86
+   ],
+   "prompt": "One short and thin fresh bamboo tube of a Japanese deer-scarer lying exactly level, closed round end at the left, at the right cut slantwise from above so that it is open upward, a dark wooden ring round its middle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "swing3",
+   "file": "assets/swing3.png",
+   "size": [
+    282,
+    115
+   ],
+   "prompt": "One short and thin half bamboo trough lying exactly level, open upward, both ends closed, one small wooden wall standing in its middle, a dark wooden pin below it. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tube4",
+   "file": "assets/tube4.png",
+   "size": [
+    282,
+    92
+   ],
+   "prompt": "One medium fresh bamboo tube of a Japanese deer-scarer lying exactly level, closed round end at the left, at the right cut slantwise from above so that it is open upward, a dark wooden ring round its middle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "swing4",
+   "file": "assets/swing4.png",
+   "size": [
+    304,
+    122
+   ],
+   "prompt": "One medium half bamboo trough lying exactly level, open upward, both ends closed, one small wooden wall standing in its middle, a dark wooden pin below it. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tube5",
+   "file": "assets/tube5.png",
+   "size": [
+    312,
+    98
+   ],
+   "prompt": "One medium, a little thick fresh bamboo tube of a Japanese deer-scarer lying exactly level, closed round end at the left, at the right cut slantwise from above so that it is open upward, a dark wooden ring round its middle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "swing5",
+   "file": "assets/swing5.png",
+   "size": [
+    326,
+    128
+   ],
+   "prompt": "One medium, a little thick half bamboo trough lying exactly level, open upward, both ends closed, one small wooden wall standing in its middle, a dark wooden pin below it. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tube6",
+   "file": "assets/tube6.png",
+   "size": [
+    348,
+    104
+   ],
+   "prompt": "One long and thick fresh bamboo tube of a Japanese deer-scarer lying exactly level, closed round end at the left, at the right cut slantwise from above so that it is open upward, a dark wooden ring round its middle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "swing6",
+   "file": "assets/swing6.png",
+   "size": [
+    348,
+    134
+   ],
+   "prompt": "One long and thick half bamboo trough lying exactly level, open upward, both ends closed, one small wooden wall standing in its middle, a dark wooden pin below it. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tube8",
+   "file": "assets/tube8.png",
+   "size": [
+    402,
+    116
+   ],
+   "prompt": "One very long and very thick fresh bamboo tube of a Japanese deer-scarer lying exactly level, closed round end at the left, at the right cut slantwise from above so that it is open upward, a dark wooden ring round its middle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "swing8",
+   "file": "assets/swing8.png",
+   "size": [
+    392,
+    147
+   ],
+   "prompt": "One very long and very thick half bamboo trough lying exactly level, open upward, both ends closed, one small wooden wall standing in its middle, a dark wooden pin below it. Only this object, no people, no scenery."
+  },
+  {
+   "name": "place0-summer",
+   "file": "assets/place0-summer.png",
+   "size": [
+    900,
+    1600
+   ],
+   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top a dry stone wall with leaves, in early summer, fresh green. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "place1-summer",
+   "file": "assets/place1-summer.png",
+   "size": [
+    900,
+    1600
+   ],
+   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top a bamboo fence, in early summer, fresh green. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "place2-summer",
+   "file": "assets/place2-summer.png",
+   "size": [
+    900,
+    1600
+   ],
+   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top the wooden edge of a veranda and paper doors, in early summer, fresh green. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "map-summer",
+   "file": "assets/map-summer.png",
+   "size": [
+    900,
+    1600
+   ],
+   "prompt": "An old Japanese moss garden from high above with one narrow stream that winds in six rows from the upper left to the bottom; the course of the stream stays exactly as in the painted picture, in early summer, fresh green. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "place0-maple",
+   "file": "assets/place0-maple.png",
+   "size": [
+    900,
+    1600
+   ],
+   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top a dry stone wall with leaves, in autumn, red and orange maple leaves scattered. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "place1-maple",
+   "file": "assets/place1-maple.png",
+   "size": [
+    900,
+    1600
+   ],
+   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top a bamboo fence, in autumn, red and orange maple leaves scattered. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "place2-maple",
+   "file": "assets/place2-maple.png",
+   "size": [
+    900,
+    1600
+   ],
+   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top the wooden edge of a veranda and paper doors, in autumn, red and orange maple leaves scattered. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "map-maple",
+   "file": "assets/map-maple.png",
+   "size": [
+    900,
+    1600
+   ],
+   "prompt": "An old Japanese moss garden from high above with one narrow stream that winds in six rows from the upper left to the bottom; the course of the stream stays exactly as in the painted picture, in autumn, red and orange maple leaves scattered. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "place0-snow",
+   "file": "assets/place0-snow.png",
+   "size": [
+    900,
+    1600
+   ],
+   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top a dry stone wall with leaves, in winter, a thin uneven layer of snow, moss showing through. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "place1-snow",
+   "file": "assets/place1-snow.png",
+   "size": [
+    900,
+    1600
+   ],
+   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top a bamboo fence, in winter, a thin uneven layer of snow, moss showing through. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "place2-snow",
+   "file": "assets/place2-snow.png",
+   "size": [
+    900,
+    1600
+   ],
+   "prompt": "The ground of an old Japanese garden seen from the front and above: raked gravel in the wide middle, moss and round stones at both sides, at the top the wooden edge of a veranda and paper doors, in winter, a thin uneven layer of snow, moss showing through. The middle stays calm and empty. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "map-snow",
+   "file": "assets/map-snow.png",
+   "size": [
+    900,
+    1600
+   ],
+   "prompt": "An old Japanese moss garden from high above with one narrow stream that winds in six rows from the upper left to the bottom; the course of the stream stays exactly as in the painted picture, in winter, a thin uneven layer of snow, moss showing through. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "tea",
+   "file": "assets/tea.png",
+   "size": [
+    900,
+    1600
+   ],
+   "prompt": "The view from inside a dark tea room: open paper doors at both sides, tatami below, a dark beam above, and through the opening the same garden with its winding stream at dusk; the stream stays exactly as in the painted picture. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    900
+   ],
+   "prompt": "A thick bamboo tube tips over and pours a clear arc of water into an old stone basin, ripples and a few drops in the air, deep green moss and grey stones around, soft morning light through leaves. Large, close, calm, the tube runs across the picture. No people, no text."
+  }
+ ]
+}

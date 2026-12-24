@@ -1,0 +1,104 @@
+{
+ "title": "The Bamboo Tips Over",
+ "game": "A garden clock made of water. A pipe drips one spoon a second; bamboo tubes fill, tip over, knock on their stone and pour into stone bowls that ring. The player arranges the pieces so that every bowl rings as often as a guest wishes, then leaves it running.",
+ "player": "Someone with headphones in the evening, thinking for a few minutes, then only listening for a long time.",
+ "mood": "Quiet, wet, wooden, old. Every sound has space around it.",
+ "music": [],
+ "note": "There is no music on purpose. The bowls are tuned by the game (nine tones that never quarrel), so the bowl must be one clean tone that stays pleasant between half and one and a half times its speed.",
+ "effects": [
+  {
+   "name": "knock",
+   "seconds": 0.5,
+   "often": "every few seconds, for hours",
+   "what": "The emptied bamboo falls back on its stone. The most important sound of the game: short, dry, warm, it must never tire.",
+   "count": 3,
+   "zh": "笃"
+  },
+  {
+   "name": "bowl",
+   "seconds": 4,
+   "often": "every few seconds",
+   "what": "Water falls into a stone bowl and the bowl rings for a while. Begins at once.",
+   "zh": "石钵响"
+  },
+  {
+   "name": "drip",
+   "seconds": 0.2,
+   "often": "every second",
+   "what": "One spoon of water falls. Hardly there.",
+   "count": 3,
+   "zh": "滴水"
+  },
+  {
+   "name": "pour",
+   "seconds": 0.8,
+   "often": "every few seconds",
+   "what": "A tube empties itself in one go.",
+   "count": 2,
+   "zh": "倒水"
+  },
+  {
+   "name": "place",
+   "seconds": 0.16,
+   "often": "when building",
+   "what": "A piece is set down and sits.",
+   "zh": "放下"
+  },
+  {
+   "name": "lift",
+   "seconds": 0.16,
+   "often": "when building",
+   "what": "A piece is taken away.",
+   "zh": "拿起"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "A button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "move",
+   "seconds": 0.08,
+   "often": "when choosing with keys",
+   "what": "The choice moves on.",
+   "zh": "移动"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.3,
+   "often": "rarely",
+   "what": "Not possible now, said kindly.",
+   "zh": "不行"
+  },
+  {
+   "name": "solved",
+   "seconds": 3.6,
+   "often": "24 times in the game",
+   "what": "A corner is right and will go on by itself. Quiet joy, not a fanfare.",
+   "zh": "接对了"
+  },
+  {
+   "name": "grow",
+   "seconds": 1.6,
+   "often": "now and then",
+   "what": "Moss spreads.",
+   "zh": "青苔长"
+  },
+  {
+   "name": "day",
+   "seconds": 23,
+   "often": "always, repeats without a seam",
+   "what": "The garden by day: a brook far away, a little wind, seldom a bird.",
+   "zh": "白天"
+  },
+  {
+   "name": "night",
+   "seconds": 23,
+   "often": "always, repeats without a seam",
+   "what": "The garden by night: crickets, the brook.",
+   "zh": "晚上"
+  }
+ ]
+}
