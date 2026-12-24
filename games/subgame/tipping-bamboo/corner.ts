@@ -129,8 +129,8 @@ export function cornerScene(ctx: Ctx, data?: unknown): void {
 
     // ───────── every frame ─────────
     let pushed = 0;
-    const quick = s.button({ x: -196, y: -388, w: 300, h: 60, label: s.say('hurry'), size: 24, layer: Z.hud, tag: 'hurry', go: () => { pushed = 1.5; } });
-    s.button({ x: 196, y: -388, w: 300, h: 60, label: s.say('next'), size: 24, layer: Z.hud, tag: 'leap', go: () => { board.leap(); other.clock = 0; check(); } });
+    const quick = s.button({ x: -196, y: -388, w: 300, h: 60, label: s.say('hurry'), size: 30, layer: Z.hud, tag: 'hurry', go: () => { pushed = 1.5; } });
+    s.button({ x: 196, y: -388, w: 300, h: 60, label: s.say('next'), size: 30, layer: Z.hud, tag: 'leap', go: () => { board.leap(); other.clock = 0; check(); } });
     const ten = s.text(-310, -326, '×10', 28, AMBER, Z.hud); ten.visible = false;
     s.each((dt) => {
       const ground = fingers(), { input } = ctx, p = input.pointer, onButton = p.down && !s.deep && Math.abs(p.x - quick.spot.x) < 150 && Math.abs(p.y - quick.spot.y) < 32;

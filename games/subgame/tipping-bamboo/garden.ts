@@ -111,7 +111,7 @@ export function gardenScene(ctx: Ctx, data?: unknown): void {
     if (n >= 12) below.push({ label: s.say('free'), tag: 'free', go: () => ctx.goto('corner', { free: true }) });
     if (has(g, 'tea')) below.push({ label: s.say('tea'), tag: 'tea', go: () => ctx.goto('tea') });
     const w = Math.min(330, 690 / below.length - 8);
-    below.forEach((b, i) => s.button({ x: (i - (below.length - 1) / 2) * (w + 8), y: -582, w: w, h: 80, label: b.label, size: 25, main: i === 0 && GOODS.some((v) => !has(g, v.id) && g.moss >= v.cost), layer: Z.hud, tag: b.tag, go: b.go }));
+    below.forEach((b, i) => s.button({ x: (i - (below.length - 1) / 2) * (w + 8), y: -582, w: w, h: 80, label: b.label, size: 31, main: i === 0 && GOODS.some((v) => !has(g, v.id) && g.moss >= v.cost), layer: Z.hud, tag: b.tag, go: b.go }));
     s.button({ x: 288, y: 588, w: 120, h: 62, label: s.say('photo'), size: 26, layer: Z.hud, tag: 'photo', go: () => { void ctx.platform.photo({ name: 'garden' }); } });
     s.onBack = () => { save(ctx); ctx.goto('title'); };
     s.lead(n < 24 ? 'open' : 'goods');
@@ -140,7 +140,7 @@ export function goodsScene(ctx: Ctx): void {
         h.add(s.text(-326, y - 17, t, Math.max(17, size), '#b9c0a4', Z.hud + 1, { align: 'left' }));
         const season = v.id === 'maple' || v.id === 'snow', on = season ? g.season === v.id : g.night;
         if (!own) h.add(s.button({ x: 268, y: y, w: 140, h: 64, label: String(v.cost), main: can, off: !can, size: 27, layer: Z.hud + 2, tag: can ? 'buy' : 'dear', go: () => { if (buy(ctx, g, v.id)) { ctx.platform.event('buy', { what: v.id }); hear(ctx, 'solved', { volume: 0.5 }); s.fx.burst({ look: 'leaf', count: 18, life: [0.7, 1.4], speed: [60, 190], drag: 2, size: [15, 5], color: ['#9bb657', '#c9d68c'], pickColor: true, alpha: [0, 1, 0], spin: [40, 160] }, 268, y); draw(); } } }));
-        else if (season || v.id === 'lamp') h.add(s.button({ x: 268, y: y, w: 140, h: 64, label: s.say(on ? 'off' : 'on'), size: 24, layer: Z.hud + 2, tag: 'switch', go: () => { if (season) g.season = on ? 'summer' : (v.id as 'maple' | 'snow'); else g.night = !on; save(ctx); draw(); } }));
+        else if (season || v.id === 'lamp') h.add(s.button({ x: 268, y: y, w: 140, h: 64, label: s.say(on ? 'off' : 'on'), size: 28, layer: Z.hud + 2, tag: 'switch', go: () => { if (season) g.season = on ? 'summer' : (v.id as 'maple' | 'snow'); else g.night = !on; save(ctx); draw(); } }));
         else h.add(s.text(268, y, s.say('yours'), 25, '#c9d68c', Z.hud + 1));
       });
     };
@@ -159,7 +159,7 @@ export function teaScene(ctx: Ctx): void {
     s.box(0, 0, 1200, 1800, '#0c1218', Z.thing + 1).alpha = 0.18;
     const clock = s.text(0, -560, '0:00', 44, CREAM, Z.hud, { font: 'title' }); s.text(0, -500, all ? s.say('together') : s.say('tea'), 28, '#efe6c6', Z.hud);
     s.button({ x: -300, y: 588, w: 84, h: 64, label: '<', size: 34, layer: Z.hud, tag: 'back', go: () => ctx.goto('garden') }); s.onBack = () => ctx.goto('garden');
-    let part = 0, t = 0, budget = 0, hold = 0; const quick: Button = s.button({ x: 180, y: 588, w: 300, h: 62, label: s.say('hurry'), size: 24, layer: Z.hud, tag: 'hurry', go: () => { hold = 2; } });
+    let part = 0, t = 0, budget = 0, hold = 0; const quick: Button = s.button({ x: 180, y: 588, w: 300, h: 62, label: s.say('hurry'), size: 30, layer: Z.hud, tag: 'hurry', go: () => { hold = 2; } });
     s.each((dt) => {
       grow(ctx, g, dt); const p = ctx.input.pointer; hold = Math.max(0, hold - dt);
       const fast = !s.deep && (hold > 0 || ctx.input.down('hurry') || (p.down && (Math.hypot((p.x - quick.spot.x) / 150, (p.y - quick.spot.y) / 34) < 1.2 || p.y < 500))) && !(all && t % 720 >= 712); // the last seconds always take their time

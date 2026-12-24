@@ -20,7 +20,8 @@ export default defineGame({
     walk: { kind: 'stick', label: 'Move', keys: 'both' },
     use: { kind: 'button', label: 'OK', keys: ['Enter', 'KeyE'] }, back: { kind: 'button', label: 'Back', keys: ['Escape'] },
     hurry: { kind: 'button', label: 'Hurry', keys: ['Space'] }, remove: { kind: 'button', label: 'Take out', keys: ['Backspace', 'Delete'] },
-    more: { kind: 'button', label: '+', keys: ['Equal', 'NumpadAdd', 'WheelUp'] }, fewer: { kind: 'button', label: '-', keys: ['Minus', 'NumpadSubtract', 'WheelDown'] },
+    // The engine's own names: 'Dash' is the minus key, 'NumPlus' and 'NumSubtract' are on the number pad.
+    more: { kind: 'button', label: '+', keys: ['Equal', 'NumPlus', 'WheelUp'] }, fewer: { kind: 'button', label: '-', keys: ['Dash', 'NumSubtract', 'WheelDown'] },
     undo: { kind: 'button', label: 'Undo', keys: ['KeyZ'] },
     tool1: { kind: 'button', label: '1', keys: ['Digit1'] }, tool2: { kind: 'button', label: '2', keys: ['Digit2'] }, tool3: { kind: 'button', label: '3', keys: ['Digit3'] }, tool4: { kind: 'button', label: '4', keys: ['Digit4'] },
   },

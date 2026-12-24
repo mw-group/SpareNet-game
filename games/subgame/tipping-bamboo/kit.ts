@@ -12,8 +12,8 @@ export const H = 1280;
 export const INK = '#20281f', CREAM = '#efe8d2', AMBER = '#e8a553', GREEN = '#2e3d2c', PALE = '#cfe6e4', SOFT = '#5f6a58';
 export const Z = { back: -40, far: -20, thing: 0, water: 10, tree: 20, hud: 40, effect: 60, shade: 80, menu: 90, top: 120 };
 /** Wood for what is pressed, paper for what is read. */
-const WOOD: ButtonStyle = { color: '#7a5f42', color2: '#59442f', radius: 10, edge: 5, edgeColor: '#33261a', gloss: 0.08, highlight: 0.25, border: { color: '#3a2c1f', width: 2 }, shadow: { color: '#0a0f0b88', dy: -4, blur: 10 }, text: { color: CREAM, size: 26 } };
-const LEAF: ButtonStyle = { ...WOOD, color: '#7f9148', color2: '#5b6d31', edgeColor: '#36431d', border: { color: '#3b4a20', width: 2 } };
+const WOOD: ButtonStyle = { color: '#5c4531', color2: '#3f2e20', radius: 10, edge: 5, edgeColor: '#33261a', gloss: 0.08, highlight: 0.25, border: { color: '#3a2c1f', width: 2 }, shadow: { color: '#0a0f0b88', dy: -4, blur: 10 }, text: { color: CREAM, size: 26 } };
+const LEAF: ButtonStyle = { ...WOOD, color: '#61752f', color2: '#465820', edgeColor: '#36431d', border: { color: '#3b4a20', width: 2 } };
 export const PAPER: Face = { color: '#f3ecd8', color2: '#e2d8bd', radius: 6, highlight: 0.5, border: { color: '#b9a67d', width: 2 }, shadow: { color: '#0a0f0baa', dy: -6, blur: 18 } };
 export const SLATE: Face = { color: '#2b362bdd', color2: '#1f2820dd', radius: 14, highlight: 0.12, border: { color: '#6d7a5a66', width: 1.5 } };
 
