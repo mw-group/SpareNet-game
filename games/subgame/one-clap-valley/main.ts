@@ -48,7 +48,7 @@ async function title(ctx: Ctx): Promise<void> {
   s.button(0, -400, 380, 110, 'main', known ? w.goOn : w.enter, () => { ctx.goto(known ? 'gate' : 'play', { kind: 'ask', i: 0 } satisfies Mode); }, { size: 40, color: '#fff8ea', font: 'title' });
   s.button(-136, -530, 250, 80, 'side', w.help, () => helpSheet(desk!, w), { size: 27 });
   s.button(136, -530, 250, 80, 'side', w.settings, () => settings(ctx), { size: 27 });
-  s.first = 1; if (Desk.keyed) desk.stand(s.hots[1]);
+  s.first = 1; s.eager = true; if (Desk.keyed) desk.stand(s.hots[1]);
   wind(ctx, keep.wind);
   onTheHour(ctx, go);
   tick = (dt) => {

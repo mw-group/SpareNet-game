@@ -8,14 +8,15 @@ import { crowdOf, load, store, type Kept } from './store';
 import { CLAN, HELP, PLACE, W, say, type T3 } from './words';
 
 export interface Trip { n: number; faces: (Face | null)[]; mode: 'plain' | 'rev' | 'one' }
-const M = 80, X = (x: number): number => x * M, Y = (y: number): number => (y - 9) * M;
+/** Points per metre, and how much larger the figures are than they were drawn. */
+const M = 100, K = 1.25, X = (x: number): number => x * M, Y = (y: number): number => (y - 9) * M;
 export const theme = (font = 'text') => ({ font, ink: PAL.ink, plate, nine, hear });
 interface Look { body: Actor; ring: Actor; sign: Actor; top: Actor; back: Actor; fill: Actor; face: Actor | null; pic: string; step: number }
 interface Pad { x: number; y: number; r: number; back: Actor; face: Actor; key: Actor; veil: Actor }
 
 export class Play {
   sim: Sim; private keep: Kept; private desk: Desk; private base: Sheet; private looks = new Map<number, Look>(); private camX = 0; private camY = 0;
-  private ground: Actor; private gate: Actor; private rocks: Actor[] = []; private spots: Actor[] = []; private shots: Actor[] = []; private me: Actor; private mine: Actor; private stick: Actor; private halo: Actor; private wave: Actor; private veil: Actor | null = null; private arrow: Actor;
+  private ground: Actor; private edges: Actor[] = []; private gate: Actor; private rocks: Actor[] = []; private spots: Actor[] = []; private shots: Actor[] = []; private me: Actor; private mine: Actor; private stick: Actor; private halo: Actor; private wave: Actor; private veil: Actor | null = null; private arrow: Actor;
   private hp!: Actor; private deep!: Actor; private hpBack!: Actor; private cones!: Actor; private dots: Actor[] = []; private deepFace!: Actor; private boss: { back: Actor; fill: Actor; name: Actor } | null = null;
   private pads: Pad[] = []; private hold = new Map<number, number>(); private thumb: { id: number; x: number; y: number } | null = null; private knob: Actor; private dish: Actor;
   private bub: { back: Actor; text: Actor; t: number } | null = null; private line: { back: Actor; text: Actor; t: number } | null = null; private queue: T3[] = []; private field = -1; private swing = 0; private step = 0; private done = false; private pausing = false; private seen = { x: 0, y: 0 }; private quiet = 0; private shown = -1;
@@ -23,8 +24,8 @@ export class Play {
   constructor(private ctx: Ctx, private trip: Trip) {
     const keep = (this.keep = load(ctx)), { world } = ctx, st = STAGES[trip.n], pic = (image: string, w: number, h: number, layer: number): Actor => world.spawn({ x: 0, y: 0, image, size: { width: w, height: h }, layer });
     this.sim = new Sim(trip.n, trip.faces, keep.skills, () => ctx.random.next(), { reverse: trip.mode === 'rev', crowd: Math.round(6 + (crowdOf(keep) / 96) * 8) });
-    this.ground = pic('ground-' + st.ground, GW, GH, 0); this.gate = pic('gate', 270, 130, 8); this.halo = pic('ring-own', 96, 50, 9); this.me = pic('me', 90, 110, 20); this.mine = pic('face-own', 84, 84, 21); this.stick = pic('stick', 26, 78, 19); this.wave = pic('wave', 220, 400, 60); this.wave.visible = false; this.arrow = pic('arrow', 84, 84, 90); this.arrow.angle = 90; this.arrow.visible = false;
-    if (st.ground === 'fog') this.veil = pic('veil', 1500, 1900, 70);
+    this.ground = pic('ground-' + st.ground, GW * K, GH * K, 0); this.edges = [-1, 1].map(() => { const a = pic('ground-' + st.ground, GW * K, GH * K, 0); a.scaleY = -1; return a; }); this.gate = pic('gate', 270 * K, 130 * K, 8); this.halo = pic('ring-own', 96 * K, 50 * K, 9); this.me = pic('me', 90 * K, 110 * K, 20); this.mine = pic('face-own', 84 * K, 84 * K, 21); this.stick = pic('stick', 26 * K, 78 * K, 19); this.wave = pic('wave', 220 * K, 400 * K, 60); this.wave.visible = false; this.arrow = pic('arrow', 84, 84, 90); this.arrow.angle = 90; this.arrow.visible = false;
+    if (st.ground === 'fog') this.veil = pic('veil', 1500 * K, 1900 * K, 70);
     this.desk = new Desk(ctx, theme()); this.base = this.desk.sheet(100); this.base.own = true;
     this.dish = pic(plate(ctx, 'dish', 190, 190), 190, 190, 101); this.knob = pic(plate(ctx, 'knob', 92, 92), 92, 92, 102); this.dish.visible = this.knob.visible = false; this.hud(); this.enter(); this.update(0);
     ctx.platform.event('level_start', { level: trip.n + 1, mode: trip.mode });
@@ -35,8 +36,9 @@ export class Play {
   // What lies still on the glass.
   private hud(): void {
     const { base: s, ctx } = this;
-    s.pic('heart', -326, 604, 40, 40, 4); this.hpBack = s.pic(plate(ctx, 'bar', 250, 26), -178, 604, 250, 26, 2); this.hp = s.put(ctx.world.spawn({ x: 0, y: 604, shape: { kind: 'rect', width: 240, height: 16, color: '#ef6a4a', radius: 8 }, layer: 103 }));
-    this.deepFace = s.pic('face-own', -326, 560, 40, 40, 4); s.pic(plate(ctx, 'bar', 250, 20), -178, 560, 250, 20, 2); this.deep = s.put(ctx.world.spawn({ x: 0, y: 560, shape: { kind: 'rect', width: 242, height: 12, color: '#8f6bc0', radius: 6 }, layer: 103 }));
+    const band = s.put(ctx.world.spawn({ x: 0, y: 700, shape: { kind: 'rect', width: 1400, height: 330, color: PAL.ink }, layer: 100 })); band.alpha = 0.72;
+    s.pic('heart', -316, 604, 44, 44, 4); this.hpBack = s.pic(plate(ctx, 'bar', 250, 26), -164, 604, 250, 26, 2); this.hp = s.put(ctx.world.spawn({ x: 0, y: 604, shape: { kind: 'rect', width: 240, height: 16, color: '#ef6a4a', radius: 8 }, layer: 103 }));
+    this.deepFace = s.pic('face-own', -316, 560, 44, 44, 4); s.pic(plate(ctx, 'bar', 250, 20), -164, 560, 250, 20, 2); this.deep = s.put(ctx.world.spawn({ x: 0, y: 560, shape: { kind: 'rect', width: 242, height: 12, color: '#8f6bc0', radius: 6 }, layer: 103 }));
     s.pic(plate(ctx, 'bar', 170, 48), 172, 604, 170, 48, 1); s.pic('cone', 118, 604, 38, 38, 4); this.cones = s.text(144, 604, '0', 30, { at: 'left', font: 'number', color: '#fffaf0', outline: { color: PAL.ink, width: 6 } });
     for (let i = 0; i < 3; i++) this.dots.push(s.put(ctx.world.spawn({ x: 112 + i * 26, y: 560, shape: { kind: 'circle', radius: 8, color: '#fffaf0' }, layer: 103 })));
     s.button(306, 592, 88, 84, 'side', '', () => this.pause(), { icon: 'pause' });
@@ -103,30 +105,30 @@ export class Play {
 
   // The picture of this moment.
   private draw(dt: number): void {
-    const { sim: s, ctx } = this, me = s.me, now = ctx.time.now, wide = Math.max(-200, Math.min(200, X(me.x) * 0.72)), high = Math.max(-330, Math.min(200, Y(me.y) - 40));
+    const { sim: s, ctx } = this, me = s.me, now = ctx.time.now, wide = Math.max(-335, Math.min(335, X(me.x) * 0.72)), high = Math.max(-480, Math.min(400, Y(me.y) - 40));
     if (this.camY > 1e8) { this.camX = wide; this.camY = high; } const e = 1 - Math.exp(-dt * 7); this.camX += (wide - this.camX) * e; this.camY += (high - this.camY) * e; const cx = this.camX, cy = this.camY;
-    this.ground.x = -cx; this.ground.y = -cy; this.gate.x = -cx; this.gate.y = Y(18) - 10 - cy;
+    this.ground.x = -cx; this.ground.y = -cy; this.edges.forEach((a, i) => { a.x = -cx; a.y = (i ? 1 : -1) * GH * K - cy; }); this.gate.x = -cx; this.gate.y = Y(18) - 10 - cy;
     s.rocks.forEach((r, i) => { const a = this.rocks[i]; if (!a) return; if (r.broken) a.setImage('broken'); a.x = X(r.x) - cx; a.y = Y(r.y) + a.height * 0.26 - cy; });
     // Myself: a small body and whatever face I wear.
-    const going = Math.hypot(me.vx, me.vy) > 0.5; this.step += dt * (going ? 11 : 0); const bob = going ? Math.abs(Math.sin(this.step)) * 7 : 0, px = X(me.x) - cx, py = Y(me.y) + 42 - cy, layer = this.deepness(me.y), down = s.over === 'down';
+    const going = Math.hypot(me.vx, me.vy) > 0.5; this.step += dt * (going ? 11 : 0); const bob = going ? Math.abs(Math.sin(this.step)) * 7 : 0, px = X(me.x) - cx, py = Y(me.y) + 42 * K - cy, layer = this.deepness(me.y), down = s.over === 'down';
     this.me.x = px; this.me.y = py + bob - (down ? 14 : 0); this.me.layer = layer; this.me.angle = down ? 80 : going ? Math.sin(this.step) * 4 : 0; this.me.scaleY += (1 - this.me.scaleY) * Math.min(1, dt * 12); this.me.setImage(this.swing > 0 ? 'me-up' : 'me');
-    const own = s.finale ? 'none' : s.face ?? 'own'; this.mine.setImage('face-' + own); this.mine.x = px + (down ? 34 : 0); this.mine.y = py + 24 + bob * 1.2 - (down ? 26 : 0); this.mine.angle = down ? 80 : 0; this.mine.layer = layer + 0.5; const k = this.mine.scaleY + (1 - this.mine.scaleY) * Math.min(1, dt * 10); this.mine.scaleY = k; this.mine.scaleX = k; this.me.alpha = this.mine.alpha = me.hurt > 0 ? 0.6 : 1;
-    this.swing -= dt; this.stick.visible = !s.face; this.stick.x = px + 30; this.stick.y = py + 6 + bob; this.stick.angle = this.swing > 0 ? 60 - (this.swing / 0.26) * 150 : -14; this.stick.layer = layer + 0.6; this.halo.setImage('ring-' + (s.face ?? 'own')); this.halo.x = px; this.halo.y = Y(me.y) - 6 - cy;
+    const own = s.finale ? 'none' : s.face ?? 'own'; this.mine.setImage('face-' + own); this.mine.x = px + (down ? 34 : 0); this.mine.y = py + 24 * K + bob * 1.2 - (down ? 26 : 0); this.mine.angle = down ? 80 : 0; this.mine.layer = layer + 0.5; const k = this.mine.scaleY + (1 - this.mine.scaleY) * Math.min(1, dt * 10); this.mine.scaleY = k; this.mine.scaleX = k; this.me.alpha = this.mine.alpha = me.hurt > 0 ? 0.6 : 1;
+    this.swing -= dt; this.stick.visible = !s.face; this.stick.x = px + 30 * K; this.stick.y = py + 6 * K + bob; this.stick.angle = this.swing > 0 ? 60 - (this.swing / 0.26) * 150 : -14; this.stick.layer = layer + 0.6; this.halo.setImage('ring-' + (s.face ?? 'own')); this.halo.x = px; this.halo.y = Y(me.y) - 6 - cy;
     const seen = new Set<number>(); for (const m of s.mobs) { seen.add(m.id); this.mob(m, dt, cx, cy, now); } for (const [id, l] of this.looks) if (!seen.has(id)) { for (const a of [l.body, l.ring, l.sign, l.top, l.back, l.fill, l.face]) a?.kill(); this.looks.delete(id); }
-    this.pool(this.shots, s.shots, 'stone', 40, 58, (a, o) => { const f = o.t / o.T; a.setImage(o.good ? 'fruit' : 'stone'); a.x = X(o.x) - cx; a.y = Y(o.y) + 40 + Math.sin(f * Math.PI) * 70 - cy; a.angle = f * 300; });
+    this.pool(this.shots, s.shots, 'stone', 52, 58, (a, o) => { const f = o.t / o.T; a.setImage(o.good ? 'fruit' : 'stone'); a.x = X(o.x) - cx; a.y = Y(o.y) + 40 + Math.sin(f * Math.PI) * 70 - cy; a.angle = f * 300; });
     this.pool(this.spots, s.puddles.filter((p) => p.t < 1e8), 'splash', 260, 6, (a, o) => { a.x = X(o.x) - cx; a.y = Y(o.y) - cy; a.scaleX = a.scaleY = (o.r * 2 * M) / 260; a.alpha = Math.min(1, o.t); });
     this.wave.visible = s.flood >= 0; if (s.flood >= 0) { this.wave.x = X(-7 + s.flood * 9) - 90 - cx; this.wave.y = Y(9) - cy; this.wave.alpha = Math.min(1, (2 - s.flood) * 2.5); }
     if (this.veil) { this.veil.x = px; this.veil.y = py; }
-    this.arrow.visible = s.open && !this.done; if (s.open) { this.arrow.x = Math.max(-270, Math.min(270, -cx)); this.arrow.y = Math.min(400, Y(18) - 130 - cy) + Math.sin(now * 5) * 8; }
+    this.arrow.visible = s.open && !this.done; if (s.open) { this.arrow.x = Math.max(-270, Math.min(270, -cx)); this.arrow.y = Math.min(380, Y(18) - 130 - cy) + Math.sin(now * 5) * 8; }
     this.glass(dt, now); this.talk(dt, px, py);
   }
   private pool<T>(have: Actor[], want: readonly T[], image: string, size: number, layer: number, set: (a: Actor, o: T) => void): void { while (have.length < want.length) have.push(this.ctx.world.spawn({ x: 0, y: 0, image, size: { width: size, height: image === 'splash' ? size * 0.77 : size }, layer })); have.forEach((a, i) => { const o = want[i]; a.visible = !!o; if (o) set(a, o); }); }
   private mob(m: Mob, dt: number, cx: number, cy: number, now: number): void {
     const { ctx, sim: s } = this, base = m.boss === 'bull' ? 'bull' : m.boss === 'twoface' ? 'two-' + m.clan : m.boss === 'nobody' ? 'nobody' : m.villager || (m.state === 'leave' && m.hp <= 0) ? 'folk-' + m.clan : (m.elder ? 'elder-' : '') + m.clan, up = (m.state === 'wind' || m.state === 'dash') && !base.startsWith('folk') && !base.startsWith('two') ? '-up' : '', name = base + up;
-    const size = m.boss === 'bull' ? [250, 270] : m.boss === 'twoface' ? [220, 260] : m.boss === 'nobody' ? [160, 220] : base.startsWith('folk') ? [104, 130] : m.elder ? [172, 184] : m.clan === 'crow' ? [112, 119] : m.clan === 'ox' ? [142, 151] : [124, 132];
+    const size = m.boss === 'bull' ? [250, 270] : m.boss === 'twoface' ? [220, 260] : m.boss === 'nobody' ? [160, 220] : base.startsWith('folk') ? [104, 130] : m.elder ? [172, 184] : m.clan === 'crow' ? [112, 119] : m.clan === 'ox' ? [142, 151] : [124, 132]; size[0] *= K; size[1] *= K;
     let l = this.looks.get(m.id); const kind = `${size[0]}`;
     if (l && l.pic !== kind) { for (const a of [l.body, l.ring, l.sign, l.top, l.back, l.fill, l.face]) a?.kill(); l = undefined; }
-    if (!l) { const pic = (image: string, w: number, h: number, layer: number): Actor => ctx.world.spawn({ x: 0, y: 0, image, size: { width: w, height: h }, layer }), bar = Math.min(90, size[0] * 0.5); l = { body: pic(name, size[0], size[1], 20), ring: pic('ring-' + (m.villager ? 'own' : m.clan), size[0] * 0.72, size[0] * 0.38, 9), sign: pic('ring-foe', 30, 25, 64), top: pic('warn', 30, 54, 65), back: ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: bar + 6, height: 11, color: PAL.ink, radius: 5 }, layer: 64 }), fill: ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: bar, height: 5, color: '#7fd06a', radius: 2 }, layer: 65 }), face: m.boss === 'nobody' ? pic('face-none', 110, 110, 21) : this.veil ? pic('face-' + m.clan, 74, 74, 72) : null, pic: kind, step: m.id }; this.looks.set(m.id, l); }
+    if (!l) { const pic = (image: string, w: number, h: number, layer: number): Actor => ctx.world.spawn({ x: 0, y: 0, image, size: { width: w, height: h }, layer }), bar = Math.min(90, size[0] * 0.5); l = { body: pic(name, size[0], size[1], 20), ring: pic('ring-' + (m.villager ? 'own' : m.clan), size[0] * 0.72, size[0] * 0.38, 9), sign: pic('ring-foe', 30, 25, 64), top: pic('warn', 30, 54, 65), back: ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: bar + 6, height: 11, color: PAL.ink, radius: 5 }, layer: 64 }), fill: ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: bar, height: 5, color: '#7fd06a', radius: 2 }, layer: 65 }), face: m.boss === 'nobody' ? pic('face-none', 110 * K, 110 * K, 21) : this.veil ? pic('face-' + m.clan, 74, 74, 72) : null, pic: kind, step: m.id }; this.looks.set(m.id, l); }
     const b = l.body, x = X(m.x) - cx, foot = Y(m.y) - cy, moving = Math.abs(m.vx) > 0.4 || m.state === 'chase' || m.state === 'march' || m.state === 'fight' || m.state === 'leave'; l.step += dt * (m.state === 'sit' || m.state === 'stun' ? 0 : moving ? 10 : 4); const bob = m.state === 'sit' || m.state === 'stun' ? 0 : Math.abs(Math.sin(l.step)) * (m.clan === 'crow' && !m.boss ? 12 : 6), low = m.state === 'sit' ? 0.86 : 1;
     b.setImage(name); b.x = x; b.y = foot + size[1] * 0.4 * low + bob; b.layer = this.deepness(m.y); b.angle = m.state === 'stun' ? Math.sin(now * 5) * 7 : m.state === 'dash' ? -m.look * 12 : moving ? Math.sin(l.step) * 3 : 0;
     const way = m.look < 0 ? -1 : 1; if (Math.sign(b.scaleX) !== way) b.scaleX = way * 0.55; b.scaleX += (way - b.scaleX) * Math.min(1, dt * 12); b.scaleY += (low - b.scaleY) * Math.min(1, dt * 12); b.alpha = m.state === 'leave' ? Math.min(1, m.t) : 1;
@@ -134,12 +136,12 @@ export class Play {
     l.ring.visible = here && (m.mine || m.mark > 0); l.ring.setImage(m.mark > 0 ? 'mark' : 'ring-' + (m.villager ? 'own' : m.clan)); l.ring.x = x; l.ring.y = foot - 3; const tall = foot + size[1] * 0.86;
     l.sign.visible = foe && !m.boss; l.sign.x = x; l.sign.y = tall + 12; l.sign.angle = 0; l.top.visible = here && ((m.state === 'wind' && foe && !m.foe) || m.state === 'stun'); l.top.setImage(m.state === 'stun' ? 'dizzy' : 'warn'); l.top.scaleX = m.state === 'stun' ? 2 : 1; l.top.scaleY = m.state === 'stun' ? 0.55 : 1; l.top.x = x + (m.state === 'stun' ? 0 : 34); l.top.y = tall + (m.state === 'stun' ? 6 : 20);
     const hurt = here && !m.boss && m.hp < m.max; l.back.visible = l.fill.visible = hurt; if (hurt) { l.back.x = x; l.back.y = foot - 18; const w = l.fill.width, f = m.hp / m.max; l.fill.scaleX = Math.max(0.02, f); l.fill.x = x - (w * (1 - f)) / 2; l.fill.y = foot - 18; }
-    if (m.boss === 'nobody' && l.face) { l.face.setImage('face-' + (m.stolen ?? 'none')); l.face.x = x; l.face.y = b.y + 38; l.face.layer = b.layer + 0.5; l.face.angle = b.angle; l.face.alpha = b.alpha; }
+    if (m.boss === 'nobody' && l.face) { l.face.setImage('face-' + (m.stolen ?? 'none')); l.face.x = x; l.face.y = b.y + 38 * K; l.face.layer = b.layer + 0.5; l.face.angle = b.angle; l.face.alpha = b.alpha; }
     else if (this.veil && l.face) { const d = Math.hypot(m.x - s.me.x, m.y - s.me.y); l.face.visible = here && d > 3.6 && d < 9; l.face.alpha = Math.max(0, Math.min(1, (d - 3.6) * 1.4)) * Math.min(1, (9 - d) * 1.2); l.face.x = x; l.face.y = b.y + size[1] * 0.13; for (const a of [l.sign, l.top]) if (d > 4.6) a.visible = false; if (m.mine) l.face.visible = false; }
     if (m.boss && this.boss) { const show = here; for (const a of [this.boss.back, this.boss.fill, this.boss.name]) a.visible = show; const f = Math.max(0.01, m.hp / m.max); this.boss.fill.scaleX = f; this.boss.fill.x = -205 * (1 - f); }
   }
   private glass(dt: number, now: number): void {
-    const { sim: s } = this, f = Math.max(0.001, s.me.hp / s.me.max), d = Math.max(0.001, s.deep / 100); this.hp.scaleX += (f - this.hp.scaleX) * Math.min(1, dt * 10 + 0.02); this.hp.x = -178 - 120 * (1 - this.hp.scaleX); this.deep.scaleX = d; this.deep.x = -178 - 121 * (1 - d); this.deepFace.setImage('face-' + (s.face ?? 'own')); this.deepFace.scaleX = this.deepFace.scaleY = s.deep > 80 ? 1.12 + Math.sin(now * 6) * 0.1 : 1; void this.hpBack;
+    const { sim: s } = this, f = Math.max(0.001, s.me.hp / s.me.max), d = Math.max(0.001, s.deep / 100); this.hp.scaleX += (f - this.hp.scaleX) * Math.min(1, dt * 10 + 0.02); this.hp.x = -164 - 120 * (1 - this.hp.scaleX); this.deep.scaleX = d; this.deep.x = -164 - 121 * (1 - d); this.deepFace.setImage('face-' + (s.face ?? 'own')); this.deepFace.scaleX = this.deepFace.scaleY = s.deep > 80 ? 1.12 + Math.sin(now * 6) * 0.1 : 1; void this.hpBack;
     if (s.cones !== this.shown) { this.shown = s.cones; this.cones.setText(String(s.cones)); } if (s.deep > 80 && s.stuck <= 0) this.tip('stick', W.tStuck);
     const keys = this.ctx.input.device; this.pads.forEach((p, i) => {
       p.key.visible = keys !== 'touch' && (i === 2 || !!s.faces[i]); if (keys === 'pad') p.key.setText(['X', 'B', 'A'][i]); else p.key.setText(['Z', 'X', 'C'][i]);
@@ -148,7 +150,7 @@ export class Play {
     });
   }
   private talk(dt: number, px: number, py: number): void {
-    if (this.bub) { const b = this.bub; b.t -= dt; const x = Math.max(-170, Math.min(170, px)); b.back.x = x; b.back.y = py + 104 + b.back.height / 2 - 20; b.text.x = x; b.text.y = b.back.y + 6; if (b.t <= 0) { b.back.kill(); b.text.kill(); this.bub = null; } }
+    if (this.bub) { const b = this.bub; b.t -= dt; const x = Math.max(-170, Math.min(170, px)); b.back.x = x; b.back.y = py + 104 * K + b.back.height / 2 - 20; b.text.x = x; b.text.y = b.back.y + 6; if (b.t <= 0) { b.back.kill(); b.text.kill(); this.bub = null; } }
     this.quiet -= dt; if (this.line) { const l = this.line; l.t -= dt; const a = Math.min(1, Math.max(0, l.t * 3)); l.back.alpha = l.text.alpha = a; if (l.t <= 0) { l.back.kill(); l.text.kill(); this.line = null; this.quiet = 0.5; } }
     else if (this.queue.length && this.quiet <= 0 && !this.done) { const t = say(this.ctx, this.queue.shift()!), text = this.ctx.world.spawn({ x: 0, y: 420, text: { text: t, size: 28, font: 'text', color: PAL.ink, width: 560 }, layer: 116 }), h = Math.max(80, Math.round((text.height + 44) / 10) * 10), back = this.ctx.world.spawn({ x: 0, y: 418, image: plate(this.ctx, 'paper', 640, h), size: { width: 640, height: h }, layer: 115 }); const y = (this.boss?.back.visible ? 450 : 520) - h / 2; back.y = y - 2; text.y = y; this.line = { back, text, t: 2.2 + t.length * (/[a-z]/.test(t) ? 0.045 : 0.09) }; }
   }

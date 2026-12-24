@@ -21,6 +21,8 @@ export class Sheet {
   /** Where the frame of the keys begins. */
   first = 0;
   open = true;
+  /** Confirming with nothing chosen yet presses the first button at once: for title pages. */
+  eager = false;
   /** The game moves its own frame here; the desk shows none by itself. */
   own = false;
   constructor(readonly desk: Desk, readonly layer: number) {}
@@ -125,7 +127,7 @@ export class Desk {
     const d = this.step(dt);
     if (d || input.pressed(this.names.ok)) Desk.keyed = true;
     if (d) { if (this.spot < 0) { this.spot = s.first; if (s.hots[this.spot]?.off) this.walk(d); else this.draw(); } else this.walk(d); return true; }
-    if (input.pressed(this.names.ok)) { const h = s.hots[this.spot]; if (h && !h.off) { if (!h.quiet) this.theme.hear(this.ctx, 'tap'); h.fn(); return true; } if (this.spot < 0 && s.hots.length) { this.spot = s.first; this.draw(); return true; } }
+    if (input.pressed(this.names.ok)) { const h = s.hots[this.spot]; if (h && !h.off) { if (!h.quiet) this.theme.hear(this.ctx, 'tap'); h.fn(); return true; } if (this.spot < 0 && s.hots.length) { this.spot = s.first; this.draw(); if (s.eager && !s.hots[s.first]?.off) s.hots[s.first].fn(); return true; } }
     return false;
   }
 }
