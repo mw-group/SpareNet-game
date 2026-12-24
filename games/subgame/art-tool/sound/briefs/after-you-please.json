@@ -1,0 +1,183 @@
+{
+ "title": "After You, Please",
+ "game": "A small board game. It is late; two hosts want to go to bed and each may only see off the other's guests, one step card at a time. A game lasts three to six minutes.",
+ "player": "Someone in the evening, alone or with one other person at the same phone, who likes to think for ten seconds.",
+ "mood": "Late, warm, polite to the point of being funny. Everybody keeps the voice down. Nothing hurries.",
+ "music": [
+  {
+   "name": "evening",
+   "seconds": 90,
+   "what": "While playing. A late room after dinner: slow, walking, a little sly, as if two people were bowing to each other for the fifth time. Must bear an hour of thinking.",
+   "zh": "下棋时"
+  },
+  {
+   "name": "street",
+   "seconds": 60,
+   "what": "Title, windows, pantry. The same tune heard from the alley outside, more air in it.",
+   "zh": "楼下"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "every button",
+   "what": "A light knock on thick card.",
+   "zh": "按"
+  },
+  {
+   "name": "move",
+   "seconds": 0.06,
+   "often": "keys going from one to the next",
+   "what": "The faintest tick of card.",
+   "zh": "换"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.15,
+   "often": "one's own guest, too few cakes",
+   "what": "A polite short no, behind the hand.",
+   "zh": "不行"
+  },
+  {
+   "name": "card",
+   "seconds": 0.15,
+   "often": "choosing or playing a card",
+   "what": "One stiff card put on a table.",
+   "zh": "牌"
+  },
+  {
+   "name": "undo",
+   "seconds": 0.25,
+   "often": "taking back",
+   "what": "The same card drawn back over the table.",
+   "zh": "退回"
+  },
+  {
+   "name": "step1",
+   "seconds": 0.12,
+   "often": "every step",
+   "what": "A slipper on a stone floor, left.",
+   "zh": "拖鞋"
+  },
+  {
+   "name": "step2",
+   "seconds": 0.12,
+   "often": "every step",
+   "what": "A slipper, right.",
+   "zh": "拖鞋"
+  },
+  {
+   "name": "step3",
+   "seconds": 0.12,
+   "often": "every step",
+   "what": "A slipper that drags a little.",
+   "zh": "拖鞋"
+  },
+  {
+   "name": "block",
+   "seconds": 0.2,
+   "often": "stopped by a person or a pot",
+   "what": "A soft bump and a small breath, nobody hurt.",
+   "zh": "被挡住"
+  },
+  {
+   "name": "laugh1",
+   "seconds": 0.4,
+   "often": "the player wastes steps",
+   "what": "A laugh held back, through the nose.",
+   "zh": "憋笑"
+  },
+  {
+   "name": "laugh2",
+   "seconds": 0.4,
+   "often": "the same",
+   "what": "Another person holding it back.",
+   "zh": "憋笑"
+  },
+  {
+   "name": "laugh3",
+   "seconds": 0.5,
+   "often": "the same",
+   "what": "A third, nearly failing.",
+   "zh": "憋笑"
+  },
+  {
+   "name": "mat",
+   "seconds": 0.3,
+   "often": "stopping on a doormat",
+   "what": "Two wipes of a sole on bristles.",
+   "zh": "擦脚"
+  },
+  {
+   "name": "door",
+   "seconds": 0.5,
+   "often": "a guest is home",
+   "what": "A house door closed with great care.",
+   "zh": "关门"
+  },
+  {
+   "name": "lamp",
+   "seconds": 0.3,
+   "often": "the end of a game",
+   "what": "A pull switch, and the room is dark.",
+   "zh": "关灯"
+  },
+  {
+   "name": "tea",
+   "seconds": 0.7,
+   "often": "the cup of tea",
+   "what": "Tea poured into a cup in a quiet room.",
+   "zh": "倒茶"
+  },
+  {
+   "name": "bell",
+   "seconds": 0.6,
+   "often": "before a game; the last page",
+   "what": "A doorbell pressed very shortly, so as not to disturb.",
+   "zh": "门铃"
+  },
+  {
+   "name": "talk1",
+   "seconds": 0.3,
+   "often": "the neighbour speaks",
+   "what": "One murmured syllable without words.",
+   "zh": "嘟囔"
+  },
+  {
+   "name": "talk2",
+   "seconds": 0.3,
+   "often": "the same",
+   "what": "Another.",
+   "zh": "嘟囔"
+  },
+  {
+   "name": "talk3",
+   "seconds": 0.3,
+   "often": "the same",
+   "what": "Another.",
+   "zh": "嘟囔"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.35,
+   "often": "pantry",
+   "what": "A tin lid and one small thing taken out.",
+   "zh": "柜子"
+  },
+  {
+   "name": "won",
+   "seconds": 2,
+   "often": "won",
+   "what": "The street goes still: a door, a lamp, one long breath out. Makes one want to sleep too.",
+   "zh": "先睡了"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.6,
+   "often": "lost",
+   "what": "A kettle set on again, resigned and friendly.",
+   "zh": "还得倒茶"
+  }
+ ]
+}

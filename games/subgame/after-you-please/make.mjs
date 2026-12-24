@@ -1,0 +1,51 @@
+// `node make.mjs`: paints cover.png out of the pictures of art.ts, and writes the list of pictures to be drawn later
+// (art-tool/manifests/after-you-please.json) with the names and sizes art.ts uses.
+import { registerHooks } from 'node:module';
+import { writeFileSync } from 'node:fs';
+import { deflateSync } from 'node:zlib';
+registerHooks({ resolve: (name, at, next) => name.endsWith('/engine/api/paint') ? { url: 'data:text/javascript,export const paint=()=>0', shortCircuit: true } : next(name.startsWith('./') && !/\.\w+$/.test(name) ? name + '.ts' : name, at) });
+const { PAINTINGS } = await import('./art.ts'), { Sheet } = await import('./brush.ts'), here = new URL('.', import.meta.url), ID = 'after-you-please';
+
+// ───────── the cover ─────────
+
+const W = 1280, H = 720, out = new Float32Array(W * H * 3), kept = {};
+const painted = (name) => kept[name] ??= (() => { const [w, h, k, how] = PAINTINGS[name], s = new Sheet(w, h, k); { const g = how(s); if (g) while (!g.next().done); } return { w: w, h: h, p: s.pixels() }; })();
+/** Lays a picture on the cover: middle, scale, turned anticlockwise, how solid. */
+function put(name, x, y, { s = 1, sy = s, a = 0, alpha = 1 } = {}) {
+  const { w, h, p } = painted(name), r = a * Math.PI / 180, c = Math.cos(r), d = Math.sin(r), far = Math.hypot(w * Math.abs(s), h * sy) / 2 + 2;
+  for (let py = Math.max(0, Math.floor(H / 2 - y - far)); py < Math.min(H, H / 2 - y + far); py++) for (let px = Math.max(0, Math.floor(W / 2 + x - far)); px < Math.min(W, W / 2 + x + far); px++) {
+    const u = px + 0.5 - W / 2 - x, v = H / 2 - py - 0.5 - y, q = ((u * c + v * d) / s / w + 0.5) * p.width - 0.5, t = (0.5 - (-u * d + v * c) / sy / h) * p.height - 0.5, i = Math.floor(q), j = Math.floor(t);
+    if (i < -1 || j < -1 || i >= p.width || j >= p.height) continue;
+    let R = 0, G = 0, B = 0, A = 0;
+    for (const [m, n, g] of [[i, j, (1 - q + i) * (1 - t + j)], [i + 1, j, (q - i) * (1 - t + j)], [i, j + 1, (1 - q + i) * (t - j)], [i + 1, j + 1, (q - i) * (t - j)]]) { if (m < 0 || n < 0 || m >= p.width || n >= p.height) continue; const o = (n * p.width + m) * 4, f = p.data[o + 3] / 255 * g; R += p.data[o] * f; G += p.data[o + 1] * f; B += p.data[o + 2] * f; A += f; }
+    const o = (py * W + px) * 3; out[o] = out[o] * (1 - A * alpha) + R * alpha; out[o + 1] = out[o + 1] * (1 - A * alpha) + G * alpha; out[o + 2] = out[o + 2] * (1 - A * alpha) + B * alpha;
+  }
+}
+function png(file) {
+  const table = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ n >>> 1 : n >>> 1; return n >>> 0; }), crc = (b) => { let c = -1; for (const v of b) c = table[(c ^ v) & 255] ^ c >>> 8; return (c ^ -1) >>> 0; };
+  const part = (t, d) => { const b = Buffer.concat([Buffer.from(t), d]), l = Buffer.alloc(4), e = Buffer.alloc(4); l.writeUInt32BE(d.length); e.writeUInt32BE(crc(b)); return Buffer.concat([l, b, e]); };
+  const raw = Buffer.alloc(H * (W * 3 + 1)); for (let y = 0; y < H; y++) for (let x = 0; x < W * 3; x++) raw[y * (W * 3 + 1) + 1 + x] = Math.max(0, Math.min(255, Math.round(out[y * W * 3 + x])));
+  const head = Buffer.alloc(13); head.writeUInt32BE(W); head.writeUInt32BE(H, 4); head.set([8, 2, 0, 0, 0], 8);
+  writeFileSync(file, Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), part('IHDR', head), part('IDAT', deflateSync(raw, { level: 9 })), part('IEND', Buffer.alloc(0))]));
+}
+
+put('doors', 0, 330, { s: 1.78 });
+for (const [n, x, y, z, a] of [['m3', -480, -190, 2.3, 0], ['m0', -330, -206, 2.4, 0], ['m1', -140, -196, 2.7, -12], ['g0', 130, -196, 2.7, 12], ['g1-yawn', 330, -206, 2.4, 0], ['g3', 480, -190, 2.3, 0]]) put(n, x, y, { s: z, a: a });
+put('win-1', 0, 196, { s: 1.35 }); put('who-15', 0, 172, { s: 1.3 });
+png(new URL('cover.png', here));
+
+// ───────── the list ─────────
+
+const coats = ['a tall thin one', 'a very round one', 'a small one like a cone', 'a broad square one'], hats = ['a red top hat', 'a yellow straw boater and a moustache', 'a pink beret', 'an orange wide-brimmed hat'], hair = ['short brown hair', 'bald and pale', 'dark hair in two buns', 'short ginger hair'];
+const suits = { pyjama: 'pale blue striped pyjamas and a nightcap', tails: 'a midnight-blue tailcoat', rain: 'a green raincoat with the hood up', cook: 'a white cook\'s coat and hat' };
+const people = ['a girl of eight with two hair buns, teal pullover', 'a sweet seller with a yellow dotted headscarf', 'an old gardener with a straw hat and a pink flower on it', 'a laundry woman with dark swept-up hair and a clothes peg in it', 'a carpenter with a very long narrow face, a pencil behind the ear', 'a barber with a big black moustache and slick hair', 'a dancing teacher with a high black bun and gold earrings', 'an old water keeper, bald, with a long white beard', 'a young man with ruffled brown hair and round glasses', 'a newspaper carrier with a blue peaked cap', 'a tailor with a red bob and a tape measure round the neck', 'a grandmother with white curls and round glasses', 'a gatekeeper with a square chin and a uniform cap', 'a neat man with a white dust mask', 'a stout cook with a tall white hat and a red nose', 'an old gentleman with white hair, long white eyebrows and a red bow tie'];
+const text = { lane: 'A narrow alley floor at night seen from straight above, tall picture: dark aubergine, one hard-edged wedge of lamp light from the top and one from the bottom, both only a little lighter. Quiet and empty, a board lies on it.', doors: 'An alley at night, tall picture: a teal house on the left and a wine-red house on the right, few lit windows, two open doors whose hard-edged light falls forward and crosses in the lower third. The upper quarter is empty night sky. Nobody there.', house: 'The front of a wine-red house, tall picture, five thin lighter ledges at equal distances, no windows, dark roofs behind the top.', dark: 'The same alley when every lamp is out: two houses in near black with dark windows, a small teal door in the middle.', pantry: 'The inside of a teal cupboard, tall picture, three amber shelves at 26, 52 and 78 percent of the height, empty.', 'tile-0': 'A square plum floor tile, a slightly darker lower right half.', 'tile-1': 'The same tile one shade lighter.', pot: 'A rose-red flowerpot with green leaves and three white night flowers.', mat: 'A teal doormat seen from above, three pale chevrons, yellow fringe left and right.', gate: 'A mustard-yellow door sill, a flat bar.', spot: 'A mustard-yellow square with round corners.', ask: 'Four mustard-yellow corner brackets round an empty square.', print: 'Two small yellow footprints.', shoe: 'A dark plum slipper from the side.', lost: 'A cream disc with a pale slipper crossed out by a wine-red bar.', scarf: 'A cream scarf tied in a loop, both ends with a rose stripe.', hat: 'A yellow straw hat with a red band.', quick: 'Two small rose slippers with speed lines, tiny steps.', tea: 'A cream cup of tea on a teal saucer, steam.', own: 'A rolled-up teal doormat.', sweet: 'A small steamed cake in a rose paper cup, red dots.', bell: 'A yellow doorbell plate with a red button.', 'bell-0': 'The empty outline of the same doorbell.', left: 'A dark chevron to the left.', bars: 'Two dark upright bars.', undo: 'A dark arrow turning back to the left.', lock: 'A pale mauve padlock.', turn: 'Two dark arrows, one to the right, one to the left.', finger: 'A cream hand, index finger up, rose cuff.', umbrella: 'A closed rose umbrella standing on its yellow handle.', 'win-1': 'A window with a cream frame, lit in mustard yellow, a hard diagonal of amber.', 'win-0': 'The same window dark, deep violet glass, dusty rose frame.', 'win-x': 'The same window with closed wine-red shutters.' };
+for (let i = 0; i < 4; i++) { text['g' + i] = `A guest, ${coats[i]}, from the front, ${hats[i]}, half-closed tired eyes, very polite.`; text[`g${i}-yawn`] = 'The same guest yawning, eyes shut.'; text['m' + i] = `A guest, ${coats[i]}, seen from behind, ${hair[i]}, teal coat, a cream scarf with one end down the back.`; text[`m${i}-yawn`] = 'The same guest from behind, both arms stretched up.'; for (const v in suits) text[`m${i}-${v}`] = `The same guest from behind, in ${suits[v]}, the cream scarf over it.`; }
+people.forEach((p, i) => { text['who-' + i] = `Head and shoulders of ${p}, from the front, tired and polite.`; text[`who-${i}-sleep`] = 'The same person fast asleep, eyes shut, mouth a little open.'; });
+const big = (n) => /^(lane|doors|house|dark|pantry)$/.test(n), missing = Object.keys(PAINTINGS).filter((n) => !text[n]); if (missing.length) { console.log('no words for ' + missing); process.exit(1); }
+const like = (n) => /^who-\d+-sleep$/.test(n) ? n.replace('-sleep', '') : /^who-[1-9]/.test(n) ? 'who-0' : /^[gm]\d-/.test(n) ? n.slice(0, 2) : /^g[1-3]$/.test(n) ? 'g0' : /^m[1-3]$/.test(n) ? 'm0' : n === 'tile-1' ? 'tile-0' : /^win-[0x]$/.test(n) ? 'win-1' : n === 'bell-0' ? 'bell' : '';
+writeFileSync(new URL('../art-tool/manifests/' + ID + '.json', here), JSON.stringify({ game: ID,
+  style: 'A printed poster of the nineteen-fifties: flat colours, hard edges, simple geometric bodies, every body split by one straight cut into a lit and a shaded side. Night in aubergine (#2a1330, #44204a), mustard (#f7b733), teal (#2aa198), wine and rose (#a83a4b, #ef6f6c), cream (#fdf0d2). No outlines, no gradients, no soft shadows, no text, no letters, no logo, no border. Original design.',
+  items: [...Object.keys(PAINTINGS).map((n) => ({ name: n, file: `assets/${n}.png`, size: PAINTINGS[n].slice(0, 2).map((v) => Math.round(v * (big(n) ? 1 : 2.4))), prompt: text[n] + (big(n) ? '' : ' Only this one thing, nothing behind it.'), transparent: !big(n), ...(like(n) ? { ref: like(n), refUse: 'same' } : {}) })),
+    { name: 'cover', file: 'cover.png', size: [1280, 720], transparent: false, prompt: 'Poster of the fifties, an alley at night between a teal and a wine-red house, light from two open doors: three guests in teal with cream scarves on the left and three in warm colours with hats on the right bow to each other, nobody leaves; above them the host with white hair and long eyebrows smiles.' }] }, null, 1) + '\n');
+console.log(Object.keys(PAINTINGS).length + ' pictures listed');

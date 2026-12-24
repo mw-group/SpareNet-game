@@ -7,7 +7,7 @@ export const say = (t: Line, lang: Lang, n: string | number = '', m: string | nu
 
 export const WORDS = {
   title: l('After You,\nPlease', 'お先に\nどうぞ', '您先请'), sub: l('It is late, and nobody asks\ntheir own guests to leave.\nSo you see off mine, and I see off yours.', '夜もふけた。うちの客に「帰って」とは言えない。\nだから、となりの客をお見送りする。', '夜深了，谁也不好意思催自己的客人，\n只好去送对门的。'),
-  play: l('Open the door', '戸をあける', '开门'), goOn: l('Go on', 'つづきから', '接着请'), street: l('The house across', '向かいの家', '对面那栋楼'), pantry: l('Pantry', '戸だな', '柜子'), ends: l('Last steps', '詰めの一手', '残局'), duo: l('Two players', 'ふたりで', '两个人下'), second: l('They go first', '相手が先', '让对面先走'), firstPass: l('You go first', '自分が先', '自己先走'),
+  play: l('Open the door', '戸をあける', '开门'), goOn: l('Go on', 'つづきから', '接着请'), street: l('The house across', '向かいの家', '对面那栋楼'), pantry: l('Pantry', '戸だな', '柜子'), ends: l('Endings', '詰めの一手', '残局'), duo: l('For two', 'ふたりで', '两个人下'), second: l('They start', '相手が先', '让对面先走'), firstPass: l('You start', '自分が先', '自己先走'),
   start: l('Begin', 'はじめる', '开始'), bring: l('Bring one thing', '手みやげを、ひとつ', '带一样去'), none: l('Nothing', '手ぶら', '空手'), noneIs: l('Win with empty hands: a doorbell.', '手ぶらで勝てば、呼び鈴がもらえる。', '空着手赢，得一只门铃。'), putMat: l('Put your mat down.', 'マットを、どこに敷く？', '垫子放哪儿？'),
   left: l('{n} to go', 'あと{n}歩', '还差 {n} 步'), takeBack: l('Take back', '一手もどす', '退一步'), noBack: l('No more taking back.', 'もう、もどせません。', '不能再退了。'),
   pause: l('A moment', 'ちょっと失礼', '失陪一下'), back: l('Go on', 'つづける', '接着请'), again: l('From the start', 'はじめから', '重新摆'), leave: l('Another evening', 'また今度', '改天再来'),

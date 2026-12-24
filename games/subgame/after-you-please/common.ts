@@ -24,7 +24,7 @@ export class Scene extends Stage {
   }
   /** Thin letters get body from a line of their own colour. */
   override text(x: number, y: number, text: string, size: number, color: string, layer: number, o: { align?: 'left' | 'center' | 'right'; line?: string; width?: number } = {}): Actor { return super.text(x, y, text, size, color, layer, o.line ? o : { ...o, line: color, width: size / 20 }); }
-  override sign(x: number, y: number, text: string, size: number, color: string, layer: number, o: { align?: 'left' | 'center' | 'right'; line?: string; width?: number } = {}): Actor { const [, f] = this.look.sign(this.lang), long = Math.max(...text.split('\n').map((t) => lengthOf(t, f))) * (this.lang === 'en' ? 1.2 : 1); size = Math.min(size, (o.align === 'left' ? 520 : 680) / long); return super.sign(x, y, text, size, color, layer, o.line || this.lang === 'en' ? o : { ...o, line: color, width: size / 24 }); }
+  override sign(x: number, y: number, text: string, size: number, color: string, layer: number, o: { align?: 'left' | 'center' | 'right'; line?: string; width?: number } = {}): Actor { const [, f] = this.look.sign(this.lang), long = Math.max(...text.split('\n').map((t) => lengthOf(t, f))) * (this.lang === 'en' ? 1.2 : 1); size = Math.min(size, (o.align === 'left' ? 440 : 680) / long); return super.sign(x, y, text, size, color, layer, o.line || this.lang !== 'ja' ? o : { ...o, line: color, width: size / 24 }); }
   word(w: Word, n: string | number = '', m: string | number = ''): string { return say(WORDS[w], this.lang, n, m); }
   line(l: Line): string { return say(l, this.lang); }
   /** Words on a plate of their own, by their middle. */
