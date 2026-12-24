@@ -1,0 +1,2062 @@
+{
+ "style": "Cut paper: large flat pieces in few strong colours, edges cut with scissors and never quite straight, no outlines, no gradients, no texture; dark blue (#1d2b5a), cobalt (#2d5fc9), tomato (#ee4e34), sun yellow (#ffd873), leaf green (#1f9470), pink (#ffa3b1), cream (#fff8e8). Seen exactly from the front. No text, no letters, no logo. ",
+ "items": [
+  {
+   "name": "sky-morning",
+   "file": "assets/img/sky-morning.png",
+   "size": [
+    2560,
+    840
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "Sky and sea in three large flat pieces: light turquoise, paler band above a teal sea. Few thin light strokes on the water. Empty."
+  },
+  {
+   "name": "sky-noon",
+   "file": "assets/img/sky-noon.png",
+   "size": [
+    2560,
+    840
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "Sky and sea in three large flat pieces: bright light blue, a deeper blue sea. Few thin light strokes on the water. Empty."
+  },
+  {
+   "name": "sky-evening",
+   "file": "assets/img/sky-evening.png",
+   "size": [
+    2560,
+    840
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "Sky and sea in three large flat pieces: apricot and yellow above a rose-red sea. Few thin light strokes on the water. Empty."
+  },
+  {
+   "name": "yard0",
+   "file": "assets/img/yard0.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A back yard from the front: cream wall with a red ledge in the middle of the picture, green window with geraniums on the far left, blue door on the far right, ferns in the corners, flat bright yellow ground in the lower third. Low houses and cypresses behind the wall. All above them is transparent. The middle stays empty."
+  },
+  {
+   "name": "yard1",
+   "file": "assets/img/yard1.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same place, a lane behind the market: pale pink wall with a green ledge, a red and white fish stall on the left, a blue and white one on the right."
+  },
+  {
+   "name": "yard2",
+   "file": "assets/img/yard2.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same place, a roof terrace: pale blue railing with a dark blue rail, potted plants left and right, a green water tank with a red roof on the right."
+  },
+  {
+   "name": "sun",
+   "file": "assets/img/sun.png",
+   "size": [
+    260,
+    260
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A round sun with twelve cut pointed rays, warm yellow, lighter in the middle."
+  },
+  {
+   "name": "cloud",
+   "file": "assets/img/cloud.png",
+   "size": [
+    472,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "One white cloud, light blue below."
+  },
+  {
+   "name": "stool",
+   "file": "assets/img/stool.png",
+   "size": [
+    176,
+    140
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A red wooden stool, exactly from the front."
+  },
+  {
+   "name": "crate",
+   "file": "assets/img/crate.png",
+   "size": [
+    212,
+    212
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A square orange crate of slats with an orange painted on it, from the front."
+  },
+  {
+   "name": "tub",
+   "file": "assets/img/tub.png",
+   "size": [
+    282,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A low wide green tub, from the front."
+  },
+  {
+   "name": "plank",
+   "file": "assets/img/plank.png",
+   "size": [
+    528,
+    36
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A long thin light-brown plank, exactly from the side."
+  },
+  {
+   "name": "broom",
+   "file": "assets/img/broom.png",
+   "size": [
+    52,
+    388
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A broom standing upright on its bristles, very narrow."
+  },
+  {
+   "name": "mat",
+   "file": "assets/img/mat.png",
+   "size": [
+    316,
+    158
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A straw mat with blue borders, standing upright, wider than tall."
+  },
+  {
+   "name": "sheet",
+   "file": "assets/img/sheet.png",
+   "size": [
+    540,
+    312
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A white sheet with pink stripes on a washing line, two red pegs."
+  },
+  {
+   "name": "parasol",
+   "file": "assets/img/parasol.png",
+   "size": [
+    422,
+    528
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A large red and white parasol on a dark pole with a foot."
+  },
+  {
+   "name": "walker0",
+   "file": "assets/img/walker0.png",
+   "size": [
+    176,
+    370
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "Somebody with a yellow cap, pink shirt and blue trousers walks to the right and carries a red bench over the head."
+  },
+  {
+   "name": "walker1",
+   "file": "assets/img/walker1.png",
+   "size": [
+    176,
+    370
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person, the other step."
+  },
+  {
+   "name": "gust",
+   "file": "assets/img/gust.png",
+   "size": [
+    600,
+    184
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "Three curled white strokes of wind."
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    180,
+    216
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A white hand, one finger pointing up."
+  },
+  {
+   "name": "fish",
+   "file": "assets/img/fish.png",
+   "size": [
+    120,
+    72
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small blue dried fish."
+  },
+  {
+   "name": "paw",
+   "file": "assets/img/paw.png",
+   "size": [
+    80,
+    80
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A red paw print."
+  },
+  {
+   "name": "paw-light",
+   "file": "assets/img/paw-light.png",
+   "size": [
+    80,
+    80
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same in white."
+  },
+  {
+   "name": "paw-dark",
+   "file": "assets/img/paw-dark.png",
+   "size": [
+    80,
+    80
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same in dark blue."
+  },
+  {
+   "name": "paw-off",
+   "file": "assets/img/paw-off.png",
+   "size": [
+    80,
+    80
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same, very pale."
+  },
+  {
+   "name": "nap",
+   "file": "assets/img/nap.png",
+   "size": [
+    80,
+    80
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A round blue sign with a cream crescent moon."
+  },
+  {
+   "name": "pause",
+   "file": "assets/img/pause.png",
+   "size": [
+    80,
+    80
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "Two dark blue upright bars."
+  },
+  {
+   "name": "fast",
+   "file": "assets/img/fast.png",
+   "size": [
+    80,
+    80
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "Two dark blue triangles pointing right."
+  },
+  {
+   "name": "no",
+   "file": "assets/img/no.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A red cross with a cream rim."
+  },
+  {
+   "name": "turn",
+   "file": "assets/img/turn.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A cream speech bubble with a red arrow curving to the right."
+  },
+  {
+   "name": "neighbour0",
+   "file": "assets/img/neighbour0.png",
+   "size": [
+    248,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An old man with a white beard in a blue shirt at a window, smiling. Turquoise ground."
+  },
+  {
+   "name": "neighbour1",
+   "file": "assets/img/neighbour1.png",
+   "size": [
+    248,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A schoolgirl with two dark plaits and a white collar, laughing. Yellow ground."
+  },
+  {
+   "name": "neighbour2",
+   "file": "assets/img/neighbour2.png",
+   "size": [
+    248,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A woman from the fish stall with a red dotted headscarf and an apron, laughing. Pink ground."
+  },
+  {
+   "name": "leaves",
+   "file": "assets/img/leaves.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "Pattern of large cut fern leaves, light blue on light blue."
+  },
+  {
+   "name": "leaves-pink",
+   "file": "assets/img/leaves-pink.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same in pink."
+  },
+  {
+   "name": "leaves-blue",
+   "file": "assets/img/leaves-blue.png",
+   "size": [
+    2560,
+    1440
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same in cobalt blue."
+  },
+  {
+   "name": "stool-down",
+   "file": "assets/img/stool-down.png",
+   "size": [
+    176,
+    52
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same stool, fallen and lying flat, very low."
+  },
+  {
+   "name": "crate-down",
+   "file": "assets/img/crate-down.png",
+   "size": [
+    212,
+    52
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same crate, fallen and lying flat, very low."
+  },
+  {
+   "name": "tub-down",
+   "file": "assets/img/tub-down.png",
+   "size": [
+    282,
+    52
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same tub, fallen and lying flat, very low."
+  },
+  {
+   "name": "plank-down",
+   "file": "assets/img/plank-down.png",
+   "size": [
+    528,
+    52
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same plank, fallen and lying flat, very low."
+  },
+  {
+   "name": "broom-down",
+   "file": "assets/img/broom-down.png",
+   "size": [
+    388,
+    52
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same broom, fallen and lying flat, very low."
+  },
+  {
+   "name": "mat-down",
+   "file": "assets/img/mat-down.png",
+   "size": [
+    316,
+    52
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same mat, fallen and lying flat, very low."
+  },
+  {
+   "name": "arm0",
+   "file": "assets/img/arm0.png",
+   "size": [
+    120,
+    840
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An arm reaching straight down, sleeve red with cream dots, open hand at the lower end about to take something."
+  },
+  {
+   "name": "arm1",
+   "file": "assets/img/arm1.png",
+   "size": [
+    120,
+    840
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An arm reaching straight down, sleeve blue with cream stripes, open hand at the lower end about to take something."
+  },
+  {
+   "name": "arm2",
+   "file": "assets/img/arm2.png",
+   "size": [
+    120,
+    840
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An arm reaching straight down, sleeve green with cream dots, open hand at the lower end about to take something."
+  },
+  {
+   "name": "arm3",
+   "file": "assets/img/arm3.png",
+   "size": [
+    120,
+    840
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An arm reaching straight down, sleeve pink with cream stripes, open hand at the lower end about to take something."
+  },
+  {
+   "name": "arm4",
+   "file": "assets/img/arm4.png",
+   "size": [
+    120,
+    840
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An arm reaching straight down, sleeve violet with cream dots, open hand at the lower end about to take something."
+  },
+  {
+   "name": "arm5",
+   "file": "assets/img/arm5.png",
+   "size": [
+    120,
+    840
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An arm reaching straight down, sleeve yellow with cream stripes, open hand at the lower end about to take something."
+  },
+  {
+   "name": "sesame-0",
+   "file": "assets/img/sesame-0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small black cat (violet-black, inner parts a little lighter), curled into a loaf, tail along the side. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "sesame-0-cool0",
+   "file": "assets/img/sesame-0-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "sesame-0-cool1",
+   "file": "assets/img/sesame-0-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "sesame-0-cool2",
+   "file": "assets/img/sesame-0-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "sesame-1",
+   "file": "assets/img/sesame-1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small black cat (violet-black, inner parts a little lighter), curled into a ball, tail around it. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "sesame-1-cool0",
+   "file": "assets/img/sesame-1-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "sesame-1-cool1",
+   "file": "assets/img/sesame-1-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "sesame-1-cool2",
+   "file": "assets/img/sesame-1-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "sesame-2",
+   "file": "assets/img/sesame-2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small black cat (violet-black, inner parts a little lighter), stretched out on the side, legs to the left and right. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "sesame-2-cool0",
+   "file": "assets/img/sesame-2-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "sesame-2-cool1",
+   "file": "assets/img/sesame-2-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "sesame-2-cool2",
+   "file": "assets/img/sesame-2-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "sesame-3",
+   "file": "assets/img/sesame-3.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small black cat (violet-black, inner parts a little lighter), on the back, belly up, four paws in the air. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "sesame-3-cool0",
+   "file": "assets/img/sesame-3-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "sesame-3-cool1",
+   "file": "assets/img/sesame-3-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "sesame-3-cool2",
+   "file": "assets/img/sesame-3-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "sesame-4",
+   "file": "assets/img/sesame-4.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small black cat (violet-black, inner parts a little lighter), chin on both front paws, tail up. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "sesame-4-cool0",
+   "file": "assets/img/sesame-4-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "sesame-4-cool1",
+   "file": "assets/img/sesame-4-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "sesame-4-cool2",
+   "file": "assets/img/sesame-4-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "sesame-5",
+   "file": "assets/img/sesame-5.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small black cat (violet-black, inner parts a little lighter), in a ball with the tail over the nose. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "sesame-5-cool0",
+   "file": "assets/img/sesame-5-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "sesame-5-cool1",
+   "file": "assets/img/sesame-5-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "sesame-5-cool2",
+   "file": "assets/img/sesame-5-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "sesame-6",
+   "file": "assets/img/sesame-6.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small black cat (violet-black, inner parts a little lighter), flat on the belly, hind legs stretched out behind. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "sesame-6-cool0",
+   "file": "assets/img/sesame-6-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "sesame-6-cool1",
+   "file": "assets/img/sesame-6-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "sesame-6-cool2",
+   "file": "assets/img/sesame-6-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "sesame-7",
+   "file": "assets/img/sesame-7.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small black cat (violet-black, inner parts a little lighter), front half on the side, hind legs in the air. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "sesame-7-cool0",
+   "file": "assets/img/sesame-7-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "sesame-7-cool1",
+   "file": "assets/img/sesame-7-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "sesame-7-cool2",
+   "file": "assets/img/sesame-7-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "sesame-up",
+   "file": "assets/img/sesame-up.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small black cat (violet-black, inner parts a little lighter), awake, sitting up, brows down, eyes half open, annoyed. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "sesame-up-cool0",
+   "file": "assets/img/sesame-up-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "sesame-up-cool1",
+   "file": "assets/img/sesame-up-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "sesame-up-cool2",
+   "file": "assets/img/sesame-up-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "sesame-arch",
+   "file": "assets/img/sesame-arch.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A small black cat (violet-black, inner parts a little lighter), stretching in the evening, chest low, tail high, happy. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "face-sesame",
+   "file": "assets/img/face-sesame.png",
+   "size": [
+    112,
+    112
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "Only the sleeping head of a small black cat (violet-black, inner parts a little lighter), from the front."
+  },
+  {
+   "name": "persimmon-0",
+   "file": "assets/img/persimmon-0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An orange tabby cat with darker stripes and a cream muzzle and belly, curled into a loaf, tail along the side. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "persimmon-0-cool0",
+   "file": "assets/img/persimmon-0-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-0-cool1",
+   "file": "assets/img/persimmon-0-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-0-cool2",
+   "file": "assets/img/persimmon-0-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-1",
+   "file": "assets/img/persimmon-1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An orange tabby cat with darker stripes and a cream muzzle and belly, curled into a ball, tail around it. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "persimmon-1-cool0",
+   "file": "assets/img/persimmon-1-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-1-cool1",
+   "file": "assets/img/persimmon-1-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-1-cool2",
+   "file": "assets/img/persimmon-1-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-2",
+   "file": "assets/img/persimmon-2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An orange tabby cat with darker stripes and a cream muzzle and belly, stretched out on the side, legs to the left and right. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "persimmon-2-cool0",
+   "file": "assets/img/persimmon-2-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-2-cool1",
+   "file": "assets/img/persimmon-2-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-2-cool2",
+   "file": "assets/img/persimmon-2-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-3",
+   "file": "assets/img/persimmon-3.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An orange tabby cat with darker stripes and a cream muzzle and belly, on the back, belly up, four paws in the air. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "persimmon-3-cool0",
+   "file": "assets/img/persimmon-3-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-3-cool1",
+   "file": "assets/img/persimmon-3-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-3-cool2",
+   "file": "assets/img/persimmon-3-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-4",
+   "file": "assets/img/persimmon-4.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An orange tabby cat with darker stripes and a cream muzzle and belly, chin on both front paws, tail up. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "persimmon-4-cool0",
+   "file": "assets/img/persimmon-4-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-4-cool1",
+   "file": "assets/img/persimmon-4-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-4-cool2",
+   "file": "assets/img/persimmon-4-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-5",
+   "file": "assets/img/persimmon-5.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An orange tabby cat with darker stripes and a cream muzzle and belly, in a ball with the tail over the nose. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "persimmon-5-cool0",
+   "file": "assets/img/persimmon-5-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-5-cool1",
+   "file": "assets/img/persimmon-5-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-5-cool2",
+   "file": "assets/img/persimmon-5-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-6",
+   "file": "assets/img/persimmon-6.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An orange tabby cat with darker stripes and a cream muzzle and belly, flat on the belly, hind legs stretched out behind. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "persimmon-6-cool0",
+   "file": "assets/img/persimmon-6-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-6-cool1",
+   "file": "assets/img/persimmon-6-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-6-cool2",
+   "file": "assets/img/persimmon-6-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-7",
+   "file": "assets/img/persimmon-7.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An orange tabby cat with darker stripes and a cream muzzle and belly, front half on the side, hind legs in the air. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "persimmon-7-cool0",
+   "file": "assets/img/persimmon-7-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-7-cool1",
+   "file": "assets/img/persimmon-7-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-7-cool2",
+   "file": "assets/img/persimmon-7-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-up",
+   "file": "assets/img/persimmon-up.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An orange tabby cat with darker stripes and a cream muzzle and belly, awake, sitting up, brows down, eyes half open, annoyed. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "persimmon-up-cool0",
+   "file": "assets/img/persimmon-up-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-up-cool1",
+   "file": "assets/img/persimmon-up-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-up-cool2",
+   "file": "assets/img/persimmon-up-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "persimmon-arch",
+   "file": "assets/img/persimmon-arch.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "An orange tabby cat with darker stripes and a cream muzzle and belly, stretching in the evening, chest low, tail high, happy. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "face-persimmon",
+   "file": "assets/img/face-persimmon.png",
+   "size": [
+    112,
+    112
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "Only the sleeping head of an orange tabby cat with darker stripes and a cream muzzle and belly, from the front."
+  },
+  {
+   "name": "tofu-0",
+   "file": "assets/img/tofu-0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A white cat with pale blue-grey patches, curled into a loaf, tail along the side. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "tofu-0-cool0",
+   "file": "assets/img/tofu-0-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "tofu-0-cool1",
+   "file": "assets/img/tofu-0-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "tofu-0-cool2",
+   "file": "assets/img/tofu-0-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "tofu-1",
+   "file": "assets/img/tofu-1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A white cat with pale blue-grey patches, curled into a ball, tail around it. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "tofu-1-cool0",
+   "file": "assets/img/tofu-1-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "tofu-1-cool1",
+   "file": "assets/img/tofu-1-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "tofu-1-cool2",
+   "file": "assets/img/tofu-1-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "tofu-2",
+   "file": "assets/img/tofu-2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A white cat with pale blue-grey patches, stretched out on the side, legs to the left and right. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "tofu-2-cool0",
+   "file": "assets/img/tofu-2-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "tofu-2-cool1",
+   "file": "assets/img/tofu-2-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "tofu-2-cool2",
+   "file": "assets/img/tofu-2-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "tofu-3",
+   "file": "assets/img/tofu-3.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A white cat with pale blue-grey patches, on the back, belly up, four paws in the air. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "tofu-3-cool0",
+   "file": "assets/img/tofu-3-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "tofu-3-cool1",
+   "file": "assets/img/tofu-3-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "tofu-3-cool2",
+   "file": "assets/img/tofu-3-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "tofu-4",
+   "file": "assets/img/tofu-4.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A white cat with pale blue-grey patches, chin on both front paws, tail up. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "tofu-4-cool0",
+   "file": "assets/img/tofu-4-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "tofu-4-cool1",
+   "file": "assets/img/tofu-4-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "tofu-4-cool2",
+   "file": "assets/img/tofu-4-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "tofu-5",
+   "file": "assets/img/tofu-5.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A white cat with pale blue-grey patches, in a ball with the tail over the nose. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "tofu-5-cool0",
+   "file": "assets/img/tofu-5-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "tofu-5-cool1",
+   "file": "assets/img/tofu-5-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "tofu-5-cool2",
+   "file": "assets/img/tofu-5-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "tofu-6",
+   "file": "assets/img/tofu-6.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A white cat with pale blue-grey patches, flat on the belly, hind legs stretched out behind. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "tofu-6-cool0",
+   "file": "assets/img/tofu-6-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "tofu-6-cool1",
+   "file": "assets/img/tofu-6-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "tofu-6-cool2",
+   "file": "assets/img/tofu-6-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "tofu-7",
+   "file": "assets/img/tofu-7.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A white cat with pale blue-grey patches, front half on the side, hind legs in the air. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "tofu-7-cool0",
+   "file": "assets/img/tofu-7-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "tofu-7-cool1",
+   "file": "assets/img/tofu-7-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "tofu-7-cool2",
+   "file": "assets/img/tofu-7-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "tofu-up",
+   "file": "assets/img/tofu-up.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A white cat with pale blue-grey patches, awake, sitting up, brows down, eyes half open, annoyed. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "tofu-up-cool0",
+   "file": "assets/img/tofu-up-cool0.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its head third; the rest is transparent."
+  },
+  {
+   "name": "tofu-up-cool1",
+   "file": "assets/img/tofu-up-cool1.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its middle third; the rest is transparent."
+  },
+  {
+   "name": "tofu-up-cool2",
+   "file": "assets/img/tofu-up-cool2.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The very same picture in blue shade, only its tail third; the rest is transparent."
+  },
+  {
+   "name": "tofu-arch",
+   "file": "assets/img/tofu-arch.png",
+   "size": [
+    352,
+    236
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A white cat with pale blue-grey patches, stretching in the evening, chest low, tail high, happy. Head on the left, exactly from the side, paws on the lower edge."
+  },
+  {
+   "name": "face-tofu",
+   "file": "assets/img/face-tofu.png",
+   "size": [
+    112,
+    112
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "Only the sleeping head of a white cat with pale blue-grey patches, from the front."
+  },
+  {
+   "name": "wash0",
+   "file": "assets/img/wash0.png",
+   "size": [
+    340,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A towel on two pegs in one strong colour, room for a number in the middle."
+  },
+  {
+   "name": "wash0-shut",
+   "file": "assets/img/wash0-shut.png",
+   "size": [
+    340,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same in pale grey-blue."
+  },
+  {
+   "name": "wash1",
+   "file": "assets/img/wash1.png",
+   "size": [
+    340,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A T-shirt on two pegs in one strong colour, room for a number in the middle."
+  },
+  {
+   "name": "wash1-shut",
+   "file": "assets/img/wash1-shut.png",
+   "size": [
+    340,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same in pale grey-blue."
+  },
+  {
+   "name": "wash2",
+   "file": "assets/img/wash2.png",
+   "size": [
+    340,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A shorts on two pegs in one strong colour, room for a number in the middle."
+  },
+  {
+   "name": "wash2-shut",
+   "file": "assets/img/wash2-shut.png",
+   "size": [
+    340,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same in pale grey-blue."
+  },
+  {
+   "name": "wash3",
+   "file": "assets/img/wash3.png",
+   "size": [
+    340,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A dotted skirt on two pegs in one strong colour, room for a number in the middle."
+  },
+  {
+   "name": "wash3-shut",
+   "file": "assets/img/wash3-shut.png",
+   "size": [
+    340,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same in pale grey-blue."
+  },
+  {
+   "name": "wash4",
+   "file": "assets/img/wash4.png",
+   "size": [
+    340,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A towel on two pegs in one strong colour, room for a number in the middle."
+  },
+  {
+   "name": "wash4-shut",
+   "file": "assets/img/wash4-shut.png",
+   "size": [
+    340,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same in pale grey-blue."
+  },
+  {
+   "name": "wash5",
+   "file": "assets/img/wash5.png",
+   "size": [
+    340,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A T-shirt on two pegs in one strong colour, room for a number in the middle."
+  },
+  {
+   "name": "wash5-shut",
+   "file": "assets/img/wash5-shut.png",
+   "size": [
+    340,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same in pale grey-blue."
+  },
+  {
+   "name": "wash6",
+   "file": "assets/img/wash6.png",
+   "size": [
+    340,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A shorts on two pegs in one strong colour, room for a number in the middle."
+  },
+  {
+   "name": "wash6-shut",
+   "file": "assets/img/wash6-shut.png",
+   "size": [
+    340,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same in pale grey-blue."
+  },
+  {
+   "name": "wash7",
+   "file": "assets/img/wash7.png",
+   "size": [
+    340,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A dotted skirt on two pegs in one strong colour, room for a number in the middle."
+  },
+  {
+   "name": "wash7-shut",
+   "file": "assets/img/wash7-shut.png",
+   "size": [
+    340,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same in pale grey-blue."
+  },
+  {
+   "name": "wash8",
+   "file": "assets/img/wash8.png",
+   "size": [
+    340,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A towel on two pegs in one strong colour, room for a number in the middle."
+  },
+  {
+   "name": "wash8-shut",
+   "file": "assets/img/wash8-shut.png",
+   "size": [
+    340,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same in pale grey-blue."
+  },
+  {
+   "name": "wash9",
+   "file": "assets/img/wash9.png",
+   "size": [
+    340,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A T-shirt on two pegs in one strong colour, room for a number in the middle."
+  },
+  {
+   "name": "wash9-shut",
+   "file": "assets/img/wash9-shut.png",
+   "size": [
+    340,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same in pale grey-blue."
+  },
+  {
+   "name": "wash10",
+   "file": "assets/img/wash10.png",
+   "size": [
+    340,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A shorts on two pegs in one strong colour, room for a number in the middle."
+  },
+  {
+   "name": "wash10-shut",
+   "file": "assets/img/wash10-shut.png",
+   "size": [
+    340,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same in pale grey-blue."
+  },
+  {
+   "name": "wash11",
+   "file": "assets/img/wash11.png",
+   "size": [
+    340,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "A dotted skirt on two pegs in one strong colour, room for a number in the middle."
+  },
+  {
+   "name": "wash11-shut",
+   "file": "assets/img/wash11-shut.png",
+   "size": [
+    340,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same in pale grey-blue."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    1280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A bright yellow yard in cut paper: an orange cat asleep on its back, belly up, in the cobalt-blue shadow of a stool, a crate and a plank stacked beside it; a huge sun above a cream wall with a red ledge. The upper left stays calm for the title."
+  }
+ ]
+}

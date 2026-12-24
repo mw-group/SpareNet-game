@@ -1,0 +1,129 @@
+{
+ "title": "Shade for the Cat",
+ "zh": "给猫遮太阳",
+ "game": "A summer day of one minute: cats sleep on the ground, the sun walks, the player puts borrowed things down so that their shadows fall on the cats.",
+ "player": "Plans quietly, twenty seconds ahead.",
+ "mood": "The still hour after lunch; one moves on tiptoe without being told.",
+ "music": [],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.07,
+   "often": "now and then",
+   "what": "A paper key.",
+   "zh": "按键"
+  },
+  {
+   "name": "lift",
+   "seconds": 0.16,
+   "often": "every few seconds",
+   "what": "Something is picked up.",
+   "zh": "拿起"
+  },
+  {
+   "name": "put",
+   "seconds": 0.3,
+   "often": "every few seconds",
+   "what": "A wooden thing stands firmly; heard every few seconds, satisfying.",
+   "zh": "放稳"
+  },
+  {
+   "name": "slip",
+   "seconds": 0.55,
+   "often": "now and then",
+   "what": "It slides off and lies down, gently, nothing breaks.",
+   "zh": "滑倒"
+  },
+  {
+   "name": "take",
+   "seconds": 0.35,
+   "often": "now and then",
+   "what": "An arm takes something away.",
+   "zh": "拿走"
+  },
+  {
+   "name": "card",
+   "seconds": 0.22,
+   "often": "every few seconds",
+   "what": "The next thing is handed over.",
+   "zh": "递来"
+  },
+  {
+   "name": "cool",
+   "seconds": 0.8,
+   "often": "now and then",
+   "what": "A cat falls asleep again.",
+   "zh": "又睡着"
+  },
+  {
+   "name": "sigh",
+   "seconds": 0.9,
+   "often": "now and then",
+   "what": "A cat breathes out.",
+   "zh": "叹气"
+  },
+  {
+   "name": "gust",
+   "seconds": 2.2,
+   "often": "now and then",
+   "what": "A warm gust.",
+   "zh": "一阵风"
+  },
+  {
+   "name": "turn",
+   "seconds": 0.6,
+   "often": "now and then",
+   "what": "A tail moves: something is about to change.",
+   "zh": "尾巴动"
+  },
+  {
+   "name": "done",
+   "seconds": 2.2,
+   "often": "now and then",
+   "what": "Evening, everybody slept; the noise of the day comes back.",
+   "zh": "一觉睡到傍晚"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.4,
+   "often": "now and then",
+   "what": "The cat has moved; not sad.",
+   "zh": "换个地方睡"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "A paw print or a thank-you.",
+   "zh": "得到爪印"
+  },
+  {
+   "name": "page",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "A sheet of paper.",
+   "zh": "翻页"
+  },
+  {
+   "name": "meow",
+   "seconds": 0.6,
+   "often": "now and then",
+   "what": "A short sleepy complaint: the most important warning.",
+   "zh": "被晒醒"
+  },
+  {
+   "name": "cicada",
+   "seconds": 11,
+   "often": "now and then",
+   "what": "Loop: cicadas far away, all near things still.",
+   "zh": "远处的蝉"
+  },
+  {
+   "name": "purr",
+   "seconds": 4,
+   "often": "now and then",
+   "what": "Loop: purring, louder the more cats lie in shade.",
+   "zh": "呼噜"
+  }
+ ]
+}
