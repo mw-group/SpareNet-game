@@ -136,7 +136,7 @@ export class Play {
       if (!f.down) { if (g.moved) this.drop(); else { this.grab = null; if (g.id && Math.hypot(f.x - g.sx, f.y - g.sy) < 16) this.card(g.id); } return; }
       if (!g.moved && Math.hypot(f.x - g.sx, f.y - g.sy) > 12) this.begin(); if (g.moved) this.aim(f.x, f.y + (input.device === 'touch' ? 46 : 0)); return;
     }
-    if (this.pan) { if (!f.down) { this.pan = null; return; } if (this.pan.y < TRAY + 90) { this.trayAt = this.pan.px + f.x - this.pan.x; for (const q of this.trayPics) q.a.x = q.x + this.trayAt; } else if (this.zoomed) { this.px = this.pan.px + f.x - this.pan.x; this.py = this.pan.py + f.y - this.pan.y; } return; }
+    if (this.pan) { if (!f.down) { this.pan = null; return; } if (this.pan.y < TRAY + 90) { const far = Math.max(0, ((this.trayPics.length - 1) * Math.max(92, Math.min(128, 640 / Math.max(1, this.trayPics.length)))) / 2 - 290); this.trayAt = Math.max(-far, Math.min(far, this.pan.px + f.x - this.pan.x)); for (const q of this.trayPics) q.a.x = q.x + this.trayAt; } else if (this.zoomed) { this.px = this.pan.px + f.x - this.pan.x; this.py = this.pan.py + f.y - this.pan.y; } return; }
     if (f.pressed && !g) {
       Desk.keyed = false; if (f.y < TRAY + 82 && f.y > TRAY - 78) { const q = this.trayPics.find((t) => Math.abs(t.x + this.trayAt - f.x) < 50); if (q) this.lift(q.id, undefined, f.x, f.y, false); else this.pan = { x: f.x, y: f.y, px: this.trayAt, py: 0 }; return; }
       if (f.y < 458 && f.y > TRAY + 90) {
@@ -204,7 +204,7 @@ export class Play {
 
   // ───────── A day goes by ─────────
   private go(): void {
-    if (this.run) { this.run.fast = !this.run.fast; return; } if (this.grab) return; if (this.how.mode === 'other' && this.basket.length) { this.tell(say(this.ctx, W.hangAll), 2); hear(this.ctx, 'no'); return; } if (!hung(this.town).length) return; if (load(this.town) > this.cap) { this.tell(say(this.ctx, W.heavy), 2.6); hear(this.ctx, 'no'); return; }
+    if (this.run) { this.run.fast = !this.run.fast; return; } if (this.grab) return; if (this.how.mode === 'other' && this.basket.length) { this.tell(say(this.ctx, W.hangAll), 2); hear(this.ctx, 'no'); return; } if (!hung(this.town).length) { this.tell(say(this.ctx, W.hangOne), 2.6); hear(this.ctx, 'no'); return; } if (load(this.town) > this.cap) { this.tell(say(this.ctx, W.heavy), 2.6); hear(this.ctx, 'no'); return; }
     this.learn('watch'); this.zoomed = false; this.run = { p: -1, t: 99, fast: false, lost: [], at: copy(this.town), worst: 0, checked: true }; (this.watch.parts[1] as Actor).setText(say(this.ctx, W.faster)); this.watch.parts[2].setImage('fast'); this.desk.spot = -1; this.base.hots = this.ui; this.clearHint();
   }
   private pass(dt: number): void {
@@ -280,7 +280,7 @@ export class Play {
   private teach(): void {
     if (this.hintKey === '!' || this.run || this.desk?.stack.length > 1 || this.grab) return; const { S, keep, ctx } = this, known = (k: string): boolean => keep.tips.includes(k), set = (k: string, t: T3, hand = false, mark?: Hot | null): void => { if (this.hintKey === k) return; this.clearHint(); this.hintKey = k; this.line(say(ctx, t)); this.hand.visible = hand; if (hand) this.hand.alpha = 0; if (mark) this.marks.push(ctx.world.spawn({ x: mark.x + mark.w / 2 - 14, y: mark.y + mark.h / 2 - 10, shape: { kind: 'circle', radius: 14, color: '#ffd24a' }, layer: 130 })); };
     if (!this.story) { this.clearHint(); return; } if (S.step === 0 && !find(this.town, 'hut1')) return set('hut', W.tHut, true); if (S.step === 0 && !find(this.town, 'bread')) return set('bread', W.tBread, true);
-    if (S.step === 0 && worst(this.shown) > FINE) return set('in', W.tIn); if (!known('dots') && S.day === 1) return set('dots', W.tDots); if (!known('watch')) return set('watch', W.tWatch, false, this.watch); if (this.hintKey) this.clearHint();
+    if (S.step === 0 && worst(this.shown) > FINE) return set('in', W.tIn); if (!known('dots') && S.day === 1) return set('dots', W.tDots); if (!hung(this.town).length) return set('one', W.hangOne); if (!known('watch')) return set('watch', W.tWatch, false, this.watch); if (this.hintKey) this.clearHint();
     const buy = this.offers().filter((o) => !/^s\d$/.test(o.id)); if (buy.length && this.shop) { if (buy.some((o) => o.price <= S.coins)) { if (!known('shop2')) { set('shop', W.tShop, false, this.shop); } else this.marks.push(ctx.world.spawn({ x: this.shop.x + 62, y: this.shop.y + 34, shape: { kind: 'circle', radius: 14, color: '#ffd24a' }, layer: 130 })); if (S.step > 1 && !known('shop2')) keep.tips.push('shop2'); } else if (S.step < 3) set('more', W.tMore, false, this.watch); }
   }
 }
