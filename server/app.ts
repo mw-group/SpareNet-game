@@ -141,6 +141,8 @@ const GAME_COLUMNS = `g.*, u.name as creator, u.email as owner_email, (select co
 
 // What making one picture or sound again is likely to cost us, in millionths of a dollar: the most a picture can
 // cost, and a rough range for the one model call that writes a sound. Nothing here was measured yet.
+/** The steps of a first generation, as gen/pipeline.ts names them. */
+const FLOW_PARTS = ['plan', 'art', 'assets', 'code', 'build'];
 const REDO_COST = { image: 200_000, soundLow: 100_000, soundHigh: 400_000 };
 /** What a request asked to make again, read from the step it was written down with. */
 function redoOf(step: unknown): { kind: string; name: string; use: number | null } | null {
@@ -631,6 +633,8 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     await db.run(`insert into jobs(user_id, game_id, kind, created_at, updated_at) values (?, ?, 'generate', ?, ?)`, u.id, id, now, now);
     const job = await db.get(`select id from jobs where game_id = ? order by id desc limit 1`, id);
     await logPrompt(db, { gameId: id, userId: u.id, version: 1, jobId: Number(job!.id), source: 'creator', step: 'idea', body: idea }, now);
+    // A creator who switched "all by itself" off confirms each step; the worker reads that from the job's notes.
+    if (b.auto === false) await db.run(`insert into job_events(job_id, step, code, data, at) values (?, 'flow', 'auto', '{"on":false}', ?)`, job!.id, now);
     return json({ ok: true, id, job: job!.id }, 201);
   }
   // What making a game is likely to cost, shown before the creator starts. From what finished runs did cost once
@@ -661,14 +665,27 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       try { const v = JSON.parse(new TextDecoder().decode(bytes)); return v && typeof v === 'object' ? v : null; } catch { return null; }
     };
     const plan = await read('.gen/plan.json'), art = await read('.gen/art.json'), assets = await read('.gen/assets.json'), old = await read('.gen/old.json');
+    const notes = (await read('.gen/notes.json')) ?? {}, finished = await read('.gen/done.json'), checked = await read('.gen/code.json');
+    // How the first generation stands between its steps: waiting for the creator, about to go on by itself, or neither.
+    const main = jobs.find((j) => j.kind === 'generate');
+    const mine = events.filter((e) => e.job_id === main?.id);
+    const said = (code: string) => mine.filter((e) => e.step === 'flow' && e.code === code).pop();
+    const lastNote = mine.filter((e) => e.step !== 'flow').pop();
+    const waits = main?.status === 'queued' && /^wait:/.test(String(main.step ?? '')) ? String(main.step).slice(5) : null;
+    const soon = main?.status === 'running' && lastNote?.code === 'soon' && !mine.some((e) => e.step === 'flow' && e.code === 'go' && Number(e.id) > Number(lastNote.id)) ? JSON.parse(String(lastNote.data)) : null;
+    // A step whose result is on the machine but which is not in the list of finished steps is out of date.
+    const has: Record<string, unknown> = { plan, art, assets, code: checked };
+    const stale = Array.isArray(finished) ? FLOW_PARTS.filter((p) => has[p] && !(finished as unknown[]).includes(p)) : [];
     const rows = (v: unknown) => (Array.isArray(v) ? (v.filter((x) => x && typeof x === 'object').slice(0, 40) as Row[]) : []);
     const music = art?.music && typeof art.music === 'object' ? (art.music as Row) : null;
     return json({
       game: publicGame(g),
       creditMicro: await balance(String(g.owner_id)),
+      flow: { job: main?.id ?? null, auto: said('auto') ? JSON.parse(String(said('auto')!.data)).on !== false : true, wait: waits, soon: soon && { part: String(soon.part), leftMs: Math.max(0, Date.parse(String(soon.until)) - Date.parse(now)) }, stale,
+        notes: { plan: str(notes.plan, 2000), art: str(notes.art, 2000), code: str(notes.code, 2000) } },
       jobs: jobs.map((j) => ({
         id: j.id, kind: j.kind, status: j.status, step: j.step, error: j.error, ask: j.ask ?? '', redo: redoOf(j.ask_step), costMicro: Math.ceil(Number(j.cost_micro) * markup), created: j.created_at, updated: j.updated_at,
-        events: events.filter((e) => e.job_id === j.id).map((e) => ({ id: e.id, step: e.step, code: e.code, data: JSON.parse(String(e.data)), at: e.at })),
+        events: events.filter((e) => e.job_id === j.id && e.step !== 'flow').map((e) => ({ id: e.id, step: e.step, code: e.code, data: JSON.parse(String(e.data)), at: e.at })),
       })),
       // Only what a creator reads: the design in short, the list of pictures and sounds. Never the program.
       plan: plan && { title: plan.title, blurb: plan.blurb, loop: plan.loop, end: plan.end, score: plan.score, difficulty: plan.difficulty,
@@ -758,12 +775,54 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const u = creator();
     const id = m[1];
     need(await db.get(`select 1 as x from games where id = ? and owner_id = ?`, id, u.id), 404, 'no_game', 'This game does not exist.');
-    const job = await db.get(`select id, kind, status from jobs where game_id = ? and kind in ('generate', 'edit') order by id desc limit 1`, id);
-    need(job && job.status !== 'queued' && job.status !== 'running', 409, 'busy', 'Wait until the current run of this game has finished.');
-    need(job.kind === 'generate' && job.status === 'failed', 400, 'no_retry', 'Only a first generation that failed can be tried again.');
+    need(!(await db.get(`select 1 as x from jobs where game_id = ? and status in ('queued', 'running')`, id)), 409, 'busy', 'Wait until the current run of this game has finished.');
+    const job = await db.get(`select id, status from jobs where game_id = ? and kind = 'generate' order by id limit 1`, id);
+    need(job && job.status === 'failed', 400, 'no_retry', 'Only a first generation that failed can be tried again.');
     need(await balance(u.id) > 0, 402, 'no_credit', 'Your creation credit is used up.');
-    await db.run(`update jobs set status = 'queued', error = null, updated_at = ? where id = ? and status = 'failed'`, now, job.id);
+    await db.run(`update jobs set status = 'queued', step = null, error = null, updated_at = ? where id = ? and status = 'failed'`, now, job.id);
     return json({ ok: true, job: job.id });
+  }
+  // How the first generation moves from step to step. "auto" switches going on by itself on or off; "pause" stops
+  // before the step that was just announced; "go" starts the step it waits before, or, with `from`, a later one:
+  // the steps before that one are then taken as they are.
+  if ((m = match('POST', /^\/api\/studio\/games\/([a-z0-9-]+)\/flow$/))) {
+    const u = creator();
+    const id = m[1], b = await body(req), what = str(b.do, 10), from = str(b.from, 10);
+    need(await db.get(`select 1 as x from games where id = ? and owner_id = ?`, id, u.id), 404, 'no_game', 'This game does not exist.');
+    const job = await db.get(`select id, status, step from jobs where game_id = ? and kind = 'generate' order by id limit 1`, id);
+    need(job, 404, 'no_job', 'This game has no generation.');
+    const note = (code: string, data: unknown) => db.run(`insert into job_events(job_id, step, code, data, at) values (?, 'flow', ?, ?, ?)`, job.id, code, JSON.stringify(data), now);
+    const waiting = job.status === 'queued' && /^wait:/.test(String(job.step ?? ''));
+    if (what === 'auto') await note('auto', { on: b.on !== false });
+    else if (what === 'pause') { need(job.status === 'running', 409, 'not_running', 'Nothing is running that could be stopped.'); await note('pause', {}); }
+    else if (what === 'go') {
+      need(waiting || job.status === 'running', 409, 'not_waiting', 'This generation is not waiting.');
+      need(!from || (waiting && FLOW_PARTS.includes(from) && from !== 'plan'), 400, 'bad_part', 'This step cannot be started from.');
+      need(await balance(u.id) > 0, 402, 'no_credit', 'Your creation credit is used up.');
+      await note('go', from ? { from } : {});
+      if (waiting) await db.run(`update jobs set step = null, updated_at = ? where id = ? and status = 'queued'`, now, job.id);
+    } else need(false, 400, 'bad_request', 'Unknown request.');
+    return json({ ok: true });
+  }
+  // One step of the first generation made again, with words the creator adds to it. Only that step is made;
+  // the steps after it are out of date from then on, and the generation waits for the creator before them.
+  if ((m = match('POST', /^\/api\/studio\/games\/([a-z0-9-]+)\/rerun$/))) {
+    const u = creator();
+    const id = m[1], b = await body(req), part = str(b.part, 10), words = str(b.note, 2000);
+    need(['plan', 'art', 'code', 'build'].includes(part), 400, 'bad_part', 'This step cannot be made again.');
+    need(await db.get(`select 1 as x from games where id = ? and owner_id = ?`, id, u.id), 404, 'no_game', 'This game does not exist.');
+    const job = await db.get(`select id, status, step from jobs where game_id = ? and kind = 'generate' order by id limit 1`, id);
+    need(job, 404, 'no_job', 'This game has no generation.');
+    const waiting = job.status === 'queued' && /^wait:/.test(String(job.step ?? ''));
+    need(waiting || !(await db.get(`select 1 as x from jobs where game_id = ? and status in ('queued', 'running')`, id)), 409, 'busy', 'Wait until the current run of this game has finished.');
+    need(part !== 'plan' || words.length >= 4, 400, 'no_idea', 'Describe the game in a sentence first.');
+    need(await balance(u.id) > 0, 402, 'no_credit', 'Your creation credit is used up.');
+    const n = Number((await db.get(`select coalesce(max(n), 0) as n from versions where game_id = ?`, id))!.n) + 1;
+    await db.run(`insert into versions(game_id, n, prompt, created_at) values (?, ?, ?, ?)`, id, n, `[${part}] ${words}`.slice(0, 2000), now);
+    await logPrompt(db, { gameId: id, userId: u.id, version: n, jobId: Number(job.id), source: 'creator', step: `rerun:${part}`, body: words }, now);
+    await db.run(`insert into job_events(job_id, step, code, data, at) values (?, 'flow', 'only', ?, ?)`, job.id, JSON.stringify({ part }), now);
+    await db.run(`update jobs set status = 'queued', step = null, error = null, updated_at = ? where id = ?`, now, job.id);
+    return json({ ok: true, job: job.id, version: n }, 201);
   }
   if ((m = match('GET', /^\/api\/studio\/games\/([a-z0-9-]+)\/versions$/))) {
     const u = creator();
