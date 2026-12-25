@@ -8,51 +8,51 @@
  "models": [
   {
    "name": "sw-cliff",
-   "triangles": 150,
+   "triangles": 76,
    "what": "A piece of black wet cliff, x -2..2, height 0..4, the face near y 0 looking to -Y, leaning back and jutting forward by up to 0.5 m between y -0.5 and 0.4 in broad vertical brush-like planes with two or three ledges. All four borders fit: left to right, right to left and one above the other, so the border lines at left and right are the same line, at top and bottom the same line, all exactly at y 0. Only the face, open behind.",
-   "far": "one simple closed form of at most 14 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
+   "far": "one simple closed form of at most 8 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
   },
   {
    "name": "sw-cliff-top",
-   "triangles": 170,
+   "triangles": 90,
    "what": "The same width and the same lower border as sw-cliff, but the upper end of the cliff: height 0..3 at the middle, a broken outline against the sky, tufts of dry brush, a walkable-looking ragged top that runs back to y 2.",
-   "far": "one simple closed form of at most 16 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
+   "far": "one simple closed form of at most 10 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
   },
   {
    "name": "sw-cliff-corner",
-   "triangles": 150,
+   "triangles": 76,
    "what": "An outer corner of the cliff, height 0..4: joins a sw-cliff that ends at x 0 (coming from the left, face to -Y) and one that goes on at right angles into the depth (face to +X). Its borders are the lines of sw-cliff, at x -1 y 0 and at x 0 y 1; a strong rounded nose between them.",
-   "far": "one simple closed form of at most 14 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
+   "far": "one simple closed form of at most 8 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
   },
   {
    "name": "sw-gallery",
-   "triangles": 520,
+   "triangles": 420,
    "what": "A piece of an old timber gallery that hangs along the cliff, x -2..2, walking planks at height 0 from y -1.5 to y 0, joined left and right without a gap: thick crooked posts, a handrail 0.95 m high at the front with one missing bar, slanting supports below going back to the cliff (down to height -2), a rag of cloth over the rail. Above it a low roof of old boards at height 2.7 to 3.3, sagging.",
-   "far": "one simple closed form of at most 60 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
+   "far": "one simple closed form of at most 44 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
   },
   {
    "name": "sw-hoist",
-   "triangles": 420,
+   "triangles": 400,
    "what": "The hoist, a landmark seen from below against the sky: a square platform of planks 2.4 by 2.4 m at height 0 (x -1.2..1.2, y -1.2..1.2) carried by slanting beams from behind and below, on it a leaning mast 3.4 m high with an arm that reaches 2 m to the front, a wooden pulley as big as a wheel, and from the arm a thick rope with an iron hook, and below the platform an empty scale pan on three ropes hanging down to height -3.5.",
-   "far": "one simple closed form of at most 70 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
+   "far": "one simple closed form of at most 60 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
   },
   {
    "name": "sw-scale",
-   "triangles": 700,
+   "triangles": 640,
    "what": "THE GREAT SCALE for carts, 5.5 m wide and 4.6 m high, looking to -Y: an A-shaped stand of heavy old beams with iron bands on a stone base 0.5 m high, a beam across it as thick as a tree, tilted by 6 degrees with its left end low, at each end four thick ropes to a wide shallow iron pan (1.7 m across). It is the big form at the left of ink-a.jpg.",
-   "far": "one simple closed form of at most 80 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
+   "far": "one simple closed form of at most 70 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
   },
   {
    "name": "sw-scale-small",
-   "triangles": 320,
+   "triangles": 260,
    "what": "A small scale of iron, 0.65 m high, two pans on cords, standing on a rough stone table 1 m high and 1.1 m wide, with four or five sheets of paper leaning and lying against its foot (solid thin sheets, marked with strokes that are no writing).",
-   "far": "one simple closed form of at most 40 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
+   "far": "one simple closed form of at most 24 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
   },
   {
    "name": "sw-crates",
-   "triangles": 330,
+   "triangles": 240,
    "what": "Freight in one group, about 2.6 by 1.6 m, 1.5 m high: two crates of different size with cross bars, one small crate on top turned a little, two full sacks tied with cord leaning before them. A plain box round it is the collision.",
-   "far": "one simple closed form of at most 50 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
+   "far": "one simple closed form of at most 30 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
   }
  ],
  "refs": [

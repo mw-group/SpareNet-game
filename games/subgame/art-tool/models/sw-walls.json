@@ -8,45 +8,45 @@
  "models": [
   {
    "name": "sw-wall-mid-a",
-   "triangles": 130,
+   "triangles": 64,
    "what": "A storey of high wall for stacking, x -2..2, y -0.3..0.3, height 0..4, both faces, no cap, open above, below and at the ends. Wet version: one great black mass runs through it from the upper left to the lower middle.",
-   "far": "one simple closed form of at most 8 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
+   "far": "one simple closed form of at most 6 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
   },
   {
    "name": "sw-wall-mid-b",
-   "triangles": 130,
+   "triangles": 76,
    "what": "The same place and borders, dry version: mostly paper with dry strokes, a crack, one block missing (a dark hollow 25 cm deep).",
-   "far": "one simple closed form of at most 8 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
+   "far": "one simple closed form of at most 6 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
   },
   {
    "name": "sw-wall-top",
-   "triangles": 170,
+   "triangles": 80,
    "what": "The upper end of a wall, same borders below, height 0..4: the last 0.5 m are worn cap stones, two of them gone, so that the outline against the sky is uneven (between 3.6 and 4.05).",
-   "far": "one simple closed form of at most 14 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
-  },
-  {
-   "name": "sw-low",
-   "triangles": 110,
-   "what": "A low wall, x -2..2, y -0.25..0.25, height 1.1, both faces, uneven worn top stones, one leaning.",
    "far": "one simple closed form of at most 10 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
   },
   {
+   "name": "sw-low",
+   "triangles": 40,
+   "what": "A low wall, x -2..2, y -0.25..0.25, height 1.1, both faces, uneven worn top stones, one leaning.",
+   "far": "one simple closed form of at most 8 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
+  },
+  {
    "name": "sw-pillar",
-   "triangles": 180,
+   "triangles": 96,
    "what": "A round-cornered free standing pillar of the gate halls, 0.9 m thick at the foot, 0.75 above, height 0..4, for stacking; an iron band with a ring at height 2.2. Border above and below the same outline, open there.",
-   "far": "one simple closed form of at most 16 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
+   "far": "one simple closed form of at most 12 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
   },
   {
    "name": "sw-door",
-   "triangles": 170,
+   "triangles": 110,
    "what": "One leaf of a heavy door of old planks with two iron straps and a ring, x 0..1 (hinge line at x 0), y -0.06..0.06, height 0..3, both sides, closed all round because it swings open.",
    "far": "one simple closed form of at most 12 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
   },
   {
    "name": "sw-frame",
-   "triangles": 200,
+   "triangles": 130,
    "what": "The frame of a small gateway in a wall: free opening x -1..1, height 0..3, the whole part x -2..2, y -0.36..0.36, height 0..4, lintel of one long broken stone; borders like sw-wall-mid at both ends and above.",
-   "far": "one simple closed form of at most 28 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
+   "far": "one simple closed form of at most 24 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
   }
  ],
  "refs": [
