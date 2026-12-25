@@ -1,13 +1,13 @@
-// The hills. x runs from -9.5 (left) to 9.5, y from 0 (valley) to 12 (top); water goes from high y to low y.
-// check-map.mjs looks whether everything stands far enough apart for a finger.
-import type { Bug, Device, Ditch, Group, MapDef, Place, Wave } from "./rules";
+// The hills, kept by the platform and not in the game's files. x runs from -9.5 (left) to 9.5, y from 0 (valley) to 12 (top); water goes from high y to low y.
+// ../check-map.mjs looks whether everything stands far enough apart for a finger.
+import type { Bug, Device, Ditch, Group, MapDef, Place, Wave } from "../rules";
 
 const KINDS: Record<string, Place["kind"]> = { S: "spring", A: "fork", P: "pond", F: "field", M: "mouth" };
 const pair = (t: string) => t.split(",").map(Number) as [number, number];
 /** "S 0.4,11.6,1.2; A 0,8": the first letter of a name says what it is: S spring, A fork, P pond, F field, M mouth; a third number is the strength of a spring or the size of a pond. */
-const spots = (text: string): Place[] => text.split(";").map((t) => { const [id, at] = t.trim().split(" "), [x, y, size] = at.split(",").map(Number); return { id, kind: KINDS[id[0]], x, y, size }; });
+const spots = (text: string): Place[] => text.split(";").map((t) => { const [id, at] = t.trim().split(" "), [x, y, size] = at.split(",").map(Number); return { id, kind: KINDS[id[0]], x, y, ...(size === undefined ? {} : { size }) }; });
 /** "A>F1 open -2,8" runs from A to F1 by way of -2,8 and has an open board; "shut" a closed one; neither word: no board. */
-const ditches = (text: string): Ditch[] => text.split(";").map((t) => { const [way, ...rest] = t.trim().split(" "), [from, to] = way.split(">"), gate = rest[0] === "open" || rest[0] === "shut" ? rest.shift() : undefined; return { from, to, via: rest.map(pair), gate: gate as Ditch["gate"] }; });
+const ditches = (text: string): Ditch[] => text.split(";").map((t) => { const [way, ...rest] = t.trim().split(" "), [from, to] = way.split(">"), gate = rest[0] === "open" || rest[0] === "shut" ? rest.shift() : undefined; return { from, to, via: rest.map(pair), ...(gate ? { gate: gate as Ditch["gate"] } : {}) }; });
 const pads = (text: string) => text.split(" ").map(pair);
 const BUGS: Record<string, Bug> = { h: "hopper", l: "locust", s: "snail", b: "beetle", m: "moth", o: "mole", S: "bigsnail", L: "biglocust", O: "bigmole" };
 /** One wave: "h12/.6" are twelve hoppers, one every 0.6 seconds; "l4/2@8" locusts from the 8th second on; "M1:" before it says where they climb, "rain1.8" how much the springs give. Waves are parted by ";". */
@@ -16,13 +16,13 @@ const waves = (text: string): Wave[] => text.split(";").map((w) => {
   for (const t of w.trim().split(" ")) {
     if (t.startsWith("rain")) { out.sky = +t.slice(4); continue; }
     const [, mouth, bug, n, gap, at] = /^(?:(\w+):)?([a-zA-Z])(\d+)(?:\/([\d.]+))?(?:@(\d+))?$/.exec(t)!;
-    out.groups.push({ bug: BUGS[bug], n: +n, gap: +(gap ?? 1), at: +(at ?? 0), mouth } as Group);
+    out.groups.push({ bug: BUGS[bug], n: +n, gap: +(gap ?? 1), at: +(at ?? 0), ...(mouth ? { mouth } : {}) } as Group);
   }
   return out;
 });
 const TOOLS: Device[] = ["wheel", "knocker", "ducks", "lamp", "pump"];
 
-export const MAPS: MapDef[] = [
+const hills: MapDef[] = [
   // 1. One stream, two fields: water in the middle ditch washes the hoppers away, but then the fields get less.
   {
     seed: 3, money: 60, devices: ["wheel"], steps: [1.9, 4.75, 7.6],
@@ -145,5 +145,16 @@ export const MAPS: MapDef[] = [
   },
 ];
 
-/** The way of all the hills in a row, as the map in the game shows them. */
-export const ALL = MAPS.length;
+export default hills;
+
+/** One hill at a time: the next one leaves the platform only when it is open. */
+export const batch = 1;
+
+/**
+ * Two points for a star, three stars at most. A harvest cannot come before the last insect of every wave has set out;
+ * the clock can run twice as fast, and half of what is left makes room for a clock that is off.
+ */
+export const limits = hills.map((h) => ({
+  score: 6, rank: 'sum',
+  seconds: Math.floor(h.waves.reduce((a, w) => a + Math.max(...w.groups.map((g) => g.at + (g.n - 1) * g.gap)), 0) / 4),
+}));

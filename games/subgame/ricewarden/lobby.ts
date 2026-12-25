@@ -3,10 +3,10 @@
 import type { Ctx } from '../../../engine/api/core';
 import { net, type NetError, type Room } from '../../../engine/api/net';
 import type { Start } from './link';
+import type { MapDef } from './rules';
 import { H, W } from './look';
-import { MAPS } from './maps';
 import { Panel } from './panel';
-import type { Setup } from './play';
+import type { Chosen } from './play';
 import { hear } from './sounds';
 import { PAL } from './skin';
 import { TEXT, langOf } from './words';
@@ -92,7 +92,7 @@ export class Lobby {
   }
 
   private seated(room: Room): void {
-    const start = (): void => { const d = room.round!.data as Start; Lobby.over = room.round!.seed; this.ctx.goto('play', { mode: 'online', level: d.level } satisfies Setup); };
+    const start = (): void => { const d = room.round!.data as Start; Lobby.over = room.round!.seed; this.ctx.goto('play', { mode: 'online', level: d.level, map: d.map } satisfies Chosen); };
     room.onStart(start);
     if (!room.round) { this.table(room); return; }
     // Who reloaded the page goes on; who comes back from the result waits until the host has closed the round.
@@ -107,7 +107,16 @@ export class Lobby {
   private table(room: Room): void {
     const { ctx, w } = this;
     let there = room.peers.length, drawn = false;
-    const tell = (): void => { if (room.me.host) room.send('choice', [this.level]); };
+    // The one who opened the room chooses among the hills that are open to them.
+    const open = this.ctx.content.reached('hills') + 1;
+    let starting = false;
+    const begin = async (): Promise<void> => {
+      if (starting) return;
+      starting = true;
+      // The hill travels with the start: to the other one it may not be open yet.
+      try { const { level } = this, map = await ctx.content.get<MapDef>('hills', level); if (this.live && room.phase === 'lobby' && room.me.host) room.start({ level, map } satisfies Start); } finally { starting = false; }
+    };
+    const tell = (): void => { if (room.me.host) { this.level = Math.min(this.level, open - 1); room.send('choice', [this.level]); } };
     const draw = (): void => {
       if (!this.live || room.phase !== 'lobby' || net(ctx).room !== room) return;
       const spot = this.p?.spot ?? -1, m = this.fresh(0), host = room.me.host, choose = (level: number) => (): void => { this.tap(); room.send('choice', [level]); };
@@ -117,7 +126,7 @@ export class Lobby {
       m.text(90, H / 2 - 53, room.code.split('').join(' '), 40, PAL.gold, 'center', undefined, { font: 'number' });
       m.board(0, 4, 860, 440);
       m.title(0, 156, w.hill.replace('#', String(this.level + 1)), 36);
-      if (host) for (const d of [-1, 1]) m.button(230 * d, 156, 92, 72, 'side', choose((this.level + d + MAPS.length) % MAPS.length), d < 0 ? '‹' : '›', 40);
+      if (host && open > 1) for (const d of [-1, 1]) m.button(230 * d, 156, 92, 72, 'side', choose((this.level + d + open) % open), d < 0 ? '‹' : '›', 40);
       for (let i = 0; i < room.max; i++) {
         const y = 48 - i * 98, q = room.peers.find((o) => o.seat === i);
         m.board(0, y, 720, 74, 'tile', 1).alpha = q ? 1 : 0.7;
@@ -130,7 +139,7 @@ export class Lobby {
       m.swap(null, 0, -166, others.length === 0 ? w.share : host ? (go ? w.allReady : w.someWait) : room.me.ready ? w.hostStarts : w.sayReady, 22, PAL.gold, 800);
       m.first = m.buttons.length;
       if (host) {
-        const b = m.button(0, -H / 2 + 76, 420, 90, go ? 'main' : 'side', () => { if (!go) return; this.tap(); room.start({ level: this.level } satisfies Start); }, w.begin, 36);
+        const b = m.button(0, -H / 2 + 76, 420, 90, go ? 'main' : 'side', () => { if (!go) return; this.tap(); void begin(); }, w.begin, 36);
         if (!go) for (const a of b.parts) a.alpha = 0.55;
       } else m.button(0, -H / 2 + 76, 420, 90, room.me.ready ? 'side' : 'main', () => { this.tap(); room.ready(!room.me.ready); }, room.me.ready ? w.notReady : w.ready, 32);
       if (drawn) m.resume(spot);
@@ -144,7 +153,7 @@ export class Lobby {
       there = room.peers.length;
       again();
     });
-    room.onHost(again);
+    room.onHost(() => { tell(); again(); });
     room.onLine((s) => { if (s === 'lost') this.door(w.troubles.offline); });
     draw(); tell();
   }

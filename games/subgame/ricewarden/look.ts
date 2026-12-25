@@ -1,9 +1,11 @@
 // Where a point of the hill lies on the screen, and which picture shows what. blender/hill.py uses the same sums.
 import type { SheetDef } from '../../../engine/api/core';
-import { MAPS } from './maps';
 import type { Bug, MapDef } from './rules';
 
 export const W = 1280, H = 720;
+/** So many hills are painted. What is on them is kept by the platform (content/hills.ts). */
+export const HILLS = 15;
+const each = Array.from({ length: HILLS }, (_, i) => i);
 const S = 58, LOW = -335, STEP = 0.9;
 /** What a picture of a hill shows, and the side of a piece of water, in game pixels. */
 export const HILL = { width: 1600, height: 900 }, PIECE = 72;
@@ -38,11 +40,11 @@ export const SHEETS: Record<string, SheetDef> = {
   fields: { file: 'img/fields.png', frameWidth: 348, frameHeight: 198, anims: Object.fromEntries(['full', 'thin', 'poor', 'gone', 'dry', 'drypoor', 'water', 'pond'].map((n, i) => [n, one(i)])) },
   bugs: { file: 'img/bugs.png', frameWidth: 192, frameHeight: 192, anims: Object.fromEntries((Object.keys(BUG_LOOK) as Bug[]).map((b) => [b, span(BUG_LOOK[b][0] * 4, BUG_LOOK[b][0] * 4 + 3, b === 'moth' ? 7 : 6)])) },
   // The water of each hill: a frame for every cell of its ditches, then one for every fork and spring.
-  ...Object.fromEntries(MAPS.map((_, i) => ['water' + (i + 1), { file: `hill/w${i + 1}.png`, frameWidth: 94, frameHeight: 94, anims: Object.fromEntries(Array.from({ length: 144 }, (_, k) => ['c' + k, one(k)])) }])),
+  ...Object.fromEntries(each.map((i) => ['water' + (i + 1), { file: `hill/w${i + 1}.png`, frameWidth: 94, frameHeight: 94, anims: Object.fromEntries(Array.from({ length: 144 }, (_, k) => ['c' + k, one(k)])) }])),
 };
 export const IMAGES: Record<string, string> = {
   ...Object.fromEntries(['streak', 'shade', 'drop', 'halo', 'disc', 'star', 'ring', 'ring2', 'hand', 'ic-rice', 'btn-main', 'btn-side', 'tile', 'panel', 'plaque', 'bar'].map((n) => [n, `img/${n}.png`])),
-  ...Object.fromEntries(MAPS.map((_, i) => ['hill' + (i + 1), `hill/${i + 1}.png`])),
+  ...Object.fromEntries(each.map((i) => ['hill' + (i + 1), `hill/${i + 1}.png`])),
 };
 /** Pictures that belong to one hill only. */
 export const pictures = (level: number): string[] => ['hill' + (level + 1), 'water' + (level + 1)];

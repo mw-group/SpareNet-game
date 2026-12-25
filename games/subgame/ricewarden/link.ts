@@ -3,10 +3,10 @@
 // was announced before it. So nothing but orders has to be sent, and a page that was reloaded hears the row again and
 // computes its way back.
 import type { Room } from '../../../engine/api/net';
-import type { Game, Order } from './rules';
+import type { Game, MapDef, Order } from './rules';
 
-/** What the host decides at the start. */
-export interface Start { level: number }
+/** What the host decides at the start, and the hill itself: only the host needs to have it open. */
+export interface Start { level: number; map: MapDef }
 const EVERY = 0.15; // seconds between two announcements
 const AHEAD = 3; // steps announced each time: as many as pass meanwhile
 

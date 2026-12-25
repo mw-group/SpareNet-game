@@ -1,6 +1,6 @@
 // Looks whether gates, stones, fields and ditches stand far enough apart to be hit with a finger, and inside the picture.
 import { Game } from "./rules.ts";
-import { MAPS } from "./maps.ts";
+import MAPS from "./content/hills.ts";
 const S = 58;
 MAPS.forEach((map, m) => {
   const g = new Game(map), bad = [], h = (x, y) => map.steps.reduce((z, b, k) => z + (y > b + 0.34 * Math.sin(x * 0.55 + k * 1.7) + 0.13 * Math.sin(x * 1.25 + k * 2.9) ? 0.9 : 0), 0);

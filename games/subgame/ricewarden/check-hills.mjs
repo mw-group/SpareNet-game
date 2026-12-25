@@ -1,7 +1,7 @@
 // Plays every hill many times without a picture: can it be won, is it neither trivial nor unfair, is no water made or lost?
 //   node check-hills.mjs [first] [last] [runs] [hardness]
 import { Game, STEP } from './rules.ts';
-import { MAPS } from './maps.ts';
+import MAPS, { limits } from './content/hills.ts';
 import { Bot, PLAYERS } from './bot.mjs';
 
 const [first = 1, last = MAPS.length, runs = 10, hard = 1] = process.argv.slice(2).map(Number);
@@ -18,5 +18,7 @@ for (let i = first - 1; i < last; i++) {
     return `${name} ${String(Math.round((won.length / runs) * 100)).padStart(3)}% ${(won.reduce((a, g) => a + g.stars, 0) / Math.max(1, won.length)).toFixed(1)}* w${(l.reduce((a, g) => a + g.wave + 1, 0) / runs).toFixed(1)}`;
   });
   const t = play(i, PLAYERS.good, 1, hard);
+  // The clock can run twice as fast; the platform must believe the fastest there can be.
+  if (t.time / 2 < limits[i].seconds) throw new Error(`hill ${i + 1}: won in ${t.time / 2} s, the platform asks for ${limits[i].seconds}`);
   console.log(`${String(i + 1).padStart(2)} ${line.join(' | ')} | ${Math.round(t.time)}s washed ${t.washed} beaten ${t.beaten}`);
 }

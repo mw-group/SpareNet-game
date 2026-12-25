@@ -11,7 +11,7 @@
 
 - `blender/hill.py`：每一关一张山坡 `assets/hill/N.png` 和它的水 `wN.png`（每一格水一小块，游戏按水量改变透明度）。
 - `blender/things.py`：器械、稻田、虫子和几个小标记。
-- 改了 `maps.ts` 之后：`node check-map.mjs`（手指点得开吗），`node check-hills.mjs`（赢得了吗，水量平不平），`node blender/export.mjs > blender/hills.json`，再 `sh blender/all.sh "改过的关"`。加 `--quick` 是草稿。
+- 改了 `content/hills.ts` 之后：`node check-map.mjs`（手指点得开吗），`node check-hills.mjs`（赢得了吗，水量平不平），`node blender/export.mjs > blender/hills.json`，再 `sh blender/all.sh "改过的关"`。加 `--quick` 是草稿。
 - `look.ts` 和 `hill.py` 用同一个算式把山坡变成屏幕位置，两边要一起改。
 
 ## 难度

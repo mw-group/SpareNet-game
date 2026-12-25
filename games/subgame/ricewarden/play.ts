@@ -4,9 +4,8 @@ import type { Fx } from '../../../engine/api/fx';
 import type { Bar } from '../../../engine/api/skin';
 import type { Link } from './link';
 import { BUG_LOOK, H, W } from './look';
-import { MAPS } from './maps';
 import { Panel, dress } from './panel';
-import { DEVICES, Game, LEVELS, LOST, STEP, price, type Bug, type Device, type News, type Order } from './rules';
+import { DEVICES, Game, LEVELS, LOST, STEP, price, type Bug, type Device, type MapDef, type News, type Order } from './rules';
 import { PAL } from './skin';
 import { hear } from './sounds';
 import { View } from './view';
@@ -15,12 +14,20 @@ import { TEXT, langOf, pick, type Words } from './words';
 export interface Setup { mode: 'one' | 'two' | 'online'; level: number }
 /** Everybody plays this hardness; the others are for check-hills.mjs. */
 export const HARD = 1;
-/** Best stars and best share of rice of every hill, for each hardness: older saves hold three. */
-export interface Saved { stars: number[][]; rice: number[][] }
-export const loadSaved = (ctx: Ctx): Saved => ctx.save.get<Saved>('ricewarden.done', { stars: [[], [], []], rice: [[], [], []] });
-export const starsOf = (s: Saved, level: number): number => Math.max(0, ...s.stars.map((l) => l[level] ?? 0));
+/** A game with its hill, ready to begin. */
+export interface Chosen extends Setup { map: MapDef }
+/** What a star counts in the ranking, which the platform adds up from the best of all hills. */
+const WORTH = 2;
+export const starsOf = (ctx: Ctx, level: number): number => ctx.content.best('hills', level) / WORTH;
+let opening = false;
+/** Fetches a hill, counted from 0, and begins it alone or with two on one screen. */
+export async function openHill(ctx: Ctx, { mode, level }: Setup): Promise<void> {
+  if (opening) return;
+  opening = true;
+  try { ctx.goto('play', { mode, level, map: await ctx.content.get<MapDef>('hills', level) } satisfies Chosen); } finally { opening = false; }
+}
 /** Two people face a third more insects than one. */
-export const newGame = (s: Setup, seed: number, hard = HARD): Game => new Game(MAPS[s.level], hard, s.mode === 'one' ? 1 : 1.35, seed);
+export const newGame = (s: Chosen, seed: number, hard = HARD): Game => new Game(s.map, hard, s.mode === 'one' ? 1 : 1.35, seed);
 
 /** One of up to two wardens at this device: a frame that walks over gates and stones, and the menu they have open. */
 interface Hand { field: Panel; menu: Panel | null; pad: number; disc: Actor | null; chosen: Device | null }
@@ -240,7 +247,7 @@ export class Play {
     if (!game.result) this.teach(); else { this.pointer?.kill(); this.pointer = null; }
     if (this.noteLeft > 0 && (this.noteLeft -= dt) <= 0) { this.plate.visible = false; if (this.note) this.note.visible = false; }
     for (const k in this.quiet) this.quiet[k] -= dt;
-    if (this.closing > 0 && (this.closing -= dt) <= 0) this.result();
+    if (this.closing > 0 && (this.closing -= dt) <= 0) void this.result();
   }
 
   private press(x: number, y: number): void {
@@ -290,16 +297,19 @@ export class Play {
         if (n.what === 'won') this.fire.burst('win', 0, -200, { scale: 1.2 });
     }
   }
+  private gone = false;
   private line(what: 'gone' | 'down' | 'back' | 'lost'): void {
     const { w } = this;
     this.say(what === 'gone' ? w.left : what === 'down' ? w.broken : what === 'back' ? w.again : w.troubles.offline, what === 'down' ? 30 : 4);
-    if (what === 'lost') this.ctx.goto('online');
+    if (what === 'lost') { this.gone = true; this.ctx.goto('online'); }
   }
 
   // ───────── Menus over the hill ─────────
 
   private shade(): Panel { const m = new Panel(this.ctx, 50, 0.15); m.plate(0, 0, W * 2.4, H * 1.6, '#0d1f2888', 0, -1); return m; }
   private go(scene: string, data: unknown): () => void { return () => { hear(this.ctx, 'tap'); this.ctx.goto(scene, data); }; }
+  /** Begins hill `level` in the same way as this one. */
+  private start(level: number): () => void { return () => { hear(this.ctx, 'tap'); void openHill(this.ctx, { mode: this.setup.mode, level }); }; }
   private pause(): void {
     const { ctx, w, link, setup } = this;
     if (this.over || this.game.result) return;
@@ -312,19 +322,19 @@ export class Play {
     if (link) m.text(0, 62, w.goesOn, 20, PAL.dim);
     m.button(0, link ? 0 : 52, 340, 74, 'main', () => { hear(ctx, 'tap'); m.close(); this.over = null; this.paused = false; ctx.platform.mayLeave(false); }, w.resume, 28);
     if (link) { m.button(0, -90, 340, 74, 'side', () => { link.room.leave(); this.go('title', 'home')(); }, w.leave, 26); return; }
-    m.button(0, -38, 340, 74, 'side', this.go('play', setup), w.retry, 26);
+    m.button(0, -38, 340, 74, 'side', this.start(setup.level), w.retry, 26);
     m.button(0, -128, 340, 74, 'side', this.go('hills', setup), w.home, 26);
   }
-  private result(): void {
-    const { ctx, w, game, setup } = this, won = game.result === 'won', m = (this.over = this.shade()), { stars } = game, kept = Math.round(game.rice * 100);
+  private async result(): Promise<void> {
+    const { ctx, w, game, setup } = this, { content } = ctx, won = game.result === 'won', { stars } = game;
+    // Two together open the next hill as well, but stars are for who does it alone. A friend may play a hill here that is
+    // not open to them: then there is nothing to hand in.
+    if (content.open('hills', setup.level)) await content.result('hills', setup.level, { won, score: won && setup.mode === 'one' ? stars * WORTH : 0 });
+    // Meanwhile the line may have gone, and with it this scene; or a menu was opened.
+    if (this.gone) return;
+    this.hands.forEach((h) => this.shut(h));
+    const m = (this.over = this.shade()), kept = Math.round(game.rice * 100);
     this.plate.visible = false; if (this.note) this.note.visible = false;
-    if (won && setup.mode === 'one') {
-      const s = loadSaved(ctx), better = (l: number[], v: number): void => { l[setup.level] = Math.max(l[setup.level] ?? 0, v); };
-      better(s.stars[HARD], stars); better(s.rice[HARD], kept);
-      ctx.save.set('ricewarden.done', s);
-      // The ranking counts all stars, the harder ones more.
-      ctx.platform.rank.submit(s.stars.reduce((a, l, i) => a + l.reduce((b, n) => b + (n ?? 0), 0) * (i + 1), 0));
-    }
     ctx.platform.event('level_end', { level: setup.level + 1, won, stars });
     m.board(0, 0, 620, 500);
     m.title(0, 184, won ? w.won : w.lost, won ? 56 : 46);
@@ -336,10 +346,10 @@ export class Play {
     m.text(-170, 16, w.kept, 22, PAL.dim); m.gauge(60, 16, 240, PAL.bar, game.rice); m.text(230, 17, kept + '%', 24, PAL.gold, 'center', undefined, { font: 'number' });
     m.text(0, -28, w.washed.replace('#', String(game.washed)).replace('@', String(game.beaten)), 21, PAL.paper);
     if (this.link) { m.button(0, -140, 380, 84, 'main', this.go('online', setup), w.toRoom, 30); return; }
-    const more = won && setup.level + 1 < MAPS.length;
-    if (won && !more) m.text(0, -66, w.end, 24, PAL.gold);
-    m.button(more ? 146 : 0, -114, more ? 270 : 300, 78, 'main', this.go('play', more ? { ...setup, level: setup.level + 1 } : setup), more ? w.next : w.retry, 27);
-    if (more) m.button(-146, -114, 270, 78, 'side', this.go('play', setup), w.retry, 27);
+    const last = setup.level + 1 >= content.count('hills'), more = won && !last && content.open('hills', setup.level + 1);
+    if (won && last) m.text(0, -66, w.end, 24, PAL.gold);
+    m.button(more ? 146 : 0, -114, more ? 270 : 300, 78, 'main', this.start(setup.level + (more ? 1 : 0)), more ? w.next : w.retry, 27);
+    if (more) m.button(-146, -114, 270, 78, 'side', this.start(setup.level), w.retry, 27);
     m.button(0, -200, 300, 60, 'side', () => { hear(ctx, 'tap'); void ctx.platform.ads.break().then(() => ctx.goto('hills', setup)); }, w.home, 22);
   }
 }

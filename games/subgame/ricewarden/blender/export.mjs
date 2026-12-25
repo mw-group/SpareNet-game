@@ -1,6 +1,6 @@
 // Writes what hill.py needs to know of every map: node blender/export.mjs > blender/hills.json
 import { Game } from '../rules.ts';
-import { MAPS } from '../maps.ts';
+import MAPS from '../content/hills.ts';
 const r = (v) => Math.round(v * 1000) / 1000;
 console.log(JSON.stringify(MAPS.map((m) => {
   const g = new Game(m);
