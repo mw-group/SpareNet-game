@@ -98,7 +98,8 @@ export function build(d: Deeds): Build {
     hp: h.hp + sum(d, 'hp'), stamina: h.stamina + sum(d, 'stamina'),
     back: h.regen * grade.back, breath: traits.has('quick-breath') ? T.traits['quick-breath'] : h.rest,
     load, absorb: Math.min(0.5, less), moves,
-    shield: w?.both ? null : B.shields[worn.left ?? ''] ?? null,
+    // Without a shield the weapon itself is held up.
+    shield: B.shields[w?.both ? 'blade' : worn.left ?? 'blade'] ?? null,
     drinks: h.drinks, heal: h.heal,
     sip: traits.has('sure-drink'), slick: traits.has('no-hook'),
     ghost: load === 'light' && traits.has('empty-pan') && d.weight === 0 ? T.traits['empty-pan'] : 0,

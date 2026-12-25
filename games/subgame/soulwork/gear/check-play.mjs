@@ -19,7 +19,7 @@ G.learn(gear, blows);
 F.learn?.(blows.common ?? blows);
 
 const DT = 1 / 60, DEG = 180 / Math.PI;
-const LOAD = { light: 0, mid: 1, heavy: 2, over: 3 };
+const LOAD = { light: 0, even: 1, heavy: 2, pressed: 3 };
 const rnd = (seed) => () => (seed = (seed * 48271) % 2147483647) / 2147483647;
 /** read: share of blows seen in time. late: seconds of error. greed: chance to strike into a windup. knows: has learnt the answer to this foe. */
 export const WHO = {

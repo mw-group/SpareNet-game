@@ -21,7 +21,7 @@ for (const w of Object.keys(B.arms)) for (const weight of [0, 20, 40]) {
 
 const tierOf = (d) => G.tier(d).id;
 want(tierOf(dress(deeds(), 'sword', 'lid')) === 'light', 'sword, lid and rags without money: light');
-want(tierOf(dress(deeds({ weight: 20 }), 'sword', 'lid')) === 'mid', 'the same with one level to spend: even');
+want(tierOf(dress(deeds({ weight: 20 }), 'sword', 'lid')) === 'even', 'the same with one level to spend: even');
 want(tierOf(dress(deeds({ weight: 42 }), 'sword', 'lid')) === 'heavy', 'the same with two levels to spend: heavy');
 want(tierOf(dress(deeds(), 'maul', 'door', ...set('plate'))) === 'heavy', 'the heaviest of everything, no money, no level: still able to roll');
 want(tierOf(dress(deeds({ weight: 40 }), 'sword', ...set('coat'))) === 'heavy', "all of the boss's lead picked up in a coat: heavy, not pressed");
