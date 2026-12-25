@@ -1,0 +1,1643 @@
+{
+ "style": "Two-colour stencil print: only bright red #ff4a55 and dark blue #22357e on cream paper #f5ecd9, tints made of round printed dots, the red layer sits a little beside the blue one. Thick even dark outlines, simple round shapes, large plain faces. No blood, nobody is hurt. No writing, no letters or digits.",
+ "items": [
+  {
+   "name": "i_stone",
+   "file": "assets/art/i_stone.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "Small sign for a card: a round pebble."
+  },
+  {
+   "name": "i_rain",
+   "file": "assets/art/i_rain.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "Small sign for a card: three rain drops."
+  },
+  {
+   "name": "i_needle",
+   "file": "assets/art/i_needle.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "Small sign for a card: a sewing needle with thread."
+  },
+  {
+   "name": "i_bell",
+   "file": "assets/art/i_bell.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "Small sign for a card: a bell that rings."
+  },
+  {
+   "name": "i_bird",
+   "file": "assets/art/i_bird.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "Small sign for a card: a small bird."
+  },
+  {
+   "name": "i_fire",
+   "file": "assets/art/i_fire.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "Small sign for a card: one flame."
+  },
+  {
+   "name": "i_door",
+   "file": "assets/art/i_door.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "Small sign for a card: a door with a window."
+  },
+  {
+   "name": "i_mirror",
+   "file": "assets/art/i_mirror.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "Small sign for a card: a hand mirror."
+  },
+  {
+   "name": "i_heavy",
+   "file": "assets/art/i_heavy.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "Small sign for a card: a heavy weight."
+  },
+  {
+   "name": "i_cold",
+   "file": "assets/art/i_cold.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "Small sign for a card: an ice crystal."
+  },
+  {
+   "name": "i_twin",
+   "file": "assets/art/i_twin.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "Small sign for a card: two equal balls that overlap."
+  },
+  {
+   "name": "i_tiny",
+   "file": "assets/art/i_tiny.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "Small sign for a card: an arrow that points at a tiny ball."
+  },
+  {
+   "name": "i_long",
+   "file": "assets/art/i_long.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "Small sign for a card: one long arrow."
+  },
+  {
+   "name": "i_loud",
+   "file": "assets/art/i_loud.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "Small sign for a card: a loudspeaker with sound waves."
+  },
+  {
+   "name": "i_sharp",
+   "file": "assets/art/i_sharp.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "Small sign for a card: a sharp spear head."
+  },
+  {
+   "name": "i_first",
+   "file": "assets/art/i_first.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "Small sign for a card: a start flag."
+  },
+  {
+   "name": "i_last",
+   "file": "assets/art/i_last.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "Small sign for a card: a chequered finish flag."
+  },
+  {
+   "name": "i_borrowed",
+   "file": "assets/art/i_borrowed.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "Small sign for a card: two cards, one copied from the other."
+  },
+  {
+   "name": "i_comma",
+   "file": "assets/art/i_comma.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "Small sign for a card: a comma."
+  },
+  {
+   "name": "i_bang",
+   "file": "assets/art/i_bang.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "Small sign for a card: an exclamation mark."
+  },
+  {
+   "name": "i_dash",
+   "file": "assets/art/i_dash.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "Small sign for a card: a long dash."
+  },
+  {
+   "name": "i_dots",
+   "file": "assets/art/i_dots.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "Small sign for a card: three dots."
+  },
+  {
+   "name": "i_quote",
+   "file": "assets/art/i_quote.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "Small sign for a card: two quotation marks."
+  },
+  {
+   "name": "c_thing",
+   "file": "assets/art/c_thing.png",
+   "size": [
+    179,
+    179
+   ],
+   "prompt": "Empty word card, rounded square, cream with a dark edge."
+  },
+  {
+   "name": "c_look",
+   "file": "assets/art/c_look.png",
+   "size": [
+    179,
+    179
+   ],
+   "prompt": "Empty word card, square with a small tongue on the right side, cream with a dark edge."
+  },
+  {
+   "name": "c_mark",
+   "file": "assets/art/c_mark.png",
+   "size": [
+    179,
+    179
+   ],
+   "prompt": "Empty word card, narrow upright, cream with a dark edge."
+  },
+  {
+   "name": "c_thing_on",
+   "file": "assets/art/c_thing_on.png",
+   "size": [
+    179,
+    179
+   ],
+   "prompt": "Empty word card, rounded square, pink with a red edge: this one fires now.",
+   "ref": "c_thing",
+   "refUse": "same"
+  },
+  {
+   "name": "c_look_on",
+   "file": "assets/art/c_look_on.png",
+   "size": [
+    179,
+    179
+   ],
+   "prompt": "Empty word card, square with a small tongue on the right side, pink with a red edge: this one fires now.",
+   "ref": "c_look",
+   "refUse": "same"
+  },
+  {
+   "name": "c_mark_on",
+   "file": "assets/art/c_mark_on.png",
+   "size": [
+    179,
+    179
+   ],
+   "prompt": "Empty word card, narrow upright, pink with a red edge: this one fires now.",
+   "ref": "c_mark",
+   "refUse": "same"
+  },
+  {
+   "name": "c_thing_off",
+   "file": "assets/art/c_thing_off.png",
+   "size": [
+    179,
+    179
+   ],
+   "prompt": "Empty word card, rounded square, grey: it does nothing here.",
+   "ref": "c_thing",
+   "refUse": "same"
+  },
+  {
+   "name": "c_look_off",
+   "file": "assets/art/c_look_off.png",
+   "size": [
+    179,
+    179
+   ],
+   "prompt": "Empty word card, square with a small tongue on the right side, grey: it does nothing here.",
+   "ref": "c_look",
+   "refUse": "same"
+  },
+  {
+   "name": "c_mark_off",
+   "file": "assets/art/c_mark_off.png",
+   "size": [
+    179,
+    179
+   ],
+   "prompt": "Empty word card, narrow upright, grey: it does nothing here.",
+   "ref": "c_mark",
+   "refUse": "same"
+  },
+  {
+   "name": "slot",
+   "file": "assets/art/slot.png",
+   "size": [
+    179,
+    179
+   ],
+   "prompt": "An empty place for a card, thin rounded outline."
+  },
+  {
+   "name": "slot_on",
+   "file": "assets/art/slot_on.png",
+   "size": [
+    179,
+    179
+   ],
+   "prompt": "The same empty place, thick red outline.",
+   "ref": "slot",
+   "refUse": "same"
+  },
+  {
+   "name": "cling",
+   "file": "assets/art/cling.png",
+   "size": [
+    96,
+    29
+   ],
+   "prompt": "A short red bracket line that ties two cards."
+  },
+  {
+   "name": "hero_0",
+   "file": "assets/art/hero_0.png",
+   "size": [
+    192,
+    216
+   ],
+   "prompt": "Seen from slightly above, faces right, stands, without gun: a small proof reader, dark blue hood with a pony tail, red jacket, rosy cheeks."
+  },
+  {
+   "name": "hero_1",
+   "file": "assets/art/hero_1.png",
+   "size": [
+    192,
+    216
+   ],
+   "prompt": "Seen from slightly above, faces right, left foot forward, without gun: a small proof reader, dark blue hood with a pony tail, red jacket, rosy cheeks.",
+   "ref": "hero_0",
+   "refUse": "same"
+  },
+  {
+   "name": "hero_2",
+   "file": "assets/art/hero_2.png",
+   "size": [
+    192,
+    216
+   ],
+   "prompt": "Seen from slightly above, faces right, right foot forward, without gun: a small proof reader, dark blue hood with a pony tail, red jacket, rosy cheeks.",
+   "ref": "hero_0",
+   "refUse": "same"
+  },
+  {
+   "name": "hero_roll",
+   "file": "assets/art/hero_roll.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Rolled up into a ball: a small proof reader, dark blue hood with a pony tail, red jacket, rosy cheeks.",
+   "ref": "hero_0",
+   "refUse": "cast"
+  },
+  {
+   "name": "gun",
+   "file": "assets/art/gun.png",
+   "size": [
+    148,
+    60
+   ],
+   "prompt": "A gun that is a big pencil, points right."
+  },
+  {
+   "name": "dun_0",
+   "file": "assets/art/dun_0.png",
+   "size": [
+    396,
+    396
+   ],
+   "prompt": "Half figure from the front, calm: a small proof reader, dark blue hood with a pony tail, red jacket, rosy cheeks.",
+   "ref": "hero_0",
+   "refUse": "cast"
+  },
+  {
+   "name": "granny_0",
+   "file": "assets/art/granny_0.png",
+   "size": [
+    408,
+    396
+   ],
+   "prompt": "Half figure from the front, calm: an old librarian, dark hair in a bun, round red glasses, pale blue shawl."
+  },
+  {
+   "name": "dun_1",
+   "file": "assets/art/dun_1.png",
+   "size": [
+    396,
+    396
+   ],
+   "prompt": "Half figure from the front, happy, laughs: a small proof reader, dark blue hood with a pony tail, red jacket, rosy cheeks.",
+   "ref": "dun_0",
+   "refUse": "same"
+  },
+  {
+   "name": "granny_1",
+   "file": "assets/art/granny_1.png",
+   "size": [
+    408,
+    396
+   ],
+   "prompt": "Half figure from the front, happy, laughs: an old librarian, dark hair in a bun, round red glasses, pale blue shawl.",
+   "ref": "granny_0",
+   "refUse": "same"
+  },
+  {
+   "name": "dun_2",
+   "file": "assets/art/dun_2.png",
+   "size": [
+    396,
+    396
+   ],
+   "prompt": "Half figure from the front, determined, mouth open: a small proof reader, dark blue hood with a pony tail, red jacket, rosy cheeks.",
+   "ref": "dun_0",
+   "refUse": "same"
+  },
+  {
+   "name": "granny_2",
+   "file": "assets/art/granny_2.png",
+   "size": [
+    408,
+    396
+   ],
+   "prompt": "Half figure from the front, determined, mouth open: an old librarian, dark hair in a bun, round red glasses, pale blue shawl.",
+   "ref": "granny_0",
+   "refUse": "same"
+  },
+  {
+   "name": "bug_0",
+   "file": "assets/art/bug_0.png",
+   "size": [
+    115,
+    106
+   ],
+   "prompt": "A round white bug with a small belly mark, seen from slightly above, faces left, first step."
+  },
+  {
+   "name": "moth_0",
+   "file": "assets/art/moth_0.png",
+   "size": [
+    128,
+    106
+   ],
+   "prompt": "A thin paper moth, seen from slightly above, faces left, first step."
+  },
+  {
+   "name": "typo_0",
+   "file": "assets/art/typo_0.png",
+   "size": [
+    83,
+    83
+   ],
+   "prompt": "A small square type block with a crooked face, seen from slightly above, faces left, first step."
+  },
+  {
+   "name": "rubber_0",
+   "file": "assets/art/rubber_0.png",
+   "size": [
+    154,
+    125
+   ],
+   "prompt": "An eraser, front half red and hard, back half white and soft, seen from slightly above, faces left, first step."
+  },
+  {
+   "name": "echoer_0",
+   "file": "assets/art/echoer_0.png",
+   "size": [
+    128,
+    109
+   ],
+   "prompt": "A white bug with a second pale outline behind it, seen from slightly above, faces left, first step."
+  },
+  {
+   "name": "blot_0",
+   "file": "assets/art/blot_0.png",
+   "size": [
+    125,
+    115
+   ],
+   "prompt": "A star-shaped dark ink blot with big eyes, seen from slightly above, faces left, first step."
+  },
+  {
+   "name": "clip_0",
+   "file": "assets/art/clip_0.png",
+   "size": [
+    115,
+    125
+   ],
+   "prompt": "A pink bulldog clip with two ears, seen from slightly above, faces left, first step."
+  },
+  {
+   "name": "bug_1",
+   "file": "assets/art/bug_1.png",
+   "size": [
+    115,
+    106
+   ],
+   "prompt": "A round white bug with a small belly mark, seen from slightly above, faces left, second step.",
+   "ref": "bug_0",
+   "refUse": "same"
+  },
+  {
+   "name": "moth_1",
+   "file": "assets/art/moth_1.png",
+   "size": [
+    128,
+    106
+   ],
+   "prompt": "A thin paper moth, seen from slightly above, faces left, second step.",
+   "ref": "moth_0",
+   "refUse": "same"
+  },
+  {
+   "name": "typo_1",
+   "file": "assets/art/typo_1.png",
+   "size": [
+    83,
+    83
+   ],
+   "prompt": "A small square type block with a crooked face, seen from slightly above, faces left, second step.",
+   "ref": "typo_0",
+   "refUse": "same"
+  },
+  {
+   "name": "rubber_1",
+   "file": "assets/art/rubber_1.png",
+   "size": [
+    154,
+    125
+   ],
+   "prompt": "An eraser, front half red and hard, back half white and soft, seen from slightly above, faces left, second step.",
+   "ref": "rubber_0",
+   "refUse": "same"
+  },
+  {
+   "name": "echoer_1",
+   "file": "assets/art/echoer_1.png",
+   "size": [
+    128,
+    109
+   ],
+   "prompt": "A white bug with a second pale outline behind it, seen from slightly above, faces left, second step.",
+   "ref": "echoer_0",
+   "refUse": "same"
+  },
+  {
+   "name": "blot_1",
+   "file": "assets/art/blot_1.png",
+   "size": [
+    125,
+    115
+   ],
+   "prompt": "A star-shaped dark ink blot with big eyes, seen from slightly above, faces left, second step.",
+   "ref": "blot_0",
+   "refUse": "same"
+  },
+  {
+   "name": "clip_1",
+   "file": "assets/art/clip_1.png",
+   "size": [
+    115,
+    125
+   ],
+   "prompt": "A pink bulldog clip with two ears, seen from slightly above, faces left, second step.",
+   "ref": "clip_0",
+   "refUse": "same"
+  },
+  {
+   "name": "boss_0",
+   "file": "assets/art/boss_0.png",
+   "size": [
+    272,
+    272
+   ],
+   "prompt": "A recipe page with a sad face and small legs."
+  },
+  {
+   "name": "boss_1",
+   "file": "assets/art/boss_1.png",
+   "size": [
+    304,
+    240
+   ],
+   "prompt": "A big open envelope with a face."
+  },
+  {
+   "name": "boss_1s",
+   "file": "assets/art/boss_1s.png",
+   "size": [
+    304,
+    240
+   ],
+   "prompt": "The same envelope, closed.",
+   "ref": "boss_1",
+   "refUse": "same"
+  },
+  {
+   "name": "boss_2",
+   "file": "assets/art/boss_2.png",
+   "size": [
+    256,
+    282
+   ],
+   "prompt": "A strict teacher with red glasses and a red pen, half figure."
+  },
+  {
+   "name": "boss_3",
+   "file": "assets/art/boss_3.png",
+   "size": [
+    208,
+    154
+   ],
+   "prompt": "The front of a train with a sad face."
+  },
+  {
+   "name": "car",
+   "file": "assets/art/car.png",
+   "size": [
+    147,
+    144
+   ],
+   "prompt": "A dark train car with three windows, from the side."
+  },
+  {
+   "name": "engine",
+   "file": "assets/art/engine.png",
+   "size": [
+    176,
+    160
+   ],
+   "prompt": "A steam engine from the side, points left."
+  },
+  {
+   "name": "boss_4",
+   "file": "assets/art/boss_4.png",
+   "size": [
+    176,
+    240
+   ],
+   "prompt": "A tall grey ghost, mouth open."
+  },
+  {
+   "name": "boss_4b",
+   "file": "assets/art/boss_4b.png",
+   "size": [
+    176,
+    240
+   ],
+   "prompt": "The same ghost, only its pale outline.",
+   "ref": "boss_4",
+   "refUse": "same"
+  },
+  {
+   "name": "boss_5",
+   "file": "assets/art/boss_5.png",
+   "size": [
+    304,
+    224
+   ],
+   "prompt": "A cloud that is half sun, unsure face."
+  },
+  {
+   "name": "boss_6",
+   "file": "assets/art/boss_6.png",
+   "size": [
+    288,
+    256
+   ],
+   "prompt": "A copying machine with a face."
+  },
+  {
+   "name": "boss_7",
+   "file": "assets/art/boss_7.png",
+   "size": [
+    304,
+    288
+   ],
+   "prompt": "A white shape with two empty eyes and a round mouth."
+  },
+  {
+   "name": "b_stone",
+   "file": "assets/art/b_stone.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "Flies to the right: a round pebble."
+  },
+  {
+   "name": "b_rain",
+   "file": "assets/art/b_rain.png",
+   "size": [
+    60,
+    36
+   ],
+   "prompt": "Flies to the right: three rain drops, only one drop."
+  },
+  {
+   "name": "b_needle",
+   "file": "assets/art/b_needle.png",
+   "size": [
+    116,
+    24
+   ],
+   "prompt": "Flies to the right: a sewing needle with thread."
+  },
+  {
+   "name": "b_bird",
+   "file": "assets/art/b_bird.png",
+   "size": [
+    88,
+    76
+   ],
+   "prompt": "Flies to the right: a small bird."
+  },
+  {
+   "name": "b_fire",
+   "file": "assets/art/b_fire.png",
+   "size": [
+    76,
+    64
+   ],
+   "prompt": "Flies to the right: one flame."
+  },
+  {
+   "name": "b_mirror",
+   "file": "assets/art/b_mirror.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "Flies to the right: a hand mirror."
+  },
+  {
+   "name": "gate",
+   "file": "assets/art/gate.png",
+   "size": [
+    64,
+    166
+   ],
+   "prompt": "A standing door that works as a shield."
+  },
+  {
+   "name": "ring",
+   "file": "assets/art/ring.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A thin ring of sound, three broken lines."
+  },
+  {
+   "name": "puff",
+   "file": "assets/art/puff.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "A small cloud of dust."
+  },
+  {
+   "name": "spark",
+   "file": "assets/art/spark.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A small star-shaped hit mark."
+  },
+  {
+   "name": "shade",
+   "file": "assets/art/shade.png",
+   "size": [
+    112,
+    42
+   ],
+   "prompt": "A flat dotted oval shadow."
+  },
+  {
+   "name": "flame",
+   "file": "assets/art/flame.png",
+   "size": [
+    64,
+    74
+   ],
+   "prompt": "A small flame on the ground."
+  },
+  {
+   "name": "s_ink",
+   "file": "assets/art/s_ink.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A round drop of ink."
+  },
+  {
+   "name": "s_salt",
+   "file": "assets/art/s_salt.png",
+   "size": [
+    52,
+    52
+   ],
+   "prompt": "A small salt cube."
+  },
+  {
+   "name": "s_letter",
+   "file": "assets/art/s_letter.png",
+   "size": [
+    80,
+    60
+   ],
+   "prompt": "A small letter that flies."
+  },
+  {
+   "name": "s_copy",
+   "file": "assets/art/s_copy.png",
+   "size": [
+    76,
+    76
+   ],
+   "prompt": "A small pale copy of a stone."
+  },
+  {
+   "name": "z_ink",
+   "file": "assets/art/z_ink.png",
+   "size": [
+    160,
+    134
+   ],
+   "prompt": "A puddle of ink, from above."
+  },
+  {
+   "name": "z_clamp",
+   "file": "assets/art/z_clamp.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "A round dotted area with four clamps at the rim."
+  },
+  {
+   "name": "z_wait",
+   "file": "assets/art/z_wait.png",
+   "size": [
+    272,
+    272
+   ],
+   "prompt": "A round area with a broken rim: here something will land."
+  },
+  {
+   "name": "z_cross",
+   "file": "assets/art/z_cross.png",
+   "size": [
+    272,
+    272
+   ],
+   "prompt": "A large red cross in a broken circle."
+  },
+  {
+   "name": "z_dot",
+   "file": "assets/art/z_dot.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A large round full stop."
+  },
+  {
+   "name": "desk",
+   "file": "assets/art/desk.png",
+   "size": [
+    1190,
+    574
+   ],
+   "prompt": "Wide dark blue table top with a pattern of printed dots that grow towards the edges.",
+   "transparent": false
+  },
+  {
+   "name": "ground",
+   "file": "assets/art/ground.png",
+   "size": [
+    1260,
+    590
+   ],
+   "prompt": "An open book from above, cream pages, a fold in the middle, lines of text only as pale dashes."
+  },
+  {
+   "name": "page_0",
+   "file": "assets/art/page_0.png",
+   "size": [
+    400,
+    220
+   ],
+   "prompt": "Picture in a book, no frame: a big steaming pot."
+  },
+  {
+   "name": "page_1",
+   "file": "assets/art/page_1.png",
+   "size": [
+    400,
+    220
+   ],
+   "prompt": "Picture in a book, no frame: a sealed envelope."
+  },
+  {
+   "name": "page_2",
+   "file": "assets/art/page_2.png",
+   "size": [
+    400,
+    220
+   ],
+   "prompt": "Picture in a book, no frame: a blackboard with a star."
+  },
+  {
+   "name": "page_3",
+   "file": "assets/art/page_3.png",
+   "size": [
+    400,
+    220
+   ],
+   "prompt": "Picture in a book, no frame: a train."
+  },
+  {
+   "name": "page_4",
+   "file": "assets/art/page_4.png",
+   "size": [
+    400,
+    220
+   ],
+   "prompt": "Picture in a book, no frame: an old house at night."
+  },
+  {
+   "name": "page_5",
+   "file": "assets/art/page_5.png",
+   "size": [
+    400,
+    220
+   ],
+   "prompt": "Picture in a book, no frame: sun behind a cloud."
+  },
+  {
+   "name": "page_6",
+   "file": "assets/art/page_6.png",
+   "size": [
+    400,
+    220
+   ],
+   "prompt": "Picture in a book, no frame: two mountains and a sun."
+  },
+  {
+   "name": "page_7",
+   "file": "assets/art/page_7.png",
+   "size": [
+    400,
+    220
+   ],
+   "prompt": "Picture in a book, no frame: a circle that is not closed."
+  },
+  {
+   "name": "block_0_0",
+   "file": "assets/art/block_0_0.png",
+   "size": [
+    192,
+    176
+   ],
+   "prompt": "Stands in the way, seen from slightly above: a soup pot."
+  },
+  {
+   "name": "block_0_1",
+   "file": "assets/art/block_0_1.png",
+   "size": [
+    192,
+    176
+   ],
+   "prompt": "Stands in the way, seen from slightly above: a cutting board."
+  },
+  {
+   "name": "block_1_0",
+   "file": "assets/art/block_1_0.png",
+   "size": [
+    192,
+    176
+   ],
+   "prompt": "Stands in the way, seen from slightly above: a red letter box."
+  },
+  {
+   "name": "block_1_1",
+   "file": "assets/art/block_1_1.png",
+   "size": [
+    192,
+    176
+   ],
+   "prompt": "Stands in the way, seen from slightly above: an ink bottle."
+  },
+  {
+   "name": "block_2_0",
+   "file": "assets/art/block_2_0.png",
+   "size": [
+    192,
+    176
+   ],
+   "prompt": "Stands in the way, seen from slightly above: a school desk."
+  },
+  {
+   "name": "block_2_1",
+   "file": "assets/art/block_2_1.png",
+   "size": [
+    192,
+    176
+   ],
+   "prompt": "Stands in the way, seen from slightly above: a ball."
+  },
+  {
+   "name": "block_3_0",
+   "file": "assets/art/block_3_0.png",
+   "size": [
+    192,
+    176
+   ],
+   "prompt": "Stands in the way, seen from slightly above: a station sign."
+  },
+  {
+   "name": "block_3_1",
+   "file": "assets/art/block_3_1.png",
+   "size": [
+    192,
+    176
+   ],
+   "prompt": "Stands in the way, seen from slightly above: a bench."
+  },
+  {
+   "name": "block_4_0",
+   "file": "assets/art/block_4_0.png",
+   "size": [
+    192,
+    176
+   ],
+   "prompt": "Stands in the way, seen from slightly above: a small chapel."
+  },
+  {
+   "name": "block_4_1",
+   "file": "assets/art/block_4_1.png",
+   "size": [
+    192,
+    176
+   ],
+   "prompt": "Stands in the way, seen from slightly above: a red padlock."
+  },
+  {
+   "name": "block_5_0",
+   "file": "assets/art/block_5_0.png",
+   "size": [
+    192,
+    176
+   ],
+   "prompt": "Stands in the way, seen from slightly above: a barometer."
+  },
+  {
+   "name": "block_5_1",
+   "file": "assets/art/block_5_1.png",
+   "size": [
+    192,
+    176
+   ],
+   "prompt": "Stands in the way, seen from slightly above: a red umbrella."
+  },
+  {
+   "name": "block_6_0",
+   "file": "assets/art/block_6_0.png",
+   "size": [
+    192,
+    176
+   ],
+   "prompt": "Stands in the way, seen from slightly above: a red suitcase."
+  },
+  {
+   "name": "block_6_1",
+   "file": "assets/art/block_6_1.png",
+   "size": [
+    192,
+    176
+   ],
+   "prompt": "Stands in the way, seen from slightly above: a mountain top."
+  },
+  {
+   "name": "block_7_0",
+   "file": "assets/art/block_7_0.png",
+   "size": [
+    192,
+    176
+   ],
+   "prompt": "Stands in the way, seen from slightly above: an empty frame."
+  },
+  {
+   "name": "block_7_1",
+   "file": "assets/art/block_7_1.png",
+   "size": [
+    192,
+    176
+   ],
+   "prompt": "Stands in the way, seen from slightly above: an empty plate."
+  },
+  {
+   "name": "book_0",
+   "file": "assets/art/book_0.png",
+   "size": [
+    272,
+    352
+   ],
+   "prompt": "Front of a book, cookbook, a round sign in the middle and an empty label below."
+  },
+  {
+   "name": "book_1",
+   "file": "assets/art/book_1.png",
+   "size": [
+    272,
+    352
+   ],
+   "prompt": "Front of a book, letters, a round sign in the middle and an empty label below.",
+   "ref": "book_0",
+   "refUse": "part"
+  },
+  {
+   "name": "book_2",
+   "file": "assets/art/book_2.png",
+   "size": [
+    272,
+    352
+   ],
+   "prompt": "Front of a book, school reader, a round sign in the middle and an empty label below.",
+   "ref": "book_0",
+   "refUse": "part"
+  },
+  {
+   "name": "book_3",
+   "file": "assets/art/book_3.png",
+   "size": [
+    272,
+    352
+   ],
+   "prompt": "Front of a book, train timetable, a round sign in the middle and an empty label below.",
+   "ref": "book_0",
+   "refUse": "part"
+  },
+  {
+   "name": "book_4",
+   "file": "assets/art/book_4.png",
+   "size": [
+    272,
+    352
+   ],
+   "prompt": "Front of a book, ghost stories, a round sign in the middle and an empty label below.",
+   "ref": "book_0",
+   "refUse": "part"
+  },
+  {
+   "name": "book_5",
+   "file": "assets/art/book_5.png",
+   "size": [
+    272,
+    352
+   ],
+   "prompt": "Front of a book, weather diary, a round sign in the middle and an empty label below.",
+   "ref": "book_0",
+   "refUse": "part"
+  },
+  {
+   "name": "book_6",
+   "file": "assets/art/book_6.png",
+   "size": [
+    272,
+    352
+   ],
+   "prompt": "Front of a book, travel notes, a round sign in the middle and an empty label below.",
+   "ref": "book_0",
+   "refUse": "part"
+  },
+  {
+   "name": "book_7",
+   "file": "assets/art/book_7.png",
+   "size": [
+    272,
+    352
+   ],
+   "prompt": "Front of a book, blank book, a round sign in the middle and an empty label below.",
+   "ref": "book_0",
+   "refUse": "part"
+  },
+  {
+   "name": "book_shut",
+   "file": "assets/art/book_shut.png",
+   "size": [
+    272,
+    352
+   ],
+   "prompt": "A book that is still closed, tied with a band."
+  },
+  {
+   "name": "ribbon",
+   "file": "assets/art/ribbon.png",
+   "size": [
+    64,
+    144
+   ],
+   "prompt": "A red ribbon bookmark."
+  },
+  {
+   "name": "star",
+   "file": "assets/art/star.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "A red star."
+  },
+  {
+   "name": "star_no",
+   "file": "assets/art/star_no.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "The same star, outline only.",
+   "ref": "star",
+   "refUse": "same"
+  },
+  {
+   "name": "plate",
+   "file": "assets/art/plate.png",
+   "size": [
+    900,
+    540
+   ],
+   "prompt": "A large sheet of cream paper with a dark shadow edge."
+  },
+  {
+   "name": "card",
+   "file": "assets/art/card.png",
+   "size": [
+    375,
+    450
+   ],
+   "prompt": "An upright cream card with a shadow edge."
+  },
+  {
+   "name": "card_on",
+   "file": "assets/art/card_on.png",
+   "size": [
+    375,
+    450
+   ],
+   "prompt": "The same card, brighter, red edge.",
+   "ref": "card",
+   "refUse": "same"
+  },
+  {
+   "name": "say",
+   "file": "assets/art/say.png",
+   "size": [
+    820,
+    170
+   ],
+   "prompt": "A speech panel: cream, dark outline, red shadow edge."
+  },
+  {
+   "name": "strip",
+   "file": "assets/art/strip.png",
+   "size": [
+    760,
+    62
+   ],
+   "prompt": "A long dark blue strip with a red edge below."
+  },
+  {
+   "name": "tag",
+   "file": "assets/art/tag.png",
+   "size": [
+    330,
+    90
+   ],
+   "prompt": "A short dark blue strip with a red edge."
+  },
+  {
+   "name": "row",
+   "file": "assets/art/row.png",
+   "size": [
+    840,
+    144
+   ],
+   "prompt": "A long cream strip for one line of a list."
+  },
+  {
+   "name": "row_on",
+   "file": "assets/art/row_on.png",
+   "size": [
+    840,
+    144
+   ],
+   "prompt": "The same strip, brighter, red edge.",
+   "ref": "row",
+   "refUse": "same"
+  },
+  {
+   "name": "btn",
+   "file": "assets/art/btn.png",
+   "size": [
+    450,
+    138
+   ],
+   "prompt": "A wide cream button with printed dots."
+  },
+  {
+   "name": "btn_on",
+   "file": "assets/art/btn_on.png",
+   "size": [
+    450,
+    138
+   ],
+   "prompt": "The same button, red.",
+   "ref": "btn",
+   "refUse": "same"
+  },
+  {
+   "name": "tile",
+   "file": "assets/art/tile.png",
+   "size": [
+    264,
+    129
+   ],
+   "prompt": "A small cream tile."
+  },
+  {
+   "name": "tile_on",
+   "file": "assets/art/tile_on.png",
+   "size": [
+    264,
+    129
+   ],
+   "prompt": "The same tile, red.",
+   "ref": "tile",
+   "refUse": "same"
+  },
+  {
+   "name": "belt",
+   "file": "assets/art/belt.png",
+   "size": [
+    1300,
+    118
+   ],
+   "prompt": "A dark cartridge belt, red lines above and below, small holes."
+  },
+  {
+   "name": "dummy",
+   "file": "assets/art/dummy.png",
+   "size": [
+    320,
+    336
+   ],
+   "prompt": "A round shooting target."
+  },
+  {
+   "name": "heart",
+   "file": "assets/art/heart.png",
+   "size": [
+    92,
+    84
+   ],
+   "prompt": "A red heart."
+  },
+  {
+   "name": "heart_no",
+   "file": "assets/art/heart_no.png",
+   "size": [
+    92,
+    84
+   ],
+   "prompt": "The same heart, outline only.",
+   "ref": "heart",
+   "refUse": "same"
+  },
+  {
+   "name": "ink",
+   "file": "assets/art/ink.png",
+   "size": [
+    100,
+    112
+   ],
+   "prompt": "An ink bottle with a red cap."
+  },
+  {
+   "name": "arrow",
+   "file": "assets/art/arrow.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "A round cream button with an arrow to the right."
+  },
+  {
+   "name": "arrow_l",
+   "file": "assets/art/arrow_l.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "The same button, arrow to the left.",
+   "ref": "arrow",
+   "refUse": "same"
+  },
+  {
+   "name": "pause",
+   "file": "assets/art/pause.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "A round cream button with two bars."
+  },
+  {
+   "name": "arrow_on",
+   "file": "assets/art/arrow_on.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "The same button, red.",
+   "ref": "arrow",
+   "refUse": "same"
+  },
+  {
+   "name": "arrow_l_on",
+   "file": "assets/art/arrow_l_on.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "The same button, red, arrow to the left.",
+   "ref": "arrow_l",
+   "refUse": "same"
+  },
+  {
+   "name": "pause_on",
+   "file": "assets/art/pause_on.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "The same button, red.",
+   "ref": "pause",
+   "refUse": "same"
+  },
+  {
+   "name": "k_roll",
+   "file": "assets/art/k_roll.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A round cream button with a red arrow that turns once around."
+  },
+  {
+   "name": "k_reload",
+   "file": "assets/art/k_reload.png",
+   "size": [
+    186,
+    186
+   ],
+   "prompt": "A round cream button with three small cartridges."
+  },
+  {
+   "name": "k_roll_on",
+   "file": "assets/art/k_roll_on.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "The same button, pale blue: not ready.",
+   "ref": "k_roll",
+   "refUse": "same"
+  },
+  {
+   "name": "k_reload_on",
+   "file": "assets/art/k_reload_on.png",
+   "size": [
+    186,
+    186
+   ],
+   "prompt": "The same button, red.",
+   "ref": "k_reload",
+   "refUse": "same"
+  },
+  {
+   "name": "stick",
+   "file": "assets/art/stick.png",
+   "size": [
+    288,
+    288
+   ],
+   "prompt": "A round base for a thumb stick, thin rings, half clear."
+  },
+  {
+   "name": "knob",
+   "file": "assets/art/knob.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "The red knob of a thumb stick."
+  },
+  {
+   "name": "g_slots",
+   "file": "assets/art/g_slots.png",
+   "size": [
+    192,
+    166
+   ],
+   "prompt": "Goods on a card: an empty card place and a red one with a plus."
+  },
+  {
+   "name": "g_mark",
+   "file": "assets/art/g_mark.png",
+   "size": [
+    192,
+    166
+   ],
+   "prompt": "Goods on a card: a red ribbon in a small book."
+  },
+  {
+   "name": "g_sleeve",
+   "file": "assets/art/g_sleeve.png",
+   "size": [
+    192,
+    166
+   ],
+   "prompt": "Goods on a card: two dark sleeve covers."
+  },
+  {
+   "name": "g_more",
+   "file": "assets/art/g_more.png",
+   "size": [
+    192,
+    166
+   ],
+   "prompt": "Goods on a card: a thick dictionary."
+  },
+  {
+   "name": "g_ink",
+   "file": "assets/art/g_ink.png",
+   "size": [
+    192,
+    166
+   ],
+   "prompt": "Goods on a card: a dark bottle of good ink."
+  },
+  {
+   "name": "w_1",
+   "file": "assets/art/w_1.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "Weather sign: sun."
+  },
+  {
+   "name": "w_2",
+   "file": "assets/art/w_2.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "Weather sign: rain."
+  },
+  {
+   "name": "w_3",
+   "file": "assets/art/w_3.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "Weather sign: wind."
+  },
+  {
+   "name": "fog",
+   "file": "assets/art/fog.png",
+   "size": [
+    756,
+    354
+   ],
+   "prompt": "Pale fog that covers a double page, holes at the rim."
+  },
+  {
+   "name": "finger",
+   "file": "assets/art/finger.png",
+   "size": [
+    134,
+    160
+   ],
+   "prompt": "A pointing hand, seen from the back."
+  },
+  {
+   "name": "tick",
+   "file": "assets/art/tick.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "A tick mark."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Cover: the small proof reader stands on an open book and shoots a pebble, a drop, a bird and a bell out of a pencil gun, white bugs come from the right, a belt of cards above.",
+   "ref": "hero_0",
+   "refUse": "cast",
+   "transparent": false
+  }
+ ]
+}

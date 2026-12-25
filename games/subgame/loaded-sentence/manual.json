@@ -1,0 +1,77 @@
+{
+ "en": {
+  "goal": "White things are eating the words out of eight books. Your gun shoots a sentence, card by card, from left to right. Clean six pages of each book, then face its author.",
+  "steps": [
+   "Walk and dodge. The gun aims at the nearest one and fires by itself.",
+   "Round cards fly. Square cards change the round card on their right, up to three. Narrow cards are punctuation: a comma or a bang makes the next thing hit harder.",
+   "At the end of the sentence the gun reloads, then it starts again from the left.",
+   "After every page take one new word and put the sentence in order, as long as you like. The target shows how hard it hits.",
+   "The same thing said twice loses strength. “First” works only on the first round card, “last” only on the last.",
+   "Out of hearts: keep one word in the book for next time, and go on from the bookmark (after page 3 and page 6).",
+   "Ink buys more places, hearts and choices."
+  ],
+  "controls": [
+   { "input": "Left thumb; WASD or arrows; pad left stick", "does": "Walk" },
+   { "input": "Round arrow button; Space; pad A", "does": "Roll out of the way" },
+   { "input": "Card button; R; pad X: tap", "does": "Reload now, start the sentence over" },
+   { "input": "The same, held down", "does": "Keep the word back for up to a second" },
+   { "input": "Drag, or tap a card and then a place; arrows and Enter; pad stick and A", "does": "Order the words" },
+   { "input": "Esc; pad Start", "does": "Pause" }
+  ],
+  "tips": [
+   "Put “heavy” on a slow thing and “tiny” on something you want to repeat.",
+   "Hold the bell back until they stand around you.",
+   "Get behind the eraser, or give it something sharp or heavy."
+  ]
+ },
+ "ja": {
+  "goal": "白いものが、八冊の本から字を食べている。銃が撃つのは、左から右へ読まれるひとつの文。各本の六ページを片づけて、本の主に会いに行く。",
+  "steps": [
+   "歩いてよける。いちばん近い相手を、銃が勝手にねらって撃つ。",
+   "丸いカードが飛んでいく。四角いカードは、右の丸いカードを変える。三枚まで。細いカードは記号で、読点やびっくりは次のものを強くする。",
+   "文の最後まで行くとリロードして、また左から始まる。",
+   "一ページごとに言葉を一枚えらび、文を並べなおす。時間は自由。的に強さが出る。",
+   "同じものは二度目から弱くなる。「はじめの」は最初の丸カード、「さいごの」は最後の丸カードにだけきく。",
+   "ハートがなくなったら、言葉を一枚本にはさんで、しおり（3ページと6ページのあと）からやり直せる。",
+   "インクで、マスやハートや選べる枚数をふやせる。"
+  ],
+  "controls": [
+   { "input": "左の親指／WASD・矢印／左スティック", "does": "歩く" },
+   { "input": "丸い矢印のボタン／スペース／A", "does": "転がってよける" },
+   { "input": "カードのボタン／R／X を短く", "does": "すぐリロードして、文を最初から" },
+   { "input": "同じボタンを押しつづける", "does": "その言葉を一秒まで止めておく" },
+   { "input": "ドラッグ、またはカードと場所を順にタップ／矢印とEnter／スティックとA", "does": "言葉を並べる" },
+   { "input": "Esc／Start", "does": "ひと休み" }
+  ],
+  "tips": [
+   "「重い」は遅いものに、「小さな」はくり返したいものに。",
+   "鐘は、まわりに集まるまで止めておく。",
+   "消しゴムは後ろから。とがったものか重いものでもいい。"
+  ]
+ },
+ "zh": {
+  "goal": "白色的东西正在吃八本书里的字。你的枪打出去的是一句话，从左往右一张张念。每本书清完六页，再去见书主。",
+  "steps": [
+   "走位、躲开。枪会自己瞄最近的打。",
+   "圆卡会飞出去。方卡贴在右边的圆卡上，最多三张。细长的是标点，逗号和感叹号让下一样更狠。",
+   "一句话念到头就换弹，再从左边开始。",
+   "每清一页挑一张新词，再排一排句子，不限时间。靶子上写着有多狠。",
+   "同样的东西说第二遍就弱了。“第一个”只对第一张圆卡有用，“最后的”只对最后一张圆卡有用。",
+   "心没了，可以夹一张词在书里留给下次，从书签（第 3 页和第 6 页之后）再来。",
+   "墨水能换格子、心和更多备选。"
+  ],
+  "controls": [
+   { "input": "左手拇指；WASD 或方向键；左摇杆", "does": "走" },
+   { "input": "圆箭头按钮；空格；手柄 A", "does": "翻滚躲开" },
+   { "input": "词卡按钮；R；手柄 X，点一下", "does": "马上换弹，句子从头来" },
+   { "input": "同一个按钮按住", "does": "把这张词憋着，最多一秒" },
+   { "input": "拖词卡，或先点卡再点位置；方向键和回车；摇杆和 A", "does": "排句子" },
+   { "input": "Esc；手柄 Start", "does": "歇一下" }
+  ],
+  "tips": [
+   "“重”贴给慢的东西，“小”贴给想多说几遍的东西。",
+   "钟可以先憋着，等它们围上来再放。",
+   "橡皮要绕到背后打，或者用尖的、重的。"
+  ]
+ }
+}

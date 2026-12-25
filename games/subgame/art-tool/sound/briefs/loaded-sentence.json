@@ -1,0 +1,210 @@
+{
+ "title": "Loaded Sentence",
+ "game": "Seen from above, a small proof reader walks on the open pages of a book. The gun fires a sentence of word cards from left to right; between the pages the player puts the words in order.",
+ "player": "Walks and dodges in the fight, the gun aims by itself. Between pages no clock: takes a card, moves it, listens to the sentence once.",
+ "mood": "Playful and quick like type falling into place, never warlike. The sentence must be heard as a rhythm: each thing has its own clear short sound, the comma is a real pause.",
+ "music": [
+  {
+   "name": "desk",
+   "seconds": 60,
+   "what": "At the desk among books: quiet, awake, curious, leaves room to think. Loops, must join without a seam.",
+   "zh": "排句子"
+  },
+  {
+   "name": "play",
+   "seconds": 60,
+   "what": "The fight on a page: light-footed, steady pulse, leaves room for the sounds of the words. Loops, must join without a seam.",
+   "zh": "打的时候"
+  },
+  {
+   "name": "boss",
+   "seconds": 40,
+   "what": "The author of a book stands there: the same world, tighter and lower, stubborn, not evil. Loops, must join without a seam.",
+   "zh": "书主"
+  }
+ ],
+ "effects": [
+  {
+   "name": "sstone",
+   "seconds": 0.25,
+   "often": "every second",
+   "what": "A pebble leaves the gun: dry, round, short.",
+   "zh": "石"
+  },
+  {
+   "name": "srain",
+   "seconds": 0.25,
+   "often": "every second",
+   "what": "Five drops at once, light.",
+   "zh": "雨"
+  },
+  {
+   "name": "sneedle",
+   "seconds": 0.2,
+   "often": "every second",
+   "what": "A needle whips past, thin.",
+   "zh": "针"
+  },
+  {
+   "name": "sbell",
+   "seconds": 0.9,
+   "often": "every second",
+   "what": "A small bell, clear, fades fast.",
+   "zh": "钟"
+  },
+  {
+   "name": "sbird",
+   "seconds": 0.3,
+   "often": "every second",
+   "what": "One quick chirp and a flap.",
+   "zh": "鸟"
+  },
+  {
+   "name": "sfire",
+   "seconds": 0.5,
+   "often": "every second",
+   "what": "A small flame puffs up.",
+   "zh": "火"
+  },
+  {
+   "name": "sdoor",
+   "seconds": 0.4,
+   "often": "every second",
+   "what": "A wooden door is put down.",
+   "zh": "门"
+  },
+  {
+   "name": "smirror",
+   "seconds": 0.3,
+   "often": "every second",
+   "what": "A clean glassy tick.",
+   "zh": "镜"
+  },
+  {
+   "name": "hit",
+   "seconds": 0.15,
+   "often": "many times a second",
+   "what": "Something soft is hit, very quiet.",
+   "zh": "打中"
+  },
+  {
+   "name": "word",
+   "seconds": 0.4,
+   "often": "every second",
+   "what": "A white bug gives its word back: a small satisfied pop.",
+   "zh": "吐出字"
+  },
+  {
+   "name": "ouch",
+   "seconds": 0.4,
+   "often": "every 20 s",
+   "what": "The player is hit: one dull knock, not a cry.",
+   "zh": "挨了一下"
+  },
+  {
+   "name": "roll",
+   "seconds": 0.4,
+   "often": "every 5 s",
+   "what": "A quick roll over paper.",
+   "zh": "翻滚"
+  },
+  {
+   "name": "page",
+   "seconds": 0.6,
+   "often": "every 5 s",
+   "what": "A page is turned: this is also the reload.",
+   "zh": "翻页、换弹"
+  },
+  {
+   "name": "bite",
+   "seconds": 0.4,
+   "often": "every 20 s",
+   "what": "Paper is chewed.",
+   "zh": "啃"
+  },
+  {
+   "name": "wave",
+   "seconds": 0.7,
+   "often": "every 20 s",
+   "what": "New ones come: paper rustles at the rim of the page.",
+   "zh": "来了一批"
+  },
+  {
+   "name": "block",
+   "seconds": 0.25,
+   "often": "every 5 s",
+   "what": "The shot bounces off something hard.",
+   "zh": "打不动"
+  },
+  {
+   "name": "cross",
+   "seconds": 0.4,
+   "often": "every 5 s",
+   "what": "A heavy stamp hits the page.",
+   "zh": "盖下来"
+  },
+  {
+   "name": "glad",
+   "seconds": 1.2,
+   "often": "every minute",
+   "what": "The page is clean, the picture comes back: warm and short.",
+   "zh": "清完一页"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.2,
+   "often": "every 10 min",
+   "what": "Out of hearts: the book closes softly, no blame.",
+   "zh": "没打过"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "often",
+   "what": "A button on paper.",
+   "zh": "按"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "sometimes",
+   "what": "That does not go: a short dull double knock.",
+   "zh": "不行"
+  },
+  {
+   "name": "talk",
+   "seconds": 0.12,
+   "often": "often",
+   "what": "One syllable of a voice without words, friendly. The game changes its pitch.",
+   "zh": "说话"
+  },
+  {
+   "name": "take",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A card is picked up.",
+   "zh": "拿起词卡"
+  },
+  {
+   "name": "drop",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A card snaps into its place.",
+   "zh": "放下词卡"
+  },
+  {
+   "name": "hook",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A square card clings to a round one: a small click.",
+   "zh": "贴上"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Ink is poured, the cork goes in.",
+   "zh": "买"
+  }
+ ]
+}
