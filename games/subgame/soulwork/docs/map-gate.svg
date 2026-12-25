@@ -47,7 +47,10 @@
 <polygon points="281.6,371.2 537.6,371.2 537.6,166.4 281.6,166.4" fill="hsl(202 9% 60%)" />
 <polygon points="384.0,166.4 435.2,166.4 435.2,38.4 384.0,38.4" fill="hsl(202 9% 60%)" />
 <line x1="437.4" y1="528.0" x2="476.8" y2="488.6" stroke="#07090a" stroke-width="5.1" />
+<line x1="437.4" y1="528.0" x2="476.8" y2="488.6" stroke="#07090a" stroke-width="5.1" />
 <line x1="476.8" y1="488.6" x2="476.8" y2="433.0" stroke="#07090a" stroke-width="5.1" />
+<line x1="476.8" y1="488.6" x2="476.8" y2="433.0" stroke="#07090a" stroke-width="5.1" />
+<line x1="476.8" y1="433.0" x2="437.4" y2="393.6" stroke="#07090a" stroke-width="5.1" />
 <line x1="476.8" y1="433.0" x2="437.4" y2="393.6" stroke="#07090a" stroke-width="5.1" />
 <line x1="437.4" y1="393.6" x2="381.8" y2="393.6" stroke="#07090a" stroke-width="5.1" />
 <line x1="437.4" y1="393.6" x2="415.4" y2="393.6" stroke="#8fa0a8" stroke-width="2.6" />

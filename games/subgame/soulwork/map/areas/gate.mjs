@@ -21,7 +21,9 @@ const ROCK = { look: 'cliff', t: 0.8 }, THICK = { thick: 1 };
   // Sides: 0 south-east, 1 east, 2 north-east, 3 north, 4 north-west, 5 west, 6 south-west, 7 south.
   ring.forEach(([x, z], i) => {
     const [X, Z] = ring[(i + 1) % 8], long = Math.hypot(X - x, Z - z);
-    wall(x, z, X, Z, y, i <= 2 ? 33.6 : 9.8, { ...ROCK, gaps: i === 5 ? [[long / 2 - 1, long / 2 + 1, 3]] : [] });
+    // Earth as deep as the pit goes, rock from the rim up.
+    wall(x, z, X, Z, y, i <= 2 ? 10 : 9.8, { ...ROCK, look: 'earth', gaps: i === 5 ? [[long / 2 - 1, long / 2 + 1, 3]] : [] });
+    if (i <= 2) wall(x, z, X, Z, 0, 23.6, ROCK);
     if (i > 2) low(x, z, X, Z, 0, { gaps: i === 3 ? [[long / 2 - 0.9, long / 2 + 0.9]] : [] });
   });
   // The rim one comes out on: north, west, and the two corners.
@@ -32,7 +34,7 @@ const ROCK = { look: 'cliff', t: 0.8 }, THICK = { thick: 1 };
   t.ladder('pitsteps', [cx, y, -102.4], [cx, 0, -100.6], 0);
   t.ladder('footholes', [cx, 0, -99], [cx, 24, -96.7], 0, { first: 'high' });
   // The low door in the west wall: opens only from the field of fallen things.
-  pad(-24, -113.5, -14.5, -110.5, y, 'mud', THICK); walls(-24, -113.5, -14.5, -110.5, y, 3.4, { look: 'cliff', gaps: { e: false } }); pad(-24, -113.8, -14.9, -110.2, y + 3.4, 'roof');
+  pad(-24, -113.5, -14.5, -110.5, y, 'mud', THICK); walls(-24, -113.5, -14.5, -110.5, y, 3.4, { look: 'earth', gaps: { e: false } }); pad(-24, -113.8, -14.9, -110.2, y + 3.4, 'roof');
   t.door('pitdoor', -14.5, -113, -14.5, -111, y, 3, [-17, y, -112]);
   foe('pit-1', 'tethered', 0, y, -117, 160, { pose: 'kneel' });
   t.start(cx, y, cz, 0);
