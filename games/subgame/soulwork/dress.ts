@@ -127,7 +127,7 @@ export function dress(a: Area, kit: Kit): Dressed {
     let ways = [0], cap = s.mid.length === 0 || !roofed(w), open = false, holds = false; const nx = -dz / long, nz = dx / long;
     if (s.front) { const p = beside(w, 1), q = beside(w, -1), first = p >= q ? 0 : 180; open = Math.abs(p - q) < 1 || Math.max(p, q) <= 0; holds = Math.min(p, q) < 0; ways = holds && !open ? [first] : [first, 180 - first]; if (holds) cap = false; }
     // Before a slab of ground the relief is pressed flat and laid wholly in front of it, else the slab would look out of the hollows.
-    const press = holds && !open, fold = press ? (s.back ? 0.17 : 0.3) : s.back && !open ? 0.5 : 1, fore = press ? w.t / 2 + 0.03 + (s.back ?? 0) * fold : w.t / 2 - (s.front ?? 0) * fold;
+    const press = holds && !open, fold = press ? (s.back ? 0.17 : 0.3) : s.back ? 0.5 : 1, fore = press ? w.t / 2 + 0.03 + (s.back ?? 0) * fold : w.t / 2 - (s.front ?? 0) * fold;
     // The back lies close behind the middle line, where the slab below it ends: farther out one would look up between the two.
     const behind = (f: number): boolean => !!s.front && !open && f !== ways[0];
     // From below: whole storeys with a straight upper edge, and the cap, which keeps its height, only where the sky is above it.
