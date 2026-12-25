@@ -144,7 +144,7 @@ export class Stage {
   button(x: number, y: number, w: number, h: number, label: string, kind: string, layer: number, tag: string, fn: () => void, icon?: string): Actor[] {
     const face = this.ctx.world.spawn({ x: x, y: y, image: this.art.button(w, h, kind), layer: layer }), side = icon ? h * 0.56 : 0, room = w - 48 - (label ? side : 0);
     const size = (this.lang === 'zh' ? 1.08 : 1) * Math.min(40, h * 0.42, room / Math.max(1, this.wide(label))), all = [face];
-    if (icon) all.push(this.pic(icon, label ? x - Math.min(room, this.wide(label) * size) / 2 - 4 : x, y + 4, layer, label ? h / 100 : h / 80));
+    if (icon) all.push(this.pic(icon, label ? x - Math.min(room, this.wide(label) * size) / 2 - h * 0.14 : x, y + 4, layer, label ? h / 104 : h / 80));
     if (label) all.push(this.sign(x + side / 2, y + 4, label, size, CREAM, layer));
     return this.tappable(all, tag, w, h, fn);
   }
@@ -178,7 +178,7 @@ export class Panel {
     this.shade.onTap(() => undefined);
     void s.run(0.2, (k) => { if (this.shade.alive) this.shade.alpha = 0.6 * k; });
     this.parts.push(s.sheet(0, y, w, h, L.panel));
-    if (title) this.parts.push(s.sign(0, y + h / 2 - 62, title, Math.min(56, (w - 80) / s.wide(title)), RED, L.panel + 1));
+    if (title) this.parts.push(s.sign(0, y + h / 2 - 62, title, Math.min(56, (w - 130) / s.wide(title)), RED, L.panel + 1));
   }
   add(...a: Actor[]): this { this.parts.push(...a); return this; }
   text(x: number, y: number, text: string, size: number, align: 'left' | 'center' = 'center', color = INK): this { return this.add(this.s.text(x, y, text, size, color, L.panel + 1, align)); }

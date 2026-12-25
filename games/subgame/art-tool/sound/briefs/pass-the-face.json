@@ -1,0 +1,129 @@
+{
+ "title": "Pass the Face On",
+ "game": "Faces are laid together from comical parts, from memory. Alone the player finds out who forgot an umbrella at the station; together one phone goes round and the face changes from hand to hand.",
+ "player": "Taps parts quickly, chuckles, then waits half a second in silence before a card is turned.",
+ "mood": "A rainy afternoon under the roof of a small station: cosy, dry, a little silly. The wilder the faces get, the more serious the music behaves.",
+ "music": [
+  {
+   "name": "station",
+   "seconds": 60,
+   "what": "Everywhere. Unhurried, dry, slightly pompous in a small way, as if a very tiny orchestra took everything seriously; much air. Loops without a seam.",
+   "zh": "雨天小车站，一本正经的滑稽"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "every button",
+   "what": "A finger on thick paper.",
+   "count": 1,
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "Not possible, friendly.",
+   "count": 1,
+   "zh": "不行"
+  },
+  {
+   "name": "page",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A sheet of thick paper is turned.",
+   "count": 1,
+   "zh": "翻纸"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.4,
+   "often": "once an umbrella",
+   "what": "Coins into a tin.",
+   "count": 1,
+   "zh": "伞钱"
+  },
+  {
+   "name": "swap",
+   "seconds": 0.2,
+   "often": "all the time while building",
+   "what": "A little toy is set down on a table; three different ones, all comical, pleasant a hundred times in a row.",
+   "count": 3,
+   "zh": "换零件"
+  },
+  {
+   "name": "ring",
+   "seconds": 0.3,
+   "often": "up to eight in a row",
+   "what": "A crayon draws a quick ring on paper.",
+   "count": 1,
+   "zh": "圈出差别"
+  },
+  {
+   "name": "tick",
+   "seconds": 0.08,
+   "often": "many in a row",
+   "what": "Something small counts up.",
+   "count": 1,
+   "zh": "数分"
+  },
+  {
+   "name": "umbrella",
+   "seconds": 0.5,
+   "often": "once an umbrella",
+   "what": "An umbrella springs open.",
+   "count": 1,
+   "zh": "撑开伞"
+  },
+  {
+   "name": "land",
+   "seconds": 0.2,
+   "often": "sometimes",
+   "what": "A sheet is laid on another.",
+   "count": 1,
+   "zh": "照着拼"
+  },
+  {
+   "name": "win",
+   "seconds": 1,
+   "often": "once an umbrella",
+   "what": "The owner recognises the umbrella: short, bright, like the end of a shower.",
+   "count": 1,
+   "zh": "认出伞"
+  },
+  {
+   "name": "lost",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "A polite shake of the head, not sad.",
+   "count": 1,
+   "zh": "不是我"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.7,
+   "often": "nine times in all",
+   "what": "Something new for the desk.",
+   "count": 1,
+   "zh": "换到东西"
+  },
+  {
+   "name": "open",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "The gate of the station opens, or the paper is passed on.",
+   "count": 1,
+   "zh": "开门"
+  },
+  {
+   "name": "grand",
+   "seconds": 2,
+   "often": "once at the end",
+   "what": "The rain stops and everybody goes home with an umbrella.",
+   "count": 1,
+   "zh": "雨停"
+  }
+ ],
+ "zh": "厚纸、蜡笔、小玩意儿的声音，雨天的小车站"
+}

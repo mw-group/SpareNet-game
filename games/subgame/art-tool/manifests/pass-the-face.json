@@ -1,0 +1,1579 @@
+{
+ "style": "Soft wax crayon on thick brown wrapping paper. Thick wobbly dark brown outline, areas rubbed full with slanting strokes, little gaps where the paper shows through. Round, exaggerated, friendly, never ugly. Colours: paper #d9b88a, cream #fbe9c6, dark brown #4a2d22, brick red #cf4630, blue #33718f, green #64904a, mustard #e9ad38. The faces are laid together from parts by the program, so every part keeps its place on the sheet. No text, no brands.",
+ "items": [
+  {
+   "name": "head-0",
+   "file": "assets/head-0.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Head like a grain of rice, slim and tall; no face on it, blushing cheeks, colour of pale paper.",
+   "transparent": true
+  },
+  {
+   "name": "head-1",
+   "file": "assets/head-1.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Head like an egg; no face on it, blushing cheeks, colour of pale paper. The same thickness of line, size on the sheet and way of rubbing the crayon as in head-0.",
+   "transparent": true,
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-2",
+   "file": "assets/head-2.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Head like a flat round cake, wide; no face on it, blushing cheeks, colour of pale paper. The same thickness of line, size on the sheet and way of rubbing the crayon as in head-0.",
+   "transparent": true,
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-3",
+   "file": "assets/head-3.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Head like a square brick; no face on it, blushing cheeks, colour of pale paper. The same thickness of line, size on the sheet and way of rubbing the crayon as in head-0.",
+   "transparent": true,
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-4",
+   "file": "assets/head-4.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Head like a drop, pointed at the top; no face on it, blushing cheeks, colour of pale paper. The same thickness of line, size on the sheet and way of rubbing the crayon as in head-0.",
+   "transparent": true,
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "head-5",
+   "file": "assets/head-5.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Head like a pear, wide jaw; no face on it, blushing cheeks, colour of pale paper. The same thickness of line, size on the sheet and way of rubbing the crayon as in head-0.",
+   "transparent": true,
+   "ref": "head-0",
+   "refUse": "same"
+  },
+  {
+   "name": "hair-0",
+   "file": "assets/hair-0.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Bald: only two small gleams; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "hair-1",
+   "file": "assets/hair-1.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "One tuft of three strands on top; only this, no head, at its place over the empty head. The same thickness of line, size on the sheet and way of rubbing the crayon as in hair-2.",
+   "transparent": true,
+   "ref": "hair-2",
+   "refUse": "same"
+  },
+  {
+   "name": "hair-2",
+   "file": "assets/hair-2.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Flat brush cut, dark grey; only this, no head, at its place over the empty head. The same thickness of line, size on the sheet and way of rubbing the crayon as in head-1.",
+   "transparent": true,
+   "ref": "head-1",
+   "refUse": "same"
+  },
+  {
+   "name": "hair-3",
+   "file": "assets/hair-3.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Brown hair parted in the middle; only this, no head, at its place over the empty head. The same thickness of line, size on the sheet and way of rubbing the crayon as in hair-2.",
+   "transparent": true,
+   "ref": "hair-2",
+   "refUse": "same"
+  },
+  {
+   "name": "hair-4",
+   "file": "assets/hair-4.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Red curly cloud of hair; only this, no head, at its place over the empty head. The same thickness of line, size on the sheet and way of rubbing the crayon as in hair-2.",
+   "transparent": true,
+   "ref": "hair-2",
+   "refUse": "same"
+  },
+  {
+   "name": "hair-5",
+   "file": "assets/hair-5.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Long blue-black hair down to the shoulders; only this, no head, at its place over the empty head. The same thickness of line, size on the sheet and way of rubbing the crayon as in hair-2.",
+   "transparent": true,
+   "ref": "hair-2",
+   "refUse": "same"
+  },
+  {
+   "name": "brow-0",
+   "file": "assets/brow-0.png",
+   "size": [
+    520,
+    200
+   ],
+   "prompt": "Brows sloping down outward, worried; only this part, no head.",
+   "transparent": true
+  },
+  {
+   "name": "brow-1",
+   "file": "assets/brow-1.png",
+   "size": [
+    520,
+    200
+   ],
+   "prompt": "Brows in two round bows; only this part, no head. The same thickness of line, size on the sheet and way of rubbing the crayon as in brow-0.",
+   "transparent": true,
+   "ref": "brow-0",
+   "refUse": "same"
+  },
+  {
+   "name": "brow-2",
+   "file": "assets/brow-2.png",
+   "size": [
+    520,
+    200
+   ],
+   "prompt": "Thin straight brows; only this part, no head. The same thickness of line, size on the sheet and way of rubbing the crayon as in brow-0.",
+   "transparent": true,
+   "ref": "brow-0",
+   "refUse": "same"
+  },
+  {
+   "name": "brow-3",
+   "file": "assets/brow-3.png",
+   "size": [
+    520,
+    200
+   ],
+   "prompt": "Thick straight brows; only this part, no head. The same thickness of line, size on the sheet and way of rubbing the crayon as in brow-0.",
+   "transparent": true,
+   "ref": "brow-0",
+   "refUse": "same"
+  },
+  {
+   "name": "brow-4",
+   "file": "assets/brow-4.png",
+   "size": [
+    520,
+    200
+   ],
+   "prompt": "Brows rising outward, fierce; only this part, no head. The same thickness of line, size on the sheet and way of rubbing the crayon as in brow-0.",
+   "transparent": true,
+   "ref": "brow-0",
+   "refUse": "same"
+  },
+  {
+   "name": "brow-5",
+   "file": "assets/brow-5.png",
+   "size": [
+    520,
+    200
+   ],
+   "prompt": "Both brows grown together in one wave; only this part, no head. The same thickness of line, size on the sheet and way of rubbing the crayon as in brow-0.",
+   "transparent": true,
+   "ref": "brow-0",
+   "refUse": "same"
+  },
+  {
+   "name": "eye-0",
+   "file": "assets/eye-0.png",
+   "size": [
+    520,
+    240
+   ],
+   "prompt": "Two tiny dots; only this part, no head.",
+   "transparent": true
+  },
+  {
+   "name": "eye-1",
+   "file": "assets/eye-1.png",
+   "size": [
+    520,
+    240
+   ],
+   "prompt": "Two tall bean eyes with a gleam; only this part, no head. The same thickness of line, size on the sheet and way of rubbing the crayon as in eye-0.",
+   "transparent": true,
+   "ref": "eye-0",
+   "refUse": "same"
+  },
+  {
+   "name": "eye-2",
+   "file": "assets/eye-2.png",
+   "size": [
+    520,
+    240
+   ],
+   "prompt": "Half closed eyes with heavy lids; only this part, no head. The same thickness of line, size on the sheet and way of rubbing the crayon as in eye-0.",
+   "transparent": true,
+   "ref": "eye-0",
+   "refUse": "same"
+  },
+  {
+   "name": "eye-3",
+   "file": "assets/eye-3.png",
+   "size": [
+    520,
+    240
+   ],
+   "prompt": "Round eyes; only this part, no head. The same thickness of line, size on the sheet and way of rubbing the crayon as in eye-0.",
+   "transparent": true,
+   "ref": "eye-0",
+   "refUse": "same"
+  },
+  {
+   "name": "eye-4",
+   "file": "assets/eye-4.png",
+   "size": [
+    520,
+    240
+   ],
+   "prompt": "Very large round eyes with lashes; only this part, no head. The same thickness of line, size on the sheet and way of rubbing the crayon as in eye-0.",
+   "transparent": true,
+   "ref": "eye-0",
+   "refUse": "same"
+  },
+  {
+   "name": "eye-5",
+   "file": "assets/eye-5.png",
+   "size": [
+    520,
+    240
+   ],
+   "prompt": "One large and one small eye; only this part, no head. The same thickness of line, size on the sheet and way of rubbing the crayon as in eye-0.",
+   "transparent": true,
+   "ref": "eye-0",
+   "refUse": "same"
+  },
+  {
+   "name": "nose-0",
+   "file": "assets/nose-0.png",
+   "size": [
+    320,
+    340
+   ],
+   "prompt": "Two small dots as nostrils; only this part, no head.",
+   "transparent": true
+  },
+  {
+   "name": "nose-1",
+   "file": "assets/nose-1.png",
+   "size": [
+    320,
+    340
+   ],
+   "prompt": "Small round button nose; only this part, no head. The same thickness of line, size on the sheet and way of rubbing the crayon as in nose-0.",
+   "transparent": true,
+   "ref": "nose-0",
+   "refUse": "same"
+  },
+  {
+   "name": "nose-2",
+   "file": "assets/nose-2.png",
+   "size": [
+    320,
+    340
+   ],
+   "prompt": "Short nose; only this part, no head. The same thickness of line, size on the sheet and way of rubbing the crayon as in nose-0.",
+   "transparent": true,
+   "ref": "nose-0",
+   "refUse": "same"
+  },
+  {
+   "name": "nose-3",
+   "file": "assets/nose-3.png",
+   "size": [
+    320,
+    340
+   ],
+   "prompt": "Long thin nose; only this part, no head. The same thickness of line, size on the sheet and way of rubbing the crayon as in nose-0.",
+   "transparent": true,
+   "ref": "nose-0",
+   "refUse": "same"
+  },
+  {
+   "name": "nose-4",
+   "file": "assets/nose-4.png",
+   "size": [
+    320,
+    340
+   ],
+   "prompt": "Big broad nose with nostrils; only this part, no head. The same thickness of line, size on the sheet and way of rubbing the crayon as in nose-0.",
+   "transparent": true,
+   "ref": "nose-0",
+   "refUse": "same"
+  },
+  {
+   "name": "nose-5",
+   "file": "assets/nose-5.png",
+   "size": [
+    320,
+    340
+   ],
+   "prompt": "Hooked nose, seen half from the side; only this part, no head. The same thickness of line, size on the sheet and way of rubbing the crayon as in nose-0.",
+   "transparent": true,
+   "ref": "nose-0",
+   "refUse": "same"
+  },
+  {
+   "name": "mouth-0",
+   "file": "assets/mouth-0.png",
+   "size": [
+    440,
+    220
+   ],
+   "prompt": "Mouth turned down with a small line below it; only this part, no head.",
+   "transparent": true
+  },
+  {
+   "name": "mouth-1",
+   "file": "assets/mouth-1.png",
+   "size": [
+    440,
+    220
+   ],
+   "prompt": "Straight mouth; only this part, no head. The same thickness of line, size on the sheet and way of rubbing the crayon as in mouth-0.",
+   "transparent": true,
+   "ref": "mouth-0",
+   "refUse": "same"
+  },
+  {
+   "name": "mouth-2",
+   "file": "assets/mouth-2.png",
+   "size": [
+    440,
+    220
+   ],
+   "prompt": "Small round open mouth; only this part, no head. The same thickness of line, size on the sheet and way of rubbing the crayon as in mouth-0.",
+   "transparent": true,
+   "ref": "mouth-0",
+   "refUse": "same"
+  },
+  {
+   "name": "mouth-3",
+   "file": "assets/mouth-3.png",
+   "size": [
+    440,
+    220
+   ],
+   "prompt": "Smile; only this part, no head. The same thickness of line, size on the sheet and way of rubbing the crayon as in mouth-0.",
+   "transparent": true,
+   "ref": "mouth-0",
+   "refUse": "same"
+  },
+  {
+   "name": "mouth-4",
+   "file": "assets/mouth-4.png",
+   "size": [
+    440,
+    220
+   ],
+   "prompt": "Wide laugh with the upper row of teeth; only this part, no head. The same thickness of line, size on the sheet and way of rubbing the crayon as in mouth-0.",
+   "transparent": true,
+   "ref": "mouth-0",
+   "refUse": "same"
+  },
+  {
+   "name": "mouth-5",
+   "file": "assets/mouth-5.png",
+   "size": [
+    440,
+    220
+   ],
+   "prompt": "Laugh with gaps between the teeth; only this part, no head. The same thickness of line, size on the sheet and way of rubbing the crayon as in mouth-0.",
+   "transparent": true,
+   "ref": "mouth-0",
+   "refUse": "same"
+  },
+  {
+   "name": "ear-0",
+   "file": "assets/ear-0.png",
+   "size": [
+    340,
+    380
+   ],
+   "prompt": "Ear lying close: one short bow; only this part, no head.",
+   "transparent": true
+  },
+  {
+   "name": "ear-1",
+   "file": "assets/ear-1.png",
+   "size": [
+    340,
+    380
+   ],
+   "prompt": "Small ear; only this part, no head. The same thickness of line, size on the sheet and way of rubbing the crayon as in ear-0.",
+   "transparent": true,
+   "ref": "ear-0",
+   "refUse": "same"
+  },
+  {
+   "name": "ear-2",
+   "file": "assets/ear-2.png",
+   "size": [
+    340,
+    380
+   ],
+   "prompt": "Middle ear; only this part, no head. The same thickness of line, size on the sheet and way of rubbing the crayon as in ear-0.",
+   "transparent": true,
+   "ref": "ear-0",
+   "refUse": "same"
+  },
+  {
+   "name": "ear-3",
+   "file": "assets/ear-3.png",
+   "size": [
+    340,
+    380
+   ],
+   "prompt": "Large ear; only this part, no head. The same thickness of line, size on the sheet and way of rubbing the crayon as in ear-0.",
+   "transparent": true,
+   "ref": "ear-0",
+   "refUse": "same"
+  },
+  {
+   "name": "ear-4",
+   "file": "assets/ear-4.png",
+   "size": [
+    340,
+    380
+   ],
+   "prompt": "Very large ear standing out; only this part, no head. The same thickness of line, size on the sheet and way of rubbing the crayon as in ear-0.",
+   "transparent": true,
+   "ref": "ear-0",
+   "refUse": "same"
+  },
+  {
+   "name": "ear-5",
+   "file": "assets/ear-5.png",
+   "size": [
+    340,
+    380
+   ],
+   "prompt": "Large ear; only this part, no head. The same thickness of line, size on the sheet and way of rubbing the crayon as in ear-0.",
+   "transparent": true,
+   "ref": "ear-0",
+   "refUse": "same"
+  },
+  {
+   "name": "ear-5b",
+   "file": "assets/ear-5b.png",
+   "size": [
+    340,
+    380
+   ],
+   "prompt": "Large ear whose upper half is folded over; only this part, no head. The same thickness of line, size on the sheet and way of rubbing the crayon as in ear-0.",
+   "transparent": true,
+   "ref": "ear-0",
+   "refUse": "same"
+  },
+  {
+   "name": "thing-1",
+   "file": "assets/thing-1.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "One mole; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "thing-2",
+   "file": "assets/thing-2.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Round blue glasses; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "thing-3",
+   "file": "assets/thing-3.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Brown moustache; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "thing-4",
+   "file": "assets/thing-4.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Red scarf; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "thing-5",
+   "file": "assets/thing-5.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Pale flower with a yellow middle; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "thing-6",
+   "file": "assets/thing-6.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Golden paper crown; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "thing-7",
+   "file": "assets/thing-7.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Green leaf; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "thing-8",
+   "file": "assets/thing-8.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Small grey cat, only its head; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "thing-9",
+   "file": "assets/thing-9.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Red ball; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "thing-10",
+   "file": "assets/thing-10.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Blue party hat with yellow dots; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "thing-11",
+   "file": "assets/thing-11.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Pipe that blows soap bubbles; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "thing-12",
+   "file": "assets/thing-12.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Yellow bird; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "thing-13",
+   "file": "assets/thing-13.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Red ear muffs; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "thing-14",
+   "file": "assets/thing-14.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Purple bow tie; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "thing-15",
+   "file": "assets/thing-15.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Wreath of small flowers; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "thing-16",
+   "file": "assets/thing-16.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Green hat with a red band; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "thing-17",
+   "file": "assets/thing-17.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Yellow star clip; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "coat-0",
+   "file": "assets/coat-0.png",
+   "size": [
+    760,
+    260
+   ],
+   "prompt": "Shoulders in a plain coat with two buttons, seen from the front, cut off below; colour variation 1.",
+   "transparent": true
+  },
+  {
+   "name": "coat-1",
+   "file": "assets/coat-1.png",
+   "size": [
+    760,
+    260
+   ],
+   "prompt": "Shoulders in a plain coat with two buttons, seen from the front, cut off below; colour variation 2. The same thickness of line, size on the sheet and way of rubbing the crayon as in coat-0.",
+   "transparent": true,
+   "ref": "coat-0",
+   "refUse": "same"
+  },
+  {
+   "name": "coat-2",
+   "file": "assets/coat-2.png",
+   "size": [
+    760,
+    260
+   ],
+   "prompt": "Shoulders in a plain coat with two buttons, seen from the front, cut off below; colour variation 3. The same thickness of line, size on the sheet and way of rubbing the crayon as in coat-0.",
+   "transparent": true,
+   "ref": "coat-0",
+   "refUse": "same"
+  },
+  {
+   "name": "coat-3",
+   "file": "assets/coat-3.png",
+   "size": [
+    760,
+    260
+   ],
+   "prompt": "Shoulders in a plain coat with two buttons, seen from the front, cut off below; colour variation 4. The same thickness of line, size on the sheet and way of rubbing the crayon as in coat-0.",
+   "transparent": true,
+   "ref": "coat-0",
+   "refUse": "same"
+  },
+  {
+   "name": "coat-4",
+   "file": "assets/coat-4.png",
+   "size": [
+    760,
+    260
+   ],
+   "prompt": "Shoulders in a plain coat with two buttons, seen from the front, cut off below; colour variation 5. The same thickness of line, size on the sheet and way of rubbing the crayon as in coat-0.",
+   "transparent": true,
+   "ref": "coat-0",
+   "refUse": "same"
+  },
+  {
+   "name": "coat-5",
+   "file": "assets/coat-5.png",
+   "size": [
+    760,
+    260
+   ],
+   "prompt": "Shoulders in a plain coat with two buttons, seen from the front, cut off below; colour variation 6. The same thickness of line, size on the sheet and way of rubbing the crayon as in coat-0.",
+   "transparent": true,
+   "ref": "coat-0",
+   "refUse": "same"
+  },
+  {
+   "name": "coat-6",
+   "file": "assets/coat-6.png",
+   "size": [
+    760,
+    260
+   ],
+   "prompt": "Shoulders in a plain coat with two buttons, seen from the front, cut off below; colour variation 7. The same thickness of line, size on the sheet and way of rubbing the crayon as in coat-0.",
+   "transparent": true,
+   "ref": "coat-0",
+   "refUse": "same"
+  },
+  {
+   "name": "coat-7",
+   "file": "assets/coat-7.png",
+   "size": [
+    760,
+    260
+   ],
+   "prompt": "Shoulders in a plain coat with two buttons, seen from the front, cut off below; colour variation 8. The same thickness of line, size on the sheet and way of rubbing the crayon as in coat-0.",
+   "transparent": true,
+   "ref": "coat-0",
+   "refUse": "same"
+  },
+  {
+   "name": "coat-8",
+   "file": "assets/coat-8.png",
+   "size": [
+    760,
+    260
+   ],
+   "prompt": "Shoulders in a plain coat with two buttons, seen from the front, cut off below; colour variation 9. The same thickness of line, size on the sheet and way of rubbing the crayon as in coat-0.",
+   "transparent": true,
+   "ref": "coat-0",
+   "refUse": "same"
+  },
+  {
+   "name": "coat-9",
+   "file": "assets/coat-9.png",
+   "size": [
+    760,
+    260
+   ],
+   "prompt": "Shoulders in a plain coat with two buttons, seen from the front, cut off below; colour variation 10. The same thickness of line, size on the sheet and way of rubbing the crayon as in coat-0.",
+   "transparent": true,
+   "ref": "coat-0",
+   "refUse": "same"
+  },
+  {
+   "name": "coat-10",
+   "file": "assets/coat-10.png",
+   "size": [
+    760,
+    260
+   ],
+   "prompt": "Shoulders in a plain coat with two buttons, seen from the front, cut off below; colour variation 11. The same thickness of line, size on the sheet and way of rubbing the crayon as in coat-0.",
+   "transparent": true,
+   "ref": "coat-0",
+   "refUse": "same"
+  },
+  {
+   "name": "coat-11",
+   "file": "assets/coat-11.png",
+   "size": [
+    760,
+    260
+   ],
+   "prompt": "Shoulders in a plain coat with two buttons, seen from the front, cut off below; colour variation 12. The same thickness of line, size on the sheet and way of rubbing the crayon as in coat-0.",
+   "transparent": true,
+   "ref": "coat-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wear-fisher",
+   "file": "assets/wear-fisher.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Yellow straw hat; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "wear-baker",
+   "file": "assets/wear-baker.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Tall white baker's hat; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "wear-teacher",
+   "file": "assets/wear-teacher.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Hair knot with a red pencil through it; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "wear-postman",
+   "file": "assets/wear-postman.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Blue cap with a yellow sign; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "wear-barber",
+   "file": "assets/wear-barber.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Moustache and a pair of scissors beside the ear; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "wear-child",
+   "file": "assets/wear-child.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Red knitted cap with a bobble; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "wear-master",
+   "file": "assets/wear-master.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Dark blue railway cap; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "wear-florist",
+   "file": "assets/wear-florist.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Row of flowers in the hair; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "wear-granny",
+   "file": "assets/wear-granny.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Grey hair with a bun; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "wear-painter",
+   "file": "assets/wear-painter.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Purple beret; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "wear-milkman",
+   "file": "assets/wear-milkman.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "White cap with a peak; only this, no head, at its place over the empty head.",
+   "transparent": true
+  },
+  {
+   "name": "snowman",
+   "file": "assets/snowman.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Snowman's head with coal eyes, a long carrot nose and a black top hat with a red band.",
+   "transparent": true
+  },
+  {
+   "name": "cap",
+   "file": "assets/cap.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Green knitted cap with a cream rim and a bobble, for the top of a head.",
+   "transparent": true
+  },
+  {
+   "name": "flap",
+   "file": "assets/flap.png",
+   "size": [
+    220,
+    400
+   ],
+   "prompt": "One ear flap of a green knitted cap, hanging down.",
+   "transparent": true
+  },
+  {
+   "name": "hatch",
+   "file": "assets/hatch.png",
+   "size": [
+    880,
+    940
+   ],
+   "prompt": "Pencil hatching over the right half, the left half empty.",
+   "transparent": true
+  },
+  {
+   "name": "umb-0",
+   "file": "assets/umb-0.png",
+   "size": [
+    400,
+    420
+   ],
+   "prompt": "Open umbrella with a curved wooden handle: red checked.",
+   "transparent": true
+  },
+  {
+   "name": "umb-1",
+   "file": "assets/umb-1.png",
+   "size": [
+    400,
+    420
+   ],
+   "prompt": "Open umbrella with a curved wooden handle: clear plastic. The same thickness of line, size on the sheet and way of rubbing the crayon as in umb-0.",
+   "transparent": true,
+   "ref": "umb-0",
+   "refUse": "same"
+  },
+  {
+   "name": "umb-2",
+   "file": "assets/umb-2.png",
+   "size": [
+    400,
+    420
+   ],
+   "prompt": "Open umbrella with a curved wooden handle: bamboo and brown paper. The same thickness of line, size on the sheet and way of rubbing the crayon as in umb-0.",
+   "transparent": true,
+   "ref": "umb-0",
+   "refUse": "same"
+  },
+  {
+   "name": "umb-3",
+   "file": "assets/umb-3.png",
+   "size": [
+    400,
+    420
+   ],
+   "prompt": "Open umbrella with a curved wooden handle: small, yellow with white dots. The same thickness of line, size on the sheet and way of rubbing the crayon as in umb-0.",
+   "transparent": true,
+   "ref": "umb-0",
+   "refUse": "same"
+  },
+  {
+   "name": "umb-4",
+   "file": "assets/umb-4.png",
+   "size": [
+    400,
+    420
+   ],
+   "prompt": "Open umbrella with a curved wooden handle: pale lace parasol. The same thickness of line, size on the sheet and way of rubbing the crayon as in umb-0.",
+   "transparent": true,
+   "ref": "umb-0",
+   "refUse": "same"
+  },
+  {
+   "name": "umb-5",
+   "file": "assets/umb-5.png",
+   "size": [
+    400,
+    420
+   ],
+   "prompt": "Open umbrella with a curved wooden handle: long and black. The same thickness of line, size on the sheet and way of rubbing the crayon as in umb-0.",
+   "transparent": true,
+   "ref": "umb-0",
+   "refUse": "same"
+  },
+  {
+   "name": "umb-6",
+   "file": "assets/umb-6.png",
+   "size": [
+    400,
+    420
+   ],
+   "prompt": "Open umbrella with a curved wooden handle: yellow with a duck's face. The same thickness of line, size on the sheet and way of rubbing the crayon as in umb-0.",
+   "transparent": true,
+   "ref": "umb-0",
+   "refUse": "same"
+  },
+  {
+   "name": "umb-7",
+   "file": "assets/umb-7.png",
+   "size": [
+    400,
+    420
+   ],
+   "prompt": "Open umbrella with a curved wooden handle: blue folding. The same thickness of line, size on the sheet and way of rubbing the crayon as in umb-0.",
+   "transparent": true,
+   "ref": "umb-0",
+   "refUse": "same"
+  },
+  {
+   "name": "umb-8",
+   "file": "assets/umb-8.png",
+   "size": [
+    400,
+    420
+   ],
+   "prompt": "Open umbrella with a curved wooden handle: green with three patches. The same thickness of line, size on the sheet and way of rubbing the crayon as in umb-0.",
+   "transparent": true,
+   "ref": "umb-0",
+   "refUse": "same"
+  },
+  {
+   "name": "umb-9",
+   "file": "assets/umb-9.png",
+   "size": [
+    400,
+    420
+   ],
+   "prompt": "Open umbrella with a curved wooden handle: brown with a green knob. The same thickness of line, size on the sheet and way of rubbing the crayon as in umb-0.",
+   "transparent": true,
+   "ref": "umb-0",
+   "refUse": "same"
+  },
+  {
+   "name": "umb-10",
+   "file": "assets/umb-10.png",
+   "size": [
+    400,
+    420
+   ],
+   "prompt": "Open umbrella with a curved wooden handle: orange oil-paper. The same thickness of line, size on the sheet and way of rubbing the crayon as in umb-0.",
+   "transparent": true,
+   "ref": "umb-0",
+   "refUse": "same"
+  },
+  {
+   "name": "umb-11",
+   "file": "assets/umb-11.png",
+   "size": [
+    400,
+    420
+   ],
+   "prompt": "Open umbrella with a curved wooden handle: teal with one pale line. The same thickness of line, size on the sheet and way of rubbing the crayon as in umb-0.",
+   "transparent": true,
+   "ref": "umb-0",
+   "refUse": "same"
+  },
+  {
+   "name": "umb-12",
+   "file": "assets/umb-12.png",
+   "size": [
+    400,
+    420
+   ],
+   "prompt": "Open umbrella with a curved wooden handle: pink with two rings. The same thickness of line, size on the sheet and way of rubbing the crayon as in umb-0.",
+   "transparent": true,
+   "ref": "umb-0",
+   "refUse": "same"
+  },
+  {
+   "name": "umb-13",
+   "file": "assets/umb-13.png",
+   "size": [
+    400,
+    420
+   ],
+   "prompt": "Open umbrella with a curved wooden handle: violet with a star. The same thickness of line, size on the sheet and way of rubbing the crayon as in umb-0.",
+   "transparent": true,
+   "ref": "umb-0",
+   "refUse": "same"
+  },
+  {
+   "name": "bg-station",
+   "file": "assets/bg-station.png",
+   "size": [
+    1080,
+    1800
+   ],
+   "prompt": "Open front of a small station in the rain: red roof with a beam in the upper third, two wooden posts, empty wall of paper in the middle, wooden floor in the lowest third; nobody there.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "bg-desk",
+   "file": "assets/bg-desk.png",
+   "size": [
+    1080,
+    1800
+   ],
+   "prompt": "Empty sheet of thick brown wrapping paper with a few faint rings of cups at the edges.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "bg-village",
+   "file": "assets/bg-village.png",
+   "size": [
+    1080,
+    1800
+   ],
+   "prompt": "Upper third: green hills with four small houses under a pale sky; below it empty brown paper.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "i-pause",
+   "file": "assets/i-pause.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Two cream strokes: pause.",
+   "transparent": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Cream angle pointing left.",
+   "transparent": true
+  },
+  {
+   "name": "i-next",
+   "file": "assets/i-next.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Cream angle pointing right.",
+   "transparent": true
+  },
+  {
+   "name": "i-lock",
+   "file": "assets/i-lock.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Grey padlock.",
+   "transparent": true
+  },
+  {
+   "name": "more",
+   "file": "assets/more.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "Small red plus.",
+   "transparent": true
+  },
+  {
+   "name": "less",
+   "file": "assets/less.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "Small blue minus.",
+   "transparent": true
+  },
+  {
+   "name": "blind",
+   "file": "assets/blind.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "Small grey eye, crossed out.",
+   "transparent": true
+  },
+  {
+   "name": "i-book",
+   "file": "assets/i-book.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Green notebook.",
+   "transparent": true
+  },
+  {
+   "name": "i-tea",
+   "file": "assets/i-tea.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Cup of tea with steam.",
+   "transparent": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Golden coin with an umbrella on it.",
+   "transparent": true
+  },
+  {
+   "name": "i-frame",
+   "file": "assets/i-frame.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Wooden picture frame.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Green tick.",
+   "transparent": true
+  },
+  {
+   "name": "heart",
+   "file": "assets/heart.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Red heart.",
+   "transparent": true
+  },
+  {
+   "name": "spark",
+   "file": "assets/spark.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "Small yellow star of four strokes.",
+   "transparent": true
+  },
+  {
+   "name": "ring",
+   "file": "assets/ring.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "Hand drawn red ring that does not quite close, nothing inside.",
+   "transparent": true
+  },
+  {
+   "name": "pointer",
+   "file": "assets/pointer.png",
+   "size": [
+    220,
+    260
+   ],
+   "prompt": "Pointing hand, one finger up.",
+   "transparent": true
+  },
+  {
+   "name": "arrow",
+   "file": "assets/arrow.png",
+   "size": [
+    180,
+    120
+   ],
+   "prompt": "Short arrow to the right.",
+   "transparent": true
+  },
+  {
+   "name": "bench",
+   "file": "assets/bench.png",
+   "size": [
+    720,
+    340
+   ],
+   "prompt": "Wooden bench.",
+   "transparent": true
+  },
+  {
+   "name": "rack",
+   "file": "assets/rack.png",
+   "size": [
+    340,
+    400
+   ],
+   "prompt": "Umbrella stand with two handles showing.",
+   "transparent": true
+  },
+  {
+   "name": "stove",
+   "file": "assets/stove.png",
+   "size": [
+    360,
+    460
+   ],
+   "prompt": "Iron stove with fire behind the glass.",
+   "transparent": true
+  },
+  {
+   "name": "box",
+   "file": "assets/box.png",
+   "size": [
+    440,
+    340
+   ],
+   "prompt": "Wooden flower box with five flowers.",
+   "transparent": true
+  },
+  {
+   "name": "stamp-0",
+   "file": "assets/stamp-0.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Round stamp of coloured wax with a cream fish.",
+   "transparent": true
+  },
+  {
+   "name": "stamp-1",
+   "file": "assets/stamp-1.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Round stamp of coloured wax with a cream half moon. The same thickness of line, size on the sheet and way of rubbing the crayon as in stamp-0.",
+   "transparent": true,
+   "ref": "stamp-0",
+   "refUse": "same"
+  },
+  {
+   "name": "stamp-2",
+   "file": "assets/stamp-2.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Round stamp of coloured wax with a cream sun. The same thickness of line, size on the sheet and way of rubbing the crayon as in stamp-0.",
+   "transparent": true,
+   "ref": "stamp-0",
+   "refUse": "same"
+  },
+  {
+   "name": "stamp-3",
+   "file": "assets/stamp-3.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Round stamp of coloured wax with a cream tree. The same thickness of line, size on the sheet and way of rubbing the crayon as in stamp-0.",
+   "transparent": true,
+   "ref": "stamp-0",
+   "refUse": "same"
+  },
+  {
+   "name": "stamp-4",
+   "file": "assets/stamp-4.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Round stamp of coloured wax with a cream cat. The same thickness of line, size on the sheet and way of rubbing the crayon as in stamp-0.",
+   "transparent": true,
+   "ref": "stamp-0",
+   "refUse": "same"
+  },
+  {
+   "name": "stamp-5",
+   "file": "assets/stamp-5.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Round stamp of coloured wax with a cream cherry. The same thickness of line, size on the sheet and way of rubbing the crayon as in stamp-0.",
+   "transparent": true,
+   "ref": "stamp-0",
+   "refUse": "same"
+  },
+  {
+   "name": "stamp-6",
+   "file": "assets/stamp-6.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Round stamp of coloured wax with a cream sailing boat. The same thickness of line, size on the sheet and way of rubbing the crayon as in stamp-0.",
+   "transparent": true,
+   "ref": "stamp-0",
+   "refUse": "same"
+  },
+  {
+   "name": "stamp-7",
+   "file": "assets/stamp-7.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Round stamp of coloured wax with a cream snowflake. The same thickness of line, size on the sheet and way of rubbing the crayon as in stamp-0.",
+   "transparent": true,
+   "ref": "stamp-0",
+   "refUse": "same"
+  },
+  {
+   "name": "stamp-8",
+   "file": "assets/stamp-8.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Round stamp of coloured wax with a cream fir. The same thickness of line, size on the sheet and way of rubbing the crayon as in stamp-0.",
+   "transparent": true,
+   "ref": "stamp-0",
+   "refUse": "same"
+  },
+  {
+   "name": "stamp-9",
+   "file": "assets/stamp-9.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Round stamp of coloured wax with a cream egg. The same thickness of line, size on the sheet and way of rubbing the crayon as in stamp-0.",
+   "transparent": true,
+   "ref": "stamp-0",
+   "refUse": "same"
+  },
+  {
+   "name": "stamp-10",
+   "file": "assets/stamp-10.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Round stamp of coloured wax with a cream bee. The same thickness of line, size on the sheet and way of rubbing the crayon as in stamp-0.",
+   "transparent": true,
+   "ref": "stamp-0",
+   "refUse": "same"
+  },
+  {
+   "name": "stamp-11",
+   "file": "assets/stamp-11.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Round stamp of coloured wax with a cream note. The same thickness of line, size on the sheet and way of rubbing the crayon as in stamp-0.",
+   "transparent": true,
+   "ref": "stamp-0",
+   "refUse": "same"
+  },
+  {
+   "name": "stamp-12",
+   "file": "assets/stamp-12.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Round stamp of coloured wax with a cream mushroom. The same thickness of line, size on the sheet and way of rubbing the crayon as in stamp-0.",
+   "transparent": true,
+   "ref": "stamp-0",
+   "refUse": "same"
+  },
+  {
+   "name": "stamp-13",
+   "file": "assets/stamp-13.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Round stamp of coloured wax with a cream star. The same thickness of line, size on the sheet and way of rubbing the crayon as in stamp-0.",
+   "transparent": true,
+   "ref": "stamp-0",
+   "refUse": "same"
+  },
+  {
+   "name": "stamp-14",
+   "file": "assets/stamp-14.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Round stamp of coloured wax with a cream house. The same thickness of line, size on the sheet and way of rubbing the crayon as in stamp-0.",
+   "transparent": true,
+   "ref": "stamp-0",
+   "refUse": "same"
+  },
+  {
+   "name": "stamp-15",
+   "file": "assets/stamp-15.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Round stamp of coloured wax with a cream bird. The same thickness of line, size on the sheet and way of rubbing the crayon as in stamp-0.",
+   "transparent": true,
+   "ref": "stamp-0",
+   "refUse": "same"
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "Three sheets of paper on a station wall, each with the same crayon face, and each a little more wrong: first a calm man with parted hair and moustache; then red curls and rising brows; then huge eyes, a broad nose and a wide laugh, with a red pencil ring round the nose. Arrows between them. A red checked umbrella in the upper left corner, a duck umbrella in the upper right. No words."
+  }
+ ]
+}
