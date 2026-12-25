@@ -58,5 +58,6 @@ ear.stop();                         // 离开场景
 | `tied-…` `laden-…` `hook-…` `gate-…` `notice` | 拴脚的，背铅的，钩秤的，大怪，发现了人 |
 | `opened` `stagger` `heavier` `lighter` `weight-lost` | 架势打空、可以处决；踉跄；负担重一档、轻一档；旧的那堆永远没了 |
 | `gulp-windup` `swoop-windup` `drop-windup` `billow-windup` `slap-windup` `slap-last` `slap` | 大怪每一招自己的预备声，和扇过去的那一下 |
+| `stamp-windup` `belly-windup` `spew-windup` `shove-windup` `rake-windup` | 大怪抬腿、挺起来压下、要吐铅；背铅的收肘；钩秤的往回带钩 |
 | `reap-windup` `heave-knees` `tied-drag` `thrown-lead` | 举钩劈，蹲得更深，石头拖起来转，铅块飞过 |
 | 音乐 `title` `lamp` `boss1` `boss2` `boss3` | 标题，坐在灯旁，大怪三段 |

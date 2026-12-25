@@ -490,6 +490,44 @@
    "what": "A lump of lead flies past and strikes stone.",
    "zh": "铅块飞过",
    "count": 2
+  },
+  {
+   "name": "stamp-windup",
+   "seconds": 0.65,
+   "often": "in the great fight. A warning",
+   "what": "The great one, full of lead, lifts one leg, thick as a pillar, off the ground: it comes loose with difficulty, the loose lead in him slides over to the other side. The stamp comes exactly at the end.",
+   "zh": "大怪 抬腿",
+   "count": 2
+  },
+  {
+   "name": "belly-windup",
+   "seconds": 1.3,
+   "often": "in the great fight. A warning of the heaviest blow",
+   "what": "The great one, full of lead, stretches up to his full height, hands in the air: a mountain of flesh and hundreds of weights is hauled upwards, stands for a blink at the top, and tips over. The fall arrives exactly at the end. Up and over, never sideways.",
+   "zh": "大怪 挺起来要压下"
+  },
+  {
+   "name": "spew-windup",
+   "seconds": 1.3,
+   "often": "in the great fight. A warning",
+   "what": "His belly swells, the head goes back, lead rolls and knocks upwards through a throat too narrow for it, faster and closer together: it will come out in front of him exactly at the end. Not wet, not comical.",
+   "zh": "大怪 要吐铅"
+  },
+  {
+   "name": "shove-windup",
+   "seconds": 0.45,
+   "often": "in fights with a too heavy one. A warning",
+   "what": "The too heavy one draws his elbow in for a short push, plates click together once. The push comes exactly at the end; who hears it can turn it aside.",
+   "zh": "背铅的 收肘要推",
+   "count": 2
+  },
+  {
+   "name": "rake-windup",
+   "seconds": 0.36,
+   "often": "in every fight with a weigher. A warning",
+   "what": "The weigher draws the long hook back close over the ground for a quick rake: the tip scratches on stone, backwards, and catches. The stroke comes exactly at the end; who hears it can turn it aside.",
+   "zh": "钩秤的 往回带钩",
+   "count": 3
   }
  ]
 }

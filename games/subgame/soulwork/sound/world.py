@@ -1140,7 +1140,7 @@ def cavity(t,hz,width):
     ph=phase(hz*(1+.013*flutter(t,19)+.007*flutter(t,57)))
     return noise(t,2,width)*sin(ph)+noise(t,2,width)*np.cos(ph)
 
-def warn(s,*points):
+def warn(s,*points,target=-19.22):
     # Set the gesture in the audible mids. Average across several cycles of
     # flutter, leaving the individual fibres, slips and closures intact.
     t=clock(s.d)
@@ -1154,7 +1154,7 @@ def warn(s,*points):
     gain=(power+.06*power.mean())**(-.43)
     s.x*=np.interp(t,a/SR,gain)*curve(t,*points)*rise(t,.006)
     # The blow is a separate event. Let the air run right to the handoff.
-    s.save(-19.22,.61,.105,phone=True,warning=True)
+    s.save(target,.61,.105,phone=True,warning=True)
 
 def gulp():
     s=Scene('gulp-windup',1.1)
@@ -1346,9 +1346,129 @@ def attacks():
         drag(i)
         projectile(i)
 
+# Under load, separate the sound of the strained material from the motion
+# of the loose weights. Keep the centre channel readable on a single speaker.
+def stamp(i):
+    s=Scene('stamp-windup'+str(i),.65)
+    t=clock(s.d)
+    side=(-1)**i*.62
+    # The sole peels off in two attempts. The sealed space under it opens
+    # downwards in pitch, then vents through a fringe of breaking grit.
+    seal=curve(t,0,565,.069,419,.12,493,.2,318,.27,190)*u(.984,1.016)
+    peel=.31+.69*(.5+.5*sin(phase(33-26*t+4*flutter(t,21))))**2
+    tear=cavity(t,seal,34)+.48*cavity(t,seal*.37,31)+.73*cavity(t,2290-496*t,83)
+    s.add(0,tear*peel*(1-rise(t-.17,.105)),1,-side)
+    bits(s,.114,.09,.091,'rock',600,11,-side)
+    air(s,.134,.142,.21,450,1750,.53,-side)
+    # Lead moves across the hips in a single long rough slide.
+    travel=rise(t-.217,.398)
+    rattle=phase(18+49*travel+5*flutter(t,28))
+    plate=curve(t,.2,707,.353,569,.496,622,.65,469)
+    grind=cavity(t,plate,55)+.53*cavity(t,plate*2.18,84)+.77*cavity(t,plate*.19,34)
+    grind=(grind*(.65+.32*sin(rattle))+.2*noise(t,149,804))*rise(t-.182,.09)
+    s.add(0,grind*(1-travel),1,-side)
+    s.add(0,grind*travel,1,side)
+    for at in np.linspace(.264,.566,10):
+        hit(s,at+u(-.016,.016),'lead',u(138,210),.17,.26,side*(at-.4)*4,.69)
+    warn(s,0,.41,.046,.76,.098,.135,.15,.82,.193,.62,.246,.12,
+         .344,.48,.45,.4,.545,.56,.599,.79,.65,1.32)
+
+def belly():
+    s=Scene('belly-windup',1.3)
+    t=clock(s.d)
+    # A column of strain, all on the centre line. The roar and the much
+    # finer vibration of hundreds of weights both climb, stall and turn.
+    height=curve(t,0,0,.26,.205,.71,.72,.96,1,1.063,1,1.18,.71,1.3,.08)
+    chest=404+523*height**1.38
+    pull=phase(29+17*height+4*flutter(t,13))
+    load=.36+.64*(.5+.5*sin(pull))**1.7
+    s.add(0,(cavity(t,chest,32)+.98*cavity(t,chest*.234,28))*load)
+    s.add(0,cavity(t,2780+1010*height,111)*(.52-.29*height)*(.83+.17*flutter(t,77)))
+    throat(s,0,1.22,.68,60,[0,.84,.33,1.2,.8,1.62,1,1.51],shape=.77,grain=.09)
+    for _ in range(102):
+        at=u(.012,.974)
+        hit(s,at,'lead',u(105,235)*(1+.51*at),u(.09,.27),u(.038,.134),0,.61)
+    s.add(0,(noise(t,59,503)+.59*cavity(t,chest*1.45,135))*rise(t-1.067,.23),.87)
+    warn(s,0,.39,.072,.57,.16,.48,.252,.57,.46,.37,.79,.62,.952,.79,
+         1.016,.23,1.087,.22,1.176,.52,1.3,1.23)
+
+def spew():
+    s=Scene('spew-windup',1.3)
+    t=clock(s.d)
+    # A constricted passage. Each lump rings briefly in the same throat,
+    # and the space between them contracts until they roll continuously.
+    pressure=rise(t,1.3)**1.52
+    bore=664+561*pressure
+    grain=.84+.16*flutter(t,68)
+    wall=(cavity(t,bore,32)+.69*cavity(t,1830+459*pressure,68))*grain
+    # A dry scrape at the bottleneck precedes each of the muted knocks.
+    edge=cavity(t,2580+620*pressure,107)*(.67+.33*flutter(t,117))
+    s.add(0,noise(t,61,294)*.48+cavity(t,121+58*t,33)*.46)
+    s.add(0,edge*(.22-.07*pressure))
+    s.add(0,wall*(.085+.44*pressure**4))
+    at=.019
+    while at<1.23:
+        gap=.036+.116*(1-at/1.3)**1.32
+        age=np.maximum(0,t-at)
+        roll=rise(age,.005)*exp(-age/(.016+.048*gap))
+        s.add(0,wall*roll,2.55)
+        s.add(0,edge*exp(-((t-at+.009)/.014)**2),1.68)
+        hit(s,at,'lead',u(191,227)*(1+.43*at),.138,.52,0,.52)
+        at+=gap*u(.959,1.044)
+    s.add(0,cavity(t,384+117*t,29)*rise(t-.41,.8),.26)
+    warn(s,0,.39,.029,.79,.086,.25,.142,.39,.175,.94,.25,.23,.33,.34,
+         .391,.58,.56,.36,.87,.46,1.072,.57,1.2,.68,1.3,1.35,target=-19.34)
+
+def shove(i):
+    s=Scene('shove-windup'+str(i),.45)
+    t=clock(s.d)
+    # A short tucked elbow. One dry contact between the two plate rims,
+    # followed by their much lower, muffled vibration under pressure.
+    at=u(.089,.098)
+    bend=curve(t,0,548,.094,511,.21,538,.341,425,.45,400)*u(.99,1.01)
+    lock=cavity(t,bend,27)+.69*cavity(t,bend*.29,31)
+    s.add(0,lock*(.71+.22*flutter(t,55))+.16*noise(t,182,790))
+    edge=cavity(t,2790-312*t,83)+.54*cavity(t,1467+77*t,52)
+    s.add(0,edge*(.84+.24*flutter(t,104))*(1-.68*rise(t-.102,.13)),1,.26*(-1)**i)
+    hit(s,at,'lead',358,.136,1.49,.09,.12)
+    hit(s,at+.001,'lead',643,.096,.94,-.16,.09)
+    cloth(s,.104,.286,.14)
+    warn(s,0,.34,.039,.47,.069,.17,at,.85,at+.016,.77,.151,.17,.206,.31,
+         .312,.48,.38,.74,.45,1.25,target=-19.34)
+
+def rake(i):
+    s=Scene('rake-windup'+str(i),.36)
+    t=clock(s.d)
+    # The point skips back over the grain. When it snags, the stone
+    # goes quiet and the flexing shank takes over the sound.
+    side=.33*(-1)**i
+    scratch=curve(t,0,3540,.054,3210,.1,3370,.205,2650,.36,2360)*u(.976,1.022)
+    skip=phase(137-207*t+29*flutter(t,92))
+    burr=(.21+.79*(.5+.5*sin(skip))**2)*(.83+.24*flutter(t,440))
+    tip=cavity(t,scratch,117)+.21*noise(t,2300,4870)
+    s.add(0,tip*burr*(1-.9*rise(t-.18,.069)),1,side)
+    flex=curve(t,0,1360,.202,1290,.255,1285,.36,1485)*u(.987,1.013)
+    shank=cavity(t,flex,39)+.63*cavity(t,flex*1.057,27)+.74*cavity(t,flex*.38,44)
+    s.add(0,shank*(.19+.46*rise(t-.211,.086))*(.66+.61*burr),1,-side)
+    s.add(0,noise(t,125,409)*(.28+.72*burr),.26,-side)
+    bits(s,.009,.182,.063,'rock',871,13,side)
+    hit(s,.222+u(-.006,.006),'iron',486,.127,.32,side,.23)
+    warn(s,0,.32,.026,.68,.057,.19,.097,.57,.155,.39,.199,.6,
+         .235,.32,.278,.6,.36,1.24,target=-19.32)
+
+def close_attacks():
+    stamp(1)
+    stamp(2)
+    belly()
+    spew()
+    shove(1)
+    shove(2)
+    for i in (1,2,3):
+        rake(i)
+
 if __name__=='__main__':
     started=time.monotonic()
     OUT.mkdir(parents=True,exist_ok=True)
-    for render in (score,places,world,safe,load,passage,tied,laden,hook,gate,attacks):
+    for render in (score,places,world,safe,load,passage,tied,laden,hook,gate,attacks,close_attacks):
         render()
         print(f'{render.__name__} done at {time.monotonic()-started:.2f}s',flush=True)

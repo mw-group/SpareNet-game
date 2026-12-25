@@ -18,10 +18,10 @@ const mvOf = (b: Body): Mv | null => (b.fight as { mv?: Mv | null } | undefined)
 const SAYS: Record<string, [name: string, before: number, volume?: number, rate?: number][]> = {
   stonefall: [['tied-windup', 0.69], ['tied-stone', 0.04]], ropewhirl: [['tied-drag', 0.44], ['tied-stone', -0.02, 0.6]],
   haul: [['laden-windup', 1.0], ['laden-blow', 0.02]], heave: [['heave-knees', 9], ['laden-windup', 1.0], ['laden-blow', 0.02]], backfall: [['laden-windup', 9, 0.8, 1.25], ['laden-blow', 0.02]],
-  topple: [['laden-topple', 9, 1, 1.2]], shove: [['swing-heavy', 0.15]],
-  cast: [['hook-windup', 0.88], ['hook-throw', 0.12]], reap: [['reap-windup', 0.49], ['hook-throw', 0.12, 1, 0.85]], rake: [['hook-throw', 0.12, 0.8, 1.15]], rake2: [['hook-throw', 0.12, 0.8, 1.2]],
-  bellyfall: [['laden-windup', 0.98, 1, 0.8], ['gate-slam', 0.03]], stamp: [['gate-slam', 0.03, 0.8, 1.15]], armsweep: [['gate-swipe', 0.33]], armback: [['gate-swipe', 0.33]],
-  spew: [['laden-windup', 0.98, 0.9, 0.85], ['gate-spill', 0.02, 0.8]], gulp: [['gulp-windup', 1.09]], retch: [['laden-windup', 9, 1, 0.75], ['gate-spill', 2.6], ['gate-spill', 1.2]],
+  topple: [['laden-topple', 9, 1, 1.2]], shove: [['shove-windup', 0.44], ['swing-heavy', 0.15, 0.8]],
+  cast: [['hook-windup', 0.88], ['hook-throw', 0.12]], reap: [['reap-windup', 0.49], ['hook-throw', 0.12, 1, 0.85]], rake: [['rake-windup', 0.35], ['hook-throw', 0.12, 0.8, 1.15]], rake2: [['rake-windup', 0.35], ['hook-throw', 0.12, 0.8, 1.2]],
+  bellyfall: [['belly-windup', 1.29], ['gate-slam', 0.03]], stamp: [['stamp-windup', 0.64], ['gate-slam', 0.03, 0.8, 1.15]], armsweep: [['gate-swipe', 0.33]], armback: [['gate-swipe', 0.33]],
+  spew: [['spew-windup', 1.29], ['gate-spill', 0.02, 0.8]], gulp: [['gulp-windup', 1.09]], retch: [['laden-windup', 9, 1, 0.75], ['gate-spill', 2.6], ['gate-spill', 1.2]],
   swoop: [['swoop-windup', 0.74], ['slap', 0.1, 1, 0.8]], drop: [['drop-windup', 1.39], ['gate-slam', 0.03, 0.9, 1.1]], billow: [['billow-windup', 0.79], ['slap', 0.1, 1, 0.75]],
   slap: [['slap-windup', 0.44], ['slap', 0.1]], slap2: [['slap-windup', 0.44], ['slap', 0.1]], slap3: [['slap-last', 0.79], ['slap', 0.1, 1, 0.9]],
 };
