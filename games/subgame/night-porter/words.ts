@@ -9,6 +9,7 @@ export const WORDS: Record<string, Line> = {
   title: ['Seven Keys Till Dawn', '夜明けまで、七つの鍵', '七把钥匙到天亮'],
   subtitle: ['One night at the Hotel Alderhorn', 'ホテル・アルダーホルンの一夜', '奥德霍恩旅馆的一夜'],
   start: ['Begin the night', '夜勤をはじめる', '开始值夜'], resume: ['Back on duty', 'つづきから', '继续值夜'], settings: ['Settings', '設定', '设置'], ears: ['Best with headphones. Nothing here will startle you with noise.', 'ヘッドホン推奨。大きな音で驚かすことはありません。', '建议戴耳机。游戏里不会突然发出巨响。'],
+  replaced: ['The night you saved will be lost.', '前のつづきは消えてしまいます。', '上次的进度会被盖掉。'], begin: ['Begin', 'はじめる', '开始'],
   back: ['Back', '戻る', '返回'], on: ['on', 'オン', '开'], off: ['off', 'オフ', '关'],
   turnSpeed: ['Turning speed', '見まわす速さ', '转头速度'], bob: ['Swaying walk', '歩くときの揺れ', '走路晃动'],
   paused: ['A short rest', 'ひとやすみ', '歇一会儿'], go: ['Go on', 'つづける', '继续'], again: ['From the last bell', '前のベルから', '从上次摇铃重来'], leave: ['Title', 'タイトルへ', '回到标题'], book: ['House book', '宿の帳面', '旅馆手册'],
