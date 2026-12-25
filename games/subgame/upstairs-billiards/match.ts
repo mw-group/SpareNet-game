@@ -4,7 +4,7 @@
 import type { Frame, Game, Report, Seat, Shot } from './rules';
 import { answer, begin, judge, newFrame, other, pass, rack } from './rules';
 import { Table } from './physics';
-import { lay, PUZZLES } from './puzzles';
+import { lay, type Puzzle } from './puzzles';
 
 export type Mode = 'solo' | 'duo' | 'online' | 'free' | 'puzzle';
 export interface Setup {
@@ -17,7 +17,8 @@ export interface Setup {
   names: [string, string]; faces: [string, string];
   /** The seat of the player at this machine, when the other one sits elsewhere. */
   me: Seat;
-  puzzle?: number;
+  /** A trick shot, and its number. */
+  puzzle?: number; trick?: Puzzle;
 }
 
 /** What a player can do. `n` counts the moves of the match, so that nothing is done twice. */
@@ -54,7 +55,7 @@ export class Match {
     const s = this.setup, seed = (s.seed + this.frames * 7919) % 2147483646, first = s.mode === 'online' ? s.seed % 2 : 0;
     this.f = newFrame(s.game, ((first + this.frames) % 2) as Seat, seed);
     this.t = rack(s.game, seed);
-    if (s.puzzle !== undefined) { this.t = lay(PUZZLES[s.puzzle]); this.f.hand = ''; }
+    if (s.trick) { this.t = lay(s.trick); this.f.hand = ''; }
     this.before = this.t;
   }
   get winner(): Seat | null { const w = this.wins; return w[0] >= this.setup.race ? 0 : w[1] >= this.setup.race ? 1 : null; }

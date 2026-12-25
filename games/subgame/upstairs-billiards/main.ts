@@ -14,7 +14,7 @@
 // kit.ts     words, buttons and panels on the flat screen
 // menu.ts    settings, choice of a match
 // lobby.ts   meeting a friend over the net
-// puzzles.ts the trick shots; check-puzzles.mjs proves them and keeps how in assets/ways.json
+// puzzles.ts what a trick shot is; the thirty are in content/puzzles.ts, kept by the platform, proved by check-puzzles.mjs
 // play.ts    the game scene
 // main.ts    the title, and the game itself
 
@@ -62,7 +62,6 @@ export default defineGame({
     models: MODELS,
     sounds: SOUNDS,
     music: MUSIC,
-    data: { ways: 'ways.json' },
     fonts: { sign: { ja: 'sign.ttf', zh: 'sign-zh.ttf', en: 'sign.ttf' }, 'sign-zh': 'sign-zh.ttf', body: 'body.ttf' },
   },
   actions: {

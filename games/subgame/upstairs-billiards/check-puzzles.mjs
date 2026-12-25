@@ -1,20 +1,21 @@
 // Proves that every trick shot can be done, with the real balls.
 //
-//   node check-puzzles.mjs              play the strokes in assets/ways.json again
+//   node check-puzzles.mjs              play the strokes in content/puzzles.ts again
 //   node check-puzzles.mjs --find 3,7   look for strokes for these (numbers from 1; no list: all without one)
 //
 // For one shot it tries aims, strengths and places of the tip, and keeps the one that forgives most; for several shots
 // it looks ahead step by step. `open` says how far the aim may stray, in degrees.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 import { availableParallelism } from 'node:os';
 import { isMainThread, parentPort, Worker } from 'node:worker_threads';
 registerHooks({ resolve: (name, from, next) => next(/^\.\.?\/(.*\/)?\w+$/.test(name) ? name + '.ts' : name, from) });
 const { lines } = await import('./brain.ts');
 const { aimOf } = await import('./physics.ts');
-const { check, lay, PUZZLES } = await import('./puzzles.ts');
+const { check, lay } = await import('./puzzles.ts');
+const { default: PUZZLES, ways: known } = await import('./content/puzzles.ts');
 
-const FILE = new URL('./assets/ways.json', import.meta.url);
+const FILE = new URL('./content/puzzles.ts', import.meta.url);
 const wrap = (a) => ((Math.round(a) % 3600000) + 3600000) % 3600000;
 function hit(p, t, stroke, used) { const q = t.copy(); q.strike(stroke); q.finish(25); return { t: q, v: check(p, t, q, q.notes, used) }; }
 
@@ -61,7 +62,7 @@ function find(p) {
 
 if (!isMainThread) { parentPort.on('message', (i) => parentPort.postMessage([i, find(PUZZLES[i])])); }
 else {
-  const ways = existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : [], at = process.argv.indexOf('--find');
+  const ways = [...known], at = process.argv.indexOf('--find');
   if (at > 0) {
     const list = process.argv[at + 1] ? process.argv[at + 1].split(',').map((n) => n - 1) : PUZZLES.map((_, i) => i).filter((i) => !ways[i]);
     await Promise.all(Array.from({ length: Math.max(1, Math.min(5, availableParallelism() - 3, list.length)) }, () => new Promise((done) => {
@@ -69,7 +70,8 @@ else {
       w.on('message', ([i, r]) => { console.log(i + 1, PUZZLES[i].name[0], r ? `open ${r.open.toFixed(2)}` : 'NOT FOUND'); ways[i] = r && { open: Math.round(r.open * 100) / 100, way: r.way }; next(); });
       next();
     })));
-    writeFileSync(FILE, '[\n' + PUZZLES.map((_, i) => ' ' + JSON.stringify(ways[i] ?? null)).join(',\n') + '\n]\n');
+    const text = readFileSync(FILE, 'utf8'), head = text.indexOf('= [\n', text.indexOf('export const ways')) + 4;
+    writeFileSync(FILE, text.slice(0, head) + PUZZLES.map((_, i) => '  ' + JSON.stringify(ways[i] ?? { open: 0, way: [] }) + ',\n').join('') + text.slice(text.indexOf('];\n', head)));
   }
   let bad = 0;
   PUZZLES.forEach((p, i) => { let t = lay(p), v = 'none'; (ways[i]?.way ?? []).forEach((s, k) => { const r = hit(p, t, s, k + 1); t = r.t; v = r.v; }); if (v !== 'done') { bad++; console.log('WRONG', i + 1, p.name[0], v); } });

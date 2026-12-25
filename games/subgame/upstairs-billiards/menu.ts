@@ -4,7 +4,7 @@ import type { Actor } from '../../../engine/api/core';
 import type { Setup } from './match';
 import type { Game } from './rules';
 import { Panel, prefsOf, setPrefs, type Screen } from './kit';
-import { PUZZLES } from './puzzles';
+import type { Puzzle } from './puzzles';
 import { CLOTHS, CREAM, CUES, GOLD, PALE } from './look';
 
 /** The regular at the bar, and how strong she plays, by `SKILLS` in brain.ts. */
@@ -65,18 +65,28 @@ export function two(s: Screen, go: (c: Choice) => void, done: () => void): Panel
   return p;
 }
 
-/** The setup of a trick shot. */
-export const puzzleOf = (s: { say(key: string): string }, i: number): Setup => ({ mode: 'puzzle', game: 'free', race: 1, skill: 0, seed: 1, names: [s.say('puzzle'), ''], faces: ['face-you', 'face-guest'], me: 0, puzzle: i });
+let coming = false;
+/** Fetches a trick shot from the platform and goes to the table with it. */
+export async function openPuzzle(s: Screen, i: number): Promise<void> {
+  if (coming) return;
+  coming = true;
+  try {
+    const trick = await s.ctx.content.get<Puzzle>('puzzles', i);
+    s.ctx.goto('play', { mode: 'puzzle', game: 'free', race: 1, skill: 0, seed: 1, names: [s.say('puzzle'), ''], faces: ['face-you', 'face-guest'], me: 0, puzzle: i, trick: trick } satisfies Setup);
+  } finally { coming = false; }
+}
 /** All trick shots with the stars won. Three more than those done are open. */
 export function puzzles(s: Screen, done: () => void): Panel {
-  const p = new Panel(s, 1140, 690, s.say('puzzle')), stars = s.ctx.save.get<number[]>('puzzles', []), open = stars.filter((n) => n).length + 3;
-  PUZZLES.forEach((_, i) => {
-    const x = -450 + (i % 10) * 100, y = 140 - Math.floor(i / 10) * 122, n = stars[i] ?? 0;
-    p.button(x, y, 88, 74, String(i + 1), n ? 'gold' : i < open ? 'red' : 'green', 'puzzle-' + (i + 1), () => { if (i < open) s.ctx.goto('play', puzzleOf(s, i)); });
-    if (i >= open) p.parts[p.parts.length - 1].alpha = 0.4;
-    for (let k = 0; k < 3; k++) if (i < open) p.pic(k < n ? 'star' : 'star-off', x - 24 + k * 24, y - 52, 0.55);
-  });
-  p.sign(-300, -262, stars.reduce((a, b) => a + (b ?? 0), 0) + ' / ' + PUZZLES.length * 3, 28, GOLD);
+  const p = new Panel(s, 1140, 690, s.say('puzzle')), c = s.ctx.content, all = c.count('puzzles');
+  let sum = 0;
+  for (let i = 0; i < all; i++) {
+    const x = -450 + (i % 10) * 100, y = 140 - Math.floor(i / 10) * 122, n = c.best('puzzles', i), open = c.open('puzzles', i);
+    sum += n;
+    p.button(x, y, 88, 74, String(i + 1), n ? 'gold' : open ? 'red' : 'green', 'puzzle-' + (i + 1), () => { if (open) void openPuzzle(s, i); });
+    if (!open) p.parts[p.parts.length - 1].alpha = 0.4;
+    for (let k = 0; k < 3; k++) if (open) p.pic(k < n ? 'star' : 'star-off', x - 24 + k * 24, y - 52, 0.55);
+  }
+  p.sign(-300, -262, sum + ' / ' + all * 3, 28, GOLD);
   p.pic('star', -390, -260, 0.9);
   p.button(300, -262, 230, 68, s.say('back'), 'green', 'back', () => { p.close(); done(); });
   return p;

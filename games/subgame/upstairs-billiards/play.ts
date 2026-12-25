@@ -9,9 +9,9 @@ import { GAUGE, Hud, SPIN } from './hud';
 import { clamp, L, Panel, prefsOf, Screen, setPrefs, type Kind } from './kit';
 import { CREAM, GOLD, PALE } from './look';
 import { Match, type Move, type Rest, type Setup } from './match';
-import { puzzleOf, settings } from './menu';
+import { openPuzzle, settings } from './menu';
 import { aimOf, HEAD, LONG, POCKETS, R, speedOf, STEP, turned, WIDE, type Table } from './physics';
-import { check, PUZZLES, type Puzzle, type Verdict, type Ways } from './puzzles';
+import { check, type Puzzle, type Verdict } from './puzzles';
 import { dice, fits, fitted, groupOf, mustCall, other, targets, type Frame, type Report, type Seat, type Shot } from './rules';
 import { Room3D } from './scene';
 import { hear } from './sounds';
@@ -82,7 +82,7 @@ export class Play {
     this.v.rack(this.m.t);
     ctx.audio.music('room', { volume: 0.6, fade: 2 });
     this.menuButtons();
-    if (setup.puzzle !== undefined) { this.puzzle = PUZZLES[setup.puzzle]; if (this.puzzle.zone) this.v.zone(...this.puzzle.zone); }
+    if (setup.trick) { this.puzzle = setup.trick; if (this.puzzle.zone) this.v.zone(...this.puzzle.zone); }
     if (room) this.connect(room);
     hear(ctx, 'rack', { volume: 0.7 });
     ctx.platform.event('level_start', { mode: setup.mode, game: setup.game, race: setup.race, skill: setup.skill });
@@ -168,7 +168,7 @@ export class Play {
     this.toward();
     this.v.headLine(f.hand === 'head' && f.phase === 'break');
     this.putting = false;
-    if (this.demo) { const w = this.ctx.data<Ways>('ways')[m.setup.puzzle!]!.way[f.strokes]; this.shot = { stroke: w }; this.step = 'address'; this.from = this.aim; this.hud.help(this.s.say('showing')); this.buttons(); return; }
+    if (this.demo) { const w = this.puzzle!.way[f.strokes]; this.shot = { stroke: w }; this.step = 'address'; this.from = this.aim; this.hud.help(this.s.say('showing')); this.buttons(); return; }
     if (mine) {
       this.step = 'aim';
       if (m.setup.mode === 'duo') { if (f.phase === 'break' || f.turn !== this.last) this.hud.say(this.s.say('turnOf', this.name(f.turn))); }
@@ -488,16 +488,13 @@ export class Play {
     const afresh = (): void => { this.demo = false; m.next(); this.v.rack(m.t, false); this.begin(); };
     if (this.demo) { this.wait = 1.6; this.then = afresh; return; }
     if (v !== 'done') { this.tries++; this.hud.say(s.say(v), true); hear(this.ctx, 'nope', { volume: 0.7 }); this.wait = 1.9; this.then = afresh; return; }
-    const i = m.setup.puzzle!, stars = this.tries <= 2 ? 3 : this.tries <= 6 ? 2 : 1, all = this.ctx.save.get<number[]>('puzzles', []).slice();
-    while (all.length < PUZZLES.length) all.push(0);
-    all[i] = Math.max(all[i], stars);
-    this.ctx.save.set('puzzles', all);
+    const i = m.setup.puzzle!, stars = this.tries <= 2 ? 3 : this.tries <= 6 ? 2 : 1, told = this.ctx.content.result('puzzles', i, { won: true, score: stars });
     this.ctx.platform.event('level_end', { won: true, level: i + 1, stars: stars, score: stars * 100, tries: this.tries });
     this.party(); hear(this.ctx, 'solved', { volume: 0.85 });
-    this.wait = 1.1; this.then = () => this.praise(i, stars);
+    this.wait = 1.1; this.then = () => { this.step = 'end'; void told.then(() => this.praise(i, stars)); };
   }
   private praise(i: number, stars: number): void {
-    const s = this.s, p = (this.panel = new Panel(s, 640, 430, s.say('solved')));
+    const s = this.s, c = this.ctx.content, next = i + 1 < c.count('puzzles') && c.open('puzzles', i + 1), p = (this.panel = new Panel(s, 640, 430, s.say('solved')));
     this.step = 'end'; this.hud.help('');
     for (let k = 0; k < 3; k++) {
       const a = p.pic(k < stars ? 'star' : 'star-off', (k - 1) * 110, 46, 2.2);
@@ -507,7 +504,7 @@ export class Play {
     }
     p.text(0, -40, s.say('solvedIn', this.tries), 24, PALE);
     p.button(-150, -134, 250, 76, s.say('list'), 'green', 'list', () => this.ctx.goto('title', 'puzzles'));
-    p.button(150, -134, 250, 76, i + 1 < PUZZLES.length ? s.say('nextOne') : s.say('retry'), 'red', 'next', () => this.ctx.goto('play', puzzleOf(s, i + 1 < PUZZLES.length ? i + 1 : i)));
+    p.button(150, -134, 250, 76, s.say(next ? 'nextOne' : 'retry'), 'red', 'next', () => void openPuzzle(s, next ? i + 1 : i));
   }
   private gets(): string { const g = this.m.f.groups![this.who]; return this.s.say('gets', this.name(this.who)).replace('#2', this.s.say(g === 'solid' ? 'solids' : 'stripes')); }
   /** Over a cushion, or far. */

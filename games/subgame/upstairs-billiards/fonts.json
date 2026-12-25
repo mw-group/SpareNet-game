@@ -1,15 +1,5 @@
 {
- "sign": {
-  "from": "kaiseitokumin",
-  "to": "sign.ttf"
- },
- "sign-zh": {
-  "from": "notoserifsc",
-  "weight": 900,
-  "to": "sign-zh.ttf"
- },
- "body": {
-  "from": "lxgwwenkai",
-  "to": "body.ttf"
- }
+ "sign": {"from": "kaiseitokumin", "to": "sign.ttf", "files": ["brain.ts", "effects.ts", "hud.ts", "kit.ts", "lobby.ts", "look.ts", "main.ts", "match.ts", "menu.ts", "physics.ts", "play.ts", "puzzles.ts", "rules.ts", "scene.ts", "sounds.ts", "words.ts", "content/puzzles.ts"]},
+ "sign-zh": {"from": "notoserifsc", "weight": 900, "to": "sign-zh.ttf", "files": ["brain.ts", "effects.ts", "hud.ts", "kit.ts", "lobby.ts", "look.ts", "main.ts", "match.ts", "menu.ts", "physics.ts", "play.ts", "puzzles.ts", "rules.ts", "scene.ts", "sounds.ts", "words.ts", "content/puzzles.ts"]},
+ "body": {"from": "lxgwwenkai", "to": "body.ttf", "files": ["brain.ts", "effects.ts", "hud.ts", "kit.ts", "lobby.ts", "look.ts", "main.ts", "match.ts", "menu.ts", "physics.ts", "play.ts", "puzzles.ts", "rules.ts", "scene.ts", "sounds.ts", "words.ts", "content/puzzles.ts"]}
 }

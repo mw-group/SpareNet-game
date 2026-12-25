@@ -5,7 +5,6 @@ import type { Actor } from '../../../engine/api/core';
 import { ease, L, type Screen } from './kit';
 import { CREAM, GOLD, PALE, RED } from './look';
 import type { Match } from './match';
-import { PUZZLES } from './puzzles';
 import { groupOf, targets, type Seat } from './rules';
 
 export const GAUGE = { x: 592, top: 196, low: -196, pull: 170 };
@@ -75,13 +74,13 @@ export class Hud {
         if (f.groups) { icons = m.t.balls.filter((b) => b.on && groupOf(b.id) === f.groups![seat]).map((b) => b.id).sort((a, b) => a - b); if (!icons.length) icons = [8]; }
         else word = this.s.say('open');
       } else if (f.game === 'nine') { if (f.fouls[seat]) word = this.s.say('fouls') + ' ' + f.fouls[seat]; }
-      else if (set.puzzle !== undefined) { const p = PUZZLES[set.puzzle]; icons = p.pot.filter((id) => m.t.ball(id).on); if (icons.length < 4) word = ''; }
+      else if (set.trick) { const p = set.trick; icons = p.pot.filter((id) => m.t.ball(id).on); if (icons.length < 4) word = ''; }
       else icons = m.t.balls.filter((b) => b.on && b.id).map((b) => b.id).slice(0, 8);
       v.balls.forEach((a, k) => { a.visible = k < icons.length; if (a.visible && a.state.id !== icons[k]) { a.state.id = icons[k]; a.setImage('icon-' + icons[k]); } });
       this.s.set(v.state, word);
     });
     this.s.set(this.score, single ? '' : `${m.wins[0]} : ${m.wins[1]}`);
-    if (set.puzzle !== undefined) { const p = PUZZLES[set.puzzle]; this.s.set(this.sides[0].name, `${set.puzzle + 1}  ${this.s.pick(p.name)}`); this.s.set(this.score, ''); this.s.set(this.race, this.s.say('shotsLeft', Math.max(0, p.shots - f.strokes))); return; }
+    if (set.trick) { const p = set.trick; this.s.set(this.sides[0].name, `${set.puzzle! + 1}  ${this.s.pick(p.name)}`); this.s.set(this.score, ''); this.s.set(this.race, this.s.say('shotsLeft', Math.max(0, p.shots - f.strokes))); return; }
     this.s.set(this.race, single ? '' : this.s.say('race', set.race));
     const low = f.game === 'nine' && f.phase !== 'over' ? targets(f, m.t)[0] : 0;
     this.next.visible = this.nextWord.visible = !!low;
