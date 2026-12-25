@@ -14,8 +14,7 @@ import { createRequire, registerHooks } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 registerHooks({ resolve: (name, from, next) => next(/^\.\/(plan|spots)$/.test(name) ? name + '.ts' : name, from) });
-const { PROPS, WAYS } = await import('./plan.ts');
-const { SPOTS } = await import('./spots.ts');
+const { props: PROPS, ways: WAYS, spots: SPOTS } = (await import('./content/house.ts')).default;
 
 const here = dirname(fileURLToPath(import.meta.url)), assets = join(here, 'assets');
 const sharp = createRequire(join(resolve(process.env.COCOS_CLI ?? join(here, '../../../.tools/cocos-cli')), 'package.json'))('sharp');

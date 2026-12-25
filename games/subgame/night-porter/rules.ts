@@ -3,7 +3,8 @@
 // check-night.mjs plays it.
 
 import { boxOf, EYE, roomAt, ROOMS, SOLID, STOREY, THICK, WALL_BOXES, WAYS, type Box } from './plan';
-import { LAIR, SPOTS, type Place, type Spot } from './spots';
+import { LAIR, SPOTS, spotOf, type Place, type Spot } from './spots';
+import { NIGHT } from './story';
 
 export type Level = 0 | 1 | 2;
 export const RADIUS = 0.27;
@@ -17,12 +18,6 @@ export const LOST = ['glasses', 'glove', 'photo', 'train', 'watch', 'score', 'ti
 /** The hours of the night; in the last one the guests stand in the lobby. */
 export const HOURS = [22, 23, 0, 1, 2, 3, 4, 5];
 export const LAST = 7;
-
-/** What the hour brings besides things that are merely wrong, and how many of those. */
-const ASKS: string[][] = [[], [], ['knock'], ['shoes', 'phone'], ['guest', 'ball'], ['blank', 'laid', 'guest'], ['name', 'guest', 'knock']];
-const WRONGS = [0, 4, 3, 3, 3, 3, 3];
-/** The first hour is always the same; it shows how the house should be. */
-export const FIRST: [string, string][] = [['fire', 'off'], ['bolt', 'open'], ['candle2', 'on'], ['nightlamp3', 'on'], ['seat5', 'door']];
 
 export interface Lying { what: number; at: number }
 export interface State {
@@ -53,8 +48,6 @@ export interface Wish { x: number; z: number; yaw: number; pitch: number; run: b
 export interface Aim { spot?: Spot; lost?: Lying }
 
 const RAD = Math.PI / 180;
-const byId = new Map(SPOTS.map((s) => [s.id, s]));
-export const spotOf = (id: string): Spot => byId.get(id)!;
 
 /** A night kept from the time when one could choose goes on as the one night there is, the house as uneasy as it was. */
 export function settled(s: State): State {
@@ -67,7 +60,7 @@ export function fresh(level: Level, random: () => number): State {
   const order = mix(LOST.length);
   // The first lost thing lies in the lounge, where the fire has to be lit anyway.
   return {
-    level: level, hour: 0, x: 13, z: 1.6, yaw: 0, pitch: 0, wrong: Object.fromEntries(FIRST), mine: [], ajar: [], lying: [{ what: order[0], at: 0 }], carried: [], home: [], order: order, lairs: [0, ...mix(LAIR.length).filter((i) => i !== 0)], used: [],
+    level: level, hour: 0, x: 13, z: 1.6, yaw: 0, pitch: 0, wrong: Object.fromEntries(NIGHT[0].start!.map(([id, how]) => [id, how])), mine: [], ajar: [], lying: [{ what: order[0], at: 0 }], carried: [], home: [], order: order, lairs: [0, ...mix(LAIR.length).filter((i) => i !== 0)], used: [],
     unrest: 0, mistakes: 0, missed: 0, fixed: 0, time: 0, signed: [], stood: 0, who: 0, over: '',
   };
 }
@@ -206,28 +199,29 @@ export class World {
   }
   /** Whether the hour may pass: in the first one, everything has to be done. */
   get may(): boolean { return this.s.hour > 0 || !this.left.length; }
-  /** The bell has been rung and the hour passes. */
+  /** The bell has been rung and the hour passes. Before the porter goes on, bring() has to follow. */
   pass(): void {
     const { s } = this, left = this.left.length;
     if (!this.may) return;
     if (left) { s.missed += left; this.stir(left); if (s.over) return; } else this.calm();
     s.hour++;
-    if (s.hour < LAST) this.bring();
-    else { s.wrong = {}; s.mine = []; s.ajar = []; s.stood = 0; s.signed = []; }
+    if (s.hour === LAST) { s.wrong = {}; s.mine = []; s.ajar = []; s.stood = 0; s.signed = []; }
     this.events.push({ t: 'hour' });
   }
-  /** What the new hour brings. */
-  private bring(): void {
-    const { s } = this, pick = (list: Spot[]): Spot | undefined => list[Math.floor(this.random() * list.length)];
+  /** What the new hour brings, once it has come from the platform. */
+  bring(): void {
+    const { s } = this;
+    if (s.hour === LAST) return;
+    const { asks, wrongs } = NIGHT[s.hour], pick = (list: Spot[]): Spot | undefined => list[Math.floor(this.random() * list.length)];
     const free = (sp: Spot): boolean => !(sp.id in s.wrong) && !s.used.includes(sp.id);
     const mark = (sp: Spot | undefined, how?: string): void => { if (sp) { s.wrong[sp.id] = how ?? sp.wrong[Math.floor(this.random() * sp.wrong.length)]; s.used.push(sp.id); } };
-    for (const kind of ASKS[s.hour]) {
+    for (const kind of asks) {
       const all = SPOTS.filter((q) => q.kind === kind && free(q)), near = (q: Spot): boolean => this.left.some((o) => o.sort === 'ask' && o.room === q.room && Math.abs(o.x - q.x) < 3);
       mark(pick(all.filter((q) => !near(q))) ?? pick(all));
       if (kind === 'guest') s.who++;
     }
     // Something on every storey, and rather not twice the same or twice in one room.
-    const n = WRONGS[s.hour] + s.level, first = Math.floor(this.random() * 3);
+    const n = wrongs + s.level, first = Math.floor(this.random() * 3);
     for (let i = 0; i < n; i++) {
       const kinds = new Set(this.left.map((q) => q.kind)), rooms = new Set(this.left.map((q) => q.room));
       const all = SPOTS.filter((q) => (q.sort === 'switch' || q.sort === 'mend') && free(q) && ROOMS[q.room].storey === (first + i) % 3 && !s.wrong['knock' + q.room] && !s.wrong['shoes' + q.room]);

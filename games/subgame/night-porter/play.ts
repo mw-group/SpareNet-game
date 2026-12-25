@@ -13,7 +13,7 @@ import { fresh, HOURS, LAST, LEVEL, LIMIT, LOST, settled, World, type Aim, type 
 import { FIGURES, View } from './scene';
 import { Ears } from './ears';
 import type { Spot } from './spots';
-import { ENDS as END_TEXT, GUESTS, RULES } from './story';
+import { ENDS as END_TEXT, GUESTS, NIGHT, openHour, openHouse, RULES, type Hour, type House } from './story';
 import { PLACES } from './words';
 
 export interface PlayData { saved?: State }
@@ -95,11 +95,20 @@ export function playScene(): SceneDef {
   /** Dark, the clock strikes, and a new sheet lies on the desk. */
   const pass = (ctx: Ctx): void => {
     shut(); busy = true; mode = 'panel';
-    void s.run(0.9, (k) => { dark.alpha = k; }).then(() => {
-      busy = false;
+    const turn = entered;
+    void s.run(0.9, (k) => { dark.alpha = k; }).then(async () => {
+      const done = world.s.hour, next = done + 1;
       world.pass();
       flush(ctx);
-      if (world.s.over) return;
+      if (world.s.over) { busy = false; return; }
+      // The platform hears that the hour is over and gives out the next one.
+      await ctx.content.result('hours', done, { won: true });
+      if (turn !== entered) return;
+      if (ctx.content.reached('hours') < next) { ctx.goto('title'); return; }
+      const hour = await ctx.content.get<Hour>('hours', next);
+      if (turn !== entered) return;
+      openHour(next, hour); world.bring();
+      busy = false;
       store(ctx);
       if (world.s.hour === LAST) { Object.assign(world.s, { x: 10.2, z: 6.75, yaw: 180, pitch: -4 }); view.gather(); hud.hide(); ears.tune('lobby'); }
       open(() => letter(s, world.s.hour, () => { ears.play('page', 0.3); void s.run(1.2, (k) => { dark.alpha = 1 - k; }); run(ctx); if (world.s.hour < LAST) hud.tell(s.say(world.s.unrest / LIMIT[world.s.level] > 0.7 ? 'uneasy2' : world.s.unrest / LIMIT[world.s.level] > 0.4 ? 'uneasy1' : 'saved')); }));
@@ -108,11 +117,11 @@ export function playScene(): SceneDef {
 
   // ───────── The last hour ─────────
   const ask = (ctx: Ctx): void => {
-    const st = world.s, g = GUESTS[st.order[st.stood]];
+    const st = world.s;
     plate?.close();
     const p = (plate = new Panel(s, 1200, 252, '', 'panel', 0));
     for (const a of p.parts) a.y -= 224;
-    p.text(0, -146, s.pick(g.desk), s.lang === 'en' ? 24 : 25, CREAM, 1060);
+    p.text(0, -146, s.pick(NIGHT[LAST].desk![st.order[st.stood]]), s.lang === 'en' ? 24 : 25, CREAM, 1060);
     p.text(-405, -206, s.say('whichKey'), 21, GOLD, 300);
     for (let i = 0; i < 7; i++) {
       // Every key is given once.
@@ -150,6 +159,7 @@ export function playScene(): SceneDef {
     ctx.input.capture(false); ctx.input.controls('none');
     ctx.audio.music(over === 'dawn' ? 'dawn' : 'stay', { volume: 0.45, fade: 1.5 });
     ctx.platform.event('level_end', { won: over === 'dawn', end: over, level: st.level, time: Math.round(st.time) });
+    if (st.hour === LAST) void ctx.content.result('hours', LAST, { won: true });
     const seen = [...new Set([...ctx.save.get<string[]>('ends', []), over])];
     ctx.save.set('ends', seen);
     if (over !== 'eight') ctx.save.set('night', null);
@@ -195,11 +205,12 @@ export function playScene(): SceneDef {
       s = new Screen(ctx);
       // While the rooms are fetched: the house from outside and a line.
       const wait = [s.pic('bg-title', 0, 0, 0), s.box(0, 0, 1280, 720, '#05060ab0', 1), s.sign(0, -10, s.say('arrive'), 30, CREAM, 2, { width: 1000 })];
-      await ctx.load(LATER);
+      const d = (data ?? {}) as PlayData, until = d.saved?.hour ?? 0;
+      const [house, hours] = await Promise.all([ctx.content.get<House>('house', 0), Promise.all(Array.from({ length: until + 1 }, (_, i) => ctx.content.get<Hour>('hours', i))), ctx.load(LATER)]);
       if (turn !== entered) return;
+      openHouse(house); hours.forEach((h, i) => openHour(i, h));
       for (const a of wait) a.kill();
       ready = true;
-      const d = (data ?? {}) as PlayData;
       world = new World(d.saved ? settled(d.saved) : fresh(LEVEL, () => ctx.random.next()), () => ctx.random.next());
       hands = new Hands(ctx, prefsOf(ctx)); ears = new Ears(ctx, world); view = new View(ctx, world);
       hud = new Hud(s, world, () => pause(ctx), () => { if (mode === 'run' || mode === 'wait') showBook(ctx, () => run(ctx)); });

@@ -13,12 +13,16 @@ const SEVERAL: Record<string, number> = { 'step-carpet': 5, 'step-wood': 5, 'ste
 const HAND: Record<string, string> = { nightlamp: 'switch', lamp: 'switch', sconce: 'switch', radio: 'switch', bed: 'cloth', hat: 'cloth', wardrobe: 'wood', mirror: 'wood', window: 'wood', seat: 'wood', chair: 'wood', art: 'wood', trunk: 'wood', piano: 'wood', bolt: 'bolt', clock: 'clock' };
 const ANSWER: Record<string, string> = { knock: 'knock', shoes: 'cloth', phone: 'line', ball: 'ball', blank: 'wood', laid: 'wood', name: 'page', guest: 'guest' };
 /** What goes on in a place while something is in a certain state. */
-const GOING: { name: string; spot: Spot; when: string; volume: number; far: number }[] = [];
-for (const s of SPOTS) {
-  if (s.kind === 'fire') GOING.push({ name: 'hearth', spot: s, when: 'on', volume: 0.34, far: 8 });
-  if (s.kind === 'clock') GOING.push({ name: 'ticks', spot: s, when: 'runs', volume: 0.26, far: 9 });
-  if (s.kind === 'radio') GOING.push({ name: 'radio', spot: s, when: 'on', volume: 0.4, far: 16 });
-  if (s.kind === 'window') GOING.push({ name: 'wind', spot: s, when: 'open', volume: 0.42, far: 11 });
+type Going = { name: string; spot: Spot; when: string; volume: number; far: number };
+function goingOn(): Going[] {
+  const list: Going[] = [];
+  for (const s of SPOTS) {
+    if (s.kind === 'fire') list.push({ name: 'hearth', spot: s, when: 'on', volume: 0.34, far: 8 });
+    if (s.kind === 'clock') list.push({ name: 'ticks', spot: s, when: 'runs', volume: 0.26, far: 9 });
+    if (s.kind === 'radio') list.push({ name: 'radio', spot: s, when: 'on', volume: 0.4, far: 16 });
+    if (s.kind === 'window') list.push({ name: 'wind', spot: s, when: 'open', volume: 0.42, far: 11 });
+  }
+  return list;
 }
 
 export class Ears {
@@ -31,6 +35,7 @@ export class Ears {
   private calls = 3;
   private piano = 20;
   private music = '';
+  private going = goingOn();
 
   constructor(ctx: Ctx, world: World) { this.ctx = ctx; this.world = world; }
 
@@ -81,7 +86,7 @@ export class Ears {
     }
     // The loudest of each kind goes on as long as one is near enough.
     const best: Record<string, number> = {};
-    for (const g of GOING) if (w.state(g.spot) === g.when) best[g.name] = Math.max(best[g.name] ?? 0, g.volume * this.loud(g.spot.x, g.spot.z, g.far));
+    for (const g of this.going) if (w.state(g.spot) === g.when) best[g.name] = Math.max(best[g.name] ?? 0, g.volume * this.loud(g.spot.x, g.spot.z, g.far));
     for (const name of ['hearth', 'ticks', 'radio', 'wind']) {
       const v = best[name] ?? 0, now = this.loops.get(name);
       if (v > 0.012 && !now) this.loops.set(name, this.ctx.audio.loop(name, { volume: 0.01 }));

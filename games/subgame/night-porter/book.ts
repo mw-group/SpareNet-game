@@ -3,7 +3,7 @@
 
 import { L, Panel, type Screen } from './kit';
 import { BROWN, CREAM, INK, W } from './look';
-import { GUESTS, HOURLY, ORDER, RULES } from './story';
+import { GUESTS, NIGHT, ORDER, RULES } from './story';
 import { WORDS, type Line } from './words';
 
 import { MAPS, ROOMS, STOREY } from './plan';
@@ -64,7 +64,7 @@ book.at = { x: 0, z: 0 };
 export function letter(s: Screen, hour: number, done: () => void): Panel {
   const fresh = Object.values(RULES).filter((r) => r.from === hour), p = new Panel(s, 940, 640, '', 'paper', hour ? 0.86 : 0.7);
   for (let size = 31; ; size -= 2) {
-    const parts = [p.left(-400, 0, s.pick(HOURLY[hour]), size, INK, 800)], gaps = [26];
+    const parts = [p.left(-400, 0, s.pick(NIGHT[hour].letter), size, INK, 800)], gaps = [26];
     if (fresh.length) { parts.push(p.sign(0, 0, s.say('newRule'), 27, BROWN)); gaps.push(12); }
     for (const r of fresh) { parts.push(p.left(-400, 0, s.pick(r.rule), size - 3, INK, 800)); gaps.push(14); }
     const high = parts.reduce((n, a, i) => n + a.height + (i ? gaps[i - 1] : 0), 0);

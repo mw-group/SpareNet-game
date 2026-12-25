@@ -4,10 +4,13 @@
 // was, does what the house rules say, and brings seven lost things to the bedsides of seven guests who left long ago.
 // Fear comes from stillness and small noises only: no blood, no flicker, no sudden faces.
 //
-// plan.ts    the map: rooms, walls, ways, furniture
-// spots.ts   everything a hand can be laid on, how it should be and what can be wrong with it
+// content/   what is kept on the platform and not in the game's files: house.ts the map, the furniture, everything a hand
+//            can be laid on, the guests; hours.ts the eight hours with their letters, rules and answers
+// plan.ts    the plan of the house, laid out when it has come: walls and what one can bump into
+// spots.ts   what a thing is that a hand can be laid on
 // rules.ts   walking, hands, what every hour brings, unrest, the ends; check-night.mjs plays it
-// words.ts   buttons and hints in English, Japanese and Chinese; story.ts the longer texts
+// words.ts   buttons and hints in English, Japanese and Chinese; story.ts takes in what comes
+//            from the platform
 // look.ts    every picture with its size, the style of buttons and panels
 // kit.ts     words, buttons and panels on the flat screen; menu.ts the settings
 // place.ts   floors, walls and lamp light, built out of the plan
@@ -38,7 +41,9 @@ function titleScene(ctx: Ctx): void {
   s.menus = true;
   void ctx.load(LATER);
   s.fx.emitter(SNOW, { x: 0, y: H / 2 + 20, rate: 9 });
-  const saved = ctx.save.get<State | null>('night', null);
+  const kept = ctx.save.get<State | null>('night', null);
+  // A night can only go on in an hour that the platform has opened.
+  const saved = kept && kept.hour <= ctx.content.reached('hours') ? kept : null;
   s.sign(x, 226, s.say('title'), s.lang === 'en' ? 50 : s.lang === 'ja' ? 50 : 66, CREAM, L.hud, { width: 600 });
   s.sign(x, 146, s.say('subtitle'), 26, GOLD, L.hud);
   let open: Panel | null = null;

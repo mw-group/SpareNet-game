@@ -12,14 +12,20 @@ const PANEL = 0.95, OPENING = { arch: 2.4, door: 2.16, double: 2.36, gate: 2.42 
 const WOOD = '#5a3a26', WARM = '#ffc98a';
 
 /** Lamps of a room and where their light comes from. */
-const LAMPS: Record<string, { spot: Spot; at: [number, number, number]; radius: number; power: number }[]> = {};
-for (const s of SPOTS) {
-  const kind = s.kind, y = kind === 'sconce' ? 1.95 : kind === 'lamp' ? 1.6 : kind === 'fire' ? 0.7 : kind === 'candle' ? 1.25 : 1.1;
-  if (!['sconce', 'lamp', 'fire', 'candle', 'nightlamp'].includes(kind)) continue;
-  // The lamp on the corridor table burns with the wall lamps.
-  (LAMPS[s.room] ??= []).push({ spot: s, at: [s.x + (kind === 'fire' ? 0.6 : 0), y, s.z - (kind === 'sconce' ? 0.35 : 0)], radius: kind === 'candle' ? 3.6 : kind === 'nightlamp' ? 5 : 5.6, power: kind === 'candle' ? 0.7 : kind === 'sconce' ? 0.8 : 1 });
+type Burns = { spot: Spot; at: [number, number, number]; radius: number; power: number };
+const LAMPS: Record<string, Burns[]> = {};
+function lamps(room: string): Burns[] {
+  if (LAMPS[room]) return LAMPS[room];
+  const list: Burns[] = (LAMPS[room] = []);
+  for (const s of SPOTS) {
+    const kind = s.kind, y = kind === 'sconce' ? 1.95 : kind === 'lamp' ? 1.6 : kind === 'fire' ? 0.7 : kind === 'candle' ? 1.25 : 1.1;
+    if (s.room !== room || !['sconce', 'lamp', 'fire', 'candle', 'nightlamp'].includes(kind)) continue;
+    // The lamp on the corridor table burns with the wall lamps.
+    list.push({ spot: s, at: [s.x + (kind === 'fire' ? 0.6 : 0), y, s.z - (kind === 'sconce' ? 0.35 : 0)], radius: kind === 'candle' ? 3.6 : kind === 'nightlamp' ? 5 : 5.6, power: kind === 'candle' ? 0.7 : kind === 'sconce' ? 0.8 : 1 });
+  }
+  return list;
 }
-export const lampsOf = (room: string): Spot[] => (LAMPS[room] ?? []).map((l) => l.spot);
+export const lampsOf = (room: string): Spot[] => lamps(room).map((l) => l.spot);
 
 export class Shell {
   private stage: Stage3D;
@@ -73,9 +79,9 @@ export class Shell {
     const t = this.things[letter];
     if (!t) return;
     if (!on) { for (const q of t.things) q.visible = false; return; }
-    const lamps = LAMPS[letter] ?? [], mask = lamps.reduce((m, l, i) => m + (burns(l.spot) ? 1 << i : 0), 0), fresh = mask !== t.mask;
+    const list = lamps(letter), mask = list.reduce((m, l, i) => m + (burns(l.spot) ? 1 << i : 0), 0), fresh = mask !== t.mask;
     if (fresh) {
-      const light: Lamp[] = lamps.filter((_, i) => mask & (1 << i)).map((l) => ({ at: l.at, color: WARM, radius: l.radius, power: l.power }));
+      const light: Lamp[] = list.filter((_, i) => mask & (1 << i)).map((l) => ({ at: l.at, color: WARM, radius: l.radius, power: l.power }));
       for (const [i, p] of t.parts.entries()) {
         const name = `shell-${letter}-${p.image}-${mask}`;
         this.stage.model(name, p.list, { ...(p.image ? { image: p.image, tile: TILE[p.image] } : {}), lamps: light, cut: 1 });

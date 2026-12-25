@@ -1,5 +1,5 @@
 {
-  "sign": { "from": "kaiseitokumin", "to": "sign.ttf" },
-  "sign-zh": { "from": "notoserifsc", "to": "sign-zh.ttf", "weight": 700 },
-  "body": { "from": "lxgwwenkai", "to": "body.ttf" }
+  "sign": {"from": "kaiseitokumin", "to": "sign.ttf", "files": ["book.ts", "ears.ts", "hands.ts", "house.ts", "hud.ts", "kit.ts", "look.ts", "main.ts", "menu.ts", "place.ts", "plan.ts", "play.ts", "rules.ts", "scene.ts", "sounds.ts", "spots.ts", "story.ts", "words.ts", "content/house.ts", "content/hours.ts"]},
+  "sign-zh": {"from": "notoserifsc", "to": "sign-zh.ttf", "weight": 700, "files": ["book.ts", "ears.ts", "hands.ts", "house.ts", "hud.ts", "kit.ts", "look.ts", "main.ts", "menu.ts", "place.ts", "plan.ts", "play.ts", "rules.ts", "scene.ts", "sounds.ts", "spots.ts", "story.ts", "words.ts", "content/house.ts", "content/hours.ts"]},
+  "body": {"from": "lxgwwenkai", "to": "body.ttf", "files": ["book.ts", "ears.ts", "hands.ts", "house.ts", "hud.ts", "kit.ts", "look.ts", "main.ts", "menu.ts", "place.ts", "plan.ts", "play.ts", "rules.ts", "scene.ts", "sounds.ts", "spots.ts", "story.ts", "words.ts", "content/house.ts", "content/hours.ts"]}
 }

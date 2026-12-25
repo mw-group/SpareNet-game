@@ -4,6 +4,8 @@
 // 3. How the nights of one end who overlooks things and forgets rules.
 import { registerHooks } from 'node:module';
 registerHooks({ resolve: (name, from, next) => next(/^\.\.?\/(.*\/)?\w+$/.test(name) ? name + '.ts' : name, from) });
+const { openHouse, openHour } = await import('./story.ts');
+openHouse((await import('./content/house.ts')).default); (await import('./content/hours.ts')).default.forEach((h, i) => openHour(i, h));
 const { fresh, World, RADIUS, LAST } = await import('./rules.ts');
 const { SPOTS, LAIR } = await import('./spots.ts');
 const { SOLID, STOREY, WAYS, EYE } = await import('./plan.ts');
@@ -69,7 +71,7 @@ function night(level, seed, eyes, mind) {
     }
     for (const l of [...s.lying]) if (r() < eyes && walk(LAIR[l.at], () => !!w.aim()?.lost)) w.use();
     for (const c of [...s.carried]) { const sp = SPOTS.find((q) => q.id === 'table' + (c + 1)); if (walk(sp, () => w.aim()?.spot === sp)) w.lay(c, sp.room); }
-    if (!s.over) { walk(SPOTS.find((q) => q.kind === 'bell'), () => w.aim()?.spot?.kind === 'bell'); w.pass(); }
+    if (!s.over) { walk(SPOTS.find((q) => q.kind === 'bell'), () => w.aim()?.spot?.kind === 'bell'); w.pass(); if (!s.over) w.bring(); }
     w.events.length = 0;
   }
   while (!s.over) w.sign(r() < (mind + 1) / 2 ? s.order[s.stood] : (s.order[s.stood] + 1) % 7);

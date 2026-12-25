@@ -17,9 +17,6 @@ export const WORDS: Record<string, Line> = {
   // The heading at the upper left, and what lies in the hand.
   hour: ['# o’clock', '#時', '#点'], evening: ['Before the night: put the house in order', '夜の前に：宿をととのえる', '入夜之前：把旅馆收拾妥当'], rounds: ['Walk the rounds. What is not as it should be?', '見回り。いつもと違うところは？', '巡夜。哪里和平时不一样？'], ring: ['All done. Ring the bell on the desk.', '終わったら受付のベルを鳴らす', '都做好了，去按柜台上的铃'],
   bring: ['Bring it to its owner’s bedside', '持ち主の枕元へ届ける', '放到失主的床头去'], guestsWait: ['The guests are waiting at the desk', '受付でお客様がお待ちです', '客人们在柜台等候'],
-  // The five things of the first hour.
-  c_fire: ['Light the fire in the lounge', '談話室の暖炉に火を入れる', '点燃休息室的炉火'], c_bolt: ['Bolt the front door', '玄関にかんぬきをかける', '插好大门的门闩'], c_candle2: ['Put out the candle in the dining room', '食堂のろうそくを消す', '吹灭餐厅里的蜡烛'],
-  c_nightlamp3: ['Put out the lamp in room 3', '3号室のあかりを消す', '关掉3号房的台灯'], c_seat5: ['Straighten the chair in room 5', '5号室の椅子をもどす', '把5号房的椅子放回原位'],
   // What a hand would do.
   a_door_open: ['Open the door', 'ドアを開ける', '开门'], a_door_shut: ['Shut the door', 'ドアを閉める', '关门'],
   a_lamp_on: ['Light the lamp', 'あかりをつける', '开灯'], a_lamp_off: ['Put out the lamp', 'あかりを消す', '关灯'],
