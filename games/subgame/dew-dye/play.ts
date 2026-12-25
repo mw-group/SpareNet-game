@@ -4,10 +4,9 @@ import type { Actor, Ctx } from '../../../engine/api/core';
 import { Bug } from './bug';
 import * as FX from './effects';
 import { clamp, CREAM, easeBack, easeIn, easeOut, GOLD, GREEN, Group, L, mix, RED, Stage } from './kit';
-import { LEVELS } from './levels';
 import { DEW, look } from './look';
-import { branch, garden, Panel, progress, showHelp, startMusic, total } from './pieces';
-import { bugs, EXTRA, fieldOf, fly, FROM, land, LEAN, near, dye, PER_BUG, PER_SHOT, pointsOf, starsOf, TOP, xOf, yOf, type Flight } from './rules';
+import { branch, garden, levelCount, openLevel, Panel, progress, showHelp, startMusic, total } from './pieces';
+import { bugs, EXTRA, fieldOf, fly, FROM, land, LEAN, near, dye, PER_BUG, PER_SHOT, pointsOf, starsOf, TOP, xOf, yOf, type Flight, type Level } from './rules';
 import { hear } from './sounds';
 
 const HUD_Y = 622;
@@ -25,8 +24,7 @@ const HINTS: Record<number, [string, string]> = { 2: ['hintDye', 'hintDyeText'],
 export function playScene(ctx: Ctx, data?: unknown): void {
   const s = new Stage(ctx);
   startMusic(ctx);
-  const index = (data as { level: number }).level;
-  const level = LEVELS[index - 1];
+  const { index, level } = data as { index: number; level: Level };
   const saved = progress(ctx);
   const sound = (name: string, rate = 1, volume = 1): void => hear(ctx, name, { volume: volume, rate: rate });
   let field = fieldOf(level);
@@ -377,7 +375,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   });
 
   // ── panels ──
-  const restart = (n: number): void => { ctx.platform.event('level_start', { level: n }); ctx.goto('play', { level: n }); };
+  const restart = (n: number): void => void openLevel(ctx, n);
   const pause = (): void => {
     if (covered || (busy && !shots) || !bugs(field)) return;
     covered = true; ctx.platform.mayLeave(true);
@@ -402,17 +400,20 @@ export function playScene(ctx: Ctx, data?: unknown): void {
       scoreText.setText(String(score));
       await wait(0.08);
     }
-    const old = saved.best[index - 1] || 0;
-    saved.best[index - 1] = Math.max(old, score);
-    saved.stars[index - 1] = Math.max(saved.stars[index - 1] || 0, stars);
-    saved.open = Math.max(saved.open, Math.min(LEVELS.length, index + 1));
-    for (let i = 0; i < saved.open; i++) { saved.best[i] = saved.best[i] || 0; saved.stars[i] = saved.stars[i] || 0; }
-    ctx.save.set('progress', saved);
-    ctx.platform.rank.submit(total(saved));
+    covered = true;
+    const old = ctx.content.best('levels', index - 1);
+    // The ranking adds up the best score of every level.
+    const verdict = await ctx.content.result('levels', index - 1, { won: true, score: score, rank: total(ctx) - old + Math.max(old, score) });
+    if (verdict.ok) {
+      for (let i = 0; i < index; i++) saved.stars[i] = saved.stars[i] || 0;
+      saved.stars[index - 1] = Math.max(saved.stars[index - 1], stars);
+      ctx.save.set('progress', saved);
+    }
     ctx.platform.event('level_end', { level: index, won: true, score: score, stars: stars, left: shots });
     sound('win');
-    covered = true;
-    const last = index === LEVELS.length;
+    const last = index === levelCount(ctx);
+    // A result the platform did not take opens nothing.
+    const goesOn = !last && verdict.reached >= index;
     const p = new Panel(s, 660, last ? s.say('all') : s.say('won'));
     for (let i = 0; i < 3; i++) {
       p.icon('nostar', (i - 1) * 140, 190 + (i === 1 ? 24 : 0), 1.9);
@@ -424,9 +425,9 @@ export function playScene(ctx: Ctx, data?: unknown): void {
       });
     }
     p.sign(0, 78, s.say('score', score), 46);
-    if (score > old && old) p.text(0, 24, s.say('record'), 28, RED);
-    p.button(0, -60, 440, 100, last ? s.say('toLevels') : s.say('nextLevel'), RED, 'next', () => {
-      void ctx.platform.ads.break().then(() => { if (last) ctx.goto('levels'); else restart(index + 1); });
+    if (verdict.ok && score > old && old) p.text(0, 24, s.say('record'), 28, RED);
+    p.button(0, -60, 440, 100, s.say(goesOn ? 'nextLevel' : 'toLevels'), RED, 'next', () => {
+      void ctx.platform.ads.break().then(() => { if (goesOn) restart(index + 1); else ctx.goto('levels'); });
     });
     p.button(-112, -190, 212, 80, s.say('again'), GREEN, 'again', () => restart(index));
     p.button(112, -190, 212, 80, s.say('toLevels'), GREEN, 'levels', () => ctx.goto('levels'));
@@ -441,7 +442,11 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     const top = offered ? 190 : 130;
     p.icon('l', -165, top, 1.1);
     p.text(28, top, s.say('left', bugs(field)), 34);
-    const give = (): void => ctx.platform.event('level_end', { level: index, won: false, score: score, left: 0 });
+    // Only a level that was won has a score, so a loss is handed in without one.
+    const give = async (): Promise<void> => {
+      ctx.platform.event('level_end', { level: index, won: false, score: score, left: 0 });
+      await ctx.content.result('levels', index - 1, { won: false });
+    };
     if (offered) {
       p.button(0, 80, 520, 92, s.say('more', EXTRA), GOLD, 'more', () => {
         void ctx.platform.ads.reward().then((seen) => {
@@ -455,8 +460,8 @@ export function playScene(ctx: Ctx, data?: unknown): void {
         });
       });
     }
-    p.button(0, offered ? -50 : 0, 420, 92, s.say('again'), RED, 'again', () => { give(); void ctx.platform.ads.break().then(() => restart(index)); });
-    p.button(0, offered ? -170 : -120, 420, 80, s.say('toLevels'), GREEN, 'levels', () => { give(); ctx.goto('levels'); });
+    p.button(0, offered ? -50 : 0, 420, 92, s.say('again'), RED, 'again', () => { void give().then(() => ctx.platform.ads.break()).then(() => restart(index)); });
+    p.button(0, offered ? -170 : -120, 420, 80, s.say('toLevels'), GREEN, 'levels', () => { void give().then(() => ctx.goto('levels')); });
   };
 
   // The dew settles, then a word about what is new here.

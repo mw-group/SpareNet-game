@@ -1,8 +1,9 @@
 // Dew & Dye, the 30 levels. Written by make-levels.mjs; check-levels.mjs proves each one solvable.
+// The platform keeps them (docs/内容迁移说明.md); they are not in the game's files.
 
-import type { Level } from './rules';
+import type { Level } from '../rules';
 
-export const LEVELS: Level[] = [
+const levels: Level[] = [
   { rows: ['ybrybyrby', 'rrybbyrr', 'ryylrlyyr'], queue: 'yrbrybrryybbbyb', shots: 9, stars: [3,5] },
   { rows: ['yybyyybyy', 'brrbbrrb', '..rlrlr', '...bb'], queue: 'yrbyrbbbyryryby', shots: 9, stars: [3,5] },
   { rows: ['brrryrrrb', 'lbryyrby', 'ylb...bly', 'br....rb'], queue: 'yyrbrbbyybrrbyrb', shots: 10, stars: [3,5] },
@@ -34,3 +35,13 @@ export const LEVELS: Level[] = [
   { rows: ['gbrbobrbg', 'lporropl', 'ppolslopp', 'go.ww.og', 'ps..w..sp', 'sp.oo.ps', 'pg..r..gp', 'rllbbllr', 'bsrwswrsb'], queue: 'ryybrbbbyyrrbrryybyyrbbr', shots: 18, stars: [3,4] },
   { rows: ['wbbrwrbbw', 'solwwlos', 'bsypypysb', 'byrllryb', 'yrylrlyry', 'rrpyyprr', 'prglllgrp', 'pybssbyp', 'yspprppsy'], queue: 'byybrrbybryrbyrbyrbyby', shots: 16, stars: [3,4] },
 ];
+export default levels;
+
+// The most points a level can give: every drop falls in a big heap, every ladybug wakes, no shot is used up.
+const most = levels.map((l) => {
+  const all = l.rows.join('').replace(/\./g, ''), bugs = all.split('l').length - 1;
+  return (all.length - bugs) * 30 + bugs * 130 + l.shots * 100;
+});
+const sum = most.reduce((a, b) => a + b, 0);
+// About half the time the shortest way takes; it leaves 6 or 7 shots over. The ranking adds up the best of every level.
+export const limits = levels.map((l, i) => ({ score: most[i], seconds: Math.floor(2 + 0.35 * (l.shots - 7)), rank: sum }));

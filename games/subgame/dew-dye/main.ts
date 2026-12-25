@@ -1,7 +1,7 @@
 // Dew & Dye: a bubble shooter in a morning garden. Every shot dyes the drops it touches.
 //
 // rules.ts   the field, the flight of a shot, dyeing and popping, without any drawing
-// levels.ts  the 30 levels, written by make-levels.mjs and proved by check-levels.mjs
+// content/   the 30 levels, kept by the platform; written by make-levels.mjs and proved by check-levels.mjs
 // words.ts   every word in English, Japanese and Chinese
 // look.ts    every picture with its size on screen
 // effects.ts particles for every event
@@ -15,17 +15,11 @@
 import { defineGame, type Ctx } from '../../../engine/api/core';
 import { BLUE, CREAM, easeBack, Group, H, INK, L, MOSS, RED, Stage, W } from './kit';
 import { NAV } from './keys';
-import { LEVELS } from './levels';
 import { IMAGES, look, SIZES } from './look';
 import { Bug } from './bug';
-import { air, branch, garden, nextLevel, progress, showHelp, startMusic, total } from './pieces';
+import { air, branch, garden, levelCount, nextLevel, openLevel, progress, showHelp, startMusic, total } from './pieces';
 import { playScene } from './play';
 import { hear, MUSIC, SOUNDS } from './sounds';
-
-const start = (ctx: Ctx, level: number): void => {
-  ctx.platform.event('level_start', { level: level });
-  ctx.goto('play', { level: level });
-};
 
 function titleScene(ctx: Ctx): void {
   const s = new Stage(ctx);
@@ -34,7 +28,6 @@ function titleScene(ctx: Ctx): void {
   s.pic('bg-title', 0, 0, L.back);
   air(s);
   branch(s, 634);
-  const saved = progress(ctx);
 
   // Dew hanging from the branch, swaying a little.
   'ryb.gop.byr'.split('').forEach((k, i) => {
@@ -67,12 +60,12 @@ function titleScene(ctx: Ctx): void {
   };
   void day();
 
-  const level = nextLevel(saved);
-  s.button(0, -150, 460, 110, s.say('play', level), RED, L.hud, 'start', () => start(ctx, level));
+  const level = nextLevel(ctx);
+  s.button(0, -150, 460, 110, s.say('play', level), RED, L.hud, 'start', () => void openLevel(ctx, level));
   s.button(0, -276, 460, 88, s.say('levels'), BLUE, L.hud, 'levels', () => ctx.goto('levels'));
   s.button(-119, -388, 222, 80, s.say('help'), MOSS, L.hud, 'help', () => showHelp(s, () => undefined));
   s.button(119, -388, 222, 80, s.say('ranking'), MOSS, L.hud, 'ranking', () => ctx.platform.rank.show());
-  s.text(0, -474, s.say('best', total(saved)), 29, CREAM, L.hud);
+  s.text(0, -474, s.say('best', total(ctx)), 29, CREAM, L.hud);
 }
 
 function levelsScene(ctx: Ctx): void {
@@ -81,28 +74,28 @@ function levelsScene(ctx: Ctx): void {
   startMusic(ctx);
   garden(s);
   const saved = progress(ctx);
-  s.keys.first = 'level-' + nextLevel(saved);
+  s.keys.first = 'level-' + nextLevel(ctx);
   s.skin('banner', 0, 622, 520, 104, L.hud - 2);
   s.sign(0, 628, s.say('levels'), 46, CREAM, L.hud);
-  LEVELS.forEach((_, i) => {
+  for (let i = 0; i < levelCount(ctx); i++) {
     const x = -264 + (i % 5) * 132, y = 474 - Math.floor(i / 5) * 164;
-    const open = i < saved.open;
+    const open = i < nextLevel(ctx);
     const face = s.pic('tile', x, y, L.hud + 1);
     if (!open) face.alpha = 0.55;
     s.sign(x, y + (open ? 20 : 4), String(i + 1), 46, INK, L.hud + 2).alpha = open ? 1 : 0.5;
     if (open) for (let k = 0; k < 3; k++) {
-      const g = new Group(ctx, look(k < (saved.stars[i] || 0) ? 'star' : 'nostar'), x + (k - 1) * 30, y - 34, L.hud + 2);
+      const g = new Group(ctx, look(i < ctx.content.done('levels') && k < (saved.stars[i] || 0) ? 'star' : 'nostar'), x + (k - 1) * 30, y - 34, L.hud + 2);
       g.scale = 0.54;
       g.refresh();
     }
     ctx.world.spawn({ x: x, y: y, tags: ['button', 'level-' + (i + 1)] });
     const go = (): void => {
       hear(ctx, open ? 'tap' : 'nope');
-      if (open) start(ctx, i + 1);
+      if (open) void openLevel(ctx, i + 1);
     };
     face.onTap(go);
     if (open) s.keys.add(face, 'level-' + (i + 1), ...SIZES['tile'], go);
-  });
+  }
   s.button(0, -560, 340, 88, s.say('toTitle'), MOSS, L.hud, 'title', () => ctx.goto('title'));
 }
 

@@ -3,13 +3,35 @@
 import type { Actor, Ctx } from '../../../engine/api/core';
 import * as FX from './effects';
 import { CREAM, Group, H, INK, L, RED, Stage, W } from './kit';
-import { LEVELS } from './levels';
 import { look } from './look';
+import type { Level } from './rules';
 
-export interface Progress { open: number; stars: number[]; best: number[]; seen: boolean }
-export const progress = (ctx: Ctx): Progress => ctx.save.get<Progress>('progress', { open: 1, stars: [], best: [], seen: false });
-export const total = (p: Progress): number => p.best.reduce((sum, v) => sum + (v || 0), 0);
-export const nextLevel = (p: Progress): number => Math.min(p.open, LEVELS.length);
+/** What this game remembers by itself. The levels, how far they are open and the best scores are the platform's. */
+export interface Progress { stars: number[]; seen: boolean }
+export const progress = (ctx: Ctx): Progress => {
+  const p = ctx.save.get<Partial<Progress>>('progress', {});
+  return { stars: (p.stars ?? []).slice(), seen: !!p.seen };
+};
+export const levelCount = (ctx: Ctx): number => ctx.content.count('levels');
+/** The furthest level that is open, counted from 1. */
+export const nextLevel = (ctx: Ctx): number => ctx.content.reached('levels') + 1;
+export const total = (ctx: Ctx): number => {
+  let sum = 0;
+  for (let i = 0; i < levelCount(ctx); i++) sum += ctx.content.best('levels', i);
+  return sum;
+};
+
+let opening = false;
+/** Fetches level `n`, counted from 1, and begins it. */
+export async function openLevel(ctx: Ctx, n: number): Promise<void> {
+  if (opening) return;
+  opening = true;
+  try {
+    const level = await ctx.content.get<Level>('levels', n - 1);
+    ctx.platform.event('level_start', { level: n });
+    ctx.goto('play', { index: n, level: level });
+  } finally { opening = false; }
+}
 
 let musicOn = false;
 export function startMusic(ctx: Ctx): void {

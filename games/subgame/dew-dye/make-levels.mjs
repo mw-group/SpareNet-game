@@ -1,7 +1,7 @@
-// Draws the 30 levels and writes levels.ts. Every level that is kept has been solved by solve.mjs
+// Draws the 30 levels and writes content/levels.ts. Every level that is kept has been solved by solve.mjs
 // with fewer shots than the player gets, and an ordinary player wins it about as often as planned.
 // node games/subgame/dew-dye/make-levels.mjs [first] [last]     (levels outside the range stay)
-import { existsSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { COLS, EXTRA, fieldOf, group, loose, real, xOf } from './rules.ts';
 import { solve, stroll } from './solve.mjs';
 
@@ -86,7 +86,8 @@ function queueOf(count, rnd) {
   return out;
 }
 
-const old = existsSync(new URL('levels.ts', here)) ? (await import('./levels.ts')).LEVELS : [];
+const file = new URL('content/levels.ts', here);
+const old = (await import('./content/levels.ts')).default;
 const levels = [];
 for (let n = 1; n <= PLAN.length; n++) {
   if (n < first || n > last) { if (old[n - 1]) levels[n - 1] = old[n - 1]; continue; }
@@ -115,8 +116,6 @@ for (let n = 1; n <= PLAN.length; n++) {
   levels[n - 1] = found;
 }
 const text = levels.map((l) => `  { rows: [${l.rows.map((r) => `'${r}'`).join(', ')}], queue: '${l.queue}', shots: ${l.shots}, stars: [${l.stars}] },`).join('\n');
-writeFileSync(new URL('levels.ts', here), `// Dew & Dye, the 30 levels. Written by make-levels.mjs; check-levels.mjs proves each one solvable.
-
-import type { Level } from './rules';
-
-export const LEVELS: Level[] = [\n${text}\n];\n`);
+// Only the list is written anew; the head and the limits below it stay.
+const was = readFileSync(file, 'utf8');
+writeFileSync(file, was.slice(0, was.indexOf('= [\n') + 4) + text + was.slice(was.indexOf('\n];')));
