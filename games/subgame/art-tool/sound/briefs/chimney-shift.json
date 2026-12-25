@@ -1,0 +1,259 @@
+{
+ "title": "Chimney Shift",
+ "zh": "轮到你回巢",
+ "game": "chimney-shift",
+ "mood": "A warm village summer seen from a roof. The clacking of beaks is the main voice of the game: dry, light, woody, two birds at two pitches. Far away from the village there is only wind.",
+ "files": [
+  {
+   "name": "tap",
+   "file": "assets/sfx/tap.wav",
+   "seconds": 0.1,
+   "heard": "any button",
+   "prompt": "A small dry wooden click.",
+   "zh": "按钮"
+  },
+  {
+   "name": "no",
+   "file": "assets/sfx/no.wav",
+   "seconds": 0.2,
+   "heard": "not possible",
+   "prompt": "A short dull knock on wood.",
+   "zh": "不行"
+  },
+  {
+   "name": "page",
+   "file": "assets/sfx/page.wav",
+   "seconds": 0.3,
+   "heard": "a page opens",
+   "prompt": "A piece of cotton cloth is turned over.",
+   "zh": "翻页"
+  },
+  {
+   "name": "clack0",
+   "file": "assets/sfx/clack0.wav",
+   "seconds": 0.9,
+   "heard": "the first stork clacks",
+   "prompt": "A stork clacks its beak nine times, quick, lower voice.",
+   "zh": "雁来打喙"
+  },
+  {
+   "name": "clack1",
+   "file": "assets/sfx/clack1.wav",
+   "seconds": 0.9,
+   "heard": "the second stork clacks",
+   "prompt": "A stork clacks its beak nine times, quick, higher voice.",
+   "zh": "迟迟打喙"
+  },
+  {
+   "name": "swap",
+   "file": "assets/sfx/swap.wav",
+   "seconds": 1.5,
+   "heard": "they swap",
+   "prompt": "Two storks clack one after the other and end together, glad.",
+   "zh": "碰喙交班"
+  },
+  {
+   "name": "peck",
+   "file": "assets/sfx/peck.wav",
+   "seconds": 0.45,
+   "heard": "a crow is sent off",
+   "prompt": "Four sharp beak clacks.",
+   "zh": "赶乌鸦"
+  },
+  {
+   "name": "catch",
+   "file": "assets/sfx/catch.wav",
+   "seconds": 0.3,
+   "heard": "food is caught",
+   "prompt": "A light snap of a beak and a small drop of water.",
+   "zh": "叼住"
+  },
+  {
+   "name": "miss",
+   "file": "assets/sfx/miss.wav",
+   "seconds": 0.12,
+   "heard": "nothing caught",
+   "prompt": "A soft empty snap.",
+   "zh": "落空"
+  },
+  {
+   "name": "moth",
+   "file": "assets/sfx/moth.wav",
+   "seconds": 0.12,
+   "heard": "a moth is eaten",
+   "prompt": "A very small high tick.",
+   "zh": "吃小飞虫"
+  },
+  {
+   "name": "leave",
+   "file": "assets/sfx/leave.wav",
+   "seconds": 1,
+   "heard": "a bird takes off or lands",
+   "prompt": "Four slow beats of large soft wings.",
+   "zh": "起飞、落巢"
+  },
+  {
+   "name": "lift",
+   "file": "assets/sfx/lift.wav",
+   "seconds": 0.8,
+   "heard": "in rising air",
+   "prompt": "Warm air fills large wings.",
+   "zh": "进气流"
+  },
+  {
+   "name": "crow",
+   "file": "assets/sfx/crow.wav",
+   "seconds": 1,
+   "heard": "a crow is coming",
+   "prompt": "One crow calls twice, not far.",
+   "zh": "乌鸦来了"
+  },
+  {
+   "name": "steal",
+   "file": "assets/sfx/steal.wav",
+   "seconds": 0.7,
+   "heard": "the crow takes food",
+   "prompt": "A short crow call and quick wings.",
+   "zh": "乌鸦叼走"
+  },
+  {
+   "name": "cheeps",
+   "file": "assets/sfx/cheeps.wav",
+   "seconds": 0.9,
+   "heard": "chicks are fed",
+   "prompt": "Three chicks cheep over each other.",
+   "zh": "小鸟要吃"
+  },
+  {
+   "name": "cheep",
+   "file": "assets/sfx/cheep.wav",
+   "seconds": 0.4,
+   "heard": "one chick calls in fog",
+   "prompt": "One young bird calls twice, clear, close.",
+   "zh": "一只小鸟叫"
+  },
+  {
+   "name": "egg",
+   "file": "assets/sfx/egg.wav",
+   "seconds": 0.4,
+   "heard": "an egg is turned",
+   "prompt": "An egg rolls half round in dry twigs.",
+   "zh": "翻蛋"
+  },
+  {
+   "name": "cold",
+   "file": "assets/sfx/cold.wav",
+   "seconds": 0.7,
+   "heard": "one side got cold",
+   "prompt": "Two falling soft tones.",
+   "zh": "凉了"
+  },
+  {
+   "name": "eat",
+   "file": "assets/sfx/eat.wav",
+   "seconds": 0.5,
+   "heard": "a tired bird eats",
+   "prompt": "Two swallows.",
+   "zh": "吃"
+  },
+  {
+   "name": "tired",
+   "file": "assets/sfx/tired.wav",
+   "seconds": 0.8,
+   "heard": "out of strength",
+   "prompt": "A long breath out.",
+   "zh": "没力气"
+  },
+  {
+   "name": "sun",
+   "file": "assets/sfx/sun.wav",
+   "seconds": 1,
+   "heard": "the sun burns",
+   "prompt": "One bright thin shimmer.",
+   "zh": "太阳大"
+  },
+  {
+   "name": "bell",
+   "file": "assets/sfx/bell.wav",
+   "seconds": 1.8,
+   "heard": "the school bell",
+   "prompt": "A small brass school bell, five strokes, from below.",
+   "zh": "学校铃"
+  },
+  {
+   "name": "smoke",
+   "file": "assets/sfx/smoke.wav",
+   "seconds": 1.4,
+   "heard": "the chimney smokes",
+   "prompt": "A dull rush of air coming up a chimney.",
+   "zh": "冒烟"
+  },
+  {
+   "name": "push",
+   "file": "assets/sfx/push.wav",
+   "seconds": 0.9,
+   "heard": "the nest is pushed",
+   "prompt": "A heap of twigs is dragged over brick.",
+   "zh": "推巢"
+  },
+  {
+   "name": "done",
+   "file": "assets/sfx/done.wav",
+   "seconds": 2.4,
+   "heard": "a day is enough",
+   "prompt": "Four warm rising tones and a happy clack.",
+   "zh": "喂够了"
+  },
+  {
+   "name": "sleep",
+   "file": "assets/sfx/sleep.wav",
+   "seconds": 1.8,
+   "heard": "evening",
+   "prompt": "Chicks murmur, pressed together, falling asleep.",
+   "zh": "小鸟睡觉的咕哝"
+  },
+  {
+   "name": "buy",
+   "file": "assets/sfx/buy.wav",
+   "seconds": 0.6,
+   "heard": "something new for the birds",
+   "prompt": "Feathers are shaken out, one soft bell.",
+   "zh": "换东西"
+  },
+  {
+   "name": "flew",
+   "file": "assets/sfx/flew.wav",
+   "seconds": 3.4,
+   "heard": "a little one can fly",
+   "prompt": "Seven bright tones climbing, open at the end.",
+   "zh": "学会飞"
+  },
+  {
+   "name": "end",
+   "file": "assets/sfx/end.wav",
+   "seconds": 6,
+   "heard": "the end",
+   "prompt": "A slow tune of ten soft bell tones.",
+   "zh": "结尾"
+  }
+ ],
+ "music": [
+  {
+   "name": "village",
+   "file": "assets/bgm/village.mp3",
+   "seconds": 60,
+   "bpm": 0,
+   "prompt": "Not music: a summer village heard from a roof, light air, a few small birds, seamless loop.",
+   "zh": "屋顶上听到的村子，可循环"
+  },
+  {
+   "name": "wind",
+   "file": "assets/bgm/wind.mp3",
+   "seconds": 60,
+   "bpm": 0,
+   "prompt": "Not music: steady soft wind high above open land, seamless loop.",
+   "zh": "高处的风，可循环"
+  }
+ ],
+ "note": "All computed now by sound/make.py."
+}

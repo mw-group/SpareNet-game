@@ -1,0 +1,137 @@
+{
+ "en": {
+  "goal": "Two storks raise their children on a chimney. One keeps the nest, one flies for food, then they swap. Feed enough portions before dark.",
+  "steps": [
+   "Choose where to go. Far places have more food, but the bird at home gets hungry.",
+   "Fly up and down, stay in rising air, and catch food when it is under the beak.",
+   "At the nest: turn the egg, send crows away, spread the wings when the sun burns.",
+   "Hold for one second to swap. Tired birds eat first, the rest feeds the little ones.",
+   "Six days for one nest, thirty days in all."
+  ],
+  "controls": [
+   {
+    "input": "Drag up and down / ↑ ↓ / stick",
+    "does": "fly"
+   },
+   {
+    "input": "Tap / Space / A",
+    "does": "catch food, turn the egg, send off a crow"
+   },
+   {
+    "input": "Hold / hold Space / hold A",
+    "does": "swap, or give shade"
+   },
+   {
+    "input": "Quick swipe left / G / B",
+    "does": "turn back early"
+   },
+   {
+    "input": "Tap nest or sky / Tab / Y",
+    "does": "alone: change the bird you lead"
+   },
+   {
+    "input": "W S F G and ↑ ↓ Enter right Shift",
+    "does": "two people at one keyboard"
+   },
+   {
+    "input": "Left half and right half of the screen",
+    "does": "two people at one phone"
+   }
+  ],
+  "tips": [
+   "Slide a finger at the nest: a line shows your mate where the good air is.",
+   "Both may fly at once for twice the food. The nest gets cold meanwhile.",
+   "A day that was not enough comes again, with half of the food still there."
+  ]
+ },
+ "ja": {
+  "goal": "二羽のこうのとりが、煙突の上で子育てをします。一羽が巣を守り、一羽が食べものをさがしに行き、そして交代。日が暮れるまでに、きょうの分を食べさせてあげましょう。",
+  "steps": [
+   "行き先をえらびます。遠いほど食べものは多いけれど、巣にいるほうがおなかをすかせます。",
+   "高く低く飛び、上昇気流に乗り、食べものがくちばしに来たらつかまえます。",
+   "巣では、たまごを返し、からすを追い、暑いときはつばさで日かげを作ります。",
+   "一秒押しつづけると交代。つかれた親が先に食べ、のこりがひなの分です。",
+   "一つの巣に六日、ぜんぶで三十日。"
+  ],
+  "controls": [
+   {
+    "input": "上下にドラッグ／↑↓／スティック",
+    "does": "飛ぶ"
+   },
+   {
+    "input": "タップ／スペース／A",
+    "does": "食べものをとる、たまごを返す、からすを追う"
+   },
+   {
+    "input": "長押し／スペース長押し／A長押し",
+    "does": "交代、日かげ"
+   },
+   {
+    "input": "左へすばやくスワイプ／G／B",
+    "does": "早めに引き返す"
+   },
+   {
+    "input": "巣か空をタップ／Tab／Y",
+    "does": "ひとりのとき、動かす鳥をかえる"
+   },
+   {
+    "input": "W S F G と ↑ ↓ Enter 右Shift",
+    "does": "ひとつのキーボードでふたり"
+   },
+   {
+    "input": "画面の左半分と右半分",
+    "does": "一台のスマホでふたり"
+   }
+  ],
+  "tips": [
+   "巣のほうで指をすべらせると、いい風のある高さを相手に教えられます。",
+   "ふたりとも行けば食べものは二倍。そのあいだ、巣は冷えます。",
+   "たりなかった日は、もう一度。食べものは半分のこっています。"
+  ]
+ },
+ "zh": {
+  "goal": "两只白鹳在烟囱上养孩子。一只守巢，一只出门找食，然后换班。天黑前要喂够当天的份数。",
+  "steps": [
+   "先选去哪儿。越远食物越多，可家里那只会饿。",
+   "上下飞，待在上升的气流里省力，食物到嘴边时叼住。",
+   "守巢时翻蛋、赶乌鸦，太阳大就张开翅膀遮阴。",
+   "按住一秒换班。累了的先吃，剩下的喂小鸟。",
+   "六天养大一窝，一共三十天。"
+  ],
+  "controls": [
+   {
+    "input": "上下拖／↑ ↓／摇杆",
+    "does": "飞高飞低"
+   },
+   {
+    "input": "点一下／空格／A",
+    "does": "叼食物、翻蛋、赶乌鸦"
+   },
+   {
+    "input": "按住／按住空格／按住 A",
+    "does": "换班、遮阴"
+   },
+   {
+    "input": "往左快速一划／G／B",
+    "does": "提前掉头"
+   },
+   {
+    "input": "点巢或点天空／Tab／Y",
+    "does": "一个人玩时换一只管"
+   },
+   {
+    "input": "W S F G 和 ↑ ↓ 回车 右 Shift",
+    "does": "两个人用一个键盘"
+   },
+   {
+    "input": "屏幕左半边和右半边",
+    "does": "两个人用一部手机"
+   }
+  ],
+  "tips": [
+   "在巢这边划一下，就能给飞的那只指出好风在哪个高度。",
+   "两只可以一起去，食物双份，只是巢会凉。",
+   "没喂够就再过一次这一天，食物还剩一半。"
+  ]
+ }
+}

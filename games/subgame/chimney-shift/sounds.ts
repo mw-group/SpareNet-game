@@ -1,0 +1,2 @@
+// Sounds are computed by sound/make.py. What each one is for stands in art-tool/sound/briefs/chimney-shift.json.
+export const SOUNDS: Record<string, string> = Object.fromEntries(['tap', 'no', 'page', 'clack0', 'clack1', 'swap', 'peck', 'catch', 'miss', 'moth', 'leave', 'lift', 'crow', 'steal', 'cheeps', 'cheep', 'egg', 'cold', 'eat', 'tired', 'sun', 'bell', 'smoke', 'push', 'done', 'sleep', 'buy', 'flew', 'end', 'village', 'wind'].map((n) => [n, `sfx/${n}.wav`]));

@@ -1,0 +1,1321 @@
+{
+ "game": "chimney-shift",
+ "style": "Batik on cotton: every field of colour is soaked dye with cloudy tone and weave, parted by cream wax lines, thin dark crackle veins. Indigo, madder red, gold, leaf green, white birds as bare cloth with a dark plum outline. Round, friendly, warm. No text, no figures, no logo. Original design, not resembling any existing character or brand.",
+ "note": "All figures and words are set by the program.",
+ "items": [
+  {
+   "name": "fly.0.0.0",
+   "file": "assets/img/fly-0-0-0.png",
+   "size": [
+    256,
+    170
+   ],
+   "transparent": true,
+   "prompt": "A white stork with a red scarf flying to the right, wings up, legs stretched back, red beak closed. Only this, nothing behind it."
+  },
+  {
+   "name": "fly.0.0.1",
+   "file": "assets/img/fly-0-0-1.png",
+   "size": [
+    256,
+    170
+   ],
+   "transparent": true,
+   "prompt": "The same stork, wings up, red beak holding a fish. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "fly.0.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "fly.0.1.0",
+   "file": "assets/img/fly-0-1-0.png",
+   "size": [
+    256,
+    170
+   ],
+   "transparent": true,
+   "prompt": "The same stork, wings level, gliding, red beak closed. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "fly.0.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "fly.0.1.1",
+   "file": "assets/img/fly-0-1-1.png",
+   "size": [
+    256,
+    170
+   ],
+   "transparent": true,
+   "prompt": "The same stork, wings level, gliding, red beak holding a fish. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "fly.0.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "fly.0.2.0",
+   "file": "assets/img/fly-0-2-0.png",
+   "size": [
+    256,
+    170
+   ],
+   "transparent": true,
+   "prompt": "The same stork, wings down, red beak closed. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "fly.0.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "fly.0.2.1",
+   "file": "assets/img/fly-0-2-1.png",
+   "size": [
+    256,
+    170
+   ],
+   "transparent": true,
+   "prompt": "The same stork, wings down, red beak holding a fish. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "fly.0.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "sit.0.0",
+   "file": "assets/img/sit-0-0.png",
+   "size": [
+    210,
+    210
+   ],
+   "transparent": true,
+   "prompt": "The same stork with a red scarf sitting on a nest that is not drawn, looking right, sitting calmly. Only this, nothing behind it.",
+   "ref": "fly.0.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "sit.0.1",
+   "file": "assets/img/sit-0-1.png",
+   "size": [
+    210,
+    210
+   ],
+   "transparent": true,
+   "prompt": "The same stork, sitting proudly, neck stretched high. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "sit.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "sit.0.2",
+   "file": "assets/img/sit-0-2.png",
+   "size": [
+    210,
+    210
+   ],
+   "transparent": true,
+   "prompt": "The same stork, very tired, neck pulled in, eyes half shut. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "sit.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "sit.0.3",
+   "file": "assets/img/sit-0-3.png",
+   "size": [
+    210,
+    210
+   ],
+   "transparent": true,
+   "prompt": "The same stork, asleep. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "sit.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "sit.0.4",
+   "file": "assets/img/sit-0-4.png",
+   "size": [
+    210,
+    210
+   ],
+   "transparent": true,
+   "prompt": "The same stork, both wings spread wide to give shade. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "sit.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "sit.0.5",
+   "file": "assets/img/sit-0-5.png",
+   "size": [
+    210,
+    210
+   ],
+   "transparent": true,
+   "prompt": "The same stork, head thrown back, beak open, clacking. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "sit.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "sit.0.6",
+   "file": "assets/img/sit-0-6.png",
+   "size": [
+    210,
+    210
+   ],
+   "transparent": true,
+   "prompt": "The same stork, neck stretched far forward, looking into the distance. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "sit.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "fly.1.0.0",
+   "file": "assets/img/fly-1-0-0.png",
+   "size": [
+    256,
+    170
+   ],
+   "transparent": true,
+   "prompt": "A white stork with a yellow scarf flying to the right, wings up, legs stretched back, red beak closed. Only this, nothing behind it."
+  },
+  {
+   "name": "fly.1.0.1",
+   "file": "assets/img/fly-1-0-1.png",
+   "size": [
+    256,
+    170
+   ],
+   "transparent": true,
+   "prompt": "The same stork, wings up, red beak holding a fish. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "fly.1.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "fly.1.1.0",
+   "file": "assets/img/fly-1-1-0.png",
+   "size": [
+    256,
+    170
+   ],
+   "transparent": true,
+   "prompt": "The same stork, wings level, gliding, red beak closed. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "fly.1.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "fly.1.1.1",
+   "file": "assets/img/fly-1-1-1.png",
+   "size": [
+    256,
+    170
+   ],
+   "transparent": true,
+   "prompt": "The same stork, wings level, gliding, red beak holding a fish. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "fly.1.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "fly.1.2.0",
+   "file": "assets/img/fly-1-2-0.png",
+   "size": [
+    256,
+    170
+   ],
+   "transparent": true,
+   "prompt": "The same stork, wings down, red beak closed. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "fly.1.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "fly.1.2.1",
+   "file": "assets/img/fly-1-2-1.png",
+   "size": [
+    256,
+    170
+   ],
+   "transparent": true,
+   "prompt": "The same stork, wings down, red beak holding a fish. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "fly.1.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "sit.1.0",
+   "file": "assets/img/sit-1-0.png",
+   "size": [
+    210,
+    210
+   ],
+   "transparent": true,
+   "prompt": "The same stork with a yellow scarf sitting on a nest that is not drawn, looking right, sitting calmly. Only this, nothing behind it.",
+   "ref": "fly.1.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "sit.1.1",
+   "file": "assets/img/sit-1-1.png",
+   "size": [
+    210,
+    210
+   ],
+   "transparent": true,
+   "prompt": "The same stork, sitting proudly, neck stretched high. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "sit.1.0",
+   "refUse": "same"
+  },
+  {
+   "name": "sit.1.2",
+   "file": "assets/img/sit-1-2.png",
+   "size": [
+    210,
+    210
+   ],
+   "transparent": true,
+   "prompt": "The same stork, very tired, neck pulled in, eyes half shut. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "sit.1.0",
+   "refUse": "same"
+  },
+  {
+   "name": "sit.1.3",
+   "file": "assets/img/sit-1-3.png",
+   "size": [
+    210,
+    210
+   ],
+   "transparent": true,
+   "prompt": "The same stork, asleep. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "sit.1.0",
+   "refUse": "same"
+  },
+  {
+   "name": "sit.1.4",
+   "file": "assets/img/sit-1-4.png",
+   "size": [
+    210,
+    210
+   ],
+   "transparent": true,
+   "prompt": "The same stork, both wings spread wide to give shade. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "sit.1.0",
+   "refUse": "same"
+  },
+  {
+   "name": "sit.1.5",
+   "file": "assets/img/sit-1-5.png",
+   "size": [
+    210,
+    210
+   ],
+   "transparent": true,
+   "prompt": "The same stork, head thrown back, beak open, clacking. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "sit.1.0",
+   "refUse": "same"
+  },
+  {
+   "name": "sit.1.6",
+   "file": "assets/img/sit-1-6.png",
+   "size": [
+    210,
+    210
+   ],
+   "transparent": true,
+   "prompt": "The same stork, neck stretched far forward, looking into the distance. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "sit.1.0",
+   "refUse": "same"
+  },
+  {
+   "name": "chick.0.0",
+   "file": "assets/img/chick-0-0.png",
+   "size": [
+    76,
+    90
+   ],
+   "transparent": true,
+   "prompt": "A stork chick from in front, just hatched, round and grey, three upright hairs, small dark beak shut. Only this, nothing behind it."
+  },
+  {
+   "name": "chick.0.1",
+   "file": "assets/img/chick-0-1.png",
+   "size": [
+    76,
+    90
+   ],
+   "transparent": true,
+   "prompt": "The same chick, beak wide open towards the sky, begging. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "chick.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "chick.1.0",
+   "file": "assets/img/chick-1-0.png",
+   "size": [
+    76,
+    90
+   ],
+   "transparent": true,
+   "prompt": "A stork chick from in front, half grown, grey, three upright hairs, small dark beak shut. Only this, nothing behind it."
+  },
+  {
+   "name": "chick.1.1",
+   "file": "assets/img/chick-1-1.png",
+   "size": [
+    76,
+    90
+   ],
+   "transparent": true,
+   "prompt": "The same chick, beak wide open towards the sky, begging. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "chick.1.0",
+   "refUse": "same"
+  },
+  {
+   "name": "chick.2.0",
+   "file": "assets/img/chick-2-0.png",
+   "size": [
+    76,
+    90
+   ],
+   "transparent": true,
+   "prompt": "A stork chick from in front, nearly grown, white with black wing tips, three upright hairs, small dark beak shut. Only this, nothing behind it."
+  },
+  {
+   "name": "chick.2.1",
+   "file": "assets/img/chick-2-1.png",
+   "size": [
+    76,
+    90
+   ],
+   "transparent": true,
+   "prompt": "The same chick, beak wide open towards the sky, begging. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "chick.2.0",
+   "refUse": "same"
+  },
+  {
+   "name": "food.0",
+   "file": "assets/img/food-0.png",
+   "size": [
+    70,
+    40
+   ],
+   "transparent": true,
+   "prompt": "A small teal fish. Only this, nothing behind it."
+  },
+  {
+   "name": "food.1",
+   "file": "assets/img/food-1.png",
+   "size": [
+    70,
+    56
+   ],
+   "transparent": true,
+   "prompt": "A green hopper, side view. Only this, nothing behind it."
+  },
+  {
+   "name": "food.2",
+   "file": "assets/img/food-2.png",
+   "size": [
+    70,
+    56
+   ],
+   "transparent": true,
+   "prompt": "A green frog from in front. Only this, nothing behind it."
+  },
+  {
+   "name": "food.3",
+   "file": "assets/img/food-3.png",
+   "size": [
+    90,
+    50
+   ],
+   "transparent": true,
+   "prompt": "A larger golden brown fish. Only this, nothing behind it."
+  },
+  {
+   "name": "moth",
+   "file": "assets/img/moth.png",
+   "size": [
+    36,
+    30
+   ],
+   "transparent": true,
+   "prompt": "A tiny yellow moth. Only this, nothing behind it."
+  },
+  {
+   "name": "draft",
+   "file": "assets/img/draft.png",
+   "size": [
+    300,
+    150
+   ],
+   "transparent": true,
+   "prompt": "Four long curling lines of rising air, cream. Only this, nothing behind it."
+  },
+  {
+   "name": "guide",
+   "file": "assets/img/guide.png",
+   "size": [
+    620,
+    26
+   ],
+   "transparent": true,
+   "prompt": "A long row of small golden arrowheads pointing right. Only this, nothing behind it."
+  },
+  {
+   "name": "nest.0",
+   "file": "assets/img/nest-0.png",
+   "size": [
+    310,
+    116
+   ],
+   "transparent": true,
+   "prompt": "The back rim of a stork nest: a heap of brown sticks. Only this, nothing behind it."
+  },
+  {
+   "name": "nest.1",
+   "file": "assets/img/nest-1.png",
+   "size": [
+    310,
+    116
+   ],
+   "transparent": true,
+   "prompt": "The front rim of the same nest. Only this, nothing behind it.",
+   "ref": "nest.0",
+   "refUse": "same"
+  },
+  {
+   "name": "sail",
+   "file": "assets/img/sail.png",
+   "size": [
+    400,
+    400
+   ],
+   "transparent": true,
+   "prompt": "The four sails of a windmill from in front. Only this, nothing behind it."
+  },
+  {
+   "name": "egg.0",
+   "file": "assets/img/egg-0.png",
+   "size": [
+    50,
+    60
+   ],
+   "transparent": true,
+   "prompt": "A cream egg with three dots. Only this, nothing behind it."
+  },
+  {
+   "name": "egg.1",
+   "file": "assets/img/egg-1.png",
+   "size": [
+    50,
+    60
+   ],
+   "transparent": true,
+   "prompt": "The same egg, pale blue. Only this, nothing behind it.",
+   "ref": "egg.0",
+   "refUse": "same"
+  },
+  {
+   "name": "crow.0",
+   "file": "assets/img/crow-0.png",
+   "size": [
+    120,
+    100
+   ],
+   "transparent": true,
+   "prompt": "A dark blue crow flying to the right, wings up. Only this, nothing behind it."
+  },
+  {
+   "name": "crow.1",
+   "file": "assets/img/crow-1.png",
+   "size": [
+    120,
+    100
+   ],
+   "transparent": true,
+   "prompt": "The same crow, wings down. Only this, nothing behind it.",
+   "ref": "crow.0",
+   "refUse": "same"
+  },
+  {
+   "name": "young.0",
+   "file": "assets/img/young-0.png",
+   "size": [
+    120,
+    110
+   ],
+   "transparent": true,
+   "prompt": "A young stork with a dark beak flying to the right, wings up. Only this, nothing behind it."
+  },
+  {
+   "name": "young.1",
+   "file": "assets/img/young-1.png",
+   "size": [
+    120,
+    110
+   ],
+   "transparent": true,
+   "prompt": "The same young stork, wings down. Only this, nothing behind it.",
+   "ref": "young.0",
+   "refUse": "same"
+  },
+  {
+   "name": "sun",
+   "file": "assets/img/sun.png",
+   "size": [
+    90,
+    90
+   ],
+   "transparent": true,
+   "prompt": "A golden sun with twelve rays. Only this, nothing behind it."
+  },
+  {
+   "name": "cloud",
+   "file": "assets/img/cloud.png",
+   "size": [
+    120,
+    70
+   ],
+   "transparent": true,
+   "prompt": "A grey-blue rain cloud. Only this, nothing behind it."
+  },
+  {
+   "name": "rain",
+   "file": "assets/img/rain.png",
+   "size": [
+    24,
+    50
+   ],
+   "transparent": true,
+   "prompt": "One thin rain stroke. Only this, nothing behind it."
+  },
+  {
+   "name": "wind",
+   "file": "assets/img/wind.png",
+   "size": [
+    150,
+    50
+   ],
+   "transparent": true,
+   "prompt": "Three long thin strokes of wind. Only this, nothing behind it."
+  },
+  {
+   "name": "feather",
+   "file": "assets/img/feather.png",
+   "size": [
+    44,
+    64
+   ],
+   "transparent": true,
+   "prompt": "One pale blue feather. Only this, nothing behind it."
+  },
+  {
+   "name": "crop",
+   "file": "assets/img/crop.png",
+   "size": [
+    90,
+    90
+   ],
+   "transparent": true,
+   "prompt": "The head and full round throat of a stork with fish in it. Only this, nothing behind it."
+  },
+  {
+   "name": "wing",
+   "file": "assets/img/wing.png",
+   "size": [
+    90,
+    80
+   ],
+   "transparent": true,
+   "prompt": "One long white wing with a black tip. Only this, nothing behind it."
+  },
+  {
+   "name": "down",
+   "file": "assets/img/down.png",
+   "size": [
+    80,
+    76
+   ],
+   "transparent": true,
+   "prompt": "Four balls of white down. Only this, nothing behind it."
+  },
+  {
+   "name": "plate",
+   "file": "assets/img/plate.png",
+   "size": [
+    90,
+    60
+   ],
+   "transparent": true,
+   "prompt": "A golden name plate on a string with three ovals. Only this, nothing behind it."
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    64,
+    84
+   ],
+   "transparent": true,
+   "prompt": "A cream pointing hand, finger up. Only this, nothing behind it."
+  },
+  {
+   "name": "alert",
+   "file": "assets/img/alert.png",
+   "size": [
+    44,
+    60
+   ],
+   "transparent": true,
+   "prompt": "A red disc with a cream exclamation mark. Only this, nothing behind it."
+  },
+  {
+   "name": "lock",
+   "file": "assets/img/lock.png",
+   "size": [
+    50,
+    56
+   ],
+   "transparent": true,
+   "prompt": "A small padlock. Only this, nothing behind it."
+  },
+  {
+   "name": "ring",
+   "file": "assets/img/ring.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "prompt": "A thin cream ring. Only this, nothing behind it."
+  },
+  {
+   "name": "smoke",
+   "file": "assets/img/smoke.png",
+   "size": [
+    90,
+    80
+   ],
+   "transparent": true,
+   "prompt": "A puff of grey smoke. Only this, nothing behind it."
+  },
+  {
+   "name": "heart",
+   "file": "assets/img/heart.png",
+   "size": [
+    44,
+    42
+   ],
+   "transparent": true,
+   "prompt": "A red heart. Only this, nothing behind it."
+  },
+  {
+   "name": "frame",
+   "file": "assets/img/frame.png",
+   "size": [
+    230,
+    170
+   ],
+   "transparent": true,
+   "prompt": "An empty instant photo with a white frame. Only this, nothing behind it."
+  },
+  {
+   "name": "ke",
+   "file": "assets/img/ke.png",
+   "size": [
+    190,
+    200
+   ],
+   "transparent": true,
+   "prompt": "Portrait to the chest of old Ke, chimney sweep: white moustache, dark flat cap, blue jacket, red neckerchief, soot on the cheek, smiling with shut eyes. Only this, nothing behind it."
+  },
+  {
+   "name": "eye",
+   "file": "assets/img/eye.png",
+   "size": [
+    56,
+    40
+   ],
+   "transparent": true,
+   "prompt": "One open eye. Only this, nothing behind it."
+  },
+  {
+   "name": "chimney.0",
+   "file": "assets/img/chimney-0.png",
+   "size": [
+    440,
+    420
+   ],
+   "transparent": true,
+   "prompt": "The roof of a bakery with a red roof and a loaf on the tiles, seen flat from in front, one large chimney in the middle, its flat top empty for a nest. Only this, nothing behind it."
+  },
+  {
+   "name": "chimney.1",
+   "file": "assets/img/chimney-1.png",
+   "size": [
+    440,
+    420
+   ],
+   "transparent": true,
+   "prompt": "The roof of a school with round windows and a small bell tower, seen flat from in front, one large chimney in the middle, its flat top empty for a nest. Only this, nothing behind it."
+  },
+  {
+   "name": "chimney.2",
+   "file": "assets/img/chimney-2.png",
+   "size": [
+    440,
+    420
+   ],
+   "transparent": true,
+   "prompt": "The roof of a white house with a blue roof beside a red and white lighthouse, seen flat from in front, one large chimney in the middle, its flat top empty for a nest. Only this, nothing behind it."
+  },
+  {
+   "name": "chimney.3",
+   "file": "assets/img/chimney-3.png",
+   "size": [
+    440,
+    420
+   ],
+   "transparent": true,
+   "prompt": "The roof of a mill house with a brown roof, seen flat from in front, one large chimney in the middle, its flat top empty for a nest. Only this, nothing behind it."
+  },
+  {
+   "name": "chimney.4",
+   "file": "assets/img/chimney-4.png",
+   "size": [
+    440,
+    420
+   ],
+   "transparent": true,
+   "prompt": "The roof of an old manor with a purple roof and two small gables, seen flat from in front, one large chimney in the middle, its flat top empty for a nest. Only this, nothing behind it."
+  },
+  {
+   "name": "kid.0",
+   "file": "assets/img/kid-0.png",
+   "size": [
+    170,
+    140
+   ],
+   "transparent": true,
+   "prompt": "A grown young stork sitting, looking right, sitting in a bread basket. Only this, nothing behind it."
+  },
+  {
+   "name": "kid.1",
+   "file": "assets/img/kid-1.png",
+   "size": [
+    170,
+    140
+   ],
+   "transparent": true,
+   "prompt": "A grown young stork sitting, looking right, holding a green pod in its beak. Only this, nothing behind it."
+  },
+  {
+   "name": "kid.2",
+   "file": "assets/img/kid-2.png",
+   "size": [
+    170,
+    140
+   ],
+   "transparent": true,
+   "prompt": "A grown young stork sitting, looking right, with three golden beads. Only this, nothing behind it."
+  },
+  {
+   "name": "kid.3",
+   "file": "assets/img/kid-3.png",
+   "size": [
+    170,
+    140
+   ],
+   "transparent": true,
+   "prompt": "A grown young stork sitting, looking right, with a piece of chalk. Only this, nothing behind it."
+  },
+  {
+   "name": "kid.4",
+   "file": "assets/img/kid-4.png",
+   "size": [
+    170,
+    140
+   ],
+   "transparent": true,
+   "prompt": "A grown young stork sitting, looking right, with a small golden bell. Only this, nothing behind it."
+  },
+  {
+   "name": "kid.5",
+   "file": "assets/img/kid-5.png",
+   "size": [
+    170,
+    140
+   ],
+   "transparent": true,
+   "prompt": "A grown young stork sitting, looking right, beside a clock. Only this, nothing behind it."
+  },
+  {
+   "name": "kid.6",
+   "file": "assets/img/kid-6.png",
+   "size": [
+    170,
+    140
+   ],
+   "transparent": true,
+   "prompt": "A grown young stork sitting, looking right, on two waves. Only this, nothing behind it."
+  },
+  {
+   "name": "kid.7",
+   "file": "assets/img/kid-7.png",
+   "size": [
+    170,
+    140
+   ],
+   "transparent": true,
+   "prompt": "A grown young stork sitting, looking right, with a pink shell. Only this, nothing behind it."
+  },
+  {
+   "name": "kid.8",
+   "file": "assets/img/kid-8.png",
+   "size": [
+    170,
+    140
+   ],
+   "transparent": true,
+   "prompt": "A grown young stork sitting, looking right, with a small lamp. Only this, nothing behind it."
+  },
+  {
+   "name": "kid.9",
+   "file": "assets/img/kid-9.png",
+   "size": [
+    170,
+    140
+   ],
+   "transparent": true,
+   "prompt": "A grown young stork sitting, looking right, between ears of wheat. Only this, nothing behind it."
+  },
+  {
+   "name": "kid.10",
+   "file": "assets/img/kid-10.png",
+   "size": [
+    170,
+    140
+   ],
+   "transparent": true,
+   "prompt": "A grown young stork sitting, looking right, with a spiral over its head. Only this, nothing behind it."
+  },
+  {
+   "name": "kid.11",
+   "file": "assets/img/kid-11.png",
+   "size": [
+    170,
+    140
+   ],
+   "transparent": true,
+   "prompt": "A grown young stork sitting, looking right, all white, no black feathers, dusted with flour. Only this, nothing behind it."
+  },
+  {
+   "name": "kid.12",
+   "file": "assets/img/kid-12.png",
+   "size": [
+    170,
+    140
+   ],
+   "transparent": true,
+   "prompt": "A grown young stork sitting, looking right, with an arrow to the right. Only this, nothing behind it."
+  },
+  {
+   "name": "kid.13",
+   "file": "assets/img/kid-13.png",
+   "size": [
+    170,
+    140
+   ],
+   "transparent": true,
+   "prompt": "A grown young stork sitting, looking right, with an arrow to the left. Only this, nothing behind it."
+  },
+  {
+   "name": "kid.14",
+   "file": "assets/img/kid-14.png",
+   "size": [
+    170,
+    140
+   ],
+   "transparent": true,
+   "prompt": "A grown young stork sitting, looking right, on top of a chimney. Only this, nothing behind it."
+  },
+  {
+   "name": "arc.0",
+   "file": "assets/img/arc-0.png",
+   "size": [
+    96,
+    54
+   ],
+   "transparent": true,
+   "prompt": "A small arc gauge like a rainbow, 0 of ten parts filled from the left in orange, dark outline. Only this, nothing behind it."
+  },
+  {
+   "name": "arc.1",
+   "file": "assets/img/arc-1.png",
+   "size": [
+    96,
+    54
+   ],
+   "transparent": true,
+   "prompt": "The same gauge with 1 of ten parts filled in orange. Only this, nothing behind it.",
+   "ref": "arc.0",
+   "refUse": "same"
+  },
+  {
+   "name": "arc.2",
+   "file": "assets/img/arc-2.png",
+   "size": [
+    96,
+    54
+   ],
+   "transparent": true,
+   "prompt": "The same gauge with 2 of ten parts filled in orange. Only this, nothing behind it.",
+   "ref": "arc.0",
+   "refUse": "same"
+  },
+  {
+   "name": "arc.3",
+   "file": "assets/img/arc-3.png",
+   "size": [
+    96,
+    54
+   ],
+   "transparent": true,
+   "prompt": "The same gauge with 3 of ten parts filled in orange. Only this, nothing behind it.",
+   "ref": "arc.0",
+   "refUse": "same"
+  },
+  {
+   "name": "arc.4",
+   "file": "assets/img/arc-4.png",
+   "size": [
+    96,
+    54
+   ],
+   "transparent": true,
+   "prompt": "A small arc gauge like a rainbow, 4 of ten parts filled from the left in green, dark outline. Only this, nothing behind it."
+  },
+  {
+   "name": "arc.5",
+   "file": "assets/img/arc-5.png",
+   "size": [
+    96,
+    54
+   ],
+   "transparent": true,
+   "prompt": "The same gauge with 5 of ten parts filled in green. Only this, nothing behind it.",
+   "ref": "arc.4",
+   "refUse": "same"
+  },
+  {
+   "name": "arc.6",
+   "file": "assets/img/arc-6.png",
+   "size": [
+    96,
+    54
+   ],
+   "transparent": true,
+   "prompt": "The same gauge with 6 of ten parts filled in green. Only this, nothing behind it.",
+   "ref": "arc.4",
+   "refUse": "same"
+  },
+  {
+   "name": "arc.7",
+   "file": "assets/img/arc-7.png",
+   "size": [
+    96,
+    54
+   ],
+   "transparent": true,
+   "prompt": "The same gauge with 7 of ten parts filled in green. Only this, nothing behind it.",
+   "ref": "arc.4",
+   "refUse": "same"
+  },
+  {
+   "name": "arc.8",
+   "file": "assets/img/arc-8.png",
+   "size": [
+    96,
+    54
+   ],
+   "transparent": true,
+   "prompt": "The same gauge with 8 of ten parts filled in green. Only this, nothing behind it.",
+   "ref": "arc.4",
+   "refUse": "same"
+  },
+  {
+   "name": "arc.9",
+   "file": "assets/img/arc-9.png",
+   "size": [
+    96,
+    54
+   ],
+   "transparent": true,
+   "prompt": "The same gauge with 9 of ten parts filled in green. Only this, nothing behind it.",
+   "ref": "arc.4",
+   "refUse": "same"
+  },
+  {
+   "name": "arc.10",
+   "file": "assets/img/arc-10.png",
+   "size": [
+    96,
+    54
+   ],
+   "transparent": true,
+   "prompt": "The same gauge with 10 of ten parts filled in green. Only this, nothing behind it.",
+   "ref": "arc.4",
+   "refUse": "same"
+  },
+  {
+   "name": "tree.0",
+   "file": "assets/img/tree-0.png",
+   "size": [
+    150,
+    190
+   ],
+   "transparent": true,
+   "prompt": "A round leafy tree seen flat from the side. Only this, nothing behind it."
+  },
+  {
+   "name": "tree.1",
+   "file": "assets/img/tree-1.png",
+   "size": [
+    150,
+    190
+   ],
+   "transparent": true,
+   "prompt": "A tall cypress seen flat from the side. Only this, nothing behind it."
+  },
+  {
+   "name": "tree.2",
+   "file": "assets/img/tree-2.png",
+   "size": [
+    150,
+    190
+   ],
+   "transparent": true,
+   "prompt": "An oval light green tree seen flat from the side. Only this, nothing behind it."
+  },
+  {
+   "name": "house.0",
+   "file": "assets/img/house-0.png",
+   "size": [
+    170,
+    170
+   ],
+   "transparent": true,
+   "prompt": "A small village house from in front, red roof and cream wall, two windows and a door. Only this, nothing behind it."
+  },
+  {
+   "name": "house.1",
+   "file": "assets/img/house-1.png",
+   "size": [
+    170,
+    170
+   ],
+   "transparent": true,
+   "prompt": "A small village house from in front, blue roof and white wall, two windows and a door. Only this, nothing behind it."
+  },
+  {
+   "name": "house.2",
+   "file": "assets/img/house-2.png",
+   "size": [
+    170,
+    170
+   ],
+   "transparent": true,
+   "prompt": "A small village house from in front, brown red roof and peach wall, two windows and a door. Only this, nothing behind it."
+  },
+  {
+   "name": "land.ditch",
+   "file": "assets/img/land-ditch.png",
+   "size": [
+    960,
+    210
+   ],
+   "transparent": true,
+   "prompt": "A long strip of land seen from the side for scrolling, both ends join: a narrow brook with reeds. Clear above the edge of the grass. Only this, nothing behind it."
+  },
+  {
+   "name": "land.meadow",
+   "file": "assets/img/land-meadow.png",
+   "size": [
+    960,
+    210
+   ],
+   "transparent": true,
+   "prompt": "A long strip of land seen from the side for scrolling, both ends join: a flowering meadow. Clear above the edge of the grass. Only this, nothing behind it."
+  },
+  {
+   "name": "land.bend",
+   "file": "assets/img/land-bend.png",
+   "size": [
+    960,
+    210
+   ],
+   "transparent": true,
+   "prompt": "A long strip of land seen from the side for scrolling, both ends join: a river between reeds. Clear above the edge of the grass. Only this, nothing behind it."
+  },
+  {
+   "name": "land.lake",
+   "file": "assets/img/land-lake.png",
+   "size": [
+    960,
+    210
+   ],
+   "transparent": true,
+   "prompt": "A long strip of land seen from the side for scrolling, both ends join: the shore of a wide lake. Clear above the edge of the grass. Only this, nothing behind it."
+  },
+  {
+   "name": "sky.fair",
+   "file": "assets/img/sky-fair.png",
+   "size": [
+    1720,
+    960
+   ],
+   "transparent": false,
+   "prompt": "Background: sky in flat bands and two rows of soft hills, a clear blue day. No houses, no people."
+  },
+  {
+   "name": "side.fair",
+   "file": "assets/img/side-fair.png",
+   "size": [
+    800,
+    960
+   ],
+   "transparent": true,
+   "prompt": "The same weather as a panel for the left part of the screen: sky in bands, one hill, its right edge a wavy cream wax line, clear beyond it. Only this, nothing behind it.",
+   "ref": "sky.fair",
+   "refUse": "same"
+  },
+  {
+   "name": "sky.hot",
+   "file": "assets/img/sky-hot.png",
+   "size": [
+    1720,
+    960
+   ],
+   "transparent": false,
+   "prompt": "Background: sky in flat bands and two rows of soft hills, blazing golden heat. No houses, no people."
+  },
+  {
+   "name": "side.hot",
+   "file": "assets/img/side-hot.png",
+   "size": [
+    800,
+    960
+   ],
+   "transparent": true,
+   "prompt": "The same weather as a panel for the left part of the screen: sky in bands, one hill, its right edge a wavy cream wax line, clear beyond it. Only this, nothing behind it.",
+   "ref": "sky.hot",
+   "refUse": "same"
+  },
+  {
+   "name": "sky.wind",
+   "file": "assets/img/sky-wind.png",
+   "size": [
+    1720,
+    960
+   ],
+   "transparent": false,
+   "prompt": "Background: sky in flat bands and two rows of soft hills, a windy grey-blue day. No houses, no people."
+  },
+  {
+   "name": "side.wind",
+   "file": "assets/img/side-wind.png",
+   "size": [
+    800,
+    960
+   ],
+   "transparent": true,
+   "prompt": "The same weather as a panel for the left part of the screen: sky in bands, one hill, its right edge a wavy cream wax line, clear beyond it. Only this, nothing behind it.",
+   "ref": "sky.wind",
+   "refUse": "same"
+  },
+  {
+   "name": "sky.rain",
+   "file": "assets/img/sky-rain.png",
+   "size": [
+    1720,
+    960
+   ],
+   "transparent": false,
+   "prompt": "Background: sky in flat bands and two rows of soft hills, a dull rainy day. No houses, no people."
+  },
+  {
+   "name": "side.rain",
+   "file": "assets/img/side-rain.png",
+   "size": [
+    800,
+    960
+   ],
+   "transparent": true,
+   "prompt": "The same weather as a panel for the left part of the screen: sky in bands, one hill, its right edge a wavy cream wax line, clear beyond it. Only this, nothing behind it.",
+   "ref": "sky.rain",
+   "refUse": "same"
+  },
+  {
+   "name": "sky.fog",
+   "file": "assets/img/sky-fog.png",
+   "size": [
+    1720,
+    960
+   ],
+   "transparent": false,
+   "prompt": "Background: sky in flat bands and two rows of soft hills, pale fog. No houses, no people."
+  },
+  {
+   "name": "side.fog",
+   "file": "assets/img/side-fog.png",
+   "size": [
+    800,
+    960
+   ],
+   "transparent": true,
+   "prompt": "The same weather as a panel for the left part of the screen: sky in bands, one hill, its right edge a wavy cream wax line, clear beyond it. Only this, nothing behind it.",
+   "ref": "sky.fog",
+   "refUse": "same"
+  },
+  {
+   "name": "sky.storm",
+   "file": "assets/img/sky-storm.png",
+   "size": [
+    1720,
+    960
+   ],
+   "transparent": false,
+   "prompt": "Background: sky in flat bands and two rows of soft hills, violet sky before a thunderstorm. No houses, no people."
+  },
+  {
+   "name": "side.storm",
+   "file": "assets/img/side-storm.png",
+   "size": [
+    800,
+    960
+   ],
+   "transparent": true,
+   "prompt": "The same weather as a panel for the left part of the screen: sky in bands, one hill, its right edge a wavy cream wax line, clear beyond it. Only this, nothing behind it.",
+   "ref": "sky.storm",
+   "refUse": "same"
+  },
+  {
+   "name": "sky.dusk",
+   "file": "assets/img/sky-dusk.png",
+   "size": [
+    1720,
+    960
+   ],
+   "transparent": false,
+   "prompt": "Background: sky in flat bands and two rows of soft hills, orange dusk. No houses, no people."
+  },
+  {
+   "name": "side.dusk",
+   "file": "assets/img/side-dusk.png",
+   "size": [
+    800,
+    960
+   ],
+   "transparent": true,
+   "prompt": "The same weather as a panel for the left part of the screen: sky in bands, one hill, its right edge a wavy cream wax line, clear beyond it. Only this, nothing behind it.",
+   "ref": "sky.dusk",
+   "refUse": "same"
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "Wide cover: a big stick nest on a red brick chimney at the left, a white stork with a red scarf sitting on three grey chicks, looking up. From the right a second stork with a yellow scarf comes flying home with a teal fish in its red beak. Blue banded sky, green hills, a small village below. Batik. Calm upper third."
+  }
+ ]
+}
