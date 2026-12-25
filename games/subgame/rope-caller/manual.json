@@ -1,0 +1,98 @@
+{
+ "en": {
+  "goal": "You are the caller. Shout at the moment the other eight breathe in, and bring the red ribbon 60 centimetres over. Best of three.",
+  "steps": [
+   "Watch their shoulders. When they rise, shout.",
+   "Every shout costs your team a breath. With no breath left, hardly anybody answers.",
+   "Badges, for winning and for losing, make your eight stronger.",
+   "Twelve teams, each with a trick of its own."
+  ],
+  "controls": [
+   {
+    "input": "Tap, Space or A",
+    "does": "Shout"
+   },
+   {
+    "input": "Slide down and hold, down arrow, stick down",
+    "does": "Dig in: less is pulled away, breath comes back slower"
+   },
+   {
+    "input": "F and S; J and K",
+    "does": "Two callers: shout and strain"
+   },
+   {
+    "input": "Esc, P or the II button",
+    "does": "Pause"
+   }
+  ],
+  "tips": [
+   "Before a pretended breath the last one in their row looks at you.",
+   "In fog, listen.",
+   "On sand, leave a second between two shouts."
+  ]
+ },
+ "ja": {
+  "goal": "きみは声をかける役。相手の八人が息を吸ったときに声を出して、赤い布を六十センチよせます。三回のうち二回で勝ち。",
+  "steps": [
+   "相手の肩を見ます。あがったら、声。",
+   "声を出すたび、味方の息がへります。息がないと、こたえる人もいません。",
+   "勝っても負けても、バッジがもらえます。八人をきたえましょう。",
+   "相手は十二組。どの組にも、くせがあります。"
+  ],
+  "controls": [
+   {
+    "input": "タップ、スペース、A",
+    "does": "声を出す"
+   },
+   {
+    "input": "下へすべらせて押さえる、↓、スティック下",
+    "does": "ふんばる。引かれにくいけれど、息のもどりはおそい"
+   },
+   {
+    "input": "FとS、JとK",
+    "does": "ふたりで勝負：声と、こらえる"
+   },
+   {
+    "input": "Esc、P、IIボタン",
+    "does": "ひとやすみ"
+   }
+  ],
+  "tips": [
+   "息を吸うふりの前に、いちばんうしろの人がこっちを見ます。",
+   "霧の中では、耳で。",
+   "砂地では、声と声のあいだを一秒あけて。"
+  ]
+ },
+ "zh": {
+  "goal": "你是喊号子的人。趁对面八个人吸气的那一下喊，把红布拉过来 60 厘米。三局两胜。",
+  "steps": [
+   "盯着对面的肩膀，一抬就喊。",
+   "喊一声用掉自己人一口气，没气的时候喊了也没几个人应。",
+   "输赢都有徽章，拿去让八个人练一练。",
+   "一共十二支队，每队有一手自己的花样。"
+  ],
+  "controls": [
+   {
+    "input": "点一下、空格、手柄 A",
+    "does": "喊"
+   },
+   {
+    "input": "往下滑并按住、↓、摇杆往下",
+    "does": "坐稳：被拉走得少，回气也慢"
+   },
+   {
+    "input": "F 和 S，J 和 K",
+    "does": "两人对喊：喊、憋气"
+   },
+   {
+    "input": "Esc、P、II 按钮",
+    "does": "歇一会儿"
+   }
+  ],
+  "tips": [
+   "假装换气以前，队尾那个会先瞄你一眼。",
+   "起雾了就用耳朵听。",
+   "沙地上两声之间隔一秒。"
+  ]
+ }
+}

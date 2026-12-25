@@ -1,0 +1,243 @@
+{
+ "title": "The Rope Caller",
+ "zh": "号子手",
+ "game": "rope-caller",
+ "mood": "A village fair in the afternoon. Real voices, near and rough; everything else a little further away. While the rope is tight the music is silent.",
+ "files": [
+  {
+   "name": "tap",
+   "file": "assets/sfx/tap.wav",
+   "seconds": 0.07,
+   "heard": "every button",
+   "prompt": "A finger on cardboard, tiny.",
+   "zh": "按一下"
+  },
+  {
+   "name": "no",
+   "file": "assets/sfx/no.wav",
+   "seconds": 0.16,
+   "heard": "now and then",
+   "prompt": "Not yet: short, dull, kind.",
+   "zh": "还不行"
+  },
+  {
+   "name": "page",
+   "file": "assets/sfx/page.wav",
+   "seconds": 0.28,
+   "heard": "seldom",
+   "prompt": "A card is turned.",
+   "zh": "翻一页"
+  },
+  {
+   "name": "lead0",
+   "file": "assets/sfx/lead0.wav",
+   "seconds": 0.6,
+   "heard": "very often, English",
+   "prompt": "One warm rough voice calls \"Heave!\". Starts at once, no silence in front.",
+   "zh": "英语领号"
+  },
+  {
+   "name": "lead1",
+   "file": "assets/sfx/lead1.wav",
+   "seconds": 0.75,
+   "heard": "very often, Japanese",
+   "prompt": "The same voice calls \"Yoisho!\". Starts at once.",
+   "zh": "日语领号"
+  },
+  {
+   "name": "lead2",
+   "file": "assets/sfx/lead2.wav",
+   "seconds": 0.5,
+   "heard": "very often, Chinese",
+   "prompt": "The same voice calls \"Hei!\". Starts at once.",
+   "zh": "中文领号"
+  },
+  {
+   "name": "ho8",
+   "file": "assets/sfx/ho8.wav",
+   "seconds": 0.8,
+   "heard": "very often",
+   "prompt": "Eight people answer together, \"ho!\", deep and full. The most satisfying sound of the game.",
+   "zh": "八个人应声"
+  },
+  {
+   "name": "ho5",
+   "file": "assets/sfx/ho5.wav",
+   "seconds": 0.8,
+   "heard": "often",
+   "prompt": "The same answer with five, a bit short of breath.",
+   "zh": "五个人应声"
+  },
+  {
+   "name": "ho2",
+   "file": "assets/sfx/ho2.wav",
+   "seconds": 0.8,
+   "heard": "often",
+   "prompt": "Only two answer, thin and tired.",
+   "zh": "只剩两人应"
+  },
+  {
+   "name": "other",
+   "file": "assets/sfx/other.wav",
+   "seconds": 0.4,
+   "heard": "often against one team",
+   "prompt": "Another caller on the far side, \"ha!\", a different voice.",
+   "zh": "对面的号子手"
+  },
+  {
+   "name": "in",
+   "file": "assets/sfx/in.wav",
+   "seconds": 1.5,
+   "heard": "very often",
+   "prompt": "Eight people breathe in, swelling. It must be clear with shut eyes: in the fog it is the only sign.",
+   "zh": "对面吸气，雾里全靠它"
+  },
+  {
+   "name": "tug",
+   "file": "assets/sfx/tug.wav",
+   "seconds": 0.7,
+   "heard": "very often",
+   "prompt": "Eight people groan and pull.",
+   "zh": "对面使劲"
+  },
+  {
+   "name": "thud",
+   "file": "assets/sfx/thud.wav",
+   "seconds": 0.6,
+   "heard": "often",
+   "prompt": "Sixteen boots slide in mud, heavy.",
+   "zh": "拉过来一截"
+  },
+  {
+   "name": "slide",
+   "file": "assets/sfx/slide.wav",
+   "seconds": 0.4,
+   "heard": "often on sand",
+   "prompt": "Feet slip on sand.",
+   "zh": "打滑"
+  },
+  {
+   "name": "glance",
+   "file": "assets/sfx/glance.wav",
+   "seconds": 0.4,
+   "heard": "often",
+   "prompt": "A tiny gleam: somebody looks over.",
+   "zh": "队尾瞄一眼"
+  },
+  {
+   "name": "stamp",
+   "file": "assets/sfx/stamp.wav",
+   "seconds": 0.4,
+   "heard": "often in the last match",
+   "prompt": "One boot on the ground.",
+   "zh": "跺脚"
+  },
+  {
+   "name": "bell",
+   "file": "assets/sfx/bell.wav",
+   "seconds": 2.4,
+   "heard": "seldom",
+   "prompt": "A school bell, three times: time is up.",
+   "zh": "时间到"
+  },
+  {
+   "name": "whistle",
+   "file": "assets/sfx/whistle.wav",
+   "seconds": 0.55,
+   "heard": "every round",
+   "prompt": "A referee's whistle, not sharp.",
+   "zh": "哨子"
+  },
+  {
+   "name": "cheer",
+   "file": "assets/sfx/cheer.wav",
+   "seconds": 1.8,
+   "heard": "every round",
+   "prompt": "A small village cheers and claps.",
+   "zh": "叫好"
+  },
+  {
+   "name": "aww",
+   "file": "assets/sfx/aww.wav",
+   "seconds": 1.4,
+   "heard": "every lost round",
+   "prompt": "The same people, disappointed but friendly.",
+   "zh": "可惜"
+  },
+  {
+   "name": "fall",
+   "file": "assets/sfx/fall.wav",
+   "seconds": 0.9,
+   "heard": "every round",
+   "prompt": "Eight people sit down on the ground one after the other.",
+   "zh": "八个人坐倒"
+  },
+  {
+   "name": "sack",
+   "file": "assets/sfx/sack.wav",
+   "seconds": 0.7,
+   "heard": "often",
+   "prompt": "A sack of flour is lifted and set down.",
+   "zh": "扛面粉"
+  },
+  {
+   "name": "blow",
+   "file": "assets/sfx/blow.wav",
+   "seconds": 0.9,
+   "heard": "often",
+   "prompt": "Somebody blows up a balloon in two breaths.",
+   "zh": "吹气球"
+  },
+  {
+   "name": "skip",
+   "file": "assets/sfx/skip.wav",
+   "seconds": 0.95,
+   "heard": "often",
+   "prompt": "Three turns of a skipping rope.",
+   "zh": "跳绳"
+  },
+  {
+   "name": "creak1",
+   "file": "assets/sfx/creak1.wav",
+   "seconds": 1.4,
+   "heard": "once",
+   "prompt": "An old rope is hung up.",
+   "zh": "挂上旧绳子"
+  },
+  {
+   "name": "end",
+   "file": "assets/sfx/end.wav",
+   "seconds": 3,
+   "heard": "once",
+   "prompt": "The village band, one long bright chord built up.",
+   "zh": "结尾"
+  },
+  {
+   "name": "creak",
+   "file": "assets/sfx/creak.wav",
+   "seconds": 4,
+   "heard": "loops during a match",
+   "prompt": "A rope under strain creaks and ticks. A loop without a gap.",
+   "zh": "绳子吱吱响，循环"
+  },
+  {
+   "name": "crowd",
+   "file": "assets/sfx/crowd.wav",
+   "seconds": 6,
+   "heard": "loops during a match",
+   "prompt": "A village murmurs far behind. A loop without a gap.",
+   "zh": "人声，循环"
+  }
+ ],
+ "music": [
+  {
+   "name": "band",
+   "file": "assets/bgm/band.mp3",
+   "seconds": 9,
+   "bpm": 112,
+   "prompt": "A small village band somewhere behind the houses, a jolly march, not quite together. Comes back to its beginning without a gap.",
+   "zh": "远处的小乐队"
+  }
+ ],
+ "note": "All computed now by sound/make.py."
+}

@@ -1,0 +1,8 @@
+{
+ "title": {"from": "titan", "to": "fonts/title.ttf", "files": ["words.ts"]},
+ "title-ja": {"from": "delagothic", "to": "fonts/title-ja.ttf", "files": ["words.ts"]},
+ "title-zh": {"from": "zcoolhuangyou", "to": "fonts/title-zh.ttf", "files": ["words.ts"]},
+ "text": {"from": "notosansjp", "weight": 700, "to": "fonts/text.ttf"},
+ "text-zh": {"from": "notosanssc", "weight": 700, "to": "fonts/text-zh.ttf"},
+ "text-en": {"from": "fredoka", "weight": 600, "to": "fonts/text-en.ttf"}
+}

@@ -1,0 +1,2 @@
+// Sounds are computed by sound/make.py. What each one is for stands in art-tool/sound/briefs/rope-caller.json.
+export const SOUNDS: Record<string, string> = Object.fromEntries(['tap', 'no', 'page', 'lead0', 'lead1', 'lead2', 'ho2', 'ho5', 'ho8', 'other', 'in', 'tug', 'thud', 'slide', 'glance', 'stamp', 'bell', 'whistle', 'cheer', 'aww', 'fall', 'sack', 'blow', 'skip', 'creak1', 'end', 'creak', 'crowd', 'band'].map((n) => [n, `sfx/${n}.wav`]));
