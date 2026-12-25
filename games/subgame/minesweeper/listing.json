@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Minesweeper",
+    "ja": "マインスイーパー",
+    "zh": "扫雷"
+  },
+  "blurb": {
+    "en": "The pure classic: open every safe cell by logic, with boards that never need a guess.",
+    "ja": "数字を手がかりに安全なマスを開けていく、おなじみのパズル。運にたよらず、考えて解ける盤面で遊べます。",
+    "zh": "看数字，推雷在哪里，把安全的格子全部翻开。可以只玩不用猜的盘面，每一步都推得出来。"
+  },
+  "about": {
+    "en": "A quiet board, a handful of numbers, and somewhere underneath, the mines. Each number tells you how many mines touch it. Everything else you work out yourself.\n\nThe old annoyance of this puzzle is the last corner, where thinking stops and a coin toss decides. With no-guess boards switched on, the board is laid so that every step can be worked out, and if a very crowded one cannot be, the game says so at the start. The first cell is never a mine and always clears an area. If you are stuck, a hint points at the numbers that prove the next cell, so you learn the reasoning and not just the answer. After a loss, the game tells you whether there was a safe cell you could have found.\n\nChoose Beginner with 9 × 9 cells and 10 mines, Intermediate with 16 × 16 and 40, Expert with 30 × 16 and 99, or set your own size up to 40 × 24. On a phone you can drag and zoom the board and hold a cell to flag it; mouse, keyboard and gamepad work too. Best times, win rate and winning streaks are kept for the three standard boards, and a game you leave is there when you come back. For one player.",
+    "ja": "静かな盤面に、いくつかの数字。その下のどこかに地雷があります。数字が教えてくれるのは、まわり8マスにある地雷の数だけ。あとは自分で考えて、安全なマスを開けていきます。\n\n最後のすみっこで、どちらを開けるか運まかせになる。そんなもやもやをなくすため、「運だめしなしの盤面」を用意しました。オンにすると、どの一手も考えればわかる盤面を選びます。地雷が多すぎて見つからないときは、はじめにお知らせします。1手目に地雷はなく、かならずひろく開きます。行きづまったらヒントを。どの数字から次のマスがわかるのかを示すので、解き方が身につきます。地雷を開けてしまったときは、ほかに安全だとわかるマスがあったかどうかも教えます。\n\n盤面は、9×9に地雷10個の初級、16×16に40個の中級、30×16に99個の上級。最大40×24まで、自分で大きさを決めることもできます。スマートフォンでは盤面を動かして拡大でき、長押しで旗を立てられます。マウス、キーボード、ゲームパッドでも遊べます。初級、中級、上級はベストタイム、クリア率、連勝を記録し、途中でやめた盤面はつづきから遊べます。1人用です。",
+    "zh": "一片安静的格子，几个数字，雷就藏在下面。数字只告诉你一件事：周围八格里有几颗雷。剩下的，全靠自己推。\n\n玩扫雷最憋屈的，是推到最后一个角落，只能闭着眼睛二选一。打开“不用猜的盘面”，每一步就都能推理出来；雷太密、实在排不出这样的盘面时，开局会先告诉你。第一下不会有雷，而且一定会翻开一片。卡住了可以要提示，它会指出是哪几个数字证明了下一格，看懂了，下次自己就会。踩了雷，也会告诉你当时是不是还有别的格子能确定是安全的。\n\n初级 9×9 有 10 颗雷，中级 16×16 有 40 颗，高级 30×16 有 99 颗，也可以自己定大小，最大 40×24。手机上能拖动、放大盘面，长按插旗；鼠标、键盘和手柄也都能玩。初、中、高三级会记下最快用时、胜率和连胜，没扫完的盘面会存着，回来接着扫。单人游戏。"
+  }
+}

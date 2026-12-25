@@ -5,7 +5,7 @@
       "You run by yourself on three lanes. Change lanes, jump and duck to get past what is in the way.",
       "Each hit lets the tide come closer. Three hits in quick succession and it catches you; run clean and it falls back.",
       "Collect lights for points. Lighting a lighthouse gives many points and drives the tide back.",
-      "Three goals are open at a time. Every three goals you complete raise your score multiplier by one, up to ten."
+      "Three goals are open at a time. Every three goals you complete raise your score multiplier by one, up to ten, and it stays for later runs."
     ],
     "controls": [
       {
@@ -36,7 +36,7 @@
       "3つのレーンを自動で走ります。レーンを変え、ジャンプし、くぐって、じゃまな物をよけます。",
       "ぶつかるたびに潮が近づきます。続けて3回ぶつかると追いつかれます。うまく走れば潮は引いていきます。",
       "あかりを取ると得点です。灯台をともすと大きな得点になり、潮も引きます。",
-      "めあては同時に3つ。3つ達成するごとにスコア倍率が1上がります（最大10倍）。"
+      "めあては同時に3つ。3つ達成するごとにスコア倍率が1上がり、次に走るときも残ります（最大10倍）。"
     ],
     "controls": [
       {
@@ -67,7 +67,7 @@
       "人会自己往前跑，路分三条道。换道、跳跃、下滑，避开挡路的东西。",
       "每撞一次，潮水就近一步。短时间里撞三次就会被追上，跑稳了潮水会退回去。",
       "拿到光就得分。点亮灯塔得很多分，还能把潮水赶退。",
-      "同时有三个目标。每完成三个，得分倍率加一，最高十倍。"
+      "同时有三个目标。每完成三个，得分倍率加一，最高十倍，以后每次跑都算数。"
     ],
     "controls": [
       {

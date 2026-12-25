@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Rumble Alley",
+    "ja": "ごろごろレーン",
+    "zh": "轰隆球馆"
+  },
+  "blurb": {
+    "en": "Ten-pin bowling with four animal friends in four alleys. Alone, two to four on one device, or online.",
+    "ja": "アナグマ、ウサギ、クマ、カエルと投げる10本ピンのボウリング。4つのレーンで、1台でもネットでも4人まで。",
+    "zh": "和獾、野兔、熊、蟾蜍一起打保龄球。四间球馆，一个人打，同一台设备或联网最多四个人打。"
+  },
+  "about": {
+    "en": "You step up to the line with a badger, a hare, a bear or a toad, and at the far end stand ten pins. One swipe sends the ball down the lane, and the whole alley rumbles.\n\nThe swipe is the throw. Its direction is your aim, its speed is the speed of the ball, and if you bend it, the ball curves. The pins knock each other over, so a ball just beside the front pin does more than one in the middle, and a split is a puzzle of its own. Scoring is the full ten frames, with strikes, spares and a perfect game at 300.\n\nBowl in a harbour boathouse, an aurora ice cave, among desert night lights or in a morning glasshouse. Go for your own best score, play against one to three members of the club, pass one device round between two to four players, or meet two to four online with a room code. If somebody leaves an online game, the computer bowls on for them.\n\nFingers, keyboard and gamepad all work, and a ranking keeps the best scores.",
+    "ja": "アナグマ、ウサギ、クマ、カエル。好きな仲間をえらんでレーンに立てば、奥には10本のピンが待っています。指でひとはらいすると、ごろごろと音をたてて球がころがっていきます。\n\n投げ方は、指の動きそのままです。向きがねらいになり、速くはらえば速い球に、曲げてはらえば曲がる球になります。ピンはぶつかりあって倒れるので、先頭のピンの真ん中より少し横をねらうのがこつ。離れて残ったスプリットをどう取るかも考えどころです。得点は10フレーム制で、ストライクもスペアも本式に数え、最高は300点です。\n\n場所は、みなとの船小屋、オーロラの氷穴、砂漠の夜あかり、朝の温室の4つ。1人でベストスコアをめざすほか、コンピューター1〜3人との対戦、1台を回して2〜4人、ルーム番号を使ってネットで2〜4人でも遊べます。ネットでだれかが抜けても、CPUが続けて投げてくれます。\n\n指でも、キーボードでも、ゲームパッドでも遊べます。スコアのランキングもあります。",
+    "zh": "从獾、野兔、熊、蟾蜍里挑一个，站到球道前，远处立着十个瓶子。手指向上一划，球轰隆隆地滚了出去。\n\n怎么划，球就怎么走。划的方向就是瞄准的方向，划得快球就快，划得弯球就拐弯。瓶子会互相撞倒，所以别对着最前面那个的正中间，偏一点反而倒得更多；要是剩下两边分开的瓶子，就得好好琢磨怎么收。计分是完整的十格，全倒和补中都照规矩算，一局最高 300 分。\n\n球馆有四间：港口老船屋、极光冰洞、沙漠夜灯、早晨花房。可以一个人冲最高分，可以和一到三个电脑对手比，可以两到四个人轮流用同一台设备，也可以用房间号联网，两到四个人一起打。联网时有人走了，电脑会接着替他打。\n\n手指、键盘、手柄都能玩，得分有排行榜。"
+  }
+}
