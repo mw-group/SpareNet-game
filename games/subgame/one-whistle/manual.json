@@ -1,0 +1,110 @@
+{
+ "en": {
+  "goal": "Bring all the sheep through the gates and into the pen before the time is up. Both dogs hear every whistle.",
+  "steps": [
+   "Push the lever up: the two dogs run close together behind the sheep. Down: they go wide apart.",
+   "Walk up: the dogs come closer, and the sheep walk away from them.",
+   "To turn the flock, let one dog lie down. The other one pushes from its side.",
+   "Go through the marked gates in order, then into the pen."
+  ],
+  "controls": [
+   {
+    "input": "Drag the lever / ↑ ↓ / stick",
+    "does": "dogs together or apart"
+   },
+   {
+    "input": "Tap a dog button / J, L / LB, RB",
+    "does": "that dog lies down or gets up"
+   },
+   {
+    "input": "K / B",
+    "does": "both dogs up"
+   },
+   {
+    "input": "Tap Walk up / hold Space / hold A",
+    "does": "dogs walk up"
+   },
+   {
+    "input": "Hold R / hold Y",
+    "does": "start again"
+   }
+  ],
+  "tips": [
+   "Every new whistle makes the sheep stop and look. Whistle less.",
+   "If the flock breaks, stop walking up. They gather by themselves.",
+   "Black faces are slow and sometimes say no."
+  ]
+ },
+ "ja": {
+  "goal": "時間までに、羊をぜんぶ門に通して、囲いへ入れます。笛は、二匹とも聞いています。",
+  "steps": [
+   "レバーを上へ。二匹が羊のうしろでよります。下へ。左右にひらきます。",
+   "「よれ」で犬が近づき、羊が歩きだします。",
+   "曲げたいときは、一匹をふせさせます。もう一匹が、その側から押します。",
+   "印のある門を順にくぐって、囲いへ。"
+  ],
+  "controls": [
+   {
+    "input": "レバーを動かす／↑↓／スティック",
+    "does": "犬をよせる、ひらく"
+   },
+   {
+    "input": "犬のボタン／J・L／LB・RB",
+    "does": "その犬がふせる、立つ"
+   },
+   {
+    "input": "K／B",
+    "does": "二匹とも立つ"
+   },
+   {
+    "input": "「よれ」をタップ／スペース長押し／A長押し",
+    "does": "犬が近づく"
+   },
+   {
+    "input": "R長押し／Y長押し",
+    "does": "はじめから"
+   }
+  ],
+  "tips": [
+   "笛がかわるたび、羊は止まって見ます。笛は少なめに。",
+   "群れがばらけたら、近づくのをやめましょう。自分で集まります。",
+   "黒い顔の羊は、おそくて、ときどき断ります。"
+  ]
+ },
+ "zh": {
+  "goal": "时间用完以前，把羊全赶过门，再进圈。每一声哨，两只狗都听得见。",
+  "steps": [
+   "推杆往上：两只狗在羊后面靠拢；往下：向两边分开。",
+   "“走近”：狗靠过去，羊就往前走。",
+   "想让羊拐弯，就让一只狗趴下，另一只从它那边推。",
+   "按标记依次过门，最后进圈。"
+  ],
+  "controls": [
+   {
+    "input": "拖推杆／↑ ↓／摇杆",
+    "does": "两只狗合拢或分开"
+   },
+   {
+    "input": "点狗的按钮／J、L／LB、RB",
+    "does": "那只狗趴下或起来"
+   },
+   {
+    "input": "K／B",
+    "does": "两只都起来"
+   },
+   {
+    "input": "点“走近”／按住空格／按住 A",
+    "does": "狗走近"
+   },
+   {
+    "input": "按住 R／按住 Y",
+    "does": "重来"
+   }
+  ],
+  "tips": [
+   "每换一次哨，羊就停下来看，少吹几声更快。",
+   "羊散开时先别走近，它们自己会聚。",
+   "黑脸羊走得慢，有时候会说不。"
+  ]
+ }
+}

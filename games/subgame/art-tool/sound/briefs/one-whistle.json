@@ -1,0 +1,179 @@
+{
+ "title": "Two Dogs, One Whistle",
+ "zh": "一哨两犬",
+ "game": "one-whistle",
+ "mood": "A calm morning meadow with a dry sense of humour. The whistles are the voice of the player: clear, short, each one recognisable with closed eyes. Everything else stays small and outdoors.",
+ "files": [
+  {
+   "name": "tap",
+   "file": "assets/sfx/tap.wav",
+   "seconds": 0.1,
+   "heard": "any button",
+   "prompt": "A small dry click of an enamel button.",
+   "zh": "按钮轻响"
+  },
+  {
+   "name": "no",
+   "file": "assets/sfx/no.wav",
+   "seconds": 0.2,
+   "heard": "something is not possible",
+   "prompt": "A short low dull knock on wood.",
+   "zh": "不行"
+  },
+  {
+   "name": "page",
+   "file": "assets/sfx/page.wav",
+   "seconds": 0.3,
+   "heard": "a page opens",
+   "prompt": "A sheet of thick paper is turned once.",
+   "zh": "翻页"
+  },
+  {
+   "name": "together",
+   "file": "assets/sfx/together.wav",
+   "seconds": 0.5,
+   "heard": "lever up: the dogs run together",
+   "prompt": "A shepherd whistle, one clear call that slides upwards.",
+   "zh": "哨声上滑：合"
+  },
+  {
+   "name": "apart",
+   "file": "assets/sfx/apart.wav",
+   "seconds": 0.5,
+   "heard": "lever down: the dogs go apart",
+   "prompt": "The same whistle, one call that slides downwards.",
+   "zh": "哨声下滑：开"
+  },
+  {
+   "name": "downL",
+   "file": "assets/sfx/downL.wav",
+   "seconds": 0.2,
+   "heard": "left dog lies down",
+   "prompt": "The same whistle, one short low call.",
+   "zh": "左狗趴下"
+  },
+  {
+   "name": "downR",
+   "file": "assets/sfx/downR.wav",
+   "seconds": 0.2,
+   "heard": "right dog lies down",
+   "prompt": "The same whistle, one short high call.",
+   "zh": "右狗趴下"
+  },
+  {
+   "name": "upL",
+   "file": "assets/sfx/upL.wav",
+   "seconds": 0.17,
+   "heard": "left dog up",
+   "prompt": "The same whistle, a very short low call, rising at the end.",
+   "zh": "左狗起来"
+  },
+  {
+   "name": "upR",
+   "file": "assets/sfx/upR.wav",
+   "seconds": 0.17,
+   "heard": "right dog up",
+   "prompt": "The same whistle, a very short high call, rising at the end.",
+   "zh": "右狗起来"
+  },
+  {
+   "name": "walk",
+   "file": "assets/sfx/walk.wav",
+   "seconds": 0.5,
+   "heard": "walk up",
+   "prompt": "The same whistle, two short level calls.",
+   "zh": "走近"
+  },
+  {
+   "name": "baa0",
+   "file": "assets/sfx/baa0.wav",
+   "seconds": 0.8,
+   "heard": "a sheep",
+   "prompt": "One calm bleat of a grown sheep, outdoors, near.",
+   "zh": "羊叫"
+  },
+  {
+   "name": "baa1",
+   "file": "assets/sfx/baa1.wav",
+   "seconds": 0.55,
+   "heard": "the flock falls apart",
+   "prompt": "One short high worried bleat.",
+   "zh": "羊急了"
+  },
+  {
+   "name": "baa2",
+   "file": "assets/sfx/baa2.wav",
+   "seconds": 0.95,
+   "heard": "the black-faced sheep refuses",
+   "prompt": "One deep, slow, offended bleat.",
+   "zh": "黑脸羊不肯"
+  },
+  {
+   "name": "send",
+   "file": "assets/sfx/send.wav",
+   "seconds": 1.3,
+   "heard": "the dogs run off",
+   "prompt": "Two dogs run away through short grass, soft quick paws.",
+   "zh": "狗跑出去"
+  },
+  {
+   "name": "gate",
+   "file": "assets/sfx/gate.wav",
+   "seconds": 0.9,
+   "heard": "a gate is passed",
+   "prompt": "Two small bright bell strokes, the second higher.",
+   "zh": "过门"
+  },
+  {
+   "name": "clap",
+   "file": "assets/sfx/clap.wav",
+   "seconds": 1.9,
+   "heard": "the crowd claps",
+   "prompt": "A small country crowd claps outdoors, dies away.",
+   "zh": "观众拍手"
+  },
+  {
+   "name": "pen",
+   "file": "assets/sfx/pen.wav",
+   "seconds": 0.9,
+   "heard": "the pen shuts",
+   "prompt": "A wooden gate falls shut, an iron latch drops in.",
+   "zh": "圈门关上"
+  },
+  {
+   "name": "accordion",
+   "file": "assets/sfx/accordion.wav",
+   "seconds": 3.5,
+   "heard": "all sheep are in",
+   "prompt": "A short happy closing phrase on an old accordion, ends by itself.",
+   "zh": "手风琴收尾"
+  },
+  {
+   "name": "train",
+   "file": "assets/sfx/train.wav",
+   "seconds": 0.9,
+   "heard": "practice",
+   "prompt": "A short whistle, a dog answers with one happy bark, a small bell.",
+   "zh": "练习"
+  },
+  {
+   "name": "ribbon",
+   "file": "assets/sfx/ribbon.wav",
+   "seconds": 1.3,
+   "heard": "a wish of the judge",
+   "prompt": "Four small bells going up.",
+   "zh": "拿到缎带"
+  }
+ ],
+ "music": [
+  {
+   "name": "meadow",
+   "file": "assets/bgm/meadow.mp3",
+   "seconds": 60,
+   "bpm": 0,
+   "prompt": "Not music: a wide meadow on a summer morning, light wind, a few birds far away, nothing else, seamless loop.",
+   "zh": "草地环境声，可循环"
+  }
+ ],
+ "note": "All computed now by sound/make.py."
+}

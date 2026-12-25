@@ -1,0 +1,1091 @@
+{
+ "game": "one-whistle",
+ "style": "Cloisonné enamel: every shape a small field of deep glossy enamel inside a thin raised golden wire, a little uneven like fired glass, soft light from the upper left. Colours: emerald green, lapis blue, coral red, cream, gold. No text, no figures, no logo. Original design, not resembling any existing character or brand.",
+ "note": "All figures and words are set by the program.",
+ "items": [
+  {
+   "name": "field.0",
+   "file": "assets/img/field-0.png",
+   "size": [
+    1700,
+    960
+   ],
+   "transparent": false,
+   "prompt": "Background, a farm back yard: red roofed white house, round trees. Grass in long gentle bands of green enamel with golden wires between, a narrow strip of sky and far things along the top fifth, the rest open grass without any animal or person. Seen from a low hill, looking away from us."
+  },
+  {
+   "name": "field.1",
+   "file": "assets/img/field-1.png",
+   "size": [
+    1700,
+    960
+   ],
+   "transparent": false,
+   "prompt": "Background, a first meadow with low hedges. Grass in long gentle bands of green enamel with golden wires between, a narrow strip of sky and far things along the top fifth, the rest open grass without any animal or person. Seen from a low hill, looking away from us."
+  },
+  {
+   "name": "field.2",
+   "file": "assets/img/field-2.png",
+   "size": [
+    1700,
+    960
+   ],
+   "transparent": false,
+   "prompt": "Background, a sloping meadow, falling to the left. Grass in long gentle bands of green enamel with golden wires between, a narrow strip of sky and far things along the top fifth, the rest open grass without any animal or person. Seen from a low hill, looking away from us."
+  },
+  {
+   "name": "field.3",
+   "file": "assets/img/field-3.png",
+   "size": [
+    1700,
+    960
+   ],
+   "transparent": false,
+   "prompt": "Background, a wide farm meadow, red roofed house in the distance. Grass in long gentle bands of green enamel with golden wires between, a narrow strip of sky and far things along the top fifth, the rest open grass without any animal or person. Seen from a low hill, looking away from us."
+  },
+  {
+   "name": "field.4",
+   "file": "assets/img/field-4.png",
+   "size": [
+    1700,
+    960
+   ],
+   "transparent": false,
+   "prompt": "Background, a river meadow, blue hills. Grass in long gentle bands of green enamel with golden wires between, a narrow strip of sky and far things along the top fifth, the rest open grass without any animal or person. Seen from a low hill, looking away from us."
+  },
+  {
+   "name": "field.5",
+   "file": "assets/img/field-5.png",
+   "size": [
+    1700,
+    960
+   ],
+   "transparent": false,
+   "prompt": "Background, stony land, two low dry-stone walls running from front to back at the sides. Grass in long gentle bands of green enamel with golden wires between, a narrow strip of sky and far things along the top fifth, the rest open grass without any animal or person. Seen from a low hill, looking away from us."
+  },
+  {
+   "name": "field.6",
+   "file": "assets/img/field-6.png",
+   "size": [
+    1700,
+    960
+   ],
+   "transparent": false,
+   "prompt": "Background, a very wide dry yellow-green field at sunset. Grass in long gentle bands of green enamel with golden wires between, a narrow strip of sky and far things along the top fifth, the rest open grass without any animal or person. Seen from a low hill, looking away from us."
+  },
+  {
+   "name": "field.7",
+   "file": "assets/img/field-7.png",
+   "size": [
+    1700,
+    960
+   ],
+   "transparent": false,
+   "prompt": "Background, a windy hill, white windmill, cold teal grass. Grass in long gentle bands of green enamel with golden wires between, a narrow strip of sky and far things along the top fifth, the rest open grass without any animal or person. Seen from a low hill, looking away from us."
+  },
+  {
+   "name": "field.8",
+   "file": "assets/img/field-8.png",
+   "size": [
+    1700,
+    960
+   ],
+   "transparent": false,
+   "prompt": "Background, the county ground, low stands full of small round spectators, white tents. Grass in long gentle bands of green enamel with golden wires between, a narrow strip of sky and far things along the top fifth, the rest open grass without any animal or person. Seen from a low hill, looking away from us."
+  },
+  {
+   "name": "field.9",
+   "file": "assets/img/field-9.png",
+   "size": [
+    1700,
+    960
+   ],
+   "transparent": false,
+   "prompt": "Background, the final ground at dusk, orange sky, two big stands with blue and red roofs. Grass in long gentle bands of green enamel with golden wires between, a narrow strip of sky and far things along the top fifth, the rest open grass without any animal or person. Seen from a low hill, looking away from us."
+  },
+  {
+   "name": "sheep.0.0",
+   "file": "assets/img/sheep-0-0.png",
+   "size": [
+    96,
+    82
+   ],
+   "transparent": true,
+   "prompt": "One sheep from the side, looking left: walking, first step. Pale face, dark legs, cream wool with golden curls. Only this, nothing behind it."
+  },
+  {
+   "name": "sheep.0.1",
+   "file": "assets/img/sheep-0-1.png",
+   "size": [
+    96,
+    82
+   ],
+   "transparent": true,
+   "prompt": "The same sheep, walking, second step. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "sheep.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "sheep.0.2",
+   "file": "assets/img/sheep-0-2.png",
+   "size": [
+    96,
+    82
+   ],
+   "transparent": true,
+   "prompt": "The same sheep, standing with the head up, looking at us. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "sheep.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "sheep.0.3",
+   "file": "assets/img/sheep-0-3.png",
+   "size": [
+    96,
+    82
+   ],
+   "transparent": true,
+   "prompt": "The same sheep, grazing, head down. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "sheep.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "sheep.1.0",
+   "file": "assets/img/sheep-1-0.png",
+   "size": [
+    96,
+    82
+   ],
+   "transparent": true,
+   "prompt": "One sheep from the side, looking left: walking, first step. Black face and legs, a golden tuft on the head, cream wool with golden curls. Only this, nothing behind it."
+  },
+  {
+   "name": "sheep.1.1",
+   "file": "assets/img/sheep-1-1.png",
+   "size": [
+    96,
+    82
+   ],
+   "transparent": true,
+   "prompt": "The same sheep, walking, second step. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "sheep.1.0",
+   "refUse": "same"
+  },
+  {
+   "name": "sheep.1.2",
+   "file": "assets/img/sheep-1-2.png",
+   "size": [
+    96,
+    82
+   ],
+   "transparent": true,
+   "prompt": "The same sheep, standing with the head up, looking at us. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "sheep.1.0",
+   "refUse": "same"
+  },
+  {
+   "name": "sheep.1.3",
+   "file": "assets/img/sheep-1-3.png",
+   "size": [
+    96,
+    82
+   ],
+   "transparent": true,
+   "prompt": "The same sheep, grazing, head down. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "sheep.1.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.0.0.0",
+   "file": "assets/img/dog-0-0-0.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "One sheepdog from the side, looking left: Inky, a dark blue black sheepdog with a cream chest and pointed ears, coral red neckerchief, running, legs apart. Only this, nothing behind it."
+  },
+  {
+   "name": "dog.0.0.1",
+   "file": "assets/img/dog-0-0-1.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, running, legs apart, blue neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.0.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.0.1.0",
+   "file": "assets/img/dog-0-1-0.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, running, legs crossed under the body, coral red neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.0.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.0.1.1",
+   "file": "assets/img/dog-0-1-1.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, running, legs crossed under the body, blue neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.0.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.0.2.0",
+   "file": "assets/img/dog-0-2-0.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, standing, coral red neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.0.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.0.2.1",
+   "file": "assets/img/dog-0-2-1.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, standing, blue neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.0.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.0.3.0",
+   "file": "assets/img/dog-0-3-0.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, lying flat on the belly, head low, coral red neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.0.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.0.3.1",
+   "file": "assets/img/dog-0-3-1.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, lying flat on the belly, head low, blue neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.0.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.0.4.0",
+   "file": "assets/img/dog-0-4-0.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, standing, listening with both ears high, coral red neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.0.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.0.4.1",
+   "file": "assets/img/dog-0-4-1.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, standing, listening with both ears high, blue neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.0.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.1.0.0",
+   "file": "assets/img/dog-1-0-0.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "One sheepdog from the side, looking left: Rice, a cream sheepdog with a tan face mark, coral red neckerchief, running, legs apart. Only this, nothing behind it."
+  },
+  {
+   "name": "dog.1.0.1",
+   "file": "assets/img/dog-1-0-1.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, running, legs apart, blue neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.1.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.1.1.0",
+   "file": "assets/img/dog-1-1-0.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, running, legs crossed under the body, coral red neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.1.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.1.1.1",
+   "file": "assets/img/dog-1-1-1.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, running, legs crossed under the body, blue neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.1.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.1.2.0",
+   "file": "assets/img/dog-1-2-0.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, standing, coral red neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.1.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.1.2.1",
+   "file": "assets/img/dog-1-2-1.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, standing, blue neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.1.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.1.3.0",
+   "file": "assets/img/dog-1-3-0.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, lying flat on the belly, head low, coral red neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.1.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.1.3.1",
+   "file": "assets/img/dog-1-3-1.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, lying flat on the belly, head low, blue neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.1.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.1.4.0",
+   "file": "assets/img/dog-1-4-0.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, standing, listening with both ears high, coral red neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.1.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.1.4.1",
+   "file": "assets/img/dog-1-4-1.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, standing, listening with both ears high, blue neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.1.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.2.0.0",
+   "file": "assets/img/dog-2-0-0.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "One sheepdog from the side, looking left: Button, a small red-brown sheepdog with a cream belly, coral red neckerchief, running, legs apart. Only this, nothing behind it."
+  },
+  {
+   "name": "dog.2.0.1",
+   "file": "assets/img/dog-2-0-1.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, running, legs apart, blue neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.2.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.2.1.0",
+   "file": "assets/img/dog-2-1-0.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, running, legs crossed under the body, coral red neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.2.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.2.1.1",
+   "file": "assets/img/dog-2-1-1.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, running, legs crossed under the body, blue neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.2.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.2.2.0",
+   "file": "assets/img/dog-2-2-0.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, standing, coral red neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.2.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.2.2.1",
+   "file": "assets/img/dog-2-2-1.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, standing, blue neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.2.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.2.3.0",
+   "file": "assets/img/dog-2-3-0.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, lying flat on the belly, head low, coral red neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.2.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.2.3.1",
+   "file": "assets/img/dog-2-3-1.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, lying flat on the belly, head low, blue neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.2.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.2.4.0",
+   "file": "assets/img/dog-2-4-0.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, standing, listening with both ears high, coral red neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.2.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.2.4.1",
+   "file": "assets/img/dog-2-4-1.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, standing, listening with both ears high, blue neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.2.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.3.0.0",
+   "file": "assets/img/dog-3-0-0.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "One sheepdog from the side, looking left: Postman, an old grey sheepdog with a bushy tail, coral red neckerchief, running, legs apart. Only this, nothing behind it."
+  },
+  {
+   "name": "dog.3.0.1",
+   "file": "assets/img/dog-3-0-1.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, running, legs apart, blue neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.3.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.3.1.0",
+   "file": "assets/img/dog-3-1-0.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, running, legs crossed under the body, coral red neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.3.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.3.1.1",
+   "file": "assets/img/dog-3-1-1.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, running, legs crossed under the body, blue neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.3.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.3.2.0",
+   "file": "assets/img/dog-3-2-0.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, standing, coral red neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.3.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.3.2.1",
+   "file": "assets/img/dog-3-2-1.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, standing, blue neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.3.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.3.3.0",
+   "file": "assets/img/dog-3-3-0.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, lying flat on the belly, head low, coral red neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.3.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.3.3.1",
+   "file": "assets/img/dog-3-3-1.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, lying flat on the belly, head low, blue neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.3.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.3.4.0",
+   "file": "assets/img/dog-3-4-0.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, standing, listening with both ears high, coral red neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.3.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "dog.3.4.1",
+   "file": "assets/img/dog-3-4-1.png",
+   "size": [
+    110,
+    104
+   ],
+   "transparent": true,
+   "prompt": "The same dog, standing, listening with both ears high, blue neckerchief. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "dog.3.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "face.ge.0",
+   "file": "assets/img/face-ge-0.png",
+   "size": [
+    230,
+    240
+   ],
+   "transparent": true,
+   "prompt": "Portrait to the chest, from the front: Ge, a round-cheeked young shepherd of about nineteen, freckles, brown bun, teal smock, whistle on a cord; calm smile. Only this, nothing behind it."
+  },
+  {
+   "name": "face.ge.1",
+   "file": "assets/img/face-ge-1.png",
+   "size": [
+    230,
+    240
+   ],
+   "transparent": true,
+   "prompt": "The same portrait, now laughing. Only this, nothing behind it.",
+   "ref": "face.ge.0",
+   "refUse": "same"
+  },
+  {
+   "name": "face.ge.2",
+   "file": "assets/img/face-ge-2.png",
+   "size": [
+    230,
+    240
+   ],
+   "transparent": true,
+   "prompt": "The same portrait, now surprised, small round mouth. Only this, nothing behind it.",
+   "ref": "face.ge.0",
+   "refUse": "same"
+  },
+  {
+   "name": "face.gran.0",
+   "file": "assets/img/face-gran-0.png",
+   "size": [
+    230,
+    240
+   ],
+   "transparent": true,
+   "prompt": "Portrait to the chest, from the front: Grandma, white bun, round golden glasses, violet cardigan; calm, a little stern. Only this, nothing behind it."
+  },
+  {
+   "name": "face.gran.1",
+   "file": "assets/img/face-gran-1.png",
+   "size": [
+    230,
+    240
+   ],
+   "transparent": true,
+   "prompt": "The same portrait, now laughing. Only this, nothing behind it.",
+   "ref": "face.gran.0",
+   "refUse": "same"
+  },
+  {
+   "name": "face.gran.2",
+   "file": "assets/img/face-gran-2.png",
+   "size": [
+    230,
+    240
+   ],
+   "transparent": true,
+   "prompt": "The same portrait, now proud. Only this, nothing behind it.",
+   "ref": "face.gran.0",
+   "refUse": "same"
+  },
+  {
+   "name": "face.caller.0",
+   "file": "assets/img/face-caller-0.png",
+   "size": [
+    230,
+    240
+   ],
+   "transparent": true,
+   "prompt": "Portrait to the chest, from the front: the announcer, brown cap, moustache, blue jacket, microphone; speaking. Only this, nothing behind it."
+  },
+  {
+   "name": "face.caller.1",
+   "file": "assets/img/face-caller-1.png",
+   "size": [
+    230,
+    240
+   ],
+   "transparent": true,
+   "prompt": "The same portrait, now excited. Only this, nothing behind it.",
+   "ref": "face.caller.0",
+   "refUse": "same"
+  },
+  {
+   "name": "face.caller.2",
+   "file": "assets/img/face-caller-2.png",
+   "size": [
+    230,
+    240
+   ],
+   "transparent": true,
+   "prompt": "The same portrait, now whispering behind a hand. Only this, nothing behind it.",
+   "ref": "face.caller.0",
+   "refUse": "same"
+  },
+  {
+   "name": "face.seven.0",
+   "file": "assets/img/face-seven-0.png",
+   "size": [
+    230,
+    240
+   ],
+   "transparent": true,
+   "prompt": "Portrait to the chest, from the front: Number Seven, a black-faced sheep with cream wool and short golden horns, unimpressed; bored. Only this, nothing behind it."
+  },
+  {
+   "name": "face.seven.1",
+   "file": "assets/img/face-seven-1.png",
+   "size": [
+    230,
+    240
+   ],
+   "transparent": true,
+   "prompt": "The same portrait, now holding a small golden whistle in her mouth. Only this, nothing behind it.",
+   "ref": "face.seven.0",
+   "refUse": "same"
+  },
+  {
+   "name": "face.seven.2",
+   "file": "assets/img/face-seven-2.png",
+   "size": [
+    230,
+    240
+   ],
+   "transparent": true,
+   "prompt": "The same portrait, now saying no. Only this, nothing behind it.",
+   "ref": "face.seven.0",
+   "refUse": "same"
+  },
+  {
+   "name": "post.0",
+   "file": "assets/img/post-0.png",
+   "size": [
+    50,
+    124
+   ],
+   "transparent": true,
+   "prompt": "A red and white striped gate post with a cream ribbon. Only this, nothing behind it."
+  },
+  {
+   "name": "post.1",
+   "file": "assets/img/post-1.png",
+   "size": [
+    50,
+    124
+   ],
+   "transparent": true,
+   "prompt": "The same post with a golden ribbon. Only this, nothing behind it."
+  },
+  {
+   "name": "post.2",
+   "file": "assets/img/post-2.png",
+   "size": [
+    50,
+    124
+   ],
+   "transparent": true,
+   "prompt": "The same post with a green ribbon. Only this, nothing behind it."
+  },
+  {
+   "name": "pen",
+   "file": "assets/img/pen.png",
+   "size": [
+    250,
+    90
+   ],
+   "transparent": true,
+   "prompt": "Front fence of a small sheep pen, golden brown wood, seen from the front. Only this, nothing behind it."
+  },
+  {
+   "name": "penside",
+   "file": "assets/img/penside.png",
+   "size": [
+    60,
+    130
+   ],
+   "transparent": true,
+   "prompt": "One short side post of the pen. Only this, nothing behind it."
+  },
+  {
+   "name": "ge",
+   "file": "assets/img/ge.png",
+   "size": [
+    110,
+    170
+   ],
+   "transparent": true,
+   "prompt": "The young shepherd Ge from behind, brown bun, teal smock, one arm raised with a whistle. Only this, nothing behind it."
+  },
+  {
+   "name": "sheet",
+   "file": "assets/img/sheet.png",
+   "size": [
+    150,
+    130
+   ],
+   "transparent": true,
+   "prompt": "Two bed sheets, cream and pink, on a washing line between two posts. Only this, nothing behind it."
+  },
+  {
+   "name": "pool",
+   "file": "assets/img/pool.png",
+   "size": [
+    400,
+    110
+   ],
+   "transparent": true,
+   "prompt": "A flat oval puddle, blue. Only this, nothing behind it."
+  },
+  {
+   "name": "tuft",
+   "file": "assets/img/tuft.png",
+   "size": [
+    34,
+    34
+   ],
+   "transparent": true,
+   "prompt": "A small tuft of grass. Only this, nothing behind it."
+  },
+  {
+   "name": "tip",
+   "file": "assets/img/tip.png",
+   "size": [
+    60,
+    60
+   ],
+   "transparent": true,
+   "prompt": "A small golden arrow pointing up. Only this, nothing behind it."
+  },
+  {
+   "name": "dot",
+   "file": "assets/img/dot.png",
+   "size": [
+    18,
+    18
+   ],
+   "transparent": true,
+   "prompt": "A pale round dot. Only this, nothing behind it."
+  },
+  {
+   "name": "shade",
+   "file": "assets/img/shade.png",
+   "size": [
+    90,
+    34
+   ],
+   "transparent": true,
+   "prompt": "A soft oval ground shadow. Only this, nothing behind it."
+  },
+  {
+   "name": "wind",
+   "file": "assets/img/wind.png",
+   "size": [
+    200,
+    40
+   ],
+   "transparent": true,
+   "prompt": "Three thin curling lines of wind. Only this, nothing behind it."
+  },
+  {
+   "name": "ribbon",
+   "file": "assets/img/ribbon.png",
+   "size": [
+    130,
+    190
+   ],
+   "transparent": true,
+   "prompt": "A blue prize rosette with two tails. Only this, nothing behind it."
+  },
+  {
+   "name": "star",
+   "file": "assets/img/star.png",
+   "size": [
+    64,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A golden star. Only this, nothing behind it."
+  },
+  {
+   "name": "nostar",
+   "file": "assets/img/nostar.png",
+   "size": [
+    64,
+    64
+   ],
+   "transparent": true,
+   "prompt": "The empty outline of the same star. Only this, nothing behind it."
+  },
+  {
+   "name": "ticket",
+   "file": "assets/img/ticket.png",
+   "size": [
+    70,
+    50
+   ],
+   "transparent": true,
+   "prompt": "A coral prize ticket with a golden dot. Only this, nothing behind it."
+  },
+  {
+   "name": "lock",
+   "file": "assets/img/lock.png",
+   "size": [
+    60,
+    70
+   ],
+   "transparent": true,
+   "prompt": "A closed golden padlock. Only this, nothing behind it."
+  },
+  {
+   "name": "whistle",
+   "file": "assets/img/whistle.png",
+   "size": [
+    120,
+    90
+   ],
+   "transparent": true,
+   "prompt": "A golden shepherd whistle. Only this, nothing behind it."
+  },
+  {
+   "name": "knob",
+   "file": "assets/img/knob.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "prompt": "A round golden lever knob with one arrow up and one arrow down. Only this, nothing behind it."
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    90,
+    100
+   ],
+   "transparent": true,
+   "prompt": "A cream pointing hand, finger up. Only this, nothing behind it."
+  },
+  {
+   "name": "flag",
+   "file": "assets/img/flag.png",
+   "size": [
+    60,
+    90
+   ],
+   "transparent": true,
+   "prompt": "A small coral flag on a pole. Only this, nothing behind it."
+  },
+  {
+   "name": "stage",
+   "file": "assets/img/stage.png",
+   "size": [
+    1700,
+    960
+   ],
+   "transparent": true,
+   "prompt": "A round golden medal frame, empty. Only this, nothing behind it."
+  },
+  {
+   "name": "btn.0.0",
+   "file": "assets/img/btn-0-0.png",
+   "size": [
+    176,
+    176
+   ],
+   "transparent": true,
+   "prompt": "Empty round coral red enamel button with a golden rim. Only this, nothing behind it."
+  },
+  {
+   "name": "btn.0.1",
+   "file": "assets/img/btn-0-1.png",
+   "size": [
+    176,
+    176
+   ],
+   "transparent": true,
+   "prompt": "Empty round coral red enamel button with a golden rim, pressed and darker. Only this, nothing behind it.",
+   "ref": "btn.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "btn.1.0",
+   "file": "assets/img/btn-1-0.png",
+   "size": [
+    176,
+    176
+   ],
+   "transparent": true,
+   "prompt": "Empty square, softly rounded lapis blue enamel button with a golden rim. Only this, nothing behind it."
+  },
+  {
+   "name": "btn.1.1",
+   "file": "assets/img/btn-1-1.png",
+   "size": [
+    176,
+    176
+   ],
+   "transparent": true,
+   "prompt": "Empty square, softly rounded lapis blue enamel button with a golden rim, pressed and darker. Only this, nothing behind it.",
+   "ref": "btn.1.0",
+   "refUse": "same"
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "Wide cover: a flock of cream enamel sheep between two sheepdogs on a deep green meadow, a black blue dog with a coral neckerchief on the left, a cream dog with a blue one on the right, one black-faced sheep looking straight at us, a big golden whistle above them, a red roofed farm on the horizon. Cloisonné enamel with golden wires. Quiet sky at the top."
+  }
+ ]
+}
