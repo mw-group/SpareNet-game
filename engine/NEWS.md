@@ -7,6 +7,7 @@
 
 | 提交 | 内容 | 用法 | 验证 |
 |---|---|---|---|
+| f74ae32a | App 里的广告由 App 来放（AdMob） | **游戏不用改**，`ctx.platform.ads.break()`、`reward()`、`rewardReady` 写法不变。游戏在 Nendory App 里运行时，引擎不再加载网页广告，而是把请求交给 App；App 显示全屏广告期间游戏停住并静音，结束后继续，激励广告看完才得到 true。App 没有广告可放、离上次广告不到 120 秒、或者是不认识这个请求的旧版 App 时，游戏最多等 2.5 秒就继续。网页上和以前完全一样。**游戏要重新构建一次才会带上。** | 检查游戏 adcheck 真实构建，无头 Chrome 里用一段脚本代替 App：App 应答时插屏期间游戏计数停住、激励得到 true、rewardReady 为 true；App 不应答时 2.5 秒后继续、激励得到 false。App 一侧单元测试通过。真手机、真 App、真实广告都没有试 |
 | 4fe159cd | 订阅会员（Nendory Plus）在游戏里没有广告 | **游戏不用改**。游戏启动时向所在页面问一次（`ads_ask`），页面回答 `ads_off`。会员：`ctx.platform.ads.break()` 立刻返回、不出广告；`ctx.platform.ads.reward()` 不出广告直接返回 true（奖励照给）；`rewardReady` 为 true。非会员和以前完全一样。旧构建的游戏不会问，所以要重新构建后才生效；App 里（没有站点页面）暂时不生效 | 检查用游戏 vibecheck（R 键）在无头浏览器里：页面答“不是会员”时 reward 得到 false，答“是会员”时得到 true、rewardReady 为 true。没有接真实广告商实测 |
 | d2a4b8e5 | 音乐和音效的音量分开，由平台的游戏设定统一调；新增震动 `ctx.input.vibrate` | **音量部分游戏不用改**：`ctx.audio.music`、`ctx.audio.track` 跟随玩家的“音量（音乐）”，`ctx.audio.play`、`ctx.audio.loop` 跟随“音效”。两项设置所有游戏共用一份（存在设备上），以前按单个游戏存的总音量在玩家重新设置之前继续有效。**震动要游戏自己调用**：`ctx.input.vibrate('light' | 'medium' | 'heavy')`，不写强度就是 light；用在命中、落地、出错这类时刻，不要每帧调用（间隔不到 0.04 秒的会被丢掉）。App 里由 App 来震，安卓浏览器用浏览器的接口，带马达的手柄一起震；iPhone 的 Safari 和电脑上什么也不会发生。玩家在设定里关掉震动后调用无效，游戏不需要自己判断。**游戏要重新构建一次才会带上这些。** | 检查游戏 `games/vibecheck`，无头 Chrome：设定读取和写入、关掉后不震、打开时给一下回应、两个音量分别保存、换一次页面仍然记得、App 通道收到消息、旧页面的 `volume_set` 仍然有效。没有验证：耳朵听到的实际音量、真手机、真手柄、真 App |
 
