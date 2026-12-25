@@ -111,24 +111,56 @@ library={}
 def render(parts,action):
     global ink
     ink=painted()[0]
+    if action in ('cliff-b','check','all'):
+        cliff_study()
     if action=='revise':
         revised_views()
         repetitions()
     if action in ('proof','turn','check','all'):
         proofs()
         distant_studies()
+    # Preserve the approved placement plates when only the cliff changes.
+    def stale(plate,names,files=()):
+        pic=Path('tmp/'+plate+'.png')
+        inputs=[Path('out/sw-'+name+ext+'.glb') for name in names for ext in ('','-far')]
+        return not pic.exists() or any(f.stat().st_mtime>pic.stat().st_mtime for f in inputs+list(files))
     if action in ('plates','all','sheet'):
-        runs=Path('tmp/runs.png')
-        if action!='sheet' or not runs.exists() or any(
-            Path('out/sw-'+k+ext+'.glb').stat().st_mtime > runs.stat().st_mtime
-            for k in ('pillar','corner','wall-top') for ext in ('','-far')):
+        if action!='sheet' or stale('runs',['pillar','corner','wall-top']):
             repetitions()
+        ink=painted()[0]
         for far in (0,1):catalogue(far)
     if action in ('stage','sheet','all','check','review'):
-        for pit in (False,True):
-            stage(pit)
+        for pit,names in [(False,['wall-top','wall-mid-a','wall-mid-b','corner','frame','door']),
+                          (True,['cliff','cliff-top','earth','earth-top'])]:
+            if action!='sheet' or stale('pit' if pit else 'wall',names):
+                stage(pit)
             if action not in ('review','sheet'):stage(pit,True)
+    if action in ('cliff-study','stage','sheet','all','check','plates'):
+        for mist in (False,True):
+            plate='crag-mist' if mist else 'crag'
+            if action!='sheet' or stale(plate,['cliff','cliff-b'],[Path(__file__)]):
+                crag(plate,mist)
     if action in ('plates','sheet','all'):assemble()
+
+def cliff_study():
+    clear()
+    orth(1600,1040)
+    bg((228,223,213))
+    for row,suffix in enumerate(['','-far']):
+        for x,w,yaw,tilt in [(-548,474,0,0),(-98,392,39,12),(174,84,89,0),
+                              (287,84,-89,0),(561,418,180,0)]:
+            study('sw-cliff-b'+suffix,x,260-row*520,(w,485),yaw,tilt)
+    snap('tmp/cliff-study.png',1600,1040,5)
+    clear()
+    cam=bpy.data.cameras.new('distance')
+    cam.lens=28
+    eye=spawn('eye',cam,(0,0,0))
+    eye.rotation_euler.x=pi/2
+    scene.camera=eye
+    for r,d in enumerate((50,50,120)):
+        for j in range(12):
+            place(('cliff' if j in (1,5,9) else 'cliff-b')+('-far' if r else ''),4*j-22,d,(1-r)*.092*d-2)
+    snap('tmp/cliff-distance.png',1600,362,8)
 
 
 # Perspective plates. Only the ground, distant ridges and scale figure live in
@@ -196,9 +228,9 @@ def atmosphere():
     link(mat,t,0,blend,1)
     link(mat,blend,0,e,0)
     return mat
-def field(is_pit,figures):
+def field(is_pit,figures,depth=14):
     from pigment import sample,clip,mix
-    u,v=np.linspace(-25,27,2100)[None,:],np.linspace(3,-14,680)[:,None]
+    u,v=np.linspace(-25,27,2100)[None,:],np.linspace(3,-depth,680)[:,None]
     def paint(k):
         im=read_image('paint/quiet-'+k+'.png',True)[:,:,1]*255
         return lambda x,y:sample(im,x*(im.shape[1]-1),y*(im.shape[0]-1))
@@ -223,7 +255,7 @@ def field(is_pit,figures):
         write_image(path,linear((im[:,:,None]+[4,0,-7])/255))
         return flat_image(path)
     surface=save('dust',a)
-    polygon('floor',[(-25,-14,.006),(27,-14,.006),(27,3,.006),(-25,3,.006)],surface,[(0,0),(1,0),(1,1),(0,1)])
+    polygon('floor',[(-25,-depth,.006),(27,-depth,.006),(27,3,.006),(-25,3,.006)],surface,[(0,0),(1,0),(1,1),(0,1)])
     # A painted horizon beyond the geometry, like a skybox. It never enters
     # the shared atlas and never paints over the models.
     cam=scene.camera
@@ -234,7 +266,7 @@ def field(is_pit,figures):
     centre=wide*cam.data.shift_y
     here=Vector(cam.location)
     rot=cam.rotation_euler.to_matrix()
-    corners=[here+rot@Vector((x*wide,centre+y*high,-z)) for x,y in
+    corners=[here+rot@Vector(((x+cam.data.shift_x)*wide,centre+y*high,-z)) for x,y in
                   [(-.5,-.5),(.5,-.5),(.5,.5),(-.5,.5)]]
     lo,hi=(.96,.056) if is_pit else (.01,1)
     polygon('paper sky',corners,sky,[(lo,0),(hi,0),(hi,1),(lo,1)])
@@ -302,6 +334,38 @@ def stage(pit=False,both=False):
     else:wall_run()
     snap('tmp/'+('pit' if pit else 'wall')+('-test' if both else '')+'.png',1600,846 if pit else 894,6)
 
+def crag(plate,mist):
+    """Identical 10 by 4 placement in both views. No per-instance paint."""
+    global ink
+    clear()
+    ink=atmosphere()
+    bg((233,227,215))
+    rng=np.random.default_rng(104)
+    layout=rng.permutation(['cliff','cliff-b']*20).reshape(4,10)
+    for row,names in enumerate(layout):
+        # Use the same stretches as the pass. Only the source UVs are
+        # reflected. Every instance stands upright and faces the camera.
+        widths=rng.uniform(4.,4.8,5)
+        widths=rng.permutation(np.r_[widths,9.6-widths])
+        x=-24.
+        for name,w in zip(names,widths):
+            place(str(name),x+w/2,0,4*row,sx=w/4)
+            x+=w
+    x,d,z,yaw=(17,32,2.9,radians(-21)) if mist else (0,15,2.2,0)
+    path=np.array((sin(yaw),cos(yaw)))
+    side=np.array((cos(yaw),-sin(yaw)))
+    cam=bpy.data.cameras.new('forty')
+    cam.lens=26.7 if mist else 11.25
+    cam.shift_x=.021 if mist else 0
+    cam.shift_y=.129 if mist else .116
+    ob=spawn('pass',cam,(x,-d,z))
+    ob.rotation_euler=(pi/2,0,-yaw)
+    scene.camera=ob
+    traveller=np.array([x,-d])+path*(19 if mist else 9.34)+side*(3.1 if mist else -3.55)
+    human(traveller,side,60)
+    field(False,[traveller],28 if mist else 14)
+    snap('tmp/'+plate+'.png',1600,842 if mist else 656,8)
+
 def label(text,x,y,size,mat):
     data=bpy.data.curves.new('caption','FONT')
     data.body=text
@@ -313,19 +377,18 @@ def label(text,x,y,size,mat):
     return spawn(text,data,(x,y,300))
 def catalogue(far):
     clear()
-    names=['wall-mid-a','wall-mid-b','wall-top','low','frame','door','cliff','cliff-top','earth','earth-top','cliff-corner','pillar','corner']
-    if far:names=['wall-mid-a','wall-mid-b','wall-top','low','frame','door','cliff','cliff-top','cliff-corner','earth','earth-top','pillar','corner']
+    names=['wall-mid-a','wall-mid-b','wall-top','low','frame','door','cliff','cliff-b','cliff-top','cliff-corner','earth','earth-top','pillar','corner']
     cols=3 if far else 2
     w=1600
     step=298 if far else 429
-    h=step*(12//cols)+32
+    h=step*((len(names)+cols-1)//cols)+32
     orth(w,h)
     bg((218,212,201) if far else (228,223,213))
     caption=paper('lampblack',(51,45,40))
     rule=paper('rule',(136,127,112))
     for i,k in enumerate(names):
-        row=min(i//cols,12//cols-1)
-        count=cols+int(row==12//cols-1)
+        row=i//cols
+        count=min(cols,len(names)-row*cols)
         cx=(i-row*cols+.5-count/2)*w/count
         cy=h/2-16-(row+.5)*step
         name='sw-'+k+('-far' if far else '')
@@ -336,6 +399,7 @@ def catalogue(far):
         if k=='low':angles=[(-10,17),(155,30)]
         if k in ('cliff-top','earth-top'):angles=[(-14,8),(39,27)]
         if k in ('cliff','earth'):angles=[(-6,3),(41,14)]
+        if k=='cliff-b':angles=[(0,0),(67,9)]
         if k=='cliff-corner':angles=[(-15,6),(-72,18)]
         if k=='wall-top':angles=[(-9,7),(150,17)]
         if k=='frame':angles=[(-5,3),(151,9)]
@@ -355,7 +419,7 @@ def catalogue(far):
     snap('tmp/'+['near','far'][far]+'.png',w,h,8)
 def assemble():
     segments=[]
-    for key in ('wall','pit','runs','near','far'):
+    for key in ('crag','crag-mist','wall','pit','runs','near','far'):
         if segments:segments.append(np.full((2,1600,3),.119,np.float32))
         segments.append(linear(read_image('tmp/'+key+'.png',True)[:,:,:3]))
     write_image('out/sheet.png',np.vstack(segments))

@@ -8,6 +8,62 @@ up=(0,0,1)
 def line(z,*inside):
     return [(-2,0,z),*inside,(2,0,z)]
 
+def quiet_bank(far):
+    """Two long facets, with the light turning very slowly at the arris."""
+    m=Part(8 if far else 50)
+    crest=(-.31,-.236,1.94)
+    hollow=(.98,.048,1.86)
+    if far:
+        # A closed, shallow envelope. All four seams have zero thickness.
+        rim=line(0)+line(4)[::-1]
+        # Keep the rim on the light return of the 42 px distance trim.
+        paint=dict(zip(rim,[(39.98,38.32),(33.73,36.01),(35.48,36.29),(39.61,32.73)]))
+        def distant(p):
+            u,v=paint.get(p,(34.59,41))
+            return uv('frock',u/41,v/41)
+        for tip,look in [((-.33,-.23,1.94),front),((.95,.048,1.78),(0,1,0))]:
+            for a,b in zip(rim,rim[1:]+rim[:1]):
+                m.face([a,b,tip],distant,look)
+        return m
+    # The outside knots coincide with the wall of rock in bank(). Ease the
+    # ridgeline into the two horizontal joins, without a shelf or a hard step.
+    rows=[
+        line(0,(-1.16,0,0),(-.32,0,0),(.342,0,0),(.89,0,0)),
+        line(.887,(-1.14,-.114,.925),(-.127,-.13,1.077),(.6326,-.113,.9996),(1.139,.034,.948)),
+        line(1.86,(-1.105,-.113,2.08),crest,(.356,-.088,1.902),hollow),
+        line(3.382,(-1.1,-.105,3.102),(-.078,-.128,2.89),(.61752,-.109,2.91322),(1.21,.022,2.933)),
+        line(4,(-1.16,0,4),(-.32,0,4),(.342,0,4),(.89,0,4))]
+    # One reflected UV island. The left boundary traces the mid-tone wash
+    # just inside the shelf and its shadow. The other three follow the trim.
+    # One local rock texel coordinate per vertex, from the foot upwards.
+    wash=[
+        [(110.211,437),(88.74,437),(58.8,437),(39.93,437),(18.2,437),(0,437)],
+        [(147.73,369.899),(122.35,326.38),(54.89,299.11),(26.88,290.25),(18.12,257.19),(0,225)],
+        [(200.399,289.244),(191.56,262.51),(88.83,229.9),(46.81,253.47),(23.28,186.12),(0,150)],
+        [(278.732,139.459),(250.28,132.18),(145.56,128.29),(32.27,114.2),(19.05,90.32),(0,48)],
+        [(316.255,0),(263.22,0),(197.79,0),(150.11,0),(23.06,0),(0,0)]]
+    knots={p:xy for row,stroke in zip(rows,wash) for p,xy in zip(row,stroke)}
+    for z,left,right in [(1.53,(171.579,315.416),(0,171)),(2.51,(220.711,252.379),(0,112))]:
+        knots[-2,0,z]=left
+        knots[2,0,z]=right
+    def painted(p):
+        u,v=knots[p]
+        return uv('rock',u/431,v/437)
+    # Keep exactly the original seam vertices and diagonals.
+    for j in range(4):
+        for i in range(5):
+            for tri in zip_rows(rows[j][i:i+2],rows[j+1][i:i+2]):
+                side=[p for p in tri if abs(p[0])==2]
+                if j not in (1,2) or len(side)!=2:
+                    m.face(tri,painted,front)
+                    continue
+                a,b=sorted(side,key=lambda p:p[2])
+                tip=next(p for p in tri if p not in side)
+                q=(a[0],0,1.53 if j==1 else 2.51)
+                m.face([a,q,tip],painted,front)
+                m.face([q,b,tip],painted,front)
+    return m
+
 def bank(soil,far):
     m=Part((6 if soil else 8) if far else (60 if soil else 76))
     key=('f' if far else '')+('soil' if soil else 'rock')

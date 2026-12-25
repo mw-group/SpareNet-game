@@ -282,11 +282,11 @@ def gate(far):
     return m
 
 def models(only=None):
-    from terrain import bank,elbow,brink
+    from terrain import bank,elbow,brink,quiet_bank
     result={}
     for k,fn in [('wall-mid-a',lambda f:mid(False,f)),('wall-mid-b',lambda f:mid(True,f)),
                  ('wall-top',coping),('low',parapet),
-                 ('cliff',lambda f:bank(False,f)),('cliff-top',lambda f:brink(False,f)),
+                 ('cliff',lambda f:bank(False,f)),('cliff-b',quiet_bank),('cliff-top',lambda f:brink(False,f)),
                  ('cliff-corner',elbow),('earth',lambda f:bank(True,f)),('earth-top',lambda f:brink(True,f)),
                  ('pillar',shaft),('door',leaf),('frame',gate),('corner',lambda f:shaft(f,True))]:
         for far in [False,True]:

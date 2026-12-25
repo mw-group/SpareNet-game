@@ -1,5 +1,6 @@
-"""Run using node blender.mjs make.py [revise | sheet | paint | check | build | part name].
+"""Run using node blender.mjs make.py [cliff-b | revise | sheet | paint | check | build | part name].
 With no arguments, rebuild the atlas, all meshes, checks and presentation.
+cliff-b remaps only the near cliff and compares it to the existing distant mesh.
 revise exports and tests only the three stackable revisions with the existing JPEG.
 All dimensions are metres in Blender space. Source image coordinates start at top left.
 """
@@ -31,19 +32,22 @@ if action in ('all','build','paint') or not Path('tmp/ink.jpg').exists():
     elapsed()
 if action!='paint':
     import stone
-    changed=['sw-'+k+suffix for k in ('wall-top','pillar','corner') for suffix in ('','-far')]
-    parts=stone.models(changed if action=='revise' else args[1:] if action=='part' else
+    partial=action in ('revise','cliff-b')
+    changed=['sw-'+k+suffix for k in (('cliff-b',) if action=='cliff-b' else ('wall-top','pillar','corner')) for suffix in ('','-far')]
+    if action=='cliff-b' and Path('out/sw-cliff-b-far.glb').exists():
+        changed=['sw-cliff-b']
+    parts=stone.models(changed if partial else args[1:] if action=='part' else
                        None if action in ('all','check','build','audit') else [])
-    if action in ('all','build','part','revise'):
+    if partial or action in ('all','build','part'):
         for name,part in parts.items():
             part.export(name)
         elapsed()
-    if action in ('all','check','build','audit','revise'):
+    if partial or action in ('all','check','build','audit'):
         import inspect_gate
-        inspect_gate.validate(parts,action=='revise')
-        inspect_gate.report(parts,action=='revise')
+        inspect_gate.validate(parts,partial)
+        inspect_gate.report(parts,partial)
         elapsed()
-    if action in ('all','check','sheet','stage','proof','turn','review','plates','revise'):
+    if partial or action in ('all','check','sheet','stage','proof','turn','review','plates','cliff-study'):
         import show
         show.render(parts,action)
         elapsed()

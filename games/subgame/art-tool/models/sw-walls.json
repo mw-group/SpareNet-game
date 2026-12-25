@@ -37,6 +37,12 @@
    "far": "one simple closed form of at most 8 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
   },
   {
+   "name": "sw-cliff-b",
+   "triangles": 50,
+   "what": "The quiet partner of sw-cliff, laid in turn with it over cliffs forty pieces large: the same place, the same four border lines and the same tone at the borders, x -2..2, height 0..4. Almost only wash: two very broad, nearly flat planes that lean a little against each other, one soft vertical run of ink, no ledge, no diagonal strokes, nothing the eye remembers. The face lies between y -0.3 and y 0.1 (it never goes back further than 0.1). Only the face, open behind.",
+   "far": "one simple closed form of at most 8 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
+  },
+  {
    "name": "sw-cliff-top",
    "triangles": 90,
    "what": "The same width and the same lower border as sw-cliff, but the upper end of the cliff: height 0..3 at the middle, a broken outline against the sky, tufts of dry brush, a walkable-looking ragged top that runs back to y 2.",

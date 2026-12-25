@@ -54,7 +54,8 @@ class Part:
         # Pack the evaluated Blender mesh directly. This keeps every embedded
         # JPEG identical, with one indexed primitive, and omits scene defaults.
         m=self.mesh()
-        if not name.endswith("-far"):
+        # The hand-fitted cliff crop has fixed knots along a tonal contour.
+        if not name.endswith("-far") and name!='sw-cliff-b':
             from relax import fit
             fit(m)
         uvl=m.uv_layers.active.data
