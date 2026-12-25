@@ -2,12 +2,14 @@
 // Sound and pictures go through the call server; this page gets its pass from our own server, which decides who
 // may enter and who may show a camera. The call library is fetched only when a call begins.
 
-import { Link2, Mic, MicOff, PhoneOff, Sparkles, UserPlus, Video, VideoOff } from 'lucide-react';
+import { Check, Link2, Mic, MicOff, Phone, PhoneOff, Sparkles, UserPlus, Video, VideoOff } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Participant, Room, Track } from 'livekit-client';
 import { useSession } from './account';
 import { ApiError, api, errorText, useApi } from './api';
+import { Avatar } from './avatar';
 import { useLang, useT } from './i18n';
+import { openAddFriend, openDial, usePeople } from './store/people';
 import { Button, IconButton, Modal, copyText, cx, toast } from './ui';
 
 /** A call's code as it stands in an invitation link: capital letters and digits. */
@@ -31,15 +33,17 @@ export interface Call {
   max: number;
   /** Why the last try to enter failed, in the reader's language. */
   problem: string;
-  join(code?: string): Promise<boolean>;
+  /** Enters a call and gives its code, or '' when that did not work. */
+  join(code?: string): Promise<string>;
   leave(): void;
 }
 
 /**
  * One call for the page it is used on. It ends when the page is left. `tick` in the result changes whenever
  * someone enters or leaves, speaks, or switches a microphone or camera, so that the page draws again.
+ * `gameId` is the game of the page: a call from a friend that was accepted for this game is entered at once.
  */
-export function useCall(): Call & { tick: number } {
+export function useCall(gameId?: string): Call & { tick: number } {
   const t = useT();
   const { me, signIn } = useSession();
   const [status, setStatus] = useState<Call['status']>('off');
@@ -52,20 +56,28 @@ export function useCall(): Call & { tick: number } {
   const room = useRef<Room | null>(null);
   // Where the sound of the others is played: elements outside the page's own tree, removed with the call.
   const sounds = useRef<HTMLDivElement | null>(null);
+  // The code of the call that is on, and whether one is being entered: read where the drawn state is too old.
+  const at = useRef('');
+  const entering = useRef(false);
 
   const end = useCallback(() => {
     const r = room.current;
     room.current = null;
     if (r) { r.removeAllListeners(); void r.disconnect(); }
+    // Friends who are still being rung are left in peace.
+    if (at.current) api('/call/ring/stop', { code: at.current }).catch(() => {});
+    at.current = ''; entering.current = false;
     sounds.current?.remove();
     sounds.current = null;
     setStatus('off'); setCode('');
+    usePeople.setState({ call: '', calling: [] });
   }, []);
   useEffect(() => end, [end]);
 
-  const join = useCallback(async (wanted?: string): Promise<boolean> => {
-    if (!me) { signIn(); return false; }
-    if (room.current || status !== 'off') return false;
+  const join = useCallback(async (wanted?: string): Promise<string> => {
+    if (!me) { signIn(); return ''; }
+    if (room.current || entering.current) return '';
+    entering.current = true;
     const c = cleanCode(wanted ?? '') || newCode();
     setStatus('joining'); setProblem('');
     try {
@@ -86,18 +98,30 @@ export function useCall(): Call & { tick: number } {
       // On a developer's own machine the call can be looked at from the browser's console.
       if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) (window as { mwCall?: Room }).mwCall = r;
       await r.connect(pass.url, pass.token);
+      at.current = c; entering.current = false;
+      usePeople.setState({ call: c });
       setCamera(pass.camera); setMax(pass.people); setCode(c); setInvited(''); setStatus('on');
       // Everyone begins with the microphone on and no picture. A refused microphone leaves the member listening.
       try { await r.localParticipant.setMicrophoneEnabled(true); } catch { toast(t('call.noMicrophone'), true); }
       again();
-      return true;
+      return c;
     } catch (e) {
       end();
       const text = e instanceof ApiError ? errorText(e, t) : t('call.couldNotConnect');
       setProblem(text); toast(text, true);
-      return false;
+      return '';
     }
-  }, [me, signIn, status, end, t]);
+  }, [me, signIn, end, t]);
+
+  // A friend's call was accepted on the ringing card: it is entered here, in place of a call that was on.
+  const accepted = usePeople((x) => x.accepted);
+  useEffect(() => {
+    if (!accepted || !me || accepted.game !== gameId) return;
+    usePeople.setState({ accepted: null });
+    if (at.current === accepted.code) return;
+    if (room.current) end();
+    void join(accepted.code);
+  }, [accepted, me, gameId]);
 
   return { status, code, invited, room: room.current, camera, max, problem, join, leave: end, tick };
 }
@@ -107,19 +131,85 @@ export function inviteLink(gameId: string, code: string, gameRoom?: string | nul
   return `${location.origin}/g/${gameId}?call=${code}${gameRoom ? '&room=' + gameRoom : ''}`;
 }
 
-/** The button in the game's bar: begins a call and copies the invitation; in a call it copies the invitation again. */
-export function InviteButton({ call, gameId, gameRoom, className }: { call: Call; gameId: string; gameRoom?: string | null; className?: string }) {
+interface Friend { id: string; name: string; avatar?: string | null }
+
+/**
+ * Friends are ticked and called: the call begins (or the one that is on is used) and each of them gets a ringing
+ * card on whatever page of the site they have open. Someone who is not a friend yet gets the link instead.
+ */
+function DialDialog({ call, gameId, gameRoom, ticked, onClose }: { call: Call; gameId: string; gameRoom?: string | null; ticked: string[]; onClose: () => void }) {
   const t = useT();
-  const open = useApi<{ open: boolean }>('/call');
-  if (!open.data?.open) return null;
-  const press = async () => {
-    if (call.status === 'on') { copyText(inviteLink(gameId, call.code, gameRoom), t('call.linkCopied')); return; }
-    if (call.status === 'joining') return;
-    // An invitation that is still waiting is taken up instead of beginning a second call.
-    if (await call.join(call.invited || undefined)) toast(t('call.begun'));
+  const friends = useApi<{ friends: Friend[] }>('/friends');
+  const [picked, setPicked] = useState<string[]>(ticked);
+  const [busy, setBusy] = useState(false);
+  // Seats left: the call's size without the member and without those who are in already.
+  const seats = Math.max(0, call.max - 1 - (call.room ? call.room.remoteParticipants.size : 0));
+  const list = friends.data?.friends ?? [];
+  const toggle = (id: string) => setPicked((now) => (now.includes(id) ? now.filter((x) => x !== id) : now.length < seats ? [...now, id] : now));
+  /** The call this goes into: the one that is on, an invitation that waits, or a new one. */
+  const enter = async () => (call.status === 'on' ? call.code : call.join(call.invited || undefined));
+  const ring = async () => {
+    setBusy(true);
+    const code = await enter();
+    if (code) {
+      try { await api('/call/ring', { code, game: gameId, to: picked }); toast(t('call.ringing')); onClose(); }
+      catch (e) { toast(errorText(e, t), true); }
+    }
+    setBusy(false);
+  };
+  const link = async () => {
+    setBusy(true);
+    const code = await enter();
+    if (code) { copyText(inviteLink(gameId, code, gameRoom), t('call.linkCopied')); onClose(); }
+    setBusy(false);
   };
   return (
-    <IconButton label={t('call.invite')} onClick={press} data-action="invite" className={cx(className, call.status === 'on' && 'text-pri hover:text-pri')}><UserPlus size={19} /></IconButton>
+    <Modal title={t('call.dialTitle')} onClose={onClose}
+      footer={<>
+        <Button disabled={busy} onClick={() => void link()} data-dial-link><Link2 size={16} />{t('call.copyLink')}</Button>
+        <Button kind="primary" disabled={busy || !picked.length} onClick={() => void ring()} data-dial-go><Phone size={16} />{t('call.dial', { count: picked.length })}</Button>
+      </>}>
+      <div data-dial={picked.length}>
+        <p className="text-[14px] text-dim">{t('call.dialHint', { max: seats })}</p>
+        {!friends.data ? <div className="py-6 text-center text-dim">{friends.error ? errorText(friends.error, t) : t('common.loading')}</div>
+          : list.length ? (
+            <ul className="mt-3 max-h-72 space-y-1 overflow-y-auto overscroll-contain">
+              {list.map((f) => {
+                const on = picked.includes(f.id);
+                return (
+                  <li key={f.id}>
+                    <button type="button" role="checkbox" aria-checked={on} disabled={!on && picked.length >= seats} onClick={() => toggle(f.id)} data-dial-friend={f.id}
+                      className={cx('flex w-full cursor-pointer items-center gap-3 rounded-xl border px-3 py-2 text-left transition disabled:cursor-default disabled:opacity-40', on ? 'border-pri bg-pri-s' : 'border-transparent hover:bg-soft')}>
+                      <Avatar id={f.id} name={f.name} avatar={f.avatar} size={36} />
+                      <span className="min-w-0 flex-1 truncate font-medium">{f.name}</span>
+                      <span className={cx('flex h-5 w-5 shrink-0 items-center justify-center rounded-md border', on ? 'border-pri bg-pri text-pri-ink' : 'border-line')}>{on && <Check size={14} />}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : <p className="mt-3 rounded-2xl border border-line px-3 py-4 text-center text-[14px] text-dim" data-dial-empty>{t('call.noFriendsYet')}</p>}
+        <button type="button" onClick={openAddFriend} data-dial-add className="mt-3 flex cursor-pointer items-center gap-1.5 text-[13px] text-dim hover:text-ink"><UserPlus size={15} />{t('social.addFriends')}</button>
+      </div>
+    </Modal>
+  );
+}
+
+/** The telephone in the game's bar: opens the window for calling friends. Shown only where calls are open. */
+export function InviteButton({ call, gameId, gameRoom, className }: { call: Call; gameId: string; gameRoom?: string | null; className?: string }) {
+  const t = useT();
+  const { me, signIn } = useSession();
+  const open = useApi<{ open: boolean }>('/call');
+  const dial = usePeople((x) => x.dial);
+  const can = !!open.data?.open;
+  // Other windows (a player's card, the call itself) ask for the calling window through this page.
+  useEffect(() => { usePeople.setState({ canDial: can }); return () => usePeople.setState({ canDial: false, dial: null }); }, [can]);
+  if (!can) return null;
+  return (
+    <>
+      <IconButton label={t('call.invite')} onClick={() => (me ? openDial() : signIn())} data-action="invite" className={cx(className, call.status === 'on' && 'text-pri hover:text-pri')}><Phone size={19} /></IconButton>
+      {dial && me && <DialDialog call={call} gameId={gameId} gameRoom={gameRoom} ticked={dial} onClose={() => usePeople.setState({ dial: null })} />}
+    </>
   );
 }
 
@@ -160,6 +250,8 @@ export function CallPanel({ call, gameId, gameRoom }: { call: Call; gameId: stri
   const t = useT();
   const [plus, setPlus] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const rung = usePeople((x) => x.calling);
   const room = call.room;
   if (call.status !== 'on' || !room) {
     return (
@@ -174,6 +266,9 @@ export function CallPanel({ call, gameId, gameRoom }: { call: Call; gameId: stri
   const me = room.localParticipant;
   const people: Participant[] = [me, ...room.remoteParticipants.values()];
   const micOn = me.isMicrophoneEnabled, camOn = me.isCameraEnabled;
+  // Friends who were called and are not in yet. Someone who accepted shows up as a tile a moment later.
+  const said: Record<string, string> = { ringing: t('call.stateRinging'), declined: t('call.stateDeclined'), missed: t('call.stateMissed') };
+  const calling = rung.filter((c) => said[c.state] && !room.remoteParticipants.has(c.id));
   const mic = async () => { try { await me.setMicrophoneEnabled(!micOn); } catch { toast(t('call.noMicrophone'), true); } };
   const cam = async () => {
     if (!call.camera) { setPlus(true); return; }
@@ -194,15 +289,31 @@ export function CallPanel({ call, gameId, gameRoom }: { call: Call; gameId: stri
       <div className={cx('grid gap-2', people.length > 1 ? 'grid-cols-2 lg:grid-cols-1 xl:grid-cols-2' : 'grid-cols-1')}>
         {people.map((p) => <Tile key={p.identity} person={p} own={p === me} />)}
       </div>
-      {people.length === 1 && <p className="mt-2 px-1 text-[13px] text-dim">{t('call.waiting')}</p>}
+      {!!calling.length && (
+        <ul className="mt-2 space-y-1 px-1 text-[13px]">
+          {calling.map((c) => (
+            <li key={c.id} data-calling={c.state} className="flex items-center gap-2 text-dim">
+              <Phone size={13} className={cx('shrink-0', c.state === 'ringing' && 'animate-pulse text-pri')} /><span className="min-w-0 flex-1 truncate">{c.name}</span><span className="shrink-0">{said[c.state]}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {people.length === 1 && !calling.length && <p className="mt-2 px-1 text-[13px] text-dim">{t('call.waiting')}</p>}
       <div className="mt-3 flex items-center justify-center gap-1">
         <IconButton label={micOn ? t('call.micOff') : t('call.micOn')} onClick={mic} data-call-mic={micOn ? 'on' : 'off'} className={cx(!micOn && 'text-err hover:text-err')}>{micOn ? <Mic size={19} /> : <MicOff size={19} />}</IconButton>
         <IconButton label={camOn ? t('call.camOff') : t('call.camOn')} onClick={cam} disabled={busy} data-call-cam={camOn ? 'on' : 'off'}>{camOn ? <Video size={19} /> : <VideoOff size={19} />}</IconButton>
+        {people.length < call.max && <IconButton label={t('call.addPeople')} onClick={() => openDial()} data-call-add><UserPlus size={19} /></IconButton>}
         <IconButton label={t('call.copyLink')} onClick={() => copyText(inviteLink(gameId, call.code, gameRoom), t('call.linkCopied'))}><Link2 size={19} /></IconButton>
-        <IconButton label={t('call.leave')} onClick={call.leave} data-call-leave className="text-err hover:text-err"><PhoneOff size={19} /></IconButton>
+        <IconButton label={t('call.leave')} onClick={() => setLeaving(true)} data-call-leave className="text-err hover:text-err"><PhoneOff size={19} /></IconButton>
       </div>
       {!call.camera && <button type="button" onClick={() => setPlus(true)} className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] text-dim transition hover:bg-soft hover:text-ink"><Sparkles size={14} />{t('call.cameraNeedsPlus')}</button>}
       {plus && <PlusDialog onClose={() => setPlus(false)} />}
+      {leaving && (
+        <Modal title={t('call.leaveTitle')} onClose={() => setLeaving(false)}
+          footer={<><Button onClick={() => setLeaving(false)}>{t('common.cancel')}</Button><Button kind="danger" onClick={call.leave} data-call-leave-yes><PhoneOff size={16} />{t('call.leave')}</Button></>}>
+          <p className="text-dim">{t('call.leaveText')}</p>
+        </Modal>
+      )}
     </div>
   );
 }
@@ -240,6 +351,7 @@ export function PlusDialog({ onClose }: { onClose: () => void }) {
       {!state.data ? <div className="py-6 text-center text-dim">{t('common.loading')}</div> : (
         <div className="space-y-3 text-[15px]" data-plus={mine ? 'yes' : 'no'}>
           <p>{t('plus.what')}</p>
+          <p>{t('plus.noAds')}</p>
           <p className="text-dim">{t('plus.voiceIsFree')}</p>
           {mine
             ? <p className="rounded-2xl border border-line px-3 py-2 text-[14px]">{mine.ending ? t('plus.endsOn', { day: day(mine.until) }) : t('plus.renewsOn', { day: day(mine.until) })}</p>

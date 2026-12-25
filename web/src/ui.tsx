@@ -61,6 +61,11 @@ export function Pill({ tone = 'neutral', children }: { tone?: Tone; children: Re
   return <span className={cx('inline-flex h-6 items-center gap-1 rounded-full px-2.5 text-xs font-medium whitespace-nowrap', TONE[tone])}>{children}</span>;
 }
 
+/** The mark of a subscriber, beside a name. */
+export function PlusMark() {
+  return <span className="inline-flex h-5 shrink-0 items-center rounded-full bg-pri px-2 text-[11px] font-semibold tracking-wide text-pri-ink" data-plus-mark>Plus</span>;
+}
+
 /** An on/off switch with its name beside it. */
 export function Switch({ on, onChange, label, disabled, title }: { on: boolean; onChange: (on: boolean) => void; label: string; disabled?: boolean; title?: string }) {
   return (

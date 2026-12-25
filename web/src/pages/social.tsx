@@ -9,6 +9,8 @@ import { day } from '../data';
 import { useT } from '../i18n';
 import { Link } from '../router';
 import { Avatar } from '../avatar';
+import { AddByCode, FriendCode, PlayerLink } from '../people';
+import { openAddFriend } from '../store/people';
 import { Button, Card, Empty, IconButton, Modal, PageHead, Pager, Pill, Place, Table, copyText, cx, inputClass, toast, usePaged } from '../ui';
 
 const tabClass = (on: boolean) => cx('rounded-full px-3 py-1 text-[13px] font-medium', on ? 'bg-pri text-pri-ink' : 'text-dim hover:text-ink');
@@ -45,8 +47,8 @@ export function RankCard({ gameId, turn }: { gameId: string; turn: number }) {
           {rows.slice(0, 10).map((x, i) => (
             <li key={x.name + i} className={cx('flex items-center gap-3 rounded-xl px-2 py-1.5', x.me && 'bg-pri-s')}>
               <Place n={i + 1} size={32} />
-              <Link to={'/u/' + x.user} className="shrink-0"><Avatar id={x.user} name={x.name} avatar={x.avatar} size={26} /></Link>
-              <span className="flex-1 truncate"><Link to={'/u/' + x.user} className="hover:underline">{x.name}</Link>{x.me && <span className="ml-1.5 text-[13px] text-dim">{t('social.you')}</span>}</span>
+              <PlayerLink id={x.user} className="shrink-0"><Avatar id={x.user} name={x.name} avatar={x.avatar} size={26} /></PlayerLink>
+              <span className="flex-1 truncate"><PlayerLink id={x.user} className="hover:underline">{x.name}</PlayerLink>{x.me && <span className="ml-1.5 text-[13px] text-dim">{t('social.you')}</span>}</span>
               <span className="num text-dim">{x.score.toLocaleString()}</span>
             </li>
           ))}
@@ -58,7 +60,7 @@ export function RankCard({ gameId, turn }: { gameId: string; turn: number }) {
             : t('social.neitherYouNorYour')}
         </div>
       )}
-      {who === 'friends' && me && <div className="border-t border-line px-4 py-2.5 text-[13px]"><Link to="/friends" className="flex items-center gap-1.5 text-dim hover:text-ink"><UserPlus size={15} />{t('social.addFriends')}</Link></div>}
+      {who === 'friends' && me && <div className="border-t border-line px-4 py-2.5 text-[13px]"><button type="button" onClick={openAddFriend} data-rank-add className="flex cursor-pointer items-center gap-1.5 text-dim hover:text-ink"><UserPlus size={15} />{t('social.addFriends')}</button></div>}
     </Card>
   );
 }
@@ -118,10 +120,10 @@ export function Comments({ gameId, open }: { gameId: string; open: boolean }) {
       <ul className="mt-4 space-y-3">
         {rows.map((c) => (
           <li key={c.id} className="flex gap-3" data-comment={c.status}>
-            <Link to={'/u/' + c.user} className="shrink-0"><Avatar id={c.user} name={c.name} avatar={c.avatar} size={36} /></Link>
+            <PlayerLink id={c.user} className="shrink-0"><Avatar id={c.user} name={c.name} avatar={c.avatar} size={36} /></PlayerLink>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px]">
-                <Link to={'/u/' + c.user} className="font-medium hover:underline">{c.name}</Link>
+                <PlayerLink id={c.user} className="font-medium hover:underline">{c.name}</PlayerLink>
                 <span className="text-mute">{day(c.at)}</span>
                 {c.status === 'pending' && <Pill tone="warn">{t('social.beingCheckedOnlyYou')}</Pill>}
                 {c.status === 'hidden' && <Pill tone="err">{t('social.notShownToOthers')}</Pill>}
@@ -151,8 +153,8 @@ interface FriendsData { code: string; friends: Person[]; incoming: Person[]; out
 function PersonRow({ p, note, children }: { p: Person; note?: string; children: React.ReactNode }) {
   return (
     <li className="flex items-center gap-3 px-4 py-2.5">
-      <Link to={'/u/' + p.id} className="shrink-0"><Avatar id={p.id} name={p.name} avatar={p.avatar} size={36} /></Link>
-      <span className="min-w-0 flex-1"><Link to={'/u/' + p.id} className="block truncate font-medium hover:underline">{p.name}</Link>{note && <span className="block truncate text-[13px] text-dim">{note}</span>}</span>
+      <PlayerLink id={p.id} className="shrink-0"><Avatar id={p.id} name={p.name} avatar={p.avatar} size={36} /></PlayerLink>
+      <span className="min-w-0 flex-1"><PlayerLink id={p.id} className="block truncate font-medium hover:underline">{p.name}</PlayerLink>{note && <span className="block truncate text-[13px] text-dim">{note}</span>}</span>
       {children}
     </li>
   );
@@ -162,7 +164,6 @@ export function FriendsPage() {
   const t = useT();
   const { me, signIn } = useSession();
   const data = useApi<FriendsData>(me ? '/friends' : null);
-  const [code, setCode] = useState(() => new URLSearchParams(location.search).get('add') ?? '');
   const [busy, setBusy] = useState(false);
   const [leaving, setLeaving] = useState<Person | null>(null);
   if (me === null) {
@@ -178,40 +179,14 @@ export function FriendsPage() {
   const act = async (run: () => Promise<unknown>, done?: string) => {
     try { await run(); if (done) toast(done); data.reload(); } catch (e) { toast(errorText(e, t), true); }
   };
-  const add = async () => {
-    if (!code.trim() || busy) return;
-    setBusy(true);
-    try {
-      const r = await api<{ name: string; friends: boolean }>('/friends', { code });
-      setCode('');
-      toast(r.friends ? t('social.youAndAreFriends', { name: r.name }) : t('social.requestSentTo', { name: r.name }));
-      data.reload();
-    } catch (e) { toast(errorText(e, t), true); }
-    setBusy(false);
-  };
   const copy = copyText;
   return (
     <>
       <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight"><Users size={24} className="text-pri" />{t('common.friends')}</h1>
       <p className="mt-1 text-dim">{t('social.friendsAppearOnThe')}</p>
       <div className="mt-5 grid gap-4 md:grid-cols-2">
-        <Card className="p-4">
-          <div className="text-[14px] text-dim">{t('social.yourFriendCode')}</div>
-          <div className="mt-1 flex flex-wrap items-center gap-3">
-            <span className="num text-2xl font-semibold tracking-[0.12em]" data-friend-code>{d ? pretty(d.code) : '····-····'}</span>
-            {d && <Button onClick={() => copy(pretty(d.code), t('social.codeCopied'))}><Copy size={16} />{t('common.copy')}</Button>}
-            {d && <Button onClick={() => copy(`${location.origin}/friends?add=${d.code}`, t('common.linkCopied'))}>{t('social.copyInviteLink')}</Button>}
-          </div>
-          <p className="mt-2 text-[13px] text-dim">{t('social.giveThisCodeTo')}</p>
-        </Card>
-        <Card className="p-4">
-          <div className="text-[14px] text-dim">{t('social.addAFriendBy')}</div>
-          <form className="mt-2 flex gap-2" onSubmit={(e) => { e.preventDefault(); add(); }}>
-            <input value={code} onChange={(e) => setCode(e.target.value)} maxLength={12} autoCapitalize="characters" autoComplete="off" spellCheck={false} data-friend-input
-              placeholder="ABCD-2345" className={cx(inputClass, 'num uppercase tracking-[0.12em]')} />
-            <Button kind="primary" type="submit" disabled={!code.trim() || busy}><UserPlus size={16} />{t('common.add')}</Button>
-          </form>
-        </Card>
+        <Card className="p-4"><FriendCode code={d?.code} /></Card>
+        <Card className="p-4"><AddByCode initial={new URLSearchParams(location.search).get('add') ?? ''} onAdded={data.reload} /></Card>
       </div>
       {!!d?.incoming.length && (
         <>

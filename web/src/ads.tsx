@@ -56,7 +56,8 @@ export function AdSlot({ place, size, className }: { place: AdPlace; size: AdSiz
   const t = useT();
   const { me } = useSession();
   const [w, h] = size.split('x').map(Number);
-  if (inApp) return null;
+  // A subscriber sees no advertising.
+  if (inApp || me?.plus) return null;
   if (PROVIDER === 'adsense') {
     // The key makes a new unit when the place or its size changes, because a filled unit cannot be filled again.
     return CLIENT && UNITS[place] ? <AdSenseUnit key={place + size} place={place} unit={UNITS[place]} w={w} h={h} className={className} /> : null;

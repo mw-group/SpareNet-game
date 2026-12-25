@@ -9,7 +9,7 @@ import { Avatar } from '../avatar';
 import { day, type Game } from '../data';
 import { useT } from '../i18n';
 import { Link } from '../router';
-import { Button, Card, Empty, PageHead, Select, inputClass, toast } from '../ui';
+import { Button, Card, Empty, PageHead, Select, Switch, inputClass, toast } from '../ui';
 import { GameCard } from './player';
 
 const SIDE = 192;
@@ -116,6 +116,13 @@ export function ProfilePage() {
         {me.birth
           ? <div className="num text-ink" data-birth-set>{me.birth.replace('-', ' / ')}<span className="ml-3 text-[13px] text-dim">{t('profile.yearsOld', { age: me.age ?? '' })}</span></div>
           : <BirthFields onDone={async () => { await reload(); toast(t('common.saved')); }} />}
+      </Card>
+      <Card className="mt-4 p-5">
+        <h2 className="font-semibold">{t('profile.playRecords')}</h2>
+        <p className="mb-3 mt-1 text-[13px] text-dim">{t('profile.playRecordsText')}</p>
+        <Switch on={!me.hidePlays} label={t('profile.showMyPlays')} onChange={async (on) => {
+          try { await api('/me/profile', { hidePlays: !on }); await reload(); toast(t('common.saved')); } catch (e) { toast(errorText(e, t), true); }
+        }} />
       </Card>
     </div>
   );

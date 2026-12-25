@@ -6,7 +6,8 @@ import {
 import { useEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 import { useSession } from '../account';
 import { AdSlot } from '../ads';
-import { CallPanel, InviteButton, useCall, usePlusReturn } from '../call';
+import { CallPanel, InviteButton, useCall } from '../call';
+import { usePeople } from '../store/people';
 import { api, errorText, useApi, type ApiError } from '../api';
 import { CATEGORIES, categoryName, inLang, ratingName, type Category, type Game } from '../data';
 import { compact, useLang, useT } from '../i18n';
@@ -567,6 +568,8 @@ function Player({ game, onScore, onGate, onRoom, actions }: { game: Game; onScor
         else api<{ ticket: string }>(`/games/${game.id}/ticket`, {}).then((r) => answer(r.ticket), () => answer(null));
         return;
       }
+      // The game asks whether advertising is off for this player (a subscriber). See engine/cocos/ads.ts.
+      if (e.data.mw === 'ads_ask') { frame.current?.contentWindow?.postMessage({ mw: 'ads_off', on: !!me?.plus }, '*'); return; }
       // Messages look like { mw: 'rank_submit', data: { score, board } }. See engine/cocos/platform.ts.
       if (e.data.mw !== 'rank_submit') return;
       const score = Number(e.data.data?.score);
@@ -650,7 +653,7 @@ function Player({ game, onScore, onGate, onRoom, actions }: { game: Game; onScor
   const closeSettings = () => { setSettings(false); tell({ mw: 'pause', on: false }); frame.current?.focus(); };
   useEffect(() => { setSettings(false); }, [round, started, game.id]);
 
-  const sideAds = portrait && !full;
+  const sideAds = portrait && !full && !me?.plus;
   // The frame has the game's own shape, so the game fills it and nothing is left beside it.
   const [gw, gh] = game.screen?.[0] > 0 && game.screen?.[1] > 0 ? game.screen : portrait ? [540, 960] : [960, 540];
   const home = <IconButton label={t('player.backToHome')} onClick={() => { leaveFull(); navigate('/'); }}><Home size={19} /></IconButton>;
@@ -899,9 +902,10 @@ export function GamePage({ id }: { id: string }) {
   // What the buttons show changes at once; the answer from the server then confirms or corrects it.
   const [mine, setMine] = useState<{ liked: boolean; favorite: boolean; likes: number } | null>(null);
   // A call with friends beside the game, and the room the game itself is in, for the invitation link.
-  const call = useCall();
+  const call = useCall(id);
   const [gameRoom, setGameRoom] = useState<string | null>(null);
-  usePlusReturn();
+  // Told to the server with each pulse, so that friends see what is played.
+  useEffect(() => { usePeople.setState({ playing: id }); return () => usePeople.setState({ playing: '' }); }, [id]);
   useEffect(() => { if (page.data) setMine({ liked: !!page.data.game.liked, favorite: !!page.data.game.favorite, likes: page.data.game.likes }); }, [page.data]);
 
   if (!page.data) return page.error ? <Empty>{page.error.status === 404 ? t('player.thisGameWasNot') : errorText(page.error, t)}</Empty> : <div className="py-16 text-center text-dim">{t('common.loading')}</div>;

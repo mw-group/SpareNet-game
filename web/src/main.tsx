@@ -2,6 +2,7 @@ import { StrictMode, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import './app.css';
 import { SessionHost } from './account';
+import { PeopleHost } from './people';
 import { loadLang, useT } from './i18n';
 import { useSettings } from './store/settings';
 import { AdminShell, PlayerShell, StudioShell } from './layouts';
@@ -61,6 +62,7 @@ void loadLang(useSettings.getState().lang).then(() => {
       <Router>
         <Routes />
         <SessionHost />
+        <PeopleHost />
         <ToastHost />
       </Router>
     </StrictMode>,

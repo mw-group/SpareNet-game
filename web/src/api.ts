@@ -57,6 +57,8 @@ export function errorText(e: unknown, t: T): string {
     case 'bad_token': return t('api.theSignInHas');
     case 'bad_comment': return t('api.aCommentHas1');
     case 'slow_down': return t('api.tooManyRequestsPlease');
+    case 'no_ring': return t('call.noRing');
+    case 'not_friends': return t('call.notFriends');
     case 'call_full': return t('call.full');
     case 'call_busy': return t('call.busy');
     case 'call_closed': return t('call.closed');

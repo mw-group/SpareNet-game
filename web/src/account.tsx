@@ -2,13 +2,14 @@
 // goes straight from the browser to the account system, and this site's server only ever sees the
 // short-lived token it gets back.
 
-import { LogIn, LogOut, Heart, ShieldCheck, Sparkles, UserPlus, Users, UserRound, History } from 'lucide-react';
+import { Crown, LogIn, LogOut, Heart, ShieldCheck, Sparkles, UserPlus, Users, UserRound, History } from 'lucide-react';
 import { Avatar } from './avatar';
 import { useEffect, useRef, useState } from 'react';
 import { api, errorText, refreshAll } from './api';
 import { useT } from './i18n';
 import { navigate } from './router';
-import { Button, Field, Modal, Switch, cx, inputClass, toast } from './ui';
+import { Button, Field, Modal, PlusMark, Switch, cx, inputClass, toast } from './ui';
+import { openPlus } from './store/people';
 import { useSession, useSessionStore, type Site } from './store/session';
 import { useAgree } from './store/agree';
 import { usePath } from './router';
@@ -243,13 +244,16 @@ export function AccountMenu() {
         className="flex h-10 w-10 items-center justify-center rounded-full transition hover:brightness-110"><Avatar id={me.id} name={me.name} avatar={me.avatar} size={40} /></button>
       {open && (
         <div role="menu" className="absolute right-0 top-full z-40 mt-1 w-60 rounded-xl border border-line bg-panel p-1 shadow-[0_16px_48px_rgba(0,0,0,.45)]">
-          <div className="border-b border-line px-3 py-2"><div className="truncate font-medium">{me.name}</div><div className="truncate text-[13px] text-dim">{me.email}</div></div>
+          <div className="border-b border-line px-3 py-2"><div className="flex items-center gap-1.5"><span className="truncate font-medium">{me.name}</span>{me.plus && <PlusMark />}</div><div className="truncate text-[13px] text-dim">{me.email}</div></div>
           {/* A company account has the admin only: no profile, lists or studio of its own. */}
           {me.role !== 'admin' && <>
             <button type="button" role="menuitem" className={cx(item, 'mt-1')} onClick={() => go('/profile')}><UserRound size={17} />{t('common.profile')}</button>
             <button type="button" role="menuitem" className={item} onClick={() => go('/favorites')}><Heart size={17} />{t('common.savedGames')}</button>
             <button type="button" role="menuitem" className={item} onClick={() => go('/history')}><History size={17} />{t('common.playHistory')}</button>
             <button type="button" role="menuitem" className={item} onClick={() => go('/friends')}><Users size={17} />{t('common.friends')}</button>
+            <button type="button" role="menuitem" className={item} onClick={() => { setOpen(false); openPlus(); }} data-menu-plus={me.plus ? 'yes' : 'no'}>
+              <Crown size={17} /><span className="flex-1">Nendory Plus</span><span className={cx('text-[12px]', me.plus ? 'text-pri' : 'text-mute')}>{me.plus ? t('plus.member') : t('plus.notMember')}</span>
+            </button>
           </>}
           {me.role !== 'admin' && <button type="button" role="menuitem" className={item} onClick={() => go('/studio')}><Sparkles size={17} />{t('common.studio')}</button>}
           {me.role === 'admin' && <button type="button" role="menuitem" className={item} onClick={() => go('/admin')}><ShieldCheck size={17} />{t('common.companyConsole')}</button>}
