@@ -1,0 +1,84 @@
+// The big map as a sketch: places, the ways between them, what can be seen from where. Metres; x east, y up, z north.
+// Not part of the game. check-plan.mjs proves it, draw-plan.mjs draws it into docs/. The real ground is content/areas.
+//
+// The world is one balance. The pillar stands at 0,0. The beam lies east and west on it; the high pan hangs in the
+// west, the low pan in the east. `stage` 0..3 says how far the beam has come back to level.
+
+export const ARM = 300, PIVOT = 250, CHAIN = 220;
+/** How far one end stands above, and the other below, the level beam. */
+export const LEAN = [165, 150, 70, 0];
+export const highPan = (stage) => PIVOT - CHAIN + LEAN[stage];
+export const lowPan = (stage) => PIVOT - CHAIN - LEAN[stage];
+
+/** box: x0, x1, y0, y1, z0, z1. `hangs`: its heights are measured from that pan. */
+export const PLACES = {
+  gate:    { zh: '验重口', box: [-60, 60, -14, 34, -330, -50], lamps: 2, must: true },
+  field:   { zh: '坠物原', box: [-390, -75, -6, 16, -140, 100], lamps: 2 },
+  pillar:  { zh: '秤柱中段', box: [-35, 35, 0, 120, -35, 35], lamps: 1, must: true },
+  deep:    { zh: '秤柱下段', box: [-35, 35, -205, 0, -35, 35], lamps: 1, must: true },
+  top:     { zh: '秤柱上段', box: [-35, 35, 120, 250, -35, 35], lamps: 1, must: true },
+  street:  { zh: '早秤街', box: [-72, 72, 30, 118, -72, 72], lamps: 2, must: true },
+  foundry: { zh: '冷铸坊', box: [72, 200, -60, 8, 20, 130], lamps: 1, must: true },
+  low:     { zh: '低盘', box: [215, 385, 0, 45, -85, 85], hangs: 'low', lamps: 2, must: true },
+  chain:   { zh: '吊链', box: [285, 315, 45, 215, -15, 15], hangs: 'low', lamps: 1 },
+  high:    { zh: '高盘', box: [-385, -215, 0, 55, -85, 85], hangs: 'high', lamps: 2, must: true },
+  mud:     { zh: '泥床', box: [-170, 120, -235, -205, -290, 60], lamps: 1 },
+  beam:    { zh: '大梁', box: [-300, 300, 250, 256, -5, 5], lamps: 1, must: true },
+};
+export const START = 'gate', END = 'beam';
+
+/** What moves the balance, in this order: beating the great one of that place. */
+export const GREAT = [
+  { at: 'gate', to: 1, zh: '吞砝码的' },
+  { at: 'low', to: 2, zh: '替众人背的' },
+  { at: 'high', to: 3, zh: '收绳的' },
+];
+
+/**
+ * A way from a to b. `opens`: 'free' from the start, 'a' or 'b' = only from that end the first time.
+ * `one`: only from a to b. `stages`: at which it meets. `down` (a to b) and `up` (b to a): the weight it asks for
+ * ('heavy' has to be earned, 'light' never stops anybody: weight can be laid down everywhere).
+ */
+export const WAYS = [
+  { key: 'citygate',  zh: '城门：吞砝码的倒下才开', a: 'gate', b: 'pillar', stages: [1, 2, 3], opens: 'free' },
+  { key: 'pitdoor',   zh: '弃物坑的矮门，只能从坠物原推开', a: 'field', b: 'gate', opens: 'a', aha: true },
+  { key: 'westgate',  zh: '秤柱西门，出去就是荒地', a: 'pillar', b: 'field', opens: 'free' },
+  { key: 'stairs',    zh: '绕柱而上的长阶', a: 'pillar', b: 'street', opens: 'free' },
+  { key: 'stairs2',   zh: '长阶的尽头', a: 'street', b: 'top', opens: 'free' },
+  { key: 'chute',     zh: '送重槽，一滑到底', a: 'street', b: 'foundry', opens: 'free', one: true },
+  { key: 'millift',   zh: '铸坊升降台，回到秤柱中段', a: 'foundry', b: 'pillar', opens: 'a', aha: true },
+  { key: 'cellar',    zh: '铸坊底下的运铅道', a: 'foundry', b: 'deep', opens: 'free' },
+  { key: 'gangway',   zh: '秤柱东门对上低盘', a: 'deep', b: 'low', stages: [1], opens: 'free' },
+  { key: 'quay',      zh: '铸坊的断码头对上低盘', a: 'foundry', b: 'low', stages: [2], opens: 'free', aha: true },
+  { key: 'lowroad',   zh: '低盘停在早秤街的门口', a: 'street', b: 'low', stages: [3], opens: 'free', aha: true },
+  { key: 'links',     zh: '铁链里的住家，一环一环往上', a: 'low', b: 'chain', opens: 'free' },
+  { key: 'cable',     zh: '检修吊索，从铁链滑进早秤街', a: 'chain', b: 'street', stages: [1, 2, 3], opens: 'a', one: true, aha: true },
+  { key: 'basket',    zh: '拴城的绳筐，轻的人才升得上去', a: 'field', b: 'high', stages: [2], opens: 'free', down: 'light' },
+  { key: 'catwalk',   zh: '高盘的侧桥，只能从高盘放下', a: 'high', b: 'street', stages: [2], opens: 'a', aha: true },
+  { key: 'highroad',  zh: '高盘落到坠物原上，压着它自己扔下来的东西', a: 'field', b: 'high', stages: [3], opens: 'free', aha: true },
+  { key: 'scale',     zh: '称重厅的大秤台：够重才沉下去，放下重量又升回来', a: 'gate', b: 'mud', opens: 'free', down: 'heavy', up: 'light', aha: true },
+  { key: 'root',      zh: '柱根的门，只能从泥床推开', a: 'mud', b: 'deep', opens: 'a', aha: true },
+  { key: 'shaft',     zh: '泥床的竖井，爬出来是弃物坑', a: 'mud', b: 'gate', opens: 'free', one: true, aha: true },
+  { key: 'beamgate',  zh: '柱顶的梁门，梁平了才走得上去', a: 'top', b: 'beam', stages: [3], opens: 'free' },
+  { key: 'chaintop',  zh: '铁链顶上直接翻上梁头', a: 'chain', b: 'beam', stages: [3], opens: 'free' },
+];
+
+/** What somebody standing at `from` sees at `to`. With `pan` the height of `to` is measured from that pan (`own`: of `from`). */
+export const SIGHTS = [
+  { from: [-10, -4, -318], to: [-300, -4, 0], pan: 'high', stage: 0, say: '刚爬出弃物坑：一座城的底，悬在西边天上' },
+  { from: [50, 18, -120], to: [300, 20, 0], pan: 'low', stage: 0, say: '吊货悬崖：脚下很深的地方有一片灯' },
+  { from: [50, 18, -120], to: [135, -20, 40], stage: 0, say: '吊货悬崖：对面崖壁上有座坊，断码头伸向空处' },
+  { from: [50, 18, -120], to: [250, 112, 0], stage: 0, say: '吊货悬崖：大梁从头顶一直斜到东边' },
+  { from: [0, 28, -90], to: [60, 100, -68], stage: 0, say: '城门前：柱子上绕着一条街，一层层都是窗' },
+  { from: [70, 100, 50], to: [300, 0, 0], pan: 'low', stage: 1, say: '早秤街高处：低盘的全貌，第一次看清它在下沉的那头' },
+  { from: [-70, 100, -50], to: [-150, 4, -60], stage: 1, say: '早秤街西窗：荒地上全是掉下来的家具，没有一座坟' },
+  { from: [200, -35, 60], to: [240, 20, 40], pan: 'low', stage: 1, say: '断码头：低盘就在脚下，差这么一截' },
+  { from: [-250, 5, -80], to: [0, 20, -200], pan: 'high', own: true, stage: 2, say: '高盘边上往下看：第一天走过的验重口，全在一眼里' },
+];
+
+/** Things that stand in the way of a look. */
+export const SOLIDS = [
+  [-35, 35, -205, 250, -35, 35],          // the pillar
+  [-400, 60, -200, -8, -400, 400],        // the western plain and the ground under the gate; east of it the land breaks off
+  [80, 190, -200, -62, 45, 125],          // the rock the foundry clings to
+];
