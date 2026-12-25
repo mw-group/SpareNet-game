@@ -6,6 +6,7 @@ import 'dart:io';
 
 import 'package:flutter/widgets.dart';
 
+import 'ads.dart';
 import 'api.dart';
 import 'texts.dart';
 
@@ -62,9 +63,11 @@ class AppState extends ChangeNotifier {
 
 /// Hands the state and the way to the site down to every screen; a screen that reads the state is rebuilt when it changes.
 class Scope extends InheritedNotifier<AppState> {
-  const Scope({super.key, required AppState state, required this.api, required super.child}) : super(notifier: state);
+  const Scope({super.key, required AppState state, required this.api, this.ads = const NoAds(), required super.child}) : super(notifier: state);
   final Api api;
+  final Ads ads;
 
   static AppState of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<Scope>()!.notifier!;
   static Api apiOf(BuildContext context) => context.getInheritedWidgetOfExactType<Scope>()!.api;
+  static Ads adsOf(BuildContext context) => context.getInheritedWidgetOfExactType<Scope>()!.ads;
 }

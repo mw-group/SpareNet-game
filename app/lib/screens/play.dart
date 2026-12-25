@@ -10,6 +10,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 import 'package:webview_flutter_wkwebview/webview_flutter_wkwebview.dart';
 
+import '../ads.dart';
 import '../api.dart';
 import '../config.dart';
 import '../links.dart';
@@ -33,6 +34,15 @@ class _PlayScreenState extends State<PlayScreen> {
   // anything, as while it loads or when the page failed, the way out is open.
   bool _mayLeave = true;
   double _pulled = 0;
+  Ads? _ads;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_ads != null) return;
+    _ads = Scope.adsOf(context);
+    _ads!.rewardReady.addListener(_tellReady);
+  }
 
   @override
   void initState() {
@@ -62,6 +72,7 @@ class _PlayScreenState extends State<PlayScreen> {
 
   @override
   void dispose() {
+    _ads?.rewardReady.removeListener(_tellReady);
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     SystemChrome.setPreferredOrientations(DeviceOrientation.values);
     super.dispose();
@@ -82,8 +93,11 @@ class _PlayScreenState extends State<PlayScreen> {
 
   /// What the game tells the app. Its word on whether the player may leave: `{"mw":"leave","data":{"ok":true}}`;
   /// its statistics of play: `{"mw":"track","data":{...}}`, passed on to the site; a short shake of the phone:
-  /// `{"mw":"vibrate","data":{"strength":"medium"}}`. Anything else is ignored.
+  /// `{"mw":"vibrate","data":{"strength":"medium"}}`; a request for an ad: `{"mw":"ad","data":{"kind":"break","id":1}}`.
+  /// Anything else is ignored.
   void _onGameMessage(String text) {
+    final ad = adSaid(text);
+    if (ad != null) { _onAd(ad.kind, ad.id); return; }
     final shake = vibrateSaid(text);
     if (shake != null) {
       switch (shake) {
@@ -97,6 +111,25 @@ class _PlayScreenState extends State<PlayScreen> {
     if (notes != null) { Scope.apiOf(context).track(widget.game.id, notes); return; }
     final ok = leaveSaid(text);
     if (ok != null && ok != _mayLeave && mounted) setState(() { _mayLeave = ok; _pulled = 0; });
+  }
+
+  void _tell(String script) { if (mounted) _web.runJavaScript(script).catchError((_) {/* the page is gone */}); }
+
+  void _tellReady() => _tell(adAnswer(0, 'ready', ok: _ads?.rewardReady.value ?? false));
+
+  /// The game asked for an ad. It is told when the ad covers the screen, so that it stands still and silent,
+  /// and when it may go on, with or without a reward. With no ad to show it goes on at once.
+  Future<void> _onAd(String kind, int id) async {
+    final ads = _ads;
+    if (ads == null || kind == 'ask') { _tellReady(); return; }
+    void shown() => _tell(adAnswer(id, 'show'));
+    var earned = false;
+    try {
+      if (kind == 'reward') { earned = await ads.showReward(shown: shown); } else { await ads.showBreak(shown: shown); }
+    } catch (_) {/* no ad this time */}
+    // An ad brings the system bars back; the game takes the whole screen again.
+    if (mounted) SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+    _tell(adAnswer(id, 'done', ok: earned));
   }
 
   void _retry() {

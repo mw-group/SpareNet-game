@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nendory/ads.dart';
 import 'package:nendory/screens/play.dart';
 
 void main() {
@@ -20,6 +21,37 @@ void main() {
     expect(trackSaid('{"mw":"leave","data":{"ok":true}}'), null);
     expect(trackSaid('{"mw":"track","data":{"events":"none"}}'), null);
     expect(trackSaid('nothing'), null);
+  });
+  test('a game asks for an ad', () {
+    expect(adSaid('{"mw":"ad","data":{"kind":"break","id":3}}'), (kind: 'break', id: 3));
+    expect(adSaid('{"mw":"ad","data":{"kind":"reward","id":4}}'), (kind: 'reward', id: 4));
+    expect(adSaid('{"mw":"ad","data":{"kind":"ask","id":0}}'), (kind: 'ask', id: 0));
+    expect(adSaid('{"mw":"ad","data":{"kind":"banner","id":1}}'), null);
+    expect(adSaid('{"mw":"ad","data":{"kind":"break","id":"1"}}'), null);
+    expect(adSaid('{"mw":"ad","data":{"kind":"break","id":-1}}'), null);
+    expect(adSaid('{"mw":"leave","data":{"ok":true}}'), null);
+    expect(adSaid('not json'), null);
+  });
+  test('the game is answered in a line of script', () {
+    expect(adAnswer(3, 'show'), 'window.__mwAd&&window.__mwAd(3,"show",false)');
+    expect(adAnswer(4, 'done', ok: true), 'window.__mwAd&&window.__mwAd(4,"done",true)');
+    expect(adAnswer(0, 'ready', ok: true), 'window.__mwAd&&window.__mwAd(0,"ready",true)');
+  });
+  test('what a build shows: test ads while developing, real ones when released, none when switched off', () {
+    expect(adsMode(said: '', debug: true), 'test');
+    expect(adsMode(said: '', debug: false), 'live');
+    expect(adsMode(said: 'off', debug: false), 'off');
+    expect(adsMode(said: 'test', debug: false), 'test');
+    expect(adsMode(said: 'nonsense', debug: false), 'live');
+    expect(AdUnits.pick(ios: true, test: true).breakUnit.startsWith('ca-app-pub-3940256099942544/'), true);
+    expect(AdUnits.pick(ios: false, test: false).rewardUnit, 'ca-app-pub-5484814111303663/3986079403');
+    expect(AdUnits.pick(ios: true, test: false).breakUnit, 'ca-app-pub-5484814111303663/8803291810');
+  });
+  test('without advertising a game goes on at once and earns nothing', () async {
+    const ads = NoAds();
+    await ads.showBreak();
+    expect(await ads.showReward(), false);
+    expect(ads.rewardReady.value, false);
   });
   test('a game asks for a shake of the phone', () {
     expect(vibrateSaid('{"mw":"vibrate","data":{"strength":"heavy"}}'), 'heavy');

@@ -8,6 +8,7 @@ import 'dart:io' show Platform;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'ads.dart';
 import 'api.dart';
 import 'config.dart';
 import 'screens/home.dart';
@@ -22,18 +23,20 @@ Future<void> main() async {
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent, systemNavigationBarColor: card));
   final state = AppState(deviceLang: Platform.localeName);
   await state.load();
-  runApp(NendoryApp(state: state, api: Api()));
+  runApp(NendoryApp(state: state, api: Api(), ads: startAds()));
 }
 
 class NendoryApp extends StatelessWidget {
-  const NendoryApp({super.key, required this.state, required this.api});
+  const NendoryApp({super.key, required this.state, required this.api, this.ads = const NoAds()});
   final AppState state;
   final Api api;
+  final Ads ads;
 
   @override
   Widget build(BuildContext context) => Scope(
         state: state,
         api: api,
+        ads: ads,
         child: MaterialApp(
           title: Config.name,
           debugShowCheckedModeBanner: false,

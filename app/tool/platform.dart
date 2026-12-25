@@ -5,6 +5,9 @@ import 'dart:io';
 import 'dart:typed_data';
 
 const ink = [0x0B, 0x0D, 0x12];
+// The two Nendory apps in AdMob. Without these lines in the platform folders the app stops at its start.
+const admobAndroid = 'ca-app-pub-5484814111303663~2675675190';
+const admobIos = 'ca-app-pub-5484814111303663~9238406082';
 var changed = 0;
 
 void edit(String path, String Function(String) change) {
@@ -40,6 +43,13 @@ void main() {
     return '${s.substring(0, at)}<uses-permission android:name="android.permission.INTERNET"/>\n    ${s.substring(at)}';
   });
 
+  edit(manifest, (s) {
+    if (s.contains('com.google.android.gms.ads.APPLICATION_ID')) return s;
+    final at = s.indexOf('</application>');
+    if (at < 0) return fail(manifest, '</application>', s);
+    return '${s.substring(0, at)}    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="$admobAndroid"/>\n    ${s.substring(at)}';
+  });
+
   const debug = 'android/app/src/debug/AndroidManifest.xml';
   edit(debug, (s) {
     if (s.contains('usesCleartextTraffic')) return s;
@@ -69,6 +79,13 @@ void main() {
     // Lets a simulator open a site on the developer's own machine (plain http on the local network only).
     return s.replaceFirst('<key>CFBundleDisplayName</key>',
         '<key>NSAppTransportSecurity</key>\n\t<dict>\n\t\t<key>NSAllowsLocalNetworking</key>\n\t\t<true/>\n\t</dict>\n\t<key>CFBundleDisplayName</key>');
+  });
+
+  edit(plist, (s) {
+    if (s.contains('GADApplicationIdentifier')) return s;
+    // The app's id in AdMob, and Google's name in Apple's own way of counting installs that came from an ad.
+    return s.replaceFirst('<key>CFBundleDisplayName</key>',
+        '<key>GADApplicationIdentifier</key>\n\t<string>$admobIos</string>\n\t<key>SKAdNetworkItems</key>\n\t<array>\n\t\t<dict>\n\t\t\t<key>SKAdNetworkIdentifier</key>\n\t\t\t<string>cstr6suwn9.skadnetwork</string>\n\t\t</dict>\n\t</array>\n\t<key>CFBundleDisplayName</key>');
   });
 
   // Older Flutter versions make the project for iOS 13, which a newer Xcode refuses to build (its lowest is 15).

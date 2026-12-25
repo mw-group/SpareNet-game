@@ -9,5 +9,11 @@ class Config {
 
   static String get playBase => play.isEmpty ? '$site/play' : play;
 
+  /// Advertising: 'off', 'test' (Google's sample ads) or 'live'. Unsaid, a debug build tests and a release build is live.
+  static const String ads = String.fromEnvironment('ADS', defaultValue: '');
+
+  /// The shortest time between two ads, in seconds.
+  static const int adsGap = int.fromEnvironment('ADS_GAP', defaultValue: 120);
+
   static const String name = 'Nendory';
 }
