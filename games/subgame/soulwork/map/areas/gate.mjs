@@ -56,7 +56,10 @@ pad(-20, -156, 22, -152, 0, 'stone', THICK); slope(-17, -160, -11, -156, 0, 2, '
 wall(-20, -159.9, -17, -159.9, 0, 1.7, ROCK); wall(-11, -159.9, 8, -159.9, 0, 1.7, ROCK); wall(14, -159.9, 22, -159.9, 0, 1.7, ROCK);
 for (const x of [-17, -11, 8, 14]) wall(x, -160, x, -156, 0, 1.6, { t: 0.4, look: 'low' });
 pad(-20, -160, -17, -156, 0, 'stone', THICK); pad(-11, -160, 8, -156, 0, 'stone', THICK); pad(14, -160, 22, -156, 0, 'stone', THICK);
-pad(-22, -190, 22, -160, 2, 'stone', THICK); low(-11, -160, 8, -160, 2); low(14, -160, 22, -160, 2); low(-22, -160, -17, -160, 2);
+pad(-22, -190, 22, -160, 2, 'stone', THICK); low(-11, -160, 6, -160, 2); low(16, -160, 22, -160, 2);
+// The arch at the head of the right-hand stairs: seen from the lamp, it frames the yard. Its body is drawn by the part alone.
+prop('p-arch', 11, 2, -161, 180); block(6.1, -161.9, 7.9, -160.1, 2, 8.5, 'unseen'); block(14.1, -161.9, 15.9, -160.1, 2, 8.5, 'unseen'); block(8, -161.9, 14, -160.1, 8.1, 2.4, 'unseen');
+sight([8, 1.7, -142], [9, 3.5, -170], 'the yard through the arch, from the first lamp'); low(-22, -160, -17, -160, 2);
 wall(22, -190, 22, -152, 0, 9, ROCK); wall(-22, -190, -22, -160, 2, 1.1, { t: 0.4, look: 'low', gaps: [[4, 7]] });
 block(-5, -184, -2.4, -172, 2, 3.2); block(-8, -173, -5, -170, 2, 2); block(-2.4, -178, 0, -174, 2, 1.8); block(-17, -169, -14, -166, 2, 2.4); block(2.4, -168, 5, -164, 2, 2.2);
 // The shed: dark, and somebody long-armed in it.

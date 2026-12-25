@@ -85,8 +85,11 @@
 <line x1="364.8" y1="768.0" x2="364.8" y2="742.4" stroke="#8fa0a8" stroke-width="2.6" />
 <line x1="486.4" y1="768.0" x2="486.4" y2="742.4" stroke="#8fa0a8" stroke-width="2.6" />
 <line x1="524.8" y1="768.0" x2="524.8" y2="742.4" stroke="#8fa0a8" stroke-width="2.6" />
-<line x1="364.8" y1="768.0" x2="486.4" y2="768.0" stroke="#8fa0a8" stroke-width="2.6" />
-<line x1="524.8" y1="768.0" x2="576.0" y2="768.0" stroke="#8fa0a8" stroke-width="2.6" />
+<line x1="364.8" y1="768.0" x2="473.6" y2="768.0" stroke="#8fa0a8" stroke-width="2.6" />
+<line x1="537.6" y1="768.0" x2="576.0" y2="768.0" stroke="#8fa0a8" stroke-width="2.6" />
+<line x1="480.0" y1="780.2" x2="480.0" y2="768.6" stroke="#07090a" stroke-width="11.5" />
+<line x1="531.2" y1="780.2" x2="531.2" y2="768.6" stroke="#07090a" stroke-width="11.5" />
+<line x1="486.4" y1="774.4" x2="524.8" y2="774.4" stroke="#07090a" stroke-width="11.5" />
 <line x1="294.4" y1="768.0" x2="326.4" y2="768.0" stroke="#8fa0a8" stroke-width="2.6" />
 <line x1="576.0" y1="960.0" x2="576.0" y2="716.8" stroke="#07090a" stroke-width="5.1" />
 <line x1="294.4" y1="960.0" x2="294.4" y2="934.4" stroke="#8fa0a8" stroke-width="2.6" />
