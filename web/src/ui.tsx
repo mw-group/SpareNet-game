@@ -403,40 +403,149 @@ export const inputClass = 'h-10 w-full rounded-[10px] border border-line bg-pane
 // ───────── DragRow ─────────
 
 /**
- * A row that scrolls sideways. Fingers and trackpads scroll it by themselves; this adds the mouse:
- * hold the left button and pull. A pull is not a click, so the card under the pointer does not open.
+ * A row that scrolls sideways. Fingers and trackpads scroll it by themselves; this adds the mouse (hold the left
+ * button and pull; a pull is not a click, so the card under the pointer does not open) and the feel of a phone:
+ * a pull that is let go glides on and comes to rest on a card, and at either end the row gives a little and
+ * springs back. iPhones and iPads do the giving by themselves, so there it is left to them.
  */
 export function DragRow({ className, children }: { className?: string; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
-  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
+  const drag = useRef<{ x: number; left: number; moved: boolean; lastX: number; lastT: number; speed: number } | null>(null);
   const pulled = useRef(false);
   const [grabbing, setGrabbing] = useState(false);
   useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const own = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    // `over`: how far the cards stand past an end, in pixels (positive: pulled to the right at the left end).
+    // `vel`: its speed. `held`: a hand holds the row, so the spring waits. `goal`: where a glide comes to rest.
+    let over = 0, vel = 0, held = false, frame = 0, shown = 0;
+    let goal: { left: number; bounce: number } | null = null;
+    let touch: { x: number; y: number; raw: number } | null = null;
+    const max = () => el.scrollWidth - el.clientWidth;
+    // The further the pull, the less the row follows, as on a phone.
+    const rubber = (d: number) => (calm ? 0 : Math.sign(d) * (1 - 1 / (Math.abs(d) * 0.55 / el.clientWidth + 1)) * el.clientWidth);
+    const show = () => {
+      const px = Math.round(over * 10) / 10;
+      if (px === shown) return;
+      shown = px;
+      if (px) free(true);
+      // The cards move, not the row, so nothing reaches outside the row's own frame.
+      for (const c of el.children as HTMLCollectionOf<HTMLElement>) { c.style.translate = px ? px + 'px 0' : ''; c.style.transition = px ? 'none' : ''; }
+    };
+    // Snapping would pull the row back under the hand, and it would follow the cards while they stand past an end.
+    let freed = false;
+    const free = (on: boolean) => { if (on === freed) return; freed = on; el.style.scrollSnapType = on ? 'none' : ''; el.style.scrollBehavior = on ? 'auto' : ''; };
+    /** The resting place nearest to `left`: the start of a card, or an end of the row. */
+    const rest = (left: number) => {
+      const m = max(), pad = parseFloat(getComputedStyle(el).scrollPaddingLeft) || 0;
+      let best = Math.max(0, Math.min(m, left));
+      if (best <= 0 || best >= m) return best;
+      let gap = Infinity;
+      const from = el.getBoundingClientRect().left - el.scrollLeft + pad;
+      for (const c of el.children) { const at = Math.min(m, Math.max(0, c.getBoundingClientRect().left - from)); if (Math.abs(at - left) < gap) { gap = Math.abs(at - left); best = at; } }
+      return best;
+    };
+    const tick = () => {
+      frame = 0;
+      const dt = 1 / 60;
+      if (goal) {
+        const d = goal.left - el.scrollLeft;
+        if (Math.abs(d) < 1) { el.scrollLeft = goal.left; vel += goal.bounce; goal = null; }
+        // Never less than a pixel a turn: a browser that keeps whole pixels would stand still just short of the goal.
+        else el.scrollLeft += Math.abs(d * 0.14) < 1 ? Math.sign(d) : d * 0.14;
+      }
+      if (!held && (over || vel)) {
+        // A spring that comes home without swinging to and fro.
+        vel += (-180 * over - 27 * vel) * dt;
+        over += vel * dt;
+        if (Math.abs(over) < 0.3 && Math.abs(vel) < 6) { over = 0; vel = 0; }
+        show();
+      }
+      if (goal || (!held && (over || vel))) frame = requestAnimationFrame(tick);
+      else if (!held) free(false);
+    };
+    const run = () => { if (!frame) frame = requestAnimationFrame(tick); };
+    const push = (speed: number) => { vel = calm ? 0 : Math.max(-1600, Math.min(1600, vel + speed)); };
+
     const move = (e: MouseEvent) => {
-      const d = drag.current, el = box.current;
-      if (!d || !el) return;
+      const d = drag.current;
+      if (!d) return;
       const dx = e.clientX - d.x;
       if (!d.moved && Math.abs(dx) < 6) return;
-      if (!d.moved) { d.moved = true; setGrabbing(true); }
-      el.scrollLeft = d.left - dx;
+      if (!d.moved) { d.moved = true; setGrabbing(true); goal = null; free(true); }
+      const now = performance.now(), dt = now - d.lastT;
+      if (dt > 0) { d.speed = 0.7 * (-(e.clientX - d.lastX) / dt * 1000) + 0.3 * d.speed; d.lastX = e.clientX; d.lastT = now; }
+      const want = d.left - dx, m = max();
+      el.scrollLeft = Math.max(0, Math.min(m, want));
+      held = true; vel = 0;
+      over = want < 0 ? rubber(-want) : want > m ? -rubber(want - m) : 0;
+      show();
     };
     const up = () => {
-      if (!drag.current) return;
-      pulled.current = drag.current.moved;
+      const d = drag.current;
+      if (!d) return;
+      pulled.current = d.moved;
       drag.current = null;
       setGrabbing(false);
       // The click that ends a pull comes right after this; forget the pull once it has passed.
       setTimeout(() => { pulled.current = false; }, 0);
+      if (!d.moved) return;
+      held = false;
+      // A hand that stopped before letting go throws nothing.
+      const speed = performance.now() - d.lastT > 80 ? 0 : d.speed;
+      const far = el.scrollLeft + speed * 0.3, m = max();
+      goal = far < 0 || far > m ? { left: far < 0 ? 0 : m, bounce: over ? 0 : -speed * 0.5 } : { left: rest(far), bounce: 0 };
+      if (calm) goal.bounce = 0;
+      run();
     };
+    // A trackpad that keeps pushing at an end: each push gives the cards a shove, and the spring brings them back.
+    const wheel = (e: WheelEvent) => {
+      if (calm || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      const out = (el.scrollLeft <= 0 && e.deltaX < 0) || (el.scrollLeft >= max() - 1 && e.deltaX > 0);
+      if (!out && !over) return;
+      e.preventDefault();
+      push(-e.deltaX * 14 * (1 - Math.min(1, Math.abs(over) / 110)));
+      run();
+    };
+    const touchStart = (e: TouchEvent) => { touch = { x: e.touches[0].clientX, y: e.touches[0].clientY, raw: 0 }; };
+    const touchMove = (e: TouchEvent) => {
+      if (!touch) return;
+      const x = e.touches[0].clientX, y = e.touches[0].clientY, d = x - touch.x;
+      const sideways = Math.abs(d) > Math.abs(y - touch.y);
+      touch.x = x; touch.y = y;
+      if (!touch.raw && !(sideways && ((el.scrollLeft <= 0 && d > 0) || (el.scrollLeft >= max() - 1 && d < 0)))) return;
+      const was = touch.raw;
+      touch.raw += d;
+      if (was && Math.sign(was) !== Math.sign(touch.raw)) touch.raw = 0;
+      held = !!touch.raw; vel = 0;
+      over = rubber(touch.raw);
+      show();
+    };
+    const touchEnd = () => { touch = null; held = false; run(); };
+
     window.addEventListener('mousemove', move);
     window.addEventListener('mouseup', up);
-    return () => { window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up); };
+    el.addEventListener('wheel', wheel, { passive: false });
+    if (!own) {
+      el.addEventListener('touchstart', touchStart, { passive: true });
+      el.addEventListener('touchmove', touchMove, { passive: true });
+      el.addEventListener('touchend', touchEnd);
+      el.addEventListener('touchcancel', touchEnd);
+    }
+    return () => {
+      window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up);
+      el.removeEventListener('wheel', wheel);
+      el.removeEventListener('touchstart', touchStart); el.removeEventListener('touchmove', touchMove);
+      el.removeEventListener('touchend', touchEnd); el.removeEventListener('touchcancel', touchEnd);
+      cancelAnimationFrame(frame);
+      over = 0; show(); free(false);
+    };
   }, []);
   return (
     <div ref={box} data-drag-row className={cx(className, grabbing ? 'cursor-grabbing select-none' : 'cursor-grab')}
-      // Snapping would pull the row back under the hand while it is held.
-      style={grabbing ? { scrollSnapType: 'none', scrollBehavior: 'auto' } : undefined}
-      onMouseDown={(e) => { if (e.button === 0 && box.current) drag.current = { x: e.clientX, left: box.current.scrollLeft, moved: false }; }}
+      onMouseDown={(e) => { if (e.button === 0 && box.current) drag.current = { x: e.clientX, left: box.current.scrollLeft, moved: false, lastX: e.clientX, lastT: performance.now(), speed: 0 }; }}
       onDragStart={(e) => e.preventDefault()}
       onClickCapture={(e) => { if (pulled.current) { e.preventDefault(); e.stopPropagation(); } }}>
       {children}
