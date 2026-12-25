@@ -1,6 +1,6 @@
 // Room for One Crab: he grows, his shell does not. Twelve homes, and whatever does not fit makes a home for somebody else.
 import { defineGame, type Ctx } from '../../../engine/api/core';
-import { PICTURES, pic } from './art';
+import { PICTURES, pic, sand } from './art';
 import { Home } from './home';
 import { INK } from './look';
 import { Pack, Run } from './moving';
@@ -26,7 +26,7 @@ const pauser = (ctx: Ctx): void => { corner = new Page(ctx, 90).awake(); corner.
 const shutAll = (): void => { sheet?.kill(); sheet = null; page?.kill(); page = null; corner?.kill(); corner = null; noSheet(); };
 
 export default defineGame({
-  screen: { width: 720, height: 1280, orientation: 'portrait' },
+  screen: { width: 720, height: 1280, orientation: 'portrait', fill: true },
   assets: { images: PICTURES, sounds: SOUNDS, fonts: { title: { ja: 'fonts/title-ja.ttf', en: 'fonts/title.ttf', zh: 'fonts/title-zh.ttf' }, text: { ja: 'fonts/text.ttf', zh: 'fonts/text-zh.ttf', en: 'fonts/text-en.ttf' } } },
   // In this order a gamepad has them on A, X, B, Y.
   actions: { move: { kind: 'stick', label: 'Choose', keys: 'both' }, ok: { kind: 'button', label: 'OK', keys: ['Enter', 'Space', 'NumpadEnter'] }, turn: { kind: 'button', label: 'Turn', keys: ['KeyR', 'Mouse2'] }, undo: { kind: 'button', label: 'Undo', keys: ['Backspace', 'KeyZ'] }, pause: { kind: 'button', label: 'II', keys: ['Escape', 'KeyP'] }, back: { kind: 'button', label: 'Back', keys: ['KeyB'] } },
@@ -35,7 +35,7 @@ export default defineGame({
     title: {
       controls: 'none',
       enter(ctx) {
-        dress(ctx); ctx.audio.loop('sea', { volume: 0.3 }); const lang = langOf(ctx), k = open(ctx), p = (page = new Page(ctx, 40).awake()); age = 0; ctx.world.spawn({ x: 0, y: 0, image: pic(ctx, 'title'), layer: -50 }); const s = ctx.world.spawn({ x: 70, y: -80, image: pic(ctx, `out.${k.home}.${k.painted[k.home]}`), layer: 4 }); s.scaleX = s.scaleY = 2.7; face = ctx.world.spawn({ x: -86, y: -170, image: pic(ctx, 'peek'), layer: 6 });
+        dress(ctx); ctx.audio.loop('sea', { volume: 0.3 }); const lang = langOf(ctx), k = open(ctx), p = (page = new Page(ctx, 40).awake()); age = 0; sand(ctx, 'title'); const s = ctx.world.spawn({ x: 70, y: -80, image: pic(ctx, `out.${k.home}.${k.painted[k.home]}`), layer: 4 }); s.scaleX = s.scaleY = 2.7; face = ctx.world.spawn({ x: -86, y: -170, image: pic(ctx, 'peek'), layer: 6 });
         p.text(0, 440, say(T.title, lang).replace(' One', '\nOne'), lang === 2 ? 104 : lang === 1 ? 72 : 84, '#fff8ea', { font: 'title', room: 660, outline: { color: '#a63d28', width: 14 } }); p.text(0, lang === 0 ? 300 : 340, say(T.under, lang), 30, INK, { room: 640 });
         p.button(0, -400, 430, 112, say(k.begun ? T.go : T.start, lang), () => { k.begun = true; keep(ctx, k); ctx.goto('home'); }, 'main', 44); p.button(-150, -524, 270, 82, say(T.street, lang), () => ctx.goto('street'), 'side', 30); p.button(150, -524, 270, 82, say(T.how, lang), () => { sheet = how(ctx, () => { sheet?.kill(); sheet = null; }); }, 'side', 30); p.point();
       },
@@ -50,7 +50,7 @@ export default defineGame({
     run: { controls: 'none', enter(ctx) { dress(ctx); run = new Run(ctx, () => { const on = (): void => ctx.goto('home'); if (open(ctx).home % 4 === 0) void ctx.platform.ads.break().then(on); else on(); }); }, update(_c, dt) { run?.update(dt); }, leave() { run?.kill(); run = null; } },
     street: {
       controls: 'none',
-      enter(ctx, data) { dress(ctx); ctx.audio.loop('sea', { volume: 0.26 }); ctx.world.spawn({ x: 0, y: 0, image: pic(ctx, 'beach'), layer: -50 }); page = data === 'album' ? album(ctx, () => ctx.goto('street')) : street(ctx, (w) => { if (w === 'album') ctx.goto('street', 'album'); else ctx.goto(w); }); page.point(); },
+      enter(ctx, data) { dress(ctx); ctx.audio.loop('sea', { volume: 0.26 }); sand(ctx); page = data === 'album' ? album(ctx, () => ctx.goto('street')) : street(ctx, (w) => { if (w === 'album') ctx.goto('street', 'album'); else ctx.goto(w); }); page.point(); },
       update(_c, dt) { if (card) card.update(dt); else page?.update(dt); }, leave() { shutAll(); },
     },
     end: { controls: 'none', enter(ctx) { dress(ctx); ctx.audio.loop('sea', { volume: 0.2 }); ctx.platform.event('game_over', { ended: 1 }); ending = new Ending(ctx, () => ctx.goto('street')); }, update(_c, dt) { ending?.update(dt); }, leave() { ending?.kill(); ending = null; } },

@@ -1,6 +1,6 @@
 // Everything that is seen, one name and one function each. A drawn picture with the same name in PICTURES takes the
 // place of the painted one, and nothing else in the game has to change.
-import type { Ctx } from '../../../engine/api/core';
+import type { Actor, Ctx } from '../../../engine/api/core';
 import { paint } from '../../../engine/api/paint';
 import { Pic, both, box, circle, curve, cut, grow, join, line, mix, move, noise, oval, poly, rgb, ringed, soft, type RGB, type Shape } from './brush';
 import { PAL, TINT } from './look';
@@ -74,9 +74,20 @@ const MAKE: Record<string, () => Pic> = {
 function mixn(a: number, b: number, t: number): number { return a + (b - a) * t; }
 function mark(draw: (p: Pic, c: string) => void, k: number): Pic { const p = new Pic(44, 44, 2); draw(p, TINT[k]); return p; }
 
+/** Sand to every edge of the screen. Beside a tall middle there is only more sand, laid over whatever runs out of it. */
+export function sand(ctx: Ctx, name = 'beach'): void {
+  const f = ctx.screen.full, s = Math.max(1, f.height / 1640), w = 720 * s, put = (k: number): void => { const a = ctx.world.spawn({ x: k * w, y: 0, image: pic(ctx, k ? 'beach' : name), layer: k ? 60 : -50 }); a.scaleX = k % 2 ? -s : s; a.scaleY = s; };
+  put(0); for (let k = 1; (k - 0.5) * w < f.width / 2; k++) { put(k); put(-k); }
+}
+/** The water, as wide as the screen; what lies beside the middle follows it. */
+export function water(ctx: Ctx, y: number): Actor {
+  const main = ctx.world.spawn({ x: 0, y, image: pic(ctx, 'wave'), layer: 18 }), n = Math.ceil((ctx.screen.full.width / 2 - 360) / 720);
+  for (let k = 1; k <= n; k++) for (const s of [-1, 1]) { const a = ctx.world.spawn({ x: s * k * 720, y, image: pic(ctx, 'wave'), layer: 61, update: (q) => { if (main.alive) q.y = main.y; } }); a.scaleX = k % 2 ? -1 : 1; }
+  return main;
+}
 function beach(title: boolean): Pic {
-  const p = new Pic(720, 1280, 0.6), a = rgb('#f6ddae'), b = rgb('#e6bf88');
-  p.fill(box(0, 0, 720, 1280), (x, y) => { const t = Math.min(1, Math.max(0, (y + 640) / 1280)), n = (soft(x * 0.012, y * 0.02) - 0.5) * 26 + (noise(x * 0.9, y * 0.9) - 0.5) * 12, r = Math.sin(y * 0.055 + soft(x * 0.01, y * 0.006) * 9) * 3.5; return [mixn(a[0], b[0], t) + n + r, mixn(a[1], b[1], t) + n + r, mixn(a[2], b[2], t) + n * 0.8 + r]; });
+  const p = new Pic(720, 1640, 0.6), a = rgb('#f6ddae'), b = rgb('#e6bf88');
+  p.fill(box(0, 0, 720, 1640), (x, y) => { const t = Math.min(1, Math.max(0, (y + 640) / 1280)), n = (soft(x * 0.012, y * 0.02) - 0.5) * 26 + (noise(x * 0.9, y * 0.9) - 0.5) * 12, r = Math.sin(y * 0.055 + soft(x * 0.01, y * 0.006) * 9) * 3.5; return [mixn(a[0], b[0], t) + n + r, mixn(a[1], b[1], t) + n + r, mixn(a[2], b[2], t) + n * 0.8 + r]; });
   for (const [x, y, r, c] of [[-300, -560, 12, '#c9a890'], [310, -300, 9, '#a88f86'], [-322, 90, 10, '#b9a08c'], [300, 190, 14, '#cdb6a0'], [-250, 360, 8, '#a8948a'], [334, -40, 7, '#e8cdb8']] as [number, number, number, string][]) p.clay(oval(x, y, r * 1.4, r), c, { round: r, shadow: 5 });
   if (title) for (let i = 0; i < 11; i++) for (const s of [-1, 1]) p.shadow(oval(-290 + i * 58, 60 - i * 7 + s * 13, 5, 7), 0, 0, 5, 0.32, '#8a5a34');
   return p;

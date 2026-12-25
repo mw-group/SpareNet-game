@@ -1,6 +1,6 @@
 // One home: the tide brings, the things are put in place, and when the marks are enough he dares to move.
 import type { Actor, Ctx } from '../../../engine/api/core';
-import { CELL, pic, room, sizeOf } from './art';
+import { CELL, pic, room, sand, sizeOf, water } from './art';
 import { Board, type Loose, type Press } from './board';
 import { INK, TINT } from './look';
 import { PAINT, SHELLS, enough, free, freeWait, taken, thing, total, wash, worth, type Kind, type Put } from './rules';
@@ -13,7 +13,7 @@ export class Home {
   private k: Kept; private lang: Lang; private board: Board; private wave: Actor; private crab: Actor; private mood = ''; private bubble: { kill(): void }[] = []; private head: { kill(): void }[] = []; private under: { kill(): void }[] = []; private past: string[] = []; private hand: Actor | null = null; private age = 0; private sheet: Page | null = null; private coming = false; private room: Actor;
   constructor(private ctx: Ctx, private leave: (where: 'pack' | 'end') => void) {
     const k = (this.k = open(ctx)), i = k.home, s = SHELLS[i], cols = s.grid[0].length, rows = s.grid.length, c = Math.min(128, Math.floor(600 / cols), Math.floor(480 / rows)); this.lang = langOf(ctx);
-    ctx.world.spawn({ x: 0, y: 0, image: pic(ctx, 'beach'), layer: -50 }); this.room = ctx.world.spawn({ x: 0, y: 95, image: room(ctx, i, k.painted[i], c), layer: 0 }); this.wave = ctx.world.spawn({ x: 0, y: LOW, image: pic(ctx, 'wave'), layer: 18 });
+    sand(ctx); this.room = ctx.world.spawn({ x: 0, y: 95, image: room(ctx, i, k.painted[i], c), layer: 0 }); this.wave = water(ctx, LOW);
     this.crab = ctx.world.spawn({ x: -282, y: 392, image: pic(ctx, 'scared'), layer: 16 });
     this.board = new Board(ctx, s, 0, 95, c, { place: (id, p, from) => this.place(id, p, from), away: (id, x, y, from) => this.away(id, y, from), tap: (id, tag) => this.tapped(id, tag), tell: (w) => this.tell(say(w === 'full' ? T.full : T.stuckTurn, this.lang), 2.4) }); this.board.kind = s.need[0]; this.board.puts = k.all;
     this.refresh(); if (k.round === 0 && !k.offers) { if (!k.seen.includes('home' + i)) { k.seen.push('home' + i); this.tell(say(HOMES[s.id][1], this.lang), 4); ctx.time.after(i ? 2.6 : 1.2, () => this.tide()); } else this.tide(); } else if (k.offers) this.tide(true); else if (k.round < 2) this.tide(); else this.choices();

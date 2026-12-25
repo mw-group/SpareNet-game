@@ -1,6 +1,6 @@
 // Between two homes: what comes along, the bare run over the beach, and who moves in behind him.
 import type { Actor, Ctx } from '../../../engine/api/core';
-import { CELL, pic, room, sizeOf } from './art';
+import { CELL, pic, room, sand, sizeOf, water } from './art';
 import { Board, type Loose } from './board';
 import { INK, TINT } from './look';
 import { SHELLS, bedPlace, thing, total, type Put } from './rules';
@@ -14,7 +14,7 @@ export class Pack {
   private k: Kept; private lang: Lang; private board: Board; private old: Loose[] = []; private all: Put[]; private head: { kill(): void }[] = []; private note: Actor | null = null; private sheet: Page | null = null; private past: Put[][] = [];
   constructor(private ctx: Ctx, private done: () => void) {
     const k = (this.k = open(ctx)), i = k.home, s = SHELLS[i], n = SHELLS[i + 1], lang = (this.lang = langOf(ctx)), cols = n.grid[0].length, c = Math.min(92, Math.floor(560 / cols), Math.floor(390 / n.grid.length)), c2 = Math.min(74, Math.floor(480 / s.grid[0].length), Math.floor(300 / s.grid.length));
-    ctx.world.spawn({ x: 0, y: 0, image: pic(ctx, 'beach'), layer: -50 }); ctx.world.spawn({ x: 0, y: 235, image: room(ctx, i + 1, k.painted[i + 1], c), layer: 0 }); const o = ctx.world.spawn({ x: 0, y: -262, image: room(ctx, i, k.painted[i], c2, 'old'), layer: 0 }); o.alpha = 0.92;
+    sand(ctx); ctx.world.spawn({ x: 0, y: 235, image: room(ctx, i + 1, k.painted[i + 1], c), layer: 0 }); const o = ctx.world.spawn({ x: 0, y: -262, image: room(ctx, i, k.painted[i], c2, 'old'), layer: 0 }); o.alpha = 0.92;
     const at = (x: number, y: number): [number, number] => [(x - s.grid[0].length / 2 + 0.5) * c2, -262 - (y - s.grid.length / 2 + 0.5) * c2];
     for (const p of k.all) { if (p.id === 'bed') continue; const [w, h] = sizeOf(p.id), a = p.turn % 2 ? h : w, b = p.turn % 2 ? w : h, [x0, y0] = at(p.x, p.y), [x1, y1] = at(p.x + a - 1, p.y + b - 1); this.old.push({ id: p.id, x: (x0 + x1) / 2, y: (y0 + y1) / 2, scale: c2 / CELL, turn: p.turn, tag: 'old' }); }
     k.mouth.forEach((id, j) => { const [w, h] = sizeOf(id); this.old.push({ id, x: (j - (k.mouth.length - 1) / 2) * 150, y: -486, scale: Math.min(c2 / CELL, 60 / (h * CELL), 140 / (w * CELL)), turn: 0, tag: 'old' }); });
@@ -41,8 +41,8 @@ export class Pack {
 export class Run {
   private t = 0; private crab: Actor; private step = 0; private things: { a: Actor; v: number; wave: number }[] = []; private foot: Actor | null = null; private gull: Actor | null = null; private part = 0; private page: Page | null = null; private goal: Actor | null = null; private k: Kept; private drum: { stop(): void } | null; private shut: Page; private speed = 1; private stood = false; private stones: Actor[] = []; private print = 0;
   constructor(private ctx: Ctx, private done: () => void) {
-    const k = (this.k = open(ctx)), i = k.home - 1, lang = langOf(ctx); ctx.world.spawn({ x: 0, y: 0, image: pic(ctx, 'beach'), layer: -50 }); this.drum = ctx.audio.loop('drum', { volume: 0.6 }) as unknown as { stop(): void }; ctx.audio.play('plop', { volume: 0.6 });
-    const old = ctx.world.spawn({ x: -120, y: -40, image: pic(ctx, `out.${i}.${k.painted[i]}`), layer: 9 }); old.scaleX = old.scaleY = 1.7; this.things.push({ a: old, v: 1, wave: 0 }); this.crab = ctx.world.spawn({ x: -120, y: -40, image: pic(ctx, 'run'), layer: 12 }); this.crab.scaleX = this.crab.scaleY = 0.82 + i * 0.045; ctx.world.spawn({ x: 0, y: -960, image: pic(ctx, 'wave'), layer: 18 });
+    const k = (this.k = open(ctx)), i = k.home - 1, lang = langOf(ctx); sand(ctx); this.drum = ctx.audio.loop('drum', { volume: 0.6 }) as unknown as { stop(): void }; ctx.audio.play('plop', { volume: 0.6 });
+    const old = ctx.world.spawn({ x: -120, y: -40, image: pic(ctx, `out.${i}.${k.painted[i]}`), layer: 9 }); old.scaleX = old.scaleY = 1.7; this.things.push({ a: old, v: 1, wave: 0 }); this.crab = ctx.world.spawn({ x: -120, y: -40, image: pic(ctx, 'run'), layer: 12 }); this.crab.scaleX = this.crab.scaleY = 0.82 + i * 0.045; water(ctx, -960);
     for (let n = 0; n < 26; n++) { const a = ctx.world.spawn({ x: -360 + ((n * 137) % 760), y: 600 - ((n * 211) % 1100), layer: 1, shape: { kind: 'circle', radius: 8 + (n % 4) * 4, color: n % 3 ? '#b89a78' : '#8d7a74' } }); a.scaleY = 0.6; this.stones.push(a); }
     for (let n = 0; n < 16; n++) { const j = (n * 7 + i) % 12, a = ctx.world.spawn({ x: 330 + n * 190 + (n % 3) * 60, y: [210, -250, 400, -390][n % 4] - (n % 2) * 24, image: pic(ctx, n % 4 === 3 ? 't4' : n % 4 === 1 ? ['bead', 'cork', 'thimble', 'yarn', 'stamp'][(n + i) % 5] : `out.${j}.-1`), layer: n % 4 === 0 || n % 4 === 2 ? 6 : 14 }); a.scaleX = a.scaleY = n % 4 === 2 ? 0.8 : n % 4 === 0 ? 1.05 : 1.15; this.things.push({ a, v: n % 4 === 3 ? 1.35 : 1, wave: n % 4 === 3 || (n % 4 === 0 && (n + i) % 3 === 0) ? 1 : 0 }); }
     if (i % 3 !== 1) { this.gull = ctx.world.spawn({ x: -700, y: 260, image: pic(ctx, 'gull'), layer: 16 }); this.gull.alpha = 0.35; this.gull.scaleX = this.gull.scaleY = 1.3 + i * 0.05; } if (i % 3 !== 0) this.foot = ctx.world.spawn({ x: 480, y: 1300, image: pic(ctx, 'foot'), layer: 20 }); if (this.foot) this.foot.scaleX = this.foot.scaleY = 2.3;

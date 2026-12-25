@@ -35,7 +35,7 @@ export class Page {
   back: (() => void) | null = null;
   constructor(readonly ctx: Ctx, readonly base = 200) {}
   keep<A extends { kill(): void }>(a: A): A { this.all.push(a); return a; }
-  shade(alpha = 0.6): void { const a = this.keep(this.ctx.world.spawn({ x: 0, y: 0, layer: this.base - 2, shape: { kind: 'rect', width: SIZE[0] * 2, height: SIZE[1] * 2, color: SHADE } })); a.alpha = 0; void a.tween({ alpha }, 0.18); a.onTap(() => undefined); }
+  shade(alpha = 0.6): void { const a = this.keep(this.ctx.world.spawn({ x: 0, y: 0, layer: this.base - 2, shape: { kind: 'rect', width: this.ctx.screen.full.width + 40, height: this.ctx.screen.full.height + 40, color: SHADE } })); a.alpha = 0; void a.tween({ alpha }, 0.18); a.onTap(() => undefined); }
   panel(x: number, y: number, width: number, height: number, style = 'card', lift = 0): Actor { return this.keep(sk.panel({ x, y, width, height, style, layer: this.base + lift })); }
   text(x: number, y: number, text: string, size: number, color: Color = INK, more: More = {}): Actor { return this.keep(write(this.ctx, x, y, text, size, color, this.base + 4, more)); }
   image(x: number, y: number, image: string, scale = 1, lift = 3): Actor { const a = this.keep(this.ctx.world.spawn({ x, y, image, layer: this.base + lift })); a.scaleX = a.scaleY = scale; return a; }

@@ -1,6 +1,6 @@
 // Shell Street with its tenants, the album of everybody who could live there, and the evening somebody knocks.
 import type { Actor, Ctx } from '../../../engine/api/core';
-import { CELL, pic, room, sizeOf } from './art';
+import { CELL, pic, room, sand, sizeOf } from './art';
 import { Board } from './board';
 import { INK } from './look';
 import { manner } from './moving';
@@ -38,7 +38,7 @@ export class Ending {
   private step = -1; private page: Page; private text: { kill(): void }[] = []; private guest: Actor | null = null; private readonly lines: string[]; private wait = 0.8; private readonly k: Kept;
   constructor(private ctx: Ctx, private done: () => void) {
     const k = (this.k = open(ctx)), lang = langOf(ctx), s = SHELLS[11], c = 80, id = gift(k), who = say(TENANTS[0][0], lang), f = friend(k);
-    ctx.world.spawn({ x: 0, y: 0, image: pic(ctx, 'beach'), layer: -50 }); ctx.world.spawn({ x: 0, y: 190, image: room(ctx, 11, k.painted[11], c), layer: 0 }); const b = new Board(ctx, s, 0, 190, c, { place: () => undefined, away: () => undefined, tap: () => undefined, tell: () => undefined }, false); b.puts = k.all; b.draw(); const crab = ctx.world.spawn({ x: -230, y: -190, image: pic(ctx, 'happy'), layer: 16 }); crab.scaleX = crab.scaleY = 1.15;
+    sand(ctx); ctx.world.spawn({ x: 0, y: 190, image: room(ctx, 11, k.painted[11], c), layer: 0 }); const b = new Board(ctx, s, 0, 190, c, { place: () => undefined, away: () => undefined, tap: () => undefined, tell: () => undefined }, false); b.puts = k.all; b.draw(); const crab = ctx.world.spawn({ x: -230, y: -190, image: pic(ctx, 'happy'), layer: 16 }); crab.scaleX = crab.scaleY = 1.15;
     this.lines = [say(T.end1, lang), say(T.end2, lang), id ? say(T.end3, lang, who, say(GOODS[id][0], lang)) : say(T.end3b, lang, who), say(T.end4, lang), ...(f ? [say(T.photo, lang, lang === 0 ? say(GOODS[f][0], lang).replace(/^t/, 'T') : say(GOODS[f][0], lang))] : [])];
     this.page = new Page(ctx, 90).awake(); const a = this.page.panel(0, -430, 660, 210, 'card'); this.page.spot(0, -430, 660, 210, () => this.next(), a); this.next();
   }
