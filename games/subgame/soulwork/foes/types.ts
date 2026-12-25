@@ -1,0 +1,79 @@
+// The foes' side of docs/CONTRACT.md. foes/ only thinks (bodies and orders are in ../types.ts): where to stand, where to look, when to begin which move and
+// whose turn it is. What a blow does to anybody is fight/'s business. Metres, seconds, degrees; a facing of 0 looks along +z.
+
+import type { Move as Blow, Sort as Kind } from '../fight/types';
+
+/** A blow is the same thing as the hero's (fight/types.ts); a foe needs a few words more. */
+export interface Move extends Blow {
+  /** From here on `taken` and `open` hold; without it from the beginning. */
+  soft?: number;
+  /** Too high above the ground to be touched between these two times. */
+  aloft?: readonly [from: number, to: number];
+  /** Whom it grabs is carried to the side of the room he came in by, and set down there. */
+  carry?: boolean;
+}
+
+/** What comes after a move, decided when `at` is reached. The first that fits is taken. */
+export interface Link {
+  after: string; do: string; at: number;
+  when: 'any' | 'missed' | 'hit' | 'guarded' | 'greedy' | 'near';
+  chance: number;
+  /** greedy: so many blows since its move began. */
+  struck?: number;
+  /** Only in this phase. */
+  phase?: number;
+}
+
+/** When a foe may think of a move by itself. Gap is from skin to skin. */
+export interface Choice {
+  do: string;
+  gap: [number, number];
+  /** Degrees off its nose at which the hero must stand; missing: ahead. */
+  side?: [number, number];
+  weight: number;
+  /** Seconds until it may come again. */
+  cool: number;
+  phase?: number;
+  /** Counts this many times as much when the hero drinks. */
+  thirst?: number;
+}
+
+export interface Phase {
+  /** Begins when life falls to this share. */
+  below: number;
+  /** Walking, metres a second, and the distance it likes to keep. */
+  speed: number; keep: [number, number];
+  /** Rest between its moves. */
+  wait: [number, number];
+  /** All its moves run this much faster at the start and at the end of the phase: life decides. */
+  pace: [number, number];
+  /** Played once on entering. */
+  enter?: string;
+  /** Metres its feet are above the ground. */
+  lift: number;
+}
+
+export interface Sort extends Kind {
+  id: string;
+  /** Weight it leaves. */
+  weight: number;
+  /** Share of a blow's damage that counts, unless its move says otherwise from `soft` on. */
+  taken?: number;
+  sight: number;
+  /** Half of what it can see, in degrees, and how near it hears anybody. */
+  view: number; hears: number;
+  /** Degrees a second while it walks. */
+  turn: number;
+  /** Takes part in turns with the others. A boss does not wait for anyone. */
+  boss?: boolean;
+  /** Prefers a place behind the others. */
+  back?: boolean;
+  /** Whenever its life falls below one of these shares, a lump of lead falls out of it. */
+  sheds?: number[];
+  phases: Phase[];
+  moves: Record<string, Move>;
+  /** Struck so many times without having answered, it does this at once. */
+  answer?: { after: number; do: string };
+  choices: Choice[];
+  links: Link[];
+}

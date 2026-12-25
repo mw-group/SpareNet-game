@@ -1,0 +1,126 @@
+// The three foes and the first boss of the first area, as numbers for the grey box. Later this goes to content/.
+// Every move here has to answer three questions: how is it seen coming, how is it avoided, when may one strike back.
+
+import type { Choice, Link, Move, Phase, Sort } from './types';
+
+const move = (id: string, hit: number, miss: number, free: number, reach: number, arc: number, damage: number, more: Partial<Move> = {}): Move =>
+  ({ id, hit, miss, free, reach, arc, damage, push: damage, guard: Math.round(damage * 0.6), parry: false, turn: 240, lock: hit - 0.22, force: damage >= 34 ? 3 : 2, stop: damage >= 34 ? 0.09 : 0.06, shove: damage >= 34 ? 1.4 : 0.7, ...more });
+const table = (list: Move[]): Record<string, Move> => Object.fromEntries(list.map((m) => [m.id, m]));
+const phase = (below: number, speed: number, keep: [number, number], wait: [number, number], more: Partial<Phase> = {}): Phase =>
+  ({ below, speed, keep, wait, pace: [1, 1], lift: 0, ...more });
+
+/** 拴脚的. Too light to stay down. Its answer: wait for the stone to fall, strike twice, and leave before it is torn round again. */
+const tethered: Sort = {
+  id: 'tethered', hp: 50, radius: 0.4, poise: 30, tall: 1.8, firm: 1, mass: 3, taken: 0.4, weight: 2, sight: 13, view: 75, hears: 3.5, turn: 300,
+  phases: [phase(1, 2.4, [3.0, 4.4], [1.0, 2.0], { lift: 0.5 })],
+  moves: table([
+    // Rises with the stone hanging below it, hangs still, comes down stone first.
+    move('stonefall', 1.0, 1.12, 3.0, 1.9, 60, 26, { step: 3.2, from: 0.62, to: 1.0, soft: 1.12, taken: 1.15 }),
+    // The stone lies; whoever still stands there is swept off by the rope.
+    move('ropewhirl', 0.5, 0.75, 1.5, 2.6, 180, 20, { shape: 'burst', turn: 0, lock: 0, soft: 0.8, taken: 1 }),
+  ]),
+  // Hacked at in the air it swings away and takes the stone round with it.
+  answer: { after: 2, do: 'ropewhirl' },
+  choices: [{ do: 'stonefall', gap: [1.2, 4.6], weight: 1, cool: 2.2, thirst: 3 }],
+  links: [
+    { after: 'stonefall', at: 1.35, when: 'greedy', struck: 2, do: 'ropewhirl', chance: 1 },
+    { after: 'stonefall', at: 2.2, when: 'near', do: 'ropewhirl', chance: 0.5 },
+  ],
+};
+
+/** 背铅的. Too heavy to stop. Its answer: let it miss. The back is all lead, and it lets itself fall on whoever stands there. */
+const leadback: Sort = {
+  id: 'leadback', hp: 120, radius: 0.6, poise: 60, tall: 1.6, firm: 2, mass: 0.2, wary: true, taken: 0.6, weight: 4, sight: 11, view: 70, hears: 3, turn: 110,
+  plate: { back: 80, taken: 0.1 },
+  phases: [phase(1, 1.5, [0.8, 1.6], [0.8, 1.6])],
+  moves: table([
+    // Both arms far back over one shoulder, a deep breath, then everything forward.
+    move('haul', 1.1, 1.28, 2.1, 2.7, 80, 38, { step: 1.3, from: 0.8, to: 1.15, turn: 150, lock: 0.78, shove: 1.8 }),
+    // The same with a longer breath: whoever rolls by habit rolls too early.
+    move('heave', 1.6, 1.78, 2.6, 2.7, 80, 38, { step: 1.6, from: 1.3, to: 1.65, turn: 120, lock: 1.28, shove: 1.8 }),
+    // It hit nothing and follows its own weight to the ground.
+    move('topple', 0.5, 0.5, 3.0, 0, 0, 0, { turn: 0, lock: 0, step: 0.6, from: 0, to: 0.4, soft: 0.45, taken: 1.7, open: true }),
+    move('backfall', 0.8, 0.95, 2.5, 1.5, 180, 30, { shape: 'burst', at: [0, -0.9], turn: 0, lock: 0 }),
+    move('shove', 0.6, 0.72, 1.35, 1.6, 55, 20, { parry: true, shove: 1.6 }),
+  ]),
+  answer: { after: 2, do: 'shove' },
+  choices: [
+    { do: 'haul', gap: [0.3, 2.4], weight: 3, cool: 1.2, thirst: 2 },
+    { do: 'heave', gap: [0.3, 2.4], weight: 1.4, cool: 4 },
+    { do: 'shove', gap: [0, 0.6], weight: 1.2, cool: 3 },
+    { do: 'backfall', gap: [0, 1.2], side: [110, 180], weight: 5, cool: 2.5 },
+  ],
+  links: [{ after: 'haul', at: 1.3, when: 'missed', do: 'topple', chance: 1 }, { after: 'heave', at: 1.8, when: 'missed', do: 'topple', chance: 1 }],
+};
+
+/** 钩秤的. Stands behind the others and brings one to them. Its answer: turn the hook aside, and it is the one who is dragged. */
+const hooker: Sort = {
+  id: 'hookarm', hp: 60, radius: 0.42, poise: 40, tall: 2.0, firm: 1, weight: 3, sight: 15, view: 80, hears: 3, turn: 260, back: true,
+  phases: [phase(1, 2.9, [4.6, 6.4], [1.3, 2.4])],
+  moves: table([
+    // The long arm swings back once, the hook shows its point, then it flies in a straight line.
+    move('cast', 0.95, 1.2, 2.2, 7.6, 0, 15, { shape: 'thrust', wide: 0.4, inner: 1.2, pull: 1.6, parry: true, turn: 130, lock: 0.72, guard: 25, shove: 0, soft: 1.25, taken: 1.3 }),
+    move('reap', 0.62, 0.78, 1.7, 2.6, 60, 35, { parry: true, lock: 0.42, soft: 0.85, taken: 1.2 }),
+    move('rake', 0.55, 0.7, 1.0, 2.5, 85, 25, { parry: true }),
+    move('rake2', 0.42, 0.58, 1.5, 2.5, 85, 25, { parry: true, step: 0.6, from: 0.2, to: 0.42 }),
+  ]),
+  answer: { after: 1, do: 'rake' },
+  choices: [
+    { do: 'cast', gap: [2.4, 6.6], weight: 2, cool: 3.4, thirst: 4 },
+    { do: 'rake', gap: [0, 1.7], weight: 2, cool: 1.4 },
+  ],
+  links: [
+    { after: 'cast', at: 1.25, when: 'hit', do: 'reap', chance: 1 },
+    { after: 'rake', at: 0.72, when: 'any', do: 'rake2', chance: 0.65 },
+  ],
+};
+
+/** 吞砝码的. It kept back other people's weight and swallowed it. The more it loses, the quicker it gets, until it floats. */
+const swallower: Sort = {
+  id: 'swallower', hp: 1000, radius: 1.5, poise: 160, tall: 4.2, firm: 3, mass: 0, big: true, wary: true, weight: 60, sight: 16, view: 180, hears: 16, turn: 80, boss: true, sheds: [0.85, 0.68, 0.5, 0.34, 0.17],
+  phases: [
+    phase(1, 1.7, [0.5, 1.6], [0.9, 1.6], { pace: [1, 1.18] }),
+    phase(0.5, 4.2, [3.2, 5.5], [0.7, 1.3], { pace: [1, 1.2], enter: 'retch', lift: 1.1 }),
+  ],
+  moves: table([
+    // ── Heavy ──
+    // Stretches up to its full height, hands in the air, and lets the belly fall.
+    move('bellyfall', 1.35, 1.5, 3.5, 3.9, 55, 48, { step: 2.4, from: 1.05, to: 1.4, turn: 70, lock: 1.0, guard: 60, soft: 1.55, taken: 1.35 }),
+    move('armsweep', 0.95, 1.2, 1.9, 4.2, 100, 38, { shape: 'sweep', path: [100, -100], turn: 80, lock: 0.65 }),
+    move('armback', 0.8, 1.05, 2.1, 4.2, 100, 38, { shape: 'sweep', path: [-100, 100], turn: 40, lock: 0.45 }),
+    move('stamp', 1.0, 1.12, 2.0, 3.3, 180, 34, { shape: 'burst', turn: 0, lock: 0 }),
+    // The belly swells, the head goes back; what comes out flies over whoever stands right in front of the feet.
+    move('spew', 1.35, 1.75, 2.9, 8.0, 32, 36, { inner: 2.6, turn: 60, lock: 1.05, guard: 40, soft: 1.8, taken: 1.2 }),
+    // It harms nobody much: it picks him up and sets him down on the side he came from.
+    move('gulp', 1.2, 1.35, 2.7, 3.6, 32, 12, { grab: true, carry: true, step: 1.0, from: 0.9, to: 1.25, turn: 75, lock: 0.9, soft: 1.4, taken: 1.2 }),
+    // Everything comes up at once. Nobody is hurt, nobody can hurt it: time to gather lead or to get one's breath.
+    move('retch', 3.4, 3.4, 4.0, 0, 0, 0, { turn: 0, lock: 0, soft: 0, taken: 0.2 }),
+    // ── Light ──
+    move('swoop', 0.85, 1.15, 2.2, 2.6, 60, 32, { step: 8, from: 0.7, to: 1.2, turn: 200, lock: 0.62, soft: 1.25, taken: 1.2 }),
+    move('drop', 1.75, 1.88, 3.9, 3.1, 180, 44, { shape: 'burst', step: 5, from: 0.5, to: 1.45, turn: 200, lock: 1.45, aloft: [0.45, 1.6], guard: 55, soft: 1.9, taken: 1.4 }),
+    move('slap', 0.55, 0.7, 1.05, 3.1, 70, 18, { parry: true, turn: 200, lock: 0.38 }),
+    move('slap2', 0.5, 0.65, 1.0, 3.1, 70, 18, { parry: true, turn: 200, lock: 0.28, step: 0.8, from: 0.15, to: 0.45 }),
+    // The third one hangs in the air a moment longer than one expects.
+    move('slap3', 0.85, 1.0, 2.3, 3.3, 80, 28, { parry: true, turn: 160, lock: 0.6, step: 1.2, from: 0.5, to: 0.85, soft: 1.05, taken: 1.2 }),
+    move('billow', 0.9, 1.15, 2.2, 4.3, 180, 26, { shape: 'burst', turn: 0, lock: 0, soft: 1.2, taken: 1.15 }),
+  ]),
+  choices: [
+    { do: 'bellyfall', gap: [0.4, 3.6], weight: 2.4, cool: 5, phase: 0, thirst: 2 },
+    { do: 'armsweep', gap: [0, 2.4], side: [0, 80], weight: 3, cool: 2.5, phase: 0 },
+    { do: 'stamp', gap: [0, 1.7], side: [75, 180], weight: 4, cool: 2.5, phase: 0 },
+    { do: 'spew', gap: [2.6, 7], weight: 2.6, cool: 5, phase: 0, thirst: 3 },
+    { do: 'gulp', gap: [0, 2.6], weight: 1.4, cool: 8, phase: 0 },
+    { do: 'swoop', gap: [2.6, 9], weight: 3, cool: 2.6, phase: 1, thirst: 3 },
+    { do: 'drop', gap: [0, 12], side: [0, 180], weight: 1.8, cool: 6, phase: 1 },
+    { do: 'slap', gap: [0, 2.2], weight: 3, cool: 2.5, phase: 1 },
+    { do: 'billow', gap: [0, 2.6], side: [0, 180], weight: 1.4, cool: 5, phase: 1 },
+  ],
+  links: [
+    { after: 'armsweep', at: 1.25, when: 'any', do: 'armback', chance: 0.5, phase: 0 },
+    { after: 'slap', at: 0.72, when: 'any', do: 'slap2', chance: 0.9 },
+    { after: 'slap2', at: 0.67, when: 'any', do: 'slap3', chance: 0.65 },
+  ],
+};
+
+export const GREY: Record<string, Sort> = { tethered, leadback, hookarm: hooker, swallower };
+export type { Choice, Link };
