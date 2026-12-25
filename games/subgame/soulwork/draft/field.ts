@@ -16,7 +16,7 @@ export const items: Record<string, { name: Words; use?: Words; text: Words }> = 
     name: ['Coat Stand', '外套掛け', '衣帽架'],
     use: ['Long, of middling weight. Heavy blow: catches a weapon between its hooks and wrenches it aside.', '長く、ほどほどの重さ。強攻撃で相手の得物を鉤に絡めとり、ねじり払う。', '很长，不轻不重。重击会用钩子卡住对方的兵器，拧到一边。'],
     text: [
-      'Five hooks. On four of them the varnish is gone.\nThe fifth has a name painted over it.',
+      'Five hooks. On four of them the varnish is gone.\nAbove the fifth, somebody has painted a name.',
       '鉤は五つ。四つは塗りが剥げている。\n五つめの上には、名前が書いてある。',
       '五个钩子，四个磨得没有漆了。\n第五个上面写着名字。',
     ] },
@@ -26,9 +26,9 @@ export const items: Record<string, { name: Words; use?: Words; text: Words }> = 
     name: ['Umbrella', '雨傘', '雨伞'],
     use: ['Very light. Open, it stops small blows from the front and from above. While you are light, it lets you down slowly.', 'とても軽い。開けば正面と頭上の軽い攻撃を防ぐ。身が軽いときは、ゆっくり降りられる。', '非常轻。撑开能挡正面和头顶的小招。身上轻的时候，可以撑着它慢慢落下。'],
     text: [
-      'It never rains above the clouds. The cloth has never been wet.\nThe handle is worn by two hands, one above the other.',
-      '雲の上に雨は降らない。布は一度も濡れていない。\n柄は、上下に並んだ二つの手の形に減っている。',
-      '云上面不下雨，伞布从来没有湿过。\n伞柄上磨出了两只手的印子，一上一下。',
+      'It never rains above the clouds. The cloth has never been wet.\nThe tip is worn down from walks.',
+      '雲の上に雨は降らない。布は一度も濡れていない。\n石突きは、散歩で短くなっている。',
+      '云上面不下雨，伞布从来没有湿过。\n伞尖倒是磨短了，天天拿着散步。',
     ] },
   casement: {
     name: ['Casement', '窓', '窗扇'],
@@ -52,12 +52,12 @@ export const items: Record<string, { name: Words; use?: Words; text: Words }> = 
     name: ['Nightgown', '寝間着', '睡袍'],
     use: ['Next to no weight. Falling from a height hurts you far less.', 'ほとんど重さがない。高い所から落ちても、あまり傷つかない。', '几乎没有重量。从高处掉下来，伤得轻很多。'],
     text: [
-      'Loops are sewn all round the hem, for the ropes.\nNone of them is torn. They were untied.',
-      '裾に、縄を通す輪がぐるりと縫いつけてある。\n破れた輪はひとつもない。ほどかれたのだ。',
-      '下摆缝着一圈绳扣，是拴人用的。\n没有一个是扯断的。是解开的。',
+      'Loops are sewn all round the hem, for the ropes.\nNone of them is torn.',
+      '裾に、縄を通す輪がぐるりと縫いつけてある。\n破れた輪は、ひとつもない。',
+      '下摆缝着一圈绳扣，是拴人用的。\n没有一个是扯断的。',
     ] },
   'gown-arms': {
-    name: ['Sleeping Cuffs', '寝腕輪', '睡觉用的腕带'],
+    name: ['Sleeping Cuffs', '眠り帯', '睡觉用的腕带'],
     use: ['Next to no weight.', 'ほとんど重さがない。', '几乎没有重量。'],
     text: [
       'Soft cuffs that keep a sleeper from drifting to the ceiling.\nOne is let out to the last hole. There is room in it for two hands.',
@@ -112,9 +112,9 @@ export const items: Record<string, { name: Words; use?: Words; text: Words }> = 
     name: ['Beam Star', '竿の星', '秤星'],
     use: ['Weight you lay down draws foes over to look.', '下ろした重さに、敵が引き寄せられて見に行く。', '你放下的重量，会引敌人过去看。'],
     text: [
-      'One point of a brass star from the great beam. Whole, it was as wide as a cartwheel.\nNobody can read any more what it marked.',
-      '大竿から落ちた真鍮の星の、先のひとかけら。もとは車輪ほどもある。\nどの目盛りだったのか、もう誰にも読めない。',
-      '大梁上掉下来的铜星的一个尖。整颗有车轮那么大。\n它原来记的是多少，再也没有人读得出来。',
+      'One point of a brass star from the great beam. Whole, it was as wide as a cartwheel.',
+      '大竿から落ちた真鍮の星の、先のひとかけら。もとは車輪ほどもある。',
+      '大梁上掉下来的铜星的一个尖。整颗有车轮那么大。',
     ] },
   doorbell: {
     name: ['Doorbell', '呼び鈴', '门铃'],
@@ -138,9 +138,9 @@ export const items: Record<string, { name: Words; use?: Words; text: Words }> = 
     name: ['Feather Pillow', '羽根枕', '羽毛枕'],
     use: ['Drop it, then drop onto it: no harm done. Some things will run to catch it.', '先に落とし、その上へ飛び降りれば傷つかない。受けとめに走ってくるものもいる。', '先扔下去，再跳在上面，不会受伤。有的东西会跑过来接它。'],
     text: [
-      'A long one, made for two heads. One half is still plump.',
-      '頭が二つ並ぶ、長い枕。片側だけ、まだふっくらしている。',
-      '一只长枕头，够两个人睡。有一半还是鼓的。',
+      'Washed so often that the flowers on the cover are gone.\nThe fingers still find them.',
+      '洗いすぎて、覆いの花模様はもう見えない。\n指でなぞれば、まだわかる。',
+      '枕套洗了太多次，绣的花已经看不出来。\n摸得出来。',
     ] },
   'house-keys': {
     name: ['Nineteen House Keys', '十九本の家の鍵', '十九把家门钥匙'],
@@ -156,9 +156,9 @@ export const items: Record<string, { name: Words; use?: Words; text: Words }> = 
     name: ['Plum Jam', 'すもものジャム', '李子酱'],
     use: ['Someone will know what to do with it.', '使い方を知っている人がいるはずだ。', '总有人知道怎么用。'],
     text: [
-      '"For when you are back." The seal has not been broken.\nThe year on the label has been corrected eleven times.',
-      '「帰ってきたら」と札にある。封は切られていない。\n年は、十一回書き直してある。',
-      '标签上写着：“等你回来再开。”封口没有动过。\n年份改了十一次。',
+      '"For when you are back." The seal has not been broken.\nThe year on the label has been corrected six times.',
+      '「帰ってきたら」と札にある。封は切られていない。\n年は、六回書き直してある。',
+      '标签上写着：“等你回来再开。”封口没有动过。\n年份改了六次。',
     ] },
   tomato: {
     name: ['Windowsill Tomato', '窓辺のトマト', '窗台上的番茄'],
@@ -206,7 +206,7 @@ export const places: Record<string, { name?: Words; text?: Words }> = {
 
   'foe-shutin': { name: ['The Shut-In', '戸棚ごもり', '关着门的'] },
   'foe-catcher': { name: ['The Catcher', '抱きとめ', '接人的'] },
-  'foe-rummager': { name: ['The Rummager', 'あさり', '翻东西的'] },
+  'foe-rummager': { name: ['The Rummager', 'かきまわし', '翻东西的'] },
   'foe-household': { name: ['The Household', '一つ屋根', '一家子'] },
 
   // ───────── Boards that fell from above: polite, unreasonable ─────────
@@ -216,18 +216,17 @@ export const places: Record<string, { name?: Words; text?: Words }> = {
   // ───────── Written by those who live here ─────────
   'board-shadow': { text: ['When it gets dark over you, step aside.', '頭の上が暗くなったら、よけること', '头顶忽然暗了，就让一让。'] },
   'board-planks': { text: ['Holds a person, or his things. Not both.', '人か、荷物か。どちらかなら持つ', '托得住人，也托得住行李。不能一起。'] },
-  'board-ours': { text: ['Taken. We are only waiting for the walls.', '住んでいます。あとは壁だけです', '有人住。只差墙了。'] },
+  'board-ours': { text: ['Occupied. We are only waiting for the walls.', '住んでいます。あとは壁だけです', '有人住。只差墙了。'] },
 
   // ───────── Looked at ─────────
   'look-chairs': { text: ['Chairs, all over the plain. Every one has been tipped back to look up.', '野いちめんの椅子。どれも、空を見上げる角度に傾けてある。', '满地的椅子。每一把都向后斜着，好抬头看。'] },
   'look-mat': { text: ['A doormat. No door, no wall. It is worn all the same.', '玄関の敷物。扉も壁もない。それでも、擦り切れている。', '一块门垫。没有门，也没有墙。它还是磨破了。'] },
   'look-marks': { text: ['Pencil marks climb the door frame, a little higher every year.\nThey go on past the top, onto a wall that is not here.', '戸口の柱に、背丈のしるし。年ごとに、少しずつ高い。\n上まで来て、その先の壁に続いている。壁は、ここにはない。', '门框上一道道量身高的铅笔印，一年一道。\n画到顶了，又接着画到墙上。墙不在这里。'] },
   'look-table5': { text: ['A table with five legs. None of them was added later.', '脚の五本ある机。あとから足した脚は、ない。', '一张五条腿的桌子。没有一条是后来加的。'] },
-  'look-clocks': { text: ['Eleven clocks, all ticking. No two agree, and nobody has set them right.', '時計が十一。みな動いている。ひとつも合っていないし、合わせた跡もない。', '十一座钟都在走，没有两座一样。也没有人去拨。'] },
-  'look-bed': { text: ['A bed, made. The cover is turned back on one side.', '整えられた寝台。片側だけ、上掛けがめくってある。', '一张铺好的床。只有一边的被角是掀开的。'] },
+  'look-clocks': { text: ['Nine clocks, all ticking. No two agree, and nobody has set them right.', '時計が九つ。みな動いている。ひとつも合っていないし、合わせた跡もない。', '九座钟都在走，没有两座一样。也没有人去拨。'] },
   'look-plot': { text: ['A plot, fenced off, with a spade standing in it.\nThe ground has never been broken.', '囲いをした一画に、鋤が立ててある。\n土は、一度も掘られていない。', '围好的一块地，插着一把铲子。\n土从来没有动过。'] },
   'look-rope': { text: ['The rope goes all the way up to the city. The knot is down here.\nThere are fresh finger marks on it.', '縄は、上の都まで続いている。結び目は、こちらにある。\n新しい指の跡がついている。', '绳子一直通到上面的城。结打在这一头。\n上面有新的手指印。'] },
   'look-seat': { text: ['The table is laid. One chair has been pulled out a little.', '食卓の支度ができている。椅子がひとつ、少しだけ引いてある。', '桌子摆好了。有一把椅子，往外拉开了一点。'] },
   'look-path': { text: ['A path, one person wide. It goes round things, and is straight everywhere else.', '人ひとりぶんの細道。物をよけるほかは、まっすぐ続く。', '一条小路，只有一个人宽。遇到东西就绕，别的地方都是直的。'] },
-  'look-bolt': { text: ['The bolt is on this side.\nIt has been wrapped in cloth, so that it slides without a sound.', '閂は、こちら側にある。\n布が巻いてある。音を立てずに、抜けるように。', '插销在这一边。\n上面裹着布，拔的时候不会有声音。'] },
+  'look-bolt': { text: ['The bolt is on this side. It has been wrapped in cloth.', '閂は、こちら側にある。布が巻いてある。', '插销在这一边，上面裹着布。'] },
 };

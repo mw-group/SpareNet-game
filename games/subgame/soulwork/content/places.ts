@@ -47,6 +47,11 @@ const places: Record<string, { name?: Words; text?: Words }> = {
 
   // ───────── Looked at ─────────
   'look-bowl': { text: ['A bowl. Washed, and turned upside down to dry.', '椀がひとつ。洗って、伏せてある。', '一只碗。洗过，倒扣着。'] },
+  'look-cloth': { text: [
+    'A note, on a folded cloth. "I took what was inside. Forgive me. I left the fish. I never cared for fish."',
+    '畳んだ布の上に、書き置き。「中身はいただきました。すみません。魚は置いていきます。昔から苦手なので」',
+    '叠好的布上压着一张纸：“里面的我拿了，对不住。鱼留下了，我从来不爱吃鱼。”',
+  ] },
   'look-blanket': { text: ['A mended blanket. The patches are thick oxhide.', '繕った毛布。つぎは、厚い牛革だ。', '一条补过的毯子。补丁是厚牛皮的。'] },
   'look-steps': { text: [
     'Footholds cut into the wall of the pit. Low down they are close together. Higher up they are further apart.',

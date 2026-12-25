@@ -78,9 +78,9 @@ const items: Record<string, Item> = {
     name: ["Traveller's Hat", '旅の帽子', '旅人的帽子'],
     use: ['Light.', '軽い。', '很轻。'],
     text: [
-      'Left at the gate by someone on the way in.\nThe brim is bent up at the front, from looking at the city.',
-      '都へ入る誰かが、関に置いていった帽子。\nつばの前だけが反っている。都を見上げていたらしい。',
-      '进城的人留在关口的帽子。\n前面的帽檐翘着。那座城，他抬头看了很久。',
+      'Left at the gate by someone on the way in.\nThe brim is bent up at the front.',
+      '都へ入る誰かが、関に置いていった帽子。\nつばの、前だけが反っている。',
+      '进城的人留在关口的帽子。\n只有前面的帽檐翘着。',
     ] },
   'coat-body': {
     name: ["Traveller's Coat", '旅の外套', '旅人的外套'],
@@ -175,9 +175,9 @@ const items: Record<string, Item> = {
     name: ['Kept Shoes', '預けられた靴', '寄存的鞋'],
     use: ['No weight at all, and no protection. Foes hear you from only half as far. They still see you.', '重さがなく、守りにもならない。足音が敵に届く距離が半分になる。姿は見える。', '没有重量，也挡不住什么。脚步很轻，敌人要近一半才听得见，但还是看得见。'],
     text: [
-      'The slip lists twenty-six pairs. The first would fit in your palm.\nNone was ever collected.',
-      '預かり証には二十六足とある。最初の一足は、手のひらに載る大きさだ。\n一度も、受け取られていない。',
-      '收条上记着二十六双。第一双只有巴掌长。\n一次也没有人来取。',
+      'The slip lists twenty-six pairs. The first would fit in your palm.',
+      '預かり証には二十六足とある。最初の一足は、手のひらに載る大きさだ。',
+      '收条上记着二十六双。第一双只有巴掌长。',
     ] },
 
   // ───────── Charms ─────────
@@ -219,7 +219,7 @@ const items: Record<string, Item> = {
     name: ['Lead Scrap', '鉛くず', '碎铅'],
     use: ['Throw it: the sound draws a foe away, and it breaks hanging cords.', '投げると、音で敵の気をそらす。吊り縄を切ることもできる。', '扔出去，声音会引开敌人，也能砸断吊着的绳子。'],
     text: [
-      'Trimmings from a lead sheet.\nThe floor around the shears is always swept clean.',
+      'Trimmings from a lead sheet.\nThe floor under the cutting bench is always swept clean.',
       '鉛の板を切りそろえたときの、端。\n裁ち台のまわりの床は、いつもきれいに掃いてある。',
       '裁铅板剩下的边角。\n裁铅的台子底下，总有人扫得干干净净。',
     ] },
@@ -268,9 +268,9 @@ const items: Record<string, Item> = {
   'ankle-stone': {
     name: ['Ankle Stone', '足結びの石', '拴脚石'],
     text: [
-      'A stone on a cord. The knot was tied from the outside, by someone kneeling down.\nA house number is scratched into it, in case of a strong wind.',
-      '縄のついた石。結び目は外側から、しゃがんだ誰かの手で結ばれている。\n家の番地が刻んである。風の強い日のために。',
-      '系着绳子的石头。结是别人蹲下来，从外面打的。\n上面刻着门牌号，怕哪天风大。',
+      'A stone on a cord. The knot was tied from the outside, by someone kneeling down.\nA house number is scratched into it.',
+      '縄のついた石。結び目は外側から、しゃがんだ誰かの手で結ばれている。\n家の番地が刻んである。',
+      '系着绳子的石头。结是别人蹲下来，从外面打的。\n上面刻着门牌号。',
     ] },
   'bearer-terms': {
     name: ["A Bearer's Terms", '鉛負いの雇い書', '背铅的雇单'],
