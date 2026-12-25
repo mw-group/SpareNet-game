@@ -1,5 +1,5 @@
 """Rebuild the GLB, sheet and short report with node blender.mjs make.py.
-Optional arguments: fast (clay), proof (unlit), heads (portraits), game (perspective), motion
+Optional arguments: fast (clay), proof (unlit), heads (portraits), belly (paint comparison), game (perspective), motion
 (pose contact sheet), diag (surface checks), verify (check existing GLB).
 """
 import os,sys,bpy
@@ -164,7 +164,7 @@ def main():
     if "heads" in sys.argv:
         from display import portraits
         return portraits(obs)
-    if not set(sys.argv)&{'proof','motion','fast','sheet','game'}:
+    if not set(sys.argv)&{'proof','motion','fast','sheet','game','belly'}:
         from publish import publish
         publish(obs)
         heavy,light=[len(ob.data.polygons) for ob in obs]
@@ -180,11 +180,13 @@ def main():
 
 Both forms share one 1024 × 1024 JPEG and the same head UVs. The minimum measured gap between distinct islands is {gap:.2f} pixels.
 
+Only the heavy belly was repainted. The last two rows of the sheet compare the original and revised paint in identical poses. The overhead view uses the backward lean to expose the top of the sack.
+
 Show one mesh at a time. Use idle and walk on heavy, float on light. All three loops use the 35 joints of sw-glutton at 30 fps. The root stays fixed. The walk expects 1.7 m/s forward travel.
 
 ## Remaining compromises
 
-At 0.4 scale the heavy limbs are still thicker than the empty ones, so the switch is visible. The balance wires and key teeth lose definition at distance. At close range the ear rims still show a few facets. The finest wisps merge at a distance.
+The painted rim follows the front silhouette. In profile it reads as a crease along the flank. At 0.4 scale the thicker limbs still give away the switch to light. The key teeth and fine hairs soften at a distance.
 """)
     from display import render
     if 'game' in sys.argv:
@@ -196,5 +198,5 @@ At 0.4 scale the heavy limbs are still thicker than the empty ones, so the switc
     elif set(sys.argv)&{"fast","proof"}:render(obs)
     else:
         from sheet import sheet
-        sheet(ms,obs,geometry)
+        sheet(ms,obs,geometry,compare_only="belly" in sys.argv)
 main()

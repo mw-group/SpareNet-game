@@ -1,4 +1,4 @@
-"""Ink wash albedo. Five hand-directed paint studies are sampled in surface
+"""Ink wash albedo. Six hand-directed paint studies are sampled in surface
 coordinates, combined with relief, contact shadow, calligraphic masks and
 discontinuous rim lighting, and filtered into the final mip-safe UV atlas.
 """
@@ -69,7 +69,7 @@ def silver(ink,x,y,z,arc,row,dry):
     ink-=17*area*shade
     return lerp(ink,231+37*dry,area*white*.72)
 
-def pigment(P,N,tag,param,L,plates):
+def pigment(P,N,tag,param,L,plates,layers=None):
     ref,empty,face,weight,nape=plates
     x,y,z=P.T
     nx,ny,nz=N.T
@@ -222,6 +222,8 @@ def pigment(P,N,tag,param,L,plates):
         strap=band(strapDist+.008*hair,.079)*fade(1.832,1.993,z)
         strap*=1-front*fade(3.215,3.075,z)*fade(2.6,2.83,z)
         straps=np.maximum(bib,strap)
+        if layers is not None:
+            layers.update(leather=straps,dry=dry,pool=pool,lit=lit)
         shade=gauss((strapDist/.111))*fade(1.89,2.11,z)
         ink-=shade*47
         ink-=37*gauss((z-bottom+.037)/.098)*front*fade(off+.091,off,ax)
@@ -365,6 +367,90 @@ def reserve(P,N,F,lab,tag,Q,value):
     if tag=='gut':amount*=fade(1.39,2.44,z)*.36*fade(2.8,2.65,z)
     return lerp(value,245.+brush*16,amount)
 
+def belly_edge(Q,front):
+    """Pull the brush along the visible crest. Positions follow the
+    silhouette of the sack in metres. Lift the brush at the overhangs
+    where the front contour jumps from the flank to a projecting corner.
+    Constraining width in depth keeps the stroke fine in profile too."""
+    x,y,z=Q.T
+    left=[
+        [(.225,1.454),(.35,1.453),(.52,1.324),(.64,1.309),(.78,1.369),(.87,1.307),(.949,1.196),(1.049,1.101)],
+        [(1.118,1.473),(1.31,1.402),(1.516,1.341),(1.681,1.276),(1.815,1.167),(1.879,1.105)],
+        [(1.973,.819),(2.17,.775),(2.27,.781),(2.426,.704)]]
+    right=[
+        [(.22,1.455),(.342,1.453),(.58,1.344),(.71,1.351),(.84,1.396),(.924,1.304),(1.054,1.173)],
+        [(1.123,1.266),(1.217,1.208),(1.332,1.064),(1.413,.948),(1.495,.86),(1.586,.825)],
+        [(1.632,.951),(1.783,.903),(1.94,.817),(2.21,.782),(2.35,.684),(2.43,.554)]]
+    wash=noise(x*6,y*4,z*9)
+    tuft=noise(22*x,41*y,23*z)
+    tooth=noise(103*x,83*y,115*z)
+    ink=np.zeros_like(z);fold=np.zeros_like(z)
+    for sign,lines in [(-1,left),(1,right)]:
+        for line in lines:
+            height,depth=np.array(line).T
+            d=y+np.interp(z,height,depth)+.024*wash+.009*tuft
+            taper=fade(0,.124,np.minimum(z-height[0],height[-1]-z))
+            width=(.017+.019*wash+.014*tuft)*taper
+            bristle=fade(width+.012,width-.012,abs(d)+.01*tooth)
+            wet=fade(-.28,.091,wash+.36*tuft+.27*tooth)
+            ink+=bristle*wet*taper*(x*sign>0)
+            # A dragged half-tone and a pool on the reverse edge put the
+            # pale stroke on a ridge of skin when viewed obliquely.
+            load=gauss((d+.011)/.033)+.63*gauss((d+.029)/.083)
+            groove=gauss((d-.059)/.048)
+            fold+=(load*(35+31*wash+25*tuft)-groove*22)*taper*(x*sign>0)
+    # Flick the tip under the bottom, leaving black between the two ends.
+    turn=z-.192-.453*x*x+.009*tuft+.005*tooth
+    heel=fade(.444,.255,abs(x))*fade(.018,.21,abs(x+.03))*fade(-1.401,-1.471,y)
+    ink+=gauss(turn/.011)*heel*fade(-.26,.15,wash+.42*tuft)
+    fold+=gauss((turn-.009)/.026)*heel*31
+    # Unload the brush before reaching the top face of the large block.
+    lift=1-.31*fade(1.59,1.803,z)*fade(-.94,-1.23,x)
+    return ink*fade(.97,.999,front)*lift,fold*fade(.96,.999,front)*lift
+
+def belly_wash(Q,param,original,layers,lead,weight,edge):
+    """One translucent membrane over the complete set of weights.
+    Only exposed skin below the torn apron receives this wash."""
+    x,y,z=Q.T
+    u,h,front=param.T
+    dry=layers['dry'];pool=layers['pool'];lit=layers['lit']
+    # Follow the flank back to its crease. Keep the back, thighs, leather
+    # and the cloth above the ragged hem on their original paint pass.
+    seam=np.interp(z,[.15,.72,1.1,1.41,1.68,2.03,2.78],
+                   [-1.36,-1.16,-.96,-.63,-.42,-.28,-.15])
+    skin=fade(.24,-.055,y-seam+.055*pool)
+    skin*=fade(2.975,2.798,z+.045*dry)*fade(.985,.23,layers['leather'])
+    # Low broad strokes across the flanks and the top under the scales.
+    dragged=noise(x*5+y*6,y*11,26*(z+.32*y+.15*np.sin(3*x+z)))
+    side=30+.33*original+14*lit+15*dry+17*dragged
+    side-=22*fade(1.71,.48,z)+18*gauss((z-2.71)/.094)
+    # Bury the small bright spots under a second, diffuse ink pass. Keep
+    # definition on the two ring-shaped impressions in the membrane.
+    U=1252*clamp(u);V=1252*h
+    base=lead(U,V)
+    value=np.interp(base,[15,27,40,59,82,107,131,165],
+                         [ 7,9,25,64,100,123,133,138])
+    relief=np.interp(weight(U,V),[38,65,91,124,162,202,245],
+                                  [ 8,12,29, 64,101,123,132])
+    rings=gauss((u-.142)/.092)*gauss((h-.508)/.116)
+    rings+=gauss((u-.668)/.066)*gauss((h-.75)/.078)
+    value=lerp(value,relief,.265+.58*rings)
+    value+=14*rings*fade(30,97,relief)
+    # Stain the hollows. The same brush passes through a whole group of
+    # bulges, with a softer shoulder in the half-tones and a dry edge.
+    bleed=sum(lead(U+i,V+j) for i,j in [(-18,-10),(10,-18),(18,10),(-10,18)])*.25
+    brush=np.clip(base-bleed,-23,19)
+    value+=fade(13,59,value)*(10*lit+10*dry+7*pool+5*dragged+.72*brush)
+    value-=3*fade(.69,.88,h)+4*fade(.23,1.24,x)
+    value-=7*fade(74,26,value)*fade(.82,.64,h)
+    fill=fade(.59,.474,abs(u-.5))*fade(.006,.102,h)*fade(.93,.997,front)
+    fill*=fade(.993,.91,h)
+    reserve,ridge=edge
+    ink=lerp(side,value,fill)+ridge
+    ink=np.minimum(ink,135+9*dry+6*pool)
+    ink=lerp(np.maximum(ink,8),190+13*dry,reserve)
+    return lerp(original,ink,skin)
+
 def rasterize(F,uv,S):
     # texel centres covered by each triangle, batched in one contiguous array
     uv=uv*S-.5
@@ -385,9 +471,14 @@ def rasterize(F,uv,S):
 
 def paint(ms,obs,geometry):
     plates=tuple(map(paper,('keeper','empty','kind','burden','nape')))
+    lead=paper('lead')
     S=1024
     canvas=np.zeros((S,S))
+    before=np.zeros_like(canvas)
     mask=np.zeros_like(canvas,dtype=bool)
+    protected=mask.copy()
+    belly=mask.copy()
+    rim=mask.copy()
     for m,ob in zip(ms,obs):
         P,N,F,W,ids,lab,uv=geometry(m,ob)
         i,j,f,w=rasterize(F,uv,S)
@@ -400,7 +491,8 @@ def paint(ms,obs,geometry):
             D/=np.maximum(1.e-8,np.linalg.norm(D,axis=1)[:,None])
             default=(0,)*(7 if tag=="head" else 3)
             pv=np.array([m.param.get((tag,k),default) for k in ids])
-            val=pigment(Q,D,tag,coords(pv),m.light,plates)
+            layers={}
+            val=pigment(Q,D,tag,coords(pv),m.light,plates,layers)
             if tag=='head':
                 # Four samples for the fine dry brush. Leave the original
                 # single-sample details across the face exactly as painted.
@@ -417,24 +509,87 @@ def paint(ms,obs,geometry):
                     sn/=np.maximum(1.e-8,np.linalg.norm(sn,axis=1)[:,None])
                     acc+=.25*pigment(sample(P),sn,tag,sample(pv),m.light,plates)
                 val[anti]=acc
-            canvas[b,a]=reserve(P,N,F,lab,tag,Q,val);mask[b,a]=True
+            val=reserve(P,N,F,lab,tag,Q,val)
+            before[b,a]=val
+            if not m.light and tag in ('gut','trunk'):
+                params=coords(pv)
+                edge=belly_edge(Q,params[:,2]) if tag=='gut' else (0.,0.)
+                val=belly_wash(Q,params,val,layers,lead,plates[3],edge)
+                protected[b,a]=(Q[:,1]>.25)|(Q[:,2]>3.17)
+                belly[b,a]=(params[:,2]>.999)&(params[:,1]>.01)&(layers['leather']<.01)
+                rim[b,a]=edge[0]>0
+            else:
+                protected[b,a]=True
+            canvas[b,a]=val;mask[b,a]=True
     print('Coverage',mask.mean())
+    surface=mask.copy()
     for j in range(9):
         m=mask.copy()
         for axis in (0,1):
             for k in (-1,1):
                 use=(~mask)&np.roll(m,k,axis)
-                canvas[use]=np.roll(canvas,k,axis)[use];mask[use]=True
+                canvas[use]=np.roll(canvas,k,axis)[use]
+                before[use]=np.roll(before,k,axis)[use]
+                mask[use]=True
     canvas[~mask]=65
+    before[~mask]=65
+    old=pigments(before)
+    new=pigments(canvas)
+    guard(old,new,surface,protected)
+    original=bake(old,'tmp/before.jpg')
+    decoded=bake(new,'tmp/ink.jpg')
+    changed=np.any(decoded!=original,axis=2)
+    print('Protected texels',protected.sum(),'changed after JPEG',np.sum(changed&protected))
+    assert not np.any(changed&protected)
+    for label,img in [('Before',original),('After',decoded)]:
+        tone=img[belly&~rim]@np.array([.299,.587,.114])
+        print(label,'belly excluding rim, sRGB luma (1/50/95/99/100%)',
+              np.percentile(tone,[1,50,95,99,100]).round(1))
+    mat=vellum('tmp/ink.jpg','Vellum')
+    for ob in obs:ob.data.materials.append(mat)
+
+def pigments(canvas):
     # Gentle warmth in the paper only, charcoal in the shadows.
     warm=np.sin(canvas/280*pi)
-    rgba=np.stack((canvas+5.83*warm,canvas+.4*warm,canvas-6.1*warm,np.full_like(canvas,255)),axis=-1)
+    return np.stack((canvas+5.83*warm,canvas+.4*warm,canvas-6.1*warm,np.full_like(canvas,255)),axis=-1)
+
+def guard(old,new,surface,protected):
+    """Keep the JPEG encoder from changing neighbouring UV islands.
+    Protect luma blocks in the padding, and hold the original chroma for
+    any 4:2:0 block shared across the gap between islands."""
+    def spread(area):
+        return np.logical_or.reduce([np.roll(area,(i,j),(0,1))
+                                     for i in (-1,0,1) for j in (-1,0,1)])
+    def blocks(area,n):
+        tiles=area.reshape(len(area)//n,n,-1,n).any(axis=(1,3))
+        return tiles.repeat(n,0).repeat(n,1)
+    changed=(new[:,:,1]!=old[:,:,1])
+    guard=spread(protected)
+    shared=blocks(guard,8)&changed
+    assert not np.any(shared&surface)
+    new[shared]=old[shared]
+    chroma=blocks(spread(guard),16)&changed
+    rgb=np.rint(old[chroma,:3])
+    offset=np.rint(new[chroma,1])-rgb[:,1]
+    new[chroma,:3]=rgb+offset[:,None]
+
+def bake(rgba,path):
+    S=len(rgba)
     image=bpy.data.images.new('Vellum',width=S,height=S,alpha=False)
     image.pixels.foreach_set(np.clip(rgba/255,0,1).astype('f').ravel())
-    image.filepath_raw=os.path.abspath('tmp/ink.jpg');image.file_format='JPEG';image.save(quality=98)
-    mat=bpy.data.materials.new('Vellum')
+    image.filepath_raw=os.path.abspath(path);image.file_format='JPEG';image.save(quality=98)
+    bpy.data.images.remove(image)
+    check=bpy.data.images.load(os.path.abspath(path))
+    check.colorspace_settings.name='Non-Color'
+    data=np.empty((S,S,4),dtype='f')
+    check.pixels.foreach_get(data.ravel())
+    bpy.data.images.remove(check)
+    return np.rint(255*data[:,:,:3]).astype(np.uint8)
+
+def vellum(path,name):
+    mat=bpy.data.materials.new(name)
     mat.use_nodes=True;nodes=mat.node_tree.nodes
-    tex=nodes.new('ShaderNodeTexImage');tex.image=bpy.data.images.load(image.filepath_raw)
+    tex=nodes.new('ShaderNodeTexImage');tex.image=bpy.data.images.load(os.path.abspath(path))
     mat.node_tree.links.new(tex.outputs['Color'],nodes.get('Principled BSDF').inputs['Base Color'])
     nodes.active=tex
-    for ob in obs:ob.data.materials.append(mat)
+    return mat

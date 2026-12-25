@@ -9,8 +9,10 @@
 
 Both forms share one 1024 × 1024 JPEG and the same head UVs. The minimum measured gap between distinct islands is 9.65 pixels.
 
+Only the heavy belly was repainted. The last two rows of the sheet compare the original and revised paint in identical poses. The overhead view uses the backward lean to expose the top of the sack.
+
 Show one mesh at a time. Use idle and walk on heavy, float on light. All three loops use the 35 joints of sw-glutton at 30 fps. The root stays fixed. The walk expects 1.7 m/s forward travel.
 
 ## Remaining compromises
 
-At 0.4 scale the heavy limbs are still thicker than the empty ones, so the switch is visible. The balance wires and key teeth lose definition at distance. At close range the ear rims still show a few facets. The finest wisps merge at a distance.
+The painted rim follows the front silhouette. In profile it reads as a crease along the flank. At 0.4 scale the thicker limbs still give away the switch to light. The key teeth and fine hairs soften at a distance.

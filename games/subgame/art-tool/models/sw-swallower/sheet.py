@@ -1,12 +1,14 @@
-"""Unlit orthographic inspection sheet. All views use the production UVs and
-JPEG. Cards, type, ground and the human height key exist only in this scene."""
+"""Unlit inspection sheet with the production UVs. The comparison row
+uses the previous JPEG on a duplicate of the same heavy mesh."""
 import bpy,bmesh
 import numpy as np
 from mathutils import Vector
 from display import scene
 from moves import *
 
-W,H=1600,3137
+W=1600
+DETAIL=1004
+H=3137+DETAIL
 def point(x,y,d=0):return ((x-W/2)*.01,d,(H/2-y)*.01)
 def material(col):
     key='sheet'+str(col)
@@ -36,17 +38,22 @@ def human(x,y,scale,col):
     for vert,(a,b) in zip(line.points,poly):vert.co=(*point(x+a*scale,y-b*scale,-.3),1)
     ob=bpy.data.objects.new('height',cu);bpy.context.collection.objects.link(ob)
     cu.materials.append(material(col))
-def sheet(ms,obs,geometry):
+def sheet(ms,obs,geometry,compare_only=False):
+    global H
+    H=DETAIL if compare_only else 3137+DETAIL
     for ob in obs:ob.hide_render=True
-    s=scene(W,H,H*.01,'out/sheet.png')
+    s=scene(W,H,max(H,W)*.01,'tmp/belly.png' if compare_only else 'out/sheet.png')
     s.display.render_aa='16'
     geo=[geometry(m,o) for m,o in zip(ms,obs)]
-    def model(index,x,base,scale,turn=0,tilt=0,pose=None,bank=0,window=None,floor=False):
+    def model(index,x,base,scale,turn=0,tilt=0,pose=None,bank=0,window=None,floor=False,
+              center=None,before=False):
         P,N,F,weights,ids,lab,uv=geo[index]
         q=P if pose is None else skin(P,weights,pose)
         R=roll(bank)@pitch(tilt)@yaw(turn)
         p=q@R.T
-        if window:
+        if center is not None:
+            p-=R@center
+        elif window:
             p[:,0]-=(R@v(0,-.55,3.8))[0]
             p[:,2]-=p[:,2].max()
         else:
@@ -54,17 +61,43 @@ def sheet(ms,obs,geometry):
             if not floor:p[:,2]-=p[:,2].min()
         p=p*(scale*.01)+np.array(point(x,base))
         me=obs[index].data.copy()
+        if before:
+            from paint import vellum
+            if 'Before' not in bpy.data.materials:vellum('tmp/before.jpg','Before')
+            me.materials[0]=bpy.data.materials['Before']
         me.vertices.foreach_set('co',p.astype('f').ravel())
         me.update()
         if window:
-            left,right,bottom=window
+            left,right,bottom,*top=window
             zone=[(point(right,0),X),(point(left,0),-X),(point(0,bottom),-Z)]
+            if top:zone.append((point(0,top[0]),Z))
             bm=bmesh.new();bm.from_mesh(me)
             for a,n in zone:
                 bmesh.ops.bisect_plane(bm,geom=[*bm.verts,*bm.edges,*bm.faces],plane_co=a,plane_no=n,clear_outer=True)
             bm.to_mesh(me);bm.free()
         ob=bpy.data.objects.new('inspection',me);bpy.context.collection.objects.link(ob)
     card(0,H,43,d=12)
+    # Change only the atlas between rows. The raised-arm lean clears the
+    # head from the view down over the top plane.
+    start=0 if compare_only else 3083
+    for row,caption in enumerate(['BEFORE','AFTER']):
+        y=start+row*502
+        card(y,45,42)
+        text(caption,26,y+22,19,244)
+        text('HEAVY    /    BELLY',1573,y+22,16,206,'RIGHT')
+        views=[('FRONT',0,0,None,v(0,-1.18,1.47),147),
+               ('SIDE',90,0,test_pose('level'),v(0,-.69,1.47),147),
+               ('FROM ABOVE',0,68,test_pose('raise'),v(0,-1.06,1.64),147)]
+        for j,(name,turn,tilt,pose,mid,scale) in enumerate(views):
+            l=round(j*W/3)+(j>0);r=round((j+1)*W/3)-(j<2)
+            x=(l+r)/2
+            text(name,x,y+22,17,217,'CENTER')
+            card(y+45,457,115,l,r-l)
+            model(0,x,y+273.5,scale,turn,tilt,pose,window=(l,r,y+502,y+45),
+                  center=mid,before=row==0)
+    if compare_only:
+        bpy.ops.render.render(write_still=True)
+        return
     text('THE SWALLOWER OF WEIGHTS',30,40,39,244,space=1.095)
     text('THE WEIGHING GATE     /     KEEPER   01',1570,41,19,208,'RIGHT')
     for index,(top,name,tri) in enumerate([(79,'HEAVY',len(geo[0][2])),(540,'LIGHT',len(geo[1][2]))]):
@@ -114,6 +147,6 @@ def sheet(ms,obs,geometry):
     model(1,1370,3025,67,-22,pose=sample('float',30),floor=True)
     for lab,x in [('HORIZONTAL',290),('TIGHT ROLL',699),('WALK',984),('FLOAT',1370)]:
         text(lab,x,3052,16,235,'CENTER')
-    text('UNLIT     /     ONE 1024 × 1024 ATLAS',26,3109,17,220)
-    text('IDLE    4.0 s       WALK    1.8 s       FLOAT    3.6 s           /           30 FPS',1573,3109,17,220,'RIGHT')
+    text('UNLIT     /     ONE 1024 × 1024 ATLAS',26,H-28,17,220)
+    text('IDLE    4.0 s       WALK    1.8 s       FLOAT    3.6 s           /           30 FPS',1573,H-28,17,220,'RIGHT')
     bpy.ops.render.render(write_still=True)
