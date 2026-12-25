@@ -2007,6 +2007,8 @@
     110
    ],
    "prompt": "The same card, dark and without light. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "plate-plan",
+   "refUse": "same",
    "transparent": true
   }
  ]

@@ -5,7 +5,7 @@
   "id": "hammer-and-anvil",
   "title": { "en": "Hammer and Anvil", "ja": "槌と金床", "zh": "你是锤我是砧" },
   "category": "arpg",
-  "tags": ["solo", "duo", "coop", "25d", "min-5", "touch", "keyboard", "gamepad", "thrilling"],
+  "tags": ["solo", "duo", "coop", "hand-drawn", "25d", "min-5", "touch", "keyboard", "gamepad", "thrilling"],
   "orientation": "landscape",
   "players": 2,
   "scope": "medium",

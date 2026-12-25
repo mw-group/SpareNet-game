@@ -5,7 +5,7 @@
   "id": "round-again",
   "title": { "en": "Round Again", "ja": "ひとまわり村", "zh": "再绕一圈" },
   "category": "runner",
-  "tags": ["solo", "roguelike", "2d", "25d", "min-3", "touch", "keyboard", "gamepad", "cute", "brainy"],
+  "tags": ["solo", "hand-drawn", "roguelike", "25d", "min-3", "touch", "keyboard", "gamepad", "cute", "brainy"],
   "orientation": "landscape",
   "players": 1,
   "scope": "small",

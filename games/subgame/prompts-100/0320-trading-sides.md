@@ -5,7 +5,7 @@
   "id": "trading-sides",
   "title": { "en": "Trading Sides", "ja": "三手で交代", "zh": "三步一换边" },
   "category": "strategy",
-  "tags": ["solo", "duo", "2d", "min-5", "touch", "mouse", "keyboard", "brainy"],
+  "tags": ["solo", "duo", "hand-drawn", "2d", "min-5", "touch", "mouse", "keyboard", "gamepad", "brainy"],
   "orientation": "portrait",
   "players": 2,
   "scope": "medium",

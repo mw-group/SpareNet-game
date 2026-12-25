@@ -5,7 +5,7 @@
   "id": "cut-what-you-need",
   "title": { "en": "Cut Only What You Need", "ja": "刈りすぎ注意", "zh": "少割一点" },
   "category": "arpg",
-  "tags": ["solo", "25d", "min-3", "touch", "keyboard", "mouse", "gamepad", "thrilling", "brainy"],
+  "tags": ["solo", "hand-drawn", "25d", "min-3", "touch", "keyboard", "mouse", "gamepad", "thrilling", "brainy"],
   "orientation": "landscape",
   "players": 1,
   "scope": "medium",

@@ -5,7 +5,7 @@
   "id": "every-kilo",
   "title": { "en": "Every Kilo", "ja": "一キロの山小屋", "zh": "每一公斤" },
   "category": "simulation",
-  "tags": ["solo", "25d", "min-5", "touch", "mouse", "keyboard", "gamepad", "relaxing", "brainy"],
+  "tags": ["solo", "hand-drawn", "25d", "min-5", "touch", "mouse", "keyboard", "gamepad", "relaxing", "brainy"],
   "orientation": "landscape",
   "players": 1,
   "scope": "medium",
