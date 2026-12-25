@@ -1,0 +1,115 @@
+{
+ "title": "One Splash",
+ "zh": "一朵水花",
+ "game": "A game for two thumbs: two divers jump together, each thumb holds one of them tucked, and both have to enter the water straight at once.",
+ "player": "Someone with half a minute who wants that one perfect moment, alone or with a friend at the same phone.",
+ "mood": "An old indoor pool with a high roof, warm and echoing; everything goes quiet once they leave the board.",
+ "music": [
+  {
+   "name": "door",
+   "seconds": 19.2,
+   "what": "On the start page and while choosing dives: an easy swing with soft round tones, like a summer afternoon at the pool side in the nineteen-fifties. Closes without a seam.",
+   "zh": "标题和挑动作"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "on every button",
+   "what": "A small bright click.",
+   "zh": "按钮"
+  },
+  {
+   "name": "hall",
+   "seconds": 4,
+   "often": "a loop, loud before a dive and almost gone during it",
+   "what": "A big tiled hall: water lapping, people far away, now and then a drop. Closes without a seam.",
+   "zh": "馆里的声音"
+  },
+  {
+   "name": "air0",
+   "seconds": 1.2,
+   "often": "a loop while the short diver falls, pitched up by a third when tucked",
+   "what": "Air rushing past thin cloth, soft and rather high. Closes without a seam.",
+   "zh": "矮的衣料声"
+  },
+  {
+   "name": "air1",
+   "seconds": 1.2,
+   "often": "a loop while the tall diver falls, pitched up by a third when tucked",
+   "what": "The same rush of air, a little lower, so that both together sound like one when they move alike. Closes without a seam.",
+   "zh": "高的衣料声"
+  },
+  {
+   "name": "beat",
+   "seconds": 0.16,
+   "often": "three times before the jump",
+   "what": "A dry wooden knock, counting in.",
+   "zh": "数拍子"
+  },
+  {
+   "name": "board",
+   "seconds": 0.5,
+   "often": "when they leave the board",
+   "what": "A board springs back and rattles shortly.",
+   "zh": "跳板"
+  },
+  {
+   "name": "clean",
+   "seconds": 0.9,
+   "often": "a straight entry, the best sound of the game",
+   "what": "A body slips into water with one short rip and almost no splash.",
+   "zh": "干净入水"
+  },
+  {
+   "name": "splash",
+   "seconds": 1.3,
+   "often": "an entry that is a little off, and a second one when the two are apart",
+   "what": "An ordinary splash with a few drops falling back.",
+   "zh": "水花"
+  },
+  {
+   "name": "belly",
+   "seconds": 1.4,
+   "often": "a flat entry",
+   "what": "A flat smack on water and a lot of water falling back; funny, a little painful.",
+   "zh": "拍肚皮"
+  },
+  {
+   "name": "one",
+   "seconds": 1.8,
+   "often": "after a dive of 8.4 or more",
+   "what": "One clear high tone that rings out over the water.",
+   "zh": "只响一声"
+  },
+  {
+   "name": "good",
+   "seconds": 0.9,
+   "often": "when the marks are good",
+   "what": "Three light rising tones.",
+   "zh": "分数好"
+  },
+  {
+   "name": "soft",
+   "seconds": 0.6,
+   "often": "when the marks are poor",
+   "what": "Two low soft knocks.",
+   "zh": "分数差"
+  },
+  {
+   "name": "won",
+   "seconds": 2,
+   "often": "through to the next pool",
+   "what": "Four warm steps upwards.",
+   "zh": "晋级"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.3,
+   "often": "not through",
+   "what": "Two soft steps down, more a shrug than a defeat.",
+   "zh": "没过"
+  }
+ ]
+}

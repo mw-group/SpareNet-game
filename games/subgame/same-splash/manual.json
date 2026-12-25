@@ -1,0 +1,104 @@
+{
+ "en": {
+  "goal": "Two divers jump together. Hold to tuck and spin fast, let go to open and turn slowly. Both must enter the water straight, at the same time in the turn, with one splash.",
+  "steps": [
+   "Every dive says how many turns it needs, always with a half, because you enter head first.",
+   "Mimi spins 2.9 turns a second when tucked, Ashore 2.5. So Ashore has to stay tucked longer: press together, let go one after the other.",
+   "Three marks up to ten: the short one, the tall one, the two together. Their mean times the difficulty is what the dive is worth.",
+   "Two or three dives a meet. Reach the line and the next pool opens. There are sixteen."
+  ],
+  "controls": [
+   {
+    "input": "Left half, right half",
+    "does": "Hold: that diver tucks. Let go: opens"
+   },
+   {
+    "input": "F and J, or the left and right arrows",
+    "does": "The same on a keyboard"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick to the left or X for the left diver, A for the right one; or one gamepad each"
+   },
+   {
+    "input": "Esc or P",
+    "does": "Pause"
+   }
+  ],
+  "tips": [
+   "A late dive can be mended: a short second hold before the water adds a few degrees.",
+   "A dive done straight (mean of 6) gets a stamp. Three stamps open the square next to it.",
+   "Before the last dive you see what is missing and may change it for a harder one.",
+   "With one finger: turn on \"One finger\" in the help page. You dive one, then the other along with the first.",
+   "A mean of 9 brings a bronze medal and a new cap."
+  ]
+ },
+ "ja": {
+  "goal": "ふたり同時に飛びこみます。おすと、かかえて速くまわり、はなすと、のびてゆっくり。ふたりともまっすぐ入れば、しぶきはひとつ。",
+  "steps": [
+   "技ごとに回転の数がきまっています。頭から入るので、いつも半回転がつきます。",
+   "かかえると、みつは一秒に2.9回転、きしは2.5回転。だから、きしは少し長くかかえます。同時におして、べつべつにはなす。",
+   "点は三つ、十点まで：低いほう、高いほう、ふたりのそろい。平均に、むずかしさをかけます。",
+   "一つの大会で二本か三本。ラインをこえると、つぎのプールへ。ぜんぶで十六。"
+  ],
+  "controls": [
+   {
+    "input": "画面の左半分と右半分",
+    "does": "おすと、かかえる。はなすと、のびる"
+   },
+   {
+    "input": "FとJ、または←→",
+    "does": "キーボードでも同じ"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティック左かXで左の人、Aで右の人。ふたりで一台ずつでも"
+   },
+   {
+    "input": "Esc／P",
+    "does": "ひと休み"
+   }
+  ],
+  "tips": [
+   "おそくても直せます。水に入るまえに、もう一度ちょっとおすと、少しだけ多くまわります。",
+   "平均6でまっすぐの印。三つで、となりの枠がひらきます。",
+   "最後の一本のまえに、あと何点かが見えます。むずかしい技にかえてもいい。",
+   "指一本でも：「飛びかた」で「指一本で」をオンに。ひとりずつ飛んで、合わせます。",
+   "平均9で銅メダルと、新しい帽子。"
+  ]
+ },
+ "zh": {
+  "goal": "两个人一起跳。按住就抱紧，转得快，松开就打开，转得慢。两个人都笔直入水，水面只响一声。",
+  "steps": [
+   "每个动作写着要转几周，都带半周，因为是头朝下入水。",
+   "抱紧时小满子一秒转 2.9 周，阿岸 2.5 周，所以阿岸要多抱一会儿：同时按下，先后松开。",
+   "打三份分，最高十分：矮的、高的、合不合拍。平均以后乘难度。",
+   "一场跳两次或三次，过了晋级线就去下一个泳池，一共十六场。"
+  ],
+  "controls": [
+   {
+    "input": "左半屏和右半屏",
+    "does": "按住抱紧，松开打开"
+   },
+   {
+    "input": "F 和 J，或左右键",
+    "does": "键盘也一样"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆往左或 X 管左边，A 管右边；也可以一人一个手柄"
+   },
+   {
+    "input": "Esc 或 P",
+    "does": "停一下"
+   }
+  ],
+  "tips": [
+   "松早了还能补：入水以前再点一小下，就多转一点。",
+   "平均到 6 分盖一个“直”字，盖满三个，旁边一格就开。",
+   "最后一跳以前写着还差几分，可以临时换一个更难的。",
+   "一根手指也能玩：在“怎么跳”里打开“一根手指”，一位先跳，再跳另一位去合。",
+   "平均到 9 分得一枚铜牌，还有一顶新泳帽。"
+  ]
+ }
+}
