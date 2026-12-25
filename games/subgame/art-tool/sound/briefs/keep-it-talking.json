@@ -1,0 +1,255 @@
+{
+ "title": "Keep the House Talking",
+ "game": "Children keep a house at night. If it falls silent, a polite gentleman thinks nobody lives there and moves in; if it is too loud, something big in the attic wakes. So they run and keep fourteen household things sounding, never too few, never too many.",
+ "player": "Listens all the time: which thing is about to stop? The loudness is made by many things at once, never by one loud sound. When it grows quiet the shoes on the cellar stairs are heard.",
+ "mood": "Cosy, busy, funny; a small shiver when it falls silent.",
+ "music": [
+  {
+   "name": "morning",
+   "seconds": 9.2,
+   "what": "The only music of the game: one bird, then eight friendly bars. Everybody may sit down.",
+   "zh": "天亮：一声鸟叫，八小节小曲"
+  }
+ ],
+ "effects": [
+  {
+   "name": "t-radio",
+   "seconds": 4,
+   "often": "very often",
+   "what": "LOOP. Sounds together with up to six of the others, so it needs its own place, high or low, and must fit with all of them. A dance tune from a small old radio.",
+   "zh": "收音机",
+   "loop": true
+  },
+  {
+   "name": "t-kettle",
+   "seconds": 1.5,
+   "often": "often",
+   "what": "LOOP. Sounds together with up to six of the others, so it needs its own place, high or low, and must fit with all of them. A kettle at full whistle, cheerful, not piercing.",
+   "zh": "水壶叫",
+   "loop": true
+  },
+  {
+   "name": "t-fish",
+   "seconds": 3,
+   "often": "very often",
+   "what": "LOOP. Sounds together with up to six of the others, so it needs its own place, high or low, and must fit with all of them. Bubbles of a wind-up pump, very soft.",
+   "zh": "鱼缸气泵",
+   "loop": true
+  },
+  {
+   "name": "t-chair",
+   "seconds": 1.8,
+   "often": "very often",
+   "what": "LOOP. Sounds together with up to six of the others, so it needs its own place, high or low, and must fit with all of them. An old rocking chair, there and back.",
+   "zh": "摇椅",
+   "loop": true
+  },
+  {
+   "name": "t-beans",
+   "seconds": 0.8,
+   "often": "often",
+   "what": "LOOP. Sounds together with up to six of the others, so it needs its own place, high or low, and must fit with all of them. Beans shaken in a jar.",
+   "zh": "豆子罐",
+   "loop": true
+  },
+  {
+   "name": "t-box",
+   "seconds": 4.8,
+   "often": "often",
+   "what": "LOOP. Sounds together with up to six of the others, so it needs its own place, high or low, and must fit with all of them. A music box.",
+   "zh": "八音盒",
+   "loop": true
+  },
+  {
+   "name": "t-washer",
+   "seconds": 1.2,
+   "often": "often",
+   "what": "LOOP. Sounds together with up to six of the others, so it needs its own place, high or low, and must fit with all of them. A washing machine turning; the game plays it faster for the last seconds.",
+   "zh": "洗衣机",
+   "loop": true
+  },
+  {
+   "name": "t-basin",
+   "seconds": 2.4,
+   "often": "often",
+   "what": "LOOP. Sounds together with up to six of the others, so it needs its own place, high or low, and must fit with all of them. Drops falling into a tin basin.",
+   "zh": "接水的盆",
+   "loop": true
+  },
+  {
+   "name": "t-sewing",
+   "seconds": 0.8,
+   "often": "often",
+   "what": "LOOP. Sounds together with up to six of the others, so it needs its own place, high or low, and must fit with all of them. A treadle sewing machine at full speed.",
+   "zh": "缝纫机",
+   "loop": true
+  },
+  {
+   "name": "t-corn",
+   "seconds": 2,
+   "often": "often",
+   "what": "LOOP. Sounds together with up to six of the others, so it needs its own place, high or low, and must fit with all of them. Popcorn under a lid.",
+   "zh": "爆米花",
+   "loop": true
+  },
+  {
+   "name": "t-gram",
+   "seconds": 5.4,
+   "often": "often",
+   "what": "LOOP. Sounds together with up to six of the others, so it needs its own place, high or low, and must fit with all of them. An old waltz from a horn.",
+   "zh": "留声机",
+   "loop": true
+  },
+  {
+   "name": "t-fan",
+   "seconds": 1,
+   "often": "often",
+   "what": "LOOP. Sounds together with up to six of the others, so it needs its own place, high or low, and must fit with all of them. A table fan, even.",
+   "zh": "电扇",
+   "loop": true
+  },
+  {
+   "name": "t-train",
+   "seconds": 2.4,
+   "often": "often",
+   "what": "LOOP. Sounds together with up to six of the others, so it needs its own place, high or low, and must fit with all of them. A toy steam train with a tiny whistle.",
+   "zh": "玩具火车",
+   "loop": true
+  },
+  {
+   "name": "t-typer",
+   "seconds": 3,
+   "often": "sometimes",
+   "what": "LOOP. Sounds together with up to six of the others, so it needs its own place, high or low, and must fit with all of them. Somebody types fast, a bell at the end of the line.",
+   "zh": "打字机",
+   "loop": true
+  },
+  {
+   "name": "shoe",
+   "seconds": 0.42,
+   "often": "often",
+   "what": "One step of polite leather shoes on a cellar stair. Clearer than anything else when the house is quiet.",
+   "zh": "皮鞋上一级"
+  },
+  {
+   "name": "wipe",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "He wipes his shoes first.",
+   "zh": "擦鞋"
+  },
+  {
+   "name": "turn",
+   "seconds": 1.3,
+   "often": "sometimes",
+   "what": "Something very big turns over above the ceiling. Soft, heavy, no threat.",
+   "zh": "大毛翻身"
+  },
+  {
+   "name": "thunder",
+   "seconds": 2.6,
+   "often": "sometimes",
+   "what": "Thunder outside, round and far.",
+   "zh": "打雷"
+  },
+  {
+   "name": "dark",
+   "seconds": 0.9,
+   "often": "sometimes",
+   "what": "The power goes: everything with a plug sinks down.",
+   "zh": "停电"
+  },
+  {
+   "name": "light",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "The power is back.",
+   "zh": "来电"
+  },
+  {
+   "name": "snowfall",
+   "seconds": 2,
+   "often": "sometimes",
+   "what": "Snow comes down and muffles the world.",
+   "zh": "下雪"
+  },
+  {
+   "name": "empty",
+   "seconds": 3,
+   "often": "sometimes",
+   "what": "Lost: he has moved in and hangs up his coat. Funny and a little sad.",
+   "zh": "他搬进来了"
+  },
+  {
+   "name": "awake",
+   "seconds": 2.8,
+   "often": "sometimes",
+   "what": "Lost: the big one is up and wants breakfast. Funny.",
+   "zh": "大毛醒了"
+  },
+  {
+   "name": "begin",
+   "seconds": 0.2,
+   "often": "very often",
+   "what": "Hands begin to wind or turn something.",
+   "zh": "动手"
+  },
+  {
+   "name": "start",
+   "seconds": 0.35,
+   "often": "very often",
+   "what": "It runs. A small reward.",
+   "zh": "响了"
+  },
+  {
+   "name": "stop",
+   "seconds": 0.16,
+   "often": "often",
+   "what": "A thing is switched off.",
+   "zh": "关掉"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "The coins of a night.",
+   "zh": "硬币"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.9,
+   "often": "sometimes",
+   "what": "Something new from the cupboard.",
+   "zh": "换到东西"
+  },
+  {
+   "name": "snore",
+   "seconds": 2.8,
+   "often": "rarely",
+   "what": "LOOP. The big one snores in two notes.",
+   "zh": "打呼噜",
+   "loop": true
+  },
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "very often",
+   "what": "A button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "move",
+   "seconds": 0.05,
+   "often": "very often",
+   "what": "The mark moves on.",
+   "zh": "移动"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "Not now. Friendly.",
+   "zh": "不行"
+  }
+ ]
+}

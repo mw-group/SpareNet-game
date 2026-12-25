@@ -1,0 +1,1929 @@
+{
+ "style": "A toy house cut open, drawn as a warm picture book cartoon: even thick outlines in dark brown, flat fills with one soft shadow, patterned wallpaper, honey yellow, brick pink, mint and cream inside a deep blue night. Round, friendly shapes, no gradients on objects, no text, no numbers, no logo, no border.",
+ "items": [
+  {
+   "name": "t-radio",
+   "file": "assets/t-radio.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "A small red radio with aerial on a wooden foot. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-kettle",
+   "file": "assets/t-kettle.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "A mint green kettle on a gas ring. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-fish",
+   "file": "assets/t-fish.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "A fish tank with one red fish and a wind-up key on its base. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-chair",
+   "file": "assets/t-chair.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "A honey yellow rocking chair with pink cushion, from the side. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-beans",
+   "file": "assets/t-beans.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "A glass jar half full of brown beans, red lid. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-box",
+   "file": "assets/t-box.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "A lilac music box with open lid, tiny dancer and a crank. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-washer",
+   "file": "assets/t-washer.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "A cream washing machine with round window, washing inside. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-basin",
+   "file": "assets/t-basin.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "A blue tin basin, two drops falling into it. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-sewing",
+   "file": "assets/t-sewing.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "A treadle sewing machine on its table. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-corn",
+   "file": "assets/t-corn.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "A red pot on a gas ring, popcorn jumping out. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-gram",
+   "file": "assets/t-gram.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "A gramophone with a big honey yellow horn. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-fan",
+   "file": "assets/t-fan.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "A round mint table fan. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-train",
+   "file": "assets/t-train.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "A toy steam engine on a short rail, a puff of steam. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-typer",
+   "file": "assets/t-typer.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "A dark blue typewriter with a sheet of paper. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-0s",
+   "file": "assets/k0-0s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing striped mint pyjamas, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-0a",
+   "file": "assets/k0-0a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing striped mint pyjamas, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-0b",
+   "file": "assets/k0-0b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing striped mint pyjamas, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-0w",
+   "file": "assets/k0-0w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing striped mint pyjamas, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-0y",
+   "file": "assets/k0-0y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing striped mint pyjamas, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-1s",
+   "file": "assets/k0-1s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing pink pyjamas with white dots, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-1a",
+   "file": "assets/k0-1a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing pink pyjamas with white dots, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-1b",
+   "file": "assets/k0-1b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing pink pyjamas with white dots, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-1w",
+   "file": "assets/k0-1w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing pink pyjamas with white dots, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-1y",
+   "file": "assets/k0-1y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing pink pyjamas with white dots, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-2s",
+   "file": "assets/k0-2s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing navy pyjamas with small honey diamonds, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-2a",
+   "file": "assets/k0-2a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing navy pyjamas with small honey diamonds, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-2b",
+   "file": "assets/k0-2b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing navy pyjamas with small honey diamonds, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-2w",
+   "file": "assets/k0-2w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing navy pyjamas with small honey diamonds, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-2y",
+   "file": "assets/k0-2y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing navy pyjamas with small honey diamonds, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-3s",
+   "file": "assets/k0-3s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing honey pyjamas with a red check, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-3a",
+   "file": "assets/k0-3a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing honey pyjamas with a red check, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-3b",
+   "file": "assets/k0-3b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing honey pyjamas with a red check, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-3w",
+   "file": "assets/k0-3w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing honey pyjamas with a red check, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-3y",
+   "file": "assets/k0-3y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing honey pyjamas with a red check, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-4s",
+   "file": "assets/k0-4s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing a pyjama that looks like a penguin, white belly, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-4a",
+   "file": "assets/k0-4a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing a pyjama that looks like a penguin, white belly, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-4b",
+   "file": "assets/k0-4b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing a pyjama that looks like a penguin, white belly, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-4w",
+   "file": "assets/k0-4w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing a pyjama that looks like a penguin, white belly, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-4y",
+   "file": "assets/k0-4y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing a pyjama that looks like a penguin, white belly, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-5s",
+   "file": "assets/k0-5s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing ochre pyjamas with cream diagonal stripes, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-5a",
+   "file": "assets/k0-5a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing ochre pyjamas with cream diagonal stripes, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-5b",
+   "file": "assets/k0-5b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing ochre pyjamas with cream diagonal stripes, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-5w",
+   "file": "assets/k0-5w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing ochre pyjamas with cream diagonal stripes, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-5y",
+   "file": "assets/k0-5y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing ochre pyjamas with cream diagonal stripes, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-6s",
+   "file": "assets/k0-6s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing green pyjamas with darker leaves, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-6a",
+   "file": "assets/k0-6a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing green pyjamas with darker leaves, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-6b",
+   "file": "assets/k0-6b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing green pyjamas with darker leaves, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-6w",
+   "file": "assets/k0-6w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing green pyjamas with darker leaves, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-6y",
+   "file": "assets/k0-6y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing green pyjamas with darker leaves, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-7s",
+   "file": "assets/k0-7s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing lilac pyjamas with pale yellow stripes, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-7a",
+   "file": "assets/k0-7a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing lilac pyjamas with pale yellow stripes, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-7b",
+   "file": "assets/k0-7b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing lilac pyjamas with pale yellow stripes, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-7w",
+   "file": "assets/k0-7w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing lilac pyjamas with pale yellow stripes, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k0-7y",
+   "file": "assets/k0-7y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a boy of thirteen with spiky black hair, wearing lilac pyjamas with pale yellow stripes, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-0s",
+   "file": "assets/k1-0s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing striped mint pyjamas, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-0a",
+   "file": "assets/k1-0a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing striped mint pyjamas, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-0b",
+   "file": "assets/k1-0b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing striped mint pyjamas, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-0w",
+   "file": "assets/k1-0w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing striped mint pyjamas, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-0y",
+   "file": "assets/k1-0y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing striped mint pyjamas, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-1s",
+   "file": "assets/k1-1s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing pink pyjamas with white dots, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-1a",
+   "file": "assets/k1-1a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing pink pyjamas with white dots, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-1b",
+   "file": "assets/k1-1b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing pink pyjamas with white dots, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-1w",
+   "file": "assets/k1-1w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing pink pyjamas with white dots, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-1y",
+   "file": "assets/k1-1y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing pink pyjamas with white dots, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-2s",
+   "file": "assets/k1-2s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing navy pyjamas with small honey diamonds, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-2a",
+   "file": "assets/k1-2a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing navy pyjamas with small honey diamonds, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-2b",
+   "file": "assets/k1-2b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing navy pyjamas with small honey diamonds, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-2w",
+   "file": "assets/k1-2w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing navy pyjamas with small honey diamonds, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-2y",
+   "file": "assets/k1-2y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing navy pyjamas with small honey diamonds, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-3s",
+   "file": "assets/k1-3s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing honey pyjamas with a red check, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-3a",
+   "file": "assets/k1-3a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing honey pyjamas with a red check, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-3b",
+   "file": "assets/k1-3b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing honey pyjamas with a red check, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-3w",
+   "file": "assets/k1-3w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing honey pyjamas with a red check, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-3y",
+   "file": "assets/k1-3y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing honey pyjamas with a red check, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-4s",
+   "file": "assets/k1-4s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing a pyjama that looks like a penguin, white belly, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-4a",
+   "file": "assets/k1-4a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing a pyjama that looks like a penguin, white belly, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-4b",
+   "file": "assets/k1-4b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing a pyjama that looks like a penguin, white belly, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-4w",
+   "file": "assets/k1-4w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing a pyjama that looks like a penguin, white belly, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-4y",
+   "file": "assets/k1-4y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing a pyjama that looks like a penguin, white belly, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-5s",
+   "file": "assets/k1-5s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing ochre pyjamas with cream diagonal stripes, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-5a",
+   "file": "assets/k1-5a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing ochre pyjamas with cream diagonal stripes, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-5b",
+   "file": "assets/k1-5b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing ochre pyjamas with cream diagonal stripes, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-5w",
+   "file": "assets/k1-5w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing ochre pyjamas with cream diagonal stripes, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-5y",
+   "file": "assets/k1-5y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing ochre pyjamas with cream diagonal stripes, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-6s",
+   "file": "assets/k1-6s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing green pyjamas with darker leaves, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-6a",
+   "file": "assets/k1-6a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing green pyjamas with darker leaves, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-6b",
+   "file": "assets/k1-6b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing green pyjamas with darker leaves, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-6w",
+   "file": "assets/k1-6w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing green pyjamas with darker leaves, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-6y",
+   "file": "assets/k1-6y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing green pyjamas with darker leaves, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-7s",
+   "file": "assets/k1-7s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing lilac pyjamas with pale yellow stripes, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-7a",
+   "file": "assets/k1-7a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing lilac pyjamas with pale yellow stripes, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-7b",
+   "file": "assets/k1-7b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing lilac pyjamas with pale yellow stripes, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-7w",
+   "file": "assets/k1-7w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing lilac pyjamas with pale yellow stripes, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1-7y",
+   "file": "assets/k1-7y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a girl of eight with two round red-brown bunches, wearing lilac pyjamas with pale yellow stripes, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-0s",
+   "file": "assets/k2-0s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing striped mint pyjamas, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-0a",
+   "file": "assets/k2-0a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing striped mint pyjamas, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-0b",
+   "file": "assets/k2-0b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing striped mint pyjamas, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-0w",
+   "file": "assets/k2-0w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing striped mint pyjamas, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-0y",
+   "file": "assets/k2-0y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing striped mint pyjamas, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-1s",
+   "file": "assets/k2-1s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing pink pyjamas with white dots, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-1a",
+   "file": "assets/k2-1a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing pink pyjamas with white dots, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-1b",
+   "file": "assets/k2-1b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing pink pyjamas with white dots, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-1w",
+   "file": "assets/k2-1w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing pink pyjamas with white dots, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-1y",
+   "file": "assets/k2-1y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing pink pyjamas with white dots, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-2s",
+   "file": "assets/k2-2s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing navy pyjamas with small honey diamonds, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-2a",
+   "file": "assets/k2-2a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing navy pyjamas with small honey diamonds, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-2b",
+   "file": "assets/k2-2b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing navy pyjamas with small honey diamonds, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-2w",
+   "file": "assets/k2-2w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing navy pyjamas with small honey diamonds, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-2y",
+   "file": "assets/k2-2y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing navy pyjamas with small honey diamonds, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-3s",
+   "file": "assets/k2-3s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing honey pyjamas with a red check, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-3a",
+   "file": "assets/k2-3a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing honey pyjamas with a red check, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-3b",
+   "file": "assets/k2-3b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing honey pyjamas with a red check, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-3w",
+   "file": "assets/k2-3w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing honey pyjamas with a red check, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-3y",
+   "file": "assets/k2-3y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing honey pyjamas with a red check, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-4s",
+   "file": "assets/k2-4s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing a pyjama that looks like a penguin, white belly, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-4a",
+   "file": "assets/k2-4a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing a pyjama that looks like a penguin, white belly, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-4b",
+   "file": "assets/k2-4b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing a pyjama that looks like a penguin, white belly, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-4w",
+   "file": "assets/k2-4w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing a pyjama that looks like a penguin, white belly, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-4y",
+   "file": "assets/k2-4y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing a pyjama that looks like a penguin, white belly, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-5s",
+   "file": "assets/k2-5s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing ochre pyjamas with cream diagonal stripes, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-5a",
+   "file": "assets/k2-5a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing ochre pyjamas with cream diagonal stripes, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-5b",
+   "file": "assets/k2-5b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing ochre pyjamas with cream diagonal stripes, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-5w",
+   "file": "assets/k2-5w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing ochre pyjamas with cream diagonal stripes, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-5y",
+   "file": "assets/k2-5y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing ochre pyjamas with cream diagonal stripes, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-6s",
+   "file": "assets/k2-6s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing green pyjamas with darker leaves, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-6a",
+   "file": "assets/k2-6a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing green pyjamas with darker leaves, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-6b",
+   "file": "assets/k2-6b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing green pyjamas with darker leaves, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-6w",
+   "file": "assets/k2-6w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing green pyjamas with darker leaves, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-6y",
+   "file": "assets/k2-6y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing green pyjamas with darker leaves, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-7s",
+   "file": "assets/k2-7s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing lilac pyjamas with pale yellow stripes, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-7a",
+   "file": "assets/k2-7a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing lilac pyjamas with pale yellow stripes, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-7b",
+   "file": "assets/k2-7b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing lilac pyjamas with pale yellow stripes, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-7w",
+   "file": "assets/k2-7w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing lilac pyjamas with pale yellow stripes, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2-7y",
+   "file": "assets/k2-7y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with a yellow woollen nightcap, wearing lilac pyjamas with pale yellow stripes, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-0s",
+   "file": "assets/k3-0s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing striped mint pyjamas, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-0a",
+   "file": "assets/k3-0a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing striped mint pyjamas, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-0b",
+   "file": "assets/k3-0b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing striped mint pyjamas, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-0w",
+   "file": "assets/k3-0w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing striped mint pyjamas, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-0y",
+   "file": "assets/k3-0y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing striped mint pyjamas, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-1s",
+   "file": "assets/k3-1s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing pink pyjamas with white dots, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-1a",
+   "file": "assets/k3-1a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing pink pyjamas with white dots, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-1b",
+   "file": "assets/k3-1b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing pink pyjamas with white dots, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-1w",
+   "file": "assets/k3-1w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing pink pyjamas with white dots, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-1y",
+   "file": "assets/k3-1y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing pink pyjamas with white dots, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-2s",
+   "file": "assets/k3-2s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing navy pyjamas with small honey diamonds, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-2a",
+   "file": "assets/k3-2a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing navy pyjamas with small honey diamonds, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-2b",
+   "file": "assets/k3-2b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing navy pyjamas with small honey diamonds, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-2w",
+   "file": "assets/k3-2w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing navy pyjamas with small honey diamonds, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-2y",
+   "file": "assets/k3-2y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing navy pyjamas with small honey diamonds, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-3s",
+   "file": "assets/k3-3s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing honey pyjamas with a red check, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-3a",
+   "file": "assets/k3-3a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing honey pyjamas with a red check, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-3b",
+   "file": "assets/k3-3b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing honey pyjamas with a red check, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-3w",
+   "file": "assets/k3-3w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing honey pyjamas with a red check, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-3y",
+   "file": "assets/k3-3y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing honey pyjamas with a red check, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-4s",
+   "file": "assets/k3-4s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing a pyjama that looks like a penguin, white belly, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-4a",
+   "file": "assets/k3-4a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing a pyjama that looks like a penguin, white belly, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-4b",
+   "file": "assets/k3-4b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing a pyjama that looks like a penguin, white belly, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-4w",
+   "file": "assets/k3-4w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing a pyjama that looks like a penguin, white belly, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-4y",
+   "file": "assets/k3-4y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing a pyjama that looks like a penguin, white belly, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-5s",
+   "file": "assets/k3-5s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing ochre pyjamas with cream diagonal stripes, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-5a",
+   "file": "assets/k3-5a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing ochre pyjamas with cream diagonal stripes, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-5b",
+   "file": "assets/k3-5b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing ochre pyjamas with cream diagonal stripes, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-5w",
+   "file": "assets/k3-5w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing ochre pyjamas with cream diagonal stripes, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-5y",
+   "file": "assets/k3-5y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing ochre pyjamas with cream diagonal stripes, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-6s",
+   "file": "assets/k3-6s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing green pyjamas with darker leaves, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-6a",
+   "file": "assets/k3-6a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing green pyjamas with darker leaves, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-6b",
+   "file": "assets/k3-6b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing green pyjamas with darker leaves, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-6w",
+   "file": "assets/k3-6w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing green pyjamas with darker leaves, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-6y",
+   "file": "assets/k3-6y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing green pyjamas with darker leaves, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-7s",
+   "file": "assets/k3-7s.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing lilac pyjamas with pale yellow stripes, slippers, three heads tall, standing, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-7a",
+   "file": "assets/k3-7a.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing lilac pyjamas with pale yellow stripes, slippers, three heads tall, walking, one foot forward, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-7b",
+   "file": "assets/k3-7b.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing lilac pyjamas with pale yellow stripes, slippers, three heads tall, walking, legs together, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-7w",
+   "file": "assets/k3-7w.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing lilac pyjamas with pale yellow stripes, slippers, three heads tall, both hands reaching to the right, at work, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3-7y",
+   "file": "assets/k3-7y.png",
+   "size": [
+    144,
+    248
+   ],
+   "prompt": "a child with short black curls and round glasses, wearing lilac pyjamas with pale yellow stripes, slippers, three heads tall, both arms up, mouth open, calling, looking a little to the right. Feet at the bottom of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "gent-walk",
+   "file": "assets/gent-walk.png",
+   "size": [
+    192,
+    336
+   ],
+   "prompt": "Mr. Empty, a tall thin polite gentleman, pale long face, blue coat, top hat with a red band, old suitcase; walking to the right. Kind, not frightening. Only this object, no people, no scenery."
+  },
+  {
+   "name": "gent-wipe",
+   "file": "assets/gent-wipe.png",
+   "size": [
+    192,
+    336
+   ],
+   "prompt": "Mr. Empty, a tall thin polite gentleman, pale long face, blue coat, top hat with a red band, old suitcase; wiping one shoe on a step. Kind, not frightening. Only this object, no people, no scenery."
+  },
+  {
+   "name": "gent-sit",
+   "file": "assets/gent-sit.png",
+   "size": [
+    192,
+    336
+   ],
+   "prompt": "Mr. Empty, a tall thin polite gentleman, pale long face, blue coat, top hat with a red band, old suitcase; sitting on his suitcase without hat, hands on his knee. Kind, not frightening. Only this object, no people, no scenery."
+  },
+  {
+   "name": "gent-hello",
+   "file": "assets/gent-hello.png",
+   "size": [
+    192,
+    336
+   ],
+   "prompt": "Mr. Empty, a tall thin polite gentleman, pale long face, blue coat, top hat with a red band, old suitcase; lifting one hand in greeting. Kind, not frightening. Only this object, no people, no scenery."
+  },
+  {
+   "name": "furry",
+   "file": "assets/furry.png",
+   "size": [
+    840,
+    260
+   ],
+   "prompt": "The round back of a very large brown furry sleeper, seen only as a hill of fur, flat at the bottom. Only this object, no people, no scenery."
+  },
+  {
+   "name": "furry-turn",
+   "file": "assets/furry-turn.png",
+   "size": [
+    840,
+    300
+   ],
+   "prompt": "The same sleeper turned over: two small round ears and a sleeping face at the left end of the hill. Only this object, no people, no scenery."
+  },
+  {
+   "name": "furry-up",
+   "file": "assets/furry-up.png",
+   "size": [
+    520,
+    600
+   ],
+   "prompt": "The same big brown furry animal awake, sitting upright with a checked napkin and a spoon, waiting kindly for breakfast. Only this object, no people, no scenery."
+  },
+  {
+   "name": "house0",
+   "file": "assets/house0.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A toy house cut open from the side, two storeys of two rooms with patterned wallpaper, a steep ladder at the far left, a dark attic above, a brick cellar below with twelve low steps rising from right to left. No furniture that could make a noise. Everything outside the house transparent. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "house1",
+   "file": "assets/house1.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The same kind of toy house as a long bungalow: one tall floor of three rooms with two shelves, high attic, cellar with twelve steps. Outside transparent. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "house2",
+   "file": "assets/house2.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The same kind of toy house, narrow, three low storeys, ladder in the middle, attic, cellar with twelve steps. Outside transparent. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "sky",
+   "transparent": false,
+   "file": "assets/sky.png",
+   "size": [
+    1800,
+    1000
+   ],
+   "prompt": "A deep blue night sky with small stars and three long clouds. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "sky-d",
+   "transparent": false,
+   "file": "assets/sky-d.png",
+   "size": [
+    1800,
+    1000
+   ],
+   "prompt": "The same sky at dawn, peach to pale blue. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "moon",
+   "file": "assets/moon.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A small crescent moon. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sun",
+   "file": "assets/sun.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "A small smiling sun. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hat",
+   "file": "assets/hat.png",
+   "size": [
+    112,
+    96
+   ],
+   "prompt": "A small blue top hat with a red band, a sign. Only this object, no people, no scenery."
+  },
+  {
+   "name": "paw",
+   "file": "assets/paw.png",
+   "size": [
+    112,
+    104
+   ],
+   "prompt": "A brown paw mark, a sign. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dark",
+   "file": "assets/dark.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "A light bulb crossed out, a sign for a power cut. Only this object, no people, no scenery."
+  },
+  {
+   "name": "thunder",
+   "file": "assets/thunder.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "A cloud with a yellow bolt, a sign. Only this object, no people, no scenery."
+  },
+  {
+   "name": "snow",
+   "file": "assets/snow.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "A white snow flake, a sign. Only this object, no people, no scenery."
+  },
+  {
+   "name": "clear",
+   "file": "assets/clear.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "A pale yellow star, a sign. Only this object, no people, no scenery."
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "A yellow coin with a square hole. Only this object, no people, no scenery."
+  },
+  {
+   "name": "mark",
+   "file": "assets/mark.png",
+   "size": [
+    88,
+    68
+   ],
+   "prompt": "A small cream triangle pointing down. Only this object, no people, no scenery."
+  },
+  {
+   "name": "pointer",
+   "file": "assets/pointer.png",
+   "size": [
+    160,
+    180
+   ],
+   "prompt": "A cream coloured hand pointing up. Only this object, no people, no scenery."
+  },
+  {
+   "name": "socks",
+   "file": "assets/socks.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Two soft socks, red and mint. Only this object, no people, no scenery."
+  },
+  {
+   "name": "gloves",
+   "file": "assets/gloves.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A pair of honey yellow gloves. Only this object, no people, no scenery."
+  },
+  {
+   "name": "springs",
+   "file": "assets/springs.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A long coiled spring. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tricks",
+   "file": "assets/tricks.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A little blue hat with two playing cards and a red ball, for new tricks. Only this object, no people, no scenery."
+  },
+  {
+   "name": "front0",
+   "file": "assets/front0.png",
+   "size": [
+    660,
+    660
+   ],
+   "prompt": "A yellow two-storey toy house from the front, red roof, no windows. Only this object, no people, no scenery."
+  },
+  {
+   "name": "front1",
+   "file": "assets/front1.png",
+   "size": [
+    860,
+    500
+   ],
+   "prompt": "A long low brick pink toy house from the front, red roof, no windows. Only this object, no people, no scenery."
+  },
+  {
+   "name": "front2",
+   "file": "assets/front2.png",
+   "size": [
+    460,
+    920
+   ],
+   "prompt": "A narrow tall mint toy house from the front, red roof, no windows. Only this object, no people, no scenery."
+  },
+  {
+   "name": "win-off",
+   "file": "assets/win-off.png",
+   "size": [
+    112,
+    120
+   ],
+   "prompt": "A dark window with cream frame. Only this object, no people, no scenery."
+  },
+  {
+   "name": "win-on",
+   "file": "assets/win-on.png",
+   "size": [
+    112,
+    120
+   ],
+   "prompt": "The same window lit warm yellow, no bars. Only this object, no people, no scenery."
+  },
+  {
+   "name": "win-now",
+   "file": "assets/win-now.png",
+   "size": [
+    128,
+    136
+   ],
+   "prompt": "The same window a little larger with a honey yellow frame. Only this object, no people, no scenery."
+  },
+  {
+   "name": "street",
+   "file": "assets/street.png",
+   "size": [
+    1800,
+    300
+   ],
+   "prompt": "A low strip of night street: dark hedge line, blue fence, pavement. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "room-e",
+   "transparent": false,
+   "file": "assets/room-e.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A living room at night with yellow striped wallpaper: a blue coat and a top hat hang on a hook, a potted plant stands on the window sill, a very large suitcase lies on the floor at the right. Nobody there. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "room-f",
+   "transparent": false,
+   "file": "assets/room-f.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The same living room in the morning with a breakfast table, three plates of pancakes and a jug. Nobody there. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "room-m",
+   "transparent": false,
+   "file": "assets/room-m.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The same living room in the morning, empty but for a round blue rug. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "room-end",
+   "transparent": false,
+   "file": "assets/room-end.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A little cream house with a red roof on a green hill in the morning, light in the window, a potted plant on the sill. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "cover",
+   "transparent": false,
+   "file": "cover.png",
+   "size": [
+    1200,
+    900
+   ],
+   "prompt": "A toy house cut open at night. In warm patterned rooms a boy with spiky hair runs to a whistling kettle, a small girl shakes a jar of beans, a radio and a gramophone play. Down in the blue cellar a tall polite gentleman with top hat and suitcase stands listening on the stairs; in the attic a huge furry back sleeps. Free sky at the top for a title. No text."
+  }
+ ]
+}
