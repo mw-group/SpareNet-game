@@ -10,9 +10,6 @@ const { parts } = await import('../parts.ts'), { World, fresh, still } = await i
 const get = async (n) => (await import(`../content/${n}.ts`)).default;
 const AREAS = await get('areas'), T = { gear: await get('gear'), blows: await get('blows'), foes: await get('foes') };
 
-// Until the map is mended: two doorways at x -24 have a gap of 0.4 m one falls through.
-for (const a of AREAS) for (const f of a.floors) if (f.look !== 'roof') for (const c of f.p) if (c[0] === -24.4 && c[2] === 2) c[0] = -24;
-
 const G = 0.5, R = 0.35, HZ = 60, all = (k) => AREAS.flatMap((a) => a[k] ?? []);
 const far = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]) + Math.abs(a[1] - b[1]) * 2, pos = (b) => [b.x, b.y, b.z];
 
