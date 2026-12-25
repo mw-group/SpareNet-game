@@ -1,0 +1,146 @@
+{
+ "en": {
+  "goal": "Cross a frozen lake with other animals. Every cell of ice bears only so many steps, and everybody uses the same ice.",
+  "steps": [
+   "You run by yourself, one row at a time. Straight on is quick, slanting to the left or right takes a little longer.",
+   "White ice bears three steps, light blue with two cracks two, dark blue with a net of cracks one, ink blue is water. Leaving a cell takes one step off it.",
+   "In the water you lose about three seconds.",
+   "A leap clears two rows, but breaks the ice where you took off and cracks the cells beside it.",
+   "The first two go on, on the last two lakes the first three. Dried fish buys leaps or invites new animals."
+  ],
+  "controls": [
+   {
+    "input": "Slide left or right, or tap beside your animal",
+    "does": "Slant; keep the finger there to go on slanting"
+   },
+   {
+    "input": "Slide up, or tap the button",
+    "does": "Leap"
+   },
+   {
+    "input": "Left / Right or A / D",
+    "does": "Slant"
+   },
+   {
+    "input": "Space, Up or W",
+    "does": "Leap"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick to slant, A to leap"
+   },
+   {
+    "input": "Before the start",
+    "does": "Left and right choose your lane"
+   },
+   {
+    "input": "Esc or P",
+    "does": "Pause"
+   }
+  ],
+  "tips": [
+   "The numbers beside you show how many steps the next cells still bear.",
+   "You can change your mind until a tenth of a second before the foot comes down.",
+   "Behind the others you can read their cracks; in front the ice is whole, but nobody has tried it.",
+   "A leap is also a way to ruin the lane of the one behind you.",
+   "The strip on the last page shows who broke what, and circles the step that cost you most.",
+   "Two people can run at the same time, or up to four take turns on one sheet of ice."
+  ]
+ },
+ "ja": {
+  "goal": "凍った湖を、ほかの動物といっしょに渡ります。氷のますには踏める回数があって、みんなが同じ氷を使います。",
+  "steps": [
+   "ひとりでに一列ずつ前へ走ります。まっすぐは速く、左前・右前は少し時間がかかります。",
+   "白い氷はあと三回、ひび二本の水色は二回、網のようなひびの青は一回、こい紺色は水。はなれたますは一回へります。",
+   "水に落ちると、三秒ほどおくれます。",
+   "大ジャンプは二列を越えますが、足もとの氷がこわれ、左右にもひびが入ります。",
+   "二着まで（さいごの二つの湖は三着まで）が先へ進めます。干物でジャンプをふやしたり、なかまをよんだりできます。"
+  ],
+  "controls": [
+   {
+    "input": "左右にはらう、または動物の左右をタップ",
+    "does": "ななめに進む。指をそのままにすると続けてななめ"
+   },
+   {
+    "input": "上にはらう、またはボタン",
+    "does": "大ジャンプ"
+   },
+   {
+    "input": "←・→ または A・D",
+    "does": "ななめに進む"
+   },
+   {
+    "input": "スペース、↑、W",
+    "does": "大ジャンプ"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックでななめ、Aで大ジャンプ"
+   },
+   {
+    "input": "出発の前",
+    "does": "左右で列をえらぶ"
+   },
+   {
+    "input": "Esc／P",
+    "does": "休む"
+   }
+  ],
+  "tips": [
+   "となりに出る数字は、つぎのますをあと何回踏めるか。",
+   "足がつく0.1秒前まで、行き先をかえられます。",
+   "うしろにいると前の足あとが読めます。先頭は氷がきれいですが、自分でためすことに。",
+   "大ジャンプは、うしろの道をこわす手でもあります。",
+   "さいごのページの帯は、だれがどこをこわしたか。いちばん損をした一歩にまるがつきます。",
+   "ふたり同時にも、四人までじゅんばんにも遊べます。"
+  ]
+ },
+ "zh": {
+  "goal": "和别的动物一起跑过结冰的湖。每格冰只能踩几次，大家用的是同一面冰。",
+  "steps": [
+   "自己会一行一行往前跑。直走快，往左前、右前斜走慢一些。",
+   "白冰还能踩三次，浅蓝带两道纹的两次，深蓝裂成网的一次，墨蓝是水。离开一格，那格就少一次。",
+   "掉进水里要耽误三秒左右。",
+   "大跳能过两行，可是起跳那格会碎，左右两格也会裂。",
+   "前两名过去，最后两面湖前三名过去。鱼干可以换大跳，也可以请新伙伴。"
+  ],
+  "controls": [
+   {
+    "input": "左右划，或者点动物的左边、右边",
+    "does": "斜走；手指不松就一直斜"
+   },
+   {
+    "input": "往上划，或者点按钮",
+    "does": "大跳"
+   },
+   {
+    "input": "左右方向键，或者 A、D",
+    "does": "斜走"
+   },
+   {
+    "input": "空格、上键或者 W",
+    "does": "大跳"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆斜走，A 大跳"
+   },
+   {
+    "input": "出发以前",
+    "does": "左右挑一条道"
+   },
+   {
+    "input": "Esc 或 P",
+    "does": "暂停"
+   }
+  ],
+  "tips": [
+   "旁边的数字是下一格还能踩几次。",
+   "落脚前 0.1 秒还能改主意。",
+   "跟在后面能看着别人的裂纹抄近；跑在前面冰是整的，可是要自己探。",
+   "大跳也是毁掉后面那位的路的办法。",
+   "最后一页的长条画着谁踩破了哪里，圈出来的是最吃亏的一步。",
+   "可以两个人同时跑，也可以最多四个人在同一面冰上轮流过。"
+  ]
+ }
+}

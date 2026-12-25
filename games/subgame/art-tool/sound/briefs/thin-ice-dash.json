@@ -1,0 +1,148 @@
+{
+ "title": "Thin Ice",
+ "zh": "薄冰",
+ "game": "Animals race across a frozen lake; every cell of ice bears only a few steps, and everybody wears out the same ice.",
+ "player": "Somebody with a phone in one hand for half a minute at a time, listening to the ice as much as looking at it.",
+ "mood": "Held breath on a wide cold lake, light-hearted; falling in is a joke, never painful.",
+ "music": [
+  {
+   "name": "bank",
+   "seconds": 20.16,
+   "what": "On the menus: a quiet, kind winter tune as from a warm window, with much air round it. Closes without a seam.",
+   "zh": "菜单"
+  },
+  {
+   "name": "hush",
+   "seconds": 14.08,
+   "what": "While running: a held breath, very sparse, so that the steps on the ice stay clear. Closes without a seam.",
+   "zh": "湖上"
+  },
+  {
+   "name": "last",
+   "seconds": 15.36,
+   "what": "The last ten rows: the breath let go, the same tune running and bright. Closes without a seam.",
+   "zh": "最后十行"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "on every button",
+   "what": "A soft dry knock.",
+   "zh": "按钮"
+  },
+  {
+   "name": "step3",
+   "seconds": 0.16,
+   "often": "a foot on thick ice, all the time",
+   "what": "Dull and firm, like a boot on packed snow.",
+   "zh": "踩厚冰"
+  },
+  {
+   "name": "step2",
+   "seconds": 0.18,
+   "often": "a foot on ice with two cracks",
+   "what": "A bit brighter, with a fine crackle.",
+   "zh": "踩两次的冰"
+  },
+  {
+   "name": "step1",
+   "seconds": 0.26,
+   "often": "a foot on ice that bears one more step",
+   "what": "Bright, thin, with a small squeak that says: careful.",
+   "zh": "踩只剩一次的冰"
+  },
+  {
+   "name": "turn",
+   "seconds": 0.09,
+   "often": "the next step is changed, very frequent",
+   "what": "A tiny brush.",
+   "zh": "改方向"
+  },
+  {
+   "name": "leap",
+   "seconds": 0.4,
+   "often": "the long leap",
+   "what": "A push-off and a rising swish.",
+   "zh": "大跳"
+  },
+  {
+   "name": "land",
+   "seconds": 0.6,
+   "often": "landing after a leap",
+   "what": "A heavy landing and a crackle that runs away over the ice.",
+   "zh": "大跳落地"
+  },
+  {
+   "name": "splash",
+   "seconds": 0.9,
+   "often": "somebody falls into the water; quieter for the others",
+   "what": "A round comical plop with two bubbles.",
+   "zh": "落水"
+  },
+  {
+   "name": "climb",
+   "seconds": 0.4,
+   "often": "climbing out of the water",
+   "what": "Water runs off fur.",
+   "zh": "爬上来"
+  },
+  {
+   "name": "dry",
+   "seconds": 0.9,
+   "often": "arriving on the far shore",
+   "what": "Two feet in snow and a small bright ring.",
+   "zh": "上岸"
+  },
+  {
+   "name": "count",
+   "seconds": 0.2,
+   "often": "each of the three stones before the start",
+   "what": "A wooden click.",
+   "zh": "倒数"
+  },
+  {
+   "name": "go",
+   "seconds": 0.5,
+   "often": "the start",
+   "what": "A brighter wooden click with a ring.",
+   "zh": "出发"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.5,
+   "often": "an animal is invited or a leap is bought",
+   "what": "Two friendly small bells.",
+   "zh": "换东西"
+  },
+  {
+   "name": "soft",
+   "seconds": 0.3,
+   "often": "something is not possible",
+   "what": "Two low soft knocks.",
+   "zh": "不行"
+  },
+  {
+   "name": "owl",
+   "seconds": 0.8,
+   "often": "the owl carries somebody forward",
+   "what": "A kind double hoot.",
+   "zh": "雪鸮叫"
+  },
+  {
+   "name": "won",
+   "seconds": 1.8,
+   "often": "the result page after getting across",
+   "what": "A short warm flourish.",
+   "zh": "过去了"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.4,
+   "often": "the result page after coming in too late",
+   "what": "Three gentle falling chords, not sad.",
+   "zh": "没过去"
+  }
+ ]
+}

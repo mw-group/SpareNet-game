@@ -76,7 +76,7 @@ export const LAKES: Lap[] = [
   lap(19, 35, [[1, 1], [2, 0], [0, 0]], 3), lap(19, 35, [[2, 1], [0, 0], [4, 0]], 3), lap(20, 36, [[4, 1], [1, 0], [3, 0]], 3, 2, 'holes'), lap(21, 37, [[0, 1], [2, 0], [1, 0]], 3),
   lap(21, 37, [[1, 1], [0, 1], [2, 0]], 2), lap(22, 38, [[2, 1], [0, 1], [4, 0]], 2, 2, 'rift'), lap(22, 38, [[0, 1], [1, 1], [3, 1]], 3, 3), lap(23, 39, [[2, 1], [0, 1], [1, 1]], 3, 3),
 ];
-const SEEDS = [37, 14, 20, 37, 62, 81, 35, 33, 27, 8, 86, 13, 13, 76, 72, 69]; LAKES.forEach((l, i) => { l.seed = SEEDS[i]; });
+const SEEDS = [37, 14, 20, 37, 62, 82, 9, 32, 1, 62, 67, 24, 48, 76, 64, 69]; LAKES.forEach((l, i) => { l.seed = SEEDS[i]; });
 /** The small pond before the first lake, alone: every number is planned. */
 export const POND = 20;
 export function pond(): Int8Array { const ice = new Int8Array(WIDE * POND).fill(2), set = (y: number, v: number[]): void => { v.forEach((n, x) => { ice[at(x, y)] = n; }); }; set(0, [3, 3, 3, 3, 3, 3, 3]); set(1, [2, 3, 2, 3, 2, 3, 2]); set(2, [2, 2, 2, 2, 2, 2, 2]); set(3, [2, 1, 1, 0, 1, 1, 2]); set(4, [1, 2, 2, 0, 2, 2, 1]); set(7, [1, 1, 1, 2, 1, 1, 1]); set(8, [0, 0, 0, 0, 0, 0, 0]); set(9, [3, 3, 3, 3, 3, 3, 3]); set(12, [0, 1, 1, 0, 1, 1, 0]); set(13, [1, 1, 0, 1, 0, 1, 1]); set(15, [0, 0, 0, 0, 0, 0, 0]); set(16, [2, 2, 2, 2, 2, 2, 2]); return ice; }

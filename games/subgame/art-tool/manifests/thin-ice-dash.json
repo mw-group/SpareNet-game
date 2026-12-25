@@ -1,0 +1,1104 @@
+{
+ "style": "Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+ "items": [
+  {
+   "name": "ice-3",
+   "file": "assets/img/ice-3.png",
+   "size": [
+    72,
+    64
+   ],
+   "prompt": "One square slab of thick white ice from slightly above, no crack, a pale blue front edge. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "ice-2",
+   "file": "assets/img/ice-2.png",
+   "size": [
+    72,
+    64
+   ],
+   "prompt": "The same slab as in \"ice-3\", light blue and thinner, with exactly two long jagged cracks. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "ice-3",
+   "refUse": "same",
+   "fill": true
+  },
+  {
+   "name": "ice-1",
+   "file": "assets/img/ice-1.png",
+   "size": [
+    72,
+    64
+   ],
+   "prompt": "The same slab as in \"ice-3\", dark blue and very thin, covered by a net of white cracks. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "ice-3",
+   "refUse": "same",
+   "fill": true
+  },
+  {
+   "name": "ice-0",
+   "file": "assets/img/ice-0.png",
+   "size": [
+    72,
+    64
+   ],
+   "prompt": "The same square as in \"ice-3\" without ice: ink-blue water with four short wave strokes. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "ice-3",
+   "refUse": "same",
+   "fill": true
+  },
+  {
+   "name": "ice-3b",
+   "file": "assets/img/ice-3b.png",
+   "size": [
+    72,
+    64
+   ],
+   "prompt": "The same as \"ice-3\", mirrored cracks or waves. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "ice-$1",
+   "refUse": "same",
+   "fill": true
+  },
+  {
+   "name": "ice-2b",
+   "file": "assets/img/ice-2b.png",
+   "size": [
+    72,
+    64
+   ],
+   "prompt": "The same as \"ice-2\", mirrored cracks or waves. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "ice-$1",
+   "refUse": "same",
+   "fill": true
+  },
+  {
+   "name": "ice-1b",
+   "file": "assets/img/ice-1b.png",
+   "size": [
+    72,
+    64
+   ],
+   "prompt": "The same as \"ice-1\", mirrored cracks or waves. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "ice-$1",
+   "refUse": "same",
+   "fill": true
+  },
+  {
+   "name": "ice-0b",
+   "file": "assets/img/ice-0b.png",
+   "size": [
+    72,
+    64
+   ],
+   "prompt": "The same as \"ice-0\", mirrored cracks or waves. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "ice-$1",
+   "refUse": "same",
+   "fill": true
+  },
+  {
+   "name": "ice-6",
+   "file": "assets/img/ice-6.png",
+   "size": [
+    72,
+    64
+   ],
+   "prompt": "The same slab as in \"ice-3\" of packed snow, warm white with two paw prints and an apricot front edge. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "ice-3",
+   "refUse": "same",
+   "fill": true
+  },
+  {
+   "name": "broke-0",
+   "file": "assets/img/broke-0.png",
+   "size": [
+    80,
+    72
+   ],
+   "prompt": "The same square as in \"ice-3\" just broken into four pieces on ink-blue water, the edges of the pieces in the colour of scarf 0 (0 red, 1 green, 2 mustard, 3 violet, 4 charcoal, 5 pink). Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "broke-1",
+   "file": "assets/img/broke-1.png",
+   "size": [
+    80,
+    72
+   ],
+   "prompt": "The same square as in \"ice-3\" just broken into four pieces on ink-blue water, the edges of the pieces in the colour of scarf 1 (0 red, 1 green, 2 mustard, 3 violet, 4 charcoal, 5 pink). Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "broke-2",
+   "file": "assets/img/broke-2.png",
+   "size": [
+    80,
+    72
+   ],
+   "prompt": "The same square as in \"ice-3\" just broken into four pieces on ink-blue water, the edges of the pieces in the colour of scarf 2 (0 red, 1 green, 2 mustard, 3 violet, 4 charcoal, 5 pink). Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "broke-3",
+   "file": "assets/img/broke-3.png",
+   "size": [
+    80,
+    72
+   ],
+   "prompt": "The same square as in \"ice-3\" just broken into four pieces on ink-blue water, the edges of the pieces in the colour of scarf 3 (0 red, 1 green, 2 mustard, 3 violet, 4 charcoal, 5 pink). Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "broke-4",
+   "file": "assets/img/broke-4.png",
+   "size": [
+    80,
+    72
+   ],
+   "prompt": "The same square as in \"ice-3\" just broken into four pieces on ink-blue water, the edges of the pieces in the colour of scarf 4 (0 red, 1 green, 2 mustard, 3 violet, 4 charcoal, 5 pink). Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "broke-5",
+   "file": "assets/img/broke-5.png",
+   "size": [
+    80,
+    72
+   ],
+   "prompt": "The same square as in \"ice-3\" just broken into four pieces on ink-blue water, the edges of the pieces in the colour of scarf 5 (0 red, 1 green, 2 mustard, 3 violet, 4 charcoal, 5 pink). Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "floe",
+   "file": "assets/img/floe.png",
+   "size": [
+    60,
+    34
+   ],
+   "prompt": "A small oval piece of floating ice. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "aim-0",
+   "file": "assets/img/aim-0.png",
+   "size": [
+    84,
+    76
+   ],
+   "prompt": "A thick empty rounded square frame with a white rim; 0 red, 1 green; this one is 0. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "aim-1",
+   "file": "assets/img/aim-1.png",
+   "size": [
+    84,
+    76
+   ],
+   "prompt": "A thick empty rounded square frame with a white rim; 0 red, 1 green; this one is 1. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ring-0",
+   "file": "assets/img/ring-0.png",
+   "size": [
+    84,
+    44
+   ],
+   "prompt": "A thin flat oval ring in the colour of scarf 0 (0 red, 1 green, 2 mustard, 3 violet, 4 charcoal, 5 pink). Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "mine-0",
+   "file": "assets/img/mine-0.png",
+   "size": [
+    84,
+    44
+   ],
+   "prompt": "A thick flat oval ring with a white rim; 0 red, 1 green; this one is 0. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ring-1",
+   "file": "assets/img/ring-1.png",
+   "size": [
+    84,
+    44
+   ],
+   "prompt": "A thin flat oval ring in the colour of scarf 1 (0 red, 1 green, 2 mustard, 3 violet, 4 charcoal, 5 pink). Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "mine-1",
+   "file": "assets/img/mine-1.png",
+   "size": [
+    84,
+    44
+   ],
+   "prompt": "A thick flat oval ring with a white rim; 0 red, 1 green; this one is 1. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ring-2",
+   "file": "assets/img/ring-2.png",
+   "size": [
+    84,
+    44
+   ],
+   "prompt": "A thin flat oval ring in the colour of scarf 2 (0 red, 1 green, 2 mustard, 3 violet, 4 charcoal, 5 pink). Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ring-3",
+   "file": "assets/img/ring-3.png",
+   "size": [
+    84,
+    44
+   ],
+   "prompt": "A thin flat oval ring in the colour of scarf 3 (0 red, 1 green, 2 mustard, 3 violet, 4 charcoal, 5 pink). Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ring-4",
+   "file": "assets/img/ring-4.png",
+   "size": [
+    84,
+    44
+   ],
+   "prompt": "A thin flat oval ring in the colour of scarf 4 (0 red, 1 green, 2 mustard, 3 violet, 4 charcoal, 5 pink). Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ring-5",
+   "file": "assets/img/ring-5.png",
+   "size": [
+    84,
+    44
+   ],
+   "prompt": "A thin flat oval ring in the colour of scarf 5 (0 red, 1 green, 2 mustard, 3 violet, 4 charcoal, 5 pink). Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "opt",
+   "file": "assets/img/opt.png",
+   "size": [
+    40,
+    34
+   ],
+   "prompt": "A small dark oval plate with a thin white rim. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "crack",
+   "file": "assets/img/crack.png",
+   "size": [
+    220,
+    90
+   ],
+   "prompt": "Fresh white cracks running outwards like a flat star. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "splash",
+   "file": "assets/img/splash.png",
+   "size": [
+    120,
+    100
+   ],
+   "prompt": "A crown of splashing water with a ring. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "drop",
+   "file": "assets/img/drop.png",
+   "size": [
+    18,
+    24
+   ],
+   "prompt": "One drop of water. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "shade",
+   "file": "assets/img/shade.png",
+   "size": [
+    80,
+    30
+   ],
+   "prompt": "A soft flat shadow. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "paw",
+   "file": "assets/img/paw.png",
+   "size": [
+    26,
+    24
+   ],
+   "prompt": "One blue paw print. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "an-00",
+   "file": "assets/img/an-00.png",
+   "size": [
+    130,
+    150
+   ],
+   "prompt": "The orange fox seen from behind while running, right foot down, left foot lifted, bushy tail with a white tip swinging to the right; without scarf (it is laid over). Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "cover",
+   "refUse": "cast",
+   "plain": true
+  },
+  {
+   "name": "an-01",
+   "file": "assets/img/an-01.png",
+   "size": [
+    130,
+    150
+   ],
+   "prompt": "The same animal as in \"an-00\" from behind, mirrored step: the other foot lifted. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "an-$10",
+   "refUse": "same"
+  },
+  {
+   "name": "an-02",
+   "file": "assets/img/an-02.png",
+   "size": [
+    130,
+    150
+   ],
+   "prompt": "The same animal as in \"an-00\" from behind in the air, both feet drawn up, arms thrown out. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "an-$10",
+   "refUse": "same"
+  },
+  {
+   "name": "an-03",
+   "file": "assets/img/an-03.png",
+   "size": [
+    130,
+    150
+   ],
+   "prompt": "The same animal as in \"an-00\" standing, seen from the front, friendly face; without scarf. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "an-$10",
+   "refUse": "same"
+  },
+  {
+   "name": "an-0w",
+   "file": "assets/img/an-0w.png",
+   "size": [
+    130,
+    110
+   ],
+   "prompt": "The same animal as in \"an-03\" up to its chest in water, seen from the front, eyes wide, mouth a small o, a pale wave line in front. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "an-$13",
+   "refUse": "same"
+  },
+  {
+   "name": "an-10",
+   "file": "assets/img/an-10.png",
+   "size": [
+    130,
+    150
+   ],
+   "prompt": "The goose seen from behind while running, right foot down, head turned a little so that the orange beak shows; without scarf. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "cover",
+   "refUse": "cast",
+   "plain": true
+  },
+  {
+   "name": "an-11",
+   "file": "assets/img/an-11.png",
+   "size": [
+    130,
+    150
+   ],
+   "prompt": "The same animal as in \"an-10\" from behind, mirrored step: the other foot lifted. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "an-$10",
+   "refUse": "same"
+  },
+  {
+   "name": "an-12",
+   "file": "assets/img/an-12.png",
+   "size": [
+    130,
+    150
+   ],
+   "prompt": "The same animal as in \"an-10\" from behind in the air, both feet drawn up, arms thrown out. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "an-$10",
+   "refUse": "same"
+  },
+  {
+   "name": "an-13",
+   "file": "assets/img/an-13.png",
+   "size": [
+    130,
+    150
+   ],
+   "prompt": "The same animal as in \"an-10\" standing, seen from the front, friendly face; without scarf. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "an-$10",
+   "refUse": "same"
+  },
+  {
+   "name": "an-1w",
+   "file": "assets/img/an-1w.png",
+   "size": [
+    130,
+    110
+   ],
+   "prompt": "The same animal as in \"an-13\" up to its chest in water, seen from the front, eyes wide, mouth a small o, a pale wave line in front. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "an-$13",
+   "refUse": "same"
+  },
+  {
+   "name": "an-20",
+   "file": "assets/img/an-20.png",
+   "size": [
+    130,
+    150
+   ],
+   "prompt": "The bear seen from behind while running, right foot down; without scarf. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "cover",
+   "refUse": "cast",
+   "plain": true
+  },
+  {
+   "name": "an-21",
+   "file": "assets/img/an-21.png",
+   "size": [
+    130,
+    150
+   ],
+   "prompt": "The same animal as in \"an-20\" from behind, mirrored step: the other foot lifted. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "an-$10",
+   "refUse": "same"
+  },
+  {
+   "name": "an-22",
+   "file": "assets/img/an-22.png",
+   "size": [
+    130,
+    150
+   ],
+   "prompt": "The same animal as in \"an-20\" from behind in the air, both feet drawn up, arms thrown out. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "an-$10",
+   "refUse": "same"
+  },
+  {
+   "name": "an-23",
+   "file": "assets/img/an-23.png",
+   "size": [
+    130,
+    150
+   ],
+   "prompt": "The same animal as in \"an-20\" standing, seen from the front, friendly face; without scarf. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "an-$10",
+   "refUse": "same"
+  },
+  {
+   "name": "an-2w",
+   "file": "assets/img/an-2w.png",
+   "size": [
+    130,
+    110
+   ],
+   "prompt": "The same animal as in \"an-23\" up to its chest in water, seen from the front, eyes wide, mouth a small o, a pale wave line in front. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "an-$13",
+   "refUse": "same"
+  },
+  {
+   "name": "an-30",
+   "file": "assets/img/an-30.png",
+   "size": [
+    130,
+    150
+   ],
+   "prompt": "The hare seen from behind while running, right foot down, white round tail; without scarf. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "cover",
+   "refUse": "cast",
+   "plain": true
+  },
+  {
+   "name": "an-31",
+   "file": "assets/img/an-31.png",
+   "size": [
+    130,
+    150
+   ],
+   "prompt": "The same animal as in \"an-30\" from behind, mirrored step: the other foot lifted. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "an-$10",
+   "refUse": "same"
+  },
+  {
+   "name": "an-32",
+   "file": "assets/img/an-32.png",
+   "size": [
+    130,
+    150
+   ],
+   "prompt": "The same animal as in \"an-30\" from behind in the air, both feet drawn up, arms thrown out. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "an-$10",
+   "refUse": "same"
+  },
+  {
+   "name": "an-33",
+   "file": "assets/img/an-33.png",
+   "size": [
+    130,
+    150
+   ],
+   "prompt": "The same animal as in \"an-30\" standing, seen from the front, friendly face; without scarf. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "an-$10",
+   "refUse": "same"
+  },
+  {
+   "name": "an-3w",
+   "file": "assets/img/an-3w.png",
+   "size": [
+    130,
+    110
+   ],
+   "prompt": "The same animal as in \"an-33\" up to its chest in water, seen from the front, eyes wide, mouth a small o, a pale wave line in front. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "an-$13",
+   "refUse": "same"
+  },
+  {
+   "name": "an-40",
+   "file": "assets/img/an-40.png",
+   "size": [
+    130,
+    150
+   ],
+   "prompt": "The seal upright, seen from behind while waddling, right flipper down; without scarf. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "cover",
+   "refUse": "cast",
+   "plain": true
+  },
+  {
+   "name": "an-41",
+   "file": "assets/img/an-41.png",
+   "size": [
+    130,
+    150
+   ],
+   "prompt": "The same animal as in \"an-40\" from behind, mirrored step: the other foot lifted. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "an-$10",
+   "refUse": "same"
+  },
+  {
+   "name": "an-42",
+   "file": "assets/img/an-42.png",
+   "size": [
+    130,
+    150
+   ],
+   "prompt": "The same animal as in \"an-40\" from behind in the air, both feet drawn up, arms thrown out. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "an-$10",
+   "refUse": "same"
+  },
+  {
+   "name": "an-43",
+   "file": "assets/img/an-43.png",
+   "size": [
+    130,
+    150
+   ],
+   "prompt": "The same animal as in \"an-40\" standing, seen from the front, friendly face; without scarf. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "an-$10",
+   "refUse": "same"
+  },
+  {
+   "name": "an-4w",
+   "file": "assets/img/an-4w.png",
+   "size": [
+    130,
+    110
+   ],
+   "prompt": "The same animal as in \"an-43\" up to its chest in water, seen from the front, eyes wide, mouth a small o, a pale wave line in front. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "an-$13",
+   "refUse": "same"
+  },
+  {
+   "name": "scarf-0",
+   "file": "assets/img/scarf-0.png",
+   "size": [
+    90,
+    60
+   ],
+   "prompt": "A scarf alone, one end flying to the right, one colour, number 0 of: 0 red, 1 green, 2 mustard, 3 violet, 4 charcoal, 5 pink. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "scarf-1",
+   "file": "assets/img/scarf-1.png",
+   "size": [
+    90,
+    60
+   ],
+   "prompt": "A scarf alone, one end flying to the right, one colour, number 1 of: 0 red, 1 green, 2 mustard, 3 violet, 4 charcoal, 5 pink. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "scarf-2",
+   "file": "assets/img/scarf-2.png",
+   "size": [
+    90,
+    60
+   ],
+   "prompt": "A scarf alone, one end flying to the right, one colour, number 2 of: 0 red, 1 green, 2 mustard, 3 violet, 4 charcoal, 5 pink. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "scarf-3",
+   "file": "assets/img/scarf-3.png",
+   "size": [
+    90,
+    60
+   ],
+   "prompt": "A scarf alone, one end flying to the right, one colour, number 3 of: 0 red, 1 green, 2 mustard, 3 violet, 4 charcoal, 5 pink. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "scarf-4",
+   "file": "assets/img/scarf-4.png",
+   "size": [
+    90,
+    60
+   ],
+   "prompt": "A scarf alone, one end flying to the right, one colour, number 4 of: 0 red, 1 green, 2 mustard, 3 violet, 4 charcoal, 5 pink. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "scarf-5",
+   "file": "assets/img/scarf-5.png",
+   "size": [
+    90,
+    60
+   ],
+   "prompt": "A scarf alone, one end flying to the right, one colour, number 5 of: 0 red, 1 green, 2 mustard, 3 violet, 4 charcoal, 5 pink. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "w-0",
+   "file": "assets/img/w-0.png",
+   "size": [
+    90,
+    60
+   ],
+   "prompt": "Only the white stripes that lie on a scarf. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "w-1",
+   "file": "assets/img/w-1.png",
+   "size": [
+    70,
+    60
+   ],
+   "prompt": "A green knitted hat with a white bobble and a white brim. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "w-2",
+   "file": "assets/img/w-2.png",
+   "size": [
+    70,
+    60
+   ],
+   "prompt": "An apricot waistcoat from behind with two white zigzag lines. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "w-3",
+   "file": "assets/img/w-3.png",
+   "size": [
+    50,
+    70
+   ],
+   "prompt": "A small lit lantern hanging from a bent stick. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "owl",
+   "file": "assets/img/owl.png",
+   "size": [
+    100,
+    110
+   ],
+   "prompt": "A white snowy owl with amber eyes and a green scarf, from the front. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "owl-2",
+   "file": "assets/img/owl-2.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "The same owl as in \"owl\", one wing stretched out. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "owl",
+   "refUse": "same"
+  },
+  {
+   "name": "far-0",
+   "file": "assets/img/far-0.png",
+   "size": [
+    760,
+    250
+   ],
+   "prompt": "The far shore of a lake, very wide and low, snow along the lower edge; number 0 of: 0 village at pink dawn, 1 watermill, 2 weeping willows, 3 island with ducks, 4 evening with strings of lanterns, 5 snow-covered ice house with cut blocks, 6 long stone bridge under snow, 7 birches, 8 windsocks in the wind, 9 overturned boat and an oar in the snow, 10 fishing tents, 11 crescent moon and stars, 12 blue ice towers, 13 two dark cliffs with a gap, 14 first spring with sun and crocuses, 15 huge low sun between houses. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "far-1",
+   "file": "assets/img/far-1.png",
+   "size": [
+    760,
+    250
+   ],
+   "prompt": "The far shore of a lake, very wide and low, snow along the lower edge; number 1 of: 0 village at pink dawn, 1 watermill, 2 weeping willows, 3 island with ducks, 4 evening with strings of lanterns, 5 snow-covered ice house with cut blocks, 6 long stone bridge under snow, 7 birches, 8 windsocks in the wind, 9 overturned boat and an oar in the snow, 10 fishing tents, 11 crescent moon and stars, 12 blue ice towers, 13 two dark cliffs with a gap, 14 first spring with sun and crocuses, 15 huge low sun between houses. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "far-2",
+   "file": "assets/img/far-2.png",
+   "size": [
+    760,
+    250
+   ],
+   "prompt": "The far shore of a lake, very wide and low, snow along the lower edge; number 2 of: 0 village at pink dawn, 1 watermill, 2 weeping willows, 3 island with ducks, 4 evening with strings of lanterns, 5 snow-covered ice house with cut blocks, 6 long stone bridge under snow, 7 birches, 8 windsocks in the wind, 9 overturned boat and an oar in the snow, 10 fishing tents, 11 crescent moon and stars, 12 blue ice towers, 13 two dark cliffs with a gap, 14 first spring with sun and crocuses, 15 huge low sun between houses. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "far-3",
+   "file": "assets/img/far-3.png",
+   "size": [
+    760,
+    250
+   ],
+   "prompt": "The far shore of a lake, very wide and low, snow along the lower edge; number 3 of: 0 village at pink dawn, 1 watermill, 2 weeping willows, 3 island with ducks, 4 evening with strings of lanterns, 5 snow-covered ice house with cut blocks, 6 long stone bridge under snow, 7 birches, 8 windsocks in the wind, 9 overturned boat and an oar in the snow, 10 fishing tents, 11 crescent moon and stars, 12 blue ice towers, 13 two dark cliffs with a gap, 14 first spring with sun and crocuses, 15 huge low sun between houses. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "far-4",
+   "file": "assets/img/far-4.png",
+   "size": [
+    760,
+    250
+   ],
+   "prompt": "The far shore of a lake, very wide and low, snow along the lower edge; number 4 of: 0 village at pink dawn, 1 watermill, 2 weeping willows, 3 island with ducks, 4 evening with strings of lanterns, 5 snow-covered ice house with cut blocks, 6 long stone bridge under snow, 7 birches, 8 windsocks in the wind, 9 overturned boat and an oar in the snow, 10 fishing tents, 11 crescent moon and stars, 12 blue ice towers, 13 two dark cliffs with a gap, 14 first spring with sun and crocuses, 15 huge low sun between houses. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "far-5",
+   "file": "assets/img/far-5.png",
+   "size": [
+    760,
+    250
+   ],
+   "prompt": "The far shore of a lake, very wide and low, snow along the lower edge; number 5 of: 0 village at pink dawn, 1 watermill, 2 weeping willows, 3 island with ducks, 4 evening with strings of lanterns, 5 snow-covered ice house with cut blocks, 6 long stone bridge under snow, 7 birches, 8 windsocks in the wind, 9 overturned boat and an oar in the snow, 10 fishing tents, 11 crescent moon and stars, 12 blue ice towers, 13 two dark cliffs with a gap, 14 first spring with sun and crocuses, 15 huge low sun between houses. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "far-6",
+   "file": "assets/img/far-6.png",
+   "size": [
+    760,
+    250
+   ],
+   "prompt": "The far shore of a lake, very wide and low, snow along the lower edge; number 6 of: 0 village at pink dawn, 1 watermill, 2 weeping willows, 3 island with ducks, 4 evening with strings of lanterns, 5 snow-covered ice house with cut blocks, 6 long stone bridge under snow, 7 birches, 8 windsocks in the wind, 9 overturned boat and an oar in the snow, 10 fishing tents, 11 crescent moon and stars, 12 blue ice towers, 13 two dark cliffs with a gap, 14 first spring with sun and crocuses, 15 huge low sun between houses. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "far-7",
+   "file": "assets/img/far-7.png",
+   "size": [
+    760,
+    250
+   ],
+   "prompt": "The far shore of a lake, very wide and low, snow along the lower edge; number 7 of: 0 village at pink dawn, 1 watermill, 2 weeping willows, 3 island with ducks, 4 evening with strings of lanterns, 5 snow-covered ice house with cut blocks, 6 long stone bridge under snow, 7 birches, 8 windsocks in the wind, 9 overturned boat and an oar in the snow, 10 fishing tents, 11 crescent moon and stars, 12 blue ice towers, 13 two dark cliffs with a gap, 14 first spring with sun and crocuses, 15 huge low sun between houses. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "far-8",
+   "file": "assets/img/far-8.png",
+   "size": [
+    760,
+    250
+   ],
+   "prompt": "The far shore of a lake, very wide and low, snow along the lower edge; number 8 of: 0 village at pink dawn, 1 watermill, 2 weeping willows, 3 island with ducks, 4 evening with strings of lanterns, 5 snow-covered ice house with cut blocks, 6 long stone bridge under snow, 7 birches, 8 windsocks in the wind, 9 overturned boat and an oar in the snow, 10 fishing tents, 11 crescent moon and stars, 12 blue ice towers, 13 two dark cliffs with a gap, 14 first spring with sun and crocuses, 15 huge low sun between houses. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "far-9",
+   "file": "assets/img/far-9.png",
+   "size": [
+    760,
+    250
+   ],
+   "prompt": "The far shore of a lake, very wide and low, snow along the lower edge; number 9 of: 0 village at pink dawn, 1 watermill, 2 weeping willows, 3 island with ducks, 4 evening with strings of lanterns, 5 snow-covered ice house with cut blocks, 6 long stone bridge under snow, 7 birches, 8 windsocks in the wind, 9 overturned boat and an oar in the snow, 10 fishing tents, 11 crescent moon and stars, 12 blue ice towers, 13 two dark cliffs with a gap, 14 first spring with sun and crocuses, 15 huge low sun between houses. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "far-10",
+   "file": "assets/img/far-10.png",
+   "size": [
+    760,
+    250
+   ],
+   "prompt": "The far shore of a lake, very wide and low, snow along the lower edge; number 10 of: 0 village at pink dawn, 1 watermill, 2 weeping willows, 3 island with ducks, 4 evening with strings of lanterns, 5 snow-covered ice house with cut blocks, 6 long stone bridge under snow, 7 birches, 8 windsocks in the wind, 9 overturned boat and an oar in the snow, 10 fishing tents, 11 crescent moon and stars, 12 blue ice towers, 13 two dark cliffs with a gap, 14 first spring with sun and crocuses, 15 huge low sun between houses. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "far-11",
+   "file": "assets/img/far-11.png",
+   "size": [
+    760,
+    250
+   ],
+   "prompt": "The far shore of a lake, very wide and low, snow along the lower edge; number 11 of: 0 village at pink dawn, 1 watermill, 2 weeping willows, 3 island with ducks, 4 evening with strings of lanterns, 5 snow-covered ice house with cut blocks, 6 long stone bridge under snow, 7 birches, 8 windsocks in the wind, 9 overturned boat and an oar in the snow, 10 fishing tents, 11 crescent moon and stars, 12 blue ice towers, 13 two dark cliffs with a gap, 14 first spring with sun and crocuses, 15 huge low sun between houses. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "far-12",
+   "file": "assets/img/far-12.png",
+   "size": [
+    760,
+    250
+   ],
+   "prompt": "The far shore of a lake, very wide and low, snow along the lower edge; number 12 of: 0 village at pink dawn, 1 watermill, 2 weeping willows, 3 island with ducks, 4 evening with strings of lanterns, 5 snow-covered ice house with cut blocks, 6 long stone bridge under snow, 7 birches, 8 windsocks in the wind, 9 overturned boat and an oar in the snow, 10 fishing tents, 11 crescent moon and stars, 12 blue ice towers, 13 two dark cliffs with a gap, 14 first spring with sun and crocuses, 15 huge low sun between houses. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "far-13",
+   "file": "assets/img/far-13.png",
+   "size": [
+    760,
+    250
+   ],
+   "prompt": "The far shore of a lake, very wide and low, snow along the lower edge; number 13 of: 0 village at pink dawn, 1 watermill, 2 weeping willows, 3 island with ducks, 4 evening with strings of lanterns, 5 snow-covered ice house with cut blocks, 6 long stone bridge under snow, 7 birches, 8 windsocks in the wind, 9 overturned boat and an oar in the snow, 10 fishing tents, 11 crescent moon and stars, 12 blue ice towers, 13 two dark cliffs with a gap, 14 first spring with sun and crocuses, 15 huge low sun between houses. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "far-14",
+   "file": "assets/img/far-14.png",
+   "size": [
+    760,
+    250
+   ],
+   "prompt": "The far shore of a lake, very wide and low, snow along the lower edge; number 14 of: 0 village at pink dawn, 1 watermill, 2 weeping willows, 3 island with ducks, 4 evening with strings of lanterns, 5 snow-covered ice house with cut blocks, 6 long stone bridge under snow, 7 birches, 8 windsocks in the wind, 9 overturned boat and an oar in the snow, 10 fishing tents, 11 crescent moon and stars, 12 blue ice towers, 13 two dark cliffs with a gap, 14 first spring with sun and crocuses, 15 huge low sun between houses. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "far-15",
+   "file": "assets/img/far-15.png",
+   "size": [
+    760,
+    250
+   ],
+   "prompt": "The far shore of a lake, very wide and low, snow along the lower edge; number 15 of: 0 village at pink dawn, 1 watermill, 2 weeping willows, 3 island with ducks, 4 evening with strings of lanterns, 5 snow-covered ice house with cut blocks, 6 long stone bridge under snow, 7 birches, 8 windsocks in the wind, 9 overturned boat and an oar in the snow, 10 fishing tents, 11 crescent moon and stars, 12 blue ice towers, 13 two dark cliffs with a gap, 14 first spring with sun and crocuses, 15 huge low sun between houses. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "bank-0",
+   "file": "assets/img/bank-0.png",
+   "size": [
+    460,
+    488
+   ],
+   "prompt": "The snowy bank beside the ice from above, the water edge along the left side, tiles upwards; 0 reeds and pines, 1 dusk with small lanterns, 2 blue ice stones, 3 spring grass with flowers; this one is 0. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "bank-1",
+   "file": "assets/img/bank-1.png",
+   "size": [
+    460,
+    488
+   ],
+   "prompt": "The snowy bank beside the ice from above, the water edge along the left side, tiles upwards; 0 reeds and pines, 1 dusk with small lanterns, 2 blue ice stones, 3 spring grass with flowers; this one is 1. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "bank-2",
+   "file": "assets/img/bank-2.png",
+   "size": [
+    460,
+    488
+   ],
+   "prompt": "The snowy bank beside the ice from above, the water edge along the left side, tiles upwards; 0 reeds and pines, 1 dusk with small lanterns, 2 blue ice stones, 3 spring grass with flowers; this one is 2. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "bank-3",
+   "file": "assets/img/bank-3.png",
+   "size": [
+    460,
+    488
+   ],
+   "prompt": "The snowy bank beside the ice from above, the water edge along the left side, tiles upwards; 0 reeds and pines, 1 dusk with small lanterns, 2 blue ice stones, 3 spring grass with flowers; this one is 3. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "shore",
+   "file": "assets/img/shore.png",
+   "size": [
+    760,
+    420
+   ],
+   "prompt": "The snowy shore of arrival from above: a wavy water edge at the bottom, a line of red and green pennants between two posts, pines behind. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "home",
+   "file": "assets/img/home.png",
+   "size": [
+    760,
+    300
+   ],
+   "prompt": "The snowy shore of the start from above, the wavy water edge at the top. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "fish",
+   "file": "assets/img/fish.png",
+   "size": [
+    60,
+    40
+   ],
+   "prompt": "One dried fish, apricot. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "towel",
+   "file": "assets/img/towel.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A folded cream towel with green and apricot stripes. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "towel-0",
+   "file": "assets/img/towel-0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "The empty outline of the towel. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "leap",
+   "file": "assets/img/leap.png",
+   "size": [
+    90,
+    80
+   ],
+   "prompt": "A curved apricot arrow jumping over a gap. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-leap",
+   "file": "assets/img/b-leap.png",
+   "size": [
+    190,
+    116
+   ],
+   "prompt": "A wide apricot button with a white jumping arrow on its left half, the right half empty. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-pause",
+   "file": "assets/img/b-pause.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A round white button with two dark bars. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-back",
+   "file": "assets/img/b-back.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A round white button with a dark arrowhead to the left. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/img/lock.png",
+   "size": [
+    80,
+    86
+   ],
+   "prompt": "A mustard padlock. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/img/finger.png",
+   "size": [
+    90,
+    110
+   ],
+   "prompt": "A hand pointing up with the index finger, the other fingers folded to its right. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stone-0",
+   "file": "assets/img/stone-0.png",
+   "size": [
+    60,
+    50
+   ],
+   "prompt": "A grey pebble. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stone-1",
+   "file": "assets/img/stone-1.png",
+   "size": [
+    60,
+    50
+   ],
+   "prompt": "The same pebble as in \"stone-0\", lit apricot. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "stone-0",
+   "refUse": "same"
+  },
+  {
+   "name": "cup",
+   "file": "assets/img/cup.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "A golden cup on a green foot. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "title",
+   "file": "assets/img/title.png",
+   "size": [
+    760,
+    1200
+   ],
+   "prompt": "The same animals, the same lake and village as in \"cover\", upright format; the upper third is empty pink sky for the title, the lower quarter only ice slabs for buttons. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo.",
+   "ref": "cover",
+   "refUse": "same",
+   "fill": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1672,
+    941
+   ],
+   "prompt": "Animals come running towards us over a lake of square ice slabs, some white, some cracked, some already gone and showing ink-blue water: a small orange fox with dark ear tips, a cream muzzle and a red scarf; a stout brown bear with a green scarf; a grey-brown goose with an orange beak and a mustard scarf; a sand-coloured hare with a violet scarf; a grey-blue seal with a pink scarf. The fox leaps in front, largest. A row of small snowy houses and pines on the far shore, pink winter morning sky. Style: wax crayon on pale grey-blue paper. Thick uneven dark blue-grey outlines drawn twice, colour rubbed in slanting strokes, the grain of the paper showing through. Ice white, light blue, ink blue; apricot and holly green as accents, scarves in clear colours. Round friendly animals. No text, no letters, no logo."
+  }
+ ]
+}
