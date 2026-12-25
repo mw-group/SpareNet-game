@@ -58,7 +58,7 @@ function word(key: keyof typeof WORDS): string {
   return WORDS[key][lang === 'ja' ? 1 : lang === 'zh' ? 2 : 0];
 }
 
-/** The platform's own waiting screen over the game. One for the whole page. */
+/** The platform's own waiting screen over the game, and over the loading screen (z-index 2147483000) too: the game may not be able to begin without an answer. One for the whole page. */
 class Cover {
   private box: HTMLElement | null = null;
   private text: HTMLElement | null = null;
@@ -67,7 +67,7 @@ class Cover {
     if (this.box || typeof document === 'undefined') return;
     const box = document.createElement('div');
     box.id = 'mw-wait';
-    box.style.cssText = 'position:fixed;inset:0;z-index:2147482000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:rgba(11,12,16,.82);color:#fff;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px';
+    box.style.cssText = 'position:fixed;inset:0;z-index:2147483600;display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:rgba(11,12,16,.82);color:#fff;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px';
     const text = document.createElement('div');
     const button = document.createElement('button');
     button.style.cssText = 'display:none;min-height:44px;padding:0 24px;border:0;border-radius:22px;background:#8b6cff;color:#fff;font:inherit;cursor:pointer';
