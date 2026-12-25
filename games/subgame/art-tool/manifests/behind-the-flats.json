@@ -15,20 +15,20 @@
    "name": "drop-hill",
    "file": "assets/drop-hill.png",
    "size": [
-    1280,
-    400
+    1720,
+    520
    ],
-   "prompt": "Painted backdrop of a stage, pale grey paper, very soft and low in contrast, two rows of hills rubbed in dull green; a large soft spot of warm yellow light in the middle.",
+   "prompt": "Painted backdrop of a stage, pale grey paper, very soft and low in contrast, two rows of hills rubbed in dull green; a large soft spot of warm yellow light in the middle. The middle 1280 is the main part; the sides and the 120 on top are only the cloth going on.",
    "transparent": false
   },
   {
    "name": "drop-water",
    "file": "assets/drop-water.png",
    "size": [
-    1280,
-    400
+    1720,
+    520
    ],
-   "prompt": "Painted backdrop of a stage, pale grey paper, very soft and low in contrast, rows of quiet blue waves; a large soft spot of warm yellow light in the middle.",
+   "prompt": "Painted backdrop of a stage, pale grey paper, very soft and low in contrast, rows of quiet blue waves; a large soft spot of warm yellow light in the middle. The middle 1280 is the main part; the sides and the 120 on top are only the cloth going on.",
    "ref": "drop-hill",
    "refUse": "same",
    "transparent": false
@@ -37,10 +37,10 @@
    "name": "drop-town",
    "file": "assets/drop-town.png",
    "size": [
-    1280,
-    400
+    1720,
+    520
    ],
-   "prompt": "Painted backdrop of a stage, pale grey paper, very soft and low in contrast, a row of narrow old houses in brown chalk; a large soft spot of warm yellow light in the middle.",
+   "prompt": "Painted backdrop of a stage, pale grey paper, very soft and low in contrast, a row of narrow old houses in brown chalk; a large soft spot of warm yellow light in the middle. The middle 1280 is the main part; the sides and the 120 on top are only the cloth going on.",
    "ref": "drop-hill",
    "refUse": "same",
    "transparent": false
@@ -49,10 +49,10 @@
    "name": "drop-sky",
    "file": "assets/drop-sky.png",
    "size": [
-    1280,
-    400
+    1720,
+    520
    ],
-   "prompt": "Painted backdrop of a stage, pale grey paper, very soft and low in contrast, large white clouds and a few stars; a large soft spot of warm yellow light in the middle.",
+   "prompt": "Painted backdrop of a stage, pale grey paper, very soft and low in contrast, large white clouds and a few stars; a large soft spot of warm yellow light in the middle. The middle 1280 is the main part; the sides and the 120 on top are only the cloth going on.",
    "ref": "drop-hill",
    "refUse": "same",
    "transparent": false
@@ -61,19 +61,19 @@
    "name": "floor",
    "file": "assets/floor.png",
    "size": [
-    1280,
+    1720,
     110
    ],
-   "prompt": "The front of a wooden stage floor from the side: four long light brown boards, darker towards the bottom. Fills the picture."
+   "prompt": "The front of a wooden stage floor from the side: four long light brown boards, darker towards the bottom. Fills the picture. The boards go on evenly over the whole width."
   },
   {
    "name": "behind",
    "file": "assets/behind.png",
    "size": [
-    1280,
-    270
+    1720,
+    390
    ],
-   "prompt": "The dark space below and behind a stage: blue grey paper, a dark beam along the upper edge, thin ropes hanging down. Very calm. Fills the picture.",
+   "prompt": "The dark space below and behind a stage: blue grey paper, a dark beam along the upper edge, thin ropes hanging down. Very calm. Fills the picture. The front of the stage goes on evenly over the whole width and downward.",
    "transparent": false
   },
   {
@@ -89,10 +89,10 @@
    "name": "board",
    "file": "assets/board.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "Rough grey paper with a faint warm light in the middle and a few loose charcoal strokes. Calm background.",
+   "prompt": "Rough grey paper with a faint warm light in the middle and a few loose charcoal strokes. Calm background. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "transparent": false
   },
   {

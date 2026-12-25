@@ -18,7 +18,7 @@ export function show(s: Stage, data: unknown): void {
   const know = (k: string): boolean => { if (saved.met.includes(k)) return false; saved.met.push(k); store(ctx, saved); return true; };
 
   // ── The script on top, the ties, the claps
-  s.face('sheet', -180, 316, 520, 80, 42); const marks: Actor[] = [0, 1, 2].map((k) => s.pic('d-pit', [-392, -304, -232][k], 316, 44, { w: [78, 54, 54][k] })); const wishBack = s.face('card', -6, 316, 156, 66, 43), wish = s.pic('v-' + sh.wants[0], -46, 316, 45, { w: 62 }), actText = s.text('', -146, 317, 26, { layer: 44 }); void wishBack; s.text('+5', 28, 317, 32, { layer: 45, color: C.sky });
+  s.face('sheet', -180, 316, 520, 80, 42); const marks: Actor[] = [0, 1, 2].map((k) => s.pic('d-pit', [-392, -304, -232][k], 316, 44, { w: [78, 54, 54][k] })); const wishBack = s.face('card', -6, 316, 156, 66, 43), wish = s.pic('v-' + sh.wants[0], -46, 316, 45, { w: 62 }), actText = s.text('', -146, 317, 29, { layer: 44 }); void wishBack; s.text('+5', 28, 317, 32, { layer: 45, color: C.sky });
   const ties = Array.from({ length: sh.most }, (_, k) => s.pic('tie', -540 + (k % 2) * 56, sh.most > 2 ? 332 - Math.floor(k / 2) * 40 : 316, 44, { w: 50 })); s.face('tag', -512, 312, 124, 88, 42);
   s.face('tag', 292, 316, 400, 74, 42); s.pic('clap', 128, 317, 44, { w: 54 }); const clapText = s.text('0', 172, 318, 36, { layer: 45, color: C.chalk, align: 'left' }), goalText = s.text(long ? '' : '/ ' + goal, 482, 318, 28, { layer: 45, color: '#c9c5bc', align: 'right' }), bar = s.keep(ctx.world.spawn({ x: 310, y: 288, layer: 44, shape: { kind: 'rect', width: 340, height: 8, color: C.sky, radius: 4 } })), chainText = s.sign('', 346, 317, 34, { layer: 46, color: C.town }); void goalText;
   const rest = s.button({ x: 590, y: 316, w: 80, h: 76, icon: 'i-pause', kind: 'round', id: 'pause', layer: 59, go: () => pause() }); s.scope.back = () => pause();
@@ -51,7 +51,7 @@ export function show(s: Stage, data: unknown): void {
   };
   // ── Pushing and swapping: every finger on its own, or keys
   interface Grab { id: number; k: number; x: number; y: number; done: boolean; sent: boolean } const grabs: Grab[] = []; let keyHeld = -1;
-  const push = (k: number, quiet = false): boolean => { if (phase !== 'run' && phase !== 'wait') return false; if (phase === 'wait' && sh.hand[k] !== 'bridge') { hear(ctx, 'nope'); return false; } if (sh.start(k)) { hear(ctx, flat(sh.hand[k]!).weight ? 'heavy' : 'light'); if (phase === 'wait') { phase = 'run'; know('tap'); finger.visible = false; tell(''); } return true; } if (!quiet && sh.hand[k]) { hear(ctx, 'nope'); tell(s.say(sh.push ? 'busy' : 'not'), 1.2); } return false; };
+  const push = (k: number, quiet = false): boolean => { if (phase !== 'run' && phase !== 'wait') return false; if (phase === 'wait' && sh.hand[k] !== 'bridge') { hear(ctx, 'nope'); return false; } if (sh.start(k)) { know('tap'); hear(ctx, flat(sh.hand[k]!).weight ? 'heavy' : 'light'); if (phase === 'wait') { phase = 'run'; finger.visible = false; tell(''); } return true; } if (!quiet && sh.hand[k]) { hear(ctx, 'nope'); tell(s.say(sh.push ? 'busy' : 'not'), 1.2); } return false; };
   const swap = (k: number): void => { if (phase !== 'run' || !sh.hand[k]) return; if (sh.push?.slot === k && flat(sh.push.id).weight === 0 && sh.push.done < 0.35) { sh.push = null; sh.pushing = false; } if (sh.swap(k)) { hear(ctx, 'swap'); know('swap'); tell(''); } else hear(ctx, 'nope'); };
   const cardAt = (x: number, y: number): number => (y > CY + 135 || y < -372 ? -1 : cards.findIndex((_, k) => Math.abs(x - cx(k)) < step / 2));
   const finger = s.pic('finger', cx(0), CY, 48, { w: 74 }); finger.visible = false;
@@ -92,6 +92,8 @@ export function show(s: Stage, data: unknown): void {
   s.each((dt) => {
     if (s.layers > 1) return; if (lineT > 0) { lineT -= dt; if (lineT <= 0) tell(''); } if (phase === 'run' || phase === 'wait') input();
     if (phase === 'run') { if (learn && sh.i === 0 && !saved.met.includes('tap') && sh.left < 4.4) { phase = 'wait'; tell(s.say(touch ? 'tTap' : ctx.input.device === 'pad' ? 'tPad' : 'tKey'), 0, '', true); finger.visible = touch; } else { sh.step(Math.min(0.05, dt)); if (sh.news.length) heard(); hints(); } }
+    // Both bridges gone already: nothing left to wait for
+    if (phase === 'wait' && !sh.hand.includes('bridge')) { phase = 'run'; know('tap'); finger.visible = false; tell(''); }
     if (phase === 'wait') { const k = sh.hand.indexOf('bridge'); finger.x = cx(k) + 34; finger.y = CY - 34 + Math.abs(Math.sin(s.now * 4)) * 22; finger.visible = touch; sel = touch ? sel : k; }
     if (phase !== 'end' || !ended) th.place(sh, dt, phase === 'wait' || phase === 'load' || phase === 'open'); place(dt); script();
     clapNow += (sh.claps - clapNow) * Math.min(1, dt * 7); if (sh.claps - clapNow < 0.6) clapNow = sh.claps; clapText.setText(String(Math.round(clapNow))); const p = long ? 1 : Math.min(1, clapNow / goal); bar.visible = !long; bar.scaleX = Math.max(0.01, p); bar.x = 310 - (340 * (1 - p)) / 2;

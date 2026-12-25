@@ -16,20 +16,20 @@ export class Theatre {
   speed = 120;
   constructor(readonly s: Stage, first: Scenery) {
     this.drop = s.pic('drop-' + first, 0, 163, -30); s.pic('floor', 0, -92, -10);
-    for (let i = 0; i < 18; i++) this.planks.push(s.pic(i % 3 ? 'plank' : 'nail', -640 + i * 76, -50 - (i % 3) * 12, -9));
+    for (let i = 0; i < 24; i++) this.planks.push(s.pic(i % 3 ? 'plank' : 'nail', -900 + i * 76, -50 - (i % 3) * 12, -9));
     s.pic('behind', 0, -231, 20); this.star = s.pic('star-0', STAR, LINE + 91, 6); this.tie = s.pic('tie', STAR, 0, 7, { w: 30 }); this.tie.visible = false;
   }
   scenery(to: Scenery): void { const n = this.s.pic('drop-' + to, 0, 163, -29), o = this.drop; n.alpha = 0; this.drop = n; void this.s.run(1.1, (k) => { n.alpha = k; }, inOut).then(() => { if (o.alive) o.kill(); n.layer = -30; }); }
   /** Places everything for a show at this moment. `frozen` keeps the boards still. */
   place(sh: Show, dt: number, frozen = false): void {
     const { s } = this, V = this.speed; this.t += dt; const move = frozen ? 0 : V * dt;
-    for (const p of this.planks) { p.x -= move; if (p.x < -690) p.x += 1368; }
+    for (const p of this.planks) { p.x -= move; if (p.x < -912) p.x += 1824; }
     // Troubles to come stand where he will meet them in time; those behind him simply roll on.
     let far = sh.left; for (let i = sh.i; i < Math.min(sh.troubles.length, sh.i + 3) && !sh.over_; i++) {
-      if (i > sh.i) far += sh.secOf(i) + (sh.actOf(i) !== sh.actOf(i - 1) ? 1.2 : 0); const x = STAR + REACH + V * far; if (x > 820) break;
+      if (i > sh.i) far += sh.secOf(i) + (sh.actOf(i) !== sh.actOf(i - 1) ? 1.2 : 0); const x = STAR + REACH + V * far; if (x > 990) break;
       let p = this.spots.find((q) => q.i === i && !q.past); if (!p) { const kind = sh.troubles[i], a = s.pic('t-' + kind, x, LINE + LIFT[kind], kind === 'pit' ? -8 : kind === 'dark' ? 9 : kind === 'rain' ? 8 : 0); p = { i, kind, x, act: a, up: [], ids: [], hard: false, past: false, fade: 1 }; this.spots.push(p); } p.x = x;
     }
-    for (const p of [...this.spots]) { if (p.past) p.x -= move; const bob = p.kind === 'blank' ? Math.sin(this.t * 3) * 5 : p.kind === 'chase' ? Math.abs(Math.sin(this.t * 7)) * 6 : 0; p.act.x = p.x + (p.kind === 'chase' && p.ids.length ? 40 : 0); p.act.y = LINE + LIFT[p.kind] + bob; const want = p.ids.length ? (p.kind === 'wall' && PASS[p.ids[0]][1] ? 0 : p.kind === 'dark' || p.kind === 'blank' ? 0.12 : p.kind === 'rain' ? 0.8 : 1) : 1; p.fade += (want - p.fade) * Math.min(1, dt * 5); p.act.alpha = p.fade; p.up.forEach((a, k) => { a.x = p.x + (k ? 74 : 0); }); if (p.x < -860) { p.act.kill(); p.up.forEach((a) => a.kill()); this.spots.splice(this.spots.indexOf(p), 1); } }
+    for (const p of [...this.spots]) { if (p.past) p.x -= move; const bob = p.kind === 'blank' ? Math.sin(this.t * 3) * 5 : p.kind === 'chase' ? Math.abs(Math.sin(this.t * 7)) * 6 : 0; p.act.x = p.x + (p.kind === 'chase' && p.ids.length ? 40 : 0); p.act.y = LINE + LIFT[p.kind] + bob; const want = p.ids.length ? (p.kind === 'wall' && PASS[p.ids[0]][1] ? 0 : p.kind === 'dark' || p.kind === 'blank' ? 0.12 : p.kind === 'rain' ? 0.8 : 1) : 1; p.fade += (want - p.fade) * Math.min(1, dt * 5); p.act.alpha = p.fade; p.up.forEach((a, k) => { a.x = p.x + (k ? 74 : 0); }); if (p.x < -990) { p.act.kill(); p.up.forEach((a) => a.kill()); this.spots.splice(this.spots.indexOf(p), 1); } }
     // The flat on its way up from behind the boards.
     const g = sh.push, now = this.spots.find((q) => q.i === sh.i && !q.past);
     if (g && now) { if (this.goingId !== g.id || !this.going?.alive) { this.going?.kill(); this.going = s.pic('f-' + g.id, now.x, -300, this.layerOf(g.id)); this.goingId = g.id; } const k = out(Math.min(1, g.done / g.need)), a = this.going!; a.x = now.x + (now.up.length ? 74 : 0); a.y = LINE + 100 - 262 * (1 - k); a.angle = Math.sin(this.t * 14) * 1.2 * (sh.pushing ? 1 : 0); } else if (this.going) { this.going.kill(); this.going = null; }
@@ -54,7 +54,11 @@ export class Theatre {
 /** Two halves of a curtain; 1 is open. */
 export class Curtain {
   private a: Actor[]; open = 0;
-  constructor(readonly s: Stage, layer = 56, open = 0) { this.a = [-1, 1].map((d) => s.pic('curtain', d * 330, 115, layer, { w: 670, h: 500 })); this.to(open); }
+  constructor(readonly s: Stage, layer = 56, open = 0) {
+    // What hangs beside and above the stage on a wider or taller screen
+    for (const d of [-1, 1]) s.pic('curtain', d * 765, 115, layer, { w: 250, h: 500 });
+    s.keep(s.ctx.world.spawn({ x: 0, y: 425, layer: layer + 0.1, shape: { kind: 'rect', width: 1760, height: 124, color: '#5e211e' } }));
+    this.a = [-1, 1].map((d) => s.pic('curtain', d * 330, 115, layer, { w: 670, h: 500 })); this.to(open); }
   to(k: number): void { this.open = k; this.a.forEach((a, i) => { const d = i ? 1 : -1; a.scaleX = this.w0(i) * (1 - 0.9 * k); a.x = d * (330 + 284 * k); }); }
   private s0: number[] = []; private w0(i: number): number { return (this.s0[i] ??= this.a[i].scaleX); }
   move(k: number, sec: number): Promise<void> { const from = this.open; return this.s.run(sec, (q) => this.to(from + (k - from) * q), inOut); }

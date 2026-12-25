@@ -7,7 +7,7 @@ export const C = { coal: '#2b2a30', paper: '#c9c5bc', warm: '#f3cf83', slate: '#
 export const HUE: Record<Scenery, string> = { hill: C.hill, water: C.water, town: C.town, sky: '#c9a4ea' };
 /** Files that take the place of a painted picture: name → path under assets/. */
 export const IMAGES: Record<string, string> = {};
-export interface Art { w: number; h: number; k?: number; draw: (s: Pic) => void }
+export interface Art { w: number; h: number; k?: number; draw: (s: Pic) => void; /** How much the picture is carried on beyond its size: at each side, above, below. */ grow?: [number, number, number] }
 
 export const STYLE = {
   ink: C.coal, dim: '#17161bb8', ring: '#ffffff', digits: false, least: 25, broad: 1,
@@ -157,3 +157,6 @@ export function plate(kind: string, w: number, h: number): Art {
   } };
 }
 void mix;
+// A screen wider or taller than the design sees more: the edge of these goes on as its own mirror image
+for (const n in ART) { if (n.startsWith('drop-')) ART[n].grow = [220, 120, 0]; }
+ART['floor'].grow = [220, 0, 0]; ART['behind'].grow = [220, 0, 120]; ART['board'].grow = [220, 120, 120];
