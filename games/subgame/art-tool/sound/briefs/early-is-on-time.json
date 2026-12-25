@@ -1,0 +1,163 @@
+{
+ "title": "Early Is On Time",
+ "zh": "早一点才正好",
+ "game": "early-is-on-time",
+ "mood": "A warm summer night on a river. Dry and clear, every stroke begins exactly at the start of the file, because the game is about time. Nothing loud, nothing harsh.",
+ "files": [
+  {
+   "name": "tap",
+   "file": "assets/sfx/tap.wav",
+   "seconds": 0.07,
+   "heard": "any button",
+   "prompt": "A dry small click of wood on wood.",
+   "zh": "按钮"
+  },
+  {
+   "name": "no",
+   "file": "assets/sfx/no.wav",
+   "seconds": 0.16,
+   "heard": "not possible",
+   "prompt": "A short dull knock on a hull.",
+   "zh": "不行"
+  },
+  {
+   "name": "page",
+   "file": "assets/sfx/page.wav",
+   "seconds": 0.28,
+   "heard": "a page",
+   "prompt": "A sheet of thick paper turned.",
+   "zh": "翻页"
+  },
+  {
+   "name": "buy",
+   "file": "assets/sfx/buy.wav",
+   "seconds": 0.6,
+   "heard": "something is bought",
+   "prompt": "Two small coins laid on a plank.",
+   "zh": "买东西"
+  },
+  {
+   "name": "drum",
+   "file": "assets/sfx/drum.wav",
+   "seconds": 0.9,
+   "heard": "a hard stroke",
+   "prompt": "One full stroke on a festival drum over water, deep, short, clear beginning.",
+   "zh": "重打"
+  },
+  {
+   "name": "drum.soft",
+   "file": "assets/sfx/drum.soft.wav",
+   "seconds": 0.4,
+   "heard": "a soft stroke",
+   "prompt": "The same drum touched with the fingertips.",
+   "zh": "轻打"
+  },
+  {
+   "name": "step",
+   "file": "assets/sfx/step.wav",
+   "seconds": 0.22,
+   "heard": "the foot of the dancers",
+   "prompt": "Several sandals landing together on hard earth.",
+   "zh": "落脚"
+  },
+  {
+   "name": "hey",
+   "file": "assets/sfx/hey.wav",
+   "seconds": 0.6,
+   "heard": "a stroke arrives with the foot",
+   "prompt": "A small crowd calls one short happy syllable that is no word.",
+   "zh": "踩上了"
+  },
+  {
+   "name": "oops",
+   "file": "assets/sfx/oops.wav",
+   "seconds": 0.5,
+   "heard": "a stroke arrives early or late",
+   "prompt": "Two or three sandals stumble, a small surprised breath.",
+   "zh": "踩空了"
+  },
+  {
+   "name": "light",
+   "file": "assets/sfx/light.wav",
+   "seconds": 1.8,
+   "heard": "a big lantern is lit",
+   "prompt": "A soft catch of flame, one small bright bell.",
+   "zh": "亮一盏"
+  },
+  {
+   "name": "flute",
+   "file": "assets/sfx/flute.wav",
+   "seconds": 0.62,
+   "heard": "the tune of the first bank",
+   "prompt": "One short phrase on a bamboo flute.",
+   "zh": "一岸的笛子"
+  },
+  {
+   "name": "bell",
+   "file": "assets/sfx/bell.wav",
+   "seconds": 1.3,
+   "heard": "the tune of the second bank",
+   "prompt": "One small hand bell.",
+   "zh": "二岸的铃"
+  },
+  {
+   "name": "choir",
+   "file": "assets/sfx/choir.wav",
+   "seconds": 1.7,
+   "heard": "the tune of the third bank",
+   "prompt": "Far voices hum one note.",
+   "zh": "三岸的哼唱"
+  },
+  {
+   "name": "feet",
+   "file": "assets/sfx/feet.wav",
+   "seconds": 0.4,
+   "heard": "the tune of the fourth bank",
+   "prompt": "Clapping hands and feet, far away.",
+   "zh": "四岸的拍手"
+  },
+  {
+   "name": "win",
+   "file": "assets/sfx/win.wav",
+   "seconds": 3.4,
+   "heard": "four lanterns",
+   "prompt": "The whole village at once: drum, flute, bells, a cheer that ends softly.",
+   "zh": "亮满四盏"
+  },
+  {
+   "name": "lose",
+   "file": "assets/sfx/lose.wav",
+   "seconds": 2.4,
+   "heard": "fourteen rounds are over",
+   "prompt": "A few people walk home humming beside the beat.",
+   "zh": "没跳成"
+  },
+  {
+   "name": "water",
+   "file": "assets/sfx/water.wav",
+   "seconds": 6.0,
+   "heard": "always on the river",
+   "prompt": "Quiet water along a wooden hull, seamless loop.",
+   "zh": "水声，可循环"
+  },
+  {
+   "name": "wind",
+   "file": "assets/sfx/wind.wav",
+   "seconds": 6.0,
+   "heard": "nights with wind",
+   "prompt": "An even soft wind over open water, seamless loop.",
+   "zh": "风声，可循环"
+  }
+ ],
+ "music": [
+  {
+   "name": "festival",
+   "file": "assets/bgm/festival.mp3",
+   "seconds": 32,
+   "bpm": 100,
+   "prompt": "A far, slow village dance across the water, only a few notes, much air, seamless loop. It must never cover the drum.",
+   "zh": "河对岸的舞曲，留很多空"
+  }
+ ],
+ "note": "All computed now by sound/make.py."
+}

@@ -1,0 +1,1041 @@
+{
+ "game": "early-is-on-time",
+ "style": "Night picture in gold and silver ink on indigo paper, like an old decorated scroll: lines of metal ink with small dry spots, thin flat washes of muted colour inside, no black outlines. Deep indigo and teal, gold, silver. Orange belongs only to lanterns and to what they light. People small and round, two or three heads tall, seen from the front or side. No text, no figures, no logo. Original design, not resembling any existing character or brand.",
+ "note": "All figures and words are set by the program.",
+ "items": [
+  {
+   "name": "river",
+   "file": "assets/img/river.png",
+   "size": [
+    1700,
+    740
+   ],
+   "transparent": false,
+   "prompt": "Night river from above, deep teal, long fine silver lines of current, quiet, no things on it."
+  },
+  {
+   "name": "land.n",
+   "file": "assets/img/land-n.png",
+   "size": [
+    1700,
+    160
+   ],
+   "transparent": true,
+   "prompt": "The far bank at night: an indigo strip with small strokes of grass; the lower edge is a wavy gold shore line, clear below it. Only this, nothing behind it."
+  },
+  {
+   "name": "land.s",
+   "file": "assets/img/land-s.png",
+   "size": [
+    1700,
+    160
+   ],
+   "transparent": true,
+   "prompt": "The near bank at night: an indigo strip with small strokes of grass; the upper edge is a wavy gold shore line, clear above it. Only this, nothing behind it."
+  },
+  {
+   "name": "boat",
+   "file": "assets/img/boat.png",
+   "size": [
+    210,
+    100
+   ],
+   "transparent": true,
+   "prompt": "An empty small wooden river boat from the side, pointed bow at the right, gold line. Only this, nothing behind it."
+  },
+  {
+   "name": "canopy",
+   "file": "assets/img/canopy.png",
+   "size": [
+    92,
+    66
+   ],
+   "transparent": true,
+   "prompt": "The woven round straw canopy of that boat, seen from the side, with a pale round field for a painting. Only this, nothing behind it."
+  },
+  {
+   "name": "drum",
+   "file": "assets/img/drum.png",
+   "size": [
+    56,
+    56
+   ],
+   "transparent": true,
+   "prompt": "A small festival drum on its side, skin toward the viewer: cream skin, plain red disc and ring, brown rim with nails. Only this, nothing behind it."
+  },
+  {
+   "name": "stub",
+   "file": "assets/img/stub.png",
+   "size": [
+    120,
+    130
+   ],
+   "transparent": true,
+   "prompt": "One wooden bridge post with a broken beam. Only this, nothing behind it."
+  },
+  {
+   "name": "splash",
+   "file": "assets/img/splash.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "prompt": "A few silver drops in a ring. Only this, nothing behind it."
+  },
+  {
+   "name": "flat",
+   "file": "assets/img/flat.png",
+   "size": [
+    120,
+    40
+   ],
+   "transparent": true,
+   "prompt": "A flat dash of silver ink: a beat without a lantern. Only this, nothing behind it."
+  },
+  {
+   "name": "dotlight",
+   "file": "assets/img/dotlight.png",
+   "size": [
+    26,
+    26
+   ],
+   "transparent": true,
+   "prompt": "One tiny floating light. Only this, nothing behind it."
+  },
+  {
+   "name": "dothalf",
+   "file": "assets/img/dothalf.png",
+   "size": [
+    18,
+    18
+   ],
+   "transparent": true,
+   "prompt": "One smaller, paler floating light. Only this, nothing behind it."
+  },
+  {
+   "name": "streak",
+   "file": "assets/img/streak.png",
+   "size": [
+    90,
+    10
+   ],
+   "transparent": true,
+   "prompt": "A thin silver stroke of wind. Only this, nothing behind it."
+  },
+  {
+   "name": "leaf",
+   "file": "assets/img/leaf.png",
+   "size": [
+    26,
+    16
+   ],
+   "transparent": true,
+   "prompt": "One small orange autumn leaf. Only this, nothing behind it."
+  },
+  {
+   "name": "flag",
+   "file": "assets/img/flag.png",
+   "size": [
+    50,
+    80
+   ],
+   "transparent": true,
+   "prompt": "A small gold pennant on a stick. Only this, nothing behind it."
+  },
+  {
+   "name": "arrow",
+   "file": "assets/img/arrow.png",
+   "size": [
+    24,
+    18
+   ],
+   "transparent": true,
+   "prompt": "A small cream triangle pointing up. Only this, nothing behind it."
+  },
+  {
+   "name": "stick",
+   "file": "assets/img/stick.png",
+   "size": [
+    150,
+    150
+   ],
+   "transparent": true,
+   "prompt": "A pale see-through round plate for the thumb. Only this, nothing behind it."
+  },
+  {
+   "name": "knob",
+   "file": "assets/img/knob.png",
+   "size": [
+    76,
+    76
+   ],
+   "transparent": true,
+   "prompt": "A round cream knob. Only this, nothing behind it."
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    70,
+    90
+   ],
+   "transparent": true,
+   "prompt": "A cream hand with the first finger pointing up, for showing a tap. Only this, nothing behind it."
+  },
+  {
+   "name": "ribbonb",
+   "file": "assets/img/ribbonb.png",
+   "size": [
+    60,
+    40
+   ],
+   "transparent": true,
+   "prompt": "Three short orange festival ribbons blowing to the right. Only this, nothing behind it."
+  },
+  {
+   "name": "drum.big",
+   "file": "assets/img/drum-big.png",
+   "size": [
+    140,
+    140
+   ],
+   "transparent": true,
+   "prompt": "The same drum named drum, larger and exactly from the front, as a round button. Only this, nothing behind it.",
+   "ref": "drum",
+   "refUse": "same"
+  },
+  {
+   "name": "drum.small",
+   "file": "assets/img/drum-small.png",
+   "size": [
+    110,
+    110
+   ],
+   "transparent": true,
+   "prompt": "The same drum named drum from the front, smaller, darker and flatter, for a soft stroke. Only this, nothing behind it.",
+   "ref": "drum",
+   "refUse": "same"
+  },
+  {
+   "name": "bridge",
+   "file": "assets/img/bridge.png",
+   "size": [
+    620,
+    230
+   ],
+   "transparent": true,
+   "prompt": "Half of a long arched wooden bridge from the side with railing and posts, ending in the middle, gold line. Only this, nothing behind it."
+  },
+  {
+   "name": "house.0",
+   "file": "assets/img/house-0.png",
+   "size": [
+    130,
+    110
+   ],
+   "transparent": true,
+   "prompt": "At night: a small farmhouse with a thatched roof and a lit door. Front view. Only this, nothing behind it."
+  },
+  {
+   "name": "house.1",
+   "file": "assets/img/house-1.png",
+   "size": [
+    150,
+    130
+   ],
+   "transparent": true,
+   "prompt": "At night: a house with a blue tiled hipped roof and a lit window. Front view. Only this, nothing behind it."
+  },
+  {
+   "name": "house.2",
+   "file": "assets/img/house-2.png",
+   "size": [
+    110,
+    100
+   ],
+   "transparent": true,
+   "prompt": "At night: a low long house with a thatched roof and two lit windows. Front view. Only this, nothing behind it."
+  },
+  {
+   "name": "tree.0",
+   "file": "assets/img/tree-0.png",
+   "size": [
+    110,
+    140
+   ],
+   "transparent": true,
+   "prompt": "At night: a flat-topped pine, silver green lines. Only this, nothing behind it."
+  },
+  {
+   "name": "tree.1",
+   "file": "assets/img/tree-1.png",
+   "size": [
+    110,
+    140
+   ],
+   "transparent": true,
+   "prompt": "At night: a willow with hanging branches, silver green lines. Only this, nothing behind it."
+  },
+  {
+   "name": "tree.2",
+   "file": "assets/img/tree-2.png",
+   "size": [
+    110,
+    140
+   ],
+   "transparent": true,
+   "prompt": "At night: three stems of bamboo, silver green lines. Only this, nothing behind it."
+  },
+  {
+   "name": "dance.0.0",
+   "file": "assets/img/dance-0-0.png",
+   "size": [
+    72,
+    104
+   ],
+   "transparent": true,
+   "prompt": "A villager in a blue festival coat and straw hat, front view, standing, arms at the sides. Only this, nothing behind it."
+  },
+  {
+   "name": "dance.0.1",
+   "file": "assets/img/dance-0-1.png",
+   "size": [
+    72,
+    104
+   ],
+   "transparent": true,
+   "prompt": "A villager in a blue festival coat and straw hat, front view, dancing, left foot and right arm up. The same person as in dance.0.0. Only this, nothing behind it.",
+   "ref": "dance.0.0",
+   "refUse": "cast"
+  },
+  {
+   "name": "dance.0.2",
+   "file": "assets/img/dance-0-2.png",
+   "size": [
+    72,
+    104
+   ],
+   "transparent": true,
+   "prompt": "A villager in a blue festival coat and straw hat, front view, dancing, right foot and left arm up. The same person as in dance.0.0. Only this, nothing behind it.",
+   "ref": "dance.0.0",
+   "refUse": "cast"
+  },
+  {
+   "name": "dance.0.3",
+   "file": "assets/img/dance-0-3.png",
+   "size": [
+    72,
+    104
+   ],
+   "transparent": true,
+   "prompt": "A villager in a blue festival coat and straw hat, front view, landing on both feet, arms up, happy. The same person as in dance.0.0. Only this, nothing behind it.",
+   "ref": "dance.0.0",
+   "refUse": "cast"
+  },
+  {
+   "name": "dance.1.0",
+   "file": "assets/img/dance-1-0.png",
+   "size": [
+    72,
+    104
+   ],
+   "transparent": true,
+   "prompt": "A village woman in a red festival coat, hair in a bun, front view, standing, arms at the sides. Only this, nothing behind it."
+  },
+  {
+   "name": "dance.1.1",
+   "file": "assets/img/dance-1-1.png",
+   "size": [
+    72,
+    104
+   ],
+   "transparent": true,
+   "prompt": "A village woman in a red festival coat, hair in a bun, front view, dancing, left foot and right arm up. The same person as in dance.1.0. Only this, nothing behind it.",
+   "ref": "dance.1.0",
+   "refUse": "cast"
+  },
+  {
+   "name": "dance.1.2",
+   "file": "assets/img/dance-1-2.png",
+   "size": [
+    72,
+    104
+   ],
+   "transparent": true,
+   "prompt": "A village woman in a red festival coat, hair in a bun, front view, dancing, right foot and left arm up. The same person as in dance.1.0. Only this, nothing behind it.",
+   "ref": "dance.1.0",
+   "refUse": "cast"
+  },
+  {
+   "name": "dance.1.3",
+   "file": "assets/img/dance-1-3.png",
+   "size": [
+    72,
+    104
+   ],
+   "transparent": true,
+   "prompt": "A village woman in a red festival coat, hair in a bun, front view, landing on both feet, arms up, happy. The same person as in dance.1.0. Only this, nothing behind it.",
+   "ref": "dance.1.0",
+   "refUse": "cast"
+  },
+  {
+   "name": "dance.2.0",
+   "file": "assets/img/dance-2-0.png",
+   "size": [
+    72,
+    104
+   ],
+   "transparent": true,
+   "prompt": "An old villager in a green festival coat with a white headband, front view, standing, arms at the sides. Only this, nothing behind it."
+  },
+  {
+   "name": "dance.2.1",
+   "file": "assets/img/dance-2-1.png",
+   "size": [
+    72,
+    104
+   ],
+   "transparent": true,
+   "prompt": "An old villager in a green festival coat with a white headband, front view, dancing, left foot and right arm up. The same person as in dance.2.0. Only this, nothing behind it.",
+   "ref": "dance.2.0",
+   "refUse": "cast"
+  },
+  {
+   "name": "dance.2.2",
+   "file": "assets/img/dance-2-2.png",
+   "size": [
+    72,
+    104
+   ],
+   "transparent": true,
+   "prompt": "An old villager in a green festival coat with a white headband, front view, dancing, right foot and left arm up. The same person as in dance.2.0. Only this, nothing behind it.",
+   "ref": "dance.2.0",
+   "refUse": "cast"
+  },
+  {
+   "name": "dance.2.3",
+   "file": "assets/img/dance-2-3.png",
+   "size": [
+    72,
+    104
+   ],
+   "transparent": true,
+   "prompt": "An old villager in a green festival coat with a white headband, front view, landing on both feet, arms up, happy. The same person as in dance.2.0. Only this, nothing behind it.",
+   "ref": "dance.2.0",
+   "refUse": "cast"
+  },
+  {
+   "name": "dance.3.0",
+   "file": "assets/img/dance-3-0.png",
+   "size": [
+    72,
+    104
+   ],
+   "transparent": true,
+   "prompt": "A child in a purple festival coat, front view, standing, arms at the sides. Only this, nothing behind it."
+  },
+  {
+   "name": "dance.3.1",
+   "file": "assets/img/dance-3-1.png",
+   "size": [
+    72,
+    104
+   ],
+   "transparent": true,
+   "prompt": "A child in a purple festival coat, front view, dancing, left foot and right arm up. The same person as in dance.3.0. Only this, nothing behind it.",
+   "ref": "dance.3.0",
+   "refUse": "cast"
+  },
+  {
+   "name": "dance.3.2",
+   "file": "assets/img/dance-3-2.png",
+   "size": [
+    72,
+    104
+   ],
+   "transparent": true,
+   "prompt": "A child in a purple festival coat, front view, dancing, right foot and left arm up. The same person as in dance.3.0. Only this, nothing behind it.",
+   "ref": "dance.3.0",
+   "refUse": "cast"
+  },
+  {
+   "name": "dance.3.3",
+   "file": "assets/img/dance-3-3.png",
+   "size": [
+    72,
+    104
+   ],
+   "transparent": true,
+   "prompt": "A child in a purple festival coat, front view, landing on both feet, arms up, happy. The same person as in dance.3.0. Only this, nothing behind it.",
+   "ref": "dance.3.0",
+   "refUse": "cast"
+  },
+  {
+   "name": "ling.0",
+   "file": "assets/img/ling-0.png",
+   "size": [
+    84,
+    100
+   ],
+   "transparent": true,
+   "prompt": "A cheerful young woman with a long black braid, red headband and short red coat, kneeling behind a drum, side view to the right, one stick raised. Only this, nothing behind it."
+  },
+  {
+   "name": "ling.1",
+   "file": "assets/img/ling-1.png",
+   "size": [
+    84,
+    100
+   ],
+   "transparent": true,
+   "prompt": "The same woman as in ling.0, right stick down on the drum. Only this, nothing behind it.",
+   "ref": "ling.0",
+   "refUse": "cast"
+  },
+  {
+   "name": "ling.2",
+   "file": "assets/img/ling-2.png",
+   "size": [
+    84,
+    100
+   ],
+   "transparent": true,
+   "prompt": "The same woman as in ling.0, left stick down on the drum. Only this, nothing behind it.",
+   "ref": "ling.0",
+   "refUse": "cast"
+  },
+  {
+   "name": "wu.0",
+   "file": "assets/img/wu-0.png",
+   "size": [
+    100,
+    150
+   ],
+   "transparent": true,
+   "prompt": "A calm old boatman with a grey moustache, straw hat and grey blue coat, standing with a long oar, side view. Only this, nothing behind it."
+  },
+  {
+   "name": "wu.1",
+   "file": "assets/img/wu-1.png",
+   "size": [
+    100,
+    150
+   ],
+   "transparent": true,
+   "prompt": "The same boatman as in wu.0, leaning into the oar. Only this, nothing behind it.",
+   "ref": "wu.0",
+   "refUse": "cast"
+  },
+  {
+   "name": "lamp.on",
+   "file": "assets/img/lamp-on.png",
+   "size": [
+    56,
+    56
+   ],
+   "transparent": true,
+   "prompt": "A small round paper lantern, dull orange: a beat that wants the drum. Only this, nothing behind it."
+  },
+  {
+   "name": "lamp.hit",
+   "file": "assets/img/lamp-hit.png",
+   "size": [
+    72,
+    72
+   ],
+   "transparent": true,
+   "prompt": "The same lantern as lamp.on, shining bright yellow. Only this, nothing behind it.",
+   "ref": "lamp.on",
+   "refUse": "same"
+  },
+  {
+   "name": "lamp.off",
+   "file": "assets/img/lamp-off.png",
+   "size": [
+    40,
+    24
+   ],
+   "transparent": true,
+   "prompt": "A flat silver dash: a beat without a lantern. Only this, nothing behind it."
+  },
+  {
+   "name": "lamp.soft",
+   "file": "assets/img/lamp-soft.png",
+   "size": [
+    48,
+    48
+   ],
+   "transparent": true,
+   "prompt": "The same lantern as lamp.on, small and pink, for a soft stroke. Only this, nothing behind it.",
+   "ref": "lamp.on",
+   "refUse": "same"
+  },
+  {
+   "name": "big.0",
+   "file": "assets/img/big-0.png",
+   "size": [
+    80,
+    100
+   ],
+   "transparent": true,
+   "prompt": "A large round paper lantern on a string, dark blue, not lit. Only this, nothing behind it."
+  },
+  {
+   "name": "big.1",
+   "file": "assets/img/big-1.png",
+   "size": [
+    130,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same lantern as big.0, lit, warm orange with a soft glow. Only this, nothing behind it.",
+   "ref": "big.0",
+   "refUse": "same"
+  },
+  {
+   "name": "ring.0",
+   "file": "assets/img/ring-0.png",
+   "size": [
+    124,
+    124
+   ],
+   "transparent": true,
+   "prompt": "One thin gold ring, heavy line, a little uneven like ink. Only this, nothing behind it."
+  },
+  {
+   "name": "ring.1",
+   "file": "assets/img/ring-1.png",
+   "size": [
+    304,
+    304
+   ],
+   "transparent": true,
+   "prompt": "One thin gold ring, middle line, a little uneven like ink. Only this, nothing behind it."
+  },
+  {
+   "name": "ring.2",
+   "file": "assets/img/ring-2.png",
+   "size": [
+    824,
+    824
+   ],
+   "transparent": true,
+   "prompt": "One thin gold ring, light line, a little uneven like ink. Only this, nothing behind it."
+  },
+  {
+   "name": "soft.0",
+   "file": "assets/img/soft-0.png",
+   "size": [
+    124,
+    124
+   ],
+   "transparent": true,
+   "prompt": "A round warm orange glow without a hard edge. Only this, nothing behind it."
+  },
+  {
+   "name": "soft.1",
+   "file": "assets/img/soft-1.png",
+   "size": [
+    304,
+    304
+   ],
+   "transparent": true,
+   "prompt": "A round pale blue glow without a hard edge. Only this, nothing behind it."
+  },
+  {
+   "name": "paint.0",
+   "file": "assets/img/paint-0.png",
+   "size": [
+    50,
+    50
+   ],
+   "transparent": true,
+   "prompt": "A small painting for the canopy of the boat: a red carp, two or three flat colours. Only this, nothing behind it."
+  },
+  {
+   "name": "paint.1",
+   "file": "assets/img/paint-1.png",
+   "size": [
+    50,
+    50
+   ],
+   "transparent": true,
+   "prompt": "A small painting for the canopy of the boat: a flying crane, two or three flat colours. Only this, nothing behind it."
+  },
+  {
+   "name": "paint.2",
+   "file": "assets/img/paint-2.png",
+   "size": [
+    50,
+    50
+   ],
+   "transparent": true,
+   "prompt": "A small painting for the canopy of the boat: a moon behind a cloud, two or three flat colours. Only this, nothing behind it."
+  },
+  {
+   "name": "paint.3",
+   "file": "assets/img/paint-3.png",
+   "size": [
+    50,
+    50
+   ],
+   "transparent": true,
+   "prompt": "A small painting for the canopy of the boat: three waves, two or three flat colours. Only this, nothing behind it."
+  },
+  {
+   "name": "paint.4",
+   "file": "assets/img/paint-4.png",
+   "size": [
+    50,
+    50
+   ],
+   "transparent": true,
+   "prompt": "A small painting for the canopy of the boat: a pine branch, two or three flat colours. Only this, nothing behind it."
+  },
+  {
+   "name": "paint.5",
+   "file": "assets/img/paint-5.png",
+   "size": [
+    50,
+    50
+   ],
+   "transparent": true,
+   "prompt": "A small painting for the canopy of the boat: a plum flower, two or three flat colours. Only this, nothing behind it."
+  },
+  {
+   "name": "paint.6",
+   "file": "assets/img/paint-6.png",
+   "size": [
+    50,
+    50
+   ],
+   "transparent": true,
+   "prompt": "A small painting for the canopy of the boat: a green turtle, two or three flat colours. Only this, nothing behind it."
+  },
+  {
+   "name": "paint.7",
+   "file": "assets/img/paint-7.png",
+   "size": [
+    50,
+    50
+   ],
+   "transparent": true,
+   "prompt": "A small painting for the canopy of the boat: a white rabbit, two or three flat colours. Only this, nothing behind it."
+  },
+  {
+   "name": "paint.8",
+   "file": "assets/img/paint-8.png",
+   "size": [
+    50,
+    50
+   ],
+   "transparent": true,
+   "prompt": "A small painting for the canopy of the boat: a green frog, two or three flat colours. Only this, nothing behind it."
+  },
+  {
+   "name": "paint.9",
+   "file": "assets/img/paint-9.png",
+   "size": [
+    50,
+    50
+   ],
+   "transparent": true,
+   "prompt": "A small painting for the canopy of the boat: an open fan, two or three flat colours. Only this, nothing behind it."
+  },
+  {
+   "name": "paint.10",
+   "file": "assets/img/paint-10.png",
+   "size": [
+    50,
+    50
+   ],
+   "transparent": true,
+   "prompt": "A small painting for the canopy of the boat: a gourd, two or three flat colours. Only this, nothing behind it."
+  },
+  {
+   "name": "paint.11",
+   "file": "assets/img/paint-11.png",
+   "size": [
+    50,
+    50
+   ],
+   "transparent": true,
+   "prompt": "A small painting for the canopy of the boat: a round bell, two or three flat colours. Only this, nothing behind it."
+  },
+  {
+   "name": "paint.12",
+   "file": "assets/img/paint-12.png",
+   "size": [
+    50,
+    50
+   ],
+   "transparent": true,
+   "prompt": "A small painting for the canopy of the boat: a cloud, two or three flat colours. Only this, nothing behind it."
+  },
+  {
+   "name": "paint.13",
+   "file": "assets/img/paint-13.png",
+   "size": [
+    50,
+    50
+   ],
+   "transparent": true,
+   "prompt": "A small painting for the canopy of the boat: three stars, two or three flat colours. Only this, nothing behind it."
+  },
+  {
+   "name": "paint.14",
+   "file": "assets/img/paint-14.png",
+   "size": [
+    50,
+    50
+   ],
+   "transparent": true,
+   "prompt": "A small painting for the canopy of the boat: a swallow, two or three flat colours. Only this, nothing behind it."
+  },
+  {
+   "name": "paint.15",
+   "file": "assets/img/paint-15.png",
+   "size": [
+    50,
+    50
+   ],
+   "transparent": true,
+   "prompt": "A small painting for the canopy of the boat: a pink lotus, two or three flat colours. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.pause",
+   "file": "assets/img/icon-pause.png",
+   "size": [
+    64,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: two upright bars. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.coin",
+   "file": "assets/img/icon-coin.png",
+   "size": [
+    64,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a gold coin with a square hole and no writing. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.anchor",
+   "file": "assets/img/icon-anchor.png",
+   "size": [
+    64,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a round stone tied with rope. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.oar",
+   "file": "assets/img/icon-oar.png",
+   "size": [
+    64,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a long wooden oar. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.float",
+   "file": "assets/img/icon-float.png",
+   "size": [
+    64,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: an oval ring of small floating lights around a boat. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.mallet",
+   "file": "assets/img/icon-mallet.png",
+   "size": [
+    64,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: two crossed drum sticks. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.brush",
+   "file": "assets/img/icon-brush.png",
+   "size": [
+    64,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a brush with red paint. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.lock",
+   "file": "assets/img/icon-lock.png",
+   "size": [
+    64,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a closed padlock. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.tick",
+   "file": "assets/img/icon-tick.png",
+   "size": [
+    64,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a green tick. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.ribbon",
+   "file": "assets/img/icon-ribbon.png",
+   "size": [
+    64,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: two orange ribbons. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.pen",
+   "file": "assets/img/icon-pen.png",
+   "size": [
+    64,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: two lanterns joined by a line. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.boat",
+   "file": "assets/img/icon-boat.png",
+   "size": [
+    64,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a tiny boat with a canopy. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.minus",
+   "file": "assets/img/icon-minus.png",
+   "size": [
+    64,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a minus. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.plus",
+   "file": "assets/img/icon-plus.png",
+   "size": [
+    64,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a plus. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.foot",
+   "file": "assets/img/icon-foot.png",
+   "size": [
+    64,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a bare foot. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.wind",
+   "file": "assets/img/icon-wind.png",
+   "size": [
+    64,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: three curling strokes of wind. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.flow",
+   "file": "assets/img/icon-flow.png",
+   "size": [
+    64,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: three wavy lines of water. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.sound",
+   "file": "assets/img/icon-sound.png",
+   "size": [
+    64,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a point with three arcs going out. Only this, nothing behind it."
+  },
+  {
+   "name": "face.ling",
+   "file": "assets/img/face-ling.png",
+   "size": [
+    150,
+    160
+   ],
+   "transparent": true,
+   "prompt": "Head and shoulders of the woman in ling.0 from the front, laughing. Only this, nothing behind it.",
+   "ref": "ling.0",
+   "refUse": "cast"
+  },
+  {
+   "name": "face.wu",
+   "file": "assets/img/face-wu.png",
+   "size": [
+    150,
+    160
+   ],
+   "transparent": true,
+   "prompt": "Head and shoulders of the boatman in wu.0 from the front, patient. Only this, nothing behind it.",
+   "ref": "wu.0",
+   "refUse": "cast"
+  },
+  {
+   "name": "face.kid",
+   "file": "assets/img/face-kid.png",
+   "size": [
+    150,
+    160
+   ],
+   "transparent": true,
+   "prompt": "Heads and shoulders of three village children, side by side, curious. Only this, nothing behind it."
+  },
+  {
+   "name": "paper",
+   "file": "assets/img/paper.png",
+   "size": [
+    1700,
+    960
+   ],
+   "transparent": false,
+   "prompt": "Background: plain indigo paper with a fine grain and a few specks of silver."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "Wide cover: a river at night from above. In the middle a small boat with a straw canopy; a young woman in a red coat strikes a drum, an old boatman stands with his oar. Two gold rings spread from the drum over the water; at both banks round little villagers in festival coats jump at the same moment, lanterns above them. Gold and silver ink on indigo paper, only the lanterns orange. Calm upper third."
+  }
+ ]
+}

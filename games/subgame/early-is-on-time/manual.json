@@ -1,0 +1,113 @@
+{
+ "en": {
+  "goal": "People dance on the banks, you drum on a boat in the middle of the river. Sound takes a second for 340 metres. Drum so early that every stroke arrives when the feet come down.",
+  "steps": [
+   "Watch the first round: the lanterns over a bank show which of eight beats want the drum.",
+   "Drum before the foot, so that the gold ring touches the bank as the foot lands.",
+   "With two or more banks one stroke must serve all of them. Row to the place where the distances fit.",
+   "Three good beats of four on every bank light one big lantern. Four lanterns end the night. There are 14 rounds."
+  ],
+  "controls": [
+   {
+    "input": "Tap the right half / Space / A",
+    "does": "drum"
+   },
+   {
+    "input": "Tap the small drum / J / X",
+    "does": "soft stroke, heard only nearby"
+   },
+   {
+    "input": "Drag the left half / WASD or arrows / left stick",
+    "does": "row"
+   },
+   {
+    "input": "Tap a bank / Q, E / shoulder buttons",
+    "does": "see its lanterns large"
+   },
+   {
+    "input": "Pause / Esc / B",
+    "does": "pause; match the sound to your device"
+   }
+  ],
+  "tips": [
+   "If a bank lights one beat later than the other, be one beat farther away from it.",
+   "A stroke on a dark beat only makes people wait. It takes nothing away.",
+   "With wind, sound arrives sooner down the wind and later against it.",
+   "The lanterns turn: after the eighth beat comes the first again."
+  ]
+ },
+ "ja": {
+  "goal": "岸ではみんなが踊り、あなたは川のまんなかの舟で太鼓をたたきます。音は340メートルに一秒かかります。足がつくときに届くように、早めにたたきましょう。",
+  "steps": [
+   "さいしょの一回は見るだけ。岸の上のあかりが、八拍のうちどこに太鼓がほしいかを教えます。",
+   "足より先にたたいて、金の輪が岸につくのと足がつくのを合わせます。",
+   "岸がふたつ以上なら、ひと打ちでみんなに合わせます。距離がちょうどいい所まで舟をこぎましょう。",
+   "どの岸でも四つに三つ合うと、大きなあかりがひとつともります。四つで、その夜はおしまい。十四回まで打てます。"
+  ],
+  "controls": [
+   {
+    "input": "画面の右半分をタップ／スペース／A",
+    "does": "太鼓"
+   },
+   {
+    "input": "小さい太鼓をタップ／J／X",
+    "does": "小さい音。近くにだけ届く"
+   },
+   {
+    "input": "画面の左半分をドラッグ／WASD・矢印／左スティック",
+    "does": "舟をこぐ"
+   },
+   {
+    "input": "岸をタップ／Q・E／LB・RB",
+    "does": "あかりを大きく見る"
+   },
+   {
+    "input": "ポーズ／Esc／B",
+    "does": "ひと休み。機械の音のおくれも合わせられる"
+   }
+  ],
+  "tips": [
+   "一拍おそくともる岸からは、一拍ぶん遠くにいればぴったりです。",
+   "暗い拍にたたいても、みんなが首をかしげるだけ。あかりは減りません。",
+   "風のある夜は、風下へは早く、風上へはおそく届きます。",
+   "あかりは輪になっています。八拍めの次は一拍めです。"
+  ]
+ },
+ "zh": {
+  "goal": "岸上的人在跳舞，你在河中间的船上打鼓。声音走 340 米要一秒。早一点打，让鼓声在脚落地那一下到岸。",
+  "steps": [
+   "第一轮先看：岸上的灯笼告诉你八拍里哪几拍要鼓。",
+   "抢在脚前面打，让金圈碰到岸的时候脚正好落地。",
+   "两处以上的岸，一下鼓要管所有的岸。把船划到远近正好的地方。",
+   "每处岸四下对三下，亮一盏大灯。亮满四盏，这一夜就成了。一夜十四轮。"
+  ],
+  "controls": [
+   {
+    "input": "点屏幕右半边／空格／A",
+    "does": "打鼓"
+   },
+   {
+    "input": "点小鼓／J／X",
+    "does": "轻打，只有近处听得见"
+   },
+   {
+    "input": "拖屏幕左半边／WASD 或方向键／左摇杆",
+    "does": "划船"
+   },
+   {
+    "input": "点一处岸／Q、E／LB、RB",
+    "does": "放大看灯笼"
+   },
+   {
+    "input": "暂停／Esc／B",
+    "does": "歇一会儿，也可以把声音对准这台机器"
+   }
+  ],
+  "tips": [
+   "哪处岸的灯晚亮一拍，就离它远一拍的路。",
+   "打在暗的那一拍上，只会让人愣一下，灯不会少。",
+   "有风的晚上，顺风的声音先到，逆风的晚到。",
+   "灯笼是一圈：第八拍后面就是第一拍。"
+  ]
+ }
+}
