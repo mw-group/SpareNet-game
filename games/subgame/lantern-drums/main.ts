@@ -1,7 +1,7 @@
 // Lantern Drums. Lanterns slide down two ropes to the festival drum; a stroke in time lights them, and the dark lane
 // grows bright. Left hand the skin, right hand the rim. Alone, or two side by side.
 //
-// judge.ts holds the rules without pictures, songs.ts and parts.ts the songs and who plays what, clock.ts the time of
+// judge.ts holds the rules without pictures, songs.ts the songs, content/charts.ts who strikes when (kept by the platform, not in the game), clock.ts the time of
 // the song, stage.ts ropes and lanterns, play.ts a song on the screen, panel.ts the buttons, text.ts the words.
 import { defineGame, type Actor, type Ctx } from '../../../engine/api/core';
 import { Clock } from './clock';
@@ -11,7 +11,7 @@ import { Panel, dress, plates } from './panel';
 import { Play, type Setup } from './play';
 import { load, store } from './save';
 import { FONTS, GILT, H, IMAGES, PAL, W } from './skin';
-import { SONGS } from './songs';
+import { SONGS, sheetAt, type Sheet } from './songs';
 import { MUSIC, SOUNDS } from './sounds';
 import { Lane } from './stage';
 import { TEXT, fill, langOf } from './text';
@@ -86,14 +86,20 @@ export default defineGame({
           row(134, w.first, w.levels, s.pair[0], (i) => { s.pair = [i, s.pair[1]]; });
           row(36, w.second, w.levels, s.pair[1], (i) => { s.pair = [s.pair[0], i]; });
         } else {
-          const best = s.best[song.id + '/' + s.level];
+          const best = ctx.content.best('charts', sheetAt(SONGS.indexOf(song), s.level)), lit = best ? s.lit[song.id + '/' + s.level] ?? 0 : 0;
           row(146, '', w.levels, s.level, (i) => { s.level = i; });
-          for (let i = 0; i < 3; i++) m.picture(48 + i * 50, 58, best && i < best.greats ? 'great-on' : 'great-off', 50, 60);
-          m.text(200, 58, best ? fill(w.best, best.score.toLocaleString('en-US')) : w.never, 21, { align: 'left', color: best ? PAL.gold : PAL.dim }, 200);
+          for (let i = 0; i < 3; i++) m.picture(48 + i * 50, 58, i < lit ? 'great-on' : 'great-off', 50, 60);
+          m.text(200, 58, best ? fill(w.best, best.toLocaleString('en-US')) : w.never, 21, { align: 'left', color: best ? PAL.gold : PAL.dim }, 200);
         }
         row(-62, w.speed, w.speeds, s.speed, (i) => { s.speed = i; });
         m.first = m.count;
-        m.button(214, -178, 400, 78, 'main', w.start, 32, () => { ctx.audio.play('choose'); ctx.goto('play', { song: SONGS.indexOf(song), levels: duo ? s.pair : [s.level] } satisfies Setup); });
+        m.button(214, -178, 400, 78, 'main', w.start, 32, () => {
+          const at = SONGS.indexOf(song), levels = duo ? s.pair : [s.level];
+          ctx.audio.play('choose');
+          // The menu stays to be seen, but takes no more presses, until the sheets are there.
+          menu = null;
+          void Promise.all(levels.map((l) => ctx.content.get<Sheet>('charts', sheetAt(at, l)))).then((sheets) => ctx.goto('play', { song: at, levels, sheets } satisfies Setup));
+        });
         m.resume(kept);
         kept = -1;
       },
@@ -118,13 +124,10 @@ export default defineGame({
       controls: 'none',
       enter(ctx: Ctx, data?: unknown) {
         const { setup, rounds } = data as { setup: Setup; rounds: Round[] }, lang = langOf(ctx), w = TEXT[lang], s = load(ctx), song = SONGS[setup.song], duo = rounds.length > 1, fire = dress(ctx);
-        let record = false;
         s.played++;
         if (!duo) {
-          const [r] = rounds, key = song.id + '/' + r.level, old = s.best[key];
-          record = !!old && r.greats > 0 && r.score > old.score;
-          s.best = { ...s.best, [key]: { score: Math.max(r.score, old?.score ?? 0), light: Math.max(r.light, old?.light ?? 0), greats: Math.max(r.greats, old?.greats ?? 0) } };
-          ctx.platform.rank.submit(Object.values(s.best).reduce((sum, b) => sum + b.score, 0));
+          const key = song.id + '/' + rounds[0].level;
+          s.lit = { ...s.lit, [key]: Math.max(rounds[0].greats, s.lit[key] ?? 0) };
         }
         store(ctx, s);
         ctx.platform.event('level_end', { song: song.id, players: rounds.length, level: rounds[0].level, light: rounds[0].light, score: rounds[0].score });
@@ -153,9 +156,15 @@ export default defineGame({
           rows.forEach(([name, n, color], c) => { const cx = x + (c - 1.5) * (wide / 4.6); m.text(cx, -76, name, 18, { color: PAL.dim }, wide / 4.9); m.text(cx, -106, String(n), 27, { font: 'number', color }); });
           const need = Math.max(1, Math.ceil(((GREAT[r.greats] ?? 1) - r.light) * 100));
           m.text(x, -141, r.greats >= 2 && r.level < 2 ? fill(w.harder, w.levels[r.level + 1]) : r.greats < 3 ? fill(r.greats ? w.further : w.short, need) : '', 20, { color: PAL.paper }, wide - 90);
-          if (record) m.text(x + 226, 6, w.record, 26, { color: PAL.gold }, 150);
           if (duo && r.score >= rounds[1 - i].score) m.text(x, 164, r.score === rounds[1 - i].score ? w.tie : w.win, 22, { color: PAL.gold });
         });
+        // Alone, the platform keeps the best of every sheet; the ranking goes by all of them together.
+        if (!duo) {
+          const [r] = rounds, c = ctx.content, at = sheetAt(setup.song, r.level), old = c.best('charts', at);
+          let rank = Math.max(old, r.score);
+          for (let i = 0; i < c.count('charts'); i++) if (i !== at) rank += c.best('charts', i);
+          void c.result('charts', at, { won: r.greats > 0, score: r.score, rank }).then((v) => { if (menu === m && v.ok && old && r.greats && r.score > old) m.text(226, 6, w.record, 26, { color: PAL.gold }, 150); });
+        }
         const on = (scene: string, to: unknown) => () => { void ctx.platform.ads.break().then(() => ctx.goto(scene, to)); };
         m.button(-170, -218, 300, 70, 'side', SONGS.length > 1 ? w.songs : w.change, 25, on('songs', rounds.length));
         m.button(170, -218, 300, 70, 'main', w.again, 27, on('play', setup));

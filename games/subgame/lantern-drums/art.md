@@ -16,7 +16,8 @@
 | 文件 | 内容 |
 | --- | --- |
 | judge.ts | 规则：哪一敲碰到哪盏灯、多准、值多少分，没有画面 |
-| songs.ts / parts.ts | 曲目 / 作曲者写的鼓谱（parts.ts 由 sound/parts.mjs 生成） |
+| songs.ts | 曲目，以及一张谱怎么变成灯笼 |
+| content/charts.ts | 全部鼓谱，8 首各 3 档共 24 张，存在平台上，不编进游戏（由 sound/parts.mjs 生成，只要谱面时加 `--charts`）。最好成绩和总分也由平台记 |
 | clock.ts | 曲子现在放到第几秒（ctx.audio.track） |
 | stage.ts / lights.ts | 巷子、人、船、绳子、草圈、鼓、灯笼 / 每家灯光的位置（由 pictures/lights.mjs 生成） |
 | play.ts | 一首歌：手指、键盘、手柄，提示、分数、声音 |
@@ -30,4 +31,4 @@
 - 声音：`../art-tool/sound/briefs/lantern-drums.json` → compose.mjs → install.mjs → `node sound/parts.mjs`
 - 字体：`node tools/fonts.mjs games/subgame/lantern-drums`，要用系统自带的 /usr/bin/python3（里面有 fonttools）
 - 其余的曲子：每首单独作曲。`node sound/order.mjs <名字>` 写出要求（内容在 order.mjs 里）→ `nice -n 10 node ../art-tool/sound/compose.mjs lantern-drums-<名字>` → `node sound/parts.mjs`（收进 mp3、鼓谱和作曲程序 sound/songs/）→ check-rules.mjs
-- 加一首歌：order.mjs 加一段要求，songs.ts 加一行（鼓谱到了才会出现在选歌里），画一张 `art-<名字>`
+- 加一首歌：order.mjs 加一段要求，鼓谱到了以后 songs.ts 加一行，再跑 parts.mjs，画一张 `art-<名字>`

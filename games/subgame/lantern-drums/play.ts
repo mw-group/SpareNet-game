@@ -8,12 +8,13 @@ import { GREAT, Round, type Hand, type News } from './judge';
 import { dress, plates, words } from './panel';
 import type { Saved } from './save';
 import { GILT, PAL, W } from './skin';
-import { chartOf, partOf, SONGS } from './songs';
+import { chartOf, SONGS, type Sheet } from './songs';
 import { hear } from './sounds';
 import { Lane, Place } from './stage';
 import { fill, langOf, TEXT, type Words } from './text';
 
-export interface Setup { song: number; levels: number[] }
+/** `sheets`: what each player strikes, as the platform handed it out. */
+export interface Setup { song: number; levels: number[]; sheets: Sheet[] }
 /** Seconds from the far end of the rope to the ring, for the three speeds, and what each difficulty makes of it. */
 const TRAVEL = [2.6, 2.1, 1.6], QUICKER = [1.1, 1, 0.88];
 const HANDS: Hand[] = ['L', 'R'];
@@ -115,7 +116,7 @@ export class Play {
     this.fire = dress(ctx);
     this.lane = new Lane(ctx, setup.levels.length);
     this.fire.emitter(AIR, { x: 0, y: -40, rate: 2, layer: 1 });
-    this.rounds = setup.levels.map((l) => new Round(chartOf(song, l), l));
+    this.rounds = setup.levels.map((l, i) => new Round(chartOf(setup.sheets[i]), l));
     const names = (i: number): string[] => (device === 'touch' ? [w.tap, w.tap] : device === 'pad' ? (i ? ['X', 'A'] : ['X', 'B']) : duo ? [['D', 'F'], ['J', 'K']][i] : ['F', 'J']);
     this.boards = this.rounds.map((r, i) => new Board(ctx, w, r, new Place(ctx, this.fire, duo ? (i ? half : -half) : 0, half, r, TRAVEL[saved.speed] * QUICKER[r.level], this.lane.garland), half, duo || saved.played < 3 ? names(i) : null));
     if (duo) ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: 3, height: 540, color: '#ffd25760' }, layer: 1 });
@@ -179,7 +180,7 @@ export class Play {
       if (rolls.some((r) => soon(r.t))) once('roll', w.roll);
       else if (notes.some((n) => n.hand === 'B' && soon(n.t))) once('gold', w.gold);
     });
-    this.lane.update(dt, light, (Math.max(0, t) * partOf(SONGS[this.setup.song]).bpm) / 60);
+    this.lane.update(dt, light, (Math.max(0, t) * this.setup.sheets[0].bpm) / 60);
   }
 
   /** Without its song there is nothing to play: say so instead of ending with nothing. */
@@ -196,7 +197,7 @@ export class Play {
     const n = await this.ctx.ui.dialog({ title: this.w.pause, buttons: [this.w.resume, this.w.restart, SONGS.length > 1 ? this.w.songs : this.w.change] });
     this.busy = false;
     // Two bars again: what was struck stays struck, and the hands get time to come back.
-    if (n === 0) { const p = partOf(SONGS[this.setup.song]); this.clock = this.clock.back((2 * p.beatsPerBar * 60) / p.bpm); }
+    if (n === 0) { const [p] = this.setup.sheets; this.clock = this.clock.back((2 * p.beatsPerBar * 60) / p.bpm); }
     if (n === 1) this.ctx.goto('play', this.setup);
     else if (n === 2) this.ctx.goto('songs', this.rounds.length);
   }
