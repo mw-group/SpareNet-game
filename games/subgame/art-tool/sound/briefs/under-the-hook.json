@@ -1,0 +1,193 @@
+{
+ "title": "Mind the Hook",
+ "zh": "钩子下面有人",
+ "game": "A lighthouse is built part by part with a crane. One drives, one stands on the hanging load and bolts it down. The load swings like a real pendulum.",
+ "player": "Waits, pushes gently, listens to the rope until it is quiet.",
+ "mood": "Bright, patient, a little funny. The rope can be counted with closed eyes: it goes higher and lower with every swing. When the load hangs still, the sea seems to stop too. Before the lamp is lit there is a long silence.",
+ "music": [
+  {
+   "name": "calm",
+   "seconds": 16,
+   "often": "",
+   "what": "Very calm and warm, a few single notes with long pauses. Loops without a seam.",
+   "zh": "平静的音乐"
+  },
+  {
+   "name": "sea",
+   "seconds": 10,
+   "often": "",
+   "what": "Small waves against a rock. Loops without a seam.",
+   "zh": "海"
+  },
+  {
+   "name": "gale",
+   "seconds": 7,
+   "often": "",
+   "what": "Wind over the sea, not frightening. Loops without a seam.",
+   "zh": "风"
+  },
+  {
+   "name": "creak",
+   "seconds": 4,
+   "often": "",
+   "what": "A rope under load creaks evenly; the game makes it higher and lower with the swing. Loops without a seam.",
+   "zh": "绳子"
+  },
+  {
+   "name": "motor",
+   "seconds": 3,
+   "often": "",
+   "what": "A small crane motor far above, low and soft. Loops without a seam.",
+   "zh": "吊车"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "very often",
+   "what": "A knuckle on wood",
+   "zh": "点一下"
+  },
+  {
+   "name": "no",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Two dull knocks: not possible",
+   "zh": "不行"
+  },
+  {
+   "name": "hook",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "A hook catches an iron ring",
+   "zh": "钩住"
+  },
+  {
+   "name": "ratchet",
+   "seconds": 0.1,
+   "often": "very often",
+   "what": "One click of a wrench",
+   "zh": "扳手"
+  },
+  {
+   "name": "bolt",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "A bolt sits tight, heavy; each one a little deeper",
+   "zh": "拧紧"
+  },
+  {
+   "name": "still",
+   "seconds": 1.4,
+   "often": "often",
+   "what": "The load is caught: everything becomes quiet, two soft high notes",
+   "zh": "停稳"
+  },
+  {
+   "name": "full",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "One clear small bell: one full swing is over",
+   "zh": "一个来回"
+  },
+  {
+   "name": "set",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "A heavy stone is set down",
+   "zh": "放下"
+  },
+  {
+   "name": "done",
+   "seconds": 1.6,
+   "often": "often",
+   "what": "A part stands on the tower and no tea was spilled, three warm notes",
+   "zh": "装好"
+  },
+  {
+   "name": "spill",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "A little tea splashes",
+   "zh": "茶洒了"
+  },
+  {
+   "name": "bump",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "A stone leans softly against a wall",
+   "zh": "碰到"
+  },
+  {
+   "name": "whistle",
+   "seconds": 1.0,
+   "often": "sometimes",
+   "what": "The old man whistles for help",
+   "zh": "口哨"
+  },
+  {
+   "name": "horn",
+   "seconds": 1.8,
+   "often": "sometimes",
+   "what": "A ship's horn far away: the water comes back",
+   "zh": "涨潮"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "Two bright notes",
+   "zh": "换零件"
+  },
+  {
+   "name": "storey",
+   "seconds": 3.0,
+   "often": "once a round",
+   "what": "A whole storey is done, rising and warm",
+   "zh": "一层盖好"
+  },
+  {
+   "name": "pot",
+   "seconds": 2.2,
+   "often": "sometimes",
+   "what": "Tea is poured, bells",
+   "zh": "一壶茶"
+  },
+  {
+   "name": "lever",
+   "seconds": 1.4,
+   "often": "sometimes",
+   "what": "A big iron lever falls into place",
+   "zh": "拉闸"
+  },
+  {
+   "name": "light",
+   "seconds": 7.0,
+   "often": "sometimes",
+   "what": "The lamp comes on: one tone after the other opens slowly",
+   "zh": "灯亮"
+  },
+  {
+   "name": "hey",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A short friendly call without a word: this way",
+   "zh": "喊：这边"
+  },
+  {
+   "name": "hoo",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "A falling call without a word: down",
+   "zh": "喊：放"
+  },
+  {
+   "name": "ho",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A short firm call without a word: stop",
+   "zh": "喊：停"
+  }
+ ]
+}

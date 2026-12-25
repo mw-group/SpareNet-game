@@ -1,0 +1,2195 @@
+{
+ "style": "Clear line comic: one black outline of even width around everything, flat colours, only one step of shade, no gradients, no texture. Cream stone, deep red iron, blue green sea, sky blue, sunny yellow. Seen from the side; solid things show a little of their top and right side. Cheerful, tidy. No letters.",
+ "items": [
+  {
+   "name": "poster",
+   "file": "assets/img/poster.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "wide picture for the title: a red lattice crane arm across the top, a red steel beam hanging from it on the right with a worker in a yellow helmet standing on it and holding a cup of tea; a half built red and cream lighthouse on a rock, blue green sea, a small red boat, white clouds; the left upper half calm"
+  },
+  {
+   "name": "sea-day",
+   "file": "assets/img/sea-day.png",
+   "size": [
+    3400,
+    1240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "wide view of a flat blue green sea with a few white wave lines, a green island at the horizon, no sky (transparent above the horizon)"
+  },
+  {
+   "name": "sea-wind",
+   "file": "assets/img/sea-wind.png",
+   "size": [
+    3400,
+    1240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same sea on a grey windy day",
+   "ref": "sea-day",
+   "refUse": "same"
+  },
+  {
+   "name": "sea-dusk",
+   "file": "assets/img/sea-dusk.png",
+   "size": [
+    3400,
+    1240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same sea in the evening, violet island",
+   "ref": "sea-day",
+   "refUse": "same"
+  },
+  {
+   "name": "sea-night",
+   "file": "assets/img/sea-night.png",
+   "size": [
+    3400,
+    1240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same sea at night, dark blue",
+   "ref": "sea-day",
+   "refUse": "same"
+  },
+  {
+   "name": "cloud0",
+   "file": "assets/img/cloud0.png",
+   "size": [
+    420,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a flat white cartoon cloud with a flat lower edge"
+  },
+  {
+   "name": "cloud1",
+   "file": "assets/img/cloud1.png",
+   "size": [
+    420,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same cloud, slightly different bumps",
+   "ref": "cloud0",
+   "refUse": "same"
+  },
+  {
+   "name": "cloudn",
+   "file": "assets/img/cloudn.png",
+   "size": [
+    420,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same cloud at night, dull blue",
+   "ref": "cloud0",
+   "refUse": "same"
+  },
+  {
+   "name": "boat",
+   "file": "assets/img/boat.png",
+   "size": [
+    400,
+    180
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small red cargo boat with a white cabin and a crate, from the side"
+  },
+  {
+   "name": "gull",
+   "file": "assets/img/gull.png",
+   "size": [
+    112,
+    48
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a gull far away, one white line"
+  },
+  {
+   "name": "rock",
+   "file": "assets/img/rock.png",
+   "size": [
+    3440,
+    840
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a wide brown rock with a flat top, seen from the side, a few green bushes"
+  },
+  {
+   "name": "stage",
+   "file": "assets/img/stage.png",
+   "size": [
+    1434,
+    1440
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a long wooden platform on high wooden legs with crossed struts, seen from the side"
+  },
+  {
+   "name": "shaft",
+   "file": "assets/img/shaft.png",
+   "size": [
+    964,
+    640
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a piece of a round tower wall of cream stone courses, shaded on its right; its upper and lower edges join"
+  },
+  {
+   "name": "hoop",
+   "file": "assets/img/hoop.png",
+   "size": [
+    1041,
+    92
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a flat stone ledge, long and thin"
+  },
+  {
+   "name": "jib",
+   "file": "assets/img/jib.png",
+   "size": [
+    512,
+    116
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a piece of a red lattice crane arm; its left and right ends join"
+  },
+  {
+   "name": "mast",
+   "file": "assets/img/mast.png",
+   "size": [
+    200,
+    1280
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a piece of a red lattice crane mast; its upper and lower ends join"
+  },
+  {
+   "name": "cab-lead",
+   "file": "assets/img/cab-lead.png",
+   "size": [
+    300,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a yellow crane cab with a big window, inside a driver in an orange coat and a blue helmet"
+  },
+  {
+   "name": "cab-rivet",
+   "file": "assets/img/cab-rivet.png",
+   "size": [
+    300,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same cab, but the driver is an old man with a white beard and a red helmet",
+   "ref": "cab-lead",
+   "refUse": "same"
+  },
+  {
+   "name": "trolley",
+   "file": "assets/img/trolley.png",
+   "size": [
+    200,
+    108
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a yellow trolley with two wheels above and a pulley below"
+  },
+  {
+   "name": "hook",
+   "file": "assets/img/hook.png",
+   "size": [
+    128,
+    148
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a steel crane hook under a yellow block"
+  },
+  {
+   "name": "base",
+   "file": "assets/img/base.png",
+   "size": [
+    304,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a wide block of cream foundation stone with an iron ring, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-base",
+   "file": "assets/img/m-base.png",
+   "size": [
+    280,
+    184
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the wide block of cream foundation stone with an iron ring"
+  },
+  {
+   "name": "ok-base",
+   "file": "assets/img/ok-base.png",
+   "size": [
+    280,
+    184
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-base",
+   "refUse": "same"
+  },
+  {
+   "name": "stone",
+   "file": "assets/img/stone.png",
+   "size": [
+    234,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a block of cream wall stone, two courses, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-stone",
+   "file": "assets/img/m-stone.png",
+   "size": [
+    210,
+    184
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the block of cream wall stone"
+  },
+  {
+   "name": "ok-stone",
+   "file": "assets/img/ok-stone.png",
+   "size": [
+    210,
+    184
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-stone",
+   "refUse": "same"
+  },
+  {
+   "name": "block",
+   "file": "assets/img/block.png",
+   "size": [
+    234,
+    253
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a taller block of cream wall stone, three courses, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-block",
+   "file": "assets/img/m-block.png",
+   "size": [
+    210,
+    229
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the taller block of cream wall stone"
+  },
+  {
+   "name": "ok-block",
+   "file": "assets/img/ok-block.png",
+   "size": [
+    210,
+    229
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-block",
+   "refUse": "same"
+  },
+  {
+   "name": "floor",
+   "file": "assets/img/floor.png",
+   "size": [
+    976,
+    131
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a very long wooden floor slab, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-floor",
+   "file": "assets/img/m-floor.png",
+   "size": [
+    952,
+    107
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the very long wooden floor slab"
+  },
+  {
+   "name": "ok-floor",
+   "file": "assets/img/ok-floor.png",
+   "size": [
+    952,
+    107
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-floor",
+   "refUse": "same"
+  },
+  {
+   "name": "post",
+   "file": "assets/img/post.png",
+   "size": [
+    144,
+    362
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a tall door post of yellow stone, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-post",
+   "file": "assets/img/m-post.png",
+   "size": [
+    120,
+    338
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the tall door post of yellow stone"
+  },
+  {
+   "name": "ok-post",
+   "file": "assets/img/ok-post.png",
+   "size": [
+    120,
+    338
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-post",
+   "refUse": "same"
+  },
+  {
+   "name": "lintel",
+   "file": "assets/img/lintel.png",
+   "size": [
+    438,
+    144
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a long door lintel of yellow stone with a yellow rosette, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-lintel",
+   "file": "assets/img/m-lintel.png",
+   "size": [
+    414,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the long door lintel of yellow stone with a yellow rosette"
+  },
+  {
+   "name": "ok-lintel",
+   "file": "assets/img/ok-lintel.png",
+   "size": [
+    414,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-lintel",
+   "refUse": "same"
+  },
+  {
+   "name": "stair",
+   "file": "assets/img/stair.png",
+   "size": [
+    221,
+    195
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "three stone steps going up to the right, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-stair",
+   "file": "assets/img/m-stair.png",
+   "size": [
+    197,
+    171
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the ree stone steps going up to the right"
+  },
+  {
+   "name": "ok-stair",
+   "file": "assets/img/ok-stair.png",
+   "size": [
+    197,
+    171
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-stair",
+   "refUse": "same"
+  },
+  {
+   "name": "window",
+   "file": "assets/img/window.png",
+   "size": [
+    157,
+    253
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a narrow red window frame with glass, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-window",
+   "file": "assets/img/m-window.png",
+   "size": [
+    133,
+    229
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the narrow red window frame with glass"
+  },
+  {
+   "name": "ok-window",
+   "file": "assets/img/ok-window.png",
+   "size": [
+    133,
+    229
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-window",
+   "refUse": "same"
+  },
+  {
+   "name": "shutter",
+   "file": "assets/img/shutter.png",
+   "size": [
+    144,
+    253
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a narrow teal shutter, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-shutter",
+   "file": "assets/img/m-shutter.png",
+   "size": [
+    120,
+    229
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the narrow teal shutter"
+  },
+  {
+   "name": "ok-shutter",
+   "file": "assets/img/ok-shutter.png",
+   "size": [
+    120,
+    229
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-shutter",
+   "refUse": "same"
+  },
+  {
+   "name": "table",
+   "file": "assets/img/table.png",
+   "size": [
+    285,
+    195
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a wooden table with a cup on it, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-table",
+   "file": "assets/img/m-table.png",
+   "size": [
+    261,
+    171
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the wooden table with a cup on it"
+  },
+  {
+   "name": "ok-table",
+   "file": "assets/img/ok-table.png",
+   "size": [
+    261,
+    171
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-table",
+   "refUse": "same"
+  },
+  {
+   "name": "barrel",
+   "file": "assets/img/barrel.png",
+   "size": [
+    208,
+    234
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an orange oil barrel with a white drop on it, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-barrel",
+   "file": "assets/img/m-barrel.png",
+   "size": [
+    184,
+    210
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the  orange oil barrel with a white drop on it"
+  },
+  {
+   "name": "ok-barrel",
+   "file": "assets/img/ok-barrel.png",
+   "size": [
+    184,
+    210
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-barrel",
+   "refUse": "same"
+  },
+  {
+   "name": "plank",
+   "file": "assets/img/plank.png",
+   "size": [
+    528,
+    125
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a long wooden slab, half as long as the floor, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-plank",
+   "file": "assets/img/m-plank.png",
+   "size": [
+    504,
+    101
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the long wooden slab"
+  },
+  {
+   "name": "ok-plank",
+   "file": "assets/img/ok-plank.png",
+   "size": [
+    504,
+    101
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-plank",
+   "refUse": "same"
+  },
+  {
+   "name": "pillar",
+   "file": "assets/img/pillar.png",
+   "size": [
+    144,
+    464
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a tall red iron pillar, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-pillar",
+   "file": "assets/img/m-pillar.png",
+   "size": [
+    120,
+    440
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the tall red iron pillar"
+  },
+  {
+   "name": "ok-pillar",
+   "file": "assets/img/ok-pillar.png",
+   "size": [
+    120,
+    440
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-pillar",
+   "refUse": "same"
+  },
+  {
+   "name": "beam",
+   "file": "assets/img/beam.png",
+   "size": [
+    976,
+    144
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a very long red steel beam with rivets, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-beam",
+   "file": "assets/img/m-beam.png",
+   "size": [
+    952,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the very long red steel beam with rivets"
+  },
+  {
+   "name": "ok-beam",
+   "file": "assets/img/ok-beam.png",
+   "size": [
+    952,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-beam",
+   "refUse": "same"
+  },
+  {
+   "name": "landing",
+   "file": "assets/img/landing.png",
+   "size": [
+    298,
+    118
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a short wooden landing, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-landing",
+   "file": "assets/img/m-landing.png",
+   "size": [
+    274,
+    94
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the short wooden landing"
+  },
+  {
+   "name": "ok-landing",
+   "file": "assets/img/ok-landing.png",
+   "size": [
+    274,
+    94
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-landing",
+   "refUse": "same"
+  },
+  {
+   "name": "bed",
+   "file": "assets/img/bed.png",
+   "size": [
+    323,
+    195
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a wooden bed with a teal blanket and a white pillow, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-bed",
+   "file": "assets/img/m-bed.png",
+   "size": [
+    299,
+    171
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the wooden bed with a teal blanket and a white pillow"
+  },
+  {
+   "name": "ok-bed",
+   "file": "assets/img/ok-bed.png",
+   "size": [
+    299,
+    171
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-bed",
+   "refUse": "same"
+  },
+  {
+   "name": "oven",
+   "file": "assets/img/oven.png",
+   "size": [
+    208,
+    272
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an iron stove with a small fire, a pipe and a red kettle, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-oven",
+   "file": "assets/img/m-oven.png",
+   "size": [
+    184,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the  iron stove with a small fire"
+  },
+  {
+   "name": "ok-oven",
+   "file": "assets/img/ok-oven.png",
+   "size": [
+    184,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-oven",
+   "refUse": "same"
+  },
+  {
+   "name": "chest",
+   "file": "assets/img/chest.png",
+   "size": [
+    234,
+    195
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a wooden chest with a yellow lock, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-chest",
+   "file": "assets/img/m-chest.png",
+   "size": [
+    210,
+    171
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the wooden chest with a yellow lock"
+  },
+  {
+   "name": "ok-chest",
+   "file": "assets/img/ok-chest.png",
+   "size": [
+    210,
+    171
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-chest",
+   "refUse": "same"
+  },
+  {
+   "name": "door",
+   "file": "assets/img/door.png",
+   "size": [
+    131,
+    336
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a teal door seen nearly from its edge, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-door",
+   "file": "assets/img/m-door.png",
+   "size": [
+    107,
+    312
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the teal door seen nearly from its edge"
+  },
+  {
+   "name": "ok-door",
+   "file": "assets/img/ok-door.png",
+   "size": [
+    107,
+    312
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-door",
+   "refUse": "same"
+  },
+  {
+   "name": "lampP",
+   "file": "assets/img/lampP.png",
+   "size": [
+    157,
+    259
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a standing lamp with a red shade, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-lampP",
+   "file": "assets/img/m-lampP.png",
+   "size": [
+    133,
+    235
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the standing lamp with a red shade"
+  },
+  {
+   "name": "ok-lampP",
+   "file": "assets/img/ok-lampP.png",
+   "size": [
+    133,
+    235
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-lampP",
+   "refUse": "same"
+  },
+  {
+   "name": "ladder",
+   "file": "assets/img/ladder.png",
+   "size": [
+    170,
+    413
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an upright wooden ladder with yellow rungs, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-ladder",
+   "file": "assets/img/m-ladder.png",
+   "size": [
+    146,
+    389
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the  upright wooden ladder with yellow rungs"
+  },
+  {
+   "name": "ok-ladder",
+   "file": "assets/img/ok-ladder.png",
+   "size": [
+    146,
+    389
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-ladder",
+   "refUse": "same"
+  },
+  {
+   "name": "bracket",
+   "file": "assets/img/bracket.png",
+   "size": [
+    259,
+    195
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a red triangular iron bracket, its straight side on the left, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-bracket",
+   "file": "assets/img/m-bracket.png",
+   "size": [
+    235,
+    171
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the red triangular iron bracket"
+  },
+  {
+   "name": "ok-bracket",
+   "file": "assets/img/ok-bracket.png",
+   "size": [
+    235,
+    171
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-bracket",
+   "refUse": "same"
+  },
+  {
+   "name": "deck",
+   "file": "assets/img/deck.png",
+   "size": [
+    336,
+    118
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a grey iron grating, flat and long, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-deck",
+   "file": "assets/img/m-deck.png",
+   "size": [
+    312,
+    94
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the grey iron grating"
+  },
+  {
+   "name": "ok-deck",
+   "file": "assets/img/ok-deck.png",
+   "size": [
+    312,
+    94
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-deck",
+   "refUse": "same"
+  },
+  {
+   "name": "rail",
+   "file": "assets/img/rail.png",
+   "size": [
+    336,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a red railing with five posts, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-rail",
+   "file": "assets/img/m-rail.png",
+   "size": [
+    312,
+    184
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the red railing with five posts"
+  },
+  {
+   "name": "ok-rail",
+   "file": "assets/img/ok-rail.png",
+   "size": [
+    312,
+    184
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-rail",
+   "refUse": "same"
+  },
+  {
+   "name": "iron",
+   "file": "assets/img/iron.png",
+   "size": [
+    118,
+    413
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a thin tall red iron post with rivets, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-iron",
+   "file": "assets/img/m-iron.png",
+   "size": [
+    94,
+    389
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the thin tall red iron post with rivets"
+  },
+  {
+   "name": "ok-iron",
+   "file": "assets/img/ok-iron.png",
+   "size": [
+    94,
+    389
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-iron",
+   "refUse": "same"
+  },
+  {
+   "name": "glass",
+   "file": "assets/img/glass.png",
+   "size": [
+    272,
+    387
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a tall pane of glass in a grey frame, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-glass",
+   "file": "assets/img/m-glass.png",
+   "size": [
+    248,
+    363
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the tall pane of glass in a grey frame"
+  },
+  {
+   "name": "ok-glass",
+   "file": "assets/img/ok-glass.png",
+   "size": [
+    248,
+    363
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-glass",
+   "refUse": "same"
+  },
+  {
+   "name": "ring",
+   "file": "assets/img/ring.png",
+   "size": [
+    976,
+    131
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a very long flat red ring seen from the side with yellow bolts, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-ring",
+   "file": "assets/img/m-ring.png",
+   "size": [
+    952,
+    107
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the very long flat red ring seen from the side with yellow bolts"
+  },
+  {
+   "name": "ok-ring",
+   "file": "assets/img/ok-ring.png",
+   "size": [
+    952,
+    107
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-ring",
+   "refUse": "same"
+  },
+  {
+   "name": "lens",
+   "file": "assets/img/lens.png",
+   "size": [
+    234,
+    310
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a tall glass lens in a brass frame, curved lines in the glass, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-lens",
+   "file": "assets/img/m-lens.png",
+   "size": [
+    210,
+    286
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the tall glass lens in a brass frame"
+  },
+  {
+   "name": "ok-lens",
+   "file": "assets/img/ok-lens.png",
+   "size": [
+    210,
+    286
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-lens",
+   "refUse": "same"
+  },
+  {
+   "name": "prism",
+   "file": "assets/img/prism.png",
+   "size": [
+    234,
+    182
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a low glass prism in a brass frame, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-prism",
+   "file": "assets/img/m-prism.png",
+   "size": [
+    210,
+    158
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the low glass prism in a brass frame"
+  },
+  {
+   "name": "ok-prism",
+   "file": "assets/img/ok-prism.png",
+   "size": [
+    210,
+    158
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-prism",
+   "refUse": "same"
+  },
+  {
+   "name": "crown",
+   "file": "assets/img/crown.png",
+   "size": [
+    566,
+    182
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a wide flat brass crown of plates, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-crown",
+   "file": "assets/img/m-crown.png",
+   "size": [
+    542,
+    158
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the wide flat brass crown of plates"
+  },
+  {
+   "name": "ok-crown",
+   "file": "assets/img/ok-crown.png",
+   "size": [
+    542,
+    158
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-crown",
+   "refUse": "same"
+  },
+  {
+   "name": "dome",
+   "file": "assets/img/dome.png",
+   "size": [
+    720,
+    285
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a wide red dome with a yellow ball on top, seen from the side with a little of its top and right side"
+  },
+  {
+   "name": "m-dome",
+   "file": "assets/img/m-dome.png",
+   "size": [
+    696,
+    261
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four short yellow corner brackets with a dark outline round an empty pale yellow field in the outline of the wide red dome with a yellow ball on top"
+  },
+  {
+   "name": "ok-dome",
+   "file": "assets/img/ok-dome.png",
+   "size": [
+    696,
+    261
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same brackets, but green",
+   "ref": "m-dome",
+   "refUse": "same"
+  },
+  {
+   "name": "mate-stand",
+   "file": "assets/img/mate-stand.png",
+   "size": [
+    228,
+    288
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a young builder in a teal coat and a yellow helmet, whole figure looking to the right, stands and holds a cup of tea"
+  },
+  {
+   "name": "mate-walk",
+   "file": "assets/img/mate-walk.png",
+   "size": [
+    228,
+    288
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person: a young builder in a teal coat and a yellow helmet, walks to the right with a cup of tea",
+   "ref": "mate-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "mate-bolt",
+   "file": "assets/img/mate-bolt.png",
+   "size": [
+    228,
+    288
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person: a young builder in a teal coat and a yellow helmet, crouches and turns a big wrench",
+   "ref": "mate-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "mate-call",
+   "file": "assets/img/mate-call.png",
+   "size": [
+    228,
+    288
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person: a young builder in a teal coat and a yellow helmet, calls with one arm raised",
+   "ref": "mate-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "mate-sit",
+   "file": "assets/img/mate-sit.png",
+   "size": [
+    228,
+    288
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person: a young builder in a teal coat and a yellow helmet, sits and holds a cup of tea",
+   "ref": "mate-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "mate-cheer",
+   "file": "assets/img/mate-cheer.png",
+   "size": [
+    228,
+    288
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person: a young builder in a teal coat and a yellow helmet, cheers with both arms raised",
+   "ref": "mate-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "lead-stand",
+   "file": "assets/img/lead-stand.png",
+   "size": [
+    228,
+    288
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a young builder in an orange coat and a blue helmet, whole figure looking to the right, stands and holds a cup of tea"
+  },
+  {
+   "name": "lead-walk",
+   "file": "assets/img/lead-walk.png",
+   "size": [
+    228,
+    288
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person: a young builder in an orange coat and a blue helmet, walks to the right with a cup of tea",
+   "ref": "lead-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "lead-bolt",
+   "file": "assets/img/lead-bolt.png",
+   "size": [
+    228,
+    288
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person: a young builder in an orange coat and a blue helmet, crouches and turns a big wrench",
+   "ref": "lead-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "lead-call",
+   "file": "assets/img/lead-call.png",
+   "size": [
+    228,
+    288
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person: a young builder in an orange coat and a blue helmet, calls with one arm raised",
+   "ref": "lead-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "lead-sit",
+   "file": "assets/img/lead-sit.png",
+   "size": [
+    228,
+    288
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person: a young builder in an orange coat and a blue helmet, sits and holds a cup of tea",
+   "ref": "lead-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "lead-cheer",
+   "file": "assets/img/lead-cheer.png",
+   "size": [
+    228,
+    288
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person: a young builder in an orange coat and a blue helmet, cheers with both arms raised",
+   "ref": "lead-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "rivet-stand",
+   "file": "assets/img/rivet-stand.png",
+   "size": [
+    228,
+    288
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an old boat builder with a short white beard, a dark blue coat and a red helmet, whole figure looking to the right, stands and holds a cup of tea"
+  },
+  {
+   "name": "rivet-walk",
+   "file": "assets/img/rivet-walk.png",
+   "size": [
+    228,
+    288
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person: an old boat builder with a short white beard, a dark blue coat and a red helmet, walks to the right with a cup of tea",
+   "ref": "rivet-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "rivet-bolt",
+   "file": "assets/img/rivet-bolt.png",
+   "size": [
+    228,
+    288
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person: an old boat builder with a short white beard, a dark blue coat and a red helmet, crouches and turns a big wrench",
+   "ref": "rivet-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "rivet-call",
+   "file": "assets/img/rivet-call.png",
+   "size": [
+    228,
+    288
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person: an old boat builder with a short white beard, a dark blue coat and a red helmet, calls with one arm raised",
+   "ref": "rivet-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "rivet-sit",
+   "file": "assets/img/rivet-sit.png",
+   "size": [
+    228,
+    288
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person: an old boat builder with a short white beard, a dark blue coat and a red helmet, sits and holds a cup of tea",
+   "ref": "rivet-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "rivet-cheer",
+   "file": "assets/img/rivet-cheer.png",
+   "size": [
+    228,
+    288
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person: an old boat builder with a short white beard, a dark blue coat and a red helmet, cheers with both arms raised",
+   "ref": "rivet-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "marda-stand",
+   "file": "assets/img/marda-stand.png",
+   "size": [
+    228,
+    288
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "the forewoman in a red coat, brown hair in a bun, whole figure looking to the right, stands and holds a cup of tea"
+  },
+  {
+   "name": "marda-sit",
+   "file": "assets/img/marda-sit.png",
+   "size": [
+    228,
+    288
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person: the forewoman in a red coat, brown hair in a bun, sits and holds a cup of tea",
+   "ref": "marda-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "face-rivet",
+   "file": "assets/img/face-rivet.png",
+   "size": [
+    240,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "round portrait: an old boat builder with a short white beard, a dark blue coat and a red helmet",
+   "ref": "rivet-stand",
+   "refUse": "cast"
+  },
+  {
+   "name": "face-marda",
+   "file": "assets/img/face-marda.png",
+   "size": [
+    240,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "round portrait: the forewoman in a red coat, brown hair in a bun",
+   "ref": "marda-stand",
+   "refUse": "cast"
+  },
+  {
+   "name": "g-kettle",
+   "file": "assets/img/g-kettle.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a red kettle"
+  },
+  {
+   "name": "g-books",
+   "file": "assets/img/g-books.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "three books in a pile"
+  },
+  {
+   "name": "g-cloak",
+   "file": "assets/img/g-cloak.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a yellow raincoat"
+  },
+  {
+   "name": "g-cat",
+   "file": "assets/img/g-cat.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a sitting ginger cat"
+  },
+  {
+   "name": "g-chair",
+   "file": "assets/img/g-chair.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a wicker chair with a yellow seat"
+  },
+  {
+   "name": "g-lantern",
+   "file": "assets/img/g-lantern.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a red and yellow hand lamp"
+  },
+  {
+   "name": "g-clock",
+   "file": "assets/img/g-clock.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a wooden wall clock"
+  },
+  {
+   "name": "g-tomato",
+   "file": "assets/img/g-tomato.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a tomato plant in a pot"
+  },
+  {
+   "name": "g-guitar",
+   "file": "assets/img/g-guitar.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small guitar"
+  },
+  {
+   "name": "g-scope",
+   "file": "assets/img/g-scope.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a telescope on three legs"
+  },
+  {
+   "name": "g-fish",
+   "file": "assets/img/g-fish.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a goldfish in a bowl"
+  },
+  {
+   "name": "g-cake",
+   "file": "assets/img/g-cake.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a white cake with three candles"
+  },
+  {
+   "name": "say-left",
+   "file": "assets/img/say-left.png",
+   "size": [
+    240,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a thick yellow arrow to the left with a dark outline"
+  },
+  {
+   "name": "say-right",
+   "file": "assets/img/say-right.png",
+   "size": [
+    240,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same arrow, pointing to the right",
+   "ref": "say-left",
+   "refUse": "same"
+  },
+  {
+   "name": "say-up",
+   "file": "assets/img/say-up.png",
+   "size": [
+    240,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same arrow, pointing up",
+   "ref": "say-left",
+   "refUse": "same"
+  },
+  {
+   "name": "say-down",
+   "file": "assets/img/say-down.png",
+   "size": [
+    240,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same arrow, pointing down",
+   "ref": "say-left",
+   "refUse": "same"
+  },
+  {
+   "name": "say-stop",
+   "file": "assets/img/say-stop.png",
+   "size": [
+    240,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a red eight-sided stop sign with a white bar, no letters"
+  },
+  {
+   "name": "say-bolt",
+   "file": "assets/img/say-bolt.png",
+   "size": [
+    240,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a grey wrench, slanting"
+  },
+  {
+   "name": "ring0",
+   "file": "assets/img/ring0.png",
+   "size": [
+    240,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an empty white ring with a dark outline"
+  },
+  {
+   "name": "ring1",
+   "file": "assets/img/ring1.png",
+   "size": [
+    240,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ring, 1 twelfths of it filled with orange clockwise from the top",
+   "ref": "ring0",
+   "refUse": "same"
+  },
+  {
+   "name": "ring2",
+   "file": "assets/img/ring2.png",
+   "size": [
+    240,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ring, 2 twelfths of it filled with orange clockwise from the top",
+   "ref": "ring0",
+   "refUse": "same"
+  },
+  {
+   "name": "ring3",
+   "file": "assets/img/ring3.png",
+   "size": [
+    240,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ring, 3 twelfths of it filled with orange clockwise from the top",
+   "ref": "ring0",
+   "refUse": "same"
+  },
+  {
+   "name": "ring4",
+   "file": "assets/img/ring4.png",
+   "size": [
+    240,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ring, 4 twelfths of it filled with orange clockwise from the top",
+   "ref": "ring0",
+   "refUse": "same"
+  },
+  {
+   "name": "ring5",
+   "file": "assets/img/ring5.png",
+   "size": [
+    240,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ring, 5 twelfths of it filled with orange clockwise from the top",
+   "ref": "ring0",
+   "refUse": "same"
+  },
+  {
+   "name": "ring6",
+   "file": "assets/img/ring6.png",
+   "size": [
+    240,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ring, 6 twelfths of it filled with orange clockwise from the top",
+   "ref": "ring0",
+   "refUse": "same"
+  },
+  {
+   "name": "ring7",
+   "file": "assets/img/ring7.png",
+   "size": [
+    240,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ring, 7 twelfths of it filled with orange clockwise from the top",
+   "ref": "ring0",
+   "refUse": "same"
+  },
+  {
+   "name": "ring8",
+   "file": "assets/img/ring8.png",
+   "size": [
+    240,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ring, 8 twelfths of it filled with orange clockwise from the top",
+   "ref": "ring0",
+   "refUse": "same"
+  },
+  {
+   "name": "ring9",
+   "file": "assets/img/ring9.png",
+   "size": [
+    240,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ring, 9 twelfths of it filled with orange clockwise from the top",
+   "ref": "ring0",
+   "refUse": "same"
+  },
+  {
+   "name": "ring10",
+   "file": "assets/img/ring10.png",
+   "size": [
+    240,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ring, 10 twelfths of it filled with orange clockwise from the top",
+   "ref": "ring0",
+   "refUse": "same"
+  },
+  {
+   "name": "ring11",
+   "file": "assets/img/ring11.png",
+   "size": [
+    240,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ring, 11 twelfths of it filled with orange clockwise from the top",
+   "ref": "ring0",
+   "refUse": "same"
+  },
+  {
+   "name": "ring12",
+   "file": "assets/img/ring12.png",
+   "size": [
+    240,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ring, 12 twelfths of it filled with green clockwise from the top",
+   "ref": "ring0",
+   "refUse": "same"
+  },
+  {
+   "name": "bolt0",
+   "file": "assets/img/bolt0.png",
+   "size": [
+    48,
+    48
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small white bolt head from above"
+  },
+  {
+   "name": "tea",
+   "file": "assets/img/tea.png",
+   "size": [
+    112,
+    104
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a white cup with tea"
+  },
+  {
+   "name": "coin",
+   "file": "assets/img/coin.png",
+   "size": [
+    112,
+    112
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a gold coin without letters"
+  },
+  {
+   "name": "tick",
+   "file": "assets/img/tick.png",
+   "size": [
+    112,
+    112
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a green tick with a dark outline"
+  },
+  {
+   "name": "lock",
+   "file": "assets/img/lock.png",
+   "size": [
+    112,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a yellow padlock"
+  },
+  {
+   "name": "winch",
+   "file": "assets/img/winch.png",
+   "size": [
+    220,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a rope drum on an iron foot"
+  },
+  {
+   "name": "wrench",
+   "file": "assets/img/wrench.png",
+   "size": [
+    220,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a big grey wrench"
+  },
+  {
+   "name": "cart",
+   "file": "assets/img/cart.png",
+   "size": [
+    220,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a yellow trolley under a dark rail"
+  },
+  {
+   "name": "knob",
+   "file": "assets/img/knob.png",
+   "size": [
+    180,
+    180
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a round red knob with two small white arrows to the left and right"
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    168,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a white pointing hand, one finger up"
+  },
+  {
+   "name": "stop",
+   "file": "assets/img/stop.png",
+   "size": [
+    52,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a narrow yellow arrow pointing up"
+  },
+  {
+   "name": "corner",
+   "file": "assets/img/corner.png",
+   "size": [
+    80,
+    80
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small yellow disc"
+  },
+  {
+   "name": "foam",
+   "file": "assets/img/foam.png",
+   "size": [
+    400,
+    80
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a strip of white foam"
+  },
+  {
+   "name": "dark",
+   "file": "assets/img/dark.png",
+   "size": [
+    1360,
+    1360
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "night: a clear round hole in the middle, two steps of dark blue around it"
+  },
+  {
+   "name": "ray",
+   "file": "assets/img/ray.png",
+   "size": [
+    1800,
+    600
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a beam of light spreading to the right from one point, two pale yellow tones"
+  },
+  {
+   "name": "lever",
+   "file": "assets/img/lever.png",
+   "size": [
+    120,
+    480
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a lever: an iron rod with a red ball at its upper end, the lower half of the picture empty"
+  },
+  {
+   "name": "socket",
+   "file": "assets/img/socket.png",
+   "size": [
+    200,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "the iron foot of a lever"
+  },
+  {
+   "name": "bolt1",
+   "file": "assets/img/bolt1.png",
+   "size": [
+    48,
+    48
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same bolt, green: tightened",
+   "ref": "bolt0",
+   "refUse": "same"
+  },
+  {
+   "name": "spilt",
+   "file": "assets/img/spilt.png",
+   "size": [
+    112,
+    104
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same cup, empty, a small puddle under it",
+   "ref": "tea",
+   "refUse": "same"
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    1280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a worker in a yellow helmet stands on a red steel beam that hangs from a crane hook and calmly holds a full cup of tea; far below a half built red and cream lighthouse on a rock, blue green sea, a small red boat"
+  }
+ ]
+}
