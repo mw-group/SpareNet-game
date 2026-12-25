@@ -31,6 +31,11 @@ const SILENCE = 2500;
 
 const NONE: AdsDriver = { break: async () => {}, reward: async () => false, rewardReady: false };
 
+// The page the game runs in says so when the player is a subscriber: no ad is shown, and a reward that an ad
+// would have earned is given without one. The game asks at its start ('ads_ask') and the page answers ('ads_off').
+let off = false;
+export function adsOff(on: boolean): void { off = on; }
+
 /** `hold(true)` must stop and silence the game while an ad covers it; `hold(false)` lets it go on. */
 export function createAds(hold: (on: boolean) => void): AdsDriver {
   if (typeof window === 'undefined' || typeof document === 'undefined') return NONE;
@@ -40,9 +45,9 @@ export function createAds(hold: (on: boolean) => void): AdsDriver {
     if (c.ads?.provider === 'adsense' && /^ca-pub-\d{6,20}$/.test(c.ads.client ?? '')) driver = adsense(c.ads, hold);
   });
   return {
-    break: () => driver.break(),
-    reward: () => driver.reward(),
-    get rewardReady() { return driver.rewardReady; },
+    break: () => (off ? Promise.resolve() : driver.break()),
+    reward: () => (off ? Promise.resolve(true) : driver.reward()),
+    get rewardReady() { return off || driver.rewardReady; },
   };
 }
 

@@ -15,6 +15,7 @@ import { parseGlb, type GlbModel } from './glb';
 import { Controls } from './controls';
 import { Loops } from './loops';
 import { canVibrate, vibrate } from './vibrate';
+import { adsOff } from './ads';
 import { createPlatform } from './platform';
 import { Analytics } from './analytics';
 import { Gate } from './gate';
@@ -889,9 +890,12 @@ export class Runtime {
   private bindHost() {
     if (typeof window === 'undefined') return;
     let pausedBefore = false;
+    // Whether advertising is off for this player is asked once; a page that does not know the question stays silent.
+    try { if (window.parent !== window) window.parent.postMessage({ mw: 'ads_ask' }, '*'); } catch { /* not embedded */ }
     window.addEventListener('message', (e: MessageEvent) => {
       if (e.source !== window.parent || typeof e.data !== 'object' || !e.data) return;
       const type = (e.data as { mw?: unknown }).mw;
+      if (type === 'ads_off') { adsOff(!!(e.data as { on?: unknown }).on); return; }
       if (type === 'controls_edit') {
         const on = !!(e.data as { on?: unknown }).on;
         if (on === this.controls.editing) return;

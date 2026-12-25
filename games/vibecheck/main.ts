@@ -11,6 +11,7 @@ export default defineGame({
   actions: {
     shake: { kind: 'button', label: 'Shake', keys: ['KeyV'] },
     hard: { kind: 'button', label: 'Shake hard', keys: ['KeyB'] },
+    prize: { kind: 'button', label: 'Reward', keys: ['KeyR'] },
   },
   start: 'play',
   scenes: {
@@ -19,6 +20,8 @@ export default defineGame({
       enter() { say('ready', {}); },
       update(ctx) {
         if (ctx.input.pressed('shake')) { ctx.input.vibrate('medium'); say('asked', { strength: 'medium' }); }
+        // Advertising: with no provider a reward is refused, unless the page said that ads are off for this player.
+        if (ctx.input.pressed('prize')) { const ready = ctx.platform.ads.rewardReady; void ctx.platform.ads.reward().then((got) => say('reward', { ready, got })); }
         if (ctx.input.pressed('hard')) { ctx.input.vibrate('heavy'); say('asked', { strength: 'heavy' }); }
       },
     },
