@@ -21,7 +21,7 @@ const ROCK = { look: 'cliff', t: 0.8 }, THICK = { thick: 1 };
   // Sides: 0 south-east, 1 east, 2 north-east, 3 north, 4 north-west, 5 west, 6 south-west, 7 south.
   ring.forEach(([x, z], i) => {
     const [X, Z] = ring[(i + 1) % 8], long = Math.hypot(X - x, Z - z);
-    wall(x, z, X, Z, y, i <= 2 ? 33.6 : 9.8, { ...ROCK, gaps: i === 5 ? [[long / 2 - 1, long / 2 + 1, 2.6]] : [] });
+    wall(x, z, X, Z, y, i <= 2 ? 33.6 : 9.8, { ...ROCK, gaps: i === 5 ? [[long / 2 - 1, long / 2 + 1, 3]] : [] });
     if (i > 2) low(x, z, X, Z, 0, { gaps: i === 3 ? [[long / 2 - 0.9, long / 2 + 0.9]] : [] });
   });
   // The rim one comes out on: north, west, and the two corners.
@@ -32,8 +32,8 @@ const ROCK = { look: 'cliff', t: 0.8 }, THICK = { thick: 1 };
   t.ladder('pitsteps', [cx, y, -102.4], [cx, 0, -100.6], 0);
   t.ladder('footholes', [cx, 0, -99], [cx, 24, -96.7], 0, { first: 'high' });
   // The low door in the west wall: opens only from the field of fallen things.
-  pad(-24, -113.6, -14.5, -110.4, y, 'mud', THICK); walls(-24, -113.6, -14.5, -110.4, y, 3, { look: 'cliff', gaps: { e: false } }); pad(-24, -113.8, -14.9, -110.2, y + 3.4, 'roof');
-  t.door('pitdoor', -14.5, -113, -14.5, -111, y, 2.6, [-17, y, -112]);
+  pad(-24, -113.5, -14.5, -110.5, y, 'mud', THICK); walls(-24, -113.5, -14.5, -110.5, y, 3.4, { look: 'cliff', gaps: { e: false } }); pad(-24, -113.8, -14.9, -110.2, y + 3.4, 'roof');
+  t.door('pitdoor', -14.5, -113, -14.5, -111, y, 3, [-17, y, -112]);
   foe('pit-1', 'tethered', 0, y, -117, 160, { pose: 'kneel' });
   t.start(cx, y, cz, 0);
   item('hook', 'hook', 3.6, y, -108);
@@ -57,7 +57,7 @@ wall(-20, -159.9, -17, -159.9, 0, 1.7, ROCK); wall(-11, -159.9, 8, -159.9, 0, 1.
 for (const x of [-17, -11, 8, 14]) wall(x, -160, x, -156, 0, 1.6, { t: 0.4, look: 'low' });
 pad(-20, -160, -17, -156, 0, 'stone', THICK); pad(-11, -160, 8, -156, 0, 'stone', THICK); pad(14, -160, 22, -156, 0, 'stone', THICK);
 pad(-22, -190, 22, -160, 2, 'stone', THICK); low(-11, -160, 8, -160, 2); low(14, -160, 22, -160, 2); low(-22, -160, -17, -160, 2);
-wall(22, -190, 22, -152, 0, 9, ROCK); wall(-22, -190, -22, -160, 2, 1.1, { t: 0.4, look: 'low', gaps: [[4, 7.2]] });
+wall(22, -190, 22, -152, 0, 9, ROCK); wall(-22, -190, -22, -160, 2, 1.1, { t: 0.4, look: 'low', gaps: [[4, 7]] });
 block(-5, -184, -2.4, -172, 2, 3.2); block(-8, -173, -5, -170, 2, 2); block(-2.4, -178, 0, -174, 2, 1.8); block(-17, -169, -14, -166, 2, 2.4); block(2.4, -168, 5, -164, 2, 2.2);
 // The shed: dark, and somebody long-armed in it.
 pad(11, -188, 21.6, -175, 6, 'roof'); for (const [x, z] of [[11.4, -175.4], [11.4, -187.4]]) block(x - 0.3, z - 0.3, x + 0.3, z + 0.3, 2, 3.6, 'pillar'); wall(11, -188, 21.6, -188, 2, 3.6); wall(16, -175.2, 21.6, -175.2, 2, 3.6); block(18.6, -179, 21.2, -176, 2, 1.4); block(14, -187.4, 17, -185.4, 2, 1);
@@ -70,9 +70,9 @@ item('crumbs-1', 'crumb', -20.4, 2, -162, { count: 3 }); item('slip-baker', 'sli
 sign('look-crates', -6.4, 2, -174.2, 180); sign('board-hall', -9, 2, -188.8, 0); sign('board-bearers', -20.8, 2, -181.4, 90);
 
 // ───── Side way A: down to the cellar where the lead was counted.
-slope(-38, -186, -22, -182.8, -4, 2, 'e', 'steps', THICK); for (const z of [-186, -182.8]) wall(-38, z, -22.2, z, -4, 9);
+slope(-38, -186, -22, -183, -4, 2, 'e', 'steps', THICK); for (const z of [-186, -183]) wall(-38, z, -22.2, z, -4, 9);
 pad(-54, -188, -38, -170, -4, 'stone', THICK);
-walls(-54, -188, -38, -170, -4, 4.4, { gaps: { e: [[-186, -182.8, 3.4]], s: [[-50, -46.8, 3.4]], w: [[-180.6, -177.4, 3.4]] } });
+walls(-54, -188, -38, -170, -4, 4.4, { gaps: { e: [[-186, -183, 3]], s: [[-50, -47, 3]], w: [[-180.5, -177.5, 3]] } });
 pad(-54.2, -188.2, -37.8, -169.8, 0.8, 'roof');
 for (const [x, z] of [[-49, -182], [-49, -175], [-43, -175]]) block(x - 0.6, z - 0.6, x + 0.6, z + 0.6, -4, 4.4, 'pillar');
 block(-45, -187.4, -41, -186.6, -4, 1, 'crate'); block(-53.4, -176.6, -52, -172.6, -4, 1.2, 'crate'); block(-42, -180, -40.6, -177, -4, 1.2, 'crate');
@@ -80,20 +80,20 @@ foe('cellar-1', 'leadback', -46, -4, -172, 120, { once: true });
 foe('cellar-2', 'tethered', -52, -4, -185, 60);
 item('maul', 'maul', -39.4, -4, -171.4); item('rivet-1', 'rivet', -52.6, -4, -171.4); item('bearer-terms', 'bearer-terms', -39.2, -4, -180);
 // The first thing that wants weight: a hoist that goes down only under a laden body. Below lies nothing one needs.
-pad(-58, -180.6, -54, -177.4, -4, 'planks', { thick: 0.3 }); wall(-58, -177.4, -54, -177.4, -4, 4.4); wall(-58, -180.6, -54, -180.6, -4, 4.4); wall(-58, -180.6, -58, -177.4, -4, 4.4); pad(-58.2, -180.8, -54.3, -177.2, 0.8, 'roof');
+pad(-58, -180.5, -54, -177.5, -4, 'planks', { thick: 0.3 }); wall(-58, -177.5, -54, -177.5, -4, 4.4); wall(-58, -180.5, -54, -180.6, -4, 4.4); wall(-58, -180.5, -58, -177.5, -4, 4.4); pad(-58.2, -180.8, -54.3, -177.2, 0.8, 'roof');
 pad(-62, -184, -54, -174, -12, 'mud', THICK); walls(-62, -184, -54, -174, -12, 7.6, { look: 'cliff', t: 0.8 });
 t.lift('hoist', [-56, -12, -179], [-56, -4, -179], 90, { needs: 2 });
 item('plate-body', 'plate-body', -60.4, -12, -175.6); item('ankle-stone', 'ankle-stone', -60.6, -12, -182.6); sign('board-lift', -53.2, -4, -181.8, 90);
 // On from the cellar: a passage under the hall's west side, and a door that only opens from here.
-pad(-50, -206, -46.8, -188, -4, 'stone', THICK); wall(-50, -206, -50, -188, -4, 4); wall(-46.8, -202.8, -46.8, -188, -4, 4); wall(-50, -206, -46.8, -206, -4, 4); pad(-50.2, -206.2, -46.6, -188.3, 0, 'roof');
-slope(-46.8, -206, -30, -202.8, -4, 2, 'e', 'steps', THICK); for (const z of [-206, -202.8]) wall(-46.8, z, -30, z, -4, 9.8);
-pad(-30, -206, -24, -202.8, 2, 'stone', THICK); for (const z of [-206, -202.8]) wall(-30, z, -24.4, z, 2, 3.8); pad(-30.2, -206.2, -24.5, -202.6, 6.2, 'roof');
+pad(-50, -206, -47, -188, -4, 'stone', THICK); wall(-50, -206, -50, -188, -4, 4); wall(-47, -203, -47, -188, -4, 4); wall(-50, -206, -47, -206, -4, 4); pad(-50.2, -206.2, -46.6, -188.3, 0, 'roof');
+slope(-47, -206, -30, -203, -4, 2, 'e', 'steps', THICK); for (const z of [-206, -203]) wall(-47, z, -30, z, -4, 9.8);
+pad(-30, -206, -24, -203, 2, 'stone', THICK); for (const z of [-206, -203]) wall(-30, z, -24.4, z, 2, 3.8); pad(-30.2, -206.2, -24.5, -202.6, 6.2, 'roof');
 foe('cellar-3', 'hookarm', -48.4, -4, -204, 0);
-t.door('cellardoor', -24, -205.6, -24, -203.2, 2, 2.8, [-26, 2, -204.4]);
+t.door('cellardoor', -24, -205.5, -24, -203.5, 2, 3, [-26, 2, -204.4]);
 
 // ───── 4. The weighing hall. The great pan stands in the only light.
 pad(-24, -226, 16, -190, 2, 'tiles', THICK);
-walls(-24, -226, 16, -190, 2, 12, { t: 0.8, gaps: { n: [[-6.4, -1.6, 5]], w: [[-205.6, -203.2, 2.8], [-216.4, -213.6, 3]], e: [[-206, -202.8, 9.6]] } });
+walls(-24, -226, 16, -190, 2, 12, { t: 0.8, gaps: { n: [[-6, -2, 5]], w: [[-205.5, -203.5, 3], [-216.5, -213.5, 3]], e: [[-206, -203, 9]] } });
 pad(-24.4, -226.4, 16.4, -213, 14.4, 'roof'); pad(-24.4, -203, 16.4, -189.6, 14.4, 'roof'); pad(-24.4, -213, -9, -203, 14.4, 'roof'); pad(1, -213, 16.4, -203, 14.4, 'roof');
 pad(-8, -212, 0, -204, 2.3, 'pan', { thick: 0.29 });
 for (const [x, z] of [[-14, -198], [6, -198], [-14, -218], [6, -218]]) block(x - 0.8, z - 0.8, x + 0.8, z + 0.8, 2, 12, 'pillar');
@@ -103,7 +103,7 @@ foe('hall-2', 'tethered', 3, 2, -194.6, 250, { pose: 'sit' });
 foe('hall-3', 'hookarm', 8.4, 2, -219, 330);
 foe('hall-4', 'tethered', -17.5, 2, -199.5, 60);
 item('pole', 'pole', -4, 2.3, -209.6);
-sign('board-scale', -9, 2, -202.8, 0); sign('look-receipts', -11, 2, -207); sign('look-pan', 14.4, 2, -224.4);
+sign('board-scale', -9, 2, -203, 0); sign('look-receipts', -11, 2, -207); sign('look-pan', 14.4, 2, -224.4);
 // The counter of the one who keeps things, a small room to the west.
 pad(-34, -219, -24, -211, 2, 'wood', THICK); walls(-34, -219, -24.4, -211, 2, 4, { gaps: { e: false } }); pad(-34.2, -219.2, -24.5, -210.8, 6.4, 'roof');
 block(-30, -218.6, -29, -214.4, 2, 1.1, 'counter');
@@ -113,7 +113,7 @@ item('lid', 'lid', -26, 2, -218);
 // ───── 5. The gallery. Up the south wall, then north; the rail is broken above a heap of crates.
 slope(-18, -225.6, -2, -222, 2, 8, 'e', 'steps', { thick: 0.6 }); rail(-18, -222, -2, -222, 2, 8);
 pad(-2, -225.6, 15.6, -221.6, 8, 'wood'); pad(11.6, -221.6, 15.6, -190.4, 8, 'wood'); pad(-2, -194.4, 11.6, -190.4, 8, 'wood');
-pad(15.6, -206, 16.4, -202.8, 8, 'wood'); wall(16, -206, 16, -202.8, 2, 5.4, { t: 0.8 });
+pad(15.6, -206, 16.4, -203, 8, 'wood'); wall(16, -206, 16, -203, 2, 5.4, { t: 0.8 });
 rail(-2, -221.6, 11.6, -221.6, 8, 8); rail(11.6, -221.6, 11.6, -213.6, 8, 8); rail(11.6, -210, 11.6, -194.4, 8, 8); rail(-2, -194.4, 11.6, -194.4, 8, 8); rail(-2, -194.4, -2, -190.4, 8, 8);
 pad(7.6, -214, 11.2, -209.6, 4.6, 'crate', { thick: 2.58 });
 foe('gallery-1', 'tethered', 5, 8, -223.6, 270);
