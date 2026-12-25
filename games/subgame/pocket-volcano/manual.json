@@ -1,0 +1,113 @@
+{
+ "en": {
+  "goal": "A hand-sized volcano breathes in once a minute. Choose how many breaths to let go, and on which slope, until fourteen residents have found the kind of place they like.",
+  "steps": [
+   "Hold a slope: the number climbs, and dashed blocks show what will come. Let go and that many breaths come out; the rest stays in.",
+   "1 to 8 is a burp and runs flat along the bottom. 9 to 24 bubbles and leaves steps of two. From 25 on a lump flies out and becomes an island.",
+   "The card at the top shows who is on the boat and what they want. Tap it to see where the least is missing.",
+   "From the fourth guest on, the neighbours carry one block to the next place in ten minutes, even while you are away.",
+   "The volcano goes on breathing while the game is closed, up to 40. The sea nibbles at empty edges only."
+  ],
+  "controls": [
+   {
+    "input": "Hold a slope, or the button below it",
+    "does": "Choose how much to let go; slide sideways to set the number exactly, up or down to keep it in; tap twice for everything"
+   },
+   {
+    "input": "A / D or left / right, gamepad shoulders",
+    "does": "Choose a slope"
+   },
+   {
+    "input": "Hold Space, gamepad A; left / right sets it exactly",
+    "does": "Let go that much"
+   },
+   {
+    "input": "Q / E, gamepad X / B",
+    "does": "With the barrow: carry one block left or right"
+   },
+   {
+    "input": "Up",
+    "does": "Go to the buttons at the top"
+   }
+  ],
+  "tips": [
+   "For a beach, do not wait. For an island, do not touch it.",
+   "A bath needs a dip: two sides higher than the middle.",
+   "One slope steep, one slope gentle is a good plan."
+  ]
+ },
+ "ja": {
+  "goal": "手のひらほどの小火山が、一分に一息すいこむ。どれだけ、どちらの坂へ出すかを決めて、十四人の住人に気に入る場所をつくる。",
+  "steps": [
+   "坂を押しているあいだ、数がふえ、点線でできあがりが見える。放すとその分だけ出て、残りはおなかにのこる。",
+   "1から8はげっぷで、低い所へ平らに流れる。9から24はぶくぶくで、二段の階段になる。25からは、ひとかたまりが海へ飛んで島になる。",
+   "上の札に、船で待つ人と、ほしい場所の絵が出る。押すと、あと少しの所がわかる。",
+   "四人目からは、近所の人が十分で一つ、となりへ土を運ぶ。閉じているあいだも運ぶ。",
+   "閉じていても40まで息をためる。波がかじるのは、だれも住んでいないはしだけ。"
+  ],
+  "controls": [
+   {
+    "input": "坂、または下のボタンを押しつづける",
+    "does": "出す量をえらぶ。左右にずらすと一つずつ、上下にずらすとやめる。二回たたくと全部"
+   },
+   {
+    "input": "A・D、左右の矢印、コントローラーのL・R",
+    "does": "坂をえらぶ"
+   },
+   {
+    "input": "スペース、コントローラーのAを押しつづける。左右で一つずつ",
+    "does": "その分だけ出す"
+   },
+   {
+    "input": "Q・E、コントローラーのX・B",
+    "does": "つち運びのとき、左か右へ一つ運ぶ"
+   },
+   {
+    "input": "上",
+    "does": "上のボタンへうつる"
+   }
+  ],
+  "tips": [
+   "浜辺がほしいなら、ためない。島がほしいなら、さわらない。",
+   "お風呂はくぼみ。両どなりを高くする。",
+   "片方は急に、片方はゆるやかに、がうまくいく。"
+  ]
+ },
+ "zh": {
+  "goal": "巴掌大的火山每分钟吸一口气。放几口、放哪一边由你定，直到十四位住客都找到自己喜欢的地方。",
+  "steps": [
+   "按住坡，数字往上走，虚线画出会变成什么样。松手就放这么多，剩下的还留在肚子里。",
+   "1 到 8 口是打嗝，一路流平；9 到 24 口是冒泡，留下两格一级的台阶；25 口以上飞出去一大块，变成小岛。",
+   "上面的牌子画着船上是谁、要什么地。点一下，看哪儿差得最少。",
+   "第四位客人起，街坊可以搬土：十分钟搬一块到旁边，关掉游戏也照搬。",
+   "关着的时候它照样攒气，攒到 40 口为止。海只啃没人住的边。"
+  ],
+  "controls": [
+   {
+    "input": "按住坡，或下面的按钮",
+    "does": "选放多少；左右滑一口一口地调，上下滑开就不放；连点两下全放"
+   },
+   {
+    "input": "A、D 或左右方向键，手柄 L、R",
+    "does": "选坡"
+   },
+   {
+    "input": "按住空格，手柄 A；同时按左右能细调",
+    "does": "放这么多"
+   },
+   {
+    "input": "Q、E，手柄 X、B",
+    "does": "搬土时往左或往右搬一块"
+   },
+   {
+    "input": "上",
+    "does": "到上面那排按钮"
+   }
+  ],
+  "tips": [
+   "想要沙滩就别攒，想要小岛就别碰它。",
+   "温泉要一个洼：两边都比中间高。",
+   "一边做陡，一边做缓，最省事。"
+  ]
+ }
+}

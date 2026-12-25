@@ -1,0 +1,357 @@
+{
+ "title": "Hold It, Little Volcano",
+ "game": "A volcano the size of a hand breathes in once a minute. The player decides how many breaths to let go and on which side; the shape of the island decides who comes to live there.",
+ "player": "Looks in for a minute or two, a few times a day. Wants to feel the pressure rise and the relief when it is let out.",
+ "mood": "Cosy, round, soft, a little silly. Never dangerous: a release is a relief, not a disaster.",
+ "music": [
+  {
+   "id": "sea",
+   "file": "sea.wav",
+   "seconds": 8,
+   "often": "always",
+   "what": "LOOP. Small waves come and go around a small island.",
+   "zh": "海浪",
+   "loop": true
+  },
+  {
+   "id": "day",
+   "file": "day.wav",
+   "seconds": 11,
+   "often": "always",
+   "what": "LOOP. A light, slow, rocking tune for the day, much space in it.",
+   "zh": "白天",
+   "loop": true
+  },
+  {
+   "id": "night",
+   "file": "night.wav",
+   "seconds": 14.9,
+   "often": "always",
+   "what": "LOOP. The same island at night, everybody indoors, warm windows.",
+   "zh": "夜里",
+   "loop": true
+  }
+ ],
+ "effects": [
+  {
+   "id": "breath",
+   "file": "breath.wav",
+   "seconds": 1.1,
+   "often": "often",
+   "what": "The volcano breathes in through its nose.",
+   "zh": "吸一口气"
+  },
+  {
+   "id": "tick",
+   "file": "tick.wav",
+   "seconds": 0.06,
+   "often": "very often",
+   "what": "The number goes up by one while a finger rests; played higher and higher.",
+   "zh": "数字往上走"
+  },
+  {
+   "id": "zone",
+   "file": "zone.wav",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "The amount passes into the next kind of release.",
+   "zh": "换一种放法"
+  },
+  {
+   "id": "burp1",
+   "file": "burp1.wav",
+   "seconds": 0.75,
+   "often": "often",
+   "what": "A small polite burp.",
+   "zh": "打嗝一"
+  },
+  {
+   "id": "burp2",
+   "file": "burp2.wav",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "A shorter, higher burp.",
+   "zh": "打嗝二"
+  },
+  {
+   "id": "burp3",
+   "file": "burp3.wav",
+   "seconds": 0.95,
+   "often": "often",
+   "what": "A burp in two parts.",
+   "zh": "打嗝三"
+  },
+  {
+   "id": "bubble1",
+   "file": "bubble1.wav",
+   "seconds": 1.7,
+   "often": "often",
+   "what": "Thick bubbling, like porridge.",
+   "zh": "冒泡一"
+  },
+  {
+   "id": "bubble2",
+   "file": "bubble2.wav",
+   "seconds": 1.9,
+   "often": "often",
+   "what": "Thicker and lower bubbling.",
+   "zh": "冒泡二"
+  },
+  {
+   "id": "bang",
+   "file": "bang.wav",
+   "seconds": 2,
+   "often": "sometimes",
+   "what": "One big round pop, deep and soft, friendly. No explosion.",
+   "zh": "喷发"
+  },
+  {
+   "id": "splash",
+   "file": "splash.wav",
+   "seconds": 1.5,
+   "often": "sometimes",
+   "what": "A big lump lands in the sea.",
+   "zh": "落水"
+  },
+  {
+   "id": "thud",
+   "file": "thud.wav",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "A big lump lands on land.",
+   "zh": "落地"
+  },
+  {
+   "id": "plop",
+   "file": "plop.wav",
+   "seconds": 0.14,
+   "often": "very often",
+   "what": "A drop of soft lava stops.",
+   "zh": "落定"
+  },
+  {
+   "id": "sigh",
+   "file": "sigh.wav",
+   "seconds": 1.3,
+   "often": "often",
+   "what": "A long comfortable sigh.",
+   "zh": "舒一口气"
+  },
+  {
+   "id": "hop",
+   "file": "hop.wav",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "Somebody jumps to a new place.",
+   "zh": "跳过去"
+  },
+  {
+   "id": "come",
+   "file": "come.wav",
+   "seconds": 1.9,
+   "often": "sometimes",
+   "what": "A new resident has moved in. Warm.",
+   "zh": "住下了"
+  },
+  {
+   "id": "pair",
+   "file": "pair.wav",
+   "seconds": 1.5,
+   "often": "sometimes",
+   "what": "Two neighbours do something together.",
+   "zh": "街坊"
+  },
+  {
+   "id": "lost",
+   "file": "lost.wav",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "A place is gone, somebody goes back to the boat. Mild.",
+   "zh": "地方没了"
+  },
+  {
+   "id": "full",
+   "file": "full.wav",
+   "seconds": 3.2,
+   "often": "rare",
+   "what": "Everybody is there, or a line is copied exactly.",
+   "zh": "住满"
+  },
+  {
+   "id": "bell",
+   "file": "bell.wav",
+   "seconds": 1.4,
+   "often": "sometimes",
+   "what": "The bell of the boat.",
+   "zh": "船铃"
+  },
+  {
+   "id": "bite",
+   "file": "bite.wav",
+   "seconds": 0.7,
+   "often": "sometimes",
+   "what": "The sea nibbles off a piece.",
+   "zh": "海啃一口"
+  },
+  {
+   "id": "dig",
+   "file": "dig.wav",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "A block is loaded and tipped out.",
+   "zh": "搬土"
+  },
+  {
+   "id": "lamp",
+   "file": "lamp.wav",
+   "seconds": 0.8,
+   "often": "rare",
+   "what": "A lamp is lit.",
+   "zh": "点灯"
+  },
+  {
+   "id": "r0",
+   "file": "r0.wav",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "The crab clicks its claws.",
+   "zh": "招潮蟹"
+  },
+  {
+   "id": "r1",
+   "file": "r1.wav",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "Wet kelp is shaken out.",
+   "zh": "阿婆"
+  },
+  {
+   "id": "r2",
+   "file": "r2.wav",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "The goat bleats.",
+   "zh": "山羊"
+  },
+  {
+   "id": "r3",
+   "file": "r3.wav",
+   "seconds": 1,
+   "often": "sometimes",
+   "what": "The monkey sinks into its bath.",
+   "zh": "猴子"
+  },
+  {
+   "id": "r4",
+   "file": "r4.wav",
+   "seconds": 0.9,
+   "often": "sometimes",
+   "what": "A boat bumps against the pier.",
+   "zh": "码头"
+  },
+  {
+   "id": "r5",
+   "file": "r5.wav",
+   "seconds": 0.7,
+   "often": "sometimes",
+   "what": "Two strokes of a brush.",
+   "zh": "画家"
+  },
+  {
+   "id": "r6",
+   "file": "r6.wav",
+   "seconds": 1.9,
+   "often": "sometimes",
+   "what": "The lighthouse, one low call.",
+   "zh": "灯塔"
+  },
+  {
+   "id": "r7",
+   "file": "r7.wav",
+   "seconds": 1.2,
+   "often": "sometimes",
+   "what": "Stars twinkle.",
+   "zh": "看星星"
+  },
+  {
+   "id": "r8",
+   "file": "r8.wav",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "A sweet potato is pulled out.",
+   "zh": "红薯"
+  },
+  {
+   "id": "r9",
+   "file": "r9.wav",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "Terns quarrel.",
+   "zh": "燕鸥"
+  },
+  {
+   "id": "r10",
+   "file": "r10.wav",
+   "seconds": 0.9,
+   "often": "sometimes",
+   "what": "A kite goes up.",
+   "zh": "风筝"
+  },
+  {
+   "id": "r11",
+   "file": "r11.wav",
+   "seconds": 1.6,
+   "often": "sometimes",
+   "what": "The school bell.",
+   "zh": "小学"
+  },
+  {
+   "id": "r12",
+   "file": "r12.wav",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "Tea leaves are picked.",
+   "zh": "茶农"
+  },
+  {
+   "id": "r13",
+   "file": "r13.wav",
+   "seconds": 2.6,
+   "often": "sometimes",
+   "what": "A temple bell, small and long.",
+   "zh": "和尚"
+  },
+  {
+   "id": "page",
+   "file": "page.wav",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A card is turned.",
+   "zh": "翻卡片"
+  },
+  {
+   "id": "tap",
+   "file": "tap.wav",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A biscuit button is pressed.",
+   "zh": "按钮"
+  },
+  {
+   "id": "move",
+   "file": "move.wav",
+   "seconds": 0.05,
+   "often": "often",
+   "what": "The choice moves on.",
+   "zh": "移动"
+  },
+  {
+   "id": "nope",
+   "file": "nope.wav",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "That does not work.",
+   "zh": "不行"
+  }
+ ]
+}

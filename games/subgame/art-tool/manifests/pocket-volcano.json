@@ -1,0 +1,744 @@
+{
+ "style": "Everything is made in a pastry shop: sponge cake with small holes and layers of cream, glazed icing that drips, piped stars of cream, marzipan people, jam. Sea green, cream, orange and cocoa. Soft warm light from the upper left, no outlines, rounded shapes with a wet shine. Simple dot eyes and small smiles. No text, no numbers, no logo, no border.",
+ "items": [
+  {
+   "name": "k-o0",
+   "transparent": false,
+   "file": "assets/k-o0.png",
+   "size": [
+    92,
+    56
+   ],
+   "prompt": "One block of a layer cake, cut surface seen from the front: dark cocoa sponge, the oldest layer, a thin line of cream at the bottom. Repeats seamlessly from left to right. Cut 1 of 3. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-o1",
+   "transparent": false,
+   "file": "assets/k-o1.png",
+   "size": [
+    92,
+    56
+   ],
+   "prompt": "One block of a layer cake, cut surface seen from the front: dark cocoa sponge, the oldest layer, a thin line of cream at the bottom. Repeats seamlessly from left to right. Cut 2 of 3. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-o2",
+   "transparent": false,
+   "file": "assets/k-o2.png",
+   "size": [
+    92,
+    56
+   ],
+   "prompt": "One block of a layer cake, cut surface seen from the front: dark cocoa sponge, the oldest layer, a thin line of cream at the bottom. Repeats seamlessly from left to right. Cut 3 of 3. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-a0",
+   "transparent": false,
+   "file": "assets/k-a0.png",
+   "size": [
+    92,
+    56
+   ],
+   "prompt": "One block of a layer cake, cut surface seen from the front: pale vanilla sponge, a thin line of cream at the bottom. Repeats seamlessly from left to right. Cut 1 of 3. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-a1",
+   "transparent": false,
+   "file": "assets/k-a1.png",
+   "size": [
+    92,
+    56
+   ],
+   "prompt": "One block of a layer cake, cut surface seen from the front: pale vanilla sponge, a thin line of cream at the bottom. Repeats seamlessly from left to right. Cut 2 of 3. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-a2",
+   "transparent": false,
+   "file": "assets/k-a2.png",
+   "size": [
+    92,
+    56
+   ],
+   "prompt": "One block of a layer cake, cut surface seen from the front: pale vanilla sponge, a thin line of cream at the bottom. Repeats seamlessly from left to right. Cut 3 of 3. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-A0",
+   "transparent": false,
+   "file": "assets/k-A0.png",
+   "size": [
+    92,
+    56
+   ],
+   "prompt": "One block of a layer cake, cut surface seen from the front: lemon yellow sponge, a thin line of cream at the bottom. Repeats seamlessly from left to right. Cut 1 of 3. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-A1",
+   "transparent": false,
+   "file": "assets/k-A1.png",
+   "size": [
+    92,
+    56
+   ],
+   "prompt": "One block of a layer cake, cut surface seen from the front: lemon yellow sponge, a thin line of cream at the bottom. Repeats seamlessly from left to right. Cut 2 of 3. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-A2",
+   "transparent": false,
+   "file": "assets/k-A2.png",
+   "size": [
+    92,
+    56
+   ],
+   "prompt": "One block of a layer cake, cut surface seen from the front: lemon yellow sponge, a thin line of cream at the bottom. Repeats seamlessly from left to right. Cut 3 of 3. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-b0",
+   "transparent": false,
+   "file": "assets/k-b0.png",
+   "size": [
+    92,
+    56
+   ],
+   "prompt": "One block of a layer cake, cut surface seen from the front: orange sponge, a thin line of cream at the bottom. Repeats seamlessly from left to right. Cut 1 of 3. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-b1",
+   "transparent": false,
+   "file": "assets/k-b1.png",
+   "size": [
+    92,
+    56
+   ],
+   "prompt": "One block of a layer cake, cut surface seen from the front: orange sponge, a thin line of cream at the bottom. Repeats seamlessly from left to right. Cut 2 of 3. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-b2",
+   "transparent": false,
+   "file": "assets/k-b2.png",
+   "size": [
+    92,
+    56
+   ],
+   "prompt": "One block of a layer cake, cut surface seen from the front: orange sponge, a thin line of cream at the bottom. Repeats seamlessly from left to right. Cut 3 of 3. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-B0",
+   "transparent": false,
+   "file": "assets/k-B0.png",
+   "size": [
+    92,
+    56
+   ],
+   "prompt": "One block of a layer cake, cut surface seen from the front: deeper orange sponge, a thin line of cream at the bottom. Repeats seamlessly from left to right. Cut 1 of 3. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-B1",
+   "transparent": false,
+   "file": "assets/k-B1.png",
+   "size": [
+    92,
+    56
+   ],
+   "prompt": "One block of a layer cake, cut surface seen from the front: deeper orange sponge, a thin line of cream at the bottom. Repeats seamlessly from left to right. Cut 2 of 3. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-B2",
+   "transparent": false,
+   "file": "assets/k-B2.png",
+   "size": [
+    92,
+    56
+   ],
+   "prompt": "One block of a layer cake, cut surface seen from the front: deeper orange sponge, a thin line of cream at the bottom. Repeats seamlessly from left to right. Cut 3 of 3. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-c0",
+   "transparent": false,
+   "file": "assets/k-c0.png",
+   "size": [
+    92,
+    56
+   ],
+   "prompt": "One block of a layer cake, cut surface seen from the front: red velvet sponge with orange pieces, a thin line of cream at the bottom. Repeats seamlessly from left to right. Cut 1 of 3. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-c1",
+   "transparent": false,
+   "file": "assets/k-c1.png",
+   "size": [
+    92,
+    56
+   ],
+   "prompt": "One block of a layer cake, cut surface seen from the front: red velvet sponge with orange pieces, a thin line of cream at the bottom. Repeats seamlessly from left to right. Cut 2 of 3. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-c2",
+   "transparent": false,
+   "file": "assets/k-c2.png",
+   "size": [
+    92,
+    56
+   ],
+   "prompt": "One block of a layer cake, cut surface seen from the front: red velvet sponge with orange pieces, a thin line of cream at the bottom. Repeats seamlessly from left to right. Cut 3 of 3. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-s0",
+   "transparent": false,
+   "file": "assets/k-s0.png",
+   "size": [
+    92,
+    56
+   ],
+   "prompt": "One block of a layer cake, cut surface seen from the front: pistachio green sponge with darker pieces, a thin line of cream at the bottom. Repeats seamlessly from left to right. Cut 1 of 3. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-s1",
+   "transparent": false,
+   "file": "assets/k-s1.png",
+   "size": [
+    92,
+    56
+   ],
+   "prompt": "One block of a layer cake, cut surface seen from the front: pistachio green sponge with darker pieces, a thin line of cream at the bottom. Repeats seamlessly from left to right. Cut 2 of 3. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k-s2",
+   "transparent": false,
+   "file": "assets/k-s2.png",
+   "size": [
+    92,
+    56
+   ],
+   "prompt": "One block of a layer cake, cut surface seen from the front: pistachio green sponge with darker pieces, a thin line of cream at the bottom. Repeats seamlessly from left to right. Cut 3 of 3. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cap-sand",
+   "file": "assets/cap-sand.png",
+   "size": [
+    104,
+    64
+   ],
+   "prompt": "A strip of biscuit crumbs like sand with two sugar shells. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cap-stone",
+   "file": "assets/cap-stone.png",
+   "size": [
+    104,
+    64
+   ],
+   "prompt": "Three lumps of rock sugar in grey brown. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cap-grass",
+   "file": "assets/cap-grass.png",
+   "size": [
+    104,
+    64
+   ],
+   "prompt": "A strip of light green icing dripping down. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cap-wood",
+   "file": "assets/cap-wood.png",
+   "size": [
+    104,
+    64
+   ],
+   "prompt": "A strip of dark green icing dripping down. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cap-cloud",
+   "file": "assets/cap-cloud.png",
+   "size": [
+    104,
+    64
+   ],
+   "prompt": "A strip of whipped cream dripping down. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tree",
+   "file": "assets/tree.png",
+   "size": [
+    68,
+    96
+   ],
+   "prompt": "A small tree of piped green cream on a chocolate stem. Only this object, no people, no scenery."
+  },
+  {
+   "name": "puffs",
+   "file": "assets/puffs.png",
+   "size": [
+    104,
+    60
+   ],
+   "prompt": "Three puffs of whipped cream. Only this object, no people, no scenery."
+  },
+  {
+   "name": "jam",
+   "transparent": false,
+   "file": "assets/jam.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A surface of glowing orange jam, evenly lit, repeats in all directions. Only this object, no people, no scenery."
+  },
+  {
+   "name": "v-calm",
+   "file": "assets/v-calm.png",
+   "size": [
+    400,
+    336
+   ],
+   "prompt": "A small volcano as a soft bun with a glazed cream rim that drips and glowing orange jam in its crater; its face: calm, small smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "v-look",
+   "file": "assets/v-look.png",
+   "size": [
+    400,
+    336
+   ],
+   "prompt": "A small volcano as a soft bun with a glazed cream rim that drips and glowing orange jam in its crater; its face: looking to the side, content. Only this object, no people, no scenery."
+  },
+  {
+   "name": "v-puff",
+   "file": "assets/v-puff.png",
+   "size": [
+    400,
+    336
+   ],
+   "prompt": "A small volcano as a soft bun with a glazed cream rim that drips and glowing orange jam in its crater; its face: cheeks a little full, mouth closed. Only this object, no people, no scenery."
+  },
+  {
+   "name": "v-red",
+   "file": "assets/v-red.png",
+   "size": [
+    400,
+    336
+   ],
+   "prompt": "A small volcano as a soft bun with a glazed cream rim that drips and glowing orange jam in its crater; its face: cheeks very full, blushing, eyes wide, wavy mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "v-full",
+   "file": "assets/v-full.png",
+   "size": [
+    400,
+    336
+   ],
+   "prompt": "A small volcano as a soft bun with a glazed cream rim that drips and glowing orange jam in its crater; its face: cheeks as full as can be, red, eyes closed, still and patient. Only this object, no people, no scenery."
+  },
+  {
+   "name": "v-burp",
+   "file": "assets/v-burp.png",
+   "size": [
+    400,
+    336
+   ],
+   "prompt": "A small volcano as a soft bun with a glazed cream rim that drips and glowing orange jam in its crater; its face: small round open mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "v-bang",
+   "file": "assets/v-bang.png",
+   "size": [
+    400,
+    336
+   ],
+   "prompt": "A small volcano as a soft bun with a glazed cream rim that drips and glowing orange jam in its crater; its face: eyes closed, mouth wide open. Only this object, no people, no scenery."
+  },
+  {
+   "name": "v-sigh",
+   "file": "assets/v-sigh.png",
+   "size": [
+    400,
+    336
+   ],
+   "prompt": "A small volcano as a soft bun with a glazed cream rim that drips and glowing orange jam in its crater; its face: relieved, eyes happy, small smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sky0",
+   "transparent": false,
+   "file": "assets/sky0.png",
+   "size": [
+    640,
+    360
+   ],
+   "prompt": "A plain sky as a soft gradient: early morning, apricot to cream. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sky1",
+   "transparent": false,
+   "file": "assets/sky1.png",
+   "size": [
+    640,
+    360
+   ],
+   "prompt": "A plain sky as a soft gradient: day, sea green to cream. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sky2",
+   "transparent": false,
+   "file": "assets/sky2.png",
+   "size": [
+    640,
+    360
+   ],
+   "prompt": "A plain sky as a soft gradient: late afternoon, orange to pale yellow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sky3",
+   "transparent": false,
+   "file": "assets/sky3.png",
+   "size": [
+    640,
+    360
+   ],
+   "prompt": "A plain sky as a soft gradient: night, deep sea green, still friendly and not dark. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cloud0",
+   "file": "assets/cloud0.png",
+   "size": [
+    440,
+    200
+   ],
+   "prompt": "A cloud of whipped cream. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cloud1",
+   "file": "assets/cloud1.png",
+   "size": [
+    340,
+    160
+   ],
+   "prompt": "A cloud of whipped cream. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sun",
+   "file": "assets/sun.png",
+   "size": [
+    220,
+    220
+   ],
+   "prompt": "A slice of lemon as the sun. Only this object, no people, no scenery."
+  },
+  {
+   "name": "moon",
+   "file": "assets/moon.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A crescent moon as a pale biscuit. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hill",
+   "file": "assets/hill.png",
+   "size": [
+    1040,
+    300
+   ],
+   "prompt": "Far hills in pale sea green, one flat colour. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stand",
+   "file": "assets/stand.png",
+   "size": [
+    1280,
+    132
+   ],
+   "prompt": "The edge of a cake stand with a scalloped paper doily, repeats from left to right. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cloth",
+   "transparent": false,
+   "file": "assets/cloth.png",
+   "size": [
+    1280,
+    400
+   ],
+   "prompt": "A checked tablecloth in sea green and cream, repeats in all directions. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lava",
+   "file": "assets/lava.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A small round drop of glossy orange jam. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lump",
+   "file": "assets/lump.png",
+   "size": [
+    192,
+    180
+   ],
+   "prompt": "A big soft lump of orange dough with glowing yellow spots. Only this object, no people, no scenery."
+  },
+  {
+   "name": "yes",
+   "file": "assets/yes.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "A round yellow sugar button with a happy face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sad",
+   "file": "assets/sad.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "A round pale blue sugar button with a sad face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    152,
+    180
+   ],
+   "prompt": "A hand pointing up, cream marzipan. Only this object, no people, no scenery."
+  },
+  {
+   "name": "barrow",
+   "file": "assets/barrow.png",
+   "size": [
+    148,
+    112
+   ],
+   "prompt": "An orange wheelbarrow with three lumps of dough. Only this object, no people, no scenery."
+  },
+  {
+   "name": "boat",
+   "file": "assets/boat.png",
+   "size": [
+    340,
+    260
+   ],
+   "prompt": "A small orange rowing boat with a striped sea green awning on two posts, empty, seen from the side. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r0",
+   "file": "assets/r0.png",
+   "size": [
+    224,
+    208
+   ],
+   "prompt": "A fiddler crab, orange, with one big cream claw raised. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r1",
+   "file": "assets/r1.png",
+   "size": [
+    272,
+    208
+   ],
+   "prompt": "A granny with a dotted headscarf between two poles where kelp hangs to dry. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r2",
+   "file": "assets/r2.png",
+   "size": [
+    192,
+    208
+   ],
+   "prompt": "A round white goat with brown horns, seen from the side. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r3",
+   "file": "assets/r3.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "A monkey bathing in a brown wooden tub, a folded white cloth on its head, eyes closed. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r4",
+   "file": "assets/r4.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "A fisherman in yellow on a small wooden pier with a sea green boat beside it. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r5",
+   "file": "assets/r5.png",
+   "size": [
+    224,
+    208
+   ],
+   "prompt": "A painter with a red beret before an easel, on the canvas a small volcano. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r6",
+   "file": "assets/r6.png",
+   "size": [
+    208,
+    300
+   ],
+   "prompt": "A lighthouse with cream and orange bands, the old keeper looks out of a window. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r7",
+   "file": "assets/r7.png",
+   "size": [
+    224,
+    224
+   ],
+   "prompt": "A person in a violet nightcap beside a big telescope that points up. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r8",
+   "file": "assets/r8.png",
+   "size": [
+    272,
+    208
+   ],
+   "prompt": "A farmer with a straw hat between three rows of sweet potatoes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r9",
+   "file": "assets/r9.png",
+   "size": [
+    224,
+    208
+   ],
+   "prompt": "Six white terns with black caps, stacked on a large nest. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r10",
+   "file": "assets/r10.png",
+   "size": [
+    352,
+    300
+   ],
+   "prompt": "A child in yellow flying a kite of orange and sea green, a long tail. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r11",
+   "file": "assets/r11.png",
+   "size": [
+    280,
+    236
+   ],
+   "prompt": "A small school, cream walls, red roof, a clock and a bell, faces in the windows. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r12",
+   "file": "assets/r12.png",
+   "size": [
+    256,
+    208
+   ],
+   "prompt": "A tea farmer with a white headcloth and a basket between round tea bushes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r13",
+   "file": "assets/r13.png",
+   "size": [
+    232,
+    248
+   ],
+   "prompt": "A bald monk in orange under a small temple roof of dark sea green. Only this object, no people, no scenery."
+  },
+  {
+   "name": "w-rain",
+   "file": "assets/w-rain.png",
+   "size": [
+    148,
+    100
+   ],
+   "prompt": "A small open umbrella with orange and cream stripes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "w-sun",
+   "file": "assets/w-sun.png",
+   "size": [
+    92,
+    68
+   ],
+   "prompt": "A pair of dark sunglasses, front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "w-cloud",
+   "file": "assets/w-cloud.png",
+   "size": [
+    84,
+    80
+   ],
+   "prompt": "A steaming cup of green tea. Only this object, no people, no scenery."
+  },
+  {
+   "name": "heart",
+   "file": "assets/heart.png",
+   "size": [
+    72,
+    68
+   ],
+   "prompt": "A small glossy red heart. Only this object, no people, no scenery."
+  },
+  {
+   "name": "pin",
+   "file": "assets/pin.png",
+   "size": [
+    76,
+    88
+   ],
+   "prompt": "An orange map pin. Only this object, no people, no scenery."
+  },
+  {
+   "name": "book",
+   "file": "assets/book.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "A small orange album with a face on the cover. Only this object, no people, no scenery."
+  },
+  {
+   "name": "isle",
+   "file": "assets/isle.png",
+   "size": [
+    108,
+    100
+   ],
+   "prompt": "A tiny volcano on a sea green base. Only this object, no people, no scenery."
+  },
+  {
+   "name": "star",
+   "file": "assets/star.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A golden sugar star. Only this object, no people, no scenery."
+  },
+  {
+   "name": "star0",
+   "file": "assets/star0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A pale biscuit star. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cover",
+   "transparent": false,
+   "file": "cover.png",
+   "size": [
+    1200,
+    900
+   ],
+   "prompt": "A small volcano made like a bun, cheeks full and red, eyes closed, holding its breath, in the middle of an island that is a cut layer cake standing in a sea green sea; a goat on a cliff left, a granny with kelp, a monkey in a tub right, an orange crab at the beach raising its big claw, a slice of lemon as the sun"
+  }
+ ]
+}
