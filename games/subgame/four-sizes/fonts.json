@@ -4,8 +4,9 @@
     "to": "sign-ja.ttf"
   },
   "sign-zh": {
-    "from": "zcoolhuangyou",
-    "to": "sign-zh.ttf"
+    "from": "notosanssc",
+    "to": "sign-zh.ttf",
+    "weight": 900
   },
   "body-ja": {
     "from": "notosansjp",

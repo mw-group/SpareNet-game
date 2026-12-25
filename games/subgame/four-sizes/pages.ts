@@ -11,7 +11,7 @@ import { HIGH, PLACE, say, SIZE, THING, W } from './words';
 const maker = (ctx: Ctx, music: string): { s: Stage; L: number; k: Kept; t: (key: string, ...v: (string | number)[]) => string } => { const s = new Stage(ctx), L = s.lang; ctx.platform.mayLeave(true); ctx.audio.music(music, { volume: 0.36, fade: 1.2 }); return { s: s, L: L, k: kept(ctx), t: (key, ...v) => say(W[key], L, ...v) }; };
 
 export function titleScene(ctx: Ctx): void {
-  const { s, k, t } = maker(ctx, 'title'), on = started(ctx) && k.letter; clear(ctx, 'title'); s.pic('title', 0, 0, 0); s.print(-290, 196, t('title'), s.lang === 0 ? 104 : 128, INK, 6, 640, '#fbf8df'); s.plate('chip', -290, 66, 640, 96, 5); s.text(-290, 66, t('intro'), 28, CREAM, 6, { width: 600, max: 2 });
+  const { s, k, t } = maker(ctx, 'title'), on = started(ctx) && k.letter; clear(ctx, 'title'); s.pic('title', 0, 0, 0); s.print(-290, 196, t('title'), s.lang === 0 ? 88 : 128, INK, 6, s.lang === 0 ? 580 : 640, '#fbf8df'); s.plate('chip', -290, 66, 640, 96, 5); s.text(-290, 66, t('intro'), 28, CREAM, 6, { width: 600, max: 2 });
   s.button(-290, -60, 430, 112, t(on ? 'on' : 'start'), 6, 'start', () => ctx.goto(!k.letter ? 'letter' : k.ended ? 'end' : 'place'), { look: 'primary', size: 44, first: true }); if (on) { s.plate('chip', -290, -156, 420, 54, 5); s.print(-290, -156, t('found', k.got.length), 27, CREAM, 6, 400); }
 }
 
