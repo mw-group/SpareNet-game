@@ -1,0 +1,164 @@
+{
+ "title": "Every Kilo",
+ "game": "A mountain hut without a road. In the morning a frame is loaded, by noon it has been carried up, in the evening the guests are fed, at night the page is turned.",
+ "player": "Counts, hesitates, takes one sack less and one board more; in the evening wants everybody to have a full bowl.",
+ "mood": "High, clear, a little lonely by day; in the evening warm, crowded and friendly.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 60,
+   "what": "The hut seen from far away on a clear day: wide, quiet, inviting. Closes without a seam.",
+   "zh": "曲子"
+  },
+  {
+   "name": "day",
+   "seconds": 60,
+   "what": "Morning in the valley and the way up: steady like slow steps, much air. Closes without a seam.",
+   "zh": "曲子"
+  },
+  {
+   "name": "evening",
+   "seconds": 60,
+   "what": "A small room full of people after a long walk: warm and sociable, not loud. Closes without a seam.",
+   "zh": "曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "rain",
+   "seconds": 10,
+   "often": "loop",
+   "what": "Rain on a tin roof, heard from inside. Closes without a seam.",
+   "zh": "暴雨天、雨天"
+  },
+  {
+   "name": "put",
+   "seconds": 0.25,
+   "often": "all the time",
+   "what": "A heavy sack is set down and the straps pull tight.",
+   "zh": "放上背架"
+  },
+  {
+   "name": "lift",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A box is lifted off again.",
+   "zh": "拿下来"
+  },
+  {
+   "name": "tie",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "A rope is pulled tight and knotted.",
+   "zh": "捆好"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "Something is paid for and wrapped.",
+   "zh": "买料"
+  },
+  {
+   "name": "bell",
+   "seconds": 0.8,
+   "often": "often",
+   "what": "A small bell at a wooden door.",
+   "zh": "开门"
+  },
+  {
+   "name": "door",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "A wooden door opens, wind stays outside.",
+   "zh": "到了"
+  },
+  {
+   "name": "step",
+   "seconds": 0.2,
+   "often": "all the time",
+   "what": "One heavy boot on stone.",
+   "count": 3,
+   "zh": "走路"
+  },
+  {
+   "name": "talk",
+   "seconds": 0.5,
+   "often": "rare",
+   "what": "A man says hello without words.",
+   "count": 1,
+   "zh": "阿岳来了"
+  },
+  {
+   "name": "laugh",
+   "seconds": 1,
+   "often": "often",
+   "what": "A few people at a table laugh.",
+   "count": 3,
+   "zh": "全桌都有"
+  },
+  {
+   "name": "pour",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "Water is poured into cups.",
+   "zh": "倒水"
+  },
+  {
+   "name": "bowl",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "Bowls are set on a wooden table.",
+   "zh": "上饭"
+  },
+  {
+   "name": "cheer",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "Bottles touch each other.",
+   "zh": "开瓶"
+  },
+  {
+   "name": "page",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A page of a paper book or calendar.",
+   "zh": "翻页"
+  },
+  {
+   "name": "build",
+   "seconds": 1,
+   "often": "rare",
+   "what": "The last boards are nailed on.",
+   "zh": "修好了"
+  },
+  {
+   "name": "won",
+   "seconds": 1.5,
+   "often": "rare",
+   "what": "Something new stands; the summer is over.",
+   "zh": "立起来了"
+  },
+  {
+   "name": "night",
+   "seconds": 1,
+   "often": "often",
+   "what": "A wall clock ticks, the lamp is turned down.",
+   "zh": "熄灯"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A light touch on wood.",
+   "zh": "点"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "sometimes",
+   "what": "A dull small no.",
+   "zh": "不行"
+  }
+ ]
+}

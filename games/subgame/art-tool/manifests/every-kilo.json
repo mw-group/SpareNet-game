@@ -1,0 +1,1721 @@
+{
+ "style": "A clean technical cutaway illustration in slanted parallel projection, seen from above at thirty degrees. Flat even colours without gradients, thin dark teal outlines of one weight, one soft flat shadow falling to the lower right. Pale teal, off-white, sand, orange for every cut edge, with mustard, brick red and steel blue as small accents. No text, no dimension figures, no texture of paper.",
+ "items": [
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "prompt": "Cover picture. A small mountain hut on a slab of rock, its two near walls taken away: sand coloured wooden floor, orange door, windows, a kitchen, two storeys of bunks with red, blue, yellow and green blankets, an iron stove with a long pipe, a solar panel above the wall, a blue rain barrel, a small white toilet hut with a red roof, a cellar opened in the rock, an orange ropeway tower at the left. In the lower right a person in a wide yellow straw hat and a red shirt walks with a tall stack of boxes on the back. Pale teal squared background, the top quarter stays empty for a title.",
+   "transparent": false
+  },
+  {
+   "name": "hut",
+   "file": "assets/hut.png",
+   "size": [
+    780,
+    690
+   ],
+   "prompt": "A mountain hut on a layered slab of rock with grass on top, the two near walls taken away: sand coloured plank floor, two far walls with orange cut edges, an orange door and two windows in the left wall, a teal kitchen counter with two pots and a shelf of cups along the right wall, beside it bunks in two storeys, five and five, with coloured blankets. Nothing else in the room. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "h-butt",
+   "file": "assets/h-butt.png",
+   "size": [
+    780,
+    690
+   ],
+   "prompt": "On the canvas of the hut and in the same place and size as there, only this: a blue rain barrel at the right end of the hut, outside. Everything else is transparent.",
+   "ref": "hut",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "h-tank",
+   "file": "assets/h-tank.png",
+   "size": [
+    780,
+    690
+   ],
+   "prompt": "On the canvas of the hut and in the same place and size as there, only this: a big square light blue water tank outside at the right wall. Everything else is transparent.",
+   "ref": "hut",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "h-bunk6",
+   "file": "assets/h-bunk6.png",
+   "size": [
+    780,
+    690
+   ],
+   "prompt": "On the canvas of the hut and in the same place and size as there, only this: six more bunks in two storeys along the left wall beside the windows. Everything else is transparent.",
+   "ref": "hut",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "h-bunk8",
+   "file": "assets/h-bunk8.png",
+   "size": [
+    780,
+    690
+   ],
+   "prompt": "On the canvas of the hut and in the same place and size as there, only this: a third storey of five bunks on top of those along the right wall. Everything else is transparent.",
+   "ref": "hut",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "h-solar",
+   "file": "assets/h-solar.png",
+   "size": [
+    780,
+    690
+   ],
+   "prompt": "On the canvas of the hut and in the same place and size as there, only this: a dark blue solar panel on two posts above the right wall and two small hanging lamps in the room. Everything else is transparent.",
+   "ref": "hut",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "h-cellar",
+   "file": "assets/h-cellar.png",
+   "size": [
+    780,
+    690
+   ],
+   "prompt": "On the canvas of the hut and in the same place and size as there, only this: an opening in the front face of the rock with sacks and boxes on a shelf, and a trapdoor in the floor above it. Everything else is transparent.",
+   "ref": "hut",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "h-rope",
+   "file": "assets/h-rope.png",
+   "size": [
+    780,
+    690
+   ],
+   "prompt": "On the canvas of the hut and in the same place and size as there, only this: an orange ropeway tower with a wheel, a cable and a yellow basket at the left corner outside. Everything else is transparent.",
+   "ref": "hut",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "h-privy",
+   "file": "assets/h-privy.png",
+   "size": [
+    780,
+    690
+   ],
+   "prompt": "On the canvas of the hut and in the same place and size as there, only this: a small white toilet hut with a red roof outside at the front right. Everything else is transparent.",
+   "ref": "hut",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "h-stove",
+   "file": "assets/h-stove.png",
+   "size": [
+    780,
+    690
+   ],
+   "prompt": "On the canvas of the hut and in the same place and size as there, only this: an iron stove with a glowing window and a long pipe in the middle of the room. Everything else is transparent.",
+   "ref": "hut",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "h-night",
+   "file": "assets/h-night.png",
+   "size": [
+    780,
+    690
+   ],
+   "prompt": "Exactly the inside of the hut, floor and two walls, as one flat half transparent dark blue shape. Everything else is transparent.",
+   "ref": "hut",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "h-warm",
+   "file": "assets/h-warm.png",
+   "size": [
+    780,
+    690
+   ],
+   "prompt": "Two soft round pools of warm yellow lamp light on the floor of the hut, half transparent. Everything else is transparent.",
+   "ref": "hut",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "table",
+   "file": "assets/table.png",
+   "size": [
+    150,
+    110
+   ],
+   "prompt": "A long low wooden table in the same slanted view, running to the lower right. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "c-rice",
+   "file": "assets/c-rice.png",
+   "size": [
+    178,
+    114
+   ],
+   "prompt": "One piece of load in the slanted view, all pieces with the same footprint so that they can be stacked: a cream coloured flat box tied with two red strings, a red rice bowl drawn on its front. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "c-gas",
+   "file": "assets/c-gas.png",
+   "size": [
+    178,
+    100
+   ],
+   "prompt": "One piece of load in the slanted view, all pieces with the same footprint so that they can be stacked: an orange flat box with a white flame drawn on its front. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "c-drink",
+   "file": "assets/c-drink.png",
+   "size": [
+    178,
+    99
+   ],
+   "prompt": "One piece of load in the slanted view, all pieces with the same footprint so that they can be stacked: a dark teal crate with eight green and gold bottles. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "c-water",
+   "file": "assets/c-water.png",
+   "size": [
+    178,
+    118
+   ],
+   "prompt": "One piece of load in the slanted view, all pieces with the same footprint so that they can be stacked: a light blue flat canister with a white drop on its front. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "c-wood",
+   "file": "assets/c-wood.png",
+   "size": [
+    178,
+    105
+   ],
+   "prompt": "One piece of load in the slanted view, all pieces with the same footprint so that they can be stacked: three wooden boards stacked flat. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "c-cell",
+   "file": "assets/c-cell.png",
+   "size": [
+    178,
+    105
+   ],
+   "prompt": "One piece of load in the slanted view, all pieces with the same footprint so that they can be stacked: a blue grey battery box with two gold contacts and a gold lightning sign. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "w-you-0",
+   "file": "assets/w-you-0.png",
+   "size": [
+    96,
+    100
+   ],
+   "prompt": "A small figure from the side, walking to the right with a long step: a person in a wide yellow straw hat with a red band, red shirt, grey trousers, brown shoes. The back is free, a load is added later. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "w-you-1",
+   "file": "assets/w-you-1.png",
+   "size": [
+    96,
+    100
+   ],
+   "prompt": "The same figure, legs almost together, right leg passing. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "w-you-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "w-you-2",
+   "file": "assets/w-you-2.png",
+   "size": [
+    96,
+    100
+   ],
+   "prompt": "The same figure, the other long step, left leg in front. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "w-you-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "w-you-3",
+   "file": "assets/w-you-3.png",
+   "size": [
+    96,
+    100
+   ],
+   "prompt": "The same figure, legs almost together, left leg passing. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "w-you-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "w-gaku-0",
+   "file": "assets/w-gaku-0.png",
+   "size": [
+    96,
+    100
+   ],
+   "prompt": "A small figure from the side, walking to the right with a long step: a sturdy man with a short black beard, a white head band, dark teal shirt, dark trousers. The back is free, a load is added later. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "w-gaku-1",
+   "file": "assets/w-gaku-1.png",
+   "size": [
+    96,
+    100
+   ],
+   "prompt": "The same figure, legs almost together, right leg passing. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "w-gaku-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "w-gaku-2",
+   "file": "assets/w-gaku-2.png",
+   "size": [
+    96,
+    100
+   ],
+   "prompt": "The same figure, the other long step, left leg in front. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "w-gaku-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "w-gaku-3",
+   "file": "assets/w-gaku-3.png",
+   "size": [
+    96,
+    100
+   ],
+   "prompt": "The same figure, legs almost together, left leg passing. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "w-gaku-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "pack-1",
+   "file": "assets/pack-1.png",
+   "size": [
+    60,
+    84
+   ],
+   "prompt": "A small stack of two or three flat boxes in cream, orange and teal, seen in the slanted view. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "pack-2",
+   "file": "assets/pack-2.png",
+   "size": [
+    60,
+    84
+   ],
+   "prompt": "The same stack, four boxes high. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "pack-1",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "pack-3",
+   "file": "assets/pack-3.png",
+   "size": [
+    60,
+    84
+   ],
+   "prompt": "The same stack, five or six boxes high. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "pack-1",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "mule",
+   "file": "assets/mule.png",
+   "size": [
+    96,
+    84
+   ],
+   "prompt": "A brown pack mule from the side, looking to the right. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "b-teacher",
+   "file": "assets/b-teacher.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A portrait, head and shoulders in front of a pale teal disc with a thin dark ring: an old teacher with white hair, glasses and a sand coloured wide hat, green jacket. Friendly. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "s-teacher",
+   "file": "assets/s-teacher.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same person small, sitting, from the front, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "b-teacher",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "sb-teacher",
+   "file": "assets/sb-teacher.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same person small, sitting, from behind, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "b-teacher",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-painter",
+   "file": "assets/b-painter.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A portrait, head and shoulders in front of a pale teal disc with a thin dark ring: a young woman with long dark hair, a violet woollen cap with a white bobble, yellow jacket. Friendly. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "s-painter",
+   "file": "assets/s-painter.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same person small, sitting, from the front, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "b-painter",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "sb-painter",
+   "file": "assets/sb-painter.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same person small, sitting, from behind, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "b-painter",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-father",
+   "file": "assets/b-father.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A portrait, head and shoulders in front of a pale teal disc with a thin dark ring: a man with a brown beard and a blue cap, orange jacket. Friendly. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "s-father",
+   "file": "assets/s-father.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same person small, sitting, from the front, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "b-father",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "sb-father",
+   "file": "assets/sb-father.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same person small, sitting, from behind, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "b-father",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-post",
+   "file": "assets/b-post.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A portrait, head and shoulders in front of a pale teal disc with a thin dark ring: a letter carrier with a red cap with a white dot, blue uniform. Friendly. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "s-post",
+   "file": "assets/s-post.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same person small, sitting, from the front, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "b-post",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "sb-post",
+   "file": "assets/sb-post.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same person small, sitting, from behind, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "b-post",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-driver",
+   "file": "assets/b-driver.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A portrait, head and shoulders in front of a pale teal disc with a thin dark ring: an old man with white hair and beard, a grey cap, white shirt. Friendly. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "s-driver",
+   "file": "assets/s-driver.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same person small, sitting, from the front, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "b-driver",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "sb-driver",
+   "file": "assets/sb-driver.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same person small, sitting, from behind, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "b-driver",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-clerk",
+   "file": "assets/b-clerk.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A portrait, head and shoulders in front of a pale teal disc with a thin dark ring: an office worker with short dark hair and glasses, dark grey suit. Friendly. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "s-clerk",
+   "file": "assets/s-clerk.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same person small, sitting, from the front, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "b-clerk",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "sb-clerk",
+   "file": "assets/sb-clerk.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same person small, sitting, from behind, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "b-clerk",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-cello",
+   "file": "assets/b-cello.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A portrait, head and shoulders in front of a pale teal disc with a thin dark ring: a person with long red brown hair, red shirt. Friendly. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "s-cello",
+   "file": "assets/s-cello.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same person small, sitting, from the front, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "b-cello",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "sb-cello",
+   "file": "assets/sb-cello.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same person small, sitting, from behind, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "b-cello",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-gran",
+   "file": "assets/b-gran.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A portrait, head and shoulders in front of a pale teal disc with a thin dark ring: a small old woman with white hair and a yellow head band, violet jacket. Friendly. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "s-gran",
+   "file": "assets/s-gran.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same person small, sitting, from the front, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "b-gran",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "sb-gran",
+   "file": "assets/sb-gran.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same person small, sitting, from behind, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "b-gran",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-child",
+   "file": "assets/b-child.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A portrait, head and shoulders in front of a pale teal disc with a thin dark ring: a child with a yellow cap and a white shirt. Friendly. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "s-child",
+   "file": "assets/s-child.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same person small, sitting, from the front, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "b-child",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "sb-child",
+   "file": "assets/sb-child.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same person small, sitting, from behind, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "b-child",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-you",
+   "file": "assets/b-you.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A portrait, head and shoulders in front of a pale teal disc with a thin dark ring: a person in a wide yellow straw hat with a red band, red shirt, grey trousers, brown shoes. Friendly. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "s-you",
+   "file": "assets/s-you.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same person small, sitting, from the front, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "b-you",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "sb-you",
+   "file": "assets/sb-you.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same person small, sitting, from behind, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "b-you",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-gaku",
+   "file": "assets/b-gaku.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A portrait, head and shoulders in front of a pale teal disc with a thin dark ring: a sturdy man with a short black beard, a white head band, dark teal shirt, dark trousers. Friendly. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "s-gaku",
+   "file": "assets/s-gaku.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same person small, sitting, from the front, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "b-gaku",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "sb-gaku",
+   "file": "assets/sb-gaku.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same person small, sitting, from behind, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "b-gaku",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "s-0",
+   "file": "assets/s-0.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "A small seated hiker from the front with a red cap and a blue shirt, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sb-0",
+   "file": "assets/sb-0.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same hiker from behind. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "s-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "hat-0",
+   "file": "assets/hat-0.png",
+   "size": [
+    30,
+    24
+   ],
+   "prompt": "Only the hat of a hiker far away, a small flat sign: a red cap. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "s-1",
+   "file": "assets/s-1.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "A small seated hiker from the front with a yellow wide hat and a teal shirt, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sb-1",
+   "file": "assets/sb-1.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same hiker from behind. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "s-1",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "hat-1",
+   "file": "assets/hat-1.png",
+   "size": [
+    30,
+    24
+   ],
+   "prompt": "Only the hat of a hiker far away, a small flat sign: a yellow wide hat. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "s-2",
+   "file": "assets/s-2.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "A small seated hiker from the front with a blue woollen cap and an orange shirt, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sb-2",
+   "file": "assets/sb-2.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same hiker from behind. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "s-2",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "hat-2",
+   "file": "assets/hat-2.png",
+   "size": [
+    30,
+    24
+   ],
+   "prompt": "Only the hat of a hiker far away, a small flat sign: a blue woollen cap. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "s-3",
+   "file": "assets/s-3.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "A small seated hiker from the front with a green head band and a sand shirt, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sb-3",
+   "file": "assets/sb-3.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same hiker from behind. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "s-3",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "hat-3",
+   "file": "assets/hat-3.png",
+   "size": [
+    30,
+    24
+   ],
+   "prompt": "Only the hat of a hiker far away, a small flat sign: a green head band. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "s-4",
+   "file": "assets/s-4.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "A small seated hiker from the front with a violet cap and a light teal shirt, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sb-4",
+   "file": "assets/sb-4.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same hiker from behind. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "s-4",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "hat-4",
+   "file": "assets/hat-4.png",
+   "size": [
+    30,
+    24
+   ],
+   "prompt": "Only the hat of a hiker far away, a small flat sign: a violet cap. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "s-5",
+   "file": "assets/s-5.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "A small seated hiker from the front with an orange wide hat and a blue shirt, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sb-5",
+   "file": "assets/sb-5.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same hiker from behind. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "s-5",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "hat-5",
+   "file": "assets/hat-5.png",
+   "size": [
+    30,
+    24
+   ],
+   "prompt": "Only the hat of a hiker far away, a small flat sign: an orange wide hat. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "s-6",
+   "file": "assets/s-6.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "A small seated hiker from the front with a grey woollen cap and a yellow shirt, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sb-6",
+   "file": "assets/sb-6.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same hiker from behind. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "s-6",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "hat-6",
+   "file": "assets/hat-6.png",
+   "size": [
+    30,
+    24
+   ],
+   "prompt": "Only the hat of a hiker far away, a small flat sign: a grey woollen cap. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "s-7",
+   "file": "assets/s-7.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "A small seated hiker from the front with a pink head band and a green shirt, cut off flat at the hips. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sb-7",
+   "file": "assets/sb-7.png",
+   "size": [
+    48,
+    62
+   ],
+   "prompt": "The same hiker from behind. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "s-7",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "hat-7",
+   "file": "assets/hat-7.png",
+   "size": [
+    30,
+    24
+   ],
+   "prompt": "Only the hat of a hiker far away, a small flat sign: a pink head band. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "ridge",
+   "file": "assets/ridge.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A mountain view. Right: a green slope with thin contour lines, rocks, and one pale sand path that climbs in eight bends from the lower left corner to the top at the upper right. Left: a pale teal pointed peak across a valley filled with white clouds. Dark teal fir trees along the lower edge. Flat pale sky in seven even bands. The top right on the ridge stays empty for the hut. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "foot",
+   "file": "assets/foot.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The foot of the mountain in the morning: a sand coloured wooden platform along the lower seventh, behind it a low green hill with a few firs, a very pale teal mountain chain with one pointed peak left of the middle, a pale squared sky. Calm, almost empty. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "valley",
+   "file": "assets/valley.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A very pale teal squared drawing sheet; a sand coloured wooden floor along the lower seventh. Nothing else. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "rain",
+   "file": "assets/rain.png",
+   "size": [
+    26,
+    60
+   ],
+   "prompt": "One slanted thin blue rain stroke. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sign-cap",
+   "file": "assets/sign-cap.png",
+   "size": [
+    126,
+    100
+   ],
+   "prompt": "A weather sign: a pointed teal peak with a white lens shaped cloud on its top. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sign-low",
+   "file": "assets/sign-low.png",
+   "size": [
+    126,
+    100
+   ],
+   "prompt": "A weather sign: the pointed peak with two dark grey clouds, one halfway down. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sign-halo",
+   "file": "assets/sign-halo.png",
+   "size": [
+    126,
+    100
+   ],
+   "prompt": "A weather sign: a pale moon with a wide ring on a dark blue night. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sign-swallow",
+   "file": "assets/sign-swallow.png",
+   "size": [
+    126,
+    100
+   ],
+   "prompt": "A weather sign: two dark swallows close above a flat ground line. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sign-dew",
+   "file": "assets/sign-dew.png",
+   "size": [
+    126,
+    100
+   ],
+   "prompt": "A weather sign: blades of grass with three large drops. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sign-purple",
+   "file": "assets/sign-purple.png",
+   "size": [
+    126,
+    100
+   ],
+   "prompt": "A weather sign: an evening sky in violet, pink and gold bands above dark hills. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sky-c",
+   "file": "assets/sky-c.png",
+   "size": [
+    68,
+    68
+   ],
+   "prompt": "A sign: an orange sun with eight rays. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sky-r",
+   "file": "assets/sky-r.png",
+   "size": [
+    68,
+    68
+   ],
+   "prompt": "A sign: a grey cloud with three rain strokes. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sky-s",
+   "file": "assets/sky-s.png",
+   "size": [
+    68,
+    68
+   ],
+   "prompt": "A sign: a dark cloud with four heavy slanted rain strokes. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "j-frame",
+   "file": "assets/j-frame.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "One thing for the hut, in the slanted view: a wooden carrying frame with an orange box on it. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "j-butt",
+   "file": "assets/j-butt.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "One thing for the hut, in the slanted view: a blue rain barrel. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "j-tank",
+   "file": "assets/j-tank.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "One thing for the hut, in the slanted view: a big light blue water tank. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "j-bunk6",
+   "file": "assets/j-bunk6.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "One thing for the hut, in the slanted view: six bunks in two storeys. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "j-bunk8",
+   "file": "assets/j-bunk8.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "One thing for the hut, in the slanted view: a row of five beds with coloured blankets. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "j-solar",
+   "file": "assets/j-solar.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "One thing for the hut, in the slanted view: a dark blue solar panel. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "j-gaku",
+   "file": "assets/j-gaku.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "One thing for the hut, in the slanted view: the round portrait of a bearded man with a white head band. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "j-cellar",
+   "file": "assets/j-cellar.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "One thing for the hut, in the slanted view: a dark cellar shelf with sacks and boxes. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "j-rope",
+   "file": "assets/j-rope.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "One thing for the hut, in the slanted view: an orange ropeway tower with a yellow basket. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "j-privy",
+   "file": "assets/j-privy.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "One thing for the hut, in the slanted view: a small white toilet hut with a red roof. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "j-stove",
+   "file": "assets/j-stove.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "One thing for the hut, in the slanted view: an iron stove with a long pipe. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "j-net",
+   "file": "assets/j-net.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "One thing for the hut, in the slanted view: a blue net between two posts. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "j-shade",
+   "file": "assets/j-shade.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "One thing for the hut, in the slanted view: an orange awning on four posts. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "j-cups",
+   "file": "assets/j-cups.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "One thing for the hut, in the slanted view: four small cups on a tray. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "j-steps",
+   "file": "assets/j-steps.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "One thing for the hut, in the slanted view: four stone steps. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "j-lamp",
+   "file": "assets/j-lamp.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "One thing for the hut, in the slanted view: a lit lantern on a post. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "j-bridge",
+   "file": "assets/j-bridge.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "One thing for the hut, in the slanted view: a small plank bridge with two ropes. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "j-mats",
+   "file": "assets/j-mats.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "One thing for the hut, in the slanted view: three folded floor mats, yellow, blue, red. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "j-swing",
+   "file": "assets/j-swing.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "One thing for the hut, in the slanted view: a wooden swing. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "j-board",
+   "file": "assets/j-board.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "One thing for the hut, in the slanted view: a green blackboard with two chalk lines. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "j-screen",
+   "file": "assets/j-screen.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "One thing for the hut, in the slanted view: a white bed sheet between two posts with a teal mountain on it. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "j-crate",
+   "file": "assets/j-crate.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "One thing for the hut, in the slanted view: a blue grey charging box with three gold plugs. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "j-stage",
+   "file": "assets/j-stage.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "One thing for the hut, in the slanted view: a low wooden stage with a red stool. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "j-sled",
+   "file": "assets/j-sled.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "One thing for the hut, in the slanted view: a red pull sled with wooden slats. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "j-bench",
+   "file": "assets/j-bench.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "One thing for the hut, in the slanted view: a long yellow bench. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "j-chair",
+   "file": "assets/j-chair.png",
+   "size": [
+    150,
+    130
+   ],
+   "prompt": "One thing for the hut, in the slanted view: a teal armchair with a red cushion. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "bowl",
+   "file": "assets/bowl.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a red rice bowl with steam. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "bowl-cold",
+   "file": "assets/bowl-cold.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a grey bowl without steam. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "cup",
+   "file": "assets/cup.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a blue cup of water. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "beer",
+   "file": "assets/beer.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a green bottle with a gold label. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "flame",
+   "file": "assets/flame.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: an orange flame. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "bed",
+   "file": "assets/bed.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a small bed with a red blanket. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "none",
+   "file": "assets/none.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: an empty ring of red dashes: nothing for this one. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "A sign: a gold coin. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "heart",
+   "file": "assets/heart.png",
+   "size": [
+    52,
+    52
+   ],
+   "prompt": "A sign: a red heart. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "house",
+   "file": "assets/house.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a small white house with an orange roof. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plan",
+   "file": "assets/plan.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a blue plan with a white house drawn on it. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "knot",
+   "file": "assets/knot.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: an orange rope tied to a bow. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "flag",
+   "file": "assets/flag.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: an orange pennant on a dark stick. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/finger.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a hand that points up. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a teal tick. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "up",
+   "file": "assets/up.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a white angle that points up. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "leader",
+   "file": "assets/leader.png",
+   "size": [
+    16,
+    16
+   ],
+   "prompt": "A sign: a small orange ring. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a dark arrow to the left. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-book",
+   "file": "assets/i-book.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a red book with a white page and three lines. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-plus",
+   "file": "assets/k-plus.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a dark plus. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-minus",
+   "file": "assets/k-minus.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a dark minus. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-next",
+   "file": "assets/k-next.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a dark angle that points right. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-main",
+   "file": "assets/plate-main.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "An empty wide button: a flat orange block seen slightly from above, its darker side showing at the right and below, thin dark outline, small round corners. Stretches: corners 30 px. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-quiet",
+   "file": "assets/plate-quiet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same block in white. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-off",
+   "file": "assets/plate-off.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same block in pale grey teal: not possible. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-round",
+   "file": "assets/plate-round.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same block in white with rounder corners. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-card",
+   "file": "assets/plate-card.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat white card with a thin teal outline, no block. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-on",
+   "file": "assets/plate-on.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same flat card in light yellow with an orange outline: chosen. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-sheet",
+   "file": "assets/plate-sheet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A large off-white drawing sheet as a flat block, a small orange register cross in each corner. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-tag",
+   "file": "assets/plate-tag.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat dark teal label. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-say",
+   "file": "assets/plate-say.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat white speech card with round corners and a thin teal outline. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-slate",
+   "file": "assets/plate-slate.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat dark green teal slate with a dark outline. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  }
+ ]
+}

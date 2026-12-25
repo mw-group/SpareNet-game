@@ -1,0 +1,140 @@
+{
+ "en": {
+  "goal": "A mountain hut, open for sixty summer days. No road, no pipe: rice, gas, beer and every board come up on a frame. Give your guests a good evening, build the hut piece by piece and close it with a good name.",
+  "steps": [
+   "Morning: tap goods to load the frame, tap the frame to take them off. The slate shows how many people it is enough for.",
+   "Hold to walk up. The peak across the valley tells tomorrow's weather.",
+   "At noon decide how many guests stay.",
+   "In the evening tap the tables: rice, water, drinks. If something is short, you choose who goes without.",
+   "Buy one improvement at a time and carry its material up, a few kilos a day."
+  ],
+  "controls": [
+   {
+    "input": "Tap or drag goods; arrow keys and Enter; stick and A",
+    "does": "Load the frame"
+   },
+   {
+    "input": "Tap the frame; X or R; gamepad X",
+    "does": "Take one off"
+   },
+   {
+    "input": "Knot button, Tab, gamepad Y",
+    "does": "Load as before"
+   },
+   {
+    "input": "Hold the screen, Space, gamepad A",
+    "does": "Walk up"
+   },
+   {
+    "input": "Plus and minus, left and right",
+    "does": "How many guests"
+   },
+   {
+    "input": "Tap a table, Enter",
+    "does": "Serve"
+   },
+   {
+    "input": "Esc, gamepad B",
+    "does": "Pause"
+   }
+  ],
+  "tips": [
+   "Leave a corner of the frame for boards every day.",
+   "Before a storm carry food for two evenings.",
+   "More beds mean more thirsty people. Water first.",
+   "You may say that the hut is full."
+  ]
+ },
+ "ja": {
+  "goal": "夏の六十日だけひらく山小屋。道も水道もない。米もガスもビールも、板の一枚まで、背負って上げる。客にいい夜をすごしてもらい、小屋をすこしずつ直し、いい評判で夏をとじよう。",
+  "steps": [
+   "朝：荷をタップして背負子にのせる。背負子をタップすると下ろす。黒板に、何人ぶんあるかが出る。",
+   "押しつづけて登る。向かいの山が、あしたの天気を教えてくれる。",
+   "昼、今夜泊める人数を決める。",
+   "夕方、テーブルをタップして、ごはん、水、飲みものを配る。足りなければ、だれにがまんしてもらうか選ぶ。",
+   "直すものはひとつずつ買い、材料を毎日すこしずつ運ぶ。"
+  ],
+  "controls": [
+   {
+    "input": "荷をタップ・ドラッグ、矢印キーと Enter、スティックと A",
+    "does": "背負子にのせる"
+   },
+   {
+    "input": "背負子をタップ、X・R、パッドの X",
+    "does": "ひとつ下ろす"
+   },
+   {
+    "input": "結び目のボタン、Tab、パッドの Y",
+    "does": "前とおなじ荷にする"
+   },
+   {
+    "input": "画面を押しつづける、スペース、パッドの A",
+    "does": "登る"
+   },
+   {
+    "input": "＋と−、左右キー",
+    "does": "泊める人数"
+   },
+   {
+    "input": "テーブルをタップ、Enter",
+    "does": "配る"
+   },
+   {
+    "input": "Esc、パッドの B",
+    "does": "ひとやすみ"
+   }
+  ],
+  "tips": [
+   "板のぶんを、毎日すこしあけておく。",
+   "嵐の前の日は、二晩ぶんの食べものを。",
+   "寝床がふえると、水をのむ人もふえる。水が先。",
+   "満員だと言ってもいい。"
+  ]
+ },
+ "zh": {
+  "goal": "一座只在夏天开六十天的山屋。没有路，没有水管，米、煤气、酒，连一块木板都要背上来。让客人过个好晚上，把小屋一样样修好，带着好口碑关门。",
+  "steps": [
+   "早晨：点货物放上背架，点背架拿下来。小黑板写着够几个人用。",
+   "按住屏幕上山。对面的山会告诉你明天的天气。",
+   "中午决定今晚收几位客人。",
+   "傍晚点桌子，上饭、倒水、开瓶。不够的时候，由你决定哪一桌少。",
+   "改进一次买一样，料每天背几公斤上去。"
+  ],
+  "controls": [
+   {
+    "input": "点或拖货物；方向键加回车；摇杆加 A",
+    "does": "装背架"
+   },
+   {
+    "input": "点背架；X 或 R；手柄 X",
+    "does": "拿下来一件"
+   },
+   {
+    "input": "绳结按钮、Tab、手柄 Y",
+    "does": "照旧装"
+   },
+   {
+    "input": "按住屏幕、空格、手柄 A",
+    "does": "上山"
+   },
+   {
+    "input": "加号减号、左右键",
+    "does": "收几位客人"
+   },
+   {
+    "input": "点桌子、回车",
+    "does": "上菜"
+   },
+   {
+    "input": "Esc、手柄 B",
+    "does": "歇口气"
+   }
+  ],
+  "tips": [
+   "每天给料留一角。",
+   "暴雨前一天，背两晚的吃的。",
+   "床多了，喝水的人也多，先修水。",
+   "可以说住满了。"
+  ]
+ }
+}
