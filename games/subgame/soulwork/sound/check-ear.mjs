@@ -55,7 +55,8 @@ for (let s = 1; s < 12; s++) if (fight('swallower', ['swallower'], 'skilled', s 
     if (what === 'first lamp') { run(1 / 60, { use: true }); run(2); run(1 / 60, { use: true }); run(4); run(3, { x: 1 }); }
   }
   const l = areas[0].links.find((x) => x.kind === 'lift' && x.needs === undefined); w.walk.put(h, ...l.high, 0); run(0.5); run(1 / 60, { use: true }); run(16);
-  const had = (n) => q.log.some((x) => x.n?.replace(/\d$/, '') === n); for (const n of ['step-earth', 'lamp-lit', 'rest', 'lift-stop']) ok(had(n), 'not heard: ' + n);
+  const load = h.load; w.deeds.weight = 400; w.changed(); run(2); ok(h.load > load, 'carries more'); w.deeds.weight = 0; w.changed(); run(2);
+  const had = (n) => q.log.some((x) => x.n?.replace(/\d$/, '') === n); for (const n of ['step-earth', 'lamp-lit', 'rest', 'lift-stop', 'heavier', 'lighter']) ok(had(n), 'not heard: ' + n);
   ok(q.loops.some((x) => x.n === 'lift' && x.to !== null), 'the lift ran and stopped'); ok(q.loops.some((x) => x.n === 'lamp-near'), 'the flame was heard'); keep('land', q, t); void s;
 }
 console.log(`${checks} checks, ${faults} faults`); process.exit(faults ? 1 : 0);

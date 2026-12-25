@@ -68,6 +68,9 @@ export const SOUNDS: Record<string, string> = {
   hurt4: 'sfx/hurt4.wav',
   empty: 'sfx/empty.wav',
   lock: 'sfx/lock.wav',
+  stagger1: 'sfx/stagger1.wav',
+  stagger2: 'sfx/stagger2.wav',
+  stagger3: 'sfx/stagger3.wav',
   'air-pit': 'sfx/air-pit.wav',
   'air-gate': 'sfx/air-gate.wav',
   'air-hall': 'sfx/air-hall.wav',
@@ -81,6 +84,18 @@ export const SOUNDS: Record<string, string> = {
   'laden-step2': 'sfx/laden-step2.wav',
   'laden-step3': 'sfx/laden-step3.wav',
   'laden-step4': 'sfx/laden-step4.wav',
+  'slap-windup1': 'sfx/slap-windup1.wav',
+  'slap-windup2': 'sfx/slap-windup2.wav',
+  'slap-windup3': 'sfx/slap-windup3.wav',
+  slap1: 'sfx/slap1.wav',
+  slap2: 'sfx/slap2.wav',
+  slap3: 'sfx/slap3.wav',
+  'reap-windup1': 'sfx/reap-windup1.wav',
+  'reap-windup2': 'sfx/reap-windup2.wav',
+  'heave-knees1': 'sfx/heave-knees1.wav',
+  'heave-knees2': 'sfx/heave-knees2.wav',
+  'tied-drag1': 'sfx/tied-drag1.wav',
+  'tied-drag2': 'sfx/tied-drag2.wav',
   'block-heavy1': 'sfx/block-heavy1.mp3',
   'block-heavy2': 'sfx/block-heavy2.mp3',
   'guard-break': 'sfx/guard-break.mp3',
@@ -100,6 +115,11 @@ export const SOUNDS: Record<string, string> = {
   'foe-down2': 'sfx/foe-down2.mp3',
   'foe-down3': 'sfx/foe-down3.mp3',
   death: 'sfx/death.mp3',
+  opened1: 'sfx/opened1.mp3',
+  opened2: 'sfx/opened2.mp3',
+  heavier: 'sfx/heavier.mp3',
+  lighter: 'sfx/lighter.mp3',
+  'weight-lost': 'sfx/weight-lost.mp3',
   'far-chain1': 'sfx/far-chain1.mp3',
   'far-chain2': 'sfx/far-chain2.mp3',
   'far-chain3': 'sfx/far-chain3.mp3',
@@ -179,6 +199,14 @@ export const SOUNDS: Record<string, string> = {
   'gate-drift2': 'sfx/gate-drift2.mp3',
   'gate-drift3': 'sfx/gate-drift3.mp3',
   'gate-dies': 'sfx/gate-dies.mp3',
+  'gulp-windup': 'sfx/gulp-windup.mp3',
+  'swoop-windup1': 'sfx/swoop-windup1.mp3',
+  'swoop-windup2': 'sfx/swoop-windup2.mp3',
+  'drop-windup': 'sfx/drop-windup.mp3',
+  'billow-windup': 'sfx/billow-windup.mp3',
+  'slap-last': 'sfx/slap-last.mp3',
+  'thrown-lead1': 'sfx/thrown-lead1.mp3',
+  'thrown-lead2': 'sfx/thrown-lead2.mp3',
 };
 export const MUSIC: Record<string, string> = {
   title: 'sfx/title.mp3',
@@ -189,7 +217,7 @@ export const MUSIC: Record<string, string> = {
 };
 
 /** Sounds that come often and so exist in several variants: name1, name2 and so on. */
-const SEVERAL: Record<string, number> = { 'swing': 4, 'swing-heavy': 3, 'hit': 5, 'hit-heavy': 3, 'hit-bone': 3, 'hit-stone': 3, 'hit-iron': 3, 'block': 4, 'block-heavy': 2, 'parry': 3, 'riposte': 2, 'roll': 3, 'roll-heavy': 3, 'step-stone': 5, 'step-earth': 5, 'step-wood': 4, 'step-water': 4, 'step-iron': 4, 'gear': 4, 'land': 2, 'spent': 2, 'hurt': 4, 'drink': 2, 'foe-down': 3, 'far-chain': 3, 'far-fall': 2, 'far-rope': 4, 'paper': 3, 'scale-small': 3, 'weight': 3, 'weight-left': 2, 'door-shut': 2, 'tied-near': 3, 'tied-windup': 2, 'tied-stone': 3, 'tied-dies': 2, 'laden-step': 4, 'laden-windup': 2, 'laden-blow': 2, 'laden-topple': 2, 'laden-dies': 2, 'hook-windup': 2, 'hook-throw': 2, 'hook-dies': 2, 'notice': 4, 'gate-voice': 4, 'gate-step': 3, 'gate-slam': 2, 'gate-swipe': 2, 'gate-spill': 3, 'gate-drift': 3 };
+const SEVERAL: Record<string, number> = { 'swing': 4, 'swing-heavy': 3, 'hit': 5, 'hit-heavy': 3, 'hit-bone': 3, 'hit-stone': 3, 'hit-iron': 3, 'block': 4, 'block-heavy': 2, 'parry': 3, 'riposte': 2, 'roll': 3, 'roll-heavy': 3, 'step-stone': 5, 'step-earth': 5, 'step-wood': 4, 'step-water': 4, 'step-iron': 4, 'gear': 4, 'land': 2, 'spent': 2, 'hurt': 4, 'drink': 2, 'foe-down': 3, 'opened': 2, 'stagger': 3, 'far-chain': 3, 'far-fall': 2, 'far-rope': 4, 'paper': 3, 'scale-small': 3, 'weight': 3, 'weight-left': 2, 'door-shut': 2, 'tied-near': 3, 'tied-windup': 2, 'tied-stone': 3, 'tied-dies': 2, 'laden-step': 4, 'laden-windup': 2, 'laden-blow': 2, 'laden-topple': 2, 'laden-dies': 2, 'hook-windup': 2, 'hook-throw': 2, 'hook-dies': 2, 'notice': 4, 'gate-voice': 4, 'gate-step': 3, 'gate-slam': 2, 'gate-swipe': 2, 'gate-spill': 3, 'gate-drift': 3, 'swoop-windup': 2, 'slap-windup': 3, 'slap': 3, 'reap-windup': 2, 'heave-knees': 2, 'tied-drag': 2, 'thrown-lead': 2 };
 const last: Record<string, number> = {};
 let calls = 0;
 /** Plays an effect; of one with variants never the same twice in a row. */

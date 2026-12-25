@@ -406,6 +406,90 @@
    "often": "once, unforgettable",
    "what": "The great one has lost the last weight he kept for others. He does not fall; he rises, still murmuring kindly, thinner and thinner, and is gone. What remains is a single small weight that drops exactly at 3.6 s and rolls to rest. Pity more than victory.",
    "zh": "大怪 死"
+  },
+  {
+   "name": "gulp-windup",
+   "seconds": 1.1,
+   "often": "in the great fight. A warning that must be learned",
+   "what": "The one attack of the great one that no shield and no trick stops: he wants to seize and swallow the player. He draws in air through an enormous throat, the mouth opens, everything loose is pulled towards him. Unlike every other sound of the game; the player must know with closed eyes: get away. The seizing comes exactly at the end.",
+   "zh": "大怪 要吞人"
+  },
+  {
+   "name": "swoop-windup",
+   "seconds": 0.75,
+   "often": "in the great fight. A warning for the deadliest attack of all",
+   "what": "Without weight in the air, the great one pulls himself together and tips forward for the dive: cloth and skin go taut, a rising rush. Quite different from his ordinary drifting. The dive hits exactly at the end.",
+   "zh": "大怪 要俯冲",
+   "count": 2
+  },
+  {
+   "name": "drop-windup",
+   "seconds": 1.4,
+   "often": "in the great fight. A warning",
+   "what": "He rises high above the player, hangs there and is silent for a moment, then falls. Upwards, stillness, then the air under a huge body that comes down; the impact (another file) comes exactly at the end.",
+   "zh": "大怪 升高要砸下"
+  },
+  {
+   "name": "billow-windup",
+   "seconds": 0.8,
+   "often": "in the great fight. A warning",
+   "what": "The skin of the great one, empty now like a tent, fills with air and swells on all sides, ready to strike round about. The stroke comes exactly at the end.",
+   "zh": "大怪 鼓起来"
+  },
+  {
+   "name": "slap-windup",
+   "seconds": 0.45,
+   "often": "in the great fight. A warning",
+   "what": "His long arm, light now, is drawn back quickly for a slap: skin and cloth, a short snatch. The slap comes exactly at the end.",
+   "zh": "大怪 抬手扇",
+   "count": 3
+  },
+  {
+   "name": "slap-last",
+   "seconds": 0.8,
+   "often": "in the great fight. A warning",
+   "what": "The third slap: the arm is drawn back further than before, hangs in the air a moment longer than one expects, and one hears that it hangs. The slap comes exactly at the end.",
+   "zh": "大怪 第三下停在空中"
+  },
+  {
+   "name": "slap",
+   "seconds": 0.4,
+   "often": "in the great fight",
+   "what": "A huge, light, flat hand of skin sweeps past close by. More air than weight; not the swing of a blade. Loudest exactly at 0.1 s.",
+   "zh": "大怪 扇过去",
+   "count": 3
+  },
+  {
+   "name": "reap-windup",
+   "seconds": 0.5,
+   "often": "in fights with a weigher. A warning",
+   "what": "The long iron hook is raised high to be brought down hard: iron drags once along the arm and stops at the top. Shorter and heavier than the circling of the hook. The blow comes exactly at the end.",
+   "zh": "钩秤的 举钩劈",
+   "count": 2
+  },
+  {
+   "name": "heave-knees",
+   "seconds": 0.4,
+   "often": "in fights with a too heavy one. A warning",
+   "what": "The too heavy one sinks deeper into the knees than usual, all plates settle at once: this time he will take longer before he strikes. The listener learns to wait.",
+   "zh": "背铅的 蹲得更深",
+   "count": 2
+  },
+  {
+   "name": "tied-drag",
+   "seconds": 0.45,
+   "often": "in fights with a too light one. A warning",
+   "what": "The rope goes taut and drags the lying stone over the ground into a circle, faster and faster: the sweep comes exactly at the end.",
+   "zh": "拴脚的 石头拖起来转",
+   "count": 2
+  },
+  {
+   "name": "thrown-lead",
+   "seconds": 0.6,
+   "often": "in the great fight",
+   "what": "A lump of lead flies past and strikes stone.",
+   "zh": "铅块飞过",
+   "count": 2
   }
  ]
 }

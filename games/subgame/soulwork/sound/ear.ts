@@ -16,13 +16,14 @@ interface Due { b: Body; move: string; at: number; name: string; volume: number;
 const mvOf = (b: Body): Mv | null => (b.fight as { mv?: Mv | null } | undefined)?.mv ?? null;
 /** What is heard of a foe's move: name, how long before the blow it begins, volume, rate. 9 is: with the move itself. */
 const SAYS: Record<string, [name: string, before: number, volume?: number, rate?: number][]> = {
-  stonefall: [['tied-windup', 0.69], ['tied-stone', 0.04]], ropewhirl: [['swing', 0.07], ['tied-stone', -0.02, 0.6]],
-  haul: [['laden-windup', 1.0], ['laden-blow', 0.02]], heave: [['laden-windup', 1.0], ['laden-blow', 0.02]], backfall: [['laden-windup', 9, 0.8, 1.25], ['laden-blow', 0.02]],
+  stonefall: [['tied-windup', 0.69], ['tied-stone', 0.04]], ropewhirl: [['tied-drag', 0.44], ['tied-stone', -0.02, 0.6]],
+  haul: [['laden-windup', 1.0], ['laden-blow', 0.02]], heave: [['heave-knees', 9], ['laden-windup', 1.0], ['laden-blow', 0.02]], backfall: [['laden-windup', 9, 0.8, 1.25], ['laden-blow', 0.02]],
   topple: [['laden-topple', 9, 1, 1.2]], shove: [['swing-heavy', 0.15]],
-  cast: [['hook-windup', 0.88], ['hook-throw', 0.12]], reap: [['hook-throw', 0.12]], rake: [['hook-throw', 0.12, 0.8, 1.15]], rake2: [['hook-throw', 0.12, 0.8, 1.2]],
+  cast: [['hook-windup', 0.88], ['hook-throw', 0.12]], reap: [['reap-windup', 0.49], ['hook-throw', 0.12, 1, 0.85]], rake: [['hook-throw', 0.12, 0.8, 1.15]], rake2: [['hook-throw', 0.12, 0.8, 1.2]],
   bellyfall: [['laden-windup', 0.98, 1, 0.8], ['gate-slam', 0.03]], stamp: [['gate-slam', 0.03, 0.8, 1.15]], armsweep: [['gate-swipe', 0.33]], armback: [['gate-swipe', 0.33]],
-  spew: [['laden-windup', 0.98, 0.9, 0.85], ['gate-spill', 0.02, 0.8]], gulp: [['gate-voice', 9]], retch: [['laden-windup', 9, 1, 0.75], ['gate-spill', 2.6], ['gate-spill', 1.2]],
-  swoop: [['gate-drift', 0.7]], drop: [['gate-drift', 9, 0.8], ['gate-slam', 0.03, 0.9, 1.1]], billow: [['gate-drift', 0.7, 1, 1.15]],
+  spew: [['laden-windup', 0.98, 0.9, 0.85], ['gate-spill', 0.02, 0.8]], gulp: [['gulp-windup', 1.09]], retch: [['laden-windup', 9, 1, 0.75], ['gate-spill', 2.6], ['gate-spill', 1.2]],
+  swoop: [['swoop-windup', 0.74], ['slap', 0.1, 1, 0.8]], drop: [['drop-windup', 1.39], ['gate-slam', 0.03, 0.9, 1.1]], billow: [['billow-windup', 0.79], ['slap', 0.1, 1, 0.75]],
+  slap: [['slap-windup', 0.44], ['slap', 0.1]], slap2: [['slap-windup', 0.44], ['slap', 0.1]], slap3: [['slap-last', 0.79], ['slap', 0.1, 1, 0.9]],
 };
 /** Kills and finishing thrusts have a sound of their own. */
 const MUTE = new Set(['kill', 'backstab']);
@@ -39,7 +40,7 @@ export class Ear {
   private due: Due[] = []; private now = new Map<string, { volume: number; rate: number }>(); private later: { in: number; name: string; volume: number }[] = [];
   private air = ''; private airNext = ''; private airFor = 0; private airT = 0; private wind: Loop | null = null; private old: { l: Loop; v: number }[] = [];
   private flame: Loop | null = null; private lift: Loop | null = null; private liftT = 0; private liftAt = '';
-  private song = ''; private resting = false; private steps = 0; private sip = false; private creaks = false;
+  private song = ''; private resting = false; private steps = 0; private sip = false; private creaks = false; private load = -1;
   private walks = new Map<number, { x: number; z: number; far: number; t: number }>();
   private farT = 25; private ropeT = 12; private voiceT = 3;
 
@@ -78,6 +79,10 @@ export class Ear {
       case 'caught': if (n.by.sort === 'hookarm') this.play('hook-caught'); break;
       case 'clang': this.play('hit-stone', n.at ?? n.who); break;
       case 'bounced': this.play('hit-iron', n.at ?? n.who); break;
+      case 'opened-up': if (n.who !== h) this.play('opened', n.who); break;
+      case 'staggered': this.play('stagger', n.who === h ? null : n.at, 0.9); break;
+      case 'thrown': this.play('thrown-lead', n.who); break;
+      case 'lost-weight': this.after(2.6, 'weight-lost', 0.9); break;
       case 'shed': this.play('gate-spill', n.who); break;
       case 'notice': if (n.who.sort !== 'swallower') this.play('notice', n.who, 0.8, n.who.sort === 'tethered' ? 1.15 : n.who.sort === 'leadback' ? 0.8 : 1); break;
       case 'died':
@@ -126,6 +131,8 @@ export class Ear {
       // The swallow comes 0.45 s after the stopper, and the life with it.
       const sips = h.stance === 'act' && h.move === 'drink'; if (sips && !this.sip && h.t >= 0.17) { this.sip = true; this.play('drink'); } else if (!sips) this.sip = false;
       const u = h.way === 'ground' ? w.ground.under?.(h.x, h.z, h.y) : null, creaks = !!u && u.floor.bears !== undefined && h.load > u.floor.bears; if (creaks && !this.creaks) this.play('too-heavy'); this.creaks = creaks;
+      // The mark of the beam he stands at; a load lost by dying needs no word more.
+      if (h.load !== this.load) { if (this.load >= 0 && h.stance !== 'dead') this.after(0.9, h.load > this.load ? 'heavier' : 'lighter'); this.load = h.load; }
       this.goes(dt); this.fight(dt); this.lifts(dt); this.far(dt);
     }
     this.place(dt);

@@ -136,7 +136,8 @@ class Scene:
             y=y[m:]
             i=0
 
-    def save(self,target,rt=.57,wet=.13,width=.82,music=False,bass_db=0):
+    def save(self,target,rt=.57,wet=.13,width=.82,music=False,bass_db=0,
+             phone=False,warning=False,crest=None):
         x=self.x
         n=x.shape[1]
         if wet:
@@ -158,11 +159,25 @@ class Scene:
             band*=1+(10**(bass_db/20)-1)/(1+(f/147)**6)
         for ch in x:
             ch[:]=np.fft.irfft(np.fft.rfft(ch)*band,n)
+        if crest is not None:
+            # Place the nearest turbulent pressure maximum on the animation key.
+            peak=np.argmax(abs(x.mean(axis=0)))
+            index=np.arange(n)
+            src=np.interp(index,[0,frames(crest),n-1],[0,peak,n-1])
+            for ch in x:
+                ch[:]=np.interp(src,index,ch)
         if not self.loop:
-            k=frames(.007 if 'windup' in self.name else min(.07,self.d*.06))
+            k=frames(.007 if warning or 'windup' in self.name else min(.07,self.d*.06))
             x[:,-k:]*=np.linspace(1,0,k,dtype='f')**1.6
             x[:,:24]*=np.linspace(0,1,24,dtype='f')
-        x*=10**((target-level(x,music))/20)
+        if phone:
+            high=np.fft.irfft(np.fft.rfft(x.mean(axis=0))*(f>=300),n)
+            energy=np.cumsum(np.r_[0.,high**2],dtype='d')
+            w=frames(.1)
+            measured=10*np.log10(np.max(energy[w:]-energy[:-w])/w)
+        else:
+            measured=level(x,music)
+        x*=10**((target-measured)/20)
         limit(x)
         if music:
             x*=10**((target-level(x,True))/20)
@@ -1119,9 +1134,221 @@ def gate():
     roll(s,3.6,1.31,.94,257,.17)
     s.save(-17.6,2.35,.36)
 
+# Attack cues. A moving turbulent band can be made narrow enough for a
+# cavity or wide enough for cloth, without turning a glide into a pure tone.
+def cavity(t,hz,width):
+    ph=phase(hz*(1+.013*flutter(t,19)+.007*flutter(t,57)))
+    return noise(t,2,width)*sin(ph)+noise(t,2,width)*np.cos(ph)
+
+def warn(s,*points):
+    # Set the gesture in the audible mids. Average across several cycles of
+    # flutter, leaving the individual fibres, slips and closures intact.
+    t=clock(s.d)
+    f=np.fft.rfftfreq(len(t),1/SR)
+    mid=np.fft.irfft(np.fft.rfft(s.x.mean(0))*(f>=300),len(t))
+    e=np.cumsum(np.r_[0.,mid**2],dtype='d')
+    a=np.arange(0,len(t)+441,441)
+    lo=np.maximum(0,a-1323)
+    hi=np.minimum(len(t),a+1323)
+    power=(e[hi]-e[lo])/(hi-lo)
+    gain=(power+.06*power.mean())**(-.43)
+    s.x*=np.interp(t,a/SR,gain)*curve(t,*points)*rise(t,.006)
+    # The blow is a separate event. Let the air run right to the handoff.
+    s.save(-19.22,.61,.105,phone=True,warning=True)
+
+def gulp():
+    s=Scene('gulp-windup',1.1)
+    t=clock(s.d)
+    # A constriction giving way twice. The small front cavity opens onto
+    # a much larger one. The ragged valve slows as the mouth opens.
+    bore=curve(t,0,1540,.066,1250,.155,755,.2,946,.31,623,.55,543,.7,668,1.1,358)
+    valve=phase(38*exp(-3*t)+12+3*flutter(t,14))
+    suck=(.22+.78*(.5+.5*sin(valve))**.65)*(1+.18*flutter(t,44))
+    s.add(0,(cavity(t,bore,94)+.47*cavity(t,bore*1.34+815,168))*suck)
+    s.add(0,(.45*cavity(t,bore*.32,76)+.32*noise(t,66,246))*(.42+t))
+    s.add(0,noise(t,580,2520)*(.09+.19*t)*(1+.28*flutter(t,36)))
+    # Loose paper and grit are sucked past both ears, then swallowed up.
+    for i in range(13):
+        at=u(.07,.935)
+        d=u(.047,.156)
+        q=clock(d)
+        x=sweep(q,u(860,1600),u(2600,3800),.46)
+        s.add(at,x*window(q,d*.91,.007)*(1+.41*flutter(q,93)),.098,(-1)**i*u(.4,.8))
+    warn(s,0,.36,.08,.63,.169,.41,.25,.59,.34,.18,.53,.42,.67,.29,
+         .89,.52,1,.77,1.1,1.17)
+
+def swoop(i):
+    s=Scene('swoop-windup'+str(i),.75)
+    t=clock(s.d)
+    # The seams stretch together, then diverge under the load.
+    strain=curve(t,0,1380,.08,1700,.15,1660,.29,2070,.56,2180,.75,2380)*u(.97,1.04)
+    for side in [-1,1]:
+        hz=strain*(1+side*(.024+.095*t))
+        x=cavity(t,hz,54)+.59*cavity(t,hz*1.49,139)
+        x*=.7+.29*sin(phase(62+36*t+12*flutter(t,28)))
+        s.add(0,x*(1-.15*t),.72,.38*side)
+    s.add(0,cavity(t,strain*.49,260)*(.22+.55*t))
+    s.add(0,noise(t,720,2840)*(.102+.39*t)+noise(t,129,596)*(.18+.85*t))
+    rub(s,0,.24,.32,383,.22,79,2,.62,.035)
+    warn(s,0,.4,.049,.75,.12,.39,.22,.56,.31,.36,.48,.52,.63,.67,.75,1.14)
+
+def drop():
+    s=Scene('drop-windup',1.4)
+    t=clock(s.d)
+    # Rapid lift through several registers, loose hems trailing behind it.
+    lift=curve(t,0,365,.07,612,.155,1360,.26,2460,.51,3080)
+    up=cavity(t,lift,109)+.47*cavity(t,lift*.68,151)+.22*noise(t,315,1690)
+    s.add(0,up*(t<.62))
+    s.add(0,cavity(t,lift*.28,88)*(t<.62),.59,-.27)
+    cloth(s,.029,.39,.26,.36)
+    fall=curve(t,.7,2120,.92,1740,1.18,878,1.4,367)
+    down=cavity(t,fall,239)+.57*cavity(t,fall*.59,182)
+    s.add(0,(down+.34*noise(t,410,2500)+.74*noise(t,52,331))*(t>.62))
+    warn(s,0,.29,.09,.48,.21,.67,.34,.58,.48,.27,.555,0,.811,0,
+         .947,.44,1.13,.5,1.27,.69,1.4,1.22)
+
+def billow():
+    s=Scene('billow-windup',.8)
+    t=clock(s.d)
+    # A slack canopy starts vibrating in broad, uneven lobes. Air pushes
+    # outwards as the membrane tightens, with a low, rounded double swell.
+    skin=curve(t,0,323,.19,374,.28,363,.54,406,.8,449)
+    for side in (-1,1):
+        f=skin*(1+.031*side+.027*flutter(t,17))
+        # The taut rim speaks above the low register of the boss score.
+        rim=cavity(t,3.68*f,109)*(.97-.62*t)
+        x=cavity(t,f,34)+rim+.81*cavity(t,.44*f,54)
+        s.add(0,x*(.68+.28*sin(phase(7+5*t)+side*1.12)),.8,.57*side)
+    s.add(0,noise(t,105,491)*.32+noise(t,720,1840)*.089)
+    for at in (.032,.18,.315,.51,.63):
+        air(s,at,.16,.27,700,0,.29,u(-.6,.6),298)
+    s.add(0,noise(t,319,1010)*rise(t-.65,.15)**2,.66)
+    warn(s,0,.32,.06,.44,.153,.77,.233,.27,.335,.42,.49,.54,.6,.47,.8,1.12)
+
+def snatch(i):
+    last=i==0
+    s=Scene('slap-last' if last else 'slap-windup'+str(i),.8 if last else .45)
+    t=clock(s.d)
+    side=u(.26,.56)*(-1)**i
+    # A fold caught up in the hand. Two short catches for a quick slap.
+    # The long pull starts lower, creaks under tension and stays audible.
+    leather=curve(t,0,823,.082,1250,.17,1270,.335,1305,.57,1180,.8,1610)
+    shear=noise(t,3100,5770)+.57*cavity(t,leather*2,510)
+    flap=cavity(t,leather,186)+.45*noise(t,125,658)
+    folds=.75+.22*flutter(t,93)+.12*flutter(t,199)
+    if last:
+        s.add(0,flap*folds,.86,-side)
+        s.add(0,shear*folds*(.21+.34*t+.65*exp(-40*t)),.85,side)
+        rub(s,.09,.584,.45,317,-side,34,1.53,.42,.08)
+        s.add(0,cavity(t,leather*.44,44)*window(t,.36,.15),.54)
+        warn(s,0,.28,.029,.78,.092,.16,.16,.58,.286,.63,.348,.51,
+             .445,.36,.584,.38,.66,.62,.732,.74,.8,1.16)
+    else:
+        s.add(0,shear*folds,.74,side)
+        s.add(0,flap*(.24+t*.25),.85,-side)
+        rub(s,.05,.322,.42,u(570,675),-side,97,.61,.89,.12)
+        k=u(.116,.145)
+        warn(s,0,.35,.029,.72,.071,.07,k,.77,k+.047,.18,.265,.29,
+             .315,.41,.396,.78,.45,1.24)
+
+def palm(i):
+    s=Scene('slap'+str(i),.4)
+    t=clock(s.d)
+    p=.53*(-1)**i
+    # A broad moving pressure front with a wake separating off each edge.
+    f=curve(t,0,1770,.079,1510,.12,1080,.24,479,.4,295)*u(.96,1.06)
+    front=cavity(t,f,411)+.57*noise(t,136,825)+.33*noise(t,1680,4220)
+    front*=curve(t,0,.13,.065,.52,.092,.76,.1,1.42,.109,.71,.136,.48,.26,.27,.4,0)
+    s.add(0,front*rise(t,.005)*(1-rise(t-.068,.077)),1,-p)
+    s.add(0,front*rise(t-.068,.077),1,p)
+    air(s,.109,.266,.31,620,0,.27,p,209)
+    cloth(s,.125,.253,.235,p)
+    s.save(-19.19,.69,.13,phone=True,crest=.1)
+
+def reap(i):
+    s=Scene('reap-windup'+str(i),.5)
+    t=clock(s.d)
+    # One continuous draw. Rasp drives the two close iron modes, with a
+    # brighter scrape moving along the length of the hook.
+    steel=u(881,913)
+    tooth=phase(77+81*t+17*flutter(t,49))
+    contact=.22+.78*(.5+.5*sin(tooth))**2
+    for ratio,g in [(1,1),(1.057,.87),(1.91,.7),(2.69,.47),(4.17,.34)]:
+        f=steel*ratio
+        ring=cavity(t,f*(1+.011*t),17+5*ratio)
+        s.add(0,ring*(.37+.63*contact),g,u(-.31,.31))
+    s.add(0,(sweep(t,596,2510,.49)+.45*noise(t,1900,5700))*contact,.77)
+    rub(s,0,.489,.84,212,.14,64,1.49,.55,.14)
+    warn(s,0,.27,.04,.49,.095,.57,.176,.32,.262,.54,.357,.45,.455,.91,.5,1.18)
+
+def knees(i):
+    s=Scene('heave-knees'+str(i),.4)
+    t=clock(s.d)
+    # Overlapping plates travel down together and bind. Leave the final
+    # impact to the later attack, with only the grind of lead here.
+    load=curve(t,0,829,.09,683,.23,489,.4,332)
+    for k in range(5):
+        f=(load+32*k)*u(.98,1.015)
+        lock=.13+.87*(.5+.5*sin(phase(23+8*t+4*flutter(t,18))+.33*k))**3
+        metal=cavity(t,f,33)+.63*cavity(t,f*4.71,65)+.81*cavity(t,f*.23,31)
+        s.add(0,metal*lock,.53,u(-.32,.32))
+    s.add(0,noise(t,130,695)*.32+.18*noise(t,1100,2820))
+    for j in range(5):
+        hit(s,.041+j*.012,'lead',u(136,208),.25,.45,u(-.31,.31),.68)
+    warn(s,0,.28,.061,.68,.112,.61,.148,.16,.224,.43,.29,.53,.4,1.26)
+
+def drag(i):
+    s=Scene('tied-drag'+str(i),.45)
+    t=clock(s.d)
+    # The orbit tightens. The same patch of rough stone catches on every
+    # turn. The rope pulls steadily underneath the intermittent grit.
+    path=phase(u(3.9,4.4)+24*t)
+    bite=(.5+.5*sin(path))**2
+    grit=cavity(t,2420-950*t,338)+.36*noise(t,2140,5520)
+    grit*=.66+.34*np.tanh(flutter(t,288))
+    for side in (-1,1):
+        s.add(0,grit*(.5+.47*side*np.cos(path)),1,.61*side)
+    rub(s,0,.45,.29,367,-.22,82,1.92,.54,.092)
+    s.add(0,cavity(t,543+988*t,93)*(.22+.16*t)+noise(t,309,845)*.21)
+    s.x[:]=np.tanh(.83*s.x)*(.35+.65*bite)
+    warn(s,0,.39,.066,.71,.145,.35,.262,.51,.36,.54,.45,1.27)
+
+def projectile(i):
+    s=Scene('thrown-lead'+str(i),.6)
+    t=clock(.31)
+    side=.56*(-1)**i
+    pitch=curve(t,0,584,.124,533,.178,351,.31,277)
+    spin=phase(u(24,29)*(1-.92*t))
+    lump=(cavity(t,pitch,49)+.52*cavity(t,pitch*2.18,79)+.37*noise(t,240,1140))
+    lump*=(.14+.86*rise(t,.126))*window(t,.006,.17)*(.61+.37*sin(spin))
+    s.add(0,lump*(1-rise(t-.06,.14)),.8,-side)
+    s.add(0,lump*rise(t-.06,.14),.8,side)
+    at=u(.279,.289)
+    hit(s,at,'rock',286,.27,1.04,side,.21)
+    hit(s,at+.006,'lead',143,.29,1.13,side,.47)
+    boom(s,at,81,.265,.68,side)
+    bits(s,at+.014,.151,.45,'rock',695,12,side)
+    hit(s,at+.107,'lead',172,.16,.42,side,.39)
+    s.save(-19.28,.81,.19,phone=True)
+
+def attacks():
+    gulp()
+    drop()
+    billow()
+    snatch(0)
+    for i in (1,2,3):
+        snatch(i)
+        palm(i)
+    for i in (1,2):
+        swoop(i)
+        reap(i)
+        knees(i)
+        drag(i)
+        projectile(i)
+
 if __name__=='__main__':
     started=time.monotonic()
     OUT.mkdir(parents=True,exist_ok=True)
-    for render in (score,places,world,safe,load,passage,tied,laden,hook,gate):
+    for render in (score,places,world,safe,load,passage,tied,laden,hook,gate,attacks):
         render()
         print(f'{render.__name__} done at {time.monotonic()-started:.2f}s',flush=True)

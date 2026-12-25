@@ -17,7 +17,7 @@ PHONE = {'swing','swing-heavy','hit','hit-heavy','riposte','block',
          'block-heavy','guard-break','step-stone','step-wood','step-iron','step-earth'}
 CUES = {
     'swing': (4, 300, -27.1), 'swing-heavy': (3, 500, -23.6),
-    'hit': (5, 350, -20.2), 'hit-heavy': (3, 450, -17.0),
+    'hit': (5, 350, -20.2), 'hit-heavy': (3, 450, -16.6),
     'hit-bone': (3, 250, -18.2), 'hit-stone': (3, 350, -16.6),
     'hit-iron': (3, 400, -16.7), 'block': (4, 350, -20.8),
     'block-heavy': (2, 550, -17.4), 'guard-break': (1, 800, -14.3),
@@ -31,6 +31,9 @@ CUES = {
     'empty': (1, 400, -22), 'lock': (1, 120, -27),
     'foe-down': (3, 900, -16),
     'death': (1, 3500, -12.5),
+    'opened': (2, 800, -13.6), 'stagger': (3, 350, -22.4),
+    'heavier': (1, 900, -15.4), 'lighter': (1, 900, -18.4),
+    'weight-lost': (1, 2200, -24.5),
 }
 
 def frames(ms):
@@ -87,6 +90,7 @@ class Scene:
         self.rng = np.random.default_rng(seed)
         self.u = self.rng.uniform
         self.mix = np.zeros((frames(duration), 2))
+        self.take = take
         self.side = 1 if take%2 else -1
         self.scale = self.u(.94,1.065)
 
@@ -244,6 +248,22 @@ class Scene:
             self.grit(pos,21,amp,10,982,3260,10,p)
         self.cloth(release+39,193*span,.15,-p)
         self.rub(release+71*span,154*span,.22,394,1132,13,39*span,-p,.35,.62)
+        if big:
+            # Pressure under the hand outlasts the sharp edge. Give the
+            # fibres a second, higher band that survives a small speaker.
+            pressure,drag,thump = [(1.42,.72,1.96),(1.53,.73,1.77),(.15,.51,1.55)][self.take-1]
+            self.rub(3,134,thump,71,221,14,36,0,.09,.71)
+            self.rub(4,65,.88,1440,3580,13,24,p,.14,.81)
+            self.rub(18,54,.65,829,1960,12,18,-p,.12,.82)
+            self.rub(release+17,193,.49,1330,3450,14,59,p,.23,.73)
+            self.rub(release+1,181,.63,92,235,7,42,0,.13,.64)
+            # The hide stays under shear until the short stop at 65 ms.
+            for lo,hi,g in [(513,1330,1.16),(1570,3420,.81)]:
+                self.rub(24,44,g,lo,hi,1,1,0,.11,.88,
+                         [(0,0),(15,.28),(27,.86),(36,.99),(44,0)])
+            self.rub(151,188,drag,507,1430,13,58,-p,.23,.81)
+            self.rub(159,132,.36,1610,3600,9,37,p,.32,.7)
+            self.rub(4,69,pressure,317,448,11,27,0,.12,.91)
 
     def hit(self, mat):
         u,s,p = self.u,self.scale,self.side*.1
@@ -583,6 +603,103 @@ class Scene:
         self.rub(81,3330,.075,63,209,268,1361,0,.11,.49)
         self.mix *= smooth((3500-time(3500))/912)[:,None]
 
+    def strain(self,at,d,g,knots,pan,shape,overtone=.41):
+        # A taut hide dragged over a hollow frame. Vary the speed of
+        # friction through three broad resonances, with irregular sticking.
+        t = time(d)
+        speed = np.interp(t,*zip(*knots))
+        jitter = np.arange(0,d+14,14)
+        speed *= 1+.036*np.interp(t,jitter,self.rng.standard_normal(len(jitter)))
+        path = np.cumsum(speed)
+        env = np.interp(t,*zip(*shape))*tail(t,16)
+        for lo,hi,a in [(570,772,1),(1100,1360,overtone),(186,355,.62)]:
+            x = color(self.rng,math.ceil(path[-1])+2,lo,hi,7)
+            self.put(at,np.interp(path,np.arange(len(x)),x)*env,g*a,pan)
+
+    def opened(self):
+        # Tension tears at the seam, drops in two short slips, then
+        # catches. Leave the intake of air suspended behind the gap.
+        p = .12*self.side
+        bend = self.u(78,92)
+        self.modes(0,STRAP,1.04,1.07,.75,-p)
+        self.rub(0,55,.58,570,1040,.45,9,-p)
+        self.grit(2,33,.33,11,620,1240,7,-p)
+        self.strain(0,221,1,[(0,1.33),(34,1.07),(bend,.82),(142,.59),(221,.54)],0,
+                    [(0,0),(5,1),(30,.67),(58,.18),(bend,1),(134,.58),(221,0)],.22)
+        self.body(bend,.84,1.42,p)
+        self.modes(bend+4,STRAP,.56,.82,1.6,p)
+        self.rub(bend,115,.47,345,637,5,38,0,.25,.76)
+        # Quiet, unvoiced air, no metal or pitched tail.
+        for lo,hi,g,side in [(442,635,.42,-p),(811,1000,.18,p),(1590,2140,.055,0)]:
+            self.rub(166,633,g,lo,hi,1,1,side,.11,.83,
+                     [(0,0),(51,.12),(146,.78),(270,1),(455,.8),(552,.43),(633,0)])
+
+    def stagger(self):
+        p = self.side*.21
+        self.modes(0,STRAP,.85,1.44,.87,-p)
+        self.cloth(0,159,.56,-p)
+        self.rub(4,138,.49,1030,3760,20,42,-p,.49,.57)
+        a = self.u(66,99)
+        b = self.u(181,224)
+        # A slipping toe, a heel searching across the other side.
+        for at,g,side in [(a,.67,-p),(b,1.07,p)]:
+            self.body(at,g*.61,.84,side)
+            self.rub(at,93,g,445,1430,4,18,side,.37,.58)
+            self.grit(at,72,g*.57,23,1150,4130,9,side,1.35)
+            self.modes(at+7,STRAP,g,1.07,.94,side)
+        self.cloth(a+12,222,.34,p)
+        self.modes(b+29,PLATE,.24,1.11,.42,p)
+        self.rub(b+12,110,.53,2180,4260,7,27,p,.43,.59)
+        self.grit(b+14,65,.39,16,2370,5120,9,p)
+
+    def load(self,down):
+        # The same buckle and rivet answer one another on both changes.
+        # Both pulls run through the same holes in opposite directions.
+        for at,g,k,p in [(0,1.14,1,-.1),(42,.92,1.23,.1)]:
+            self.modes(at,PLATE,.55*g,k,.64,p,.016)
+            self.modes(at,STRAP,g,k*1.28,.92,p)
+            self.rub(at,30,.46*g,1100,4300,.5,6,p)
+        self.cloth(7,192,.18)
+        speeds = [2.46,2.19,1.44,1.26,.81,.66]
+        if not down:
+            speeds.reverse()
+        travel = list(zip([0,88,204,311,453,620],speeds))
+        self.strain(80,620,.52,travel,0,[(0,0),(64,.83),(163,.44),(224,1),
+                    (295,.65),(388,.32),(450,1),(536,.65),(620,0)])
+        for at,k,side in [(158,speeds[1],-.14),(311,speeds[2],.14),(548,speeds[4],0)]:
+            self.modes(at,STRAP,.58,k,1,side)
+            self.grit(at,58,.21,18,611*k,1560*k,13,side,1.3)
+            self.rub(at,102,.26,421*k,865*k,6,32,side,.34,.79)
+        if down:
+            self.body(315,.48,1.21,-.12)
+            self.body(556,1.1,1.56)
+            self.modes(577,OAK,.71,.9,1.48)
+            self.rub(558,298,.57,232,684,17,84,0,.19,.63)
+            self.modes(657,STRAP,.43,.91,1.22,.12)
+            self.grit(613,188,.16,24,355,1050,16)
+        else:
+            self.body(96,.61,1.31)
+            self.rub(303,580,.26,1080,1790,239,152,0,.14,1.48)
+            self.rub(356,519,.12,2360,3380,196,135,.14,.11,1.32)
+            self.grit(558,128,.17,11,1810,3880,13,-.11)
+
+    def weight_lost(self):
+        # A distant mass shifting beneath loose earth. As the opening
+        # narrows, finer particles disappear before the last low pressure.
+        self.modes(0,STRAP,.27,.89,2)
+        self.rub(0,1735,.29,172,478,183,723,0,.17,.45)
+        self.rub(0,1230,.13,528,1360,44,394,.12,.24,.61)
+        for at,g,k in [(47,.39,.92),(213,.62,.78),(341,.49,.68),(614,.33,.54)]:
+            self.modes(at,OAK,g,k,1.69)
+            self.grit(at,298,g*.58,43,421*k,1570*k,28,.11,1.4)
+        for side in [-.22,.22]:
+            self.rub(413,1246,.22,316,1031,441,293,side,.44,.4)
+            self.grit(584,891,.17,108,397,860,34,side)
+        self.rub(1220,578,.31,298,797,169,81,0,.27,.56)
+        self.rub(1408,748,.67,79,272,26,169,0,.15,.52)
+        self.modes(1429,OAK,.49,.73,1.81)
+        self.grit(1458,290,.14,27,410,861,24)
+
     def render(self,name):
         if name.startswith('swing'):
             self.swing(name=='swing-heavy')
@@ -601,6 +718,10 @@ class Scene:
             self.modes(16,STRAP,.39,1.28,.56)
         elif name=='foe-down':
             self.foe()
+        elif name in ('heavier','lighter'):
+            self.load(name=='heavier')
+        elif name=='weight-lost':
+            self.weight_lost()
         else:
             getattr(self,name)()
         return self.mix
@@ -646,9 +767,12 @@ def make(folder):
         for i in range(1,takes+1):
             name = family+str(i) if takes>1 else family
             # Seeding per take keeps unrelated changes out of the other cues.
-            scene = Scene(duration,[SEED,*name.encode('ascii')],i)
+            identity = 'load' if family in ('heavier','lighter') else name
+            scene = Scene(duration,[SEED,*identity.encode('ascii')],i)
             mix = scene.render(family)
             spread = .24 if family in PHONE else .48
+            if family=='hit-heavy':
+                spread = .06
             samples = master(mix,target+scene.u(-spread,spread),family in PHONE)
             with wave.open(str(folder/(name+'.wav')),'wb') as out:
                 out.setparams((2,2,SR,0,'NONE','not compressed'))

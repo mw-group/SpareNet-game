@@ -226,6 +226,43 @@
    "often": "often, but never lightly",
    "what": "The player dies. The blow, the knees, the weapon leaving the hand and lying still; then the world goes far away and quiet. Heavy, final, dignified; not mocking, not a loser's tune. It makes one sit still for a moment, and then want to try again.",
    "zh": "死亡"
+  },
+  {
+   "name": "opened",
+   "seconds": 0.8,
+   "often": "now and then, always wanted",
+   "what": "An enemy has lost his balance for good and stands helpless: NOW he can be finished with one blow. It must be known at once among everything else and never be taken for a turned blow: not bright and ringing, but something that gives way, sinks and then hangs open like a held breath. An invitation.",
+   "zh": "架势打空，可以处决",
+   "count": 2
+  },
+  {
+   "name": "stagger",
+   "seconds": 0.35,
+   "often": "now and then in a fight",
+   "what": "A body is thrown out of its rhythm for a moment: feet search for the ground, straps and cloth jerk. Small; tells that the blow had an effect.",
+   "zh": "踉跄",
+   "count": 3
+  },
+  {
+   "name": "heavier",
+   "seconds": 0.9,
+   "often": "every few minutes",
+   "what": "The load the fighter carries passes a mark: from now on he is slower. Something settles deep into shoulders, straps and knees. Understood without words: I have become heavy. The heart of this game.",
+   "zh": "负担重了一档"
+  },
+  {
+   "name": "lighter",
+   "seconds": 0.9,
+   "often": "every few minutes",
+   "what": "The opposite: a load has gone, straps go slack, the body rises by a hand's breadth, breath comes easily. Clearly the brother of the sound for heavier.",
+   "zh": "负担轻了一档"
+  },
+  {
+   "name": "weight-lost",
+   "seconds": 2.2,
+   "often": "rarely, bitter",
+   "what": "The heap of weight the player had left lying is gone for good, because he died again. Somewhere far away it sinks into the ground and it closes over it. Quiet, without comfort.",
+   "zh": "旧的那堆永远没了"
   }
  ]
 }
