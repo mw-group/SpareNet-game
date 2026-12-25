@@ -1,10 +1,11 @@
-// The computer opponent. It holds the same buttons a player has and sees the fight a little late, later on the
-// lower levels, so it can be tricked like a person.
+// The computer opponent. It holds the same buttons a player has and sees the fight a little late, later when
+// its skill is low, so it can be tricked like a person.
 
 import { KEY, FULL_METER, type Fight, type Fig } from './rules';
 import type { MoveId } from './fighters';
 
-interface Skill {
+/** How well it plays. The four of the board are kept on the platform (content/ladder.ts). */
+export interface Skill {
   /** Steps before it notices what the other one does. */
   late: number;
   /** Chances: to block, to pick the right height, to punish, to run on into the next blow, to strike a jumper. */
@@ -13,14 +14,6 @@ interface Skill {
   drive: number; think: number;
   breaks: number; super: number;
 }
-
-export const SKILLS: Skill[] = [
-  { late: 30, guard: 0.1, height: 0.5, punish: 0.1, chain: 0.05, antiAir: 0.05, drive: 0.3, think: 44, breaks: 0, super: 0.05 },
-  { late: 24, guard: 0.3, height: 0.65, punish: 0.25, chain: 0.25, antiAir: 0.2, drive: 0.45, think: 34, breaks: 0.1, super: 0.2 },
-  { late: 19, guard: 0.5, height: 0.8, punish: 0.45, chain: 0.5, antiAir: 0.4, drive: 0.6, think: 26, breaks: 0.25, super: 0.45 },
-  { late: 15, guard: 0.68, height: 0.9, punish: 0.7, chain: 0.75, antiAir: 0.6, drive: 0.72, think: 20, breaks: 0.45, super: 0.7 },
-  { late: 12, guard: 0.82, height: 0.96, punish: 0.9, chain: 0.92, antiAir: 0.8, drive: 0.84, think: 15, breaks: 0.6, super: 0.9 },
-];
 
 type Plan = 'wait' | 'near' | 'far' | 'jump' | 'dash' | 'hop' | 'duck';
 interface Seen { state: Fig['state']; id: Fig['id']; t: number; x: number; y: number; vx: number; left: number }
@@ -44,8 +37,8 @@ export class Brain {
   private seed: number;
   readonly skill: Skill;
 
-  constructor(level: number, seed: number) {
-    this.skill = SKILLS[Math.max(0, Math.min(SKILLS.length - 1, Math.round(level)))];
+  constructor(skill: Skill, seed: number) {
+    this.skill = skill;
     this.seed = seed >>> 0;
   }
 

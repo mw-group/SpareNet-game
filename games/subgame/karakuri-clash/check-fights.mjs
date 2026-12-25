@@ -8,15 +8,24 @@ import { registerHooks } from 'node:module';
 
 registerHooks({ resolve: (name, context, next) => next(/^\.\/\w+$/.test(name) ? name + '.ts' : name, context) });
 const { Fight } = await import('./rules.ts');
-const { Brain, SKILLS } = await import('./ai.ts');
-const { ORDER } = await import('./fighters.ts');
+const { Brain } = await import('./ai.ts');
+const { ORDER, learn } = await import('./fighters.ts');
+const { default: ladder } = await import('./content/ladder.ts');
+learn((await import('./content/fighters.ts')).default);
+// Three weaker computers, only to see whether the better one really wins more; the game has the last two.
+const SKILLS = [
+  { late: 30, guard: 0.1, height: 0.5, punish: 0.1, chain: 0.05, antiAir: 0.05, drive: 0.3, think: 44, breaks: 0, super: 0.05 },
+  { late: 24, guard: 0.3, height: 0.65, punish: 0.25, chain: 0.25, antiAir: 0.2, drive: 0.45, think: 34, breaks: 0.1, super: 0.2 },
+  { late: 19, guard: 0.5, height: 0.8, punish: 0.45, chain: 0.5, antiAir: 0.4, drive: 0.6, think: 26, breaks: 0.25, super: 0.45 },
+  ladder[0].skill, ladder[3].skill,
+];
 
 const runs = Number(process.argv[2] ?? 60), level = Number(process.argv[3] ?? 3);
 const use = {}, dealt = {};
 const sum = { frames: 0, rounds: 0, times: 0, ko: 0, combo: 0, supers: 0, breaks: 0 };
 
 function play(a, b, la, lb, seed, count = false) {
-  const fight = new Fight(a, b), brains = [new Brain(la, seed * 7 + 1), new Brain(lb, seed * 13 + 5)];
+  const fight = new Fight(a, b), brains = [new Brain(SKILLS[la], seed * 7 + 1), new Brain(SKILLS[lb], seed * 13 + 5)];
   for (let i = 0; i < 40000 && fight.phase !== 'over'; i++) {
     fight.step(brains[0].keys(fight, 0), brains[1].keys(fight, 1));
     for (const g of fight.figs) if (!Number.isFinite(g.x + g.y + g.hp) || g.y < 0 || Math.abs(g.x) > 600) throw new Error(`${a}-${b} seed ${seed}: broken state ${fight.mark()}`);

@@ -10,8 +10,8 @@
 import { defineGame, type Actor, type Ctx } from '../../../engine/api/core';
 import { fx, type ParticleDef } from '../../../engine/api/fx';
 import { skin } from '../../../engine/api/skin';
-import { Brain } from './ai';
-import { ORDER, type FighterId, type MoveId } from './fighters';
+import { Brain, type Skill } from './ai';
+import { learn, ORDER, type FighterDef, type FighterId, type MoveId } from './fighters';
 import { Figure } from './figure';
 import { COLORS, IMAGES, LACQUER, stageOf, TINT, type StageId } from './look';
 import { Fight, FULL_HP, FULL_METER, KEY, type Fig, type Happening, type Shot } from './rules';
@@ -215,6 +215,10 @@ class Hands {
 // ───────── Title ─────────
 
 type Mode = 'ladder' | 'duo' | 'train' | 'net';
+/** The computer that shows itself on the title and trains with the player. */
+let spar!: Skill;
+/** Fetches entry `i` of the board. */
+const skillOf = async (ctx: Ctx, i: number): Promise<Skill> => (await ctx.content.get<{ skill: Skill }>('ladder', i)).skill;
 let demo: { fight: Fight; brains: Brain[]; show: Show; acc: number } | null = null;
 let focus: Focus | null = null;
 
@@ -223,12 +227,15 @@ function startDemo(ctx: Ctx): void {
   const fight = new Fight(ORDER[a], ORDER[b], { rounds: 9 }), seed = ctx.random.int(1, 1e6);
   // Skip the greeting.
   for (let i = 0; i < 100; i++) fight.step(0, 0);
-  demo = { fight, brains: [new Brain(3, seed), new Brain(3, seed + 1)], show: new Show(ctx, fight, 'theatre', true), acc: 0 };
+  demo = { fight, brains: [new Brain(spar, seed), new Brain(spar, seed + 1)], show: new Show(ctx, fight, 'theatre', true), acc: 0 };
 }
 
 const title = {
   controls: 'none' as const,
-  enter(ctx: Ctx) {
+  async enter(ctx: Ctx) {
+    // Every play begins here, so all scenes after it have what the puppets can do.
+    learn(await ctx.content.get<Record<FighterId, FighterDef>>('fighters'));
+    spar = await skillOf(ctx, 0);
     const code = invitation(ctx);
     if (code) { ctx.goto('room', { code }); return; }
     const lang = langOf(ctx), s = skin(ctx, LACQUER), items: Item[] = [];
@@ -322,9 +329,9 @@ const select = {
 // ───────── The board: climbing it, one opponent after the other ─────────
 
 interface Run { me: FighterId; level: number; foes: FighterId[]; at: number; score: number }
-interface PlayData { mode: Mode; a: FighterId; b: FighterId; level: number; stage: StageId; run?: Run; /** Online: this page was loaded again in the middle of the fight and asks for it; then the fight it was given. */ back?: boolean; duel?: Duel }
+interface PlayData { mode: Mode; a: FighterId; b: FighterId; level: number; stage: StageId; run?: Run; /** On the board: how well the opponent plays. */ skill?: Skill; /** Online: this page was loaded again in the middle of the fight and asks for it; then the fight it was given. */ back?: boolean; duel?: Duel }
 
-/** How strong the computer is, of the five of ai.ts: the fourth, for everybody. */
+/** The level the points and the reports count with: the same for everybody. */
 const STRENGTH = 3;
 
 function newRun(me: FighterId): Run {
@@ -356,7 +363,7 @@ const board = {
     stand(ctx, foe, 200, -118, 270, 20);
     write(ctx, 200, 196, name(run.at), 46, { font: 'title', color: TINT[foe] });
     write(ctx, 200, -146, (last ? THEATRE : ROLES[foe].stage)[lang], 20);
-    choice(ctx, items, 200, -208, 250, 62, TEXT.start[lang], () => ctx.goto('play', { mode: 'ladder', a: run.me, b: foe, level: run.level, stage, run } satisfies PlayData), 'primary');
+    choice(ctx, items, 200, -208, 250, 62, TEXT.start[lang], () => void skillOf(ctx, run.at).then((skill) => ctx.goto('play', { mode: 'ladder', a: run.me, b: foe, level: run.level, stage, run, skill } satisfies PlayData)), 'primary');
     choice(ctx, items, 400, -224, 118, 44, TEXT.toTitle[lang], () => ctx.goto('title'), 'small');
     focus = new Focus(ctx, items);
   },
@@ -498,9 +505,8 @@ const play = {
     const link = d.mode === 'net' ? new Link(ctx, d) : null;
     if (link) { enterNet(ctx, d, link, lang); return; }
     const fight = new Fight(d.a, d.b, { practice: d.mode === 'train' });
-    const level = d.mode === 'ladder' ? Math.min(4, d.level + (d.run && d.run.at >= 2 ? 1 : 0)) : STRENGTH;
     const show = new Show(ctx, fight, d.stage), hud = new Hud(ctx, fight, d, lang);
-    live = { data: d, fight, show, hud, hands: new Hands(ctx), brain: d.mode === 'duo' ? null : new Brain(level, ctx.random.int(1, 1e9)), acc: 0, done: 0, slow: 0, partner: 'stand', tick: 0, asked: false, view: new View(), link: null, menu: null };
+    live = { data: d, fight, show, hud, hands: new Hands(ctx), brain: d.mode === 'duo' ? null : new Brain(d.skill ?? spar, ctx.random.int(1, 1e9)), acc: 0, done: 0, slow: 0, partner: 'stand', tick: 0, asked: false, view: new View(), link: null, menu: null };
     ctx.platform.event('level_start', { mode: d.mode, a: d.a, b: d.b, level: d.level + 1 });
     const pause = s.button({ x: 0, y: 166, width: 52, height: 38, label: 'II', style: 'small', layer: 110, onTap: () => void ask(ctx) });
     hud.pins.add(pause.actor);
@@ -535,7 +541,7 @@ const play = {
     l.show.glow(dt);
     l.view.step(ctx, f, dt);
     l.hud.step(dt);
-    if (f.phase === 'over') { l.done += dt; if (l.done > 1.7 && !l.asked) { l.asked = true; finish(ctx, l, lang); } }
+    if (f.phase === 'over') { l.done += dt; if (l.done > 1.7 && !l.asked) { l.asked = true; void finish(ctx, l, lang); } }
     focus?.update();
   },
   leave() { live = null; focus = null; },
@@ -668,12 +674,15 @@ async function ask(ctx: Ctx): Promise<void> {
   if (n === 2) ctx.goto('title');
 }
 
-function finish(ctx: Ctx, l: Live, lang: Lang): void {
+async function finish(ctx: Ctx, l: Live, lang: Lang): Promise<void> {
   const { fight: f, data: d } = l, s = skin(ctx, LACQUER), items: Item[] = [], pin = l.hud.pins, won = f.winner === 0;
   const add = (x: number, y: number, w: number, label: string, act: () => void, style?: string): void => {
     pin.add(s.button({ x, y, width: w, height: 56, label, style, layer: 135, onTap: act }).actor);
     items.push({ x: x + ctx.camera.x, y, w, h: 56, act });
   };
+  // Health kept and rounds not given away count.
+  const gain = d.run && won ? Math.round((1000 + f.figs[0].hp + (f.figs[1].wins === 0 ? 500 : 0)) * (1 + d.level * 0.5)) : 0, total = (d.run?.score ?? 0) + gain;
+  if (d.run) await ctx.content.result('ladder', d.run.at, { won, score: gain, rank: total || undefined });
   let head = f.winner === 2 ? TEXT.draw[lang] : ROLES[f.figs[f.winner as 0 | 1].def.id].name[lang] + TEXT.wins[lang];
   let line = '', score = 0;
   const again = (): void => ctx.goto('play', d);
@@ -683,26 +692,25 @@ function finish(ctx: Ctx, l: Live, lang: Lang): void {
   if (d.mode === 'ladder' && d.run) {
     const run = d.run;
     ctx.platform.event('level_end', { level: run.at + 1, won, score: run.score });
-    if (won) {
-      // Health kept and rounds not given away count, harder computers more.
-      const gain = Math.round((1000 + f.figs[0].hp + (f.figs[1].wins === 0 ? 500 : 0)) * (1 + d.level * 0.5)), total = run.score + gain;
+    const last = run.at === run.foes.length - 1;
+    // A win the platform did not take opens nothing: the same fight again.
+    if (won && (last || ctx.content.reached('ladder') > run.at)) {
       line = TEXT.score[lang]; score = total;
       hear(ctx, 'win', { volume: 0.7 });
       l.show.confetti(ctx.camera.x);
-      if (run.at === run.foes.length - 1) {
+      if (last) {
         head = TEXT.champion[lang];
         if (total > ctx.save.get<number>('karakuri.best', 0)) ctx.save.set('karakuri.best', total);
-        ctx.platform.rank.submit(total);
         ctx.platform.event('game_over', { score: total, level: d.level + 1 });
         add(-130, 30, 240, TEXT.other[lang], () => ctx.goto('select', { mode: 'ladder' }), 'primary');
         add(130, 30, 230, TEXT.toTitle[lang], () => ctx.goto('title'));
       } else add(0, 30, 260, TEXT.next[lang], () => void ctx.platform.ads.break().then(() => ctx.goto('board', { ...run, at: run.at + 1, score: total })), 'primary');
     } else {
-      line = f.winner === 2 ? '' : TEXT.lost[lang];
+      line = f.winner === 1 ? TEXT.lost[lang] : '';
       hear(ctx, 'lose', { volume: 0.6 });
       if (run.score > ctx.save.get<number>('karakuri.best', 0)) ctx.save.set('karakuri.best', run.score);
       add(-130, 30, 240, TEXT.again[lang], again, 'primary');
-      add(130, 30, 230, TEXT.toTitle[lang], () => { ctx.platform.event('game_over', { score: run.score, level: d.level + 1 }); if (run.score) ctx.platform.rank.submit(run.score); ctx.goto('title'); });
+      add(130, 30, 230, TEXT.toTitle[lang], () => { ctx.platform.event('game_over', { score: run.score, level: d.level + 1 }); ctx.goto('title'); });
     }
   } else {
     hear(ctx, 'win', { volume: 0.7 });

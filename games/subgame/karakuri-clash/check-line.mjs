@@ -12,7 +12,9 @@ import { registerHooks } from 'node:module';
 registerHooks({ resolve: (name, context, next) => next(/^\.\/\w+$/.test(name) ? name + '.ts' : name, context) });
 const { Duel, digest } = await import('./duel.ts');
 const { Brain } = await import('./ai.ts');
-const { ORDER } = await import('./fighters.ts');
+const { ORDER, learn } = await import('./fighters.ts');
+const { default: ladder } = await import('./content/ladder.ts');
+learn((await import('./content/fighters.ts')).default);
 const { Pace } = await import('./pace.ts');
 
 const fights = Number(process.argv[2] ?? 24), STEP = 1000 / 60;
@@ -20,7 +22,7 @@ const rng = (seed) => () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(
 
 function play(line, seed, { reload = false, skew = 0, clock = 0 } = {}) {
   const random = rng(seed * 977 + 13), a = ORDER[seed % 4], b = ORDER[(seed >> 2) % 4];
-  const make = (side) => ({ side, duel: new Duel(a, b, side, side + 1), pace: new Pace(), brain: new Brain(3 + ((seed + side) % 2), seed * 31 + side * 7 + 1), acc: 0, posted: -99, marks: [], hits: [], flashes: 0, late: [], start: side ? skew : 0, inbox: [], over: 0 });
+  const make = (side) => ({ side, duel: new Duel(a, b, side, side + 1), pace: new Pace(), brain: new Brain(ladder[3 * ((seed + side) % 2)].skill, seed * 31 + side * 7 + 1), acc: 0, posted: -99, marks: [], hits: [], flashes: 0, late: [], start: side ? skew : 0, inbox: [], over: 0 });
   const sides = [make(0), make(1)];
   const watch = (m) => { m.duel.onSure = (q, events) => { m.marks[q.frame] = digest(q); for (const e of events) if (['hit', 'guard', 'slam', 'throw', 'ko', 'time', 'over'].includes(e.kind)) m.hits.push(`${q.frame} ${e.kind} ${e.side} ${e.combo ?? ''}`); }; };
   sides.forEach(watch);
