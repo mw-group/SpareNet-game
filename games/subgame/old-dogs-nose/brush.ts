@@ -109,7 +109,7 @@ export function shaky(p: Pt[], by: number, seed = 1, every = 26): Pt[] {
 
 export class Sheet {
   readonly w: number; readonly h: number; readonly k: number; readonly width: number; readonly height: number;
-  private px: Float32Array;
+  px: Float32Array;
   constructor(width: number, height: number, k: number) {
     this.width = width; this.height = height; this.k = k;
     this.w = Math.round(width * k); this.h = Math.round(height * k);

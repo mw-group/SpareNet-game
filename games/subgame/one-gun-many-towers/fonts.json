@@ -8,10 +8,11 @@
    "field.ts",
    "home.ts",
    "common.ts"
-  ]
+  ],
+  "weight": 600
  },
  "body-ja": {
-  "from": "mochiypop",
+  "from": "notosansjp",
   "to": "body-ja.ttf",
   "files": [
    "words.ts",
@@ -19,10 +20,11 @@
    "field.ts",
    "home.ts",
    "common.ts"
-  ]
+  ],
+  "weight": 700
  },
  "body-zh": {
-  "from": "zcoolkuaile",
+  "from": "notosanssc",
   "to": "body-zh.ttf",
   "files": [
    "words.ts",
@@ -30,7 +32,8 @@
    "field.ts",
    "home.ts",
    "common.ts"
-  ]
+  ],
+  "weight": 700
  },
  "sign": {
   "from": "titan",

@@ -63,7 +63,7 @@ class Radio {
   /** Advice, on a slip of paper low on the left; it goes with the next press. */
   private advise(text: string): void { const { s, note: h } = this, size = 26, t = s.wrapped(text, size, 236), tall = t.split('\n').length * size * 1.36 + 30, y = -346 + tall / 2, born = s.ctx.time.now; h.clear(); h.add(s.plate('tip', -500, y, 272, tall, L.tip)); h.add(s.text(-500, y, t, size, C.ink, L.tip + 1)); const p = s.ctx.input; let on = true; s.each(() => { if (s.ctx.time.now - born > 0.6 && (p.pointer.pressed || p.pressed('use'))) { on = false; h.clear(); } }, () => on && h.busy); }
   private async open(): Promise<void> {
-    const { s, r } = this; if (!r.lines) { this.busy = true; await s.wait(0.5); if (this.story) { const t = TALES[this.run.n]; this.hearing(); this.say(s.line(t.call), 'paper'); await s.wait(2.6); } this.busy = false; if (this.story && this.run.n) await this.log(true); } else { const e = r.ships[this.i].log; if (e.length) this.say(this.told(this.i, e[e.length - 1].said), 'paper'); } this.hint();
+    const { s, r } = this; if (!r.lines) { this.busy = true; await s.wait(0.25); if (this.story) { const t = TALES[this.run.n]; this.hearing(); this.say(s.line(t.call), 'paper'); await s.wait(this.run.n ? 2.2 : 0.7); } this.busy = false; if (this.story && this.run.n) await this.log(true); } else { const e = r.ships[this.i].log; if (e.length) this.say(this.told(this.i, e[e.length - 1].said), 'paper'); } this.hint();
   }
   private hearing(i = this.i): void { hear(this.s.ctx, 'talk', { volume: 0.32, rate: voice(this.r.ships[i]) }); }
   private hint(): void {
