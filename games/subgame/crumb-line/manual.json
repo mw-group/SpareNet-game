@@ -1,0 +1,89 @@
+{
+ "en": {
+  "goal": "Keep at least one crumb of the cake until time is up. Ants find their own way and leave a smell behind; the others follow it. Wipe the trail, or draw them a false one to a bowl of pips.",
+  "steps": [
+   "Watch the smell on the blanket: yellow is weak, orange is strong.",
+   "Wipe it with the wet cloth. Wet ground holds no smell for a few seconds.",
+   "Draw with syrup from their trail to a bowl. A fed ant goes home and rests.",
+   "Put mint where nobody shall pass, tap the glass when the cloth is dry.",
+   "Twenty crumbs left give a second star, forty a third."
+  ],
+  "controls": [
+   {
+    "input": "Touch / mouse",
+    "does": "Pick a tool on the left, then drag on the blanket; tap the glass to wet the cloth"
+   },
+   {
+    "input": "Keyboard",
+    "does": "1 to 3 pick a tool, R wets the cloth, Space slows time, arrows and Enter work without a mouse, Esc pauses"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick moves, hold A to use, X changes the tool, Y wets the cloth, B slows time, Start pauses"
+   }
+  ],
+  "tips": [
+   "Leave most of a road as it is and bend only the last bit to a bowl.",
+   "Cut near the nest and nobody gets far.",
+   "The snail buys you time when two roads grow at once."
+  ]
+ },
+ "ja": {
+  "goal": "時間までケーキをひとつでも残そう。アリは自分で道をつくり、匂いを残し、ほかのアリがたどる。匂いをふくか、たねの器までうその道を引こう。",
+  "steps": [
+   "シートの上の匂いを見る。黄色はうすく、だいだい色は濃い。",
+   "ぬれ布巾でふく。ぬれた所には数秒、匂いがつかない。",
+   "砂糖水でアリの道から器まで線を引く。食べたアリは帰ってひとやすみ。",
+   "通したくない所にミント。布巾がかわいたらコップをタップ。",
+   "二十こ残せば星ふたつ、四十こで三つ。"
+  ],
+  "controls": [
+   {
+    "input": "タッチ／マウス",
+    "does": "左の道具を選び、シートの上をなぞる。コップをタップすると布巾がぬれる"
+   },
+   {
+    "input": "キーボード",
+    "does": "1〜3で道具、Rで布巾をぬらす、スペースでゆっくり、矢印とEnterだけでも遊べる、Escでひとやすみ"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックで動かし、Aを押しながら使う。Xで道具、Yで布巾をぬらす、Bでゆっくり、Startでひとやすみ"
+   }
+  ],
+  "tips": [
+   "道は大部分を残し、さいごだけ器へ曲げよう。",
+   "巣の近くで切ると、遠くまで行けない。",
+   "道がふたつ同時にのびたら、かたつむり。"
+  ]
+ },
+ "zh": {
+  "goal": "到时间蛋糕还剩一块，就算守住。蚂蚁自己踩出路，留下气味，后面的跟着走。擦断它，或者画一条假路通到果核碗。",
+  "steps": [
+   "看布上的气味：黄的淡，橘的浓。",
+   "用湿布擦掉。湿的地方几秒里留不下新气味。",
+   "用糖水从它们的路画到碗边，吃饱的蚂蚁回洞歇着。",
+   "不想让谁走的地方铺薄荷；布干了就点水杯。",
+   "剩二十块两颗星，剩四十块三颗星。"
+  ],
+  "controls": [
+   {
+    "input": "触屏／鼠标",
+    "does": "点左边的东西，再在布上拖；点水杯把布沾湿"
+   },
+   {
+    "input": "键盘",
+    "does": "1 到 3 换东西，R 沾水，空格放慢，不用鼠标时方向键移动、回车使用，Esc 暂停"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆移动，按住 A 使用，X 换东西，Y 沾水，B 放慢，Start 暂停"
+   }
+  ],
+  "tips": [
+   "路留着大半截，只把最后一小段弯到碗里。",
+   "在洞口附近擦，谁也走不远。",
+   "两条路一起长出来时，点蜗牛。"
+  ]
+ }
+}
