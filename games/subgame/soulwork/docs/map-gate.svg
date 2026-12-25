@@ -273,6 +273,19 @@
 <line x1="384.0" y1="38.4" x2="435.2" y2="38.4" stroke="#07090a" stroke-width="5.1" />
 <line x1="384.0" y1="166.4" x2="384.0" y2="38.4" stroke="#07090a" stroke-width="5.1" />
 <line x1="435.2" y1="166.4" x2="435.2" y2="38.4" stroke="#07090a" stroke-width="5.1" />
+<line x1="568.0" y1="569.0" x2="568.0" y2="544.6" stroke="#07090a" stroke-width="9.6" />
+<line x1="568.0" y1="594.6" x2="568.0" y2="570.2" stroke="#07090a" stroke-width="9.6" />
+<line x1="568.0" y1="620.2" x2="568.0" y2="595.8" stroke="#07090a" stroke-width="9.6" />
+<line x1="566.7" y1="643.8" x2="566.7" y2="629.8" stroke="#07090a" stroke-width="12.2" />
+<line x1="359.0" y1="952.0" x2="383.4" y2="952.0" stroke="#07090a" stroke-width="9.6" />
+<line x1="384.6" y1="952.0" x2="409.0" y2="952.0" stroke="#07090a" stroke-width="9.6" />
+<line x1="341.1" y1="950.7" x2="355.2" y2="950.7" stroke="#07090a" stroke-width="12.2" />
+<line x1="584.0" y1="857.0" x2="584.0" y2="832.6" stroke="#07090a" stroke-width="9.6" />
+<line x1="584.0" y1="882.6" x2="584.0" y2="858.2" stroke="#07090a" stroke-width="9.6" />
+<line x1="311.7" y1="175.7" x2="336.0" y2="175.7" stroke="#07090a" stroke-width="9.6" />
+<line x1="286.1" y1="175.7" x2="310.4" y2="175.7" stroke="#07090a" stroke-width="9.6" />
+<line x1="311.0" y1="862.1" x2="311.0" y2="827.5" stroke="#07090a" stroke-width="10.2" />
+<line x1="528.0" y1="241.3" x2="528.0" y2="206.7" stroke="#07090a" stroke-width="10.2" />
 <circle cx="409.6" cy="399.4" r="4" fill="#69b0a0" stroke="#0a0c0d"/>
 
 <circle cx="409.6" cy="387.8" r="4" fill="#69b0a0" stroke="#0a0c0d"/>

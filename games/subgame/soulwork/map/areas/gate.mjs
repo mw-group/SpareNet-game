@@ -184,6 +184,19 @@ t.door('citygate', -7, -66, -1, -66, 24, 6, [-4, 24, -68], { key: 'bare-weight' 
 pad(-8, -66, 0, -46, 24, 'tiles', THICK); walls(-8, -66, 0, -46, 24, 6, { t: 0.8, gaps: { s: false } }); pad(-8.4, -65.4, 0.4, -45.6, 30.4, 'roof');
 t.rest('lamp2', -4, 24, -50, 180); sign('board-leaving', -7, 24, -62, 90);
 
+// ───── Great dark things that lean in from one side of the picture. Bodies a little smaller than the parts, so that neither a hero nor
+// a camera goes through; the hanging ones begin above the heads.
+for (const z of [-127, -131, -135]) { prop('p-gallery', 21.5, 5, z, -90); block(20, z - 1.9, 21.5, z + 1.9, 3.1, 5, 'unseen'); }
+prop('p-hoist', 21.5, 7, -139.5, -90); block(19.6, -140.6, 21.5, -138.4, 3.6, 6.7, 'unseen');
+// Over the door of the hall, whose opening ends at 7.
+for (const x of [-10, -6]) { prop('p-gallery', x, 9.1, -189.5, 0); block(x - 1.9, -189.5, x + 1.9, -188, 7.2, 5, 'unseen'); }
+prop('p-hoist', -13.6, 9.1, -189.5, 0); block(-14.7, -189.5, -12.5, -187.6, 5.7, 6.7, 'unseen');
+for (const z of [-172, -176]) { prop('p-gallery', 22.5, 20, z, 90); block(22.5, z - 1.9, 24, z + 1.9, 18.1, 5, 'unseen'); }
+for (const x of [-17.4, -21.4]) { prop('p-gallery', x, 29.3, -66.7, 180); block(x - 1.9, -68.2, x + 1.9, -66.7, 27.4, 5, 'unseen'); }
+prop('p-scale', -19.4, 2, -172, 90); block(-20.2, -174.7, -18.6, -169.3, 2, 4.6, 'unseen');
+// In the yard of the swallower it stands in the corner with the crates: no way round it, so that nobody can lead him in circles.
+prop('p-scale', 14.5, 24, -75, 90); block(13.7, -77.7, 15.3, -72.3, 24, 4.6, 'unseen');
+
 // ───── What is seen from here and lies in other places (heights with the balance as it stands at first).
 sight([-17, 1.7, -108], [-300, 191, 0], 'the underside of the high city, at the corner of the rim');
 sight([35, 9.7, -205], [300, -100, 0], 'lights far below: the low city');
