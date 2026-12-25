@@ -1,0 +1,161 @@
+{
+ "title": "Line Over the Mast",
+ "game": "A rescue station on a stormy coast. The player shoots a rope over the mast of a stranded ship and hauls the people ashore, one by one.",
+ "player": "Reads the wind, aims, waits for the mast to stand upright, fires, watches the rope fly for some seconds, then hauls and lets go when the rope is tight.",
+ "mood": "Cold wind outside, a warm fire at home. Tense while the rope flies, great relief when it catches. Nobody dies.",
+ "music": [
+  {
+   "name": "home",
+   "seconds": 60,
+   "what": "The station between two storms: safe, warm, tired, a little hope, cups and blankets. Loops, must join without a seam.",
+   "zh": "站里"
+  },
+  {
+   "name": "wind",
+   "seconds": 12,
+   "what": "Loop. Storm wind over a cliff, without gusts that stand out, because the game changes its loudness and pitch with the real wind. Must join without a seam.",
+   "zh": "风（循环）"
+  },
+  {
+   "name": "sea",
+   "seconds": 12,
+   "what": "Loop. Rough sea against rocks, some distance below. Must join without a seam.",
+   "zh": "海（循环）"
+  }
+ ],
+ "effects": [
+  {
+   "name": "fire",
+   "seconds": 0.9,
+   "often": "every 20 s",
+   "what": "The rope gun goes off: a short dull thump and the rope runs out. Not a war gun.",
+   "zh": "放炮"
+  },
+  {
+   "name": "fly",
+   "seconds": 1.2,
+   "often": "every 20 s",
+   "what": "A rope whirrs through the air and gets quieter.",
+   "zh": "绳子飞出去"
+  },
+  {
+   "name": "hook",
+   "seconds": 0.7,
+   "often": "once a minute",
+   "what": "The rope drops over the mast and suddenly pulls tight. The best moment of the game.",
+   "zh": "搭上了"
+  },
+  {
+   "name": "splash",
+   "seconds": 0.6,
+   "often": "every 30 s",
+   "what": "The hook falls into the sea, far away.",
+   "zh": "落水"
+  },
+  {
+   "name": "load",
+   "seconds": 0.8,
+   "often": "every 20 s",
+   "what": "A powder bag is pushed in, the lid closes.",
+   "zh": "装填"
+  },
+  {
+   "name": "ready",
+   "seconds": 0.3,
+   "often": "every 20 s",
+   "what": "Loaded: one short clear metal click.",
+   "zh": "装好了"
+  },
+  {
+   "name": "creak",
+   "seconds": 0.8,
+   "often": "every 6 s",
+   "what": "Wet rope under strain, warns that it is tight.",
+   "zh": "绳子绷紧"
+  },
+  {
+   "name": "click",
+   "seconds": 0.08,
+   "often": "four times a second",
+   "what": "One tooth of the winch, very short and soft.",
+   "zh": "绞盘"
+  },
+  {
+   "name": "surf",
+   "seconds": 0.9,
+   "often": "every 6 s",
+   "what": "A wave breaks over a rock.",
+   "zh": "浪打上礁石"
+  },
+  {
+   "name": "snap",
+   "seconds": 0.7,
+   "often": "every few minutes",
+   "what": "The rope gives way, one dry crack and it slides off. Not frightening.",
+   "zh": "绳子断了"
+  },
+  {
+   "name": "home",
+   "seconds": 0.8,
+   "often": "every 15 s",
+   "what": "Feet on grass, a blanket, somebody breathes out.",
+   "zh": "上岸"
+  },
+  {
+   "name": "swish",
+   "seconds": 0.4,
+   "often": "every 15 s",
+   "what": "The empty breeches run back along the rope.",
+   "zh": "空裤子回船"
+  },
+  {
+   "name": "bell",
+   "seconds": 1.6,
+   "often": "every 2 minutes",
+   "what": "The station bell: the tide is out.",
+   "zh": "钟"
+  },
+  {
+   "name": "glad",
+   "seconds": 1.8,
+   "often": "every 3 minutes",
+   "what": "Everybody is home: a few voices cheer by the fire.",
+   "zh": "全都回来了"
+  },
+  {
+   "name": "talk",
+   "seconds": 0.15,
+   "often": "with every line of talk",
+   "what": "A page of talk appears, a soft tap.",
+   "zh": "说话"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A button of painted wood.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "seldom",
+   "what": "Not possible now: a dull knock.",
+   "zh": "不行"
+  },
+  {
+   "name": "page",
+   "seconds": 0.3,
+   "often": "often in the log",
+   "what": "A paper page turns.",
+   "zh": "翻页"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.4,
+   "often": "seldom",
+   "what": "A crate is set down and opened.",
+   "zh": "换装备"
+  }
+ ]
+}

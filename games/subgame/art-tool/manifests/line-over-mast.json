@@ -1,0 +1,1834 @@
+{
+ "style": "Thick oil paint, every shape built from broad separate brush strokes that stay visible, like a coastal picture of about 1900. Cold blue-green sea and grey sky; the only warm colours are lamps, fires, brass, yellow oilskin and brick red. Clear simple outlines, faces with few strokes, friendly. Storm but nobody hurt, no blood. No real rescue service, flag or badge. No writing, no letters or digits.",
+ "items": [
+  {
+   "name": "sky_autumn",
+   "file": "assets/art/sky_autumn.png",
+   "size": [
+    1440,
+    378
+   ],
+   "prompt": "Wide storm sky, fills the whole picture: low grey-blue storm clouds, a band of dull yellow light at the horizon.",
+   "transparent": false
+  },
+  {
+   "name": "sky_winter",
+   "file": "assets/art/sky_winter.png",
+   "size": [
+    1440,
+    378
+   ],
+   "prompt": "Wide storm sky, fills the whole picture: pale cold grey sky full of snow clouds.",
+   "ref": "sky_autumn",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "sky_spring",
+   "file": "assets/art/sky_spring.png",
+   "size": [
+    1440,
+    378
+   ],
+   "prompt": "Wide storm sky, fills the whole picture: dark blue-grey clouds torn open, orange light below.",
+   "ref": "sky_autumn",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "sky_night",
+   "file": "assets/art/sky_night.png",
+   "size": [
+    1440,
+    378
+   ],
+   "prompt": "Wide storm sky, fills the whole picture: almost black blue clouds, no moon.",
+   "ref": "sky_autumn",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "sea0",
+   "file": "assets/art/sea0.png",
+   "size": [
+    1350,
+    63
+   ],
+   "prompt": "One long strip of rough sea, clear above the wave tops, joins left to right; the farthest, small pale strokes."
+  },
+  {
+   "name": "sea1",
+   "file": "assets/art/sea1.png",
+   "size": [
+    1350,
+    86
+   ],
+   "prompt": "One long strip of rough sea, clear above the wave tops, joins left to right; far, small strokes.",
+   "ref": "sea0",
+   "refUse": "part"
+  },
+  {
+   "name": "sea2",
+   "file": "assets/art/sea2.png",
+   "size": [
+    1350,
+    117
+   ],
+   "prompt": "One long strip of rough sea, clear above the wave tops, joins left to right; middle.",
+   "ref": "sea0",
+   "refUse": "part"
+  },
+  {
+   "name": "sea3",
+   "file": "assets/art/sea3.png",
+   "size": [
+    1350,
+    171
+   ],
+   "prompt": "One long strip of rough sea, clear above the wave tops, joins left to right; near, larger strokes and foam.",
+   "ref": "sea0",
+   "refUse": "part"
+  },
+  {
+   "name": "sea4",
+   "file": "assets/art/sea4.png",
+   "size": [
+    1350,
+    234
+   ],
+   "prompt": "One long strip of rough sea, clear above the wave tops, joins left to right; the nearest, large dark strokes and white foam.",
+   "ref": "sea0",
+   "refUse": "part"
+  },
+  {
+   "name": "fleck",
+   "file": "assets/art/fleck.png",
+   "size": [
+    51,
+    21
+   ],
+   "prompt": "One small fleck of foam."
+  },
+  {
+   "name": "puff",
+   "file": "assets/art/puff.png",
+   "size": [
+    108,
+    96
+   ],
+   "prompt": "One soft puff of grey smoke."
+  },
+  {
+   "name": "splash",
+   "file": "assets/art/splash.png",
+   "size": [
+    225,
+    255
+   ],
+   "prompt": "White splash where something fell into the sea."
+  },
+  {
+   "name": "buoy",
+   "file": "assets/art/buoy.png",
+   "size": [
+    60,
+    111
+   ],
+   "prompt": "A yellow buoy with a short pole, floats."
+  },
+  {
+   "name": "flagb",
+   "file": "assets/art/flagb.png",
+   "size": [
+    60,
+    135
+   ],
+   "prompt": "A thin pole on a yellow float."
+  },
+  {
+   "name": "flagcloth",
+   "file": "assets/art/flagcloth.png",
+   "size": [
+    90,
+    45
+   ],
+   "prompt": "A yellow pennant, blows to the right, without pole."
+  },
+  {
+   "name": "fog",
+   "file": "assets/art/fog.png",
+   "size": [
+    560,
+    208
+   ],
+   "prompt": "A flat bank of pale fog, soft edges."
+  },
+  {
+   "name": "light",
+   "file": "assets/art/light.png",
+   "size": [
+    336,
+    336
+   ],
+   "prompt": "Soft round orange light, fades to nothing."
+  },
+  {
+   "name": "lamp",
+   "file": "assets/art/lamp.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "A small orange ship lamp with its glow.",
+   "ref": "light",
+   "refUse": "part"
+  },
+  {
+   "name": "halo",
+   "file": "assets/art/halo.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "Soft round pale yellow light, fades to nothing.",
+   "ref": "light",
+   "refUse": "part"
+  },
+  {
+   "name": "roller",
+   "file": "assets/art/roller.png",
+   "size": [
+    780,
+    225
+   ],
+   "prompt": "One large breaking wave seen from the shore, joins nothing."
+  },
+  {
+   "name": "ship_cutter_0",
+   "file": "assets/art/ship_cutter_0.png",
+   "size": [
+    832,
+    494
+   ],
+   "prompt": "From the side, bow to the right: small fishing boat with one mast in the middle, a little cabin, hull red."
+  },
+  {
+   "name": "ship_cutter_1",
+   "file": "assets/art/ship_cutter_1.png",
+   "size": [
+    832,
+    494
+   ],
+   "prompt": "From the side, bow to the right: small fishing boat with one mast in the middle, a little cabin, hull blue.",
+   "ref": "ship_cutter_0",
+   "refUse": "same"
+  },
+  {
+   "name": "ship_cutter_2",
+   "file": "assets/art/ship_cutter_2.png",
+   "size": [
+    832,
+    494
+   ],
+   "prompt": "From the side, bow to the right: small fishing boat with one mast in the middle, a little cabin, hull ochre.",
+   "ref": "ship_cutter_0",
+   "refUse": "same"
+  },
+  {
+   "name": "ship_cutter_3",
+   "file": "assets/art/ship_cutter_3.png",
+   "size": [
+    832,
+    494
+   ],
+   "prompt": "From the side, bow to the right: small fishing boat with one mast in the middle, a little cabin, hull grey.",
+   "ref": "ship_cutter_0",
+   "refUse": "same"
+  },
+  {
+   "name": "ship_sail_0",
+   "file": "assets/art/ship_sail_0.png",
+   "size": [
+    832,
+    494
+   ],
+   "prompt": "From the side, bow to the right: coastal sailing boat with one mast and a square sail, hull red.",
+   "ref": "ship_cutter_0",
+   "refUse": "part"
+  },
+  {
+   "name": "ship_sail_1",
+   "file": "assets/art/ship_sail_1.png",
+   "size": [
+    832,
+    494
+   ],
+   "prompt": "From the side, bow to the right: coastal sailing boat with one mast and a square sail, hull blue.",
+   "ref": "ship_sail_0",
+   "refUse": "same"
+  },
+  {
+   "name": "ship_sail_2",
+   "file": "assets/art/ship_sail_2.png",
+   "size": [
+    832,
+    494
+   ],
+   "prompt": "From the side, bow to the right: coastal sailing boat with one mast and a square sail, hull ochre.",
+   "ref": "ship_sail_0",
+   "refUse": "same"
+  },
+  {
+   "name": "ship_steam_0",
+   "file": "assets/art/ship_steam_0.png",
+   "size": [
+    832,
+    494
+   ],
+   "prompt": "From the side, bow to the right: small steamer with one mast and one funnel, hull red.",
+   "ref": "ship_cutter_0",
+   "refUse": "part"
+  },
+  {
+   "name": "ship_steam_1",
+   "file": "assets/art/ship_steam_1.png",
+   "size": [
+    832,
+    494
+   ],
+   "prompt": "From the side, bow to the right: small steamer with one mast and one funnel, hull blue.",
+   "ref": "ship_steam_0",
+   "refUse": "same"
+  },
+  {
+   "name": "ship_steam_2",
+   "file": "assets/art/ship_steam_2.png",
+   "size": [
+    832,
+    494
+   ],
+   "prompt": "From the side, bow to the right: small steamer with one mast and one funnel, hull ochre.",
+   "ref": "ship_steam_0",
+   "refUse": "same"
+  },
+  {
+   "name": "ship_steam_3",
+   "file": "assets/art/ship_steam_3.png",
+   "size": [
+    832,
+    494
+   ],
+   "prompt": "From the side, bow to the right: small steamer with one mast and one funnel, hull grey.",
+   "ref": "ship_steam_0",
+   "refUse": "same"
+  },
+  {
+   "name": "ship_steam_4",
+   "file": "assets/art/ship_steam_4.png",
+   "size": [
+    832,
+    494
+   ],
+   "prompt": "From the side, bow to the right: small steamer with one mast and one funnel, hull green.",
+   "ref": "ship_steam_0",
+   "refUse": "same"
+  },
+  {
+   "name": "ship_two_0",
+   "file": "assets/art/ship_two_0.png",
+   "size": [
+    832,
+    494
+   ],
+   "prompt": "From the side, bow to the right: sailing ship with two masts, a wide gap between them, hull red.",
+   "ref": "ship_cutter_0",
+   "refUse": "part"
+  },
+  {
+   "name": "ship_two_1",
+   "file": "assets/art/ship_two_1.png",
+   "size": [
+    832,
+    494
+   ],
+   "prompt": "From the side, bow to the right: sailing ship with two masts, a wide gap between them, hull blue.",
+   "ref": "ship_two_0",
+   "refUse": "same"
+  },
+  {
+   "name": "ship_three_0",
+   "file": "assets/art/ship_three_0.png",
+   "size": [
+    832,
+    494
+   ],
+   "prompt": "From the side, bow to the right: large sailing ship with three masts, hull red.",
+   "ref": "ship_cutter_0",
+   "refUse": "part"
+  },
+  {
+   "name": "ship_light_0",
+   "file": "assets/art/ship_light_0.png",
+   "size": [
+    832,
+    494
+   ],
+   "prompt": "From the side, bow to the right: old red light ship with a lantern on its one mast, hull red.",
+   "ref": "ship_cutter_0",
+   "refUse": "part"
+  },
+  {
+   "name": "ship_ferry_0",
+   "file": "assets/art/ship_ferry_0.png",
+   "size": [
+    832,
+    494
+   ],
+   "prompt": "From the side, bow to the right: white passenger ferry with two rows of windows, one mast, red funnel, hull red.",
+   "ref": "ship_cutter_0",
+   "refUse": "part"
+  },
+  {
+   "name": "half_0",
+   "file": "assets/art/half_0.png",
+   "size": [
+    546,
+    494
+   ],
+   "prompt": "The stern half of a steamer that broke in two on the rocks, with one mast."
+  },
+  {
+   "name": "half_1",
+   "file": "assets/art/half_1.png",
+   "size": [
+    546,
+    494
+   ],
+   "prompt": "The bow half of a steamer that broke in two on the rocks, with one mast."
+  },
+  {
+   "name": "rocks",
+   "file": "assets/art/rocks.png",
+   "size": [
+    840,
+    165
+   ],
+   "prompt": "Dark flat rocks with foam at the foot, wide."
+  },
+  {
+   "name": "foamline",
+   "file": "assets/art/foamline.png",
+   "size": [
+    930,
+    69
+   ],
+   "prompt": "A thin line of white foam, wide."
+  },
+  {
+   "name": "log",
+   "file": "assets/art/log.png",
+   "size": [
+    180,
+    45
+   ],
+   "prompt": "A drifting tree trunk."
+  },
+  {
+   "name": "hookrope",
+   "file": "assets/art/hookrope.png",
+   "size": [
+    69,
+    90
+   ],
+   "prompt": "An iron hook with a short piece of rope."
+  },
+  {
+   "name": "cliff",
+   "file": "assets/art/cliff.png",
+   "size": [
+    1440,
+    180
+   ],
+   "prompt": "Edge of a grassy cliff in the foreground, seen from above, fills the width."
+  },
+  {
+   "name": "barrel",
+   "file": "assets/art/barrel.png",
+   "size": [
+    195,
+    375
+   ],
+   "prompt": "A short upright rope gun barrel of grey iron with brass rings, seen from behind."
+  },
+  {
+   "name": "carriage",
+   "file": "assets/art/carriage.png",
+   "size": [
+    570,
+    255
+   ],
+   "prompt": "A low wooden gun carriage with two wheels, seen from behind."
+  },
+  {
+   "name": "coil",
+   "file": "assets/art/coil.png",
+   "size": [
+    285,
+    120
+   ],
+   "prompt": "A neat flat coil of pale rope."
+  },
+  {
+   "name": "pole",
+   "file": "assets/art/pole.png",
+   "size": [
+    39,
+    285
+   ],
+   "prompt": "A thin wooden pole."
+  },
+  {
+   "name": "ribbon",
+   "file": "assets/art/ribbon.png",
+   "size": [
+    90,
+    33
+   ],
+   "prompt": "One short piece of red ribbon, joins the next piece."
+  },
+  {
+   "name": "disc",
+   "file": "assets/art/disc.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "A round brass plate with marks, no digits."
+  },
+  {
+   "name": "vane",
+   "file": "assets/art/vane.png",
+   "size": [
+    156,
+    51
+   ],
+   "prompt": "A red arrow."
+  },
+  {
+   "name": "quad",
+   "file": "assets/art/quad.png",
+   "size": [
+    345,
+    345
+   ],
+   "prompt": "A quarter circle of brass with marks, no digits."
+  },
+  {
+   "name": "needle",
+   "file": "assets/art/needle.png",
+   "size": [
+    315,
+    30
+   ],
+   "prompt": "A thin white pointer."
+  },
+  {
+   "name": "needle_old",
+   "file": "assets/art/needle_old.png",
+   "size": [
+    315,
+    30
+   ],
+   "prompt": "A thin red pointer.",
+   "ref": "needle",
+   "refUse": "same"
+  },
+  {
+   "name": "flash",
+   "file": "assets/art/flash.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Short yellow flash at a gun mouth, soft."
+  },
+  {
+   "name": "ringmask",
+   "file": "assets/art/ringmask.png",
+   "size": [
+    640,
+    360
+   ],
+   "prompt": "Black picture with a clear round hole: the view through a spyglass."
+  },
+  {
+   "name": "shore",
+   "file": "assets/art/shore.png",
+   "size": [
+    630,
+    705
+   ],
+   "prompt": "A steep grey cliff with grass on top, seen from the side, cut off at the left."
+  },
+  {
+   "name": "drum",
+   "file": "assets/art/drum.png",
+   "size": [
+    165,
+    165
+   ],
+   "prompt": "A wooden rope drum with a crank, from the side.",
+   "ref": "gear_winch",
+   "refUse": "part"
+  },
+  {
+   "name": "reef",
+   "file": "assets/art/reef.png",
+   "size": [
+    330,
+    180
+   ],
+   "prompt": "A dark pointed rock in the water.",
+   "ref": "rocks",
+   "refUse": "part"
+  },
+  {
+   "name": "spray",
+   "file": "assets/art/spray.png",
+   "size": [
+    345,
+    495
+   ],
+   "prompt": "A tall white burst of spray."
+  },
+  {
+   "name": "crest",
+   "file": "assets/art/crest.png",
+   "size": [
+    390,
+    165
+   ],
+   "prompt": "A rolling green wave with a white top, from the side."
+  },
+  {
+   "name": "hang_0",
+   "file": "assets/art/hang_0.png",
+   "size": [
+    195,
+    315
+   ],
+   "prompt": "Whole figure in a life ring with canvas breeches, hangs on a rope, both hands up at the rope: an old man with a white beard.",
+   "ref": "face_0",
+   "refUse": "cast"
+  },
+  {
+   "name": "warm_0",
+   "file": "assets/art/warm_0.png",
+   "size": [
+    195,
+    225
+   ],
+   "prompt": "Half figure wrapped in a blanket, holds a warm cup, smiles: an old man with a white beard.",
+   "ref": "face_0",
+   "refUse": "cast"
+  },
+  {
+   "name": "face_0",
+   "file": "assets/art/face_0.png",
+   "size": [
+    126,
+    126
+   ],
+   "prompt": "Round badge with the face only: an old man with a white beard."
+  },
+  {
+   "name": "hang_1",
+   "file": "assets/art/hang_1.png",
+   "size": [
+    195,
+    315
+   ],
+   "prompt": "Whole figure in a life ring with canvas breeches, hangs on a rope, both hands up at the rope: a woman with long dark hair.",
+   "ref": "face_1",
+   "refUse": "cast"
+  },
+  {
+   "name": "warm_1",
+   "file": "assets/art/warm_1.png",
+   "size": [
+    195,
+    225
+   ],
+   "prompt": "Half figure wrapped in a blanket, holds a warm cup, smiles: a woman with long dark hair.",
+   "ref": "face_1",
+   "refUse": "cast"
+  },
+  {
+   "name": "face_1",
+   "file": "assets/art/face_1.png",
+   "size": [
+    126,
+    126
+   ],
+   "prompt": "Round badge with the face only: a woman with long dark hair."
+  },
+  {
+   "name": "hang_2",
+   "file": "assets/art/hang_2.png",
+   "size": [
+    195,
+    315
+   ],
+   "prompt": "Whole figure in a life ring with canvas breeches, hangs on a rope, both hands up at the rope: a bearded man in his forties.",
+   "ref": "face_2",
+   "refUse": "cast"
+  },
+  {
+   "name": "warm_2",
+   "file": "assets/art/warm_2.png",
+   "size": [
+    195,
+    225
+   ],
+   "prompt": "Half figure wrapped in a blanket, holds a warm cup, smiles: a bearded man in his forties.",
+   "ref": "face_2",
+   "refUse": "cast"
+  },
+  {
+   "name": "face_2",
+   "file": "assets/art/face_2.png",
+   "size": [
+    126,
+    126
+   ],
+   "prompt": "Round badge with the face only: a bearded man in his forties."
+  },
+  {
+   "name": "hang_3",
+   "file": "assets/art/hang_3.png",
+   "size": [
+    195,
+    315
+   ],
+   "prompt": "Whole figure in a life ring with canvas breeches, hangs on a rope, both hands up at the rope: a young woman with a cap.",
+   "ref": "face_3",
+   "refUse": "cast"
+  },
+  {
+   "name": "warm_3",
+   "file": "assets/art/warm_3.png",
+   "size": [
+    195,
+    225
+   ],
+   "prompt": "Half figure wrapped in a blanket, holds a warm cup, smiles: a young woman with a cap.",
+   "ref": "face_3",
+   "refUse": "cast"
+  },
+  {
+   "name": "face_3",
+   "file": "assets/art/face_3.png",
+   "size": [
+    126,
+    126
+   ],
+   "prompt": "Round badge with the face only: a young woman with a cap."
+  },
+  {
+   "name": "hang_4",
+   "file": "assets/art/hang_4.png",
+   "size": [
+    195,
+    315
+   ],
+   "prompt": "Whole figure in a life ring with canvas breeches, hangs on a rope, both hands up at the rope: a broad cook with short grey hair.",
+   "ref": "face_4",
+   "refUse": "cast"
+  },
+  {
+   "name": "warm_4",
+   "file": "assets/art/warm_4.png",
+   "size": [
+    195,
+    225
+   ],
+   "prompt": "Half figure wrapped in a blanket, holds a warm cup, smiles: a broad cook with short grey hair.",
+   "ref": "face_4",
+   "refUse": "cast"
+  },
+  {
+   "name": "face_4",
+   "file": "assets/art/face_4.png",
+   "size": [
+    126,
+    126
+   ],
+   "prompt": "Round badge with the face only: a broad cook with short grey hair."
+  },
+  {
+   "name": "hang_5",
+   "file": "assets/art/hang_5.png",
+   "size": [
+    195,
+    315
+   ],
+   "prompt": "Whole figure in a life ring with canvas breeches, hangs on a rope, both hands up at the rope: a thin man with a moustache and dark skin.",
+   "ref": "face_5",
+   "refUse": "cast"
+  },
+  {
+   "name": "warm_5",
+   "file": "assets/art/warm_5.png",
+   "size": [
+    195,
+    225
+   ],
+   "prompt": "Half figure wrapped in a blanket, holds a warm cup, smiles: a thin man with a moustache and dark skin.",
+   "ref": "face_5",
+   "refUse": "cast"
+  },
+  {
+   "name": "face_5",
+   "file": "assets/art/face_5.png",
+   "size": [
+    126,
+    126
+   ],
+   "prompt": "Round badge with the face only: a thin man with a moustache and dark skin."
+  },
+  {
+   "name": "hang_6",
+   "file": "assets/art/hang_6.png",
+   "size": [
+    195,
+    315
+   ],
+   "prompt": "Whole figure in a life ring with canvas breeches, hangs on a rope, both hands up at the rope: an old woman with white hair.",
+   "ref": "face_6",
+   "refUse": "cast"
+  },
+  {
+   "name": "warm_6",
+   "file": "assets/art/warm_6.png",
+   "size": [
+    195,
+    225
+   ],
+   "prompt": "Half figure wrapped in a blanket, holds a warm cup, smiles: an old woman with white hair.",
+   "ref": "face_6",
+   "refUse": "cast"
+  },
+  {
+   "name": "face_6",
+   "file": "assets/art/face_6.png",
+   "size": [
+    126,
+    126
+   ],
+   "prompt": "Round badge with the face only: an old woman with white hair."
+  },
+  {
+   "name": "hang_7",
+   "file": "assets/art/hang_7.png",
+   "size": [
+    195,
+    315
+   ],
+   "prompt": "Whole figure in a life ring with canvas breeches, hangs on a rope, both hands up at the rope: a young dark-skinned man.",
+   "ref": "face_7",
+   "refUse": "cast"
+  },
+  {
+   "name": "warm_7",
+   "file": "assets/art/warm_7.png",
+   "size": [
+    195,
+    225
+   ],
+   "prompt": "Half figure wrapped in a blanket, holds a warm cup, smiles: a young dark-skinned man.",
+   "ref": "face_7",
+   "refUse": "cast"
+  },
+  {
+   "name": "face_7",
+   "file": "assets/art/face_7.png",
+   "size": [
+    126,
+    126
+   ],
+   "prompt": "Round badge with the face only: a young dark-skinned man."
+  },
+  {
+   "name": "hang_8",
+   "file": "assets/art/hang_8.png",
+   "size": [
+    195,
+    315
+   ],
+   "prompt": "Whole figure in a life ring with canvas breeches, hangs on a rope, both hands up at the rope: a woman with blond hair.",
+   "ref": "face_8",
+   "refUse": "cast"
+  },
+  {
+   "name": "warm_8",
+   "file": "assets/art/warm_8.png",
+   "size": [
+    195,
+    225
+   ],
+   "prompt": "Half figure wrapped in a blanket, holds a warm cup, smiles: a woman with blond hair.",
+   "ref": "face_8",
+   "refUse": "cast"
+  },
+  {
+   "name": "face_8",
+   "file": "assets/art/face_8.png",
+   "size": [
+    126,
+    126
+   ],
+   "prompt": "Round badge with the face only: a woman with blond hair."
+  },
+  {
+   "name": "hang_9",
+   "file": "assets/art/hang_9.png",
+   "size": [
+    195,
+    315
+   ],
+   "prompt": "Whole figure in a life ring with canvas breeches, hangs on a rope, both hands up at the rope: a man with a knitted cap.",
+   "ref": "face_9",
+   "refUse": "cast"
+  },
+  {
+   "name": "warm_9",
+   "file": "assets/art/warm_9.png",
+   "size": [
+    195,
+    225
+   ],
+   "prompt": "Half figure wrapped in a blanket, holds a warm cup, smiles: a man with a knitted cap.",
+   "ref": "face_9",
+   "refUse": "cast"
+  },
+  {
+   "name": "face_9",
+   "file": "assets/art/face_9.png",
+   "size": [
+    126,
+    126
+   ],
+   "prompt": "Round badge with the face only: a man with a knitted cap."
+  },
+  {
+   "name": "hang_10",
+   "file": "assets/art/hang_10.png",
+   "size": [
+    195,
+    315
+   ],
+   "prompt": "Whole figure in a life ring with canvas breeches, hangs on a rope, both hands up at the rope: a small boy with short hair.",
+   "ref": "face_10",
+   "refUse": "cast"
+  },
+  {
+   "name": "warm_10",
+   "file": "assets/art/warm_10.png",
+   "size": [
+    195,
+    225
+   ],
+   "prompt": "Half figure wrapped in a blanket, holds a warm cup, smiles: a small boy with short hair.",
+   "ref": "face_10",
+   "refUse": "cast"
+  },
+  {
+   "name": "face_10",
+   "file": "assets/art/face_10.png",
+   "size": [
+    126,
+    126
+   ],
+   "prompt": "Round badge with the face only: a small boy with short hair."
+  },
+  {
+   "name": "hang_11",
+   "file": "assets/art/hang_11.png",
+   "size": [
+    195,
+    315
+   ],
+   "prompt": "Whole figure in a life ring with canvas breeches, hangs on a rope, both hands up at the rope: a small girl with long hair.",
+   "ref": "face_11",
+   "refUse": "cast"
+  },
+  {
+   "name": "warm_11",
+   "file": "assets/art/warm_11.png",
+   "size": [
+    195,
+    225
+   ],
+   "prompt": "Half figure wrapped in a blanket, holds a warm cup, smiles: a small girl with long hair.",
+   "ref": "face_11",
+   "refUse": "cast"
+  },
+  {
+   "name": "face_11",
+   "file": "assets/art/face_11.png",
+   "size": [
+    126,
+    126
+   ],
+   "prompt": "Round badge with the face only: a small girl with long hair."
+  },
+  {
+   "name": "hang_12",
+   "file": "assets/art/hang_12.png",
+   "size": [
+    195,
+    315
+   ],
+   "prompt": "Whole figure in a life ring with canvas breeches, hangs on a rope, both hands up at the rope: a boy in a knitted cap.",
+   "ref": "face_12",
+   "refUse": "cast"
+  },
+  {
+   "name": "warm_12",
+   "file": "assets/art/warm_12.png",
+   "size": [
+    195,
+    225
+   ],
+   "prompt": "Half figure wrapped in a blanket, holds a warm cup, smiles: a boy in a knitted cap.",
+   "ref": "face_12",
+   "refUse": "cast"
+  },
+  {
+   "name": "face_12",
+   "file": "assets/art/face_12.png",
+   "size": [
+    126,
+    126
+   ],
+   "prompt": "Round badge with the face only: a boy in a knitted cap."
+  },
+  {
+   "name": "hang_13",
+   "file": "assets/art/hang_13.png",
+   "size": [
+    195,
+    315
+   ],
+   "prompt": "Whole figure in a life ring with canvas breeches, hangs on a rope, both hands up at the rope: a girl with curly hair.",
+   "ref": "face_13",
+   "refUse": "cast"
+  },
+  {
+   "name": "warm_13",
+   "file": "assets/art/warm_13.png",
+   "size": [
+    195,
+    225
+   ],
+   "prompt": "Half figure wrapped in a blanket, holds a warm cup, smiles: a girl with curly hair.",
+   "ref": "face_13",
+   "refUse": "cast"
+  },
+  {
+   "name": "face_13",
+   "file": "assets/art/face_13.png",
+   "size": [
+    126,
+    126
+   ],
+   "prompt": "Round badge with the face only: a girl with curly hair."
+  },
+  {
+   "name": "empty",
+   "file": "assets/art/empty.png",
+   "size": [
+    195,
+    315
+   ],
+   "prompt": "A canvas breeches buoy without a person, hangs on a rope.",
+   "ref": "hang_0",
+   "refUse": "part"
+  },
+  {
+   "name": "sarah_0",
+   "file": "assets/art/sarah_0.png",
+   "size": [
+    390,
+    450
+   ],
+   "prompt": "Half figure, seen from the front, serious, looks at the viewer: the gunner, a woman of about thirty, long brown hair, blue knitted cap, red scarf, yellow oilskin."
+  },
+  {
+   "name": "sarah_1",
+   "file": "assets/art/sarah_1.png",
+   "size": [
+    390,
+    450
+   ],
+   "prompt": "Half figure, seen from the front, smiles with closed eyes: the gunner, a woman of about thirty, long brown hair, blue knitted cap, red scarf, yellow oilskin.",
+   "ref": "sarah_0",
+   "refUse": "cast"
+  },
+  {
+   "name": "sarah_2",
+   "file": "assets/art/sarah_2.png",
+   "size": [
+    390,
+    450
+   ],
+   "prompt": "Half figure, seen from the front, worried, mouth open: the gunner, a woman of about thirty, long brown hair, blue knitted cap, red scarf, yellow oilskin.",
+   "ref": "sarah_0",
+   "refUse": "cast"
+  },
+  {
+   "name": "colin_0",
+   "file": "assets/art/colin_0.png",
+   "size": [
+    390,
+    450
+   ],
+   "prompt": "Half figure, seen from the front, serious, looks at the viewer: the old keeper, white beard, dark cap with a brass band, navy coat."
+  },
+  {
+   "name": "colin_1",
+   "file": "assets/art/colin_1.png",
+   "size": [
+    390,
+    450
+   ],
+   "prompt": "Half figure, seen from the front, smiles with closed eyes: the old keeper, white beard, dark cap with a brass band, navy coat.",
+   "ref": "colin_0",
+   "refUse": "cast"
+  },
+  {
+   "name": "colin_2",
+   "file": "assets/art/colin_2.png",
+   "size": [
+    390,
+    450
+   ],
+   "prompt": "Half figure, seen from the front, worried, mouth open: the old keeper, white beard, dark cap with a brass band, navy coat.",
+   "ref": "colin_0",
+   "refUse": "cast"
+  },
+  {
+   "name": "pim_0",
+   "file": "assets/art/pim_0.png",
+   "size": [
+    390,
+    450
+   ],
+   "prompt": "Half figure, seen from the front, serious, looks at the viewer: a boy of about sixteen, red hair, freckles, green jumper."
+  },
+  {
+   "name": "pim_1",
+   "file": "assets/art/pim_1.png",
+   "size": [
+    390,
+    450
+   ],
+   "prompt": "Half figure, seen from the front, smiles with closed eyes: a boy of about sixteen, red hair, freckles, green jumper.",
+   "ref": "pim_0",
+   "refUse": "cast"
+  },
+  {
+   "name": "pim_2",
+   "file": "assets/art/pim_2.png",
+   "size": [
+    390,
+    450
+   ],
+   "prompt": "Half figure, seen from the front, worried, mouth open: a boy of about sixteen, red hair, freckles, green jumper.",
+   "ref": "pim_0",
+   "refUse": "cast"
+  },
+  {
+   "name": "ewan_0",
+   "file": "assets/art/ewan_0.png",
+   "size": [
+    390,
+    450
+   ],
+   "prompt": "Half figure, seen from the front, serious, looks at the viewer: the old keeper's brother, white beard, brown cap, red jumper."
+  },
+  {
+   "name": "ewan_1",
+   "file": "assets/art/ewan_1.png",
+   "size": [
+    390,
+    450
+   ],
+   "prompt": "Half figure, seen from the front, smiles with closed eyes: the old keeper's brother, white beard, brown cap, red jumper.",
+   "ref": "ewan_0",
+   "refUse": "cast"
+  },
+  {
+   "name": "ewan_2",
+   "file": "assets/art/ewan_2.png",
+   "size": [
+    390,
+    450
+   ],
+   "prompt": "Half figure, seen from the front, worried, mouth open: the old keeper's brother, white beard, brown cap, red jumper.",
+   "ref": "ewan_0",
+   "refUse": "cast"
+  },
+  {
+   "name": "pimface",
+   "file": "assets/art/pimface.png",
+   "size": [
+    126,
+    126
+   ],
+   "prompt": "Round badge with the face of the red-haired boy.",
+   "ref": "pim_0",
+   "refUse": "cast"
+  },
+  {
+   "name": "cat",
+   "file": "assets/art/cat.png",
+   "size": [
+    195,
+    180
+   ],
+   "prompt": "A ginger cat sits, looks at the viewer."
+  },
+  {
+   "name": "roof_0",
+   "file": "assets/art/roof_0.png",
+   "size": [
+    630,
+    435
+   ],
+   "prompt": "Low white station house with a red roof, the roof has holes, dark windows."
+  },
+  {
+   "name": "belltower_0",
+   "file": "assets/art/belltower_0.png",
+   "size": [
+    195,
+    390
+   ],
+   "prompt": "Wooden bell tower without a bell."
+  },
+  {
+   "name": "boat_0",
+   "file": "assets/art/boat_0.png",
+   "size": [
+    390,
+    165
+   ],
+   "prompt": "Old rowing boat on land with a hole in its side."
+  },
+  {
+   "name": "tower_0",
+   "file": "assets/art/tower_0.png",
+   "size": [
+    255,
+    630
+   ],
+   "prompt": "Old striped lighthouse, dark, paint worn."
+  },
+  {
+   "name": "roof_1",
+   "file": "assets/art/roof_1.png",
+   "size": [
+    630,
+    435
+   ],
+   "prompt": "The same white station house, roof whole, warm light in the windows.",
+   "ref": "roof_0",
+   "refUse": "same"
+  },
+  {
+   "name": "belltower_1",
+   "file": "assets/art/belltower_1.png",
+   "size": [
+    195,
+    390
+   ],
+   "prompt": "The same wooden bell tower with a brass bell.",
+   "ref": "belltower_0",
+   "refUse": "same"
+  },
+  {
+   "name": "boat_1",
+   "file": "assets/art/boat_1.png",
+   "size": [
+    390,
+    165
+   ],
+   "prompt": "The same rowing boat, mended, painted white and red.",
+   "ref": "boat_0",
+   "refUse": "same"
+  },
+  {
+   "name": "tower_1",
+   "file": "assets/art/tower_1.png",
+   "size": [
+    255,
+    630
+   ],
+   "prompt": "The same lighthouse, painted fresh, its lamp lit.",
+   "ref": "tower_0",
+   "refUse": "same"
+  },
+  {
+   "name": "fire_0",
+   "file": "assets/art/fire_0.png",
+   "size": [
+    225,
+    255
+   ],
+   "prompt": "An iron basket on legs with an orange fire, flame shape 1 of 3."
+  },
+  {
+   "name": "fire_1",
+   "file": "assets/art/fire_1.png",
+   "size": [
+    225,
+    255
+   ],
+   "prompt": "An iron basket on legs with an orange fire, flame shape 2 of 3.",
+   "ref": "fire_0",
+   "refUse": "same"
+  },
+  {
+   "name": "fire_2",
+   "file": "assets/art/fire_2.png",
+   "size": [
+    225,
+    255
+   ],
+   "prompt": "An iron basket on legs with an orange fire, flame shape 3 of 3.",
+   "ref": "fire_0",
+   "refUse": "same"
+  },
+  {
+   "name": "headland",
+   "file": "assets/art/headland.png",
+   "size": [
+    1440,
+    270
+   ],
+   "prompt": "Grassy headland in front of the sea, fills the width, clear above."
+  },
+  {
+   "name": "plate",
+   "file": "assets/art/plate.png",
+   "size": [
+    940,
+    560
+   ],
+   "prompt": "Large sheet of pale painted paper with a dark brown edge, calm middle."
+  },
+  {
+   "name": "tall",
+   "file": "assets/art/tall.png",
+   "size": [
+    630,
+    660
+   ],
+   "prompt": "Upright sheet of pale painted paper with a dark brown edge, calm middle.",
+   "ref": "plate",
+   "refUse": "part"
+  },
+  {
+   "name": "say",
+   "file": "assets/art/say.png",
+   "size": [
+    760,
+    130
+   ],
+   "prompt": "Wide low sheet of pale painted paper with a dark brown edge, calm middle.",
+   "ref": "plate",
+   "refUse": "part"
+  },
+  {
+   "name": "strip",
+   "file": "assets/art/strip.png",
+   "size": [
+    1050,
+    93
+   ],
+   "prompt": "Dark long painted board, calm middle."
+  },
+  {
+   "name": "tag",
+   "file": "assets/art/tag.png",
+   "size": [
+    390,
+    87
+   ],
+   "prompt": "Small dark painted board.",
+   "ref": "strip",
+   "refUse": "part"
+  },
+  {
+   "name": "card",
+   "file": "assets/art/card.png",
+   "size": [
+    345,
+    450
+   ],
+   "prompt": "Small upright pale card with a dark edge.",
+   "ref": "plate",
+   "refUse": "part"
+  },
+  {
+   "name": "pinbox",
+   "file": "assets/art/pinbox.png",
+   "size": [
+    258,
+    198
+   ],
+   "prompt": "Dark blue-green small card with a dark edge."
+  },
+  {
+   "name": "pinbox_on",
+   "file": "assets/art/pinbox_on.png",
+   "size": [
+    258,
+    198
+   ],
+   "prompt": "The same small card with a yellow edge.",
+   "ref": "pinbox",
+   "refUse": "same"
+  },
+  {
+   "name": "btn",
+   "file": "assets/art/btn.png",
+   "size": [
+    480,
+    126
+   ],
+   "prompt": "Long dark blue-green painted button."
+  },
+  {
+   "name": "btn_on",
+   "file": "assets/art/btn_on.png",
+   "size": [
+    480,
+    126
+   ],
+   "prompt": "The same long button in brick red with a pale edge.",
+   "ref": "btn",
+   "refUse": "same"
+  },
+  {
+   "name": "b_fire",
+   "file": "assets/art/b_fire.png",
+   "size": [
+    255,
+    255
+   ],
+   "prompt": "Round blue-green painted button with a pale ring: the rope projectile with a small flame."
+  },
+  {
+   "name": "b_haul",
+   "file": "assets/art/b_haul.png",
+   "size": [
+    255,
+    255
+   ],
+   "prompt": "Round blue-green painted button with a pale ring: the winch drum with its crank."
+  },
+  {
+   "name": "b_load0",
+   "file": "assets/art/b_load0.png",
+   "size": [
+    165,
+    165
+   ],
+   "prompt": "Round blue-green painted button with a pale ring: a small powder bag."
+  },
+  {
+   "name": "b_load1",
+   "file": "assets/art/b_load1.png",
+   "size": [
+    165,
+    165
+   ],
+   "prompt": "Round blue-green painted button with a pale ring: a middle powder bag."
+  },
+  {
+   "name": "b_load2",
+   "file": "assets/art/b_load2.png",
+   "size": [
+    165,
+    165
+   ],
+   "prompt": "Round blue-green painted button with a pale ring: a large powder bag."
+  },
+  {
+   "name": "b_glass",
+   "file": "assets/art/b_glass.png",
+   "size": [
+    165,
+    165
+   ],
+   "prompt": "Round blue-green painted button with a pale ring: field glasses."
+  },
+  {
+   "name": "b_rope",
+   "file": "assets/art/b_rope.png",
+   "size": [
+    165,
+    165
+   ],
+   "prompt": "Round blue-green painted button with a pale ring: a new coil of rope."
+  },
+  {
+   "name": "b_fire_on",
+   "file": "assets/art/b_fire_on.png",
+   "size": [
+    255,
+    255
+   ],
+   "prompt": "Round brick red painted button with a pale ring: the rope projectile with a small flame.",
+   "ref": "b_fire",
+   "refUse": "same"
+  },
+  {
+   "name": "b_haul_on",
+   "file": "assets/art/b_haul_on.png",
+   "size": [
+    255,
+    255
+   ],
+   "prompt": "Round brick red painted button with a pale ring: the winch drum with its crank.",
+   "ref": "b_haul",
+   "refUse": "same"
+  },
+  {
+   "name": "b_load0_on",
+   "file": "assets/art/b_load0_on.png",
+   "size": [
+    165,
+    165
+   ],
+   "prompt": "Round brick red painted button with a pale ring: a small powder bag.",
+   "ref": "b_load0",
+   "refUse": "same"
+  },
+  {
+   "name": "b_load1_on",
+   "file": "assets/art/b_load1_on.png",
+   "size": [
+    165,
+    165
+   ],
+   "prompt": "Round brick red painted button with a pale ring: a middle powder bag.",
+   "ref": "b_load1",
+   "refUse": "same"
+  },
+  {
+   "name": "b_load2_on",
+   "file": "assets/art/b_load2_on.png",
+   "size": [
+    165,
+    165
+   ],
+   "prompt": "Round brick red painted button with a pale ring: a large powder bag.",
+   "ref": "b_load2",
+   "refUse": "same"
+  },
+  {
+   "name": "b_glass_on",
+   "file": "assets/art/b_glass_on.png",
+   "size": [
+    165,
+    165
+   ],
+   "prompt": "Round brick red painted button with a pale ring: field glasses.",
+   "ref": "b_glass",
+   "refUse": "same"
+  },
+  {
+   "name": "b_rope_on",
+   "file": "assets/art/b_rope_on.png",
+   "size": [
+    165,
+    165
+   ],
+   "prompt": "Round brick red painted button with a pale ring: a new coil of rope.",
+   "ref": "b_rope",
+   "refUse": "same"
+  },
+  {
+   "name": "pause",
+   "file": "assets/art/pause.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Round dark button with two upright bars."
+  },
+  {
+   "name": "strand",
+   "file": "assets/art/strand.png",
+   "size": [
+    39,
+    90
+   ],
+   "prompt": "One twisted piece of rope, pale yellow."
+  },
+  {
+   "name": "strand_no",
+   "file": "assets/art/strand_no.png",
+   "size": [
+    39,
+    90
+   ],
+   "prompt": "The same piece of rope, worn through, only a thin dark thread.",
+   "ref": "strand",
+   "refUse": "same"
+  },
+  {
+   "name": "arrow",
+   "file": "assets/art/arrow.png",
+   "size": [
+    135,
+    135
+   ],
+   "prompt": "Round dark button with an arrow to the right."
+  },
+  {
+   "name": "arrow_l",
+   "file": "assets/art/arrow_l.png",
+   "size": [
+    135,
+    135
+   ],
+   "prompt": "The same round button, arrow to the left.",
+   "ref": "arrow",
+   "refUse": "same"
+  },
+  {
+   "name": "star",
+   "file": "assets/art/star.png",
+   "size": [
+    105,
+    105
+   ],
+   "prompt": "A yellow painted star."
+  },
+  {
+   "name": "star_no",
+   "file": "assets/art/star_no.png",
+   "size": [
+    105,
+    105
+   ],
+   "prompt": "The same star, only its outline.",
+   "ref": "star",
+   "refUse": "same"
+  },
+  {
+   "name": "crate",
+   "file": "assets/art/crate.png",
+   "size": [
+    90,
+    84
+   ],
+   "prompt": "A small wooden supply crate."
+  },
+  {
+   "name": "lock",
+   "file": "assets/art/lock.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "A brass padlock."
+  },
+  {
+   "name": "finger",
+   "file": "assets/art/finger.png",
+   "size": [
+    120,
+    144
+   ],
+   "prompt": "A pointing hand, one finger up."
+  },
+  {
+   "name": "cold",
+   "file": "assets/art/cold.png",
+   "size": [
+    75,
+    75
+   ],
+   "prompt": "A small pale blue snow crystal."
+  },
+  {
+   "name": "signed",
+   "file": "assets/art/signed.png",
+   "size": [
+    240,
+    105
+   ],
+   "prompt": "A quick hand-drawn line of blue ink, no readable letters."
+  },
+  {
+   "name": "flake",
+   "file": "assets/art/flake.png",
+   "size": [
+    21,
+    21
+   ],
+   "prompt": "One snow flake, a soft dot."
+  },
+  {
+   "name": "drop",
+   "file": "assets/art/drop.png",
+   "size": [
+    9,
+    51
+   ],
+   "prompt": "One streak of rain."
+  },
+  {
+   "name": "anchor",
+   "file": "assets/art/anchor.png",
+   "size": [
+    135,
+    135
+   ],
+   "prompt": "A small brass anchor."
+  },
+  {
+   "name": "gear_bench",
+   "file": "assets/art/gear_bench.png",
+   "size": [
+    210,
+    195
+   ],
+   "prompt": "A loading bench with four powder bags."
+  },
+  {
+   "name": "gear_winch",
+   "file": "assets/art/gear_winch.png",
+   "size": [
+    210,
+    195
+   ],
+   "prompt": "A big wooden winch drum with a crank."
+  },
+  {
+   "name": "gear_rest",
+   "file": "assets/art/gear_rest.png",
+   "size": [
+    210,
+    195
+   ],
+   "prompt": "A three-legged gun rest."
+  },
+  {
+   "name": "gear_flags",
+   "file": "assets/art/gear_flags.png",
+   "size": [
+    210,
+    195
+   ],
+   "prompt": "Two yellow wind flags on poles."
+  },
+  {
+   "name": "gear_wax",
+   "file": "assets/art/gear_wax.png",
+   "size": [
+    210,
+    195
+   ],
+   "prompt": "A pot of wax with a coil of rope."
+  },
+  {
+   "name": "gear_beam",
+   "file": "assets/art/gear_beam.png",
+   "size": [
+    210,
+    195
+   ],
+   "prompt": "A searchlight that throws a yellow beam."
+  },
+  {
+   "name": "gear_fire",
+   "file": "assets/art/gear_fire.png",
+   "size": [
+    210,
+    195
+   ],
+   "prompt": "An iron basket with a fire."
+  },
+  {
+   "name": "gear_twin",
+   "file": "assets/art/gear_twin.png",
+   "size": [
+    210,
+    195
+   ],
+   "prompt": "Canvas breeches buoy for two."
+  },
+  {
+   "name": "rep_0",
+   "file": "assets/art/rep_0.png",
+   "size": [
+    240,
+    210
+   ],
+   "prompt": "Small picture for a card: the station house with its red roof.",
+   "ref": "roof_1",
+   "refUse": "part"
+  },
+  {
+   "name": "rep_1",
+   "file": "assets/art/rep_1.png",
+   "size": [
+    240,
+    210
+   ],
+   "prompt": "Small picture for a card: the bell tower with a new bell.",
+   "ref": "belltower_1",
+   "refUse": "part"
+  },
+  {
+   "name": "rep_2",
+   "file": "assets/art/rep_2.png",
+   "size": [
+    240,
+    210
+   ],
+   "prompt": "Small picture for a card: the white rowing boat.",
+   "ref": "boat_1",
+   "refUse": "part"
+  },
+  {
+   "name": "rep_3",
+   "file": "assets/art/rep_3.png",
+   "size": [
+    240,
+    210
+   ],
+   "prompt": "Small picture for a card: the striped lighthouse.",
+   "ref": "tower_1",
+   "refUse": "part"
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Stormy sea, dull yellow light at the horizon. In front on a grassy cliff the gunner in yellow oilskin, blue cap and red scarf beside her rope gun; a pale rope flies in a high curve to a sailing ship with two masts that sits on black rocks, one orange lamp aboard. No writing.",
+   "ref": "sarah_0",
+   "refUse": "cast",
+   "transparent": false
+  }
+ ]
+}

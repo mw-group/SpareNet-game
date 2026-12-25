@@ -1,0 +1,38 @@
+{
+ "title-zh": {
+  "from": "zcoolhuangyou",
+  "to": "fonts/title-zh.ttf",
+  "files": [
+   "words.ts"
+  ],
+  "extra": "0123456789+/\u00b7. "
+ },
+ "title-ja": {
+  "from": "delagothic",
+  "to": "fonts/title-ja.ttf",
+  "files": [
+   "words.ts"
+  ],
+  "extra": "0123456789+/\u00b7. \u2019'"
+ },
+ "body-zh": {
+  "from": "notosanssc",
+  "to": "fonts/body-zh.ttf",
+  "files": [
+   "words.ts",
+   "folk.ts"
+  ],
+  "extra": "0123456789+-\u2212/\u00b7\u2026\u201c\u201d\u00b0\u2014. ",
+  "weight": 700
+ },
+ "body-ja": {
+  "from": "notosansjp",
+  "to": "fonts/body-ja.ttf",
+  "files": [
+   "words.ts",
+   "folk.ts"
+  ],
+  "extra": "0123456789+-\u2212/\u00b7\u2026\u2019\u201c\u201d'\u00b0\u2014. ",
+  "weight": 700
+ }
+}

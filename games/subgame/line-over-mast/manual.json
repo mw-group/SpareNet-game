@@ -1,0 +1,149 @@
+{
+ "en": {
+  "goal": "A ship lies on the rocks. Shoot a rope across its mast and haul the people home, one by one, before the tide runs out.",
+  "steps": [
+   "Drag anywhere to turn the gun: sideways for the direction, up and down for how far it flies. Press “Fire”.",
+   "Read the wind: the ribbon and brass plate show it here, the foam halfway, the smoke at the ship. The rope is blown the way they point.",
+   "A miss leaves a red buoy where the rope fell, and a red mark on the scale. Aim off from there.",
+   "The ship rocks. Fire so that the mast is in the middle when the rope arrives.",
+   "When the rope lies over the mast, hold “Haul”. When it goes straight, let go for a moment; let high waves break before you pass the rocks.",
+   "The bars at the top left show how many people the rope still carries. A new rope means a new wind and a new shot.",
+   "Whoever is still aboard when the tide is out waits for the next one. Those who are home stay home.",
+   "Supplies buy things for the station."
+  ],
+  "controls": [
+   {
+    "input": "Drag; arrows or WASD; pad left stick",
+    "does": "Aim"
+   },
+   {
+    "input": "“Fire” or Space; pad A or RT",
+    "does": "Fire; hold to haul"
+   },
+   {
+    "input": "Charge buttons; 1, 2, 3 or Q, E; pad LB, RB",
+    "does": "Small, medium, large charge"
+   },
+   {
+    "input": "“Glass”; F or Shift; pad Y",
+    "does": "Look closer"
+   },
+   {
+    "input": "“New rope”; R; pad X",
+    "does": "Change the rope before it breaks"
+   },
+   {
+    "input": "Tap a face; 1, 2, 3; pad left, right",
+    "does": "Choose who comes next"
+   },
+   {
+    "input": "Esc; pad Start",
+    "does": "Pause"
+   }
+  ],
+  "tips": [
+   "Correct only one thing at a time: first left and right, then far and near.",
+   "A larger charge is blown aside less.",
+   "Between two masts the rope holds one more person.",
+   "A rope that never goes tight and never gets wet lasts a whole person longer."
+  ]
+ },
+ "ja": {
+  "goal": "船が岩にのり上げている。帆柱に綱をかけて、潮が引く前に、ひとりずつ連れて帰る。",
+  "steps": [
+   "どこでもドラッグすると大砲が動く。左右で向き、上下で飛ぶ遠さ。「撃つ」で放つ。",
+   "風を読む。手前は赤い布と真ちゅうの皿、まんなかは水しぶき、沖は煙。綱はその向きに流される。",
+   "外すと、落ちた所に赤い浮き、目盛りに赤い印が残る。そこからずらす。",
+   "船はゆれている。綱が着くときに帆柱がまんなかへ来るように撃つ。",
+   "綱がかかったら「巻く」を押しつづける。ぴんと張ったら少しはなす。岩の所では、高い波を先に行かせる。",
+   "左上の太い線が、その綱であと何人運べるか。綱をかえると、風も的も新しくなる。",
+   "潮が引いても、残った人は次の潮まで待っている。帰った人はそのまま。",
+   "物資で、救護所の道具をそろえられる。"
+  ],
+  "controls": [
+   {
+    "input": "ドラッグ／矢印・WASD／左スティック",
+    "does": "ねらう"
+   },
+   {
+    "input": "「撃つ」・スペース／A・RT",
+    "does": "撃つ。押しつづけて巻く"
+   },
+   {
+    "input": "火薬ボタン／1・2・3、Q・E／LB・RB",
+    "does": "小・中・大の火薬"
+   },
+   {
+    "input": "「双眼鏡」／F・Shift／Y",
+    "does": "近くで見る"
+   },
+   {
+    "input": "「綱をかえる」／R／X",
+    "does": "切れる前に綱をかえる"
+   },
+   {
+    "input": "顔をタップ／1・2・3／左右",
+    "does": "次の人をえらぶ"
+   },
+   {
+    "input": "Esc／Start",
+    "does": "ひと休み"
+   }
+  ],
+  "tips": [
+   "直すのは一度にひとつ。まず左右、それから遠い近い。",
+   "大きい火薬ほど、横に流されにくい。",
+   "二本の帆柱のあいだにかかると、一人ぶん長持ちする。",
+   "張らせず、ぬらさなければ、綱は一人ぶん長くもつ。"
+  ]
+ },
+ "zh": {
+  "goal": "有船搁在礁石上。把绳子打过桅杆，趁退潮以前，把船上的人一个个拉回来。",
+  "steps": [
+   "在哪儿拖都能转大炮：左右管方向，上下管飞多远。按“放”打出去。",
+   "看风：近处看红布条和铜盘，半路看水沫，远处看船上的烟。绳子会往那边偏。",
+   "打偏了，落点会漂一根红浮标，刻度上留一道红印。从那儿挪一挪。",
+   "船在晃。要算好，让绳子到的时候桅杆正好在中间。",
+   "搭上以后按住“拉”。绳子绷直了就松一下手；到礁石那儿，让高浪先过。",
+   "左上角几股线，就是这根绳还能拉几个人。换一根绳，风和船都会变。",
+   "退潮时还在船上的人，等下一趟潮接着救。已经回来的不会丢。",
+   "补给可以换站里的装备。"
+  ],
+  "controls": [
+   {
+    "input": "拖动；方向键或 WASD；左摇杆",
+    "does": "瞄准"
+   },
+   {
+    "input": "“放”；空格；手柄 A 或 RT",
+    "does": "放；按住就是拉"
+   },
+   {
+    "input": "药包按钮；1、2、3 或 Q、E；手柄 LB、RB",
+    "does": "小号、中号、大号药包"
+   },
+   {
+    "input": "“望远镜”；F 或 Shift；手柄 Y",
+    "does": "看近一点"
+   },
+   {
+    "input": "“换新绳”；R；手柄 X",
+    "does": "绳子断以前换一根"
+   },
+   {
+    "input": "点头像；1、2、3；摇杆左右",
+    "does": "选下一个拉谁"
+   },
+   {
+    "input": "Esc；手柄 Start",
+    "does": "歇一下"
+   }
+  ],
+  "tips": [
+   "一次只改一样：先改左右，再改远近。",
+   "药包越大，被风吹得越少。",
+   "打在两根桅杆中间，绳子能多撑一个人。",
+   "不让绳子绷直，也不让它挨浪，能多撑一个人。"
+  ]
+ }
+}
