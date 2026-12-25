@@ -144,7 +144,7 @@ export class Stage {
   }
   sign(x: number, y: number, text: string, size: number, color: string, layer: number): Actor { return this.text(x, y, text, size, color, layer, { font: 'title' }); }
   float(x: number, y: number, text: string, size: number, color: string, hold = 0.6): void {
-    const a = this.text(x, y, text, size, color, Z.effect + 10);
+    const a = this.ctx.world.spawn({ x: x, y: y, layer: Z.effect + 10, text: { text: text, size: size, color: color, font: 'body', outline: { color: '#1a2630', width: 4 } } });
     void this.run(0.5, (k) => { a.y = y + 30 * k; a.alpha = 1 - k; }, hold).then(() => a.kill());
   }
   button(o: { x: number; y: number; w: number; h: number; label: string; layer: number; tag: string; go: () => void; main?: boolean; off?: boolean; size?: number; color?: string; note?: string }): Button {
