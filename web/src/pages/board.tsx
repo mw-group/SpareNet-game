@@ -5,7 +5,7 @@
 // short row below. Curved lines with arrow heads show the order. The program itself is never shown, only what was
 // done to it.
 
-import { AppWindow, Check, CircleAlert, CircleDashed, Code2, File, Folder, Hammer, Image as ImageIcon, Lightbulb, Loader, MessageSquareText, Music, Palette, PanelRightClose, PanelRightOpen, Pause, Pencil, Play, RefreshCw, RotateCw, Send, ShieldCheck, StepForward, Undo2, Volume2, type LucideIcon } from 'lucide-react';
+import { AppWindow, BookOpen, Check, CircleAlert, CircleDashed, Code2, File, Folder, Hammer, Image as ImageIcon, Lightbulb, Loader, MessageSquareText, Music, Palette, PanelRightClose, PanelRightOpen, Pause, Pencil, Play, RefreshCw, RotateCw, Send, ShieldCheck, StepForward, Undo2, Volume2, type LucideIcon } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useSession } from '../account';
 import { ApiError, api, errorText } from '../api';
@@ -17,16 +17,17 @@ import { navigate } from '../router';
 import { useBoards } from '../store/board';
 import { Button, Empty, Meter, Modal, Pill, Select, Switch, cx, inputClass, playUrl, toast } from '../ui';
 import { ERROR_TEXT, eventText, type JobEvent } from './studio';
+import { TextsModal, type BoardTexts, type TextKind } from './texts';
 
 type Texts = Partial<Record<string, string>>;
-interface Run { id: number; kind: 'generate' | 'edit'; status: 'queued' | 'running' | 'done' | 'failed'; step: string | null; error: string | null; ask: string; redo: { kind: Kind | 'store'; name: string; use: number | null } | null; costMicro: number; events: JobEvent[]; build: { p: number; s: string } | null }
+interface Run { id: number; kind: 'generate' | 'edit'; status: 'queued' | 'running' | 'done' | 'failed'; step: string | null; error: string | null; ask: string; redo: { kind: Kind | 'store' | 'texts'; name: string; use: number | null } | null; costMicro: number; events: JobEvent[]; build: { p: number; s: string } | null }
 type Kind = 'image' | 'sound' | 'music';
 /** The two pictures for the shop window: the wide one every list shows, and the icon nobody has to make. */
 type Shop = 'cover' | 'icon';
 /** An earlier take of a picture or sound that was made again. */
 interface Old { kind: Kind; name: string; k: number; prompt: string; file: string }
 interface Board {
-  game: Game; now: string; cover?: boolean; icon?: boolean; store?: { cover: string; icon: string }; creditMicro: number; jobs: Run[];
+  game: Game; now: string; texts: BoardTexts; cover?: boolean; icon?: boolean; store?: { cover: string; icon: string }; creditMicro: number; jobs: Run[];
   plan: { title?: Texts; blurb?: Texts; loop?: string; end?: string; score?: string; difficulty?: string; actions: { name?: string; does?: string }[]; scenes: { name?: string; what?: string }[]; pictures?: Item[]; sounds?: Item[] } | null;
   art: { style?: string; view?: string; palette: { hex?: string; role?: string }[]; images: Item[]; sounds: Item[]; music: Item | null } | null;
   assets: { kind: string; name: string; file: string; placeholder?: boolean }[];
@@ -54,7 +55,7 @@ type Stage = (typeof STAGES)[number];
 const GAP = 40, BLOCK = 140, TITLE = 60;
 // Cards that stand one under the other in a column of the first run keep this much air between them.
 const AIR = 48;
-const CARD = { ask: { w: 300, h: 220 }, plan: { w: 360, h: 420 }, art: { w: 340, h: 420 }, code: { w: 340, h: 300 }, build: { w: 340, h: 300 }, review: { w: 300, h: 240 }, store: { w: 360, h: 312 }, icon: { w: 300, h: 250 } };
+const CARD = { ask: { w: 300, h: 220 }, plan: { w: 360, h: 420 }, art: { w: 340, h: 420 }, code: { w: 340, h: 300 }, build: { w: 340, h: 300 }, review: { w: 300, h: 280 }, store: { w: 360, h: 312 }, icon: { w: 300, h: 250 }, texts: { w: 300, h: 230 } };
 const TILE = { w: 160, h: 170 }, SOUND = { w: 260, h: 56 };
 const TILES_WIDE = 3 * TILE.w + 2 * GAP;
 // The first run stands in columns; its middle column (art, sound, program) is this wide, and pictures stand four in a line inside the art card.
@@ -243,6 +244,8 @@ export function BoardPage({ id }: { id: string }) {
   // The picture or sound that is open in the window where it can be looked at and made again.
   const [shown, setShown] = useState<{ kind: Kind; item: Item } | null>(null);
   const [shop, setShop] = useState<Shop | null>(null);
+  // The manual or the description, open in the window where it is read, changed and confirmed.
+  const [text, setText] = useState<TextKind | null>(null);
   const tab = useBoards((s) => s.tab), setTab = useBoards((s) => s.setTab);
   const [tree, setTree] = useState<{ path: string; bytes: number }[] | null>(null);
   const [words, setWords] = useState('');
@@ -345,8 +348,8 @@ export function BoardPage({ id }: { id: string }) {
     try { await api(`/studio/games/${id}/edit`, { ask: ask.trim() }); setAsk(''); setTurn((n) => n + 1); }
     catch (e) { toast(errorText(e, t), true); } finally { setBusy(false); }
   }, [ask, id, t]);
-  const again = useCallback(async (what: { kind: Kind | 'store'; name: string; prompt?: string; use?: number }) => {
-    if (what.use === undefined && (what.prompt ?? '').trim().length < 4) { toast(t('board.sayHowItShouldBe'), true); return; }
+  const again = useCallback(async (what: { kind: Kind | 'store' | 'texts'; name: string; prompt?: string; use?: number }) => {
+    if (what.kind !== 'texts' && what.use === undefined && (what.prompt ?? '').trim().length < 4) { toast(t('board.sayHowItShouldBe'), true); return; }
     setBusy(true);
     try { await api(`/studio/games/${id}/redo`, what); setShown(null); setShop(null); setTurn((n) => n + 1); }
     catch (e) { toast(errorText(e, t), true); } finally { setBusy(false); }
@@ -474,7 +477,7 @@ export function BoardPage({ id }: { id: string }) {
       nodes.push({ id: k + 'ask', x: X.ask, y, w: CARD.ask.w, h: first ? askTall : CARD.ask.h, tone: 'done', content: (
         <>
           <Head icon={first ? Lightbulb : run.redo ? (run.redo.use === null ? RefreshCw : Undo2) : Pencil} tone="done"
-            title={first ? t('board.idea') : run.redo ? t(run.redo.use === null ? 'board.madeAgain' : 'board.broughtBack', { name: run.redo.kind === 'store' ? t(run.redo.name === 'icon' ? 'board.icon' : 'board.store') : run.redo.name }) : t('board.change', { n: index + 1 })} />
+            title={first ? t('board.idea') : run.redo ? t(run.redo.use === null ? 'board.madeAgain' : 'board.broughtBack', { name: run.redo.kind === 'texts' ? t('texts.both') : run.redo.kind === 'store' ? t(run.redo.name === 'icon' ? 'board.icon' : 'board.store') : run.redo.name }) : t('board.change', { n: index + 1 })} />
           <Body>
             <div className="whitespace-pre-wrap text-ink">{run.ask}</div>
             <div className="num mt-2 text-xs text-mute" data-run-cost>{t('board.spent', { cost: usd(run.costMicro) })}</div>
@@ -667,7 +670,39 @@ export function BoardPage({ id }: { id: string }) {
           </>
         ) });
         edges.push({ from: k + 'plan', to: 'icon', tone: iconTone, down: true });
-        const reviewY = Y.play;
+        // What the game page tells players stands above the review: the manual and the description are written from
+        // the finished game, and both have to be confirmed before the game can be sent in.
+        const texts = board.texts, hasManual = Object.keys(texts.manual).length > 0, hasAbout = Object.keys(texts.about).length > 0;
+        const writing = board.jobs.some((j) => active(j) && j.events.some((e) => e.step === 'texts' && e.code === 'start') && !j.events.some((e) => e.step === 'texts' && e.code !== 'start'));
+        const textsReady = hasManual && hasAbout && texts.manualOk && texts.aboutOk;
+        const textsTone: Tone = textsReady ? 'done' : writing ? 'now' : 'wait';
+        const locked = game.status === 'review' || game.status === 'listed';
+        const textRow = (which: TextKind, has: boolean, ok: boolean) => (
+          <div className="flex items-center justify-between gap-2 rounded-lg border border-line px-2.5 py-2" data-text-row={which}>
+            <div className="min-w-0">
+              <div className="truncate font-medium text-ink">{t(which === 'manual' ? 'texts.manual' : 'texts.about')}</div>
+              <div className={cx('text-xs', ok ? 'text-ok' : 'text-mute')} data-text-state>{t(!has ? 'texts.stateNone' : ok ? 'texts.stateConfirmed' : 'texts.stateOpen')}</div>
+            </div>
+            <Button size="sm" data-action={'open-' + which} disabled={writing} onClick={() => setText(which)}>{t(locked ? 'texts.read' : has ? 'texts.readAndChange' : 'texts.write')}</Button>
+          </div>
+        );
+        const reviewY = Math.max(Y.play, y + CARD.texts.h + AIR);
+        nodes.push({ id: 'texts', x: X.review, y: reviewY - AIR - CARD.texts.h, ...CARD.texts, tone: textsTone, content: (
+          <>
+            <Head icon={BookOpen} title={t('texts.both')} tone={textsTone} />
+            <Body>
+              {writing ? <Waiting text={t('texts.writing')} /> : (
+                <div className="space-y-2">
+                  {textRow('manual', hasManual, texts.manualOk)}
+                  {textRow('about', hasAbout, texts.aboutOk)}
+                  {!locked && game.playable && <button type="button" className="text-xs text-pri hover:underline disabled:opacity-50" data-action="make-texts" disabled={working || busy} onClick={() => void again({ kind: 'texts', name: 'texts' })}>{t(hasManual || hasAbout ? 'texts.writeAgain' : 'texts.writeForMe')}</button>}
+                </div>
+              )}
+            </Body>
+          </>
+        ) });
+        edges.push({ from: `r${lastRun.id}-build`, to: 'texts', tone: textsTone });
+        edges.push({ from: 'texts', to: 'review', tone: textsTone, down: true });
         const reviewable = game.playable && !working && (game.status === 'draft' || game.status === 'rejected' || game.status === 'unlisted');
         const reviewTone = game.status === 'listed' ? 'done' : game.status === 'review' ? 'now' : game.status === 'rejected' ? 'bad' : 'wait';
         nodes.push({ id: 'review', x: X.review, y: reviewY, ...CARD.review, tone: reviewTone, content: (
@@ -677,7 +712,8 @@ export function BoardPage({ id }: { id: string }) {
               <Pill tone={STATUS_TONE[game.status]}>{statusName(game.status, t)}</Pill>
               {game.status === 'rejected' && game.reviewNote && <div className="mt-2 text-dim">{game.reviewNote}</div>}
               <div className="mt-2 text-dim">{t(game.status === 'review' ? 'board.inReview' : game.status === 'listed' ? 'board.isListed' : 'board.whenHappy')}</div>
-              {reviewable && <Button kind="primary" size="sm" className="mt-3" data-action="submit" onClick={submit}><Send size={15} />{t('studio.submit')}</Button>}
+              {reviewable && <Button kind="primary" size="sm" className="mt-3" data-action="submit" disabled={!textsReady} onClick={submit}><Send size={15} />{t('studio.submit')}</Button>}
+              {reviewable && !textsReady && <div className="mt-2 text-xs text-warn" data-texts-needed>{t('texts.neededFirst')}</div>}
             </Body>
           </>
         ) });
@@ -688,7 +724,7 @@ export function BoardPage({ id }: { id: string }) {
     }
 
     return { nodes, edges, titles };
-  }, [board, lang, t, file, listen, submit, working, open, busy, retry, setChat, device, turned]);
+  }, [board, lang, t, file, listen, submit, working, open, busy, retry, setChat, device, turned, again]);
 
   if (!board) {
     if (!error) return <Empty>{t('common.loading')}</Empty>;
@@ -772,7 +808,7 @@ export function BoardPage({ id }: { id: string }) {
                 return (
                   <div key={run.id} className="space-y-2" data-chat-run={run.id}>
                     <button type="button" title={t('board.chatShowOnBoard')} onClick={() => see(`r${run.id}-ask`)} className="ml-6 block rounded-2xl rounded-br-md bg-pri-s px-3 py-2 text-left hover:bg-pri/25" data-chat-ask>
-                      <span className="block text-xs text-mute">{first ? t('board.idea') : run.redo ? t(run.redo.use === null ? 'board.madeAgain' : 'board.broughtBack', { name: run.redo.kind === 'store' ? t(run.redo.name === 'icon' ? 'board.icon' : 'board.store') : run.redo.name }) : t('board.change', { n: index + 1 })}</span>
+                      <span className="block text-xs text-mute">{first ? t('board.idea') : run.redo ? t(run.redo.use === null ? 'board.madeAgain' : 'board.broughtBack', { name: run.redo.kind === 'texts' ? t('texts.both') : run.redo.kind === 'store' ? t(run.redo.name === 'icon' ? 'board.icon' : 'board.store') : run.redo.name }) : t('board.change', { n: index + 1 })}</span>
                       <span className="whitespace-pre-wrap break-words text-ink">{run.ask}</span>
                     </button>
                     {again.map((part) => (
@@ -857,6 +893,7 @@ export function BoardPage({ id }: { id: string }) {
           </Modal>
         );
       })()}
+      {text && <TextsModal gameId={id} which={text} texts={board.texts} locked={board.game.status === 'review' || board.game.status === 'listed'} onClose={() => setText(null)} onSaved={() => setTurn((n) => n + 1)} />}
       {shop && (
         <Modal title={t(shop === 'cover' ? 'board.store' : 'board.icon')} onClose={() => setShop(null)} wide footer={<Button onClick={() => setShop(null)}>{t('common.close')}</Button>}>
           {(shop === 'cover' ? board.cover : board.icon) && (

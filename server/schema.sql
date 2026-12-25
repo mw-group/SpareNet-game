@@ -96,6 +96,13 @@ create table if not exists game_games (
   screen_h     integer not null default 0,
   plays        integer not null default 0,
   review_note  text,
+  -- What the game page tells players, as JSON by language ("en", "ja", "zh"): the manual ({goal, steps, controls, tips})
+  -- and the description (plain text). Empty until written. Each has to be confirmed by the creator before the game
+  -- can be sent for review; a new version of the game takes the confirmation away again.
+  manual       text not null default '',
+  about        text not null default '',
+  manual_ok    integer not null default 0,
+  about_ok     integer not null default 0,
   created_at   text not null,
   updated_at   text not null
 );

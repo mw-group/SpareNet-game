@@ -19,6 +19,9 @@ export interface Game {
   id: string;
   title: string;
   blurb: string;
+  /** On a game's own page: its description and its manual by language, when the game keeps them with the site. */
+  about?: Partial<Record<'en' | 'ja' | 'zh', string>> | null;
+  manual?: ManualFile | null;
   category: Category;
   // Absent in answers of a server that was started before tags existed.
   tags?: Tag[];
@@ -92,4 +95,12 @@ export function day(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+/** The manual of a game in one language: the goal, how a round goes, what each input does, and a few tips. */
+export interface ManualText { goal: string; steps: string[]; controls?: { input: string; does: string }[]; tips?: string[] }
+export type ManualFile = Partial<Record<'en' | 'ja' | 'zh', ManualText>>;
+/** A text that exists in some of the three languages, in the reader's language where it has it, otherwise in English, otherwise in any. */
+export function inLang<V>(texts: Partial<Record<'en' | 'ja' | 'zh', V>> | null | undefined, lang: string): V | undefined {
+  return texts ? texts[lang as 'en'] ?? texts.en ?? Object.values(texts)[0] : undefined;
 }

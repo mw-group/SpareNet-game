@@ -66,10 +66,10 @@ test('a queued job runs without anyone starting it and becomes a playable draft'
 
   const { job, events } = await w.job(made.job);
   assert.equal(job.status, 'done');
-  assert.deepEqual([...new Set(events.map((e) => e.step))].sort(), ['art', 'build', 'code', 'plan', 'sound']);
+  assert.deepEqual([...new Set(events.map((e) => e.step))].sort(), ['art', 'build', 'code', 'plan', 'sound', 'texts']);
   assert.ok(events.some((e) => e.code === 'reviewed' && e.data.verdict === 'pass'));
   // Pictures are off unless the company turns them on: no image call and no art direction, the game is drawn with shapes.
-  assert.deepEqual(w.models.calls.map((c) => c.step), ['planner', 'sound', 'programmer', 'reviewer']);
+  assert.deepEqual(w.models.calls.map((c) => c.step), ['planner', 'sound', 'programmer', 'writer', 'reviewer']);
   assert.ok(existsSync(join(w.studio, made.id, 'main.ts')));
   assert.ok(existsSync(join(w.studio, made.id, 'assets', 'sfx', 'catch.wav')));
   assert.ok(existsSync(join(w.studio, '.versions', made.id, 'v1', 'main.ts')));
@@ -79,14 +79,19 @@ test('a queued job runs without anyone starting it and becomes a playable draft'
   assert.equal(game.playable, true);
   assert.equal(game.status, 'draft');
   assert.equal(game.title, 'Star Catcher (test)');
-  // Four calls of 0.01 dollars each cost us 0.04; the creator pays twice that (the site's markup of 100 percent).
-  assert.equal(before - (await w.balance()), 80_000);
+  // Five calls of 0.01 dollars each cost us 0.05; the creator pays twice that (the site's markup of 100 percent).
+  assert.equal(before - (await w.balance()), 100_000);
   const listed = (await w.call('GET', '/api/admin/jobs', undefined, w.admin)).body;
-  assert.equal(listed.jobs[0].cost_micro, 40_000);
-  assert.equal(listed.spentMicro, 40_000);
+  assert.equal(listed.jobs[0].cost_micro, 50_000);
+  assert.equal(listed.spentMicro, 50_000);
   // Every prompt was kept before it was sent.
   const kept = await w.db.all(`select step from game_prompts where job_id = ? and source = 'pipeline' order by id`, made.job);
-  assert.deepEqual(kept.map((r) => r.step), ['planner', 'sound-designer', 'programmer', 'reviewer']);
+  assert.deepEqual(kept.map((r) => r.step), ['planner', 'sound-designer', 'programmer', 'writer', 'reviewer']);
+  // The manual and the description were written from the finished game and wait for the creator's yes.
+  const board = (await w.call('GET', `/api/studio/games/${made.id}/board`, undefined, w.creator)).body;
+  assert.deepEqual(Object.keys(board.texts.manual), ['en', 'ja', 'zh']);
+  assert.match(board.texts.about.zh, /星星/);
+  assert.deepEqual([board.texts.manualOk, board.texts.aboutOk], [false, false]);
   assert.equal((await w.db.get(`select verdict from game_reviews where game_id = ? and by_kind = 'ai'`, made.id))!.verdict, 'approve');
   // Only what is new comes back when the page names the last line it has.
   assert.equal((await w.call('GET', `/api/studio/jobs/${made.job}?after=${events[events.length - 1].id}`, undefined, w.creator)).body.events.length, 0);
@@ -456,7 +461,7 @@ test('one of the three lines is made again with the creator\'s words: only that 
   assert.equal(await w.worker.once(), true);
   b = await board();
   assert.equal(b.jobs[0].status, 'done');
-  assert.deepEqual(since().sort(), ['art', 'image', 'image', 'image', 'image', 'image', 'programmer', 'reviewer', 'sound']);
+  assert.deepEqual(since().sort(), ['art', 'image', 'image', 'image', 'image', 'image', 'programmer', 'reviewer', 'sound', 'writer']);
   assert.deepEqual(b.flow.stale, []);
   assert.deepEqual(b.plan.pictures.map((i: any) => i.class), ['game', 'game', 'ui', 'fx']);
 });
@@ -510,16 +515,64 @@ test('when the sounds fail and the program was finished, the next try makes the 
 
 test('a creator with an own markup pays by it; without one the site markup applies', async () => {
   const w = await world();
-  // Half the site's markup for this creator: 0.04 of cost is charged as 0.06.
+  // Half the site's markup for this creator: 0.05 of cost is charged as 0.075.
   assert.equal((await w.call('POST', '/api/admin/creators/dev-nova/markup', { percent: 50 }, w.admin)).status, 200);
   let before = await w.balance();
   await w.make();
-  assert.equal(before - (await w.balance()), 60_000);
+  assert.equal(before - (await w.balance()), 75_000);
   // Back to the site's figure.
   assert.equal((await w.call('POST', '/api/admin/creators/dev-nova/markup', { percent: null }, w.admin)).status, 200);
   before = await w.balance();
   await w.make('Stack boxes as high as you can');
-  assert.equal(before - (await w.balance()), 80_000);
+  assert.equal(before - (await w.balance()), 100_000);
+});
+
+test('the manual and the description: confirmed before review, changed by the creator, written again on request, kept by a build-only run', async () => {
+  const w = await world();
+  const made = await w.make();
+  const path = `/api/studio/games/${made.id}`;
+  const texts = async () => (await w.call('GET', path + '/board', undefined, w.creator)).body.texts;
+  // Unconfirmed texts keep the game from review.
+  const refused = await w.call('POST', path + '/submit', {}, w.creator);
+  assert.deepEqual([refused.status, refused.body.error], [400, 'texts_unconfirmed']);
+  // Confirming one as it stands; changing the other, which is cleaned on the way in.
+  assert.equal((await w.call('POST', path + '/texts', { which: 'manual', confirm: true }, w.creator)).status, 200);
+  assert.equal((await w.call('POST', path + '/texts', { which: 'about', value: { zh: '  我自己写的\n\n\n\n介绍。  ', xx: 'no such language' }, confirm: false }, w.creator)).status, 200);
+  let now = await texts();
+  assert.deepEqual([now.manualOk, now.aboutOk, now.about], [true, false, { zh: '我自己写的\n\n介绍。' }]);
+  assert.equal((await w.call('POST', path + '/submit', {}, w.creator)).status, 400);
+  // An empty text, a text of another creator's game and an unknown kind are refused.
+  assert.equal((await w.call('POST', path + '/texts', { which: 'about', value: { en: '   ' }, confirm: true }, w.creator)).body.error, 'no_text');
+  assert.equal((await w.call('POST', path + '/texts', { which: 'manual', value: { en: { goal: 'A goal without steps' } }, confirm: true }, w.creator)).body.error, 'no_text');
+  assert.equal((await w.call('POST', path + '/texts', { which: 'title', confirm: true }, w.creator)).status, 400);
+  assert.equal((await w.call('POST', path + '/texts', { which: 'about', confirm: true }, w.admin)).status, 403);
+  // Written again on request: one call, no build, and both wait for a yes again.
+  const calls = w.models.calls.length, builds = w.builds.length;
+  assert.equal((await w.call('POST', path + '/redo', { kind: 'texts', name: 'texts' }, w.creator)).status, 201);
+  assert.equal(await w.worker.once(), true);
+  assert.deepEqual(w.models.calls.slice(calls).map((c) => c.step), ['writer']);
+  assert.equal(w.builds.length, builds);
+  now = await texts();
+  assert.deepEqual([now.manualOk, now.aboutOk, Object.keys(now.about)], [false, false, ['en', 'ja', 'zh']]);
+  // Both confirmed: the game goes to review, its texts are locked, and its own page shows them.
+  for (const which of ['manual', 'about']) assert.equal((await w.call('POST', path + '/texts', { which, confirm: true }, w.creator)).status, 200);
+  assert.equal((await w.call('POST', path + '/submit', {}, w.creator)).status, 200);
+  assert.equal((await w.call('POST', path + '/texts', { which: 'about', value: { en: 'Changed behind the reviewer.' }, confirm: true }, w.creator)).body.error, 'texts_locked');
+  assert.equal((await w.call('POST', path + '/redo', { kind: 'texts', name: 'texts' }, w.creator)).body.error, 'texts_locked');
+  const page = (await w.call('GET', `/api/games/${made.id}`, undefined, w.creator)).body.game;
+  assert.match(page.about.en, /falling stars/);
+  assert.equal(page.manual.ja.steps.length, 3);
+  // A change to the game keeps the texts but asks for the creator's yes again.
+  await w.db.run(`update game_games set status = 'draft' where id = ?`, made.id);
+  assert.equal((await w.call('POST', path + '/edit', { ask: 'Make the stars fall faster' }, w.creator)).status, 201);
+  assert.equal(await w.worker.once(), true);
+  now = await texts();
+  assert.deepEqual([now.manualOk, now.aboutOk, Object.keys(now.manual)], [false, false, ['en', 'ja', 'zh']]);
+  // Building again writes nothing anew: the program the texts were written from stands.
+  const before = w.models.calls.length;
+  assert.equal((await w.call('POST', path + '/rerun', { part: 'build', note: '' }, w.creator)).status, 201);
+  assert.equal(await w.worker.once(), true);
+  assert.equal(w.models.calls.slice(before).some((c) => c.step === 'writer'), false);
 });
 
 test('online: the worker reaches the database and the game folders over HTTP, and a fresh container goes on where the last one stopped', async () => {

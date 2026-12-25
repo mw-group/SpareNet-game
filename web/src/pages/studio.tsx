@@ -23,6 +23,7 @@ const EVENT_TEXT: Record<string, Key> = {
   'art.sounds': 'job.artSounds', 'art.sound_failed': 'job.artSoundFailed',
   'sound.start': 'job.soundStart', 'sound.sounds': 'job.artSounds', 'sound.sound_failed': 'job.artSoundFailed',
   'code.start': 'job.codeStart', 'code.check': 'job.codeCheck', 'code.fix': 'job.codeFix',
+  'texts.start': 'job.textsStart', 'texts.done': 'job.textsDone', 'texts.failed': 'job.textsFailed',
   'build.start': 'job.buildStart', 'build.rebuild': 'job.buildStart', 'build.repair': 'job.buildRepair', 'build.review': 'job.buildReview', 'build.unchanged': 'job.unchanged',
 };
 export const ERROR_TEXT: Record<string, Key> = {

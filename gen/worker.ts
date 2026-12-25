@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { logPrompt, markupOf, SETTINGS } from '../server/app.ts';
 import type { Db } from '../server/db.ts';
 import type { Models } from './models.ts';
-import { edit, finishedParts, generate, Pause, redo, redoStore, resumeAt, Stop, type Asset, type Gate, type Io, type Note, type Notes, type Outcome, type Part } from './pipeline.ts';
+import { edit, finishedParts, generate, Pause, redo, redoStore, redoTexts, resumeAt, Stop, type Asset, type Gate, type Io, type Note, type Notes, type Outcome, type Part } from './pipeline.ts';
 
 export interface WorkerOptions {
   db: Db;
@@ -216,7 +216,8 @@ export function startWorker(o: WorkerOptions) {
       // A picture or sound made again is an edit whose request names what to redo, as the site wrote it down.
       const again = /^redo:(image|sound|music):([a-z0-9][a-z0-9-]{0,39})(?::use:(\d+))?$/.exec(String(asked?.step ?? ''));
       const shop = /^redo:store:(cover|icon)$/.exec(String(asked?.step ?? ''));
-      outcome = shop ? await redoStore(io, { which: shop[1] as 'cover' | 'icon', prompt: words })
+      outcome = String(asked?.step ?? '') === 'redo:texts' ? await redoTexts(io)
+        : shop ? await redoStore(io, { which: shop[1] as 'cover' | 'icon', prompt: words })
         : again ? await redo(io, { kind: again[1] as 'image' | 'sound' | 'music', name: again[2], prompt: words, use: again[3] ? Number(again[3]) : undefined })
         : job.kind === 'edit' ? await edit(io, { ask: words })
         : await generate(io, { idea: words, category: String(game?.category ?? 'casual'), orientation: game?.orientation === 'landscape' ? 'landscape' : 'portrait' }, from);
@@ -267,6 +268,10 @@ export function startWorker(o: WorkerOptions) {
           await db.run(`insert into game_reviews(game_id, verdict, by_kind, note, at) values (?, ?, 'ai', ?, ?)`, job.game_id, verdict, [outcome.review.note.en, found].filter(Boolean).join(' / ').slice(0, 1000), at);
         }
       }
+      // New texts for the game page take the place of the old ones and wait for the creator's yes. A game that
+      // changed without new texts keeps them, but the creator has to look at them again: they may no longer fit.
+      if (outcome.texts) await db.run(`update game_games set manual = ?, about = ?, manual_ok = 0, about_ok = 0 where id = ?`, JSON.stringify(outcome.texts.manual), JSON.stringify(outcome.texts.about), job.game_id);
+      else if (outcome.changed) await db.run(`update game_games set manual_ok = 0, about_ok = 0 where id = ?`, job.game_id);
       if (outcome.summary) await db.run(`insert into game_job_events(job_id, step, code, data, at) values (?, 'build', ?, ?, ?)`, job.id, outcome.changed ? 'summary' : 'unchanged', JSON.stringify(outcome.summary), at);
       await db.run(`update game_versions set cost_micro = ?, model = ? where game_id = ? and n = ?`, charged, io.model.code, job.game_id, version);
       if (charged > 0) await db.run(`insert into game_credit_ledger(user_id, delta_micro, reason, ref, at) values (?, ?, ?, ?, ?)`, job.user_id, -charged, job.kind, `job:${job.id}`, at);

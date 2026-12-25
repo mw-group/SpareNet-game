@@ -3,6 +3,7 @@
 
 import type { Db, Row, Value } from './db.ts';
 import { CATEGORIES, cleanTags, packTags, unpackTags, type Category } from './taxonomy.ts';
+import { cleanTexts, type GameTexts } from './texts.ts';
 import { SUPER_ADMINS } from './config.ts';
 
 export interface Deps {
@@ -260,6 +261,12 @@ const fromStudio = (path: string): { game: string; file: string } | null => {
 };
 const REDO_COST = { image: 200_000, soundLow: 100_000, soundHigh: 400_000 };
 /** What a request asked to make again, read from the step it was written down with. */
+/** The manual and the description kept with a game, as the game page and the workbench get them. */
+function textsOf(g: Row): GameTexts {
+  const read = (v: unknown) => { try { return JSON.parse(String(v || '{}')); } catch { return {}; } };
+  return cleanTexts({ manual: read(g.manual), about: read(g.about) });
+}
+const hasTexts = (x: object) => Object.keys(x).length > 0;
 /** The build progress a worker wrote beside its job, or null when there is none to show. */
 function buildProgress(v: unknown): { p: number; s: string } | null {
   try {
@@ -268,6 +275,7 @@ function buildProgress(v: unknown): { p: number; s: string } | null {
   } catch { return null; }
 }
 function redoOf(step: unknown): { kind: string; name: string; use: number | null } | null {
+  if (step === 'redo:texts') return { kind: 'texts', name: 'texts', use: null };
   const m = /^redo:(image|sound|music|store):([a-z0-9][a-z0-9-]{0,39})(?::use:(\d+))?$/.exec(String(step ?? ''));
   return m ? { kind: m[1], name: m[2], use: m[3] ? Number(m[3]) : null } : null;
 }
@@ -633,7 +641,10 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       liked: !!(await db.get(`select 1 as x from game_likes where user_id = ? and game_id = ?`, user.id, m[1])),
       favorite: !!(await db.get(`select 1 as x from game_favorites where user_id = ? and game_id = ?`, user.id, m[1])),
     } : { liked: false, favorite: false };
-    return json({ game: publicGame(g, { ...mine, gate: gateOf(g.rating) }) });
+    // The game's own page also gets what it tells players: the description, and the manual when the game keeps one here
+    // (a game from before keeps its manual as a file of its build).
+    const texts = textsOf(g);
+    return json({ game: publicGame(g, { ...mine, gate: gateOf(g.rating), about: hasTexts(texts.about) ? texts.about : null, manual: hasTexts(texts.manual) ? texts.manual : null }) });
   }
   if ((m = match('GET', /^\/api\/games\/([a-z0-9-]+)\/rank$/))) {
     const board = str(url.searchParams.get('board'), 32) || 'main';
@@ -873,6 +884,8 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       // The words each of the two is drawn from, for the creator to read and change.
       store: { cover: str(shop?.cover?.prompt, 2000), icon: str(shop?.icon?.prompt, 2000) },
       creditMicro: await balance(String(g.owner_id)),
+      // What the game page tells players, and whether the creator has confirmed each of the two.
+      texts: { ...textsOf(g), manualOk: Number(g.manual_ok) > 0, aboutOk: Number(g.about_ok) > 0 },
       flow: { job: main?.id ?? null, auto: said('auto') ? JSON.parse(String(said('auto')!.data)).on !== false : true, wait: waits, soon: soon && { part: String(soon.part), leftMs: Math.max(0, Date.parse(String(soon.until)) - Date.parse(now)) }, stale,
         notes: { plan: str(notes.plan, 2000), art: str(notes.art, 2000), sound: str(notes.sound, 2000), code: str(notes.code, 2000) } },
       jobs: jobs.map((j) => ({
@@ -923,12 +936,30 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const events = await db.all(`select id, step, code, data, at from game_job_events where job_id = ? and id > ? and step != 'flow' order by id limit 200`, Number(job.id), after);
     return json({ job, events: events.map((e) => ({ ...e, data: JSON.parse(String(e.data)) })) });
   }
+  // The creator changes the manual or the description, or confirms it as it stands. Writing costs nothing.
+  if ((m = match('POST', /^\/api\/studio\/games\/([a-z0-9-]+)\/texts$/))) {
+    const u = creator();
+    const b = await body(req), which = b.which === 'manual' || b.which === 'about' ? b.which : null;
+    need(which, 400, 'bad_kind', 'Say which text: the manual or the description.');
+    const g = await db.get(`select status, manual, about from game_games where id = ? and owner_id = ?`, m[1], u.id);
+    need(g, 404, 'no_game', 'This game does not exist.');
+    // What players of a listed game read was reviewed; it does not change behind the reviewer's back.
+    need(g.status !== 'review' && g.status !== 'listed', 400, 'texts_locked', 'The texts of a game that is in review or listed cannot be changed.');
+    const kept = textsOf(g);
+    const next = b.value === undefined ? kept[which] : cleanTexts({ [which]: b.value })[which];
+    need(hasTexts(next), 400, 'no_text', which === 'manual' ? 'A manual needs its goal and at least one step, in at least one language.' : 'Write the description first, in at least one language.');
+    await db.run(`update game_games set ${which} = ?, ${which}_ok = ?, updated_at = ? where id = ?`, JSON.stringify(next), b.confirm === true ? 1 : 0, now, m[1]);
+    return json({ ok: true });
+  }
   if ((m = match('POST', /^\/api\/studio\/games\/([a-z0-9-]+)\/submit$/))) {
     const u = creator();
-    const g = await db.get(`select status, playable from game_games where id = ? and owner_id = ?`, m[1], u.id);
+    const g = await db.get(`select status, playable, manual, about, manual_ok, about_ok from game_games where id = ? and owner_id = ?`, m[1], u.id);
     need(g, 404, 'no_game', 'This game does not exist.');
     need(g.playable === 1, 400, 'not_built', 'The game has to be built before it can be reviewed.');
     need(g.status === 'draft' || g.status === 'rejected' || g.status === 'unlisted', 400, 'bad_status', 'This game is already in review or listed.');
+    // Players read the manual and the description, so the creator stands for both: each has to be there and confirmed.
+    const texts = textsOf(g);
+    need(hasTexts(texts.manual) && hasTexts(texts.about) && Number(g.manual_ok) > 0 && Number(g.about_ok) > 0, 400, 'texts_unconfirmed', 'Confirm the manual and the description of the game first.');
     await db.run(`update game_games set status = 'review', review_note = null, updated_at = ? where id = ?`, now, m[1]);
     return json({ ok: true });
   }
@@ -952,8 +983,8 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const id = m[1], b = await body(req);
     const kind = str(b.kind, 10), name = str(b.name, 40), use = b.use === undefined || b.use === null ? null : Math.floor(Number(b.use));
     // The store picture and the icon are not in the game's list of assets and need no words: they have their own.
-    const shop = kind === 'store';
-    need(kind === 'image' || kind === 'sound' || kind === 'music' || shop, 400, 'bad_kind', 'Only a picture or a sound can be made again.');
+    const shop = kind === 'store', texts = kind === 'texts';
+    need(kind === 'image' || kind === 'sound' || kind === 'music' || shop || texts, 400, 'bad_kind', 'Only a picture or a sound can be made again.');
     need(!shop || ((name === 'cover' || name === 'icon') && use === null), 400, 'bad_kind', 'Only the store picture or the icon can be made here.');
     need(await db.get(`select 1 as x from game_games where id = ? and owner_id = ?`, id, u.id), 404, 'no_game', 'This game does not exist.');
     need(!(await db.get(`select 1 as x from game_jobs where game_id = ? and status in ('queued', 'running')`, id)), 409, 'busy', 'Wait until the current run of this game has finished.');
@@ -962,10 +993,16 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       const bytes = await deps.studioFile?.(id, path);
       try { const v = bytes ? JSON.parse(new TextDecoder().decode(bytes)) : null; return Array.isArray(v) ? v : []; } catch { return []; }
     };
-    if (shop) need(await deps.studioFile?.(id, '.gen/plan.json'), 409, 'no_plan', 'The game has no design yet.');
+    if (texts) {
+      // The manual and the description are written from the finished game, and not behind a reviewer's back.
+      const g = await db.get(`select status, playable from game_games where id = ?`, id);
+      need(g?.playable === 1, 400, 'not_built', 'The game has to be built first.');
+      need(g.status !== 'review' && g.status !== 'listed', 400, 'texts_locked', 'The texts of a game that is in review or listed cannot be changed.');
+    }
+    if (shop || texts) need(await deps.studioFile?.(id, '.gen/plan.json'), 409, 'no_plan', 'The game has no design yet.');
     else need((await list('.gen/assets.json')).some((a) => a.kind === kind && a.name === name), 404, 'no_asset', 'This picture or sound is not part of the game.');
     let prompt = str(b.prompt, shop ? 2000 : 1000);
-    if (shop) { /* without words the ones kept with the game are used */ }
+    if (shop || texts) { /* without words the ones kept with the game are used */ }
     else if (use === null) {
       need(prompt.length >= 4, 400, 'no_ask', 'Say what it should be like first.');
     } else {
@@ -977,7 +1014,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     await db.run(`insert into game_versions(game_id, n, prompt, created_at) values (?, ?, ?, ?)`, id, n, `[${kind} ${name}] ${prompt}`.slice(0, 2000), now);
     await db.run(`insert into game_jobs(user_id, game_id, kind, created_at, updated_at) values (?, ?, 'edit', ?, ?)`, u.id, id, now, now);
     const job = await db.get(`select id from game_jobs where game_id = ? order by id desc limit 1`, id);
-    await logPrompt(db, { gameId: id, userId: u.id, version: n, jobId: Number(job!.id), source: 'creator', step: `redo:${kind}:${name}${use === null ? '' : ':use:' + use}`, body: prompt }, now);
+    await logPrompt(db, { gameId: id, userId: u.id, version: n, jobId: Number(job!.id), source: 'creator', step: texts ? 'redo:texts' : `redo:${kind}:${name}${use === null ? '' : ':use:' + use}`, body: prompt }, now);
     return json({ ok: true, job: job!.id, version: n }, 201);
   }
   // A first generation that failed is sent again. It stays the same run: the generation worker goes on at the

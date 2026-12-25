@@ -7,8 +7,8 @@ import { useEffect, useMemo, useRef, useState, type ReactNode, type CSSPropertie
 import { useSession } from '../account';
 import { AdSlot } from '../ads';
 import { api, errorText, useApi, type ApiError } from '../api';
-import { CATEGORIES, categoryName, ratingName, type Category, type Game } from '../data';
-import { compact, useT } from '../i18n';
+import { CATEGORIES, categoryName, inLang, ratingName, type Category, type Game } from '../data';
+import { compact, useLang, useT } from '../i18n';
 import { Link, navigate } from '../router';
 import { notePlayed, usePlayHistory } from '../history';
 import { HomeShelves } from './discover';
@@ -745,7 +745,7 @@ function Player({ game, onScore, onGate, actions }: { game: Game; onScore: () =>
           </span>
         </div>
       )}
-      {manual && <ManualDialog id={game.id} onClose={closeManual} />}
+      {manual && <ManualDialog id={game.id} own={game.manual} onClose={closeManual} />}
       {padGuide && <PadGuideDialog onClose={closePadGuide} />}
       {settings && <GameSettings frame={frame} tell={tell} onClose={closeSettings} onArrange={() => { closeSettings(); arrange(true); if (full) showStrip(600000); }} />}
     </div>
@@ -851,6 +851,7 @@ function GameSettings({ frame, tell, onClose, onArrange }: { frame: React.RefObj
 
 export function GamePage({ id }: { id: string }) {
   const t = useT();
+  const { lang } = useLang();
   const { me, signIn } = useSession();
   const page = useApi<{ game: Game }>('/games/' + encodeURIComponent(id));
   // Counts the scores the game sent, so that the leaderboard reads again.
@@ -913,6 +914,8 @@ export function GamePage({ id }: { id: string }) {
           </div>
         </div>
         <p className="mt-4 text-dim">{game.blurb}</p>
+        {/* The description its creator confirmed, in the reader's language where it exists. */}
+        {inLang(game.about, lang) && <div className="mt-3 max-w-3xl space-y-2 whitespace-pre-line text-[15px] leading-relaxed text-ink/90" data-game-about>{inLang(game.about, lang)}</div>}
         {!!game.tags?.length && (
           <div className="mt-3 flex flex-wrap gap-1.5" data-game-tags>
             {game.tags.map((tag) => <Link key={tag} to={'/browse?t=' + tag} className="rounded-full border border-line px-2.5 py-1 text-[13px] text-dim transition hover:border-pri hover:text-ink">{tagName(tag, t)}</Link>)}

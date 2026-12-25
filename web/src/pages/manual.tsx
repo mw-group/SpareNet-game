@@ -1,19 +1,19 @@
 // A game's manual: what the goal is, how a round goes, what each input does, and a few tips.
-// It is a file of the built game (manual.json, see tools/manual.mjs), so it travels with the game.
+// A game made on the workbench keeps its manual with the site, where its creator can change it; a game from
+// before keeps it as a file of its build (manual.json, see tools/manual.mjs).
 
 import { BookOpen } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useLang, useT } from '../i18n';
+import { inLang, type ManualFile, type ManualText } from '../data';
 import { Button, Modal, playUrl } from '../ui';
 
-interface ManualText { goal: string; steps: string[]; controls?: { input: string; does: string }[]; tips?: string[] }
-type ManualFile = Partial<Record<'en' | 'ja' | 'zh', ManualText>>;
-
-/** Reads the manual of a game. undefined while loading, null when the game has none. */
-export function useManual(id: string): ManualText | null | undefined {
+/** Reads the manual of a game: `own` when the site keeps it, otherwise the file of its build. undefined while loading, null when the game has none. */
+export function useManual(id: string, own?: ManualFile | null): ManualText | null | undefined {
   const { lang } = useLang();
-  const [file, setFile] = useState<ManualFile | null | undefined>(undefined);
+  const [file, setFile] = useState<ManualFile | null | undefined>(own ?? undefined);
   useEffect(() => {
+    if (own) { setFile(own); return; }
     let alive = true;
     setFile(undefined);
     fetch(playUrl(id, 'manual.json'))
@@ -21,12 +21,13 @@ export function useManual(id: string): ManualText | null | undefined {
       .then((j) => { if (alive) setFile(j && typeof j === 'object' && j.en?.goal ? j : null); })
       .catch(() => { if (alive) setFile(null); });
     return () => { alive = false; };
-  }, [id]);
+  }, [id, own]);
   if (!file) return file;
-  return file[lang] ?? file.en ?? null;
+  return inLang(file, lang) ?? null;
 }
 
-function Body({ manual }: { manual: ManualText }) {
+/** A manual as players read it. */
+export function ManualBody({ manual }: { manual: ManualText }) {
   const t = useT();
   const head = 'mb-2 text-[13px] font-semibold uppercase tracking-wide text-mute';
   return (
@@ -72,13 +73,13 @@ function Body({ manual }: { manual: ManualText }) {
 }
 
 /** The manual in a dialog, opened from the bar of the game. */
-export function ManualDialog({ id, onClose }: { id: string; onClose: () => void }) {
+export function ManualDialog({ id, own, onClose }: { id: string; own?: ManualFile | null; onClose: () => void }) {
   const t = useT();
-  const manual = useManual(id);
+  const manual = useManual(id, own);
   return (
     <Modal title={t('common.manual')} onClose={onClose} wide footer={<Button kind="primary" onClick={onClose}>{t('manual.backToTheGame')}</Button>}>
       {manual === undefined ? <div className="py-8 text-center text-dim">{t('common.loading')}</div>
-        : manual ? <Body manual={manual} />
+        : manual ? <ManualBody manual={manual} />
         : <div className="py-8 text-center text-dim">{t('manual.thisGameHasNo')}</div>}
     </Modal>
   );

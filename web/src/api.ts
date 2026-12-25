@@ -61,6 +61,9 @@ export function errorText(e: unknown, t: T): string {
     case 'friends_full': return t('api.yourFriendsListIs');
     case 'no_request': return t('api.thisRequestIsNo');
     case 'busy': return t('board.waitForThisRun');
+    case 'texts_unconfirmed': return t('texts.neededFirst');
+    case 'no_text': return t('texts.needOne');
+    case 'texts_locked': return t('texts.locked');
     case 'bad_amount': return t('api.chooseAnAmount');
     case 'pay_closed': return t('api.payIsClosed');
     case 'pay_failed': return t('api.payFailed');

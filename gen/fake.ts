@@ -44,6 +44,15 @@ const art = {
 };
 const sound = { sounds: [{ name: 'catch', tones: [{ wave: 'triangle', from: 660, to: 990, seconds: 0.18, release: 0.1, volume: 0.5 }, { wave: 'noise', from: 6000, seconds: 0.04, volume: 0.15 }] }], music: null };
 
+const words = {
+  manual: {
+    en: { goal: 'Catch as many stars as you can before three are missed.', steps: ['Slide the basket under a falling star.', 'Every star caught is a point.', 'Stars fall faster over time.'], controls: [{ input: 'A / D or the arrow keys, left stick, drag on a phone', does: 'Move the basket' }], tips: ['Stay near the middle.'] },
+    ja: { goal: '星を3つ落とす前に、できるだけ多くつかまえましょう。', steps: ['落ちてくる星の下にかごを動かします。', '星を1つつかまえると1点です。', '時間がたつと星は速くなります。'], controls: [{ input: 'A / D または矢印キー、左スティック、スマホではドラッグ', does: 'かごを動かす' }], tips: ['まんなかの近くにいましょう。'] },
+    zh: { goal: '在漏掉三颗星星之前，尽量多接。', steps: ['把篮子移到落下的星星下面。', '每接到一颗得一分。', '时间越久，星星落得越快。'], controls: [{ input: 'A / D 或方向键，左摇杆，手机上拖动', does: '移动篮子' }], tips: ['尽量待在中间。'] },
+  },
+  about: { en: 'A small game about catching falling stars with a basket (test).', ja: 'かごで落ちてくる星をつかまえる小さなゲームです（テスト）。', zh: '用篮子接住落下的星星的小游戏（测试）。' },
+};
+
 /** The smallest game the engine accepts: one scene with a title. `api` is the import path the request named. */
 const program = (api: string, label: string) => `main.ts
 ${FENCE}ts
@@ -85,7 +94,7 @@ export function fakeModels(o: FakeOptions = {}): Models & { calls: { step: strin
       // The step is told apart by the title line of its system prompt, as a real model would see it.
       const title = req.system.split('\n')[0];
       const step = /planner/.test(title) ? 'planner' : /Step 2b/.test(title) ? 'sound' : /Step 2/.test(title) ? 'art' : /Step 3/.test(title) ? 'programmer'
-        : /Changing/.test(title) ? 'editor' : /Review/.test(title) ? 'reviewer' : /Self-check/.test(title) ? 'self-check' : 'unknown';
+        : /Changing/.test(title) ? 'editor' : /Review/.test(title) ? 'reviewer' : /Self-check/.test(title) ? 'self-check' : /Step 5/.test(title) ? 'writer' : 'unknown';
       const round = rounds.get(step) ?? 0;
       rounds.set(step, round + 1);
       calls.push({ step, model: req.model });
@@ -100,6 +109,7 @@ export function fakeModels(o: FakeOptions = {}): Models & { calls: { step: strin
         : step === 'editor' ? JSON.stringify({ summary: { en: 'Changed as asked (test).', ja: '変更しました（テスト）。', zh: '已按要求修改（测试）。' },
             files: [{ path: 'main.ts', content: program(api, 'changed: ' + (/request\n([^\n]*)/.exec(first)?.[1] ?? '')).split('\n').slice(2, -1).join('\n') }], assets_needed: [], changed: true })
         : step === 'reviewer' ? JSON.stringify({ verdict: 'pass', findings: [], note: { en: '', ja: '', zh: '' } })
+        : step === 'writer' ? JSON.stringify(words)
         : JSON.stringify({ result: 'stuck', faults: [], summary: 'stand-in model' }));
       return { text, raw: [{ type: 'text', text }], model: req.model, costMicro: o.textMicro ?? 10_000 };
     },

@@ -195,6 +195,10 @@ test('studio: idea to draft, review, listing, recommending, taking down', async 
   // Not built yet, so it cannot be sent to review.
   assert.equal((await call('POST', `/api/studio/games/${id}/submit`, {}, nova)).status, 400);
   await db.run(`update game_games set playable = 1 where id = ?`, id);
+  // Nor without a manual and a description that the creator wrote and confirmed.
+  assert.equal((await call('POST', `/api/studio/games/${id}/submit`, {}, nova)).body.error, 'texts_unconfirmed');
+  assert.equal((await call('POST', `/api/studio/games/${id}/texts`, { which: 'manual', value: { en: { goal: 'Reach the last roof.', steps: ['Jump from roof to roof.'] } }, confirm: true }, nova)).status, 200);
+  assert.equal((await call('POST', `/api/studio/games/${id}/texts`, { which: 'about', value: { en: 'A cat runs over the roofs of a sleeping town.' }, confirm: true }, nova)).status, 200);
   assert.equal((await call('POST', `/api/studio/games/${id}/submit`, {}, nova)).status, 200);
   assert.equal((await call('POST', `/api/studio/games/${id}/submit`, {}, nova)).status, 400);
 

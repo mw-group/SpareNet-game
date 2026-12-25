@@ -10,10 +10,11 @@ import { Declined, type Models, type Turn } from './models.ts';
 import { fitPng, png } from './png.ts';
 import { IMAGE_CEILING_MICRO, textCeilingMicro } from './prices.ts';
 import { CATEGORIES, prompts } from './prompts.ts';
+import { cleanTexts, type GameTexts } from '../server/texts.ts';
 import { effectWav, tuneWav, type Effect, type Tune } from './synth.ts';
 
 /** The steps a creator sees. */
-export type StepId = 'plan' | 'art' | 'sound' | 'code' | 'build';
+export type StepId = 'plan' | 'art' | 'sound' | 'code' | 'build' | 'texts';
 /** One line of progress: what happened, as a code the site turns into words, with the values that go into them. */
 export interface Note { step: StepId; code: string; data?: Record<string, string | number> }
 
@@ -73,7 +74,8 @@ export interface Asset {
 export interface Review { verdict: 'pass' | 'reject' | 'unsure'; findings: unknown[]; note: Texts }
 /** An earlier take of a picture or sound, set aside when it was made again: `file` is its place under the game's old/ folder. */
 export interface Old { kind: Asset['kind']; name: string; k: number; prompt: string; file: string }
-export interface Outcome { plan: Plan; assets: Asset[]; review: Review | null; changed: boolean; summary: Texts | null }
+/** `texts`: the manual and the description when this run wrote them anew; the site then asks the creator to confirm them. */
+export interface Outcome { plan: Plan; assets: Asset[]; review: Review | null; changed: boolean; summary: Texts | null; texts?: GameTexts | null }
 
 const FENCE = '`'.repeat(3);
 const MAX_SOUNDS = 8, FIX_ROUNDS = 2, REPAIR_ROUNDS = 2;
@@ -89,9 +91,9 @@ const CLASS_RULE: Record<ImageClass, string> = {
 /** The longest answer each step may give, in tokens (thinking included). It bounds what one call can cost. */
 // The upper length of one answer. The model's thinking counts into it, so it is far above what the answer itself
 // needs: at 8000 the art list of the first real runs was cut off before its JSON was complete.
-const MAX_TOKENS: Record<string, number> = { planner: 20000, 'art-director': 20000, 'sound-designer': 16000, programmer: 128000, editor: 128000, 'self-check': 128000, reviewer: 12000 };
+const MAX_TOKENS: Record<string, number> = { planner: 20000, 'art-director': 20000, 'sound-designer': 16000, programmer: 128000, editor: 128000, 'self-check': 128000, reviewer: 12000, writer: 16000 };
 // How hard a step thinks. Lists and verdicts need less of it than a design or a program.
-const EFFORT: Record<string, 'low' | 'medium' | 'high'> = { planner: 'high', 'art-director': 'medium', 'sound-designer': 'medium', programmer: 'high', editor: 'high', 'self-check': 'high', reviewer: 'medium' };
+const EFFORT: Record<string, 'low' | 'medium' | 'high'> = { planner: 'high', 'art-director': 'medium', 'sound-designer': 'medium', programmer: 'high', editor: 'high', 'self-check': 'high', reviewer: 'medium', writer: 'medium' };
 const BANNED = ['window', 'document', 'fetch', 'eval', 'localStorage', 'setTimeout', 'setInterval', 'Math.random', 'globalThis', 'XMLHttpRequest', 'Date'];
 
 const texts = (v: unknown, standard = ''): Texts => {
@@ -476,6 +478,35 @@ async function review(io: Io, plan: Plan, assets: Asset[]): Promise<Review | nul
   }
 }
 
+/**
+ * The manual and the description of the finished game, written from its design and its source. A fault here
+ * never costs the game: it is noted, and the creator writes the texts or has them written again.
+ */
+async function written(io: Io, plan: Plan): Promise<GameTexts | null> {
+  await io.note({ step: 'texts', code: 'start' });
+  try {
+    const user = ['## Design', JSON.stringify({ title: plan.title, blurb: plan.blurb, loop: plan.loop, end: plan.end, score: plan.score, difficulty: plan.difficulty, actions: plan.actions }, null, 2), '', '## Source', shown(sources(io.dir))].join('\n');
+    const { value } = await askJson(io, 'writer', io.model.plan, prompts(io.root).writer(), [{ role: 'user', content: user }]);
+    const texts = cleanTexts(value);
+    if (!texts.manual.en || !texts.about.en) throw new Stop('answer', 'the texts lack their English part');
+    keep(io, 'texts.json', texts);
+    await io.note({ step: 'texts', code: 'done' });
+    return texts;
+  } catch (e) {
+    await io.note({ step: 'texts', code: 'failed' });
+    return null;
+  }
+}
+
+/** The manual and the description written again for a game that stands, at the creator's request. Nothing is built. */
+export async function redoTexts(io: Io): Promise<Outcome> {
+  const plan = kept<Plan>(io, 'plan.json');
+  if (!plan) throw new Stop('service', 'this game is not on this machine');
+  const texts = await written(io, plan);
+  if (!texts) throw new Stop('service', 'the manual and the description could not be written');
+  return { plan, assets: kept<Asset[]>(io, 'assets.json') ?? [], review: null, changed: false, summary: null, texts };
+}
+
 // ───── the two jobs ─────
 
 /**
@@ -643,6 +674,8 @@ export async function generate(io: Io, input: { idea: string; category: string; 
   finish('code');
   await io.note({ step: 'code', code: 'done' });
   };
+  // Did the program stand before this run touched anything? Then the texts written from it stand as well.
+  const reused = done('code') && !!kept<GameTexts>(io, 'texts.json');
   // Each of the three is taken to its end even when another fails: what was finished is kept for the next try.
   const make = { art: makeArt, sound: makeSound, code: makeCode };
   const sides = await Promise.allSettled(LINES.filter((part) => !done(part)).map((part) => make[part]()));
@@ -650,9 +683,12 @@ export async function generate(io: Io, input: { idea: string; category: string; 
   if (faults.length) throw faults.find((e) => e instanceof Stop) ?? faults[0];
 
   if (from !== 'build') await io.gate?.('build');
-  await built(io, plan);
+  // The texts for the game page are written while the game builds. They stand when the program they were written
+  // from stands: a run that only builds again keeps them and does not pay for them twice.
+  const [building, writing] = await Promise.allSettled([built(io, plan), reused ? Promise.resolve(null) : written(io, plan)]);
+  if (building.status === 'rejected') throw building.reason;
   const assets = kept<Asset[]>(io, 'assets.json') ?? [];
-  return { plan, assets, review: await review(io, plan, assets), changed: true, summary: null };
+  return { plan, assets, review: await review(io, plan, assets), changed: true, summary: null, texts: writing.status === 'fulfilled' ? writing.value : null };
 }
 
 /** A change to an existing game, asked for in one sentence. */
