@@ -172,17 +172,19 @@ const tiles = (p: Pic, y0: number, y1: number, w: number): void => {
 };
 /** A whole person into a picture. */
 const person = (p: Pic, x: number, y: number, k: number, names: string[]): void => { const q = new Pic(PW * k * 1.1, PH * k * 1.1, p.k), z = new Pic(PW * 1.1, PH * 1.1, p.k * k); for (const n of names) PICS[n].draw(z); const u = q as { px: Float32Array }; if (z.width === q.width && z.height === q.height) u.px.set(z.px); p.stamp(z.width === q.width ? q : z, x, y); };
-add('square', W, H, (p) => {
-  p.clay(box(0, -560, 900, 300), '#a9dbe6', { auto: 150 }); ([[-300, 150, 220, '#f6d9a4', TOMATO], [-160, 130, 160, '#f2a98f', '#3f9a78'], [-20, 150, 240, '#fbeccb', '#3568ad'], [140, 150, 170, '#f3c25c', '#8f5bb5'], [296, 140, 230, '#bfe0d2', TOMATO]] as [number, number, number, string, string][]).forEach(([x, w, h, a, b], i) => house(p, x, -440, w, h * 0.72, a, b, i));
-  tiles(p, -470, 640, W);
+/** The large pictures reach past the 720 by 1280 of the game, for tall phones and wide windows. */
+const FULLW = 980, FULLH = 1700;
+add('square', FULLW, FULLH, (p) => {
+  p.clay(box(0, -660, 1100, 500), '#a9dbe6', { auto: 150 }); ([[-440, 140, 190, '#bfe0d2', '#3568ad'], [440, 150, 200, '#f2a98f', '#3f9a78'], [-300, 150, 220, '#f6d9a4', TOMATO], [-160, 130, 160, '#f2a98f', '#3f9a78'], [-20, 150, 240, '#fbeccb', '#3568ad'], [140, 150, 170, '#f3c25c', '#8f5bb5'], [296, 140, 230, '#bfe0d2', TOMATO]] as [number, number, number, string, string][]).forEach(([x, w, h, a, b], i) => house(p, x, -440, w, h * 0.72, a, b, i));
+  tiles(p, -470, 860, FULLW);
 }, 1);
-add('street', W, 150, (p) => { p.clay(box(0, 12, 800, 140), '#efd3a0', { round: 14, shadow: 8, auto: 100 }); for (let i = 0; i < 9; i++) p.clay(box(-340 + i * 85, 64, 78, 22, 7), '#d9b57c', { round: 6 }); }, 1);
-add('title', W, H, (p) => {
-  p.clay(box(0, 0, 900, 1400), '#9fd6e2', { auto: 170 }); for (const [x, y] of [[-240, -250], [230, -170]]) p.clay(join([circle(x - 50, y + 12, 34), circle(x, y, 48), circle(x + 52, y + 14, 32)], 14), '#fdfaf2', { round: 24, auto: 70 });
-  ([[-290, 180, 330, '#f6d9a4', TOMATO], [-110, 170, 220, '#f2a98f', '#3f9a78'], [70, 170, 300, '#fbeccb', '#3568ad'], [262, 200, 240, '#f3c25c', '#8f5bb5']] as [number, number, number, string, string][]).forEach(([x, w, h, a, b], i) => house(p, x, 210, w, h, a, b, i));
-  tiles(p, 190, 660, W); flags(p, -380, 380, -120, 60, 13);
+add('street', FULLW, 150, (p) => { p.clay(box(0, 12, 1060, 140), '#efd3a0', { round: 14, shadow: 8, auto: 100 }); for (let i = 0; i < 12; i++) p.clay(box(-467 + i * 85, 64, 78, 22, 7), '#d9b57c', { round: 6 }); }, 1);
+add('title', FULLW, FULLH, (p) => {
+  p.clay(box(0, 0, 1100, 1840), '#9fd6e2', { auto: 170 }); for (const [x, y] of [[-240, -250], [230, -170]]) p.clay(join([circle(x - 50, y + 12, 34), circle(x, y, 48), circle(x + 52, y + 14, 32)], 14), '#fdfaf2', { round: 24, auto: 70 });
+  ([[-450, 150, 250, '#bfe0d2', '#8f5bb5'], [430, 150, 270, '#f2a98f', TOMATO], [-290, 180, 330, '#f6d9a4', TOMATO], [-110, 170, 220, '#f2a98f', '#3f9a78'], [70, 170, 300, '#fbeccb', '#3568ad'], [262, 200, 240, '#f3c25c', '#8f5bb5']] as [number, number, number, string, string][]).forEach(([x, w, h, a, b], i) => house(p, x, 210, w, h, a, b, i));
+  tiles(p, 190, 860, FULLW); flags(p, -520, 520, -120, 70, 17);
 }, 1);
-add('evening', W, H, (p) => { p.clay(box(0, 0, 900, 1400), '#46588f', { auto: 170 }); flags(p, -380, 380, -640, 60, 13); }, 1);
+add('evening', FULLW, FULLH, (p) => { p.clay(box(0, 0, 1100, 1840), '#46588f', { auto: 170 }); flags(p, -520, 520, -650, 60, 17); }, 1);
 add('cover', 1260, 1000, (p) => {
   p.clay(box(0, 0, 1400, 1100), '#9fd6e2', { auto: 170 }); ([[-520, 220, 330, '#f6d9a4', TOMATO], [-300, 200, 250, '#f2a98f', '#3f9a78'], [-90, 200, 340, '#fbeccb', '#3568ad'], [130, 210, 230, '#bfe0d2', TOMATO], [340, 200, 330, '#f3c25c', '#8f5bb5'], [550, 210, 260, '#f2a98f', '#3568ad']] as [number, number, number, string, string][]).forEach(([x, w, h, a, b], i) => house(p, x, 0, w, h, a, b, i));
   tiles(p, -20, 520, 1260); flags(p, -660, 660, -470, 70, 21);

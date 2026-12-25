@@ -74,7 +74,7 @@ function photoScene(ctx: Ctx, page = 0): void {
 const key = (label: string, ...keys: string[]): { kind: 'button'; label: string; keys: string[] } => ({ kind: 'button', label: label, keys: keys });
 
 export default defineGame({
-  screen: { width: WIDE, height: H, orientation: 'portrait' },
+  screen: { width: WIDE, height: H, orientation: 'portrait', fill: true },
   assets: {
     images: FILES, sounds: SOUNDS, music: { title: 'sfx/title.mp3', square: 'sfx/square.mp3', last: 'sfx/last.mp3' },
     fonts: { sign: { ja: 'sign-ja.ttf', en: 'sign-en.ttf', zh: 'sign-zh.ttf' }, body: { ja: 'body-ja.ttf', en: 'body-ja.ttf', zh: 'body-zh.ttf' } },

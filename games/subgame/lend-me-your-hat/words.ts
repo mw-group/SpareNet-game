@@ -40,7 +40,7 @@ export const W: Record<string, T> = {
   stuck: ['It hasn’t come off since spring.', '春から、ぬげないんです。', '开春以后就没拔下来过。'],
   same: ['They have the very same one.', 'おなじの、持ってます。', '两个人这一样本来就一样。'],
   far: ['Only next-door neighbours lend.', '貸し借りは、おとなりさんどうし。', '只能跟挨着的人借。'],
-  nothing: ['Lent, but nobody marches yet.', '貸しただけ。まだだれも出発しない。', '换是换了，还没有人走。'],
+  nothing: ['Lent: {0}. Nobody marches yet.', '貸したのは、{0}。まだ、だれも出発しない。', '换过去的是{0}，还没有人走。'],
   twice: ['One favour, two parades! +60', '一回の貸し借りで、二組！ +60', '借一次，走两队！+60'],
   front: ['Nobody can help here. The front row goes home for supper.', 'だれも貸せない。前の列は、ごはんに帰ります。', '谁也帮不上谁，前排先回家吃饭了。'],
   struck: ['Crossed off: {0}. +{1}', '注文ひとつ：{0} +{1}', '点名要的来了：{0} +{1}'],

@@ -139,7 +139,7 @@ class Evening {
   private why(r: number): string { return this.t(r === 1 ? 'asleep' : r === 2 ? 'stuck' : r === 3 ? 'same' : 'far'); }
   private nod(cell: number): void { const d = this.dolls.get(this.q.people[cell].id); if (d) void this.s.run(0.35, (k) => { d.tilt = Math.sin(k * Math.PI * 2) * 5; d.place(); }); }
   /** Which of the three things the finger is on. */
-  private partAt(c: number, y: number): number { const v = (y - this.spot(c).y) / (this.size * PH); return v > 0.155 ? 0 : v > -0.2 ? 1 : 2; }
+  private partAt(c: number, y: number): number { if (!this.taught && this.o.n === 0) return 0; const v = (y - this.spot(c).y) / (this.size * PH); return v > 0.155 ? 0 : v > -0.2 ? 1 : 2; }
 
   private async lend(a: number, b: number, p: number): Promise<void> {
     const { q, s } = this, r = refuses(q, a, b, p);
@@ -147,7 +147,7 @@ class Evening {
     if (r) { hear(this.ctx, 'nope', { volume: 0.5 }); this.speak(this.why(r)); this.nod(b >= 0 && r !== 4 && q.people[b]?.what ? b : a); return; }
     this.busy = true; this.note?.kill(); this.note = null; this.idle = 0; this.hint = -1; this.hand?.kill(); this.hand = null;
     const x = this.dolls.get(q.people[a].id)!, y = this.dolls.get(q.people[b].id)!, side = Math.abs(a - b) === 1;
-    q.left--; swap(q, a, b, p);
+    const lent = say(THINGS[p][q.people[a].wear[p]], s.lang); q.left--; swap(q, a, b, p);
     hear(this.ctx, 'swap', { volume: 0.7 });
     x.look('face4'); y.look('face4'); for (const d of [x, y]) d.lift[p] = 0;
     x.things[p].layer += 6; y.things[p].layer += 6;
@@ -157,7 +157,7 @@ class Evening {
     await s.run(0.14, (k) => { for (const d of [x, y]) { d.hop = -7 * Math.sin(k * Math.PI); d.place(); } });
     x.rest(); y.rest(); this.score();
     const any = await this.waves();
-    if (!any) { this.speak(this.t('nothing')); }
+    if (!any) this.speak(this.t('nothing', lent));
     else if (!this.taught && this.o.n === 0) { this.taught = 1; this.ctx.save.set('taught', 1); this.speak(this.t('two')); }
     await this.settle();
   }
@@ -251,7 +251,7 @@ class Evening {
   private strip(): void {
     const s = this.s, who = this.q.people[this.at], n = s.sheet.actors.length;
     for (const a of this.cards) if (a.alive) a.kill();
-    s.box(0, -478, 760, 150, '#2c3b68', L.hold - 2).alpha = 0.93;
+    s.box(0, -478, 1060, 150, '#2c3b68', L.hold - 2).alpha = 0.93;
     who.wear.forEach((k, p) => { const x = (p - 1) * 234, on = this.part === p, no = p === 0 && who.what === 2, face = s.plate(on ? 'picked' : 'card', x, -478, 222, 132, L.hold - 1), own = who.what === 4 && this.k.on[p] !== null && OWN[this.k.on[p]!].kind === k ? 'own' + this.k.on[p] : '', a = own ? s.pic(own, x, -478, L.hold, 1.7) : s.pic(`big-w${p}-${k}`, x, -478, L.hold, 0.72); a.y += (p === 0 ? -44 : p === 1 ? 20 : 52) * 1.72; if (no) { a.alpha = 0.4; s.pic('lock', x + 78, -452, L.hold + 0.5, 0.7); } s.press([face, a], 222, 132, 'part-' + p, () => this.take(p), { quiet: true }); });
     this.cards = s.sheet.actors.slice(n);
   }
@@ -334,7 +334,7 @@ class Evening {
     this.over = true; this.unmark();
     if (o.n < 12 && short > 0 && short <= 30 && price !== undefined && k.candy >= price) {
       s.open((close) => {
-        s.plate('veil', 0, 0, 800, 1500, L.veil); s.plate('card', 0, 0, 620, 420, L.over); s.print(0, 140, this.t('favour'), 50, INK, L.top, 560); s.text(0, 74, this.t('favour2', short), 30, '#6a6480', L.top, { width: 540 });
+        s.plate('veil', 0, 0, 1060, 1760, L.veil); s.plate('card', 0, 0, 620, 420, L.over); s.print(0, 140, this.t('favour'), 50, INK, L.top, 560); s.text(0, 74, this.t('favour2', short), 30, '#6a6480', L.top, { width: 540 });
         s.button(0, -20, 420, 100, String(price), L.top, 'favour', () => { close(); k.candy -= price; keep(ctx, k); this.favours++; q.left++; hear(ctx, 'coin'); this.over = false; this.score(); this.busy = false; }, { look: 'primary', icon: 'candy', size: 44, first: true });
         s.button(0, -138, 420, 84, this.t('no'), L.top, 'enough', () => { close(); this.result(); }, { size: 30, back: true });
       });
@@ -347,7 +347,7 @@ class Evening {
     ctx.platform.mayLeave(true);
     if (n === 13) {
       const better = this.counts.mine > k.me; if (better) k.me = this.counts.mine; keep(ctx, k); ctx.platform.event('level_end', { level: 14, joined: this.counts.mine });
-      s.open(() => { s.plate('veil', 0, 0, 800, 1500, L.veil); s.plate('card', 0, 0, 640, 720, L.over); const d = me(s, k, 0, 170, 2, L.top); void d; s.text(0, -30, this.t('joined', this.counts.mine), 38, INK, L.top, { width: 560, max: 2 }); s.text(0, -106, this.t('best', k.me), 30, '#6a6480', L.top); s.button(0, -196, 440, 96, this.t('again'), L.top, 'again', () => ctx.goto('square', o), { look: 'primary', size: 38, first: true }); s.button(0, -300, 440, 80, this.t('list'), L.top, 'list', () => ctx.goto('nights'), { size: 30, back: true }); });
+      s.open(() => { s.plate('veil', 0, 0, 1060, 1760, L.veil); s.plate('card', 0, 0, 640, 720, L.over); const d = me(s, k, 0, 170, 2, L.top); void d; s.text(0, -30, this.t('joined', this.counts.mine), 38, INK, L.top, { width: 560, max: 2 }); s.text(0, -106, this.t('best', k.me), 30, '#6a6480', L.top); s.button(0, -196, 440, 96, this.t('again'), L.top, 'again', () => ctx.goto('square', o), { look: 'primary', size: 38, first: true }); s.button(0, -300, 440, 80, this.t('list'), L.top, 'list', () => ctx.goto('nights'), { size: 30, back: true }); });
       return;
     }
     const pass = q.score >= night.goal, full = q.score >= night.full, sweets = candy(q.score, n, pass), firstEnd = n === 11 && pass && !k.stars[11];
@@ -355,7 +355,7 @@ class Evening {
     ctx.platform.event('level_end', { level: n + 1, won: pass, full: full, score: q.score }); ctx.platform.rank.submit(k.best.reduce((a, b) => a + b, 0));
     hear(ctx, pass ? 'cheer' : 'drum', { volume: 0.8 });
     s.open(() => {
-      s.plate('veil', 0, 0, 800, 1500, L.veil); s.plate(full ? 'done' : 'card', 0, 0, 660, 930, L.over);
+      s.plate('veil', 0, 0, 1060, 1760, L.veil); s.plate(full ? 'done' : 'card', 0, 0, 660, 930, L.over);
       s.print(0, 384, this.t(full ? 'house' : pass ? 'win' : 'lose'), 58, INK, L.top, 600);
       [0, 1].forEach((i) => { const on = i ? full : pass, a = s.pic(on ? 'starOn' : 'starOff', (i - 0.5) * 120, 280, L.top, 1.6); if (on) { const z = a.scaleX; a.scaleX = a.scaleY = 0.01; void s.run(0.4, (t) => { a.scaleX = a.scaleY = z * (t < 0.7 ? easeOut(t / 0.7) * 1.15 : 1.15 - 0.15 * ((t - 0.7) / 0.3)); }, 0.35 + i * 0.35).then(() => hear(ctx, 'chime', { volume: 0.5, rate: 1 + i * 0.15 })); } });
       const num = s.print(0, 176, '0', 76, pass ? TOMATO : NAVY, L.top, 400); void s.run(0.7, (t) => num.setText(String(Math.round(q.score * easeOut(t)))), 0.1);
@@ -371,7 +371,7 @@ class Evening {
     const { s, ctx, o } = this; if (this.over) return;
     ctx.platform.mayLeave(true); this.unmark();
     s.open((close) => {
-      s.plate('veil', 0, 0, 800, 1500, L.veil); s.pic('drum', 0, 250, L.top, 2.2); s.print(0, 130, this.t('pause'), 52, CREAM, L.top, 600);
+      s.plate('veil', 0, 0, 1060, 1760, L.veil); s.pic('drum', 0, 250, L.top, 2.2); s.print(0, 130, this.t('pause'), 52, CREAM, L.top, 600);
       s.button(0, 10, 440, 100, this.t('resume'), L.top, 'resume', close, { look: 'primary', size: 38, first: true, back: true });
       s.button(0, -108, 440, 86, this.t('reset'), L.top, 'reset', () => ctx.goto('square', o), { size: 30 }); s.button(0, -214, 440, 86, this.t('list'), L.top, 'list', () => ctx.goto('nights'), { size: 30 });
     }, () => ctx.platform.mayLeave(false));
