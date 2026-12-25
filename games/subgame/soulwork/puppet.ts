@@ -28,7 +28,7 @@ export const TOOLS: Record<string, Part[]> = {
   none: [],
 };
 /** The colours above tell things apart while one works on them; on the stage they are ink. */
-const inked = (parts: Part[]): Part[] => parts.map((p) => ({ ...p, color: wash(p.color ?? '#888888', 0.3) }) as Part);
+export const inked = (parts: Part[]): Part[] => parts.map((p) => ({ ...p, color: wash(p.color ?? '#888888', 0.3) }) as Part);
 export const BUILDS: Record<string, Build> = {
   hero: { cloth: '#4b4a49', dark: '#33312f', skin: '#d2bda6', wide: 1 },
   tethered: { cloth: '#9a9a92', dark: '#6f706b', skin: '#c4c2b4', wide: 0.78, hang: [{ kind: 'sphere', radius: 0.2, at: [0, 0.2, 0.05], color: '#5a5e62' }, box([0.02, 0.7, 0.02], [0, 0.6, 0.05], '#8a7a58', 0)] },

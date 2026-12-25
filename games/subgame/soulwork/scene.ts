@@ -8,6 +8,8 @@ import { BoxFoe } from './boxfoe';
 import { Far } from './far';
 import { Swish } from './fight/swish';
 import { BOXES } from './foes/boxes';
+import { Figure } from './figure';
+import { FIGURES } from './models';
 import { Puppet, type Cut } from './puppet';
 import type { Area, Body, Floor, Spot, Wall } from './types';
 import { DEG } from './types';
@@ -47,7 +49,7 @@ interface Spark { it: Thing; t: number; long: number; x: number; y: number; z: n
 export class Scene {
   readonly stage: Stage3D; private world: World; private built = new Set<string>();
   private boards: { it: Thing; floor: Floor }[] = []; private doors: Shown[] = []; private items: Shown[] = []; private lamps: Shown[] = []; private mists: Shown[] = []; private lifts: Shown[] = [];
-  private bodies = new Map<number, Puppet | BoxFoe>(); private spare: (Puppet | BoxFoe)[] = []; private hero: Puppet; private heap: Thing; private lock: Thing; private sparks: Spark[] = []; private pool: Record<string, Spark[]> = {}; private marks = new Map<number, Thing>();
+  private bodies = new Map<number, Puppet | BoxFoe | Figure>(); private spare: (Puppet | BoxFoe | Figure)[] = []; private hero: Puppet | Figure; private heap: Thing; private lock: Thing; private sparks: Spark[] = []; private pool: Record<string, Spark[]> = {}; private marks = new Map<number, Thing>();
   private time = 0; private swish: Swish; private far: Far; private cut: (b: Body) => Cut | null;
 
   constructor(ctx: Ctx, world: World, cut: (b: Body) => Cut | null) {
@@ -67,7 +69,7 @@ export class Scene {
     s.model('spark', [{ kind: 'sphere', radius: 0.08, detail: 4, color: '#f0a040', bright: true }], 'shine'); s.model('chip', [{ kind: 'box', size: [0.09, 0.09, 0.09], color: '#3a3733' }]);
     s.model('flash', [{ kind: 'sphere', radius: 0.26, detail: 8, color: '#24211e50', bright: true }], 'clear'); s.model('dust', [{ kind: 'sphere', radius: 0.13, detail: 5, color: '#5d585038' }], 'clear'); s.model('lead', [{ kind: 'sphere', radius: 0.09, detail: 5, color: WARM, bright: true }], 'shine');
     this.heap = s.add('heap', { visible: false }); this.lock = s.add('mark', { visible: false, face: 'viewer' });
-    this.hero = new Puppet(s, 'hero', world.hero.tall); this.hero.wear(world.hero);
+    this.hero = this.make('hero', world.hero.tall) as Puppet | Figure; this.hero.wear(world.hero);
     this.swish = new Swish(s); this.far = new Far(s, world.deeds.bag['bare-weight'] ? 1 : 0);
     this.build();
   }
@@ -116,9 +118,12 @@ export class Scene {
   flash(at: Spot, size: number): void { this.one('flash', at.x, at.y, at.z, 0.16, size); }
 
   // ───────── Every frame ─────────
-  private puppet(b: Body): Puppet | BoxFoe {
+  private make(sort: string, tall: number): Puppet | BoxFoe | Figure { const f = FIGURES[sort]; return f ? new Figure(this.stage, sort, f.model, tall, f.parts) : BOXES[sort] ? new BoxFoe(this.stage, sort) : new Puppet(this.stage, sort, tall); }
+  /** Coming down from a height is seen in the knees. */
+  landed(b: Body): void { const p = b === this.world.hero ? this.hero : this.bodies.get(b.id); if (p instanceof Figure) p.show('land'); }
+  private puppet(b: Body): Puppet | BoxFoe | Figure {
     let p = this.bodies.get(b.id);
-    if (!p) { const i = this.spare.findIndex((q) => q.sort === b.sort); p = i >= 0 ? this.spare.splice(i, 1)[0] : BOXES[b.sort] ? new BoxFoe(this.stage, b.sort) : new Puppet(this.stage, b.sort, b.tall); p.wear(b); p.visible = true; this.bodies.set(b.id, p); }
+    if (!p) { const i = this.spare.findIndex((q) => q.sort === b.sort); p = i >= 0 ? this.spare.splice(i, 1)[0] : this.make(b.sort, b.tall); p.wear(b); p.visible = true; this.bodies.set(b.id, p); }
     return p;
   }
   update(dt: number, look: Look, room: number, target: Body | null, show: Record<string, string>): void {

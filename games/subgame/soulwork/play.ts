@@ -10,6 +10,7 @@ import * as menu from './menu';
 import { parts, type Tables } from './parts';
 import type { Cut } from './puppet';
 import { Scene } from './scene';
+import { LATER } from './models';
 import { Ear } from './sound/ear';
 import { hear } from './sounds';
 import { DEG, STEP, type Area, type Body, type Deeds, type News, type Spot, type Wish } from './types';
@@ -155,7 +156,7 @@ export class Play {
       case 'died':
         if (n.who === h) { u.say(say('died'), RED, 3.6); this.target = null; } else { s.burst('dust', feet(n.who), 6, 1.4, 0.8, 1.4); }
         break;
-      case 'landed': s.burst('dust', feet(n.who), 5, 1.4, 0.5); break;
+      case 'landed': if (n.deep > 2) s.landed(n.who); s.burst('dust', feet(n.who), 5, 1.4, 0.5); break;
       case 'weight': u.weighed(); s.burst('lead', chest(h), 4, 0.8, 0.5, 0.6); break;
       case 'dropped': u.weighed(); break;
       case 'lost-weight': u.tell(say('lost', n.count), 3.2); break;
@@ -191,6 +192,7 @@ export function playScene(): SceneDef {
     async enter(ctx, data) {
       play = null; const c = ctx.content, old = (data as { fresh?: boolean } | undefined)?.fresh ? null : ctx.save.get<Deeds | null>('deeds', null);
       const all = parts({ gear: await c.get<gear.GearTables>('gear'), blows: await c.get<gear.BlowTables>('blows'), foes: await c.get<Tables['foes']>('foes') });
+      await ctx.load(LATER);
       const texts = { items: await c.get<menu.Texts['items']>('items'), places: await c.get<menu.Texts['places']>('places') };
       const known = Array.from({ length: c.count('areas') }, (_, i): Known => c.info<Known>('areas', i) ?? { id: '', next: [], rests: [] });
       const deeds: Deeds = old ? { ...fresh(''), ...old } : { ...fresh(''), ...gear.freshGear() };
