@@ -1123,20 +1123,20 @@
    "name": "linen",
    "file": "assets/linen.png",
    "size": [
-    780,
-    1340
+    960,
+    1680
    ],
-   "prompt": "Empty natural linen, even weave, a few thicker threads, nothing on it. Fills the picture.",
+   "prompt": "Empty natural linen, even weave, a few thicker threads, nothing on it. Fills the picture. Everything that matters stands in the middle 720 x 1280; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "transparent": false
   },
   {
    "name": "winter",
    "file": "assets/winter.png",
    "size": [
-    780,
-    1340
+    960,
+    1680
    ],
-   "prompt": "Pale blue linen; in the lower half a snow field in white satin stitch with one line of running stitch, four bare brown trees at its edges, small white knots as snow. The middle stays empty. Fills the picture.",
+   "prompt": "Pale blue linen; in the lower half a snow field in white satin stitch with one line of running stitch, four bare brown trees at its edges, small white knots as snow. The middle stays empty. Fills the picture. Everything that matters stands in the middle 720 x 1280; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "transparent": false
   },
   {

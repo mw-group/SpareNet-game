@@ -11,6 +11,15 @@ import { hear } from './sounds';
 import { WORDS } from './words';
 
 const painted = new Set<string>();
+/** The same picture with its edges carried on: what lies beyond is the mirror of what lies inside. */
+function spread(p: { width: number; height: number; data: Uint8ClampedArray }, side: number, up: number, down: number): typeof p {
+  const W = p.width + side * 2, H = p.height + up + down, from = new Uint32Array(p.data.buffer, p.data.byteOffset, p.width * p.height), to = new Uint32Array(W * H);
+  const back = (v: number, n: number): number => { const q = ((v % (2 * n)) + 2 * n) % (2 * n); return q < n ? q : 2 * n - 1 - q; };
+  const cols = Int32Array.from({ length: W }, (_, x) => back(x - side, p.width));
+  for (let y = 0; y < H; y++) { const row = back(y - up, p.height) * p.width; for (let x = 0; x < W; x++) to[y * W + x] = from[row + cols[x]]; }
+  return { width: W, height: H, data: new Uint8ClampedArray(to.buffer) };
+}
+
 /** The picture's name in the engine: the file of that name if there is one, else painted now, once. */
 export function look(ctx: Ctx, name: string, made?: () => Art): string {
   if (IMAGES[name]) return name;
@@ -18,9 +27,11 @@ export function look(ctx: Ctx, name: string, made?: () => Art): string {
   if (!painted.has(id)) {
     const a = made ? made() : ART[name];
     if (!a) throw new Error(`no picture named ${name}`);
-    const s = new Pic(a.w, a.h, a.k ?? 2);
+    const [side, up, down] = a.grow ?? [0, 0, 0], k = Math.min(a.k ?? 2, 2040 / (a.w + side * 2), 2040 / (a.h + up + down)); // The engine takes at most 2048 dots each way
+    const s = new Pic(a.w, a.h, k);
     a.draw(s);
-    paint(ctx).write(id, s.done(), { width: a.w, height: a.h });
+    const done = s.done();
+    paint(ctx).write(id, a.grow ? spread(done, Math.round(side * k), Math.round(up * k), Math.round(down * k)) : done, { width: a.w + side * 2, height: a.h + up + down });
     painted.add(id);
   }
   return id;
@@ -106,7 +117,8 @@ export class Stage {
   keep(a: Actor): Actor { this.scope.made.push(a); return a; }
   pic(name: string, x: number, y: number, layer = 0, o: { w?: number; h?: number; alpha?: number; angle?: number; scale?: number; tags?: string[] } = {}): Actor {
     const id = look(this.ctx, name), art = ART[name];
-    const a = this.ctx.world.spawn({ x, y, image: id, size: { width: o.w ?? art.w, height: o.h ?? (o.w ? o.w * art.h / art.w : art.h) }, layer: layer + this.scope.base, tags: o.tags });
+    const [side, up, down] = art.grow ?? [0, 0, 0], kx = (o.w ?? art.w) / art.w, ky = o.h ? o.h / art.h : kx;
+    const a = this.ctx.world.spawn({ x, y: y + ((up - down) / 2) * ky, image: id, size: { width: (art.w + side * 2) * kx, height: (art.h + up + down) * ky }, layer: layer + this.scope.base, tags: o.tags });
     if (o.alpha !== undefined) a.alpha = o.alpha;
     if (o.angle) a.angle = o.angle;
     if (o.scale !== undefined) a.scaleX = a.scaleY = o.scale;
@@ -136,7 +148,11 @@ export class Stage {
   sign(t: string, x: number, y: number, size: number, o: TextOpts = {}): Actor { return this.text(t, x, y, size, { font: STYLE.digits && /\d/.test(t) && this.lang !== 2 ? 'body' : 'sign', ...o }); }
 
   hot(d: HotDef): Hot { const h = d as Hot; this.scope.hots.push(h); return h; }
+  /** How far the real edge of the screen lies beyond the design's, left and right, without the notch. */
+  get side(): number { const { full, safe } = this.ctx.screen; return full.width > full.height ? Math.max(0, Math.min(220, full.width / 2 - 640 - Math.max(safe.left, safe.right))) : 0; }
   button(d: ButtonDef): Btn {
+    // The small round ones at the edge of a page stand at the real edge
+    if (d.kind === 'round' && !this.scope.base && Math.abs(d.x) > 560) d = { ...d, x: d.x + Math.sign(d.x) * this.side };
     const kind = d.kind ?? 'main', layer = d.layer ?? 42, look0 = STYLE.buttons[kind] ?? STYLE.buttons['main'];
     const face = this.face(kind, d.x, d.y, d.w, d.h, layer, ['button', d.id ?? 'button']);
     const wide = (q: string): number => wideOf(q) * ((look0.font ?? 'sign') === 'sign' && this.lang === 0 ? STYLE.broad : 1);

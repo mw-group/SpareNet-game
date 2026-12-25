@@ -17,7 +17,7 @@ import { ending, route, title, winter } from './sheets';
 import { MUSIC, SOUNDS } from './sounds';
 
 export default defineGame({
-  screen: { width: 720, height: 1280, orientation: 'portrait' },
+  screen: { width: 720, height: 1280, orientation: 'portrait', fill: true },
   assets: {
     images: IMAGES, sounds: SOUNDS, music: MUSIC,
     fonts: { sign: { en: 'sign.ttf', ja: 'sign-ja.ttf', zh: 'sign-zh.ttf' }, body: { en: 'body-en.ttf', ja: 'body-ja.ttf', zh: 'body.ttf' } },

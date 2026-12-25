@@ -7,7 +7,7 @@ import type { Field } from './rules';
 export const C = { linen: '#e8dec8', cream: '#fbf5e6', ink: '#3b2c3d', red: '#b8473a', blue: '#3a5488', moss: '#6d8544', leaf: '#8fa653', gold: '#e3a62c', violet: '#8d62ab', white: '#fffaf0', straw: '#c7b48c', brown: '#7c5237', sea: '#6f9db4', skin: '#efc9a4', dusk: '#28304f' };
 /** Files that take the place of a painted picture: name → path under assets/. */
 export const IMAGES: Record<string, string> = {};
-export interface Art { w: number; h: number; k?: number; draw: (s: Pic) => void }
+export interface Art { w: number; h: number; k?: number; draw: (s: Pic) => void; /** How much the picture is carried on beyond its size: at each side, above, below. */ grow?: [number, number, number] }
 
 export const STYLE = {
   ink: C.ink, dim: '#28203099', ring: C.red, digits: false, least: 25, broad: 0.94,
@@ -150,3 +150,5 @@ export function plate(kind: string, w: number, h: number): Art {
     if (kind === 'sheet') { for (const [x, y, a] of way(p, 12)) { st(s, x, y, x + Math.sin(a) * 9, y - Math.cos(a) * 9, 1.6, edge, false); st(s, x, y, x + Math.cos(a) * 11, y + Math.sin(a) * 11, 1.5, edge, false); } } else run(s, p, 8, 5.5, 1.35, edge, false);
   } };
 }
+// A screen wider or taller than the design sees more: the edge of these goes on as its own mirror image
+for (const n of ['linen', 'winter']) ART[n].grow = [90, 170, 170];
