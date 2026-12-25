@@ -1,0 +1,34 @@
+// Puts the parts together: the ground of 06, the fight of 01, the foes of 02, the gear of 05, handed to the world.
+// The game and the checks both use it, so that a check plays the very same rules.
+
+import * as fight from './fight/index';
+import { Pack } from './foes/pack';
+import type { Sort } from './foes/types';
+import * as gear from './gear/gear';
+import { Land } from './map/ground';
+import type { Field } from './types';
+import type { Parts } from './world';
+
+/** What the platform hands over: content/gear.ts, blows.ts and foes.ts. */
+export interface Tables { foes: Record<string, Sort>; gear: gear.GearTables; blows: gear.BlowTables }
+
+export function parts(t: Tables): Parts {
+  gear.learn(t.gear, t.blows); fight.prepare(t.blows.common);
+  // The foes draw from the same row of numbers as the world.
+  let field: Field | null = null;
+  const pack = new Pack(t.foes, () => field?.rnd() ?? 0.5);
+  const grade = { light: 0, even: 1, heavy: 2, pressed: 3 } as const;
+  return {
+    ground: (areas) => new Land(areas),
+    hero: (d) => fight.heroBody(gear.build(d)),
+    refit: (f, d, full) => { fight.refit(f.hero, gear.build(d)); if (full) fight.refresh(f.hero); },
+    foe: (sort) => fight.foeBody(sort, t.foes[sort]),
+    worth: (sort) => t.foes[sort].weight,
+    think: (f, dt) => { field = f; return pack.step(dt, f.hero, f.foes, f); },
+    forget: () => pack.reset(),
+    awake: (b) => pack.awake(b.id), phase: (b) => pack.phase(b.id), shed: (b) => (t.foes[b.sort].sheds ?? []).filter((q) => b.hp <= b.hpMax * q).length,
+    heroStep: fight.heroStep, foeStep: fight.foeStep, heroFalls: fight.heroFalls, land: fight.land, fallen: fight.fallen,
+    leave: gear.leave, loud: gear.loudness,
+    grade: (d, more) => grade[gear.tierAt((gear.wornWeight(d) + d.weight + more) / gear.bears(d)).id],
+  };
+}

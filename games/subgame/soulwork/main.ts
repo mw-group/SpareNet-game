@@ -1,0 +1,49 @@
+// The new game after the manner of the first of the dark ones: one land, narrow, dangerous, all of it hanging together.
+//
+// types.ts    what the parts agree on; docs/CONTRACT.md says it in words
+// content/    the areas, the numbers of fight, foes and gear, all texts; the platform keeps them and hands them out
+// map/        makes the areas and is the ground (06); fight/ the rules of blows (01); foes/ what the foes think (02); gear/ what is worn (05)
+// walk.ts     how the ground carries a body; world.ts everything that happens; parts.ts puts them together
+// scene.ts    what is seen, puppet.ts and boxfoe.ts bodies of blocks, camera.ts the eye
+// play.ts     hands and events; hud.ts the flat screen while playing; menu.ts the sheets; kit.ts letters and rows; words.ts every word
+
+import { defineGame } from '../../../engine/api/core';
+import { Screen } from './kit';
+import { title, type Texts } from './menu';
+import { BUTTONS, playScene } from './play';
+import { MUSIC, SOUNDS } from './sounds';
+import type { Deeds } from './types';
+
+let page: Screen | null = null;
+
+export default defineGame({
+  screen: { width: 1280, height: 720, orientation: 'landscape' },
+  assets: { sounds: SOUNDS, music: MUSIC, fonts: { title: 'title.ttf', 'title-zh': 'title-zh.ttf', body: 'body.ttf', 'body-ja': 'body-ja.ttf' } },
+  // The order gives the buttons of a gamepad: A, X, B, Y, RB, LB, RT, LT.
+  actions: {
+    move: { kind: 'stick', label: 'Move', keys: 'both' },
+    use: { kind: 'button', label: 'Use', keys: ['KeyE', 'Enter'] },
+    drink: { kind: 'button', label: 'Drink', keys: ['KeyR'] },
+    roll: { kind: 'button', label: 'Roll', keys: ['Space'] },
+    lay: { kind: 'button', label: 'Lay', keys: ['KeyG'] },
+    light: { kind: 'button', label: 'Strike', keys: ['Mouse0', 'KeyJ'] },
+    guard: { kind: 'button', label: 'Guard', keys: ['Mouse2', 'KeyK'] },
+    heavy: { kind: 'button', label: 'Heavy', keys: ['KeyF'] },
+    lock: { kind: 'button', label: 'Lock', keys: ['Mouse1', 'Tab'] },
+    menu: { kind: 'button', label: 'Menu', keys: ['Escape', 'KeyP'] },
+    mod: { kind: 'button', label: 'Mod', keys: ['ShiftLeft', 'ShiftRight'] },
+  },
+  start: 'title',
+  scenes: {
+    title: {
+      controls: 'none',
+      async enter(ctx) {
+        page = null; const places = await ctx.content.get<Texts['places']>('places'), s = new Screen(ctx);
+        title(s, s.pick(places.title.name!), !!ctx.save.get<Deeds | null>('deeds', null), (fresh) => ctx.goto('play', { fresh })); page = s;
+      },
+      update(_ctx, dt) { page?.update(dt); },
+      leave() { page = null; },
+    },
+    play: { controls: BUTTONS, ...playScene() },
+  },
+});

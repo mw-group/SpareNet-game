@@ -2,7 +2,7 @@
 // Four companions, each a share of blows it reads and a delay: masher never defends, first is new to such games, usual, skilled.
 import { registerHooks } from 'node:module';
 registerHooks({ resolve: (name, from, next) => next(/^\.\.?\/(.*\/)?[\w-]+$/.test(name) ? name + '.ts' : name, from) });
-const { Ring, NO } = await import('./ring.ts');
+const { Ring, NO } = await import('./ring.mts');
 const { Pack, bearing, angle } = await import('../pack.ts');
 const GREY = (await import('../../content/foes.ts')).default;
 const runs = +(process.argv[2] ?? 60), only = process.argv[3] ?? '', arm = process.argv[4] ?? 'sword', DT = 1 / 60, DEG = 180 / Math.PI;

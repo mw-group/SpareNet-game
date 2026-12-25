@@ -1,0 +1,6 @@
+{
+  "title": { "from": "kaiseitokumin", "to": "title.ttf", "files": ["words.ts", "content/places.ts", "content/items.ts"] },
+  "title-zh": { "from": "notoserifsc", "to": "title-zh.ttf", "weight": 700, "files": ["words.ts", "content/places.ts", "content/items.ts"] },
+  "body": { "from": "notosanssc", "to": "body.ttf", "weight": 500, "files": ["words.ts", "content/places.ts", "content/items.ts"], "extra": "×→•＋" },
+  "body-ja": { "from": "notosansjp", "to": "body-ja.ttf", "weight": 500, "files": ["words.ts", "content/places.ts", "content/items.ts"], "extra": "×→•＋" }
+}

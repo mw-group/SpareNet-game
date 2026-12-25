@@ -1,0 +1,305 @@
+// Everything that happens, without a picture: the hero, the foes of the areas that are there, rest points, doors, ladders, lifts,
+// things to take, the rooms of bosses, dying and waking, and the save. The checks play it alone.
+//
+// One step: the foes think (foes/), the fight turns wishes into moves (fight/), the walk carries the bodies (walk.ts), the blows land
+// (fight/), and at last the world looks at what came of it.
+
+import type { Area, Body, Deeds, Field, Floor, FoePlace, Ground, HeroBody, Link, News, Order, Room, Spot, Wish } from './types';
+import { DEG, STEP } from './types';
+import { long, Walk } from './walk';
+
+/** What the other parts hand in: main.ts and the checks put them together, see parts.ts. */
+export interface Parts {
+  ground(areas: Area[]): Ground;
+  hero(deeds: Deeds): HeroBody;
+  /** In the air only what he wants is noted. */
+  heroFalls(field: Field, wish: Wish): void;
+  /** Weight left on the ground: the save afterwards, and what is lost by it. */
+  leave(deeds: Deeds, count: number, at: [number, number, number]): { deeds: Deeds; lost: number };
+  /** The grade of burden with so much more on it. */
+  grade(deeds: Deeds, more: number): 0 | 1 | 2 | 3;
+  loud(deeds: Deeds): number;
+  awake(foe: Body): boolean; phase(foe: Body): number;
+  /** Lumps of lead that have fallen out of it. */
+  shed(foe: Body): number;
+  /** Fits life, stamina, load and the rest to what the hero wears and carries now. `full` heals as well. */
+  refit(field: Field, deeds: Deeds, full: boolean): void;
+  foe(sort: string): Body;
+  /** Weight it leaves. */
+  worth(sort: string): number;
+  think(field: Field, dt: number): Map<number, Order>;
+  /** The foes forget the hero. */
+  forget(): void;
+  heroStep(field: Field, wish: Wish, dt: number): void;
+  foeStep(field: Field, foe: Body, order: Order, dt: number): void;
+  land(field: Field, dt: number): void;
+  fallen(field: Field, body: Body, deep: number): void;
+}
+
+/** Something within reach of the hand, and what the button would do. */
+export interface Near { what: 'rest' | 'light' | 'door' | 'ladder' | 'lift' | 'item' | 'chest' | 'talk' | 'read' | 'weight'; id: string; at: [number, number, number]; name?: string }
+
+/** Only what is this near to the hero moves. */
+const AWAKE = 42, STOREY = 14;
+export const still = (): Wish => ({ x: 0, z: 0, run: false, light: false, heavy: false, heavyHold: false, guardPress: false, guard: false, roll: false, drink: false, use: false, target: null });
+
+export const fresh = (rest: string): Deeds => ({
+  version: 1, rest, area: '', restArea: '', lit: [], at: null, hp: 0, drinks: -1, weight: 0, drop: null, stats: {}, bag: {}, up: {}, worn: {}, done: [], people: {}, deaths: 0, time: 0,
+});
+
+const flat = (a: { x: number; z: number }, x: number, z: number): number => Math.hypot(a.x - x, a.z - z);
+/** Whether x, z lies in a convex outline, whichever way round it is written. */
+export function within(p: readonly (readonly number[])[], x: number, z: number): boolean {
+  let side = 0;
+  for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], s = (b[0] - a[0]) * (z - a[1]) - (b[1] - a[1]) * (x - a[0]); if (s && side && s > 0 !== side > 0) return false; if (s) side = s; }
+  return true;
+}
+const heightOf = (f: Floor): [number, number] => { const y = f.p.map((c) => c[2]); return [Math.min(...y), Math.max(...y)]; };
+
+export class World implements Field {
+  now = 0;
+  hero: HeroBody;
+  foes: Body[] = [];
+  /** Every foe of the areas that are there, near or far. */
+  all: Body[] = [];
+  ground: Ground;
+  walk: Walk;
+  deeds: Deeds;
+  areas: Area[] = [];
+  /** The area the hero is in. */
+  here = '';
+  near: Near | null = null;
+  /** The room whose mist is shut, and the boss in it. */
+  room: Room | null = null; boss: Body | null = null;
+  /** Where a lift stands now: 0 at its low end, 1 at the high one. */
+  lifts = new Map<string, number>();
+  /** The hint was touched. */
+  wantUse = false;
+  readonly parts: Parts; private news: News[] = []; private seed: number; private ids = 1; private places = new Map<number, FoePlace>();
+  /** A lift that comes because it was called. */
+  private called = new Map<string, number>();
+  private deadT = 0; private lookT = 0;
+
+  constructor(parts: Parts, areas: Area[], deeds: Deeds, seed = 7) {
+    this.parts = parts; this.deeds = deeds; this.seed = seed;
+    this.ground = parts.ground(areas); this.hero = parts.hero(deeds); this.walk = new Walk(this);
+    this.add(areas);
+    parts.refit(this, deeds, deeds.at === null);
+    if (deeds.at) { this.walk.put(this.hero, ...deeds.at); if (deeds.hp > 0) this.hero.hp = Math.min(deeds.hp, this.hero.hpMax); if (deeds.drinks >= 0) this.hero.drinks = deeds.drinks; } else this.toRest();
+    this.look();
+  }
+
+  // ───────── The field ─────────
+  rnd(): number { this.seed = (this.seed * 48271) % 2147483647; return this.seed / 2147483647; }
+  tell(n: News): void {
+    this.news.push(n);
+    if (n.t === 'died' && n.who !== this.hero) this.killed(n.who);
+    if (n.t === 'landed') this.parts.fallen(this, n.who, n.deep);
+  }
+  take(): News[] { const n = this.news; this.news = []; return n; }
+  get weight(): number { return this.deeds.weight; }
+  set weight(w: number) { this.deeds.weight = Math.max(0, Math.round(w)); this.parts.refit(this, this.deeds, false); }
+  call(sort: string, at: Spot, face: number): Body {
+    const b = this.parts.foe(sort); b.id = this.ids++; b.sort = sort; b.x = at.x; b.z = at.z; b.y = this.ground.floorAt(at.x, at.z, at.y + 0.3) ?? at.y; b.face = face; b.from = b.y;
+    this.all.push(b); return b;
+  }
+  get loud(): number { return this.parts.loud(this.deeds); }
+  place(foe: Body): FoePlace | null { return this.places.get(foe.id) ?? null; }
+
+  // ───────── The areas ─────────
+  /** More of the world is there: the ground is laid anew, its foes take their places. */
+  add(areas: Area[]): void {
+    const more = areas.filter((a) => !this.areas.some((o) => o.id === a.id)); if (!more.length) return;
+    this.areas.push(...more); this.lay();
+    for (const a of more) { this.raise(a); for (const l of a.links) if (l.kind === 'lift') this.lifts.set(l.id, l.first === 'high' || l.needs !== undefined ? 1 : 0); }
+  }
+  private lay(): void {
+    this.ground = this.parts.ground(this.areas); for (const id of this.deeds.done) this.ground.open(id);
+    if (this.room) this.ground.mist(this.room.id, true); for (const f of this.gone) this.ground.fall?.(f);
+  }
+  /** Ids of areas that should be fetched now. */
+  wanted(): string[] { const a = this.areas.find((q) => q.id === this.here); return a ? a.next.filter((id) => !this.areas.some((o) => o.id === id)) : []; }
+  did(id: string): boolean { return this.deeds.done.includes(id); }
+  private mark(id: string): void { if (!this.did(id)) this.deeds.done.push(id); }
+
+  private raise(a: Area): void {
+    for (const p of a.foes) {
+      if (this.did(p.id)) continue;
+      const b = this.call(p.kind, { x: p.at[0], y: p.at[1], z: p.at[2] }, p.yaw ?? 0); b.key = p.id; this.places.set(b.id, p);
+    }
+  }
+  /** Everything that was struck down stands again, but for bosses and what falls only once. */
+  private raiseAll(): void {
+    this.all = []; this.foes = []; this.places.clear(); this.parts.forget(); this.leaveRoom();
+    if (this.gone.size) { this.gone.clear(); this.lay(); }
+    for (const a of this.areas) this.raise(a);
+  }
+  private leaveRoom(): void { if (this.room) this.ground.mist(this.room.id, false); this.room = null; this.boss = null; }
+
+  /** Which area and which boss's room the hero stands in, and which foes are near. */
+  private look(): void {
+    const h = this.hero;
+    this.foes = this.all.filter((f) => flat(h, f.x, f.z) < AWAKE && Math.abs(f.y - h.y) < STOREY);
+    let best = '', gap = 6;
+    for (const a of this.areas) for (const f of a.floors) {
+      const [lo, hi] = heightOf(f), d = h.y < lo ? lo - h.y : h.y > hi ? h.y - hi : 0;
+      if (d < gap && within(f.p, h.x, h.z)) { gap = d; best = a.id; }
+    }
+    if (best && best !== this.here) { this.here = best; this.tell({ t: 'area', id: best }); }
+    if (!this.room && h.stance !== 'dead') for (const a of this.areas) for (const r of a.rooms) {
+      if (h.y < r.y0 - 0.5 || h.y > r.y1 || !within(r.p, h.x, h.z)) continue;
+      const boss = this.all.find((f) => f.stance !== 'dead' && this.place(f)?.room === r.id); if (!boss) continue;
+      // The mist must not close on the hero's back.
+      if (r.mist.some((m) => { const l = Math.hypot(m.b[0] - m.a[0], m.b[1] - m.a[1]); return Math.abs((m.b[0] - m.a[0]) * (h.z - m.a[1]) - (m.b[1] - m.a[1]) * (h.x - m.a[0])) / l < 1.4; })) continue;
+      this.room = r; this.boss = boss; this.ground.mist(r.id, true); this.tell({ t: 'room', room: r.id, boss });
+    }
+  }
+
+  // ───────── One step ─────────
+  step(wish: Wish): void {
+    const h = this.hero, dt = STEP; this.now += dt; this.deeds.time += dt;
+    if (this.lookT-- <= 0) { this.lookT = 12; this.look(); }
+    const orders = this.parts.think(this, dt);
+    h.vx = h.vy === 0 && h.way === 'ground' ? 0 : h.vx; if (h.way === 'ground') h.vz = 0;
+    if (h.way === 'ground') this.parts.heroStep(this, wish, dt); else { if (h.way === 'fall') this.parts.heroFalls(this, wish); this.waits(h, dt); }
+    for (const f of this.foes) { if (f.way !== 'ground') { this.waits(f, dt); continue; } f.vx = f.vz = 0; const o = orders.get(f.id); if (!o) continue; this.parts.foeStep(this, f, o, dt); if (o.heal && f.stance !== 'dead') f.hp = Math.min(f.hpMax, f.hp + o.heal); if (o.drop) this.tell({ t: 'shed', who: f, count: o.drop }); }
+    // Struck on the ladder one lets go.
+    if (h.way === 'climb' && (h.stance === 'hurt' || h.stance === 'down')) this.walk.drop(h);
+    const up = this.climbs(wish);
+    if (h.stop <= 0) this.walk.step(h, dt, up, wish.run);
+    for (const f of this.foes) if (f.stop <= 0) this.walk.step(f, dt);
+    this.keepIn(); this.boards(dt);
+    this.parts.land(this, dt);
+    this.liftsMove(dt);
+    if (h.stance === 'dead') { this.near = null; if (this.deadT === 0) this.lose(); this.deadT += dt; return; }
+    this.reach(); if (wish.use || this.wantUse) this.use(); this.wantUse = false;
+  }
+  /** In the air and on a ladder the fight only lets the hurt pass. */
+  private waits(b: Body, dt: number): void { if (b.stop > 0) { b.stop -= dt; return; } b.t += dt; if (b.stance === 'hurt' && b.t > 0.5) { b.stance = 'idle'; b.t = 0; } }
+  private climbs(w: Wish): number {
+    const h = this.hero; if (h.way !== 'climb') return 0;
+    // Pushing towards the ladder goes up.
+    const k = w.x * Math.sin(h.face / DEG) + w.z * Math.cos(h.face / DEG); return Math.abs(k) < 0.25 ? 0 : Math.sign(k);
+  }
+  /** Thin boards creak under one who is too heavy, and then they are gone. */
+  private creak = 0;
+  private boards(dt: number): void {
+    const h = this.hero, u = h.way === 'ground' ? this.ground.under?.(h.x, h.z, h.y) : null;
+    if (!u || u.floor.bears === undefined || h.load <= u.floor.bears) { this.creak = Math.max(0, this.creak - dt); return; }
+    this.creak += dt; if (this.creak < 0.7) return;
+    this.creak = 0; this.gone.add(u.floor); this.ground.fall?.(u.floor); this.tell({ t: 'broke' });
+  }
+  /** Boards that have broken since the hero last rested. */
+  gone = new Set<Floor>();
+  /** A boss does not leave its room. */
+  private keepIn(): void {
+    const b = this.boss, r = this.room; if (!b || !r || within(r.p, b.x, b.z)) return;
+    const mx = r.p.reduce((n, c) => n + c[0], 0) / r.p.length, mz = r.p.reduce((n, c) => n + c[1], 0) / r.p.length, d = flat(b, mx, mz);
+    b.x += (mx - b.x) / d * 0.08; b.z += (mz - b.z) / d * 0.08;
+  }
+
+  private killed(b: Body): void {
+    const w = this.parts.worth(b.sort); if (w) { this.weight += w; this.news.push({ t: 'weight', count: w }); }
+    const p = this.place(b); if (p?.room || p?.once) this.mark(p.id);
+    if (p?.room && this.room?.id === p.room) { const g = this.room.gives; if (g && !this.deeds.bag[g]) { this.deeds.bag[g] = 1; this.news.push({ t: 'found', item: g, count: 1 }); } this.news.push({ t: 'won', room: p.room, boss: b }); this.leaveRoom(); }
+  }
+
+  // ───────── Dying and resting ─────────
+  /** What the hero carried stays where he last stood safely. An older heap is gone. */
+  private lose(): void {
+    const n = this.deeds.weight, at = this.walk.safe[this.walk.safe.length - 1] ?? this.hero;
+    if (n > 0) { const l = this.parts.leave(this.deeds, n, [at.x, at.y, at.z]); this.deeds = l.deeds; if (l.lost) this.news.push({ t: 'lost-weight', count: l.lost }); this.news.push({ t: 'dropped', count: n }); }
+    this.deeds.deaths++; this.deeds.at = null;
+  }
+  /** Seconds since the hero died, 0 while alive. The picture decides when to wake him. */
+  get dead(): number { return this.hero.stance === 'dead' ? Math.max(this.deadT, 1e-6) : 0; }
+  wake(): void { this.deadT = 0; this.raiseAll(); this.toRest(); this.parts.refit(this, this.deeds, true); this.look(); this.tell({ t: 'woke' }); }
+  private toRest(): void {
+    const all = this.areas.flatMap((a) => a.rests), start = this.areas[0]?.start; let r = all.find((q) => q.id === this.deeds.rest);
+    if (!r && start) { this.walk.put(this.hero, ...start); return; }
+    r ??= all[0]; if (!r) return;
+    const a = (r.yaw ?? 0) / DEG; this.walk.put(this.hero, r.at[0] + Math.sin(a) * 1.4, r.at[1], r.at[2] + Math.cos(a) * 1.4, r.yaw ?? 0);
+  }
+  private rest(id: string): void {
+    const d = this.deeds, first = !d.lit.includes(id); d.rest = id; d.restArea = this.areas.find((a) => a.rests.some((q) => q.id === id))?.id ?? ''; if (first) { d.lit.push(id); this.tell({ t: 'lit', rest: id }); return; }
+    const h = this.hero, r = this.areas.flatMap((a) => a.rests).find((q) => q.id === id)!;
+    h.face = Math.atan2(r.at[0] - h.x, r.at[2] - h.z) * DEG; h.way = 'still'; h.wayT = 0; h.vx = h.vz = 0;
+    this.raiseAll(); this.parts.refit(this, d, true); this.tell({ t: 'rested', rest: id });
+  }
+  /** Up from the rest point, away from the door, the talk is over. */
+  free(): void { const h = this.hero; if (h.way === 'still') { h.way = 'ground'; h.wayT = 0; } }
+  /** After the menu changed what is worn or bought. */
+  changed(): void { this.parts.refit(this, this.deeds, false); }
+  /** Lays weight on the ground. Only one heap is the hero's own: `lostBy` says what would be lost. */
+  get heap(): number { return this.deeds.drop?.weight ?? 0; }
+  layDown(share: number): void {
+    const d = this.deeds, h = this.hero, n = Math.round(d.weight * share); if (n <= 0 || h.way !== 'ground' || h.stance !== 'idle') return;
+    const l = this.parts.leave(d, n, [h.x, h.y, h.z]); this.deeds = l.deeds; this.changed(); if (l.lost) this.tell({ t: 'lost-weight', count: l.lost });
+    this.tell({ t: 'laid-down', count: n });
+  }
+
+  // ───────── The hand ─────────
+  private reach(): void {
+    const h = this.hero; this.near = null; if (h.way !== 'ground' || h.stance !== 'idle') return;
+    let best = 9;
+    const see = (what: Near['what'], id: string, at: readonly number[], far: number, name?: string): void => {
+      const d = flat(h, at[0], at[2]); if (d > far || Math.abs(at[1] - h.y) > 1.6) return;
+      // Rather what lies ahead than what lies behind.
+      const a = Math.abs((((Math.atan2(at[0] - h.x, at[2] - h.z) * DEG - h.face) % 360) + 540) % 360 - 180), k = d + (d > 0.5 ? a / 90 : 0);
+      if (k < best) { best = k; this.near = { what, id, at: [at[0], at[1], at[2]], name }; }
+    };
+    const d = this.deeds; if (d.drop) see('weight', 'weight', d.drop.at, 1.5);
+    const calm = !this.room;
+    for (const a of this.areas) {
+      if (calm) for (const r of a.rests) see(d.lit.includes(r.id) ? 'rest' : 'light', r.id, r.at, 2);
+      for (const i of a.items) if (!this.did(i.id)) see(i.chest ? 'chest' : 'item', i.id, i.at, 1.7, i.item);
+      for (const q of a.doors) if (!this.did(q.id)) see('door', q.id, q.at, q.wide / 2 + 1.3);
+      if (calm) for (const p of a.people) if (!p.stage || (d.people[p.who] ?? '') === p.stage) see('talk', p.id, p.at, 2.2, p.who);
+      for (const q of a.signs ?? []) see('read', q.id, q.at, 1.8);
+      for (const l of a.links) for (const at of [l.low, l.high]) see(l.kind, l.id, at, l.kind === 'lift' ? 1.6 : 1.3);
+    }
+  }
+  private find<T extends { id: string }>(of: (a: Area) => T[], id: string): T { for (const a of this.areas) { const q = of(a).find((o) => o.id === id); if (q) return q; } throw new Error(id); }
+  use(): void {
+    const n = this.near, h = this.hero, d = this.deeds; if (!n) return;
+    if (n.what === 'weight') { const w = d.drop!.weight; d.drop = null; this.weight = d.weight + w; this.tell({ t: 'picked-up', count: w }); }
+    else if (n.what === 'rest' || n.what === 'light') this.rest(n.id);
+    else if (n.what === 'read') this.tell({ t: 'read', id: n.id });
+    else if (n.what === 'talk') { h.way = 'still'; h.wayT = 0; h.face = Math.atan2(n.at[0] - h.x, n.at[2] - h.z) * DEG; this.tell({ t: 'talk', who: n.name! }); }
+    else if (n.what === 'item' || n.what === 'chest') { const i = this.find((a) => a.items, n.id); this.mark(n.id); d.bag[i.item] = (d.bag[i.item] ?? 0) + (i.count ?? 1); this.tell({ t: 'found', item: i.item, count: i.count ?? 1 }); }
+    else if (n.what === 'door') {
+      const q = this.find((a) => a.doors, n.id), s = Math.sin(q.yaw / DEG), c = Math.cos(q.yaw / DEG), side = (x: number, z: number): number => Math.sign((x - q.at[0]) * s + (z - q.at[2]) * c);
+      if (q.side && side(h.x, h.z) !== side(q.side[0], q.side[2])) this.tell({ t: 'other-side', id: q.id });
+      else if (q.key && !d.bag[q.key]) this.tell({ t: 'locked', id: q.id });
+      else { this.mark(q.id); this.ground.open(q.id); this.tell({ t: 'opened', id: q.id }); }
+    } else {
+      const l = this.find((a) => a.links, n.id), low = Math.abs(h.y - l.low[1]) < Math.abs(h.y - l.high[1]);
+      if (l.first && !this.did(l.id)) { if ((l.first === 'low') !== low) { this.tell({ t: 'other-side', id: l.id }); return; } this.mark(l.id); this.tell({ t: 'opened', id: l.id }); }
+      if (l.kind === 'lift') {
+        const at = this.lifts.get(l.id) ?? 0;
+        if (Math.abs(at - (low ? 0 : 1)) > 0.02) { this.called.set(l.id, low ? 0 : 1); this.tell({ t: 'moved', id: l.id }); return; }
+        if (!low && l.needs !== undefined && this.pressing(l) < l.needs) { this.tell({ t: 'too-light', id: l.id }); return; }
+        this.called.delete(l.id); this.tell({ t: 'moved', id: l.id });
+      }
+      this.walk.mount(h, l); this.near = null;
+    }
+  }
+  /** How laden the hero is on a lift, with the heap that lies on it. */
+  private pressing(l: Link): number { const p = this.deeds.drop, on = p && flat({ x: l.high[0], z: l.high[2] }, p.at[0], p.at[2]) < 2; return this.parts.grade(this.deeds, on ? p.weight : 0); }
+  private liftsMove(dt: number): void {
+    const r = this.walk.ride; if (r && r.link.kind === 'lift') this.lifts.set(r.link.id, r.k);
+    for (const [id, to] of this.called) {
+      const l = this.find((a) => a.links, id), at = this.lifts.get(id) ?? 0, step = 2.4 * dt / long(l), next = Math.abs(to - at) <= step ? to : at + Math.sign(to - at) * step;
+      this.lifts.set(id, next); if (next === to) this.called.delete(id);
+    }
+  }
+
+  // ───────── The save ─────────
+  keep(): Deeds {
+    const h = this.hero, d = this.deeds, s = this.walk.safe[0];
+    // Never in the middle of a fall, of a boss's room or of dying.
+    d.area = this.here;
+    d.at = h.stance === 'dead' || this.room || !s ? null : [s.x, s.y, s.z, h.face]; d.hp = h.hp; d.drinks = h.drinks;
+    return JSON.parse(JSON.stringify(d)) as Deeds;
+  }
+}

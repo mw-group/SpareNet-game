@@ -1,0 +1,39 @@
+// Every word on the screen that belongs to no place, no thing and no person: [English, Japanese, Chinese], each written by itself.
+// Names and tales of things and places come from the platform (content/items.ts, content/places.ts).
+
+export type Line = [en: string, ja: string, zh: string];
+export type Lang = 'en' | 'ja' | 'zh';
+export const pick = (l: Line, lang: Lang): string => l[lang === 'en' ? 0 : lang === 'ja' ? 1 : 2];
+
+export const WORDS: Record<string, Line> = {
+  // Title
+  begin: ['New journey', 'はじめから', '重新开始'], goOn: ['Continue', 'つづきから', '继续'], how: ['Controls', '操作', '操作说明'],
+  sure: ['Begin anew? The old journey will be lost.', '最初から始めますか。今までの旅は消えます。', '重新开始？原来的进度会消失。'], yes: ['Yes', 'はい', '是'], no: ['No', 'いいえ', '否'],
+  // Pause
+  pause: ['Pause', '一時停止', '暂停'], resume: ['Go on', '戻る', '继续'], worn: ['Equipment', '装備', '装备'], bag: ['Belongings', '持ち物', '物品'], put: ['Set weight down', '重みを下ろす', '放下重量'], toTitle: ['Leave to the title', 'タイトルへ', '回到标题'], back: ['Back', '戻る', '返回'],
+  putAll: ['All of it (#)', 'ぜんぶ（#）', '全部（#）'], putHalf: ['Half of it (#)', '半分（#）', '一半（#）'], nothing: ['You carry no weight.', '重みは持っていない。', '身上没有重量。'],
+  loses: ['What you left before (#) will be gone.', '前に残した重み（#）は消えます。', '之前留下的那一堆（#）会消失。'], saved: ['The journey is kept.', '旅は記録されています。', '进度已经保存。'],
+  // At the lamp
+  lamp: ['Scale Lamp', '秤灯', '秤灯'], level: ['Take it in', '身に沈める', '沉进身体'], stand: ['Stand up', '立ち上がる', '起身'], price: ['Needs #, you carry @', '必要 #　所持 @', '需要 #，身上有 @'], mend: ['Reinforce arms', '武器を鍛える', '强化武器'], undo: ['Take apart (5)', 'ばらす（5）', '拆开（5）'],
+  rivets: ['# rivets and @ weight', '鋲 #　重み @', '铆钉 # 个，重量 @'], full: ['As good as it gets.', 'これ以上は鍛えられない。', '已经不能再强化了。'],
+  bone: ['Bone', '骨', '骨'], breath: ['Breath', '息', '息'], shoulder: ['Shoulder', '肩', '肩'], arm: ['Arm', '腕', '臂'], hand: ['Hand', '手', '手'],
+  boneT: ['Life', '生命', '生命'], breathT: ['Stamina', '体力', '体力'], shoulderT: ['What you can bear', '担げる重さ', '能扛多重'], armT: ['Heavy arms hurt more', '重い武器の威力', '重武器更疼'], handT: ['Light arms, openings and backs', '軽い武器、隙と背後への一撃', '轻武器，以及背后和破绽上的一击'],
+  // Slots
+  right: ['Right hand', '右手', '右手'], left: ['Left hand', '左手', '左手'], head: ['Head', '頭', '头'], body: ['Body', '胴', '身'], arms: ['Arms', '腕', '手臂'], legs: ['Legs', '脚', '腿'], ring1: ['Charm', '下げ物', '挂件'], ring2: ['Charm', '下げ物', '挂件'], none: ['Nothing', 'なし', '空着'],
+  burden: ['Burden', '重さ', '负担'], b0: ['Light', '軽い', '轻'], b1: ['Steady', '安定', '稳'], b2: ['Heavy', '重い', '沉'], b3: ['Pressed down', '潰れそう', '压住了'],
+  // What the hand can do
+  'do-rest': ['Rest', '休む', '休息'], 'do-light': ['Light the lamp', '灯をともす', '点亮秤灯'], 'do-door': ['Open', '開ける', '打开'], 'do-ladder': ['Climb', 'はしご', '爬梯子'], 'do-lift': ['Step on', '乗る', '站上去'], 'do-item': ['Take', '拾う', '拾取'], 'do-chest': ['Open', '開ける', '打开'], 'do-talk': ['Speak', '話す', '交谈'], 'do-read': ['Look closer', 'よく見る', '细看'], 'do-weight': ['Take up your weight', '重みを拾う', '捡回重量'],
+  // What is told
+  lit: ['The lamp burns', '灯がともった', '秤灯亮了'], locked: ['Locked.', '鍵がかかっている。', '锁着。'], 'other-side': ['It does not open from this side.', 'こちら側からは開かない。', '从这一边打不开。'], 'too-light': ['Nothing moves. You are too light.', '動かない。軽すぎるようだ。', '没有动静。你太轻了。'],
+  key: ['Needs: #', '必要なもの：#', '需要：#'],
+  died: ['Back to nought', '零に戻る', '归零'], won: ['The scale moves', '秤が動く', '大秤动了'], lost: ['# lost for good', '重み # は消えた', '# 斤重量消失了'], regained: ['Weight regained', '重みを取り戻した', '重量捡回来了'], laid: ['# set down', '重み # を下ろした', '放下了 # 斤'], got: ['Taken: #', '# を手に入れた', '得到：#'],
+  // Learning
+  'try-move': ['# to walk', '# で歩く', '# 走动'], 'try-look': ['# to look round', '# で見まわす', '# 看四周'], 'try-light': ['# to strike', '# で攻撃', '# 攻击'], 'try-heavy': ['# to strike hard', '# で強攻撃', '# 重击'], 'try-guard': ['# to guard, pressed at the last moment it throws the blow back', '# で防御。当たる瞬間に押せば弾き返す', '# 防御，挨打的一瞬间按下可以弹开'], 'try-roll': ['Tap # to roll, hold it to run', '# を短く押して転がる、押し続けて走る', '轻按 # 翻滚，按住奔跑'], 'try-lock': ['# to fix your eyes on one', '# で狙いを定める', '# 盯住一个敌人'], 'try-drink': ['# to drink', '# で薬を飲む', '# 喝药'],
+  click: ['Click to go on', 'クリックで続ける', '点一下继续'],
+  // Names of keys
+  wasd: ['W A S D', 'W A S D', 'W A S D'], mouse: ['Move the mouse', 'マウス', '移动鼠标'], mouseL: ['Left button', '左クリック', '鼠标左键'], mouseR: ['Right button', '右クリック', '鼠标右键'], mouseM: ['Middle button', '中クリック', '鼠标中键'], shiftL: ['Shift + left button', 'Shift＋左クリック', 'Shift + 鼠标左键'], space: ['Space', 'スペース', '空格'], esc: ['Esc', 'Esc', 'Esc'],
+  stickL: ['Left stick', '左スティック', '左摇杆'], stickR: ['Right stick', '右スティック', '右摇杆'], drag: ['Drag on the right', '画面の右をなぞる', '在右边滑动'], ring: ['The ring', '左の輪', '左边的圆圈'],
+  't-light': ['Strike', 'Strike', 'Strike'], 't-heavy': ['Heavy', 'Heavy', 'Heavy'], 't-guard': ['Guard', 'Guard', 'Guard'], 't-roll': ['Roll', 'Roll', 'Roll'], 't-lock': ['Lock', 'Lock', 'Lock'], 't-drink': ['Drink', 'Drink', 'Drink'], 't-use': ['Use', 'Use', 'Use'],
+  // The list of controls
+  'h-move': ['Walk', '歩く', '走动'], 'h-look': ['Look', '見まわす', '看四周'], 'h-light': ['Strike', '攻撃', '攻击'], 'h-heavy': ['Strike hard', '強攻撃', '重击'], 'h-guard': ['Guard; at the last moment: throw back', '防御。寸前で押せば弾く', '防御，最后一瞬间按下是弹开'], 'h-roll': ['Roll; hold: run', '転がる。押し続けて走る', '翻滚，按住是跑'], 'h-lock': ['Fix your eyes on a foe', '狙いを定める', '盯住敌人'], 'h-drink': ['Drink', '薬を飲む', '喝药'], 'h-use': ['Open, take, speak', '開ける・拾う・話す', '打开、拾取、交谈'], 'h-lay': ['Set weight down', '重みを下ろす', '放下重量'], 'h-menu': ['Pause', '一時停止', '暂停'],
+};

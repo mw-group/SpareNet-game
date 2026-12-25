@@ -20,6 +20,8 @@ export interface FoePlace extends Placed {
   kind: string; patrol?: [number, number, number][];
   /** The room of a boss, which it never leaves. Whatever has a room stays dead. */
   room?: string;
+  /** Where its grab sets down whom it caught; without it at its feet. */
+  carry?: [number, number, number];
   /** Stays dead once killed, without being a boss. */
   once?: boolean;
   /** How it waits for the hero: 'sleep', 'hang', 'kneel'... a clip of its own, see the foe's sheet. */
@@ -34,14 +36,18 @@ export interface Link { id: string; kind: 'ladder' | 'lift'; low: [number, numbe
   /** A lift that goes down only under a hero at least this laden (0 to 3), or with a heap left on it that is. */
   needs?: number }
 /** Where a boss waits: the ground it keeps to, and the mist that closes behind the hero. */
-export interface Room { id: string; boss: string; p: [number, number][]; y0: number; y1: number; mist: { a: [number, number]; b: [number, number]; y0: number; y1: number }[] }
+export interface Room { id: string; boss: string; /** Item the hero holds once the boss is down. */ gives?: string; p: [number, number][]; y0: number; y1: number; mist: { a: [number, number]; b: [number, number]; y0: number; y1: number }[] }
 export interface Area {
   id: string;
   /** Areas that must be there while the hero is in this one: whatever is seen or stepped into from here. */
   next: string[];
+  /** Where a new journey begins, in the first area. */
+  start?: [x: number, y: number, z: number, face: number];
   floors: Floor[]; walls: Wall[];
   rests: Rest[]; foes: FoePlace[]; items: ItemPlace[]; people: PersonPlace[];
   doors: Door[]; links: Link[]; rooms: Room[];
+  /** Boards and things that say something when looked at: the id is the one in content/places.ts. */
+  signs?: Placed[];
   /** Only for the eye, never in the way: model, place, turn, size. */
   props: { model: string; at: [number, number, number]; yaw?: number; scale?: number }[];
   lamps: { at: [number, number, number]; color?: string; radius: number }[];
@@ -59,6 +65,10 @@ export interface Ground {
   /** How far one sees from a to b: 1 all the way, 0.4 when something stands at two fifths. `r` keeps that far from what is hit. */
   ray(a: Spot, b: Spot, r?: number): number;
   open(door: string): void;
+  /** The slab one stands on with the feet at y. */
+  /** This slab is gone until the areas are laid anew. */
+  fall?(floor: Floor): void;
+  under?(x: number, z: number, y: number): { floor: Floor; y: number } | null;
   mist(room: string, closed: boolean): void;
 }
 
@@ -138,6 +148,8 @@ export interface Order {
   pace?: number; lift?: number;
   /** So many pieces fall off it. */
   drop?: number;
+  /** Life that comes back in this step. */
+  heal?: number;
 }
 
 // ───────── What happens ─────────
@@ -160,6 +172,11 @@ export type News =
   | { t: 'opened' | 'locked' | 'other-side' | 'too-light' | 'too-heavy' | 'moved'; id: string }
   | { t: 'found'; item: string; count: number }
   | { t: 'talk'; who: string }
+  | { t: 'read'; id: string }
+  /** A board gave way under the hero. */
+  | { t: 'broke' }
+  /** Lumps of lead fall out of it. */
+  | { t: 'shed'; who: Body; count: number }
   | { t: 'room' | 'won'; room: string; boss: Body }
   | { t: 'area'; id: string }
   | { t: 'woke' };
@@ -176,6 +193,8 @@ export interface Field {
   tell(n: News): void;
   /** The weight carried now, and what lies about it changes with it. */
   weight: number;
+  /** How far the foes hear the hero, against 1. */
+  loud?: number;
   /** Bring a foe or a thrown thing into the fight. */
   call(sort: string, at: Spot, face: number): Body;
   /** The place of a foe in the area, with its round and its room; null for what was called up. */
@@ -189,6 +208,8 @@ export interface Deeds {
   version: 1;
   /** The rest point where the hero wakes. */
   rest: string;
+  /** The area the hero is in, and the one of his rest point; '' before the first. */
+  area: string; restArea: string;
   /** Rest points that were lit. */
   lit: string[];
   /** Where the hero stands when the game is closed in the middle of the way; null wakes it at the rest point. */
