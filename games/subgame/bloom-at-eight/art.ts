@@ -66,7 +66,7 @@ function stalk(p: Pic, k: Look, droop = 0): void {
   const t = 46 - k.tall; p.line(droop ? `M0 46Q-2 ${t + 14} ${droop * 0.5} ${t + 6}Q${droop} ${t + 2} ${droop} ${t + 14}` : `M0 46Q-3 ${46 - k.tall * 0.5} 0 ${t}`, mix(k.leaf, ink, 0.25), 4.4);
   for (const s of [-1, 1]) { const y = 42 - (s > 0 ? 8 : 0), a: P2 = [0, y], b: P2 = [s * 17, y - 15], c: P2 = [s * 30, y - 9], d: P2 = [s * 18, y - 1]; plane(p, [a, b, c], k.leaf, 0.12); plane(p, [a, c, d], k.leaf, -0.2); }
 }
-function bud(p: Pic, k: Look, x: number, y: number, s = 1): void { const c = mix(k.c, '#5d8f86', 0.3); plane(p, [[x, y - 17 * s], [x - 8 * s, y - 3 * s], [x, y + 5 * s]], c, 0.1); plane(p, [[x, y - 17 * s], [x + 8 * s, y - 3 * s], [x, y + 5 * s]], c, -0.22); plane(p, [[x - 8 * s, y - 3 * s], [x, y + 8 * s], [x + 8 * s, y - 3 * s], [x, y + 1 * s]], k.leaf, -0.1); }
+function bud(p: Pic, k: Look, x: number, y: number, s = 1): void { const c = mix(k.c, '#fff6df', 0.3); p.fill(oval(x, y - 4 * s, 13 * s), { at: [x, y - 4 * s], r: 13 * s, stops: [[0, '#fff1c480'], [1, '#fff1c400']] }); plane(p, [[x, y - 17 * s], [x - 8 * s, y - 3 * s], [x, y + 5 * s]], c, 0.1); plane(p, [[x, y - 17 * s], [x + 8 * s, y - 3 * s], [x, y + 5 * s]], c, -0.22); plane(p, [[x - 8 * s, y - 3 * s], [x, y + 8 * s], [x + 8 * s, y - 3 * s], [x, y + 1 * s]], k.leaf, -0.1); }
 function head(p: Pic, k: Look): void {
   const y = 46 - k.tall, dot = (r: number, dy = 0): void => gem(p, ring(0, y + dy, r, r * 0.86, 6), k.heart, undefined, 0.2);
   if (k.head === 'trumpet') { gem(p, ring(0, y - 4, 29, 26, 5, -1.5708), k.c, [0, y - 2], 0.2); petals(p, 0, y - 3, 5, 25, 0.12, '#cfc8f0', 0.6283); dot(6, -3); }
@@ -81,7 +81,7 @@ function head(p: Pic, k: Look): void {
 }
 KINDS.forEach((q, i) => {
   const k = LOOK[i];
-  add('shut-' + q.id, 100, 116, (p) => { shadow(p, 0, 47, 20, 5, 0.4); stalk(p, k); if (k.head === 'cluster') { bud(p, k, -13, 46 - k.tall + 4, 1); bud(p, k, 13, 46 - k.tall, 1); bud(p, k, 0, 46 - k.tall - 12, 1.15); } else if (k.head === 'spike') for (let n = 0; n < 5; n++) bud(p, k, n % 2 ? 7 : -7, 46 - k.tall + 20 - n * 9.5, 0.95); else bud(p, k, 0, 46 - k.tall, k.head === 'grand' ? 2 : 1.65); });
+  add('shut-' + q.id, 100, 116, (p) => { shadow(p, 0, 47, 20, 5, 0.4); stalk(p, k); if (k.head === 'cluster') { bud(p, k, -13, 46 - k.tall + 4, 1.25); bud(p, k, 13, 46 - k.tall, 1.25); bud(p, k, 0, 46 - k.tall - 12, 1.15); } else if (k.head === 'spike') for (let n = 0; n < 5; n++) bud(p, k, n % 2 ? 7 : -7, 46 - k.tall + 20 - n * 9.5, 1.15); else bud(p, k, 0, 46 - k.tall, k.head === 'grand' ? 2.3 : 2.1); });
   add('open-' + q.id, 100, 116, (p) => { shadow(p, 0, 47, 22, 6, 0.4); if (k.head !== 'pad') stalk(p, k); head(p, k); });
   add('gone-' + q.id, 100, 116, (p) => { shadow(p, 0, 47, 20, 5, 0.4); const g = { ...k, leaf: mix(k.leaf, '#5d6f78', 0.5) }; stalk(p, g, 15); const y = 46 - k.tall + 22, c = mix(k.c, '#6a6a80', 0.55); for (const [x, s] of [[9, 0.2], [15, 0], [21, -0.2]]) plane(p, [[15, y - 10], [x - 4, y + 10 + s * 8], [x + 4, y + 9]], c, -0.05 + s); });
   add('glow-' + q.id, 128, 128, (p) => p.fill(oval(0, 0, 62), { at: [0, 0], r: 62, stops: [[0, k.c + 'aa'], [0.4, k.c + '4a'], [1, k.c + '00']] }), 1);
