@@ -23,15 +23,18 @@ export function sign(kind: string, k: number): { w: number; d: Uint8ClampedArray
 
 const LAND: Record<number, V3> = { [G.grass]: [252, 214, 118], [G.wood]: [255, 254, 248], [G.thicket]: [104, 184, 112], [G.road]: [255, 254, 248], [G.path]: [255, 254, 248], [G.marsh]: [252, 224, 140], [G.water]: [110, 190, 232], [G.cliff]: [255, 254, 248], [G.stream]: [255, 254, 248], [G.board]: [252, 224, 140], [G.rail]: [252, 214, 118] };
 type V3 = [number, number, number];
-export function sheet(w: World, s = 2.4): Sheet {
+/** `only`: the very first map, with nothing on it but roads, water and what stands at this place. */
+export function sheet(w: World, s = 2.4, only: P | null = null): Sheet {
   const W = Math.round(w.w * s), H = Math.round(w.h * s), d = new Uint8Array(W * H * 4), y1 = w.y0 + w.h, flat = ['goose', 'marsh'].includes(w.c.id), step = flat ? 1 : w.c.id === 'orchard' || w.c.id === 'mist' ? 1.5 : w.c.id === 'ridge' ? 4 : 2.5;
+  const wet = (i: number, j: number): boolean => i >= 0 && j >= 0 && i < w.w && j < w.h && w.drawn[j * w.w + i] === G.water;
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
-    const x = w.x0 + (i + 0.5) / s, y = y1 - (j + 0.5) / s, gi = Math.min(w.w - 1, (i / s) | 0), gj = Math.min(w.h - 1, Math.max(0, Math.floor(y - w.y0))), g = w.drawn[gj * w.w + gi], c = LAND[g], o = (j * W + i) * 4, n = 0.97 + 0.03 * noise(i / 2, j / 2); let R = c[0] * n, Gr = c[1] * n, B = c[2] * n;
-    const h = heightAt(w, x, y), gx = heightAt(w, x + 1, y) - h, gy = heightAt(w, x, y + 1) - h, q = h / step, e = Math.abs(q - Math.round(q)) * step, slope = Math.hypot(gx, gy), px = (e / Math.max(0.02, slope)) * s, wide = Math.round(q) % 5 === 0 ? 1.5 : 0.85, l = slope < 0.004 ? 0 : Math.max(0, Math.min(1, wide + 0.5 - px)) * 0.85; if (l > 0 && g !== G.water) { R += (166 - R) * l; Gr += (92 - Gr) * l; B += (36 - B) * l; }
+    const x = w.x0 + (i + 0.5) / s, y = y1 - (j + 0.5) / s, gi = Math.min(w.w - 1, (i / s) | 0), gj = Math.min(w.h - 1, Math.max(0, Math.floor(y - w.y0))), was = w.drawn[gj * w.w + gi], g = !only ? was : was === G.water || (wet(gi - 5, gj) && wet(gi + 5, gj)) || (wet(gi, gj - 5) && wet(gi, gj + 5)) ? G.water : G.grass, c = LAND[g], o = (j * W + i) * 4, n = 0.97 + 0.03 * noise(i / 2, j / 2); let R = c[0] * n, Gr = c[1] * n, B = c[2] * n;
+    const h = heightAt(w, x, y), gx = heightAt(w, x + 1, y) - h, gy = heightAt(w, x, y + 1) - h, q = h / step, e = Math.abs(q - Math.round(q)) * step, slope = Math.hypot(gx, gy), px = (e / Math.max(0.02, slope)) * s, wide = Math.round(q) % 5 === 0 ? 1.5 : 0.85, l = slope < 0.004 || only ? 0 : Math.max(0, Math.min(1, wide + 0.5 - px)) * 0.85; if (l > 0 && g !== G.water) { R += (166 - R) * l; Gr += (92 - Gr) * l; B += (36 - B) * l; }
     if (g === G.marsh && j % 7 < 1.6) { R = 40; Gr = 140; B = 204; }
     d[o] = R; d[o + 1] = Gr; d[o + 2] = B; d[o + 3] = 255;
   }
   const out: Sheet = { s, w: W, h: H, d, x0: w.x0, y1 };
+  if (only) { for (const e of w.edges) if (e.map && (e.kind === 'road' || e.kind === 'stream')) edge(out, e); for (const t of w.things) if (t.map && (t.kind === 'start' || dist([t.x, t.y], only) < 14)) stamp(out, t.kind, t.x, t.y); return out; }
   if (s >= 1) for (const e of w.edges) if (e.map) edge(out, e); for (const e of w.edges) if (e.map && s < 1 && e.kind === 'stream') rule(out, e.pts, 1, [31, 127, 192]); else if (e.map && s < 1 && e.kind === 'road') rule(out, e.pts, 0.9, [38, 38, 46], 0.7); else if (e.map && s >= 1 && (e.kind === 'road' || e.kind === 'path')) edge(out, e);
   if (s >= 1) for (const t of w.things) if (t.map && !(t.kind === 'lowstone' && w.c.id === 'birch')) stamp(out, t.kind, t.x, t.y); return out;
 }

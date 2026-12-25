@@ -56,10 +56,12 @@ export class Desk {
 }
 
 // ───────── Before the start ─────────
+/** The very first leg: the map shows only the start, one flag and what stands beside it. */
+export const fresh = (k: Save, r: Run): boolean => r.hill === 0 && r.kind === 'race' && !k.best[0] && r.leg === 0;
 export class Plan {
   private p: Page; private map: MapView; private base: Sheet;
   constructor(readonly ctx: Ctx, readonly k: Save, readonly r: Run, go: () => void, back: () => void) {
-    const lang = langOf(ctx), c = COURSES[r.hill], p = this.p = new Page(ctx, 60).awake(), n = k.ran[r.hill], list = TALK[c.id], [who, line] = r.kind === 'race' ? list[n % list.length] : list[1]; this.base = course(sheet(world(c)), r.flags); this.map = new MapView(ctx, { ...this.base, d: this.base.d.slice() }, -236, 0, 770, 660, 20); this.map.fit([[0, 0], ...r.flags]); this.map.lo = 0.6;
+    const lang = langOf(ctx), c = COURSES[r.hill], p = this.p = new Page(ctx, 60).awake(), n = k.ran[r.hill], list = TALK[c.id], [who, line] = r.kind === 'race' ? list[n % list.length] : list[1]; const new1 = fresh(k, r), flags = new1 ? r.flags.slice(0, 1) : r.flags; this.base = course(sheet(world(c), 2.4, new1 ? flags[0] : null), flags); this.map = new MapView(ctx, { ...this.base, d: this.base.d.slice() }, -236, 0, 770, 660, 20); this.map.fit([[0, 0], ...flags]); this.map.lo = 0.6;
     this.map.onDraw = (q, first) => { if (first || !r.plan.length) r.plan.push([]); const l = r.plan[r.plan.length - 1], b = l[l.length - 1]; if (b && dist(b, q) < 3) return; l.push([Math.round(q[0]), Math.round(q[1])]); if (b) { rule(this.map.sheet, [b, q], 1.8, VIOLET, 0.8); this.map.touch(); } };
     p.panel(402, 196, 452, 292, 'card'); p.image(252, 268, pic(ctx, `face.${who}`), 0.78); p.text(470, 304, say(NAME[who], lang), 25, PAL.violet, { room: 250 }); p.text(470, 262, say(c.name, lang), 27, INK, { font: 'title', room: 270 }); p.text(402, 138, say(line, lang), 24, INK, { wrap: 410, room: 420 }); p.text(402, 6, say(T.plan, lang), 25, INK, { wrap: 430 }); p.panel(402, 6, 452, 84, 'note', -1); p.text(402, -78, say(T.par, lang, clock(r.par)), 30, PAL.violet); p.panel(402, -78, 300, 50, 'note', -1); p.button(402, -186, 420, 116, say(T.go, lang), go, 'main', 44); p.button(296, -298, 208, 82, say(T.back, lang), back, 'side', 28); p.button(508, -298, 208, 82, say(T.wipe, lang), () => { r.plan = []; this.map.sheet.d.set(this.base.d); this.map.touch(); }, 'side', 28); p.back = back; point(p);
   }
