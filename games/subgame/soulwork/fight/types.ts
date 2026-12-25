@@ -74,7 +74,7 @@ export interface Move extends Edge {
   soft?: number;
   /** Too high above the ground to be touched between these moments. */
   aloft?: readonly [from: number, to: number];
-  /** Whom it grabs is carried back to the side of the room he came in by, and set down there. */
+  /** Whom it grabs is carried to `carry` of its place in the area and set down there; without one, at its feet. */
   carry?: boolean;
 }
 
@@ -178,7 +178,7 @@ export interface Mind {
   winded: boolean; plunge: boolean; bitten: boolean;
   /** The other one of an execution or a grab. */
   pair: Body | null;
-  /** A foe: where the hero stood when it first struck. There it carries him back to. */
+  /** A foe: where it is carrying the hero to. */
   door: { x: number; z: number } | null;
   /** How often it was interrupted in a row. */
   row: number;

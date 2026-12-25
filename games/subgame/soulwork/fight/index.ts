@@ -107,7 +107,6 @@ function stride(f: Field, b: Body, mv: Move, t: number): void {
 function begin(f: Field, b: Body, id: string): boolean {
   const m = mind(b), mv = m.moves[id]; if (!mv) return false;
   stance(b, 'act', id); m.mv = mv; m.held = 0; m.times = 1; m.touched = new Set(); m.bitten = false; b.landed = ''; b.running = false;
-  if (b !== f.hero) m.door ??= { x: f.hero.x, z: f.hero.z };
   f.tell({ t: 'windup', who: b, move: id });
   return true;
 }
@@ -443,11 +442,12 @@ function grabbed(f: Field, b: Body, mv: Move, h: HeroBody, at: { x: number; y: n
   b.landed = 'hit'; f.tell({ t: 'caught', who: h, by: b, at });
   if (harm(f, h, b, mv.damage * (1 - (mind(h).build as Build).absorb), true, at)) return;
   suffer(h, 'hurt', 'caught');
-  if (mv.carry) { mind(h).pair = b; mind(b).pair = h; mind(b).held = 0; return; }
+  const to = mv.carry ? (f.place(b) as { carry?: [number, number, number] } | null)?.carry : null;
+  if (to) { mind(b).door = { x: to[0], z: to[2] }; mind(h).pair = b; mind(b).pair = h; mind(b).held = 0; return; }
   mind(h).held = mv.hold ?? 0; push(h, b.x + Math.sin(b.face / DEG) * (b.r + 0.6) - h.x, b.z + Math.cos(b.face / DEG) * (b.r + 0.6) - h.z, 0.8);
 }
 
-/** It walks back with him in its hands to where he came from, and sets him down there. */
+/** It walks with him in its hands to the place the land gives for it, and sets him down there. */
 function carries(f: Field, b: Body, mv: Move, dt: number): void {
   const m = mind(b), h = f.hero, to = m.door as { x: number; z: number }, arm = b.r + 0.55; m.held += dt;
   const there = flat(b, to) < arm + 0.4 || m.held > 6;

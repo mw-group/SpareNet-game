@@ -14,8 +14,8 @@ const SORTS = {
   lead: { hp: 100, radius: 0.5, poise: 60, firm: 2, wary: true, plate: { back: 80, taken: 0.1 }, moves: {} },
 };
 /** Runs a scene: `at` gives, by step number, what the hero wishes; `foe` what the foe begins. */
-const scene = (build, sort, gap, { at = () => ({}), foe = () => null, steps = 120, face = 180, boxes = [], load } = {}) => {
-  const y = new Yard(build, SORTS, boxes); const o = y.call(sort, { x: 0, y: 0, z: gap }, face); const news = []; const log = [];
+const scene = (build, sort, gap, { at = () => ({}), foe = () => null, steps = 120, face = 180, boxes = [], place = null } = {}) => {
+  const y = new Yard(build, SORTS, boxes); y.place = () => place; const o = y.call(sort, { x: 0, y: 0, z: gap }, face); const news = []; const log = [];
   for (let i = 0; i < steps; i++) { const b = foe(i); y.step({ ...still(), ...at(i, y) }, new Map([[o.id, { vx: 0, vz: 0, face: o.face, turn: 0, ...(b ? { begin: b } : {}) }]])); for (const n of y.take()) { news.push(n); log.push([i * DT, n]); } }
   return { y, o, h: y.hero, news, log, has: (t, who) => news.some((n) => n.t === t && (!who || n.who === who)), when: (t) => log.find((l) => l[1].t === t)?.[0] };
 };
@@ -68,8 +68,8 @@ ok('a grab passes the guard', against(0, 'grab').has('caught'));
 // Who is interrupted by what.
 { const a = scene(hero(), 'soft', 1.6, { at: press(2, 'light') }); ok('light interrupts the soft', a.has('staggered')); const b = scene(hero(), 'man', 1.6, { at: press(2, 'light'), steps: 40 }); ok('light does not interrupt the firm', b.has('hit') && !b.has('staggered')); const c = scene(hero(), 'man', 2, { at: press(2, 'heavy'), steps: 50 }); ok('heavy does', c.has('staggered')); }
 { const a = scene(hero('maul'), 'man', 1.8, { at: press(4, 'light'), foe: (i) => (i === 0 ? 'cut' : null), steps: 100 }); ok('the maul is not stopped by a real blow', a.has('hit', a.h) && a.has('hit', a.o) === true || a.has('staggered', a.h), 'armour'); }
-// Carried back to where he stood when it first struck.
-{ const a = scene(hero(), 'man', 1.6, { at: (i) => (i < 110 ? {} : i < 200 ? { z: 1 } : {}), foe: (i) => (i === 0 ? 'tap' : i === 200 ? 'carry' : null), steps: 600 }); ok('carried', a.has('caught') ? Math.hypot(a.h.x, a.h.z) < 2.5 && a.h.stance === 'idle' : false, `${a.h.x} ${a.h.z} ${a.h.stance} ${a.h.move}`); }
+// Carried to the place the land gives for it, or set down where he is.
+{ const go = (place) => scene(hero(), 'man', 1.6, { foe: (i) => (i === 0 ? 'carry' : null), steps: 500, place }), a = go({ carry: [6, 0, -6] }), b = go(null); ok('carried', a.has('caught') && Math.hypot(a.h.x - 6, a.h.z + 6) < 1.5 && a.h.stance === 'idle', `${a.h.x} ${a.h.z} ${a.h.stance}`); ok('set down', Math.hypot(b.h.x, b.h.z) < 1.5 && b.h.stance === 'idle', `${b.h.x} ${b.h.z}`); }
 // Drinking counts at the gulp, and is spilled before it.
 { const a = scene(hero(), 'man', 9, { at: (i, y) => { if (i === 0) y.hero.hp = 40; return { drink: i === 1 }; }, steps: 90 }); ok('drink', a.h.hp === 85 && a.h.drinks === 3); }
 { const a = scene(hero(), 'man', 1.6, { at: press(12, 'drink'), foe: (i) => (i === 0 ? 'cut' : null), steps: 60 }); ok('spilled', a.has('spilled') && a.h.drinks === 4 && !a.has('drank')); }
