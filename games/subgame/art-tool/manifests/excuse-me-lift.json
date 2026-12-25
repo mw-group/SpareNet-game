@@ -1,0 +1,779 @@
+{
+ "style": "People and things in a lift, seen straight from above, drawn like a public sign: flat full colours, simple round solid bodies, a clean white outline round each figure, no cast shadows, no texture, hardly any detail. Light grey lift floor, dark slate walls, signal yellow #ffc928. Players orange #ff6b2c, blue #1c7ce0, green #12a56b, magenta #d8307f with a thicker white outline; everybody else in dimmer colours. Friendly and orderly, never stiff. No text, no letters, no digits, no brands.",
+ "items": [
+  {
+   "name": "office-0",
+   "file": "assets/office-0.png",
+   "size": [
+    324,
+    324
+   ],
+   "prompt": "Commuter from above looking right: blue-grey jacket, phone held in one hand in front.",
+   "transparent": true
+  },
+  {
+   "name": "child-0",
+   "file": "assets/child-0.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Small school child from above looking right, square rucksack on the back, number 1 of four, each with other hair and jacket.",
+   "transparent": true,
+   "ref": "office-0",
+   "refUse": "same"
+  },
+  {
+   "name": "me-0",
+   "file": "assets/me-0.png",
+   "size": [
+    356,
+    356
+   ],
+   "prompt": "Player from above looking right: orange jacket, both hands a little forward, small rucksack, thick white outline.",
+   "transparent": true,
+   "ref": "office-0",
+   "refUse": "same"
+  },
+  {
+   "name": "office-1",
+   "file": "assets/office-1.png",
+   "size": [
+    324,
+    324
+   ],
+   "prompt": "Commuter from above looking right: olive jacket, phone held in one hand in front.",
+   "transparent": true,
+   "ref": "office-0",
+   "refUse": "same"
+  },
+  {
+   "name": "child-1",
+   "file": "assets/child-1.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Small school child from above looking right, square rucksack on the back, number 2 of four, each with other hair and jacket.",
+   "transparent": true,
+   "ref": "office-0",
+   "refUse": "same"
+  },
+  {
+   "name": "me-1",
+   "file": "assets/me-1.png",
+   "size": [
+    356,
+    356
+   ],
+   "prompt": "Player from above looking right: blue jacket, both hands a little forward, small rucksack, thick white outline.",
+   "transparent": true,
+   "ref": "me-0",
+   "refUse": "same"
+  },
+  {
+   "name": "office-2",
+   "file": "assets/office-2.png",
+   "size": [
+    324,
+    324
+   ],
+   "prompt": "Commuter from above looking right: brown-grey jacket, phone held in one hand in front.",
+   "transparent": true,
+   "ref": "office-0",
+   "refUse": "same"
+  },
+  {
+   "name": "child-2",
+   "file": "assets/child-2.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Small school child from above looking right, square rucksack on the back, number 3 of four, each with other hair and jacket.",
+   "transparent": true,
+   "ref": "office-0",
+   "refUse": "same"
+  },
+  {
+   "name": "me-2",
+   "file": "assets/me-2.png",
+   "size": [
+    356,
+    356
+   ],
+   "prompt": "Player from above looking right: green jacket, both hands a little forward, small rucksack, thick white outline.",
+   "transparent": true,
+   "ref": "me-0",
+   "refUse": "same"
+  },
+  {
+   "name": "office-3",
+   "file": "assets/office-3.png",
+   "size": [
+    324,
+    324
+   ],
+   "prompt": "Commuter from above looking right: violet-grey jacket, phone held in one hand in front.",
+   "transparent": true,
+   "ref": "office-0",
+   "refUse": "same"
+  },
+  {
+   "name": "child-3",
+   "file": "assets/child-3.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Small school child from above looking right, square rucksack on the back, number 4 of four, each with other hair and jacket.",
+   "transparent": true,
+   "ref": "office-0",
+   "refUse": "same"
+  },
+  {
+   "name": "me-3",
+   "file": "assets/me-3.png",
+   "size": [
+    356,
+    356
+   ],
+   "prompt": "Player from above looking right: magenta jacket, both hands a little forward, small rucksack, thick white outline.",
+   "transparent": true,
+   "ref": "me-0",
+   "refUse": "same"
+  },
+  {
+   "name": "lady-0",
+   "file": "assets/lady-0.png",
+   "size": [
+    304,
+    304
+   ],
+   "prompt": "From above, looking right: old lady with white hair in a bun, pale pink cardigan and a small handbag.",
+   "transparent": true,
+   "ref": "office-0",
+   "refUse": "same"
+  },
+  {
+   "name": "twin-0",
+   "file": "assets/twin-0.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "From above, looking right: one of two twins, coral pullover and a round bob.",
+   "transparent": true,
+   "ref": "office-0",
+   "refUse": "same"
+  },
+  {
+   "name": "lady-1",
+   "file": "assets/lady-1.png",
+   "size": [
+    304,
+    304
+   ],
+   "prompt": "From above, looking right: old lady with grey curls, lilac cardigan and a small handbag.",
+   "transparent": true,
+   "ref": "office-0",
+   "refUse": "same"
+  },
+  {
+   "name": "twin-1",
+   "file": "assets/twin-1.png",
+   "size": [
+    280,
+    280
+   ],
+   "prompt": "From above, looking right: the other twin, the same pullover, parting on the other side.",
+   "transparent": true,
+   "ref": "office-0",
+   "refUse": "same"
+  },
+  {
+   "name": "strong-0",
+   "file": "assets/strong-0.png",
+   "size": [
+    388,
+    388
+   ],
+   "prompt": "From above, looking right: very broad sporty person in a dark vest, thick arms.",
+   "transparent": true,
+   "ref": "office-0",
+   "refUse": "same"
+  },
+  {
+   "name": "sleepy-0",
+   "file": "assets/sleepy-0.png",
+   "size": [
+    336,
+    336
+   ],
+   "prompt": "From above, looking right: sleeping commuter, head sunk forward, arms hanging.",
+   "transparent": true,
+   "ref": "office-0",
+   "refUse": "same"
+  },
+  {
+   "name": "sleepy-1",
+   "file": "assets/sleepy-1.png",
+   "size": [
+    336,
+    336
+   ],
+   "prompt": "From above, looking right: the same commuter, awake, head up.",
+   "transparent": true,
+   "ref": "sleepy-0",
+   "refUse": "same"
+  },
+  {
+   "name": "choir-0",
+   "file": "assets/choir-0.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "From above, looking right: choir singer in a dark red robe holding a music folder.",
+   "transparent": true,
+   "ref": "office-0",
+   "refUse": "same"
+  },
+  {
+   "name": "choir-1",
+   "file": "assets/choir-1.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "From above, looking right: choir singer in a dark red robe holding a music folder, other hair.",
+   "transparent": true,
+   "ref": "office-0",
+   "refUse": "same"
+  },
+  {
+   "name": "dogman-0",
+   "file": "assets/dogman-0.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "From above, looking right: person in a mustard coat with one hand holding the handle of a lead.",
+   "transparent": true,
+   "ref": "office-0",
+   "refUse": "same"
+  },
+  {
+   "name": "water-0",
+   "file": "assets/water-0.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "From above, looking right: broad person in blue overalls carrying one large round water bottle.",
+   "transparent": true,
+   "ref": "office-0",
+   "refUse": "same"
+  },
+  {
+   "name": "vase-0",
+   "file": "assets/vase-0.png",
+   "size": [
+    384,
+    384
+   ],
+   "prompt": "From above, looking right: careful person in mauve hugging a tall blue and white vase with both arms.",
+   "transparent": true,
+   "ref": "office-0",
+   "refUse": "same"
+  },
+  {
+   "name": "cart-0",
+   "file": "assets/cart-0.png",
+   "size": [
+    460,
+    440
+   ],
+   "prompt": "A person in a straw hat pushing a wide trolley with three wooden boxes, from above, going right.",
+   "transparent": true
+  },
+  {
+   "name": "dog",
+   "file": "assets/dog.png",
+   "size": [
+    220,
+    180
+   ],
+   "prompt": "Small brown dog from above, looking right, tail behind.",
+   "transparent": true
+  },
+  {
+   "name": "feet",
+   "file": "assets/feet.png",
+   "size": [
+    220,
+    220
+   ],
+   "prompt": "Two dark shoes from above, one beside the other, toes to the right.",
+   "transparent": true
+  },
+  {
+   "name": "bucket",
+   "file": "assets/bucket.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Blue water bottle standing, from above, round, with a pale cap.",
+   "transparent": true
+  },
+  {
+   "name": "sofa",
+   "file": "assets/sofa.png",
+   "size": [
+    460,
+    1060
+   ],
+   "prompt": "Long red three-seat sofa from above, upright, back on the right, one yellow cushion.",
+   "transparent": true
+  },
+  {
+   "name": "leaf",
+   "file": "assets/leaf.png",
+   "size": [
+    68,
+    340
+   ],
+   "prompt": "One steel lift door panel from above, narrow and tall.",
+   "transparent": true
+  },
+  {
+   "name": "hall",
+   "file": "assets/hall.png",
+   "size": [
+    700,
+    900
+   ],
+   "prompt": "Pale blue-grey tiled corridor floor from above.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "shaft",
+   "file": "assets/shaft.png",
+   "size": [
+    700,
+    900
+   ],
+   "prompt": "Dark inside of a lift shaft with one vertical guide rail.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "slab",
+   "file": "assets/slab.png",
+   "size": [
+    1400,
+    120
+   ],
+   "prompt": "Thin horizontal concrete edge with a yellow warning line, very wide.",
+   "transparent": true
+  },
+  {
+   "name": "wall",
+   "file": "assets/wall.png",
+   "size": [
+    2000,
+    1100
+   ],
+   "prompt": "Very light grey wall with a slightly darker floor strip along the bottom, plain.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "light",
+   "file": "assets/light.png",
+   "size": [
+    80,
+    600
+   ],
+   "prompt": "Tall yellow strip of light with round ends.",
+   "transparent": true
+  },
+  {
+   "name": "badge",
+   "file": "assets/badge.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Yellow square sign with a thick dark edge and white rim, empty.",
+   "transparent": true
+  },
+  {
+   "name": "badge-off",
+   "file": "assets/badge-off.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "White square sign with a thick dark edge and white rim, empty.",
+   "transparent": true,
+   "ref": "badge",
+   "refUse": "same"
+  },
+  {
+   "name": "cell",
+   "file": "assets/cell.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Small dark rounded square, empty.",
+   "transparent": true
+  },
+  {
+   "name": "cell-on",
+   "file": "assets/cell-on.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Small yellow rounded square with a white edge, empty.",
+   "transparent": true
+  },
+  {
+   "name": "to-door",
+   "file": "assets/to-door.png",
+   "size": [
+    220,
+    140
+   ],
+   "prompt": "Soft grey flat arrow pointing right.",
+   "transparent": true
+  },
+  {
+   "name": "target",
+   "file": "assets/target.png",
+   "size": [
+    340,
+    340
+   ],
+   "prompt": "Red and white dashed ring, nothing inside.",
+   "transparent": true
+  },
+  {
+   "name": "up",
+   "file": "assets/up.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Yellow triangle pointing up.",
+   "transparent": true
+  },
+  {
+   "name": "down",
+   "file": "assets/down.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Yellow triangle pointing down.",
+   "transparent": true
+  },
+  {
+   "name": "i-pause",
+   "file": "assets/i-pause.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Two white bars: pause.",
+   "transparent": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "White triangle pointing left.",
+   "transparent": true
+  },
+  {
+   "name": "i-next",
+   "file": "assets/i-next.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "White triangle pointing right.",
+   "transparent": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Flat yellow coin with a bar in the middle.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Green disc with a white tick.",
+   "transparent": true
+  },
+  {
+   "name": "cross",
+   "file": "assets/cross.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Red disc with a white cross.",
+   "transparent": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Grey padlock.",
+   "transparent": true
+  },
+  {
+   "name": "i-star",
+   "file": "assets/i-star.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Yellow star.",
+   "transparent": true
+  },
+  {
+   "name": "call",
+   "file": "assets/call.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "Round orange button with a white speech bubble holding three dots.",
+   "transparent": true
+  },
+  {
+   "name": "squeeze",
+   "file": "assets/squeeze.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "Round dark button: a narrow white figure from above between two arrows pointing inwards.",
+   "transparent": true
+  },
+  {
+   "name": "ring",
+   "file": "assets/ring.png",
+   "size": [
+    440,
+    440
+   ],
+   "prompt": "Thin white ring, empty.",
+   "transparent": true
+  },
+  {
+   "name": "knob",
+   "file": "assets/knob.png",
+   "size": [
+    220,
+    220
+   ],
+   "prompt": "White disc, half transparent.",
+   "transparent": true
+  },
+  {
+   "name": "pointer",
+   "file": "assets/pointer.png",
+   "size": [
+    220,
+    260
+   ],
+   "prompt": "White pointing hand, one finger up, dark edge.",
+   "transparent": true
+  },
+  {
+   "name": "bubble",
+   "file": "assets/bubble.png",
+   "size": [
+    400,
+    220
+   ],
+   "prompt": "White speech bubble, empty.",
+   "transparent": true
+  },
+  {
+   "name": "wave",
+   "file": "assets/wave.png",
+   "size": [
+    440,
+    440
+   ],
+   "prompt": "Three white arcs spreading to the right.",
+   "transparent": true
+  },
+  {
+   "name": "zzz",
+   "file": "assets/zzz.png",
+   "size": [
+    160,
+    180
+   ],
+   "prompt": "Three slanting blue-violet marks like sleep, growing upwards.",
+   "transparent": true
+  },
+  {
+   "name": "dot",
+   "file": "assets/dot.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "White dot.",
+   "transparent": true
+  },
+  {
+   "name": "spark",
+   "file": "assets/spark.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "Small yellow four-pointed spark.",
+   "transparent": true
+  },
+  {
+   "name": "chip",
+   "file": "assets/chip.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "Small white scrap of paper.",
+   "transparent": true
+  },
+  {
+   "name": "stairs",
+   "file": "assets/stairs.png",
+   "size": [
+    600,
+    480
+   ],
+   "prompt": "A small window onto light stairs going up to the right, dark behind.",
+   "transparent": true
+  },
+  {
+   "name": "run-0",
+   "file": "assets/run-0.png",
+   "size": [
+    180,
+    220
+   ],
+   "prompt": "Small dark figure running to the right, from the side, left leg forward.",
+   "transparent": true
+  },
+  {
+   "name": "run-1",
+   "file": "assets/run-1.png",
+   "size": [
+    180,
+    220
+   ],
+   "prompt": "Small dark figure running to the right, from the side, right leg forward.",
+   "transparent": true,
+   "ref": "run-0",
+   "refUse": "same"
+  },
+  {
+   "name": "beat",
+   "file": "assets/beat.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Thin white ring for timing.",
+   "transparent": true
+  },
+  {
+   "name": "beat-in",
+   "file": "assets/beat-in.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Yellow disc with a white edge.",
+   "transparent": true
+  },
+  {
+   "name": "part-0",
+   "file": "assets/part-0.png",
+   "size": [
+    280,
+    260
+   ],
+   "prompt": "Blue rubber sole with black studs, from the side.",
+   "transparent": true
+  },
+  {
+   "name": "part-1",
+   "file": "assets/part-1.png",
+   "size": [
+    280,
+    260
+   ],
+   "prompt": "Small green rucksack from the front.",
+   "transparent": true
+  },
+  {
+   "name": "part-2",
+   "file": "assets/part-2.png",
+   "size": [
+    280,
+    260
+   ],
+   "prompt": "Orange megaphone pointing right with one sound arc.",
+   "transparent": true
+  },
+  {
+   "name": "part-3",
+   "file": "assets/part-3.png",
+   "size": [
+    280,
+    260
+   ],
+   "prompt": "Wrist watch with a dark strap, one red hand.",
+   "transparent": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "Straight from above into a packed lift: a trolley with boxes, a vase, twins, a sleeper, singers. The sliding door on the left is open onto a pale corridor and people stream out. At the very back stands one person in orange with a thick white outline and an empty yellow sign over the head, saying something."
+  }
+ ]
+}

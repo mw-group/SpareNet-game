@@ -1,0 +1,232 @@
+{
+ "title": "Excuse Me, My Floor",
+ "game": "A small lift from above, full of people. The door opens for two seconds and you want to get out on your floor.",
+ "player": "Edges sideways one stop early, holds the breath, laughs when carried out by the crowd.",
+ "mood": "The awkward silence in which nobody speaks. The more people, the more cloth and small coughs. The arrival should make you sit up; getting out feels like a deep breath; being carried out on the wrong floor is funny, the door closes behind you with great politeness.",
+ "music": [
+  {
+   "name": "hum",
+   "seconds": 60,
+   "what": "Very quiet, friendly and a little bored, like something heard through a ceiling. It must leave room for the arrival sound. Loops without a seam.",
+   "zh": "电梯里淡淡的背景"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "every button",
+   "what": "A lift button is pressed.",
+   "count": 1,
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "Not possible, polite.",
+   "count": 1,
+   "zh": "不行"
+  },
+  {
+   "name": "page",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "A note is stuck on a wall.",
+   "count": 1,
+   "zh": "贴便条"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Small change.",
+   "count": 1,
+   "zh": "零钱"
+  },
+  {
+   "name": "ding",
+   "seconds": 0.6,
+   "often": "every stop",
+   "what": "The lift is about to arrive. Clear, makes you ready.",
+   "count": 1,
+   "zh": "快到站"
+  },
+  {
+   "name": "open",
+   "seconds": 0.6,
+   "often": "every stop",
+   "what": "Two sliding doors open.",
+   "count": 1,
+   "zh": "门开"
+  },
+  {
+   "name": "shut",
+   "seconds": 0.6,
+   "often": "every stop",
+   "what": "Two sliding doors close.",
+   "count": 1,
+   "zh": "门关"
+  },
+  {
+   "name": "call",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "Somebody politely clears the way with a short sound of the voice, no words.",
+   "count": 1,
+   "zh": "喊一声"
+  },
+  {
+   "name": "lady",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "An old lady speaks up warmly, no words.",
+   "count": 1,
+   "zh": "老太太帮腔"
+  },
+  {
+   "name": "aside",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "Several people shuffle half a step aside.",
+   "count": 1,
+   "zh": "众人让开"
+  },
+  {
+   "name": "bump",
+   "seconds": 0.15,
+   "often": "often",
+   "what": "Coat against coat.",
+   "count": 1,
+   "zh": "碰到人"
+  },
+  {
+   "name": "vase",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "A tall vase rocks and comes to rest; everybody holds still.",
+   "count": 1,
+   "zh": "花瓶晃"
+  },
+  {
+   "name": "step",
+   "seconds": 0.2,
+   "often": "once a stop",
+   "what": "Stepping back in.",
+   "count": 1,
+   "zh": "上车"
+  },
+  {
+   "name": "beat",
+   "seconds": 0.15,
+   "often": "often",
+   "what": "A foot meets the stair exactly in time.",
+   "count": 1,
+   "zh": "楼梯踩准"
+  },
+  {
+   "name": "bucket",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "A full water bottle is put down.",
+   "count": 1,
+   "zh": "放水桶"
+  },
+  {
+   "name": "wake",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "Somebody wakes with a start.",
+   "count": 1,
+   "zh": "惊醒"
+  },
+  {
+   "name": "full",
+   "seconds": 0.7,
+   "often": "sometimes",
+   "what": "The lift says it is too heavy.",
+   "count": 1,
+   "zh": "超重铃"
+  },
+  {
+   "name": "bark",
+   "seconds": 0.2,
+   "often": "sometimes",
+   "what": "One small friendly bark.",
+   "count": 1,
+   "zh": "狗叫"
+  },
+  {
+   "name": "sofa",
+   "seconds": 0.8,
+   "often": "once",
+   "what": "Something huge scrapes past.",
+   "count": 1,
+   "zh": "沙发出门"
+  },
+  {
+   "name": "done",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "You are out on your floor, a breath of air.",
+   "count": 1,
+   "zh": "下对了"
+  },
+  {
+   "name": "wrong",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "Carried out on the wrong floor, comical.",
+   "count": 1,
+   "zh": "下错了"
+  },
+  {
+   "name": "missed",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "The door closes in front of your nose.",
+   "count": 1,
+   "zh": "没下成"
+  },
+  {
+   "name": "rush",
+   "seconds": 1,
+   "often": "once a day",
+   "what": "Rush hour starts.",
+   "count": 1,
+   "zh": "下班时间"
+  },
+  {
+   "name": "win",
+   "seconds": 1.2,
+   "often": "once a day",
+   "what": "Everything done before closing.",
+   "count": 1,
+   "zh": "办完了"
+  },
+  {
+   "name": "lost",
+   "seconds": 1,
+   "often": "sometimes",
+   "what": "One trip short, a shrug.",
+   "count": 1,
+   "zh": "差一点"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "New soles, a new bag.",
+   "count": 1,
+   "zh": "买东西"
+  },
+  {
+   "name": "grand",
+   "seconds": 2.5,
+   "often": "once",
+   "what": "Everybody steps aside for you.",
+   "count": 1,
+   "zh": "结局"
+  }
+ ]
+}
