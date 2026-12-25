@@ -1,7 +1,7 @@
 // node --test gen/test.ts
 // The whole path with stand-in models and a stand-in build: nothing here costs money or needs a key.
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -23,11 +23,20 @@ async function world(fake: FakeOptions & { countdownMs?: number } = {}, build?: 
   await seed(db, { demo: true });
   mkdirSync(join(root, '.data'), { recursive: true });
   const studio = mkdtempSync(join(root, '.data', 'gen-test-'));
+  // Creators' own files, kept in memory.
+  const own = new Map<string, Uint8Array>();
   const deps: Deps = { db, devLogin: true, studioFile: async (id, file) => (existsSync(join(studio, id, file)) ? new Uint8Array(readFileSync(join(studio, id, file))) : null),
-    studioTree: async (id) => (existsSync(join(studio, id)) ? (readdirSync(join(studio, id), { recursive: true }) as string[]).filter((f) => statSync(join(studio, id, f)).isFile()).map((f) => ({ path: f.split('\\').join('/'), bytes: statSync(join(studio, id, f)).size })) : []) };
+    studioTree: async (id) => (existsSync(join(studio, id)) ? (readdirSync(join(studio, id), { recursive: true }) as string[]).filter((f) => statSync(join(studio, id, f)).isFile()).map((f) => ({ path: f.split('\\').join('/'), bytes: statSync(join(studio, id, f)).size })) : []),
+    studioPut: async (id, file, bytes) => { mkdirSync(dirname(join(studio, id, file)), { recursive: true }); writeFileSync(join(studio, id, file), bytes); },
+    uploads: { get: async (owner, file) => own.get(owner + '/' + file) ?? null, put: async (owner, file, bytes) => { own.set(owner + '/' + file, bytes); }, drop: async (owner, file) => { own.delete(owner + '/' + file); } } };
   const call = async (method: string, path: string, body?: unknown, cookie?: string) => {
     const res = await handle(new Request('http://site.test' + path, { method, body: body === undefined ? undefined : JSON.stringify(body),
       headers: { ...(body === undefined ? {} : { 'content-type': 'application/json' }), ...(cookie ? { cookie } : {}) } }), deps);
+    return { status: res.status, body: (await res.json()) as any };
+  };
+  /** A request whose body is a file. */
+  const send = async (path: string, bytes: Uint8Array, cookie?: string) => {
+    const res = await handle(new Request('http://site.test' + path, { method: 'POST', body: bytes as BodyInit, headers: { 'content-type': 'application/octet-stream', 'content-length': String(bytes.length), ...(cookie ? { cookie } : {}) } }), deps);
     return { status: res.status, body: (await res.json()) as any };
   };
   const login = async (email: string) => {
@@ -53,7 +62,7 @@ async function world(fake: FakeOptions & { countdownMs?: number } = {}, build?: 
   };
   const job = async (id: number) => (await call('GET', `/api/studio/jobs/${id}`, undefined, creator)).body as { job: any; events: any[] };
   const balance = async () => (await call('GET', '/api/studio/credit', undefined, creator)).body.balanceMicro as number;
-  return { db, call, creator, admin, studio, models, builds, worker, make, job, balance, choice };
+  return { db, call, send, own, creator, admin, studio, models, builds, worker, make, job, balance, choice };
 }
 
 test('a queued job runs without anyone starting it and becomes a playable draft', async () => {
@@ -653,4 +662,70 @@ test('online: the worker reaches the database and the game folders over HTTP, an
   assert.ok(existsSync(join(two.studio, id, 'main.ts')));
   assert.notEqual(live.get(id), before);
   assert.equal((await db.get(`select count(*) as n from game_versions where game_id = ?`, id))!.n, 2);
+});
+
+test('a creator the company allows brings own pictures and sounds, and puts one in place of a sound of a game', async () => {
+  const w = await world();
+  const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, ...new Array(40).fill(1)]);
+  // One second of silence: 16-bit mono at 8000 Hz, 16000 bytes a second.
+  const wav = new Uint8Array(44 + 16000);
+  wav.set([0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0, 0x57, 0x41, 0x56, 0x45]);
+  new DataView(wav.buffer).setUint32(24, 8000, true);
+  new DataView(wav.buffer).setUint32(28, 16000, true);
+  // Off for a new creator.
+  assert.deepEqual((await w.call('GET', '/api/me', undefined, w.creator)).body.user.rights, { upload: false, sell: false });
+  assert.equal((await w.send('/api/studio/assets?kind=image&name=My%20star&mine=1', png, w.creator)).body.error, 'no_upload_right');
+  // The company switches each right for itself, and the switch is written down.
+  assert.equal((await w.call('POST', '/api/admin/creators/dev-nova/rights', { upload: true }, w.creator)).status, 403);
+  assert.equal((await w.call('POST', '/api/admin/creators/dev-nova/rights', {}, w.admin)).body.error, 'nothing');
+  assert.equal((await w.call('POST', '/api/admin/creators/nobody/rights', { upload: true }, w.admin)).body.error, 'no_user');
+  assert.deepEqual((await w.call('POST', '/api/admin/creators/dev-nova/rights', { upload: true }, w.admin)).body, { ok: true, upload: true, sell: false });
+  assert.deepEqual((await w.call('POST', '/api/admin/creators/dev-nova/rights', { sell: true }, w.admin)).body, { ok: true, upload: true, sell: true });
+  assert.deepEqual((await w.call('POST', '/api/admin/creators/dev-nova/rights', { sell: false }, w.admin)).body, { ok: true, upload: true, sell: false });
+  assert.deepEqual((await w.db.all(`select detail from game_audit where action = 'creator_rights' order by id`)).map((r) => r.detail), ['upload on', 'sell on', 'sell off']);
+  assert.deepEqual((await w.call('GET', '/api/me', undefined, w.creator)).body.user.rights, { upload: true, sell: false });
+  const listed = (await w.call('GET', '/api/admin/creators', undefined, w.admin)).body.creators.find((c: any) => c.id === 'dev-nova');
+  assert.deepEqual([listed.can_upload, listed.can_sell], [1, 0]);
+  // What is taken: a PNG picture or a WAV sound, named, and declared as the creator's own.
+  assert.equal((await w.send('/api/studio/assets?kind=image&name=My%20star', png, w.creator)).body.error, 'not_declared');
+  assert.equal((await w.send('/api/studio/assets?kind=image&name=&mine=1', png, w.creator)).body.error, 'no_name');
+  assert.equal((await w.send('/api/studio/assets?kind=data&name=x&mine=1', png, w.creator)).body.error, 'bad_kind');
+  assert.equal((await w.send('/api/studio/assets?kind=image&name=x&mine=1', wav, w.creator)).body.error, 'bad_file');
+  assert.equal((await w.send('/api/studio/assets?kind=sound&name=x&mine=1', png, w.creator)).body.error, 'bad_file');
+  const star = await w.send('/api/studio/assets?kind=image&name=My%20star&mine=1', png, w.creator);
+  const bell = await w.send('/api/studio/assets?kind=sound&name=My%20bell&mine=1', wav, w.creator);
+  assert.deepEqual([star.status, bell.status], [201, 201]);
+  assert.deepEqual([...w.own.keys()].sort(), [`dev-nova/${star.body.id}.png`, `dev-nova/${bell.body.id}.wav`].sort());
+  const mine = (await w.call('GET', '/api/studio/assets', undefined, w.creator)).body;
+  assert.equal(mine.mayUpload, true);
+  assert.deepEqual(mine.assets.filter((a: any) => a.own).map((a: any) => [a.name, a.kind, a.preview, a.used]).sort(), [['My bell', 'sound', true, 0], ['My star', 'image', true, 0]]);
+
+  // In a game: the creator's sound takes the place of one the game has. No model is asked, the game is built again.
+  const made = await w.make();
+  const path = `/api/studio/games/${made.id}/own`;
+  assert.equal((await w.send(`${path}?kind=sound&name=nothing&asset=${bell.body.id}`, new Uint8Array(0), w.creator)).body.error, 'no_asset');
+  assert.equal((await w.send(`${path}?kind=sound&name=catch&asset=${star.body.id}`, new Uint8Array(0), w.creator)).body.error, 'no_file');
+  assert.equal((await w.send(`${path}?kind=sound&name=catch&asset=999999`, new Uint8Array(0), w.creator)).body.error, 'no_file');
+  const calls = w.models.calls.length, builds = w.builds.length;
+  const before = new Uint8Array(readFileSync(join(w.studio, made.id, 'assets', 'sfx', 'catch.wav')));
+  assert.equal((await w.send(`${path}?kind=sound&name=catch&asset=${bell.body.id}`, new Uint8Array(0), w.creator)).status, 201);
+  assert.equal(await w.worker.once(), true);
+  assert.equal(w.models.calls.length, calls);
+  assert.equal(w.builds.length, builds + 1);
+  assert.deepEqual(new Uint8Array(readFileSync(join(w.studio, made.id, 'assets', 'sfx', 'catch.wav'))), wav);
+  const b = (await w.call('GET', `/api/studio/games/${made.id}/board`, undefined, w.creator)).body;
+  assert.equal(b.jobs[b.jobs.length - 1].status, 'done');
+  assert.deepEqual(b.jobs[b.jobs.length - 1].redo, { kind: 'sound', name: 'catch', use: null });
+  // What was there before is an earlier take that can be brought back; the length shown is the file's own.
+  assert.equal(b.old.length, 1);
+  assert.deepEqual(new Uint8Array(readFileSync(join(w.studio, made.id, 'old', b.old[0].file))), before);
+  assert.equal(JSON.parse(readFileSync(join(w.studio, made.id, '.gen', 'assets.json'), 'utf8')).find((a: any) => a.name === 'catch').seconds, 1);
+  // A file a game uses stays; another can be taken away.
+  assert.equal((await w.call('POST', `/api/studio/assets/${bell.body.id}/delete`, {}, w.creator)).body.error, 'asset_in_use');
+  assert.equal((await w.call('POST', `/api/studio/assets/${star.body.id}/delete`, {}, w.creator)).status, 200);
+  assert.deepEqual([...w.own.keys()], [`dev-nova/${bell.body.id}.wav`]);
+  // With the right taken back nothing more comes in.
+  await w.call('POST', '/api/admin/creators/dev-nova/rights', { upload: false }, w.admin);
+  assert.equal((await w.send('/api/studio/assets?kind=image&name=again&mine=1', png, w.creator)).body.error, 'no_upload_right');
+  assert.equal((await w.send(`${path}?kind=sound&name=catch&asset=${bell.body.id}`, new Uint8Array(0), w.creator)).body.error, 'no_upload_right');
 });

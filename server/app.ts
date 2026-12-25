@@ -19,6 +19,14 @@ export interface Deps {
    * there is nothing to do; this wakes it. It must return quickly and may be called when there is no job.
    */
   wake?: () => Promise<void> | void;
+  /** Writes one file into a studio game's folder, where the generation worker finds it on its next run. */
+  studioPut?: (gameId: string, path: string, bytes: Uint8Array) => Promise<void>;
+  /** Where creators' own pictures and sounds are kept: one folder per creator. Without it nothing can be uploaded. */
+  uploads?: {
+    get(owner: string, file: string): Promise<Uint8Array | null>;
+    put(owner: string, file: string, bytes: Uint8Array): Promise<void>;
+    drop(owner: string, file: string): Promise<void>;
+  };
   /** Development only: sign in by e-mail alone, without the account system. Never set in production. */
   devLogin?: boolean;
   /** Two-letter country of the caller, when the platform knows it. */
@@ -146,7 +154,7 @@ const levelOf = (u: { admin_level: string | null }): AdminLevel => (u.admin_leve
 export const adminParts = (level: AdminLevel): string[] =>
   level === 'super' ? [...Object.keys(ADMIN_RIGHTS), 'settings', 'admins', 'log'] : Object.keys(ADMIN_RIGHTS).filter((k) => ADMIN_RIGHTS[k].read.includes(level));
 
-interface User { id: string; email: string; name: string; role: 'player' | 'creator' | 'admin'; admin_level: string | null; banned_at: string | null; birth: string | null; bio: string }
+interface User { id: string; email: string; name: string; role: 'player' | 'creator' | 'admin'; admin_level: string | null; banned_at: string | null; birth: string | null; bio: string; can_upload?: number; can_sell?: number }
 
 /** Age ratings: for everyone, or from 12, 15 or 18 years. */
 export const RATINGS = ['all', '12', '15', '18'];
@@ -255,6 +263,16 @@ const GAME_COLUMNS = `g.*, u.name as creator, u.email as owner_email, (select co
 /** The steps of a first generation, as gen/pipeline.ts names them. */
 const FLOW_PARTS = ['plan', 'art', 'sound', 'code', 'build'];
 /** Where a generation keeps the file of an asset it made: the game and the file in that game's studio folder. */
+/** Limits of a creator's own files. The browser turns other formats into PNG and WAV before it sends them. */
+export const UPLOAD = { imageBytes: 5 * 1024 * 1024, soundBytes: 10 * 1024 * 1024, perCreator: 300 };
+const isPng = (b: Uint8Array) => b.length > 24 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47 && b[4] === 0x0d && b[5] === 0x0a && b[6] === 0x1a && b[7] === 0x0a;
+/** A plain PCM WAV file: RIFF....WAVE with 16-bit samples. Anything else the game engine may not play. */
+const isWav = (b: Uint8Array) => b.length > 44 && b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x41 && b[10] === 0x56 && b[11] === 0x45;
+/** The file of an uploaded asset inside its owner's folder, from its stored path. */
+const fromUpload = (path: string): { owner: string; file: string } | null => {
+  const m = /^uploads\/([\w-]{1,64})\/(\d+\.(?:png|wav))$/.exec(path);
+  return m ? { owner: m[1], file: m[2] } : null;
+};
 const fromStudio = (path: string): { game: string; file: string } | null => {
   const m = /^studio\/([a-z0-9-]+)\/((?:assets\/[a-z0-9_-]+(?:\/[a-z0-9_-]+)*|cover|icon)\.(?:png|wav))$/.exec(path);
   return m ? { game: m[1], file: m[2] } : null;
@@ -276,7 +294,7 @@ function buildProgress(v: unknown): { p: number; s: string } | null {
 }
 function redoOf(step: unknown): { kind: string; name: string; use: number | null } | null {
   if (step === 'redo:texts') return { kind: 'texts', name: 'texts', use: null };
-  const m = /^redo:(image|sound|music|store):([a-z0-9][a-z0-9-]{0,39})(?::use:(\d+))?$/.exec(String(step ?? ''));
+  const m = /^redo:(image|sound|music|store):([a-z0-9][a-z0-9-]{0,39})(?::use:(\d+)|:own)?$/.exec(String(step ?? ''));
   return m ? { kind: m[1], name: m[2], use: m[3] ? Number(m[3]) : null } : null;
 }
 
@@ -381,7 +399,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
 
   const sessionToken = cookie(req, 'mw_session');
   const me = sessionToken
-    ? await db.get<User>(`select u.id, u.email, u.name, u.role, u.admin_level, u.banned_at, u.birth, u.bio from game_sessions s join game_users u on u.id = s.user_id where s.token = ? and s.expires_at > ?`, sessionToken, now)
+    ? await db.get<User>(`select u.id, u.email, u.name, u.role, u.admin_level, u.banned_at, u.birth, u.bio, u.can_upload, u.can_sell from game_sessions s join game_users u on u.id = s.user_id where s.token = ? and s.expires_at > ?`, sessionToken, now)
     : undefined;
   const ip = deps.ip ? deps.ip(req) : req.headers.get('cf-connecting-ip');
   /** Company accounts may be tied to the company's own addresses. With an empty list any address will do. */
@@ -541,7 +559,8 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   if (is('GET', '/api/me')) {
     const site = { devLogin: !!deps.devLogin, accounts: deps.verifyAccount && deps.accounts ? deps.accounts : null };
     if (!user) return json({ user: null, ...site });
-    return json({ user: { id: user.id, email: user.email, name: user.name, role: user.role, level, parts: level ? adminParts(level) : [], bio: user.bio ?? '', birth: user.birth, age: ageOf(user.birth, now), avatar: await avatarOf(user.id), creditMicro: user.role === 'creator' ? await balance(user.id) : 0 }, ...site });
+    return json({ user: { id: user.id, email: user.email, name: user.name, role: user.role, level, parts: level ? adminParts(level) : [], bio: user.bio ?? '', birth: user.birth, age: ageOf(user.birth, now), avatar: await avatarOf(user.id), creditMicro: user.role === 'creator' ? await balance(user.id) : 0,
+      rights: { upload: user.role === 'creator' && Number(user.can_upload) > 0, sell: user.role === 'creator' && Number(user.can_sell) > 0 } }, ...site });
   }
   if (is('POST', '/api/auth/session')) {
     need(deps.verifyAccount, 501, 'no_accounts', 'Account sign-in is not set up on this server.');
@@ -976,6 +995,15 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     await logPrompt(db, { gameId: m[1], userId: u.id, version: n, jobId: Number(job!.id), source: 'creator', step: 'edit', body: ask }, now);
     return json({ ok: true, job: job!.id, version: n }, 201);
   }
+  /** Queues a run that makes one part of a game again; the generation worker reads what to do from the step. */
+  const queueRedo = async (userId: string, id: string, label: string, step: string, prompt: string) => {
+    const n = Number((await db.get(`select coalesce(max(n), 0) as n from game_versions where game_id = ?`, id))!.n) + 1;
+    await db.run(`insert into game_versions(game_id, n, prompt, created_at) values (?, ?, ?, ?)`, id, n, label.slice(0, 2000), now);
+    await db.run(`insert into game_jobs(user_id, game_id, kind, created_at, updated_at) values (?, ?, 'edit', ?, ?)`, userId, id, now, now);
+    const job = await db.get(`select id from game_jobs where game_id = ? order by id desc limit 1`, id);
+    await logPrompt(db, { gameId: id, userId, version: n, jobId: Number(job!.id), source: 'creator', step, body: prompt }, now);
+    return { job: job!.id, version: n };
+  };
   // One picture or sound made again from changed words, or an earlier take of it brought back. It runs as an
   // edit whose request names what to redo; the generation worker reads that name from the request's step.
   if ((m = match('POST', /^\/api\/studio\/games\/([a-z0-9-]+)\/redo$/))) {
@@ -1010,12 +1038,40 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       need(old, 404, 'no_take', 'This earlier take does not exist.');
       prompt = String(old.prompt ?? '');
     }
-    const n = Number((await db.get(`select coalesce(max(n), 0) as n from game_versions where game_id = ?`, id))!.n) + 1;
-    await db.run(`insert into game_versions(game_id, n, prompt, created_at) values (?, ?, ?, ?)`, id, n, `[${kind} ${name}] ${prompt}`.slice(0, 2000), now);
-    await db.run(`insert into game_jobs(user_id, game_id, kind, created_at, updated_at) values (?, ?, 'edit', ?, ?)`, u.id, id, now, now);
-    const job = await db.get(`select id from game_jobs where game_id = ? order by id desc limit 1`, id);
-    await logPrompt(db, { gameId: id, userId: u.id, version: n, jobId: Number(job!.id), source: 'creator', step: texts ? 'redo:texts' : `redo:${kind}:${name}${use === null ? '' : ':use:' + use}`, body: prompt }, now);
-    return json({ ok: true, job: job!.id, version: n }, 201);
+    return json({ ok: true, ...(await queueRedo(u.id, id, `[${kind} ${name}] ${prompt}`, texts ? 'redo:texts' : `redo:${kind}:${name}${use === null ? '' : ':use:' + use}`, prompt)) }, 201);
+  }
+  // A picture or sound of the game is replaced by one of the creator's own files. No model is asked: the file
+  // is put beside the game and the generation worker takes it from there and builds. A body, when there is
+  // one, is the picture already fitted to the size of the one it replaces.
+  if ((m = match('POST', /^\/api\/studio\/games\/([a-z0-9-]+)\/own$/))) {
+    const u = creator();
+    const id = m[1], q = url.searchParams, kind = q.get('kind') ?? '', name = q.get('name') ?? '', assetId = Math.floor(Number(q.get('asset')));
+    need(Number(u.can_upload) > 0, 403, 'no_upload_right', 'Your account may not upload own files yet.');
+    need(deps.uploads && deps.studioPut, 501, 'no_storage', 'File storage is not set up on this server.');
+    need((kind === 'image' || kind === 'sound' || kind === 'music') && /^[a-z0-9][a-z0-9-]{0,39}$/.test(name), 400, 'bad_kind', 'Only a picture or a sound can be replaced.');
+    const g = await db.get(`select status from game_games where id = ? and owner_id = ?`, id, u.id);
+    need(g, 404, 'no_game', 'This game does not exist.');
+    need(!(await db.get(`select 1 as x from game_jobs where game_id = ? and status in ('queued', 'running')`, id)), 409, 'busy', 'Wait until the current run of this game has finished.');
+    need(await balance(u.id) > 0, 402, 'no_credit', 'Your creation credit is used up.');
+    const kept = await deps.studioFile?.(id, '.gen/assets.json');
+    let assets: Row[] = [];
+    try { const v = kept ? JSON.parse(new TextDecoder().decode(kept)) : null; if (Array.isArray(v)) assets = v; } catch { /* no list, no asset */ }
+    need(assets.some((a) => a.kind === kind && a.name === name), 404, 'no_asset', 'This picture or sound is not part of the game.');
+    const a = await db.get(`select id, name, kind, path from game_assets where id = ? and owner_id = ? and source = 'upload'`, assetId, u.id);
+    const at = a ? fromUpload(String(a.path)) : null;
+    need(a && at && a.kind === (kind === 'image' ? 'image' : 'sound'), 404, 'no_file', 'This file does not exist.');
+    let bytes: Uint8Array | null = null;
+    if (kind === 'image' && Number(req.headers.get('content-length') ?? 0) > 0) {
+      need(Number(req.headers.get('content-length')) <= UPLOAD.imageBytes, 413, 'too_large', 'The file is too large.');
+      bytes = new Uint8Array(await req.arrayBuffer());
+      need(bytes.length <= UPLOAD.imageBytes && isPng(bytes), 400, 'bad_file', 'The file is not a PNG picture or a WAV sound.');
+    }
+    bytes ??= await deps.uploads.get(at.owner, at.file);
+    need(bytes, 404, 'no_file', 'This file does not exist.');
+    await deps.studioPut(id, `.gen/own/${kind}-${name}.${kind === 'image' ? 'png' : 'wav'}`, bytes);
+    await db.run(`insert or ignore into game_asset_links(game_id, asset_id) values (?, ?)`, id, a.id);
+    const words = `Own file: ${a.name}`;
+    return json({ ok: true, ...(await queueRedo(u.id, id, `[${kind} ${name}] ${words}`, `redo:${kind}:${name}:own`, words)) }, 201);
   }
   // A first generation that failed is sent again. It stays the same run: the generation worker goes on at the
   // part that failed and uses what the parts before it left behind.
@@ -1145,15 +1201,61 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   }
   if (is('GET', '/api/studio/assets')) {
     const u = creator();
-    const rows = await db.all(`select a.id, a.name, a.kind, a.path, a.bytes, a.created_at, (select count(*) from game_asset_links ga where ga.asset_id = a.id) as used,
+    const rows = await db.all(`select a.id, a.name, a.kind, a.path, a.bytes, a.source, a.created_at, (select count(*) from game_asset_links ga where ga.asset_id = a.id) as used,
       (select g.title from game_games g where g.id = substr(a.path, 8, instr(substr(a.path, 8), '/') - 1)) as game from game_assets a where a.owner_id = ? order by a.id desc`, u.id);
-    // Only what a generation made has a file that can be shown; `game` is the game it was made for.
-    return json({ assets: rows.map(({ path, ...a }) => ({ ...a, game: fromStudio(String(path)) ? a.game ?? '' : '', preview: !!fromStudio(String(path)) })) });
+    // What a generation made and what the creator uploaded have a file that can be shown; `game` is the game a made one was made for.
+    return json({ assets: rows.map(({ path, source, ...a }) => ({ ...a, own: source === 'upload', game: fromStudio(String(path)) ? a.game ?? '' : '', preview: !!(fromStudio(String(path)) || fromUpload(String(path))) })),
+      limits: UPLOAD, mayUpload: Number(u.can_upload) > 0 && !!deps.uploads });
   }
-  // The file of an asset that a generation made, for its owner alone.
+  // A creator's own picture or sound. The body is the file itself: a PNG picture or a WAV sound, which is what
+  // the games use. Only for creators the company has allowed to bring their own files.
+  if (is('POST', '/api/studio/assets')) {
+    const u = creator();
+    need(Number(u.can_upload) > 0, 403, 'no_upload_right', 'Your account may not upload own files yet.');
+    need(deps.uploads, 501, 'no_storage', 'File storage is not set up on this server.');
+    const q = url.searchParams, kind = q.get('kind') ?? '', name = (q.get('name') ?? '').trim().slice(0, 60);
+    need(kind === 'image' || kind === 'sound', 400, 'bad_kind', 'Only a picture or a sound can be uploaded.');
+    need(name.length > 0, 400, 'no_name', 'Give the file a name.');
+    // The creator says the file is theirs to use. Without that nothing is taken.
+    need(q.get('mine') === '1', 400, 'not_declared', 'Confirm that you hold the rights to this file.');
+    const most = kind === 'image' ? UPLOAD.imageBytes : UPLOAD.soundBytes;
+    need(Number(req.headers.get('content-length') ?? 0) <= most, 413, 'too_large', 'The file is too large.');
+    const bytes = new Uint8Array(await req.arrayBuffer());
+    need(bytes.length > 0 && bytes.length <= most, 413, 'too_large', 'The file is too large.');
+    need(kind === 'image' ? isPng(bytes) : isWav(bytes), 400, 'bad_file', 'The file is not a PNG picture or a WAV sound.');
+    const have = Number((await db.get(`select count(*) as n from game_assets where owner_id = ? and source = 'upload'`, u.id))!.n);
+    need(have < UPLOAD.perCreator, 400, 'too_many', `At most ${UPLOAD.perCreator} own files can be kept.`);
+    need(/^[\w-]{1,64}$/.test(u.id), 400, 'bad_owner', 'This account cannot keep files.');
+    await db.run(`insert into game_assets(owner_id, name, kind, path, bytes, source, created_at) values (?, ?, ?, '', ?, 'upload', ?)`, u.id, name, kind, bytes.length, now);
+    const id = Number((await db.get(`select max(id) as id from game_assets where owner_id = ? and source = 'upload' and path = ''`, u.id))!.id);
+    const file = `${id}.${kind === 'image' ? 'png' : 'wav'}`;
+    try { await deps.uploads.put(u.id, file, bytes); }
+    catch (e) { await db.run(`delete from game_assets where id = ?`, id); throw e; }
+    await db.run(`update game_assets set path = ? where id = ?`, `uploads/${u.id}/${file}`, id);
+    await record('asset_upload', String(id), `${kind} ${name} ${bytes.length} bytes`);
+    return json({ ok: true, id }, 201);
+  }
+  // An own file is taken away again, unless a game uses it.
+  if ((m = match('POST', /^\/api\/studio\/assets\/(\d+)\/delete$/))) {
+    const u = creator();
+    const a = await db.get(`select id, path from game_assets where id = ? and owner_id = ? and source = 'upload'`, Number(m[1]), u.id);
+    need(a, 404, 'no_file', 'This file does not exist.');
+    need(!(await db.get(`select 1 as x from game_asset_links where asset_id = ?`, a.id)), 409, 'asset_in_use', 'A game uses this file.');
+    const at = fromUpload(String(a.path));
+    if (at) await deps.uploads?.drop(at.owner, at.file);
+    await db.run(`delete from game_assets where id = ?`, a.id);
+    return json({ ok: true });
+  }
+  // The file of an asset, for its owner alone.
   if ((m = match('GET', /^\/api\/studio\/assets\/(\d+)\/file$/))) {
     const u = creator();
     const a = await db.get(`select path from game_assets where id = ? and owner_id = ?`, Number(m[1]), u.id);
+    const up = a ? fromUpload(String(a.path)) : null;
+    if (up) {
+      const own = up.owner === u.id ? await deps.uploads?.get(up.owner, up.file) : null;
+      need(own, 404, 'no_file', 'This file does not exist.');
+      return new Response(own as BodyInit, { headers: { 'content-type': /\.wav$/.test(up.file) ? 'audio/wav' : 'image/png', 'cache-control': 'private, max-age=60', 'x-content-type-options': 'nosniff' } });
+    }
     const at = a ? fromStudio(String(a.path)) : null;
     const data = at ? await deps.studioFile?.(at.game, at.file) : null;
     need(at && data, 404, 'no_file', 'This file does not exist.');
@@ -1293,7 +1395,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   }
   if (is('GET', '/api/admin/creators')) {
     admin();
-    const creators = await db.all(`select u.id, u.email, u.name, u.created_at, u.banned_at, u.markup_percent,
+    const creators = await db.all(`select u.id, u.email, u.name, u.created_at, u.banned_at, u.markup_percent, u.can_upload, u.can_sell,
       (select count(*) from game_games g where g.owner_id = u.id) as games,
       (select coalesce(sum(delta_micro), 0) from game_credit_ledger c where c.user_id = u.id) as credit_micro,
       (select coalesce(sum(share_micro), 0) from game_earnings_ledger e where e.user_id = u.id and e.source != 'payout') as earned_micro
@@ -1302,6 +1404,20 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     // Operations sees who the creators are, not their money.
     if (level === 'ops') return json({ creators: creators.map((c) => ({ ...c, markup_percent: null, credit_micro: null, earned_micro: null })), invites: invites.map((i) => ({ ...i, credit_micro: null })), markupPercent: null });
     return json({ creators, invites, markupPercent: Number(await setting('markup_percent')) });
+  }
+  // What a creator is allowed: bringing own pictures and sounds, selling in the asset store. Each is switched for itself.
+  if ((m = match('POST', /^\/api\/admin\/creators\/([\w-]{1,64})\/rights$/))) {
+    admin();
+    need(level !== 'finance', 403, 'no_right', 'Your company account may not do this.');
+    const b = await body(req);
+    const had = await db.get(`select can_upload, can_sell from game_users where id = ? and role = 'creator'`, m[1]);
+    need(had, 404, 'no_user', 'This creator does not exist.');
+    need(typeof b.upload === 'boolean' || typeof b.sell === 'boolean', 400, 'nothing', 'Say what to switch.');
+    const upload = typeof b.upload === 'boolean' ? (b.upload ? 1 : 0) : Number(had.can_upload), sell = typeof b.sell === 'boolean' ? (b.sell ? 1 : 0) : Number(had.can_sell);
+    await db.run(`update game_users set can_upload = ?, can_sell = ? where id = ?`, upload, sell, m[1]);
+    const said = [upload !== Number(had.can_upload) ? `upload ${upload ? 'on' : 'off'}` : '', sell !== Number(had.can_sell) ? `sell ${sell ? 'on' : 'off'}` : ''].filter(Boolean).join(', ');
+    if (said) await record('creator_rights', m[1], said);
+    return json({ ok: true, upload: upload === 1, sell: sell === 1 });
   }
   // A creator's own markup: a number of percent, or null to go back to the site's.
   if ((m = match('POST', /^\/api\/admin\/creators\/([\w-]{1,64})\/markup$/))) {

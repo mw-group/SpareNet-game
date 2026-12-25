@@ -214,11 +214,11 @@ export function startWorker(o: WorkerOptions) {
     let outcome: Outcome | null = null, failure: Stop | null = null;
     try {
       // A picture or sound made again is an edit whose request names what to redo, as the site wrote it down.
-      const again = /^redo:(image|sound|music):([a-z0-9][a-z0-9-]{0,39})(?::use:(\d+))?$/.exec(String(asked?.step ?? ''));
+      const again = /^redo:(image|sound|music):([a-z0-9][a-z0-9-]{0,39})(?::use:(\d+)|:(own))?$/.exec(String(asked?.step ?? ''));
       const shop = /^redo:store:(cover|icon)$/.exec(String(asked?.step ?? ''));
       outcome = String(asked?.step ?? '') === 'redo:texts' ? await redoTexts(io)
         : shop ? await redoStore(io, { which: shop[1] as 'cover' | 'icon', prompt: words })
-        : again ? await redo(io, { kind: again[1] as 'image' | 'sound' | 'music', name: again[2], prompt: words, use: again[3] ? Number(again[3]) : undefined })
+        : again ? await redo(io, { kind: again[1] as 'image' | 'sound' | 'music', name: again[2], prompt: words, use: again[3] ? Number(again[3]) : undefined, own: !!again[4] })
         : job.kind === 'edit' ? await edit(io, { ask: words })
         : await generate(io, { idea: words, category: String(game?.category ?? 'casual'), orientation: game?.orientation === 'landscape' ? 'landscape' : 'portrait' }, from);
     } catch (e) {

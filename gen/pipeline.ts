@@ -741,7 +741,7 @@ export async function edit(io: Io, input: { ask: string }): Promise<Outcome> {
  * touched: the program stays as it is and the game is built once more. The take that is replaced is set aside,
  * so the creator can return to it.
  */
-export async function redo(io: Io, input: { kind: Asset['kind']; name: string; prompt: string; use?: number }): Promise<Outcome> {
+export async function redo(io: Io, input: { kind: Asset['kind']; name: string; prompt: string; use?: number; own?: boolean }): Promise<Outcome> {
   const plan = kept<Plan>(io, 'plan.json'), art = kept<Art>(io, 'art.json');
   const assets = kept<Asset[]>(io, 'assets.json') ?? [];
   const asset = assets.find((a) => a.kind === input.kind && a.name === input.name);
@@ -753,10 +753,20 @@ export async function redo(io: Io, input: { kind: Asset['kind']; name: string; p
   const olds = kept<Old[]>(io, 'old.json') ?? [];
   const aside = (k: number) => `${dirname(asset.file)}/${input.name}/${k}.${ext}`;
   const put = (file: string, bytes: Uint8Array) => { mkdirSync(dirname(join(io.dir, 'old', file)), { recursive: true }); writeFileSync(join(io.dir, 'old', file), bytes); };
-  const seconds = () => Number(((readFileSync(at).length - 44) / 44100).toFixed(2));
+  // Generated sounds are 16-bit mono at 22050 Hz, 44100 bytes a second. A creator's file names its own byte rate in its header.
+  const seconds = () => { const b = readFileSync(at), rate = input.own && b.length > 32 ? b.readUInt32LE(28) : 44100; return Number(((b.length - 44) / (rate || 44100)).toFixed(2)); };
   const before = new Uint8Array(readFileSync(at)), beforePrompt = ask.prompt;
 
-  if (input.use !== undefined) {
+  if (input.own) {
+    // The creator's own file, which the site put beside the game, takes the place. What was there is kept as an earlier take.
+    const mine = join(io.dir, '.gen', 'own', `${input.kind}-${input.name}.${ext}`);
+    if (!existsSync(mine)) throw new Stop('service', 'the own file for this picture or sound is not on this machine');
+    const k = Math.max(0, ...olds.filter((o) => o.kind === input.kind && o.name === input.name).map((o) => o.k)) + 1;
+    put(aside(k), before);
+    olds.push({ kind: input.kind, name: input.name, k, prompt: beforePrompt, file: aside(k) });
+    copyFileSync(mine, at);
+    asset.placeholder = false;
+  } else if (input.use !== undefined) {
     // The earlier take and the current one change places.
     const old = olds.find((o) => o.kind === input.kind && o.name === input.name && o.k === input.use);
     if (!old || !existsSync(join(io.dir, 'old', old.file))) throw new Stop('service', 'this earlier take is not on this machine');

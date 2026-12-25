@@ -1,7 +1,7 @@
 // Creator studio: make a game from one sentence, manage games and assets, see credit and earnings.
 
 import {
-  ChartColumn, CreditCard, Eye, EyeOff, FileAudio, FileImage, FileJson, Film, ImagePlus, Music, Search, Send, Sparkles, Upload, Wand2, Workflow, type LucideIcon,
+  ChartColumn, CreditCard, Eye, EyeOff, FileAudio, FileImage, FileJson, Film, ImagePlus, Music, Search, Send, Sparkles, Trash2, Upload, Volume2, Wand2, Workflow, type LucideIcon,
 } from 'lucide-react';
 import { useBoards } from '../store/board';
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
@@ -11,6 +11,7 @@ import { CATEGORIES, STATUS_TONE, categoryName, day, statusName, usd, type Game,
 import { MAX_TAGS, TagPicker, type Tag } from '../tags';
 import { compact, useLang, useT, type Key, type T } from '../i18n';
 import { navigate } from '../router';
+import { UploadModal, hear, ownFile, type Library, type LibraryAsset } from './own';
 import { Button, Card, Cover, Empty, Field, Modal, PageHead, Pager, Pill, Select, Stat, Switch, Table, cx, inputClass, toast, usePaged } from '../ui';
 
 interface Job { id: number; game_id: string; kind: string; status: 'queued' | 'running' | 'done' | 'failed'; step: string | null; error: string | null }
@@ -217,7 +218,7 @@ export function MyGamesPage() {
 
 // ───────── Assets ─────────
 
-interface Asset { id: number; name: string; kind: 'image' | 'sheet' | 'sound' | 'music' | 'data'; bytes: number; created_at: string; used: number; game: string; preview: boolean }
+type Asset = LibraryAsset;
 
 const KIND_ICON: Record<Asset['kind'], LucideIcon> = { image: FileImage, sheet: Film, sound: FileAudio, music: Music, data: FileJson };
 
@@ -231,7 +232,16 @@ function size(bytes: number): string {
 
 export function AssetsPage() {
   const t = useT();
-  const assets = useApi<{ assets: Asset[] }>('/studio/assets');
+  const assets = useApi<Library>('/studio/assets');
+  const [uploading, setUploading] = useState(false);
+  const [dropping, setDropping] = useState<Asset | null>(null);
+  // Bringing own files is a right the company gives to a creator. Without it the button says so.
+  const upload = () => { if (assets.data?.mayUpload) setUploading(true); else toast(t('own.noRight'), true); };
+  const drop = async () => {
+    if (!dropping) return;
+    try { await api(`/studio/assets/${dropping.id}/delete`, {}); toast(t('own.removed')); setDropping(null); assets.reload(); }
+    catch (e) { toast(errorText(e, t), true); }
+  };
   const [kind, setKind] = useState('all');
   const [query, setQuery] = useState('');
   const rows = useMemo(() => (assets.data?.assets ?? []).filter((a) => (kind === 'all' || a.kind === kind) && a.name.toLowerCase().includes(query.toLowerCase())), [assets.data, kind, query]);
@@ -239,7 +249,7 @@ export function AssetsPage() {
   return (
     <>
       <PageHead title={t('common.assetLibrary')} sub={t('studio.oneAssetCanBe')}>
-        <Button onClick={later}><Upload size={17} />{t('studio.upload')}</Button>
+        <Button onClick={upload} data-action="own-upload"><Upload size={17} />{t('studio.upload')}</Button>
         <Button kind="primary" onClick={later}><ImagePlus size={17} />{t('studio.generate2')}</Button>
       </PageHead>
       <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -259,19 +269,30 @@ export function AssetsPage() {
             return (
               <div key={a.id} className="overflow-hidden rounded-2xl border border-line bg-card">
                 <div className="flex aspect-[4/3] items-center justify-center bg-soft">
-                  {a.preview && a.kind === 'image' ? <img src={`/api/studio/assets/${a.id}/file`} alt="" loading="lazy" draggable={false} data-asset-picture className="h-full w-full object-contain p-2" /> : <Icon size={34} className="text-dim" />}
+                  {a.preview && a.kind === 'image' ? <img src={ownFile(a.id)} alt="" loading="lazy" draggable={false} data-asset-picture className="h-full w-full object-contain p-2" />
+                    : a.own ? <button type="button" aria-label={t('board.listen')} onClick={() => hear(a.id, t('board.cannotPlaySound'))} className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-pri-s text-pri hover:bg-pri hover:text-pri-ink"><Volume2 size={22} /></button>
+                    : <Icon size={34} className="text-dim" />}
                 </div>
                 <div className="p-3">
                   <div className="truncate font-medium">{a.name}</div>
                   {a.game && <div className="truncate text-[13px] text-mute">{t('studio.assetFrom', { game: a.game })}</div>}
+                  {a.own && <div className="truncate text-[13px] text-mute" data-own-asset>{t('own.uploadedByMe')}</div>}
                   <div className="mt-1 flex items-center justify-between gap-2 text-[13px] text-dim"><span>{kindName(a.kind, t)} · {size(a.bytes)}</span>
                     <Pill tone={a.used ? 'pri' : 'neutral'}>{t('studio.games', { used: a.used })}</Pill></div>
+                  {a.own && !a.used && <button type="button" className="mt-2 inline-flex items-center gap-1 text-[13px] text-dim hover:text-err" data-action="own-remove" onClick={() => setDropping(a)}><Trash2 size={14} />{t('own.remove')}</button>}
                 </div>
               </div>
             );
           })}
         </div>
       ) : <Empty>{assets.error ? errorText(assets.error, t) : assets.loading ? t('common.loading') : assets.data?.assets.length ? t('studio.noAssetsMatch') : t('studio.noAssetsYetThe')}</Empty>}
+      {uploading && assets.data && <UploadModal limits={assets.data.limits} onClose={() => setUploading(false)} onDone={() => { setUploading(false); assets.reload(); }} />}
+      {dropping && (
+        <Modal title={t('own.removeTitle')} onClose={() => setDropping(null)} onSubmit={() => void drop()}
+          footer={<><Button onClick={() => setDropping(null)}>{t('common.cancel')}</Button><Button kind="primary" type="submit" data-action="own-remove-yes">{t('own.remove')}</Button></>}>
+          <p className="text-dim">{t('own.removeAsk', { name: dropping.name })}</p>
+        </Modal>
+      )}
     </>
   );
 }

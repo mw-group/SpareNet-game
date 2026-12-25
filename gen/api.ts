@@ -88,12 +88,23 @@ export async function genApi(req: Request, path: string, o: GenApi): Promise<Res
 /** What the site needs to show a studio game's files (Deps.studioFile and Deps.studioTree of server/app.ts), read from a store. */
 export function studioFrom(files: Store) {
   const ok = (gameId: string, path = 'x') => ID.test(gameId) && plain(path);
+  const mine = (owner: string, file: string) => /^[\w-]{1,64}$/.test(owner) && /^\d+\.(png|wav)$/.test(file);
   return {
     studioFile: async (gameId: string, path: string) => (ok(gameId, path) ? files.get(`studio/${gameId}/${path}`) : null),
     studioTree: async (gameId: string) => {
       if (!ok(gameId)) return [];
       const prefix = `studio/${gameId}/`;
       return (await files.list(prefix)).map((f) => ({ path: f.path.slice(prefix.length), bytes: f.bytes }));
+    },
+    studioPut: async (gameId: string, path: string, bytes: Uint8Array) => {
+      if (!ok(gameId, path)) throw new Error('bad path');
+      await files.put(`studio/${gameId}/${path}`, bytes);
+    },
+    // Creators' own pictures and sounds: one folder per creator beside the game folders.
+    uploads: {
+      get: async (owner: string, file: string) => (mine(owner, file) ? files.get(`uploads/${owner}/${file}`) : null),
+      put: async (owner: string, file: string, bytes: Uint8Array) => { if (!mine(owner, file)) throw new Error('bad path'); await files.put(`uploads/${owner}/${file}`, bytes); },
+      drop: async (owner: string, file: string) => { if (mine(owner, file)) await files.delete(`uploads/${owner}/${file}`); },
     },
   };
 }

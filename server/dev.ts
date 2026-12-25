@@ -2,7 +2,7 @@
 // site: same address, same port, no second program to start. Used by web/vite.config.ts only.
 
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, type Dirent } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync, type Dirent } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -61,7 +61,21 @@ export async function devApi(file?: string) {
     return (readdirSync(root, { recursive: true, withFileTypes: true }) as Dirent[]).filter((e) => e.isFile())
       .map((e) => { const at = join(e.parentPath, e.name); return { path: relative(root, at).split(sep).join('/'), bytes: statSync(at).size }; });
   };
-  const deps: Deps = { db, devLogin: true, accounts: ACCOUNTS, verifyAccount: supabaseAccounts(ACCOUNTS.url, ACCOUNTS.key), studioFile, studioTree, pay: payments() };
+  const studioPut: Deps['studioPut'] = async (gameId, file, bytes) => {
+    const at = resolve(studio, gameId, file);
+    if (!at.startsWith(studio + sep)) throw new Error('bad path');
+    mkdirSync(dirname(at), { recursive: true });
+    writeFileSync(at, bytes);
+  };
+  // Creators' own pictures and sounds, one folder per creator, beside the studio games.
+  const mine = resolve(here, '..', '.data', 'uploads');
+  const place = (owner: string, file: string) => (/^[\w-]{1,64}$/.test(owner) && /^\d+\.(png|wav)$/.test(file) ? resolve(mine, owner, file) : null);
+  const uploads: Deps['uploads'] = {
+    get: async (owner, file) => { const at = place(owner, file); return at && existsSync(at) ? new Uint8Array(readFileSync(at)) : null; },
+    put: async (owner, file, bytes) => { const at = place(owner, file); if (!at) throw new Error('bad path'); mkdirSync(dirname(at), { recursive: true }); writeFileSync(at, bytes); },
+    drop: async (owner, file) => { const at = place(owner, file); if (at) rmSync(at, { force: true }); },
+  };
+  const deps: Deps = { db, devLogin: true, accounts: ACCOUNTS, verifyAccount: supabaseAccounts(ACCOUNTS.url, ACCOUNTS.key), studioFile, studioTree, studioPut, uploads, pay: payments() };
 
   // A game added to seed.ts shows up at the next request, without starting the development server again.
   const seedFile = resolve(here, 'seed.ts');

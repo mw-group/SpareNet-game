@@ -2,6 +2,7 @@
 
 import { ArrowDown, ArrowUp, Ban, Bot, Check, Copy, Eye, EyeOff, MailPlus, ShieldAlert, ShieldCheck, Star, Tags, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useSession } from '../account';
 import { api, errorText, refreshAll, useApi } from '../api';
 import { CATEGORIES, STATUS_TONE, categoryName, day, statusName, usd, RATINGS, ratingName, type Game, type GameStatus } from '../data';
 import { MAX_TAGS, TagPicker, type Tag } from '../tags';
@@ -247,7 +248,7 @@ export function FeaturedPage() {
 
 // ───────── Creators ─────────
 
-interface Creator { id: string; email: string; name: string; created_at: string; banned_at: string | null; games: number; credit_micro: number | null; earned_micro: number | null; markup_percent: number | null }
+interface Creator { id: string; email: string; name: string; created_at: string; banned_at: string | null; games: number; credit_micro: number | null; earned_micro: number | null; markup_percent: number | null; can_upload: number; can_sell: number }
 interface Invite { code: string; email: string | null; credit_micro: number | null; created_at: string; used_at: string | null }
 
 export function CreatorsPage() {
@@ -269,6 +270,13 @@ export function CreatorsPage() {
       const r = await api<{ code: string }>('/admin/invites', { email: email.trim() });
       setMade(r.code); setEmail(''); setInviting(false); data.reload();
     } catch (e) { toast(errorText(e, t), true); }
+  };
+  // What a creator is allowed is switched by the super admin and by operations, not by finance.
+  const { me } = useSession();
+  const mayAllow = me?.level === 'super' || me?.level === 'ops';
+  const allow = async (p: Creator, what: { upload?: boolean; sell?: boolean }) => {
+    try { await api(`/admin/creators/${p.id}/rights`, what); toast(t('admin.rightsSaved')); data.reload(); }
+    catch (e) { toast(errorText(e, t), true); }
   };
   // One creator's own markup. An empty box with "use the site figure" on goes back to the site's.
   const site = data.data?.markupPercent ?? 0;
@@ -301,7 +309,7 @@ export function CreatorsPage() {
       <Card className="mt-4">
         {list.found.length ? (
           <>
-            <Table head={<tr>{list.th('name', t('common.creator'))}<th>{t('common.status')}</th>{list.th('games', t('admin.games'), true)}{money && <>{list.th('credit', t('admin.creditLeft'), true)}<th className="text-right">{t('admin.markup')}</th>{list.th('earned', t('common.earned'), true)}</>}{list.th('since', t('admin.since'))}<th /></tr>}>
+            <Table head={<tr>{list.th('name', t('common.creator'))}<th>{t('common.status')}</th>{list.th('games', t('admin.games'), true)}{money && <>{list.th('credit', t('admin.creditLeft'), true)}<th className="text-right">{t('admin.markup')}</th>{list.th('earned', t('common.earned'), true)}</>}{mayAllow && <th>{t('admin.rights')}</th>}{list.th('since', t('admin.since'))}<th /></tr>}>
               {paged.rows.map((p) => (
                 <tr key={p.id}>
                   <td><div className="font-medium">{p.name}</div><div className="text-[13px] text-dim">{p.email}</div></td>
@@ -314,6 +322,14 @@ export function CreatorsPage() {
                     </button>
                   </td>
                   <td className="num text-right">{usd(p.earned_micro ?? 0)}</td></>}
+                  {mayAllow && (
+                    <td data-rights={p.id}>
+                      <div className="flex flex-col gap-1.5">
+                        <Switch on={p.can_upload > 0} onChange={(on) => void allow(p, { upload: on })} label={t('admin.rightUpload')} />
+                        <Switch on={p.can_sell > 0} onChange={(on) => void allow(p, { sell: on })} label={t('admin.rightSell')} />
+                      </div>
+                    </td>
+                  )}
                   <td className="num text-dim">{day(p.created_at)}</td>
                   <td>
                     <div className="flex justify-end">

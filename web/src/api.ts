@@ -16,8 +16,9 @@ export async function api<R = unknown>(path: string, body?: unknown, method?: 'G
     res = await fetch('/api' + path, {
       method: method ?? (body === undefined ? 'GET' : 'POST'),
       credentials: 'same-origin',
-      headers: body === undefined ? undefined : { 'content-type': 'application/json' },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      // A file goes as it is; everything else as JSON.
+      headers: body === undefined ? undefined : { 'content-type': body instanceof Blob ? 'application/octet-stream' : 'application/json' },
+      body: body === undefined ? undefined : body instanceof Blob ? body : JSON.stringify(body),
     });
   } catch {
     throw new ApiError(0, 'offline', 'The server cannot be reached.');
@@ -64,6 +65,11 @@ export function errorText(e: unknown, t: T): string {
     case 'texts_unconfirmed': return t('texts.neededFirst');
     case 'no_text': return t('texts.needOne');
     case 'texts_locked': return t('texts.locked');
+    case 'no_upload_right': return t('own.noRight');
+    case 'bad_file': return t('own.cannotRead');
+    case 'too_many': return t('own.tooMany');
+    case 'asset_in_use': return t('own.inUse');
+    case 'not_declared': return t('own.declareFirst');
     case 'bad_amount': return t('api.chooseAnAmount');
     case 'pay_closed': return t('api.payIsClosed');
     case 'pay_failed': return t('api.payFailed');

@@ -17,6 +17,7 @@ import { navigate } from '../router';
 import { useBoards } from '../store/board';
 import { Button, Empty, Meter, Modal, Pill, Select, Switch, cx, inputClass, playUrl, toast } from '../ui';
 import { ERROR_TEXT, eventText, type JobEvent } from './studio';
+import { OwnPicker } from './own';
 import { TextsModal, type BoardTexts, type TextKind } from './texts';
 
 type Texts = Partial<Record<string, string>>;
@@ -235,7 +236,7 @@ function Lines({ run, steps }: { run: Run; steps: string[] }) {
 export function BoardPage({ id }: { id: string }) {
   const t = useT();
   const lang = useLang().lang;
-  const { reload: reloadMe } = useSession();
+  const { reload: reloadMe, me } = useSession();
   const [board, setBoard] = useState<Board | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
   const [turn, setTurn] = useState(0);
@@ -933,6 +934,8 @@ export function BoardPage({ id }: { id: string }) {
               </span>
             </div>
             <p className="mt-1.5 text-xs text-mute">{t(working ? 'board.waitForThisRun' : 'board.redoKeepsOld')}</p>
+
+            {me?.rights?.upload && <OwnPicker gameId={id} kind={kind} name={item.name} current={kind === 'image' ? file(`img/${item.name}.png`) : undefined} disabled={blocked} onUsed={() => { setShown(null); setTurn((n) => n + 1); }} />}
 
             {olds.length > 0 && (
               <div className="mt-5 border-t border-line pt-4" data-old-takes>

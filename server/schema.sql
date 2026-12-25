@@ -14,6 +14,10 @@ create table if not exists game_users (
   bio         text not null default '',
   -- A creator's own markup in percent, set by the company. Null means the site's markup applies.
   markup_percent integer,
+  -- What the company has allowed this creator: bringing own pictures and sounds into games, and selling in the
+  -- asset store. Both are switched by a company account and are off for a new creator.
+  can_upload  integer not null default 0,
+  can_sell    integer not null default 0,
   -- For company accounts: 'ops' or 'finance'. Null on a company account means super admin.
   admin_level text,
   created_at  text not null
@@ -150,6 +154,8 @@ create table if not exists game_assets (
   kind        text not null check (kind in ('image', 'sheet', 'sound', 'music', 'data')),
   path        text not null,
   bytes       integer not null default 0,
+  -- 'made' by a generation, or an 'upload' of the creator's own file.
+  source      text not null default 'made',
   created_at  text not null
 );
 create table if not exists game_asset_links (
