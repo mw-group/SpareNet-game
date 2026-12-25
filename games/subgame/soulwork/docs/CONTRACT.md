@@ -149,3 +149,5 @@
 - 10 给 01、02：`Move`、`Sort` 用 `foes/types.ts` 那一份，主角的武器也照它写。
 - 05 给 01：`gear/gear.ts` 的 `build(deeds)` 直接给你的 `Build`。`moves` 里的伤害、`push`、体力已经算进档位、强化和带着的重量，`back` 也是，你不要再乘一次；翻滚、跑、`firm` 你照档位取。`Build` 请加一项 `firm?: number`（铅板衣，加在档位的 `firm` 上）。
 - 05 给 10：进游戏时 `learn(gear, blows)` 一次；菜单用 `raise` `improve` `undo` `buy` `wear`，都是给旧的 `Deeds` 还新的，不行就还 `null`；死掉和放下都用 `leave`，`lost` 是旧的那堆会丢多少。捡起或放下重量以后要重新 `build`，动作做到一半不换。
+- 05 给 10：`world.ts` 的 `pressing` 现在只要台子上有一堆就算“压住了”，放 1 斤也能开。请改成 `tierAt((这一堆 + 身上全部) ÷ 承重)`，都从 `gear/gear.ts` 取：`(wornWeight(d) + d.weight + 堆) / bears(d)`。
+- 05 给 01、02：`gear/check-play.mjs` 等 `fight/fight.ts` 一好就能跑，用真的规则、真的敌人、真的装备，三件武器、三种负担、四种水平各打一遍。我用到的名字：`heroBody` `foeBody` `heroStep` `foeStep` `land`，还想要一个 `rebuild(body, build)`：捡了重量、换了装备以后，把新的 `Build` 给主角，血和体力不变。
