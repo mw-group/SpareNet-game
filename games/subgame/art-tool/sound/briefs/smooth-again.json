@@ -1,0 +1,144 @@
+{
+ "title": "Smooth Again",
+ "zh": "磨到哪儿，跟到哪儿",
+ "game": "A polishing machine drives on an open rink; skaters drift to the smoothest ice, so polishing leads them.",
+ "player": "Relaxed, a little amused, two minutes at a time, often before going to bed.",
+ "mood": "A warm, busy hall that is never loud. Good ice sounds long and even, rough ice short and dry, so the whole sound is the score.",
+ "music": [
+  {
+   "name": "hall",
+   "seconds": 40,
+   "often": "",
+   "what": "The far murmur of a warm hall full of people, single soft low sounds a long way apart. It lies under the ice sounds and never covers them. Loops without a seam.",
+   "zh": "场馆里远远的人声"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "very often",
+   "what": "A finger on thick paper",
+   "zh": "按纸板"
+  },
+  {
+   "name": "bell",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "The bell of the machine, two friendly strokes",
+   "zh": "车铃两下"
+  },
+  {
+   "name": "bump",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "A soft bump and a slide, nobody is hurt",
+   "zh": "轻轻碰到坐下"
+  },
+  {
+   "name": "sneeze",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "The big machine sneezes because it is nearly out of water",
+   "zh": "大白打喷嚏"
+  },
+  {
+   "name": "fill",
+   "seconds": 2.5,
+   "often": "sometimes",
+   "what": "Hot water runs into a tank",
+   "zh": "加热水"
+  },
+  {
+   "name": "full",
+   "seconds": 0.7,
+   "often": "sometimes",
+   "what": "The tank is full, a small bright answer",
+   "zh": "水满了"
+  },
+  {
+   "name": "door",
+   "seconds": 1,
+   "often": "once a round",
+   "what": "The big door of the hall opens or closes",
+   "zh": "开门关门"
+  },
+  {
+   "name": "win",
+   "seconds": 3,
+   "often": "once a round",
+   "what": "The guests do not want to go home: warm, gladly rising, a little applause",
+   "zh": "大家舍不得走"
+  },
+  {
+   "name": "over",
+   "seconds": 1.9,
+   "often": "once a round",
+   "what": "A bit rough today, never mind",
+   "zh": "今天差一点"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.3,
+   "often": "once a round",
+   "what": "A paper ticket is torn",
+   "zh": "撕票"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.7,
+   "often": "sometimes",
+   "what": "A tool is fitted with a few clicks",
+   "zh": "装上新零件"
+  },
+  {
+   "name": "chalk",
+   "seconds": 0.7,
+   "often": "sometimes",
+   "what": "Chalk draws a long line on ice",
+   "zh": "在冰上画线"
+  },
+  {
+   "name": "murmur",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "Somebody says a few words without words",
+   "zh": "有人嘟囔一句"
+  },
+  {
+   "name": "pair",
+   "seconds": 1.2,
+   "often": "sometimes",
+   "what": "Two people found their quiet path",
+   "zh": "那一对滑上安静的路"
+  },
+  {
+   "name": "glide",
+   "seconds": 6,
+   "often": "all the time, louder when the ice is good",
+   "what": "Blades on good ice: one long even breath. Loops without a seam",
+   "zh": "好冰上长长的滑声"
+  },
+  {
+   "name": "scrape",
+   "seconds": 5,
+   "often": "all the time, louder when the ice is rough",
+   "what": "Blades on rough ice: short dry rustles. Loops without a seam",
+   "zh": "粗冰上沙沙声"
+  },
+  {
+   "name": "hum",
+   "seconds": 4,
+   "often": "all the time",
+   "what": "The low even motor of the machine. Loops without a seam",
+   "zh": "车的低声"
+  },
+  {
+   "name": "cloth",
+   "seconds": 4,
+   "often": "while polishing",
+   "what": "Polishing sounds like a fresh sheet being spread. Loops without a seam",
+   "zh": "磨冰像铺开一块新布"
+  }
+ ]
+}

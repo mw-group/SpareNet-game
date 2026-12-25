@@ -1,0 +1,1457 @@
+{
+ "style": "A travel poster of the nineteen-fifties, screen printed: big flat shapes, no outlines, a second tone laid on as halftone dots, light from the left. Colours only teal, navy, cream, coral, sun yellow and pale aqua. No text.",
+ "items": [
+  {
+   "name": "hall",
+   "file": "assets/img/hall.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "inside of an ice rink hall seen from the stands: arched blue windows and a line of small flags at the top, rows of tiny spectators, in the middle an empty white rink with rounded corners, cream boards and a coral stripe, yellow benches below"
+  },
+  {
+   "name": "poster",
+   "file": "assets/img/poster.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a shining teal ice track winds from navy hills down to the front left; a round cream polishing machine with a friendly face drives on it with its driver, skaters follow behind along the track; the right half is calm"
+  },
+  {
+   "name": "garage",
+   "file": "assets/img/garage.png",
+   "size": [
+    268,
+    292
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small garage with a coral roof and a yellow shutter that shows a big water drop, front view"
+  },
+  {
+   "name": "cake",
+   "file": "assets/img/cake.png",
+   "size": [
+    400,
+    376
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a three-tier birthday cake with three candles, coral, aqua and yellow, on a white plate"
+  },
+  {
+   "name": "song",
+   "file": "assets/img/song.png",
+   "size": [
+    320,
+    340
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of an old rink manager with a navy cap, white moustache and coral tie, kind and dry"
+  },
+  {
+   "name": "car-0",
+   "file": "assets/img/car-0.png",
+   "size": [
+    352,
+    336
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a round cream ice polishing machine with coral skirt, white nose with two eyes and a smile, a driver in a yellow hat, a wide navy brush behind; seen from above at an angle, driving to the east of the picture"
+  },
+  {
+   "name": "car-1",
+   "file": "assets/img/car-1.png",
+   "size": [
+    352,
+    336
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same machine and driver, driving to the east-south-east of the picture"
+  },
+  {
+   "name": "car-2",
+   "file": "assets/img/car-2.png",
+   "size": [
+    352,
+    336
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same machine and driver, driving to the south-east of the picture"
+  },
+  {
+   "name": "car-3",
+   "file": "assets/img/car-3.png",
+   "size": [
+    352,
+    336
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same machine and driver, driving to the south-south-east of the picture"
+  },
+  {
+   "name": "car-4",
+   "file": "assets/img/car-4.png",
+   "size": [
+    352,
+    336
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same machine and driver, driving to the south (towards us) of the picture"
+  },
+  {
+   "name": "car-5",
+   "file": "assets/img/car-5.png",
+   "size": [
+    352,
+    336
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same machine and driver, driving to the south-south-west of the picture"
+  },
+  {
+   "name": "car-6",
+   "file": "assets/img/car-6.png",
+   "size": [
+    352,
+    336
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same machine and driver, driving to the south-west of the picture"
+  },
+  {
+   "name": "car-7",
+   "file": "assets/img/car-7.png",
+   "size": [
+    352,
+    336
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same machine and driver, driving to the west-south-west of the picture"
+  },
+  {
+   "name": "car-8",
+   "file": "assets/img/car-8.png",
+   "size": [
+    352,
+    336
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same machine and driver, driving to the west of the picture"
+  },
+  {
+   "name": "car-9",
+   "file": "assets/img/car-9.png",
+   "size": [
+    352,
+    336
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same machine and driver, driving to the west-north-west of the picture"
+  },
+  {
+   "name": "car-10",
+   "file": "assets/img/car-10.png",
+   "size": [
+    352,
+    336
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same machine and driver, driving to the north-west of the picture"
+  },
+  {
+   "name": "car-11",
+   "file": "assets/img/car-11.png",
+   "size": [
+    352,
+    336
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same machine and driver, driving to the north-north-west of the picture"
+  },
+  {
+   "name": "car-12",
+   "file": "assets/img/car-12.png",
+   "size": [
+    352,
+    336
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same machine and driver, driving to the north (away) of the picture"
+  },
+  {
+   "name": "car-13",
+   "file": "assets/img/car-13.png",
+   "size": [
+    352,
+    336
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same machine and driver, driving to the north-north-east of the picture"
+  },
+  {
+   "name": "car-14",
+   "file": "assets/img/car-14.png",
+   "size": [
+    352,
+    336
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same machine and driver, driving to the north-east of the picture"
+  },
+  {
+   "name": "car-15",
+   "file": "assets/img/car-15.png",
+   "size": [
+    352,
+    336
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same machine and driver, driving to the east-north-east of the picture"
+  },
+  {
+   "name": "g0-front-0",
+   "file": "assets/img/g0-front-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a man in an orange coat and navy bobble hat, seen from the front, standing on ice skates, arms a little out, whole figure"
+  },
+  {
+   "name": "g0-front-1",
+   "file": "assets/img/g0-front-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person, front view, gliding with one leg pushed to the side"
+  },
+  {
+   "name": "g0-side-0",
+   "file": "assets/img/g0-side-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person skating to the right, both feet close"
+  },
+  {
+   "name": "g0-side-1",
+   "file": "assets/img/g0-side-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person skating to the right, rear leg stretched back"
+  },
+  {
+   "name": "g0-back-0",
+   "file": "assets/img/g0-back-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person seen from behind, standing on skates"
+  },
+  {
+   "name": "g0-back-1",
+   "file": "assets/img/g0-back-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person seen from behind, one leg pushed to the side"
+  },
+  {
+   "name": "g0-sit",
+   "file": "assets/img/g0-sit.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person sitting on the ice, legs forward, a little surprised"
+  },
+  {
+   "name": "g1-front-0",
+   "file": "assets/img/g1-front-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a woman in a sand coat, coral hat and teal scarf, seen from the front, standing on ice skates, arms a little out, whole figure"
+  },
+  {
+   "name": "g1-front-1",
+   "file": "assets/img/g1-front-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person, front view, gliding with one leg pushed to the side"
+  },
+  {
+   "name": "g1-side-0",
+   "file": "assets/img/g1-side-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person skating to the right, both feet close"
+  },
+  {
+   "name": "g1-side-1",
+   "file": "assets/img/g1-side-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person skating to the right, rear leg stretched back"
+  },
+  {
+   "name": "g1-back-0",
+   "file": "assets/img/g1-back-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person seen from behind, standing on skates"
+  },
+  {
+   "name": "g1-back-1",
+   "file": "assets/img/g1-back-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person seen from behind, one leg pushed to the side"
+  },
+  {
+   "name": "g1-sit",
+   "file": "assets/img/g1-sit.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person sitting on the ice, legs forward, a little surprised"
+  },
+  {
+   "name": "g2-front-0",
+   "file": "assets/img/g2-front-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a woman in a plum coat and cream hat, seen from the front, standing on ice skates, arms a little out, whole figure"
+  },
+  {
+   "name": "g2-front-1",
+   "file": "assets/img/g2-front-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person, front view, gliding with one leg pushed to the side"
+  },
+  {
+   "name": "g2-side-0",
+   "file": "assets/img/g2-side-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person skating to the right, both feet close"
+  },
+  {
+   "name": "g2-side-1",
+   "file": "assets/img/g2-side-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person skating to the right, rear leg stretched back"
+  },
+  {
+   "name": "g2-back-0",
+   "file": "assets/img/g2-back-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person seen from behind, standing on skates"
+  },
+  {
+   "name": "g2-back-1",
+   "file": "assets/img/g2-back-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person seen from behind, one leg pushed to the side"
+  },
+  {
+   "name": "g2-sit",
+   "file": "assets/img/g2-sit.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person sitting on the ice, legs forward, a little surprised"
+  },
+  {
+   "name": "g3-front-0",
+   "file": "assets/img/g3-front-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a man in a blue-grey coat and plum hat, seen from the front, standing on ice skates, arms a little out, whole figure"
+  },
+  {
+   "name": "g3-front-1",
+   "file": "assets/img/g3-front-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person, front view, gliding with one leg pushed to the side"
+  },
+  {
+   "name": "g3-side-0",
+   "file": "assets/img/g3-side-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person skating to the right, both feet close"
+  },
+  {
+   "name": "g3-side-1",
+   "file": "assets/img/g3-side-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person skating to the right, rear leg stretched back"
+  },
+  {
+   "name": "g3-back-0",
+   "file": "assets/img/g3-back-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person seen from behind, standing on skates"
+  },
+  {
+   "name": "g3-back-1",
+   "file": "assets/img/g3-back-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person seen from behind, one leg pushed to the side"
+  },
+  {
+   "name": "g3-sit",
+   "file": "assets/img/g3-sit.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person sitting on the ice, legs forward, a little surprised"
+  },
+  {
+   "name": "g4-front-0",
+   "file": "assets/img/g4-front-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a man in an olive coat, coral hat and white scarf, seen from the front, standing on ice skates, arms a little out, whole figure"
+  },
+  {
+   "name": "g4-front-1",
+   "file": "assets/img/g4-front-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person, front view, gliding with one leg pushed to the side"
+  },
+  {
+   "name": "g4-side-0",
+   "file": "assets/img/g4-side-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person skating to the right, both feet close"
+  },
+  {
+   "name": "g4-side-1",
+   "file": "assets/img/g4-side-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person skating to the right, rear leg stretched back"
+  },
+  {
+   "name": "g4-back-0",
+   "file": "assets/img/g4-back-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person seen from behind, standing on skates"
+  },
+  {
+   "name": "g4-back-1",
+   "file": "assets/img/g4-back-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person seen from behind, one leg pushed to the side"
+  },
+  {
+   "name": "g4-sit",
+   "file": "assets/img/g4-sit.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person sitting on the ice, legs forward, a little surprised"
+  },
+  {
+   "name": "g5-front-0",
+   "file": "assets/img/g5-front-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a boy in an indigo coat and orange hat, seen from the front, standing on ice skates, arms a little out, whole figure"
+  },
+  {
+   "name": "g5-front-1",
+   "file": "assets/img/g5-front-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person, front view, gliding with one leg pushed to the side"
+  },
+  {
+   "name": "g5-side-0",
+   "file": "assets/img/g5-side-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person skating to the right, both feet close"
+  },
+  {
+   "name": "g5-side-1",
+   "file": "assets/img/g5-side-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person skating to the right, rear leg stretched back"
+  },
+  {
+   "name": "g5-back-0",
+   "file": "assets/img/g5-back-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person seen from behind, standing on skates"
+  },
+  {
+   "name": "g5-back-1",
+   "file": "assets/img/g5-back-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person seen from behind, one leg pushed to the side"
+  },
+  {
+   "name": "g5-sit",
+   "file": "assets/img/g5-sit.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person sitting on the ice, legs forward, a little surprised"
+  },
+  {
+   "name": "kid-front-0",
+   "file": "assets/img/kid-front-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small child in a coral jacket, yellow hat and teal trousers, seen from the front, standing on ice skates, arms a little out, whole figure"
+  },
+  {
+   "name": "kid-front-1",
+   "file": "assets/img/kid-front-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person, front view, gliding with one leg pushed to the side"
+  },
+  {
+   "name": "kid-side-0",
+   "file": "assets/img/kid-side-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person skating to the right, both feet close"
+  },
+  {
+   "name": "kid-side-1",
+   "file": "assets/img/kid-side-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person skating to the right, rear leg stretched back"
+  },
+  {
+   "name": "kid-back-0",
+   "file": "assets/img/kid-back-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person seen from behind, standing on skates"
+  },
+  {
+   "name": "kid-back-1",
+   "file": "assets/img/kid-back-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person seen from behind, one leg pushed to the side"
+  },
+  {
+   "name": "kid-sit",
+   "file": "assets/img/kid-sit.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person sitting on the ice, legs forward, a little surprised"
+  },
+  {
+   "name": "chain-front-0",
+   "file": "assets/img/chain-front-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a teenager in a green jacket and green cap, as five who hold hands, seen from the front, standing on ice skates, arms a little out, whole figure"
+  },
+  {
+   "name": "chain-front-1",
+   "file": "assets/img/chain-front-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person, front view, gliding with one leg pushed to the side"
+  },
+  {
+   "name": "chain-side-0",
+   "file": "assets/img/chain-side-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person skating to the right, both feet close"
+  },
+  {
+   "name": "chain-side-1",
+   "file": "assets/img/chain-side-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person skating to the right, rear leg stretched back"
+  },
+  {
+   "name": "chain-back-0",
+   "file": "assets/img/chain-back-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person seen from behind, standing on skates"
+  },
+  {
+   "name": "chain-back-1",
+   "file": "assets/img/chain-back-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person seen from behind, one leg pushed to the side"
+  },
+  {
+   "name": "chain-sit",
+   "file": "assets/img/chain-sit.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person sitting on the ice, legs forward, a little surprised"
+  },
+  {
+   "name": "spin-front-0",
+   "file": "assets/img/spin-front-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a figure skater in a raspberry dress with a hair bun, white skates, arms up, seen from the front, standing on ice skates, arms a little out, whole figure"
+  },
+  {
+   "name": "spin-front-1",
+   "file": "assets/img/spin-front-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person, front view, gliding with one leg pushed to the side"
+  },
+  {
+   "name": "spin-side-0",
+   "file": "assets/img/spin-side-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person skating to the right, both feet close"
+  },
+  {
+   "name": "spin-side-1",
+   "file": "assets/img/spin-side-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person skating to the right, rear leg stretched back"
+  },
+  {
+   "name": "spin-back-0",
+   "file": "assets/img/spin-back-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person seen from behind, standing on skates"
+  },
+  {
+   "name": "spin-back-1",
+   "file": "assets/img/spin-back-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person seen from behind, one leg pushed to the side"
+  },
+  {
+   "name": "spin-sit",
+   "file": "assets/img/spin-sit.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person sitting on the ice, legs forward, a little surprised"
+  },
+  {
+   "name": "puck-front-0",
+   "file": "assets/img/puck-front-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an ice hockey player in a blue striped jersey with a white helmet and a wooden stick, seen from the front, standing on ice skates, arms a little out, whole figure"
+  },
+  {
+   "name": "puck-front-1",
+   "file": "assets/img/puck-front-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person, front view, gliding with one leg pushed to the side"
+  },
+  {
+   "name": "puck-side-0",
+   "file": "assets/img/puck-side-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person skating to the right, both feet close"
+  },
+  {
+   "name": "puck-side-1",
+   "file": "assets/img/puck-side-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person skating to the right, rear leg stretched back"
+  },
+  {
+   "name": "puck-back-0",
+   "file": "assets/img/puck-back-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person seen from behind, standing on skates"
+  },
+  {
+   "name": "puck-back-1",
+   "file": "assets/img/puck-back-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person seen from behind, one leg pushed to the side"
+  },
+  {
+   "name": "puck-sit",
+   "file": "assets/img/puck-sit.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person sitting on the ice, legs forward, a little surprised"
+  },
+  {
+   "name": "pair-front-0",
+   "file": "assets/img/pair-front-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an elderly person in a deep red coat with a pale hat and scarf, seen from the front, standing on ice skates, arms a little out, whole figure"
+  },
+  {
+   "name": "pair-front-1",
+   "file": "assets/img/pair-front-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person, front view, gliding with one leg pushed to the side"
+  },
+  {
+   "name": "pair-side-0",
+   "file": "assets/img/pair-side-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person skating to the right, both feet close"
+  },
+  {
+   "name": "pair-side-1",
+   "file": "assets/img/pair-side-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person skating to the right, rear leg stretched back"
+  },
+  {
+   "name": "pair-back-0",
+   "file": "assets/img/pair-back-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person seen from behind, standing on skates"
+  },
+  {
+   "name": "pair-back-1",
+   "file": "assets/img/pair-back-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person seen from behind, one leg pushed to the side"
+  },
+  {
+   "name": "pair-sit",
+   "file": "assets/img/pair-sit.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person sitting on the ice, legs forward, a little surprised"
+  },
+  {
+   "name": "old-front-0",
+   "file": "assets/img/old-front-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "the old rink manager in a grey jacket and navy cap, on skates for the first time, seen from the front, standing on ice skates, arms a little out, whole figure"
+  },
+  {
+   "name": "old-front-1",
+   "file": "assets/img/old-front-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person, front view, gliding with one leg pushed to the side"
+  },
+  {
+   "name": "old-side-0",
+   "file": "assets/img/old-side-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person skating to the right, both feet close"
+  },
+  {
+   "name": "old-side-1",
+   "file": "assets/img/old-side-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person skating to the right, rear leg stretched back"
+  },
+  {
+   "name": "old-back-0",
+   "file": "assets/img/old-back-0.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person seen from behind, standing on skates"
+  },
+  {
+   "name": "old-back-1",
+   "file": "assets/img/old-back-1.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person seen from behind, one leg pushed to the side"
+  },
+  {
+   "name": "old-sit",
+   "file": "assets/img/old-sit.png",
+   "size": [
+    232,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person sitting on the ice, legs forward, a little surprised"
+  },
+  {
+   "name": "bell",
+   "file": "assets/img/bell.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a yellow bell"
+  },
+  {
+   "name": "drop",
+   "file": "assets/img/drop.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a water drop"
+  },
+  {
+   "name": "motor",
+   "file": "assets/img/motor.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a coral cog wheel"
+  },
+  {
+   "name": "brush",
+   "file": "assets/img/brush.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a wide brush with yellow bristles"
+  },
+  {
+   "name": "tank",
+   "file": "assets/img/tank.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a teal water tank with a wave"
+  },
+  {
+   "name": "pause",
+   "file": "assets/img/pause.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "two navy upright bars"
+  },
+  {
+   "name": "skate",
+   "file": "assets/img/skate.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one white ice skate with coral laces"
+  },
+  {
+   "name": "coin",
+   "file": "assets/img/coin.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a yellow paper entrance ticket with a star"
+  },
+  {
+   "name": "lock",
+   "file": "assets/img/lock.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a navy padlock"
+  },
+  {
+   "name": "smile",
+   "file": "assets/img/smile.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a round yellow face, smiling"
+  },
+  {
+   "name": "flat",
+   "file": "assets/img/flat.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a round cream face, mouth straight"
+  },
+  {
+   "name": "sad",
+   "file": "assets/img/sad.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a round grey-blue face, mouth down"
+  },
+  {
+   "name": "star",
+   "file": "assets/img/star.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a four-pointed yellow sparkle"
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a white pointing hand, finger up"
+  },
+  {
+   "name": "card1",
+   "file": "assets/img/card1.png",
+   "size": [
+    400,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small poster: one skater under a yellow sun"
+  },
+  {
+   "name": "card2",
+   "file": "assets/img/card2.png",
+   "size": [
+    400,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small poster: a skater in front of a school building"
+  },
+  {
+   "name": "card3",
+   "file": "assets/img/card3.png",
+   "size": [
+    400,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small poster: two small children beside a wall"
+  },
+  {
+   "name": "card4",
+   "file": "assets/img/card4.png",
+   "size": [
+    400,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small poster: a row of green skaters holding hands"
+  },
+  {
+   "name": "card5",
+   "file": "assets/img/card5.png",
+   "size": [
+    400,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small poster: a figure skater with raised arms"
+  },
+  {
+   "name": "card6",
+   "file": "assets/img/card6.png",
+   "size": [
+    400,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small poster: an ice hockey player behind a coral line"
+  },
+  {
+   "name": "card7",
+   "file": "assets/img/card7.png",
+   "size": [
+    400,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small poster: two people in red coats before a big moon"
+  },
+  {
+   "name": "card8",
+   "file": "assets/img/card8.png",
+   "size": [
+    400,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small poster: half the picture lit by a lamp, half dark"
+  },
+  {
+   "name": "card9",
+   "file": "assets/img/card9.png",
+   "size": [
+    400,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small poster: a skater in a sunbeam beside a puddle"
+  },
+  {
+   "name": "card10",
+   "file": "assets/img/card10.png",
+   "size": [
+    400,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small poster: a birthday cake"
+  },
+  {
+   "name": "card11",
+   "file": "assets/img/card11.png",
+   "size": [
+    400,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small poster: full stands and a coral circle on the ice"
+  },
+  {
+   "name": "card12",
+   "file": "assets/img/card12.png",
+   "size": [
+    400,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small poster: fireworks over the polishing machine"
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    1280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "Square cover: the round cream polishing machine with its friendly face and driver, large in front, leaves a shining teal track with cream light streaks across dotted white ice; five very different skaters follow it, navy hills and a pale sun behind."
+  }
+ ]
+}
