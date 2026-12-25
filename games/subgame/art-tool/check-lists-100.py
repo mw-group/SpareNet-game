@@ -37,8 +37,9 @@ console.log(JSON.stringify(out));
 """
 
 
+BATCH = os.environ.get('BATCH', '100')
 def hundred():
-    text = open(os.path.join(GAMES, 'ORDERS-100.md'), encoding='utf8').read()
+    text = open(os.path.join(GAMES, f'ORDERS-{BATCH}.md'), encoding='utf8').read()
     return [(n, i, t) for n, t, i in re.findall(r'(\d{4}) \[([^\]]+)\]\(prompts-100/\d{4}-([\w-]+)\.md\)', text)]
 
 
@@ -201,7 +202,7 @@ def volume_in(code, name):
 
 def write():
     import math, statistics, time
-    who = {i: t for t, _, i, _, _ in load(os.path.join(HERE, 'batch-100.json'))}; order = [i for _, i, _ in hundred()]
+    who = {i: t for t, _, i, _, _ in load(os.path.join(HERE, f'batch-{BATCH}.json'))}; order = [i for _, i, _ in hundred()]
     L = [load(os.path.join(KEEP, i + '.lists.json')) for i in order]; made = [r for r in L if r['code']]
     S = {r['id']: load(os.path.join(KEEP, r['id'] + '.sounds.json')) if os.path.exists(os.path.join(KEEP, r['id'] + '.sounds.json')) else [] for r in made}
     A = [(r, q) for r in made for q in S[r['id']] if not q.get('empty')]; o = []; p = o.append; cell = lambda t: str(t).replace('|', '／').replace('\n', ' ')
@@ -297,7 +298,7 @@ def write():
     stop = {r['id'] for r, _ in run} | {r['id'] for r in form} | {r['id'] for r in no_man + no_brief}
     table(['谁', '哪款', '图', '音乐／音效', '声音文件', 'MB', '封面图', '说明书', '词句（三语各一算一句）', '清单'], [line(r, r['pictures']['count'] or '没有', f"{r['brief']['music']}／{r['brief']['effects']}" if r not in no_brief else '没有', r['sounds'], r['mb'], '有' if r['cover'] else '没有', '有' if r['manual'] else '没有', r['triples'], '要改' if r['id'] in stop else '可以') if r['code'] else line(r, '还没开始', '', '', '', '', '', '', '') for r in L])
     p('## 十、再跑一次'); p(''); p('```'); p('cd games/subgame'); p('python3 art-tool/check-lists-100.py lists [游戏 …]    # 约半分钟'); p('python3 art-tool/check-lists-100.py sounds [游戏 …]   # 全部约两分钟'); p('python3 art-tool/check-lists-100.py write             # 重写这个文件'); p('```')
-    open(at('CHECK-LISTS-100.md'), 'w', encoding='utf8').write('\n'.join(o) + '\n'); print(len(o), 'lines')
+    open(at(f'CHECK-LISTS-{BATCH}.md'), 'w', encoding='utf8').write('\n'.join(o) + '\n'); print(len(o), 'lines')
 
 
 if __name__ == '__main__':

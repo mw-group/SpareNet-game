@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Write games/subgame/play-100.html: the 100 small games with cover, pitch, a link to play and two marks."""
 import glob, html, json, os, re, subprocess
+BATCH = os.environ.get('BATCH', '100')
 here = os.path.dirname(os.path.abspath(__file__)); base = os.path.dirname(here)
 state = subprocess.run(['python3', os.path.join(here, 'batch-100.py')], capture_output=True, text=True).stdout
 pitch, group, cat = {}, {}, ''
@@ -37,5 +38,5 @@ if(marks[id]===m)delete marks[id];else marks[id]=m;localStorage.setItem(K,JSON.s
 document.getElementById('copy').onclick=async e=>{const c=show(),t=v=>c(v).map(a=>a.dataset.name).join('、')||'无'
 const text=`喜欢：${t('yes')}\\n不要：${t('no')}`;const b=document.createElement('textarea');b.value=text;document.body.append(b);b.select();document.execCommand('copy');b.remove();e.target.textContent='已复制，贴给我就行'}
 show()</script></html>'''
-open(os.path.join(base, 'play-100.html'), 'w').write(page)
+open(os.path.join(base, f'play-{BATCH}.html'), 'w').write(page if BATCH == '100' else page.replace("K='play-100'", f"K='play-{BATCH}'").replace('100 款小游戏试玩', '第二批 100 款游戏试玩'))
 print(sum(map(len, cards.values())), 'games;', 'no cover:', missing or 'none', '; no pitch:', [n for v in cards.values() for n in re.findall(r'<small>(\d+)[^<]*</small><p></p>', ''.join(v))])
