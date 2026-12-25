@@ -4,7 +4,8 @@
 // figure.ts    lays the garments on people of every build and puts the layers together (pixels only)
 // fits.ts      how everybody is built, written by people.py
 // wardrobe.ts  garments, stuffs, patterns, dyes, trimmings
-// guests.ts    the twelve guests: words, wishes, parcels
+// guests.ts    what a guest is made of, and how a wish is read from an outfit
+// content/     the twelve guests: words, wishes, parcels, kept by the platform
 // doll.ts      the dressed person as a picture on the screen
 // fit.ts       the fitting room
 // main.ts      the shop door, the talk, the picture, the parcel, the album
@@ -12,11 +13,11 @@
 import { defineGame, type Actor, type Ctx } from '../../../engine/api/core';
 import { Doll, Figure, type Pose } from './doll';
 import { fitScene, helpPage, type FitData } from './fit';
-import { complete, GUESTS, met } from './guests';
+import { complete, met, type Guest } from './guests';
 import { CREAM, GREY, H, INK, L, RED, Sheet, Stage, W } from './kit';
 import { FITTING, IMAGES, LATER } from './look';
 import { hear, MUSIC, SOUNDS } from './sounds';
-import { FUN, openIds, progress, save, startLook, type Picture } from './store';
+import { callers, FUN, progress, save, sent, startLook, type Picture } from './store';
 import { garment, GARMENTS, nameOf, PATTERNS, STUFF_NAMES, type Look } from './wardrobe';
 
 const music = (ctx: Ctx, name: 'shop' | 'out'): void => { if (MUSIC[name]) ctx.audio.music(name, { volume: 0.5, fade: 1 }); };
@@ -24,17 +25,17 @@ const music = (ctx: Ctx, name: 'shop' | 'out'): void => { if (MUSIC[name]) ctx.a
 // ───────── The shop door ─────────
 
 function titleScene(ctx: Ctx): void {
-  const s = new Stage(ctx), p = progress(ctx);
+  const s = new Stage(ctx), p = progress(ctx), next = sent(ctx);
   void ctx.load([...FITTING, 'bg-shop']).then(() => ctx.load(LATER));
   music(ctx, 'shop');
   s.pic('title', 0, 0, L.back);
   s.print(0, 556, s.say('title'), s.lang ? 82 : 58, INK, L.top, 660);
   s.text(0, 462, s.say('subtitle'), 28, INK, L.top, { width: 600 });
-  const guest = GUESTS[p.next], all = !guest;
-  const first = p.next === 0 && !p.now ? 'open' : p.now && p.now.guest === guest?.id ? 'goOn' : 'next';
+  const guest = callers(ctx)[next], all = !guest;
+  const first = next === 0 && !p.now ? 'open' : p.now && p.now.guest === guest?.id ? 'goOn' : 'next';
   if (guest) {
-    s.button(0, -372, 480, 104, s.say(first), L.paper, 'start', () => ctx.goto(first === 'goOn' ? 'fit' : 'talk', first === 'goOn' ? { guest: p.next } : p.next), { look: 'coral', size: 40, first: true });
-    if (p.next || p.now) s.text(0, -302, s.say('guestNo', p.next + 1), 26, INK, L.text);
+    s.button(0, -372, 480, 104, s.say(first), L.paper, 'start', () => ctx.goto(first === 'goOn' ? 'fit' : 'talk', first === 'goOn' ? { guest: next } : next), { look: 'coral', size: 40, first: true });
+    if (next || p.now) s.text(0, -302, s.say('guestNo', next + 1), 26, INK, L.text);
   }
   s.button(all ? 0 : -124, all ? -372 : -486, all ? 480 : 236, all ? 104 : 84, s.say('free'), L.paper, 'free', () => ctx.goto('fit', { free: true }), { look: all ? 'coral' : 'blue', size: all ? 40 : 30, first: all });
   s.button(all ? 0 : 124, -486, all ? 300 : 236, 84, s.say('album'), L.paper, 'album', () => ctx.goto('album'), { size: 30 });
@@ -44,10 +45,10 @@ function titleScene(ctx: Ctx): void {
 // ───────── The talk ─────────
 
 function talkScene(ctx: Ctx, data?: unknown): void {
-  const s = new Stage(ctx), index = data as number, g = GUESTS[index];
+  const s = new Stage(ctx), index = data as number;
   music(ctx, 'shop');
   const wait = s.text(0, 0, s.say('wait'), 34, INK, L.top);
-  void ctx.load(['bg-shop']).then(async () => {
+  void Promise.all([ctx.content.get<Guest>('guests', index), ctx.load(['bg-shop'])]).then(async ([g]) => {
     wait.actor.kill();
     void s.fade([s.pic('bg-shop', 0, 0, L.room)], 0.4);
     hear(ctx, 'lift', { volume: 0.8 });
@@ -94,13 +95,16 @@ function stand(s: Stage, doll: Doll, y: number, high: number, layer: number): { 
 }
 /** How everybody greets from a picture. */
 const POSES: readonly Pose[] = ['both', 'right', 'left', 'right', 'both', 'left', 'right', 'left', 'right', 'both', 'left', 'both'];
-const poseOf = (who: string): Pose => POSES[Math.max(0, GUESTS.findIndex((g) => g.id === who))];
+const poseOf = (ctx: Ctx, who: string): Pose => POSES[Math.max(0, callers(ctx).findIndex((g) => g.id === who))];
 
 function photoScene(ctx: Ctx, data?: unknown): void {
-  const s = new Stage(ctx), d = data as FitData, p = progress(ctx);
-  const index = d.guest ?? 0, g = d.free ? null : GUESTS[index];
+  const s = new Stage(ctx), d = data as FitData;
+  if (d.free) photo(ctx, s, d, null); else void ctx.content.get<Guest>('guests', d.guest ?? 0).then((g) => photo(ctx, s, d, g));
+}
+function photo(ctx: Ctx, s: Stage, d: FitData, g: Guest | null): void {
+  const p = progress(ctx), index = d.guest ?? 0;
   const who = g ? g.id : p.freeWho, look = (g ? p.now?.look ?? p.done[g.id]?.look : p.freeLook) ?? startLook();
-  const places = ['bg-shop', ...GUESTS.map((v) => v.at).filter((a) => a !== 'bg-shop')];
+  const places = ['bg-shop', ...callers(ctx).map((v) => v.at).filter((a) => a !== 'bg-shop')];
   let at = g ? g.at : places.includes(p.freeAt) ? p.freeAt : places[1];
   const knobs = g ? met(g, look).filter(Boolean).length : 0;
   music(ctx, 'out');
@@ -120,18 +124,18 @@ function photoScene(ctx: Ctx, data?: unknown): void {
     model = figure;
     figure.alpha = 0;
     void s.fade([shade], 0.5, 0.15);
-    void s.run(0.5, (k) => { figure.alpha = k; }, 0.15).then(() => figure.greet(poseOf(who)));
+    void s.run(0.5, (k) => { figure.alpha = k; }, 0.15).then(() => figure.greet(poseOf(ctx, who)));
     let bar = new Sheet();
     const before = s.sheet; s.sheet = bar;
     s.button(-282, 640, 128, 58, s.say('back'), L.paper, 'back', () => ctx.goto('fit', d), { size: 25, look: 'cream', back: true });
     if (!g) s.button(268, 640, 156, 58, s.say('place'), L.paper, 'place', () => { at = places[(places.indexOf(at) + 1) % places.length]; save(ctx, (q) => { q.freeAt = at; }); void place(); }, { size: 25, look: 'cream' });
     else s.plate('btn-cream', 0, 640, 400, 58, L.paper), s.print(0, 641, s.t(g.place), 25, INK, L.text, 370);
-    s.button(0, -590, 400, 104, s.say('shoot'), L.paper, 'shoot', () => { bar.kill(); shot(); }, { look: 'coral', size: 34, first: true });
+    s.button(0, -590, 400, 104, s.say('shoot'), L.paper, 'shoot', () => { bar.kill(); void shot(); }, { look: 'coral', size: 34, first: true });
     s.pic('i-camera', -170, -590, L.text, 0.7);
     s.sheet = before;
   });
 
-  const shot = (): void => {
+  const shot = async (): Promise<void> => {
     hear(ctx, 'photo');
     if (model) model.still = true;
     // The white rim of the print closes round the picture, slowly.
@@ -145,12 +149,10 @@ function photoScene(ctx: Ctx, data?: unknown): void {
       s.button(160, -586, 290, 84, s.say('album'), L.paper + 1, 'album', () => ctx.goto('album', 'last'), { size: 29, first: true });
       return;
     }
-    const firstTime = index === p.next;
-    save(ctx, (q) => {
-      q.done[g.id] = { look, knobs: Math.max(knobs, q.done[g.id]?.knobs ?? 0) };
-      q.now = null;
-      if (index === q.next) q.next++;
-    });
+    const before = sent(ctx), verdict = await ctx.content.result('guests', index, { won: true, score: knobs });
+    // The parcel comes when the platform has taken the picture.
+    const firstTime = index === before && verdict.ok;
+    save(ctx, (q) => { q.done[g.id] = { look }; q.now = null; });
     ctx.platform.event('level_end', { level: index + 1, won: true, knobs });
     const body = s.text(0, -412, s.t(g.there[Math.max(0, knobs - 1)]), 33, INK, L.top + 1, { width: 590, top: true, max: 4 });
     // A long letter moves up a little, so that the button stays on the screen.
@@ -171,10 +173,10 @@ function photoScene(ctx: Ctx, data?: unknown): void {
 // ───────── The parcel ─────────
 
 function parcelScene(ctx: Ctx, data?: unknown): void {
-  const s = new Stage(ctx), { index, firstTime } = data as { index: number; firstTime: boolean }, g = GUESTS[index];
-  const last = index === GUESTS.length - 1, gifts = firstTime ? g.gift : [];
+  const s = new Stage(ctx), { index, firstTime } = data as { index: number; firstTime: boolean }, count = ctx.content.count('guests');
   music(ctx, 'shop');
-  void ctx.load(['bg-shop', 'basket', ...FITTING]).then(() => {
+  void Promise.all([ctx.content.get<Guest>('guests', index), ctx.load(['bg-shop', 'basket', ...FITTING])]).then(([g]) => {
+    const last = index === count - 1, gifts = firstTime ? g.gift : [];
     s.pic('bg-shop', 0, 0, L.room);
     hear(ctx, gifts.length ? 'gift' : 'lift', { volume: 0.8 });
     const top = 640;
@@ -204,9 +206,9 @@ function parcelScene(ctx: Ctx, data?: unknown): void {
       const end = s.text(0, y - 6, s.say('finale'), 30, INK, L.text, { width: 580, top: true, max: 7 });
       s.plate('paper', 0, y + 30 - (end.height + 80) / 2, 690, end.height + 80, L.paper);
     }
-    s.button(last || index + 1 < GUESTS.length ? -170 : 0, -594, 310, 92, s.say('album'), L.paper, 'album', () => ctx.goto('album', index), { size: 31 });
-    const more = progress(ctx).next;
-    if (more < GUESTS.length) s.button(170, -594, 310, 92, s.say('next'), L.paper, 'next', () => ctx.goto('talk', more), { look: 'coral', size: 31, first: true });
+    s.button(last || index + 1 < count ? -170 : 0, -594, 310, 92, s.say('album'), L.paper, 'album', () => ctx.goto('album', index), { size: 31 });
+    const more = sent(ctx);
+    if (more < count) s.button(170, -594, 310, 92, s.say('next'), L.paper, 'next', () => ctx.goto('talk', more), { look: 'coral', size: 31, first: true });
     else s.button(170, -594, 310, 92, s.say('free'), L.paper, 'free', () => ctx.goto('fit', { free: true }), { look: 'coral', size: 29, first: true });
     s.button(-282, 640, 128, 58, s.say('back'), L.paper, 'back', () => ctx.goto('title'), { size: 25, look: 'cream', back: true });
   });
@@ -215,14 +217,14 @@ function parcelScene(ctx: Ctx, data?: unknown): void {
 // ───────── The album ─────────
 
 function albumScene(ctx: Ctx, data?: unknown): void {
-  const s = new Stage(ctx), p = progress(ctx);
+  const s = new Stage(ctx), p = progress(ctx), everybody = callers(ctx), known = sent(ctx);
   music(ctx, 'out');
   s.box(0, 0, W + 1400, H + 600, '#dfe7ef', L.back);
   s.button(-282, 640, 128, 58, s.say('back'), L.paper, 'back', () => ctx.goto('title'), { size: 25, look: 'cream', back: true });
   s.print(0, 640, s.say('album'), 38, INK, L.paper, 320);
   type Page = Picture & { guest: number };
   const pages: Page[] = [
-    ...GUESTS.flatMap((g, i) => (p.done[g.id] ? [{ who: g.id, at: g.at, look: p.done[g.id].look as Look, guest: i }] : [])),
+    ...everybody.flatMap((g, i) => (i < known && p.done[g.id] ? [{ who: g.id, at: g.at, look: p.done[g.id].look, guest: i }] : [])),
     ...p.fun.map((f) => ({ ...f, guest: -1 })),
   ].filter((f) => complete(f.look));
   if (!pages.length) {
@@ -244,15 +246,15 @@ function albumScene(ctx: Ctx, data?: unknown): void {
     const all: Actor[] = [s.box(0, y - 4, w + 48, h + 48, '#33405c30', L.thing, 6), s.box(0, y, w + 40, h + 40, '#fffdf6', L.thing + 1, 5)];
     all.push(s.sheet.add(ctx.world.spawn({ x: 0, y, image: f.at, size: { width: w, height: h }, layer: L.person - 1 })));
     const { shade, figure } = stand(s, doll, y - h / 2 + 118, 700, L.person);
-    figure.greet(poseOf(f.who), true);
+    figure.greet(poseOf(ctx, f.who), true);
     all.push(shade);
     void s.run(0.25, (k) => { figure.alpha = k; });
     void s.fade(all, 0.25);
-    const g = GUESTS.find((v) => v.id === f.who)!, info = p.done[f.who];
+    const g = everybody.find((v) => v.id === f.who)!, knobs = f.guest >= 0 ? ctx.content.best('guests', f.guest) : 0;
     s.print(0, -424, f.guest >= 0 ? s.t(g.name) : s.say('forFun'), 32, INK, L.text, 420);
     if (f.guest >= 0) {
       s.text(0, -468, s.t(g.place), 26, GREY, L.text, { width: 560, max: 1 });
-      for (let k = 0; k < 3; k++) s.pic(k < info.knobs ? 'knob' : 'knob-off', 220 + k * 40, -424, L.text, 0.38);
+      for (let k = 0; k < 3; k++) s.pic(k < knobs ? 'knob' : 'knob-off', 220 + k * 40, -424, L.text, 0.38);
       s.button(-93, -540, 178, 76, s.say('again'), L.paper, 'again', () => { save(ctx, (q) => { q.now = null; }); ctx.goto('talk', f.guest); }, { size: 27, look: 'cream' });
     } else s.button(-93, -540, 178, 76, s.say('again'), L.paper, 'again', () => { save(ctx, (q) => { q.freeWho = f.who; q.freeAt = f.at; q.freeLook = f.look; }); ctx.goto('fit', { free: true }); }, { size: 27, look: 'cream' });
     // The print with its white rim, as a file for the player.

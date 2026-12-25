@@ -10,7 +10,8 @@
 import { registerHooks } from 'node:module';
 
 registerHooks({ resolve: (name, context, next) => next(/^\.\.?\/(.*\/)?[\w-]+$/.test(name) ? name + '.ts' : name, context) });
-const { GUESTS, met, complete } = await import('./guests.ts');
+const { met, complete } = await import('./guests.ts');
+const { default: GUESTS } = await import('./content/guests.ts');
 const { anyLook, later, GARMENTS, DYES, STUFF_NAMES, PATTERNS, TRIMS } = await import('./wardrobe.ts');
 
 let seed = 7, faults = 0;

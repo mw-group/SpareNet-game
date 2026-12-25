@@ -1,7 +1,6 @@
 // The Tailor Above the Clouds, the look: every picture with its size on screen.
 // How each one was asked for: list.py, which writes ../art-tool/manifests/cloud-tailor.json.
 import { GARMENTS } from './wardrobe';
-import { GUESTS } from './guests';
 
 /** Pictures by name: width and height on screen. */
 export const SIZES: Record<string, [width: number, height: number]> = {
@@ -10,7 +9,9 @@ export const SIZES: Record<string, [width: number, height: number]> = {
   knob: [90, 90], 'knob-off': [90, 90], basket: [240, 240],
   'i-dice': [110, 110], 'i-camera': [110, 110], 'i-tuck': [110, 110], 'i-none': [110, 110],
 };
-const SCENES = ['bg-shop', 'bg-fit', ...GUESTS.map((g) => g.at).filter((a) => a.startsWith('at-'))];
+/** The guests who have a figure of their own, and the places they go to. */
+const PEOPLE = ['linnet', 'baltasar', 'imara', 'teo', 'halla', 'wen', 'oskar', 'suzu', 'kofi', 'ren', 'priya', 'veshka'];
+const SCENES = ['bg-shop', 'bg-fit', 'at-ridge', 'at-orchard', 'at-concert', 'at-hill', 'at-beach', 'at-glasshouse', 'at-market', 'at-tram', 'at-moon', 'at-kites', 'at-airship'];
 for (const s of SCENES) SIZES[s] = [860, 1584];
 
 /** How much of each edge stays as it is when a picture is stretched, in units of the screen: left, top, right, bottom. */
@@ -27,7 +28,7 @@ export const IMAGES: Record<string, string> = {};
 for (const n of Object.keys(SIZES)) IMAGES[n] = n + '.png';
 for (const m of MASKS) IMAGES[m] = 'wear/' + m + '.png';
 for (const g of GARMENTS) IMAGES['th-' + g.id] = 'thumb/' + g.id + '.png';
-for (const g of GUESTS) IMAGES['who-' + g.id] = 'who/' + g.id + '.png';
+for (const g of PEOPLE) IMAGES['who-' + g] = 'who/' + g + '.png';
 for (const m of MOTIFS) IMAGES['k-' + m] = 'k-' + m + '.png';
 
 export const HAVE = new Set(Object.keys(IMAGES));

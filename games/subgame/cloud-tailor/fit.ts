@@ -2,11 +2,11 @@
 import type { Ctx } from '../../../engine/api/core';
 import type { Place } from './figure';
 import { Doll, Figure } from './doll';
-import { complete, GUESTS, met, type Guest } from './guests';
+import { complete, met, type Guest } from './guests';
 import { CREAM, GREY, H, INK, L, RED, Sheet, Stage, W } from './kit';
 import { FITTING } from './look';
 import { hear, MUSIC } from './sounds';
-import { openIds, progress, save, startLook } from './store';
+import { callers, openIds, progress, save, startLook } from './store';
 import { anyLook, DYES, garment, GARMENTS, MAIN, PATTERNS, STUFF_NAMES, TABS, TRIMS, type Choice, type Look, type T } from './wardrobe';
 
 export interface FitData { guest?: number; free?: boolean }
@@ -40,17 +40,15 @@ export function helpPage(s: Stage, done: () => void = () => undefined): void {
 export function fitScene(ctx: Ctx, data?: unknown): void {
   const s = new Stage(ctx), d = (data ?? {}) as FitData;
   const wait = s.text(0, 0, s.say('wait'), 34, INK, L.top);
-  const ready = ctx.load(FITTING);
-  void ready.then(() => { wait.actor.kill(); room(ctx, s, d); });
+  void Promise.all([d.free ? null : ctx.content.get<Guest>('guests', d.guest ?? 0), ctx.load(FITTING)]).then(([guest]) => { wait.actor.kill(); room(ctx, s, d, guest); });
 }
 
-function room(ctx: Ctx, s: Stage, d: FitData): void {
-  const p = progress(ctx), free = !!d.free;
-  const guest: Guest | null = free ? null : GUESTS[d.guest ?? 0];
+function room(ctx: Ctx, s: Stage, d: FitData, guest: Guest | null): void {
+  const p = progress(ctx), free = !guest, everybody = callers(ctx);
   const have = openIds(ctx, free);
   const open = (id: string): boolean => have.has(id);
   /** What came with the last parcel is marked on the shelf. */
-  const fresh = new Set<string>(!free && d.guest ? GUESTS[d.guest - 1].gift : []);
+  const fresh = new Set<string>(!free && d.guest ? everybody[d.guest - 1].gift : []);
   let who = free ? p.freeWho : guest!.id;
   let look: Look = free ? p.freeLook ?? startLook() : p.now?.guest === guest!.id ? p.now.look : guest!.own;
   look = JSON.parse(JSON.stringify(look)) as Look;
@@ -195,14 +193,14 @@ function room(ctx: Ctx, s: Stage, d: FitData): void {
     if (guest && !got.every(Boolean)) small(330, true, s.say('ask'), 'ask', () => { const i = got.findIndex((v) => !v); if (i >= 0) speak(s.t(guest.wishes[i].hint), false); });
     if (free) {
       small(330, true, s.say('dice'), 'dice', () => { change(anyLook((n) => ctx.random.int(0, n - 1), open), 'wear'); place = look.dress ? 'dress' : 'top'; shelves(); });
-      small(246, true, s.say('person'), 'person', () => { who = GUESTS[(GUESTS.findIndex((g) => g.id === who) + 1) % GUESTS.length].id; label(); void redraw(); });
+      small(246, true, s.say('person'), 'person', () => { who = everybody[(everybody.findIndex((g) => g.id === who) + 1) % everybody.length].id; label(); void redraw(); });
     }
     const all3 = !guest || got.every(Boolean);
     s.button(268, -196, 176, 88, s.say(free ? 'shoot' : 'done'), L.paper, 'done', finish, { look: all3 ? 'coral' : 'blue', size: free ? 28 : 32 });
     s.sheet = b;
   };
   const label = (): void => {
-    const g = GUESTS.find((v) => v.id === who)!;
+    const g = everybody.find((v) => v.id === who)!;
     head.setText(s.t(g.name));
   };
   const finish = (): void => {
