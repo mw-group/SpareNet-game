@@ -1,0 +1,131 @@
+{
+ "en": {
+  "goal": "A group photograph in a small town. You have ten seconds to find a place where your face can be seen. Everybody else is moving, too. Fill twelve pages of the album.",
+  "steps": [
+   "Look at the card at the right: that is how much of your face the camera sees now.",
+   "Step aside, climb a step or crouch until nobody covers you. Tall people cover those behind them.",
+   "After “cheese” he waits up to two and a half seconds. When his thumb goes down, stand still for half a second: whoever moves is blurred.",
+   "A whole face is worth 10 points. A wish, such as standing in the middle, adds up to 5. If everybody shows at least half a face, everybody gets 3.",
+   "Reach the points of the page. If not, the paper is yours anyway and you try again."
+  ],
+  "controls": [
+   {
+    "input": "Drag or tap; A D or arrows; left stick",
+    "does": "Walk"
+   },
+   {
+    "input": "Swipe up or down; W S or arrows; stick",
+    "does": "One step up or down, back row or front row"
+   },
+   {
+    "input": "Crouch button, or keep a finger on yourself; Space; pad X or A",
+    "does": "Crouch"
+   },
+   {
+    "input": "Whistle button; Enter or Q; pad B",
+    "does": "The others stand still earlier, once a photo"
+   },
+   {
+    "input": "Two at one screen: WASD and Space, arrows and M. On a phone: left half and right half. Up to four with pads.",
+    "does": "Play together"
+   },
+   {
+    "input": "Esc; pad Start",
+    "does": "Pause"
+   }
+  ],
+  "tips": [
+   "Learn who is tall. Stand behind the short ones.",
+   "The mechanic moves in the last two seconds.",
+   "The coach goes to the back whenever he can.",
+   "A gap you leave for somebody is often worth more than the middle.",
+   "A free stool stands somewhere in the last photo of a page."
+  ]
+ },
+ "ja": {
+  "goal": "小さな町の集合写真。十秒のうちに、顔が写る場所を見つける。ほかの人も、みんな動いている。十二ページのアルバムをうめよう。",
+  "steps": [
+   "右のカードが、いまカメラから見えているあなたの顔。",
+   "横へ動く、段にのぼる、しゃがむ。だれにもかくれない場所をさがす。背の高い人は、後ろの人をかくす。",
+   "「チーズ」のあと、写真屋さんは二秒半まで待つ。指が下りたら、半秒じっとする。動くとぶれる。",
+   "顔が全部で10点。まんなかに立つなどの願いがかなえば、5点まで。全員が顔を半分以上出せば、みんなに3点。",
+   "ページの点にとどけば次へ。とどかなくても印画紙はもらえて、もう一度撮れる。"
+  ],
+  "controls": [
+   {
+    "input": "なぞる・タップ、A D か矢印、左スティック",
+    "does": "歩く"
+   },
+   {
+    "input": "上下になぞる、W S か矢印、スティック",
+    "does": "段の上り下り、後ろの列と前の列"
+   },
+   {
+    "input": "しゃがむボタンか、自分を押したまま。スペース、パッドのXかA",
+    "does": "しゃがむ"
+   },
+   {
+    "input": "笛のボタン、EnterかQ、パッドのB",
+    "does": "ほかの人が早めに止まる。一枚に一度"
+   },
+   {
+    "input": "一台で二人：WASDとスペース、矢印とM。スマホは画面の左半分と右半分。パッドで四人まで。",
+    "does": "いっしょに遊ぶ"
+   },
+   {
+    "input": "Esc、パッドのStart",
+    "does": "ひと休み"
+   }
+  ],
+  "tips": [
+   "だれの背が高いかをおぼえる。低い人の後ろに立つ。",
+   "修理屋さんは、最後の二秒で動く。",
+   "コーチは、いつも後ろへ行く。",
+   "人にすきまをあけるほうが、まんなかより得なことが多い。",
+   "ページの最後の一枚には、空いた台がひとつある。"
+  ]
+ },
+ "zh": {
+  "goal": "小镇上拍合影。十秒里找一个能露出脸的位置，别人也都在动。把十二页相册贴满。",
+  "steps": [
+   "右边那张卡片，就是相机现在看得见你的脸有多少。",
+   "往旁边挪、上台阶、蹲下，找一个没人挡的地方。高个子会挡住后面的人。",
+   "喊完“茄子”，照相的人还会等零到两秒半。他手指往下压的那半秒别动，谁动谁糊。",
+   "整张脸 10 分。做到小心愿（比如站在正中间）最多再加 5 分。人人都露出半张脸以上，每人加 3 分。",
+   "够了这一页的分就翻下一页。不够也拿得到相纸，再拍一次。"
+  ],
+  "controls": [
+   {
+    "input": "拖动或点一下；A D 或方向键；左摇杆",
+    "does": "走"
+   },
+   {
+    "input": "往上往下划；W S 或方向键；摇杆",
+    "does": "上下台阶，或者站前排后排"
+   },
+   {
+    "input": "蹲的按钮，或按住自己不动；空格；手柄 X 或 A",
+    "does": "蹲下"
+   },
+   {
+    "input": "哨子按钮；回车或 Q；手柄 B",
+    "does": "别人早一点站定，一张照片吹一次"
+   },
+   {
+    "input": "同一台两个人：WASD 和空格，方向键和 M。手机上是左半边、右半边。接手柄可以四个人。",
+    "does": "一起玩"
+   },
+   {
+    "input": "Esc；手柄 Start",
+    "does": "歇一下"
+   }
+  ],
+  "tips": [
+   "记住谁高谁矮，站到矮的人后面。",
+   "修车的最后两秒才动。",
+   "教练有地方退就往后退。",
+   "给别人留条缝，常常比抢正中间划算。",
+   "每一页最后一张，场上有张空凳子。"
+  ]
+ }
+}

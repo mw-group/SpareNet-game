@@ -1,0 +1,42 @@
+{
+ "title-zh": {
+  "from": "zcoolkuaile",
+  "to": "fonts/title-zh.ttf",
+  "files": [
+   "words.ts",
+   "pages.ts"
+  ],
+  "extra": "0123456789+-−/·…“”’'—. ,:;?!%()？：×<‹›「」‹›／→"
+ },
+ "title-ja": {
+  "from": "mochiypop",
+  "to": "fonts/title-ja.ttf",
+  "files": [
+   "words.ts",
+   "pages.ts"
+  ],
+  "extra": "0123456789+-−/·…“”’'—. ,:;?!%()？：×<‹›「」‹›／→"
+ },
+ "body-zh": {
+  "from": "notosanssc",
+  "to": "fonts/body-zh.ttf",
+  "files": [
+   "words.ts",
+   "shoot.ts",
+   "pages.ts"
+  ],
+  "extra": "0123456789+-−/·…“”’'—. ,:;?!%()？：×<‹›「」‹›／→",
+  "weight": 600
+ },
+ "body-ja": {
+  "from": "notosansjp",
+  "to": "fonts/body-ja.ttf",
+  "files": [
+   "words.ts",
+   "shoot.ts",
+   "pages.ts"
+  ],
+  "extra": "0123456789+-−/·…“”’'—. ,:;?!%()？：×<‹›「」‹›／→",
+  "weight": 600
+ }
+}

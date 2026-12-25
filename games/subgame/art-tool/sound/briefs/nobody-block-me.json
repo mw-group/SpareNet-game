@@ -1,0 +1,141 @@
+{
+ "title": "Can Everyone Be Seen?",
+ "game": "A group photograph in a small town. Ten seconds to find a place where the face can be seen, then the shutter.",
+ "player": "Steps aside, climbs steps, crouches, holds still, looks at the finished photograph.",
+ "mood": "Sunny Sunday in a small town, a brass band somewhere, people push each other a little and laugh. Friendly, a bit clumsy, never loud.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 60,
+   "what": "Title and album: easy Sunday walk through town. Loops, must join without a seam.",
+   "zh": "标题和相册"
+  },
+  {
+   "name": "end",
+   "seconds": 60,
+   "what": "The end: the whole town in one photograph, warm. Loops, must join without a seam.",
+   "zh": "结尾"
+  },
+  {
+   "name": "street",
+   "seconds": 12,
+   "what": "Background while the people find their places: a quiet street with voices far away. Loops, must join without a seam. Stops when the photographer says cheese.",
+   "zh": "街上的声音"
+  }
+ ],
+ "effects": [
+  {
+   "name": "step",
+   "seconds": 0.2,
+   "often": "three times a second",
+   "what": "One small shuffling step on stone.",
+   "count": 3,
+   "zh": "小步子"
+  },
+  {
+   "name": "wood",
+   "seconds": 0.25,
+   "often": "every few seconds",
+   "what": "A foot steps up on a wooden step.",
+   "zh": "上台阶"
+  },
+  {
+   "name": "cloth",
+   "seconds": 0.3,
+   "often": "every few seconds",
+   "what": "Somebody crouches, cloth rustles.",
+   "zh": "蹲下"
+  },
+  {
+   "name": "crowd",
+   "seconds": 1.2,
+   "often": "every photograph",
+   "what": "Some people laugh and murmur together.",
+   "zh": "大家笑"
+  },
+  {
+   "name": "murmur",
+   "seconds": 0.4,
+   "often": "every few seconds",
+   "what": "One person says something short, no words to understand.",
+   "zh": "邻居说话"
+  },
+  {
+   "name": "breath",
+   "seconds": 0.8,
+   "often": "every photograph",
+   "what": "Everybody holds the breath.",
+   "zh": "大家屏住气"
+  },
+  {
+   "name": "squeeze",
+   "seconds": 0.3,
+   "often": "every photograph",
+   "what": "A rubber ball is pressed slowly.",
+   "zh": "捏气球"
+  },
+  {
+   "name": "shutter",
+   "seconds": 0.4,
+   "often": "every photograph",
+   "what": "The shutter of an old wooden camera, two dry clicks.",
+   "zh": "快门"
+  },
+  {
+   "name": "paper",
+   "seconds": 0.4,
+   "often": "every photograph",
+   "what": "A photograph is turned over on card.",
+   "zh": "照片翻开"
+  },
+  {
+   "name": "stamp",
+   "seconds": 0.4,
+   "often": "every minute",
+   "what": "A rubber stamp goes down.",
+   "zh": "盖章"
+  },
+  {
+   "name": "ding",
+   "seconds": 0.4,
+   "often": "every photograph",
+   "what": "The wish came true.",
+   "zh": "心愿成了"
+  },
+  {
+   "name": "whistle",
+   "seconds": 0.5,
+   "often": "every photograph",
+   "what": "A short blow of a tin whistle.",
+   "zh": "吹哨子"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.4,
+   "often": "every few minutes",
+   "what": "Something is bought in the camera shop.",
+   "zh": "买东西"
+  },
+  {
+   "name": "glad",
+   "seconds": 0.9,
+   "often": "every page",
+   "what": "A page is full.",
+   "zh": "一页贴满"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A button is pressed.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "seldom",
+   "what": "Not possible.",
+   "zh": "不行"
+  }
+ ]
+}

@@ -1,0 +1,1733 @@
+{
+ "style": "Photo collage of the nineteen seventies: every figure looks cut out of a magazine with scissors, uneven white paper edge, coarse halftone dots, orange, mustard, brown, cream, olive, brick red. Seen straight from the front, friendly and a little clumsy. No writing, no letters or digits.",
+ "items": [
+  {
+   "name": "p_p0_st",
+   "file": "assets/art/p_p0_st.png",
+   "size": [
+    240,
+    651
+   ],
+   "prompt": "Whole figure from the front, the player: brown short hair, freckles, brick red pullover with a mustard band. Stands straight, arms down, face without eyes and mouth (they are laid on top), feet at the bottom edge."
+  },
+  {
+   "name": "p_p0_w0",
+   "file": "assets/art/p_p0_w0.png",
+   "size": [
+    240,
+    651
+   ],
+   "prompt": "The same person steps aside, left foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_p0_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_p0_w1",
+   "file": "assets/art/p_p0_w1.png",
+   "size": [
+    240,
+    651
+   ],
+   "prompt": "The same person steps aside, right foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_p0_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_p0_lo",
+   "file": "assets/art/p_p0_lo.png",
+   "size": [
+    240,
+    423
+   ],
+   "prompt": "The same person crouches, hands on the knees, seen from the front. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_p0_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_p1_st",
+   "file": "assets/art/p_p1_st.png",
+   "size": [
+    240,
+    651
+   ],
+   "prompt": "Whole figure from the front, second player: other hair, olive clothes. Stands straight, arms down, face without eyes and mouth (they are laid on top), feet at the bottom edge.",
+   "ref": "p_p0_st",
+   "refUse": "part"
+  },
+  {
+   "name": "p_p1_w0",
+   "file": "assets/art/p_p1_w0.png",
+   "size": [
+    240,
+    651
+   ],
+   "prompt": "The same person steps aside, left foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_p1_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_p1_w1",
+   "file": "assets/art/p_p1_w1.png",
+   "size": [
+    240,
+    651
+   ],
+   "prompt": "The same person steps aside, right foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_p1_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_p1_lo",
+   "file": "assets/art/p_p1_lo.png",
+   "size": [
+    240,
+    423
+   ],
+   "prompt": "The same person crouches, hands on the knees, seen from the front. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_p1_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_p2_st",
+   "file": "assets/art/p_p2_st.png",
+   "size": [
+    240,
+    651
+   ],
+   "prompt": "Whole figure from the front, third player: other hair, mustard clothes. Stands straight, arms down, face without eyes and mouth (they are laid on top), feet at the bottom edge.",
+   "ref": "p_p0_st",
+   "refUse": "part"
+  },
+  {
+   "name": "p_p2_w0",
+   "file": "assets/art/p_p2_w0.png",
+   "size": [
+    240,
+    651
+   ],
+   "prompt": "The same person steps aside, left foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_p2_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_p2_w1",
+   "file": "assets/art/p_p2_w1.png",
+   "size": [
+    240,
+    651
+   ],
+   "prompt": "The same person steps aside, right foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_p2_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_p2_lo",
+   "file": "assets/art/p_p2_lo.png",
+   "size": [
+    240,
+    423
+   ],
+   "prompt": "The same person crouches, hands on the knees, seen from the front. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_p2_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_p3_st",
+   "file": "assets/art/p_p3_st.png",
+   "size": [
+    240,
+    651
+   ],
+   "prompt": "Whole figure from the front, fourth player: other hair, blue green clothes. Stands straight, arms down, face without eyes and mouth (they are laid on top), feet at the bottom edge.",
+   "ref": "p_p0_st",
+   "refUse": "part"
+  },
+  {
+   "name": "p_p3_w0",
+   "file": "assets/art/p_p3_w0.png",
+   "size": [
+    240,
+    651
+   ],
+   "prompt": "The same person steps aside, left foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_p3_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_p3_w1",
+   "file": "assets/art/p_p3_w1.png",
+   "size": [
+    240,
+    651
+   ],
+   "prompt": "The same person steps aside, right foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_p3_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_p3_lo",
+   "file": "assets/art/p_p3_lo.png",
+   "size": [
+    240,
+    423
+   ],
+   "prompt": "The same person crouches, hands on the knees, seen from the front. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_p3_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_baker_st",
+   "file": "assets/art/p_baker_st.png",
+   "size": [
+    240,
+    614
+   ],
+   "prompt": "Whole figure from the front, Mei the baker: short, round, white bakers hat, brown dress, apron. Stands straight, arms down, face without eyes and mouth (they are laid on top), feet at the bottom edge.",
+   "ref": "p_p0_st",
+   "refUse": "part"
+  },
+  {
+   "name": "p_baker_w0",
+   "file": "assets/art/p_baker_w0.png",
+   "size": [
+    240,
+    614
+   ],
+   "prompt": "The same person steps aside, left foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_baker_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_baker_w1",
+   "file": "assets/art/p_baker_w1.png",
+   "size": [
+    240,
+    614
+   ],
+   "prompt": "The same person steps aside, right foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_baker_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_baker_lo",
+   "file": "assets/art/p_baker_lo.png",
+   "size": [
+    240,
+    401
+   ],
+   "prompt": "The same person crouches, hands on the knees, seen from the front. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_baker_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_milk_st",
+   "file": "assets/art/p_milk_st.png",
+   "size": [
+    240,
+    689
+   ],
+   "prompt": "Whole figure from the front, the milkman: slim, white cap with an orange band, white coat. Stands straight, arms down, face without eyes and mouth (they are laid on top), feet at the bottom edge.",
+   "ref": "p_p0_st",
+   "refUse": "part"
+  },
+  {
+   "name": "p_milk_w0",
+   "file": "assets/art/p_milk_w0.png",
+   "size": [
+    240,
+    689
+   ],
+   "prompt": "The same person steps aside, left foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_milk_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_milk_w1",
+   "file": "assets/art/p_milk_w1.png",
+   "size": [
+    240,
+    689
+   ],
+   "prompt": "The same person steps aside, right foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_milk_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_milk_lo",
+   "file": "assets/art/p_milk_lo.png",
+   "size": [
+    240,
+    447
+   ],
+   "prompt": "The same person crouches, hands on the knees, seen from the front. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_milk_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_barber_st",
+   "file": "assets/art/p_barber_st.png",
+   "size": [
+    240,
+    746
+   ],
+   "prompt": "Whole figure from the front, Mr Gao the barber: very tall, black wavy hair, moustache, striped shirt, bow tie. Stands straight, arms down, face without eyes and mouth (they are laid on top), feet at the bottom edge.",
+   "ref": "p_p0_st",
+   "refUse": "part"
+  },
+  {
+   "name": "p_barber_w0",
+   "file": "assets/art/p_barber_w0.png",
+   "size": [
+    240,
+    746
+   ],
+   "prompt": "The same person steps aside, left foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_barber_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_barber_w1",
+   "file": "assets/art/p_barber_w1.png",
+   "size": [
+    240,
+    746
+   ],
+   "prompt": "The same person steps aside, right foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_barber_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_barber_lo",
+   "file": "assets/art/p_barber_lo.png",
+   "size": [
+    240,
+    482
+   ],
+   "prompt": "The same person crouches, hands on the knees, seen from the front. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_barber_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_pupil_st",
+   "file": "assets/art/p_pupil_st.png",
+   "size": [
+    240,
+    524
+   ],
+   "prompt": "Whole figure from the front, the school child: yellow cap, satchel, green grey clothes. Stands straight, arms down, face without eyes and mouth (they are laid on top), feet at the bottom edge.",
+   "ref": "p_p0_st",
+   "refUse": "part"
+  },
+  {
+   "name": "p_pupil_w0",
+   "file": "assets/art/p_pupil_w0.png",
+   "size": [
+    240,
+    524
+   ],
+   "prompt": "The same person steps aside, left foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_pupil_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_pupil_w1",
+   "file": "assets/art/p_pupil_w1.png",
+   "size": [
+    240,
+    524
+   ],
+   "prompt": "The same person steps aside, right foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_pupil_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_pupil_lo",
+   "file": "assets/art/p_pupil_lo.png",
+   "size": [
+    240,
+    344
+   ],
+   "prompt": "The same person crouches, hands on the knees, seen from the front. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_pupil_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_music_st",
+   "file": "assets/art/p_music_st.png",
+   "size": [
+    240,
+    651
+   ],
+   "prompt": "Whole figure from the front, the music teacher: long hair, round glasses, long olive dress, necklace. Stands straight, arms down, face without eyes and mouth (they are laid on top), feet at the bottom edge.",
+   "ref": "p_p0_st",
+   "refUse": "part"
+  },
+  {
+   "name": "p_music_w0",
+   "file": "assets/art/p_music_w0.png",
+   "size": [
+    240,
+    651
+   ],
+   "prompt": "The same person steps aside, left foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_music_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_music_w1",
+   "file": "assets/art/p_music_w1.png",
+   "size": [
+    240,
+    651
+   ],
+   "prompt": "The same person steps aside, right foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_music_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_music_lo",
+   "file": "assets/art/p_music_lo.png",
+   "size": [
+    240,
+    423
+   ],
+   "prompt": "The same person crouches, hands on the knees, seen from the front. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_music_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_repair_st",
+   "file": "assets/art/p_repair_st.png",
+   "size": [
+    240,
+    708
+   ],
+   "prompt": "Whole figure from the front, the mechanic: green cap, brown overalls. Stands straight, arms down, face without eyes and mouth (they are laid on top), feet at the bottom edge.",
+   "ref": "p_p0_st",
+   "refUse": "part"
+  },
+  {
+   "name": "p_repair_w0",
+   "file": "assets/art/p_repair_w0.png",
+   "size": [
+    240,
+    708
+   ],
+   "prompt": "The same person steps aside, left foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_repair_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_repair_w1",
+   "file": "assets/art/p_repair_w1.png",
+   "size": [
+    240,
+    708
+   ],
+   "prompt": "The same person steps aside, right foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_repair_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_repair_lo",
+   "file": "assets/art/p_repair_lo.png",
+   "size": [
+    240,
+    458
+   ],
+   "prompt": "The same person crouches, hands on the knees, seen from the front. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_repair_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_girl_st",
+   "file": "assets/art/p_girl_st.png",
+   "size": [
+    240,
+    464
+   ],
+   "prompt": "Whole figure from the front, the smallest girl: two bunches of hair, orange dress with dots. Stands straight, arms down, face without eyes and mouth (they are laid on top), feet at the bottom edge.",
+   "ref": "p_p0_st",
+   "refUse": "part"
+  },
+  {
+   "name": "p_girl_w0",
+   "file": "assets/art/p_girl_w0.png",
+   "size": [
+    240,
+    464
+   ],
+   "prompt": "The same person steps aside, left foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_girl_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_girl_w1",
+   "file": "assets/art/p_girl_w1.png",
+   "size": [
+    240,
+    464
+   ],
+   "prompt": "The same person steps aside, right foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_girl_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_girl_lo",
+   "file": "assets/art/p_girl_lo.png",
+   "size": [
+    240,
+    308
+   ],
+   "prompt": "The same person crouches, hands on the knees, seen from the front. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_girl_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_coach_st",
+   "file": "assets/art/p_coach_st.png",
+   "size": [
+    240,
+    746
+   ],
+   "prompt": "Whole figure from the front, the coach: tallest of all, white headband, brown track suit, whistle on a cord. Stands straight, arms down, face without eyes and mouth (they are laid on top), feet at the bottom edge.",
+   "ref": "p_p0_st",
+   "refUse": "part"
+  },
+  {
+   "name": "p_coach_w0",
+   "file": "assets/art/p_coach_w0.png",
+   "size": [
+    240,
+    746
+   ],
+   "prompt": "The same person steps aside, left foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_coach_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_coach_w1",
+   "file": "assets/art/p_coach_w1.png",
+   "size": [
+    240,
+    746
+   ],
+   "prompt": "The same person steps aside, right foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_coach_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_coach_lo",
+   "file": "assets/art/p_coach_lo.png",
+   "size": [
+    240,
+    482
+   ],
+   "prompt": "The same person crouches, hands on the knees, seen from the front. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_coach_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_gran_st",
+   "file": "assets/art/p_gran_st.png",
+   "size": [
+    240,
+    671
+   ],
+   "prompt": "Whole figure from the front, grandmother: white knot of hair, shawl. Stands straight, arms down, face without eyes and mouth (they are laid on top), feet at the bottom edge.",
+   "ref": "p_p0_st",
+   "refUse": "part"
+  },
+  {
+   "name": "p_gran_w0",
+   "file": "assets/art/p_gran_w0.png",
+   "size": [
+    240,
+    671
+   ],
+   "prompt": "The same person steps aside, left foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_gran_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_gran_w1",
+   "file": "assets/art/p_gran_w1.png",
+   "size": [
+    240,
+    671
+   ],
+   "prompt": "The same person steps aside, right foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_gran_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_gran_lo",
+   "file": "assets/art/p_gran_lo.png",
+   "size": [
+    240,
+    435
+   ],
+   "prompt": "The same person crouches, hands on the knees, seen from the front. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_gran_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_books_st",
+   "file": "assets/art/p_books_st.png",
+   "size": [
+    240,
+    633
+   ],
+   "prompt": "Whole figure from the front, the bookseller: glasses, cardigan, a book. Stands straight, arms down, face without eyes and mouth (they are laid on top), feet at the bottom edge.",
+   "ref": "p_p0_st",
+   "refUse": "part"
+  },
+  {
+   "name": "p_books_w0",
+   "file": "assets/art/p_books_w0.png",
+   "size": [
+    240,
+    633
+   ],
+   "prompt": "The same person steps aside, left foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_books_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_books_w1",
+   "file": "assets/art/p_books_w1.png",
+   "size": [
+    240,
+    633
+   ],
+   "prompt": "The same person steps aside, right foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_books_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_books_lo",
+   "file": "assets/art/p_books_lo.png",
+   "size": [
+    240,
+    411
+   ],
+   "prompt": "The same person crouches, hands on the knees, seen from the front. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_books_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_keeper_st",
+   "file": "assets/art/p_keeper_st.png",
+   "size": [
+    240,
+    596
+   ],
+   "prompt": "Whole figure from the front, the old lighthouse keeper: cap, white beard, dark coat. Stands straight, arms down, face without eyes and mouth (they are laid on top), feet at the bottom edge.",
+   "ref": "p_p0_st",
+   "refUse": "part"
+  },
+  {
+   "name": "p_keeper_w0",
+   "file": "assets/art/p_keeper_w0.png",
+   "size": [
+    240,
+    596
+   ],
+   "prompt": "The same person steps aside, left foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_keeper_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_keeper_w1",
+   "file": "assets/art/p_keeper_w1.png",
+   "size": [
+    240,
+    596
+   ],
+   "prompt": "The same person steps aside, right foot out. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_keeper_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_keeper_lo",
+   "file": "assets/art/p_keeper_lo.png",
+   "size": [
+    240,
+    389
+   ],
+   "prompt": "The same person crouches, hands on the knees, seen from the front. Face without eyes and mouth, feet at the bottom edge.",
+   "ref": "p_keeper_st",
+   "refUse": "same"
+  },
+  {
+   "name": "f_smile",
+   "file": "assets/art/f_smile.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Only eyes, brows and mouth on nothing, to be laid on a face: smile."
+  },
+  {
+   "name": "f_open",
+   "file": "assets/art/f_open.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Only eyes, brows and mouth on nothing, to be laid on a face: big open laugh.",
+   "ref": "f_smile",
+   "refUse": "part"
+  },
+  {
+   "name": "f_shut",
+   "file": "assets/art/f_shut.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Only eyes, brows and mouth on nothing, to be laid on a face: eyes just closed.",
+   "ref": "f_smile",
+   "refUse": "part"
+  },
+  {
+   "name": "f_oh",
+   "file": "assets/art/f_oh.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Only eyes, brows and mouth on nothing, to be laid on a face: surprised round mouth.",
+   "ref": "f_smile",
+   "refUse": "part"
+  },
+  {
+   "name": "f_grump",
+   "file": "assets/art/f_grump.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Only eyes, brows and mouth on nothing, to be laid on a face: a little cross.",
+   "ref": "f_smile",
+   "refUse": "part"
+  },
+  {
+   "name": "f_wink",
+   "file": "assets/art/f_wink.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Only eyes, brows and mouth on nothing, to be laid on a face: one eye closed.",
+   "ref": "f_smile",
+   "refUse": "part"
+  },
+  {
+   "name": "f_peek",
+   "file": "assets/art/f_peek.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Only eyes, brows and mouth on nothing, to be laid on a face: eyes look to the side.",
+   "ref": "f_smile",
+   "refUse": "part"
+  },
+  {
+   "name": "glasses",
+   "file": "assets/art/glasses.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A pair of round glasses, frame only, seen from the front."
+  },
+  {
+   "name": "h_p0",
+   "file": "assets/art/h_p0.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round picture with yellow rays: the head of the same person, smiling.",
+   "ref": "p_p0_st",
+   "refUse": "same"
+  },
+  {
+   "name": "h_p1",
+   "file": "assets/art/h_p1.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round picture with yellow rays: the head of the same person, smiling.",
+   "ref": "p_p1_st",
+   "refUse": "same"
+  },
+  {
+   "name": "h_p2",
+   "file": "assets/art/h_p2.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round picture with yellow rays: the head of the same person, smiling.",
+   "ref": "p_p2_st",
+   "refUse": "same"
+  },
+  {
+   "name": "h_p3",
+   "file": "assets/art/h_p3.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round picture with yellow rays: the head of the same person, smiling.",
+   "ref": "p_p3_st",
+   "refUse": "same"
+  },
+  {
+   "name": "h_baker",
+   "file": "assets/art/h_baker.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round picture with yellow rays: the head of the same person, smiling.",
+   "ref": "p_baker_st",
+   "refUse": "same"
+  },
+  {
+   "name": "h_milk",
+   "file": "assets/art/h_milk.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round picture with yellow rays: the head of the same person, smiling.",
+   "ref": "p_milk_st",
+   "refUse": "same"
+  },
+  {
+   "name": "h_barber",
+   "file": "assets/art/h_barber.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round picture with yellow rays: the head of the same person, smiling.",
+   "ref": "p_barber_st",
+   "refUse": "same"
+  },
+  {
+   "name": "h_pupil",
+   "file": "assets/art/h_pupil.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round picture with yellow rays: the head of the same person, smiling.",
+   "ref": "p_pupil_st",
+   "refUse": "same"
+  },
+  {
+   "name": "h_music",
+   "file": "assets/art/h_music.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round picture with yellow rays: the head of the same person, smiling.",
+   "ref": "p_music_st",
+   "refUse": "same"
+  },
+  {
+   "name": "h_repair",
+   "file": "assets/art/h_repair.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round picture with yellow rays: the head of the same person, smiling.",
+   "ref": "p_repair_st",
+   "refUse": "same"
+  },
+  {
+   "name": "h_girl",
+   "file": "assets/art/h_girl.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round picture with yellow rays: the head of the same person, smiling.",
+   "ref": "p_girl_st",
+   "refUse": "same"
+  },
+  {
+   "name": "h_coach",
+   "file": "assets/art/h_coach.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round picture with yellow rays: the head of the same person, smiling.",
+   "ref": "p_coach_st",
+   "refUse": "same"
+  },
+  {
+   "name": "h_gran",
+   "file": "assets/art/h_gran.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round picture with yellow rays: the head of the same person, smiling.",
+   "ref": "p_gran_st",
+   "refUse": "same"
+  },
+  {
+   "name": "h_books",
+   "file": "assets/art/h_books.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round picture with yellow rays: the head of the same person, smiling.",
+   "ref": "p_books_st",
+   "refUse": "same"
+  },
+  {
+   "name": "h_keeper",
+   "file": "assets/art/h_keeper.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round picture with yellow rays: the head of the same person, smiling.",
+   "ref": "p_keeper_st",
+   "refUse": "same"
+  },
+  {
+   "name": "cam_0",
+   "file": "assets/art/cam_0.png",
+   "size": [
+    450,
+    540
+   ],
+   "prompt": "The photographer: beret, white moustache, brown jacket, stands behind an old wooden camera on three legs, looks to the right, one hand up."
+  },
+  {
+   "name": "cam_1",
+   "file": "assets/art/cam_1.png",
+   "size": [
+    450,
+    540
+   ],
+   "prompt": "The same photographer bends down behind the camera, hand up.",
+   "ref": "cam_0",
+   "refUse": "same"
+  },
+  {
+   "name": "cam_2",
+   "file": "assets/art/cam_2.png",
+   "size": [
+    450,
+    540
+   ],
+   "prompt": "The same photographer waves with the free hand.",
+   "ref": "cam_0",
+   "refUse": "same"
+  },
+  {
+   "name": "ball_0",
+   "file": "assets/art/ball_0.png",
+   "size": [
+    340,
+    340
+   ],
+   "prompt": "A big hand holds the red rubber ball of the shutter, thumb up."
+  },
+  {
+   "name": "ball_1",
+   "file": "assets/art/ball_1.png",
+   "size": [
+    340,
+    340
+   ],
+   "prompt": "The same hand, the thumb goes down.",
+   "ref": "ball_0",
+   "refUse": "same"
+  },
+  {
+   "name": "ball_2",
+   "file": "assets/art/ball_2.png",
+   "size": [
+    340,
+    340
+   ],
+   "prompt": "The same hand has squeezed the ball flat.",
+   "ref": "ball_0",
+   "refUse": "same"
+  },
+  {
+   "name": "s_0",
+   "file": "assets/art/s_0.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Scene seen straight from the front: outside a breakfast shop: window with bread, striped awning. The middle third stays calm and light, people will stand there. Ground line at the lower sixth. No people.",
+   "transparent": false
+  },
+  {
+   "name": "s_1",
+   "file": "assets/art/s_1.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Scene seen straight from the front: a garage: big dark door, tyres, an orange car. The middle third stays calm and light, people will stand there. Ground line at the lower sixth. No people.",
+   "ref": "s_0",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "s_2",
+   "file": "assets/art/s_2.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Scene seen straight from the front: the steps of a school: wide door, windows, a bell. The middle third stays calm and light, people will stand there. Ground line at the lower sixth. No people.",
+   "ref": "s_0",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "s_3",
+   "file": "assets/art/s_3.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Scene seen straight from the front: a barber shop: big window, turning striped pole. The middle third stays calm and light, people will stand there. Ground line at the lower sixth. No people.",
+   "ref": "s_0",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "s_4",
+   "file": "assets/art/s_4.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Scene seen straight from the front: a river bank: willow, water, far hills. The middle third stays calm and light, people will stand there. Ground line at the lower sixth. No people.",
+   "ref": "s_0",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "s_5",
+   "file": "assets/art/s_5.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Scene seen straight from the front: a school sports hall: hoop on the wall, wooden floor. The middle third stays calm and light, people will stand there. Ground line at the lower sixth. No people.",
+   "ref": "s_0",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "s_6",
+   "file": "assets/art/s_6.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Scene seen straight from the front: a wedding: garlands, round lanterns, long table. The middle third stays calm and light, people will stand there. Ground line at the lower sixth. No people.",
+   "ref": "s_0",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "s_7",
+   "file": "assets/art/s_7.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Scene seen straight from the front: the deck of a fishing boat: mast, rope, sea. The middle third stays calm and light, people will stand there. Ground line at the lower sixth. No people.",
+   "ref": "s_0",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "s_8",
+   "file": "assets/art/s_8.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Scene seen straight from the front: the foot of a lighthouse with red and white bands, grey sea. The middle third stays calm and light, people will stand there. Ground line at the lower sixth. No people.",
+   "ref": "s_0",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "s_9",
+   "file": "assets/art/s_9.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Scene seen straight from the front: a street with one red telephone box and wires. The middle third stays calm and light, people will stand there. Ground line at the lower sixth. No people.",
+   "ref": "s_0",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "s_10",
+   "file": "assets/art/s_10.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Scene seen straight from the front: a theatre stage: heavy curtains, foot lights. The middle third stays calm and light, people will stand there. Ground line at the lower sixth. No people.",
+   "ref": "s_0",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "s_11",
+   "file": "assets/art/s_11.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Scene seen straight from the front: the town square: houses with red roofs, trees, bunting. The middle third stays calm and light, people will stand there. Ground line at the lower sixth. No people.",
+   "ref": "s_0",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "c_0",
+   "file": "assets/art/c_0.png",
+   "size": [
+    375,
+    640
+   ],
+   "prompt": "The middle part of the same place, upright, as the background of the printed photograph.",
+   "ref": "s_0",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "c_1",
+   "file": "assets/art/c_1.png",
+   "size": [
+    425,
+    640
+   ],
+   "prompt": "The middle part of the same place, upright, as the background of the printed photograph.",
+   "ref": "s_1",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "c_2",
+   "file": "assets/art/c_2.png",
+   "size": [
+    375,
+    640
+   ],
+   "prompt": "The middle part of the same place, upright, as the background of the printed photograph.",
+   "ref": "s_2",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "c_3",
+   "file": "assets/art/c_3.png",
+   "size": [
+    350,
+    640
+   ],
+   "prompt": "The middle part of the same place, upright, as the background of the printed photograph.",
+   "ref": "s_3",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "c_4",
+   "file": "assets/art/c_4.png",
+   "size": [
+    425,
+    640
+   ],
+   "prompt": "The middle part of the same place, upright, as the background of the printed photograph.",
+   "ref": "s_4",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "c_5",
+   "file": "assets/art/c_5.png",
+   "size": [
+    375,
+    640
+   ],
+   "prompt": "The middle part of the same place, upright, as the background of the printed photograph.",
+   "ref": "s_5",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "c_6",
+   "file": "assets/art/c_6.png",
+   "size": [
+    400,
+    640
+   ],
+   "prompt": "The middle part of the same place, upright, as the background of the printed photograph.",
+   "ref": "s_6",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "c_7",
+   "file": "assets/art/c_7.png",
+   "size": [
+    375,
+    640
+   ],
+   "prompt": "The middle part of the same place, upright, as the background of the printed photograph.",
+   "ref": "s_7",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "c_8",
+   "file": "assets/art/c_8.png",
+   "size": [
+    425,
+    640
+   ],
+   "prompt": "The middle part of the same place, upright, as the background of the printed photograph.",
+   "ref": "s_8",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "c_9",
+   "file": "assets/art/c_9.png",
+   "size": [
+    375,
+    640
+   ],
+   "prompt": "The middle part of the same place, upright, as the background of the printed photograph.",
+   "ref": "s_9",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "c_10",
+   "file": "assets/art/c_10.png",
+   "size": [
+    400,
+    640
+   ],
+   "prompt": "The middle part of the same place, upright, as the background of the printed photograph.",
+   "ref": "s_10",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "c_11",
+   "file": "assets/art/c_11.png",
+   "size": [
+    425,
+    640
+   ],
+   "prompt": "The middle part of the same place, upright, as the background of the printed photograph.",
+   "ref": "s_11",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "slab",
+   "file": "assets/art/slab.png",
+   "size": [
+    700,
+    70
+   ],
+   "prompt": "A long low wooden step to stand on, seen from the front."
+  },
+  {
+   "name": "stool",
+   "file": "assets/art/stool.png",
+   "size": [
+    200,
+    152
+   ],
+   "prompt": "A low wooden stool."
+  },
+  {
+   "name": "ground",
+   "file": "assets/art/ground.png",
+   "size": [
+    120,
+    30
+   ],
+   "prompt": "A flat soft shadow on the ground, an oval."
+  },
+  {
+   "name": "btn",
+   "file": "assets/art/btn.png",
+   "size": [
+    480,
+    138
+   ],
+   "prompt": "Wide button: cut paper with round corners, cream, white scissor edge."
+  },
+  {
+   "name": "btn_on",
+   "file": "assets/art/btn_on.png",
+   "size": [
+    480,
+    138
+   ],
+   "prompt": "The same button when chosen: brick red.",
+   "ref": "btn",
+   "refUse": "same"
+  },
+  {
+   "name": "small",
+   "file": "assets/art/small.png",
+   "size": [
+    300,
+    126
+   ],
+   "prompt": "Small button: cut paper with round corners, cream, white scissor edge."
+  },
+  {
+   "name": "small_on",
+   "file": "assets/art/small_on.png",
+   "size": [
+    300,
+    126
+   ],
+   "prompt": "The same button when chosen: brick red.",
+   "ref": "small",
+   "refUse": "same"
+  },
+  {
+   "name": "tile",
+   "file": "assets/art/tile.png",
+   "size": [
+    345,
+    255
+   ],
+   "prompt": "Plate of cut paper for one album page, cream."
+  },
+  {
+   "name": "tile_on",
+   "file": "assets/art/tile_on.png",
+   "size": [
+    345,
+    255
+   ],
+   "prompt": "The same plate when chosen: thick brick red edge, light inside.",
+   "ref": "tile",
+   "refUse": "same"
+  },
+  {
+   "name": "card",
+   "file": "assets/art/card.png",
+   "size": [
+    495,
+    600
+   ],
+   "prompt": "High plate of cut paper for one thing in the shop, cream."
+  },
+  {
+   "name": "card_on",
+   "file": "assets/art/card_on.png",
+   "size": [
+    495,
+    600
+   ],
+   "prompt": "The same plate when chosen: thick brick red edge, light inside.",
+   "ref": "card",
+   "refUse": "same"
+  },
+  {
+   "name": "panel",
+   "file": "assets/art/panel.png",
+   "size": [
+    1000,
+    600
+   ],
+   "prompt": "Large plate of cut paper, cream, empty.",
+   "transparent": true
+  },
+  {
+   "name": "strip",
+   "file": "assets/art/strip.png",
+   "size": [
+    900,
+    70
+   ],
+   "prompt": "A narrow torn strip of white paper for one line of words."
+  },
+  {
+   "name": "bubble",
+   "file": "assets/art/bubble.png",
+   "size": [
+    495,
+    195
+   ],
+   "prompt": "Speech bubble of white paper, its tail at the lower left."
+  },
+  {
+   "name": "print",
+   "file": "assets/art/print.png",
+   "size": [
+    700,
+    520
+   ],
+   "prompt": "An old photograph with a white border, empty inside."
+  },
+  {
+   "name": "book",
+   "file": "assets/art/book.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Page of an album: dark brown card with fine rays.",
+   "transparent": false
+  },
+  {
+   "name": "corner",
+   "file": "assets/art/corner.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "A black photo corner for the upper left corner of a photograph."
+  },
+  {
+   "name": "k_low",
+   "file": "assets/art/k_low.png",
+   "size": [
+    232,
+    232
+   ],
+   "prompt": "Round mustard button with a brown sign: a person who crouches."
+  },
+  {
+   "name": "k_low_on",
+   "file": "assets/art/k_low_on.png",
+   "size": [
+    232,
+    232
+   ],
+   "prompt": "The same button when chosen: brick red.",
+   "ref": "k_low",
+   "refUse": "same"
+  },
+  {
+   "name": "k_whistle",
+   "file": "assets/art/k_whistle.png",
+   "size": [
+    232,
+    232
+   ],
+   "prompt": "Round mustard button with a brown sign: a whistle.",
+   "ref": "k_low",
+   "refUse": "part"
+  },
+  {
+   "name": "k_whistle_on",
+   "file": "assets/art/k_whistle_on.png",
+   "size": [
+    232,
+    232
+   ],
+   "prompt": "The same button when chosen: brick red.",
+   "ref": "k_whistle",
+   "refUse": "same"
+  },
+  {
+   "name": "k_up",
+   "file": "assets/art/k_up.png",
+   "size": [
+    232,
+    232
+   ],
+   "prompt": "Round mustard button with a brown sign: an arrow up a step.",
+   "ref": "k_low",
+   "refUse": "part"
+  },
+  {
+   "name": "k_up_on",
+   "file": "assets/art/k_up_on.png",
+   "size": [
+    232,
+    232
+   ],
+   "prompt": "The same button when chosen: brick red.",
+   "ref": "k_up",
+   "refUse": "same"
+  },
+  {
+   "name": "k_down",
+   "file": "assets/art/k_down.png",
+   "size": [
+    232,
+    232
+   ],
+   "prompt": "Round mustard button with a brown sign: an arrow down a step.",
+   "ref": "k_low",
+   "refUse": "part"
+  },
+  {
+   "name": "k_down_on",
+   "file": "assets/art/k_down_on.png",
+   "size": [
+    232,
+    232
+   ],
+   "prompt": "The same button when chosen: brick red.",
+   "ref": "k_down",
+   "refUse": "same"
+  },
+  {
+   "name": "k_pause",
+   "file": "assets/art/k_pause.png",
+   "size": [
+    232,
+    232
+   ],
+   "prompt": "Round mustard button with a brown sign: two bars.",
+   "ref": "k_low",
+   "refUse": "part"
+  },
+  {
+   "name": "k_pause_on",
+   "file": "assets/art/k_pause_on.png",
+   "size": [
+    232,
+    232
+   ],
+   "prompt": "The same button when chosen: brick red.",
+   "ref": "k_pause",
+   "refUse": "same"
+  },
+  {
+   "name": "star",
+   "file": "assets/art/star.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Orange paper star, white edge."
+  },
+  {
+   "name": "star_no",
+   "file": "assets/art/star_no.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same star, only its outline.",
+   "ref": "star",
+   "refUse": "same"
+  },
+  {
+   "name": "all",
+   "file": "assets/art/all.png",
+   "size": [
+    340,
+    340
+   ],
+   "prompt": "Round red rubber stamp: five small people side by side."
+  },
+  {
+   "name": "tick",
+   "file": "assets/art/tick.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Olive green tick."
+  },
+  {
+   "name": "cross",
+   "file": "assets/art/cross.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Brick red cross."
+  },
+  {
+   "name": "w_next",
+   "file": "assets/art/w_next.png",
+   "size": [
+    180,
+    160
+   ],
+   "prompt": "Sign: two people side by side."
+  },
+  {
+   "name": "w_mid",
+   "file": "assets/art/w_mid.png",
+   "size": [
+    180,
+    160
+   ],
+   "prompt": "Sign: one person in the middle of a frame."
+  },
+  {
+   "name": "w_tall",
+   "file": "assets/art/w_tall.png",
+   "size": [
+    180,
+    160
+   ],
+   "prompt": "Sign: a big and a small person with a line at the height of the head."
+  },
+  {
+   "name": "mine",
+   "file": "assets/art/mine.png",
+   "size": [
+    100,
+    92
+   ],
+   "prompt": "Small red triangle, points down: here you are."
+  },
+  {
+   "name": "halo",
+   "file": "assets/art/halo.png",
+   "size": [
+    300,
+    80
+   ],
+   "prompt": "A thin red oval ring on the ground."
+  },
+  {
+   "name": "hatch",
+   "file": "assets/art/hatch.png",
+   "size": [
+    36,
+    180
+   ],
+   "prompt": "A dark slanted hatching, strip: this part of the face is hidden."
+  },
+  {
+   "name": "bigface",
+   "file": "assets/art/bigface.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Very big face of the player from the front: brown short hair, freckles, friendly."
+  },
+  {
+   "name": "finger",
+   "file": "assets/art/finger.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "A hand with a stretched forefinger, points up."
+  },
+  {
+   "name": "t_shoes",
+   "file": "assets/art/t_shoes.png",
+   "size": [
+    220,
+    180
+   ],
+   "prompt": "A pair of brown shoes with thick soles."
+  },
+  {
+   "name": "t_stool",
+   "file": "assets/art/t_stool.png",
+   "size": [
+    220,
+    180
+   ],
+   "prompt": "A low wooden stool."
+  },
+  {
+   "name": "t_whistle",
+   "file": "assets/art/t_whistle.png",
+   "size": [
+    220,
+    180
+   ],
+   "prompt": "A yellow tin whistle on a cord."
+  },
+  {
+   "name": "paper",
+   "file": "assets/art/paper.png",
+   "size": [
+    120,
+    100
+   ],
+   "prompt": "A small stack of photo paper."
+  },
+  {
+   "name": "lock",
+   "file": "assets/art/lock.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A closed padlock."
+  },
+  {
+   "name": "pin",
+   "file": "assets/art/pin.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "A red drawing pin."
+  },
+  {
+   "name": "dot",
+   "file": "assets/art/dot.png",
+   "size": [
+    52,
+    52
+   ],
+   "prompt": "A brown round plate for a number."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Cover: the whole town squeezed together in front of an old camera on three legs, the smallest girl in front, one tall man blocks somebody behind, bunting above. No writing.",
+   "transparent": false
+  },
+  {
+   "name": "crowd",
+   "file": "assets/art/crowd.png",
+   "size": [
+    1064,
+    728
+   ],
+   "prompt": "All fifteen people of the town squeezed together for a photograph, the smallest in front.",
+   "transparent": true
+  }
+ ]
+}
