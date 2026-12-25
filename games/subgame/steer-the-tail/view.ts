@@ -14,7 +14,7 @@ const DEG = 180 / Math.PI;
 export class View {
   readonly things: Thing[] = []; x = 0; y = 0; z = 0.8; private seenAt = [1e9, 1e9]; private ctx: Ctx; readonly folk: { t: Thing; x: number; y: number; dx: number; dy: number; k: number; hop: number }[] = []; private truck: Record<string, Actor> = {}; private gap: Actor[] = []; private fogA: Actor | null = null; private long = 1;
   constructor(ctx: Ctx, call: Call, route: Node[], snow: number, level: number, line: Lines | null, booth: string, badge: string, event: string) {
-    this.ctx = ctx; prepare(ctx, [...Array.from({ length: 8 }, (_, i) => `house${i}`), 'tree0', 'tree1', 'tree2', 'cab', 'cabtop', 'trail', 'ladder', 'wheel', booth, 'shade0', 'shade1', 'fence', 'yard', 'post', 'dot0', 'dot1', 'flag', event, ...(badge ? [badge] : []), ...Array.from({ length: 6 }, (_, i) => `folk${i}`)]);
+    this.ctx = ctx; prepare(ctx, [...Array.from({ length: 8 }, (_, i) => `house${i}`), 'tree0', 'tree1', 'tree2', 'cab', 'cabtop', 'trail', 'ladder', 'wheel', booth, 'shade0', 'shade1', 'fence', 'yard', 'post', 'dot0', 'dot1', 'flag', ...(event ? [event] : []), ...(badge ? [badge] : []), ...Array.from({ length: 6 }, (_, i) => `folk${i}`)]);
     ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: 3400, height: 2400, color: snow ? '#d5d8d6' : PAL.road }, layer: -20 }); const T = (t: Thing): Thing => { this.things.push(t); return t; };
     const all = blocks(call, snow), side = snow ? 1.05 : 0.75;
     for (const b of all) { const w = b.x2 - b.x1, h = b.y2 - b.y1, x = (b.x1 + b.x2) / 2, y = (b.y1 + b.y2) / 2; T({ x, y, w: w + side * 2, h: h + side * 2, color: snow ? '#fbfcfb' : '#efe5ca', layer: -12, radius: 0.5 }); T({ x, y, w, h, color: snow ? '#e6ebe6' : '#a9c49a', layer: -10 }); this.houses(b, snow); }

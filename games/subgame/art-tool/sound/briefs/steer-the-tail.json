@@ -1,0 +1,109 @@
+{
+ "title": "Steer the Tail",
+ "zh": "车尾也有方向盘",
+ "game": "A long fire engine with a steering wheel in front and one at the back goes through the narrow streets of a tin toy town.",
+ "player": "Drives slowly and thinks ahead; one ride takes one to three minutes.",
+ "mood": "Bright and handy like a toy, awake but never alarmed. In a narrow corner one hears mostly the motor. A bend without a touch gets a few claps from the pavement.",
+ "music": [
+  {
+   "name": "town",
+   "seconds": 20,
+   "often": "",
+   "what": "A street far away: air, tin birds, a hammer now and then. No melody. Loops without a seam.",
+   "zh": "街上"
+  },
+  {
+   "name": "garage",
+   "seconds": 16,
+   "often": "",
+   "what": "A small calm tune of plucked single notes in a tin garage. Loops without a seam.",
+   "zh": "车库"
+  },
+  {
+   "name": "engine",
+   "seconds": 2,
+   "often": "",
+   "what": "A soft low motor putter; its speed is changed by the game. Loops without a seam.",
+   "zh": "发动机"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "very often",
+   "what": "A finger on thin tin",
+   "zh": "点一下"
+  },
+  {
+   "name": "no",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Two dull knocks: not possible",
+   "zh": "不行"
+  },
+  {
+   "name": "bell",
+   "seconds": 2.4,
+   "often": "once a round",
+   "what": "A hand bell, awake but friendly",
+   "zh": "铃"
+  },
+  {
+   "name": "thud",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "The body of the engine leans against a wall: dull, a little tin",
+   "zh": "蹭到墙"
+  },
+  {
+   "name": "clap",
+   "seconds": 1.3,
+   "often": "often",
+   "what": "A few people clap, near",
+   "zh": "拍手"
+  },
+  {
+   "name": "ladder",
+   "seconds": 1.7,
+   "often": "once a round",
+   "what": "A ladder runs out, rung by rung",
+   "zh": "升梯子"
+  },
+  {
+   "name": "won",
+   "seconds": 2.8,
+   "often": "once a round",
+   "what": "Arrived in time, bright",
+   "zh": "到了"
+  },
+  {
+   "name": "late",
+   "seconds": 2.2,
+   "often": "sometimes",
+   "what": "Arrived late, nobody blames anybody",
+   "zh": "晚了"
+  },
+  {
+   "name": "pen",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A pencil draws a line on a map",
+   "zh": "画路线"
+  },
+  {
+   "name": "lesson",
+   "seconds": 1.2,
+   "often": "sometimes",
+   "what": "Something new is learned, two small bells",
+   "zh": "训练课"
+  },
+  {
+   "name": "lamp",
+   "seconds": 1.4,
+   "often": "sometimes",
+   "what": "A street lamp comes on",
+   "zh": "点亮路灯"
+  }
+ ]
+}

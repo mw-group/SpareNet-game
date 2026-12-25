@@ -20,16 +20,18 @@ export class Run {
   constructor(call: Call, route: Node[], skill: Skill, snow = 0, task: Task | null = null) {
     this.call = call; this.route = route; this.skill = skill; this.snow = snow; this.task = task; this.walls = [...blocks(call, snow), ...fences(call.shut)]; const back = task === 'ice', up = back && call.to[0] === 0; this.t = { x: back && !up ? 3 : START.x, y: back ? (up ? 3 : 0) : START.y, a: back ? (up ? -Math.PI / 2 : Math.PI) : Math.PI / 2, b: 0, v: 0, d: 0, e: 0 }; this.t.b = this.t.a;
   }
+  /** How far the last wheels are from the wish. */
+  far2(): number { const [u, v] = tailEnd(this.t); return Math.hypot(u - VX[this.call.to[0]], v - HY[this.call.to[1]]); }
   /** True when the truck stands where it is wanted. */
   there(): boolean {
     const { t, call } = this, x = VX[call.to[0]], y = HY[call.to[1]], [u, v] = tailEnd(t); if (Math.abs(t.v) > 0.5) return false; if (this.task === 'salt') return this.salt.every((s) => s >= SALT); if (this.task === 'ice') return Math.hypot(u - x, v - y) < 7; if (this.task === 'band' && this.swings < SWINGS) return false;
     if (!call.yard) return Math.hypot(t.x - x, t.y - y) < 10; const b = yardBox(call.yard), h = (p: number, q: number): boolean => p > b.x1 && p < b.x2 && q > b.y1 && q < b.y2; return h(t.x, t.y) && h(u, v);
   }
   step(i: Input, dt: number, line: Lines | null = null): Bump {
-    const { t } = this; if (this.over) return ''; this.time += dt; this.sore -= dt; if (this.task === 'band' && line) { const l = line.head, ux = Math.min(l.length - 1, Math.floor(this.band / 0.8)), d = Math.hypot(l[ux][0] - t.x, l[ux][1] - t.y); if (d < 34 && ux < l.length - 1) this.band += dt * BAND; if (d < 11 && ux < l.length - 1 && i.gas > 0) i = { ...i, gas: Math.min(i.gas, Math.max(0, (d - 9) / 6)) }; }
+    const { t } = this; if (this.over) return ''; if (this.time > 0 || Math.abs(this.t.v) > 0.05 || i.gas) this.time += dt; this.sore -= dt; if (this.task === 'band' && line) { const l = line.head, ux = Math.min(l.length - 1, Math.floor(this.band / 0.8)), d = Math.hypot(l[ux][0] - t.x, l[ux][1] - t.y); if (d < 34 && ux < l.length - 1) this.band += dt * BAND; if (d < 11 && ux < l.length - 1 && i.gas > 0) i = { ...i, gas: Math.min(i.gas, Math.max(0, (d - 9) / 6)) }; }
     const x = t.x, y = t.y, bump = drive(t, i, this.skill, this.walls, dt); if (bump === 'wall') { if (this.sore <= 0) { this.hits++; if (this.task === 'bride') { this.over = this.lost = true; } } this.sore = 0.8; }
     this.far += Math.hypot(t.x - x, t.y - y); if (this.far > 0.7) { this.far = 0; const [u, v] = tailEnd(t); this.track.push(Math.round(t.x * 10) / 10, Math.round(t.y * 10) / 10, Math.round(u * 10) / 10, Math.round(v * 10) / 10); }
-    if (this.task === 'salt') HY.forEach((h, j) => { if (Math.abs(t.y - h) < HW[j] / 2 && Math.abs(Math.cos(t.b)) > 0.7) this.salt[j] += Math.abs(t.x - x); }); if (this.task === 'band' && Math.abs(t.e) > 0.2 && Math.abs(t.v) > 0.3 && Math.sign(t.e) !== this.side) { this.side = Math.sign(t.e); this.swings++; }
+    if (this.task === 'salt') HY.forEach((h, j) => { if (Math.abs(t.y - h) < HW[j] / 2 && Math.abs(Math.cos(t.b)) > 0.7) this.salt[j] += Math.abs(t.x - x); }); if (this.task === 'band' && Math.abs(t.e) > 0.2 && Math.sign(t.e) !== this.side) { this.side = Math.sign(t.e); this.swings++; }
     if (this.time > 2 && this.there()) this.over = true; return bump;
   }
 }

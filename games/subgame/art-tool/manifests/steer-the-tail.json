@@ -1,0 +1,841 @@
+{
+ "style": "Printed tin toys seen from above, a little from the south: every form is one sheet of tin with a flat printed colour, one soft band of light from the upper left, a black folded edge and a few rivets. Cream, mint, sea green, black, a little yellow; true red belongs to the fire engine alone. No letters, no gradients beyond the light.",
+ "items": [
+  {
+   "name": "poster",
+   "file": "assets/img/poster.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a street crossing of an old town seen from above, houses with their fronts at the lower edge, a long red ladder engine bends around the corner like a fish; two people at a shop, one at the lower left. The upper third calm"
+  },
+  {
+   "name": "garage",
+   "file": "assets/img/garage.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "inside a garage: corrugated mint tin wall, two riveted sea green rails, a checked floor at the bottom, empty"
+  },
+  {
+   "name": "office",
+   "file": "assets/img/office.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same wall, a little darker"
+  },
+  {
+   "name": "fog",
+   "file": "assets/img/fog.png",
+   "size": [
+    800,
+    800
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "white fog, a round clear hole in its middle with a soft edge"
+  },
+  {
+   "name": "house0",
+   "file": "assets/img/house0.png",
+   "size": [
+    528,
+    528
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a square town house of printed tin, the roof from above, the front as a strip at the lower edge: cream scale tiles and a chimney, shop front with a green striped awning"
+  },
+  {
+   "name": "house1",
+   "file": "assets/img/house1.png",
+   "size": [
+    528,
+    528
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a square town house of printed tin, the roof from above, the front as a strip at the lower edge: mint standing seams, a chimney, an arched brown door"
+  },
+  {
+   "name": "house2",
+   "file": "assets/img/house2.png",
+   "size": [
+    528,
+    528
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a square town house of printed tin, the roof from above, the front as a strip at the lower edge: sea green hipped roof with a round tank, shop with a yellow awning"
+  },
+  {
+   "name": "house3",
+   "file": "assets/img/house3.png",
+   "size": [
+    528,
+    528
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a square town house of printed tin, the roof from above, the front as a strip at the lower edge: sand coloured flat roof with a terrace and a chimney"
+  },
+  {
+   "name": "house4",
+   "file": "assets/img/house4.png",
+   "size": [
+    528,
+    528
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a square town house of printed tin, the roof from above, the front as a strip at the lower edge: light blue scale tiles with a glass skylight, shop with a dark green awning"
+  },
+  {
+   "name": "house5",
+   "file": "assets/img/house5.png",
+   "size": [
+    528,
+    528
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a square town house of printed tin, the roof from above, the front as a strip at the lower edge: brown standing seams with a round tank, a green arched door"
+  },
+  {
+   "name": "house6",
+   "file": "assets/img/house6.png",
+   "size": [
+    528,
+    528
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a square town house of printed tin, the roof from above, the front as a strip at the lower edge: grey green hipped roof with a chimney, shop with a mint awning"
+  },
+  {
+   "name": "house7",
+   "file": "assets/img/house7.png",
+   "size": [
+    528,
+    528
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a square town house of printed tin, the roof from above, the front as a strip at the lower edge: cream flat roof with a skylight, a black arched door"
+  },
+  {
+   "name": "tree0",
+   "file": "assets/img/tree0.png",
+   "size": [
+    208,
+    216
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a round tin tree from above, dark green"
+  },
+  {
+   "name": "tree1",
+   "file": "assets/img/tree1.png",
+   "size": [
+    208,
+    216
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same tree, lighter green"
+  },
+  {
+   "name": "tree2",
+   "file": "assets/img/tree2.png",
+   "size": [
+    208,
+    216
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same tree, yellow green"
+  },
+  {
+   "name": "cab",
+   "file": "assets/img/cab.png",
+   "size": [
+    292,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "the tractor of a fire engine from above, nose to the right: red, bonnet with slots, two headlamps, an open hinge plate at the left"
+  },
+  {
+   "name": "cabtop",
+   "file": "assets/img/cabtop.png",
+   "size": [
+    136,
+    96
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "its cream cabin roof with a yellow lamp and a dark windscreen at the right"
+  },
+  {
+   "name": "trail",
+   "file": "assets/img/trail.png",
+   "size": [
+    532,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "the long red trailer from above, a row of cream and grey lockers, gold lines"
+  },
+  {
+   "name": "ladder",
+   "file": "assets/img/ladder.png",
+   "size": [
+    560,
+    64
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a long steel ladder lying from left to right"
+  },
+  {
+   "name": "wheel",
+   "file": "assets/img/wheel.png",
+   "size": [
+    72,
+    30
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one black tyre from above"
+  },
+  {
+   "name": "booth0",
+   "file": "assets/img/booth0.png",
+   "size": [
+    100,
+    96
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a white tin booth from above, a man with white hair and a black cap sits in it and looks to the left"
+  },
+  {
+   "name": "booth1",
+   "file": "assets/img/booth1.png",
+   "size": [
+    100,
+    96
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same booth, a boy with a yellow cap in it"
+  },
+  {
+   "name": "shade0",
+   "file": "assets/img/shade0.png",
+   "size": [
+    292,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a soft dark shadow, short"
+  },
+  {
+   "name": "shade1",
+   "file": "assets/img/shade1.png",
+   "size": [
+    532,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a soft dark shadow, long"
+  },
+  {
+   "name": "who0",
+   "file": "assets/img/who0.png",
+   "size": [
+    400,
+    448
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of a cheerful young driver, long brown hair, red fire helmet with a brass plate, dark green coat"
+  },
+  {
+   "name": "who1",
+   "file": "assets/img/who1.png",
+   "size": [
+    400,
+    448
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of an old man, white beard, black fire helmet with a brass plate, black coat"
+  },
+  {
+   "name": "who2",
+   "file": "assets/img/who2.png",
+   "size": [
+    400,
+    448
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of a boy, cream fire helmet with a brass plate, mint coat"
+  },
+  {
+   "name": "who3",
+   "file": "assets/img/who3.png",
+   "size": [
+    400,
+    448
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of a telephone operator, brown hair, black headset, yellow coat"
+  },
+  {
+   "name": "folk0",
+   "file": "assets/img/folk0.png",
+   "size": [
+    84,
+    124
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small wind-up person from the front: green coat, black hat"
+  },
+  {
+   "name": "folk1",
+   "file": "assets/img/folk1.png",
+   "size": [
+    84,
+    124
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small wind-up person from the front: yellow coat, brown hat"
+  },
+  {
+   "name": "folk2",
+   "file": "assets/img/folk2.png",
+   "size": [
+    84,
+    124
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small wind-up person from the front: purple coat, black hat"
+  },
+  {
+   "name": "folk3",
+   "file": "assets/img/folk3.png",
+   "size": [
+    84,
+    124
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small wind-up person from the front: cream coat, green hat"
+  },
+  {
+   "name": "folk4",
+   "file": "assets/img/folk4.png",
+   "size": [
+    84,
+    124
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small wind-up person from the front: dark green coat, yellow hat"
+  },
+  {
+   "name": "folk5",
+   "file": "assets/img/folk5.png",
+   "size": [
+    84,
+    124
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small wind-up person from the front: blue coat, black hat"
+  },
+  {
+   "name": "band0",
+   "file": "assets/img/band0.png",
+   "size": [
+    84,
+    124
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small wind-up musician from the front: green coat, a drum"
+  },
+  {
+   "name": "band1",
+   "file": "assets/img/band1.png",
+   "size": [
+    84,
+    124
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small wind-up musician from the front: yellow coat, a flag"
+  },
+  {
+   "name": "band2",
+   "file": "assets/img/band2.png",
+   "size": [
+    84,
+    124
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small wind-up musician from the front: dark coat, a horn"
+  },
+  {
+   "name": "ev0",
+   "file": "assets/img/ev0.png",
+   "size": [
+    320,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "round plate: a roof with a smoking chimney"
+  },
+  {
+   "name": "ev1",
+   "file": "assets/img/ev1.png",
+   "size": [
+    320,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "round plate: a child sits high in a tree"
+  },
+  {
+   "name": "ev2",
+   "file": "assets/img/ev2.png",
+   "size": [
+    320,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "round plate: a clock tower with a black cat on it"
+  },
+  {
+   "name": "ev3",
+   "file": "assets/img/ev3.png",
+   "size": [
+    320,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "round plate: a big chandelier hangs crooked"
+  },
+  {
+   "name": "ev4",
+   "file": "assets/img/ev4.png",
+   "size": [
+    320,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "round plate: a leaking water tower"
+  },
+  {
+   "name": "ev5",
+   "file": "assets/img/ev5.png",
+   "size": [
+    320,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "round plate: a yellow cable car stands still over a hill"
+  },
+  {
+   "name": "bride",
+   "file": "assets/img/bride.png",
+   "size": [
+    320,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "round plate: a bride with flowers"
+  },
+  {
+   "name": "stage",
+   "file": "assets/img/stage.png",
+   "size": [
+    320,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "round plate: a painted landscape on a frame"
+  },
+  {
+   "name": "salt",
+   "file": "assets/img/salt.png",
+   "size": [
+    320,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "round plate: a sack of salt and snow"
+  },
+  {
+   "name": "ice",
+   "file": "assets/img/ice.png",
+   "size": [
+    320,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "round plate: three blocks of ice"
+  },
+  {
+   "name": "swap",
+   "file": "assets/img/swap.png",
+   "size": [
+    320,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "round plate: two arrows that chase each other"
+  },
+  {
+   "name": "band",
+   "file": "assets/img/band.png",
+   "size": [
+    320,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "round plate: three musicians"
+  },
+  {
+   "name": "bell",
+   "file": "assets/img/bell.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a brass bell"
+  },
+  {
+   "name": "pause",
+   "file": "assets/img/pause.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "two upright bars"
+  },
+  {
+   "name": "flag",
+   "file": "assets/img/flag.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a yellow flag on a pole"
+  },
+  {
+   "name": "shut",
+   "file": "assets/img/shut.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "two crossed yellow bars"
+  },
+  {
+   "name": "station",
+   "file": "assets/img/station.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small fire station"
+  },
+  {
+   "name": "lamp",
+   "file": "assets/img/lamp.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a lit street lamp"
+  },
+  {
+   "name": "dark",
+   "file": "assets/img/dark.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same lamp, not lit"
+  },
+  {
+   "name": "clock",
+   "file": "assets/img/clock.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a stop watch"
+  },
+  {
+   "name": "star",
+   "file": "assets/img/star.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a yellow star"
+  },
+  {
+   "name": "tea",
+   "file": "assets/img/tea.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a cup of hot tea"
+  },
+  {
+   "name": "pin",
+   "file": "assets/img/pin.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a red dot with a dark rim"
+  },
+  {
+   "name": "call0",
+   "file": "assets/img/call0.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a tiny engine whose tail swings out, green arrow"
+  },
+  {
+   "name": "call1",
+   "file": "assets/img/call1.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same engine, straight above a line"
+  },
+  {
+   "name": "call2",
+   "file": "assets/img/call2.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same engine beside a winding track"
+  },
+  {
+   "name": "ring",
+   "file": "assets/img/ring.png",
+   "size": [
+    400,
+    400
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a dark half clear round field with a cream rim"
+  },
+  {
+   "name": "bar",
+   "file": "assets/img/bar.png",
+   "size": [
+    600,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a dark half clear long field with a cream rim, an arrow at each end"
+  },
+  {
+   "name": "helm0",
+   "file": "assets/img/helm0.png",
+   "size": [
+    248,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a red steering wheel"
+  },
+  {
+   "name": "helm1",
+   "file": "assets/img/helm1.png",
+   "size": [
+    248,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same wheel, white"
+  },
+  {
+   "name": "post",
+   "file": "assets/img/post.png",
+   "size": [
+    88,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a round yellow post from above"
+  },
+  {
+   "name": "fence",
+   "file": "assets/img/fence.png",
+   "size": [
+    600,
+    72
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a long barrier with black and cream stripes and three lamps"
+  },
+  {
+   "name": "yard",
+   "file": "assets/img/yard.png",
+   "size": [
+    400,
+    880
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "the floor of a yard from above, mint, dashed white lines at both sides, a white arrow going up"
+  },
+  {
+   "name": "arrow",
+   "file": "assets/img/arrow.png",
+   "size": [
+    132,
+    112
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a yellow arrow to the right"
+  },
+  {
+   "name": "dot0",
+   "file": "assets/img/dot0.png",
+   "size": [
+    40,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a red dot"
+  },
+  {
+   "name": "dot1",
+   "file": "assets/img/dot1.png",
+   "size": [
+    40,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a white dot"
+  },
+  {
+   "name": "dot2",
+   "file": "assets/img/dot2.png",
+   "size": [
+    40,
+    40
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a yellow dot"
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    128,
+    172
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a hand with the pointing finger up"
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    1280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a street crossing of a tin toy town from above, a long red ladder engine bends around the corner, its tail swung out"
+  }
+ ]
+}
