@@ -1,0 +1,119 @@
+{
+ "en": {
+  "goal": "Two workmen carry a long ladder down a street and cannot stop. You steer both ends.",
+  "steps": [
+   "The street has seven lanes. The further apart the two men are, the wider the ladder lies; in one lane they stand it up.",
+   "Gate: both ends in the same opening. Gate for one: both in one lane. Hole: one end on each side. Lamp post: around it or let it through the middle. Barrows: carry the whole ladder over.",
+   "Only the moment when the thing arrives counts. Marks on the ground show where each end may stand: square for the left man, round for the right.",
+   "Three bumps are fine, the fourth ends the job. After every job somebody new knows you; from the third job on you may ask neighbours to clear things before you start."
+  ],
+  "controls": [
+   {
+    "input": "Slide a thumb in the left and the right half, or tap the arrows",
+    "does": "Move the left or the right man"
+   },
+   {
+    "input": "A / D and Left / Right",
+    "does": "Left man, right man"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Left stick and right stick"
+   },
+   {
+    "input": "One-hand carry (Settings)",
+    "does": "Sideways moves the whole ladder, up makes it narrow, down wide"
+   },
+   {
+    "input": "Esc or P",
+    "does": "Pause"
+   }
+  ],
+  "tips": [
+   "Many ways to stand fit a gate. Take the one that lies best for what comes next.",
+   "On the plan, ask help for the thing that is furthest from the one before.",
+   "After a failure you may ask one more helper, and Qing circles the worst spot.",
+   "After three failures you can practise the three hardest things alone.",
+   "A paint stamp needs one bump or none; helpers are allowed. A star means nobody helped.",
+   "Two people can each take one end; the street then runs a little slower."
+  ]
+ },
+ "ja": {
+  "goal": "二人の職人が長いはしごをかついで通りを走ります。止まれません。両はしを動かすのはあなた。",
+  "steps": [
+   "通りは七列。二人が離れるほどはしごは横に広がり、おなじ列に入ると縦になります。",
+   "戸口は、りょうはしともおなじ口へ。一人用の戸口は一列に。穴は左と右へ。街灯はまたぐか、よけるか。屋台は、はしごごとあいた側へ。",
+   "見るのは、着いたその瞬間だけ。地面のしるしは、四角が左の人、丸が右の人の立てる場所です。",
+   "三回までぶつけても平気、四回めでおしまい。しごとがすむと知り合いがふえ、三つめのしごとから、出かける前にじゃまものをどけてもらえます。"
+  ],
+  "controls": [
+   {
+    "input": "画面の左半分・右半分をそれぞれドラッグ、または矢印をタップ",
+    "does": "左の人、右の人を動かす"
+   },
+   {
+    "input": "A・D と ←・→",
+    "does": "左の人、右の人"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "左スティックと右スティック"
+   },
+   {
+    "input": "かた手モード（せってい）",
+    "does": "横ではしごごと、上で細く、下で広く"
+   },
+   {
+    "input": "Esc／P",
+    "does": "休む"
+   }
+  ],
+  "tips": [
+   "戸口を通る立ちかたは、いくつもあります。つぎが楽になるほうを。",
+   "どけてもらうなら、ひとつ前からいちばん遠いものを。",
+   "失敗すると、つぎは一人多くたのめます。青さんが難所にまるをつけてくれます。",
+   "三回つづけて失敗したら、むずかしい三つだけ練習できます。",
+   "黄色いはんこは、ぶつけたのが一回まで。たのんでもだいじょうぶ。星は、だれにもたのまなかったしるし。",
+   "二人で一方ずつ持つこともできます。そのときは、すこしゆっくり。"
+  ]
+ },
+ "zh": {
+  "goal": "两个工人抬着长梯子沿街往前跑，停不下来。梯子两头都归你管。",
+  "steps": [
+   "街宽七道。两人站得越开，梯子越横；站到一道，梯子就竖起来。",
+   "门：两头进同一个门洞。单人门：两头站到同一道。坑：一头一边。灯柱：从当中穿过去，或者整架让开。摊子：整架挪到空的那边。",
+   "只看东西到跟前那一刻站得对不对。地上的记号，方的是左边的人能站的地方，圆的是右边的人。",
+   "磕三下没事，第四下就得放下。干完一趟多认识一位街坊，从第三趟起，开工前可以请他们挪开东西。"
+  ],
+  "controls": [
+   {
+    "input": "左半屏、右半屏各拖各的，或者点箭头",
+    "does": "挪左边的人、右边的人"
+   },
+   {
+    "input": "A、D 和左右方向键",
+    "does": "左边的人、右边的人"
+   },
+   {
+    "input": "手柄",
+    "does": "左摇杆、右摇杆各管一头"
+   },
+   {
+    "input": "一手抬（设置里）",
+    "does": "左右拖挪整架，往上收窄，往下放宽"
+   },
+   {
+    "input": "Esc 或 P",
+    "does": "暂停"
+   }
+  ],
+  "tips": [
+   "过得去的站法常常不止一种，挑离下一样最近的。",
+   "请街坊，先请他挪掉离前一样最远的那个。",
+   "没送到，下回能多请一位，青姨还会把最难的圈出来。",
+   "连着三次没送到，可以单练最难的三样。",
+   "黄漆章要最多磕一下，请了人也算；星星是谁也没请。",
+   "两个人可以一人管一头，街会稍慢一点。"
+  ]
+ }
+}

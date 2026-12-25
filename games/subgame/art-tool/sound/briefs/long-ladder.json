@@ -1,0 +1,135 @@
+{
+ "title": "Mind the Ladder",
+ "zh": "借过，梯子",
+ "game": "A runner in the look of an old cartoon: two workmen carry a long ladder down a crowded street and cannot stop.",
+ "player": "Somebody with a phone in both hands and two busy thumbs, for a minute and a half; or two people sharing one screen.",
+ "mood": "Cheeky, bouncing, good-humoured; every accident is a joke.",
+ "music": [
+  {
+   "name": "day",
+   "seconds": 17.28,
+   "what": "On the menus and on every street by day: a cheeky strutting street tune with a bouncing step, never hectic. Closes without a seam.",
+   "zh": "菜单和白天的街"
+  },
+  {
+   "name": "night",
+   "seconds": 16,
+   "what": "On the festival streets in the evening: the same strut, a little slyer and more excited. Closes without a seam.",
+   "zh": "晚上的街"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "on every button",
+   "what": "A short dry knock.",
+   "zh": "按钮"
+  },
+  {
+   "name": "step",
+   "seconds": 0.1,
+   "often": "the feet of the two men, all the time, very quiet",
+   "what": "A soft shoe on stone.",
+   "zh": "脚步"
+  },
+  {
+   "name": "slide",
+   "seconds": 0.14,
+   "often": "one end changes its lane, very frequent",
+   "what": "A quick scrape of a shoe.",
+   "zh": "挪一道"
+  },
+  {
+   "name": "creak",
+   "seconds": 0.32,
+   "often": "the ladder is suddenly pulled wide or narrow",
+   "what": "Old wood groans briefly.",
+   "zh": "木头吱呀"
+  },
+  {
+   "name": "pass",
+   "seconds": 0.3,
+   "often": "through a gate",
+   "what": "A narrow puff of air.",
+   "zh": "过门"
+  },
+  {
+   "name": "over",
+   "seconds": 0.24,
+   "often": "over a hole, past a post or barrows",
+   "what": "A tiny rising swish.",
+   "zh": "跨过去"
+  },
+  {
+   "name": "bump",
+   "seconds": 0.6,
+   "often": "the ladder hits something",
+   "what": "A blunt wooden thud with a silly wobble after it, never painful.",
+   "zh": "磕碰"
+  },
+  {
+   "name": "nice",
+   "seconds": 0.4,
+   "often": "a very late move that still fits",
+   "what": "Somebody at the roadside goes \"oh!\", two quick rising tones without words.",
+   "zh": "哟一声"
+  },
+  {
+   "name": "off",
+   "seconds": 0.7,
+   "often": "the men set off",
+   "what": "Three knocks on wood, going up.",
+   "zh": "起步"
+  },
+  {
+   "name": "swap",
+   "seconds": 0.6,
+   "often": "the ladder changes its length",
+   "what": "A slide whistle up and two clicks.",
+   "zh": "梯子换长短"
+  },
+  {
+   "name": "drop",
+   "seconds": 1.1,
+   "often": "the ladder is dropped, the job is over",
+   "what": "A long ladder clatters down and comes to rest.",
+   "zh": "梯子掉了"
+  },
+  {
+   "name": "up",
+   "seconds": 0.9,
+   "often": "the ladder is leaned against the wall",
+   "what": "Two firm wooden contacts and a small bright ring.",
+   "zh": "靠稳"
+  },
+  {
+   "name": "help",
+   "seconds": 0.5,
+   "often": "a neighbour is asked",
+   "what": "Two friendly small bells.",
+   "zh": "请街坊"
+  },
+  {
+   "name": "soft",
+   "seconds": 0.3,
+   "often": "something is not possible",
+   "what": "Two low soft knocks.",
+   "zh": "不行"
+  },
+  {
+   "name": "won",
+   "seconds": 1.9,
+   "often": "the result page of a job done",
+   "what": "A short proud flourish.",
+   "zh": "送到"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.4,
+   "often": "the result page after four bumps",
+   "what": "Three sagging notes, comical.",
+   "zh": "没送到"
+  }
+ ]
+}

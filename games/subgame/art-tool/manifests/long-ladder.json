@@ -1,0 +1,1598 @@
+{
+ "style": "Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+ "items": [
+  {
+   "name": "a-0",
+   "file": "assets/img/a-0.png",
+   "size": [
+    130,
+    200
+   ],
+   "prompt": "The older, stocky workman with a teal cap (a small square badge) and a grey moustache, seen from behind while running, right leg bent low, without arms (they are drawn apart); black shirt with crossed white braces, white trousers. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "cover",
+   "refUse": "cast",
+   "plain": true
+  },
+  {
+   "name": "a-1",
+   "file": "assets/img/a-1.png",
+   "size": [
+    130,
+    200
+   ],
+   "prompt": "The same man as in \"the older, stocky workman with a teal cap (a small square badge) and a grey moustache-0\" from behind, next step of the run: right leg lifted high, body a little higher. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "a-0",
+   "refUse": "same"
+  },
+  {
+   "name": "a-2",
+   "file": "assets/img/a-2.png",
+   "size": [
+    130,
+    200
+   ],
+   "prompt": "The same man as in \"the older, stocky workman with a teal cap (a small square badge) and a grey moustache-0\" from behind, mirrored step: left leg bent low. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "a-0",
+   "refUse": "same"
+  },
+  {
+   "name": "a-3",
+   "file": "assets/img/a-3.png",
+   "size": [
+    130,
+    200
+   ],
+   "prompt": "The same man as in \"the older, stocky workman with a teal cap (a small square badge) and a grey moustache-0\" from behind, mirrored step: left leg lifted high, body a little higher. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "a-0",
+   "refUse": "same"
+  },
+  {
+   "name": "a-hit",
+   "file": "assets/img/a-hit.png",
+   "size": [
+    170,
+    220
+   ],
+   "prompt": "The same man as in \"the older, stocky workman with a teal cap (a small square badge) and a grey moustache-0\", now turned to us and stumbling on one leg, arms out, mouth a round \"oh\", three small stars above his head. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "a-0",
+   "refUse": "same"
+  },
+  {
+   "name": "a-face",
+   "file": "assets/img/a-face.png",
+   "size": [
+    170,
+    220
+   ],
+   "prompt": "The same man as in \"the older, stocky workman with a teal cap (a small square badge) and a grey moustache-0\", now standing and facing us, both gloves up beside his cap to hold the ladder. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "a-0",
+   "refUse": "same"
+  },
+  {
+   "name": "b-0",
+   "file": "assets/img/b-0.png",
+   "size": [
+    130,
+    200
+   ],
+   "prompt": "The thin young workman with a mustard cap (a small round badge) and freckles, seen from behind while running, right leg bent low, without arms (they are drawn apart); black shirt with crossed white braces, white trousers. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "cover",
+   "refUse": "cast",
+   "plain": true
+  },
+  {
+   "name": "b-1",
+   "file": "assets/img/b-1.png",
+   "size": [
+    130,
+    200
+   ],
+   "prompt": "The same man as in \"the thin young workman with a mustard cap (a small round badge) and freckles-0\" from behind, next step of the run: right leg lifted high, body a little higher. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "a-0",
+   "refUse": "same"
+  },
+  {
+   "name": "b-2",
+   "file": "assets/img/b-2.png",
+   "size": [
+    130,
+    200
+   ],
+   "prompt": "The same man as in \"the thin young workman with a mustard cap (a small round badge) and freckles-0\" from behind, mirrored step: left leg bent low. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "a-0",
+   "refUse": "same"
+  },
+  {
+   "name": "b-3",
+   "file": "assets/img/b-3.png",
+   "size": [
+    130,
+    200
+   ],
+   "prompt": "The same man as in \"the thin young workman with a mustard cap (a small round badge) and freckles-0\" from behind, mirrored step: left leg lifted high, body a little higher. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "a-0",
+   "refUse": "same"
+  },
+  {
+   "name": "b-hit",
+   "file": "assets/img/b-hit.png",
+   "size": [
+    170,
+    220
+   ],
+   "prompt": "The same man as in \"the thin young workman with a mustard cap (a small round badge) and freckles-0\", now turned to us and stumbling on one leg, arms out, mouth a round \"oh\", three small stars above his head. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "a-0",
+   "refUse": "same"
+  },
+  {
+   "name": "b-face",
+   "file": "assets/img/b-face.png",
+   "size": [
+    170,
+    220
+   ],
+   "prompt": "The same man as in \"the thin young workman with a mustard cap (a small round badge) and freckles-0\", now standing and facing us, both gloves up beside his cap to hold the ladder. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "a-0",
+   "refUse": "same"
+  },
+  {
+   "name": "arm",
+   "file": "assets/img/arm.png",
+   "size": [
+    24,
+    100
+   ],
+   "prompt": "One black noodle arm, straight up, without a hand; it gets stretched in the game. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "glove",
+   "file": "assets/img/glove.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "One closed white glove. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "shade",
+   "file": "assets/img/shade.png",
+   "size": [
+    120,
+    40
+   ],
+   "prompt": "A soft dark oval shadow. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ladder-3",
+   "file": "assets/img/ladder-3.png",
+   "size": [
+    340,
+    60
+   ],
+   "prompt": "A red wooden ladder lying level, seen flat from the side of its rungs, 3 lanes long. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ladder-4",
+   "file": "assets/img/ladder-4.png",
+   "size": [
+    440,
+    60
+   ],
+   "prompt": "A red wooden ladder lying level, seen flat from the side of its rungs, 4 lanes long. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ladder-5",
+   "file": "assets/img/ladder-5.png",
+   "size": [
+    540,
+    60
+   ],
+   "prompt": "A red wooden ladder lying level, seen flat from the side of its rungs, 5 lanes long. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ladder-6",
+   "file": "assets/img/ladder-6.png",
+   "size": [
+    640,
+    60
+   ],
+   "prompt": "A red wooden ladder lying level, seen flat from the side of its rungs, 6 lanes long. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "far-0",
+   "file": "assets/img/far-0.png",
+   "size": [
+    760,
+    460
+   ],
+   "prompt": "Far view on a cream morning: rows of small houses, in the middle a clock tower, clouds, a white sun with an outline. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "road-0",
+   "file": "assets/img/road-0.png",
+   "size": [
+    760,
+    900
+   ],
+   "prompt": "A paved street of seven equal lanes seen from above and behind, running together in one point at the middle of the upper edge, kerbs and pavements at both sides; colours of the time of day of \"far-0\". Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "far-0",
+   "refUse": "part",
+   "fill": true
+  },
+  {
+   "name": "far-1",
+   "file": "assets/img/far-1.png",
+   "size": [
+    760,
+    460
+   ],
+   "prompt": "The same town as in \"far-0\" in cool grey-green light. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "far-0",
+   "refUse": "same",
+   "fill": true
+  },
+  {
+   "name": "road-1",
+   "file": "assets/img/road-1.png",
+   "size": [
+    760,
+    900
+   ],
+   "prompt": "A paved street of seven equal lanes seen from above and behind, running together in one point at the middle of the upper edge, kerbs and pavements at both sides; colours of the time of day of \"far-1\". Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "far-0",
+   "refUse": "part",
+   "fill": true
+  },
+  {
+   "name": "far-2",
+   "file": "assets/img/far-2.png",
+   "size": [
+    760,
+    460
+   ],
+   "prompt": "The same town as in \"far-0\" in an apricot evening. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "far-0",
+   "refUse": "same",
+   "fill": true
+  },
+  {
+   "name": "road-2",
+   "file": "assets/img/road-2.png",
+   "size": [
+    760,
+    900
+   ],
+   "prompt": "A paved street of seven equal lanes seen from above and behind, running together in one point at the middle of the upper edge, kerbs and pavements at both sides; colours of the time of day of \"far-2\". Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "far-0",
+   "refUse": "part",
+   "fill": true
+  },
+  {
+   "name": "far-3",
+   "file": "assets/img/far-3.png",
+   "size": [
+    760,
+    460
+   ],
+   "prompt": "The same town as in \"far-0\" at night, dark violet-grey, lit windows, moon and stars. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "far-0",
+   "refUse": "same",
+   "fill": true
+  },
+  {
+   "name": "road-3",
+   "file": "assets/img/road-3.png",
+   "size": [
+    760,
+    900
+   ],
+   "prompt": "A paved street of seven equal lanes seen from above and behind, running together in one point at the middle of the upper edge, kerbs and pavements at both sides; colours of the time of day of \"far-3\". Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "far-0",
+   "refUse": "part",
+   "fill": true
+  },
+  {
+   "name": "seam",
+   "file": "assets/img/seam.png",
+   "size": [
+    730,
+    20
+   ],
+   "prompt": "One joint between paving stones across the whole street, faint. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "kerb",
+   "file": "assets/img/kerb.png",
+   "size": [
+    60,
+    26
+   ],
+   "prompt": "One joint in the kerb. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "house-0",
+   "file": "assets/img/house-0.png",
+   "size": [
+    360,
+    470
+   ],
+   "prompt": "A house front number 0 of six that looks alive: two round-topped windows are its eyes, the door its mouth, the walls bulge a little; different roofs, one each with awning, round shop sign, flower boxes, washing line, fish sign, lamp. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "house-1",
+   "file": "assets/img/house-1.png",
+   "size": [
+    340,
+    530
+   ],
+   "prompt": "A house front number 1 of six that looks alive: two round-topped windows are its eyes, the door its mouth, the walls bulge a little; different roofs, one each with awning, round shop sign, flower boxes, washing line, fish sign, lamp. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "house-2",
+   "file": "assets/img/house-2.png",
+   "size": [
+    380,
+    430
+   ],
+   "prompt": "A house front number 2 of six that looks alive: two round-topped windows are its eyes, the door its mouth, the walls bulge a little; different roofs, one each with awning, round shop sign, flower boxes, washing line, fish sign, lamp. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "house-3",
+   "file": "assets/img/house-3.png",
+   "size": [
+    330,
+    560
+   ],
+   "prompt": "A house front number 3 of six that looks alive: two round-topped windows are its eyes, the door its mouth, the walls bulge a little; different roofs, one each with awning, round shop sign, flower boxes, washing line, fish sign, lamp. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "house-4",
+   "file": "assets/img/house-4.png",
+   "size": [
+    390,
+    440
+   ],
+   "prompt": "A house front number 4 of six that looks alive: two round-topped windows are its eyes, the door its mouth, the walls bulge a little; different roofs, one each with awning, round shop sign, flower boxes, washing line, fish sign, lamp. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "house-5",
+   "file": "assets/img/house-5.png",
+   "size": [
+    350,
+    500
+   ],
+   "prompt": "A house front number 5 of six that looks alive: two round-topped windows are its eyes, the door its mouth, the walls bulge a little; different roofs, one each with awning, round shop sign, flower boxes, washing line, fish sign, lamp. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tree",
+   "file": "assets/img/tree.png",
+   "size": [
+    260,
+    420
+   ],
+   "prompt": "A fat round grey street tree. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hydrant",
+   "file": "assets/img/hydrant.png",
+   "size": [
+    90,
+    130
+   ],
+   "prompt": "A fire hydrant with eyes. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "flags",
+   "file": "assets/img/flags.png",
+   "size": [
+    900,
+    200
+   ],
+   "prompt": "A sagging string with small pennants in white, mustard, grey and teal, as wide as the street. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lights",
+   "file": "assets/img/lights.png",
+   "size": [
+    900,
+    200
+   ],
+   "prompt": "A sagging string with nine glowing paper lanterns, as wide as the street. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "brick",
+   "file": "assets/img/brick.png",
+   "size": [
+    104,
+    150
+   ],
+   "prompt": "One piece of a low brick wall, exactly one lane wide, that joins the next piece. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "post",
+   "file": "assets/img/post.png",
+   "size": [
+    44,
+    200
+   ],
+   "prompt": "A gate post with slanting black and white stripes and a mustard ball. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "solo",
+   "file": "assets/img/solo.png",
+   "size": [
+    90,
+    74
+   ],
+   "prompt": "A small white sign with the outline of one person. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "pit",
+   "file": "assets/img/pit.png",
+   "size": [
+    212,
+    110
+   ],
+   "prompt": "A hole in the street, two lanes wide, two eyes look out of it. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "board",
+   "file": "assets/img/board.png",
+   "size": [
+    104,
+    104
+   ],
+   "prompt": "Three narrow planks side by side, one lane wide. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cover-board",
+   "file": "assets/img/cover-board.png",
+   "size": [
+    214,
+    110
+   ],
+   "prompt": "A wooden cover two lanes wide. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lamp-post",
+   "file": "assets/img/lamp-post.png",
+   "size": [
+    110,
+    420
+   ],
+   "prompt": "A tall street lamp whose glowing head has a friendly face. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stall",
+   "file": "assets/img/stall.png",
+   "size": [
+    410,
+    230
+   ],
+   "prompt": "Barrows with fruit under a striped awning, four lanes wide. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lit-a0",
+   "file": "assets/img/lit-a0.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "Mark on the ground: an empty square with a teal frame. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lit-a1",
+   "file": "assets/img/lit-a1.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "The same square as in \"lit-a0\", filled teal with a white tick. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "lit-a0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "lit-b0",
+   "file": "assets/img/lit-b0.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "Mark on the ground: an empty circle with a mustard frame. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lit-b1",
+   "file": "assets/img/lit-b1.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "The same circle as in \"lit-b0\", filled mustard with a white tick. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "lit-b0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "lit-ab0",
+   "file": "assets/img/lit-ab0.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "Mark on the ground: a white square with a small teal square and a small mustard circle. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lit-ab1",
+   "file": "assets/img/lit-ab1.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "The same square as in \"lit-ab0\", half teal and half mustard with a white tick. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "lit-ab0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "lit-n",
+   "file": "assets/img/lit-n.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "A faint white square on the ground. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "puff",
+   "file": "assets/img/puff.png",
+   "size": [
+    90,
+    60
+   ],
+   "prompt": "A small cloud of dust. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "chip",
+   "file": "assets/img/chip.png",
+   "size": [
+    24,
+    20
+   ],
+   "prompt": "A chip of red paint. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "w-0",
+   "file": "assets/img/w-0.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Round portrait of neighbour number 0 (0 grocer with straw hat and moustache, 1 old lady with bun and glasses, 2 cat owner with black curls, 3 fruit grower with straw hat and beard, 4 ticket seller with long black hair and bow, 5 stoker with flat cap, 6 pigeon keeper with grey beard, 7 fish seller with a dotted headscarf, 8 watchmaker with glasses, 9 pale lady upstairs with closed eyes, 10 boy with a tuft, 11 grumpy neighbour, 12 landlord with top hat, 13 lantern maker with plaits, 14 signalman with a peaked cap). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stand-0",
+   "file": "assets/img/stand-0.png",
+   "size": [
+    130,
+    240
+   ],
+   "prompt": "The same person as in \"w-0\", full figure, waving with a white glove. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "w-0",
+   "refUse": "cast",
+   "plain": true
+  },
+  {
+   "name": "w-1",
+   "file": "assets/img/w-1.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Round portrait of neighbour number 1 (0 grocer with straw hat and moustache, 1 old lady with bun and glasses, 2 cat owner with black curls, 3 fruit grower with straw hat and beard, 4 ticket seller with long black hair and bow, 5 stoker with flat cap, 6 pigeon keeper with grey beard, 7 fish seller with a dotted headscarf, 8 watchmaker with glasses, 9 pale lady upstairs with closed eyes, 10 boy with a tuft, 11 grumpy neighbour, 12 landlord with top hat, 13 lantern maker with plaits, 14 signalman with a peaked cap). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stand-1",
+   "file": "assets/img/stand-1.png",
+   "size": [
+    130,
+    240
+   ],
+   "prompt": "The same person as in \"w-1\", full figure, waving with a white glove. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "w-0",
+   "refUse": "cast",
+   "plain": true
+  },
+  {
+   "name": "w-2",
+   "file": "assets/img/w-2.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Round portrait of neighbour number 2 (0 grocer with straw hat and moustache, 1 old lady with bun and glasses, 2 cat owner with black curls, 3 fruit grower with straw hat and beard, 4 ticket seller with long black hair and bow, 5 stoker with flat cap, 6 pigeon keeper with grey beard, 7 fish seller with a dotted headscarf, 8 watchmaker with glasses, 9 pale lady upstairs with closed eyes, 10 boy with a tuft, 11 grumpy neighbour, 12 landlord with top hat, 13 lantern maker with plaits, 14 signalman with a peaked cap). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stand-2",
+   "file": "assets/img/stand-2.png",
+   "size": [
+    130,
+    240
+   ],
+   "prompt": "The same person as in \"w-2\", full figure, waving with a white glove. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "w-0",
+   "refUse": "cast",
+   "plain": true
+  },
+  {
+   "name": "w-3",
+   "file": "assets/img/w-3.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Round portrait of neighbour number 3 (0 grocer with straw hat and moustache, 1 old lady with bun and glasses, 2 cat owner with black curls, 3 fruit grower with straw hat and beard, 4 ticket seller with long black hair and bow, 5 stoker with flat cap, 6 pigeon keeper with grey beard, 7 fish seller with a dotted headscarf, 8 watchmaker with glasses, 9 pale lady upstairs with closed eyes, 10 boy with a tuft, 11 grumpy neighbour, 12 landlord with top hat, 13 lantern maker with plaits, 14 signalman with a peaked cap). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stand-3",
+   "file": "assets/img/stand-3.png",
+   "size": [
+    130,
+    240
+   ],
+   "prompt": "The same person as in \"w-3\", full figure, waving with a white glove. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "w-0",
+   "refUse": "cast",
+   "plain": true
+  },
+  {
+   "name": "w-4",
+   "file": "assets/img/w-4.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Round portrait of neighbour number 4 (0 grocer with straw hat and moustache, 1 old lady with bun and glasses, 2 cat owner with black curls, 3 fruit grower with straw hat and beard, 4 ticket seller with long black hair and bow, 5 stoker with flat cap, 6 pigeon keeper with grey beard, 7 fish seller with a dotted headscarf, 8 watchmaker with glasses, 9 pale lady upstairs with closed eyes, 10 boy with a tuft, 11 grumpy neighbour, 12 landlord with top hat, 13 lantern maker with plaits, 14 signalman with a peaked cap). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stand-4",
+   "file": "assets/img/stand-4.png",
+   "size": [
+    130,
+    240
+   ],
+   "prompt": "The same person as in \"w-4\", full figure, waving with a white glove. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "w-0",
+   "refUse": "cast",
+   "plain": true
+  },
+  {
+   "name": "w-5",
+   "file": "assets/img/w-5.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Round portrait of neighbour number 5 (0 grocer with straw hat and moustache, 1 old lady with bun and glasses, 2 cat owner with black curls, 3 fruit grower with straw hat and beard, 4 ticket seller with long black hair and bow, 5 stoker with flat cap, 6 pigeon keeper with grey beard, 7 fish seller with a dotted headscarf, 8 watchmaker with glasses, 9 pale lady upstairs with closed eyes, 10 boy with a tuft, 11 grumpy neighbour, 12 landlord with top hat, 13 lantern maker with plaits, 14 signalman with a peaked cap). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stand-5",
+   "file": "assets/img/stand-5.png",
+   "size": [
+    130,
+    240
+   ],
+   "prompt": "The same person as in \"w-5\", full figure, waving with a white glove. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "w-0",
+   "refUse": "cast",
+   "plain": true
+  },
+  {
+   "name": "w-6",
+   "file": "assets/img/w-6.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Round portrait of neighbour number 6 (0 grocer with straw hat and moustache, 1 old lady with bun and glasses, 2 cat owner with black curls, 3 fruit grower with straw hat and beard, 4 ticket seller with long black hair and bow, 5 stoker with flat cap, 6 pigeon keeper with grey beard, 7 fish seller with a dotted headscarf, 8 watchmaker with glasses, 9 pale lady upstairs with closed eyes, 10 boy with a tuft, 11 grumpy neighbour, 12 landlord with top hat, 13 lantern maker with plaits, 14 signalman with a peaked cap). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stand-6",
+   "file": "assets/img/stand-6.png",
+   "size": [
+    130,
+    240
+   ],
+   "prompt": "The same person as in \"w-6\", full figure, waving with a white glove. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "w-0",
+   "refUse": "cast",
+   "plain": true
+  },
+  {
+   "name": "w-7",
+   "file": "assets/img/w-7.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Round portrait of neighbour number 7 (0 grocer with straw hat and moustache, 1 old lady with bun and glasses, 2 cat owner with black curls, 3 fruit grower with straw hat and beard, 4 ticket seller with long black hair and bow, 5 stoker with flat cap, 6 pigeon keeper with grey beard, 7 fish seller with a dotted headscarf, 8 watchmaker with glasses, 9 pale lady upstairs with closed eyes, 10 boy with a tuft, 11 grumpy neighbour, 12 landlord with top hat, 13 lantern maker with plaits, 14 signalman with a peaked cap). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stand-7",
+   "file": "assets/img/stand-7.png",
+   "size": [
+    130,
+    240
+   ],
+   "prompt": "The same person as in \"w-7\", full figure, waving with a white glove. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "w-0",
+   "refUse": "cast",
+   "plain": true
+  },
+  {
+   "name": "w-8",
+   "file": "assets/img/w-8.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Round portrait of neighbour number 8 (0 grocer with straw hat and moustache, 1 old lady with bun and glasses, 2 cat owner with black curls, 3 fruit grower with straw hat and beard, 4 ticket seller with long black hair and bow, 5 stoker with flat cap, 6 pigeon keeper with grey beard, 7 fish seller with a dotted headscarf, 8 watchmaker with glasses, 9 pale lady upstairs with closed eyes, 10 boy with a tuft, 11 grumpy neighbour, 12 landlord with top hat, 13 lantern maker with plaits, 14 signalman with a peaked cap). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stand-8",
+   "file": "assets/img/stand-8.png",
+   "size": [
+    130,
+    240
+   ],
+   "prompt": "The same person as in \"w-8\", full figure, waving with a white glove. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "w-0",
+   "refUse": "cast",
+   "plain": true
+  },
+  {
+   "name": "w-9",
+   "file": "assets/img/w-9.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Round portrait of neighbour number 9 (0 grocer with straw hat and moustache, 1 old lady with bun and glasses, 2 cat owner with black curls, 3 fruit grower with straw hat and beard, 4 ticket seller with long black hair and bow, 5 stoker with flat cap, 6 pigeon keeper with grey beard, 7 fish seller with a dotted headscarf, 8 watchmaker with glasses, 9 pale lady upstairs with closed eyes, 10 boy with a tuft, 11 grumpy neighbour, 12 landlord with top hat, 13 lantern maker with plaits, 14 signalman with a peaked cap). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stand-9",
+   "file": "assets/img/stand-9.png",
+   "size": [
+    130,
+    240
+   ],
+   "prompt": "The same person as in \"w-9\", full figure, waving with a white glove. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "w-0",
+   "refUse": "cast",
+   "plain": true
+  },
+  {
+   "name": "w-10",
+   "file": "assets/img/w-10.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Round portrait of neighbour number 10 (0 grocer with straw hat and moustache, 1 old lady with bun and glasses, 2 cat owner with black curls, 3 fruit grower with straw hat and beard, 4 ticket seller with long black hair and bow, 5 stoker with flat cap, 6 pigeon keeper with grey beard, 7 fish seller with a dotted headscarf, 8 watchmaker with glasses, 9 pale lady upstairs with closed eyes, 10 boy with a tuft, 11 grumpy neighbour, 12 landlord with top hat, 13 lantern maker with plaits, 14 signalman with a peaked cap). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stand-10",
+   "file": "assets/img/stand-10.png",
+   "size": [
+    130,
+    240
+   ],
+   "prompt": "The same person as in \"w-10\", full figure, waving with a white glove. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "w-0",
+   "refUse": "cast",
+   "plain": true
+  },
+  {
+   "name": "w-11",
+   "file": "assets/img/w-11.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Round portrait of neighbour number 11 (0 grocer with straw hat and moustache, 1 old lady with bun and glasses, 2 cat owner with black curls, 3 fruit grower with straw hat and beard, 4 ticket seller with long black hair and bow, 5 stoker with flat cap, 6 pigeon keeper with grey beard, 7 fish seller with a dotted headscarf, 8 watchmaker with glasses, 9 pale lady upstairs with closed eyes, 10 boy with a tuft, 11 grumpy neighbour, 12 landlord with top hat, 13 lantern maker with plaits, 14 signalman with a peaked cap). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stand-11",
+   "file": "assets/img/stand-11.png",
+   "size": [
+    130,
+    240
+   ],
+   "prompt": "The same person as in \"w-11\", full figure, waving with a white glove. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "w-0",
+   "refUse": "cast",
+   "plain": true
+  },
+  {
+   "name": "w-12",
+   "file": "assets/img/w-12.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Round portrait of neighbour number 12 (0 grocer with straw hat and moustache, 1 old lady with bun and glasses, 2 cat owner with black curls, 3 fruit grower with straw hat and beard, 4 ticket seller with long black hair and bow, 5 stoker with flat cap, 6 pigeon keeper with grey beard, 7 fish seller with a dotted headscarf, 8 watchmaker with glasses, 9 pale lady upstairs with closed eyes, 10 boy with a tuft, 11 grumpy neighbour, 12 landlord with top hat, 13 lantern maker with plaits, 14 signalman with a peaked cap). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stand-12",
+   "file": "assets/img/stand-12.png",
+   "size": [
+    130,
+    240
+   ],
+   "prompt": "The same person as in \"w-12\", full figure, waving with a white glove. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "w-0",
+   "refUse": "cast",
+   "plain": true
+  },
+  {
+   "name": "w-13",
+   "file": "assets/img/w-13.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Round portrait of neighbour number 13 (0 grocer with straw hat and moustache, 1 old lady with bun and glasses, 2 cat owner with black curls, 3 fruit grower with straw hat and beard, 4 ticket seller with long black hair and bow, 5 stoker with flat cap, 6 pigeon keeper with grey beard, 7 fish seller with a dotted headscarf, 8 watchmaker with glasses, 9 pale lady upstairs with closed eyes, 10 boy with a tuft, 11 grumpy neighbour, 12 landlord with top hat, 13 lantern maker with plaits, 14 signalman with a peaked cap). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stand-13",
+   "file": "assets/img/stand-13.png",
+   "size": [
+    130,
+    240
+   ],
+   "prompt": "The same person as in \"w-13\", full figure, waving with a white glove. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "w-0",
+   "refUse": "cast",
+   "plain": true
+  },
+  {
+   "name": "w-14",
+   "file": "assets/img/w-14.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Round portrait of neighbour number 14 (0 grocer with straw hat and moustache, 1 old lady with bun and glasses, 2 cat owner with black curls, 3 fruit grower with straw hat and beard, 4 ticket seller with long black hair and bow, 5 stoker with flat cap, 6 pigeon keeper with grey beard, 7 fish seller with a dotted headscarf, 8 watchmaker with glasses, 9 pale lady upstairs with closed eyes, 10 boy with a tuft, 11 grumpy neighbour, 12 landlord with top hat, 13 lantern maker with plaits, 14 signalman with a peaked cap). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stand-14",
+   "file": "assets/img/stand-14.png",
+   "size": [
+    130,
+    240
+   ],
+   "prompt": "The same person as in \"w-14\", full figure, waving with a white glove. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "w-0",
+   "refUse": "cast",
+   "plain": true
+  },
+  {
+   "name": "jin",
+   "file": "assets/img/jin.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Round portrait of the older workman with the teal cap. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "cover",
+   "refUse": "cast",
+   "plain": true
+  },
+  {
+   "name": "bean",
+   "file": "assets/img/bean.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Round portrait of the young workman with the mustard cap. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "cover",
+   "refUse": "cast",
+   "plain": true
+  },
+  {
+   "name": "qing",
+   "file": "assets/img/qing.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "Round portrait of a cheerful woman with a dotted mustard headscarf. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stand-qing",
+   "file": "assets/img/stand-qing.png",
+   "size": [
+    130,
+    240
+   ],
+   "prompt": "The same woman as in \"qing\", full figure, waving. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "qing",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "job-0",
+   "file": "assets/img/job-0.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "One thing alone, number 0 of: 0 crooked fruit shop sign, 1 light bulb, 2 black cat, 3 persimmon, 4 theatre poster, 5 smoking chimney, 6 pigeon, 7 striped awning, 8 pocket watch, 9 medicine bottle, 10 kite, 11 three roof tiles, 12 cracked flower pot, 13 paper lantern, 14 signal lamp, 15 clock tower. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "job-1",
+   "file": "assets/img/job-1.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "One thing alone, number 1 of: 0 crooked fruit shop sign, 1 light bulb, 2 black cat, 3 persimmon, 4 theatre poster, 5 smoking chimney, 6 pigeon, 7 striped awning, 8 pocket watch, 9 medicine bottle, 10 kite, 11 three roof tiles, 12 cracked flower pot, 13 paper lantern, 14 signal lamp, 15 clock tower. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "job-2",
+   "file": "assets/img/job-2.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "One thing alone, number 2 of: 0 crooked fruit shop sign, 1 light bulb, 2 black cat, 3 persimmon, 4 theatre poster, 5 smoking chimney, 6 pigeon, 7 striped awning, 8 pocket watch, 9 medicine bottle, 10 kite, 11 three roof tiles, 12 cracked flower pot, 13 paper lantern, 14 signal lamp, 15 clock tower. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "job-3",
+   "file": "assets/img/job-3.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "One thing alone, number 3 of: 0 crooked fruit shop sign, 1 light bulb, 2 black cat, 3 persimmon, 4 theatre poster, 5 smoking chimney, 6 pigeon, 7 striped awning, 8 pocket watch, 9 medicine bottle, 10 kite, 11 three roof tiles, 12 cracked flower pot, 13 paper lantern, 14 signal lamp, 15 clock tower. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "job-4",
+   "file": "assets/img/job-4.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "One thing alone, number 4 of: 0 crooked fruit shop sign, 1 light bulb, 2 black cat, 3 persimmon, 4 theatre poster, 5 smoking chimney, 6 pigeon, 7 striped awning, 8 pocket watch, 9 medicine bottle, 10 kite, 11 three roof tiles, 12 cracked flower pot, 13 paper lantern, 14 signal lamp, 15 clock tower. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "job-5",
+   "file": "assets/img/job-5.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "One thing alone, number 5 of: 0 crooked fruit shop sign, 1 light bulb, 2 black cat, 3 persimmon, 4 theatre poster, 5 smoking chimney, 6 pigeon, 7 striped awning, 8 pocket watch, 9 medicine bottle, 10 kite, 11 three roof tiles, 12 cracked flower pot, 13 paper lantern, 14 signal lamp, 15 clock tower. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "job-6",
+   "file": "assets/img/job-6.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "One thing alone, number 6 of: 0 crooked fruit shop sign, 1 light bulb, 2 black cat, 3 persimmon, 4 theatre poster, 5 smoking chimney, 6 pigeon, 7 striped awning, 8 pocket watch, 9 medicine bottle, 10 kite, 11 three roof tiles, 12 cracked flower pot, 13 paper lantern, 14 signal lamp, 15 clock tower. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "job-7",
+   "file": "assets/img/job-7.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "One thing alone, number 7 of: 0 crooked fruit shop sign, 1 light bulb, 2 black cat, 3 persimmon, 4 theatre poster, 5 smoking chimney, 6 pigeon, 7 striped awning, 8 pocket watch, 9 medicine bottle, 10 kite, 11 three roof tiles, 12 cracked flower pot, 13 paper lantern, 14 signal lamp, 15 clock tower. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "job-8",
+   "file": "assets/img/job-8.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "One thing alone, number 8 of: 0 crooked fruit shop sign, 1 light bulb, 2 black cat, 3 persimmon, 4 theatre poster, 5 smoking chimney, 6 pigeon, 7 striped awning, 8 pocket watch, 9 medicine bottle, 10 kite, 11 three roof tiles, 12 cracked flower pot, 13 paper lantern, 14 signal lamp, 15 clock tower. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "job-9",
+   "file": "assets/img/job-9.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "One thing alone, number 9 of: 0 crooked fruit shop sign, 1 light bulb, 2 black cat, 3 persimmon, 4 theatre poster, 5 smoking chimney, 6 pigeon, 7 striped awning, 8 pocket watch, 9 medicine bottle, 10 kite, 11 three roof tiles, 12 cracked flower pot, 13 paper lantern, 14 signal lamp, 15 clock tower. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "job-10",
+   "file": "assets/img/job-10.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "One thing alone, number 10 of: 0 crooked fruit shop sign, 1 light bulb, 2 black cat, 3 persimmon, 4 theatre poster, 5 smoking chimney, 6 pigeon, 7 striped awning, 8 pocket watch, 9 medicine bottle, 10 kite, 11 three roof tiles, 12 cracked flower pot, 13 paper lantern, 14 signal lamp, 15 clock tower. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "job-11",
+   "file": "assets/img/job-11.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "One thing alone, number 11 of: 0 crooked fruit shop sign, 1 light bulb, 2 black cat, 3 persimmon, 4 theatre poster, 5 smoking chimney, 6 pigeon, 7 striped awning, 8 pocket watch, 9 medicine bottle, 10 kite, 11 three roof tiles, 12 cracked flower pot, 13 paper lantern, 14 signal lamp, 15 clock tower. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "job-12",
+   "file": "assets/img/job-12.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "One thing alone, number 12 of: 0 crooked fruit shop sign, 1 light bulb, 2 black cat, 3 persimmon, 4 theatre poster, 5 smoking chimney, 6 pigeon, 7 striped awning, 8 pocket watch, 9 medicine bottle, 10 kite, 11 three roof tiles, 12 cracked flower pot, 13 paper lantern, 14 signal lamp, 15 clock tower. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "job-13",
+   "file": "assets/img/job-13.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "One thing alone, number 13 of: 0 crooked fruit shop sign, 1 light bulb, 2 black cat, 3 persimmon, 4 theatre poster, 5 smoking chimney, 6 pigeon, 7 striped awning, 8 pocket watch, 9 medicine bottle, 10 kite, 11 three roof tiles, 12 cracked flower pot, 13 paper lantern, 14 signal lamp, 15 clock tower. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "job-14",
+   "file": "assets/img/job-14.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "One thing alone, number 14 of: 0 crooked fruit shop sign, 1 light bulb, 2 black cat, 3 persimmon, 4 theatre poster, 5 smoking chimney, 6 pigeon, 7 striped awning, 8 pocket watch, 9 medicine bottle, 10 kite, 11 three roof tiles, 12 cracked flower pot, 13 paper lantern, 14 signal lamp, 15 clock tower. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "job-15",
+   "file": "assets/img/job-15.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "One thing alone, number 15 of: 0 crooked fruit shop sign, 1 light bulb, 2 black cat, 3 persimmon, 4 theatre poster, 5 smoking chimney, 6 pigeon, 7 striped awning, 8 pocket watch, 9 medicine bottle, 10 kite, 11 three roof tiles, 12 cracked flower pot, 13 paper lantern, 14 signal lamp, 15 clock tower. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "i-g0",
+   "file": "assets/img/i-g0.png",
+   "size": [
+    116,
+    64
+   ],
+   "prompt": "Small plan of the street from above, seven lanes: a brick wall across with an opening over lanes 0 and the next one (counted from 0). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "i-g1",
+   "file": "assets/img/i-g1.png",
+   "size": [
+    116,
+    64
+   ],
+   "prompt": "Small plan of the street from above, seven lanes: a brick wall across with an opening over lanes 1 and the next one (counted from 0). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "i-g2",
+   "file": "assets/img/i-g2.png",
+   "size": [
+    116,
+    64
+   ],
+   "prompt": "Small plan of the street from above, seven lanes: a brick wall across with an opening over lanes 2 and the next one (counted from 0). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "i-g3",
+   "file": "assets/img/i-g3.png",
+   "size": [
+    116,
+    64
+   ],
+   "prompt": "Small plan of the street from above, seven lanes: a brick wall across with an opening over lanes 3 and the next one (counted from 0). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "i-g4",
+   "file": "assets/img/i-g4.png",
+   "size": [
+    116,
+    64
+   ],
+   "prompt": "Small plan of the street from above, seven lanes: a brick wall across with an opening over lanes 4 and the next one (counted from 0). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "i-g5",
+   "file": "assets/img/i-g5.png",
+   "size": [
+    116,
+    64
+   ],
+   "prompt": "Small plan of the street from above, seven lanes: a brick wall across with an opening over lanes 5 and the next one (counted from 0). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "i-s0",
+   "file": "assets/img/i-s0.png",
+   "size": [
+    116,
+    64
+   ],
+   "prompt": "Small plan of the street from above, seven lanes: a brick wall across with an opening only at lane 0 (counted from 0). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "i-s1",
+   "file": "assets/img/i-s1.png",
+   "size": [
+    116,
+    64
+   ],
+   "prompt": "Small plan of the street from above, seven lanes: a brick wall across with an opening only at lane 1 (counted from 0). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "i-s2",
+   "file": "assets/img/i-s2.png",
+   "size": [
+    116,
+    64
+   ],
+   "prompt": "Small plan of the street from above, seven lanes: a brick wall across with an opening only at lane 2 (counted from 0). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "i-s3",
+   "file": "assets/img/i-s3.png",
+   "size": [
+    116,
+    64
+   ],
+   "prompt": "Small plan of the street from above, seven lanes: a brick wall across with an opening only at lane 3 (counted from 0). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "i-s4",
+   "file": "assets/img/i-s4.png",
+   "size": [
+    116,
+    64
+   ],
+   "prompt": "Small plan of the street from above, seven lanes: a brick wall across with an opening only at lane 4 (counted from 0). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "i-s5",
+   "file": "assets/img/i-s5.png",
+   "size": [
+    116,
+    64
+   ],
+   "prompt": "Small plan of the street from above, seven lanes: a brick wall across with an opening only at lane 5 (counted from 0). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "i-s6",
+   "file": "assets/img/i-s6.png",
+   "size": [
+    116,
+    64
+   ],
+   "prompt": "Small plan of the street from above, seven lanes: a brick wall across with an opening only at lane 6 (counted from 0). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "i-p1",
+   "file": "assets/img/i-p1.png",
+   "size": [
+    116,
+    64
+   ],
+   "prompt": "Small plan of the street from above: a black hole over lanes 1 and the next one (counted from 0). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "i-p2",
+   "file": "assets/img/i-p2.png",
+   "size": [
+    116,
+    64
+   ],
+   "prompt": "Small plan of the street from above: a black hole over lanes 2 and the next one (counted from 0). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "i-p3",
+   "file": "assets/img/i-p3.png",
+   "size": [
+    116,
+    64
+   ],
+   "prompt": "Small plan of the street from above: a black hole over lanes 3 and the next one (counted from 0). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "i-p4",
+   "file": "assets/img/i-p4.png",
+   "size": [
+    116,
+    64
+   ],
+   "prompt": "Small plan of the street from above: a black hole over lanes 4 and the next one (counted from 0). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "i-l1",
+   "file": "assets/img/i-l1.png",
+   "size": [
+    116,
+    64
+   ],
+   "prompt": "Small plan of the street from above: a lamp post at lane 1 (counted from 0). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "i-l2",
+   "file": "assets/img/i-l2.png",
+   "size": [
+    116,
+    64
+   ],
+   "prompt": "Small plan of the street from above: a lamp post at lane 2 (counted from 0). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "i-l3",
+   "file": "assets/img/i-l3.png",
+   "size": [
+    116,
+    64
+   ],
+   "prompt": "Small plan of the street from above: a lamp post at lane 3 (counted from 0). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "i-l4",
+   "file": "assets/img/i-l4.png",
+   "size": [
+    116,
+    64
+   ],
+   "prompt": "Small plan of the street from above: a lamp post at lane 4 (counted from 0). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "i-l5",
+   "file": "assets/img/i-l5.png",
+   "size": [
+    116,
+    64
+   ],
+   "prompt": "Small plan of the street from above: a lamp post at lane 5 (counted from 0). Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "i-w0",
+   "file": "assets/img/i-w0.png",
+   "size": [
+    116,
+    64
+   ],
+   "prompt": "Small plan of the street from above: barrows over four lanes, 0 at the left, 1 at the right; this one is 0. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "i-w1",
+   "file": "assets/img/i-w1.png",
+   "size": [
+    116,
+    64
+   ],
+   "prompt": "Small plan of the street from above: barrows over four lanes, 0 at the left, 1 at the right; this one is 1. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ring",
+   "file": "assets/img/ring.png",
+   "size": [
+    134,
+    82
+   ],
+   "prompt": "A hand-drawn mustard loop round something. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp",
+   "file": "assets/img/stamp.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A round paint stamp in mustard with a small white ladder. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stamp-0",
+   "file": "assets/img/stamp-0.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "The empty outline of the round stamp. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "star",
+   "file": "assets/img/star.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A mustard star. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/img/tick.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A round teal sign with a white tick. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/img/lock.png",
+   "size": [
+    56,
+    60
+   ],
+   "prompt": "A grey padlock. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "life",
+   "file": "assets/img/life.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "A sticking plaster. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "life-0",
+   "file": "assets/img/life-0.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "The empty outline of a sticking plaster. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "dot",
+   "file": "assets/img/dot.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "A mustard dot. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/img/finger.png",
+   "size": [
+    80,
+    110
+   ],
+   "prompt": "A white glove pointing up with the index finger, thumb to the side. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "pad-a",
+   "file": "assets/img/pad-a.png",
+   "size": [
+    250,
+    116
+   ],
+   "prompt": "A wide white button with a teal arrow at each end and a teal square in the middle. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "pad-b",
+   "file": "assets/img/pad-b.png",
+   "size": [
+    250,
+    116
+   ],
+   "prompt": "A wide white button with a mustard arrow at each end and a mustard circle in the middle. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "pad-one",
+   "file": "assets/img/pad-one.png",
+   "size": [
+    380,
+    116
+   ],
+   "prompt": "A wide white button with four grey arrows: left, right, up, down. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-pause",
+   "file": "assets/img/b-pause.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A round white button with a black sign: pause. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-back",
+   "file": "assets/img/b-back.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A round white button with a black sign: back. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-left",
+   "file": "assets/img/b-left.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A round white button with a black sign: left. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-right",
+   "file": "assets/img/b-right.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A round white button with a black sign: right. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "done",
+   "file": "assets/img/done.png",
+   "size": [
+    460,
+    330
+   ],
+   "prompt": "The red ladder leans against a house wall; the young workman stands on it and waves, the older one holds it below. Room at the upper right for the thing that was mended. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "cover",
+   "refUse": "cast"
+  },
+  {
+   "name": "rest",
+   "file": "assets/img/rest.png",
+   "size": [
+    460,
+    330
+   ],
+   "prompt": "Both workmen sit on the red ladder at the roadside, each with a cup of water, one with closed eyes, a star over the other one. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "cover",
+   "refUse": "cast"
+  },
+  {
+   "name": "title",
+   "file": "assets/img/title.png",
+   "size": [
+    760,
+    1200
+   ],
+   "prompt": "The same two workmen with the red ladder, the same clock tower and square as in \"cover\", upright format; the upper third is empty cream sky for the title, the lower third empty paving for buttons. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "ref": "cover",
+   "refUse": "same",
+   "fill": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1672,
+    941
+   ],
+   "prompt": "Two workmen run towards us through a town square and carry a long red ladder over their heads: left the older, stocky workman with a teal cap (a small square badge) and a grey moustache, right the thin young workman with a mustard cap (a small round badge) and freckles, both in black shirts and white trousers with braces. A clock tower between them, houses at the sides, sun rays in the cream sky. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo."
+  },
+  {
+   "name": "film",
+   "file": "assets/img/film.png",
+   "size": [
+    760,
+    1200
+   ],
+   "prompt": "Only dark soft corners like an old film picture, the middle is clear. Style: a cartoon of the 1930s. Fat even ink outlines, flat cream, warm greys and black like old film, noodle arms and legs without elbows, white gloves with three lines, big shoes, tall oval eyes cut like pies. Only accents: muted teal, mustard; the ladder is the only red thing. No text, no letters, no logo.",
+   "plain": true
+  }
+ ]
+}

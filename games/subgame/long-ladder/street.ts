@@ -108,7 +108,7 @@ const HL = [4, 5, 3, 6, 4, 5, 6], TL = [5, 3, 6, 4, 6, 3, 5, 4, 3];
 /** Rush order number n; the same for everybody. */
 export function rush(n: number): Job {
   const h = n % HEADS, t = (n * 4 + Math.floor(n / 63)) % TAILS, len = HL[h], len2 = TL[t] === len ? (len === 3 ? 5 : len - 1) : TL[t];
-  return { len, len2, turn: 20, gap: 1.3, list: [...part(101 + h * 17, len), ...part(901 + t * 31 + len2, len2)] };
+  return { len, len2, turn: 20, gap: 1.2, list: [...part(101 + h * 17, len), ...part(901 + t * 31 + len2, len2)] };
 }
 export const RUSHES = 63;
 
