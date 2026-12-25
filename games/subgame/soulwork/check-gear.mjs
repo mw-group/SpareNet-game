@@ -46,6 +46,7 @@ const twice = G.leave({ ...once, weight: 10 }, 10, [5, 0, 0]);
 want(twice.lost === 30 && twice.deeds.drop.weight === 10, 'a second heap takes the place of the first');
 const tagged = G.leave({ ...dress(once, 'luggage-tag'), weight: 10 }, 10, [5, 0, 0]);
 want(tagged.lost === 0 && tagged.deeds.drop.weight === 40 && !tagged.deeds.worn.ring1, 'the luggage tag joins both heaps once, then it is gone');
+want(G.build(deeds()).drinks === 4 && G.build(deeds({ done: ['bowls-fish', 'bowls-leek'] })).drinks === 5 && G.build(deeds({ done: ['bowls-leek'] })).heal === 50, 'the fish is one more sip, the leek makes every sip better');
 want(G.leave(deeds(), 0, [0, 0, 0]).lost === 0, 'dying with nothing leaves the old heap alone');
 console.log(bad ? `BAD  ${bad}` : 'ok   all');
 process.exit(bad ? 1 : 0);

@@ -19,6 +19,8 @@ export interface Weapon {
 export interface Cloth { slot: Slot; weight: number; less: number; trait?: string }
 export interface GearTables {
   hero: { hp: number; stamina: number; bear: number; drinks: number; heal: number; rest: number; regen: number };
+  /** What stays with the hero once a mark is in `deeds.done`: more sips, more life from each. */
+  gifts: Record<string, { drinks?: number; heal?: number }>;
   tiers: Tier[];
   stats: Record<string, { of: 'hp' | 'stamina' | 'bear' | 'arm' | 'hand'; each: [number, number]; bend: number }>;
   level: { first: number; more: number };
@@ -54,6 +56,7 @@ export function gain(stat: string, n: number): number {
   return Math.min(n, s.bend) * s.each[0] + Math.max(0, n - s.bend) * s.each[1];
 }
 const sum = (d: Deeds, of: string): number => Object.keys(T.stats).reduce((all, k) => all + (T.stats[k].of === of ? gain(k, d.stats[k] ?? 0) : 0), 0);
+const gift = (d: Deeds, of: 'drinks' | 'heal'): number => (d.done ?? []).reduce((n, mark) => n + (T.gifts[mark]?.[of] ?? 0), 0);
 
 export function weightOf(item: string): number {
   return (T.weapons[item] ?? T.shields[item] ?? T.clothes[item] ?? T.charms[item])?.weight ?? 0;
@@ -101,7 +104,7 @@ export function build(d: Deeds): Build {
     load, absorb: Math.min(0.5, less), moves,
     // Without a shield the weapon itself is held up.
     shield: B.shields[w?.both ? 'blade' : worn.left ?? 'blade'] ?? null,
-    drinks: h.drinks, heal: h.heal,
+    drinks: h.drinks + gift(d, 'drinks'), heal: h.heal + gift(d, 'heal'),
     sip: traits.has('sure-drink'), slick: traits.has('no-hook'),
     ghost: load === 'light' && traits.has('empty-pan') && d.weight === 0 ? T.traits['empty-pan'] : 0,
     firm: traits.has('rooted') ? T.traits.rooted : 0,

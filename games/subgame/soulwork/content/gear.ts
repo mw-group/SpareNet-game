@@ -9,6 +9,8 @@ const tables: GearTables = {
     /** Seconds without effort before stamina comes back, and how much comes back in a second. */
     rest: 0.5, regen: 42,
   },
+  // The one with the bowls puts what she is given into the broth: the fish makes it more, the leek makes it better. Marks: content/people.ts.
+  gifts: { 'bowls-fish': { drinks: 1 }, 'bowls-leek': { heal: 5 } },
   // Share of what he can bear, up to which the grade holds. What a grade does to a roll, to breath and to blows: content/blows.ts, grades.
   tiers: [{ id: 'light', upTo: 0.3 }, { id: 'even', upTo: 0.7 }, { id: 'heavy', upTo: 1 }, { id: 'pressed', upTo: 99 }],
   // Per point: the first number up to `bend` points, the second beyond.
