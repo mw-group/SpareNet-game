@@ -39,7 +39,7 @@ const people: Record<string, Person> = {
         lines: [['Cliff leek. Cut fine, it goes round seven.', '崖ねぎだね。細かく刻めば、七つに行きわたる。', '崖葱。切细一点，七只碗都有。']],
         again: [['Eat.', 'お食べ。', '吃。']] },
       { id: 'bowls-first',
-        lines: [['Hands.', '手。', '手。'], ['They can hold a bowl. Sit.', '椀は持てるね。お座り。', '还能端碗。坐。']],
+        lines: [['Hands.', '手。', '手。'], ['They can hold a bowl. Sit.', '椀は持てるね。まあ、お掛け。', '还能端碗。坐。']],
         again: [['Seven bowls. Seven, today.', '七つ。今日は、七つ。', '七只。今天七只。'], ['Eat.', 'お食べ。', '吃。']] },
     ],
   },
@@ -56,7 +56,7 @@ const people: Record<string, Person> = {
       { id: 'keeper-tag', after: ['keeper-first'], holds: 'luggage-tag',
         lines: [
           ['That tag is not yours.', 'その札は、お客さまのものではございません。', '这块牌子不是您的。'],
-          ['I have dusted that one this morning.', 'そちらのお品は、今朝も拭いておきました。', '那一件，今早刚擦过。'],
+          ['I dusted that one this morning.', 'そちらのお品は、今朝も拭いておきました。', '那一件，今早刚擦过。'],
         ],
         again: [['Mind the step.', '段差に、お気をつけください。', '慢走，当心台阶。']] },
       { id: 'keeper-first',
@@ -105,7 +105,7 @@ const people: Record<string, Person> = {
         lines: [
           ['First time? Keep to the left in there.', 'はじめてですか。中では、左へ。', '头一回来？进去以后靠左。'],
           ['On the left it hurts for less long.', '左のほうが、痛いのが短くてすみます。', '左边疼得短一点。'],
-          ['If it gets too much, back away towards the pit. He will not follow.', 'つらくなったら、穴のほうへ下がるといい。追ってきません。', '撑不住了，就往坑那边退。他不追。'],
+          ['If it gets too much, back away towards the pit.', 'つらくなったら、穴のほうへ下がるといい。', '撑不住了，就往坑那边退。'],
         ],
         again: 'all' },
     ],
