@@ -1,0 +1,152 @@
+{
+ "en": {
+  "goal": "Everybody carries baskets with a price label on the back. You see everyone’s labels but your own; of your own you know only the weight. The heaviest basket takes the whole lot. Whoever collects the most writes the most strokes.",
+  "steps": [
+   "Somebody points at two of your baskets: put one of them down, the other keeps a chalk line.",
+   "When it is your call, point at two baskets of one person.",
+   "The heaviest basket on the table takes everything, also what is worth less than nothing.",
+   "From the second table on: if you know which of yours is the dearest, choose it and say “My best!”. Right gives points, wrong costs two.",
+   "Four strokes open the next table. The bells buy one thing to bring along."
+  ],
+  "controls": [
+   {
+    "input": "Tap, click",
+    "does": "Choose a basket or a label"
+   },
+   {
+    "input": "Arrow keys, W A S D",
+    "does": "Move the choice"
+   },
+   {
+    "input": "Enter, Space",
+    "does": "Choose"
+   },
+   {
+    "input": "F",
+    "does": "Put down, or point"
+   },
+   {
+    "input": "C",
+    "does": "My best"
+   },
+   {
+    "input": "Backspace",
+    "does": "Back"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick moves, A chooses, Y puts down or points, X says “My best”, B goes back"
+   },
+   {
+    "input": "Esc, Start",
+    "does": "Pause; the match is kept"
+   }
+  ],
+  "tips": [
+   "Why did they point at those two? They can see what you cannot.",
+   "A chalk line on one of yours that keeps coming back: somebody wants it, or wants you to have it.",
+   "A heavy bad basket is a trap for you, a light bad one a present for the others.",
+   "Several people can play on one device; hand it on when the cover comes up."
+  ]
+ },
+ "ja": {
+  "goal": "背中のかごに値札がついています。ほかの人の値札は見えるのに、自分のだけ見えない。わかるのは重さだけ。いちばん重いかごが、場のものを全部もらいます。多く集めた人ほど、線を多く書けます。",
+  "steps": [
+   "だれかがきみのかごをふたつ指します。ひとつを下ろすと、残った方に白い線がつきます。",
+   "きみが指す番では、だれか一人のかごをふたつ指します。",
+   "いちばん重いかごが全部もらいます。マイナスの荷も、いっしょに。",
+   "二番の席からは、自分の一番高いかごがわかったら、えらんで「一番！」。当たれば点、はずれは−2。",
+   "線が四本たまると、つぎの席へ。鈴で、持っていく道具をひとつ選べます。"
+  ],
+  "controls": [
+   {
+    "input": "タップ、クリック",
+    "does": "かごや値札をえらぶ"
+   },
+   {
+    "input": "矢印キー、W A S D",
+    "does": "えらぶ場所を動かす"
+   },
+   {
+    "input": "Enter、スペース",
+    "does": "えらぶ"
+   },
+   {
+    "input": "F",
+    "does": "下ろす、指す"
+   },
+   {
+    "input": "C",
+    "does": "一番！"
+   },
+   {
+    "input": "Backspace",
+    "does": "もどる"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックで動かす、A でえらぶ、Y で下ろす・指す、X で「一番！」、B でもどる"
+   },
+   {
+    "input": "Esc、Start",
+    "does": "休む。席はそのまま残る"
+   }
+  ],
+  "tips": [
+   "なぜ、そのふたつを指したのか。相手には、きみに見えないものが見えている。",
+   "何度も線がつくかごは、だれかがほしがっているか、押しつけたがっている。",
+   "重くてわるい荷は、わな。軽くてわるい荷は、人への贈りもの。",
+   "一台を回して、何人でも遊べます。目かくしの画面が出たら渡してください。"
+  ]
+ },
+ "zh": {
+  "goal": "每个人背着几只筐，价签挂在背后。别人的签你都看得见，就自己的看不见，只知道自己的有多沉。最沉的那只把桌上的全拿走。收得最多的人，记的笔数也最多。",
+  "steps": [
+   "有人指你的两只筐，你放一只下来，留下的那只画一道粉笔。",
+   "轮到你点，就指同一个人的两只筐。",
+   "最沉的一只全拿走，不值钱的货也得一起收。",
+   "从第二桌起，看出自己哪只最值钱了，选中它喊“认货！”。认对得分，认错扣两分。",
+   "记满四笔去下一桌。攒下的铃铛能换一样东西带着。"
+  ],
+  "controls": [
+   {
+    "input": "点一下",
+    "does": "选筐、看货签"
+   },
+   {
+    "input": "方向键、W A S D",
+    "does": "移动"
+   },
+   {
+    "input": "回车、空格",
+    "does": "选中"
+   },
+   {
+    "input": "F",
+    "does": "放下，或者“就这”"
+   },
+   {
+    "input": "C",
+    "does": "认货"
+   },
+   {
+    "input": "退格键",
+    "does": "返回"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆移动，A 选中，Y 放下或指定，X 认货，B 返回"
+   },
+   {
+    "input": "Esc、Start",
+    "does": "歇一下，这桌替你留着"
+   }
+  ],
+  "tips": [
+   "他为什么偏指这两只？他看得见你看不见的。",
+   "老被画粉笔的那只，不是有人想要，就是有人想塞给你。",
+   "又沉又坏的是给自己挖的坑，又轻又坏的是送别人的礼。",
+   "一台机器能坐几个人，盖住的画面一出来，就递给下一位。"
+  ]
+ }
+}

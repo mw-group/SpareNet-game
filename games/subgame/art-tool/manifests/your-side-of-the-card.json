@@ -1,0 +1,888 @@
+{
+ "game": "your-side-of-the-card",
+ "style": "A steel engraving as on an old banknote or stamp: two inks, deep green and brick red, with a little gold, on cream paper. Every shadow is made of parallel lines that swell and thin, never of grey; frames are woven curves. Clear dark contours. No writing.",
+ "items": [
+  {
+   "name": "f0-0",
+   "file": "assets/f0-0.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round portrait with a dark double rim, head and shoulders from the front, calm: Aman, a big round young man with a black topknot and a brick red coat. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f0-1",
+   "file": "assets/f0-1.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round portrait with a dark double rim, head and shoulders from the front, laughing: Aman, a big round young man with a black topknot and a brick red coat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f0-2",
+   "file": "assets/f0-2.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round portrait with a dark double rim, head and shoulders from the front, annoyed: Aman, a big round young man with a black topknot and a brick red coat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f1-0",
+   "file": "assets/f1-0.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round portrait with a dark double rim, head and shoulders from the front, calm: Reed, a thin freckled youth under a tall straw hat. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f1-1",
+   "file": "assets/f1-1.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round portrait with a dark double rim, head and shoulders from the front, laughing: Reed, a thin freckled youth under a tall straw hat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f1-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f1-2",
+   "file": "assets/f1-2.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round portrait with a dark double rim, head and shoulders from the front, annoyed: Reed, a thin freckled youth under a tall straw hat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f1-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f2-0",
+   "file": "assets/f2-0.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round portrait with a dark double rim, head and shoulders from the front, calm: Auntie Bloom, a plump woman with a brick red flowered headscarf and gold earrings. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f2-1",
+   "file": "assets/f2-1.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round portrait with a dark double rim, head and shoulders from the front, laughing: Auntie Bloom, a plump woman with a brick red flowered headscarf and gold earrings. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f2-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f2-2",
+   "file": "assets/f2-2.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round portrait with a dark double rim, head and shoulders from the front, annoyed: Auntie Bloom, a plump woman with a brick red flowered headscarf and gold earrings. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f2-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f3-0",
+   "file": "assets/f3-0.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round portrait with a dark double rim, head and shoulders from the front, calm: Melon, a girl of eight with two black bunches and half a melon rind as a hat, one tooth missing. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f3-1",
+   "file": "assets/f3-1.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round portrait with a dark double rim, head and shoulders from the front, laughing: Melon, a girl of eight with two black bunches and half a melon rind as a hat, one tooth missing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f3-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f3-2",
+   "file": "assets/f3-2.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round portrait with a dark double rim, head and shoulders from the front, annoyed: Melon, a girl of eight with two black bunches and half a melon rind as a hat, one tooth missing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f3-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f4-0",
+   "file": "assets/f4-0.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round portrait with a dark double rim, head and shoulders from the front, calm: Aunt Teal, an elegant woman with long black hair to one side, half closed eyes and a wide green hat. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f4-1",
+   "file": "assets/f4-1.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round portrait with a dark double rim, head and shoulders from the front, laughing: Aunt Teal, an elegant woman with long black hair to one side, half closed eyes and a wide green hat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f4-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f4-2",
+   "file": "assets/f4-2.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round portrait with a dark double rim, head and shoulders from the front, annoyed: Aunt Teal, an elegant woman with long black hair to one side, half closed eyes and a wide green hat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f4-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f5-0",
+   "file": "assets/f5-0.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round portrait with a dark double rim, head and shoulders from the front, calm: Old Bell, an old man with a long white beard, closed eyes and a grey cap with a little bell. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f5-1",
+   "file": "assets/f5-1.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round portrait with a dark double rim, head and shoulders from the front, laughing: Old Bell, an old man with a long white beard, closed eyes and a grey cap with a little bell. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f5-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f5-2",
+   "file": "assets/f5-2.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round portrait with a dark double rim, head and shoulders from the front, annoyed: Old Bell, an old man with a long white beard, closed eyes and a grey cap with a little bell. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f5-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f6-0",
+   "file": "assets/f6-0.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round portrait with a dark double rim, head and shoulders from the front, calm: Hush, a broad man with wild black hair and thick eyebrows, a brick red scarf over his mouth. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f6-1",
+   "file": "assets/f6-1.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round portrait with a dark double rim, head and shoulders from the front, laughing: Hush, a broad man with wild black hair and thick eyebrows, a brick red scarf over his mouth. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f6-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f6-2",
+   "file": "assets/f6-2.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round portrait with a dark double rim, head and shoulders from the front, annoyed: Hush, a broad man with wild black hair and thick eyebrows, a brick red scarf over his mouth. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f6-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f7-0",
+   "file": "assets/f7-0.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round portrait with a dark double rim, head and shoulders from the front, calm: Miss Scales, a woman with round glasses, a straight black fringe and a knot with a gold pin. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f7-1",
+   "file": "assets/f7-1.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round portrait with a dark double rim, head and shoulders from the front, laughing: Miss Scales, a woman with round glasses, a straight black fringe and a knot with a gold pin. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f7-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f7-2",
+   "file": "assets/f7-2.png",
+   "size": [
+    248,
+    248
+   ],
+   "prompt": "Round portrait with a dark double rim, head and shoulders from the front, annoyed: Miss Scales, a woman with round glasses, a straight black fringe and a knot with a gold pin. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f7-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "w0",
+   "file": "assets/w0.png",
+   "size": [
+    220,
+    360
+   ],
+   "prompt": "Aman, small, walking away, seen from behind, a tall basket on the back. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f0-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "w1",
+   "file": "assets/w1.png",
+   "size": [
+    220,
+    360
+   ],
+   "prompt": "Reed, small, walking away, seen from behind, a tall basket on the back. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f1-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "w2",
+   "file": "assets/w2.png",
+   "size": [
+    220,
+    360
+   ],
+   "prompt": "Auntie Bloom, small, walking away, seen from behind, a tall basket on the back. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f2-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "w3",
+   "file": "assets/w3.png",
+   "size": [
+    220,
+    360
+   ],
+   "prompt": "Melon, small, walking away, seen from behind, a tall basket on the back. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f3-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "w4",
+   "file": "assets/w4.png",
+   "size": [
+    220,
+    360
+   ],
+   "prompt": "Aunt Teal, small, walking away, seen from behind, a tall basket on the back. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f4-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "w5",
+   "file": "assets/w5.png",
+   "size": [
+    220,
+    360
+   ],
+   "prompt": "Old Bell, small, walking away, seen from behind, a tall basket on the back. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f5-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "w6",
+   "file": "assets/w6.png",
+   "size": [
+    220,
+    360
+   ],
+   "prompt": "Hush, small, walking away, seen from behind, a tall basket on the back. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f6-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "w7",
+   "file": "assets/w7.png",
+   "size": [
+    220,
+    360
+   ],
+   "prompt": "Miss Scales, small, walking away, seen from behind, a tall basket on the back. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f7-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "w8",
+   "file": "assets/w8.png",
+   "size": [
+    220,
+    360
+   ],
+   "prompt": "The player, small, walking away, seen from behind: a wide straw hat and a tall basket, no face. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bag-old",
+   "file": "assets/bag-old.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A plain woven yellow basket from its back, a little broader below, with a rim at the top. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bag-cloth",
+   "file": "assets/bag-cloth.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A basket covered with pink flowered cloth from its back, a little broader below, with a rim at the top. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bag-reed",
+   "file": "assets/bag-reed.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A finely woven pale green reed basket from its back, a little broader below, with a rim at the top. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bag-lacquer",
+   "file": "assets/bag-lacquer.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A brick red lacquer basket with gold blossoms from its back, a little broader below, with a rim at the top. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bag-vine",
+   "file": "assets/bag-vine.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A coarse green vine basket from its back, a little broader below, with a rim at the top. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bag-indigo",
+   "file": "assets/bag-indigo.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A blue-grey basket with white dyed waves from its back, a little broader below, with a rim at the top. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bag-bells",
+   "file": "assets/bag-bells.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A golden basket with three little bells from its back, a little broader below, with a rim at the top. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tag-good",
+   "file": "assets/tag-good.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "A round gold price label with a rim like a sun, the middle empty and cream. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tag-bad",
+   "file": "assets/tag-bad.png",
+   "size": [
+    136,
+    120
+   ],
+   "prompt": "A cold blue-grey price label with a bite torn out of the right side, the middle empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tag-zero",
+   "file": "assets/tag-zero.png",
+   "size": [
+    120,
+    108
+   ],
+   "prompt": "A plain square grey price label, the middle empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "weight",
+   "file": "assets/weight.png",
+   "size": [
+    184,
+    112
+   ],
+   "prompt": "A small dark green plate, empty, for a number. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "veil",
+   "file": "assets/veil.png",
+   "size": [
+    184,
+    96
+   ],
+   "prompt": "A small pink cloth that hides a label. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ware-0",
+   "file": "assets/ware-0.png",
+   "size": [
+    68,
+    68
+   ],
+   "prompt": "A small round sign for a kind of goods: salt, three small squares, cream. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ware-1",
+   "file": "assets/ware-1.png",
+   "size": [
+    68,
+    68
+   ],
+   "prompt": "A small round sign for a kind of goods: tea, a dark leaf, green. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ware-2",
+   "file": "assets/ware-2.png",
+   "size": [
+    68,
+    68
+   ],
+   "prompt": "A small round sign for a kind of goods: cloth, three red waves, pink. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ware-3",
+   "file": "assets/ware-3.png",
+   "size": [
+    68,
+    68
+   ],
+   "prompt": "A small round sign for a kind of goods: pots, a dark jar, gold. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ware-4",
+   "file": "assets/ware-4.png",
+   "size": [
+    68,
+    68
+   ],
+   "prompt": "A small round sign for a kind of goods: herbs, a dark twig, blue-grey. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "chalk",
+   "file": "assets/chalk.png",
+   "size": [
+    32,
+    68
+   ],
+   "prompt": "One short white chalk stroke with a dark edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/finger.png",
+   "size": [
+    140,
+    120
+   ],
+   "prompt": "A hand with a brick red cuff, one finger pointing to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "worst",
+   "file": "assets/worst.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "A small round blue-grey sign with a dark arrow downward. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lit",
+   "file": "assets/lit.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A square frame in brick red and gold, empty inside. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "dim",
+   "file": "assets/dim.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A plain cream square with round corners. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bell",
+   "file": "assets/bell.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A small gold bell. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "left",
+   "file": "assets/left.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "A dark arrow head to the left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bars",
+   "file": "assets/bars.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "Pause sign: two dark bars. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    112,
+    120
+   ],
+   "prompt": "A padlock, engraved. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    104,
+    104
+   ],
+   "prompt": "A dark and gold tick. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "stroke",
+   "file": "assets/stroke.png",
+   "size": [
+    44,
+    120
+   ],
+   "prompt": "One brick red upright brush stroke. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "nostroke",
+   "file": "assets/nostroke.png",
+   "size": [
+    44,
+    120
+   ],
+   "prompt": "The same stroke as stroke, pale grey. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "stroke",
+   "refUse": "same"
+  },
+  {
+   "name": "mark",
+   "file": "assets/mark.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "A round brick red seal with a little table carved in it. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "nomark",
+   "file": "assets/nomark.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "The empty outline of mark. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "mark",
+   "refUse": "part"
+  },
+  {
+   "name": "cup",
+   "file": "assets/cup.png",
+   "size": [
+    128,
+    120
+   ],
+   "prompt": "A tea cup with two lines of steam. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mirror",
+   "file": "assets/mirror.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "A round hand mirror with a gold rim. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "swap",
+   "file": "assets/swap.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Two bent arrows, one brick red, one dark green, chasing each other. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "rope",
+   "file": "assets/rope.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "A coil of rope. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "let",
+   "file": "assets/let.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "An open hand from which three small red things fall. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "stone",
+   "file": "assets/stone.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "A smooth grey stone. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "light",
+   "file": "assets/light.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A cream feather. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "last",
+   "file": "assets/last.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "An hourglass with red sand. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "same",
+   "file": "assets/same.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Three discs touching, two red, one gold. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "low",
+   "file": "assets/low.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A feather and an arrow to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "two",
+   "file": "assets/two.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Two arrows downward, spread, one dark, one red. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bitter",
+   "file": "assets/bitter.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A bitter gourd. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wild",
+   "file": "assets/wild.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Two steep mountain tops. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "field",
+   "file": "assets/field.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A long pale tabletop on a mountain pass from in front, with a woven rosette in the middle of it, mint hills behind. Quiet; baskets and labels are laid upon it.",
+   "transparent": false
+  },
+  {
+   "name": "front",
+   "file": "assets/front.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "The pass at evening: on the right a big elegant woman in a wide green hat and a round laughing young man, behind them a silent man with a red scarf over his mouth; in front four baskets from their backs with labels; a red-rimmed gold sun, hills in three layers, a woven banknote border. The left third is quiet hills for a title.",
+   "transparent": false
+  },
+  {
+   "name": "road",
+   "file": "assets/road.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "Hills on cream paper with a pale road that winds up from left to right and back in four rows.",
+   "transparent": false
+  },
+  {
+   "name": "stall",
+   "file": "assets/stall.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A tea stall on the pass from inside: wooden posts, a red and cream awning, a long wooden counter below, hills behind. The middle is empty.",
+   "transparent": false
+  },
+  {
+   "name": "dusk",
+   "file": "assets/dusk.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "Dusk below the pass: a low gold sun, dark green hills in three layers, many small lamps being lit in the valley.",
+   "transparent": false
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "An engraved banknote picture of a mountain pass at evening: a woman in a wide green hat and a round laughing young man sit behind four baskets with price labels turned to us; gold sun, hills of engraved lines, a woven border. No writing."
+  }
+ ]
+}

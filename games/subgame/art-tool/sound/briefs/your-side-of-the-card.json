@@ -1,0 +1,126 @@
+{
+ "title": "Your Side of the Card",
+ "game": "Traders sit on a mountain pass with baskets on their backs. Everybody sees the price labels of the others, nobody the own ones, and the others’ faces say a little.",
+ "player": "Thinks, looks from face to face, puts one basket down, laughs at what was on the own back; ten minutes a match.",
+ "mood": "Warm, dry humour, an evening among people who like each other. Never tense, never like a gambling room.",
+ "music": [
+  {
+   "name": "home",
+   "seconds": 60,
+   "what": "Evening on the road, a tune somebody hums while walking uphill. Loops without a seam.",
+   "zh": "标题、山路、茶摊：傍晚赶路，有人边上坡边哼。首尾相接。"
+  },
+  {
+   "name": "play",
+   "seconds": 120,
+   "what": "Sitting together and thinking; lets every small sound through and never pushes. Loops without a seam.",
+   "zh": "牌桌上：坐在一起想事情，给每个小声音让地方，不催人。首尾相接。"
+  },
+  {
+   "name": "end",
+   "seconds": 40,
+   "what": "The last evening, lamps in the valley, everybody walks down laughing.",
+   "zh": "结尾：最后一晚，山下亮灯，大家笑着下山。"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A short dry click.",
+   "zh": "按下"
+  },
+  {
+   "name": "move",
+   "seconds": 0.08,
+   "often": "often",
+   "what": "A very short soft tick.",
+   "zh": "移动"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "sometimes",
+   "what": "A dull tap: not possible.",
+   "zh": "不行"
+  },
+  {
+   "name": "deal",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A basket is handed round, light and quick; many in a row.",
+   "zh": "发筐"
+  },
+  {
+   "name": "down",
+   "seconds": 0.25,
+   "often": "very often",
+   "what": "A basket is set on wood; played lower for heavier ones.",
+   "zh": "放下一只筐"
+  },
+  {
+   "name": "point",
+   "seconds": 0.15,
+   "often": "often",
+   "what": "A finger taps the table: those two.",
+   "zh": "指了两只"
+  },
+  {
+   "name": "right",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "The guess was right, bright and proud.",
+   "zh": "认对了"
+  },
+  {
+   "name": "wrong",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "The guess was wrong: friendly “oh no” of the round.",
+   "zh": "认错了"
+  },
+  {
+   "name": "good",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A good lot is taken home.",
+   "zh": "收到好货"
+  },
+  {
+   "name": "bad",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A bad lot must be taken home, a dry thud with a smile.",
+   "zh": "收到坏货"
+  },
+  {
+   "name": "won",
+   "seconds": 2,
+   "often": "seldom",
+   "what": "First at the table, short and warm.",
+   "zh": "头名"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.6,
+   "often": "seldom",
+   "what": "Not first, a smiling sigh.",
+   "zh": "没得头名"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.4,
+   "often": "seldom",
+   "what": "Small bells change hands.",
+   "zh": "换东西"
+  },
+  {
+   "name": "tea",
+   "seconds": 0.6,
+   "often": "seldom",
+   "what": "Tea is poured for everybody.",
+   "zh": "倒茶"
+  }
+ ]
+}

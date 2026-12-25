@@ -1,0 +1,70 @@
+{
+ "body": {
+  "from": "kaiseitokumin",
+  "to": "body.ttf",
+  "files": [
+   "words.ts",
+   "rules.ts",
+   "game.ts",
+   "home.ts",
+   "common.ts"
+  ]
+ },
+ "body-ja": {
+  "from": "kaiseitokumin",
+  "to": "body-ja.ttf",
+  "files": [
+   "words.ts",
+   "rules.ts",
+   "game.ts",
+   "home.ts",
+   "common.ts"
+  ]
+ },
+ "body-zh": {
+  "from": "notoserifsc",
+  "to": "body-zh.ttf",
+  "files": [
+   "words.ts",
+   "rules.ts",
+   "game.ts",
+   "home.ts",
+   "common.ts"
+  ],
+  "weight": 600
+ },
+ "sign": {
+  "from": "kaiseitokumin",
+  "to": "sign.ttf",
+  "files": [
+   "words.ts",
+   "rules.ts",
+   "game.ts",
+   "home.ts",
+   "common.ts"
+  ]
+ },
+ "sign-ja": {
+  "from": "kaiseitokumin",
+  "to": "sign-ja.ttf",
+  "files": [
+   "words.ts",
+   "rules.ts",
+   "game.ts",
+   "home.ts",
+   "common.ts"
+  ]
+ },
+ "sign-zh": {
+  "from": "notoserifsc",
+  "to": "sign-zh.ttf",
+  "files": [
+   "words.ts",
+   "rules.ts",
+   "game.ts",
+   "home.ts",
+   "common.ts"
+  ],
+  "weight": 600
+ }
+}
