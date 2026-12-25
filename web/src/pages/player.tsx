@@ -17,7 +17,7 @@ import { tagName } from '../tags';
 import { PadGuideDialog } from './pad-guide';
 import { BirthFields } from './profile';
 import { Comments, RankCard } from './social';
-import { Button, Card, Cover, coverUrl, Empty, IconButton, Modal, Pill, Place, Select, copyText, cx, toast } from '../ui';
+import { Button, Card, Cover, coverUrl, Empty, IconButton, Modal, Pill, Place, Select, Slider, Switch, copyText, cx, toast } from '../ui';
 
 /** The age mark on a cover: "15+". Games for everyone carry none. */
 export function RatingMark({ game, className }: { game: Game; className?: string }) {
@@ -770,10 +770,20 @@ function keyName(code: string): string {
   return ({ ArrowLeft: '←', ArrowRight: '→', ArrowUp: '↑', ArrowDown: '↓', Space: 'Space', Enter: 'Enter', ShiftLeft: 'Shift', ShiftRight: 'Shift', ControlLeft: 'Ctrl', ControlRight: 'Ctrl', Escape: 'Esc', Mouse0: 'Mouse L', Mouse1: 'Mouse M', Mouse2: 'Mouse R', WheelUp: 'Wheel ↑', WheelDown: 'Wheel ↓' } as Record<string, string>)[code] ?? code;
 }
 
-/** The game's own settings: its table of keys and gamepad buttons, and the touch buttons. The game itself keeps them. */
+/** The game's own settings: how loud it is, whether the device may shake, its table of keys and gamepad buttons, and the touch buttons. The game itself keeps them. */
 function GameSettings({ frame, tell, onClose, onArrange }: { frame: React.RefObject<HTMLIFrameElement | null>; tell: (m: object) => void; onClose: () => void; onArrange: () => void }) {
   const t = useT();
-  const [info, setInfo] = useState<{ actions: ActionInfo[]; volume: number; pad: string | null } | null>(null);
+  const [info, setInfo] = useState<{ actions: ActionInfo[]; volume?: number; music?: number; sound?: number; vibrate?: boolean; canVibrate?: boolean; pad: string | null } | null>(null);
+  // Loudness and vibration as the player sees them. Taken from the game once, then led by the sliders, so that
+  // the game's answers to a drag never pull the slider back.
+  const [sound, setSound] = useState<{ music: number; sound: number; vibrate: boolean } | null>(null);
+  // A game built before music and sound effects were set apart knows one volume only.
+  const old = !!info && typeof info.music !== 'number';
+  const change = (part: { music?: number; sound?: number; vibrate?: boolean }) => {
+    setSound((s) => s && { ...s, ...part });
+    if (!old) tell({ mw: 'sound_set', ...part });
+    else if (typeof (part.music ?? part.sound) === 'number') tell({ mw: 'volume_set', value: part.music ?? part.sound });
+  };
   // Which action waits for a key or a gamepad button.
   const [wait, setWait] = useState<{ action: string; what: 'key' | 'pad' } | null>(null);
   const waiting = useRef(wait);
@@ -782,7 +792,11 @@ function GameSettings({ frame, tell, onClose, onArrange }: { frame: React.RefObj
   useEffect(() => {
     const on = (e: MessageEvent) => {
       if (e.source !== frame.current?.contentWindow || typeof e.data !== 'object' || !e.data) return;
-      if (e.data.mw === 'settings') setInfo(e.data.data);
+      if (e.data.mw === 'settings') {
+        const d = e.data.data ?? {};
+        setInfo(d);
+        setSound((s) => s ?? { music: Number(d.music ?? d.volume ?? 1), sound: Number(d.sound ?? d.volume ?? 1), vibrate: d.vibrate !== false });
+      }
       else if (e.data.mw === 'pad_pressed' && waiting.current?.what === 'pad') {
         tell({ mw: 'pad_set', action: waiting.current.action, button: Number(e.data.data?.button) });
         setWait(null);
@@ -810,6 +824,19 @@ function GameSettings({ frame, tell, onClose, onArrange }: { frame: React.RefObj
       footer={<><Button onClick={() => tell({ mw: 'keys_reset' })}>{t('player.backToTheGame')}</Button><Button kind="primary" onClick={onClose}>{t('common.done')}</Button></>}>
       {!info ? <div className="py-8 text-center text-dim">{t('common.loading')}</div> : (
         <div className="space-y-6">
+          {sound && (
+            <section data-sound>
+              <h3 className="mb-2 font-semibold">{t('player.sound')}</h3>
+              <div className="space-y-1 rounded-2xl border border-line px-3 py-2">
+                <Slider label={t('player.music')} value={sound.music} onChange={(v) => change({ music: v })} />
+                <Slider label={t('player.soundEffects')} value={sound.sound} onChange={(v) => change({ sound: v })} />
+                <div className="flex min-h-8 flex-wrap items-center gap-x-3 gap-y-1">
+                  <span className="w-24 shrink-0 truncate font-medium">{t('player.vibration')}</span>
+                  <Switch on={sound.vibrate && !!info.canVibrate} disabled={!info.canVibrate} onChange={(on) => change({ vibrate: on })} label={info.canVibrate ? '' : t('player.vibrationNotHere')} />
+                </div>
+              </div>
+            </section>
+          )}
           <section>
             <h3 className="mb-1 font-semibold">{t('player.keysAndGamepad')}</h3>
             <p className="mb-2 text-[13px] text-dim">{info.pad

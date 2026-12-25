@@ -73,6 +73,40 @@ export function Switch({ on, onChange, label, disabled, title }: { on: boolean; 
   );
 }
 
+/** A slider from 0 to 1 with its name before it and the value in percent after it. */
+export function Slider({ label, value, onChange, disabled }: { label: string; value: number; onChange: (value: number) => void; disabled?: boolean }) {
+  const percent = Math.round(Math.max(0, Math.min(1, value)) * 100);
+  return (
+    <label className="flex items-center gap-3">
+      <span className="w-24 shrink-0 truncate font-medium">{label}</span>
+      <input type="range" min={0} max={100} step={1} value={percent} disabled={disabled} aria-label={label}
+        onChange={(e) => onChange(Number(e.target.value) / 100)} className="h-8 min-w-0 flex-1 cursor-pointer accent-pri disabled:opacity-50" />
+      <span className="num w-10 shrink-0 text-right text-[13px] text-dim">{percent}</span>
+    </label>
+  );
+}
+
+/**
+ * While something lies over the page (a dialog, a drawer), the page behind it stays where it is: the mouse wheel and
+ * a finger move only what is on top. Several at once are counted; the page moves again when the last one is gone.
+ * The width the scroll bar took is kept free, so nothing jumps sideways.
+ */
+let scrollLocks = 0;
+export function useScrollLock(on = true) {
+  useEffect(() => {
+    if (!on) return;
+    const page = document.documentElement;
+    if (scrollLocks++ === 0) {
+      const bar = window.innerWidth - page.clientWidth;
+      page.style.overflow = 'hidden';
+      if (bar > 0) page.style.paddingRight = bar + 'px';
+    }
+    return () => {
+      if (--scrollLocks === 0) { page.style.overflow = ''; page.style.paddingRight = ''; }
+    };
+  }, [on]);
+}
+
 /** A bar that shows how far something is, 0 to 1. It moves slowly on purpose: no jumps, no flashing. */
 export function Meter({ value, className }: { value: number; className?: string }) {
   const part = Math.max(0, Math.min(1, value));
@@ -245,6 +279,7 @@ export function Modal({ title, onClose, onSubmit, children, footer, wide }: {
   const t = useT();
   const downOnBackdrop = useRef(false);
   const root = usePortalRoot();
+  useScrollLock();
   useEffect(() => {
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
     document.addEventListener('keydown', esc);
@@ -262,7 +297,7 @@ export function Modal({ title, onClose, onSubmit, children, footer, wide }: {
           <h2 className="truncate text-lg font-semibold">{title}</h2>
           <IconButton label={t('common.close')} onClick={onClose}><X size={20} /></IconButton>
         </div>
-        <div className="overflow-y-auto p-5">{children}</div>
+        <div className="overflow-y-auto overscroll-contain p-5">{children}</div>
         {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-line p-4">{footer}</div>}
       </form>
     </div>,

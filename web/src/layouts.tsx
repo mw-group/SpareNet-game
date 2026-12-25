@@ -14,7 +14,7 @@ import { CATEGORIES, categoryName, usd } from './data';
 import { LANGS, useLang, useT, type Key, type Lang } from './i18n';
 import { THEME_CHOICE, useSettings, type Theme } from './store/settings';
 import { Link, navigate, usePath } from './router';
-import { Button, Card, IconButton, cx, inputClass, toast } from './ui';
+import { Button, Card, IconButton, cx, inputClass, toast, useScrollLock } from './ui';
 
 // Flags appear only on the language switch.
 const FLAGS = { en: US, ja: JP, zh: CN } as const;
@@ -275,6 +275,7 @@ function ConsoleShell({ id, tag, home, groups, side, children }: { id: string; t
   const path = usePath();
   const [drawer, setDrawer] = useState(false);
   useEffect(() => setDrawer(false), [path]);
+  useScrollLock(drawer);
   const crumb = groups.flatMap((g) => g.items.map((i) => ({ g, i }))).find((x) => x.i.to === path);
   return (
     <div className="safe-px flex min-h-full">
