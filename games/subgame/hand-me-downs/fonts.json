@@ -1,0 +1,6 @@
+{
+ "num": { "from": "kaiseitokumin", "to": "fonts/num.ttf", "extra": "+-−→←×=/.?0123456789" },
+ "title": { "from": "kaiseitokumin", "to": "fonts/title.ttf" },
+ "title-zh": { "from": "notoserifsc", "to": "fonts/title-zh.ttf", "weight": 900 },
+ "text": { "from": "lxgwwenkai", "to": "fonts/text.ttf" }
+}

@@ -1,0 +1,131 @@
+{
+ "en": {
+  "goal": "Three people, 36 cards, four seasons. The tricks you win in one season are your hand in the next.",
+  "steps": [
+   "One leads a card; whoever has the same kind must play it, otherwise any card may go. The highest of the kind led takes all three and leads next. No trumps.",
+   "After a season: with more than twelve cards you keep twelve and the rest goes to the middle. Those with fewer choose there, the one with the fewest tricks first.",
+   "Spring: 1 point a trick. Summer: 6 points, less 1 for every sweater you won. Autumn: 0, 1, 2, 3 tricks pay 6, 5, 4, 3, more pays nothing.",
+   "Winter: say first how many tricks you will take. Exactly right pays 10, off by one 6, by two 3."
+  ],
+  "controls": [
+   {
+    "input": "Tap a card, tap again or push it up",
+    "does": "Play it"
+   },
+   {
+    "input": "Round button with four stripes",
+    "does": "Sort by kind, or by what suits the season"
+   },
+   {
+    "input": "Book",
+    "does": "Which cards are gone, who has what everybody has seen"
+   },
+   {
+    "input": "Left / Right, Space, T, B, F",
+    "does": "Choose, play, sort, book, pin"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick chooses, A plays, X sorts, Y book, LB pin"
+   },
+   {
+    "input": "Esc or P",
+    "does": "Pause; the game waits as it lies"
+   }
+  ],
+  "tips": [
+   "Big cards are good in spring and heavy in autumn. Think one season ahead when you keep.",
+   "Few tricks are not lost: you choose first from the middle.",
+   "After spring everybody has seen who took what. The little book remembers it.",
+   "A pin, a chest and a tape measure can be bought with buttons; losing pays half.",
+   "After a game you can choose other cards for one evening and have the rest played 200 times.",
+   "A flower goes on a patch when you have been best in every season at that table."
+  ]
+ },
+ "ja": {
+  "goal": "三人、36枚、四つの季節。この季節にとった札が、つぎの季節の手札になります。",
+  "steps": [
+   "だれかが一枚出したら、おなじ種類がある人は、それを出します。なければ何でも。その種類でいちばん大きい札が三枚ともとり、つぎも先に出します。切り札はなし。",
+   "季節がおわると、12枚より多い人は12枚のこし、あとは山へ。たりない人は、とった組が少ない順に、山からえらびます。",
+   "春は一組1点。夏は6点から、とったセーター1枚につき−1。秋は0、1、2、3組で6、5、4、3点、それより多いと0点。",
+   "冬は、いくつとるかを先に言います。ぴったりで10点、1ちがい6点、2ちがい3点。"
+  ],
+  "controls": [
+   {
+    "input": "札をタップ、もう一度タップか上へはじく",
+    "does": "出す"
+   },
+   {
+    "input": "四本線の丸いボタン",
+    "does": "種類の順、または季節に合う順にならべる"
+   },
+   {
+    "input": "帳面",
+    "does": "出た札と、だれが何を持っているか"
+   },
+   {
+    "input": "←→、スペース、T、B、F",
+    "does": "えらぶ、出す、ならべる、帳面、ピン"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックでえらぶ、Aで出す、Xならべかえ、Y帳面、LBピン"
+   },
+   {
+    "input": "Esc／P",
+    "does": "休む。札はそのまま"
+   }
+  ],
+  "tips": [
+   "大きい札は、春はうれしく、秋は重い。のこすときは、つぎの季節のことを。",
+   "とれなくても、損ばかりではありません。山から先にえらべます。",
+   "春がおわれば、だれが何をとったか、みんな見ています。帳面がおぼえています。",
+   "ボタンで、ピンと箱とまきじゃくが買えます。負けても半分もらえます。",
+   "終わったあと、ある日の札をえらびなおして、のこりを200回ためせます。",
+   "そのテーブルで、ぜんぶの季節に一番をとると、布に花がつきます。"
+  ]
+ },
+ "zh": {
+  "goal": "三个人，36 张牌，四个季节。这一季吃到的牌，就是下一季的手牌。",
+  "steps": [
+   "一人先出，有同种的必须出同种，没有就随便垫。先出的那一种里最大的吃掉三张，再由他先出。没有王牌。",
+   "一季完了：多于十二张的留十二张，其余放中间；不够的人从中间挑，吃得最少的先挑。",
+   "春天一墩 1 分。夏天 6 分起，吃到一件毛衣扣 1 分。秋天吃 0、1、2、3 墩得 6、5、4、3 分，再多是 0。",
+   "冬天先报自己会吃几墩：报准 10 分，差一 6 分，差二 3 分。"
+  ],
+  "controls": [
+   {
+    "input": "点一张牌，再点一次或往上推",
+    "does": "打出去"
+   },
+   {
+    "input": "四条线的圆钮",
+    "does": "按种类排，或按这一季想留想送排"
+   },
+   {
+    "input": "小账本",
+    "does": "哪些牌出过了，大家看见的牌在谁手里"
+   },
+   {
+    "input": "左右、空格、T、B、F",
+    "does": "选牌、打出、排序、账本、别针"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆选，A 出，X 排序，Y 账本，LB 别针"
+   },
+   {
+    "input": "Esc 或 P",
+    "does": "暂停，牌原样放着"
+   }
+  ],
+  "tips": [
+   "大牌春天是宝，秋天是包袱。留牌时想着下一季。",
+   "吃得少不全是坏事，可以先从中间挑。",
+   "春天过后，谁吃了什么大家都看见了，小账本替你记着。",
+   "纽扣能买别针、樟木箱、软尺，输了也有一半纽扣。",
+   "打完可以回到某一季重新留牌，让电脑把后面打 200 遍看差多少。",
+   "在一桌上每一季都拿过第一，那块布就绣上一朵花。"
+  ]
+ }
+}

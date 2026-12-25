@@ -1,0 +1,80 @@
+{
+ "title": "Hand-Me-Downs",
+ "zh": "传下来的牌",
+ "game": "A quiet card game for three around an old table: whoever wins the cards has to wear them in the next season.",
+ "player": "Someone who knows a few card games or none, on the sofa in the evening, thinking one season ahead.",
+ "mood": "A family by the stove, warm and slightly teasing; soft cloth, old paper, nobody is ever really cross.",
+ "music": [
+  {
+   "name": "day",
+   "seconds": 19.2,
+   "what": "On all pages and quietly during the game: an unhurried tune in three, homely and a little old-fashioned, with a lot of air in it. Closes without a seam.",
+   "zh": "全程"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.09,
+   "often": "on every button and when a card is picked",
+   "what": "A short soft knock.",
+   "zh": "按钮"
+  },
+  {
+   "name": "card",
+   "seconds": 0.22,
+   "often": "a card is played, the most frequent sound",
+   "what": "Worn paper lands on a tablecloth.",
+   "zh": "出牌"
+  },
+  {
+   "name": "sweep",
+   "seconds": 0.42,
+   "often": "somebody takes the three cards",
+   "what": "Cards are pushed together and drawn over cloth.",
+   "zh": "收牌"
+  },
+  {
+   "name": "wool",
+   "seconds": 0.7,
+   "often": "somebody takes sweaters in summer",
+   "what": "A soft heap of wool falls on you; two sinking notes, funny, sorry for itself.",
+   "zh": "吃到毛衣"
+  },
+  {
+   "name": "button",
+   "seconds": 0.5,
+   "often": "a season was the best of the table, or something small succeeds",
+   "what": "The last button of a coat snaps shut, then two small bright notes.",
+   "zh": "报准"
+  },
+  {
+   "name": "chest",
+   "seconds": 1,
+   "often": "the wooden chest is opened, or a family thing is bought",
+   "what": "A heavy wooden lid opens, two warm notes.",
+   "zh": "箱子"
+  },
+  {
+   "name": "soft",
+   "seconds": 0.4,
+   "often": "something is not possible",
+   "what": "Two low soft knocks.",
+   "zh": "不行"
+  },
+  {
+   "name": "won",
+   "seconds": 1.9,
+   "often": "the game is won",
+   "what": "Three warm steps upwards.",
+   "zh": "赢"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.4,
+   "often": "the game is lost",
+   "what": "Two soft steps down, friendly.",
+   "zh": "输"
+  }
+ ]
+}
