@@ -1,11 +1,33 @@
 // Check game for the gate (engine/cocos/gate.ts): saves are there when the first scene reads them, whoever
 // keeps them (this device for a guest, the platform for a signed-in player), and a save written here is kept.
-// Each start reads `count`, says it, and writes one more. Nothing to press.
+// Each start reads `count`, says it, and writes one more. Then it plays one level of the content the platform keeps
+// for it (content/): reads the level that is open, hands in results, and says what came back. Nothing to press.
 
-import { defineGame } from '../../engine/api/core';
+import { defineGame, type Ctx } from '../../engine/api/core';
+
+/** One level, as content/levels.ts holds it. The type lives with the game; the data does not. */
+export interface Level { secret: string; size: number }
 
 // The game code knows no browser types, so the console is reached through the global object.
 const say = (what: string, data: unknown): void => (globalThis as { console?: { log(line: string): void } }).console?.log('[check] ' + what + ' ' + JSON.stringify(data));
+
+/** What the game keeps on the platform: read the level that is open, win it, and try what must be refused. */
+async function content(ctx: Ctx): Promise<void> {
+  const c = ctx.content;
+  if (!c.count('levels')) { say('content', 'none'); return; }
+  const at = c.reached('levels');
+  say('content', { count: c.count('levels'), info: c.info('levels', 2), reached: at, done: c.done('levels'), best: c.best('levels', 0) });
+  const level = await c.get<Level>('levels', at);
+  say('level', level);
+  say('prices', await c.get<{ sword: number }>('prices'));
+  // A level that is not open yet is not handed out.
+  if (at + 5 < c.count('levels')) await c.get('levels', at + 5).then(() => say('locked', 'HANDED OUT'), (e: Error) => say('locked', e.message.includes('locked')));
+  say('too soon', await c.result('levels', at, { won: true, score: 50 }));
+  await ctx.time.wait(1.3);
+  say('too high', await c.result('levels', at, { won: true, score: 101 }));
+  say('won', await c.result('levels', at, { won: true, score: 40 + at, rank: 40 + at }));
+  say('now', { reached: c.reached('levels'), done: c.done('levels'), best: c.best('levels', at) });
+}
 
 export default defineGame({
   screen: { width: 640, height: 360, orientation: 'landscape' },
@@ -22,6 +44,7 @@ export default defineGame({
         ctx.save.set('words', { text: 'start ' + (count + 1) });
         say('wrote', { count: ctx.save.get('count', 0) });
         ctx.ui.text({ anchor: 'center', text: 'starts: ' + (count + 1), size: 40, color: '#ffffff' });
+        void content(ctx);
       },
     },
   },
