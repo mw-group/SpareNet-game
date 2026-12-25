@@ -42,11 +42,11 @@ const pale = (c: string, ok: boolean): string => { if (ok) return c; const m = m
 
 // The ground: one tile of each cloth, repeated without a seam (size 300 x 350).
 const tile = (n: string, f: (x: number, y: number) => RGB): void => add(n, 300, 350, (b) => b.wash((x, y) => f(x + 150, y + 175)), 1.5);
-tile('cloth0', (x, y) => yarn(hex('#f7ecd0'), 'check', x, y, hex('#edc56b')));
-tile('cloth1', (x, y) => { const c = hex('#a8c5dc'), s = ((x % 100) + 100) % 100; return yarn(s < 6 || s > 44 && s < 50 ? hex('#dbe8f0') : s > 20 && s < 24 ? hex('#86a9c6') : c, 'weave', x, y); });
-tile('cloth2', (x, y) => { const c = hex('#e9e3d4'), u = (x + 300) % 100 - 50, v = (y + 350) % 70 - 35; return yarn(Math.abs(u) + Math.abs(v) * 1.3 < 24 && Math.abs(u) + Math.abs(v) * 1.3 > 14 ? hex('#b9c7a4') : c, 'wool', x, y); });
-tile('cloth3', (x, y) => { const i = Math.floor(x / 150), j = Math.floor(y / 175), c = [['#c9a58d', '#b9a07c'], ['#a9a08e', '#c79a90']][j & 1][i & 1], u = x - i * 150, v = y - j * 175, e = Math.min(u, 150 - u, v, 175 - v); return e < 1.2 ? lit(hex(c), -0.3) : Math.abs(e - 6) < 1 && (x + y) % 14 < 8 ? hex('#f3e6cf') : yarn(hex(c), (i + j) & 1 ? 'cord' : 'weave', x, y); });
-tile('cloth4', (x, y) => { const w = Math.sin((x / 300) * Math.PI * 8 + Math.sin((y / 350) * Math.PI * 4) * 1.4) * 4, v = (((y + w) % 35) + 35) % 35; return yarn(v < 3 && ((x + Math.floor(y / 35) * 40) % 100) < 60 ? hex('#cfe3ea') : hex('#6fa3bf'), 'weave', x, y); });
+tile('cloth0', (x, y) => yarn(hex('#f7ecd0'), 'check', x, y, hex('#f4dfa9')));
+tile('cloth1', (x, y) => { const c = hex('#a8c5dc'), s = ((x % 100) + 100) % 100; return yarn(s < 6 || s > 44 && s < 50 ? hex('#bfd5e6') : s > 20 && s < 24 ? hex('#97b7d1') : c, 'weave', x, y); });
+tile('cloth2', (x, y) => { const c = hex('#e9e3d4'), u = (x + 300) % 100 - 50, v = (y + 350) % 70 - 35; return yarn(Math.abs(u) + Math.abs(v) * 1.3 < 24 && Math.abs(u) + Math.abs(v) * 1.3 > 14 ? hex('#dadbc4') : c, 'wool', x, y); });
+tile('cloth3', (x, y) => { const i = Math.floor(x / 150), j = Math.floor(y / 175), c = [['#c9ab95', '#c0a88b'], ['#b8aa98', '#c8a597']][j & 1][i & 1], u = x - i * 150, v = y - j * 175, e = Math.min(u, 150 - u, v, 175 - v); return e < 1.2 ? lit(hex(c), -0.3) : Math.abs(e - 6) < 1 && (x + y) % 14 < 8 ? hex('#f3e6cf') : yarn(hex(c), (i + j) & 1 ? 'cord' : 'weave', x, y); });
+tile('cloth4', (x, y) => { const w = Math.sin((x / 300) * Math.PI * 8 + Math.sin((y / 350) * Math.PI * 4) * 1.4) * 4, v = (((y + w) % 35) + 35) % 35; return yarn(v < 3 && ((x + Math.floor(y / 35) * 40) % 100) < 60 ? hex('#94bdd1') : hex('#6fa3bf'), 'weave', x, y); });
 /** The cloth of the bed around it: quilted squares, dark enough for white letters. */
 for (let z = 0; z < 4; z++) add('bed' + z, 300, 300, (b) => b.wash((x, y) => { const c = hex(BED[z]), u = Math.abs((((x + y) % 100) + 100) % 100 - 50), v = Math.abs((((x - y) % 100) + 100) % 100 - 50), e = Math.min(50 - u, 50 - v), dash = (50 - u < 50 - v ? x - y : x + y) % 16; return e < 1.4 && Math.abs(dash) < 9 ? lit(c, 0.42) : lit(yarn(c, 'weave', x, y), -0.2 + 0.2 * Math.min(1, e / 26)); }), 1.2);
 add('hem', 300, 26, (b) => { pad(b, rect(0, 0, 320, 18, 0), '#f3e6cf', { deep: 7, kind: 'cord' }); for (let x = -145; x < 150; x += 15) flat(b, stick(x - 3.5, 0, x + 3.5, 0, 1.2), '#8c7a66'); });
