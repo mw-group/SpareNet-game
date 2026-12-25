@@ -78,7 +78,7 @@ export class Pack {
       }
       if (hero.stance === 'dead' || Math.abs(hero.y - f.y) > 3) continue;
       const seen = d < s.sight && Math.abs(angle(bearing(f, hero) - f.face)) < s.view;
-      const woken = f.stance === 'hurt' || d < s.hears * (hero.busy === 'roll' || hero.busy === 'swing' ? 2 : 1);
+      const woken = f.stance === 'hurt' || d < s.hears * (field?.loud ?? 1) * (hero.busy === 'roll' || hero.busy === 'swing' ? 2 : 1);
       if (woken || (seen && (!field || field.ground.ray(eye(f), eye(hero)) >= 1))) { m.awake = true; field?.tell({ t: 'notice', who: f }); continue; }
       // A comrade that fights nearby is heard, a moment later.
       if (alive.some((o) => o !== f && (this.minds.get(o.id) as Mind).awake && !this.sorts[o.sort].boss && Math.hypot(o.x - f.x, o.z - f.z) < 6)) { m.startle += dt; if (m.startle > 0.8) { m.awake = true; field?.tell({ t: 'notice', who: f }); } }

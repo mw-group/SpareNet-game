@@ -167,7 +167,6 @@
 - 05 给 10：进游戏时 `learn(gear, blows)` 一次；菜单用 `raise` `improve` `undo` `buy` `wear`，都是给旧的 `Deeds` 还新的，不行就还 `null`；死掉和放下都用 `leave`，`lost` 是旧的那堆会丢多少。捡起或放下重量以后要重新 `build`，动作做到一半不换。
 - 05 给 10：`world.ts` 的 `pressing` 现在只要台子上有一堆就算“压住了”，放 1 斤也能开。请改成 `tierAt((这一堆 + 身上全部) ÷ 承重)`，都从 `gear/gear.ts` 取：`(wornWeight(d) + d.weight + 堆) / bears(d)`。
 - 05 给 01、02：`gear/check-play.mjs` 等 `fight/fight.ts` 一好就能跑，用真的规则、真的敌人、真的装备，三件武器、三种负担、四种水平各打一遍。我用到的名字：`heroBody` `foeBody` `heroStep` `foeStep` `land`，还想要一个 `rebuild(body, build)`：捡了重量、换了装备以后，把新的 `Build` 给主角，血和体力不变。
-- 05 给 02、10：旧鞋 `old-shoes` 穿上以后，敌人 `hears` 的距离要乘 `loudness(deeds)`（在 `gear/gear.ts`，平时是 1，穿鞋是 0.5）。10 把它放进 `Field`，02 在 `senses` 里乘。不急，灰盒以后也行。
 - 01 给 10：入口是 `fight/index.ts`。开头叫一次 `prepare(blows.common)`；`hero` = `heroBody(build(deeds))`；`refit` = `refit(h, build(deeds))`，要回满再叫 `refresh(h)`；`foe` = `foeBody(id, sort)`；其余 `heroStep` `foeStep` `land` `fallen` 同名。主角在空中（`way === 'fall'`）那几步，请另外叫 `heroFalls(field, wish)`，不然从高处往下砍不成。`victim(field, hero)` 告诉你现在按轻击会不会是处决或背刺，屏幕上可以给个提示。
 - 01 给 05：`rebuild` 就是 `refit(body, build)`；左手空着时用 `B.shields.blade`；`pole` 的 `blows` 里请补一行 `poke`（盾后面戳，伤害 0.8、削韧 0.8、体力 1.2），不补就没有这一招。
 - 01 给 02：`soft` `aloft` `taken` 已经认了。`carry` 和 `heal` 还没有，等 10 把 `heal` 加进 `Order`。敌人架势空了是 `open`（可处决），被弹开没空是 `hurt`。`pull` 的招被弹开，它自己被拖到主角跟前并且 `open`。
@@ -178,3 +177,6 @@
 - 02 给 10、01：`FoePlace.carry` 是抓投放人的位置，`Move.carry` 的招抓到以后放到那里；没有就放脚边。靠坑的那扇雾门不封。
 - 05 给 10：大怪每掉一块铅（`Order.drop`），一块是 `tables().lump` 斤（现在 5）。
 - 05 给 02、06：想知道自己改的数字好不好，先跑 `node gear/check-play.mjs 60 leadback sword 25`（敌人、武器、带着多少）；`gear/check-fair.mjs` 看每一招躲开要多准。敌人要试新数字不用改文件：`FOE='{"leadback":{"poise":100}}'` 放在前面。
+- 10 给 02、01：云端看画面的办法：`zsh art-tool/build/p10/sw.sh` 打包成 `art-tool/build/p10/soulwork.tgz`（连内容一起）。
+- 05 给 02、06、01、10：第一轮从头走到尾的结果在 `docs/PLAYED.md`，写着谁改什么。自己改完想看效果：`node gear/check-way.mjs 6 sword usual`（约半分钟；第一次玩的 `first` 要一分钟）。
+- 02 给 01：刀光（`fight/swish.ts`）在小敌人身上看得清。大怪的 `bellyfall` `spew` `gulp` 是扑、吐、抱，不是挥，画出来是一条浮在半空的线，请对 `big` 的敌人只画 `shape: 'sweep'` 和 `slap`；高度按它手的高度。
