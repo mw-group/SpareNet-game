@@ -1,15 +1,14 @@
 // Proves that every level can be finished with three stars, by playing the taps that were found.
 // node games/subgame/train-yard/check-days.mjs [--ways]
-import { DAYS } from './days.ts';
-import { flip, over, planOf, startOf, starsOf, step, UNIT } from './rules.ts';
+import LEVELS, { limits } from './content/levels.ts';
+import { flip, over, planOf, pointsOf, startOf, starsOf, step, UNIT } from './rules.ts';
 import { colours, solve } from './solve.mjs';
-import { YARDS } from './yards.ts';
 
 let bad = 0;
-const ways = DAYS.map(({ yard, pace, goal, coming }, n) => {
+const ways = LEVELS.map(({ yard, pace, goal, coming }, n) => {
   let seed = 77 + n;
   const roll = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const p = planOf(YARDS[yard]), found = solve(p, coming, goal, roll, { slack: Math.ceil(0.5 / (pace / UNIT)), tries: 3000 });
+  const p = planOf(yard), found = solve(p, coming, goal, roll, { slack: Math.ceil(0.5 / (pace / UNIT)), tries: 3000 });
   // Play the taps in the middle of their time.
   const s = startOf(p), taps = (found?.taps ?? []).map(([a, b, kind, i]) => [kind === 'turn' ? Math.floor((a + b) / 2) : a, kind, i]);
   let ok = !!found;
@@ -17,7 +16,7 @@ const ways = DAYS.map(({ yard, pace, goal, coming }, n) => {
     for (const [, kind, i] of taps.filter((t) => t[0] === s.tick)) { if (kind === 'turn') ok &&= flip(p, s, i); else s.red[i] = kind === 'red'; }
     step(p, coming, s);
   }
-  ok &&= starsOf(goal, s) === 3;
+  ok &&= starsOf(goal, s) === 3 && pointsOf(s) <= limits[n].score && (s.tick * pace) / UNIT >= limits[n].seconds;
   if (!ok) bad++;
   let stars = 0, lost = 0;
   for (let i = 0; i < 40; i++) { const e = starsOf(goal, colours(p, coming, roll)); stars += e; if (!e) lost++; }
@@ -25,5 +24,5 @@ const ways = DAYS.map(({ yard, pace, goal, coming }, n) => {
   return found?.taps ?? null;
 });
 if (process.argv.includes('--ways')) console.log(JSON.stringify(ways));
-else console.log(bad ? `${bad} levels are not proved` : `all ${DAYS.length} levels are proved`);
+else console.log(bad ? `${bad} levels are not proved` : `all ${LEVELS.length} levels are proved`);
 process.exit(bad ? 1 : 0);

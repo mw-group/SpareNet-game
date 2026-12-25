@@ -83,6 +83,8 @@ export function planOf(yard: Yard): Plan {
 
 /** A train to come: tick, tunnel, and the station it wants, which is also its colour. */
 export type Coming = [tick: number, tunnel: number, color: number];
+/** What the platform hands out for a level: the yard, seconds a train needs for one cell, waggons to bring home for a star, and the timetable. */
+export interface Level { yard: Yard; pace: number; goal: number; coming: Coming[] }
 export interface Train {
   id: number;
   color: number;

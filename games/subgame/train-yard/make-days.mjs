@@ -1,10 +1,10 @@
-// Chooses the timetables of the 24 levels and writes days.ts. Every level can be finished with three
+// Chooses the timetables of the 24 levels and writes them into content/levels.ts. Every level can be finished with three
 // stars by a player who has half a second for every tap (solve.mjs finds the taps).
 // node games/subgame/train-yard/make-days.mjs
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { planOf, starsOf, UNIT } from './rules.ts';
 import { colours, reach, solve } from './solve.mjs';
-import { YARDS } from './yards.ts';
+import { yards as YARDS } from './content/levels.ts';
 
 const LEVELS = 24;
 let seed = 20260707;
@@ -42,4 +42,5 @@ for (let n = 1; n <= LEVELS; n++) {
   out.push(`  { yard: ${yard}, pace: ${pace}, goal: ${best.goal}, coming: [${best.coming.map((c) => `[${c.join(', ')}]`).join(', ')}] },`);
   console.log(`level ${n}  yard ${yard + 1}  ${trains} trains  colours only: ${best.stars} stars  taps ${best.taps}  goal ${best.goal}`);
 }
-writeFileSync(new URL('./days.ts', import.meta.url), `// Toy Train Yard, the 24 levels: yard, seconds a train needs for one cell, and waggons to bring\n// home for a star, and the timetable as [tick, tunnel, station]. Written by make-days.mjs.\nimport type { Coming } from './rules';\n\nexport const DAYS: { yard: number; pace: number; goal: number; coming: Coming[] }[] = [\n${out.join('\n')}\n];\n`);
+const file = new URL('./content/levels.ts', import.meta.url);
+writeFileSync(file, readFileSync(file, 'utf8').replace(/(const days: .*= \[\n)[^]*?(\n\];)/, (_, head, foot) => head + out.join('\n') + foot));

@@ -1,17 +1,30 @@
 // Toy Train Yard, pieces shared by the scenes: the room, the yard with its rails, panels, help, the saved progress.
 
 import type { Actor, Ctx } from '../../../engine/api/core';
-import { DAYS } from './days';
 import * as FX from './effects';
 import { CREAM, Group, H, INK, L, RED, Stage, W } from './kit';
 import { CELL, edge, engine, face, grooves, look, station, type Part } from './look';
-import { COLS, ROWS, type Cell, type Plan, type Side } from './rules';
+import { COLS, ROWS, type Cell, type Level, type Plan, type Side } from './rules';
 
-/** `best` holds points, `stars` stars, both by level. */
-export interface Progress { open: number; best: number[]; stars: number[]; seen: boolean }
-export const progress = (ctx: Ctx): Progress => ctx.save.get<Progress>('progress', { open: 1, best: [], stars: [], seen: false });
-export const total = (p: Progress): number => p.best.reduce((sum, v) => sum + (v || 0), 0);
-export const nextLevel = (p: Progress): number => Math.min(p.open, DAYS.length);
+/** The stars of every level, only to be shown: what is open and the best points are kept by the platform. */
+export interface Progress { stars: number[]; seen: boolean }
+export const progress = (ctx: Ctx): Progress => ctx.save.get<Progress>('progress', { stars: [], seen: false });
+export function total(ctx: Ctx): number {
+  let sum = 0;
+  for (let i = 0; i < ctx.content.count('levels'); i++) sum += ctx.content.best('levels', i);
+  return sum;
+}
+/** The last level that is open, counted from 1. */
+export const nextLevel = (ctx: Ctx): number => ctx.content.reached('levels') + 1;
+
+/** Asks the platform for a level and begins it. A level that is not open yet leads to the list. */
+export function start(ctx: Ctx, level: number): void {
+  if (level - 1 > ctx.content.reached('levels')) { ctx.goto('levels'); return; }
+  void ctx.content.get<Level>('levels', level - 1).then((plan) => {
+    ctx.platform.event('level_start', { level: level });
+    ctx.goto('play', { level: level, plan: plan });
+  });
+}
 
 let musicOn = false;
 export function startMusic(ctx: Ctx): void {

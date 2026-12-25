@@ -2,13 +2,11 @@
 
 import type { Actor, Ctx } from '../../../engine/api/core';
 import type { Emitter } from '../../../engine/api/fx';
-import { DAYS } from './days';
 import * as FX from './effects';
 import { clamp, CREAM, easeBack, GOLD, GREEN, GREY, Group, INK, L, PLUM, RED, Stage, W } from './kit';
 import { along, engine, face, grooves, look, mark, station } from './look';
-import { cellX, cellY, layRails, mat, Panel, progress, showHelp, startMusic, total } from './pieces';
-import { AGAIN, busy, CAR, flip, HEARTS, over, planOf, pointsOf, present, startOf, starsOf, step, UNIT, type Cell, type News, type Side, type Train } from './rules';
-import { YARDS } from './yards';
+import { cellX, cellY, layRails, mat, Panel, progress, showHelp, start, startMusic } from './pieces';
+import { AGAIN, busy, CAR, flip, HEARTS, over, planOf, pointsOf, present, startOf, starsOf, step, UNIT, type Cell, type Level, type News, type Side, type Train } from './rules';
 import { hear } from './sounds';
 
 const HUD_Y = 622;
@@ -22,9 +20,8 @@ const COLORS = [0, 1, 2, 3, 4];
 export function playScene(ctx: Ctx, data?: unknown): void {
   const s = new Stage(ctx);
   startMusic(ctx);
-  const level = (data as { level: number }).level;
-  const day = DAYS[level - 1];
-  const p = planOf(YARDS[day.yard]);
+  const { level, plan: day } = data as { level: number; plan: Level };
+  const p = planOf(day.yard);
   const coming = day.coming;
   const state = startOf(p);
   const saved = progress(ctx);
@@ -278,7 +275,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   s.each(() => locks.forEach((d, n) => { d.alpha = busy(state, p.turns[n]) ? 1 : 0; }));
 
   // ── panels ──
-  const go = (n: number): void => { ctx.platform.event('level_start', { level: n }); ctx.goto('play', { level: n }); };
+  const go = (n: number): void => start(ctx, n);
   const menu = (): void => {
     if (blocked) return;
     blocked = true; ctx.platform.mayLeave(true);
@@ -291,17 +288,17 @@ export function playScene(ctx: Ctx, data?: unknown): void {
 
   const won = async (): Promise<void> => {
     const stars = starsOf(day.goal, state), points = pointsOf(state);
-    const old = saved.best[level - 1] || 0;
-    saved.best[level - 1] = Math.max(old, points);
+    const old = ctx.content.best('levels', level - 1);
     saved.stars[level - 1] = Math.max(saved.stars[level - 1] || 0, stars);
-    saved.open = Math.max(saved.open, Math.min(DAYS.length, level + 1));
-    for (let i = 0; i < saved.open; i++) { saved.best[i] = saved.best[i] || 0; saved.stars[i] = saved.stars[i] || 0; }
+    for (let i = 0; i < level; i++) saved.stars[i] = saved.stars[i] || 0;
     ctx.save.set('progress', saved);
-    ctx.platform.rank.submit(total(saved));
+    // The platform opens the next level and adds up the best points for the ranking.
+    const told = ctx.content.result('levels', level - 1, { won: true, score: points });
     ctx.platform.event('level_end', { level: level, won: true, score: points, stars: stars, waggons: state.brought });
     await s.run(0.9, () => undefined);
+    await told;
     sound('win');
-    const last = level === DAYS.length;
+    const last = level === ctx.content.count('levels');
     const m = new Panel(s, 800, s.say('won'));
     // Every star says what it stands for.
     const got: [boolean, string][] = [[true, s.say('starEnd')], [state.hearts === HEARTS, s.say('starClean')], [state.brought >= day.goal, s.say('starCars', `${state.brought} / ${day.goal}`)]];
@@ -330,7 +327,10 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     // Hearts help only while trains are still to come.
     const offered = !helped && ctx.platform.ads.rewardReady && (state.next < coming.length || state.trains.length > 0);
     const m = new Panel(s, offered ? 580 : 440, s.say('lost'));
-    const give = (): void => ctx.platform.event('level_end', { level: level, won: false, score: 0, homes: state.homes });
+    const give = (): void => {
+      ctx.platform.event('level_end', { level: level, won: false, score: 0, homes: state.homes });
+      void ctx.content.result('levels', level - 1, { won: false, score: 0 });
+    };
     if (offered) {
       m.button(0, 140, 540, 96, s.say('more'), GOLD, 'more', () => {
         void ctx.platform.ads.reward().then((seen) => {
