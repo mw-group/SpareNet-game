@@ -7,7 +7,7 @@ import type { Id, Stop } from './rules';
 export const C = { white: '#fcfcf9', ink: '#17191f', blue: '#0072ce', yellow: '#ffc61a', green: '#00a05a', orange: '#ff6b1a', pink: '#d8006f', grey: '#c6cbd2', light: '#eceff1', mint: '#cfe9d9', sky: '#d9ecf8', skin: '#f3c9a0', tan: '#d99a6c', brown: '#7a4a2b', navy: '#1d2f5c' };
 /** Files that take the place of a painted picture: name → path under assets/. */
 export const IMAGES: Record<string, string> = {};
-export interface Art { w: number; h: number; k?: number; draw: (s: Pic) => void }
+export interface Art { w: number; h: number; k?: number; draw: (s: Pic) => void; /** How much the picture is carried on beyond its size: at each side, above, below. */ grow?: [number, number, number] }
 
 export const STYLE = {
   ink: C.ink, dim: '#17191fb0', ring: C.pink, digits: false, least: 25, broad: 1.04,
@@ -101,3 +101,5 @@ export function plate(kind: string, w: number, h: number): Art {
   const c = ({ main: C.yellow, quiet: C.blue, gold: C.pink, round: C.blue, card: '#ffffff', on: C.yellow, off: C.light, sheet: '#ffffff', tag: C.ink, say: '#ffffff', press: C.orange } as Record<string, string>)[kind] ?? C.white, m = 8, big = w * h > 200000, r = kind === 'round' ? Math.min(w, h) / 2 - 2 : kind === 'sheet' ? 22 : Math.min(18, h / 3), rim = ['card', 'sheet', 'say'].includes(kind);
   return { w: w + m * 2, h: h + m * 2, k: big ? 1 : 1.6, draw: (s) => { const q = box(0, 0, w - 4, h - 4, r); f(s, box(0, 4, w - 4, h - 4, r), '#17191f38'); f(s, q, rim ? (kind === 'sheet' ? C.blue : C.ink) : c); if (rim) f(s, box(0, 0, w - (kind === 'sheet' ? 20 : 9), h - (kind === 'sheet' ? 20 : 9), Math.max(3, r - (kind === 'sheet' ? 8 : 3))), c); else if (kind === 'main') f(s, both(q, box(0, h / 2 - 5, w, 8)), '#e0a800'); } };
 }
+// A screen wider or taller than the design sees more: the edge of these goes on as its own mirror image
+ART['desk'].grow = [220, 120, 120]; ART['road'].grow = [220, 0, 110];

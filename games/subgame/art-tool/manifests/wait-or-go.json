@@ -2691,10 +2691,10 @@
    "name": "road",
    "file": "assets/road.png",
    "size": [
-    1280,
-    240
+    1720,
+    350
    ],
-   "prompt": "A strip of road from the side: a white kerb line, a wide grey road, a blue line, below it light grey. Fills the picture.",
+   "prompt": "A strip of road from the side: a white kerb line, a wide grey road, a blue line, below it light grey. Fills the picture. The road goes on evenly over the whole width; the lowest 110 are only pavement going on.",
    "transparent": false
   },
   {
@@ -3213,10 +3213,10 @@
    "name": "desk",
    "file": "assets/desk.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "An empty sheet of an underground map: white, very pale lines in blue, yellow, magenta and grey that cross, a few pale round stops, a blue edge above and below. Fills the picture.",
+   "prompt": "An empty sheet of an underground map: white, very pale lines in blue, yellow, magenta and grey that cross, a few pale round stops, a blue edge above and below. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "transparent": false
   },
   {

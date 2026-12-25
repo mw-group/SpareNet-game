@@ -23,20 +23,20 @@ export function drive(s: Stage, data: unknown): void {
   music(ctx, eve ? 'evening' : 'road', 0.26); const engine = hum(ctx, 'engine', 0.16), wet = d.sky === 'rain' ? hum(ctx, 'rain', 0.2) : d.sky === 'snow' ? hum(ctx, 'wind', 0.12) : null; ctx.platform.event('level_start', { level: d.week * 10 + d.day }); ctx.platform.mayLeave(false);
 
   // ── The country
-  s.keep(ctx.world.spawn({ x: 0, y: 0, layer: -40, shape: { kind: 'rect', width: 1300, height: 740, color: C.white } }));
-  const far = [0, 1].map(() => s.pic('far', 0, 26, -30)), fields = [0, 1].map(() => s.pic('fields', 0, -62, -28)); s.pic('road', 0, -248, -15); const dashes = Array.from({ length: 9 }, () => s.pic('mark', 0, -172, -14));
+  s.keep(ctx.world.spawn({ x: 0, y: 0, layer: -40, shape: { kind: 'rect', width: 1760, height: 1000, color: C.white } }));
+  const far = [0, 1, 2].map(() => s.pic('far', 0, 26, -30)), fields = [0, 1, 2].map(() => s.pic('fields', 0, -62, -28)); s.pic('road', 0, -248, -15); const dashes = Array.from({ length: 12 }, () => s.pic('mark', 0, -172, -14));
   const beside: { a: Actor; at: number }[] = []; for (let j = 0; j < n - 1; j++) for (let i = 0; i < 6; i++) { const q = roll(), kind = i % 3 === 1 ? 'pole' : q < 0.22 ? 'hut' : 'tree', a = s.pic(kind, 0, kind === 'pole' ? -36 : kind === 'hut' ? -74 : -52, -18, { scale: kind === 'tree' ? 0.8 + q * 0.4 : 1 }); beside.push({ a, at: j + 0.27 + i * 0.1 }); }
   const stops = trip.stops.map((name, j) => ({ j, land: s.pic('l-' + name, 0, -26, -20, { w: 320 }), sign: s.pic('sign', 0, -96, 8, { scale: 0.94 }), name: s.text(STOPNAMES[name][s.lang], 0, -101, 25, { layer: 9, fit: 120 }), bench: s.pic('bench', 0, -150, -12) }));
   for (const q of stops) q.name.visible = false;
-  if (eve) for (const [layer, a] of [[-10, 0.42], [24, 0.1]]) { const v = s.keep(ctx.world.spawn({ x: 0, y: -60, layer, shape: { kind: 'rect', width: 1300, height: 620, color: C.navy } })); v.alpha = a; } else if (d.sky !== 'clear') { const v = s.keep(ctx.world.spawn({ x: 0, y: -60, layer: -10, shape: { kind: 'rect', width: 1300, height: 620, color: d.sky === 'rain' ? '#5b7a94' : '#ffffff' } })); v.alpha = d.sky === 'rain' ? 0.22 : 0.5; }
-  const weather = d.sky === 'clear' ? [] : Array.from({ length: d.sky === 'rain' ? 34 : 40 }, () => ({ a: s.pic(d.sky === 'rain' ? 'drop' : 'flake', roll() * 1300 - 650, roll() * 520 - 280, 23, { alpha: 0.7, scale: 0.6 + roll() * 0.6 }), v: 0.7 + roll() * 0.6 }));
+  if (eve) for (const [layer, a] of [[-10, 0.42], [24, 0.1]]) { const v = s.keep(ctx.world.spawn({ x: 0, y: -115, layer, shape: { kind: 'rect', width: 1760, height: 730, color: C.navy } })); v.alpha = a; } else if (d.sky !== 'clear') { const v = s.keep(ctx.world.spawn({ x: 0, y: -115, layer: -10, shape: { kind: 'rect', width: 1760, height: 730, color: d.sky === 'rain' ? '#5b7a94' : '#ffffff' } })); v.alpha = d.sky === 'rain' ? 0.22 : 0.5; }
+  const weather = d.sky === 'clear' ? [] : Array.from({ length: d.sky === 'rain' ? 34 : 40 }, () => ({ a: s.pic(d.sky === 'rain' ? 'drop' : 'flake', roll() * 1760 - 880, roll() * 520 - 280, 23, { alpha: 0.7, scale: 0.6 + roll() * 0.6 }), v: 0.7 + roll() * 0.6 }));
 
   // ── The bus
   const parts = ['bus-back', 'bus-front'].map((q, k) => s.pic(q, BX, BY, k * 5, { scale: BK })), doors = { open: s.pic('door-open', DOOR, BY - 6, 6, { scale: BK }), shut: s.pic('door-shut', DOOR, BY - 6, 6, { scale: BK }) }; if (!own && (saved.grades['w' + (saved.week - 1)] ?? 0) >= 2) parts.push(s.pic('stripe', BX + 250, BY - 64, 5.5, { w: 150 }));
   const busts = new Map<Id, { a: Actor; w: Actor; z: Actor | null; n: number; lvl: number }>(), chairs: (Id | null)[] = [];
 
   // ── The line, the needle, the buttons
-  const strip = s.keep(ctx.world.spawn({ x: 0, y: 298, layer: 30, shape: { kind: 'rect', width: 1300, height: 128, color: C.white } })); void strip;
+  const strip = s.keep(ctx.world.spawn({ x: 0, y: 359, layer: 30, shape: { kind: 'rect', width: 1760, height: 250, color: C.white } })); void strip;
   const X = (j: number): number => (j - (n - 1) / 2) * Math.min(100, 1000 / n), up = (j: number): boolean => j % 2 === 0, Y = (j: number): number => (up(j) ? 308 : 286), rail = (x0: number, y0: number, x1: number, y1: number): void => { const a = s.keep(ctx.world.spawn({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, layer: 31, shape: { kind: 'rect', width: Math.hypot(x1 - x0, y1 - y0) + 8, height: 11, color: C.blue, radius: 5 } })); a.angle = (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI; };
   for (let j = 1; j < n; j++) { const m = (X(j - 1) + X(j)) / 2, a = Y(j - 1), b = Y(j); rail(X(j - 1), a, m - 11, a); rail(m - 11, a, m + 11, b); rail(m + 11, b, X(j), b); }
   const dots = trip.stops.map((q, j) => { s.text(STOPNAMES[q][s.lang], X(j), up(j) ? 338 : 256, 25, { layer: 33, fit: 1.9 * Math.min(100, 1000 / n) }); return s.pic('stop', X(j), Y(j), 32, { w: 30 }); }), cab = s.pic('cab', X(0), Y(0) + 1, 34, { w: 54 });
@@ -118,9 +118,9 @@ export function drive(s: Stage, data: unknown): void {
     if (moving && trip.way > 0.1 && trip.way < 0.6 && evLeg !== trip.k) happen(); if (moving && ev && trip.way > 0.95) over();
 
     // The country rolls by
-    far.forEach((a, k) => { a.x = ((((k * 1280 - pos * 160) % 2560) + 3840) % 2560) - 1280; }); fields.forEach((a, k) => { a.x = ((((k * 1280 - pos * 640) % 2560) + 3840) % 2560) - 1280; }); dashes.forEach((a, k) => { a.x = ((((k * 160 - pos * SEG) % 1440) + 1440) % 1440) - 720; }); for (const b of beside) { b.a.x = (b.at - pos) * SEG * 0.8 - 160; b.a.visible = Math.abs(b.a.x) < 740; }
+    far.forEach((a, k) => { a.x = ((((k * 1280 - pos * 160) % 3840) + 3840) % 3840) - 1600; }); fields.forEach((a, k) => { a.x = ((((k * 1280 - pos * 640) % 3840) + 3840) % 3840) - 1600; }); dashes.forEach((a, k) => { a.x = ((((k * 160 - pos * SEG) % 1920) + 1920) % 1920) - 960; }); for (const b of beside) { b.a.x = (b.at - pos) * SEG * 0.8 - 160; b.a.visible = Math.abs(b.a.x) < 980; }
     for (const q of stops) { const x = shift(q.j), on = Math.abs(x) < 1500; q.land.visible = q.sign.visible = q.bench.visible = on; if (!on) { q.name.visible = false; continue; } q.land.x = -430 + x * 0.8; q.sign.x = -318 + x; q.bench.x = -452 + x; q.name.x = q.sign.x; q.name.visible = false; } if (crow) crow.x = -556 + shift(market);
-    for (const w of weather) { w.a.y -= dt * (d.sky === 'rain' ? 560 : 70) * w.v; w.a.x -= dt * ((d.sky === 'rain' ? 110 : 16) + speed * 420) * w.v; if (w.a.y < -300) w.a.y += 530; if (w.a.x < -660) w.a.x += 1320; }
+    for (const w of weather) { w.a.y -= dt * (d.sky === 'rain' ? 560 : 70) * w.v; w.a.x -= dt * ((d.sky === 'rain' ? 110 : 16) + speed * 420) * w.v; if (w.a.y < -300) w.a.y += 530; if (w.a.x < -880) w.a.x += 1760; }
     const sway = trip.hurry > 0.55 ? Math.sin(s.now * 9) * 2.2 : speed * Math.sin(s.now * 6) * 0.9; parts.forEach((a) => { a.y = (a === parts[2] ? BY - 64 : BY) + sway; }); doors.open.visible = trip.phase === 'stop' || trip.phase === 'end'; doors.shut.visible = !doors.open.visible; doors.shut.y = doors.open.y = BY - 6 + sway;
 
     // Whoever is at a stop
@@ -128,12 +128,12 @@ export function drive(s: Stage, data: unknown): void {
     for (const r of trip.riders) {
       if (r.state === 'aboard' || r.state === 'home') continue; const here = r.from === trip.k && !moving; if (!here && Math.abs(r.from - pos) > 0.62) { if (r.from < pos) drop(r.id); continue; }
       const gap = r.at - trip.t, dx = shift(r.from); if (r.state === 'missed') { const b = bodies.get(r.id); if (b) pose(b, null, dx); continue; }
-      if (gap > 0) { const x = QUEUE - gap * AT * FAST; if (here && x < -640 && gap <= trip.sight && (!near || r.at < near.at)) near = r; if (x < -740) continue; const b = body(r.id, r.id, x, r.from); b.x = x; b.f += dt * (gap * AT < 1 ? 7 : 8.5); pose(b, here ? b.f : null, dx); continue; }
+      if (gap > 0) { const x = QUEUE - gap * AT * FAST; if (here && x < -640 && gap <= trip.sight && (!near || r.at < near.at)) near = r; if (x < -920) continue; const b = body(r.id, r.id, x, r.from); b.x = x; b.f += dt * (gap * AT < 1 ? 7 : 8.5); pose(b, here ? b.f : null, dx); continue; }
       const i = here ? line0.indexOf(r) : trip.riders.filter((q) => q.from === r.from && q.state === 'away' && q.at < r.at).length, b = body(r.id, r.id, QUEUE - i * 66, r.from), to = trip.now === r ? DOOR : QUEUE - Math.max(0, i) * 66 - (trip.now ? 40 : 0), was = b.x; b.x += Math.max(-dt * 260, Math.min(dt * 260, to - b.x)); b.f += dt * 7; pose(b, Math.abs(b.x - was) > 0.4 ? b.f : null, dx); b.a.layer = trip.now === r ? 13 : 12;
     }
-    for (const q of [...leavers]) { q.b.x -= dt * 150; q.b.f += dt * 6; pose(q.b, q.b.f, shift(q.b.j)); q.b.a.scaleX = -0.98; if (q.b.a.x < -760) { drop(q.key); leavers.splice(leavers.indexOf(q), 1); } }
+    for (const q of [...leavers]) { q.b.x -= dt * 150; q.b.f += dt * 6; pose(q.b, q.b.f, shift(q.b.j)); q.b.a.scaleX = -0.98; if (q.b.a.x < -920) { drop(q.key); leavers.splice(leavers.indexOf(q), 1); } }
     // Those who never get in
-    if (school >= 0 && Math.abs(school - pos) < 0.6 && jogAt < 1e8) { const x = QUEUE - (jogAt - trip.t) * AT * FAST; if (x > -740 && x < 800) { const b = body('jogger', 'jogger', x, school); b.x = x; b.f += dt * 8.5; b.a.layer = 14; pose(b, b.f, shift(school)); if (x > -60) once('jog', 'jog'); } } else drop('jogger');
+    if (school >= 0 && Math.abs(school - pos) < 0.6 && jogAt < 1e8) { const x = QUEUE - (jogAt - trip.t) * AT * FAST; if (x > -920 && x < 960) { const b = body('jogger', 'jogger', x, school); b.x = x; b.f += dt * 8.5; b.a.layer = 14; pose(b, b.f, shift(school)); if (x > -60) once('jog', 'jog'); } } else drop('jogger');
     if (dog && Math.abs(bridge - pos) < 0.6) { const b = dog.a, go = trip.k === bridge && !moving && b.x < -400; if (go) b.x += dt * 70; b.f += dt * 4; pose(b, go ? b.f : null, shift(bridge)); dog.d.x = b.a.x + 72; dog.d.visible = b.a.visible; dog.d.setImage(look(ctx, 'dog-' + (Math.floor(s.now * 4) % 2))); if (!go && trip.k === bridge && !moving) once('dog', 'dog'); } else if (dog) dog.d.x = -900;
     if (ducks && Math.abs(pears - pos) < 0.6) { const b = ducks.a, go = trip.k === pears && !moving; if (go) b.x += dt * 46; b.f += dt * 3; pose(b, go ? b.f : null, shift(pears)); ducks.d.forEach((a, k) => { a.x = b.a.x + 60 + k * 44; a.y = FEET + 20; a.visible = b.a.visible; a.setImage(look(ctx, 'duck-' + ((Math.floor(s.now * 5) + k) % 2))); }); if (b.x > -480) once('ducks', 'ducks'); } else if (ducks) for (const a of ducks.d) a.x = -900;
     if (crow && trip.k === market && trip.quiet && !trip.running.length) { stood += dt; if (stood > 1.6) once('crow', 'crow'); }
