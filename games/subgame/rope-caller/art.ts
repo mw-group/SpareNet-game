@@ -1,7 +1,7 @@
 // Everything that is seen: puppets cut from painted cardboard, held together with brass pins. A drawn picture with the
 // same name in PICTURES takes the place of the painted one.
 import type { Ctx } from '../../../engine/api/core';
-import { paint } from '../../../engine/api/paint';
+import { paint, type PixelData } from '../../../engine/api/paint';
 import { Pic, both, box, circle, curve, cut, grow, join, line, mix, move, noise, oval, poly, rgb, ringed, soft, type RGB, type Shape } from './brush';
 import { PAL } from './look';
 
@@ -132,11 +132,39 @@ const MASTER: Look = { skin: SK[1], hair: HA[3], cut: 1, shirt: '#5a4a5a', trous
 export { MAKE };
 export const wideOf = (who: string, i: number): number => look(who, i).wide;
 
+/** Drawn people come as sheets of the drawing tool: four of a crew on one, a line for each, first the seven faces, then body,
+ *  arm and leg; the caller has one of his own. In a sheet every piece stands on the same line near the bottom of its cell. */
+interface Kind { /** Size of the painted piece. */ w: number; h: number; /** Where its lowest and its middle point lie, from the middle of the painted piece. */ foot: number; mid: number }
+const KIND: Record<string, Kind> = { head: { w: 130, h: 150, foot: 55, mid: 0 }, torso: { w: 170, h: 160, foot: 68, mid: 0 }, arm: { w: 44, h: 130, foot: 56, mid: 0 }, leg: { w: 72, h: 130, foot: 58, mid: -4 } };
+export const CREWS = ['us', 'them', ...KITS.map((_, i) => String(i))], CELL = { w: 148, h: 139, floor: 135 };
+export const SHEETS: Record<string, { cols: number; rows: number; names: string[] }> = {
+  ...Object.fromEntries(CREWS.flatMap((who) => [0, 4].map((from) => [`crew.${who}.${from / 4}`, { cols: 10, rows: 4, names: [0, 1, 2, 3].flatMap((r) => [...[0, 1, 2, 3, 4, 5, 6].map((f) => `head.${who}.${from + r}.${f}`), ...['torso', 'arm', 'leg'].map((k) => `${k}.${who}.${from + r}`)]) }]))),
+  master: { cols: 8, rows: 1, names: [0, 1, 2, 3, 4, 5, 6].map((f) => 'master.' + f).concat('master.torso') },
+};
+const SHEET_OF: Record<string, string> = Object.fromEntries(Object.entries(SHEETS).flatMap(([n, t]) => t.names.map((c) => [c, n])));
+export function kindOf(name: string): Kind {
+  const [k, who, i] = name.split('.'); if (k === 'master') return who === 'torso' ? KIND.torso : KIND.head;
+  return k === 'head' && look(who, Number(i)).hat === 0 ? { ...KIND.head, mid: 10 } : KIND[k]; // the knot of a headband sticks out behind
+}
+/** One piece out of the pixels of its sheet, whatever size the file has, laid where the painted piece lies in its own picture. */
+export function piece(sheet: PixelData, name: string): PixelData {
+  const t = SHEETS[SHEET_OF[name]], n = t.names.indexOf(name), q = kindOf(name), k = sheet.width / (t.cols * CELL.w), cw = Math.round(CELL.w * k), ch = Math.round(CELL.h * k), width = Math.round(q.w * k), height = Math.round(q.h * k), data = new Uint8ClampedArray(width * height * 4);
+  const left = Math.round((CELL.w / 2 - q.mid - q.w / 2) * k), top = Math.round((CELL.floor - q.foot - q.h / 2) * k), x0 = (n % t.cols) * cw, y0 = Math.floor(n / t.cols) * ch, from = Math.max(0, left), to = Math.min(cw, left + width);
+  for (let y = Math.max(0, top); y < Math.min(ch, top + height); y++) { const line = (y0 + y) * sheet.width + x0; data.set(sheet.data.subarray((line + from) * 4, (line + to) * 4), ((y - top) * width + from - left) * 4); } return { width, height, data };
+}
+
 const made = new Set<string>();
-/** The name to use as `image`: the drawn file when there is one, else painted now (once) under a name of its own. */
+/** The sheet that was read last; the pieces of one crew are asked for one after the other. */
+let held: { name: string; px: PixelData } | null = null;
+/** The name to use as `image`: the drawn file when there is one, else cut from its drawn sheet, else painted now (once) under a name of its own. */
 export function pic(ctx: Ctx, name: string): string {
-  if (PICTURES[name]) return name; const id = 'art.' + name;
-  if (!made.has(id)) { const p = MAKE[name](); paint(ctx).write(id, p.done(), { width: p.w, height: p.h }); made.add(id); } return id;
+  if (PICTURES[name]) return name; const id = 'art.' + name; if (made.has(id)) return id; const sheet = SHEET_OF[name];
+  if (sheet && PICTURES[sheet]) {
+    if (held?.name !== sheet) held = { name: sheet, px: paint(ctx).read(sheet) }; const person = /^(?:head|torso|arm|leg)\.(\w+\.\d)/.exec(name)?.[1];
+    for (const c of SHEETS[sheet].names) if (c === name || (person && c.replace(/^[a-z]+\./, '').startsWith(person))) { const q = kindOf(c); paint(ctx).write('art.' + c, piece(held.px, c), { width: q.w, height: q.h }); made.add('art.' + c); }
+    return id;
+  }
+  const p = MAKE[name](); paint(ctx).write(id, p.done(), { width: p.w, height: p.h }); made.add(id); return id;
 }
 /** Lets go of the people of another team; they are painted again when they come back. */
 export function forget(ctx: Ctx, stay: string): void { for (const id of [...made]) { const m = /^art\.(?:head|torso|arm|leg)\.(\w+)\./.exec(id); if (m && m[1] !== 'us' && m[1] !== stay) { paint(ctx).drop(id); made.delete(id); } } }
