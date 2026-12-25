@@ -1,0 +1,1122 @@
+{
+ "style": "Pencil and two watercolours on old paper: a soft, slightly doubled dark brown pencil line that is never quite straight, and washes of cool blue-grey #7fa5b3 and warm rust #cf8752 that miss the line by a hair, with darker dried rims. Paper cream #f4ead4. A little vermilion #c2432e only for marks. Quiet, foggy, kind, a bit clumsy on purpose. No text, no letters, no brands.",
+ "items": [
+  {
+   "name": "p-well",
+   "file": "assets/p-well.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: stone well with a small roof and a bucket. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "p-pond",
+   "file": "assets/p-pond.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: pond with reeds left and right. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "p-bath",
+   "file": "assets/p-bath.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: bath house with a curtain, chimney and steam. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "p-mill",
+   "file": "assets/p-mill.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: small house with a big water wheel. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "p-windmill",
+   "file": "assets/p-windmill.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: windmill with four sails. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "p-clock",
+   "file": "assets/p-clock.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: narrow clock tower. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "p-tree",
+   "file": "assets/p-tree.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: tree with a bent trunk and one low side branch. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "p-tower",
+   "file": "assets/p-tower.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: wooden lookout on four legs with a pennant. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "p-inn",
+   "file": "assets/p-inn.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: inn with a hanging bowl sign, smoke from the chimney. A faint blue shadow below.",
+   "transparent": true
+  },
+  {
+   "name": "p-bakery",
+   "file": "assets/p-bakery.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: bakery with a striped awning and a loaf above it. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "p-melons",
+   "file": "assets/p-melons.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: three round melons on a vine. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "p-tea",
+   "file": "assets/p-tea.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: roadside tea stand with a teapot and a cup. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "p-sheep",
+   "file": "assets/p-sheep.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: one sheep behind a fence. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "p-ducks",
+   "file": "assets/p-ducks.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: two ducks on water, a small hut behind. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "p-stable",
+   "file": "assets/p-stable.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: stable with a horse looking out. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "p-bees",
+   "file": "assets/p-bees.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: two straw hives and three bees. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "p-post",
+   "file": "assets/p-post.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: round-topped letter box and a flying letter. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "p-barber",
+   "file": "assets/p-barber.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: barber's shop with a striped pole and scissors on the wall. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "p-bridge",
+   "file": "assets/p-bridge.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: arched stone bridge over a stream. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "p-smith",
+   "file": "assets/p-smith.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: anvil with a hammer and sparks. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "p-school",
+   "file": "assets/p-school.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: low school house with a small bell tower. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "p-stage",
+   "file": "assets/p-stage.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: open air stage with drawn curtains and a smiling mask. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "p-orchard",
+   "file": "assets/p-orchard.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: three fruit trees. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "p-boat",
+   "file": "assets/p-boat.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: old sailing boat with a patched sail. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "p-lion",
+   "file": "assets/p-lion.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: sitting stone lion on a base. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "p-washing",
+   "file": "assets/p-washing.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: washing line with sheet, shirt and trousers. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "p-light",
+   "file": "assets/p-light.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: striped lighthouse with beams. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "p-fork",
+   "file": "assets/p-fork.png",
+   "size": [
+    300,
+    280
+   ],
+   "prompt": "Map drawing, alone, seen a little from above: a road that splits in two, with a signpost. A faint blue shadow below.",
+   "transparent": true,
+   "ref": "p-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "paper-0-4",
+   "file": "assets/paper-0-4.png",
+   "size": [
+    1464,
+    1464
+   ],
+   "prompt": "Old folded square sheet of paper with torn edges, an empty map with room for 4 by 4 drawings, between them ruled lines and small ticks along all edges. Nothing else on it.",
+   "transparent": true
+  },
+  {
+   "name": "paper-0-5",
+   "file": "assets/paper-0-5.png",
+   "size": [
+    1464,
+    1464
+   ],
+   "prompt": "Old folded square sheet of paper with torn edges, an empty map with room for 5 by 5 drawings, between them ruled lines and small ticks along all edges. Nothing else on it.",
+   "transparent": true,
+   "ref": "paper-0-4",
+   "refUse": "same"
+  },
+  {
+   "name": "paper-1-4",
+   "file": "assets/paper-1-4.png",
+   "size": [
+    1464,
+    1464
+   ],
+   "prompt": "Old folded square sheet of paper with torn edges, an empty map with room for 4 by 4 drawings, between them wide soft paths and two rings left by a pot. Nothing else on it.",
+   "transparent": true,
+   "ref": "paper-0-4",
+   "refUse": "same"
+  },
+  {
+   "name": "paper-1-5",
+   "file": "assets/paper-1-5.png",
+   "size": [
+    1464,
+    1464
+   ],
+   "prompt": "Old folded square sheet of paper with torn edges, an empty map with room for 5 by 5 drawings, between them wide soft paths and two rings left by a pot. Nothing else on it.",
+   "transparent": true,
+   "ref": "paper-1-4",
+   "refUse": "same"
+  },
+  {
+   "name": "paper-2-4",
+   "file": "assets/paper-2-4.png",
+   "size": [
+    1464,
+    1464
+   ],
+   "prompt": "Old folded square sheet of paper with torn edges, an empty map with room for 4 by 4 drawings, between them thick crayon roads and a sun in the corner. Nothing else on it.",
+   "transparent": true,
+   "ref": "paper-0-4",
+   "refUse": "same"
+  },
+  {
+   "name": "paper-2-5",
+   "file": "assets/paper-2-5.png",
+   "size": [
+    1464,
+    1464
+   ],
+   "prompt": "Old folded square sheet of paper with torn edges, an empty map with room for 5 by 5 drawings, between them thick crayon roads and a sun in the corner. Nothing else on it.",
+   "transparent": true,
+   "ref": "paper-2-4",
+   "refUse": "same"
+  },
+  {
+   "name": "paper-3-4",
+   "file": "assets/paper-3-4.png",
+   "size": [
+    1464,
+    1464
+   ],
+   "prompt": "Old folded square sheet of paper with torn edges, an empty map with room for 4 by 4 drawings, between them dashed roads and a red postmark. Nothing else on it.",
+   "transparent": true,
+   "ref": "paper-0-4",
+   "refUse": "same"
+  },
+  {
+   "name": "paper-3-5",
+   "file": "assets/paper-3-5.png",
+   "size": [
+    1464,
+    1464
+   ],
+   "prompt": "Old folded square sheet of paper with torn edges, an empty map with room for 5 by 5 drawings, between them dashed roads and a red postmark. Nothing else on it.",
+   "transparent": true,
+   "ref": "paper-3-4",
+   "refUse": "same"
+  },
+  {
+   "name": "paper-4-4",
+   "file": "assets/paper-4-4.png",
+   "size": [
+    1464,
+    1464
+   ],
+   "prompt": "Old folded square sheet of paper with torn edges, an empty map with room for 4 by 4 drawings, between them very pale blurred blue roads. Nothing else on it.",
+   "transparent": true,
+   "ref": "paper-0-4",
+   "refUse": "same"
+  },
+  {
+   "name": "paper-4-5",
+   "file": "assets/paper-4-5.png",
+   "size": [
+    1464,
+    1464
+   ],
+   "prompt": "Old folded square sheet of paper with torn edges, an empty map with room for 5 by 5 drawings, between them very pale blurred blue roads. Nothing else on it.",
+   "transparent": true,
+   "ref": "paper-4-4",
+   "refUse": "same"
+  },
+  {
+   "name": "paper-5-4",
+   "file": "assets/paper-5-4.png",
+   "size": [
+    1464,
+    1464
+   ],
+   "prompt": "Old folded square sheet of paper with torn edges, an empty map with room for 4 by 4 drawings, between them every field drawn as an island with a coast. Nothing else on it.",
+   "transparent": true,
+   "ref": "paper-0-4",
+   "refUse": "same"
+  },
+  {
+   "name": "paper-5-5",
+   "file": "assets/paper-5-5.png",
+   "size": [
+    1464,
+    1464
+   ],
+   "prompt": "Old folded square sheet of paper with torn edges, an empty map with room for 5 by 5 drawings, between them every field drawn as an island with a coast. Nothing else on it.",
+   "transparent": true,
+   "ref": "paper-5-4",
+   "refUse": "same"
+  },
+  {
+   "name": "who-0-0",
+   "file": "assets/who-0-0.png",
+   "size": [
+    300,
+    380
+   ],
+   "prompt": "Head and shoulders from the front: surveyor, grey coat, round blue glasses, a pencil behind the ear; calm, small smile.",
+   "transparent": true
+  },
+  {
+   "name": "who-0-1",
+   "file": "assets/who-0-1.png",
+   "size": [
+    300,
+    380
+   ],
+   "prompt": "Head and shoulders from the front: surveyor, grey coat, round blue glasses, a pencil behind the ear; talking, one arm up.",
+   "transparent": true,
+   "ref": "who-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "who-0-2",
+   "file": "assets/who-0-2.png",
+   "size": [
+    300,
+    380
+   ],
+   "prompt": "Head and shoulders from the front: surveyor, grey coat, round blue glasses, a pencil behind the ear; surprised, round eyes and mouth.",
+   "transparent": true,
+   "ref": "who-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "step-0-0",
+   "file": "assets/step-0-0.png",
+   "size": [
+    160,
+    240
+   ],
+   "prompt": "Small whole figure with a large head, from the front: surveyor, grey coat, round blue glasses, a pencil behind the ear; calm, small smile.",
+   "transparent": true,
+   "ref": "who-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "step-0-2",
+   "file": "assets/step-0-2.png",
+   "size": [
+    160,
+    240
+   ],
+   "prompt": "Small whole figure with a large head, from the front: surveyor, grey coat, round blue glasses, a pencil behind the ear; surprised, round eyes and mouth.",
+   "transparent": true,
+   "ref": "who-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "who-1-0",
+   "file": "assets/who-1-0.png",
+   "size": [
+    300,
+    380
+   ],
+   "prompt": "Head and shoulders from the front: cook, white hat and jacket, small moustache; calm, small smile.",
+   "transparent": true,
+   "ref": "who-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "who-1-1",
+   "file": "assets/who-1-1.png",
+   "size": [
+    300,
+    380
+   ],
+   "prompt": "Head and shoulders from the front: cook, white hat and jacket, small moustache; talking, one arm up.",
+   "transparent": true,
+   "ref": "who-1-0",
+   "refUse": "same"
+  },
+  {
+   "name": "who-1-2",
+   "file": "assets/who-1-2.png",
+   "size": [
+    300,
+    380
+   ],
+   "prompt": "Head and shoulders from the front: cook, white hat and jacket, small moustache; surprised, round eyes and mouth.",
+   "transparent": true,
+   "ref": "who-1-0",
+   "refUse": "same"
+  },
+  {
+   "name": "step-1-0",
+   "file": "assets/step-1-0.png",
+   "size": [
+    160,
+    240
+   ],
+   "prompt": "Small whole figure with a large head, from the front: cook, white hat and jacket, small moustache; calm, small smile.",
+   "transparent": true,
+   "ref": "who-1-0",
+   "refUse": "same"
+  },
+  {
+   "name": "step-1-2",
+   "file": "assets/step-1-2.png",
+   "size": [
+    160,
+    240
+   ],
+   "prompt": "Small whole figure with a large head, from the front: cook, white hat and jacket, small moustache; surprised, round eyes and mouth.",
+   "transparent": true,
+   "ref": "who-1-0",
+   "refUse": "same"
+  },
+  {
+   "name": "who-2-0",
+   "file": "assets/who-2-0.png",
+   "size": [
+    300,
+    380
+   ],
+   "prompt": "Head and shoulders from the front: child with a wide straw hat with a red ribbon, freckles; calm, small smile.",
+   "transparent": true,
+   "ref": "who-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "who-2-1",
+   "file": "assets/who-2-1.png",
+   "size": [
+    300,
+    380
+   ],
+   "prompt": "Head and shoulders from the front: child with a wide straw hat with a red ribbon, freckles; talking, one arm up.",
+   "transparent": true,
+   "ref": "who-2-0",
+   "refUse": "same"
+  },
+  {
+   "name": "who-2-2",
+   "file": "assets/who-2-2.png",
+   "size": [
+    300,
+    380
+   ],
+   "prompt": "Head and shoulders from the front: child with a wide straw hat with a red ribbon, freckles; surprised, round eyes and mouth.",
+   "transparent": true,
+   "ref": "who-2-0",
+   "refUse": "same"
+  },
+  {
+   "name": "step-2-0",
+   "file": "assets/step-2-0.png",
+   "size": [
+    160,
+    240
+   ],
+   "prompt": "Small whole figure with a large head, from the front: child with a wide straw hat with a red ribbon, freckles; calm, small smile.",
+   "transparent": true,
+   "ref": "who-2-0",
+   "refUse": "same"
+  },
+  {
+   "name": "step-2-2",
+   "file": "assets/step-2-2.png",
+   "size": [
+    160,
+    240
+   ],
+   "prompt": "Small whole figure with a large head, from the front: child with a wide straw hat with a red ribbon, freckles; surprised, round eyes and mouth.",
+   "transparent": true,
+   "ref": "who-2-0",
+   "refUse": "same"
+  },
+  {
+   "name": "who-3-0",
+   "file": "assets/who-3-0.png",
+   "size": [
+    300,
+    380
+   ],
+   "prompt": "Head and shoulders from the front: postman, blue cap with a brass badge, a bag strap across the chest; calm, small smile.",
+   "transparent": true,
+   "ref": "who-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "who-3-1",
+   "file": "assets/who-3-1.png",
+   "size": [
+    300,
+    380
+   ],
+   "prompt": "Head and shoulders from the front: postman, blue cap with a brass badge, a bag strap across the chest; talking, one arm up.",
+   "transparent": true,
+   "ref": "who-3-0",
+   "refUse": "same"
+  },
+  {
+   "name": "who-3-2",
+   "file": "assets/who-3-2.png",
+   "size": [
+    300,
+    380
+   ],
+   "prompt": "Head and shoulders from the front: postman, blue cap with a brass badge, a bag strap across the chest; surprised, round eyes and mouth.",
+   "transparent": true,
+   "ref": "who-3-0",
+   "refUse": "same"
+  },
+  {
+   "name": "step-3-0",
+   "file": "assets/step-3-0.png",
+   "size": [
+    160,
+    240
+   ],
+   "prompt": "Small whole figure with a large head, from the front: postman, blue cap with a brass badge, a bag strap across the chest; calm, small smile.",
+   "transparent": true,
+   "ref": "who-3-0",
+   "refUse": "same"
+  },
+  {
+   "name": "step-3-2",
+   "file": "assets/step-3-2.png",
+   "size": [
+    160,
+    240
+   ],
+   "prompt": "Small whole figure with a large head, from the front: postman, blue cap with a brass badge, a bag strap across the chest; surprised, round eyes and mouth.",
+   "transparent": true,
+   "ref": "who-3-0",
+   "refUse": "same"
+  },
+  {
+   "name": "who-4-0",
+   "file": "assets/who-4-0.png",
+   "size": [
+    300,
+    380
+   ],
+   "prompt": "Head and shoulders from the front: painter, red beret, two brown plaits, blue scarf; calm, small smile.",
+   "transparent": true,
+   "ref": "who-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "who-4-1",
+   "file": "assets/who-4-1.png",
+   "size": [
+    300,
+    380
+   ],
+   "prompt": "Head and shoulders from the front: painter, red beret, two brown plaits, blue scarf; talking, one arm up.",
+   "transparent": true,
+   "ref": "who-4-0",
+   "refUse": "same"
+  },
+  {
+   "name": "who-4-2",
+   "file": "assets/who-4-2.png",
+   "size": [
+    300,
+    380
+   ],
+   "prompt": "Head and shoulders from the front: painter, red beret, two brown plaits, blue scarf; surprised, round eyes and mouth.",
+   "transparent": true,
+   "ref": "who-4-0",
+   "refUse": "same"
+  },
+  {
+   "name": "step-4-0",
+   "file": "assets/step-4-0.png",
+   "size": [
+    160,
+    240
+   ],
+   "prompt": "Small whole figure with a large head, from the front: painter, red beret, two brown plaits, blue scarf; calm, small smile.",
+   "transparent": true,
+   "ref": "who-4-0",
+   "refUse": "same"
+  },
+  {
+   "name": "step-4-2",
+   "file": "assets/step-4-2.png",
+   "size": [
+    160,
+    240
+   ],
+   "prompt": "Small whole figure with a large head, from the front: painter, red beret, two brown plaits, blue scarf; surprised, round eyes and mouth.",
+   "transparent": true,
+   "ref": "who-4-0",
+   "refUse": "same"
+  },
+  {
+   "name": "who-5-0",
+   "file": "assets/who-5-0.png",
+   "size": [
+    300,
+    380
+   ],
+   "prompt": "Head and shoulders from the front: old captain, white beard, cap with an anchor, dark coat; calm, small smile.",
+   "transparent": true,
+   "ref": "who-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "who-5-1",
+   "file": "assets/who-5-1.png",
+   "size": [
+    300,
+    380
+   ],
+   "prompt": "Head and shoulders from the front: old captain, white beard, cap with an anchor, dark coat; talking, one arm up.",
+   "transparent": true,
+   "ref": "who-5-0",
+   "refUse": "same"
+  },
+  {
+   "name": "who-5-2",
+   "file": "assets/who-5-2.png",
+   "size": [
+    300,
+    380
+   ],
+   "prompt": "Head and shoulders from the front: old captain, white beard, cap with an anchor, dark coat; surprised, round eyes and mouth.",
+   "transparent": true,
+   "ref": "who-5-0",
+   "refUse": "same"
+  },
+  {
+   "name": "step-5-0",
+   "file": "assets/step-5-0.png",
+   "size": [
+    160,
+    240
+   ],
+   "prompt": "Small whole figure with a large head, from the front: old captain, white beard, cap with an anchor, dark coat; calm, small smile.",
+   "transparent": true,
+   "ref": "who-5-0",
+   "refUse": "same"
+  },
+  {
+   "name": "step-5-2",
+   "file": "assets/step-5-2.png",
+   "size": [
+    160,
+    240
+   ],
+   "prompt": "Small whole figure with a large head, from the front: old captain, white beard, cap with an anchor, dark coat; surprised, round eyes and mouth.",
+   "transparent": true,
+   "ref": "who-5-0",
+   "refUse": "same"
+  },
+  {
+   "name": "fog",
+   "file": "assets/fog.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "Soft white puff of fog.",
+   "transparent": true
+  },
+  {
+   "name": "hills",
+   "file": "assets/hills.png",
+   "size": [
+    1100,
+    1500
+   ],
+   "prompt": "Tall landscape of misty hills one behind another, blue far away, sandy in front, much fog, no buildings.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "desk",
+   "file": "assets/desk.png",
+   "size": [
+    1100,
+    1500
+   ],
+   "prompt": "Quiet blue-grey table top, painted, almost plain.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "table",
+   "file": "assets/table.png",
+   "size": [
+    1120,
+    440
+   ],
+   "prompt": "Round low wooden table seen a little from above, six bowls and a big steaming pot.",
+   "transparent": true
+  },
+  {
+   "name": "splash",
+   "file": "assets/splash.png",
+   "size": [
+    340,
+    220
+   ],
+   "prompt": "Rings on water and four drops.",
+   "transparent": true
+  },
+  {
+   "name": "lens",
+   "file": "assets/lens.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "Ring drawn twice round something with a red pencil, empty.",
+   "transparent": true
+  },
+  {
+   "name": "side",
+   "file": "assets/side.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "Round red button with a cream arrow pointing right.",
+   "transparent": true
+  },
+  {
+   "name": "arrow",
+   "file": "assets/arrow.png",
+   "size": [
+    220,
+    120
+   ],
+   "prompt": "Short curved red pencil arrow pointing right.",
+   "transparent": true
+  },
+  {
+   "name": "dark",
+   "file": "assets/dark.png",
+   "size": [
+    320,
+    320
+   ],
+   "prompt": "Damp grey stain where nothing can be read.",
+   "transparent": true
+  },
+  {
+   "name": "glow",
+   "file": "assets/glow.png",
+   "size": [
+    440,
+    440
+   ],
+   "prompt": "Warm round light with a thin golden ring.",
+   "transparent": true
+  },
+  {
+   "name": "flag",
+   "file": "assets/flag.png",
+   "size": [
+    140,
+    180
+   ],
+   "prompt": "Small blue flag with a cream tick.",
+   "transparent": true
+  },
+  {
+   "name": "note",
+   "file": "assets/note.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "Notepad with lines and a red pencil.",
+   "transparent": true
+  },
+  {
+   "name": "lamp",
+   "file": "assets/lamp.png",
+   "size": [
+    180,
+    200
+   ],
+   "prompt": "Lit lantern.",
+   "transparent": true
+  },
+  {
+   "name": "bell",
+   "file": "assets/bell.png",
+   "size": [
+    180,
+    200
+   ],
+   "prompt": "Brass bell.",
+   "transparent": true
+  },
+  {
+   "name": "pot",
+   "file": "assets/pot.png",
+   "size": [
+    200,
+    180
+   ],
+   "prompt": "Blue teapot.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Green pencil tick.",
+   "transparent": true
+  },
+  {
+   "name": "cross",
+   "file": "assets/cross.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Red pencil cross.",
+   "transparent": true
+  },
+  {
+   "name": "doubt",
+   "file": "assets/doubt.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Red question mark drawn with a pencil.",
+   "transparent": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Round biscuit with three crumbs.",
+   "transparent": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    120,
+    140
+   ],
+   "prompt": "Blue padlock.",
+   "transparent": true
+  },
+  {
+   "name": "i-pause",
+   "file": "assets/i-pause.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Two cream bars: pause.",
+   "transparent": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Cream triangle pointing left.",
+   "transparent": true
+  },
+  {
+   "name": "i-next",
+   "file": "assets/i-next.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Cream triangle pointing right.",
+   "transparent": true
+  },
+  {
+   "name": "pointer",
+   "file": "assets/pointer.png",
+   "size": [
+    180,
+    200
+   ],
+   "prompt": "White pointing hand, one finger up.",
+   "transparent": true
+  },
+  {
+   "name": "dot",
+   "file": "assets/dot.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "Small red dot.",
+   "transparent": true
+  },
+  {
+   "name": "gate",
+   "file": "assets/gate.png",
+   "size": [
+    340,
+    260
+   ],
+   "prompt": "Simple wooden village gate.",
+   "transparent": true
+  },
+  {
+   "name": "seal",
+   "file": "assets/seal.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "Red stamped ring with a tick.",
+   "transparent": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "Six friends stand side by side in front of misty blue hills, fog round their feet: captain, cook, painter, surveyor, postman, child. Each holds a small old map with one drawing on it. The surveyor's map is upside down, and just the surveyor is talking and pointing the way."
+  }
+ ]
+}

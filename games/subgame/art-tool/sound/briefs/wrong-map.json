@@ -1,0 +1,168 @@
+{
+ "title": "One of Us Has the Wrong Map",
+ "game": "Friends compare their maps in thick fog. Nobody lies, one map is wrong.",
+ "player": "Listens, looks at the own map, frowns, begins to doubt, and at the end laughs when somebody strolls into the pond.",
+ "mood": "The quiet of fog: something far away can be heard, but nobody could say what or where. A sentence arrives like a slip of paper passed over a table. When it does not fit your map nothing may be heard at all. Before the answers are shown everybody holds the breath; then it lets go. The walk into the pond sounds like a dignified person missing a step.",
+ "music": [
+  {
+   "name": "fog",
+   "seconds": 70,
+   "what": "Very sparse and soft, much air, friendly and a little lost. It never gets urgent. Loops without a seam.",
+   "zh": "雾里的安静"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "every button",
+   "what": "A finger on thick paper.",
+   "count": 1,
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "Not possible, or a friend standing in the wrong place, puzzled.",
+   "count": 1,
+   "zh": "不行、走错"
+  },
+  {
+   "name": "page",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "An old folded map is opened.",
+   "count": 1,
+   "zh": "展开地图"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Biscuits in a tin.",
+   "count": 1,
+   "zh": "饼干"
+  },
+  {
+   "name": "slip",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A slip of paper is pushed over a table.",
+   "count": 1,
+   "zh": "递纸条"
+  },
+  {
+   "name": "pencil",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A soft pencil draws a ring.",
+   "count": 1,
+   "zh": "铅笔圈一下"
+  },
+  {
+   "name": "flag",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "Somebody agrees, small and glad.",
+   "count": 1,
+   "zh": "举旗"
+  },
+  {
+   "name": "step",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "Several people set off on a sandy path.",
+   "count": 1,
+   "zh": "走路"
+  },
+  {
+   "name": "seal",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "A stamp comes down, decided.",
+   "count": 1,
+   "zh": "选定"
+  },
+  {
+   "name": "lamp",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "A lantern is lit.",
+   "count": 1,
+   "zh": "点灯"
+  },
+  {
+   "name": "pour",
+   "seconds": 0.9,
+   "often": "once a day",
+   "what": "Tea is poured.",
+   "count": 1,
+   "zh": "倒茶"
+  },
+  {
+   "name": "splash",
+   "seconds": 0.9,
+   "often": "once a day",
+   "what": "Somebody walks into a pond with great confidence.",
+   "count": 1,
+   "zh": "走进池塘"
+  },
+  {
+   "name": "open",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "Something new opens.",
+   "count": 1,
+   "zh": "新东西"
+  },
+  {
+   "name": "bell",
+   "seconds": 0.9,
+   "often": "sometimes",
+   "what": "A small hand bell asks for one more question.",
+   "count": 1,
+   "zh": "摇铃"
+  },
+  {
+   "name": "win",
+   "seconds": 1.4,
+   "often": "once a day",
+   "what": "Everybody sits at the table, lunch is warm.",
+   "count": 1,
+   "zh": "吃饭了"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.2,
+   "often": "sometimes",
+   "what": "Lunch went cold, no harm.",
+   "count": 1,
+   "zh": "菜凉了"
+  },
+  {
+   "name": "self",
+   "seconds": 1.2,
+   "often": "sometimes",
+   "what": "You found yourself out: surprise and relief.",
+   "count": 1,
+   "zh": "认出是自己"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "Something goes into the bag.",
+   "count": 1,
+   "zh": "买东西"
+  },
+  {
+   "name": "grand",
+   "seconds": 2.5,
+   "often": "once",
+   "what": "The fog lifts.",
+   "count": 1,
+   "zh": "结局"
+  }
+ ]
+}
