@@ -1,0 +1,217 @@
+{
+ "title": "The Fifth Pair of Hands",
+ "game": "A family of five generations keeps a mountain gap; every twenty-five years the stones get up and walk down through the village. One plays one year of each generation, and most of what one does is of use only to the next.",
+ "player": "Does one thing a month without hurry, then holds three roads turn by turn, about ten minutes a season; hands over to a child and watches twenty-five years go by.",
+ "mood": "Warm, patient, a little wistful. The stones are heavy and slow, never evil. Every generation should feel like the same house with other people in it.",
+ "music": [
+  {
+   "name": "home",
+   "seconds": 60,
+   "what": "A quiet evening in front of the house, somebody old is telling something. Loops without a seam.",
+   "zh": "封面、家谱：傍晚门口，老人在讲古。首尾相接。"
+  },
+  {
+   "name": "play",
+   "seconds": 150,
+   "what": "A working day in the mountains, months go by; it must be bearable for hours and stay under the sounds of stones and tools. Loops without a seam.",
+   "zh": "种树和守路：山里干活的一天，听几个钟头不烦。首尾相接。"
+  },
+  {
+   "name": "end",
+   "seconds": 60,
+   "what": "The last evening: something a hundred years old comes to rest. Loops without a seam.",
+   "zh": "结局：一百年的事放下了。首尾相接。"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A short soft click of wood.",
+   "zh": "按下"
+  },
+  {
+   "name": "move",
+   "seconds": 0.08,
+   "often": "often",
+   "what": "A very short soft tick: another choice.",
+   "zh": "换一个"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "sometimes",
+   "what": "A dull tap: not possible.",
+   "zh": "不行"
+  },
+  {
+   "name": "talk",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "Somebody says something short and dry, no real words.",
+   "zh": "家里人说一句"
+  },
+  {
+   "name": "horn",
+   "seconds": 1.2,
+   "often": "sometimes",
+   "what": "A far call from the gap: they are coming.",
+   "zh": "山口远远一声，石头来了"
+  },
+  {
+   "name": "page",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A month is torn off, a little unwillingly.",
+   "zh": "一个月过去"
+  },
+  {
+   "name": "teach",
+   "seconds": 0.8,
+   "often": "often",
+   "what": "Something has been understood, warm and small.",
+   "zh": "教会了一点"
+  },
+  {
+   "name": "tree",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Earth is pressed down over an acorn.",
+   "zh": "种下橡子，把土按实"
+  },
+  {
+   "name": "wall",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "A flat stone is set on another one.",
+   "zh": "砌上一块石头"
+  },
+  {
+   "name": "hive",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "A hive is put down, a short hum.",
+   "zh": "放下蜂箱，嗡一声"
+  },
+  {
+   "name": "ditch",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "One cut of a spade into earth.",
+   "zh": "一锹土"
+  },
+  {
+   "name": "fell",
+   "seconds": 1.2,
+   "often": "seldom",
+   "what": "A very old tree comes down. Nobody should be glad to hear it.",
+   "zh": "老树倒下，听了不该高兴"
+  },
+  {
+   "name": "clear",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Something is lifted and carried away.",
+   "zh": "搬走一样东西"
+  },
+  {
+   "name": "years",
+   "seconds": 6,
+   "often": "seldom",
+   "what": "Wind, and the seasons of twenty-five years going by quickly.",
+   "zh": "风声，二十五年的季节飞快过去"
+  },
+  {
+   "name": "arrow",
+   "seconds": 0.35,
+   "often": "very often",
+   "what": "An arrow leaves the string and clicks against stone.",
+   "zh": "射箭，碰到石头"
+  },
+  {
+   "name": "gong",
+   "seconds": 1.2,
+   "often": "often",
+   "what": "A gong, struck once, round and wide, not loud.",
+   "zh": "敲一下锣"
+  },
+  {
+   "name": "rope",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A rope is thrown and pulls tight.",
+   "zh": "绳子套住，拉紧"
+  },
+  {
+   "name": "fire",
+   "seconds": 0.7,
+   "often": "often",
+   "what": "Dry twigs catch fire.",
+   "zh": "干柴着起来"
+  },
+  {
+   "name": "pile",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "Field stones are quickly heaped up.",
+   "zh": "匆匆堆起石头"
+  },
+  {
+   "name": "crumble",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "A stone being sits down and is only stones again.",
+   "zh": "石人坐下，又变回一堆石头"
+  },
+  {
+   "name": "steps",
+   "seconds": 0.6,
+   "often": "very often",
+   "what": "Something heavy takes a step far down in the ground.",
+   "zh": "地底下沉沉一步"
+  },
+  {
+   "name": "bees",
+   "seconds": 0.4,
+   "often": "very often",
+   "what": "A few bees in a bad mood.",
+   "zh": "几只蜂生气了"
+  },
+  {
+   "name": "knock",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "Stone knocks against wood or wall.",
+   "zh": "石头敲树、敲墙"
+  },
+  {
+   "name": "house",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "A wooden house sits down; a sigh rather than a crash.",
+   "zh": "一间屋塌下去，像叹口气"
+  },
+  {
+   "name": "good",
+   "seconds": 1,
+   "often": "sometimes",
+   "what": "Quiet again, and the houses stand.",
+   "zh": "守住了，安静下来"
+  },
+  {
+   "name": "soft",
+   "seconds": 1,
+   "often": "sometimes",
+   "what": "Quiet again, some houses are down; nobody is hurt.",
+   "zh": "屋子倒了几间，人都没事"
+  },
+  {
+   "name": "tablet",
+   "seconds": 0.7,
+   "often": "seldom",
+   "what": "A heavy tablet is set down carefully.",
+   "zh": "一块碑被轻轻放下"
+  }
+ ]
+}

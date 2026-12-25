@@ -1,0 +1,140 @@
+{
+ "en": {
+  "goal": "A family of five generations keeps a mountain gap. You play one year of each: every month one thing, and three times the stones come walking down the three roads to the village. Ten houses stand there. Most of what you do is for the one who comes after you: a sapling stops nothing, in twenty-five years it stops ten, a hundred years on nobody gets past it in a hurry. A year with houses down is not lost. Only the very last winter has to be got through, or answered in another way.",
+  "steps": [
+   "Each month, plant a tree, build a wall, set out bees, dig a ditch, or teach a craft. Drag a card to the ground, or tap card and place.",
+   "Tap anything that stands there to see what it will be in 25, 50 and 75 years.",
+   "When the stones come, use two crafts a turn: pick the craft, then the road. What you used rests for a turn; an arrow shot first does not.",
+   "What you teach is known by the next one in charge. One month keeps a craft, more months raise it, none lets it fade.",
+   "After the winter choose which child takes over, and leave one sentence. Then twenty-five years go by."
+  ],
+  "controls": [
+   {
+    "input": "Tap, drag",
+    "does": "Choose a card, put it on the ground; choose a craft, then a road"
+   },
+   {
+    "input": "Mouse",
+    "does": "The same with a click or by dragging"
+   },
+   {
+    "input": "Arrow keys, W A S D",
+    "does": "Choose"
+   },
+   {
+    "input": "Enter, Space",
+    "does": "Do it"
+   },
+   {
+    "input": "L",
+    "does": "See the whole valley in twenty-five years"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick chooses, A does it, B goes back, Y shows the valley in twenty-five years"
+   },
+   {
+    "input": "Esc, Start",
+    "does": "Pause; everything is kept"
+   }
+  ],
+  "tips": [
+   "The pictures at the right edge show who will come this season, and on which road.",
+   "Plant in the first two generations. Walls alone will not hold the last winter.",
+   "The gong bunches them up; fire reaches everyone who stands level.",
+   "Read what the bearers carry. It adds up."
+  ]
+ },
+ "ja": {
+  "goal": "五代にわたって、ひとつの峠をまもる家の話です。あそぶのは、それぞれの代の一年だけ。ひと月にひとつのことをして、年に三度、山の石が三つの道を歩いて下りてきます。村には家が十軒。することの多くは、つぎの代のためになります。苗はなにも防げませんが、二十五年後には十、百年たてば、かんたんには通れません。家がたおれても、負けではありません。最後の冬だけは、のりきるか、べつの答えを出すことになります。",
+  "steps": [
+   "ひと月にひとつ。木を植える、石垣を積む、蜂を置く、溝を掘る、技を教える。札を地面へひっぱるか、札と場所を順にふれます。",
+   "置いたものにふれると、25年後、50年後、75年後の姿が見えます。",
+   "石が来たら、一回に技をふたつ。技をえらんで、道をえらびます。使った技は一回休み。はじめに射た矢だけは休みません。",
+   "教えた技は、つぎの当主がつかいます。ひと月でのこり、多く教えれば上がり、教えなければうすれます。",
+   "冬のあと、どちらの子に手わたすかをえらび、ひとことのこします。そして二十五年がすぎます。"
+  ],
+  "controls": [
+   {
+    "input": "タップ、ドラッグ",
+    "does": "札をえらんで地面へ。技をえらんで道へ"
+   },
+   {
+    "input": "マウス",
+    "does": "クリックかドラッグで、おなじこと"
+   },
+   {
+    "input": "矢印キー、W A S D",
+    "does": "えらぶ"
+   },
+   {
+    "input": "Enter、スペース",
+    "does": "きめる"
+   },
+   {
+    "input": "L",
+    "does": "二十五年後の谷を見る"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックでえらぶ、A できめる、B でもどる、Y で二十五年後を見る"
+   },
+   {
+    "input": "Esc、Start",
+    "does": "休む。そのままのこる"
+   }
+  ],
+  "tips": [
+   "右のはしの絵が、この季節に来る石と、その道です。",
+   "はじめの二代で、木を植えておく。石垣だけでは、最後の冬はもちません。",
+   "どらで一か所に集めて、火。ならんでいる石に、みんなとどきます。",
+   "石が背負っている字を読むこと。つなげると、わかります。"
+  ]
+ },
+ "zh": {
+  "goal": "一家五代人守着一座山口，每一代你只过一年。一个月做一件事，一年里山上的石头会沿着三条路走下来三回，村口有十间屋。你做的多半要下一代才用得上：树苗什么也挡不住，二十五年后能挡十下，一百年后谁也别想轻易过去。倒几间屋不算输。只有最后一个冬天要守过去，或者给出另一个答案。",
+  "steps": [
+   "一个月做一件事：种树、砌墙、放蜂箱、挖沟，或者教一门手艺。把牌拖到地上，或者先点牌再点地。",
+   "点一下放好的东西，看它 25、50、75 年以后的样子。",
+   "石头来了，每回合用两门手艺：先选手艺，再选路。用过要歇一回合，头一下射的箭不用歇。",
+   "教过的手艺，下一代当家时用得上。教一个月能保住，多教能升级，没教就会淡掉。",
+   "过完冬天，选一个孩子接手，留一句话给他。然后二十五年过去。"
+  ],
+  "controls": [
+   {
+    "input": "点、拖",
+    "does": "选一张牌放到地上；选手艺，再选路"
+   },
+   {
+    "input": "鼠标",
+    "does": "点或者拖，一样"
+   },
+   {
+    "input": "方向键、W A S D",
+    "does": "选"
+   },
+   {
+    "input": "回车、空格",
+    "does": "确定"
+   },
+   {
+    "input": "L",
+    "does": "看二十五年以后的山谷"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆选，A 确定，B 返回，Y 看二十五年以后"
+   },
+   {
+    "input": "Esc、Start",
+    "does": "暂停，都替你留着"
+   }
+  ],
+  "tips": [
+   "右边的画是这一季要来的石头和它们走的路。",
+   "头两代多种树。光靠墙，守不住最后一个冬天。",
+   "先敲锣把它们赶到一起，再放火，同一排的都烧得到。",
+   "石头背上的字要读，连起来就明白了。"
+  ]
+ }
+}

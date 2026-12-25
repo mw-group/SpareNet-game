@@ -1,0 +1,1538 @@
+{
+ "game": "fifth-hands",
+ "style": "An old picture scroll printed from wood blocks: indigo ink lines of uneven strength, flat colours that do not quite meet the lines, the grain of the wood and the paper showing through. Muted greens, straw and stone grey; red only for the headscarf, the cords and what can be touched. People three heads tall. No writing.",
+ "items": [
+  {
+   "name": "tree-0",
+   "file": "assets/tree-0.png",
+   "size": [
+    104,
+    120
+   ],
+   "prompt": "A sapling with two leaves. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tree-1",
+   "file": "assets/tree-1.png",
+   "size": [
+    168,
+    220
+   ],
+   "prompt": "A young tree, as high as a child, one crown. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tree-2",
+   "file": "assets/tree-2.png",
+   "size": [
+    240,
+    312
+   ],
+   "prompt": "A tree a little higher than a house, three round crowns. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tree-3",
+   "file": "assets/tree-3.png",
+   "size": [
+    312,
+    412
+   ],
+   "prompt": "A large old tree with a strong trunk and four dark crowns. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tree-4",
+   "file": "assets/tree-4.png",
+   "size": [
+    372,
+    508
+   ],
+   "prompt": "A hundred-year-old giant tree with a broad trunk, spreading roots and an olive crown. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wall-0",
+   "file": "assets/wall-0.png",
+   "size": [
+    272,
+    156
+   ],
+   "prompt": "A new dry stone wall, three rows of pale stones. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wall-1",
+   "file": "assets/wall-1.png",
+   "size": [
+    272,
+    156
+   ],
+   "prompt": "The same wall as wall-0 after twenty-five years: the upper row has fallen, stones lie in front. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "wall-0",
+   "refUse": "part"
+  },
+  {
+   "name": "wall-2",
+   "file": "assets/wall-2.png",
+   "size": [
+    272,
+    156
+   ],
+   "prompt": "The same wall as wall-0 after fifty years: low, with gaps, grass between the stones. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "wall-0",
+   "refUse": "part"
+  },
+  {
+   "name": "hive-0",
+   "file": "assets/hive-0.png",
+   "size": [
+    300,
+    184
+   ],
+   "prompt": "One straw beehive on short legs, bees around. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hive-1",
+   "file": "assets/hive-1.png",
+   "size": [
+    300,
+    184
+   ],
+   "prompt": "Two straw beehives on short legs, bees around. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "hive-0",
+   "refUse": "part"
+  },
+  {
+   "name": "hive-2",
+   "file": "assets/hive-2.png",
+   "size": [
+    300,
+    184
+   ],
+   "prompt": "Three straw beehives on short legs, bees around. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "hive-0",
+   "refUse": "part"
+  },
+  {
+   "name": "hive-3",
+   "file": "assets/hive-3.png",
+   "size": [
+    300,
+    184
+   ],
+   "prompt": "Four straw beehives on short legs, bees around. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "hive-0",
+   "refUse": "part"
+  },
+  {
+   "name": "ditch-0",
+   "file": "assets/ditch-0.png",
+   "size": [
+    284,
+    120
+   ],
+   "prompt": "A freshly dug shallow ditch across a road, seen slanting from above, loose earth at the rim. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ditch-1",
+   "file": "assets/ditch-1.png",
+   "size": [
+    284,
+    120
+   ],
+   "prompt": "The same ditch as ditch-0 years later: water in it, reeds at the rim. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "ditch-0",
+   "refUse": "part"
+  },
+  {
+   "name": "pile",
+   "file": "assets/pile.png",
+   "size": [
+    208,
+    128
+   ],
+   "prompt": "A quickly made heap of round field stones. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "small-0",
+   "file": "assets/small-0.png",
+   "size": [
+    232,
+    176
+   ],
+   "prompt": "A knee-high round grey stone being with two eyes, short feet and a tuft of moss on the head, walking to the left, both feet down. Patient, not frightening. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "small-1",
+   "file": "assets/small-1.png",
+   "size": [
+    232,
+    176
+   ],
+   "prompt": "A knee-high round grey stone being with two eyes, short feet and a tuft of moss on the head, walking to the left, one foot forward. Patient, not frightening. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "small-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "arm-0",
+   "file": "assets/arm-0.png",
+   "size": [
+    200,
+    228
+   ],
+   "prompt": "A man-high grey stone being with long arms that reach the ground, two eyes and moss on the head, walking to the left, both feet down. Patient, not frightening. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "arm-1",
+   "file": "assets/arm-1.png",
+   "size": [
+    200,
+    228
+   ],
+   "prompt": "A man-high grey stone being with long arms that reach the ground, two eyes and moss on the head, walking to the left, one foot forward. Patient, not frightening. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "arm-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "ball-0",
+   "file": "assets/ball-0.png",
+   "size": [
+    232,
+    176
+   ],
+   "prompt": "A round rolling stone being with a spiral drawn on it and two eyes, walking to the left, both feet down. Patient, not frightening. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ball-1",
+   "file": "assets/ball-1.png",
+   "size": [
+    232,
+    176
+   ],
+   "prompt": "A round rolling stone being with a spiral drawn on it and two eyes, walking to the left, one foot forward. Patient, not frightening. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "ball-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "slab-0",
+   "file": "assets/slab-0.png",
+   "size": [
+    232,
+    252
+   ],
+   "prompt": "A grey stone being that carries an upright stone tablet with red writing on its back, tied on with a strap, walking to the left, both feet down. Patient, not frightening. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "slab-1",
+   "file": "assets/slab-1.png",
+   "size": [
+    232,
+    252
+   ],
+   "prompt": "A grey stone being that carries an upright stone tablet with red writing on its back, tied on with a strap, walking to the left, one foot forward. Patient, not frightening. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "slab-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "ridge-0",
+   "file": "assets/ridge-0.png",
+   "size": [
+    380,
+    388
+   ],
+   "prompt": "A huge stone being shaped like a mountain ridge, with a snow cap, small firs on the shoulders and heavy arms, walking to the left, both feet down. Patient, not frightening. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ridge-1",
+   "file": "assets/ridge-1.png",
+   "size": [
+    380,
+    388
+   ],
+   "prompt": "A huge stone being shaped like a mountain ridge, with a snow cap, small firs on the shoulders and heavy arms, walking to the left, one foot forward. Patient, not frightening. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "ridge-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "p0-0",
+   "file": "assets/p0-0.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Flint, a sturdy woman with long black hair and a blue robe, wearing the red headscarf with white dots, calm. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p0-1",
+   "file": "assets/p0-1.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Flint, a sturdy woman with long black hair and a blue robe, wearing the red headscarf with white dots, laughing with closed eyes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p0-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "p0-2",
+   "file": "assets/p0-2.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Flint, a sturdy woman with long black hair and a blue robe, wearing the red headscarf with white dots, worried. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p0-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "p1-0",
+   "file": "assets/p1-0.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Ridge, a quick young man with black tousled hair and an orange robe, wearing the red headscarf with white dots, calm. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p1-1",
+   "file": "assets/p1-1.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Ridge, a quick young man with black tousled hair and an orange robe, wearing the red headscarf with white dots, laughing with closed eyes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p1-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "p1-2",
+   "file": "assets/p1-2.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Ridge, a quick young man with black tousled hair and an orange robe, wearing the red headscarf with white dots, worried. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p1-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "p2-0",
+   "file": "assets/p2-0.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Slope, a calm young man with a brown fringe and a green robe, wearing the red headscarf with white dots, calm. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p2-1",
+   "file": "assets/p2-1.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Slope, a calm young man with a brown fringe and a green robe, wearing the red headscarf with white dots, laughing with closed eyes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p2-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "p2-2",
+   "file": "assets/p2-2.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Slope, a calm young man with a brown fringe and a green robe, wearing the red headscarf with white dots, worried. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p2-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "p3-0",
+   "file": "assets/p3-0.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Maygrain, a careful young woman with brown side bunches and a pink robe, wearing the red headscarf with white dots, calm. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p3-1",
+   "file": "assets/p3-1.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Maygrain, a careful young woman with brown side bunches and a pink robe, wearing the red headscarf with white dots, laughing with closed eyes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p3-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "p3-2",
+   "file": "assets/p3-2.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Maygrain, a careful young woman with brown side bunches and a pink robe, wearing the red headscarf with white dots, worried. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p3-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "p4-0",
+   "file": "assets/p4-0.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Snow, a lively young woman with a long black ponytail and a pale blue robe, wearing the red headscarf with white dots, calm. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p4-1",
+   "file": "assets/p4-1.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Snow, a lively young woman with a long black ponytail and a pale blue robe, wearing the red headscarf with white dots, laughing with closed eyes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p4-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "p4-2",
+   "file": "assets/p4-2.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Snow, a lively young woman with a long black ponytail and a pale blue robe, wearing the red headscarf with white dots, worried. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p4-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "p5-0",
+   "file": "assets/p5-0.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Cicada, a steady young man with brown curls and an olive robe, wearing the red headscarf with white dots, calm. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p5-1",
+   "file": "assets/p5-1.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Cicada, a steady young man with brown curls and an olive robe, wearing the red headscarf with white dots, laughing with closed eyes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p5-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "p5-2",
+   "file": "assets/p5-2.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Cicada, a steady young man with brown curls and an olive robe, wearing the red headscarf with white dots, worried. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p5-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "p6-0",
+   "file": "assets/p6-0.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Husk, a careful young woman with black side bunches and an ochre robe, wearing the red headscarf with white dots, calm. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p6-1",
+   "file": "assets/p6-1.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Husk, a careful young woman with black side bunches and an ochre robe, wearing the red headscarf with white dots, laughing with closed eyes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p6-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "p6-2",
+   "file": "assets/p6-2.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Husk, a careful young woman with black side bunches and an ochre robe, wearing the red headscarf with white dots, worried. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p6-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "p7-0",
+   "file": "assets/p7-0.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Spark, a quick young man with red-brown tousled hair and a red robe, wearing the red headscarf with white dots, calm. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p7-1",
+   "file": "assets/p7-1.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Spark, a quick young man with red-brown tousled hair and a red robe, wearing the red headscarf with white dots, laughing with closed eyes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p7-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "p7-2",
+   "file": "assets/p7-2.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Spark, a quick young man with red-brown tousled hair and a red robe, wearing the red headscarf with white dots, worried. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p7-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "p8-0",
+   "file": "assets/p8-0.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Wick, a steady young man with dark side-parted hair and a violet robe, wearing the red headscarf with white dots, calm. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p8-1",
+   "file": "assets/p8-1.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Wick, a steady young man with dark side-parted hair and a violet robe, wearing the red headscarf with white dots, laughing with closed eyes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p8-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "p8-2",
+   "file": "assets/p8-2.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Wick, a steady young man with dark side-parted hair and a violet robe, wearing the red headscarf with white dots, worried. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p8-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "k1-0",
+   "file": "assets/k1-0.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Ridge, a quick young man with black tousled hair and an orange robe, here as a child of eight, without a scarf, calm. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p1-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "k1-1",
+   "file": "assets/k1-1.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Ridge, a quick young man with black tousled hair and an orange robe, here as a child of eight, without a scarf, laughing with closed eyes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p1-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "k2-0",
+   "file": "assets/k2-0.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Slope, a calm young man with a brown fringe and a green robe, here as a child of eight, without a scarf, calm. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p2-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "k2-1",
+   "file": "assets/k2-1.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Slope, a calm young man with a brown fringe and a green robe, here as a child of eight, without a scarf, laughing with closed eyes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p2-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "k3-0",
+   "file": "assets/k3-0.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Maygrain, a careful young woman with brown side bunches and a pink robe, here as a child of eight, without a scarf, calm. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p3-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "k3-1",
+   "file": "assets/k3-1.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Maygrain, a careful young woman with brown side bunches and a pink robe, here as a child of eight, without a scarf, laughing with closed eyes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p3-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "k4-0",
+   "file": "assets/k4-0.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Snow, a lively young woman with a long black ponytail and a pale blue robe, here as a child of eight, without a scarf, calm. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p4-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "k4-1",
+   "file": "assets/k4-1.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Snow, a lively young woman with a long black ponytail and a pale blue robe, here as a child of eight, without a scarf, laughing with closed eyes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p4-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "k5-0",
+   "file": "assets/k5-0.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Cicada, a steady young man with brown curls and an olive robe, here as a child of eight, without a scarf, calm. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p5-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "k5-1",
+   "file": "assets/k5-1.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Cicada, a steady young man with brown curls and an olive robe, here as a child of eight, without a scarf, laughing with closed eyes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p5-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "k6-0",
+   "file": "assets/k6-0.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Husk, a careful young woman with black side bunches and an ochre robe, here as a child of eight, without a scarf, calm. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p6-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "k6-1",
+   "file": "assets/k6-1.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Husk, a careful young woman with black side bunches and an ochre robe, here as a child of eight, without a scarf, laughing with closed eyes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p6-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "k7-0",
+   "file": "assets/k7-0.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Spark, a quick young man with red-brown tousled hair and a red robe, here as a child of eight, without a scarf, calm. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p7-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "k7-1",
+   "file": "assets/k7-1.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Spark, a quick young man with red-brown tousled hair and a red robe, here as a child of eight, without a scarf, laughing with closed eyes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p7-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "k8-0",
+   "file": "assets/k8-0.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Wick, a steady young man with dark side-parted hair and a violet robe, here as a child of eight, without a scarf, calm. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p8-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "k8-1",
+   "file": "assets/k8-1.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Round portrait with an ink rim on pale blue: Wick, a steady young man with dark side-parted hair and a violet robe, here as a child of eight, without a scarf, laughing with closed eyes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p8-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "b0-0",
+   "file": "assets/b0-0.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Flint, a sturdy woman with long black hair and a blue robe, with the red headscarf with white dots and a red belt, whole figure, standing, seen from the front. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p0-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "b0-1",
+   "file": "assets/b0-1.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Flint, a sturdy woman with long black hair and a blue robe, with the red headscarf with white dots and a red belt, whole figure, drawing a bow to the right. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p0-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "b1-0",
+   "file": "assets/b1-0.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Ridge, a quick young man with black tousled hair and an orange robe, with the red headscarf with white dots and a red belt, whole figure, standing, seen from the front. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p1-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "b1-1",
+   "file": "assets/b1-1.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Ridge, a quick young man with black tousled hair and an orange robe, with the red headscarf with white dots and a red belt, whole figure, drawing a bow to the right. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p1-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "b2-0",
+   "file": "assets/b2-0.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Slope, a calm young man with a brown fringe and a green robe, with the red headscarf with white dots and a red belt, whole figure, standing, seen from the front. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p2-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "b2-1",
+   "file": "assets/b2-1.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Slope, a calm young man with a brown fringe and a green robe, with the red headscarf with white dots and a red belt, whole figure, drawing a bow to the right. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p2-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "b3-0",
+   "file": "assets/b3-0.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Maygrain, a careful young woman with brown side bunches and a pink robe, with the red headscarf with white dots and a red belt, whole figure, standing, seen from the front. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p3-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "b3-1",
+   "file": "assets/b3-1.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Maygrain, a careful young woman with brown side bunches and a pink robe, with the red headscarf with white dots and a red belt, whole figure, drawing a bow to the right. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p3-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "b4-0",
+   "file": "assets/b4-0.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Snow, a lively young woman with a long black ponytail and a pale blue robe, with the red headscarf with white dots and a red belt, whole figure, standing, seen from the front. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p4-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "b4-1",
+   "file": "assets/b4-1.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Snow, a lively young woman with a long black ponytail and a pale blue robe, with the red headscarf with white dots and a red belt, whole figure, drawing a bow to the right. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p4-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "b5-0",
+   "file": "assets/b5-0.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Cicada, a steady young man with brown curls and an olive robe, with the red headscarf with white dots and a red belt, whole figure, standing, seen from the front. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p5-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "b5-1",
+   "file": "assets/b5-1.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Cicada, a steady young man with brown curls and an olive robe, with the red headscarf with white dots and a red belt, whole figure, drawing a bow to the right. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p5-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "b6-0",
+   "file": "assets/b6-0.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Husk, a careful young woman with black side bunches and an ochre robe, with the red headscarf with white dots and a red belt, whole figure, standing, seen from the front. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p6-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "b6-1",
+   "file": "assets/b6-1.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Husk, a careful young woman with black side bunches and an ochre robe, with the red headscarf with white dots and a red belt, whole figure, drawing a bow to the right. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p6-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "b7-0",
+   "file": "assets/b7-0.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Spark, a quick young man with red-brown tousled hair and a red robe, with the red headscarf with white dots and a red belt, whole figure, standing, seen from the front. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p7-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "b7-1",
+   "file": "assets/b7-1.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Spark, a quick young man with red-brown tousled hair and a red robe, with the red headscarf with white dots and a red belt, whole figure, drawing a bow to the right. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p7-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "b8-0",
+   "file": "assets/b8-0.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Wick, a steady young man with dark side-parted hair and a violet robe, with the red headscarf with white dots and a red belt, whole figure, standing, seen from the front. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p8-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "b8-1",
+   "file": "assets/b8-1.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Wick, a steady young man with dark side-parted hair and a violet robe, with the red headscarf with white dots and a red belt, whole figure, drawing a bow to the right. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p8-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "c1",
+   "file": "assets/c1.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Ridge, a quick young man with black tousled hair and an orange robe, here as a child of eight, whole figure, standing, golden belt, no scarf. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "k1-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "c2",
+   "file": "assets/c2.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Slope, a calm young man with a brown fringe and a green robe, here as a child of eight, whole figure, standing, golden belt, no scarf. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "k2-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "c3",
+   "file": "assets/c3.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Maygrain, a careful young woman with brown side bunches and a pink robe, here as a child of eight, whole figure, standing, golden belt, no scarf. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "k3-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "c4",
+   "file": "assets/c4.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Snow, a lively young woman with a long black ponytail and a pale blue robe, here as a child of eight, whole figure, standing, golden belt, no scarf. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "k4-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "c5",
+   "file": "assets/c5.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Cicada, a steady young man with brown curls and an olive robe, here as a child of eight, whole figure, standing, golden belt, no scarf. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "k5-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "c6",
+   "file": "assets/c6.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Husk, a careful young woman with black side bunches and an ochre robe, here as a child of eight, whole figure, standing, golden belt, no scarf. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "k6-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "c7",
+   "file": "assets/c7.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Spark, a quick young man with red-brown tousled hair and a red robe, here as a child of eight, whole figure, standing, golden belt, no scarf. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "k7-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "c8",
+   "file": "assets/c8.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Wick, a steady young man with dark side-parted hair and a violet robe, here as a child of eight, whole figure, standing, golden belt, no scarf. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "k8-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "house-0",
+   "file": "assets/house-0.png",
+   "size": [
+    224,
+    168
+   ],
+   "prompt": "A small farmhouse with pale walls, a brown door, one lit window and a thatched roof with a red ridge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "house-1",
+   "file": "assets/house-1.png",
+   "size": [
+    224,
+    168
+   ],
+   "prompt": "The same house as house-0, pushed over: a few beams, stones and new grass. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "house-0",
+   "refUse": "part"
+  },
+  {
+   "name": "cord",
+   "file": "assets/cord.png",
+   "size": [
+    80,
+    68
+   ],
+   "prompt": "A bow tied of red cord. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "spot-free",
+   "file": "assets/spot-free.png",
+   "size": [
+    336,
+    132
+   ],
+   "prompt": "A flat pale oval on the ground with a red rim, half transparent. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "spot-aim",
+   "file": "assets/spot-aim.png",
+   "size": [
+    336,
+    132
+   ],
+   "prompt": "The same oval as spot-free, warm yellow with a thicker red rim. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "spot-free",
+   "refUse": "same"
+  },
+  {
+   "name": "lane",
+   "file": "assets/lane.png",
+   "size": [
+    900,
+    64
+   ],
+   "prompt": "A long flat strip of warm yellow light with a thin red rim, half transparent. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "craft-arrow",
+   "file": "assets/craft-arrow.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "An arrow with a red feather and a stone head, pointing to the upper right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "craft-gong",
+   "file": "assets/craft-gong.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A round brass gong hanging from a wooden bar. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "craft-rope",
+   "file": "assets/craft-rope.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A coil of brown rope. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "craft-fire",
+   "file": "assets/craft-fire.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A campfire with a red and a yellow flame on two logs. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "craft-pile",
+   "file": "assets/craft-pile.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "Six round stones heaped up in a small pyramid. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "text-0",
+   "file": "assets/text-0.png",
+   "size": [
+    184,
+    232
+   ],
+   "prompt": "A small upright stone tablet with one simple red sign cut into it, three waves: water. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "text-1",
+   "file": "assets/text-1.png",
+   "size": [
+    184,
+    232
+   ],
+   "prompt": "A small upright stone tablet with one simple red sign cut into it, a wall crossed out: no walls. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "text-0",
+   "refUse": "part"
+  },
+  {
+   "name": "text-2",
+   "file": "assets/text-2.png",
+   "size": [
+    184,
+    232
+   ],
+   "prompt": "A small upright stone tablet with one simple red sign cut into it, a gong with a line on each side: stops when it hears the gong. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "text-0",
+   "refUse": "part"
+  },
+  {
+   "name": "text-3",
+   "file": "assets/text-3.png",
+   "size": [
+    184,
+    232
+   ],
+   "prompt": "A small upright stone tablet with one simple red sign cut into it, five rows of five short strokes: twenty-five. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "text-0",
+   "refUse": "part"
+  },
+  {
+   "name": "text-4",
+   "file": "assets/text-4.png",
+   "size": [
+    184,
+    232
+   ],
+   "prompt": "A small upright stone tablet with one simple red sign cut into it, an arrow down: down. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "text-0",
+   "refUse": "part"
+  },
+  {
+   "name": "text-5",
+   "file": "assets/text-5.png",
+   "size": [
+    184,
+    232
+   ],
+   "prompt": "A small upright stone tablet with one simple red sign cut into it, a winding road between two lines: the road, lent. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "text-0",
+   "refUse": "part"
+  },
+  {
+   "name": "text-6",
+   "file": "assets/text-6.png",
+   "size": [
+    184,
+    232
+   ],
+   "prompt": "A small upright stone tablet with one simple red sign cut into it, a house: old home. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "text-0",
+   "refUse": "part"
+  },
+  {
+   "name": "text-7",
+   "file": "assets/text-7.png",
+   "size": [
+    184,
+    232
+   ],
+   "prompt": "A small upright stone tablet with one simple red sign cut into it, a large and a small oval side by side: with the children. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "text-0",
+   "refUse": "part"
+  },
+  {
+   "name": "text-8",
+   "file": "assets/text-8.png",
+   "size": [
+    184,
+    232
+   ],
+   "prompt": "A small upright stone tablet with one simple red sign cut into it, a sitting figure: wait. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "text-0",
+   "refUse": "part"
+  },
+  {
+   "name": "text-9",
+   "file": "assets/text-9.png",
+   "size": [
+    184,
+    232
+   ],
+   "prompt": "A small upright stone tablet with one simple red sign cut into it, a sun over waves: sea. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "text-0",
+   "refUse": "part"
+  },
+  {
+   "name": "notext",
+   "file": "assets/notext.png",
+   "size": [
+    184,
+    232
+   ],
+   "prompt": "The empty outline of a stone tablet, pale. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "back",
+   "file": "assets/back.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "An ink arrow head to the left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bars",
+   "file": "assets/bars.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "Pause sign: two ink bars. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "eye",
+   "file": "assets/eye.png",
+   "size": [
+    144,
+    104
+   ],
+   "prompt": "An open eye with a blue iris. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "roll",
+   "file": "assets/roll.png",
+   "size": [
+    144,
+    120
+   ],
+   "prompt": "A small paper scroll with red rods. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hour",
+   "file": "assets/hour.png",
+   "size": [
+    80,
+    104
+   ],
+   "prompt": "A wooden hourglass. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/finger.png",
+   "size": [
+    144,
+    168
+   ],
+   "prompt": "A cream hand with one finger pointing up. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "puff",
+   "file": "assets/puff.png",
+   "size": [
+    160,
+    120
+   ],
+   "prompt": "A small cloud of dust, three pale balls. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "blaze",
+   "file": "assets/blaze.png",
+   "size": [
+    192,
+    220
+   ],
+   "prompt": "A red and yellow flame. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "loop",
+   "file": "assets/loop.png",
+   "size": [
+    220,
+    120
+   ],
+   "prompt": "Two loops of brown rope, seen from the side. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ring",
+   "file": "assets/ring.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Three thin golden rings, one inside the other. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "valley-0",
+   "file": "assets/valley-0.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A mountain valley seen slanting from above, early spring, thin blue morning light: three pale earth roads run side by side from a rocky gap at the right edge to a wide empty village square at the left edge; green terraces between them, two ranges of pointed mountains and thin mist behind, high grass along the lower edge. The roads and the square are empty: no houses, no people, no trees on the roads.",
+   "transparent": false
+  },
+  {
+   "name": "valley-1",
+   "file": "assets/valley-1.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A mountain valley seen slanting from above, early summer, clear light green: three pale earth roads run side by side from a rocky gap at the right edge to a wide empty village square at the left edge; green terraces between them, two ranges of pointed mountains and thin mist behind, high grass along the lower edge. The roads and the square are empty: no houses, no people, no trees on the roads.",
+   "transparent": false,
+   "ref": "valley-0",
+   "refUse": "part"
+  },
+  {
+   "name": "valley-2",
+   "file": "assets/valley-2.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A mountain valley seen slanting from above, summer, warm green and a golden sun: three pale earth roads run side by side from a rocky gap at the right edge to a wide empty village square at the left edge; green terraces between them, two ranges of pointed mountains and thin mist behind, high grass along the lower edge. The roads and the square are empty: no houses, no people, no trees on the roads.",
+   "transparent": false,
+   "ref": "valley-0",
+   "refUse": "part"
+  },
+  {
+   "name": "valley-3",
+   "file": "assets/valley-3.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A mountain valley seen slanting from above, late summer, golden green with the first red leaves: three pale earth roads run side by side from a rocky gap at the right edge to a wide empty village square at the left edge; green terraces between them, two ranges of pointed mountains and thin mist behind, high grass along the lower edge. The roads and the square are empty: no houses, no people, no trees on the roads.",
+   "transparent": false,
+   "ref": "valley-0",
+   "refUse": "part"
+  },
+  {
+   "name": "valley-4",
+   "file": "assets/valley-4.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A mountain valley seen slanting from above, late autumn, gold and copper with a red sun and falling leaves: three pale earth roads run side by side from a rocky gap at the right edge to a wide empty village square at the left edge; green terraces between them, two ranges of pointed mountains and thin mist behind, high grass along the lower edge. The roads and the square are empty: no houses, no people, no trees on the roads.",
+   "transparent": false,
+   "ref": "valley-0",
+   "refUse": "part"
+  },
+  {
+   "name": "desk",
+   "file": "assets/desk.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A dark indigo cloth with a faint pattern of waves in arcs. Quiet; a scroll is laid upon it.",
+   "transparent": false
+  },
+  {
+   "name": "roll0",
+   "file": "assets/roll0.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A wide open paper scroll with a red brocade border and wooden rods with red ends at the left and right; the paper is empty, everything outside the scroll is transparent. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "front",
+   "file": "assets/front.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "The valley of valley-4 in late autumn. On the right a hundred-year-old giant tree; under it a laughing long-haired woman with a red dotted headscarf and a blue robe and a child in a red robe; behind the tree a huge stone being comes over the gap, a small one follows, another small one stands in front and looks on. The left third is empty for the title.",
+   "transparent": false
+  },
+  {
+   "name": "sea",
+   "file": "assets/sea.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A calm sea at evening with long drawn waves, half a red sun on the horizon, a pale beach in the lower left corner. The middle is quiet.",
+   "transparent": false
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "A coloured woodcut: late autumn in a mountain valley with three pale roads; under a giant old tree a laughing woman with a red dotted headscarf and a child, behind them a huge friendly stone being with a snow cap comes over the gap. No writing."
+  }
+ ]
+}
