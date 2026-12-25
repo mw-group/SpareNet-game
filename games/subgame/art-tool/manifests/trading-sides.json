@@ -15,50 +15,50 @@
    "name": "front",
    "file": "assets/front.png",
    "size": [
-    720,
-    1280
+    960,
+    1680
    ],
-   "prompt": "Upright opening picture: a sea blue mosaic floor with a border of white and blue points above and below. In the middle a round board seen from above, lime and pale olive stones in a wide ochre ring, with three red square and two blue round medallions on it; a cheerful general with an ochre helmet and olive plume in a round portrait at its lower left, a cross old clerk with glasses and quill at its upper right, and two curved ochre lines round the table that show how the two change places. The top quarter and the bottom quarter only calm blue stones. Fills the picture.",
+   "prompt": "Upright opening picture: a sea blue mosaic floor with a border of white and blue points above and below. In the middle a round board seen from above, lime and pale olive stones in a wide ochre ring, with three red square and two blue round medallions on it; a cheerful general with an ochre helmet and olive plume in a round portrait at its lower left, a cross old clerk with glasses and quill at its upper right, and two curved ochre lines round the table that show how the two change places. The top quarter and the bottom quarter only calm blue stones. Fills the picture. Everything that matters stands in the middle 720 x 1280; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "transparent": false
   },
   {
    "name": "hall",
    "file": "assets/hall.png",
    "size": [
-    720,
-    1280
+    960,
+    1680
    ],
-   "prompt": "An even upright floor of dark olive stones, a few a little lighter. Nothing else, very calm. Fills the picture.",
+   "prompt": "An even upright floor of dark olive stones, a few a little lighter. Nothing else, very calm. Fills the picture. Everything that matters stands in the middle 720 x 1280; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "transparent": false
   },
   {
    "name": "page",
    "file": "assets/page.png",
    "size": [
-    720,
-    1280
+    960,
+    1680
    ],
-   "prompt": "An upright floor of lime white stones with a few pale ochre patches, a border of white and blue points above and below and a thin terracotta edge. Nothing else. Fills the picture.",
+   "prompt": "An upright floor of lime white stones with a few pale ochre patches, a border of white and blue points above and below and a thin terracotta edge. Nothing else. Fills the picture. Everything that matters stands in the middle 720 x 1280; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "transparent": false
   },
   {
    "name": "road",
    "file": "assets/road.png",
    "size": [
-    720,
-    1280
+    960,
+    1680
    ],
-   "prompt": "An upright map as a floor mosaic: olive green ground, one lime white road with a dark edge winds from the lower left at 45 percent of the height up in three bends to the upper right; six small dark cypress trees beside it. The lower half only calm green stones. Fills the picture.",
+   "prompt": "An upright map as a floor mosaic: olive green ground, one lime white road with a dark edge winds from the lower left at 45 percent of the height up in three bends to the upper right; six small dark cypress trees beside it. The lower half only calm green stones. Fills the picture. Everything that matters stands in the middle 720 x 1280; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "transparent": false
   },
   {
    "name": "end",
    "file": "assets/end.png",
    "size": [
-    720,
-    1280
+    960,
+    1680
    ],
-   "prompt": "Upright picture: a pale blue white mosaic floor with a border of points; in the middle a long wooden table, behind it the round portraits of a cheerful general with ochre helmet and olive plume and of an old clerk with white hair and round glasses, both laughing, two steaming blue tea cups on the table. Above and below calm stones. Fills the picture.",
+   "prompt": "Upright picture: a pale blue white mosaic floor with a border of points; in the middle a long wooden table, behind it the round portraits of a cheerful general with ochre helmet and olive plume and of an old clerk with white hair and round glasses, both laughing, two steaming blue tea cups on the table. Above and below calm stones. Fills the picture. Everything that matters stands in the middle 720 x 1280; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "transparent": false
   },
   {
