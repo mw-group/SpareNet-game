@@ -73,6 +73,16 @@ export function Switch({ on, onChange, label, disabled, title }: { on: boolean; 
   );
 }
 
+/** A bar that shows how far something is, 0 to 1. It moves slowly on purpose: no jumps, no flashing. */
+export function Meter({ value, className }: { value: number; className?: string }) {
+  const part = Math.max(0, Math.min(1, value));
+  return (
+    <div role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(part * 100)} className={cx('h-1.5 overflow-hidden rounded-full bg-line', className)}>
+      <div className="h-full w-full origin-left rounded-full bg-pri transition-transform duration-1000 ease-linear motion-reduce:transition-none" style={{ transform: `scaleX(${part})` }} />
+    </div>
+  );
+}
+
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
   return <div className={cx('rounded-2xl border border-line bg-card', className)}>{children}</div>;
 }

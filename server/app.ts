@@ -260,6 +260,13 @@ const fromStudio = (path: string): { game: string; file: string } | null => {
 };
 const REDO_COST = { image: 200_000, soundLow: 100_000, soundHigh: 400_000 };
 /** What a request asked to make again, read from the step it was written down with. */
+/** The build progress a worker wrote beside its job, or null when there is none to show. */
+function buildProgress(v: unknown): { p: number; s: string } | null {
+  try {
+    const x = JSON.parse(String(v || 'null')) as { p?: unknown; s?: unknown } | null;
+    return x && Number.isFinite(Number(x.p)) ? { p: Math.max(0, Math.min(100, Math.round(Number(x.p)))), s: String(x.s ?? '').slice(0, 20) } : null;
+  } catch { return null; }
+}
 function redoOf(step: unknown): { kind: string; name: string; use: number | null } | null {
   const m = /^redo:(image|sound|music|store):([a-z0-9][a-z0-9-]{0,39})(?::use:(\d+))?$/.exec(String(step ?? ''));
   return m ? { kind: m[1], name: m[2], use: m[3] ? Number(m[3]) : null } : null;
@@ -828,7 +835,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     need(g && (g.owner_id === u.id || u.role === 'admin'), 404, 'no_game', 'This game does not exist.');
     // The figures on the workbench are the owner's prices, also when a member of staff looks.
     const markup = (await markupOf(db, String(g.owner_id))).times;
-    const jobs = await db.all(`select j.id, j.kind, j.status, j.step, j.error, j.cost_micro, j.created_at, j.updated_at,
+    const jobs = await db.all(`select j.id, j.kind, j.status, j.step, j.error, j.cost_micro, j.progress, j.created_at, j.updated_at,
       (select p.body from game_prompts p where p.job_id = j.id and p.source = 'creator' order by p.id limit 1) as ask,
       (select p.step from game_prompts p where p.job_id = j.id and p.source = 'creator' order by p.id limit 1) as ask_step
       from game_jobs j where j.game_id = ? and j.kind in ('generate', 'edit') order by j.id`, id);
@@ -858,6 +865,8 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const look = plan?.look && typeof plan.look === 'object' ? (plan.look as Row) : {};
     return json({
       game: publicGame(g),
+      // The server's clock, so that the workbench can tell how long a step has been running whatever the device's clock says.
+      now,
       // The store picture, once it was made, and the icon, which is only made when the creator asks for one.
       cover: !!(await deps.studioFile?.(id, 'cover.png')),
       icon: !!(await deps.studioFile?.(id, 'icon.png')),
@@ -868,6 +877,8 @@ async function route(req: Request, deps: Deps): Promise<Response> {
         notes: { plan: str(notes.plan, 2000), art: str(notes.art, 2000), sound: str(notes.sound, 2000), code: str(notes.code, 2000) } },
       jobs: jobs.map((j) => ({
         id: j.id, kind: j.kind, status: j.status, step: j.step, error: j.error, ask: j.ask ?? '', redo: redoOf(j.ask_step), costMicro: Math.ceil(Number(j.cost_micro) * markup), created: j.created_at, updated: j.updated_at,
+        // How far the build is while this run builds: { p: 0-100, s: stage }.
+        build: j.status === 'running' ? buildProgress(j.progress) : null,
         events: events.filter((e) => e.job_id === j.id && e.step !== 'flow').map((e) => ({ id: e.id, step: e.step, code: e.code, data: JSON.parse(String(e.data)), at: e.at })),
       })),
       // Only what a creator reads: the design in short, the list of pictures and sounds. Never the program.
@@ -1349,7 +1360,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   }
   if (is('GET', '/api/admin/jobs')) {
     admin();
-    const jobs = await db.all(`select j.id, j.kind, j.status, j.step, j.error, j.cost_micro, j.created_at, j.updated_at, j.game_id, g.title, u.name as creator, u.email,
+    const jobs = await db.all(`select j.id, j.kind, j.status, j.step, j.error, j.cost_micro, j.progress, j.created_at, j.updated_at, j.game_id, g.title, u.name as creator, u.email,
       (select body from game_prompts p where p.job_id = j.id and p.source = 'creator' order by p.id limit 1) as ask
       from game_jobs j join game_users u on u.id = j.user_id left join game_games g on g.id = j.game_id where j.kind in ('generate', 'edit') order by j.id desc limit 200`);
     const spent = Number((await db.get(`select coalesce(sum(cost_micro), 0) as n from game_jobs`))!.n);

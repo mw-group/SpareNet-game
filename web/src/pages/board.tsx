@@ -15,18 +15,18 @@ import { DEVICES, screenOf } from '../devices';
 import { useLang, useT, type T } from '../i18n';
 import { navigate } from '../router';
 import { useBoards } from '../store/board';
-import { Button, Empty, Modal, Pill, Select, Switch, cx, inputClass, playUrl, toast } from '../ui';
+import { Button, Empty, Meter, Modal, Pill, Select, Switch, cx, inputClass, playUrl, toast } from '../ui';
 import { ERROR_TEXT, eventText, type JobEvent } from './studio';
 
 type Texts = Partial<Record<string, string>>;
-interface Run { id: number; kind: 'generate' | 'edit'; status: 'queued' | 'running' | 'done' | 'failed'; step: string | null; error: string | null; ask: string; redo: { kind: Kind | 'store'; name: string; use: number | null } | null; costMicro: number; events: JobEvent[] }
+interface Run { id: number; kind: 'generate' | 'edit'; status: 'queued' | 'running' | 'done' | 'failed'; step: string | null; error: string | null; ask: string; redo: { kind: Kind | 'store'; name: string; use: number | null } | null; costMicro: number; events: JobEvent[]; build: { p: number; s: string } | null }
 type Kind = 'image' | 'sound' | 'music';
 /** The two pictures for the shop window: the wide one every list shows, and the icon nobody has to make. */
 type Shop = 'cover' | 'icon';
 /** An earlier take of a picture or sound that was made again. */
 interface Old { kind: Kind; name: string; k: number; prompt: string; file: string }
 interface Board {
-  game: Game; cover?: boolean; icon?: boolean; store?: { cover: string; icon: string }; creditMicro: number; jobs: Run[];
+  game: Game; now: string; cover?: boolean; icon?: boolean; store?: { cover: string; icon: string }; creditMicro: number; jobs: Run[];
   plan: { title?: Texts; blurb?: Texts; loop?: string; end?: string; score?: string; difficulty?: string; actions: { name?: string; does?: string }[]; scenes: { name?: string; what?: string }[]; pictures?: Item[]; sounds?: Item[] } | null;
   art: { style?: string; view?: string; palette: { hex?: string; role?: string }[]; images: Item[]; sounds: Item[]; music: Item | null } | null;
   assets: { kind: string; name: string; file: string; placeholder?: boolean }[];
@@ -40,6 +40,9 @@ type Part = 'plan' | 'art' | 'sound' | 'code' | 'build';
 type Gate = 'lines' | 'build';
 /** The steps a creator can open, read and have made again. */
 type Open = Part;
+/** The stages of a build, as the build tool names them (tools/build.mjs; `upload` is the hand-over to the play address). */
+const BUILD_STAGE: Record<string, Parameters<T>[0]> = { check: 'board.buildStage.check', bundles: 'board.buildStage.start', scripts: 'board.buildStage.scripts', assets: 'board.buildStage.assets',
+  settings: 'board.buildStage.settings', files: 'board.buildStage.files', pictures: 'board.buildStage.pictures', upload: 'board.buildStage.upload', done: 'board.buildStage.done' };
 const PART_NAME: Record<Part | Gate, Parameters<T>[0]> = { plan: 'studio.plan', art: 'board.partArt', sound: 'common.sound', code: 'common.program', build: 'studio.build', lines: 'board.assets' };
 interface Item { name: string; for?: string; prompt?: string; class?: 'game' | 'ui' | 'fx' }
 type Tone = NonNullable<CanvasNode['tone']>;
@@ -115,6 +118,44 @@ function Tree({ files }: { files: { path: string; bytes: number }[] | null }) {
       )}
     </div>
   );
+}
+
+/** How long each part of a run takes when all goes as usual, in seconds; measured on real runs. A share of the bar each. */
+const USUAL = { plan: 65, art: 25, sound: 55, code: 300, change: 70, build: 25, review: 20 };
+/** A part that cannot count itself is shown by the time it has been running: quick at first, ever slower, never full. */
+const byTime = (seconds: number, usual: number) => Math.min(0.95, 1 - Math.exp((-1.6 * Math.max(0, seconds)) / usual));
+/** Is the build tool itself at work now (and not a repair or the review after it)? */
+const buildingNow = (r: Run) => { const last = r.events.filter((e) => e.step === 'build').pop(); return r.status === 'running' && !!last && (last.code === 'start' || last.code === 'rebuild'); };
+
+/**
+ * How far a run is as a whole, 0 to 1, and which of its parts are being made now. Pictures and the build count
+ * themselves; the design, the sounds, the program and the review are shown by how long they have been running.
+ * `nowMs` is the server's time, `built` the count of the build, 0 to 100.
+ */
+function progressOf(r: Run, tone: Record<Stage, Tone>, nowMs: number, built: number): { part: number; now: Stage[]; reviewing: boolean } {
+  const last = (step: string, code: string) => r.events.filter((e) => e.step === step && e.code === code).pop();
+  const since = (step: string, code: string) => { const e = last(step, code); return e ? (nowMs - Date.parse(e.at)) / 1000 : 0; };
+  const timed = (stage: Stage, usual: number, from = 'start') => (tone[stage] === 'done' ? 1 : tone[stage] === 'now' ? byTime(since(stage, from), usual) : 0);
+  const first = r.kind === 'generate';
+  // The build: the tool's own count while it runs, full once the review after it has begun.
+  const reviewing = r.events.some((e) => e.step === 'build' && e.code === 'review') && !r.events.some((e) => e.step === 'build' && e.code === 'reviewed');
+  const reviewed = r.events.some((e) => e.step === 'build' && (e.code === 'review' || e.code === 'reviewed'));
+  const build = tone.build === 'done' || reviewed ? 1 : tone.build === 'now' ? built / 100 : 0;
+  const review = tone.build === 'done' ? 1 : reviewing ? byTime(since('build', 'review'), USUAL.review) : reviewed ? 1 : 0;
+  const now = STAGES.filter((s) => tone[s] === 'now' && (first || s !== 'sound'));
+  if (!first) {
+    const change = tone.code === 'done' ? 1 : r.events.some((e) => e.step === 'code' && e.code === 'files') ? 0.92 : byTime(r.events.length ? (nowMs - Date.parse(r.events[0].at)) / 1000 : 0, USUAL.change);
+    const sum = USUAL.change + USUAL.build;
+    return { part: r.status === 'done' ? 1 : (change * USUAL.change + build * USUAL.build) / sum, now, reviewing };
+  }
+  // Pictures: the words for them first, then one picture after the other.
+  const drawn = r.events.filter((e) => e.step === 'art' && (e.code === 'image' || e.code === 'image_failed')).pop();
+  const art = tone.art === 'done' ? 1 : tone.art !== 'now' ? 0 : drawn ? 0.3 + 0.7 * (Number(drawn.data.i) / Math.max(1, Number(drawn.data.n))) : last('art', 'listed') ? 0.3 : 0.3 * byTime(since('art', 'start'), USUAL.art);
+  const code = tone.code === 'done' ? 1 : tone.code !== 'now' ? 0 : last('code', 'files') ? 0.92 : 0.9 * byTime(since('code', 'start'), USUAL.code);
+  // Art, sound and program are made side by side; together they take as long as the program, which is the longest.
+  const lines = 0.15 * art + 0.1 * timed('sound', USUAL.sound) + 0.75 * code;
+  const sum = USUAL.plan + USUAL.code + USUAL.build + USUAL.review;
+  return { part: r.status === 'done' ? 1 : (timed('plan', USUAL.plan) * USUAL.plan + lines * USUAL.code + build * USUAL.build + review * USUAL.review) / sum, now, reviewing };
 }
 
 /** A size as a ratio people know: 9:16, 4:3; a size that has no short form is counted against a short side of 9 (9:19.6). */
@@ -223,6 +264,8 @@ export function BoardPage({ id }: { id: string }) {
   // When the step that was announced starts by itself, by this device's clock.
   const [startsAt, setStartsAt] = useState(0);
   const [, tick] = useState(0);
+  // How far the server's clock is ahead of this device's, in milliseconds.
+  const ahead = useRef(0);
   const open = useCallback((kind: Kind, item: Item) => { setShown({ kind, item }); setWords(item.prompt ?? ''); }, []);
 
   // Asked again every moment while something is being made, and once more whenever something was sent.
@@ -234,6 +277,7 @@ export function BoardPage({ id }: { id: string }) {
         const b = await api<Board>(`/studio/games/${id}/board`);
         if (!alive) return;
         setBoard(b); setError(null);
+        ahead.current = Date.parse(b.now) - Date.now();
         setStartsAt(b.flow.soon ? Date.now() + b.flow.soon.leftMs : 0);
         again = b.jobs.some(active);
         // A run that waits for the creator changes only when they act, so it is asked about less often.
@@ -252,6 +296,22 @@ export function BoardPage({ id }: { id: string }) {
   }, [startsAt]);
 
   const working = !!board?.jobs.some(active);
+  // The build tool counts in jumps: a long check, a long compile. Between two jumps the bar creeps on a little, so
+  // that it does not look stuck; it never moves back.
+  const crept = useRef({ job: 0, p: -1, at: 0, shown: 0 });
+  const builtOf = (run: Run): number => {
+    const c = crept.current, p = run.build?.p ?? 0, now = Date.now();
+    if (c.job !== run.id || p < c.p) Object.assign(c, { job: run.id, p: -1, shown: 0 });
+    if (p !== c.p) { c.p = p; c.at = now; }
+    c.shown = Math.max(c.shown, p, Math.min(99, p + 24 * byTime((now - c.at) / 1000, 14)));
+    return Math.floor(c.shown);
+  };
+  // The progress of a run moves with the seconds.
+  useEffect(() => {
+    if (!working) return;
+    const timer = setInterval(() => tick((n) => n + 1), 1000);
+    return () => clearInterval(timer);
+  }, [working]);
   // The game is told how much of each edge the chosen screen takes, in the points of its own frame. It listens only
   // once it has started, so it is told a few times after the frame loaded or the screen changed.
   const screenNow = board ? screenOf(device, (board.game.screen[0] >= board.game.screen[1]) !== turned) : null;
@@ -534,7 +594,10 @@ export function BoardPage({ id }: { id: string }) {
         <>
           <Head icon={Hammer} title={t('studio.build')} tone={tone.build} />
           <Body onOpen={plan ? see('build', first) : undefined}>
-            {tone.build === 'now' && <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-line"><div className="calm-bar h-full w-2/5 rounded-full bg-pri" /></div>}
+            {/* While the build tool runs, its own count; during a repair or the review, which cannot be counted, the gliding bar. */}
+            {tone.build === 'now' && (buildingNow(run) && run.build
+              ? <div className="mb-3" data-build-progress={builtOf(run)}><Meter value={builtOf(run) / 100} /><div className="num mt-1.5 flex justify-between text-xs text-dim"><span>{t(BUILD_STAGE[run.build.s] ?? 'board.buildStage.start')}</span><span>{builtOf(run)}%</span></div></div>
+              : <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-line"><div className="calm-bar h-full w-2/5 rounded-full bg-pri" /></div>)}
             {tone.build === 'wait' ? <Waiting text={t('board.notYet')} /> : <Lines run={run} steps={['build']} />}
             {fault('build')}
           </Body>
@@ -589,10 +652,9 @@ export function BoardPage({ id }: { id: string }) {
         ) });
         edges.push({ from: k + 'plan', to: 'store', tone: edge(storeTone), down: first });
         if (!first) tall = Math.max(tall, storeY - y + CARD.store.h);
-        // The icon stands above the review. Nobody has to make one, so nothing waits for it.
+        // The icon hangs under the design too, beside the store picture: both are drawn from it. Nobody has to make one, so nothing waits for it.
         const iconTone: Tone = board.icon ? 'done' : 'wait';
-        const reviewY = Math.max(Y.play, y + CARD.icon.h + AIR);
-        nodes.push({ id: 'icon', x: X.review, y: reviewY - AIR - CARD.icon.h, ...CARD.icon, tone: iconTone, content: (
+        nodes.push({ id: 'icon', x: X.plan - CARD.icon.w - GAP, y: storeY, ...CARD.icon, tone: iconTone, content: (
           <>
             <Head icon={AppWindow} title={t('board.icon')} tone={iconTone} right={<span className="rounded-full bg-soft px-2 py-0.5 text-xs text-dim">{t('board.iconOptional')}</span>} />
             <Body>
@@ -604,6 +666,8 @@ export function BoardPage({ id }: { id: string }) {
             </Body>
           </>
         ) });
+        edges.push({ from: k + 'plan', to: 'icon', tone: iconTone, down: true });
+        const reviewY = Y.play;
         const reviewable = game.playable && !working && (game.status === 'draft' || game.status === 'rejected' || game.status === 'unlisted');
         const reviewTone = game.status === 'listed' ? 'done' : game.status === 'review' ? 'now' : game.status === 'rejected' ? 'bad' : 'wait';
         nodes.push({ id: 'review', x: X.review, y: reviewY, ...CARD.review, tone: reviewTone, content: (
@@ -639,6 +703,7 @@ export function BoardPage({ id }: { id: string }) {
   const total = board.jobs.reduce((n, r) => n + r.costMicro, 0);
   const left = startsAt ? Math.max(0, Math.ceil((startsAt - Date.now()) / 1000)) : 0;
   const main = board.jobs[0];
+  const running = board.jobs.find(active);
   return (
     <div className="flex h-[calc(100dvh-7.5rem)] min-h-[520px] flex-col gap-3 max-sm:h-auto" data-board>
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -659,6 +724,18 @@ export function BoardPage({ id }: { id: string }) {
         </div>
       </div>
       {screenNow && told !== '0,0,0,0' && <p className="-mt-1 text-xs text-mute" data-device-note>{t('board.deviceSafe')}{device.rough ? ' ' + t('board.deviceRough') : ''}</p>}
+      {running && (() => {
+        // One bar for the whole run. A run that waits for the creator keeps its place and stands still.
+        const tone = tones(running), far = progressOf(running, tone, Date.now() + ahead.current, buildingNow(running) ? builtOf(running) : 0), percent = Math.floor(far.part * 100);
+        const what = running.status === 'queued' ? t(board.flow.wait ? 'board.progressWaiting' : 'board.progressQueued')
+          : far.reviewing ? t('board.progressReview') : far.now.length ? t('board.progressNow', { steps: far.now.map((x) => t(PART_NAME[x])).join(t('board.progressAnd')) }) : t('board.progressStarting');
+        return (
+          <div className="rounded-xl border border-line bg-card px-4 py-2.5" data-board-progress={percent}>
+            <div className="mb-1.5 flex items-baseline justify-between gap-3 text-[13px]"><span className="min-w-0 truncate text-dim" data-progress-text>{what}</span><span className="num shrink-0 font-semibold text-ink">{percent}%</span></div>
+            <Meter value={far.part} />
+          </div>
+        );
+      })()}
       {(board.flow.wait || (board.flow.soon && left > 0)) && (
         <div className="flex flex-wrap items-center gap-3 rounded-xl border border-pri/50 bg-pri-s px-4 py-2.5 text-[14px]" data-board-next>
           <StepForward size={17} className="shrink-0 text-pri" />

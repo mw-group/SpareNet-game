@@ -13,13 +13,12 @@
 // It answers GET /health and POST /wake, takes waiting jobs one after the other and ends by itself when
 // none came for a while, so that a container costs nothing while nobody generates.
 
-import { spawn } from 'node:child_process';
 import { cpSync, existsSync, readFileSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { filesOf, folders, remoteBuilds, remoteDb, remoteStore } from './remote.ts';
-import { startWorker } from './worker.ts';
+import { runBuildTool, startWorker, type BuildTold } from './worker.ts';
 
 const need = (name: string) => { const v = process.env[name]; if (!v) { console.error(`[gen] ${name} is not set`); process.exit(2); } return v; };
 const base = need('GEN_API'), secret = process.env.GEN_SECRET || undefined;
@@ -34,34 +33,33 @@ if (!models) { console.error('[gen] ANTHROPIC_BASE_URL is not set and there is n
 const warm = process.env.GEN_WARM ?? join(root, 'warm');
 
 /** Builds the game on this disk, then hands every file of the result to the play address under a new version name. */
-function build(id: string, dir: string) {
-  return new Promise<{ ok: boolean; log: string }>((done) => {
-    const out = join(root, 'dist', id), work = join(root, '.work', id);
-    // Every build starts from the project that was built with the image, which saves compiling the engine again.
-    // File times are kept: Cocos uses them to decide what must be compiled.
-    if (existsSync(warm)) { rmSync(work, { recursive: true, force: true }); cpSync(warm, work, { recursive: true, preserveTimestamps: true }); }
-    rmSync(out, { recursive: true, force: true });
-    const child = spawn(process.execPath, [join(root, 'tools', 'build.mjs'), join(dir, 'main.ts'), '--out', out, '--work', work], { cwd: root });
-    let text = '';
-    child.stdout.on('data', (d) => { text += d; });
-    child.stderr.on('data', (d) => { text += d; });
-    child.on('error', (e) => done({ ok: false, log: `the build tool did not start: ${e.message}` }));
-    child.on('close', async (code) => {
-      if (code !== 0) return done({ ok: false, log: text });
-      try {
-        // A name of its own each time: what is played is switched only when every file is there.
-        const version = 'b' + Date.now().toString(36);
-        const rest = filesOf(out);
-        await Promise.all(Array.from({ length: 6 }, async () => {
-          for (let path = rest.shift(); path !== undefined; path = rest.shift()) await builds.put(id, version, path, new Uint8Array(readFileSync(join(out, path))));
-        }));
-        await builds.publish(id, version);
-        done({ ok: true, log: text });
-      } catch (e) {
-        done({ ok: false, log: `${text}\nthe built game could not be stored: ${(e as Error).message}` });
+async function build(id: string, dir: string, tell?: BuildTold): Promise<{ ok: boolean; log: string }> {
+  const out = join(root, 'dist', id), work = join(root, '.work', id);
+  // Every build starts from the project that was built with the image, which saves compiling the engine again.
+  // File times are kept: Cocos uses them to decide what must be compiled.
+  if (existsSync(warm)) { rmSync(work, { recursive: true, force: true }); cpSync(warm, work, { recursive: true, preserveTimestamps: true }); }
+  rmSync(out, { recursive: true, force: true });
+  // The tool's own count fills most of the bar; handing the files over is the rest.
+  const TOOL = 0.88;
+  const made = await runBuildTool(root, [join(dir, 'main.ts'), '--out', out, '--work', work], (percent, stage) => tell?.(percent * TOOL, stage));
+  if (!made.ok) return made;
+  try {
+    // A name of its own each time: what is played is switched only when every file is there.
+    const version = 'b' + Date.now().toString(36);
+    const rest = filesOf(out), all = rest.length;
+    let sent = 0;
+    await Promise.all(Array.from({ length: 6 }, async () => {
+      for (let path = rest.shift(); path !== undefined; path = rest.shift()) {
+        await builds.put(id, version, path, new Uint8Array(readFileSync(join(out, path))));
+        tell?.(100 * TOOL + (100 - 100 * TOOL) * (++sent / all) * 0.95, 'upload');
       }
-    });
-  });
+    }));
+    await builds.publish(id, version);
+    tell?.(100, 'done');
+    return made;
+  } catch (e) {
+    return { ok: false, log: `${made.log}\nthe built game could not be stored: ${(e as Error).message}` };
+  }
 }
 
 const kept = folders(store, studio);

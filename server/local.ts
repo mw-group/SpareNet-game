@@ -25,6 +25,7 @@ export function openLocal(file: string): Db {
   if (!has('game_users', 'markup_percent')) db.exec('alter table game_users add column markup_percent integer');
   if (!has('game_users', 'admin_level')) db.exec('alter table game_users add column admin_level text');
   if (!has('game_jobs', 'cost_micro')) db.exec('alter table game_jobs add column cost_micro integer not null default 0');
+  if (!has('game_jobs', 'progress')) db.exec(`alter table game_jobs add column progress text not null default ''`);
   return {
     all: async (sql, ...p) => db.prepare(sql).all(...p).map((r) => ({ ...r })) as never,
     get: async (sql, ...p) => { const r = db.prepare(sql).get(...p); return (r ? { ...r } : undefined) as never; },

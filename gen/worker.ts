@@ -23,7 +23,7 @@ export interface WorkerOptions {
   /** Where the sources of studio games are kept: one folder per game. Default: <root>/.data/studio. */
   studio?: string;
   /** Builds a game folder into the place the site plays it from. Default: tools/build.mjs into <root>/dist/<id>. */
-  build?: (id: string, dir: string) => Promise<{ ok: boolean; log: string }>;
+  build?: (id: string, dir: string, tell?: BuildTold) => Promise<{ ok: boolean; log: string }>;
   /** Called before a job touches a game's folder: where the folders are kept elsewhere, this fetches the game's. */
   open?: (gameId: string) => Promise<void>;
   /** Called whenever a job wrote into a game's folder and when it ends: where the folders are kept elsewhere, this stores the changes. */
@@ -47,15 +47,33 @@ const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
 /** Which of the three languages a sentence is written in, for the single title the game list shows. */
 const langOf = (text: string): 'en' | 'ja' | 'zh' => (/[\u3040-\u30ff]/.test(text) ? 'ja' : /[\u4e00-\u9fff]/.test(text) ? 'zh' : 'en');
 
-function cocosBuild(root: string) {
-  return (id: string, dir: string) => new Promise<{ ok: boolean; log: string }>((done) => {
-    const child = spawn(process.execPath, [join(root, 'tools', 'build.mjs'), join(dir, 'main.ts'), '--out', join(root, 'dist', id), '--work', join(root, '.work', id)], { cwd: root });
-    let log = '';
-    child.stdout.on('data', (d) => { log += d; });
-    child.stderr.on('data', (d) => { log += d; });
+/** How far a build is, 0 to 100, and the stage it is in (see tools/build.mjs). */
+export type BuildTold = (percent: number, stage: string) => void;
+
+/**
+ * Runs tools/build.mjs to its end. The tool prints its progress as lines of their own; they go to `tell` and
+ * stay out of the log, which is read for the faults of the game.
+ */
+export function runBuildTool(root: string, args: string[], tell?: BuildTold): Promise<{ ok: boolean; log: string }> {
+  return new Promise((done) => {
+    const child = spawn(process.execPath, [join(root, 'tools', 'build.mjs'), ...args], { cwd: root, env: { ...process.env, MW_PROGRESS: '1' } });
+    let log = '', open = '';
+    child.stdout.setEncoding('utf8').on('data', (text: string) => {
+      const lines = (open + text).split('\n');
+      open = lines.pop() ?? '';
+      for (const line of lines) {
+        const m = /^progress (\d+) ([a-z]+)$/.exec(line);
+        if (m) tell?.(Number(m[1]), m[2]); else log += line + '\n';
+      }
+    });
+    child.stderr.setEncoding('utf8').on('data', (text: string) => { log += text; });
     child.on('error', (e) => done({ ok: false, log: `the build tool did not start: ${e.message}` }));
-    child.on('close', (code) => done({ ok: code === 0, log }));
+    child.on('close', (code) => done({ ok: code === 0, log: log + open }));
   });
+}
+
+function cocosBuild(root: string) {
+  return (id: string, dir: string, tell?: BuildTold) => runBuildTool(root, [join(dir, 'main.ts'), '--out', join(root, 'dist', id), '--work', join(root, '.work', id)], tell);
 }
 
 export function startWorker(o: WorkerOptions) {
@@ -122,6 +140,14 @@ export function startWorker(o: WorkerOptions) {
     let books: Promise<unknown> = Promise.resolve();
     const later = (work: () => Promise<unknown>) => { books = books.then(work).catch((e) => log(`job ${job.id}: bookkeeping failed: ${(e as Error).message}`)); };
 
+    // How far the build is, for the bar on the workbench. The tool counts in bursts; the newest count is written
+    // down twice a second at most.
+    let told: { p: number; s: string } | null = null, telling: ReturnType<typeof setTimeout> | null = null;
+    const tellBuild: BuildTold = (percent, stage) => {
+      told = { p: Math.max(0, Math.min(100, Math.round(percent))), s: stage };
+      telling ??= setTimeout(() => { telling = null; const value = JSON.stringify(told); later(() => db.run(`update game_jobs set progress = ? where id = ?`, value, job.id)); }, 500);
+    };
+
     const io: Io = {
       root, dir, models: o.models,
       model: { plan: await setting('model_plan'), code: await setting('model_code'), review: await setting('model_review'), image: await setting('model_image') },
@@ -155,7 +181,7 @@ export function startWorker(o: WorkerOptions) {
         const sum = spent;
         later(() => db.run(`update game_jobs set cost_micro = ? where id = ?`, sum, job.id));
       },
-      build: () => build(job.game_id, dir),
+      build: () => { tellBuild(0, 'check'); return build(job.game_id, dir, tellBuild); },
       // What the finished parts cost is written beside them, so that a later try charges them once and nothing that was thrown away.
       partDone() { if (first) put('paid.json', { micro: good, charged: Number(paid.charged) || 0 }); },
       async gate(part) {
@@ -197,23 +223,26 @@ export function startWorker(o: WorkerOptions) {
     } catch (e) {
       if (e instanceof Pause) {
         // Not a fault: the run waits before its next part until the creator says go. It is not picked up meanwhile.
+        if (telling) clearTimeout(telling);
         await books;
         const at = now();
         await db.run(`insert into game_job_events(job_id, step, code, data, at) values (?, ?, 'wait', ?, ?)`, job.id, STEP_OF[e.part], JSON.stringify({ part: e.part }), at);
-        await db.run(`update game_jobs set status = 'queued', step = ?, cost_micro = ?, updated_at = ? where id = ?`, `wait:${e.part}`, spent, at, job.id);
+        await db.run(`update game_jobs set status = 'queued', progress = '', step = ?, cost_micro = ?, updated_at = ? where id = ?`, `wait:${e.part}`, spent, at, job.id);
         log(`job ${job.id} (generate ${job.game_id}) waits before: ${e.part}`);
         return;
       }
       failure = e instanceof Stop ? e : new Stop('service', (e as Error)?.message ?? String(e));
       log(`job ${job.id} (${job.kind} ${job.game_id}) stopped: ${failure.code}: ${failure.message.slice(0, 300)}`);
     }
+    // A count that is still waiting to be written must not land after the run has ended.
+    if (telling) clearTimeout(telling);
     await books;
     const at = now();
 
     if (failure || !outcome) {
       if (job.kind === 'edit' && existsSync(backup)) { rmSync(dir, { recursive: true, force: true }); cpSync(backup, dir, { recursive: true }); }
       await db.run(`insert into game_job_events(job_id, step, code, data, at) values (?, ?, 'failed', ?, ?)`, job.id, 'build', JSON.stringify({ why: failure?.code ?? 'service' }), at);
-      await db.run(`update game_jobs set status = 'failed', error = ?, cost_micro = ?, updated_at = ? where id = ?`, failure?.code ?? 'service', spent, at, job.id);
+      await db.run(`update game_jobs set status = 'failed', progress = '', error = ?, cost_micro = ?, updated_at = ? where id = ?`, failure?.code ?? 'service', spent, at, job.id);
       // The words of the fault are for staff only (the company's log page); the creator sees the kind of fault.
       await db.run(`insert into game_audit(at, user_id, action, target, detail) values (?, null, 'job_failed', ?, ?)`, at, String(job.id), `${failure?.code ?? 'service'}: ${failure?.message ?? ''}`.slice(0, 500));
     } else {
@@ -241,7 +270,7 @@ export function startWorker(o: WorkerOptions) {
       if (outcome.summary) await db.run(`insert into game_job_events(job_id, step, code, data, at) values (?, 'build', ?, ?, ?)`, job.id, outcome.changed ? 'summary' : 'unchanged', JSON.stringify(outcome.summary), at);
       await db.run(`update game_versions set cost_micro = ?, model = ? where game_id = ? and n = ?`, charged, io.model.code, job.game_id, version);
       if (charged > 0) await db.run(`insert into game_credit_ledger(user_id, delta_micro, reason, ref, at) values (?, ?, ?, ?, ?)`, job.user_id, -charged, job.kind, `job:${job.id}`, at);
-      await db.run(`update game_jobs set status = 'done', cost_micro = ?, updated_at = ? where id = ?`, spent, at, job.id);
+      await db.run(`update game_jobs set status = 'done', progress = '', cost_micro = ?, updated_at = ? where id = ?`, spent, at, job.id);
       log(`job ${job.id} (${job.kind} ${job.game_id}) done, cost $${(spent / 1e6).toFixed(4)}`);
     }
     rmSync(backup, { recursive: true, force: true });

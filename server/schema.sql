@@ -259,7 +259,9 @@ create table if not exists game_jobs (
   created_at text not null,
   updated_at text not null,
   -- What the model calls of this job cost us so far, whether it ended well or not.
-  cost_micro integer not null default 0
+  cost_micro integer not null default 0,
+  -- While the job builds: how far the build is, as {"p": 0-100, "s": stage}. Empty otherwise.
+  progress   text not null default ''
 );
 
 -- What a job did, line by line, for the progress the studio shows. `code` is turned into words by the site.
