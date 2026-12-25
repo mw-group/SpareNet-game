@@ -6,7 +6,8 @@
       "Every star you catch lights up one point of the picture above. When all points are lit, the night is won.",
       "Red shadows on the ground show where a meteor will land. Dash to get away; while you dash nothing can hit you.",
       "Catch stars quickly one after another: up to the fifth in a row each one brings more points. Too long a pause or a hit ends the row.",
-      "Every night has three stars to win: finish the picture, get hit once at most, and catch a long row."
+      "Every night has three stars to win: finish the picture, get hit once at most, and catch a long row.",
+      "Finish a night and the next one opens. The endless night is open from the start."
     ],
     "controls": [
       {
@@ -16,6 +17,10 @@
       {
         "input": "Space, Enter, Z or left Shift, A button",
         "does": "Dash"
+      },
+      {
+        "input": "Esc or P",
+        "does": "Take a rest"
       },
       {
         "input": "Touch: slide a finger",
@@ -45,7 +50,8 @@
       "1こ受けとめるたびに、空の星座の点が1つ光ります。全部光ればその夜はクリアです。",
       "地面の赤い影は、隕石が落ちる場所です。ダッシュで逃げましょう。ダッシュ中は何にも当たりません。",
       "続けて受けとめると、5こ目まで1こごとの得点が上がります。間があくか、隕石に当たると途切れます。",
-      "どの夜にも3つの星があります。星座を完成させる、当たるのは1回まで、続けてたくさん受けとめる、の3つです。"
+      "どの夜にも3つの星があります。星座を完成させる、当たるのは1回まで、続けてたくさん受けとめる、の3つです。",
+      "夜をひとつ終えると、次の夜が開きます。「終わらない夜」は最初から遊べます。"
     ],
     "controls": [
       {
@@ -55,6 +61,10 @@
       {
         "input": "スペース、Enter、Z、左Shift、Aボタン",
         "does": "ダッシュ"
+      },
+      {
+        "input": "Esc、P",
+        "does": "ひと休み"
       },
       {
         "input": "タッチ：指をすべらせる",
@@ -84,7 +94,8 @@
       "每接住一颗，天上的星座就亮一个点。全部点亮，这一夜就过关。",
       "地上的红影是陨石要落下的地方。用冲刺躲开，冲刺的时候什么都砸不到。",
       "连续接住会加分，到第五颗为止一颗比一颗多。隔太久或者被砸到，连接就断了。",
-      "每一夜有三颗奖励星：完成星座、最多被砸一次、连续接住足够多。"
+      "每一夜有三颗奖励星：完成星座、最多被砸一次、连续接住足够多。",
+      "过了一夜才会开下一夜。无尽之夜一开始就能玩。"
     ],
     "controls": [
       {
@@ -94,6 +105,10 @@
       {
         "input": "空格、回车、Z、左 Shift、手柄 A 键",
         "does": "冲刺"
+      },
+      {
+        "input": "Esc 或 P",
+        "does": "休息一下"
       },
       {
         "input": "触屏：手指左右滑动",

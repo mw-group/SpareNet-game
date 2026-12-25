@@ -7,6 +7,7 @@
       "Choose \"Alone\" to guess eight drawings that the computer makes in front of you.",
       "When it is your turn, pick one of three words and draw it. No letters and no numbers.",
       "When others draw, type what you see and press Enter, as often as you like. Near misses are told to you.",
+      "With one device nobody types: the others call out, and whoever draws taps the cat of the one who got it first.",
       "At the end all drawings hang on the fridge. Online everybody gives two hearts to drawings of others."
     ],
     "controls": [
@@ -54,6 +55,7 @@
       "「ひとりで絵を当てる」では、目の前でコンピューターがかく8枚の絵を当てます。",
       "自分の番が来たら3つのことばから1つ選んで絵をかきます。文字と数字はかけません。",
       "ほかの人がかいているときは、見えたものを入力してEnter。何度でも答えられ、おしい答えは教えてくれます。",
+      "1台で遊ぶときは入力しません。ほかの人は声で答え、かいた人が最初に当てた人のネコをタップします。",
       "最後に全部の絵が冷蔵庫にならびます。オンラインでは、ほかの人の絵にハートを2つ送れます。"
     ],
     "controls": [
@@ -101,6 +103,7 @@
       "选“一个人猜画”，电脑会当场画出八幅画让你猜。",
       "轮到你画时，从三个词里选一个画出来，不能写字和数字。",
       "别人画的时候，看到什么就输入什么，按回车发送，猜多少次都行。很接近时会提示你。",
+      "一台设备玩时不用打字：其他人大声猜，画的人点一下最先猜对的那只猫。",
       "最后所有的画都贴在冰箱上。联网时每人可以给别人的画送两颗心。"
     ],
     "controls": [

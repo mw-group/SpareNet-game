@@ -5,7 +5,8 @@
       "Aim and shoot a dewdrop. Three or more drops of the same colour pop.",
       "A shot dyes the drops it touches: two colours make a third. A mixed drop does not change again, and mixed colours pop in threes too.",
       "Clear dew takes the colour of the shot. Pebbles never pop, but fall when they are cut loose.",
-      "A ladybug wakes when a drop beside it pops or when it falls."
+      "A ladybug wakes when a drop beside it pops or when it falls.",
+      "Wake all the ladybugs and the next level opens."
     ],
     "controls": [
       {
@@ -23,6 +24,10 @@
       {
         "input": "Up arrow or W",
         "does": "Swap with the next drop"
+      },
+      {
+        "input": "Esc or P",
+        "does": "Pause"
       }
     ],
     "tips": [
@@ -36,7 +41,8 @@
       "ねらってしずくを飛ばします。同じ色が3つ以上そろうとはじけます。",
       "当たったしずくは色がまざり、2色で新しい色になります。まざった色はもう変わりません。まざった色も3つではじけます。",
       "透明なしずくは当たった色になります。小石ははじけませんが、切りはなすと落ちます。",
-      "となりのしずくがはじけるか、落ちると、てんとう虫は目をさまします。"
+      "となりのしずくがはじけるか、落ちると、てんとう虫は目をさまします。",
+      "てんとう虫をみんな起こすと、次のステージが開きます。"
     ],
     "controls": [
       {
@@ -54,6 +60,10 @@
       {
         "input": "上矢印、W",
         "does": "次のしずくと交換"
+      },
+      {
+        "input": "Esc、P",
+        "does": "一時停止"
       }
     ],
     "tips": [
@@ -67,7 +77,8 @@
       "瞄准后射出露珠，三颗以上同色的会弹开。",
       "射出的露珠会给碰到的露珠染色，两种颜色混成第三种。混合过的不会再变，混合色满三颗同样会弹开。",
       "透明露珠会变成射来的颜色。小石子不会弹开，断开上面的连接就会掉下。",
-      "旁边的露珠弹开，或者自己掉下来，瓢虫就会醒。"
+      "旁边的露珠弹开，或者自己掉下来，瓢虫就会醒。",
+      "叫醒所有瓢虫，下一关就会打开。"
     ],
     "controls": [
       {
@@ -85,6 +96,10 @@
       {
         "input": "上方向键或 W",
         "does": "和下一颗交换"
+      },
+      {
+        "input": "Esc 或 P",
+        "does": "暂停"
       }
     ],
     "tips": [

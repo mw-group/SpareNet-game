@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "More or Less a Cat",
+    "ja": "だいたいネコ",
+    "zh": "大概是猫"
+  },
+  "blurb": {
+    "en": "One draws, the others type what they see: online with a room code, with one device passed around, or alone against drawings the computer makes.",
+    "ja": "ひとりがかいて、みんなで当てるお絵かきゲーム。オンラインでも、1台をまわしても、ひとりでも遊べます。",
+    "zh": "一个人画，其他人猜。可以开房间联网玩，可以一台设备轮流玩，也可以一个人猜电脑画的画。"
+  },
+  "about": {
+    "en": "Your friend has eighty seconds, one crayon and the word “giraffe”. What appears on the paper has four legs, more or less. Type what you think it is before anybody else does.\n\nYou can guess as often as you like, and the game tells you when you are very close. Quick guesses earn more, but the one who draws earns points only when the others understand, so a clear scribble beats a beautiful riddle. At the end every drawing hangs on the fridge for all to admire.\n\nThere are 246 words, from simple animals to things that are surprisingly hard to draw. Whoever sets up the game chooses one to three rounds and 60, 80 or 120 seconds for each drawing. You can guess in English, Japanese or Chinese.\n\nTwo to eight people play online with a five-character room code, or together around one device. Alone, you guess eight drawings that the computer makes while you watch. Drawings and guesses are not kept anywhere.",
+    "ja": "持ち時間は80秒、クレヨンを手に、お題は「きりん」。友だちの紙に現れたのは、だいたい4本足の何かです。ほかの人より先に、何の絵か当ててください。\n\n答えは何度でも入力でき、おしいときは教えてくれます。早く当てるほど高得点ですが、かいた人に点が入るのは、みんなに伝わったときだけ。上手な絵より、伝わる落書きが強いゲームです。最後は全部の絵が冷蔵庫にならびます。\n\nことばは246語。かんたんな動物から、かこうとすると意外にむずかしいものまであります。何周するかは1〜3周、1枚の時間は60秒・80秒・120秒から選べます。答えは日本語でも、英語でも、中国語でもかまいません。\n\nオンラインでは5文字のコードでへやに集まり、2人から8人で遊べます。同じ場所にいるなら、1台を順番にまわしても遊べます。ひとりのときは、目の前でコンピューターがかく8枚の絵を当てます。絵も答えも、どこにも保存されません。",
+    "zh": "朋友有八十秒、一支蜡笔，要画的词是“长颈鹿”。纸上慢慢出现了一个大概有四条腿的东西。赶在别人前面，猜出它是什么。\n\n猜多少次都行，很接近的时候会提示你。猜得越快分越高，而画的人只有让大家看懂了才有分，所以画得好看不如画得明白。最后，所有的画都会贴到冰箱上给大家看。\n\n一共 246 个词，从简单的动物，到真动笔才发现很难画的东西都有。开局时可以选画一到三轮，每幅 60、80 或 120 秒。用中文、日文或英文猜都可以。\n\n联网时凭五位房间号进同一个房间，2 到 8 人一起玩；人在一起的话，一台设备轮流传也行。一个人的时候，电脑会当场画八幅画让你猜。画和答案都不会保存。"
+  }
+}
