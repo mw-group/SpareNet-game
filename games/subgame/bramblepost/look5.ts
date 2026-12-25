@@ -43,7 +43,7 @@ export function view(s: Scene, w: World): View {
   const near = (): boolean => Math.hypot(h.x, h.z - 88) < 90;
 
   return {
-    spark: 'm5-page', far: /^m5-(oldest|wall|arch|root-c|pillar)/,
+    spark: 'm5-page', far: /^m5-(oldest|wall|arch|root-c|pillar|floor)/,
     lit: (pane) => ({ 'm5-front': [...pane(6, 2.5, 2.06, 1.5, 2.2), ...pane(-6, 2.5, 2.06, 1.5, 2.2)] }),
     clip: (who, clip) => ('kind' in who && (who.kind === 'gull' || who.kind === 'owl') && clip === 'walk' ? 'fly' : null),
     plant(kind, r, long, bloom, roll) {
