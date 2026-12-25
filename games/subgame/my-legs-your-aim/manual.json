@@ -1,0 +1,152 @@
+{
+ "en": {
+  "goal": "Two people, two hats with a cork gun each. Your legs are yours, but the gun on your hat is aimed by the other one, and you aim theirs. Three waves, and one of you has to be standing.",
+  "steps": [
+   "Walk with your own legs. Aim and shoot the gun on the OTHER hat.",
+   "A gun is wound only by walking. Stand still and it runs dry.",
+   "A lid stares at the one whose sign it carries. The other one goes round and hits the patch behind.",
+   "Of a pair of socks, orange is for the orange hat’s gun and green for the green one’s. Hit both within a moment.",
+   "Whoever has no hearts left sits down but can still aim. Stand beside for three seconds to help up."
+  ],
+  "controls": [
+   {
+    "input": "W A S D and mouse",
+    "does": "Walk; aim, press to shoot"
+   },
+   {
+    "input": "F, G and Space",
+    "does": "Turn the gun, shoot"
+   },
+   {
+    "input": "Arrow keys, comma, full stop, Enter",
+    "does": "The second person: walk, turn, shoot"
+   },
+   {
+    "input": "Right mouse button",
+    "does": "Walk towards the mouse"
+   },
+   {
+    "input": "Drag anywhere",
+    "does": "Walk"
+   },
+   {
+    "input": "Tap a guest",
+    "does": "The other hat’s gun follows it and shoots"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Left stick walks, right stick aims, RB or A shoots, X and B turn"
+   },
+   {
+    "input": "Esc, Start",
+    "does": "Pause; the wave is kept"
+   }
+  ],
+  "tips": [
+   "Keep moving, in small circles, so that the gun never runs dry.",
+   "If the lid looks at you, walk so that your partner sees its back.",
+   "Count to three for the socks.",
+   "Playing for two needs a keyboard or two gamepads."
+  ]
+ },
+ "ja": {
+  "goal": "ふたりの帽子に、コルク銃が一丁ずつ。歩くのは自分、でも自分の帽子の銃をねらうのは相手。相手の銃は自分がねらう。三つの波のあいだ、どちらかが立っていればいい。",
+  "steps": [
+   "自分の足で歩き、「相手の」帽子の銃をねらって撃つ。",
+   "銃のばねは、歩かないと巻けない。立ち止まると弾がなくなる。",
+   "なべのふたは、しるしの人だけを見ている。もう一人がうしろへ回って、つぎはぎを撃つ。",
+   "くつ下は、オレンジはオレンジ帽の銃、緑は緑帽の銃で。ほとんど同時に当てる。",
+   "ハートがなくなると、すわってしまう。それでもねらえる。となりに三秒立てば起こせる。"
+  ],
+  "controls": [
+   {
+    "input": "W A S D とマウス",
+    "does": "歩く。ねらって、押して撃つ"
+   },
+   {
+    "input": "F・G とスペース",
+    "does": "銃を回す、撃つ"
+   },
+   {
+    "input": "矢印キー、「,」「.」、Enter",
+    "does": "ふたりめ：歩く、回す、撃つ"
+   },
+   {
+    "input": "マウス右ボタン",
+    "does": "マウスの方へ歩く"
+   },
+   {
+    "input": "どこでもドラッグ",
+    "does": "歩く"
+   },
+   {
+    "input": "相手をタップ",
+    "does": "向こうの帽子の銃が追って撃つ"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "左スティックで歩く、右でねらう、RB か A で撃つ、X・B で回す"
+   },
+   {
+    "input": "Esc、Start",
+    "does": "休む。いまの波から続けられる"
+   }
+  ],
+  "tips": [
+   "小さく回りながら歩きつづけると、弾が切れない。",
+   "ふたに見られたら、相手に背中が見えるように歩く。",
+   "くつ下は「せーの」で。",
+   "ふたりで遊ぶには、キーボードかゲームパッド二つ。"
+  ]
+ },
+ "zh": {
+  "goal": "两个人，两顶帽子，一人头上一把软木塞枪。腿归自己，头上的枪归对方瞄，对方的归你瞄。三波打完，还有人站着就算过。",
+  "steps": [
+   "用自己的腿走，瞄的和打的是“对方”帽子上那把枪。",
+   "走路才上弦，站着不动，枪就哑了。",
+   "锅盖只盯着盖上画的那个人，另一个绕到背后打补丁。",
+   "一双袜子，橘的归橘帽子的枪，绿的归绿帽子的枪，要差不多同时打中。",
+   "心没了就坐下，坐着也能瞄。到旁边站三秒就能扶起来。"
+  ],
+  "controls": [
+   {
+    "input": "W A S D 加鼠标",
+    "does": "走；瞄，按住打"
+   },
+   {
+    "input": "F、G 加空格",
+    "does": "转枪，打"
+   },
+   {
+    "input": "方向键、逗号、句号、回车",
+    "does": "第二个人：走、转、打"
+   },
+   {
+    "input": "鼠标右键",
+    "does": "朝鼠标走"
+   },
+   {
+    "input": "拖哪里都行",
+    "does": "走"
+   },
+   {
+    "input": "点一个对手",
+    "does": "对方帽子上的枪追着它打"
+   },
+   {
+    "input": "手柄",
+    "does": "左摇杆走，右摇杆瞄，RB 或 A 打，X、B 转"
+   },
+   {
+    "input": "Esc、Start",
+    "does": "歇一下，打到第几波替你记着"
+   }
+  ],
+  "tips": [
+   "小圈小圈地走，弦就不会断。",
+   "锅盖盯着你，你就走到能让同伴看见它背后的地方。",
+   "打袜子，数一二三。",
+   "两个人玩要一个键盘或者两个手柄。"
+  ]
+ }
+}

@@ -1,0 +1,1080 @@
+{
+ "game": "my-legs-your-aim",
+ "style": "A page of a comic: thick black brush lines, thicker below, big flat blocks of strong colour, one hard-edged darker block for the shadow, no gradients. Orange and green are the two people. No writing.",
+ "items": [
+  {
+   "name": "body-o-0",
+   "file": "assets/body-o-0.png",
+   "size": [
+    192,
+    236
+   ],
+   "prompt": "Tangy, a child with short red-brown hair, yellow coat and red shoes, from the front and a little from above, standing. The upper part of the face is left out where the hat goes. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "body-o-1",
+   "file": "assets/body-o-1.png",
+   "size": [
+    192,
+    236
+   ],
+   "prompt": "Tangy, a child with short red-brown hair, yellow coat and red shoes, from the front and a little from above, walking, left foot up. The upper part of the face is left out where the hat goes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "body-o-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "body-o-2",
+   "file": "assets/body-o-2.png",
+   "size": [
+    192,
+    236
+   ],
+   "prompt": "Tangy, a child with short red-brown hair, yellow coat and red shoes, from the front and a little from above, walking, right foot up. The upper part of the face is left out where the hat goes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "body-o-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "body-o-3",
+   "file": "assets/body-o-3.png",
+   "size": [
+    192,
+    236
+   ],
+   "prompt": "Tangy, a child with short red-brown hair, yellow coat and red shoes, from the front and a little from above, sitting on the floor with the legs stretched out. The upper part of the face is left out where the hat goes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "body-o-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "body-g-0",
+   "file": "assets/body-g-0.png",
+   "size": [
+    192,
+    236
+   ],
+   "prompt": "Bean, a child with two dark violet bunches of hair, light blue coat and blue shoes, from the front and a little from above, standing. The upper part of the face is left out where the hat goes. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "body-g-1",
+   "file": "assets/body-g-1.png",
+   "size": [
+    192,
+    236
+   ],
+   "prompt": "Bean, a child with two dark violet bunches of hair, light blue coat and blue shoes, from the front and a little from above, walking, left foot up. The upper part of the face is left out where the hat goes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "body-g-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "body-g-2",
+   "file": "assets/body-g-2.png",
+   "size": [
+    192,
+    236
+   ],
+   "prompt": "Bean, a child with two dark violet bunches of hair, light blue coat and blue shoes, from the front and a little from above, walking, right foot up. The upper part of the face is left out where the hat goes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "body-g-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "body-g-3",
+   "file": "assets/body-g-3.png",
+   "size": [
+    192,
+    236
+   ],
+   "prompt": "Bean, a child with two dark violet bunches of hair, light blue coat and blue shoes, from the front and a little from above, sitting on the floor with the legs stretched out. The upper part of the face is left out where the hat goes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "body-g-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "body-p-0",
+   "file": "assets/body-p-0.png",
+   "size": [
+    192,
+    236
+   ],
+   "prompt": "Peg, a wooden clothes peg with two long legs, thin arms and a steel wire round the middle, from the front and a little from above, standing. The upper part of the face is left out where the hat goes. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "body-p-1",
+   "file": "assets/body-p-1.png",
+   "size": [
+    192,
+    236
+   ],
+   "prompt": "Peg, a wooden clothes peg with two long legs, thin arms and a steel wire round the middle, from the front and a little from above, walking, left foot up. The upper part of the face is left out where the hat goes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "body-p-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "body-p-2",
+   "file": "assets/body-p-2.png",
+   "size": [
+    192,
+    236
+   ],
+   "prompt": "Peg, a wooden clothes peg with two long legs, thin arms and a steel wire round the middle, from the front and a little from above, walking, right foot up. The upper part of the face is left out where the hat goes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "body-p-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "body-p-3",
+   "file": "assets/body-p-3.png",
+   "size": [
+    192,
+    236
+   ],
+   "prompt": "Peg, a wooden clothes peg with two long legs, thin arms and a steel wire round the middle, from the front and a little from above, sitting on the floor with the legs stretched out. The upper part of the face is left out where the hat goes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "body-p-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "hat-cap-o",
+   "file": "assets/hat-cap-o.png",
+   "size": [
+    224,
+    200
+   ],
+   "prompt": "A big round cap, much too big for a child, orange, with the sign of an orange with a leaf, from the front. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hat-cap-g",
+   "file": "assets/hat-cap-g.png",
+   "size": [
+    224,
+    200
+   ],
+   "prompt": "A big round cap, much too big for a child, green, with the sign of a pod with three peas, from the front. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "hat-cap-o",
+   "refUse": "part"
+  },
+  {
+   "name": "hat-top-o",
+   "file": "assets/hat-top-o.png",
+   "size": [
+    224,
+    200
+   ],
+   "prompt": "A tall top hat with a cream band, much too big for a child, orange, with the sign of an orange with a leaf, from the front. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hat-top-g",
+   "file": "assets/hat-top-g.png",
+   "size": [
+    224,
+    200
+   ],
+   "prompt": "A tall top hat with a cream band, much too big for a child, green, with the sign of a pod with three peas, from the front. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "hat-top-o",
+   "refUse": "part"
+  },
+  {
+   "name": "hat-steam-o",
+   "file": "assets/hat-steam-o.png",
+   "size": [
+    224,
+    200
+   ],
+   "prompt": "A bamboo steamer with its lid, much too big for a child, orange, with the sign of an orange with a leaf, from the front. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hat-steam-g",
+   "file": "assets/hat-steam-g.png",
+   "size": [
+    224,
+    200
+   ],
+   "prompt": "A bamboo steamer with its lid, much too big for a child, green, with the sign of a pod with three peas, from the front. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "hat-steam-o",
+   "refUse": "part"
+  },
+  {
+   "name": "hat-nest-o",
+   "file": "assets/hat-nest-o.png",
+   "size": [
+    224,
+    200
+   ],
+   "prompt": "A bird’s nest with two eggs, much too big for a child, orange, with the sign of an orange with a leaf, from the front. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hat-nest-g",
+   "file": "assets/hat-nest-g.png",
+   "size": [
+    224,
+    200
+   ],
+   "prompt": "A bird’s nest with two eggs, much too big for a child, green, with the sign of a pod with three peas, from the front. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "hat-nest-o",
+   "refUse": "part"
+  },
+  {
+   "name": "hat-lamp-o",
+   "file": "assets/hat-lamp-o.png",
+   "size": [
+    224,
+    200
+   ],
+   "prompt": "A fringed lampshade, much too big for a child, orange, with the sign of an orange with a leaf, from the front. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hat-lamp-g",
+   "file": "assets/hat-lamp-g.png",
+   "size": [
+    224,
+    200
+   ],
+   "prompt": "A fringed lampshade, much too big for a child, green, with the sign of a pod with three peas, from the front. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "hat-lamp-o",
+   "refUse": "part"
+  },
+  {
+   "name": "hat-wool-o",
+   "file": "assets/hat-wool-o.png",
+   "size": [
+    224,
+    200
+   ],
+   "prompt": "A knitted bobble hat with a cream rim, much too big for a child, orange, with the sign of an orange with a leaf, from the front. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hat-wool-g",
+   "file": "assets/hat-wool-g.png",
+   "size": [
+    224,
+    200
+   ],
+   "prompt": "A knitted bobble hat with a cream rim, much too big for a child, green, with the sign of a pod with three peas, from the front. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "hat-wool-o",
+   "refUse": "part"
+  },
+  {
+   "name": "gun-o",
+   "file": "assets/gun-o.png",
+   "size": [
+    224,
+    96
+   ],
+   "prompt": "A toy cork gun from the side, mouth to the right: steel funnel, wooden stock, yellow wheel, an orange ring. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gun-g",
+   "file": "assets/gun-g.png",
+   "size": [
+    224,
+    96
+   ],
+   "prompt": "The same toy gun as gun-o with a green ring. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "gun-o",
+   "refUse": "same"
+  },
+  {
+   "name": "w-1",
+   "file": "assets/w-1.png",
+   "size": [
+    196,
+    148
+   ],
+   "prompt": "A pink felt slipper with two eyes, sneaking to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "w-2",
+   "file": "assets/w-2.png",
+   "size": [
+    196,
+    148
+   ],
+   "prompt": "A pink felt slipper with two eyes, sneaking to the right, the other step of w-1. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "w-1",
+   "refUse": "same"
+  },
+  {
+   "name": "f-1",
+   "file": "assets/f-1.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "A sky blue glass marble with red, blue and yellow swirls and two eyes, rolling to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-2",
+   "file": "assets/f-2.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "A sky blue glass marble with red, blue and yellow swirls and two eyes, rolling to the right, the other step of f-1. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f-1",
+   "refUse": "same"
+  },
+  {
+   "name": "lid-o",
+   "file": "assets/lid-o.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "A pot lid walking to the right, seen from above: a hard shiny steel shield with two eyes in front, a soft pink back with a sewn yellow patch behind, an empty cream circle in the middle. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lid-g",
+   "file": "assets/lid-g.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "The same lid as lid-o with a pale green circle. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "lid-o",
+   "refUse": "same"
+  },
+  {
+   "name": "mark-o",
+   "file": "assets/mark-o.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "Sign: an orange with a leaf. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mark-g",
+   "file": "assets/mark-g.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "Sign: a green pod with three peas. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sock-o-1",
+   "file": "assets/sock-o-1.png",
+   "size": [
+    176,
+    208
+   ],
+   "prompt": "A sulky sock with a cream rim and two eyes, orange, with the sign of an orange with a leaf. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sock-o-2",
+   "file": "assets/sock-o-2.png",
+   "size": [
+    176,
+    208
+   ],
+   "prompt": "A sulky sock with a cream rim and two eyes, orange, with the sign of an orange with a leaf, the other step of sock-o-1. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "sock-o-1",
+   "refUse": "same"
+  },
+  {
+   "name": "sock-g-1",
+   "file": "assets/sock-g-1.png",
+   "size": [
+    176,
+    208
+   ],
+   "prompt": "A sulky sock with a cream rim and two eyes, green, with the sign of a pod with three peas. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sock-g-2",
+   "file": "assets/sock-g-2.png",
+   "size": [
+    176,
+    208
+   ],
+   "prompt": "A sulky sock with a cream rim and two eyes, green, with the sign of a pod with three peas, the other step of sock-g-1. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "sock-g-1",
+   "refUse": "same"
+  },
+  {
+   "name": "v-1",
+   "file": "assets/v-1.png",
+   "size": [
+    156,
+    252
+   ],
+   "prompt": "A lilac flower vase on two small feet with three flowers and two round eyes. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "v-2",
+   "file": "assets/v-2.png",
+   "size": [
+    156,
+    252
+   ],
+   "prompt": "A lilac flower vase on two small feet with three flowers and two round eyes, the other step of v-1. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "v-1",
+   "refUse": "same"
+  },
+  {
+   "name": "k-1",
+   "file": "assets/k-1.png",
+   "size": [
+    412,
+    432
+   ],
+   "prompt": "A huge brown wardrobe with open doors, clothes inside, angry eyes and paper teeth. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "k-2",
+   "file": "assets/k-2.png",
+   "size": [
+    412,
+    432
+   ],
+   "prompt": "A huge brown wardrobe with open doors, clothes inside, angry eyes and paper teeth, the other step of k-1. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "k-1",
+   "refUse": "same"
+  },
+  {
+   "name": "paper",
+   "file": "assets/paper.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "A crumpled ball of white paper. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cork-o",
+   "file": "assets/cork-o.png",
+   "size": [
+    88,
+    56
+   ],
+   "prompt": "A flying cork, thick end to the right, with an orange band. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cork-g",
+   "file": "assets/cork-g.png",
+   "size": [
+    88,
+    56
+   ],
+   "prompt": "The same cork as cork-o with a green band. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "cork-o",
+   "refUse": "same"
+  },
+  {
+   "name": "aim-o",
+   "file": "assets/aim-o.png",
+   "size": [
+    460,
+    32
+   ],
+   "prompt": "A row of eight orange dots with dark rims, getting smaller to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "aim-g",
+   "file": "assets/aim-g.png",
+   "size": [
+    460,
+    32
+   ],
+   "prompt": "The same row of dots as aim-o in green. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "aim-o",
+   "refUse": "same"
+  },
+  {
+   "name": "pop",
+   "file": "assets/pop.png",
+   "size": [
+    220,
+    220
+   ],
+   "prompt": "A small yellow and white comic star, a hit. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bang",
+   "file": "assets/bang.png",
+   "size": [
+    480,
+    400
+   ],
+   "prompt": "A big yellow and white comic star with room for one word. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tink",
+   "file": "assets/tink.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Six short white strokes in a ring: something bounced off. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "puff",
+   "file": "assets/puff.png",
+   "size": [
+    132,
+    112
+   ],
+   "prompt": "A small white comic cloud. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ring",
+   "file": "assets/ring.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "A white ring with a dark rim. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "shade",
+   "file": "assets/shade.png",
+   "size": [
+    180,
+    68
+   ],
+   "prompt": "A flat dark oval, half transparent. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "back",
+   "file": "assets/back.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A dashed dark ring. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "fold",
+   "file": "assets/fold.png",
+   "size": [
+    140,
+    104
+   ],
+   "prompt": "A small pile of folded washing: blue, pink, yellow. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "call",
+   "file": "assets/call.png",
+   "size": [
+    88,
+    68
+   ],
+   "prompt": "The pointed tail of a white speech bubble, downward. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "heart",
+   "file": "assets/heart.png",
+   "size": [
+    88,
+    84
+   ],
+   "prompt": "A red comic heart. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "noheart",
+   "file": "assets/noheart.png",
+   "size": [
+    88,
+    84
+   ],
+   "prompt": "The empty grey shape of heart. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "heart",
+   "refUse": "part"
+  },
+  {
+   "name": "cork",
+   "file": "assets/cork.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A bottle cork, standing. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "badge",
+   "file": "assets/badge.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A yellow rosette with two little people standing, one orange, one green, red ribbons. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "nobadge",
+   "file": "assets/nobadge.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "The empty grey shape of badge. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "badge",
+   "refUse": "part"
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    120,
+    132
+   ],
+   "prompt": "A yellow padlock. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bars",
+   "file": "assets/bars.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "Pause sign: two dark bars. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "left",
+   "file": "assets/left.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "A dark arrow head to the left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "go",
+   "file": "assets/go.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "A dark triangle to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "A green tick. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    168,
+    184
+   ],
+   "prompt": "A white glove, one finger pointing upward. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "twist",
+   "file": "assets/twist.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A yellow arrow that runs round in a circle. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hatter",
+   "file": "assets/hatter.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A lilac top hat with a yellow band. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "nails",
+   "file": "assets/nails.png",
+   "size": [
+    180,
+    160
+   ],
+   "prompt": "A red shoe with steel nails under the sole. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "spring",
+   "file": "assets/spring.png",
+   "size": [
+    180,
+    160
+   ],
+   "prompt": "A steel spring. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "thick",
+   "file": "assets/thick.png",
+   "size": [
+    180,
+    160
+   ],
+   "prompt": "A thick lilac felt hat with a red heart. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "fat",
+   "file": "assets/fat.png",
+   "size": [
+    180,
+    160
+   ],
+   "prompt": "A very fat cork. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "box",
+   "file": "assets/box.png",
+   "size": [
+    180,
+    160
+   ],
+   "prompt": "A blue box with a spring on top and seven yellow dots. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "face-o",
+   "file": "assets/face-o.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "The head of Tangy: red-brown hair, open laughing mouth, orange cap with an orange as sign down over the eyes. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "face-g",
+   "file": "assets/face-g.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "The head of Bean: dark violet bunches of hair, a small smile, green cap with a pod as sign down over the eyes. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "face-p",
+   "file": "assets/face-p.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "The head of Peg: a square piece of wood with a straight mouth, green cap with a pod as sign. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "page",
+   "file": "assets/page.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A sheet of violet paper with rows of lighter dots.",
+   "transparent": false
+  },
+  {
+   "name": "shop",
+   "file": "assets/shop.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A pink wall with broad slanting stripes.",
+   "transparent": false
+  },
+  {
+   "name": "front",
+   "file": "assets/front.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A page of a comic with four slanting panels: on the right Tangy and Bean back to back with guns on their hats, slipper, marble and lid coming at them; below wardrobe, socks and vase; the left upper panel is empty and yellow.",
+   "transparent": false
+  },
+  {
+   "name": "roof",
+   "file": "assets/roof.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "The top floor at sunrise: a big open wardrobe full of folded washing, orange rays behind, violet floor.",
+   "transparent": false
+  },
+  {
+   "name": "room-1",
+   "file": "assets/room-1.png",
+   "size": [
+    1006,
+    656
+   ],
+   "prompt": "The floor of a room straight from above, fourteen steps by nine, with a wall band and a thick black frame: foot of the stairs, warm yellow boards. Quiet, nothing stands on it.",
+   "transparent": false
+  },
+  {
+   "name": "room-2",
+   "file": "assets/room-2.png",
+   "size": [
+    1006,
+    656
+   ],
+   "prompt": "The floor of a room straight from above, fourteen steps by nine, with a wall band and a thick black frame: corridor, blue tiles, a long blue carpet. Quiet, nothing stands on it.",
+   "transparent": false
+  },
+  {
+   "name": "room-3",
+   "file": "assets/room-3.png",
+   "size": [
+    1006,
+    656
+   ],
+   "prompt": "The floor of a room straight from above, fourteen steps by nine, with a wall band and a thick black frame: drying room, mint boards with shirts on lines. Quiet, nothing stands on it.",
+   "transparent": false
+  },
+  {
+   "name": "room-4",
+   "file": "assets/room-4.png",
+   "size": [
+    1006,
+    656
+   ],
+   "prompt": "The floor of a room straight from above, fourteen steps by nine, with a wall band and a thick black frame: hall of lids, peach tiles with big round lids. Quiet, nothing stands on it.",
+   "transparent": false
+  },
+  {
+   "name": "room-5",
+   "file": "assets/room-5.png",
+   "size": [
+    1006,
+    656
+   ],
+   "prompt": "The floor of a room straight from above, fourteen steps by nine, with a wall band and a thick black frame: kitchen, cream diamonds, cooker rings. Quiet, nothing stands on it.",
+   "transparent": false
+  },
+  {
+   "name": "room-6",
+   "file": "assets/room-6.png",
+   "size": [
+    1006,
+    656
+   ],
+   "prompt": "The floor of a room straight from above, fourteen steps by nine, with a wall band and a thick black frame: sock room, violet stripes, a carpet with a sock. Quiet, nothing stands on it.",
+   "transparent": false
+  },
+  {
+   "name": "room-7",
+   "file": "assets/room-7.png",
+   "size": [
+    1006,
+    656
+   ],
+   "prompt": "The floor of a room straight from above, fourteen steps by nine, with a wall band and a thick black frame: a corner of the roof, sky blue concrete, railing. Quiet, nothing stands on it.",
+   "transparent": false
+  },
+  {
+   "name": "room-8",
+   "file": "assets/room-8.png",
+   "size": [
+    1006,
+    656
+   ],
+   "prompt": "The floor of a room straight from above, fourteen steps by nine, with a wall band and a thick black frame: storeroom, brown boards, crates. Quiet, nothing stands on it.",
+   "transparent": false
+  },
+  {
+   "name": "room-9",
+   "file": "assets/room-9.png",
+   "size": [
+    1006,
+    656
+   ],
+   "prompt": "The floor of a room straight from above, fourteen steps by nine, with a wall band and a thick black frame: boiler room, salmon diamonds, pipes. Quiet, nothing stands on it.",
+   "transparent": false
+  },
+  {
+   "name": "room-10",
+   "file": "assets/room-10.png",
+   "size": [
+    1006,
+    656
+   ],
+   "prompt": "The floor of a room straight from above, fourteen steps by nine, with a wall band and a thick black frame: the big wardrobe, mustard tiles, a golden carpet. Quiet, nothing stands on it.",
+   "transparent": false
+  },
+  {
+   "name": "room-11",
+   "file": "assets/room-11.png",
+   "size": [
+    1006,
+    656
+   ],
+   "prompt": "The floor of a room straight from above, fourteen steps by nine, with a wall band and a thick black frame: the long table, light blue boards, a long white cloth with plates. Quiet, nothing stands on it.",
+   "transparent": false
+  },
+  {
+   "name": "room-12",
+   "file": "assets/room-12.png",
+   "size": [
+    1006,
+    656
+   ],
+   "prompt": "The floor of a room straight from above, fourteen steps by nine, with a wall band and a thick black frame: inside the clock tower, lilac diamonds, a big dial. Quiet, nothing stands on it.",
+   "transparent": false
+  },
+  {
+   "name": "room-13",
+   "file": "assets/room-13.png",
+   "size": [
+    1006,
+    656
+   ],
+   "prompt": "The floor of a room straight from above, fourteen steps by nine, with a wall band and a thick black frame: under the awning, mint stripes, scalloped awning, rain. Quiet, nothing stands on it.",
+   "transparent": false
+  },
+  {
+   "name": "room-14",
+   "file": "assets/room-14.png",
+   "size": [
+    1006,
+    656
+   ],
+   "prompt": "The floor of a room straight from above, fourteen steps by nine, with a wall band and a thick black frame: theatre, rose boards, a spotlight, red curtain. Quiet, nothing stands on it.",
+   "transparent": false
+  },
+  {
+   "name": "room-15",
+   "file": "assets/room-15.png",
+   "size": [
+    1006,
+    656
+   ],
+   "prompt": "The floor of a room straight from above, fourteen steps by nine, with a wall band and a thick black frame: glass room, pale turquoise diamonds, bright panes. Quiet, nothing stands on it.",
+   "transparent": false
+  },
+  {
+   "name": "room-16",
+   "file": "assets/room-16.png",
+   "size": [
+    1006,
+    656
+   ],
+   "prompt": "The floor of a room straight from above, fourteen steps by nine, with a wall band and a thick black frame: cellar, grey-brown tiles, barrels. Quiet, nothing stands on it.",
+   "transparent": false
+  },
+  {
+   "name": "room-17",
+   "file": "assets/room-17.png",
+   "size": [
+    1006,
+    656
+   ],
+   "prompt": "The floor of a room straight from above, fourteen steps by nine, with a wall band and a thick black frame: warehouse, amber boards, pallets. Quiet, nothing stands on it.",
+   "transparent": false
+  },
+  {
+   "name": "room-18",
+   "file": "assets/room-18.png",
+   "size": [
+    1006,
+    656
+   ],
+   "prompt": "The floor of a room straight from above, fourteen steps by nine, with a wall band and a thick black frame: winding stairs, pink stripes, a spiral. Quiet, nothing stands on it.",
+   "transparent": false
+  },
+  {
+   "name": "room-19",
+   "file": "assets/room-19.png",
+   "size": [
+    1006,
+    656
+   ],
+   "prompt": "The floor of a room straight from above, fourteen steps by nine, with a wall band and a thick black frame: top floor, light green boards, roof beams, round window. Quiet, nothing stands on it.",
+   "transparent": false
+  },
+  {
+   "name": "room-20",
+   "file": "assets/room-20.png",
+   "size": [
+    1006,
+    656
+   ],
+   "prompt": "The floor of a room straight from above, fourteen steps by nine, with a wall band and a thick black frame: two big wardrobes, orange tiles, two red carpets. Quiet, nothing stands on it.",
+   "transparent": false
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "A page of a comic with slanting panels: two children in huge hats, one orange, one green, a cork gun on each hat, back to back; a slipper, a marble, a pot lid and a wardrobe come at them. No writing."
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+{
+ "title": "My Legs, Your Aim",
+ "game": "Two people in an old laundry house; each walks alone but aims the cork gun on the other one’s hat. Slippers, lids and socks have come alive.",
+ "player": "Shouts at the partner, laughs, runs in circles, for two or three minutes a room.",
+ "mood": "Silly, quick, friendly. Never threatening; what is beaten turns into folded washing.",
+ "music": [
+  {
+   "name": "home",
+   "seconds": 60,
+   "what": "Cheerful and a little cheeky, two friends coming up the stairs. Loops without a seam.",
+   "zh": "标题和老楼：快活，有点调皮，两个朋友上楼。首尾相接。"
+  },
+  {
+   "name": "room",
+   "seconds": 90,
+   "what": "Quick on its feet, claps along with the walking, keeps out of the way of the pops. Loops without a seam.",
+   "zh": "房间里：脚步轻快，跟着走路拍手，给啵啵声让地方。首尾相接。"
+  },
+  {
+   "name": "end",
+   "seconds": 40,
+   "what": "Early morning on the top floor, warm, a little touching, with a smile.",
+   "zh": "结尾：顶楼清晨，暖，有一点感动，带着笑。"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A short dry click.",
+   "zh": "按下"
+  },
+  {
+   "name": "move",
+   "seconds": 0.08,
+   "often": "often",
+   "what": "A very short soft tick.",
+   "zh": "移动"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "sometimes",
+   "what": "A dull tap: not possible.",
+   "zh": "不行"
+  },
+  {
+   "name": "talk",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "A short murmur; it is played higher or lower for each person.",
+   "zh": "说话"
+  },
+  {
+   "name": "door",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "An old door opens and a wave comes in.",
+   "zh": "门开了，一波来了"
+  },
+  {
+   "name": "lock",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A light click: the gun follows this one.",
+   "zh": "盯上一个"
+  },
+  {
+   "name": "shot0",
+   "seconds": 0.15,
+   "often": "very often",
+   "what": "A cork leaves the orange hat’s gun: a round soft pop, never tiring.",
+   "zh": "橘帽子开枪"
+  },
+  {
+   "name": "shot1",
+   "seconds": 0.15,
+   "often": "very often",
+   "what": "The green hat’s gun: the same pop, a little higher; the two fit together.",
+   "zh": "绿帽子开枪"
+  },
+  {
+   "name": "wind",
+   "seconds": 0.08,
+   "often": "very often",
+   "what": "One click of a spring being wound by walking.",
+   "zh": "上弦"
+  },
+  {
+   "name": "dry",
+   "seconds": 0.12,
+   "often": "often",
+   "what": "An empty wooden click: not wound.",
+   "zh": "没弦了"
+  },
+  {
+   "name": "hurt",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "A short funny bump, somebody was run into.",
+   "zh": "被碰到"
+  },
+  {
+   "name": "sit",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Somebody sits down on a cushion.",
+   "zh": "坐下"
+  },
+  {
+   "name": "rise",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Up again, a quick bright lift.",
+   "zh": "扶起来"
+  },
+  {
+   "name": "hit",
+   "seconds": 0.12,
+   "often": "very often",
+   "what": "A cork hits cloth: small, soft.",
+   "zh": "打中"
+  },
+  {
+   "name": "tink",
+   "seconds": 0.15,
+   "often": "often",
+   "what": "A cork bounces off a pot lid.",
+   "zh": "弹开"
+  },
+  {
+   "name": "gone",
+   "seconds": 0.25,
+   "often": "very often",
+   "what": "Air goes out, washing drops folded.",
+   "zh": "变回衣物"
+  },
+  {
+   "name": "fall",
+   "seconds": 0.8,
+   "often": "seldom",
+   "what": "A big wardrobe gives up, heavy but not frightening.",
+   "zh": "大衣柜倒了"
+  },
+  {
+   "name": "lit",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "One sock is hit and waits: a clear short tone that asks for the other.",
+   "zh": "一只袜子亮了"
+  },
+  {
+   "name": "throw",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "Paper is crumpled and thrown.",
+   "zh": "扔纸团"
+  },
+  {
+   "name": "both",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "Both socks at once: two tones that belong together, the best moment of the game.",
+   "zh": "同时打中"
+  },
+  {
+   "name": "fine",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "A wave is over, breathe out.",
+   "zh": "一波打完"
+  },
+  {
+   "name": "fit",
+   "seconds": 0.4,
+   "often": "seldom",
+   "what": "Something is fitted to the hat.",
+   "zh": "装上"
+  },
+  {
+   "name": "won",
+   "seconds": 2,
+   "often": "seldom",
+   "what": "The room is done, short and proud.",
+   "zh": "过关"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.6,
+   "often": "seldom",
+   "what": "Both sat down: a smiling sigh.",
+   "zh": "没过"
+  }
+ ]
+}
