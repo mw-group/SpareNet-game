@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Rust Garden",
+    "ja": "サビの庭",
+    "zh": "铁锈花园"
+  },
+  "blurb": {
+    "en": "The hedge-cutters have gone wild. Take the glasshouse back with a seed cannon: two stages, three seed weapons, two giant machines.",
+    "ja": "暴走した剪定機械から、種の大砲で温室をとりもどす横スクロールアクション。全2面、大型機械も2台。",
+    "zh": "修剪机器失控了。扛起种子炮，夺回温室：两关，三种种子武器，两台大型机器。"
+  },
+  "about": {
+    "en": "You are the gardener, and your own machines have run wild and taken over the glasshouse. Shoulder the seed cannon, run to the right, and get it back.\n\nYou fire in eight directions, jump, lie flat under shots, and plant your feet to aim. Shoot the flying pods for pollen, walnut or vine; pick up the same seed twice and it grows stronger. A hit costs you a heart and weakens your weapon. The glasshouse can fight for you as well: shoot a pipe, and its steam scalds the machines beside it.\n\nThere are two stages, the Morning Glasshouse and the Boiler House, and a huge machine waits at the end of each. Clearing the first opens the second. Checkpoints fill your hearts and bring you back when you fall. For one player, with keyboard, gamepad or touch.",
+    "ja": "あなたは庭師。手入れをまかせていた機械たちが暴走し、温室を乗っ取ってしまいました。種の大砲をかついで、右へ右へと進み、庭をとりもどします。\n\n8方向に撃ち、跳び、伏せて弾をよけ、足を止めてねらいます。空飛ぶサヤを撃つと、花粉・クルミ・つるの種が出ます。同じ種をもう一度取ると強くなりますが、当たるとハートが1つ減り、武器も弱くなります。パイプを撃てば、もれた蒸気が近くの機械にもダメージを与えます。\n\nステージは「朝の温室」と「ボイラー棟」の二つ。それぞれの最後に大型機械が待っています。一つ目をクリアすると二つ目が開きます。チェックポイントではハートが全部戻り、倒れてもそこから再開できます。一人用で、キーボード、ゲームパッド、タッチ操作で遊べます。",
+    "zh": "你是园丁，可温室里的修剪机器全都失控，把那里占了。扛起种子炮，一路向右，把花园夺回来。\n\n你可以朝八个方向射击，可以跳，可以趴下躲子弹，也可以站定了瞄准。打掉飞行豆荚，会掉出花粉、核桃或藤光；再捡到同一种就会变强。被打中会少一颗心，武器也会变弱。温室本身也能帮忙：打穿管道，漏出的蒸汽会烫伤旁边的机器。\n\n一共两关：清晨温室和锅炉房，每关最后都有一台大型机器等着你。打通第一关，第二关才会打开。检查点会补满所有的心，倒下了就从那里继续。单人游戏，键盘、手柄、触屏都能玩。"
+  }
+}

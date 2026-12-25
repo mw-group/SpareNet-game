@@ -2,7 +2,7 @@
   "en": {
     "goal": "Fight through the glasshouse and beat the big machine at the end of each stage.",
     "steps": [
-      "Run to the right and shoot the runaway garden machines. There are two stages.",
+      "Run to the right and shoot the runaway garden machines. There are two stages; clearing the first opens the second.",
       "You have five hearts. A hit costs one heart and weakens your weapon.",
       "Shoot flying pods: they drop seed weapons (pollen, walnut, vine) or a heart. Taking the same weapon again makes it stronger.",
       "Checkpoints fill all your hearts, and you start again from the last one."
@@ -48,7 +48,7 @@
   "ja": {
     "goal": "温室を進み、各面の最後にいる大きな機械をたおします。",
     "steps": [
-      "右へ進みながら、暴走した園芸ロボットを撃ちます。全部で2面です。",
+      "右へ進みながら、暴走した園芸ロボットを撃ちます。全部で2面あり、1面をクリアすると2面が開きます。",
       "ハートは5つ。当たると1つ減り、武器も弱くなります。",
       "空飛ぶサヤを撃つと、種の武器（花粉・クルミ・つる）かハートが出ます。同じ武器をもう一度取ると強くなります。",
       "チェックポイントでハートが全部戻り、たおれてもそこから再開できます。"
@@ -94,7 +94,7 @@
   "zh": {
     "goal": "冲过温室，打倒每一关最后的大机器。",
     "steps": [
-      "一路向右，射击失控的园艺机器，共两关。",
+      "一路向右，射击失控的园艺机器，共两关，打通第一关后第二关才会打开。",
       "你有五颗心。被打中会少一颗，武器也会变弱。",
       "打掉飞行豆荚，会掉出种子武器（花粉、核桃、藤光）或一颗心。再拿到同一种武器会变强。",
       "检查点会补满所有的心，倒下后从最后一个检查点继续。"

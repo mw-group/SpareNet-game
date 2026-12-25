@@ -3,7 +3,7 @@
     "goal": "Race motorbikes on six roads and cross the line first after three laps.",
     "steps": [
       "Choose \"Race\" to ride alone against five computer riders, \"Two players\" for two people at one screen, or \"Online with friends\" for two to four people on their own machines.",
-      "Pick a road and a rider. \"Tour\" runs all six roads one after the other and adds up points.",
+      "Pick a road and a rider. All six roads are open from the start. \"Tour\" runs all six roads one after the other and adds up points.",
       "Press the throttle just before the green light for a quick start. Too early, and the bike stalls for a moment.",
       "Lean into the bends: start wide, touch the inside in the middle, and let the bike run out again.",
       "Hold the slide button while leaning. When the light at the rear wheel turns orange, let go and the bike shoots forward.",
@@ -54,7 +54,7 @@
     "goal": "六つの道をバイクで走り、3周して一番にゴールしよう。",
     "steps": [
       "「ひとりで走る」はコンピューター5人と、「ふたりで走る」は一つの画面で二人で、「友だちとオンライン」はそれぞれの端末で2〜4人で走ります。",
-      "道とライダーをえらびます。「ツアー」は六つの道をつづけて走り、点を合計します。",
+      "道とライダーをえらびます。六つの道は最初から全部走れます。「ツアー」は六つの道をつづけて走り、点を合計します。",
       "青になる直前にアクセルを押すと好スタート。早すぎると一瞬止まってしまいます。",
       "カーブでは車体を傾けます。外側から入り、まんなかで内側に寄り、また外へ。",
       "傾けながらスライドのボタンを押しつづけ、後輪の光がオレンジになったら放すと、ぐんと加速します。",
@@ -105,7 +105,7 @@
     "goal": "骑摩托车跑六条路，三圈后第一个冲过终点。",
     "steps": [
       "“单人比赛”是你和五个电脑骑手比，“双人同屏”是两个人用同一块屏幕，“和朋友联网”是二到四个人各用各的设备。",
-      "选一条路，选一位骑手。“巡回赛”会连跑六条路，把积分加起来。",
+      "选一条路，选一位骑手。六条路一开始就全部开放。“巡回赛”会连跑六条路，把积分加起来。",
       "绿灯亮前的一瞬给油，能抢到好起步。太早了车会顿一下。",
       "转弯要压车：从外侧进弯，弯中靠内，再放到外侧。",
       "压弯时按住侧滑键，后轮的光变成橙色时松开，车会猛地往前冲。",

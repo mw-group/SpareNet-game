@@ -2,7 +2,7 @@
   "en": {
     "goal": "Help the wind-up chick reach the music box at the end of each level.",
     "steps": [
-      "Run and jump through seven levels in a toy workshop.",
+      "Run and jump through seven levels in a toy workshop. Finishing a level opens the next.",
       "You have four hearts. Land on mice to stop them; spiky beetles must be flipped over first.",
       "Pound in mid-air to break wooden crates, or close to a beetle to flip it.",
       "Alarm clocks save your place. Every level has three winding keys to find."
@@ -33,7 +33,7 @@
   "ja": {
     "goal": "ぜんまいのひよこを、各面の最後にあるオルゴールまで連れていきます。",
     "steps": [
-      "おもちゃの作業場を走って跳んで進みます。全部で7面です。",
+      "おもちゃの作業場を走って跳んで進みます。全部で7面。クリアすると次の面が開きます。",
       "ハートは4つ。ネズミは上からふめます。トゲ虫は先にひっくり返します。",
       "空中で「ドスン」すると木箱をこわせます。トゲ虫の近くなら、ひっくり返せます。",
       "目ざまし時計で場所が記録されます。どの面にもぜんまいのカギが3つあります。"
@@ -64,9 +64,9 @@
   "zh": {
     "goal": "帮发条小鸡走到每一关最后的八音盒。",
     "steps": [
-      "在玩具工坊里跑跳前进，共七关。",
+      "在玩具工坊里跑跳前进，共七关，过一关开一关。",
       "你有四颗心。老鼠可以从上面踩；刺甲虫要先震翻。",
-      "在空中重踏，可以砸碎木箱；在刺甲虫旁边重踏，会把它震翻。",
+      "在空中下砸，可以砸碎木箱；在刺甲虫旁边下砸，会把它震翻。",
       "闹钟会记住位置。每一关有三把发条钥匙。"
     ],
     "controls": [
@@ -80,15 +80,15 @@
       },
       {
         "input": "在空中按 J、X、回车或下",
-        "does": "重踏"
+        "does": "下砸"
       },
       {
         "input": "触屏",
-        "does": "左边摇杆移动，右边是跳跃和重踏按钮"
+        "does": "左边摇杆移动，右边是跳跃和下砸按钮"
       }
     ],
     "tips": [
-      "跳到惊吓盒上会弹得很高，对着它重踏会弹得更高。",
+      "跳到惊吓盒上会弹得很高，对着它下砸会弹得更高。",
       "纸飞机可以踩着走。"
     ]
   }
