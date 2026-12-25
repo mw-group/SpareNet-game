@@ -36,7 +36,7 @@ export class Valley extends Scene {
   private plot(i: number, p: Plot | null = this.f.plots[i], grow = false): void {
     const h = this.plots[i], b = this.f.battle; h.clear(); if (!p) return; const road = Math.floor(i / PLACES), [x, y] = at(road, i % PLACES), layer = L.road + road * 20, down = !!b?.open[i], z = p.k === 'tree' ? GROWN[Math.min(4, p.age)] : 1, foot = p.k === 'tree' ? y + 13 : p.k === 'hive' ? y + 6 : y - 6, a = h.add(p.k === 'ditch' ? this.pic(this.art.get(nameOf(p.k, p.age)), x, y - 2, L.road - 4) : this.stand(nameOf(p.k, p.age), x, foot, layer, z)); if (down) a.alpha = 0.35;
     if (p.by < this.f.gen) h.add(this.pic(this.art.get('cord'), x + (p.k === 'tree' ? 14 : 50), foot + (p.k === 'tree' ? 22 + 8 * Math.min(4, p.age) : p.k === 'ditch' ? 24 : 26), layer + 2, { width: 34, height: 29 }));
-    const n = b ? block(this.f, b, i) : p.k === 'tree' ? treeOf(this.f, p.age) : p.k === 'wall' ? p.hp : 0; if (n > 0) this.count(h, x - 56, y - 16, n, 'dark', layer + 3); else if (p.k === 'hive') this.count(h, x - 60, y - 16, hiveOf(this.f, p.age), 'on', layer + 3);
+    const n = b ? block(this.f, b, i) : p.k === 'tree' ? treeOf(this.f, p.age) : p.k === 'wall' ? p.hp : 0; if (n > 0) this.count(h, x - (p.k === 'tree' ? 40 : 56), y - 16, n, 'dark', layer + 3); else if (p.k === 'hive') this.count(h, x - 60, y - 16, hiveOf(this.f, p.age), 'on', layer + 3);
     if (grow) { const w = a.scaleX; void this.run(0.4, (k) => { if (a.alive) a.scaleX = a.scaleY = w * (0.3 + 0.7 * easeBack(k)); }); }
   }
   private puff(x: number, y: number, z = 1): void { const a = this.pic(this.art.get('puff'), x, y, L.tag + 4); void this.run(0.5, (k) => { a.scaleX = a.scaleY = z * (0.6 + 0.8 * k); a.alpha = 1 - k; }).then(() => a.kill()); }
@@ -94,7 +94,7 @@ export class Valley extends Scene {
   private hudMonths(): void {
     const { f, hud, art } = this, left = f.months - f.month; hud.clear(); this.marks.clear(); this.top(left === 1 ? this.word('left1') : this.word('left', left)); const list = this.cards();
     list.forEach((k, i) => { const on = this.sel === i; this.card(i, k === 'teach' ? this.unread() && f.gen === GENERATIONS - 1 ? 'text-0' : 'roll' : nameOf(k, k === 'tree' ? 1 : 0), k === 'teach' ? this.word(f.gen === GENERATIONS - 1 ? 'relearn' : 'teach') : this.line(THING[k][0]), 'c' + i, on ? 'on' : 'card', () => { if (k === 'teach') { this.choose(-1); this.teach(); } else this.grab(i); }); });
-    if (f.no || f.gen || f.season || f.month > 1) { hud.add(this.button({ x: 508, y: -286, w: 226, h: 88, label: this.word('skip'), size: 25, kind: 'soft', layer: L.hud, tag: 'skip', go: () => this.did?.(null) })); hud.add(this.button({ x: 592, y: 322, w: 88, h: 66, icon: art.get('eye'), iconSize: 58, layer: L.hud, tag: 'eye', go: () => { void this.future(3); } })); }
+    if (f.no || f.gen || f.season || f.month > 1) { hud.add(this.button({ x: 492, y: -286, w: 262, h: 88, label: this.word('skip'), size: 25, kind: 'soft', layer: L.hud, tag: 'skip', go: () => this.did?.(null) })); hud.add(this.button({ x: 592, y: 322, w: 88, h: 66, icon: art.get('eye'), iconSize: 58, layer: L.hud, tag: 'eye', go: () => { void this.future(3); } })); }
     this.lead('c0');
   }
   private choose(i: number): void { this.sel = i; const list = this.cards(), k = list[i]; this.redraw = true; this.hudMonths(); this.redraw = false; this.note.clear(); if (i < 0 || !k || k === 'teach') return; this.say(this.line(THING[k][1])); let to = ''; for (let n = 0; n < 12; n++) { const q = [5, 1, 9, 6, 2, 10, 4, 0, 8, 7, 3, 11][n]; if (can(this.f, { t: 'put', k: k, at: q })) { const [x, y] = at(Math.floor(q / PLACES), q % PLACES), a = this.marks.add(this.pic(this.art.get('spot-free'), x, y, L.spot)); a.alpha = 0.9; to = to || 'q' + q; } } if (to) this.lead(to); }
@@ -172,7 +172,7 @@ export class Valley extends Scene {
   private async fight(): Promise<void> {
     const f = this.f, b = f.battle!; this.heaps.clear(); this.town(b); this.steer = false; await this.sync(b, 0.6); this.onGround = (_x, y) => { if (this.pick && this.sel < 0 && y > -170 && y < 220) this.say(this.word('p5')); };
     for (;;) {
-      const free = b.used.length < hands(f, b) && CRAFTS.some((_, c) => [0, 1, 2].some((r) => able(f, b, c, r))); let go: [number, number] | null = null; this.sel = -1; this.hudFight(b); this.tips(b);
+      const free = b.used.length < hands(f, b) && CRAFTS.some((_, c) => [0, 1, 2].some((r) => able(f, b, c, r))); let go: [number, number] | null = null; this.sel = -1; this.redraw = b.used.length > 0 || b.turn > 1; this.hudFight(b); this.redraw = false; this.tips(b);
       if (free) { this.steer = true; go = await new Promise<[number, number] | null>((d) => { this.pick = d; }); this.pick = null; } this.steer = false; this.sel = -1; this.marks.clear(); this.note.clear(); if (go) { this.hint.clear(); this.hudFight(b); await this.cast(b, go[0], go[1]); this.save(); continue; }
       await this.wait(free ? 0.05 : 0.35); this.hint.clear(); this.hudFight(b); await this.march(b); this.save(); if (b.over) break;
     }
@@ -212,8 +212,8 @@ export class Valley extends Scene {
   /** A sheet with a face, one or two sentences, perhaps a stone that was let go, and buttons; gives the number of the button. */
   private panel(head: string, text: string, mood: number, tab: number, rows: [Word, string][]): Promise<number> {
     return new Promise((done) => {
-      const h = new Heap(), tall = tab < 0 ? 360 : 500, shut = this.cover(h, 960, tall), l = L.sheet + 1, y = tall / 2; h.add(this.bust(headOf(this.f, this.f.gen), mood, -368, y - 104, 156, l)); const t = this.wrapped(head, 34, 690), n = t.split('\n').length; h.add(this.text(-264, y - 46 - n * 22, t, 34, C.red, l, { align: 'left' })); const u = this.wrapped(text, 28, 690), m = u.split('\n').length; h.add(this.text(-264, y - 62 - n * 46 - m * 18, u, 28, C.ink, l, { align: 'left' }));
-      if (tab >= 0) { const [w, th] = TABLETS[tab]; h.add(this.plate('board', 0, -44, 880, 156, l)); h.add(this.pic(this.art.get('text-' + tab), -368, -44, l + 1, { width: 106, height: 134 })); h.add(this.sign(-290, -10, this.line(w), 40, C.red, l + 1, { align: 'left' })); h.add(this.text(-290, -76, this.wrapped(this.line(th), 26, 680), 26, C.ink, l + 1, { align: 'left' })); hear(this.ctx, 'tablet', { volume: 0.5 }); }
+      const h = new Heap(), t = this.wrapped(head, 34, 690), n = t.split('\n').length, u = this.wrapped(text, 28, 690), m = u.split('\n').length, tall = Math.max(tab < 0 ? 360 : 500, 190 + n * 46 + m * 38 + (tab < 0 ? 0 : 172)), shut = this.cover(h, 960, tall), l = L.sheet + 1, y = tall / 2; h.add(this.bust(headOf(this.f, this.f.gen), mood, -368, y - 104, 156, l)); h.add(this.text(-264, y - 46 - n * 22, t, 34, C.red, l, { align: 'left' })); h.add(this.text(-264, y - 62 - n * 46 - m * 18, u, 28, C.ink, l, { align: 'left' }));
+      if (tab >= 0) { const [w, th] = TABLETS[tab], q = 204 - y; h.add(this.plate('board', 0, q, 880, 156, l)); h.add(this.pic(this.art.get('text-' + tab), -368, q, l + 1, { width: 106, height: 134 })); h.add(this.sign(-290, q + 34, this.line(w), 40, C.red, l + 1, { align: 'left' })); h.add(this.text(-290, q - 32, this.wrapped(this.line(th), 26, 680), 26, C.ink, l + 1, { align: 'left' })); hear(this.ctx, 'tablet', { volume: 0.5 }); }
       rows.forEach(([w, tag], i) => { h.add(this.button({ x: (i - (rows.length - 1) / 2) * 420, y: 66 - y, w: rows.length > 1 ? 400 : 320, h: 84, label: this.word(w), size: 30, kind: i ? 'button' : 'main', layer: l, tag: tag, go: () => { shut(); done(i); } })); }); this.lead(rows[0][1]);
     });
   }

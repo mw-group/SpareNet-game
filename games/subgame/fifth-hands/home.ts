@@ -8,9 +8,9 @@ import { lengthOf } from './stage';
 import { ENDS, LAND, LEAVE, TABLETS } from './words';
 
 export function title(ctx: Ctx): void {
-  const s = new Scene(ctx, 'home'), { kept } = s, going = !!kept.fam || !!kept.show, old = kept.past.length > 0; s.behind('front', 1660, 760); s.sign(-600, 196, s.word('title'), s.lang === 'en' ? 66 : s.lang === 'ja' ? 92 : 84, C.red, L.hud, { align: 'left', line: C.cream, width: 10 }); const sub = s.wrapped(s.word('sub'), 26, 430); const rows = sub.split('\n'); s.plate('tip', -372, 68, 484, rows.length * 35 + 30, L.hud - 1); s.text(-590, 69, sub, 26, C.ink, L.hud, { align: 'left' });
+  const s = new Scene(ctx, 'home'), { kept } = s, going = !!kept.fam || !!kept.show, old = kept.past.length > 0; s.behind('front', 1660, 760); const low = s.lang === 'en' ? 34 : 0; s.sign(-600, 196 + low * 0.5, s.word('title'), s.lang === 'en' ? 62 : s.lang === 'ja' ? 92 : 84, C.red, L.hud, { align: 'left', line: C.cream, width: 10 }); const sub = s.wrapped(s.word('sub'), 26, 430); const rows = sub.split('\n'); s.plate('tip', -372, 68 - low, 484, rows.length * 35 + 30, L.hud - 1); s.text(-590, 69 - low, sub, 26, C.ink, L.hud, { align: 'left' });
   const next = (): void => { if (kept.show) ctx.goto('end'); else if (kept.fam) ctx.goto('valley'); else if (old) ctx.goto('scroll'); else { kept.fam = family(); s.save(); ctx.goto('valley'); } };
-  s.button({ x: -414, y: -58, w: 372, h: 108, label: s.word(going ? 'goOn' : old ? 'fresh' : 'start'), size: 37, kind: 'main', layer: L.hud, tag: 'play', go: next }); if (old) s.button({ x: -414, y: -174, w: 372, h: 84, icon: s.art.get('roll'), iconSize: 58, label: s.word('scroll'), size: 28, layer: L.hud, tag: 'scroll', go: () => ctx.goto('scroll') });
+  s.button({ x: -414, y: -58 - low, w: 372, h: 108, label: s.word(going ? 'goOn' : old ? 'fresh' : 'start'), size: 37, kind: 'main', layer: L.hud, tag: 'play', go: next }); if (old) s.button({ x: -414, y: -174 - low, w: 372, h: 84, icon: s.art.get('roll'), iconSize: 58, label: s.word('scroll'), size: 28, layer: L.hud, tag: 'scroll', go: () => ctx.goto('scroll') });
   s.lead('play'); s.warm(() => s.art.has('front') ? ['valley-' + (kept.fam?.gen ?? 0), 'house-0', 'house-1', 'tree-0', 'tree-1', 'tree-2', 'tree-3', 'tree-4', 'small-0', 'small-1', 'arm-0', 'arm-1', 'ball-0', 'ball-1', 'slab-0', 'slab-1', 'ridge-0', 'ridge-1'] : []);
 }
 
