@@ -11,22 +11,20 @@ import type { Bar } from '../../../engine/api/skin';
 import * as E from './effects';
 import { Hero } from './hero';
 import {
-  BOSS_AT, BURN, clamp, clock, FEET, Figure, FIRE, fire, GATE_RUN, GILT, H, HIDDEN, HOP, hush, IMAGES, KIND_ORDER, KINDS, langOf, LAYER, makeDecor, Menu, MOMENTS, animate, OUT, PAL, PAUSE_AT,
-  picture, placeDecor, Pool, REST, RUN_SECONDS, Score, SHADE, sfx, sk, STAGES, TALL, TEXT, tick, UPGRADES, W, WEAPONS, WELL_FULL, WIDE, wrap,
-  type Bullet, type Decor, type Foe, type Gem, type Kind, type Lang, type Letters, type Outcome, type Shot, type Stand, type UpId, type Words,
+  BOSS_AT, BURN, clamp, clock, FEET, Figure, FIRE, fire, GATE_RUN, GILT, H, HIDDEN, HOP, hush, IMAGES, KIND_ORDER, langOf, LAYER, makeDecor, Menu, animate, OUT, PAL, PAUSE_AT,
+  picture, placeDecor, Pool, REST, RUN_SECONDS, Score, SHADE, sfx, sk, TALL, TEXT, tick, UP_LIST, W, WEAPONS, WELL_FULL, WIDE, wrap,
+  type Bullet, type Decor, type Foe, type Gem, type Kind, type Lang, type Letters, type Night, type Outcome, type Shot, type Stand, type UpId, type Upgrades, type Words,
 } from './kit';
 import type { Event, Link, Told } from './link';
 import { around, behind, blocks, layYard, ONE, placeYard, slide, TWO, type Prop } from './yard';
 
-/** How much more comes for two: time between new yokai, how many at once, their health, that of the great ones, and the souls for a level. */
-const MANY = { every: 0.6, cap: 1.6, hp: 1.3, elite: 1.5, boss: 1.9, need: 1.75 };
 /** How far two may be apart, at one device and over the network. */
 const ROPE = { near: { x: 540, y: 850 }, far: { x: 500, y: 840 } };
 /** Standing this close for so many seconds helps the other up. */
 const HELP_REACH = 74, HELP_SECONDS = 3;
 /** Seconds to choose a power while somebody waits at another machine. */
 const CHOICE = 15;
-const KIND_LIST = Object.keys(KINDS) as Kind[], UP_LIST = Object.keys(UPGRADES) as UpId[];
+const KIND_LIST = Object.keys(KIND_ORDER) as Kind[];
 const tenth = (v: number): number => Math.round(v * 10) / 10;
 /** What both pages know of a yokai, also when it is no longer on the field of one of them. */
 interface Known { hp: number; kind: Kind; elite: boolean; dead: boolean; f: Foe | null }
@@ -127,7 +125,7 @@ export class Run {
   private done = false;
   private lastCount = 0;
 
-  constructor(private ctx: Ctx, two: boolean, private link: Link | null) {
+  constructor(private ctx: Ctx, private night: Night, private charms: Upgrades, two: boolean, private link: Link | null) {
     this.two = two;
     this.lang = langOf(ctx);
     this.t = TEXT[this.lang];
@@ -148,8 +146,8 @@ export class Run {
     this.charge = w.spawn({ x: HIDDEN, y: 0, ...picture('stroke-red'), layer: LAYER.warn });
     this.charge.visible = false;
 
-    const many = (n: number): number => (two && n > 1 ? Math.ceil(n * MANY.cap) + 4 : n);
-    const foe = (kind: Kind) => new Pool<Foe>(many(KINDS[kind].cap), () => ({
+    const many = (n: number): number => (two && n > 1 ? Math.ceil(n * night.many.cap) + 4 : n);
+    const foe = (kind: Kind) => new Pool<Foe>(many(night.kinds[kind].cap), () => ({
       on: false, id: 0, kind, fig: new Figure(ctx, kind, LAYER.prop + 1 + KIND_ORDER[kind] * 0.5, 'foe'), x: 0, y: 0, vx: 0, vy: 0, kx: 0, ky: 0,
       hp: 1, full: 1, size: 1, r: 1, age: 0, punch: 0, act: 0, step: 0, orb: 0, slow: false, flip: 1, elite: false,
       shade: w.spawn({ x: HIDDEN, y: 0, ...picture('shadow'), layer: LAYER.shadow }), out: 0, well: null,
@@ -197,7 +195,7 @@ export class Run {
 
   // ───── derived numbers ─────
 
-  private get need(): number { return Math.round((3 + Math.floor(this.level * 2.2 + this.level * this.level * 0.18)) * (this.two ? MANY.need : 1)); }
+  private get need(): number { return Math.round((3 + Math.floor(this.level * 2.2 + this.level * this.level * 0.18)) * (this.two ? this.night.many.need : 1)); }
   private get score(): number { return this.kills * 10 + Math.floor(this.time) * 10 + (this.bossDown ? 3000 : 0); }
   /** Two are in the night right now. A partner who has left no longer makes it harder. */
   private get pair(): boolean { return this.two && this.heroes.every((h) => !h.gone && !h.asleep); }
@@ -511,7 +509,7 @@ export class Run {
   // ───── waves ─────
 
   private direct(dt: number): void {
-    const m = MOMENTS[this.moment];
+    const m = this.night.moments[this.moment];
     if (m && this.time >= m.at) {
       const r = this.ctx.random, { k } = this;
       this.link?.tell('moment', this.moment);
@@ -530,10 +528,10 @@ export class Run {
     }
     this.spawnTimer -= dt;
     if (this.spawnTimer > 0) return;
-    let stage = STAGES[0];
-    for (const s of STAGES) if (this.time >= s.from) stage = s;
-    this.spawnTimer = stage.every * (this.pair ? MANY.every : 1);
-    if (this.live.length >= stage.cap * (this.pair ? MANY.cap : 1)) return;
+    let stage = this.night.stages[0];
+    for (const s of this.night.stages) if (this.time >= s.from) stage = s;
+    this.spawnTimer = stage.every * (this.pair ? this.night.many.every : 1);
+    if (this.live.length >= stage.cap * (this.pair ? this.night.many.cap : 1)) return;
     const kinds = Object.keys(stage.mix) as Kind[];
     let roll = this.ctx.random.next() * kinds.reduce((n, k) => n + stage.mix[k]!, 0);
     const kind = kinds.find((k) => (roll -= stage.mix[k]!) < 0) ?? kinds[0];
@@ -545,7 +543,7 @@ export class Run {
   /** What is special about this moment is said on both pages. */
   private announce(i: number): void {
     this.moment = Math.max(this.moment, i + 1);
-    const m = MOMENTS[i];
+    const m = this.night.moments[i];
     if (m.what !== 'boss') { this.hint(m.what === 'elite' ? this.t.elite : this.t.swarm, 2.2); return; }
     this.hint(this.t.bossWarn, 3);
     this.ctx.platform.event('boss_start');
@@ -570,8 +568,8 @@ export class Run {
   private addFoe(kind: Kind, x: number, y: number, elite = false, to = 0): Foe | null {
     const f = this.foes[kind].take();
     if (!f) return null;
-    const d = KINDS[kind], { pair } = this;
-    const grow = kind === 'boss' ? (pair ? MANY.boss : 1) : (1 + this.time / 105) * (pair ? MANY.hp * (elite ? MANY.elite : 1) : 1);
+    const d = this.night.kinds[kind], { pair } = this;
+    const grow = kind === 'boss' ? (pair ? this.night.many.boss : 1) : (1 + this.time / 105) * (pair ? this.night.many.hp * (elite ? this.night.many.elite : 1) : 1);
     f.x = x; f.y = y; f.elite = elite; f.to = to;
     f.hp = f.full = d.hp * grow * (elite ? (kind === 'wall' ? 7 : 14) : 1);
     f.age = this.ctx.random.range(0, 3);
@@ -585,7 +583,7 @@ export class Run {
   }
   /** Whatever does not depend on who has sent the yokai. */
   private ready(f: Foe, id: number): void {
-    const d = KINDS[f.kind];
+    const d = this.night.kinds[f.kind];
     f.id = id;
     f.vx = f.vy = f.kx = f.ky = f.ex = f.ey = 0;
     f.size = f.elite ? 1.9 : 1;
@@ -644,7 +642,7 @@ export class Run {
     const r = this.ctx.random;
     const live = this.live;
     for (const f of live) {
-      const d = KINDS[f.kind];
+      const d = this.night.kinds[f.kind];
       const h = this.chase(f);
       if (this.two) { this.settle(f, dt); this.lookRound(f, h, dt); }
       f.age += dt; f.act -= dt; f.orb -= dt; f.punch = Math.max(0, f.punch - dt * 6);
@@ -732,7 +730,7 @@ export class Run {
     const angry = f.hp < f.full * 0.45;
     // step: 0 walk, 1 wind up for a charge, 2 charge, 3 wind up for a burst, 4 dazed after running into stone
     if (f.step === 0) {
-      const v = KINDS.boss.speed * (angry ? 1.35 : 1) * (dist > 420 ? 2.2 : 1);
+      const v = this.night.kinds.boss.speed * (angry ? 1.35 : 1) * (dist > 420 ? 2.2 : 1);
       f.vx = ux * v; f.vy = uy * v;
       if (f.act > 0) return;
       // Over the network only one page decides what he does next.
@@ -977,7 +975,7 @@ export class Run {
     const known = this.records.get(f.id);
     if (known) known.dead = true;
     this.count(h);
-    fire.burst(f.kind === 'boss' ? E.BANISH : E.dissolve(KINDS[f.kind].color, f.r * 2), f.x, f.y);
+    fire.burst(f.kind === 'boss' ? E.BANISH : E.dissolve(this.night.kinds[f.kind].color, f.r * 2), f.x, f.y);
     sfx(this.ctx, 'kill', 0.55, 0.07);
     f.on = false; f.out = OUT;
     this.fading.push(f);
@@ -991,7 +989,7 @@ export class Run {
     const key = this.link ? f.id : 0, rare = this.link ? (f.id * 7919) % 125 === 0 : false;
     if (f.elite) { this.freeze = 0.06; this.addGem('gemBig', f.x, f.y, this.link ? Math.min(140, Math.round(f.full / 14)) : this.need, key); this.addGem('peach', f.x + 34, f.y, 0, -key); }
     else {
-      this.addGem('gem', f.x, f.y, KINDS[f.kind].soul, key);
+      this.addGem('gem', f.x, f.y, this.night.kinds[f.kind].soul, key);
       if (this.link ? rare : this.ctx.random.chance(0.008)) this.addGem('peach', f.x + 20, f.y, 0, -key);
     }
   }
@@ -1270,7 +1268,7 @@ export class Run {
   /** Three powers for one hero to choose from. */
   private offer(h: Hero, fn: (id: UpId) => void): void {
     const { random } = this.ctx, side = this.two && !this.link;
-    const open = random.shuffle((Object.keys(UPGRADES) as UpId[]).filter((id) => id !== 'peach' && h.up[id] < UPGRADES[id].max));
+    const open = random.shuffle(UP_LIST.filter((id) => id !== 'peach' && h.up[id] < this.charms[id].max));
     const picks = open.slice(0, 3);
     // Early on, always offer at least one attack the player does not have yet.
     const fresh = open.filter((id) => WEAPONS.indexOf(id) >= 0 && !h.up[id]);
@@ -1285,7 +1283,7 @@ export class Run {
       m.text(266, this.t.choose, 25, '#e6d9b8');
     }
     picks.forEach((id, i) => {
-      const u = UPGRADES[id], y = 158 - i * (side ? 154 : 150);
+      const u = this.charms[id], y = 158 - i * (side ? 154 : 150);
       const label = (x: number, dy: number, text: string, size: number, color: Color, room = 0): Actor => {
         const a = m.spawn(x, y + dy, { text: { text, size, color, align: 'center', font: size > 26 || (side && size > 20) ? 'brush' : 'text', ...(room < 0 ? { width: -room } : {}) } }, LAYER.label);
         if (room > 0 && a.width > room) a.scaleX = a.scaleY = (k * room) / a.width;
@@ -1579,7 +1577,7 @@ export class Run {
     this.revived = true;
     h.hp = h.maxHp * 0.6;
     h.hpBar.actor.visible = true;
-    for (const f of this.live) if (f.kind !== 'boss' && !f.elite) { fire.burst(E.dissolve(KINDS[f.kind].color, f.r * 2), f.x, f.y); this.drop(f); }
+    for (const f of this.live) if (f.kind !== 'boss' && !f.elite) { fire.burst(E.dissolve(this.night.kinds[f.kind].color, f.r * 2), f.x, f.y); this.drop(f); }
     this.live = this.live.filter((f) => f.on);
     for (const b of this.bullets.items) if (b.on) { b.on = false; b.fig.show(false); }
     h.safe = 2.5;

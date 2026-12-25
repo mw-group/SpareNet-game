@@ -5,10 +5,11 @@
 //
 // kit.ts holds the looks, words, figures, menus and tables, hero.ts one hero, run.ts the night, yard.ts what stands in the
 // yard, effects.ts the particles; link.ts is a night over the network, lobby.ts and panel.ts the way to each other.
+// content/ holds the numbers of a night and the powers; the platform keeps them.
 import { defineGame, type Actor, type Color, type Ctx } from '../../../engine/api/core';
 import { net } from '../../../engine/api/net';
 import * as E from './effects';
-import { animate, clock, dress, Figure, fire, FONTS, GILT, H, IMAGES, langOf, LAYER, Menu, PAL, picture, TEXT, tick, W, type Outcome } from './kit';
+import { animate, clock, dress, Figure, fire, FONTS, GILT, H, IMAGES, langOf, LAYER, Menu, NIGHT, PAL, picture, TEXT, tick, W, type Night, type Outcome, type Upgrades } from './kit';
 import { Link } from './link';
 import { Lobby } from './lobby';
 import { Run } from './run';
@@ -62,6 +63,9 @@ let lobby: Lobby | null = null;
 let asked = false;
 type Mode = 'one' | 'two' | 'online';
 
+/** A night and the powers, from the platform. */
+const numbers = (ctx: Ctx, night: number): Promise<[Night, Upgrades]> => Promise.all([ctx.content.get<Night>('nights', night), ctx.content.get<Upgrades>('charms')]);
+
 function updateScreen(dt: number): void { tick(dt); backdrop?.update(dt); screenMenu?.update(dt); }
 
 export default defineGame({
@@ -96,7 +100,7 @@ export default defineGame({
         title.scaleX = title.scaleY = 0.7;
         void title.tween({ scaleX: 1, scaleY: 1 }, 0.5, 'back');
         m.text(144, t.subtitle, 28, PAL.gold);
-        const best = ctx.save.get<number>('best', 0);
+        const best = ctx.content.best('nights', NIGHT.one);
         if (best > 0) m.text(102, t.best + ' ' + best, 24, '#d9dff0');
         m.button(34, t.start, () => ctx.goto('play', 'one'), true, 0.15);
         m.button(-42, t.two, () => ctx.goto('two'), false, 0.2);
@@ -131,7 +135,12 @@ export default defineGame({
     /** Finding each other over the network. */
     online: {
       controls: 'none',
-      enter(ctx: Ctx) { ctx.audio.music('title', { volume: 0.5 }); dress(ctx); screenMenu = null; backdrop = new Backdrop(ctx, false); lobby = new Lobby(ctx); },
+      async enter(ctx: Ctx) {
+        ctx.audio.music('title', { volume: 0.5 }); dress(ctx); screenMenu = null; backdrop = new Backdrop(ctx, false);
+        // The night is here before a friend is, so both can begin at once.
+        await numbers(ctx, NIGHT.two);
+        lobby = new Lobby(ctx);
+      },
       update(_ctx: Ctx, dt: number) { updateScreen(dt); lobby?.update(dt); },
       leave() { lobby?.leave(); lobby = null; },
     },
@@ -139,10 +148,11 @@ export default defineGame({
     play: {
       // A finger anywhere steers; Run draws the pause button itself.
       controls: 'none',
-      enter(ctx: Ctx, data?: unknown) {
+      async enter(ctx: Ctx, data?: unknown) {
         const mode = (data as Mode | undefined) ?? 'one', { room } = net(ctx);
         dress(ctx);
-        run = new Run(ctx, mode !== 'one', mode === 'online' && room?.round ? new Link(room) : null);
+        const [night, charms] = await numbers(ctx, mode === 'one' ? NIGHT.one : NIGHT.two);
+        run = new Run(ctx, night, charms, mode !== 'one', mode === 'online' && room?.round ? new Link(room) : null);
       },
       update(_ctx: Ctx, dt: number) { run?.update(dt); },
       leave() { run = null; },
@@ -160,10 +170,9 @@ export default defineGame({
         dress(ctx);
         backdrop = new Backdrop(ctx, o.win);
         // Two have a ranking and a best of their own.
-        const { two } = o, key = two ? 'bestTwo' : 'best', before = ctx.save.get<number>(key, 0), { room } = net(ctx);
+        const { two } = o, night = two ? NIGHT.two : NIGHT.one, before = ctx.content.best('nights', night), { room } = net(ctx);
         if (two?.online && room?.round) Lobby.over = room.round.seed;
-        if (o.score > before) ctx.save.set(key, o.score);
-        if (two) ctx.platform.rank.submit(o.score, 'two'); else ctx.platform.rank.submit(o.score);
+        const { ok } = await ctx.content.result('nights', night, { won: o.win, score: o.score, rank: o.score, ...(two ? { board: 'two' } : {}) });
         ctx.platform.event('game_over', { players: two ? 2 : 1, win: o.win, boss: o.bossDown, score: o.score, time: Math.floor(o.time), kills: o.kills, level: o.level });
         await ctx.platform.ads.break();
 
@@ -176,7 +185,7 @@ export default defineGame({
         if (o.bossDown) m.text(258, t.winBoss, 24, PAL.gold);
         m.text(206, t.score, 23, '#e6d9b8');
         const score = m.text(152, '0', 68, ink, 0, { gradient: ['#ffffff', '#ffdf9a'] });
-        if (o.score > before) m.text(96, t.newBest, 26, PAL.gold); else m.text(96, (two ? t.bestTwo : t.best) + ' ' + before, 23, '#e6d9b8');
+        if (ok && o.score > before) m.text(96, t.newBest, 26, PAL.gold); else m.text(96, (two ? t.bestTwo : t.best) + ' ' + before, 23, '#e6d9b8');
         [[t.time, clock(o.time)], [t.kills, String(o.kills)], [t.level, String(o.level)]].forEach(([name, value], i) => {
           m.text(42, name, 21, '#e6d9b8', (i - 1) * 134);
           m.text(4, value, 34, ink, (i - 1) * 134);

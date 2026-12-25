@@ -136,19 +136,8 @@ export function langOf(ctx: Ctx): Lang {
 export type UpId = 'ofuda' | 'haste' | 'power' | 'pierce' | 'barrier' | 'shiki' | 'thunder' | 'bell' | 'sandal' | 'sake' | 'peach';
 export interface Upgrade { seal: string; color: Color; max: number; name: Record<Lang, string>; desc: Record<Lang, string> }
 
-export const UPGRADES: Record<UpId, Upgrade> = {
-  ofuda: { seal: '符', color: '#d8433b', max: 5, name: { ja: '重ね符', zh: '叠符', en: 'More Talismans' }, desc: { ja: '一度に飛ぶお札が1枚ふえる', zh: '每次多飞出一张符', en: 'Throw one more at a time' } },
-  haste: { seal: '速', color: '#3f8fd8', max: 5, name: { ja: '早書き', zh: '疾书', en: 'Swift Brush' }, desc: { ja: 'お札を投げる間隔が短くなる', zh: '出符间隔变短', en: 'Throw talismans faster' } },
-  power: { seal: '力', color: '#c96a2b', max: 5, name: { ja: '濃い墨', zh: '浓墨', en: 'Dark Ink' }, desc: { ja: 'すべての攻撃が強くなる', zh: '所有攻击变强', en: 'All attacks hit harder' } },
-  pierce: { seal: '貫', color: '#7a55c7', max: 3, name: { ja: '貫き符', zh: '贯穿符', en: 'Piercing' }, desc: { ja: 'お札が妖怪を1体多く貫く', zh: '符咒多贯穿一只妖怪', en: 'Pass through one more yokai' } },
-  barrier: { seal: '界', color: '#2f9e94', max: 5, name: { ja: '結界', zh: '结界', en: 'Barrier' }, desc: { ja: 'まわりの妖怪を焼き、遅くする', zh: '灼烧并减慢身边的妖怪', en: 'Burns and slows those near you' } },
-  shiki: { seal: '式', color: '#b34a86', max: 5, name: { ja: '式神', zh: '式神', en: 'Paper Spirits' }, desc: { ja: '紙の式神がまわりを守る', zh: '纸式神环绕护身', en: 'Spirits circle and strike' } },
-  thunder: { seal: '雷', color: '#b8932a', max: 5, name: { ja: '雷符', zh: '雷符', en: 'Thunder' }, desc: { ja: '妖怪の上に雷が落ちる', zh: '天雷劈向妖怪', en: 'Lightning strikes yokai' } },
-  bell: { seal: '鈴', color: '#5a8f3c', max: 3, name: { ja: '魂寄せの鈴', zh: '引魂铃', en: 'Soul Bell' }, desc: { ja: '遠くの魂を引きよせる', zh: '从更远处吸引魂魄', en: 'Draw souls from farther away' } },
-  sandal: { seal: '足', color: '#4d6fb5', max: 3, name: { ja: '韋駄天の草履', zh: '疾行草鞋', en: 'Swift Sandals' }, desc: { ja: '足が速くなる', zh: '移动变快', en: 'Move faster' } },
-  sake: { seal: '酒', color: '#a8573f', max: 4, name: { ja: 'お神酒', zh: '神酒', en: 'Sacred Sake' }, desc: { ja: '最大体力がふえ、少し回復', zh: '体力上限提高并恢复一些', en: 'More max health, heals a little' } },
-  peach: { seal: '桃', color: '#d67a94', max: 99, name: { ja: '魔除けの桃', zh: '辟邪桃', en: 'Charm Peach' }, desc: { ja: '体力を半分回復する', zh: '恢复一半体力', en: 'Restore half your health' } },
-};
+export type Upgrades = Record<UpId, Upgrade>;
+export const UP_LIST: UpId[] = ['ofuda', 'haste', 'power', 'pierce', 'barrier', 'shiki', 'thunder', 'bell', 'sandal', 'sake', 'peach'];
 export const WEAPONS: UpId[] = ['barrier', 'shiki', 'thunder'];
 
 // ───────── Figures (drawn with shapes until the pictures exist) ─────────
@@ -474,36 +463,18 @@ export class Score {
 
 export type Kind = 'lantern' | 'wisp' | 'umbrella' | 'wall' | 'crow' | 'ink' | 'boss';
 export interface KindDef { hp: number; speed: number; r: number; hurt: number; soul: number; cap: number; color: Color }
-export const KINDS: Record<Kind, KindDef> = {
-  lantern: { hp: 16, speed: 66, r: 20, hurt: 8, soul: 1, cap: 30, color: '#f07a3c' },
-  wisp: { hp: 9, speed: 108, r: 14, hurt: 6, soul: 1, cap: 26, color: '#58c6f0' },
-  umbrella: { hp: 24, speed: 210, r: 21, hurt: 10, soul: 2, cap: 16, color: '#9a5bd0' },
-  wall: { hp: 95, speed: 40, r: 35, hurt: 15, soul: 5, cap: 8, color: '#8b93a8' },
-  crow: { hp: 14, speed: 250, r: 14, hurt: 9, soul: 1, cap: 14, color: '#8d9ee6' },
-  ink: { hp: 26, speed: 62, r: 19, hurt: 8, soul: 3, cap: 8, color: '#4fb0b3' },
-  boss: { hp: 3600, speed: 62, r: 82, hurt: 20, soul: 0, cap: 1, color: '#8a5ad8' },
-};
 
 export interface Stage { from: number; every: number; cap: number; mix: Partial<Record<Kind, number>> }
-export const STAGES: Stage[] = [
-  { from: 0, every: 0.95, cap: 14, mix: { lantern: 1 } },
-  { from: 25, every: 0.7, cap: 22, mix: { lantern: 3, wisp: 2 } },
-  { from: 60, every: 0.55, cap: 28, mix: { lantern: 3, wisp: 2, umbrella: 2 } },
-  { from: 105, every: 0.46, cap: 33, mix: { lantern: 3, wisp: 2, umbrella: 2, crow: 2, ink: 1 } },
-  { from: 150, every: 0.4, cap: 38, mix: { lantern: 3, wisp: 3, umbrella: 2, crow: 2, ink: 1, wall: 1 } },
-  { from: 200, every: 0.33, cap: 44, mix: { lantern: 3, wisp: 3, umbrella: 3, crow: 2, ink: 2, wall: 2 } },
-  { from: BOSS_AT, every: 0.9, cap: 18, mix: { lantern: 2, wisp: 3 } },
-];
 /** One-off moments between the steady stages. */
-export const MOMENTS: { at: number; what: 'ring' | 'flock' | 'elite' | 'boss'; kind: Kind; count: number }[] = [
-  { at: 50, what: 'ring', kind: 'lantern', count: 12 },
-  { at: 85, what: 'elite', kind: 'umbrella', count: 1 },
-  { at: 120, what: 'flock', kind: 'crow', count: 8 },
-  { at: 145, what: 'elite', kind: 'lantern', count: 1 },
-  { at: 175, what: 'ring', kind: 'wisp', count: 18 },
-  { at: 210, what: 'elite', kind: 'wall', count: 1 },
-  { at: BOSS_AT, what: 'boss', kind: 'boss', count: 1 },
-];
+export interface Moment { at: number; what: 'ring' | 'flock' | 'elite' | 'boss'; kind: Kind; count: number }
+/** Which night of content/nights.ts is which. */
+export const NIGHT = { one: 0, two: 1 };
+/** One night in numbers. The platform keeps them (content/nights.ts). */
+export interface Night {
+  kinds: Record<Kind, KindDef>; stages: Stage[]; moments: Moment[];
+  /** How much more comes while two are there: time between new yokai, how many at once, their health, that of the great ones, and the souls for a level. */
+  many: { every: number; cap: number; hp: number; elite: number; boss: number; need: number };
+}
 
 export interface Foe {
   on: boolean; id: number; kind: Kind; fig: Figure; x: number; y: number; vx: number; vy: number; kx: number; ky: number;
