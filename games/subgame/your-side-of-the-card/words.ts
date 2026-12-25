@@ -28,7 +28,7 @@ export function say(l: Line | readonly string[], lang: 'en' | 'ja' | 'zh', n: st
 export type Rule = 'light' | 'last2' | 'last3' | 'same' | 'low' | 'two' | 'bitter' | 'wild';
 export const RULE: Record<Rule, [Line, Line]> = {
   light: [['Light wins', '軽いが勝ち', '轻的赢'], ['The lightest basket takes it all.', 'いちばん軽いかごが、全部もらう。', '最轻的那只全拿走。']], last2: [['Last ×2', '最後は×2', '末趟×2'], ['The last round of a hand counts twice.', 'それぞれの回の最後は、ねうちが二倍。', '每一手的最后一趟，价钱算两倍。']], last3: [['Last ×3', '最後は×3', '末趟×3'], ['The last round of a hand counts three times.', 'それぞれの回の最後は、ねうちが三倍。', '每一手的最后一趟，价钱算三倍。']],
-  same: [['Colour +3', '同じ色は＋3', '同色 +3'], ['Every further basket of one colour adds three.', '同じ色が重なるたびに、三つふえる。', '桌上每多一只同色的，加三。']], low: [['Light calls', '軽い人が指す', '轻的来点'], ['Whoever put down the lightest calls next.', 'いちばん軽いのを下ろした人が、つぎに指す。', '放得最轻的人，来点下一趟。']], two: [['Two called', '二人を指す', '点两个人'], ['Two people are called at once, two baskets each.', '一度に二人を指す。ふたつずつ。', '一次点两个人，每人指两只。']],
+  same: [['Colour +3', '同じ色は＋3', '同色 +3'], ['Each more of one colour adds three.', '同じ色が重なるたびに、三つふえる。', '桌上每多一只同色的，加三。']], low: [['Light calls', '軽い人が指す', '轻的来点'], ['Whoever put down the lightest calls next.', 'いちばん軽いのを下ろした人が、つぎに指す。', '放得最轻的人，来点下一趟。']], two: [['Two called', '二人を指す', '点两个人'], ['Two people are called at once, two baskets each.', '一度に二人を指す。ふたつずつ。', '一次点两个人，每人指两只。']],
   bitter: [['Bitter', 'にがい荷', '苦的多'], ['Many labels below zero. Winning can hurt.', 'マイナスの値札が多い。勝つと痛いことも。', '不值钱的货多，赢了可能是输。']], wild: [['Wild', '山あり谷あり', '大起大落'], ['From minus six to eight.', '値札は、−6から8まで。', '从负六到八都有。']],
 };
 export const SKILL: Record<Skill, [Line, Line]> = {
