@@ -25,7 +25,7 @@ export class Shift {
   private get tideLeft(): number { return this.tw ? Math.max(0, TIDE - this.tw.clock) : 1; }
   private plates(): void {
     const { hud, w, ctx, c } = this; if (this.free) { hud.plate(-452, 318, 330, 66, 'slip'); hud.text(-600, 318, w.yard, 32, { align: 'left', font: 'title' }); hud.button(330, 318, 220, 74, 'main', () => { this.over = partSheet(ctx, memory(ctx).yard.length, (k) => { this.over = null; if (k) this.fetch(k); }); }, w.pick, 32); }
-    else { hud.plate(-452, 318, 340, 74, 'slip'); hud.text(-608, 333, w.storey(c.w.storey + 1, w.names[c.w.storey]), 28, { align: 'left', font: 'title', fit: 310 }); if (this.tw) { this.bars.back = hud.keep(ctx.world.spawn({ x: -452, y: 302, shape: { kind: 'rect', width: 312, height: 16, color: '#2b2630', radius: 8 }, layer: 21 })); this.bars.fill = hud.keep(ctx.world.spawn({ x: -452, y: 302, shape: { kind: 'rect', width: 306, height: 10, color: '#2f8f94', radius: 5 }, layer: 22 })); } hud.plate(422, 318, 236, 66, 'slip'); }
+    else { hud.plate(-452, 318, 340, 74, 'slip'); hud.text(-608, 333, w.storey(c.w.storey + 1, w.names[c.w.storey]), 28, { align: 'left', fit: 310 }); if (this.tw) { this.bars.back = hud.keep(ctx.world.spawn({ x: -452, y: 302, shape: { kind: 'rect', width: 312, height: 16, color: '#2b2630', radius: 8 }, layer: 21 })); this.bars.fill = hud.keep(ctx.world.spawn({ x: -452, y: 302, shape: { kind: 'rect', width: 306, height: 10, color: '#2f8f94', radius: 5 }, layer: 22 })); } hud.plate(422, 318, 236, 66, 'slip'); }
     hud.button(588, 318, 84, 74, 'side', () => this.rest(), 'II', 34);
   }
   private statsNow(): void {
