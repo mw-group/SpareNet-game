@@ -53,7 +53,7 @@ export function controls(s: Screen): void {
   ['move', 'look', 'light', 'heavy', 'guard', 'roll', 'lock', 'drink', 'use', 'lay', 'menu'].forEach((k, i) => { const y = 248 - i * 46; if (s.key(k)) sheet.add(s.left(-430, y, s.key(k), 23, AMBER, L.sheet, 320), s.left(-90, y, s.say('h-' + k), 23, INK, L.sheet, 560)); });
 }
 
-export interface Doings { resume(): void; leave(): void; /** Something was worn, bought, laid down. */ changed(): void }
+export interface Doings { resume(): void; leave(): void; /** Something was worn, bought, laid down. */ changed(sound?: string): void }
 
 export function pause(s: Screen, w: World, t: Texts, on: Doings): void {
   const back = (): void => { sheet.close(); on.resume(); };
@@ -100,7 +100,7 @@ export function rest(s: Screen, w: World, t: Texts, on: Doings): void {
 }
 function levels(s: Screen, w: World, on: Pick<Doings, 'changed'>): void {
   const stats = ['bone', 'breath', 'shoulder', 'arm', 'hand'];
-  const rows = (): Row[] => stats.map((k) => ({ label: s.say(k), note: String(w.deeds.stats[k] ?? 0), dead: w.deeds.weight < gear.levelPrice(w.deeds), fn: () => { const d = gear.raise(w.deeds, k); if (d) { w.deeds = d; w.changed(); sheet.fill(rows()); on.changed(); } } }));
+  const rows = (): Row[] => stats.map((k) => ({ label: s.say(k), note: String(w.deeds.stats[k] ?? 0), dead: w.deeds.weight < gear.levelPrice(w.deeds), fn: () => { const d = gear.raise(w.deeds, k); if (d) { w.deeds = d; w.changed(); sheet.fill(rows()); on.changed('grow'); } } }));
   const sheet: Sheet = pair(s, s.say('level'), rows(), (side, i) => side.show(s.say(stats[i]), s.say(stats[i] + 'T'), s.say('price', gear.levelPrice(w.deeds), w.deeds.weight), loadLine(s, w.deeds)));
 }
 function smith(s: Screen, w: World, t: Texts, on: Pick<Doings, 'changed'>): void {

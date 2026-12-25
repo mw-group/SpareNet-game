@@ -20,7 +20,7 @@ export class Eye {
   look: Look = { eye: { x: 0, y: 0, z: 0 }, at: { x: 0, y: 0, z: 1 }, fov: FOV };
   /** Metres between the eye and the hero's head: very near, the hero is not drawn. */
   room = FAR;
-  private x = 0; private y = 0; private z = 0; private far = FAR; private idle = 9; private locked = 0; private mx = 0; private my = 0; private mz = 0; private side = 0.35;
+  private x = 0; private y = 0; private z = 0; private far = FAR; private idle = 9; private locked = 0; private mx = 0; private my = 0; private mz = 0; private side = 0.35; private over = 0;
 
   /** At once behind the hero. */
   behind(h: Body): void { this.yaw = h.face; this.pitch = 12; this.x = h.x; this.y = h.y + HEAD; this.z = h.z; this.room = this.far = FAR; this.locked = 0; this.mx = this.my = this.mz = 0; }
@@ -55,7 +55,11 @@ export class Eye {
     }
     this.mx = soft(this.mx, mx, 4, dt); this.my = soft(this.my, my, 4, dt); this.mz = soft(this.mz, mz, 4, dt); this.far = soft(this.far, far, 2.5, dt);
     // In front of a drop or under a low roof the eye would sink into the floor or the ceiling; the ray takes care of both.
-    const a = this.yaw / DEG, p = this.pitch / DEG, cx = Math.cos(a) * this.side, cz = -Math.sin(a) * this.side;
+    const a = this.yaw / DEG, low = this.pitch / DEG, back = this.far * Math.cos(low);
+    // A low wall between the eye and his legs: look over it from higher up. Judged by where the eye would stand without that, so it does not swing.
+    const legs = this.pitch > -4 && this.room > this.far * 0.9 && ground.ray({ x: this.x, y: h.y + 0.45, z: this.z }, { x: this.x - Math.sin(a) * back, y: this.y + Math.sin(low) * this.far, z: this.z - Math.cos(a) * back }, 0) < 0.98;
+    this.over = soft(this.over, legs ? 17 : 0, legs ? 3 : 1.5, dt);
+    const p = Math.min(HIGHEST, this.pitch + this.over) / DEG, cx = Math.cos(a) * this.side, cz = -Math.sin(a) * this.side;
     const head = { x: this.x, y: this.y, z: this.z };
     // A step to the right, so that the hero does not cover what lies ahead; not into a wall beside him.
     const k = ground.ray(head, { x: head.x + cx * 1.8, y: head.y, z: head.z + cz * 1.8 }, SKIN); this.side = soft(this.side, (0.35 + 0.75 * this.locked) * Math.min(1, Math.max(0, k * 1.8 - 0.4)), 5, dt);

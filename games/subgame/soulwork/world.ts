@@ -20,6 +20,8 @@ export interface Parts {
   grade(deeds: Deeds, more: number): 0 | 1 | 2 | 3;
   loud(deeds: Deeds): number;
   awake(foe: Body): boolean; phase(foe: Body): number;
+  /** It notices the hero, whatever it hears or sees. */
+  rouse(foe: Body): void;
   /** Lumps of lead that have fallen out of it. */
   shed(foe: Body): number;
   /** Fits life, stamina, load and the rest to what the hero wears and carries now. `full` heals as well. */
@@ -161,6 +163,8 @@ export class World implements Field {
     if (h.stance === 'dead') h.stop = 0;
     if (this.lookT-- <= 0) { this.lookT = 12; this.look(); }
     const orders = this.parts.think(this, dt);
+    // Behind the shut mist the boss knows that somebody is there.
+    if (this.boss && this.boss.stance !== 'dead' && h.stance !== 'dead' && !this.parts.awake(this.boss)) this.parts.rouse(this.boss);
     h.vx = h.vy === 0 && h.way === 'ground' ? 0 : h.vx; if (h.way === 'ground') h.vz = 0;
     if (h.way === 'ground') this.parts.heroStep(this, wish, dt); else { if (h.way === 'fall') this.parts.heroFalls(this, wish); this.waits(h, dt); }
     for (const f of this.foes) { if (f.way !== 'ground') { this.waits(f, dt); continue; } f.vx = f.vz = 0; const o = orders.get(f.id); if (!o) continue; this.parts.foeStep(this, f, o, dt); if (o.heal && f.stance !== 'dead') f.hp = Math.min(f.hpMax, f.hp + o.heal); if (o.drop) this.tell({ t: 'shed', who: f, count: o.drop }); }

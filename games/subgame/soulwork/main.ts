@@ -38,7 +38,7 @@ export default defineGame({
     title: {
       controls: 'none',
       async enter(ctx) {
-        page = null; const places = await ctx.content.get<Texts['places']>('places'), s = new Screen(ctx);
+        page = null; ctx.audio.music('title', { volume: 0.5, fade: 2 }); const places = await ctx.content.get<Texts['places']>('places'), s = new Screen(ctx);
         title(s, s.pick(places.title.name!), !!ctx.save.get<Deeds | null>('deeds', null), (fresh) => ctx.goto('play', { fresh })); page = s;
       },
       update(_ctx, dt) { page?.update(dt); },

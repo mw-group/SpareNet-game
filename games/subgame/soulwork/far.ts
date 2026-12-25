@@ -45,7 +45,7 @@ export class Far {
     // The ground breaks off in the east: there the mist is empty.
     for (let i = 0; i < 9; i++) {
       const a = (120 + i * 27) / DEG, near = i % 2, d = HILLS - near * 25, w = 95 + q() * 60, h = (near ? 16 : 34) + q() * 26, points: [number, number][] = [[-w / 2, -90]];
-      for (let k = 0; k <= 10; k++) points.push([(k / 10 - 0.5) * w, Math.sin(Math.PI * k / 10) * h * (0.75 + q() * 0.3) - 14]); points.push([w / 2, -90]);
+      for (let k = 0; k <= 10; k++) points.push([(k / 10 - 0.5) * w, Math.sin(Math.PI * k / 10) * h * (0.75 + q() * 0.3) - 45 * Math.abs(k / 5 - 1) ** 3 - 8]); points.push([w / 2, -90]);
       hills.push({ kind: 'plate', points, depth: 1, at: [Math.sin(a) * d, 0, Math.cos(a) * d], turn: [0, a * DEG, 0], color: near ? '#6f6a62' : '#8a857c', bright: true });
     }
     stage.model('far-hills', hills); stage.add('far-hills', { parent: this.hills });

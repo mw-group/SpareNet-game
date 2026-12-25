@@ -10,6 +10,7 @@ import * as menu from './menu';
 import { parts, type Tables } from './parts';
 import type { Cut } from './puppet';
 import { Scene } from './scene';
+import { Ear } from './sound/ear';
 import { hear } from './sounds';
 import { DEG, STEP, type Area, type Body, type Deeds, type News, type Spot, type Wish } from './types';
 import { fresh, still, World } from './world';
@@ -33,21 +34,22 @@ export class Play {
   open = false; target: Body | null = null;
   private ctx: Ctx; private t: menu.Texts; private known: Known[];
   private left = 0; private wish: Wish = still(); private rollFor = 0; private caught = false; private saveT = 15; private blind = 0; private flick = 0; private flickT = 0;
-  private waking = false; private lid; private lidTo = 0; private moved = 0; private looked = 0; private swings = 0; private fetching = false;
+  private waking = false; private lid; private lidTo = 0; private moved = 0; private looked = 0; private swings = 0; private fetching = false; private ear: Ear;
 
   constructor(ctx: Ctx, world: World, t: menu.Texts, known: Known[]) {
-    skin(ctx, TOUCH);
+    skin(ctx, TOUCH); this.ear = new Ear(ctx, world);
     this.ctx = ctx; this.world = world; this.t = t; this.known = known; this.s = new Screen(ctx); this.scene = new Scene(ctx, world, cutOf);
     this.hud = new Hud(this.s, world, gear.tables().tiers.map((q) => q.upTo).filter((q) => q < 10), ctx.save.get<string[]>('learned', []), () => this.pause());
     this.lid = this.s.box(0, 0, W * 2, H * 2, PAPER, L.big - 2); this.eye.behind(world.hero);
   }
+  stop(): void { this.ear.stop(); }
   start(): void { this.ready = true; this.ctx.input.capture(true); this.hud.teach('try-move'); this.hud.teach('try-look'); }
   save(): void { this.ctx.save.set('deeds', this.world.keep()); }
 
   // ───────── Sheets ─────────
   private halt(): void { this.open = true; this.hud.quiet(); this.ctx.input.controls('none'); this.ctx.input.capture(false); this.caught = false; }
   private go = (): void => { this.open = false; this.ctx.platform.mayLeave(false); this.ctx.input.controls(BUTTONS); this.ctx.input.capture(true); this.wish = still(); this.rollFor = 0; this.world.free(); this.save(); };
-  private changed = (): void => { hear(this.ctx, 'gear'); this.hud.weighed(); for (const n of this.world.take()) this.tell(n); };
+  private changed = (sound = 'gear'): void => { hear(this.ctx, sound); this.hud.weighed(); for (const n of this.world.take()) this.tell(n); };
   private doings(): menu.Doings { return { resume: this.go, changed: this.changed, leave: () => { this.save(); this.ctx.platform.mayLeave(false); this.ctx.goto('title'); } }; }
   pause(): void { if (this.open || !this.ready || this.world.dead) return; this.halt(); this.save(); this.ctx.platform.mayLeave(true); menu.pause(this.s, this.world, this.t, this.doings()); }
 
@@ -96,6 +98,7 @@ export class Play {
     }
     const held = this.target && this.target.stance !== 'dead' ? this.target : null, { input } = this.ctx;
     this.eye.update(dt, h, w.ground, held, this.open ? { x: 0, y: 0 } : input.look, input.device === 'touch', held ? this.scene.high(held) : 0);
+    this.ear.update(dt, this.open);
     this.scene.update(this.open ? 0 : dt, this.eye.look, this.eye.room, held, w.deeds.worn);
     this.hud.burden = gear.burden(w.deeds); const grade = menu.gradeOf(w.deeds);
     if (this.hud.graded(grade) && grade >= 2) this.hud.teach('try-lay');
@@ -123,52 +126,49 @@ export class Play {
   }
 
   // ───────── What happens ─────────
-  private sound(name: string, at?: Spot, volume = 1, rate = 1): void { const h = this.world.hero, d = at ? Math.hypot(at.x - h.x, at.z - h.z) : 0, v = volume * Math.max(0, 1 - d / 30); if (v > 0.03) hear(this.ctx, name, { volume: v, rate }); }
   private tell(n: News): void {
+    this.ear.tell(n);
     const w = this.world, h = w.hero, s = this.scene, u = this.hud, say = (k: string, v: string | number = ''): string => this.s.say(k, v), name = (id: string): string => menu.named(this.s, this.t, id);
     const chest = (b: Body): Spot => ({ x: b.x, y: b.y + b.tall * 0.55, z: b.z }), feet = (b: Body, ahead = 0): Spot => ({ x: b.x + Math.sin(b.face / DEG) * ahead, y: b.y + 0.1, z: b.z + Math.cos(b.face / DEG) * ahead });
     switch (n.t) {
-      case 'step': this.sound('step-stone', undefined, h.running ? 0.55 : 0.35); break;
-      case 'roll': this.sound(h.load >= 2 ? 'roll-heavy' : 'roll'); s.burst('dust', feet(h), h.load >= 2 ? 5 : 3, 0.8, 0.45); u.learned('try-roll'); break;
-      case 'tired': this.sound('spent'); break;
-      case 'drank': this.sound('drink'); u.learned('try-drink'); s.burst('lead', chest(h), 6, 1, 0.5, 0.6); break;
-      case 'empty': this.sound('empty'); break;
+      case 'roll': s.burst('dust', feet(h), h.load >= 2 ? 5 : 3, 0.8, 0.45); u.learned('try-roll'); break;
+      case 'drank': u.learned('try-drink'); s.burst('lead', chest(h), 6, 1, 0.5, 0.6); break;
       case 'swing': {
-        const c = cutOf(n.who), force = c?.force ?? 1, ring = c?.shape === 'burst'; this.sound(force >= 2 ? 'swing-heavy' : 'swing', n.who, 0.9);
-        if (n.who === h) { if (++this.swings === 3) u.learned('try-light'); if (n.move === 'heavy') u.learned('try-heavy'); else if (this.swings === 6) u.teach('try-heavy'); }
+        const c = cutOf(n.who), force = c?.force ?? 1, ring = c?.shape === 'burst';
+        if (n.who === h) { u.learned('try-move'); u.learned('try-look'); if (++this.swings === 3) u.learned('try-light'); if (n.move === 'heavy') u.learned('try-heavy'); else if (this.swings === 6) u.teach('try-heavy'); }
         if (ring || force >= 3) s.burst('dust', feet(n.who, ring ? 0 : (c?.reach ?? 1) * 0.8), 7, 1.6, 0.6, 1.3);
         break;
       }
       case 'hit':
-        if (n.by === null) { this.sound('hurt'); break; }
-        s.flash(n.at, n.heavy ? 1.5 : 1); s.burst(n.who === h ? 'spark' : 'chip', n.at, n.heavy ? 9 : 5, n.heavy ? 4 : 2.8, 0.4); this.sound(n.who === h ? 'hurt' : n.heavy ? 'hit-heavy' : 'hit', n.at);
+        if (n.by === null) break;
+        s.flash(n.at, n.heavy ? 1.5 : 1); s.burst(n.who === h ? 'spark' : 'chip', n.at, n.heavy ? 9 : 5, n.heavy ? 4 : 2.8, 0.4);
         if (!['hurt', 'open', 'dead', 'down'].includes(n.who.stance)) s.nudge(n.who, Math.atan2(n.who.x - n.by.x, n.who.z - n.by.z) * DEG, n.who.sort === 'tethered' ? 20 : 12);
         if (n.who === h) { u.teach('try-roll'); if (h.hp < h.hpMax * 0.8) u.teach('try-guard'); }
         break;
-      case 'guarded': this.sound('block', n.at); s.burst('spark', n.at, 4, 2.4, 0.3); u.learned('try-guard'); break;
-      case 'guard-broken': this.sound('guard-break'); break;
-      case 'parried': this.sound('parry', n.at); s.flash(n.at, 2.2); s.burst('spark', n.at, 12, 5, 0.45); u.learned('try-guard'); break;
-      case 'riposte': case 'backstab': this.sound('riposte', n.at); s.flash(n.at, 2); s.burst('chip', n.at, 12, 4, 0.6); break;
+      case 'guarded': s.burst('spark', n.at, 4, 2.4, 0.3); u.learned('try-guard'); break;
+      case 'guard-broken': break;
+      case 'parried': s.flash(n.at, 2.2); s.burst('spark', n.at, 12, 5, 0.45); u.learned('try-guard'); break;
+      case 'riposte': case 'backstab': s.flash(n.at, 2); s.burst('chip', n.at, 12, 4, 0.6); break;
       case 'opened-up': s.burst('spark', chest(n.who), 8, 3, 0.5); break;
-      case 'bounced': case 'clang': if (n.at) { this.sound('hit-iron', n.at); s.burst('spark', n.at, 7, 3.4, 0.35); } break;
-      case 'shed': s.burst('lead', chest(n.who), 10, 3, 0.9, 1.4); this.sound('foe-down', n.who, 0.6); break;
+      case 'bounced': case 'clang': if (n.at) { s.burst('spark', n.at, 7, 3.4, 0.35); } break;
+      case 'shed': s.burst('lead', chest(n.who), 10, 3, 0.9, 1.4); break;
       case 'died':
-        if (n.who === h) { this.sound('death'); u.say(say('died'), RED, 3.6); this.target = null; } else { this.sound('foe-down', n.who); s.burst('dust', feet(n.who), 6, 1.4, 0.8, 1.4); }
+        if (n.who === h) { u.say(say('died'), RED, 3.6); this.target = null; } else { s.burst('dust', feet(n.who), 6, 1.4, 0.8, 1.4); }
         break;
-      case 'landed': this.sound('land', n.who); s.burst('dust', feet(n.who), 5, 1.4, 0.5); break;
-      case 'weight': u.weighed(); this.sound('souls'); s.burst('lead', chest(h), 4, 0.8, 0.5, 0.6); break;
+      case 'landed': s.burst('dust', feet(n.who), 5, 1.4, 0.5); break;
+      case 'weight': u.weighed(); s.burst('lead', chest(h), 4, 0.8, 0.5, 0.6); break;
       case 'dropped': u.weighed(); break;
       case 'lost-weight': u.tell(say('lost', n.count), 3.2); break;
-      case 'picked-up': u.weighed(); this.sound('souls'); u.say(say('regained'), AMBER, 2.4); s.burst('lead', chest(h), 12, 1.8, 0.8); this.save(); break;
-      case 'laid-down': u.weighed(); u.learned('try-lay'); this.sound('land'); u.tell(say('laid', n.count)); this.save(); break;
+      case 'picked-up': u.weighed(); u.say(say('regained'), AMBER, 2.4); s.burst('lead', chest(h), 12, 1.8, 0.8); this.save(); break;
+      case 'laid-down': u.weighed(); u.learned('try-lay'); u.tell(say('laid', n.count)); this.save(); break;
       case 'lit': u.say(say('lit'), AMBER, 2.6); this.save(); break;
       case 'rested': this.target = null; this.halt(); this.save(); menu.rest(this.s, w, this.t, this.doings()); break;
-      case 'opened': this.sound('land'); this.save(); break;
+      case 'opened': this.save(); break;
       case 'locked': { const key = w.areas.flatMap((a) => a.doors).find((d) => d.id === n.id)?.key; u.tell(key ? `${say('locked')}  ${say('key', name(key))}` : say('locked')); break; }
       case 'other-side': case 'too-light': u.tell(say(n.t)); break;
-      case 'broke': this.sound('foe-down'); s.burst('chip', feet(h), 14, 3, 0.8, 1.6); break;
+      case 'broke': s.burst('chip', feet(h), 14, 3, 0.8, 1.6); break;
       case 'found': {
-        this.sound('lock'); u.tell(say('got', name(n.item)) + (n.count > 1 ? ' × ' + n.count : ''), 3.4);
+        u.tell(say('got', name(n.item)) + (n.count > 1 ? ' × ' + n.count : ''), 3.4);
         // An empty hand takes it at once.
         const slot = gear.slotOf(n.item), both = gear.tables().weapons[w.deeds.worn.right ?? '']?.both;
         if (slot && !w.deeds.worn[slot] && !(slot === 'left' && both)) { w.deeds = gear.wear(w.deeds, slot, n.item); w.changed(); }
@@ -200,6 +200,6 @@ export function playScene(): SceneDef {
       play = new Play(ctx, new World(all, areas, deeds), texts, known); play.start();
     },
     update(_ctx, dt) { play?.update(dt); },
-    leave() { play = null; },
+    leave() { play?.stop(); play = null; },
   };
 }

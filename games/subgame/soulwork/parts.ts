@@ -26,7 +26,7 @@ export function parts(t: Tables): Parts {
     worth: (sort) => t.foes[sort].weight,
     think: (f, dt) => { field = f; return pack.step(dt, f.hero, f.foes, f); },
     forget: () => pack.reset(),
-    awake: (b) => pack.awake(b.id), phase: (b) => pack.phase(b.id), shed: (b) => (t.foes[b.sort].sheds ?? []).filter((q) => b.hp <= b.hpMax * q).length,
+    awake: (b) => pack.awake(b.id), rouse: (b) => pack.wake(b.id), phase: (b) => pack.phase(b.id), shed: (b) => (t.foes[b.sort].sheds ?? []).filter((q) => b.hp <= b.hpMax * q).length,
     heroStep: fight.heroStep, foeStep: fight.foeStep, heroFalls: fight.heroFalls, land: fight.land, fallen: fight.fallen,
     leave: gear.leave, loud: gear.loudness,
     grade: (d, more) => grade[gear.tierAt((gear.wornWeight(d) + d.weight + more) / gear.bears(d)).id],
