@@ -36,7 +36,8 @@ if (command === 'texts') {
   const problems = [];
   for (const g of await rows()) {
     if (ids.length && !ids.includes(g.id)) continue;
-    const from = join(games, g.id, 'listing.json');
+    // A game outside games/subgame (the first one, games/meteor) keeps its file in its own folder.
+    const from = [join(games, g.id, 'listing.json'), join(root, 'games', g.id, 'listing.json')].find(existsSync) ?? join(games, g.id, 'listing.json');
     if (!existsSync(from)) { problems.push(`${g.id}: no listing.json`); continue; }
     let l;
     try { l = JSON.parse(readFileSync(from, 'utf8')); } catch (e) { problems.push(`${g.id}: listing.json is not JSON (${e.message})`); continue; }
