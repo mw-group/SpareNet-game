@@ -30,6 +30,8 @@ function same(a: string, b: string): boolean {
  * back from the payment page.
  */
 export function stripePay(key: () => string, noticeSecret?: () => string, send: typeof fetch = fetch): Pay {
+  /** Ids of the monthly prices kept in the payment service, by product name and amount. */
+  const prices = new Map<string, string>();
   const call = async (method: 'GET' | 'POST', path: string, form?: Record<string, string>) => {
     const res = await send(API + path, {
       method,
@@ -57,6 +59,17 @@ export function stripePay(key: () => string, noticeSecret?: () => string, send: 
       return { id: String(data.id), url: String(data.url) };
     },
     async subscribe(o) {
+      // The subscription is of the one product kept in the payment service under this name, at exactly the amount
+      // the site shows: a price made for each page would leave a new product there with every subscriber. Looked up once.
+      const which = `${o.label}:${o.amountCents}`;
+      if (!prices.has(which)) {
+        const found = await call('GET', '/prices?active=true&type=recurring&currency=usd&limit=100&expand[]=data.product');
+        const price = found.status === 200 && Array.isArray(found.data?.data)
+          ? found.data.data.find((p: any) => p.unit_amount === o.amountCents && p.recurring?.interval === 'month' && (p.recurring?.interval_count ?? 1) === 1 && p.product?.active && p.product?.name === o.label)
+          : null;
+        if (!price?.id) throw new Error(`the payment service has no monthly price of ${o.amountCents} cents for the product ${o.label} (${found.status})`);
+        prices.set(which, String(price.id));
+      }
       const { status, data } = await call('POST', '/checkout/sessions', {
         mode: 'subscription',
         success_url: `${o.done}${o.done.includes('?') ? '&' : '?'}plus={CHECKOUT_SESSION_ID}`,
@@ -64,10 +77,7 @@ export function stripePay(key: () => string, noticeSecret?: () => string, send: 
         client_reference_id: o.ref,
         customer_email: o.email,
         'line_items[0][quantity]': '1',
-        'line_items[0][price_data][currency]': 'usd',
-        'line_items[0][price_data][unit_amount]': String(o.amountCents),
-        'line_items[0][price_data][recurring][interval]': 'month',
-        'line_items[0][price_data][product_data][name]': o.label,
+        'line_items[0][price]': prices.get(which)!,
         'metadata[ref]': o.ref,
         // The subscription itself carries whose it is: every later notice is about the subscription, not this page.
         'subscription_data[metadata][ref]': o.ref,

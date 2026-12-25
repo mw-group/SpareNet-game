@@ -961,6 +961,11 @@ test('Stripe subscriptions: the payment page, what a subscription says, which no
   const asked: { url: string; method: string; body: string }[] = [];
   const send = (async (url: string, init: RequestInit) => {
     asked.push({ url: String(url), method: String(init.method), body: String(init.body ?? '') });
+    if (String(url).includes('/prices?')) return Response.json({ data: [
+      { id: 'price_other', unit_amount: 1000, recurring: { interval: 'month', interval_count: 1 }, product: { name: 'Something else', active: true } },
+      { id: 'price_year', unit_amount: 1000, recurring: { interval: 'year', interval_count: 1 }, product: { name: 'Nendory Plus', active: true } },
+      { id: 'price_plus', unit_amount: 1000, recurring: { interval: 'month', interval_count: 1 }, product: { name: 'Nendory Plus', active: true } },
+    ] });
     if (String(url).endsWith('/checkout/sessions')) return Response.json({ id: 'cs_sub_1', url: 'https://pay.test/c/cs_sub_1' });
     if (String(url).endsWith('/checkout/sessions/cs_sub_1')) return Response.json({ id: 'cs_sub_1', mode: 'subscription', subscription: 'sub_1', client_reference_id: 'dev-player' });
     if (String(url).endsWith('/checkout/sessions/cs_once')) return Response.json({ id: 'cs_once', mode: 'payment' });
@@ -970,10 +975,17 @@ test('Stripe subscriptions: the payment page, what a subscription says, which no
     return Response.json({ error: { code: 'resource_missing' } }, { status: 404 });
   }) as typeof fetch;
   const pay = stripePay(() => 'sk_test_x', () => 'whsec_x', send);
-  const page = await pay.subscribe!({ ref: 'dev-player', amountCents: 1000, email: 'p@dev.local', label: 'Nendory Plus', done: 'http://site.test/g/a?call=ABCDEF12', back: 'http://site.test/g/a' });
+  const order = { ref: 'dev-player', amountCents: 1000, email: 'p@dev.local', label: 'Nendory Plus', done: 'http://site.test/g/a?call=ABCDEF12', back: 'http://site.test/g/a' };
+  const page = await pay.subscribe!(order);
   assert.equal(page.id, 'cs_sub_1');
-  const form = new URLSearchParams(asked[0].body);
-  assert.deepEqual([form.get('mode'), form.get('line_items[0][price_data][unit_amount]'), form.get('line_items[0][price_data][recurring][interval]'), form.get('subscription_data[metadata][ref]')], ['subscription', '1000', 'month', 'dev-player']);
+  // The monthly price of the product kept in the payment service is found once, and the page is opened for it.
+  assert.match(asked[0].url, /\/prices\?active=true&type=recurring/);
+  const form = new URLSearchParams(asked[1].body);
+  assert.deepEqual([form.get('mode'), form.get('line_items[0][price]'), form.get('line_items[0][price_data][unit_amount]'), form.get('subscription_data[metadata][ref]')], ['subscription', 'price_plus', null, 'dev-player']);
+  await pay.subscribe!(order);
+  assert.equal(asked.filter((a) => a.url.includes('/prices?')).length, 1);
+  // Another amount than the one kept there is not sold.
+  await assert.rejects(pay.subscribe!({ ...order, amountCents: 1200 }), /no monthly price of 1200 cents/);
   assert.equal(form.get('success_url'), 'http://site.test/g/a?call=ABCDEF12&plus={CHECKOUT_SESSION_ID}');
   assert.deepEqual(await pay.subscribed!('cs_sub_1'), { ref: 'dev-player', subscription: 'sub_1' });
   assert.equal(await pay.subscribed!('cs_once'), null);
