@@ -1,5 +1,6 @@
 // The game on the screen: hands, steps of the world, what every event looks and sounds like, dying, saving, fetching what lies ahead.
 
+import { skin } from '../../../engine/api/skin';
 import type { Ctx, SceneDef } from '../../../engine/api/core';
 import { aim, Eye } from './camera';
 import * as gear from './gear/gear';
@@ -22,6 +23,10 @@ interface Known { id: string; next: string[]; rests: string[] }
 
 const cutOf = (b: Body): Cut | null => (b.stance === 'act' ? ((b.fight as { mv: Cut | null } | undefined)?.mv ?? null) : null);
 
+/** The words on the round buttons of a touch screen; the hints in words.ts (t-…) call them by the same names. */
+const FLAT = { edge: 0, gloss: 0, highlight: 0 };
+const TOUCH = { controls: { alpha: 0.62, button: { color: '#1d222a', color2: '#1d222a', ...FLAT, text: { color: PALE } }, stick: { base: { color: '#1d222a', color2: '#1d222a', ...FLAT }, knob: { color: '#8d8f8e', color2: '#8d8f8e', ...FLAT } }, buttons: { light: { label: { en: 'Strike', ja: '攻撃', zh: '攻击' } }, heavy: { label: { en: 'Heavy', ja: '強攻撃', zh: '重击' } }, guard: { label: { en: 'Guard', ja: '防御', zh: '防御' } }, roll: { label: { en: 'Roll', ja: '転がる', zh: '翻滚' } }, lock: { label: { en: 'Lock', ja: '注視', zh: '盯住' } }, drink: { label: { en: 'Drink', ja: '薬', zh: '喝药' } }, use: { label: { en: 'Use', ja: '調べる', zh: '使用' } } } } };
+
 export class Play {
   world: World; scene: Scene; eye = new Eye(); s: Screen; hud: Hud; ready = false;
   /** While a sheet lies on the screen the world stands still. */
@@ -31,6 +36,7 @@ export class Play {
   private waking = false; private lid; private lidTo = 0; private moved = 0; private looked = 0; private swings = 0; private fetching = false;
 
   constructor(ctx: Ctx, world: World, t: menu.Texts, known: Known[]) {
+    skin(ctx, TOUCH);
     this.ctx = ctx; this.world = world; this.t = t; this.known = known; this.s = new Screen(ctx); this.scene = new Scene(ctx, world, cutOf);
     this.hud = new Hud(this.s, world, gear.tables().tiers.map((q) => q.upTo).filter((q) => q < 10), ctx.save.get<string[]>('learned', []), () => this.pause());
     this.lid = this.s.box(0, 0, W * 2, H * 2, '#08090b', L.big - 2); this.eye.behind(world.hero);
@@ -134,6 +140,7 @@ export class Play {
       case 'hit':
         if (n.by === null) { this.sound('hurt'); break; }
         s.flash(n.at, n.heavy ? 1.5 : 1); s.burst(n.who === h ? 'spark' : 'chip', n.at, n.heavy ? 9 : 5, n.heavy ? 4 : 2.8, 0.4); this.sound(n.who === h ? 'hurt' : n.heavy ? 'hit-heavy' : 'hit', n.at);
+        if (!['hurt', 'open', 'dead', 'down'].includes(n.who.stance)) s.nudge(n.who, Math.atan2(n.who.x - n.by.x, n.who.z - n.by.z) * DEG, n.who.sort === 'tethered' ? 20 : 12);
         if (n.who === h) { u.teach('try-roll'); if (h.hp < h.hpMax * 0.8) u.teach('try-guard'); }
         break;
       case 'guarded': this.sound('block', n.at); s.burst('spark', n.at, 4, 2.4, 0.3); u.learned('try-guard'); break;

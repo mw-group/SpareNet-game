@@ -37,9 +37,9 @@ export class Eye {
       // Near the foe the direction to it runs round quickly: there the eye turns with less haste.
       const want = Math.atan2(dx, dz) * DEG, haste = Math.min(1, d / 2.2);
       this.yaw += turn(this.yaw, want) * (1 - Math.exp(-7.5 * haste * dt));
-      // Looks a little down on both, so that the ground between them is seen; up again for what is as high as a house.
+      // Looks down on both, the more the nearer they are, so that the hero does not hide the foe; up again for what is as high as a house.
       const rise = Math.atan2(foe.y - h.y, Math.max(3, d)) * DEG;
-      this.pitch = soft(this.pitch, Math.max(-14, Math.min(34, 17 - rise * 0.75 - big * 2.1)), 4, dt);
+      this.pitch = soft(this.pitch, Math.max(-14, Math.min(38, 17 + 11 * Math.max(0, 1 - Math.max(0, d - 2) / 5) - rise * 0.75 - big * 3.4)), 4, dt);
       far = FAR + Math.min(1.1, big * 0.55) + Math.min(1.2, Math.max(0, d - 4) * 0.12);
       const reach = Math.min(0.34, 1.7 / Math.max(1, d)); mx = dx * reach; mz = dz * reach; my = (foe.y - h.y) * reach + big * 0.24;
     } else {
@@ -57,7 +57,7 @@ export class Eye {
     const a = this.yaw / DEG, p = this.pitch / DEG, cx = Math.cos(a) * this.side, cz = -Math.sin(a) * this.side;
     const head = { x: this.x, y: this.y, z: this.z };
     // A step to the right, so that the hero does not cover what lies ahead; not into a wall beside him.
-    const k = ground.ray(head, { x: head.x + cx * 1.8, y: head.y, z: head.z + cz * 1.8 }, SKIN); this.side = soft(this.side, 0.35 * Math.min(1, Math.max(0, k * 1.8 - 0.4)), 5, dt);
+    const k = ground.ray(head, { x: head.x + cx * 1.8, y: head.y, z: head.z + cz * 1.8 }, SKIN); this.side = soft(this.side, (0.35 + 0.75 * this.locked) * Math.min(1, Math.max(0, k * 1.8 - 0.4)), 5, dt);
     const from = { x: head.x + cx, y: head.y, z: head.z + cz };
     const to = { x: from.x - Math.sin(a) * Math.cos(p) * this.far, y: from.y + Math.sin(p) * this.far, z: from.z - Math.cos(a) * Math.cos(p) * this.far };
     const clear = ground.ray(from, to, SKIN) * this.far;

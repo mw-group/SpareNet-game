@@ -3,6 +3,7 @@
 
 import type { Part, Stage3D, Thing } from '../../../engine/api/stage3d';
 import type { Body } from './types';
+import { DEG } from './types';
 
 /** What the picture has to know of a blow: the times and the shape of its edge. */
 export interface Cut { hit: number; miss: number; free: number; reach: number; arc?: number; shape?: string; path?: readonly [number, number]; force?: number; grab?: boolean; dir?: number }
@@ -76,6 +77,9 @@ export class Puppet {
   set visible(v: boolean) { if (this.root.visible !== v) { this.root.visible = v; this.shadow.visible = v; } }
   /** Takes the shape of another body at once. */
   wear(b: Body): void { this.body = b; this.pose = REST; this.face = b.face; this.y = b.y; this.lift = b.lift; this.sink = 0; }
+  private nod = 0; private nodTo = 0;
+  /** Struck without being stopped: leans away from the blow for a moment. `to`: which way it is pushed. */
+  nudge(to: number, by: number): void { this.nod = by; this.nodTo = to; }
   remove(): void { this.root.remove(); this.shadow.remove(); }
 
   private target(b: Body, cut: Cut | null, busy: string): Pose {
@@ -109,7 +113,7 @@ export class Puppet {
     const P = (p: Partial<Pose>): Pose => ({ ...REST, legR: 14, legL: -22, shinL: 24, ...p });
     let from: Pose, to: Pose;
     if (c.grab) { from = P({ lean: -16, armR: [-60, 60, 0], armL: [-60, -60, 0], foreR: -10, foreL: -10 }); to = P({ lean: 26, armR: [-88, -14, 0], armL: [-88, 14, 0], foreR: -16, foreL: -16 }); }
-    else if (c.shape === 'thrust' && (c.force ?? 1) >= 3) { from = P({ up: 0.02, lean: -20, armR: [-176, 0, 0], armL: [-168, 14, 0], foreR: -30, foreL: -40, handR: 40 }); to = P({ up: -0.16, lean: 40, armR: [-66, -8, 0], armL: [-66, 14, 0], foreR: -4, foreL: -10, handR: 72, legL: -44, shinL: 44 }); }
+    else if (c.shape === 'thrust' && (c.force ?? 1) >= 3) { from = P({ up: 0.02, lean: -20, twist: 30, armR: [-158, 10, 34], armL: [-140, 50, 0], foreR: -46, foreL: -50, handR: 30 }); to = P({ up: -0.16, lean: 40, armR: [-66, -8, 0], armL: [-66, 14, 0], foreR: -4, foreL: -10, handR: 72, legL: -44, shinL: 44 }); }
     else if (c.shape === 'thrust') { from = P({ lean: -6, twist: 44, armR: [34, -30, 8], foreR: -118, handR: 84, armL: [-50, 10, 0], foreL: -50 }); to = P({ up: -0.08, lean: 22, twist: -24, armR: [-88, 18, 0], foreR: 0, handR: 88, armL: [10, -10, 0], legL: -40, shinL: 36 }); }
     else if (c.shape === 'burst' || (c.arc ?? 0) >= 170) { from = P({ up: 0.03, lean: -18, armR: [-160, 30, 0], armL: [-160, -30, 0], foreR: -20, foreL: -20 }); to = P({ up: -0.2, lean: 34, armR: [-50, 40, 0], armL: [-50, -40, 0], foreR: 0, foreL: 0, legR: -30, shinR: 50, legL: -30, shinL: 50 }); }
     else {
@@ -142,6 +146,7 @@ export class Puppet {
     if (b.stance === 'dead' && b.sort !== 'hero' && b.t > 2.2) this.sink = Math.min(1, this.sink + dt * 0.5);
     const p = this.pose, j = this.j, r = this.root;
     r.x = b.x; r.z = b.z; r.y = this.y + this.lift - this.sink * 1.2 * this.size; r.ry = this.face;
+    this.nod *= Math.exp(-14 * dt); const push = (this.nodTo - this.face) / DEG; r.rx = this.nod * Math.cos(push); r.rz = -this.nod * Math.sin(push);
     j.mid.y = 0.94 + p.up; j.mid.rx = p.tip; j.chest.rx = p.lean; j.chest.ry = p.twist; j.chest.rz = p.tilt; j.head.rx = p.head - p.lean * 0.6; j.head.ry = -p.twist * 0.7;
     for (const s of ['R', 'L'] as const) {
       const a = j['arm' + s], t = p[`arm${s}`]; a.rx = t[0]; a.ry = t[1]; a.rz = t[2];

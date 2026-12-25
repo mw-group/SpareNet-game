@@ -44,6 +44,9 @@ export class BoxFoe {
   }
   set visible(v: boolean) { if (this.root.visible !== v) { this.root.visible = v; this.shadow.visible = v; } }
   wear(b: Body): void { this.body = b; this.pose = ''; this.clock = b.id * 0.7; this.now = {}; this.face = b.face; this.y = b.y; this.lift = b.lift; this.sink = 0; }
+  private nod = 0; private nodTo = 0;
+  /** Struck without being stopped: leans away from the blow for a moment. `to`: which way it is pushed. */
+  nudge(to: number, by: number): void { this.nod = by; this.nodTo = to; }
   remove(): void { this.root.remove(); this.shadow.remove(); }
 
   private which(b: Body, m: Mood, v: number): [string, number] {
@@ -76,6 +79,7 @@ export class BoxFoe {
     if (go) { const d = ((((b.face - this.face) % 360) + 540) % 360) - 180; this.face += d * (1 - Math.exp(-22 * dt)); this.lift += (b.lift - this.lift) * (1 - Math.exp(-5 * dt)); const dy = b.y - this.y; this.y += Math.abs(dy) > 0.8 ? dy : dy * (1 - Math.exp(-18 * dt)); }
     if (b.stance === 'dead' && b.t > 2.6) this.sink = Math.min(1, this.sink + dt * 0.5);
     this.root.x = b.x; this.root.z = b.z; this.root.y = this.y + this.lift - this.sink * b.tall * 0.7; this.root.ry = this.face;
+    this.nod *= Math.exp(-14 * dt); const push = (this.nodTo - this.face) / DEG; this.root.rx = this.nod * Math.cos(push); this.root.rz = -this.nod * Math.sin(push);
     // What comes down from above shows its place on the ground, larger and larger.
     const mv = cut as (Cut & { aloft?: readonly [number, number] }) | null, up = b.stance === 'act' && mv?.aloft && b.t < mv.hit + 0.05 ? Math.max(0, Math.min(1, b.t / mv.hit)) : -1;
     const wide = up >= 0 && mv ? b.r + (mv.reach - b.r) * up : b.r * 1.3, q = this.shadow; q.x = b.x; q.z = b.z; q.y = this.y + 0.03; q.scale(wide, 1, wide);

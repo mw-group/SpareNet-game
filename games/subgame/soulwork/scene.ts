@@ -5,6 +5,7 @@ import type { Ctx } from '../../../engine/api/core';
 import { stage3d, type Lamp, type Part, type Stage3D, type Thing } from '../../../engine/api/stage3d';
 import type { Look } from './camera';
 import { BoxFoe } from './boxfoe';
+import { Swish } from './fight/swish';
 import { BOXES } from './foes/boxes';
 import { Puppet, type Cut } from './puppet';
 import type { Area, Body, Floor, Spot, Wall } from './types';
@@ -45,14 +46,14 @@ export class Scene {
   readonly stage: Stage3D; private world: World; private built = new Set<string>();
   private boards: { it: Thing; floor: Floor }[] = []; private doors: Shown[] = []; private items: Shown[] = []; private lamps: Shown[] = []; private mists: Shown[] = []; private lifts: Shown[] = [];
   private bodies = new Map<number, Puppet | BoxFoe>(); private spare: (Puppet | BoxFoe)[] = []; private hero: Puppet; private heap: Thing; private lock: Thing; private sparks: Spark[] = []; private pool: Record<string, Spark[]> = {}; private marks = new Map<number, Thing>();
-  private time = 0; private cut: (b: Body) => Cut | null;
+  private time = 0; private swish: Swish; private cut: (b: Body) => Cut | null;
 
   constructor(ctx: Ctx, world: World, cut: (b: Body) => Cut | null) {
     this.world = world; this.cut = cut;
     const s = this.stage = stage3d(ctx, { sky: SKY, fog: FOG, light: { dir: [0.45, -1, 0.35], sun: 0.55, ambient: 0.62 } });
     s.model('lamp', [{ kind: 'cylinder', radius: 0.06, height: 1.7, at: [0, 0.85, 0], color: '#3a3632' }, { kind: 'cylinder', radius: 0.4, top: 0.3, height: 0.12, at: [0, 0.06, 0], color: '#3f3c3a' }, { kind: 'cylinder', radius: 0.05, top: 0.3, height: 0.16, at: [0, 1.74, 0], color: '#4a443c' }]);
     s.model('flame', [{ kind: 'sphere', radius: 0.17, scale: [1, 1.5, 1], at: [0, 1.98, 0], color: '#ffd89a', bright: true }], 'shine');
-    s.model('glow', [{ kind: 'sphere', radius: 1, detail: 10, color: '#4a2f16' }], 'glow');
+    s.model('glow', [{ kind: 'sphere', radius: 0.34, detail: 10, color: '#40280f' }, { kind: 'sphere', radius: 0.52, detail: 10, color: '#22150a' }, { kind: 'sphere', radius: 0.75, detail: 12, color: '#150d06' }, { kind: 'sphere', radius: 1.05, detail: 12, color: '#0d0804' }], 'glow');
     s.model('mist', [{ kind: 'box', size: [1, 1, 0.25], at: [0, 0.5, 0], color: '#c4ccd6b8', bright: true }], 'clear');
     s.model('heap', [{ kind: 'box', size: [0.34, 0.2, 0.28], at: [0, 0.1, 0], color: '#5b6170', bevel: 0.05 }, { kind: 'box', size: [0.24, 0.18, 0.22], at: [0.05, 0.29, 0.02], turn: [0, 30, 0], color: '#697082', bevel: 0.05 }, { kind: 'sphere', radius: 0.1, at: [0.02, 0.5, 0], color: WARM, bright: true }], 'shine');
     s.model('item', [{ kind: 'box', size: [0.2, 0.2, 0.2], at: [0, 0.3, 0], turn: [35, 45, 0], color: '#ffe2b0', bright: true }], 'shine');
@@ -62,9 +63,10 @@ export class Scene {
     s.model('plate', [{ kind: 'box', size: [2.4, 0.16, 2.4], at: [0, -0.08, 0], color: '#737a84', bevel: 0.03 }, { kind: 'box', size: [0.1, 1.1, 0.1], at: [-1.1, 0.55, 1.1], color: '#50555c' }, { kind: 'box', size: [0.1, 1.1, 0.1], at: [1.1, 0.55, 1.1], color: '#50555c' }]);
     s.model('mark', [{ kind: 'sphere', radius: 0.07, color: '#fff3dc', bright: true }], 'shine');
     s.model('spark', [{ kind: 'sphere', radius: 0.1, detail: 4, color: '#ffd9a0' }], 'glow'); s.model('chip', [{ kind: 'box', size: [0.09, 0.09, 0.09], color: '#8d939c' }]);
-    s.model('flash', [{ kind: 'sphere', radius: 0.3, detail: 6, color: '#fff0cc' }], 'glow'); s.model('dust', [{ kind: 'sphere', radius: 0.22, detail: 5, color: '#9aa0a848' }], 'clear'); s.model('lead', [{ kind: 'sphere', radius: 0.09, detail: 5, color: WARM, bright: true }], 'shine');
+    s.model('flash', [{ kind: 'sphere', radius: 0.3, detail: 6, color: '#fff0cc' }], 'glow'); s.model('dust', [{ kind: 'sphere', radius: 0.13, detail: 5, color: '#a4a9b02c' }], 'clear'); s.model('lead', [{ kind: 'sphere', radius: 0.09, detail: 5, color: WARM, bright: true }], 'shine');
     this.heap = s.add('heap', { visible: false }); this.lock = s.add('mark', { visible: false, face: 'viewer' });
     this.hero = new Puppet(s, 'hero', world.hero.tall); this.hero.wear(world.hero);
+    this.swish = new Swish(s);
     this.build();
   }
 
@@ -104,8 +106,9 @@ export class Scene {
     s.t = 0; s.long = long; s.x = x; s.y = y; s.z = z; s.size = size; s.vx = s.vy = s.vz = s.grow = 0; s.it.visible = true; (s as Spark & { model: string }).model = model; this.sparks.push(s); return s;
   }
   burst(model: 'spark' | 'chip' | 'dust' | 'lead', at: Spot, count: number, speed: number, long: number, size = 1): void {
-    for (let i = 0; i < count && this.sparks.length < 70; i++) { const s = this.one(model, at.x, at.y, at.z, long * (0.6 + Math.random() * 0.5), size * (0.6 + Math.random() * 0.6)), a = Math.random() * 6.283, v = speed * (0.4 + Math.random() * 0.8); s.vx = Math.sin(a) * v; s.vz = Math.cos(a) * v; s.vy = model === 'dust' ? 0.5 : speed * (0.3 + Math.random() * 0.9); if (model === 'dust') s.grow = 2; }
+    for (let i = 0; i < count && this.sparks.length < 70; i++) { const s = this.one(model, at.x, at.y, at.z, long * (0.6 + Math.random() * 0.5), size * (0.6 + Math.random() * 0.6)), a = Math.random() * 6.283, v = speed * (0.4 + Math.random() * 0.8); s.vx = Math.sin(a) * v; s.vz = Math.cos(a) * v; s.vy = model === 'dust' ? 0.5 : speed * (0.3 + Math.random() * 0.9); if (model === 'dust') s.grow = 1.4; }
   }
+  nudge(b: Body, to: number, by: number): void { (b === this.world.hero ? this.hero : this.bodies.get(b.id))?.nudge(to, by); }
   flash(at: Spot, size: number): void { this.one('flash', at.x, at.y, at.z, 0.16, size); }
 
   // ───────── Every frame ─────────
@@ -135,6 +138,7 @@ export class Scene {
       if (!(f.stance === 'dead' && f.t > 4)) p.visible = true;
       if (p instanceof BoxFoe) p.update(dt, this.cut(f), { phase: w.parts.phase(f), awake: w.parts.awake(f), pose: w.place(f)?.pose, shed: w.parts.shed(f) }); else p.update(dt, this.cut(f), f.stance === 'act' ? 'swing' : '');
     }
+    this.swish.update(dt, [w.hero, ...w.foes], this.cut);
     on(this.lock, !!target); if (target) { this.lock.x = target.x; this.lock.y = target.y + target.lift + target.tall * 0.62; this.lock.z = target.z; }
     this.sparks = this.sparks.filter((q) => {
       q.t += dt; const k = q.t / q.long; if (k >= 1) { q.it.visible = false; this.pool[(q as Spark & { model: string }).model].push(q); return false; }

@@ -158,6 +158,7 @@ export class World implements Field {
   // ───────── One step ─────────
   step(wish: Wish): void {
     const h = this.hero, dt = STEP; this.now += dt; this.deeds.time += dt;
+    if (h.stance === 'dead') h.stop = 0;
     if (this.lookT-- <= 0) { this.lookT = 12; this.look(); }
     const orders = this.parts.think(this, dt);
     h.vx = h.vy === 0 && h.way === 'ground' ? 0 : h.vx; if (h.way === 'ground') h.vz = 0;
