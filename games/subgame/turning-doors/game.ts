@@ -55,7 +55,7 @@ class Night extends Scene {
   }
   private look2(room: number): void { if (!this.choose || this.aim === room) return; this.aim = room; this.marks(); }
   private press2(room: number): void {
-    if (!this.choose) return; const p = this.ctx.input.pointer, s = this.r.state; if (!moves(this.n, s).some((m) => m.to === room)) { hear(this.ctx, 'nope', { volume: 0.4 }); this.tip(room === s.at[1 - s.turn] ? 'theirs' : 'notIn'); return; }
+    if (!this.choose) return; const p = this.ctx.input.pointer, s = this.r.state; if (!moves(this.n, s).some((m) => m.to === room)) { hear(this.ctx, 'nope', { volume: 0.4 }); this.tip(room === s.at[1 - s.turn] ? 'theirs' : 'notIn'); const lit = this.tiles.filter((t) => t.visible), z = lit.map((t) => t.scaleX); void this.run(0.6, (k) => lit.forEach((t, i) => { if (t.alive) t.scaleX = t.scaleY = z[i] * (1 + 0.14 * Math.sin(k * Math.PI)); })); return; }
     this.aim = room; this.marks(); if (p.pressed || p.down) { this.held = room; hear(this.ctx, 'move', { volume: 0.3 }); } else this.commit(room);
   }
   private commit(room: number): void { const m = moves(this.n, this.r.state).find((v) => v.to === room), f = this.choose; if (!m || !f) return; this.choose = null; this.steer = false; this.held = -1; this.aim = -1; this.marks(); f(m); }
@@ -94,7 +94,9 @@ class Night extends Scene {
   /** Where a hand shows the way on the very first night. */
   private show(): void { const { r } = this; this.demo?.kill(); this.demo = null; if (r.n !== 0 || r.mode !== 'match' || r.round > 2 || this.kept.lost[0] || r.half || this.ctx.input.device !== 'touch' && this.ctx.input.device !== 'keys') return; const all = moves(this.n, r.state).filter((m) => m.by !== 'stay'), good = think(this.n, r.state, 4, () => 0), m = all.find((v) => v.to === good.to) ?? all[0], [x, y] = this.mid(m.to), a = this.demo = this.pic(this.art.get('hand'), x + 14, y - 24, L.air, { width: 62, height: 72 }); let t = 0; this.each((dt) => { t += dt; a.y = y - 24 + Math.sin(t * 2.4) * 7; }, () => a.alive); }
   async loop(): Promise<void> {
-    const { r, art } = this; for (const n of ['house-' + (r.house ? 'x' + this.h.w : r.n + 1)]) while (!art.part(n, 12)) await this.wait(0); this.warm(() => Array.from({ length: 32 }, (_, k) => 'leaf-' + k)); this.build(); this.column(); if (this.butler && !this.butler.done) { this.tip(this.word('thinks', this.line(PEOPLE[14].name)), 14); while (!this.butler.work(9)) await this.wait(0); this.hint.clear(); }
+    const { r, art } = this, floor = 'house-' + (r.house ? 'x' + this.h.w : r.n + 1);
+    // On a slow machine the floor takes seconds to paint: meanwhile it is said what happens, and the pudding waits in the middle.
+    if (!art.has(floor)) { let t = 0; this.pud.x = MID; this.pud.scaleX = this.pud.scaleY = 2.4; this.tip(this.word('builds')); while (!art.part(floor, 30)) { await this.wait(0); t += 0.05; this.pud.y = 14 * Math.abs(Math.sin(t)); } this.pud.scaleX = this.pud.scaleY = 1; this.hint.clear(); } this.warm(() => Array.from({ length: 32 }, (_, k) => 'leaf-' + k)); this.build(); this.column(); if (this.butler && !this.butler.done) { this.tip(this.word('thinks', this.line(PEOPLE[14].name)), 14); while (!this.butler.work(9)) await this.wait(0); this.hint.clear(); }
     if (r.round === 1 && r.state.turn === 0) { if (r.mode === 'duo') { await this.pass(); } else if (r.half === 0 && (r.n || this.kept.won[0])) { this.tip(this.line(PEOPLE[r.who].hello), r.who); this.hinted = 1; hear(this.ctx, 'talk', { volume: 0.4 }); await this.wait(1.5); } else if (r.half === 0) { this.tip('t1'); this.kept.told.push('t1'); this.hinted = 2; await this.wait(1.1); } }
     for (;;) {
       const s = r.state, i = s.turn; if (r.mode === 'duo') { this.column(); this.rings.forEach((a, k) => a.setImage(art.get(k === i ? 'me' : 'him'))); } let m: Move;
