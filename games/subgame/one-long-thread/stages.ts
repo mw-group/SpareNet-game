@@ -43,12 +43,12 @@ export const STAGES: Stage[] = [
   st(24, 14, [[9, 7], [11, 7], [4, 8]], 186, 72, { high: [[0, 8, 11, 6], [15, 0, 9, 6]] }),
   st(24, 14, [[10, 5], [6, 5], [5, 5], [4, 6]], 190, 75, { balls: true, hot: [7] }),
   st(24, 14, [[9, 7], [7, 8], [11, 7], [3, 8]], 194, 78, { short: 10, reels: [[3, 3], [21, 11], [21, 3], [3, 11]], holes: [[12, 1.2], [12, 12.8]] }),
-  st(24, 14, [[10, 4], [9, 5], [8, 4], [2, 4], [4, 5]], 198, 81, { fray: true, hot: [7] }),
-  st(24, 14, [[0, 5]], 202, 84, { boss: 3 })
+  st(24, 14, [[10, 2], [9, 2], [8, 3], [2, 3], [4, 4]], 198, 81, { fray: true, hot: [7] }),
+  st(24, 14, [[0, 4]], 202, 84, { boss: 3 })
 ];
 /** Stitches the bosses need: whale; head and tail each; each glove; the three borders are counted by their length. */
 export const BOSS = [{ need: 40 }, { need: 39 }, { need: 62 }, { need: 0 }];
-export const RINGS: [number, number][] = [[24, 14], [20, 12], [16, 10]];
+export const RINGS: [number, number][] = [[24, 14], [18, 11], [12, 8]];
 
 /** The needle work one can buy with thread ends. */
 export type Tool = 'long' | 'wax' | 'quick' | 'thimble' | 'pins' | 'long2' | 'knob' | 'back' | 'double' | 'gold';
