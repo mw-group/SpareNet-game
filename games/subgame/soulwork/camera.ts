@@ -25,14 +25,16 @@ export class Eye {
   /** At once behind the hero. */
   behind(h: Body): void { this.yaw = h.face; this.pitch = 12; this.x = h.x; this.y = h.y + HEAD; this.z = h.z; this.room = this.far = FAR; this.locked = 0; this.mx = this.my = this.mz = 0; }
 
-  /** `high`: how far up a jump has carried the foe; the eye looks up with it. */
-  update(dt: number, h: Body, ground: Ground, foe: Body | null, look: { x: number; y: number }, touch: boolean, high = 0): void {
+  private rise = 0;
+  /** `air`: how high something large floats before him that he has not locked on: the eye steps back and looks up a little by itself. `high`: how far up a jump has carried the foe; the eye looks up with it. */
+  update(dt: number, h: Body, ground: Ground, foe: Body | null, look: { x: number; y: number }, touch: boolean, high = 0, air = 0): void {
     if (look.x || look.y) this.idle = 0; else this.idle += dt;
     // The point it hangs on follows at once sideways and softly in height, so that steps and ledges stay calm.
     const up = h.y + HEAD * (h.way === 'still' ? 0.8 : 1);
     this.x = soft(this.x, h.x, 14, dt); this.z = soft(this.z, h.z, 14, dt); this.y = soft(this.y, up, Math.abs(up - this.y) > 2 ? 16 : 8, dt);
     this.locked = soft(this.locked, foe ? 1 : 0, foe ? 5 : 3, dt);
-    let far = FAR, mx = 0, my = 0, mz = 0;
+    this.rise = soft(this.rise, foe ? 0 : Math.min(1, air), 1.6, dt);
+    let far = FAR + this.rise * 1.7, mx = 0, my = 0, mz = 0;
     if (foe) {
       const dx = foe.x - h.x, dz = foe.z - h.z, d = Math.hypot(dx, dz), big = Math.max(0, foe.tall - 1.8);
       // Near the foe the direction to it runs round quickly: there the eye turns with less haste.
@@ -40,7 +42,7 @@ export class Eye {
       this.yaw += turn(this.yaw, want) * (1 - Math.exp(-7.5 * haste * dt));
       // Looks down on both, the more the nearer they are, so that the hero does not hide the foe; up again for what is as high as a house.
       const rise = Math.atan2(foe.y - h.y, Math.max(3, d)) * DEG;
-      this.pitch = soft(this.pitch, Math.max(-14, Math.min(38, 17 + 11 * Math.max(0, 1 - Math.max(0, d - 2) / 5) - rise * 0.75 - big * 3.4 - Math.min(3, high) * 6)), high > 0.4 ? 7 : 3.5, dt);
+      this.pitch = soft(this.pitch, Math.max(-14, Math.min(42, 23 + 7 * Math.max(0, 1 - Math.max(0, d - 2) / 5) - rise * 0.75 - big * 3.4 - Math.min(3, high) * 6)), high > 0.4 ? 7 : 3.5, dt);
       far = FAR + Math.min(1.1, big * 0.55) + Math.min(1.2, Math.max(0, d - 4) * 0.12) + Math.min(3, high) * 0.4;
       const reach = Math.min(0.34, 1.7 / Math.max(1, d)); mx = dx * reach; mz = dz * reach; my = (foe.y - h.y) * reach + big * 0.24;
     } else {
@@ -59,10 +61,10 @@ export class Eye {
     // A low wall between the eye and his legs: look over it from higher up. Judged by where the eye would stand without that, so it does not swing.
     const legs = this.pitch > -4 && this.room > this.far * 0.9 && ground.ray({ x: this.x, y: h.y + 0.45, z: this.z }, { x: this.x - Math.sin(a) * back, y: this.y + Math.sin(low) * this.far, z: this.z - Math.cos(a) * back }, 0) < 0.98;
     this.over = soft(this.over, legs ? 17 : 0, legs ? 3 : 1.5, dt);
-    const p = Math.min(HIGHEST, this.pitch + this.over) / DEG, cx = Math.cos(a) * this.side, cz = -Math.sin(a) * this.side;
+    const p = Math.min(HIGHEST, this.pitch + this.over - this.rise * 13) / DEG, cx = Math.cos(a) * this.side, cz = -Math.sin(a) * this.side;
     const head = { x: this.x, y: this.y, z: this.z };
     // A step to the right, so that the hero does not cover what lies ahead; not into a wall beside him.
-    const k = ground.ray(head, { x: head.x + cx * 1.8, y: head.y, z: head.z + cz * 1.8 }, SKIN); this.side = soft(this.side, (0.35 + 0.75 * this.locked) * Math.min(1, Math.max(0, k * 1.8 - 0.4)), 5, dt);
+    const k = ground.ray(head, { x: head.x + cx * 1.8, y: head.y, z: head.z + cz * 1.8 }, SKIN); this.side = soft(this.side, (0.35 + 0.95 * this.locked) * Math.min(1, Math.max(0, k * 1.8 - 0.4)), 5, dt);
     const from = { x: head.x + cx, y: head.y, z: head.z + cz };
     const to = { x: from.x - Math.sin(a) * Math.cos(p) * this.far, y: from.y + Math.sin(p) * this.far, z: from.z - Math.cos(a) * Math.cos(p) * this.far };
     const clear = ground.ray(from, to, SKIN) * this.far;

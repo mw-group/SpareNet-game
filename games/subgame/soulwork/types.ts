@@ -94,6 +94,8 @@ export interface Body {
   way: Way;
   /** Seconds in this way. */
   wayT: number;
+  /** Climbing over the top of a ladder: seconds into it. */
+  over?: number;
   /** The move it is in: a name, '' for none. */
   move: string;
   /** What became of this move so far. */

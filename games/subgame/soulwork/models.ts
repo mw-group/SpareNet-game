@@ -2,14 +2,16 @@
 // The files are joined by art/join.mjs: one body with all its clips. They are fetched when the play begins, not with the title.
 
 import type { Kit } from './dress';
+import { PICTURES } from './far';
 
 /** Files under assets/models. */
 export const MODELS: Record<string, string> = {
   hero: 'models/hero.glb', leadback: 'models/leadback.glb', swallower: 'models/swallower.glb', 'held-lid': 'models/lid.glb',
-  ...Object.fromEntries('arch arch-far lamp lamp-far pier pier-far road steps steps-far crates crates-far gallery gallery-far hoist hoist-far scale scale-far scale-small scale-small-far wall-mid-a wall-mid-a-far wall-mid-b wall-mid-b-far wall-top wall-top-far earth earth-far earth-top earth-top-far cliff cliff-far cliff-top cliff-top-far low low-far corner corner-far pillar pillar-far door door-far'.split(' ').map((n) => ['p-' + n, `parts/${n}.glb`])),
+  ...Object.fromEntries('arch arch-far lamp lamp-far pier pier-far road steps steps-far crates crates-far gallery gallery-far hoist hoist-far scale scale-far scale-small scale-small-far wall-mid-a wall-mid-a-far wall-mid-b wall-mid-b-far wall-top wall-top-far earth earth-far earth-top earth-top-far cliff cliff-far cliff-b cliff-b-far cliff-top cliff-top-far low low-far corner corner-far pillar pillar-far door door-far'.split(' ').map((n) => ['p-' + n, `parts/${n}.glb`])),
 };
 /** The pictures the painted parts share, one for each set (art/parts.mjs). */
-export const IMAGES: Record<string, string> = { gate: 'sheets/gate.jpg', things: 'sheets/things.jpg', walls: 'sheets/walls.jpg', lit: 'sheets/lit.png', halo: 'sheets/halo.png', stone: 'sheets/stone.jpg', earth: 'sheets/earth.jpg', rock: 'sheets/rock.jpg', planks: 'sheets/planks.jpg' };
+export const IMAGES: Record<string, string> = { gate: 'sheets/gate.jpg', things: 'sheets/things.jpg', walls: 'sheets/walls.jpg', lit: 'sheets/lit.png', halo: 'sheets/halo.png', stone: 'sheets/stone.jpg', earth: 'sheets/earth.jpg', rock: 'sheets/rock.jpg', planks: 'sheets/planks.jpg',
+  ...Object.fromEntries(PICTURES.map((n) => [n, `far/${n.slice(4)}.png`])) };
 export const LATER = [...Object.keys(MODELS), ...Object.keys(IMAGES)];
 export interface Shape {
   model: string;
@@ -37,16 +39,16 @@ export const FIGURES: Record<string, Shape> = {
 
 /** Painted parts of the land by area (dress.ts), and the picture they are painted on. An area without them stays blocks. */
 export const KITS: Record<string, Kit> = { gate: {
-  crates: 'p-crates', props: { crane: 'p-hoist' }, steps: 'p-steps', pier: 'p-corner', pillar: 'p-pillar', roads: [],
+  crates: 'p-crates', props: { crane: 'p-hoist' }, steps: 'p-steps', pier: 'p-corner', pillar: 'p-pillar', roads: [], pale: [[33.4, -132], [33.4, -124.2]],
   walls: {
     wall: { mid: ['p-wall-mid-a', 'p-wall-mid-b'], top: 'p-wall-top', high: 4, deep: 0.6, pier: true },
-    earth: { mid: ['p-earth'], top: 'p-earth-top', high: 2.5, front: 0.12, deep: 0.8 }, cliff: { mid: ['p-cliff'], top: 'p-cliff-top', high: 3, front: 0.4, back: 0.36, deep: 0.8 },
+    earth: { mid: ['p-earth'], top: 'p-earth-top', high: 2.5, front: 0.12, deep: 0.8 }, cliff: { mid: ['p-cliff', 'p-cliff-b'], top: 'p-cliff-top', high: 3, front: 0.4, back: 0.36, deep: 0.8 },
     low: { mid: [], top: 'p-low', high: 1.1, deep: 0.5, tall: 2.1 },
   },
 } };
 export const SHEETS: Record<string, string> = { gate: 'gate' };
 /** Parts that are painted on another picture than the rest of their area. */
-const OTHER: Record<string, string> = Object.fromEntries(Object.entries({ things: 'crates gallery hoist scale scale-small', walls: 'wall-mid-a wall-mid-b wall-top earth earth-top cliff cliff-top low corner pillar door' }).flatMap(([pic, names]) => names.split(' ').map((n) => ['p-' + n, pic])));
+const OTHER: Record<string, string> = Object.fromEntries(Object.entries({ things: 'crates gallery hoist scale scale-small', walls: 'wall-mid-a wall-mid-b wall-top earth earth-top cliff cliff-b cliff-top low corner pillar door' }).flatMap(([pic, names]) => names.split(' ').map((n) => ['p-' + n, pic])));
 export const sheetOf = (area: string, part: string): string => OTHER[part] ?? SHEETS[area];
 
 /** What floors and plain blocks are painted with, by their look: a picture that goes on without a seam, TILE metres wide. */

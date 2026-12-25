@@ -15,6 +15,8 @@ export interface Kit {
   walls: Record<string, { mid: string[]; top: string; high: number; front?: number; back?: number; deep: number; pier?: boolean; tall?: number }>;
   /** What stands for a heap of crates (look `crate`): 2.6 wide, 1.5 high, 1.6 deep. */
   crates?: string;
+  /** Rock walls with their middle here are a third lighter in the shade: one walks close along them, dark clothes before dark rock. */
+  pale?: [x: number, z: number][];
   /** Names in the map (Area.props) that stand for a part. */
   props?: Record<string, string>;
   /** Only inside this piece of the land, x0 z0 x1 z1. Default everywhere. */
@@ -43,9 +45,18 @@ function box(f: Floor): { x0: number; z0: number; x1: number; z1: number } | nul
   return f.p.every(([x, z]) => (x === x0 || x === x1) && (z === z0 || z === z1)) ? { x0, z0, x1, z1 } : null;
 }
 
+/** Where the light comes from, and how strong the sun and the shade are: the stage lights everything with the same numbers. */
+export const LIGHT = { dir: [0.8, -0.55, 0.3] as [number, number, number], sun: 0.8, ambient: 0.46 }, ROCK = 0.36, UNDER = '#a6a39e';
+/** Rock and earth are lit as one face, by the way they look: their many small planes would else shine like cut glass. */
+function shadeOf(nx: number, nz: number, more = 1): string {
+  const [x, y, z] = LIGHT.dir, k = ROCK * more + LIGHT.sun * Math.max(0, -(nx * x + nz * z) / Math.hypot(x, y, z)), v = Math.round(255 * Math.min(1, k)).toString(16).padStart(2, '0'); return `#${v}${v}${v}`;
+}
+
 export function dress(a: Area, kit: Kit): Dressed {
   const out: Dressed = { parts: [], gone: new Set(), lower: new Map() }, o = kit.only, inside = (x: number, z: number): boolean => !o || (x >= o[0] && x <= o[2] && z >= o[1] && z <= o[3]);
-  const put = (name: string, x: number, y: number, z: number, turn: number, scale: [number, number, number]): void => { out.parts.push({ x, z, part: { kind: 'glb', name, at: [x, y, z], turn: [0, turn, 0], scale, bright: true } }); };
+  /** Under a roof or an upper floor it is dark. */
+  const under = (x: number, y: number, z: number): boolean => a.floors.some((f) => { const h = f.p.reduce((n, c) => n + c[2], 0) / f.p.length; return h > y + 2.5 && h < y + 14 && over(f, x, z); });
+  const put = (name: string, x: number, y: number, z: number, turn: number, scale: [number, number, number], shade?: string): void => { out.parts.push({ x, z, part: { kind: 'glb', name, at: [x, y, z], turn: [0, turn, 0], scale, ...(shade ? { bright: true, color: shade } : under(x, y, z) ? { color: UNDER } : {}) } }); };
 
   for (const f of a.floors) {
     const b = f.bears === undefined ? box(f) : null; if (!b || !inside((b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2)) continue;
@@ -95,6 +106,7 @@ export function dress(a: Area, kit: Kit): Dressed {
   for (const w of a.walls) {
     const s = kit.walls[w.look], [e0, e1] = w.look === 'low' ? round(w) : [0, 0], l0 = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) || 1, ux = (w.b[0] - w.a[0]) / l0, uz = (w.b[1] - w.a[1]) / l0, ax = w.a[0] - ux * e0, az = w.a[1] - uz * e0, long = l0 + e0 + e1, dx = ux * long, dz = uz * long, all = w.y1 - w.y0; if (!s || w.door || !made(s.top) || !s.mid.every(made) || !inside((w.a[0] + w.b[0]) / 2, (w.a[1] + w.b[1]) / 2)) continue;
     const n = times(long, 4); if (!n) continue; const turn = Math.atan2(-dz, dx) * DEG, wide = long / n;
+    const pale = kit.pale?.some((p) => Math.hypot(p[0] - (w.a[0] + w.b[0]) / 2, p[1] - (w.a[1] + w.b[1]) / 2) < 2) ? 1.35 : 1;
     // What has only a front looks to where there is ground at its foot; its back, seen from afar at most, is the simple form. Holding up the ground there, it needs none.
     let ways = [0], cap = s.mid.length === 0 || !roofed(w), open = false, holds = false; const nx = -dz / long, nz = dx / long;
     if (s.front) { const p = beside(w, 1), q = beside(w, -1), first = p >= q ? 0 : 180; open = Math.abs(p - q) < 1 || Math.max(p, q) <= 0; holds = Math.min(p, q) < 0; ways = holds && !open ? [first] : [first, 180 - first]; if (holds) cap = false; }
@@ -109,7 +121,7 @@ export function dress(a: Area, kit: Kit): Dressed {
     for (let i = 0; i < n; i++) for (let q = 0; q < m + (cap ? 1 : 0); q++) for (const f of ways) {
       const u = (i + 0.5) / n, name = q === m ? s.top : s.mid[(i + q) % s.mid.length], out = s.front ? (behind(f) ? 0.1 : fore) * (f ? -1 : 1) : 0;
       // Far down nobody sees more than the simple form.
-      put(m - q > 3 || behind(f) ? plain(name) : name, ax + dx * u + nx * out, w.y0 + q * 4 * k, az + dz * u + nz * out, turn + (s.front ? f : ((i + q) % 2) * 180), [wide / 4, q === m ? ck : k, s.front ? (behind(f) ? 0.17 : fold) : Math.max(0.8, w.t / s.deep)]);
+      put(behind(f) || m - q > 3 ? plain(s.mid[0] ?? name) : name, ax + dx * u + nx * out, w.y0 + q * 4 * k, az + dz * u + nz * out, turn + (s.front ? f : ((i + q) % 2) * 180), [wide / 4, q === m ? ck : k, s.front ? (behind(f) ? 0.17 : fold) : Math.max(0.8, w.t / s.deep)], s.front ? shadeOf(nx * (f ? -1 : 1), nz * (f ? -1 : 1), pale) : undefined);
     }
     // Two faces back to back are open at their ends: a pier closes them there.
     const ends = open || !!s.back; if (s.pier || ends) for (const i of [0, 1]) pier(ax + dx * i, az + dz * i, ends ? { ...w, y1: w.y1 - (cap ? 0.9 : 0.1), t: w.t * 0.7 } : w, turn);

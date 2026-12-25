@@ -10,6 +10,8 @@ const PULL = 19, FASTEST = 34;
 const EDGE = 0.55;
 /** Beyond this depth below the edge nobody gets up, and nobody waits for a floor. */
 export const ABYSS = 28;
+/** So far below the top the climb over it begins. */
+const OVER = 0.9;
 const RUNGS = 1.7, SLIDE = 4.2, LIFT = 2.4;
 
 /** What a body does that hangs on a ladder or stands on a lift. */
@@ -31,7 +33,7 @@ export class Walk {
     this.go(b, link.kind === 'ladder' ? 'climb' : 'lift'); b.vx = b.vz = 0; b.running = false;
     if (link.kind === 'ladder') b.face = link.yaw;
   }
-  private go(b: Body, way: Body['way']): void { b.way = way; b.wayT = 0; }
+  private go(b: Body, way: Body['way']): void { b.way = way; b.wayT = 0; b.over = undefined; }
 
   /** Carries out what the body wants. `climb`: 1 up the ladder, -1 down, 0 hold; `fast` lets go and slides. */
   step(b: Body, dt: number, climb = 0, fast = false): void {
@@ -87,11 +89,23 @@ export class Walk {
   private climbs(b: Body, dt: number, climb: number, fast: boolean): void {
     const r = this.ride; if (!r) { this.go(b, 'ground'); return; }
     const l = r.link, all = long(l);
+    if (b.over !== undefined) {
+      // Up with the arms first, then forward onto the ledge; docs in figure.ts (climb-off).
+      const t = b.over += dt, [x, y, z] = this.top; b.y = y - OVER * (1 - Math.min(1, t / 0.5)); const k = Math.min(1, Math.max(0, (t - 0.3) / 0.4)); b.x = l.low[0] + (x - l.low[0]) * k; b.z = l.low[2] + (z - l.low[2]) * k;
+      if (t >= 0.8) this.off(b, this.top); return;
+    }
     r.k += (climb < 0 && fast ? -SLIDE : climb * RUNGS) * dt / all; if (climb) r.up = climb > 0;
     b.y = l.low[1] + (l.high[1] - l.low[1]) * Math.min(1, Math.max(0, r.k));
     // The body hangs at the foot of the ladder, in the plane of its rungs.
     b.x += (l.low[0] - b.x) * Math.min(1, dt * 12); b.z += (l.low[2] - b.z) * Math.min(1, dt * 12);
-    if (r.k >= 1 && climb > 0) this.off(b, l.high); else if (r.k <= 0 && climb < 0) this.off(b, l.low);
+    if (climb > 0 && l.high[1] - b.y <= OVER) { b.over = 0; this.top = this.ledge(l); } else if (r.k <= 0 && climb < 0) this.off(b, l.low);
+  }
+  private top: [number, number, number] = [0, 0, 0];
+  /** Where one stands after climbing over: just inside the edge, on the way to the upper end. */
+  private ledge(l: Link): [number, number, number] {
+    const dx = l.high[0] - l.low[0], dz = l.high[2] - l.low[2], d = Math.hypot(dx, dz) || 1;
+    for (let s = 0.4; s < d; s += 0.1) { const y = this.field.ground.floorAt(l.low[0] + dx * s / d, l.low[2] + dz * s / d, l.high[1] + 0.3); if (y !== null && Math.abs(y - l.high[1]) < 0.4) { const k = Math.min(1, (s + 0.3) / d); return [l.low[0] + dx * k, l.high[1], l.low[2] + dz * k]; } }
+    return l.high;
   }
   private rides(b: Body, dt: number): void {
     const r = this.ride; if (!r) { this.go(b, 'ground'); return; }

@@ -9,7 +9,7 @@ import { Far } from './far';
 import { Swish } from './fight/swish';
 import { BOXES } from './foes/boxes';
 import { Figure } from './figure';
-import { dress } from './dress';
+import { dress, LIGHT } from './dress';
 import { FIGURES, GROUND, KITS, MODELS, SHEETS, sheetOf, TILE } from './models';
 import { Puppet, type Cut } from './puppet';
 import type { Area, Body, Floor, PersonPlace, Spot, Wall } from './types';
@@ -20,7 +20,7 @@ import type { World } from './world';
 const FLOORS: Record<string, string> = { stone: '#a8a39a', mud: '#837e77', planks: '#79736a', steps: '#afaaa1', tiles: '#9f9b92', crate: '#777065', pan: '#908b83', rock: '#928e85', wood: '#767069', earth: '#8c867d', lead: '#66645f', iron: '#6c6965', water: '#7b7a77', roof: '#5f5c58' };
 const WALLS: Record<string, string> = { wall: '#7d7972', low: '#8d8981', cliff: '#5b5852', earth: '#625c54', counter: '#6b655c', crate: '#77705f', pillar: '#8a867e', roof: '#5f5b56', rock: '#5f5c56', rail: '#4f4b46', wood: '#57524b', lead: '#4c4a48', iron: '#4a4846', door: '#4f473d' };
 /** The sky is the paper itself, and what is far away fades into it. */
-export const WARM = '#f0a040', SKY = { top: '#d8d3c8', horizon: '#e2ddd3', bottom: '#e2ddd3' }, FOG = { color: '#e2ddd3', near: 5, far: 190 };
+export const WARM = '#f0a040', SKY = { top: '#fffcf4', horizon: '#fffcf4', bottom: '#fffcf4' }, FOG = { color: '#fffcf4', near: 26, far: 330 };
 const CELL = 20;
 /** The same for the painted parts, which are light. */
 const WIDE = 32;
@@ -63,7 +63,7 @@ export class Scene {
 
   constructor(ctx: Ctx, world: World, cut: (b: Body) => Cut | null) {
     this.world = world; this.cut = cut;
-    const s = this.stage = stage3d(ctx, { sky: SKY, fog: FOG, tint: '#cfccc6', light: { dir: [0.4, -1, 0.3], sun: 0.62, ambient: 0.44 } });
+    const s = this.stage = stage3d(ctx, { sky: SKY, fog: FOG, tint: '#cfccc6', light: LIGHT });
     s.model('lamp', [{ kind: 'cylinder', radius: 0.06, height: 1.7, at: [0, 0.85, 0], color: '#3a3632' }, { kind: 'cylinder', radius: 0.4, top: 0.3, height: 0.12, at: [0, 0.06, 0], color: '#3f3c3a' }, { kind: 'cylinder', radius: 0.05, top: 0.3, height: 0.16, at: [0, 1.74, 0], color: '#4a443c' }]);
     s.model('flame', [{ kind: 'sphere', radius: 0.17, scale: [1, 1.5, 1], at: [0, 1.98, 0], color: '#ffc05a', bright: true }], 'shine');
     s.model('glow', [{ kind: 'sphere', radius: 0.34, detail: 10, color: '#f0a04040', bright: true }, { kind: 'sphere', radius: 0.6, detail: 12, color: '#f0a04022', bright: true }, { kind: 'sphere', radius: 0.95, detail: 12, color: '#f0a04014', bright: true }], 'clear');

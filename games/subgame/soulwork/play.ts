@@ -129,7 +129,7 @@ export class Play {
       if (!this.fetching && w.wanted().length) void this.fetch(w.wanted()[0]);
     }
     const held = this.target && this.target.stance !== 'dead' ? this.target : null, { input } = this.ctx;
-    this.eye.update(dt, h, w.ground, held, this.open ? { x: 0, y: 0 } : input.look, input.device === 'touch', held ? this.scene.high(held) : 0);
+    this.eye.update(dt, h, w.ground, held, this.open ? { x: 0, y: 0 } : input.look, input.device === 'touch', held ? this.scene.high(held) : 0, w.boss && w.boss.stance !== 'dead' && w.parts.phase(w.boss) ? 1 : 0);
     this.ear.update(dt, this.open);
     this.scene.update(this.open ? 0 : dt, this.eye.look, this.eye.room, held, w.deeds.worn, dt); this.cryOut(this.open ? 0 : dt);
     this.hud.burden = gear.burden(w.deeds); const grade = menu.gradeOf(w.deeds);
@@ -168,7 +168,7 @@ export class Play {
       case 'windup': { const c = this.ctx.save.get('cries', true) && n.who !== h ? this.folk.cry(n.who.sort, n.move, w.deeds) : null; if (c) this.cries.push({ who: n.who, at: Math.max(0, (cutOf(n.who)?.hit ?? 0.5) - 0.5), text: this.s.pick(c) }); break; }
       case 'swing': {
         const c = cutOf(n.who), force = c?.force ?? 1, ring = c?.shape === 'burst';
-        if (n.who === h) { u.learned('try-move'); u.learned('try-look'); if (++this.swings === 3) u.learned('try-light'); if (n.move === 'heavy') u.learned('try-heavy'); else if (this.swings === 6) u.teach('try-heavy'); }
+        if (n.who === h) { u.learned('try-move'); u.learned('try-look'); ++this.swings; u.learned('try-light'); if (n.move === 'heavy') u.learned('try-heavy'); else if (this.swings === 6) u.teach('try-heavy'); }
         if (ring || force >= 3) s.burst('dust', feet(n.who, ring ? 0 : (c?.reach ?? 1) * 0.8), 7, 1.6, 0.6, 1.3);
         break;
       }

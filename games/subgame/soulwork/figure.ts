@@ -88,6 +88,7 @@ export class Figure {
     if (b.stance === 'dead') return { name: 'die', at: b.t };
     if (b.way === 'fall') return { name: 'fall', speed: 1 };
     // Hands and feet go with the rungs, up and down.
+    if (b.way === 'climb' && b.over !== undefined && this.man.clips.includes('climb-off')) return { name: 'climb-off', at: b.over };
     if (b.way === 'climb') return { name: 'climb', at: (((b.y / RISE) % 1) + 1) % 1 * ROUND };
     if (b.way === 'still' && this.sit >= 0) return this.sit < SIT ? { name: 'sit-down', at: this.sit } : { name: 'rest', speed: 1 };
     if (b.way === 'still') return { name: 'ready', speed: 1 };
