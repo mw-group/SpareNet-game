@@ -1,0 +1,951 @@
+{
+ "style": "An old copperplate map tinted by hand: dark brown ink lines on cream paper, all shade made of parallel engraved lines that grow thicker, never of soft gradients; flat washes of sand, ochre, brick brown, olive and grey blue that do not quite meet the lines; light from the left. Vermilion is only for the sand flag. No letters.",
+ "items": [
+  {
+   "name": "plain",
+   "file": "assets/img/plain.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "an empty sheet of old map paper, cream, faint stains, a thin pale grid of latitude lines"
+  },
+  {
+   "name": "poster",
+   "file": "assets/img/poster.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "wide engraving: on the left a huge dune with a dark steep side leans over a tiny town (tent, well, market, palms, tower, kiln); people carry a roof to the right, a camel ahead; on the right the sea with one sailing boat, the sun has a calm face"
+  },
+  {
+   "name": "chart",
+   "file": "assets/img/chart.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "an old map: a dotted sandy road winds from the left edge to a blue sea on the right, small dunes drawn above and below, a thin double frame, no names, clear places at the bends of the road"
+  },
+  {
+   "name": "cards",
+   "file": "assets/img/cards.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same old map paper with a thin double frame and nothing on it"
+  },
+  {
+   "name": "coast",
+   "file": "assets/img/coast.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a coast seen from above: a strip of blue sea with two sailing boats at the top, below it plain pale land with fine lines, a thin double frame"
+  },
+  {
+   "name": "dune",
+   "file": "assets/img/dune.png",
+   "size": [
+    1384,
+    1280
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a big sand dune seen from above, its wavy front at the right edge, the steep right side in dark shade lines, fine wind lines on the back"
+  },
+  {
+   "name": "land-0-0",
+   "file": "assets/img/land-0-0.png",
+   "size": [
+    256,
+    1024
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a tall narrow strip of map ground from above, four squares marked only at their corners: cracked salt crust, very quiet"
+  },
+  {
+   "name": "land-0-1",
+   "file": "assets/img/land-0-1.png",
+   "size": [
+    256,
+    1024
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same strip of ground, drawn a second time so that two do not repeat"
+  },
+  {
+   "name": "land-1-0",
+   "file": "assets/img/land-1-0.png",
+   "size": [
+    256,
+    1024
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a tall narrow strip of map ground from above, four squares marked only at their corners: bare old canal bank, very quiet"
+  },
+  {
+   "name": "land-1-1",
+   "file": "assets/img/land-1-1.png",
+   "size": [
+    256,
+    1024
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same strip of ground, drawn a second time so that two do not repeat"
+  },
+  {
+   "name": "land-2-0",
+   "file": "assets/img/land-2-0.png",
+   "size": [
+    256,
+    1024
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a tall narrow strip of map ground from above, four squares marked only at their corners: small grass tufts, very quiet"
+  },
+  {
+   "name": "land-2-1",
+   "file": "assets/img/land-2-1.png",
+   "size": [
+    256,
+    1024
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same strip of ground, drawn a second time so that two do not repeat"
+  },
+  {
+   "name": "land-3-0",
+   "file": "assets/img/land-3-0.png",
+   "size": [
+    256,
+    1024
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a tall narrow strip of map ground from above, four squares marked only at their corners: small clay pits, very quiet"
+  },
+  {
+   "name": "land-3-1",
+   "file": "assets/img/land-3-1.png",
+   "size": [
+    256,
+    1024
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same strip of ground, drawn a second time so that two do not repeat"
+  },
+  {
+   "name": "land-4-0",
+   "file": "assets/img/land-4-0.png",
+   "size": [
+    256,
+    1024
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a tall narrow strip of map ground from above, four squares marked only at their corners: long wind strokes, very quiet"
+  },
+  {
+   "name": "land-4-1",
+   "file": "assets/img/land-4-1.png",
+   "size": [
+    256,
+    1024
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same strip of ground, drawn a second time so that two do not repeat"
+  },
+  {
+   "name": "land-5-0",
+   "file": "assets/img/land-5-0.png",
+   "size": [
+    256,
+    1024
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a tall narrow strip of map ground from above, four squares marked only at their corners: a trodden caravan track, very quiet"
+  },
+  {
+   "name": "land-5-1",
+   "file": "assets/img/land-5-1.png",
+   "size": [
+    256,
+    1024
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same strip of ground, drawn a second time so that two do not repeat"
+  },
+  {
+   "name": "land-6-0",
+   "file": "assets/img/land-6-0.png",
+   "size": [
+    256,
+    1024
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a tall narrow strip of map ground from above, four squares marked only at their corners: a slanting shadow, very quiet"
+  },
+  {
+   "name": "land-6-1",
+   "file": "assets/img/land-6-1.png",
+   "size": [
+    256,
+    1024
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same strip of ground, drawn a second time so that two do not repeat"
+  },
+  {
+   "name": "land-7-0",
+   "file": "assets/img/land-7-0.png",
+   "size": [
+    256,
+    1024
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a tall narrow strip of map ground from above, four squares marked only at their corners: corners of old walls, very quiet"
+  },
+  {
+   "name": "land-7-1",
+   "file": "assets/img/land-7-1.png",
+   "size": [
+    256,
+    1024
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same strip of ground, drawn a second time so that two do not repeat"
+  },
+  {
+   "name": "land-8-0",
+   "file": "assets/img/land-8-0.png",
+   "size": [
+    256,
+    1024
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a tall narrow strip of map ground from above, four squares marked only at their corners: fine white ripples, very quiet"
+  },
+  {
+   "name": "land-8-1",
+   "file": "assets/img/land-8-1.png",
+   "size": [
+    256,
+    1024
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same strip of ground, drawn a second time so that two do not repeat"
+  },
+  {
+   "name": "land-9-0",
+   "file": "assets/img/land-9-0.png",
+   "size": [
+    256,
+    1024
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a tall narrow strip of map ground from above, four squares marked only at their corners: grass near the coast, very quiet"
+  },
+  {
+   "name": "land-9-1",
+   "file": "assets/img/land-9-1.png",
+   "size": [
+    256,
+    1024
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same strip of ground, drawn a second time so that two do not repeat"
+  },
+  {
+   "name": "soil-canal",
+   "file": "assets/img/soil-canal.png",
+   "size": [
+    256,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a piece of an old water canal running from left to right, pale blue between two banks, from above"
+  },
+  {
+   "name": "soil-fat",
+   "file": "assets/img/soil-fat.png",
+   "size": [
+    256,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a patch of rich green soil with furrows, from above"
+  },
+  {
+   "name": "soil-pit",
+   "file": "assets/img/soil-pit.png",
+   "size": [
+    256,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a round clay pit, darker in the middle, from above"
+  },
+  {
+   "name": "soil-roof",
+   "file": "assets/img/soil-roof.png",
+   "size": [
+    256,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a blue roof of a buried house sticking out of the sand"
+  },
+  {
+   "name": "soil-sea",
+   "file": "assets/img/soil-sea.png",
+   "size": [
+    256,
+    256
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a square of open sea with wave lines, from above"
+  },
+  {
+   "name": "tent",
+   "file": "assets/img/tent.png",
+   "size": [
+    256,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a striped ochre tent with a dark entrance, seen from the front and a little above"
+  },
+  {
+   "name": "well",
+   "file": "assets/img/well.png",
+   "size": [
+    256,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a round stone well with a blue little roof and a bucket"
+  },
+  {
+   "name": "palm",
+   "file": "assets/img/palm.png",
+   "size": [
+    256,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "three date palms with fruit"
+  },
+  {
+   "name": "kiln",
+   "file": "assets/img/kiln.png",
+   "size": [
+    256,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a round brick kiln with a chimney, fire in its mouth, a few bricks beside it"
+  },
+  {
+   "name": "market",
+   "file": "assets/img/market.png",
+   "size": [
+    256,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a market stall with a striped awning, round fruits on the table and a small pennant"
+  },
+  {
+   "name": "tower",
+   "file": "assets/img/tower.png",
+   "size": [
+    256,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a tall stone watchtower with a blue pointed roof"
+  },
+  {
+   "name": "sprout",
+   "file": "assets/img/sprout.png",
+   "size": [
+    256,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "three very young palm shoots in the ground"
+  },
+  {
+   "name": "aliang",
+   "file": "assets/img/aliang.png",
+   "size": [
+    316,
+    356
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of a middle-aged brickmaker with an ochre cap, short beard, brown coat, a brick in his pocket, dry smile"
+  },
+  {
+   "name": "ling",
+   "file": "assets/img/ling.png",
+   "size": [
+    316,
+    356
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of a woman who leads a caravan, cream headscarf, two round earrings, blue coat, unmoved"
+  },
+  {
+   "name": "hui-0",
+   "file": "assets/img/hui-0.png",
+   "size": [
+    316,
+    356
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of a boy with spiky black hair and a green shirt, eager"
+  },
+  {
+   "name": "hui-1",
+   "file": "assets/img/hui-1.png",
+   "size": [
+    316,
+    356
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same boy, red cheeks, mouth open: he guessed wrong"
+  },
+  {
+   "name": "crew-0",
+   "file": "assets/img/crew-0.png",
+   "size": [
+    240,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "three small people carry a big brown roof on their hands, walking to the right"
+  },
+  {
+   "name": "crew-1",
+   "file": "assets/img/crew-1.png",
+   "size": [
+    240,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same three people with the roof, the other step"
+  },
+  {
+   "name": "camel",
+   "file": "assets/img/camel.png",
+   "size": [
+    248,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a camel with an ochre saddle cloth, from the side, looking to the right"
+  },
+  {
+   "name": "ship",
+   "file": "assets/img/ship.png",
+   "size": [
+    248,
+    316
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small sailing boat with a cream and an ochre sail"
+  },
+  {
+   "name": "sun-0",
+   "file": "assets/img/sun-0.png",
+   "size": [
+    280,
+    280
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an old engraved sun with a calm face and pointed rays"
+  },
+  {
+   "name": "sun-1",
+   "file": "assets/img/sun-1.png",
+   "size": [
+    280,
+    280
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same sun with closed eyes, asleep"
+  },
+  {
+   "name": "rose",
+   "file": "assets/img/rose.png",
+   "size": [
+    400,
+    400
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a compass rose with sixteen points, no letters"
+  },
+  {
+   "name": "heap0",
+   "file": "assets/img/heap0.png",
+   "size": [
+    440,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "two bricks on the ground"
+  },
+  {
+   "name": "heap1",
+   "file": "assets/img/heap1.png",
+   "size": [
+    440,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same bricks, a small heap of nine"
+  },
+  {
+   "name": "heap2",
+   "file": "assets/img/heap2.png",
+   "size": [
+    440,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same bricks, a big heap"
+  },
+  {
+   "name": "heap3",
+   "file": "assets/img/heap3.png",
+   "size": [
+    440,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same bricks, a pyramid as high as it is wide"
+  },
+  {
+   "name": "brick",
+   "file": "assets/img/brick.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one brown brick from the front and above"
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one small worker with a pointed hat, an arm raised"
+  },
+  {
+   "name": "hour",
+   "file": "assets/img/hour.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an hourglass"
+  },
+  {
+   "name": "coin",
+   "file": "assets/img/coin.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a round coin with a square hole"
+  },
+  {
+   "name": "cash",
+   "file": "assets/img/cash.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "three coins on each other"
+  },
+  {
+   "name": "flag",
+   "file": "assets/img/flag.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a bright vermilion flag on a dark pole, waving to the right; the only red thing in the game"
+  },
+  {
+   "name": "rope",
+   "file": "assets/img/rope.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a coil of thick rope"
+  },
+  {
+   "name": "horn",
+   "file": "assets/img/horn.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a simple brass horn"
+  },
+  {
+   "name": "pause",
+   "file": "assets/img/pause.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "two dark upright bars"
+  },
+  {
+   "name": "undo",
+   "file": "assets/img/undo.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a round arrow turning back to the left"
+  },
+  {
+   "name": "lock",
+   "file": "assets/img/lock.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small padlock"
+  },
+  {
+   "name": "cross",
+   "file": "assets/img/cross.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "two crossed ink strokes"
+  },
+  {
+   "name": "star",
+   "file": "assets/img/star.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small compass star"
+  },
+  {
+   "name": "point",
+   "file": "assets/img/point.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a white hand with the pointing finger up"
+  },
+  {
+   "name": "seal0-0",
+   "file": "assets/img/seal0-0.png",
+   "size": [
+    132,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pale empty stamp on a brick with the outline of a coin"
+  },
+  {
+   "name": "seal0-1",
+   "file": "assets/img/seal0-1.png",
+   "size": [
+    132,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same stamp, burnt brown, a coin in cream"
+  },
+  {
+   "name": "seal1-0",
+   "file": "assets/img/seal1-0.png",
+   "size": [
+    132,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pale empty stamp on a brick with the outline of a house"
+  },
+  {
+   "name": "seal1-1",
+   "file": "assets/img/seal1-1.png",
+   "size": [
+    132,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same stamp, burnt brown, a house in cream"
+  },
+  {
+   "name": "seal2-0",
+   "file": "assets/img/seal2-0.png",
+   "size": [
+    132,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pale empty stamp on a brick with the outline of three strokes"
+  },
+  {
+   "name": "seal2-1",
+   "file": "assets/img/seal2-1.png",
+   "size": [
+    132,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same stamp, burnt brown, three strokes in cream"
+  },
+  {
+   "name": "door0",
+   "file": "assets/img/door0.png",
+   "size": [
+    208,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an arched house door in a pale stone frame, ochre, two wings"
+  },
+  {
+   "name": "door1",
+   "file": "assets/img/door1.png",
+   "size": [
+    208,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of arched door, blue, three boards"
+  },
+  {
+   "name": "door2",
+   "file": "assets/img/door2.png",
+   "size": [
+    208,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of arched door, green, a round window"
+  },
+  {
+   "name": "door3",
+   "file": "assets/img/door3.png",
+   "size": [
+    208,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of arched door, brown, two wings"
+  },
+  {
+   "name": "door4",
+   "file": "assets/img/door4.png",
+   "size": [
+    208,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of arched door, ochre, three boards"
+  },
+  {
+   "name": "door5",
+   "file": "assets/img/door5.png",
+   "size": [
+    208,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of arched door, blue, a round window"
+  },
+  {
+   "name": "door6",
+   "file": "assets/img/door6.png",
+   "size": [
+    208,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of arched door, green, two wings"
+  },
+  {
+   "name": "door7",
+   "file": "assets/img/door7.png",
+   "size": [
+    208,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of arched door, brown, three boards"
+  },
+  {
+   "name": "door8",
+   "file": "assets/img/door8.png",
+   "size": [
+    208,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of arched door, ochre, a round window, a small plate on it"
+  },
+  {
+   "name": "door9",
+   "file": "assets/img/door9.png",
+   "size": [
+    208,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of arched door, blue, two wings, a small plate on it"
+  },
+  {
+   "name": "door10",
+   "file": "assets/img/door10.png",
+   "size": [
+    208,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of arched door, green, three boards, a small plate on it"
+  },
+  {
+   "name": "door11",
+   "file": "assets/img/door11.png",
+   "size": [
+    208,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of arched door, brown, a round window, a small plate on it"
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    1280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "an engraved dune with a dark steep side leans over a tent, a market, a tower and palms; three people carry a roof away to the right; a vermilion flag on the crest, the sun with a face above"
+  }
+ ]
+}

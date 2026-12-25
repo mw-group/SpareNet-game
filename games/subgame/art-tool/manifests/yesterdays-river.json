@@ -1,0 +1,896 @@
+{
+ "style": "Japanese blue woodblock print (aizuri): three indigos on warm paper, wood grain in every flat place, dark cut key lines of changing width, skies wiped to nothing at one edge. Vermilion and a little orange only for lamps and lit windows. No letters.",
+ "items": [
+  {
+   "name": "land-0",
+   "file": "assets/img/land-0.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a river valley seen from a hill like an old map: blue hills with white tops at the upper edge, one pale river that bends twice from the upper left to the lower right, small pines, a watchman's hut with a red lamp on a small hill in the middle"
+  },
+  {
+   "name": "land-1",
+   "file": "assets/img/land-1.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same valley, wider and flatter, fewer hills, thin field lines between the pines"
+  },
+  {
+   "name": "land-2",
+   "file": "assets/img/land-2.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same valley at the mouth: few hills, the sea with small waves along the right edge"
+  },
+  {
+   "name": "poster",
+   "file": "assets/img/poster.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a dark night sky wiped to nothing towards the hills, a full moon; a big blue wave with round white foam comes from the left, on the right a pale hill with a hut and a lit window, a rider with a red lamp rides down from it"
+  },
+  {
+   "name": "desk",
+   "file": "assets/img/desk.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a plain table of pale blue boards, wood grain, nothing on it"
+  },
+  {
+   "name": "sill",
+   "file": "assets/img/sill.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a window at night with three dark blue shelves across it, hills and a moon behind, nothing on the shelves"
+  },
+  {
+   "name": "village0-plain",
+   "file": "assets/img/village0-plain.png",
+   "size": [
+    224,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "three small thatched houses close together, dark windows, from the front and above"
+  },
+  {
+   "name": "village0-safe",
+   "file": "assets/img/village0-safe.png",
+   "size": [
+    224,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same houses, all windows lit red and orange, a row of sandbags in front"
+  },
+  {
+   "name": "village0-wet",
+   "file": "assets/img/village0-wet.png",
+   "size": [
+    224,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same houses, pale, water up to the doors, no light"
+  },
+  {
+   "name": "village1-plain",
+   "file": "assets/img/village1-plain.png",
+   "size": [
+    224,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "two thatched houses and a pine, dark windows, from the front and above"
+  },
+  {
+   "name": "village1-safe",
+   "file": "assets/img/village1-safe.png",
+   "size": [
+    224,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same houses, all windows lit red and orange, a row of sandbags in front"
+  },
+  {
+   "name": "village1-wet",
+   "file": "assets/img/village1-wet.png",
+   "size": [
+    224,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same houses, pale, water up to the doors, no light"
+  },
+  {
+   "name": "village2-plain",
+   "file": "assets/img/village2-plain.png",
+   "size": [
+    224,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "three thatched houses in a row, dark windows, from the front and above"
+  },
+  {
+   "name": "village2-safe",
+   "file": "assets/img/village2-safe.png",
+   "size": [
+    224,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same houses, all windows lit red and orange, a row of sandbags in front"
+  },
+  {
+   "name": "village2-wet",
+   "file": "assets/img/village2-wet.png",
+   "size": [
+    224,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same houses, pale, water up to the doors, no light"
+  },
+  {
+   "name": "village3-plain",
+   "file": "assets/img/village3-plain.png",
+   "size": [
+    224,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "three thatched houses and a small pine on the left, dark windows, from the front and above"
+  },
+  {
+   "name": "village3-safe",
+   "file": "assets/img/village3-safe.png",
+   "size": [
+    224,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same houses, all windows lit red and orange, a row of sandbags in front"
+  },
+  {
+   "name": "village3-wet",
+   "file": "assets/img/village3-wet.png",
+   "size": [
+    224,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same houses, pale, water up to the doors, no light"
+  },
+  {
+   "name": "horse0-0",
+   "file": "assets/img/horse0-0.png",
+   "size": [
+    192,
+    168
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "old rider with a blue coat, straw hat, on a dark horse, holds a red paper lamp in front, from the side, looking right"
+  },
+  {
+   "name": "horse0-1",
+   "file": "assets/img/horse0-1.png",
+   "size": [
+    192,
+    168
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same rider and horse, the legs in the other step"
+  },
+  {
+   "name": "horse1-0",
+   "file": "assets/img/horse1-0.png",
+   "size": [
+    192,
+    168
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "young rider with a pale coat, straw hat, on a dark horse, holds a red paper lamp in front, from the side, looking right"
+  },
+  {
+   "name": "horse1-1",
+   "file": "assets/img/horse1-1.png",
+   "size": [
+    192,
+    168
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same rider and horse, the legs in the other step"
+  },
+  {
+   "name": "horse2-0",
+   "file": "assets/img/horse2-0.png",
+   "size": [
+    192,
+    168
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "rider with a dark coat on a pale horse, straw hat, holds a red paper lamp in front, from the side, looking right"
+  },
+  {
+   "name": "horse2-1",
+   "file": "assets/img/horse2-1.png",
+   "size": [
+    192,
+    168
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same rider and horse, the legs in the other step"
+  },
+  {
+   "name": "horse3-0",
+   "file": "assets/img/horse3-0.png",
+   "size": [
+    192,
+    168
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small rider with a white coat, straw hat, on a dark horse, holds a red paper lamp in front, from the side, looking right"
+  },
+  {
+   "name": "horse3-1",
+   "file": "assets/img/horse3-1.png",
+   "size": [
+    192,
+    168
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same rider and horse, the legs in the other step"
+  },
+  {
+   "name": "rider0",
+   "file": "assets/img/rider0.png",
+   "size": [
+    320,
+    356
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of an old rider with a cap, short white beard, tired friendly eyes"
+  },
+  {
+   "name": "rider1",
+   "file": "assets/img/rider1.png",
+   "size": [
+    320,
+    356
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of a young woman with a bun on top, wide eyes, about to talk"
+  },
+  {
+   "name": "rider2",
+   "file": "assets/img/rider2.png",
+   "size": [
+    320,
+    356
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of a woman with long dark hair, straight mouth, calm"
+  },
+  {
+   "name": "rider3",
+   "file": "assets/img/rider3.png",
+   "size": [
+    320,
+    356
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of a fifteen year old boy with short hair, wide awake"
+  },
+  {
+   "name": "folk0",
+   "file": "assets/img/folk0.png",
+   "size": [
+    320,
+    356
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of a villager: old woman with a dotted headscarf"
+  },
+  {
+   "name": "folk1",
+   "file": "assets/img/folk1.png",
+   "size": [
+    320,
+    356
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of a villager: girl with two braided buns"
+  },
+  {
+   "name": "folk2",
+   "file": "assets/img/folk2.png",
+   "size": [
+    320,
+    356
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of a villager: broad man without hair, short beard"
+  },
+  {
+   "name": "folk3",
+   "file": "assets/img/folk3.png",
+   "size": [
+    320,
+    356
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of a villager: old woman with white hair, eyes closed"
+  },
+  {
+   "name": "folk4",
+   "file": "assets/img/folk4.png",
+   "size": [
+    320,
+    356
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of a villager: young man under a straw hat"
+  },
+  {
+   "name": "folk5",
+   "file": "assets/img/folk5.png",
+   "size": [
+    320,
+    356
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of a villager: boy with short hair, laughing"
+  },
+  {
+   "name": "folk6",
+   "file": "assets/img/folk6.png",
+   "size": [
+    320,
+    356
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of a villager: man with a cap and a full beard, displeased"
+  },
+  {
+   "name": "folk7",
+   "file": "assets/img/folk7.png",
+   "size": [
+    320,
+    356
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of a villager: very old man with a long white beard"
+  },
+  {
+   "name": "folk8",
+   "file": "assets/img/folk8.png",
+   "size": [
+    320,
+    356
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of a villager: woman with long hair, smiling"
+  },
+  {
+   "name": "folk9",
+   "file": "assets/img/folk9.png",
+   "size": [
+    320,
+    356
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of a villager: old man under a straw hat, sceptical"
+  },
+  {
+   "name": "folk10",
+   "file": "assets/img/folk10.png",
+   "size": [
+    320,
+    356
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of a villager: broad woman with a dotted headscarf, laughing"
+  },
+  {
+   "name": "folk11",
+   "file": "assets/img/folk11.png",
+   "size": [
+    320,
+    356
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of a villager: girl with two braided buns, eyes closed, content"
+  },
+  {
+   "name": "folk12",
+   "file": "assets/img/folk12.png",
+   "size": [
+    320,
+    356
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of a villager: child with a cap, wide eyes"
+  },
+  {
+   "name": "brook",
+   "file": "assets/img/brook.png",
+   "size": [
+    160,
+    260
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small winding stream, from top to bottom"
+  },
+  {
+   "name": "field",
+   "file": "assets/img/field.png",
+   "size": [
+    244,
+    160
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small slanted barley field with a wooden sluice gate at its right side"
+  },
+  {
+   "name": "flooded",
+   "file": "assets/img/flooded.png",
+   "size": [
+    244,
+    160
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same field under water, the gate lifted"
+  },
+  {
+   "name": "bridge-0",
+   "file": "assets/img/bridge-0.png",
+   "size": [
+    200,
+    144
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a round stone bridge from the side"
+  },
+  {
+   "name": "bridge-1",
+   "file": "assets/img/bridge-1.png",
+   "size": [
+    200,
+    144
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same bridge with the middle broken away"
+  },
+  {
+   "name": "flags",
+   "file": "assets/img/flags.png",
+   "size": [
+    200,
+    148
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "three people with small white flags on a hill, all well"
+  },
+  {
+   "name": "drop",
+   "file": "assets/img/drop.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one dark blue drop"
+  },
+  {
+   "name": "duck",
+   "file": "assets/img/duck.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small pale duck on the water"
+  },
+  {
+   "name": "eye",
+   "file": "assets/img/eye.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an open eye"
+  },
+  {
+   "name": "lamp",
+   "file": "assets/img/lamp.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a round red paper lamp, lit"
+  },
+  {
+   "name": "dark",
+   "file": "assets/img/dark.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same paper lamp, not lit, pale"
+  },
+  {
+   "name": "coin",
+   "file": "assets/img/coin.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a round blue coin with a square hole"
+  },
+  {
+   "name": "horse",
+   "file": "assets/img/horse.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a tiny rider with a lamp"
+  },
+  {
+   "name": "dove",
+   "file": "assets/img/dove.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a carrier pigeon with a red band on one leg"
+  },
+  {
+   "name": "bags",
+   "file": "assets/img/bags.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pile of sandbags and a spade"
+  },
+  {
+   "name": "hat",
+   "file": "assets/img/hat.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a straw hat"
+  },
+  {
+   "name": "pause",
+   "file": "assets/img/pause.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "two upright bars"
+  },
+  {
+   "name": "fast",
+   "file": "assets/img/fast.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "two triangles pointing right"
+  },
+  {
+   "name": "hold",
+   "file": "assets/img/hold.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an hourglass"
+  },
+  {
+   "name": "back",
+   "file": "assets/img/back.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an arrow to the left"
+  },
+  {
+   "name": "lock",
+   "file": "assets/img/lock.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small padlock"
+  },
+  {
+   "name": "cross",
+   "file": "assets/img/cross.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a red cross of two strokes"
+  },
+  {
+   "name": "point",
+   "file": "assets/img/point.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a hand with the pointing finger up"
+  },
+  {
+   "name": "flag",
+   "file": "assets/img/flag.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small blue pennant"
+  },
+  {
+   "name": "gift0",
+   "file": "assets/img/gift0.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a jar of pickled radish"
+  },
+  {
+   "name": "gift1",
+   "file": "assets/img/gift1.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an old wooden paddle"
+  },
+  {
+   "name": "gift2",
+   "file": "assets/img/gift2.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small millstone"
+  },
+  {
+   "name": "gift3",
+   "file": "assets/img/gift3.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "three door plates"
+  },
+  {
+   "name": "gift4",
+   "file": "assets/img/gift4.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a bunch of barley with a red band"
+  },
+  {
+   "name": "gift5",
+   "file": "assets/img/gift5.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a carved wooden duck"
+  },
+  {
+   "name": "gift6",
+   "file": "assets/img/gift6.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "two smooth river stones"
+  },
+  {
+   "name": "gift7",
+   "file": "assets/img/gift7.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a black bowl, slightly crooked"
+  },
+  {
+   "name": "gift8",
+   "file": "assets/img/gift8.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a bit of bamboo fence"
+  },
+  {
+   "name": "gift9",
+   "file": "assets/img/gift9.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a child's drawing of a rider"
+  },
+  {
+   "name": "gift10",
+   "file": "assets/img/gift10.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a cloth bag of salt"
+  },
+  {
+   "name": "gift11",
+   "file": "assets/img/gift11.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small lamp"
+  },
+  {
+   "name": "gift12",
+   "file": "assets/img/gift12.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a shell"
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    1280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a big blue wave with round white foam on the left, on the right a pale hill with a hut, its window and a paper lamp glow red; a rider with a lamp comes down the hill, moon above"
+  }
+ ]
+}

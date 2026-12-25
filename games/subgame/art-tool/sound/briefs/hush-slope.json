@@ -1,0 +1,116 @@
+{
+ "title": "Hush, the Mountain",
+ "zh": "轻一点，山在听",
+ "game": "Rescuers fetch people from a snowy slope; every step weakens the snow, and a whistle can bring an empty strip down.",
+ "player": "Looks long at the numbers, then moves; one hill takes three to eight minutes.",
+ "mood": "So quiet that one hears the snow. A thin square answers with a lighter step, so that the finger becomes careful by itself. After the whistle nobody breathes for half a second. At the foot it turns warm.",
+ "music": [
+  {
+   "name": "hush",
+   "seconds": 22,
+   "often": "",
+   "what": "Very soft wind over snow, now and then one far single note. Loops without a seam.",
+   "zh": "山坡"
+  },
+  {
+   "name": "fire",
+   "seconds": 18,
+   "often": "",
+   "what": "A small fire crackles, a few warm single notes. Loops without a seam.",
+   "zh": "火边"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "very often",
+   "what": "A finger on paper",
+   "zh": "点一下"
+  },
+  {
+   "name": "no",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Two dull knocks: not possible",
+   "zh": "不行"
+  },
+  {
+   "name": "step",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "A step in deep snow",
+   "zh": "踩雪"
+  },
+  {
+   "name": "thin",
+   "seconds": 0.25,
+   "often": "often",
+   "what": "A careful step on a thin crust, higher and quieter",
+   "zh": "踩薄雪"
+  },
+  {
+   "name": "rock",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A step on stone",
+   "zh": "踩硬地"
+  },
+  {
+   "name": "lift",
+   "seconds": 0.7,
+   "often": "often",
+   "what": "Somebody is taken on the back: cloth and snow",
+   "zh": "背起来"
+  },
+  {
+   "name": "home",
+   "seconds": 1.9,
+   "often": "often",
+   "what": "Arrived at the fire, warm",
+   "zh": "背到山脚"
+  },
+  {
+   "name": "whistle",
+   "seconds": 2,
+   "often": "often",
+   "what": "One long whistle and its echo",
+   "zh": "哨子"
+  },
+  {
+   "name": "slide",
+   "seconds": 3,
+   "often": "often",
+   "what": "A strip of snow slides away, wide and soft, no thunder",
+   "zh": "雪滑下来"
+  },
+  {
+   "name": "pole",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "A prop is pushed into the snow",
+   "zh": "撑杆"
+  },
+  {
+   "name": "won",
+   "seconds": 3.4,
+   "often": "once a round",
+   "what": "Everybody is down, relief",
+   "zh": "都下来了"
+  },
+  {
+   "name": "dark",
+   "seconds": 2.6,
+   "often": "sometimes",
+   "what": "Evening, three notes going down, nobody blames anybody",
+   "zh": "天黑了"
+  },
+  {
+   "name": "coins",
+   "seconds": 0.9,
+   "often": "sometimes",
+   "what": "A few small bright things put on a table",
+   "zh": "谢礼"
+  }
+ ]
+}

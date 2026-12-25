@@ -1,0 +1,830 @@
+{
+ "style": "Folded paper (origami) seen flat: every form is a few faces, each face one plain colour, lighter where it turns to the upper left, the folds between them bright thin lines, faint paper fibres. White, pale grey blue, apricot, deep blue; strong red only for those who wait. No outlines, no gradients, no letters.",
+ "items": [
+  {
+   "name": "hill-0",
+   "file": "assets/img/hill-0.png",
+   "size": [
+    4200,
+    3280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a wide slope of folded white paper, small pines and folded rocks at both sides, the middle empty; behind it a row of snowy peaks. morning, pale blue sky"
+  },
+  {
+   "name": "hill-1",
+   "file": "assets/img/hill-1.png",
+   "size": [
+    4200,
+    3280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same slope: afternoon, the lower sky warm"
+  },
+  {
+   "name": "hill-2",
+   "file": "assets/img/hill-2.png",
+   "size": [
+    4200,
+    3280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same slope: a grey day"
+  },
+  {
+   "name": "hill-3",
+   "file": "assets/img/hill-3.png",
+   "size": [
+    4200,
+    3280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same slope: evening, blue above and apricot below"
+  },
+  {
+   "name": "poster",
+   "file": "assets/img/poster.png",
+   "size": [
+    4200,
+    3280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "one large snowy peak with an apricot paper sun beside it, a flat field of snow in front, pines; a rescuer in deep blue walks down with a child in red in front of him, a row of footprints. The upper third calm"
+  },
+  {
+   "name": "camp",
+   "file": "assets/img/camp.png",
+   "size": [
+    4200,
+    3280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "night, small peaks under stars, a field of folded blue squares, warm light on it around the middle"
+  },
+  {
+   "name": "snow0-0",
+   "file": "assets/img/snow0-0.png",
+   "size": [
+    200,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a square of snow from above, four faces folded around a point: white, calm folds"
+  },
+  {
+   "name": "snow0-1",
+   "file": "assets/img/snow0-1.png",
+   "size": [
+    200,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a square of snow from above, four faces folded around a point: white, calm folds, the point in another place (1)"
+  },
+  {
+   "name": "snow0-2",
+   "file": "assets/img/snow0-2.png",
+   "size": [
+    200,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a square of snow from above, four faces folded around a point: white, calm folds, the point in another place (2)"
+  },
+  {
+   "name": "snow0-3",
+   "file": "assets/img/snow0-3.png",
+   "size": [
+    200,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a square of snow from above, four faces folded around a point: white, calm folds, the point in another place (3)"
+  },
+  {
+   "name": "snow1-0",
+   "file": "assets/img/snow1-0.png",
+   "size": [
+    200,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a square of snow from above, four faces folded around a point: pale yellow, one small crack"
+  },
+  {
+   "name": "snow1-1",
+   "file": "assets/img/snow1-1.png",
+   "size": [
+    200,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a square of snow from above, four faces folded around a point: pale yellow, one small crack, the point in another place (1)"
+  },
+  {
+   "name": "snow1-2",
+   "file": "assets/img/snow1-2.png",
+   "size": [
+    200,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a square of snow from above, four faces folded around a point: pale yellow, one small crack, the point in another place (2)"
+  },
+  {
+   "name": "snow1-3",
+   "file": "assets/img/snow1-3.png",
+   "size": [
+    200,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a square of snow from above, four faces folded around a point: pale yellow, one small crack, the point in another place (3)"
+  },
+  {
+   "name": "snow2-0",
+   "file": "assets/img/snow2-0.png",
+   "size": [
+    200,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a square of snow from above, four faces folded around a point: apricot, two cracks"
+  },
+  {
+   "name": "snow2-1",
+   "file": "assets/img/snow2-1.png",
+   "size": [
+    200,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a square of snow from above, four faces folded around a point: apricot, two cracks, the point in another place (1)"
+  },
+  {
+   "name": "snow2-2",
+   "file": "assets/img/snow2-2.png",
+   "size": [
+    200,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a square of snow from above, four faces folded around a point: apricot, two cracks, the point in another place (2)"
+  },
+  {
+   "name": "snow2-3",
+   "file": "assets/img/snow2-3.png",
+   "size": [
+    200,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a square of snow from above, four faces folded around a point: apricot, two cracks, the point in another place (3)"
+  },
+  {
+   "name": "hard-0",
+   "file": "assets/img/hard-0.png",
+   "size": [
+    200,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a square of bare grey stone from above, four faces folded around a point"
+  },
+  {
+   "name": "hard-1",
+   "file": "assets/img/hard-1.png",
+   "size": [
+    200,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a square of bare grey stone from above, four faces folded around a point, the point in another place (1)"
+  },
+  {
+   "name": "hard-2",
+   "file": "assets/img/hard-2.png",
+   "size": [
+    200,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a square of bare grey stone from above, four faces folded around a point, the point in another place (2)"
+  },
+  {
+   "name": "hard-3",
+   "file": "assets/img/hard-3.png",
+   "size": [
+    200,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a square of bare grey stone from above, four faces folded around a point, the point in another place (3)"
+  },
+  {
+   "name": "ice-0",
+   "file": "assets/img/ice-0.png",
+   "size": [
+    200,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a square of light blue ice from above, four clear faces"
+  },
+  {
+   "name": "ice-1",
+   "file": "assets/img/ice-1.png",
+   "size": [
+    200,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ice, folded at another point"
+  },
+  {
+   "name": "foot",
+   "file": "assets/img/foot.png",
+   "size": [
+    200,
+    200
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a square of flat sandy ground from above"
+  },
+  {
+   "name": "lip",
+   "file": "assets/img/lip.png",
+   "size": [
+    200,
+    60
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a strip of cut snow edge, hanging down, the lower edge uneven"
+  },
+  {
+   "name": "pine",
+   "file": "assets/img/pine.png",
+   "size": [
+    200,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small pine of three folded tiers with snow on top"
+  },
+  {
+   "name": "rock-0",
+   "file": "assets/img/rock-0.png",
+   "size": [
+    200,
+    252
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a tall folded rock with a snowy top"
+  },
+  {
+   "name": "rock-1",
+   "file": "assets/img/rock-1.png",
+   "size": [
+    200,
+    252
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "another folded rock, broader, with a snowy top"
+  },
+  {
+   "name": "tower",
+   "file": "assets/img/tower.png",
+   "size": [
+    200,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pylon of an old chair lift"
+  },
+  {
+   "name": "hut",
+   "file": "assets/img/hut.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small hut with a snowy roof and a lit window"
+  },
+  {
+   "name": "team0",
+   "file": "assets/img/team0.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "captain with a deep blue cap and a white scarf, deep blue coat, stands, from the front"
+  },
+  {
+   "name": "team0-walk",
+   "file": "assets/img/team0-walk.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person, one leg in front"
+  },
+  {
+   "name": "team1",
+   "file": "assets/img/team1.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "broad man with a pointed blue cap, deep blue coat, stands, from the front"
+  },
+  {
+   "name": "team1-walk",
+   "file": "assets/img/team1-walk.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person, one leg in front"
+  },
+  {
+   "name": "team2",
+   "file": "assets/img/team2.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "young woman with a dark blue hood, deep blue coat, stands, from the front"
+  },
+  {
+   "name": "team2-walk",
+   "file": "assets/img/team2-walk.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person, one leg in front"
+  },
+  {
+   "name": "team3",
+   "file": "assets/img/team3.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "man with a wide blue hat and an apricot scarf, deep blue coat, stands, from the front"
+  },
+  {
+   "name": "team3-walk",
+   "file": "assets/img/team3-walk.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person, one leg in front"
+  },
+  {
+   "name": "team4",
+   "file": "assets/img/team4.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "old woman with white hair and a blue scarf, deep blue coat, stands, from the front"
+  },
+  {
+   "name": "team4-walk",
+   "file": "assets/img/team4-walk.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person, one leg in front"
+  },
+  {
+   "name": "lost0",
+   "file": "assets/img/lost0.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "child with a red cap, red coat, sits in the snow, from the front"
+  },
+  {
+   "name": "lost0-wave",
+   "file": "assets/img/lost0-wave.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person, stands and waves"
+  },
+  {
+   "name": "lost1",
+   "file": "assets/img/lost1.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "courier with a dark red cap and a bag, red coat, sits in the snow, from the front"
+  },
+  {
+   "name": "lost1-wave",
+   "file": "assets/img/lost1-wave.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person, stands and waves"
+  },
+  {
+   "name": "lost2",
+   "file": "assets/img/lost2.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "painter with a wide red hat, red coat, sits in the snow, from the front"
+  },
+  {
+   "name": "lost2-wave",
+   "file": "assets/img/lost2-wave.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person, stands and waves"
+  },
+  {
+   "name": "lost3",
+   "file": "assets/img/lost3.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "painter with long hair and a pale scarf, red coat, sits in the snow, from the front"
+  },
+  {
+   "name": "lost3-wave",
+   "file": "assets/img/lost3-wave.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person, stands and waves"
+  },
+  {
+   "name": "lost4",
+   "file": "assets/img/lost4.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "broad cable worker with an apricot cap, red coat, sits in the snow, from the front"
+  },
+  {
+   "name": "lost4-wave",
+   "file": "assets/img/lost4-wave.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person, stands and waves"
+  },
+  {
+   "name": "lost5",
+   "file": "assets/img/lost5.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "teacher with short hair and a white scarf, red coat, sits in the snow, from the front"
+  },
+  {
+   "name": "lost5-wave",
+   "file": "assets/img/lost5-wave.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person, stands and waves"
+  },
+  {
+   "name": "lost6",
+   "file": "assets/img/lost6.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "observer with a red hood and a grey bag, red coat, sits in the snow, from the front"
+  },
+  {
+   "name": "lost6-wave",
+   "file": "assets/img/lost6-wave.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person, stands and waves"
+  },
+  {
+   "name": "lost7",
+   "file": "assets/img/lost7.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "old man with white hair, red coat, sits in the snow, from the front"
+  },
+  {
+   "name": "lost7-wave",
+   "file": "assets/img/lost7-wave.png",
+   "size": [
+    200,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same person, stands and waves"
+  },
+  {
+   "name": "sheep",
+   "file": "assets/img/sheep.png",
+   "size": [
+    200,
+    144
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a white sheep"
+  },
+  {
+   "name": "whistle",
+   "file": "assets/img/whistle.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a brass whistle on a string"
+  },
+  {
+   "name": "pole",
+   "file": "assets/img/pole.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a folding prop with a small roof"
+  },
+  {
+   "name": "undo",
+   "file": "assets/img/undo.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an arrow that turns back"
+  },
+  {
+   "name": "board",
+   "file": "assets/img/board.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pair of wide snow boards"
+  },
+  {
+   "name": "pause",
+   "file": "assets/img/pause.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "two upright bars"
+  },
+  {
+   "name": "fire",
+   "file": "assets/img/fire.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small camp fire"
+  },
+  {
+   "name": "coat",
+   "file": "assets/img/coat.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a rescuer in a blue coat"
+  },
+  {
+   "name": "lamp",
+   "file": "assets/img/lamp.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a lit lamp"
+  },
+  {
+   "name": "dark",
+   "file": "assets/img/dark.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same lamp, not lit"
+  },
+  {
+   "name": "tea",
+   "file": "assets/img/tea.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a cup of hot tea"
+  },
+  {
+   "name": "lock",
+   "file": "assets/img/lock.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small padlock"
+  },
+  {
+   "name": "steps",
+   "file": "assets/img/steps.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "two footprints"
+  },
+  {
+   "name": "crack",
+   "file": "assets/img/crack.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a red crack"
+  },
+  {
+   "name": "point",
+   "file": "assets/img/point.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a hand with the pointing finger up"
+  },
+  {
+   "name": "sun",
+   "file": "assets/img/sun.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an apricot sun of eight folds"
+  },
+  {
+   "name": "heart",
+   "file": "assets/img/heart.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a folded red heart"
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    1280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a large snowy peak and an apricot sun, a rescuer in deep blue carries a child in red down through the snow, two pines"
+  }
+ ]
+}

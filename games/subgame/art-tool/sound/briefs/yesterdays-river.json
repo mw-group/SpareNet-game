@@ -1,0 +1,116 @@
+{
+ "title": "Yesterday's River",
+ "zh": "昨天的水位",
+ "game": "A watchman sends riders to villages before a flood arrives; all news is hours old, all orders take time.",
+ "player": "Thinks quietly for five minutes at a time, often late in the evening.",
+ "mood": "A quiet night in a hut with paper and one lamp. Somebody comes in with news and everybody looks up. When the water passes below the hill the sound rises slowly from far down. Morning is a long breath out.",
+ "music": [
+  {
+   "name": "night",
+   "seconds": 24,
+   "often": "",
+   "what": "Night after rain: soft drops, a pen on paper now and then, single low notes far apart. Loops without a seam.",
+   "zh": "值夜"
+  },
+  {
+   "name": "rise",
+   "seconds": 10,
+   "often": "",
+   "what": "Deep water moving in the dark far below, heavy and even, never sudden. Loops without a seam; the game turns it up when the water nears the hill.",
+   "zh": "水漫上来"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "very often",
+   "what": "A finger on paper",
+   "zh": "点一下"
+  },
+  {
+   "name": "no",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Two dull knocks: not possible",
+   "zh": "不行"
+  },
+  {
+   "name": "ride",
+   "seconds": 1.7,
+   "often": "often",
+   "what": "A horse leaves at a quick pace and gets quieter",
+   "zh": "骑手出门"
+  },
+  {
+   "name": "home",
+   "seconds": 1,
+   "often": "often",
+   "what": "A horse comes in, slows down and snorts",
+   "zh": "骑手回来"
+  },
+  {
+   "name": "knock",
+   "seconds": 1.1,
+   "often": "often",
+   "what": "Two knocks at the door, then a letter is unfolded",
+   "zh": "消息到了"
+  },
+  {
+   "name": "duck",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "A duck, twice, not silly",
+   "zh": "早话"
+  },
+  {
+   "name": "lamp",
+   "seconds": 2,
+   "often": "often",
+   "what": "A lamp is lit far away, a small warm sign",
+   "zh": "灯亮了"
+  },
+  {
+   "name": "gate",
+   "seconds": 2.4,
+   "often": "rarely",
+   "what": "A wooden gate is lifted and water rushes into a field",
+   "zh": "开闸"
+  },
+  {
+   "name": "dawn",
+   "seconds": 4,
+   "often": "once a round",
+   "what": "First light, one long calm phrase",
+   "zh": "天亮"
+  },
+  {
+   "name": "won",
+   "seconds": 3.4,
+   "often": "once a round",
+   "what": "Relief, and the first cock crows far away",
+   "zh": "保够了"
+  },
+  {
+   "name": "short",
+   "seconds": 2.2,
+   "often": "sometimes",
+   "what": "Three notes going down, tired, nobody is hurt",
+   "zh": "没保够"
+  },
+  {
+   "name": "coins",
+   "seconds": 0.9,
+   "often": "sometimes",
+   "what": "Coins on wood",
+   "zh": "工钱"
+  },
+  {
+   "name": "gift",
+   "seconds": 1.8,
+   "often": "rarely",
+   "what": "Something small is set on the window sill",
+   "zh": "收到谢礼"
+  }
+ ]
+}

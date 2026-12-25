@@ -1,0 +1,137 @@
+{
+ "title": "The Dune Behind Us",
+ "zh": "沙丘在身后",
+ "game": "A town of four columns moves east before a walking dune: houses are built in front, taken down at the back, the sun ends each day.",
+ "player": "Thinks in peace, eight minutes at a time, often in the evening.",
+ "mood": "Work that never ends and nobody minds. By day a small town busy far away. When the sand flag is up the place grows quieter. The dune is huge and asleep; it turns over, it does not attack.",
+ "music": [
+  {
+   "name": "town",
+   "seconds": 26,
+   "often": "",
+   "what": "A small town at work, heard from a hill: a few strokes on wood and brick, now and then a camel bell, thoughtful single notes with room between them. Loops without a seam.",
+   "zh": "远处干活的小镇"
+  },
+  {
+   "name": "hush",
+   "seconds": 8,
+   "often": "",
+   "what": "Low wind close to the ground, on days with the flag. Loops without a seam.",
+   "zh": "竖旗那天的风"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "very often",
+   "what": "A small stone put down",
+   "zh": "点一下"
+  },
+  {
+   "name": "undo",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Two stones taken back",
+   "zh": "退一步"
+  },
+  {
+   "name": "no",
+   "seconds": 0.36,
+   "often": "sometimes",
+   "what": "A dull double knock, it cannot be done",
+   "zh": "不行"
+  },
+  {
+   "name": "build",
+   "seconds": 0.8,
+   "often": "very often",
+   "what": "A few bricks set and one beam",
+   "zh": "盖房"
+  },
+  {
+   "name": "plant",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "A plant pushed into soft earth",
+   "zh": "种树"
+  },
+  {
+   "name": "down",
+   "seconds": 1,
+   "often": "very often",
+   "what": "A house is taken apart with care, brick after brick",
+   "zh": "拆房"
+  },
+  {
+   "name": "bricks",
+   "seconds": 0.5,
+   "often": "very often",
+   "what": "Bricks land on a heap",
+   "zh": "砖回到堆上"
+  },
+  {
+   "name": "sunset",
+   "seconds": 1.6,
+   "often": "very often",
+   "what": "The day ends, three notes going down, content",
+   "zh": "太阳下山"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.4,
+   "often": "very often",
+   "what": "One coin",
+   "zh": "一枚钱"
+  },
+  {
+   "name": "dune",
+   "seconds": 2.4,
+   "often": "often",
+   "what": "Something very large turns over in its sleep, sand runs",
+   "zh": "沙丘走一步"
+  },
+  {
+   "name": "lost",
+   "seconds": 2,
+   "often": "sometimes",
+   "what": "A pity: a house is gone, not frightening",
+   "zh": "房子没了"
+  },
+  {
+   "name": "flag",
+   "seconds": 1.4,
+   "often": "often",
+   "what": "A flag flaps twice, be careful tonight",
+   "zh": "竖沙旗"
+  },
+  {
+   "name": "bells",
+   "seconds": 2.2,
+   "often": "rarely",
+   "what": "A caravan with many small bells arrives",
+   "zh": "驼队来了"
+  },
+  {
+   "name": "won",
+   "seconds": 3.2,
+   "often": "once a round",
+   "what": "Everything is on the carts, off we go",
+   "zh": "装好了"
+  },
+  {
+   "name": "short",
+   "seconds": 2.2,
+   "often": "sometimes",
+   "what": "Not enough money, no blame",
+   "zh": "路费不够"
+  },
+  {
+   "name": "coins",
+   "seconds": 0.9,
+   "often": "sometimes",
+   "what": "Coins counted onto a table",
+   "zh": "付钱"
+  }
+ ]
+}
