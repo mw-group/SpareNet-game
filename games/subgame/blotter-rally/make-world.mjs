@@ -1,8 +1,7 @@
-// Writes blender/world.json: the marks of all tracks, for blender/land.py. Run it after every change of tracks.ts:
+// Writes blender/world.json: the marks of all tracks, for blender/land.py. Run it after every change of content/tracks.ts:
 //   node --experimental-strip-types make-world.mjs
 import { writeFileSync } from 'node:fs';
-import { registerHooks } from 'node:module';
-registerHooks({ resolve: (name, ctx, next) => next(/^\.\/[a-z]+$/.test(name) ? name + '.ts' : name, ctx) });
+import './check-content.mjs';
 const { ORDER, track } = await import('./tracks.ts');
 const r = (v) => Math.round(v * 1000) / 1000;
 const out = { tracks: Object.fromEntries(ORDER.map((id) => { const t = track(id); return [id, { length: t.length, ground: t.plan.ground, parcels: t.plan.parcels, ramps: t.plan.ramps ?? [], patches: t.plan.patches ?? [], marks: t.marks.map((m, i) => [m.x, m.y, m.z, m.turn, m.bend, m.bank, m.half, m.soft, t.line[i]].map(r)) }]; })) };

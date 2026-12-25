@@ -1,7 +1,6 @@
 // The computer drives every track against itself, without any picture:
 //   node --experimental-strip-types check-races.mjs [races for each track and level]
-import { registerHooks } from 'node:module';
-registerHooks({ resolve: (name, ctx, next) => next(/^\.\/[a-z]+$/.test(name) ? name + '.ts' : name, ctx) });
+import './check-content.mjs';
 const { ORDER, track } = await import('./tracks.ts'), { Race } = await import('./rules.ts'), { Rival } = await import('./rival.ts');
 const n = Number(process.argv[2] ?? 4), KINDS = ['light', 'even', 'heavy', 'nimble', 'light', 'even', 'heavy', 'nimble'];
 const wins = {}, things = {};

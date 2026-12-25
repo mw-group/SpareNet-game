@@ -1,6 +1,6 @@
 # Blotter Rally: how pictures, models and sounds are made
 
-- **Roads and land**: `tracks.ts` holds six plans, `track.ts` turns them into a line of marks and adds the rulers over the felt
+- **Roads and land**: `content/tracks.ts` holds six plans (kept by the platform, not in the built game), `track.ts` turns them into a line of marks and adds the rulers over the felt
   (short cuts) and the star stickers. `node --experimental-strip-types make-world.mjs` writes `blender/world.json`, then
   `cd blender && python3 land.py [track]` makes `assets/land-*.glb` (desk, room, road, shade) and `set-*.json` (what stands
   where, from `things.py`). After any change to a plan run both, then `python3 make-maps.py` (the small maps).

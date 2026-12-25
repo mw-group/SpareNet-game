@@ -9,19 +9,25 @@ import { kept, type Setup } from './play';
 import { Rival, STRENGTH } from './rival';
 import { KARTS, Race, TICK } from './rules';
 import type { Thing } from './rules';
-import { ORDER, track, type TrackId } from './tracks';
+import { fetchTrack, ORDER, track, type TrackId } from './tracks';
 import { clock, langOf, LIGHT, Page, rect, write } from './ui';
 import { fetchLand, Figure, landHere, View } from './view';
 import { held, HOW, KART_NAMES, TEXT, THING_HOW, THING_NAMES, TRACKS } from './words';
 
 let page: Page | null = null;
 let back: { race: Race; view: View; rivals: Rival[]; rest: number } | null = null;
+/** Counts the visits to the title, so that a road that comes late is not shown on another page. */
+let visits = 0;
 
 export const title: SceneDef = {
   controls: 'none',
-  enter(ctx) {
-    const l = langOf(ctx), p = (page = new Page(ctx)), id = ctx.random.pick((['mat', 'books', 'atlas', 'paint'] as TrackId[]).filter(landHere)), cast: RiderId[] = ctx.random.shuffle(CAST.map((c) => c.id)).slice(0, 4);
+  async enter(ctx) {
+    const l = langOf(ctx), visit = ++visits, id = ctx.random.pick((['mat', 'books', 'atlas', 'paint'] as TrackId[]).filter(landHere)), cast: RiderId[] = ctx.random.shuffle(CAST.map((c) => c.id)).slice(0, 4);
     ctx.audio.music('drawer', { volume: 0.5 });
+    // The first road and the numbers come from the platform; whatever is opened from here finds the numbers there.
+    await fetchTrack(ctx, id);
+    if (visit !== visits) return;
+    const p = (page = new Page(ctx));
     // Behind the title four of them race by themselves.
     const race = new Race(track(id), cast.map((c) => CAST.find((q) => q.id === c)!.kart));
     race.time = 0.02;
@@ -49,7 +55,7 @@ export const title: SceneDef = {
     while (back.rest >= TICK) { back.rest -= TICK; back.race.step(back.rivals.map((r) => r.hands())); back.view.after(); back.race.riders.forEach((r) => { if (r.time) { r.time = 0; r.lap = 1; } }); }
     back.view.draw(back.rest / TICK, dt);
   },
-  leave() { back = null; page = null; },
+  leave() { back = null; page = null; visits++; },
 };
 
 /** The corner of the desk where drivers are chosen. */

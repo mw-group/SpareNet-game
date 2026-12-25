@@ -30,12 +30,8 @@ export interface Kart {
   /** Pushes others away. */
   weight: number;
 }
-export const KARTS: Record<KartId, Kart> = {
-  light: { id: 'light', top: 26.75, push: 18.5, turn: 1.05, flair: 1, weight: 0.75 },
-  even: { id: 'even', top: 27.2, push: 17, turn: 1, flair: 1, weight: 1 },
-  heavy: { id: 'heavy', top: 27.8, push: 14.5, turn: 0.95, flair: 0.95, weight: 1.45 },
-  nimble: { id: 'nimble', top: 26.9, push: 17, turn: 1.02, flair: 1.3, weight: 0.9 },
-};
+/** Filled by tracks.ts with what the platform keeps (content/numbers.ts). */
+export const KARTS = {} as Record<KartId, Kart>;
 
 /**
  * What comes out of a parcel. eraser: skids along the road and trips whom it meets; plane: a paper plane that flies to the
@@ -46,9 +42,8 @@ export const KARTS: Record<KartId, Kart> = {
 export type Thing = 'eraser' | 'plane' | 'note' | 'ink' | 'band' | 'clip' | 'bubble' | 'key';
 export const THINGS: Thing[] = ['eraser', 'plane', 'note', 'ink', 'band', 'clip', 'bubble', 'key'];
 /** How often each comes, by how far one is behind the leader: near, some way, far, very far. */
-const CHANCE: Record<Thing, [number, number, number, number]> = {
-  note: [4, 2, 0, 0], ink: [4, 2, 0, 0], bubble: [3, 2, 1, 0], eraser: [3, 4, 2, 0], band: [1, 3, 4, 3], plane: [0, 3, 3, 2], clip: [0, 2, 4, 3], key: [0, 0, 1, 4],
-};
+export type Chance = Record<Thing, [number, number, number, number]>;
+export const CHANCE = {} as Chance;
 
 /** Something thrown or laid on the road. */
 export interface Drop { id: number; kind: 'eraser' | 'plane' | 'note' | 'ink'; by: number; s: number; d: number; up: number; v: number; side: number; age: number; aim: number }

@@ -1,7 +1,6 @@
 // Prints length, sharpest bend, steepest slope and crossings of every track, and that roads never cut through each other:
 //   node --experimental-strip-types see-tracks.mjs
-import { registerHooks } from 'node:module';
-registerHooks({ resolve: (name, ctx, next) => next(/^\.\/[a-z]+$/.test(name) ? name + '.ts' : name, ctx) });
+import './check-content.mjs';
 const { ORDER, track } = await import('./tracks.ts');
 for (const id of ORDER) {
   const t = track(id), m = t.marks, n = m.length, bends = m.map((q) => Math.abs(q.bend)), cross = [];

@@ -8,7 +8,7 @@ import { COLORS } from './look';
 import { cards, choiceOf, rider, Yard } from './menu';
 import { STRENGTH } from './rival';
 import { hear } from './sounds';
-import { track, type TrackId } from './tracks';
+import type { TrackId } from './tracks';
 import { called, langOf, LIGHT, Page, rect } from './ui';
 import { fetchLand } from './view';
 import { TEXT } from './words';
@@ -104,7 +104,7 @@ function inside(ctx: Ctx, room: Room): void {
   room.onPeers(() => { if (room.peers.length !== count) { if (count && room.peers.length > count) hear(ctx, 'join', { volume: 0.5 }); count = room.peers.length; tellAll(); } again = redraw; });
   room.onHost(() => { again = redraw; });
   room.onLine((s) => { if (s === 'lost') { again = null; word = TEXT.offline[l]; door(ctx); } });
-  room.onStart((r) => { last = r.data as Start; track(last.track); ctx.goto('race'); });
+  room.onStart((r) => { last = r.data as Start; ctx.goto('race'); });
   if (room.round) { last = room.round.data as Start; ctx.goto('race'); return; }
   room.ready(room.me.host);
   count = room.peers.length; tellAll(); draw();
