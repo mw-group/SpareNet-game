@@ -1,0 +1,117 @@
+// How the ground carries a body: walls, steps, edges, falls, ladders and lifts. The fight says how fast and where to (vx, vz);
+// only this file changes x, y and z.
+
+import type { Body, Field, Link } from './types';
+import { DEG } from './types';
+
+/** As much pull as feels heavy without floating: metres per second, per second. */
+const PULL = 19, FASTEST = 34;
+/** What foes never step over, and from where on the hero falls instead of stepping down. */
+const EDGE = 0.55;
+/** Beyond this depth below the edge nobody gets up, and nobody waits for a floor. */
+export const ABYSS = 28;
+const RUNGS = 1.7, SLIDE = 4.2, LIFT = 2.4;
+
+/** What a body does that hangs on a ladder or stands on a lift. */
+export interface Ride { link: Link; up: boolean; /** 0 at the foot, 1 at the top. */ k: number }
+
+export const long = (l: Link): number => Math.hypot(l.high[0] - l.low[0], l.high[1] - l.low[1], l.high[2] - l.low[2]);
+
+export class Walk {
+  /** The last places where the hero stood safely, newest first. What he loses lies there. */
+  safe: { x: number; y: number; z: number }[] = [];
+  ride: Ride | null = null;
+  private field: Field; private safeT = 0; private strideT = 0;
+  constructor(field: Field) { this.field = field; }
+
+  /** Begin with a ladder or a lift, from the end that is nearer. */
+  mount(b: Body, link: Link): void {
+    const up = Math.abs(b.y - link.low[1]) < Math.abs(b.y - link.high[1]);
+    this.ride = { link, up, k: up ? 0 : 1 };
+    this.go(b, link.kind === 'ladder' ? 'climb' : 'lift'); b.vx = b.vz = 0; b.running = false;
+    if (link.kind === 'ladder') b.face = link.yaw;
+  }
+  private go(b: Body, way: Body['way']): void { b.way = way; b.wayT = 0; }
+
+  /** Carries out what the body wants. `climb`: 1 up the ladder, -1 down, 0 hold; `fast` lets go and slides. */
+  step(b: Body, dt: number, climb = 0, fast = false): void {
+    const f = this.field, hero = b === f.hero;
+    b.wayT += dt;
+    if (b.way === 'ground') this.onGround(b, dt, hero);
+    else if (b.way === 'fall') this.falls(b, dt);
+    else if (b.way === 'climb') this.climbs(b, dt, climb, fast);
+    else if (b.way === 'lift') this.rides(b, dt);
+    if (hero && b.way === 'ground' && b.stance !== 'dead' && (this.safeT -= dt) <= 0) {
+      this.safeT = 0.25; this.safe.unshift({ x: b.x, y: b.y, z: b.z }); if (this.safe.length > 4) this.safe.pop();
+    }
+  }
+
+  private onGround(b: Body, dt: number, hero: boolean): void {
+    const g = this.field.ground, dx = b.vx * dt, dz = b.vz * dt;
+    if (dx || dz) {
+      // Never further at once than a wall is thick.
+      const n = Math.ceil(Math.hypot(dx, dz) / 0.15);
+      for (let i = 0; i < n; i++) {
+        const to = g.move(b.x, b.z, b.y, dx / n, dz / n, b.r, hero ? undefined : EDGE);
+        const y = g.floorAt(to.x, to.z, b.y);
+        if (y === null || y < b.y - EDGE) {
+          if (!hero) return;
+          b.x = to.x; b.z = to.z; b.from = b.y; b.vy = 0; this.go(b, 'fall');
+          // Over the edge with a little less speed, so that one falls beside it and not far out.
+          b.vx *= 0.75; b.vz *= 0.75; this.field.tell({ t: 'fell', who: b, deep: 0 });
+          return;
+        }
+        b.x = to.x; b.z = to.z; b.y = y;
+      }
+      const pace = Math.hypot(b.vx, b.vz);
+      if (b.stance === 'idle' && pace > 0.6 && (this.strideT -= dt * pace) <= 0 && hero) { this.strideT = b.running ? 2.1 : 1.45; this.field.tell({ t: 'step', who: b }); }
+    } else {
+      // What it stands on may have moved or broken.
+      const y = g.floorAt(b.x, b.z, b.y);
+      if (y === null || y < b.y - EDGE) { b.from = b.y; b.vy = 0; this.go(b, 'fall'); } else b.y = y;
+    }
+  }
+
+  private falls(b: Body, dt: number): void {
+    const g = this.field.ground, was = b.y;
+    b.vy = Math.min(FASTEST, b.vy + PULL * dt); b.y -= b.vy * dt;
+    const to = g.move(b.x, b.z, b.y, b.vx * dt, b.vz * dt, b.r); b.x = to.x; b.z = to.z;
+    // The highest floor below where the feet were.
+    const y = g.floorAt(b.x, b.z, was - 0.5);
+    if (y !== null && b.y <= y) {
+      b.y = y; b.vx = b.vz = b.vy = 0; const deep = b.from - y; this.go(b, 'ground');
+      if (deep > 0.9) this.field.tell({ t: 'landed', who: b, deep });
+    } else if (b.from - b.y > ABYSS) { b.vx = b.vz = b.vy = 0; this.go(b, 'still'); this.field.tell({ t: 'landed', who: b, deep: b.from - b.y }); }
+  }
+
+  private climbs(b: Body, dt: number, climb: number, fast: boolean): void {
+    const r = this.ride; if (!r) { this.go(b, 'ground'); return; }
+    const l = r.link, all = long(l);
+    r.k += (climb < 0 && fast ? -SLIDE : climb * RUNGS) * dt / all; if (climb) r.up = climb > 0;
+    b.y = l.low[1] + (l.high[1] - l.low[1]) * Math.min(1, Math.max(0, r.k));
+    // The body hangs at the foot of the ladder, in the plane of its rungs.
+    b.x += (l.low[0] - b.x) * Math.min(1, dt * 12); b.z += (l.low[2] - b.z) * Math.min(1, dt * 12);
+    if (r.k >= 1 && climb > 0) this.off(b, l.high); else if (r.k <= 0 && climb < 0) this.off(b, l.low);
+  }
+  private rides(b: Body, dt: number): void {
+    const r = this.ride; if (!r) { this.go(b, 'ground'); return; }
+    const l = r.link;
+    // It starts and stops softly.
+    const near = Math.min(1, 0.25 + Math.min(b.wayT, (r.up ? 1 - r.k : r.k) * long(l) / LIFT) * 1.5);
+    r.k = Math.min(1, Math.max(0, r.k + (r.up ? 1 : -1) * LIFT * near * dt / long(l)));
+    b.x = l.low[0] + (l.high[0] - l.low[0]) * r.k; b.y = l.low[1] + (l.high[1] - l.low[1]) * r.k; b.z = l.low[2] + (l.high[2] - l.low[2]) * r.k;
+    if (r.k === (r.up ? 1 : 0)) this.off(b, r.up ? l.high : l.low);
+  }
+  private off(b: Body, at: [number, number, number]): void {
+    this.ride = null; b.x = at[0]; b.y = this.field.ground.floorAt(at[0], at[2], at[1] + 0.3) ?? at[1]; b.z = at[2]; b.vx = b.vz = 0; this.go(b, 'ground');
+  }
+
+  /** Letting go of a ladder: a blow does that. */
+  drop(b: Body): void { this.ride = null; b.from = b.y; b.vy = 0; b.vx = -Math.sin(b.face / DEG) * 1.2; b.vz = -Math.cos(b.face / DEG) * 1.2; this.go(b, 'fall'); }
+
+  /** Set down somewhere at once. */
+  put(b: Body, x: number, y: number, z: number, face: number): void {
+    this.ride = null; b.x = x; b.z = z; b.y = this.field.ground.floorAt(x, z, y + 0.3) ?? y; b.face = face; b.vx = b.vz = b.vy = 0; b.from = b.y; this.go(b, 'ground');
+    if (b === this.field.hero) this.safe = [{ x: b.x, y: b.y, z: b.z }];
+  }
+}

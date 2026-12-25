@@ -95,8 +95,14 @@ export interface Body {
   hp: number; hpMax: number;
   /** Balance left before it staggers. */
   poise: number; poiseMax: number;
-  /** How laden it is, by the four marks of the beam (docs/NUMBERS.md): 0 lightest to 3. Rolls, falls, lifts and bridges go by it. */
+  /** How laden it is, by the four marks of the beam (docs/NUMBERS.md): 0 light, 1 steady, 2 heavy, 3 pressed down (over the limit). Rolls, falls, lifts and bridges go by it. */
   load: 0 | 1 | 2 | 3;
+  /** How fast its own clock runs: 1 as written, more for a boss that gets lighter. */
+  pace: number;
+  /** Seconds it still stands frozen because a blow has just met: t does not go on, nor does the clip. */
+  stop: number;
+  /** Metres the feet are shown above y. Only for the eye: y stays the ground, and nothing is judged by it. */
+  lift: number;
   running: boolean; guard: boolean;
   /** Whom it keeps in view. */
   target: Body | null;
@@ -128,6 +134,8 @@ export interface Order {
   face: number; turn: number;
   /** A move to begin now. During 'act' only after its hit, to go on with the next. */
   begin?: string;
+  /** Speed of its clock from now on, and metres of its feet above the ground: written into the body by the fight. */
+  pace?: number; lift?: number;
   /** So many pieces fall off it. */
   drop?: number;
 }
@@ -140,6 +148,8 @@ export type News =
   | { t: 'windup' | 'swing'; who: Body; move: string }
   | { t: 'hit'; who: Body; by: Body | null; damage: number; heavy: boolean; at: Spot }
   | { t: 'guarded' | 'parried' | 'dodged' | 'staggered' | 'backstab' | 'riposte' | 'caught'; who: Body; by: Body; at: Spot }
+  /** The blade met a wall; was thrown back by a shield or by lead; the balance is gone and it can be finished; the drink was spilled. */
+  | { t: 'clang' | 'bounced' | 'opened-up' | 'spilled'; who: Body; at?: Spot }
   | { t: 'died'; who: Body; by: Body | null }
   | { t: 'notice' | 'lost'; who: Body }
   | { t: 'thrown'; who: Body; what: string }
