@@ -1,0 +1,128 @@
+{
+ "en": {
+  "goal": "Bring a pirate ship across eight routes on which the captain decides nothing. Every morning you ask for one thing, and more than half the hands must go up.",
+  "steps": [
+   "Put a card on the table and look at the faces.",
+   "If too few like it, put a second one on top. Good and bad add up in every head.",
+   "Hit the hammer. Hands go up one by one.",
+   "Reach the shore with enough gold before the barrel or the hull is used up.",
+   "Who said no and lost gets angry. After three times they row away at night."
+  ],
+  "controls": [
+   {
+    "input": "Tap or drag a card, arrows and Enter, stick and gamepad A",
+    "does": "Put it on the table"
+   },
+   {
+    "input": "Tap the hammer, C or Tab, gamepad Y",
+    "does": "Vote"
+   },
+   {
+    "input": "Tap one person, then another, or drag",
+    "does": "Change chairs, from route 3"
+   },
+   {
+    "input": "Tap the jar, then a person",
+    "does": "Give sugared ginger, from route 4"
+   },
+   {
+    "input": "Tap the card on the table, X",
+    "does": "Take it back"
+   },
+   {
+    "input": "Esc, gamepad B",
+    "does": "Rest"
+   }
+  ],
+  "tips": [
+   "Work nobody wants goes well with a day off or a feast.",
+   "A round mouth looks left and right. Seat them between two hands.",
+   "Do not let the same person lose three days running.",
+   "Asking nothing calms nobody, and the day still eats one."
+  ]
+ },
+ "ja": {
+  "goal": "船長が何ひとつ決められない海賊船で、八つの航路をわたる。毎朝ひとつお願いをして、半分より多く手が上がれば、そのとおりになる。",
+  "steps": [
+   "カードを一枚、机に置いて、みんなの顔を見る。",
+   "賛成が足りなければ、もう一枚かさねる。いい事もいやな事も、頭の中で足し算になる。",
+   "槌をたたく。手が一本ずつ上がる。",
+   "樽と船がもつうちに、金をそろえて岸へ着く。",
+   "反対したのに決まると腹を立てる。三回で、夜のうちに出ていく。"
+  ],
+  "controls": [
+   {
+    "input": "カードをタップかドラッグ、矢印と Enter、スティックと A",
+    "does": "机に置く"
+   },
+   {
+    "input": "槌をタップ、C か Tab、パッドの Y",
+    "does": "採決"
+   },
+   {
+    "input": "ひとりをタップして、もうひとり。またはドラッグ",
+    "does": "席をかわる（航路3から）"
+   },
+   {
+    "input": "瓶をタップして、ひとり",
+    "does": "しょうが糖をあげる（航路4から）"
+   },
+   {
+    "input": "机のカードをタップ、X",
+    "does": "もどす"
+   },
+   {
+    "input": "Esc、パッドの B",
+    "does": "休憩"
+   }
+  ],
+  "tips": [
+   "いやな仕事は、休みやごちそうとセットで。",
+   "口が丸い人は両どなりを見る。手を上げるふたりの間へ。",
+   "同じ人を三日つづけて負けさせない。",
+   "何も言わなくても、食料はひとつ減る。"
+  ]
+ },
+ "zh": {
+  "goal": "开一条船长什么都定不了的海盗船，走完八条航线。每天早上提一件事，过半的手举起来，才能照办。",
+  "steps": [
+   "把一张提案放到桌上，看大家的脸。",
+   "举手的不够，就再压一张上去。好处坏处在每个人心里相加。",
+   "敲槌，手一只一只举。",
+   "粮和船用光以前，带够金子到岸。",
+   "投了反对却通过了，那个人会生气，三回就趁夜划船走。"
+  ],
+  "controls": [
+   {
+    "input": "点或拖提案、方向键加回车、摇杆加 A",
+    "does": "放到桌上"
+   },
+   {
+    "input": "点槌子、C 或 Tab、手柄 Y",
+    "does": "敲槌"
+   },
+   {
+    "input": "点一个人，再点另一个，或者拖过去",
+    "does": "换座（第 3 条航线起）"
+   },
+   {
+    "input": "点罐子，再点一个人",
+    "does": "给糖姜（第 4 条航线起）"
+   },
+   {
+    "input": "点桌上的提案、X",
+    "does": "收回"
+   },
+   {
+    "input": "Esc、手柄 B",
+    "does": "歇一下"
+   }
+  ],
+  "tips": [
+   "没人爱干的活，搭上放假或大吃一顿。",
+   "嘴圆圆的人看左右，让他坐在两个会举手的中间。",
+   "别让同一个人连着三天落空。",
+   "今天不提，也要吃掉一份粮。"
+  ]
+ }
+}

@@ -1,0 +1,190 @@
+{
+ "title": "Show of Hands",
+ "game": "On a pirate ship the captain decides nothing. Every morning one thing is proposed, the hammer falls, and the crew raise their hands one by one, or do not.",
+ "player": "Puts a dull job and a pleasant one together, watches the faces change, strikes the hammer and counts the hands.",
+ "mood": "A noisy, kind-hearted meeting below deck: droll, warm, a little sly; dead quiet for the moment of the vote.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 60,
+   "what": "A calm evening at anchor; people who have quarrelled all day sit together again. Warm, a bit sly. Closes without a seam.",
+   "zh": "曲子"
+  },
+  {
+   "name": "table",
+   "seconds": 80,
+   "what": "A long talk round a table on a rolling ship: cheerful, everybody wants something else, room to think. Closes without a seam.",
+   "zh": "曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "sea",
+   "seconds": 12,
+   "often": "all the time",
+   "what": "Waves and wind behind closed windows, wood gives a little. Closes without a seam.",
+   "zh": "窗外的海"
+  },
+  {
+   "name": "hammer",
+   "seconds": 0.5,
+   "often": "all the time",
+   "what": "A wooden hammer strikes a wooden block once; the room falls silent.",
+   "zh": "敲槌"
+  },
+  {
+   "name": "hand1",
+   "seconds": 0.25,
+   "often": "all the time",
+   "what": "A sleeve goes up, cloth on cloth.",
+   "zh": "举手"
+  },
+  {
+   "name": "hand2",
+   "seconds": 0.25,
+   "often": "all the time",
+   "what": "Another sleeve goes up, quicker.",
+   "zh": "又一只手"
+  },
+  {
+   "name": "card",
+   "seconds": 0.25,
+   "often": "all the time",
+   "what": "A stiff card is put on a wooden table.",
+   "zh": "放提案"
+  },
+  {
+   "name": "lift",
+   "seconds": 0.15,
+   "often": "all the time",
+   "what": "A card is picked up.",
+   "zh": "拿起"
+  },
+  {
+   "name": "deal",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "Four cards are dealt.",
+   "zh": "发提案"
+  },
+  {
+   "name": "chair",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "Two people change chairs, wood on wood.",
+   "zh": "换座"
+  },
+  {
+   "name": "pass",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "The whole table claps on the wood once: carried!",
+   "zh": "通过"
+  },
+  {
+   "name": "fail",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "Chairs are pushed back, everybody goes off. Not nasty.",
+   "zh": "没过"
+  },
+  {
+   "name": "wave",
+   "seconds": 0.8,
+   "often": "often",
+   "what": "The ship picks up speed, a wave goes along the side.",
+   "zh": "船往前"
+  },
+  {
+   "name": "huff",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "Somebody snorts, offended.",
+   "zh": "生气"
+  },
+  {
+   "name": "oars",
+   "seconds": 2.5,
+   "often": "sometimes",
+   "what": "At night: oars, farther and farther off. Not said, only heard.",
+   "zh": "有人划走了"
+  },
+  {
+   "name": "eat",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "A bite and a spoon in a bowl.",
+   "zh": "吃一份粮"
+  },
+  {
+   "name": "leak",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "Water drips into the ship.",
+   "zh": "漏水"
+  },
+  {
+   "name": "sweet",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "A sweet is unwrapped; somebody is won over.",
+   "zh": "给糖姜"
+  },
+  {
+   "name": "find",
+   "seconds": 1,
+   "often": "sometimes",
+   "what": "Something good drifts up to the ship.",
+   "zh": "漂来帽子"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "Coins fall into a jar.",
+   "zh": "金子"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "Something is bought and put on.",
+   "zh": "买帽子"
+  },
+  {
+   "name": "won",
+   "seconds": 2,
+   "often": "sometimes",
+   "what": "Land! Everybody shouts at once.",
+   "zh": "到岸"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.6,
+   "often": "sometimes",
+   "what": "Turned back. We try again. Not sad.",
+   "zh": "没走成"
+  },
+  {
+   "name": "page",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A chart is unrolled.",
+   "zh": "翻页"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A light touch on glass.",
+   "zh": "点"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "sometimes",
+   "what": "A dull small no.",
+   "zh": "不行"
+  }
+ ]
+}

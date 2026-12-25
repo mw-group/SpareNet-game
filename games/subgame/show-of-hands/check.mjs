@@ -1,0 +1,10 @@
+// Made-up captains on all eight routes: node check.mjs [voyages each] [any second word: compare the hats]
+import { registerHooks } from 'node:module';
+registerHooks({ resolve: (s, c, n) => n(s.startsWith('./') && !/\.\w+$/.test(s) ? s + '.ts' : s, c) });
+const R = await import('./rules.ts'), runs = Number(process.argv[2] ?? 100), pct = (x) => String(Math.round(x * 100)).padStart(4);
+// The worked example of the crew list: three to two, then two to three
+{ const t = R.newTrip(0, 0, null); t.seats = [4, 7, 3, 2, 9]; const a = R.moods(t, [3]).filter((m) => m.up).length; t.seats = [4, 7, 0, 2, 9]; const b = R.moods(t, [3]).filter((m) => m.up).length; if (a !== 3 || b !== 2) throw new Error(`example: ${a} ${b}`); const u = R.newTrip(0, 0, null); u.table = [3]; const one = R.call(u).passed; u.table = [3, 9]; const two = R.call(u).passed; console.log('first morning', one, 'second, tied', two); }
+const go = (n, mind, hat = null, loss = 0) => { let land = 0, all = 0, days = 0, gold = 0; const why = {}; for (let i = 1; i <= runs; i++) { const t = R.sail(n, 1000 * n + i, hat, loss, R.MINDS[mind]); if (t.state === 'land') { land++; days += t.day; gold += R.purse(t); if (!t.gone.length) all++; } else why[t.why] = (why[t.why] ?? 0) + 1; } return { land: land / runs, all: all / runs, days: days / Math.max(1, land), gold: gold / Math.max(1, land), why }; };
+console.log('route good usual weak | weak after 1, 2, 3 losses | usual: nobody left, days, purse, ends');
+for (let n = 0; n < 8; n++) { const u = go(n, 'usual'); console.log(String(n + 1).padStart(3), pct(go(n, 'good').land), pct(u.land), pct(go(n, 'weak').land), ' |', [1, 2, 3].map((l) => pct(go(n, 'weak', null, l).land)).join(' '), ' |', pct(u.all), u.days.toFixed(1), u.gold.toFixed(1), JSON.stringify(u.why)); }
+if (process.argv[3]) for (const h of [null, ...R.HATS]) { let a = 0, b = 0; for (let n = 4; n < 8; n++) { const x = go(n, 'usual', h); a += x.land / 4; b += x.all / 4; } console.log(String(h).padEnd(6), pct(a), pct(b)); }

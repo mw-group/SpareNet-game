@@ -1,0 +1,33 @@
+{
+ "sign": {
+  "from": "ofl/metamorphous/Metamorphous-Regular.ttf",
+  "to": "sign.ttf",
+  "extra": "×+−/·・★—–…，。、？?！：“”「」0123456789"
+ },
+ "sign-ja": {
+  "from": "ofl/kaiseidecol/KaiseiDecol-Bold.ttf",
+  "to": "sign-ja.ttf",
+  "extra": "×+−/·・★—–…，。、？?！：“”「」0123456789"
+ },
+ "sign-zh": {
+  "from": "ofl/zcoolxiaowei/ZCOOLXiaoWei-Regular.ttf",
+  "to": "sign-zh.ttf",
+  "extra": "×+−/·・★—–…，。、？?！：“”「」0123456789"
+ },
+ "body": {
+  "from": "notoserifsc",
+  "to": "body.ttf",
+  "extra": "×+−/·・★—–…，。、？?！：“”「」0123456789",
+  "weight": 750
+ },
+ "body-ja": {
+  "from": "ofl/kaiseiopti/KaiseiOpti-Bold.ttf",
+  "to": "body-ja.ttf",
+  "extra": "×+−/·・★—–…，。、？?！：“”「」0123456789"
+ },
+ "body-en": {
+  "from": "ofl/ptserif/PT_Serif-Web-Bold.ttf",
+  "to": "body-en.ttf",
+  "extra": "×+−/·・★—–…，。、？?！：“”「」0123456789"
+ }
+}

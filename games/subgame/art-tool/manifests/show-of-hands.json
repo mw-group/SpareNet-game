@@ -1,0 +1,2013 @@
+{
+ "style": "A church window of stained glass: every shape is put together from small irregular panes of clear jewel coloured glass with light behind them, held by even black lead lines; amber, ruby, cobalt blue, emerald, violet and milk white glass only; no gradients inside a pane, no gloss, no text.",
+ "items": [
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "prompt": "Cover picture. A pointed church window in a violet glass wall. In it, behind a long amber table, a row of small round-headed pirates of different size and hat: the cook raises a ladle, the miser one hand full of coins, a boy with hair like flames both hands, a sleeper in a blue night cap keeps the eyes shut. In front on the table a big ruby hammer. Behind them blue and pale glass sky with an amber sun. The top fifth only calm glass, room for a title. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "front",
+   "file": "assets/front.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Wide opening picture: three great pointed windows with pale blue sky and an amber sun over a cobalt sea in a violet glass wall; before them a long table of amber glass right across the middle, seven small round-headed pirates of different hats behind it, three with a hand up. The lower half is the table front and dark blue glass, calm, room for a title and buttons. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "cabin-0",
+   "file": "assets/cabin-0.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The cabin of a ship seen from the side, no people: three great pointed windows with thin amber frames in a dark violet glass wall, behind them morning: pale amber sky, green and blue sea at the foot. Right across the picture, from 55 to 78 percent of the height, the front of a long table of brown amber glass with a thin gold edge on top; under it dark blue glass, very calm. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "cabin-1",
+   "file": "assets/cabin-1.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The same cabin, only the light behind the windows changed: noon: pale blue sky, amber sun, blue sea. Fills the picture.",
+   "ref": "cabin-0",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "cabin-2",
+   "file": "assets/cabin-2.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The same cabin, only the light behind the windows changed: evening: pale ruby sky, low ruby sun, violet and blue sea. Fills the picture.",
+   "ref": "cabin-0",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "cabin-3",
+   "file": "assets/cabin-3.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The same cabin, only the light behind the windows changed: night: pale violet and blue sky, a milk white moon, dark blue sea. Fills the picture.",
+   "ref": "cabin-0",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "page",
+   "file": "assets/page.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "An even field of dark blue glass panes with a violet one here and there. Nothing else, calm. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "shore",
+   "file": "assets/shore.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Land in sight: pale blue sky, an amber evening light and round emerald hills on the right, a small ship with a milk white sail and a ruby hull at anchor left of the middle, the lower half cobalt sea, calm. No people. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "bunk",
+   "file": "assets/bunk.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The sleeping deck at night: dark blue glass wall, in the middle of the upper half one big round window with a milk white moon over the sea, a small amber lamp hanging beside it. The lower half dark and calm. No people. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "rose",
+   "file": "assets/rose.png",
+   "size": [
+    640,
+    640
+   ],
+   "prompt": "A round rose window seen straight on: an outer ring of amber panes, inside it a ring of ruby and cobalt panes, the inside dark violet; eight round places in a circle stay plain violet, and one plain milk white disc in the middle. Outside the circle transparent.",
+   "transparent": true
+  },
+  {
+   "name": "petal",
+   "file": "assets/petal.png",
+   "size": [
+    148,
+    148
+   ],
+   "prompt": "One round pane of pale blue glass in a black lead ring, broken into a few pieces, light and plain so that a number can stand on it. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "petal-on",
+   "file": "assets/petal-on.png",
+   "size": [
+    148,
+    148
+   ],
+   "prompt": "The same round pane in amber glass. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "petal",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "petal-off",
+   "file": "assets/petal-off.png",
+   "size": [
+    148,
+    148
+   ],
+   "prompt": "The same round pane in dark violet glass, no light behind it. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "petal",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "petal-done",
+   "file": "assets/petal-done.png",
+   "size": [
+    148,
+    148
+   ],
+   "prompt": "The same round pane in soft emerald glass. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "petal",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "chair",
+   "file": "assets/chair.png",
+   "size": [
+    124,
+    200
+   ],
+   "prompt": "The back of a chair seen from the front: a dark brown frame with a dark green field, an amber knob on each corner. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "beam",
+   "file": "assets/beam.png",
+   "size": [
+    300,
+    420
+   ],
+   "prompt": "A slanting beam of pale window light, half transparent, narrow at the top, no outline. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "c-0-n",
+   "file": "assets/c-0-n.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "Head and shoulders from the front of a small cartoon pirate with a big round head: a stout cook with a pink face, a high milk white cap with a ruby band, black moustache, white coat. Calm face, straight mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "c-0-y",
+   "file": "assets/c-0-y.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, delighted: eyes laughing arcs, big open mouth, a little higher. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-0-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-0-x",
+   "file": "assets/c-0-x.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, against it: brows knitted, eyes narrow, corners of the mouth down, a little lower. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-0-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-0-q",
+   "file": "assets/c-0-q.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, without any idea: brows high, round empty eyes, small round mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-0-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "arm-0",
+   "file": "assets/arm-0.png",
+   "size": [
+    76,
+    150
+   ],
+   "prompt": "Only the raised right arm of the same person in the same sleeve, from the elbow up: holding up a ladle. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-0-n",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "c-1-n",
+   "file": "assets/c-1-n.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "Head and shoulders from the front of a small cartoon pirate with a big round head: a thin clerk with round black glasses, black hair and a flat dark violet cap, violet coat. Calm face, straight mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "c-1-y",
+   "file": "assets/c-1-y.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, delighted: eyes laughing arcs, big open mouth, a little higher. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-1-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-1-x",
+   "file": "assets/c-1-x.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, against it: brows knitted, eyes narrow, corners of the mouth down, a little lower. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-1-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-1-q",
+   "file": "assets/c-1-q.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, without any idea: brows high, round empty eyes, small round mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-1-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "arm-1",
+   "file": "assets/arm-1.png",
+   "size": [
+    76,
+    150
+   ],
+   "prompt": "Only the raised right arm of the same person in the same sleeve, from the elbow up: holding up a blue ink pen. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-1-n",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "c-2-n",
+   "file": "assets/c-2-n.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "Head and shoulders from the front of a small cartoon pirate with a big round head: a small sleeper with both eyes shut, a long cobalt night cap with a white ball, blue coat. Calm face, straight mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "c-2-y",
+   "file": "assets/c-2-y.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, delighted: eyes laughing arcs, big open mouth, a little higher. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-2-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-2-x",
+   "file": "assets/c-2-x.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, against it: brows knitted, eyes narrow, corners of the mouth down, a little lower. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-2-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-2-q",
+   "file": "assets/c-2-q.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, without any idea: brows high, round empty eyes, small round mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-2-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "arm-2",
+   "file": "assets/arm-2.png",
+   "size": [
+    76,
+    150
+   ],
+   "prompt": "Only the raised right arm of the same person in the same sleeve, from the elbow up: the hand hanging limp at the wrist. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-2-n",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "c-3-n",
+   "file": "assets/c-3-n.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "Head and shoulders from the front of a small cartoon pirate with a big round head: a boy with big eyes, amber hair standing up like five flames, green coat. Calm face, straight mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "c-3-y",
+   "file": "assets/c-3-y.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, delighted: eyes laughing arcs, big open mouth, a little higher. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-3-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-3-x",
+   "file": "assets/c-3-x.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, against it: brows knitted, eyes narrow, corners of the mouth down, a little lower. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-3-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-3-q",
+   "file": "assets/c-3-q.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, without any idea: brows high, round empty eyes, small round mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-3-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "arm-3",
+   "file": "assets/arm-3.png",
+   "size": [
+    76,
+    150
+   ],
+   "prompt": "Only the raised right arm of the same person in the same sleeve, from the elbow up: both hands up at once. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-3-n",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "c-4-n",
+   "file": "assets/c-4-n.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "Head and shoulders from the front of a small cartoon pirate with a big round head: an old helmsman with a full white beard, one eye looking aside, a dark blue peaked cap with an amber star, blue coat. Calm face, straight mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "c-4-y",
+   "file": "assets/c-4-y.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, delighted: eyes laughing arcs, big open mouth, a little higher. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-4-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-4-x",
+   "file": "assets/c-4-x.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, against it: brows knitted, eyes narrow, corners of the mouth down, a little lower. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-4-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-4-q",
+   "file": "assets/c-4-q.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, without any idea: brows high, round empty eyes, small round mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-4-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "arm-4",
+   "file": "assets/arm-4.png",
+   "size": [
+    76,
+    150
+   ],
+   "prompt": "Only the raised right arm of the same person in the same sleeve, from the elbow up: one finger pointing up. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-4-n",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "c-5-n",
+   "file": "assets/c-5-n.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "Head and shoulders from the front of a small cartoon pirate with a big round head: a ship doctor with a brown face, a black head band with a round milk white mirror, white coat, a green bag with a white disc before the chest. Calm face, straight mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "c-5-y",
+   "file": "assets/c-5-y.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, delighted: eyes laughing arcs, big open mouth, a little higher. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-5-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-5-x",
+   "file": "assets/c-5-x.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, against it: brows knitted, eyes narrow, corners of the mouth down, a little lower. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-5-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-5-q",
+   "file": "assets/c-5-q.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, without any idea: brows high, round empty eyes, small round mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-5-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "arm-5",
+   "file": "assets/arm-5.png",
+   "size": [
+    76,
+    150
+   ],
+   "prompt": "Only the raised right arm of the same person in the same sleeve, from the elbow up: the open hand. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-5-n",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "c-6-n",
+   "file": "assets/c-6-n.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "Head and shoulders from the front of a small cartoon pirate with a big round head: a sulky person with ruby hair falling over one eye, looking aside, ruby coat. Calm face, straight mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "c-6-y",
+   "file": "assets/c-6-y.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, delighted: eyes laughing arcs, big open mouth, a little higher. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-6-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-6-x",
+   "file": "assets/c-6-x.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, against it: brows knitted, eyes narrow, corners of the mouth down, a little lower. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-6-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-6-q",
+   "file": "assets/c-6-q.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, without any idea: brows high, round empty eyes, small round mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-6-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "arm-6",
+   "file": "assets/arm-6.png",
+   "size": [
+    76,
+    150
+   ],
+   "prompt": "Only the raised right arm of the same person in the same sleeve, from the elbow up: the hand only half raised. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-6-n",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "c-7-n",
+   "file": "assets/c-7-n.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "Head and shoulders from the front of a small cartoon pirate with a big round head: a homesick person with violet curls all round the head, amber coat, a small white ring on a cord. Calm face, straight mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "c-7-y",
+   "file": "assets/c-7-y.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, delighted: eyes laughing arcs, big open mouth, a little higher. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-7-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-7-x",
+   "file": "assets/c-7-x.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, against it: brows knitted, eyes narrow, corners of the mouth down, a little lower. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-7-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-7-q",
+   "file": "assets/c-7-q.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, without any idea: brows high, round empty eyes, small round mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-7-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "arm-7",
+   "file": "assets/arm-7.png",
+   "size": [
+    76,
+    150
+   ],
+   "prompt": "Only the raised right arm of the same person in the same sleeve, from the elbow up: the open hand, waving. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-7-n",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "c-8-n",
+   "file": "assets/c-8-n.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "Head and shoulders from the front of a small cartoon pirate with a big round head: a carpenter with a brown beard, a round green cap with a peak, an amber pencil behind the ear, green coat. Calm face, straight mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "c-8-y",
+   "file": "assets/c-8-y.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, delighted: eyes laughing arcs, big open mouth, a little higher. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-8-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-8-x",
+   "file": "assets/c-8-x.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, against it: brows knitted, eyes narrow, corners of the mouth down, a little lower. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-8-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-8-q",
+   "file": "assets/c-8-q.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, without any idea: brows high, round empty eyes, small round mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-8-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "arm-8",
+   "file": "assets/arm-8.png",
+   "size": [
+    76,
+    150
+   ],
+   "prompt": "Only the raised right arm of the same person in the same sleeve, from the elbow up: holding up a folding rule. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-8-n",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "c-9-n",
+   "file": "assets/c-9-n.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "Head and shoulders from the front of a small cartoon pirate with a big round head: a singer with a ruby beret, violet coat, a small ruby accordion before the chest. Calm face, straight mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "c-9-y",
+   "file": "assets/c-9-y.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, delighted: eyes laughing arcs, big open mouth, a little higher. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-9-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-9-x",
+   "file": "assets/c-9-x.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, against it: brows knitted, eyes narrow, corners of the mouth down, a little lower. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-9-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-9-q",
+   "file": "assets/c-9-q.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, without any idea: brows high, round empty eyes, small round mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-9-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "arm-9",
+   "file": "assets/arm-9.png",
+   "size": [
+    76,
+    150
+   ],
+   "prompt": "Only the raised right arm of the same person in the same sleeve, from the elbow up: the open hand. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-9-n",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "c-10-n",
+   "file": "assets/c-10-n.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "Head and shoulders from the front of a small cartoon pirate with a big round head: a gunner with a brown face, big white pads over both ears, strong brows and a black moustache, ruby coat. Calm face, straight mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "c-10-y",
+   "file": "assets/c-10-y.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, delighted: eyes laughing arcs, big open mouth, a little higher. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-10-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-10-x",
+   "file": "assets/c-10-x.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, against it: brows knitted, eyes narrow, corners of the mouth down, a little lower. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-10-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-10-q",
+   "file": "assets/c-10-q.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, without any idea: brows high, round empty eyes, small round mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-10-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "arm-10",
+   "file": "assets/arm-10.png",
+   "size": [
+    76,
+    150
+   ],
+   "prompt": "Only the raised right arm of the same person in the same sleeve, from the elbow up: a fist. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-10-n",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "c-11-n",
+   "file": "assets/c-11-n.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "Head and shoulders from the front of a small cartoon pirate with a big round head: a twin with a ruby head scarf knotted at the side, white coat. Calm face, straight mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "c-11-y",
+   "file": "assets/c-11-y.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, delighted: eyes laughing arcs, big open mouth, a little higher. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-11-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-11-x",
+   "file": "assets/c-11-x.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, against it: brows knitted, eyes narrow, corners of the mouth down, a little lower. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-11-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-11-q",
+   "file": "assets/c-11-q.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, without any idea: brows high, round empty eyes, small round mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-11-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "arm-11",
+   "file": "assets/arm-11.png",
+   "size": [
+    76,
+    150
+   ],
+   "prompt": "Only the raised right arm of the same person in the same sleeve, from the elbow up: the open hand. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-11-n",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "c-12-n",
+   "file": "assets/c-12-n.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "Head and shoulders from the front of a small cartoon pirate with a big round head: a twin with an emerald head scarf knotted at the side, white coat. Calm face, straight mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "c-12-y",
+   "file": "assets/c-12-y.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, delighted: eyes laughing arcs, big open mouth, a little higher. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-12-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-12-x",
+   "file": "assets/c-12-x.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, against it: brows knitted, eyes narrow, corners of the mouth down, a little lower. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-12-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-12-q",
+   "file": "assets/c-12-q.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, without any idea: brows high, round empty eyes, small round mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-12-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "arm-12",
+   "file": "assets/arm-12.png",
+   "size": [
+    76,
+    150
+   ],
+   "prompt": "Only the raised right arm of the same person in the same sleeve, from the elbow up: the open hand. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-12-n",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "c-13-n",
+   "file": "assets/c-13-n.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "Head and shoulders from the front of a small cartoon pirate with a big round head: a fortune teller with a brown face, looking aside, a violet hood with an amber star, violet coat, three cards before the chest. Calm face, straight mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "c-13-y",
+   "file": "assets/c-13-y.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, delighted: eyes laughing arcs, big open mouth, a little higher. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-13-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-13-x",
+   "file": "assets/c-13-x.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, against it: brows knitted, eyes narrow, corners of the mouth down, a little lower. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-13-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-13-q",
+   "file": "assets/c-13-q.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, without any idea: brows high, round empty eyes, small round mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-13-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "arm-13",
+   "file": "assets/arm-13.png",
+   "size": [
+    76,
+    150
+   ],
+   "prompt": "Only the raised right arm of the same person in the same sleeve, from the elbow up: holding up a card. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-13-n",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "c-14-n",
+   "file": "assets/c-14-n.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "Head and shoulders from the front of a small cartoon pirate with a big round head: an angler with a wide amber straw hat, green coat, a thin rod with a line over the shoulder. Calm face, straight mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "c-14-y",
+   "file": "assets/c-14-y.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, delighted: eyes laughing arcs, big open mouth, a little higher. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-14-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-14-x",
+   "file": "assets/c-14-x.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, against it: brows knitted, eyes narrow, corners of the mouth down, a little lower. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-14-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-14-q",
+   "file": "assets/c-14-q.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, without any idea: brows high, round empty eyes, small round mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-14-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "arm-14",
+   "file": "assets/arm-14.png",
+   "size": [
+    76,
+    150
+   ],
+   "prompt": "Only the raised right arm of the same person in the same sleeve, from the elbow up: holding up a small blue fish. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-14-n",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "c-15-n",
+   "file": "assets/c-15-n.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "Head and shoulders from the front of a small cartoon pirate with a big round head: a miser with a high green hat with an amber band, narrow mouth, amber coat. Calm face, straight mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "c-15-y",
+   "file": "assets/c-15-y.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, delighted: eyes laughing arcs, big open mouth, a little higher. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-15-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-15-x",
+   "file": "assets/c-15-x.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, against it: brows knitted, eyes narrow, corners of the mouth down, a little lower. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-15-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-15-q",
+   "file": "assets/c-15-q.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, without any idea: brows high, round empty eyes, small round mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-15-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "arm-15",
+   "file": "assets/arm-15.png",
+   "size": [
+    76,
+    150
+   ],
+   "prompt": "Only the raised right arm of the same person in the same sleeve, from the elbow up: a hand with an amber coin between the fingers. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-15-n",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "c-16-n",
+   "file": "assets/c-16-n.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "Head and shoulders from the front of a small cartoon pirate with a big round head: a timid one, very low behind the table, only big eyes in a blue hood, blue coat. Calm face, straight mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "c-16-y",
+   "file": "assets/c-16-y.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, delighted: eyes laughing arcs, big open mouth, a little higher. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-16-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-16-x",
+   "file": "assets/c-16-x.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, against it: brows knitted, eyes narrow, corners of the mouth down, a little lower. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-16-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-16-q",
+   "file": "assets/c-16-q.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, without any idea: brows high, round empty eyes, small round mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-16-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "arm-16",
+   "file": "assets/arm-16.png",
+   "size": [
+    76,
+    150
+   ],
+   "prompt": "Only the raised right arm of the same person in the same sleeve, from the elbow up: only the finger tips. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-16-n",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "c-17-n",
+   "file": "assets/c-17-n.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "Head and shoulders from the front of a small cartoon pirate with a big round head: a first mate with a blue two-cornered hat with an amber button, blue coat with a white sash. Calm face, straight mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "c-17-y",
+   "file": "assets/c-17-y.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, delighted: eyes laughing arcs, big open mouth, a little higher. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-17-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-17-x",
+   "file": "assets/c-17-x.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, against it: brows knitted, eyes narrow, corners of the mouth down, a little lower. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-17-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "c-17-q",
+   "file": "assets/c-17-q.png",
+   "size": [
+    140,
+    210
+   ],
+   "prompt": "The same person, without any idea: brows high, round empty eyes, small round mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-17-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "arm-17",
+   "file": "assets/arm-17.png",
+   "size": [
+    76,
+    150
+   ],
+   "prompt": "Only the raised right arm of the same person in the same sleeve, from the elbow up: the open hand, quite straight. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "c-17-n",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "p-0",
+   "file": "assets/p-0.png",
+   "size": [
+    144,
+    88
+   ],
+   "prompt": "A small lying window pane in a black lead frame: a small ship with a full sail, two lines of wind. Fills the picture to the frame."
+  },
+  {
+   "name": "p-1",
+   "file": "assets/p-1.png",
+   "size": [
+    144,
+    88
+   ],
+   "prompt": "A small lying window pane in a black lead frame: a small ship between two dark violet rocks. Fills the picture to the frame."
+  },
+  {
+   "name": "p-2",
+   "file": "assets/p-2.png",
+   "size": [
+    144,
+    88
+   ],
+   "prompt": "A small lying window pane in a black lead frame: a green island with a sea snake of foam round it and a small ship behind. Fills the picture to the frame."
+  },
+  {
+   "name": "p-3",
+   "file": "assets/p-3.png",
+   "size": [
+    144,
+    88
+   ],
+   "prompt": "A small lying window pane in a black lead frame: a ship at night under a white crescent moon. Fills the picture to the frame."
+  },
+  {
+   "name": "p-4",
+   "file": "assets/p-4.png",
+   "size": [
+    144,
+    88
+   ],
+   "prompt": "A small lying window pane in a black lead frame: a blue dolphin jumping over the waves. Fills the picture to the frame."
+  },
+  {
+   "name": "p-5",
+   "file": "assets/p-5.png",
+   "size": [
+    144,
+    88
+   ],
+   "prompt": "A small lying window pane in a black lead frame: a violet whirl with an amber flash of lightning. Fills the picture to the frame."
+  },
+  {
+   "name": "p-6",
+   "file": "assets/p-6.png",
+   "size": [
+    144,
+    88
+   ],
+   "prompt": "A small lying window pane in a black lead frame: a white fishing net with an amber and a ruby fish. Fills the picture to the frame."
+  },
+  {
+   "name": "p-7",
+   "file": "assets/p-7.png",
+   "size": [
+    144,
+    88
+   ],
+   "prompt": "A small lying window pane in a black lead frame: a palm with ruby fruit on an amber beach. Fills the picture to the frame."
+  },
+  {
+   "name": "p-8",
+   "file": "assets/p-8.png",
+   "size": [
+    144,
+    88
+   ],
+   "prompt": "A small lying window pane in a black lead frame: an almost empty plate with half a loaf between a knife and a fork. Fills the picture to the frame."
+  },
+  {
+   "name": "p-9",
+   "file": "assets/p-9.png",
+   "size": [
+    144,
+    88
+   ],
+   "prompt": "A small lying window pane in a black lead frame: a big ruby roast on a plate with a green and an amber fruit. Fills the picture to the frame."
+  },
+  {
+   "name": "p-10",
+   "file": "assets/p-10.png",
+   "size": [
+    144,
+    88
+   ],
+   "prompt": "A small lying window pane in a black lead frame: three ship planks and a slanting ruby hammer. Fills the picture to the frame."
+  },
+  {
+   "name": "p-11",
+   "file": "assets/p-11.png",
+   "size": [
+    144,
+    88
+   ],
+   "prompt": "A small lying window pane in a black lead frame: a blue cannon broken by a white crack. Fills the picture to the frame."
+  },
+  {
+   "name": "p-12",
+   "file": "assets/p-12.png",
+   "size": [
+    144,
+    88
+   ],
+   "prompt": "A small lying window pane in a black lead frame: a plank with three amber coins on it. Fills the picture to the frame."
+  },
+  {
+   "name": "p-13",
+   "file": "assets/p-13.png",
+   "size": [
+    144,
+    88
+   ],
+   "prompt": "A small lying window pane in a black lead frame: a sunken wooden ship with coins beside it under water. Fills the picture to the frame."
+  },
+  {
+   "name": "p-14",
+   "file": "assets/p-14.png",
+   "size": [
+    144,
+    88
+   ],
+   "prompt": "A small lying window pane in a black lead frame: a small white ship chasing a ruby one. Fills the picture to the frame."
+  },
+  {
+   "name": "p-15",
+   "file": "assets/p-15.png",
+   "size": [
+    144,
+    88
+   ],
+   "prompt": "A small lying window pane in a black lead frame: a barrel, an arrow to the right, two coins. Fills the picture to the frame."
+  },
+  {
+   "name": "p-16",
+   "file": "assets/p-16.png",
+   "size": [
+    144,
+    88
+   ],
+   "prompt": "A small lying window pane in a black lead frame: a ruby chest half in the sand with a spade beside it. Fills the picture to the frame."
+  },
+  {
+   "name": "p-17",
+   "file": "assets/p-17.png",
+   "size": [
+    144,
+    88
+   ],
+   "prompt": "A small lying window pane in a black lead frame: a pile of nine amber coins. Fills the picture to the frame."
+  },
+  {
+   "name": "p-18",
+   "file": "assets/p-18.png",
+   "size": [
+    144,
+    88
+   ],
+   "prompt": "A small lying window pane in a black lead frame: a ruby hammock between two posts under an amber sun. Fills the picture to the frame."
+  },
+  {
+   "name": "p-19",
+   "file": "assets/p-19.png",
+   "size": [
+    144,
+    88
+   ],
+   "prompt": "A small lying window pane in a black lead frame: three violet notes flying over milk white glass. Fills the picture to the frame."
+  },
+  {
+   "name": "w-eat",
+   "file": "assets/w-eat.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A sign: a ruby chicken leg. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "w-gold",
+   "file": "assets/w-gold.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A sign: an amber coin with a ring. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "w-rest",
+   "file": "assets/w-rest.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A sign: a violet crescent moon. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "w-risk",
+   "file": "assets/w-risk.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A sign: an amber flash of lightning. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "w-way",
+   "file": "assets/w-way.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A sign: a blue compass needle on a disc. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "food",
+   "file": "assets/food.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A sign: a small amber brown barrel. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "ship",
+   "file": "assets/ship.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A sign: two emerald ship planks with nails. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "gold",
+   "file": "assets/gold.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A sign: three amber coins. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "way",
+   "file": "assets/way.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A sign: a small white sail on a ruby hull. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "mad",
+   "file": "assets/mad.png",
+   "size": [
+    44,
+    48
+   ],
+   "prompt": "A sign: a ruby drop of temper, like a small flame. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "mad-off",
+   "file": "assets/mad-off.png",
+   "size": [
+    44,
+    48
+   ],
+   "prompt": "A sign: an empty outline of a small flame. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sugar",
+   "file": "assets/sugar.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a glass jar with a ruby lid and three amber sweets. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "candy",
+   "file": "assets/candy.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A sign: one wrapped amber sweet. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "ask",
+   "file": "assets/ask.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A sign: a white disc with a violet question mark. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sides",
+   "file": "assets/sides.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A sign: a white disc with an arrow to the left and one to the right. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "no",
+   "file": "assets/no.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign: a ruby ring on a white disc, empty inside. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "yes",
+   "file": "assets/yes.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A sign: an emerald tick on a white disc. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a black arrow to the left. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: an emerald tick. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-next",
+   "file": "assets/k-next.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a black angle pointing right. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-prev",
+   "file": "assets/k-prev.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a black angle pointing left. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "flag",
+   "file": "assets/flag.png",
+   "size": [
+    60,
+    64
+   ],
+   "prompt": "A sign: a small ruby flag with an amber star on a black pole. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plus",
+   "file": "assets/plus.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A sign: a ruby disc with a white cross. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "swap",
+   "file": "assets/swap.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A sign: two arrows past each other, left and right. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-moon",
+   "file": "assets/i-moon.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign: an amber crescent moon. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-hat",
+   "file": "assets/i-hat.png",
+   "size": [
+    64,
+    56
+   ],
+   "prompt": "A sign: a small blue hat with an amber band. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "hat-fish",
+   "file": "assets/hat-fish.png",
+   "size": [
+    108,
+    84
+   ],
+   "prompt": "A sign: an emerald hat with an amber fish on the front. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "hat-sugar",
+   "file": "assets/hat-sugar.png",
+   "size": [
+    108,
+    84
+   ],
+   "prompt": "A sign: a ruby round cap with amber dots and a white brim. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "hat-saw",
+   "file": "assets/hat-saw.png",
+   "size": [
+    108,
+    84
+   ],
+   "prompt": "A sign: an amber cap with a ruby pencil stuck in it. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "hat-chart",
+   "file": "assets/hat-chart.png",
+   "size": [
+    108,
+    84
+   ],
+   "prompt": "A sign: a blue two-cornered hat with a small compass. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "hat-felt",
+   "file": "assets/hat-felt.png",
+   "size": [
+    108,
+    84
+   ],
+   "prompt": "A sign: a thick violet cap with ear flaps. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "hat-wine",
+   "file": "assets/hat-wine.png",
+   "size": [
+    108,
+    84
+   ],
+   "prompt": "A sign: a ruby broad hat with a small bunch of grapes. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "code-0",
+   "file": "assets/code-0.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A sign: a blue fish. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "code-1",
+   "file": "assets/code-1.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A sign: a black anchor. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "code-2",
+   "file": "assets/code-2.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A sign: an amber star. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "code-3",
+   "file": "assets/code-3.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A sign: a violet crescent moon. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "code-4",
+   "file": "assets/code-4.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A sign: a ruby umbrella. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "code-5",
+   "file": "assets/code-5.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A sign: a small ship. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "code-6",
+   "file": "assets/code-6.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A sign: an amber key. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "code-7",
+   "file": "assets/code-7.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A sign: a ruby heart. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "gavel",
+   "file": "assets/gavel.png",
+   "size": [
+    190,
+    170
+   ],
+   "prompt": "A big wooden hammer for a chairman: ruby head, amber handle, slanting, on a flat amber block. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "rowboat",
+   "file": "assets/rowboat.png",
+   "size": [
+    150,
+    90
+   ],
+   "prompt": "A small wooden rowing boat with one oar and a bundle in it, seen from the side. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "cloth-0",
+   "file": "assets/cloth-0.png",
+   "size": [
+    1280,
+    46
+   ],
+   "prompt": "A long narrow table cloth hanging over the edge of a table, zigzag lower edge, panes of cobalt blue glass. Lies right across. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "cloth-1",
+   "file": "assets/cloth-1.png",
+   "size": [
+    1280,
+    46
+   ],
+   "prompt": "The same table cloth in emerald glass. Lies right across. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "cloth-0",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "cloth-2",
+   "file": "assets/cloth-2.png",
+   "size": [
+    1280,
+    46
+   ],
+   "prompt": "The same table cloth in ruby glass. Lies right across. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "cloth-0",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "cloth-3",
+   "file": "assets/cloth-3.png",
+   "size": [
+    1280,
+    46
+   ],
+   "prompt": "The same table cloth in violet glass. Lies right across. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "cloth-0",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-main",
+   "file": "assets/plate-main.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "An empty wide button: one flat ruby pane with cut corners in a black lead line, a small amber triangle in every corner. Stretches: corners 30 px. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-blue",
+   "file": "assets/plate-blue.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in cobalt blue. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-quiet",
+   "file": "assets/plate-quiet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in milk white. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-off",
+   "file": "assets/plate-off.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in dull grey: not possible. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-round",
+   "file": "assets/plate-round.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A milk white disc with a black outline. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-card",
+   "file": "assets/plate-card.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat milk white card with a black outline. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-on",
+   "file": "assets/plate-on.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat pale amber card with a black outline. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-sheet",
+   "file": "assets/plate-sheet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A large milk white panel in a wide frame of ruby, amber and cobalt panes. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-tag",
+   "file": "assets/plate-tag.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat black label, half transparent. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-say",
+   "file": "assets/plate-say.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A milk white plate with round corners and a black outline. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-band",
+   "file": "assets/plate-band.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A long flat strip of milk white glass with a black outline. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-panel",
+   "file": "assets/plate-panel.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A large milk white panel in a wide frame of ruby, amber and cobalt panes. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-plan",
+   "file": "assets/plate-plan.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat milk white card with a black outline for a proposal. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-plan-off",
+   "file": "assets/plate-plan-off.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same card, dark and without light. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  }
+ ]
+}
