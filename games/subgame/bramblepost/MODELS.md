@@ -71,8 +71,8 @@ The old files stay in git. Do not list, publish or push anything new. Only this 
 - l4-houses, 43748cc3: m4-house-a 2154/108, m4-house-b 2519/156, m4-station 2984/188, m4-cabin 960/68, m4-mast 1064/80, m4-bullwheel 416, m4-sock 144.
 - l4-stones, 016d22bf: m4-gate 880/72, m4-wall-long 560/40, m4-wall-end 418/28, m4-wall-low 360, m4-pillar 302, m4-rock-a 170/24, m4-rock-b 329/40, m4-rock-c 110, m4-fall 686/32 (hard = snow, hard-light = ice), m4-icicles 72 (hard-light), m4-cairn 232, m4-peaks 1020.
 - l4-things, c9b51c0c: m4-snowman 457, m4-sled 416, m4-flags 220, m4-fence 197, m4-lever 70, m4-lever-base 258, m4-star 120, m4-whirl 105, m4-whirl-sails 158.
-- l4-plants, 9cd93d6a: m4-fir 229/36, m4-tuft 43, m4-drift 70. Land 4 is complete.
+- l4-plants, 9cd93d6a: m4-fir 229/42, m4-tuft 43, m4-drift 70. Land 4 is complete.
 - l5-hall, 9c0243a0: m5-front 3200/184, m5-hand 40, m5-wall-high 504/58, m5-wall-long 288/34, m5-wall-end 288/26, m5-wall-low 180, m5-arch 520/44, m5-floor 24, m5-stairs 298, m5-gallery 297, m5-pillar 228.
 - l5-things, 833cb6a9: m5-shelf 358/28, m5-shelf-low 216, m5-desk 514 (with stool), m5-chute 340, m5-lamp 230, m5-trolley 360, m5-heap-a 198, m5-heap-b 416/40, m5-letter 258, m5-loose 60.
-- l5-brambles, 0270d7df: m5-root-a 758/90, m5-root-b 260/40, m5-root-c 638/60, m5-oldest 1064, m5-tree 244/32, m5-rose 210, m5-sapling 80, m5-grass 40. Land 5 is complete.
-- Still wanted from Codex, when its quota is back (nothing is running): a better m4-fir-far (four stepped skirts; the near fir has steps, the far one is a smooth cone) and a better m5-tree-far (three crowns). Both files are usable as they are. The orders lie ready in art-tool/build/x/again-fir.txt and again-tree5.txt; start: cp art-tool/build/x/later.txt art-tool/build/x/queue.txt, then node art-tool/build/x/queue.mjs.
+- l5-brambles, 0270d7df: m5-root-a 758/90, m5-root-b 260/40, m5-root-c 638/60, m5-oldest 1064, m5-tree 244/44, m5-rose 210, m5-sapling 80, m5-grass 40. Land 5 is complete.
+- Far trees made again, 81943697 (12-26): m4-fir-far 42 (four stepped skirts), m5-tree-far 44 (three crowns). The other files of l4-plants and l5-brambles are unchanged. Nothing is wanted from Codex any more for buildings and things.
