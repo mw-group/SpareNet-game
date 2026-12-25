@@ -13,7 +13,7 @@ import * as FX from './effects';
 import { easeBack, Stage } from './kit';
 import { CREAM, GOLD, H, IMAGES, L, LATER, W } from './look';
 import { loadScene } from './load';
-import { helpPanel, levelPanel, saved, stagesPanel } from './panels';
+import { fly, helpPanel, saved, stagesPanel } from './panels';
 import { playScene, type Flight } from './play';
 import { MUSIC, SOUNDS } from './sounds';
 
@@ -26,9 +26,9 @@ function titleScene(ctx: Ctx): void {
   s.text(0, 440, s.say('subtitle'), 28, CREAM, L.hud);
   void s.run(0.5, (k) => { name.scaleX = name.scaleY = Math.max(0.01, easeBack(k)); });
   let y = -176;
-  s.button(0, y, 430, 106, s.say('start'), 'orange', L.hud, 'start', () => levelPanel(s, 1, false));
-  if (old.open > 1) { y -= 112; s.button(0, y, 430, 92, s.say('goon', old.open), 'orange', L.hud, 'goon', () => levelPanel(s, old.open, false)); }
-  s.button(-112, y - 108, 212, 84, s.say('two'), 'blue', L.hud, 'two', () => levelPanel(s, 1, true));
+  s.button(0, y, 430, 106, s.say('start'), 'orange', L.hud, 'start', () => fly(s, 1, false));
+  if (old.open > 1) { y -= 112; s.button(0, y, 430, 92, s.say('goon', old.open), 'orange', L.hud, 'goon', () => fly(s, old.open, false)); }
+  s.button(-112, y - 108, 212, 84, s.say('two'), 'blue', L.hud, 'two', () => fly(s, 1, true));
   s.button(112, y - 108, 212, 84, s.say('stages'), 'blue', L.hud, 'stages', () => stagesPanel(s));
   s.button(-112, y - 206, 212, 84, s.say('help'), 'blue', L.hud, 'help', () => helpPanel(s));
   s.button(112, y - 206, 212, 84, s.say('ranking'), 'blue', L.hud, 'ranking', () => ctx.platform.rank.show());

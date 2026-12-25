@@ -8,6 +8,8 @@ export const STEP = 1 / 60;
 /** Half the width and height of the field. */
 export const FW = 360, FH = 680;
 export type Level = 0 | 1 | 2;
+/** Everybody flies at this level; the others are for check-stages.mjs. */
+export const LEVEL: Level = 1;
 /** What a level does: number of bullets, their speed, seconds between attacks, life of the machines. */
 const COUNT = [0.62, 1, 1.3], SPEED = [0.8, 1, 1.14], WAIT = [1.45, 1, 0.84], TOUGH = [0.8, 1, 1.12];
 /** Planes at the start, the one in the air among them. */

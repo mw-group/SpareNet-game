@@ -6,12 +6,12 @@ import * as FX from './effects';
 import { clamp, easeBack, easeOut, Stage } from './kit';
 import { CREAM, GOLD, H, imagesOf, L, RED, SIZES, SKY, W } from './look';
 import { overPanel, pausePanel, wonPanel } from './panels';
-import { FH, HEART, MOST_BOTTLES, Sim, STEP, type Foe, type Hand, type Item, type Level, type Plane } from './sim';
+import { FH, HEART, LEVEL, MOST_BOTTLES, Sim, STEP, type Foe, type Hand, type Item, type Plane } from './sim';
 import { hear, MUSIC } from './sounds';
 import { BOSSES, STAGES } from './stages';
 import { Swarm } from './swarm';
 
-export interface Flight { stage: number; level: Level; two: boolean; planes?: Partial<Plane>[]; total?: number; from?: number }
+export interface Flight { stage: number; two: boolean; planes?: Partial<Plane>[]; total?: number; from?: number }
 const MUSIC_OF = ['sky1', 'sky1', 'sky2', 'sky2', 'sky3', 'sky3', 'sky4', 'sky4'];
 /** The machines are drawn a little larger than their pictures are listed. */
 const LARGE = 1.18;
@@ -66,7 +66,7 @@ class Play {
   constructor(private ctx: Ctx, private f: Flight) {
     const s = (this.s = new Stage(ctx)), i = f.stage - 1;
     s.menu = false;
-    this.sim = new Sim(f.stage, f.level, f.planes ?? (f.two ? [{}, {}] : [{}]), ctx.random.int(1, 1e9), f.from ?? 0);
+    this.sim = new Sim(f.stage, LEVEL, f.planes ?? (f.two ? [{}, {}] : [{}]), ctx.random.int(1, 1e9), f.from ?? 0);
     for (const k of [0, 1]) this.grounds.push(s.pic('ground' + f.stage, 0, k * 1440, L.ground));
     this.veil = s.box(0, 0, W + 40, H + 40, '#0d1b2e', L.veil); this.veil.alpha = VEIL[i];
     this.dawn = s.box(0, 0, W + 40, H + 40, '#8fd6ff', L.veil + 1); this.dawn.alpha = 0;
