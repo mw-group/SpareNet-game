@@ -37,7 +37,11 @@ interface Mind {
   ran: number;
   /** Seconds since the hero left its room. */
   away: number;
+  /** Something fell there: it goes to look. `t`: seconds since it heard it, `there`: seconds it has stood and looked. */
+  lure: { x: number; z: number; t: number; there: number } | null;
 }
+/** How far a falling piece of lead is heard, and how long one stands over it. */
+const DROP = 8, LOOK = 3;
 
 export class Pack {
   now = 0;
@@ -48,9 +52,12 @@ export class Pack {
   constructor(sorts: Record<string, Sort>, rnd: () => number) { this.sorts = sorts; this.rnd = rnd; }
 
   /** Everybody forgets everything: the hero rested or died. */
-  reset(): void { this.minds.clear(); this.now = 0; }
+  reset(): void { this.minds.clear(); this.fell = []; this.now = 0; }
   awake(id: number): boolean { return this.minds.get(id)?.awake ?? false; }
   phase(id: number): number { return this.minds.get(id)?.phase ?? 0; }
+  private fell: { at: { x: number; y: number; z: number }; who: Body | null }[] = [];
+  /** Something was thrown and came down here; `who`: the one it struck. That one wakes, the others near by go and look. Bosses do not care. */
+  hear(at: { x: number; y: number; z: number }, who: Body | null = null): void { this.fell.push({ at, who }); }
   wake(id: number): void { const m = this.minds.get(id); if (m) m.awake = true; }
 
   step(dt: number, hero: HeroBody, foes: Body[], field?: Field): Map<number, Order> {
@@ -65,16 +72,23 @@ export class Pack {
   }
 
   private mind(f: Body): Mind {
-    return { awake: false, home: { x: f.x, z: f.z, face: f.face }, wait: 0.6 + this.rnd() * 0.6, phase: 0, round: this.rnd() < 0.5 ? -1 : 1, roundFor: 1 + this.rnd() * 2, cool: new Map(), last: '', again: 0, linked: '', bites: -9, shed: 0, startle: 0, hp: f.hp, struck: 0, leg: 0, ran: 0, away: 0 };
+    return { awake: false, home: { x: f.x, z: f.z, face: f.face }, wait: 0.6 + this.rnd() * 0.6, phase: 0, round: this.rnd() < 0.5 ? -1 : 1, roundFor: 1 + this.rnd() * 2, cool: new Map(), last: '', again: 0, linked: '', bites: -9, shed: 0, startle: 0, hp: f.hp, struck: 0, leg: 0, ran: 0, away: 0, lure: null };
   }
 
   private senses(dt: number, hero: HeroBody, alive: Body[], field?: Field): void {
     // Whoever creeps up slowly gets close enough to strike from behind; walking, running and rolling carry further.
     // Behind a raised shield one walks slowly too, so a keyboard can do it as well.
     const noise = hero.busy === 'roll' || hero.busy === 'swing' ? 2 : hero.running ? 1.6 : Math.hypot(hero.vx, hero.vz) > 2.5 ? 1 : 0.4;
+    for (const n of this.fell.splice(0)) for (const f of alive) {
+      const m = this.minds.get(f.id) as Mind, s = this.sorts[f.sort], d = Math.hypot(n.at.x - f.x, n.at.z - f.z);
+      if (m.awake || s.boss) continue;
+      if (n.who === f) { m.awake = true; m.lure = null; field?.tell({ t: 'notice', who: f }); }
+      else if (d < DROP && Math.abs(n.at.y - f.y) < 3) m.lure = { x: n.at.x, z: n.at.z, t: 0, there: 0 };
+    }
     for (const f of alive) {
       const m = this.minds.get(f.id) as Mind, s = this.sorts[f.sort], d = Math.hypot(hero.x - f.x, hero.z - f.z);
       if (m.awake) {
+        m.lure = null;
         // It gives up when he is gone, far from where it stood, or on another storey for good.
         if (hero.stance === 'dead' || (!s.boss && d > s.sight * 2)) { m.awake = false; m.startle = 0; field?.tell({ t: 'lost', who: f }); }
         continue;
@@ -111,6 +125,7 @@ export class Pack {
     m.away = 0;
 
     if (!m.awake) {
+      if (m.lure) { this.look(dt, f, m, s, p.speed * 0.6, o, field); return o; }
       const round = field?.place(f)?.patrol, p0 = round?.length ? round[m.leg % round.length] : null;
       const goal = p0 ? { x: p0[0], z: p0[2] } : m.home, back = Math.hypot(goal.x - f.x, goal.z - f.z);
       if (p0 && back <= 0.4) m.leg++;
@@ -205,6 +220,16 @@ export class Pack {
     let r = this.rnd() * open.reduce((n, c) => n + w(c), 0);
     for (const c of open) { r -= w(c); if (r <= 0) return c; }
     return null;
+  }
+
+  /** Turns to where something fell, goes there, stands over it for a while and then goes back. Not over an edge, and not for ever against a wall. */
+  private look(dt: number, f: Body, m: Mind, s: Sort, pace: number, o: Order, field?: Field): void {
+    const l = m.lure as NonNullable<Mind['lure']>, far = Math.hypot(l.x - f.x, l.z - f.z), to = bearing(f, l);
+    l.t += dt; o.turn = s.turn; if (far > 0.2) o.face = to;
+    const x = f.x + Math.sin(to / DEG) * (s.radius + 0.5), z = f.z + Math.cos(to / DEG) * (s.radius + 0.5), floor = field ? field.ground.floorAt(x, z, f.y + 0.5) : f.y;
+    const goes = far > s.radius + 0.5 && l.t < 1.5 + DROP / pace && floor !== null && Math.abs(floor - f.y) < 0.6;
+    if (l.t < 0.5) return;
+    if (goes && !l.there) { if (Math.abs(angle(to - f.face)) < 40) walk(o, to, pace); } else if ((l.there += dt) > LOOK) m.lure = null;
   }
 
   /** Walks to its distance and round the hero, clear of the others. */

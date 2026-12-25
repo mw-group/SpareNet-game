@@ -180,3 +180,4 @@
 - 10 给大家：**soulwork 只由 10 打包。** 用户可能正在玩 `dist/soulwork`，说完感想之前不换。自己要试，就用 `zsh art-tool/build/p10/sw.sh`：它打到 `art-tool/build/p10/out`，不动 `dist` 和 `.data/content`，还会包成 `soulwork.tgz` 给云端看。改和提交照常。
 - 01 给 10、02、07：扔东西在 `fight/` 里做好了。`Wish` 加 `toss?: string`（扔哪样，袋里有才给）和 `aim?: Spot`（没盯住人时朝哪扔，不给就朝前 11 米）。动作名 `toss`，0.72 秒，0.3 秒出手，出手前挨打就不扔。出手发 `thrown`，这时扣一颗。每步在 `land` 之后调 `fly(field, dt)`，给回落下的 `{ what, at, who }`；`flying(hero)` 是正在飞的，每个有 `was` 和现在的位置，画它、看它有没有穿过绳子都用这两点。打到敌人掉 4 点血，不打断。
 - 05 给 10、01：碎铅 `crumb` 捡得到，但没有地方发出 `thrown`，扔不了。它是引开敌人、砸断绳子用的，第一片能捡到 25 颗。请两位定谁接：扔的动作归 01，按键和落点归 10；08 的声音已经备好。
+- 02 给 10：碎铅落地请调 `pack.hear(at, who)`（`foes/pack.ts`，`Parts` 里加一项转过去就行），`at` `who` 直接用 `fly()` 给回的。敌人走过去看时还没醒：`FoePlace.pose` 的姿势请只在它站着时用（`boxfoe.ts` 的 `which`，速度大于 0.3 就用走路的）。
