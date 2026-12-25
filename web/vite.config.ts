@@ -101,6 +101,19 @@ function faces(): Plugin {
   };
 }
 
-export default defineConfig(({ mode }) => ({
-  plugins: [react(), tailwindcss(), faces(), localGames(loadEnv(mode, here, 'VITE_')), localApi()],
-}));
+/**
+ * Tells Google whose site this is: with an AdSense publisher id in the settings (web/.env.local), every page
+ * carries it in its head. AdSense reads it to confirm the owner before it reviews the site.
+ */
+function adsenseOwner(env: Record<string, string>): Plugin {
+  const client = env.VITE_AD_PROVIDER === 'adsense' && /^ca-pub-\d{6,20}$/.test(env.VITE_ADSENSE_CLIENT ?? '') ? env.VITE_ADSENSE_CLIENT : '';
+  return {
+    name: 'adsense-owner',
+    transformIndexHtml: () => (client ? [{ tag: 'meta', attrs: { name: 'google-adsense-account', content: client }, injectTo: 'head' }] : []),
+  };
+}
+
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, here, 'VITE_');
+  return { plugins: [react(), tailwindcss(), faces(), adsenseOwner(env), localGames(env), localApi()] };
+});
