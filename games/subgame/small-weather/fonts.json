@@ -4,7 +4,7 @@
     "to": "sign.ttf",
     "files": [
       "words.ts",
-      "forms.ts"
+      "content/forms.ts"
     ]
   },
   "sign-zh": {
@@ -12,11 +12,33 @@
     "to": "sign-zh.ttf",
     "files": [
       "words.ts",
-      "forms.ts"
+      "content/forms.ts"
     ]
   },
   "body": {
     "from": "lxgwwenkai",
-    "to": "body.ttf"
+    "to": "body.ttf",
+    "files": [
+      "book.ts",
+      "cloud.ts",
+      "effects.ts",
+      "ending.ts",
+      "events.ts",
+      "forms.ts",
+      "home.ts",
+      "kit.ts",
+      "look.ts",
+      "main.ts",
+      "rules.ts",
+      "sounds.ts",
+      "state.ts",
+      "store.ts",
+      "talk.ts",
+      "trips.ts",
+      "words.ts",
+      "content/events.ts",
+      "content/forms.ts",
+      "content/tables.ts"
+    ]
   }
 }

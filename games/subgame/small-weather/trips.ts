@@ -3,7 +3,7 @@ import type { Actor } from '../../../engine/api/core';
 import type { Cloud } from './cloud';
 import * as FX from './effects';
 import { clamp, CREAM, easeOut, Heap, INK, L, W, type Stage } from './kit';
-import { DRIFT, type MoteId, type PlaceId, type TuneId } from './rules';
+import { TABLES, type MoteId, type PlaceId, type TuneId } from './rules';
 import { hear, MUSIC } from './sounds';
 import { pick, WORDS } from './words';
 
@@ -31,7 +31,7 @@ export async function drift(s: Stage, c: Cloud, place: PlaceId, name: string, he
   const far = h.add(s.pic('bg-' + place, 0, 0, L.trip, 1.12));
   c.depth = L.tripCloud; c.jump(-60, -40); c.size *= 0.62; c.open = false; c.haste = 5;
   void s.run(0.5, (k) => { veil.alpha = 1 - k; });
-  const share = DRIFT[place], kinds = (Object.keys(share) as MoteId[]).reduce<MoteId[]>((all, m) => { for (let i = 0; i < (share[m] ?? 0); i++) all.push(m); return all; }, []);
+  const share = TABLES.drift[place], kinds = (Object.keys(share) as MoteId[]).reduce<MoteId[]>((all, m) => { for (let i = 0; i < (share[m] ?? 0); i++) all.push(m); return all; }, []);
   // Every kind comes in its fair share, in an order that is never the same.
   const bag: MoteId[] = [];
   const next = (): MoteId => { if (!bag.length) for (const m of kinds) bag.splice(Math.floor(rnd.next() * (bag.length + 1)), 0, m); return bag.pop()!; };
@@ -88,15 +88,9 @@ export async function drift(s: Stage, c: Cloud, place: PlaceId, name: string, he
   return got;
 }
 
-/** Steps from the first note, and how long each lasts in beats. The melodies are our own. */
-const TUNES: Record<TuneId, { beat: number; notes: [number, number][] }> = {
-  lull: { beat: 0.62, notes: [[7, 2], [4, 1], [5, 2], [2, 1], [4, 1], [2, 1], [-1, 1], [0, 2]] },
-  march: { beat: 0.44, notes: [[0, 1], [0, 1], [4, 1], [7, 2], [4, 1], [5, 1], [9, 1], [7, 2], [12, 1]] },
-  waltz: { beat: 0.46, notes: [[4, 2], [7, 1], [12, 2], [11, 1], [9, 2], [5, 1], [7, 2], [4, 1], [0, 2]] },
-};
 /** The music box. Resolves to the share of notes struck in time; the melody is heard either way. */
 export async function tune(s: Stage, c: Cloud, id: TuneId, help: boolean): Promise<number> {
-  const { ctx } = s, h = new Heap(), song = TUNES[id], comb = -210, y = -350, speed = 250;
+  const { ctx } = s, h = new Heap(), song = TABLES.songs[id], comb = -210, y = -350, speed = 250;
   if (MUSIC.home) ctx.audio.music(null, { fade: 0.4 });
   h.add(s.panel('ui-paper', 0, y, 670, 170, L.hud));
   h.add(s.box(comb, y, 10, 112, '#c9a469', L.hud + 1, 5));

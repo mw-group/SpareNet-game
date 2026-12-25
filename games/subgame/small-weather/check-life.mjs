@@ -4,9 +4,11 @@
 import { registerHooks } from 'node:module';
 // The game leaves out ".ts" in its imports; Node wants it.
 registerHooks({ resolve: (name, context, next) => next(/^\.\/\w+$/.test(name) ? name + '.ts' : name, context) });
-const { DAYS, CARES, FOOD_IDS, FORM_IDS, PLACE_IDS, DRIFT, STORY_DAYS, STORY_IDS, TUNE_IDS, feed, formOf, give, kidOf, leave, newLife, play, sleep, stroke, walk } = await import('./rules.ts');
-const { DAYS_ALL, FIRST, GROW_BIG, GROW_CHILD, LAST, STORIES, morning } = await import('./events.ts');
-const { FORMS } = await import('./forms.ts');
+const { DAYS, CARES, FOOD_IDS, FORM_IDS, PLACE_IDS, STORY_IDS, TUNE_IDS, feed, formOf, give, kidOf, leave, newLife, play, sleep, stroke, walk } = await import('./rules.ts');
+const { default: events } = await import('./content/events.ts'), { default: FORMS } = await import('./content/forms.ts'), { default: tables } = await import('./content/tables.ts');
+const { drift: DRIFT, storyDays: STORY_DAYS } = tables, { days: DAYS_ALL, first: FIRST, growBig: GROW_BIG, growChild: GROW_CHILD, last: LAST, stories: STORIES } = events;
+const { morning } = await import('./events.ts');
+(await import('./store.ts')).fill(events, FORMS, tables);
 const words = await import('./words.ts');
 
 let seed = 1;

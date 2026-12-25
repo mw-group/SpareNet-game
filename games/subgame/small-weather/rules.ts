@@ -26,25 +26,25 @@ export interface Life {
   cares: Record<CareId, number>;
 }
 
+/** The numbers behind it, kept by the platform (content/tables.ts). */
+export interface Tables {
+  foods: Record<FoodId, Effect>; motes: Record<MoteId, Effect>; tunes: Record<TuneId, Effect>;
+  /** What drifts over a place, by share. */
+  drift: Record<PlaceId, Partial<Record<MoteId, number>>>;
+  /** On which mornings the first and the second story of a life go on. */
+  storyDays: number[][];
+  near: [FormId, number, number, number][];
+  /** The melodies: steps from the first note, and how long each lasts in beats. */
+  songs: Record<TuneId, { beat: number; notes: [number, number][] }>;
+}
+/** Filled by store.ts before a life begins or goes on. */
+export const TABLES = {} as Tables;
+
 export const DAYS = 30, CHILD = 9, BIG = 19;
-export const FOODS: Record<FoodId, Effect> = {
-  dew: { wet: 4 }, tea: { warm: 3, wet: 2 }, candle: { warm: 3, wet: -2 }, ice: { warm: -5 }, fizz: { wild: 4 }, camomile: { wild: -3, wet: -3 },
-};
-export const MOTES: Record<MoteId, Effect> = {
-  sun: { warm: 0.8 }, frost: { warm: -1 }, dew: { wet: 0.8 }, ember: { wet: -0.8 }, gust: { wild: 0.8 }, feather: { wild: -0.8 }, note: { joy: 1.5 },
-};
-/** What drifts over a place, by share. */
-export const DRIFT: Record<PlaceId, Partial<Record<MoteId, number>>> = {
-  meadow: { sun: 4, dew: 4, feather: 4, note: 1 }, harbour: { gust: 5, dew: 4, ember: 2, note: 1 },
-  town: { ember: 5, sun: 4, gust: 2, note: 1 }, hill: { frost: 5, feather: 3, ember: 3, note: 1 },
-};
-export const TUNES: Record<TuneId, Effect> = { lull: { wild: -4, bond: 1 }, march: { wild: 4, joy: 1 }, waltz: { joy: 6 } };
 export const CARES: CareId[] = ['food', 'walk', 'music', 'stroke', 'alone'];
 export const PLACE_IDS: PlaceId[] = ['meadow', 'harbour', 'town', 'hill'], FOOD_IDS: FoodId[] = ['dew', 'tea', 'candle', 'ice', 'fizz', 'camomile'], TUNE_IDS: TuneId[] = ['lull', 'march', 'waltz'];
 export const FORM_IDS: FormId[] = ['fair', 'rain', 'thunder', 'snow', 'fog', 'wind', 'glow', 'hail', 'frost', 'storm', 'rainbow', 'stars'];
 export const STORY_IDS = ['kite', 'wash', 'crow', 'sea', 'glass'];
-/** On which mornings the first and the second story of a life go on. */
-export const STORY_DAYS = [[4, 12, 21], [7, 16, 26]];
 
 const clamp = (v: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, v));
 
@@ -75,7 +75,7 @@ function care(l: Life, id: CareId): boolean {
   return true;
 }
 export function feed(l: Life, id: FoodId): { granted: boolean; loved: boolean } {
-  give(l, FOODS[id]);
+  give(l, TABLES.foods[id]);
   l.full = Math.min(4, l.full + 2);
   const loved = l.fav === id;
   if (loved) give(l, { joy: 3, bond: 1 });
@@ -84,13 +84,13 @@ export function feed(l: Life, id: FoodId): { granted: boolean; loved: boolean } 
 /** A walk: what was caught, by kind. No scale moves by more than seven in one walk. */
 export function walk(l: Life, caught: Partial<Record<MoteId, number>>): boolean {
   const e: Required<Effect> = { warm: 0, wet: 0, wild: 0, bond: 1, own: 1, joy: 1 };
-  for (const id of Object.keys(caught) as MoteId[]) for (const k of Object.keys(MOTES[id]) as (keyof Effect)[]) e[k] += (MOTES[id][k] ?? 0) * (caught[id] ?? 0);
+  for (const id of Object.keys(caught) as MoteId[]) for (const k of Object.keys(TABLES.motes[id]) as (keyof Effect)[]) e[k] += (TABLES.motes[id][k] ?? 0) * (caught[id] ?? 0);
   e.warm = clamp(e.warm, -7, 7); e.wet = clamp(e.wet, -7, 7); e.wild = clamp(e.wild, -7, 7);
   give(l, e);
   return care(l, 'walk');
 }
 /** `well` is the share of notes that were struck. */
-export function play(l: Life, id: TuneId, well: number): boolean { give(l, TUNES[id], 0.4 + 0.6 * well); return care(l, 'music'); }
+export function play(l: Life, id: TuneId, well: number): boolean { give(l, TABLES.tunes[id], 0.4 + 0.6 * well); return care(l, 'music'); }
 export function stroke(l: Life): boolean { give(l, { bond: 5, wild: -1 }); return care(l, 'stroke'); }
 /** Left alone it becomes more of what it already is. */
 export function leave(l: Life): boolean {
@@ -109,10 +109,6 @@ export function kidOf(l: Life): KidId {
   const best = all.sort((x, y) => y[0] - x[0])[0];
   return best[0] < 0.3 ? 'plain' : best[1];
 }
-const NEAR: [FormId, number, number, number][] = [
-  ['fair', 0.05, 0.05, 0], ['rain', 0.15, 0.8, -0.3], ['thunder', 0.7, 0.45, 0.7], ['snow', -0.75, 0.55, -0.3], ['wind', 0, -0.35, 0.85],
-  ['glow', 0.8, -0.5, -0.25], ['hail', -0.7, 0.3, 0.7], ['frost', -0.75, -0.6, -0.3],
-];
 export function formOf(l: Life): FormId {
   const [a, b, c] = stand(l);
   // The two rare ones ask for more than weather.
@@ -120,7 +116,7 @@ export function formOf(l: Life): FormId {
   if (b < -0.25 && c < -0.3 && Math.abs(a) < 0.45 && l.own >= 34 && l.bond >= 42) return 'stars';
   if (b > 0.25 && c > 0.5 && l.own >= 26 && l.own > l.bond) return 'storm';
   if (c < 0 && l.own >= 38 && l.own > l.bond && l.own > l.joy) return 'fog';
-  return NEAR.map(([id, x, y, z]) => ({ id: id, far: Math.hypot(a - x, b - y, c - z) - (id === 'fair' ? 0.2 : 0) })).sort((p, q) => p.far - q.far)[0].id;
+  return TABLES.near.map(([id, x, y, z]) => ({ id: id, far: Math.hypot(a - x, b - y, c - z) - (id === 'fair' ? 0.2 : 0) })).sort((p, q) => p.far - q.far)[0].id;
 }
 
 /** The night: it gets hungry, and a new wish for tomorrow. Returns whether it has grown. */

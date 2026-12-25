@@ -2,7 +2,8 @@
 //
 // design.md    the idea, the days, the twelve weathers: read it first
 // rules.ts     what forms a cloud, without any drawing; check-life.mjs plays thousands of lives with it
-// events.ts    what happens in the mornings; forms.ts the twelve weathers; words.ts everything else that is said
+// content/     what the platform keeps: the morning scenes, the twelve weathers, the numbers; store.ts fetches it
+// events.ts    which scene a morning brings; words.ts everything else that is said
 // home.ts      the room, the days and nights; trips.ts walk, music box, stroking; talk.ts the sheet with the words
 // cloud.ts     the cloud: body, face, its own small weather
 // ending.ts    the thirty-first morning; book.ts the book of weathers
@@ -18,10 +19,13 @@ import { IMAGES, LATER } from './look';
 import { newLife, type FormId } from './rules';
 import { MUSIC, SOUNDS } from './sounds';
 import { loadBook, loadLife, saveLife } from './state';
+import { fetchAll } from './store';
 import { NAMES } from './words';
 
 function titleScene(ctx: Ctx): void {
   const s = new Stage(ctx), l = loadLife(ctx), b = loadBook(ctx);
+  // Asked for early, so that it is there when a life begins.
+  void fetchAll(ctx);
   if (MUSIC.title) ctx.audio.music('title', { volume: 0.5, fade: 1 });
   s.pic('bg-title', 0, 0, L.back, 1.02);
   const size = s.lang === 'en' ? 72 : 92, name = s.sign(0, 470, s.say('title'), size, CREAM, L.hud), sub = s.text(0, 392, s.say('subtitle'), 30, CREAM, L.hud);
@@ -66,6 +70,9 @@ function bookScene(ctx: Ctx, data?: unknown): void {
   void book(new Stage(ctx), d.from ?? 'title', d.open);
 }
 
+/** A scene that needs what the platform keeps. */
+const kept = (scene: (ctx: Ctx, data?: unknown) => void) => (ctx: Ctx, data?: unknown): void => { void fetchAll(ctx).then(() => scene(ctx, data)); };
+
 export default defineGame({
   screen: { width: 720, height: 1280, orientation: 'portrait' },
   assets: { images: IMAGES, sounds: SOUNDS, music: MUSIC, fonts: { sign: 'sign.ttf', 'sign-zh': 'sign-zh.ttf', body: 'body.ttf' }, later: LATER },
@@ -75,5 +82,5 @@ export default defineGame({
   },
   start: 'title',
   // Everything can be done by touching it, so no pads are drawn on phones.
-  scenes: { title: { enter: titleScene, controls: 'none' }, home: { enter: homeScene, controls: 'none' }, ending: { enter: endScene, controls: 'none' }, book: { enter: bookScene, controls: 'none' } },
+  scenes: { title: { enter: titleScene, controls: 'none' }, home: { enter: kept(homeScene), controls: 'none' }, ending: { enter: kept(endScene), controls: 'none' }, book: { enter: kept(bookScene), controls: 'none' } },
 });

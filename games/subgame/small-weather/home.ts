@@ -6,7 +6,7 @@ import * as FX from './effects';
 import { morning, type Scene } from './events';
 import { CREAM, GOLD, Heap, INK, L, SOFT, type Button, type Stage } from './kit';
 import { ROOM } from './look';
-import { BIG, CARES, CHILD, DAYS, diaryKey, feed, FOOD_IDS, give, leave, PLACE_IDS, play, sleep, stand, STORY_DAYS, stroke, TUNE_IDS, walk, type CareId, type FoodId, type Life } from './rules';
+import { BIG, CARES, CHILD, DAYS, diaryKey, feed, FOOD_IDS, give, leave, PLACE_IDS, play, sleep, stand, stroke, TABLES, TUNE_IDS, walk, type CareId, type FoodId, type Life } from './rules';
 import { hear, MUSIC } from './sounds';
 import { loadBook, saveBook, saveLife, type Book } from './state';
 import { talk } from './talk';
@@ -97,7 +97,7 @@ export class Home {
     this.header();
     this.dusk.alpha = 0;
     if (l.day === 3 && b.last) await this.postcard();
-    const e = morning(l, b.known, STORY_DAYS, () => s.ctx.random.next());
+    const e = morning(l, b.known, TABLES.storyDays, () => s.ctx.random.next());
     if (e) await this.scene(e);
     if (l.day === 1) await this.christen();
     l.part = 'day';
