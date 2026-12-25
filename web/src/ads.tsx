@@ -25,6 +25,8 @@ let scriptAsked = false;
 function askScript() {
   if (scriptAsked) return;
   scriptAsked = true;
+  // A built page already carries the script in its head (web/vite.config.ts).
+  if (document.querySelector('script[src*="adsbygoogle.js"]')) return;
   const s = document.createElement('script');
   s.async = true;
   s.crossOrigin = 'anonymous';

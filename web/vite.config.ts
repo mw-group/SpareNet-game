@@ -103,13 +103,17 @@ function faces(): Plugin {
 
 /**
  * Tells Google whose site this is: with an AdSense publisher id in the settings (web/.env.local), every page
- * carries it in its head. AdSense reads it to confirm the owner before it reviews the site.
+ * carries it in its head, as a mark and as the AdSense script itself (the snippet the AdSense account hands out).
+ * AdSense reads either to confirm the owner before it reviews the site.
  */
 function adsenseOwner(env: Record<string, string>): Plugin {
   const client = env.VITE_AD_PROVIDER === 'adsense' && /^ca-pub-\d{6,20}$/.test(env.VITE_ADSENSE_CLIENT ?? '') ? env.VITE_ADSENSE_CLIENT : '';
   return {
     name: 'adsense-owner',
-    transformIndexHtml: () => (client ? [{ tag: 'meta', attrs: { name: 'google-adsense-account', content: client }, injectTo: 'head' }] : []),
+    transformIndexHtml: () => (client ? [
+      { tag: 'meta', attrs: { name: 'google-adsense-account', content: client }, injectTo: 'head' },
+      { tag: 'script', attrs: { async: true, src: 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + client, crossorigin: 'anonymous' }, injectTo: 'head' },
+    ] : []),
   };
 }
 
