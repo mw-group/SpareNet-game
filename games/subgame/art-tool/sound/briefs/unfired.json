@@ -1,0 +1,316 @@
+{
+  "title": "Unfired",
+  "zh": "没烧成的骑士",
+  "game": "A knight of wet clay soaks to change his hands and dries to strike hard; part by part he goes into the kiln.",
+  "player": "Anybody from ten up, on a phone or a computer, one floor takes four minutes.",
+  "mood": "Hand-made, warm, a little clumsy. One must hear at once whether clay is wet or dry. The kiln is the quietest and warmest place of the game.",
+  "music": [
+    {
+      "name": "yard",
+      "seconds": 37,
+      "what": "A small careful march for the rooms. No seam.",
+      "zh": "房间里"
+    },
+    {
+      "name": "big",
+      "seconds": 31,
+      "what": "The large ones: lower and heavier, not frightening. No seam.",
+      "zh": "大家伙"
+    },
+    {
+      "name": "hearth",
+      "seconds": 26,
+      "what": "By the kiln: a few slow notes over a crackling fire. No seam.",
+      "zh": "窑边"
+    }
+  ],
+  "effects": [
+    {
+      "name": "tap",
+      "seconds": 0.1,
+      "often": "on every button",
+      "what": "A small tap on a pot.",
+      "zh": "按钮"
+    },
+    {
+      "name": "move",
+      "seconds": 0.06,
+      "often": "many times in a row",
+      "what": "The mark moves on.",
+      "zh": "换一样"
+    },
+    {
+      "name": "no",
+      "seconds": 0.3,
+      "often": "now and then",
+      "what": "Not possible. Kind.",
+      "zh": "不行"
+    },
+    {
+      "name": "swing",
+      "seconds": 0.2,
+      "often": "very often",
+      "what": "A short breath of air.",
+      "zh": "挥手"
+    },
+    {
+      "name": "soft",
+      "seconds": 0.35,
+      "often": "very often",
+      "what": "A wet hand strikes: dull, squashy.",
+      "zh": "湿手打"
+    },
+    {
+      "name": "firm",
+      "seconds": 0.3,
+      "often": "very often",
+      "what": "A firm hand strikes: round.",
+      "zh": "韧手打"
+    },
+    {
+      "name": "crisp",
+      "seconds": 0.45,
+      "often": "very often",
+      "what": "A dry hand strikes: hard and bright.",
+      "zh": "干手打"
+    },
+    {
+      "name": "sweet",
+      "seconds": 0.8,
+      "often": "now and then",
+      "what": "On top of it a clear ring: a weak place hit while dry.",
+      "zh": "脆响"
+    },
+    {
+      "name": "weak",
+      "seconds": 0.25,
+      "often": "now and then",
+      "what": "It bounced off.",
+      "zh": "没用"
+    },
+    {
+      "name": "block",
+      "seconds": 0.35,
+      "often": "often",
+      "what": "The plate takes a blow.",
+      "zh": "挡住"
+    },
+    {
+      "name": "ouch",
+      "seconds": 0.35,
+      "often": "often",
+      "what": "A dent in soft clay.",
+      "zh": "凹一块"
+    },
+    {
+      "name": "chip",
+      "seconds": 0.6,
+      "often": "often",
+      "what": "A piece breaks off. It should hurt a little to hear.",
+      "zh": "崩一块"
+    },
+    {
+      "name": "shape",
+      "seconds": 0.4,
+      "often": "often",
+      "what": "Clay is kneaded into another shape.",
+      "zh": "捏手"
+    },
+    {
+      "name": "roll",
+      "seconds": 0.35,
+      "often": "very often",
+      "what": "A clay ball rolls.",
+      "zh": "翻滚"
+    },
+    {
+      "name": "wind",
+      "seconds": 0.2,
+      "often": "very often",
+      "what": "Someone is about to strike.",
+      "zh": "要动手了"
+    },
+    {
+      "name": "spit",
+      "seconds": 0.4,
+      "often": "often",
+      "what": "Water flies.",
+      "zh": "喷水"
+    },
+    {
+      "name": "splash",
+      "seconds": 0.6,
+      "often": "often",
+      "what": "Water lands.",
+      "zh": "水花"
+    },
+    {
+      "name": "ember",
+      "seconds": 0.5,
+      "often": "often",
+      "what": "A ball of fire lands.",
+      "zh": "火星"
+    },
+    {
+      "name": "fall",
+      "seconds": 0.7,
+      "often": "very often",
+      "what": "A pot falls to shards.",
+      "zh": "碎成陶片"
+    },
+    {
+      "name": "crack",
+      "seconds": 1,
+      "often": "three times on one floor",
+      "what": "A crack in the great jar, water runs.",
+      "zh": "裂缝"
+    },
+    {
+      "name": "squeeze",
+      "seconds": 0.5,
+      "often": "often",
+      "what": "Wet clay squeezes through bars.",
+      "zh": "挤栅栏"
+    },
+    {
+      "name": "press",
+      "seconds": 0.6,
+      "often": "now and then",
+      "what": "A step plate goes down.",
+      "zh": "踏板"
+    },
+    {
+      "name": "pot",
+      "seconds": 0.7,
+      "often": "often",
+      "what": "A vase breaks.",
+      "zh": "罐子碎"
+    },
+    {
+      "name": "got",
+      "seconds": 0.35,
+      "often": "often",
+      "what": "Clay picked up.",
+      "zh": "捡到泥料"
+    },
+    {
+      "name": "print",
+      "seconds": 1.4,
+      "often": "twelve times in all",
+      "what": "A hand print found.",
+      "zh": "指印"
+    },
+    {
+      "name": "drink",
+      "seconds": 0.6,
+      "often": "now and then",
+      "what": "Moss drinks.",
+      "zh": "苔球喝水"
+    },
+    {
+      "name": "fizz",
+      "seconds": 0.8,
+      "often": "now and then",
+      "what": "A flame goes out in water.",
+      "zh": "火灭了"
+    },
+    {
+      "name": "mill",
+      "seconds": 0.6,
+      "often": "now and then",
+      "what": "A millstone rolls over someone.",
+      "zh": "石磨压过"
+    },
+    {
+      "name": "toss",
+      "seconds": 0.35,
+      "often": "often",
+      "what": "A fired hand is thrown.",
+      "zh": "掷手"
+    },
+    {
+      "name": "catch",
+      "seconds": 0.3,
+      "often": "often",
+      "what": "It is back.",
+      "zh": "接回"
+    },
+    {
+      "name": "swap",
+      "seconds": 0.5,
+      "often": "every six seconds on some floors",
+      "what": "The warm floor moves.",
+      "zh": "热地板换了"
+    },
+    {
+      "name": "gate",
+      "seconds": 0.8,
+      "often": "three times a floor",
+      "what": "A heavy door.",
+      "zh": "门"
+    },
+    {
+      "name": "step-wet",
+      "seconds": 0.09,
+      "often": "all the time, very soft",
+      "what": "A wet foot step.",
+      "zh": "湿脚步"
+    },
+    {
+      "name": "step-dry",
+      "seconds": 0.09,
+      "often": "all the time, very soft",
+      "what": "A dry foot step.",
+      "zh": "干脚步"
+    },
+    {
+      "name": "kiln",
+      "seconds": 2.6,
+      "often": "seven times in all",
+      "what": "The fire of the kiln rises, quiet and warm.",
+      "zh": "进窑"
+    },
+    {
+      "name": "ring",
+      "seconds": 2,
+      "often": "seven times in all",
+      "what": "Someone knocks on fired clay: a clear long tone.",
+      "zh": "敲一敲"
+    },
+    {
+      "name": "coin",
+      "seconds": 0.2,
+      "often": "very often",
+      "what": "Clay lands in the bag.",
+      "zh": "收进袋子"
+    },
+    {
+      "name": "page",
+      "seconds": 0.4,
+      "often": "now and then",
+      "what": "On to the next line.",
+      "zh": "翻页"
+    },
+    {
+      "name": "done",
+      "seconds": 2,
+      "often": "after a floor",
+      "what": "The floor is done.",
+      "zh": "过层"
+    },
+    {
+      "name": "fail",
+      "seconds": 1.8,
+      "often": "now and then",
+      "what": "Back to mud. More funny than sad.",
+      "zh": "又成了泥"
+    },
+    {
+      "name": "end",
+      "seconds": 6,
+      "often": "once for each knight",
+      "what": "The last page.",
+      "zh": "结局"
+    }
+  ]
+}

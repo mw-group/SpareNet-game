@@ -1,0 +1,1301 @@
+{
+  "style": "Style: Greek black-figure vase painting. Figures are solid black #221a17 with fine lines scratched into them that show buff clay #e9c99c, touches of red #c4623a and cream #f8edd9. Yellow #f3a52c only for warmth, blue #5c8c9e only for water. Only the knight is plastic, red clay with a thick black outline. Friendly, round shapes, no blood. No text, no letters, no numbers, no logo, no signature.",
+  "items": [
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "The side of an old vase: on orange clay a row of black figures, a frog, a soldier with a round shield and a millstone on the left, a flame, a spiny hedgehog and a pair of bellows on the right. In the middle a domed kiln with eyes and a fire face, and in front of it a small stout knight of wet red clay with a mallet for one hand and a plate for the other. Greek key bands above and below."
+    },
+    {
+      "name": "dollop-stand-wet",
+      "file": "assets/img/dollop-stand-wet.png",
+      "size": [
+        130,
+        160
+      ],
+      "transparent": true,
+      "ref": "dollop-stand-firm",
+      "refUse": "same",
+      "prompt": "A small stout knight made of clay by hand, helmet with a black slit and two white eyes, a short comb on top, a plate on the back, no hands (they are separate pictures), standing on two stumps of legs, turned to the right. The clay is dark red-brown and shining with small highlights. Thick black outline."
+    },
+    {
+      "name": "dollop-stand-firm",
+      "file": "assets/img/dollop-stand-firm.png",
+      "size": [
+        130,
+        160
+      ],
+      "transparent": true,
+      "prompt": "A small stout knight made of clay by hand, helmet with a black slit and two white eyes, a short comb on top, a plate on the back, no hands (they are separate pictures), standing on two stumps of legs, turned to the right. The clay is even terracotta red with two finger prints. Thick black outline."
+    },
+    {
+      "name": "dollop-stand-dry",
+      "file": "assets/img/dollop-stand-dry.png",
+      "size": [
+        130,
+        160
+      ],
+      "transparent": true,
+      "ref": "dollop-stand-firm",
+      "refUse": "same",
+      "prompt": "A small stout knight made of clay by hand, helmet with a black slit and two white eyes, a short comb on top, a plate on the back, no hands (they are separate pictures), standing on two stumps of legs, turned to the right. The clay is pale cream with fine cracks. Thick black outline."
+    },
+    {
+      "name": "dollop-step-wet",
+      "file": "assets/img/dollop-step-wet.png",
+      "size": [
+        130,
+        160
+      ],
+      "transparent": true,
+      "ref": "dollop-stand-firm",
+      "refUse": "same",
+      "prompt": "A small stout knight made of clay by hand, helmet with a black slit and two white eyes, a short comb on top, a plate on the back, no hands (they are separate pictures), taking a step, the legs apart, turned to the right. The clay is dark red-brown and shining with small highlights. Thick black outline."
+    },
+    {
+      "name": "dollop-step-firm",
+      "file": "assets/img/dollop-step-firm.png",
+      "size": [
+        130,
+        160
+      ],
+      "transparent": true,
+      "ref": "dollop-stand-firm",
+      "refUse": "same",
+      "prompt": "A small stout knight made of clay by hand, helmet with a black slit and two white eyes, a short comb on top, a plate on the back, no hands (they are separate pictures), taking a step, the legs apart, turned to the right. The clay is even terracotta red with two finger prints. Thick black outline."
+    },
+    {
+      "name": "dollop-step-dry",
+      "file": "assets/img/dollop-step-dry.png",
+      "size": [
+        130,
+        160
+      ],
+      "transparent": true,
+      "ref": "dollop-stand-firm",
+      "refUse": "same",
+      "prompt": "A small stout knight made of clay by hand, helmet with a black slit and two white eyes, a short comb on top, a plate on the back, no hands (they are separate pictures), taking a step, the legs apart, turned to the right. The clay is pale cream with fine cracks. Thick black outline."
+    },
+    {
+      "name": "dollop-roll-wet",
+      "file": "assets/img/dollop-roll-wet.png",
+      "size": [
+        130,
+        160
+      ],
+      "transparent": true,
+      "ref": "dollop-stand-firm",
+      "refUse": "same",
+      "prompt": "A small stout knight made of clay by hand, helmet with a black slit and two white eyes, a short comb on top, a plate on the back, no hands (they are separate pictures), rolled up into a ball, turned to the right. The clay is dark red-brown and shining with small highlights. Thick black outline."
+    },
+    {
+      "name": "dollop-roll-firm",
+      "file": "assets/img/dollop-roll-firm.png",
+      "size": [
+        130,
+        160
+      ],
+      "transparent": true,
+      "ref": "dollop-stand-firm",
+      "refUse": "same",
+      "prompt": "A small stout knight made of clay by hand, helmet with a black slit and two white eyes, a short comb on top, a plate on the back, no hands (they are separate pictures), rolled up into a ball, turned to the right. The clay is even terracotta red with two finger prints. Thick black outline."
+    },
+    {
+      "name": "dollop-roll-dry",
+      "file": "assets/img/dollop-roll-dry.png",
+      "size": [
+        130,
+        160
+      ],
+      "transparent": true,
+      "ref": "dollop-stand-firm",
+      "refUse": "same",
+      "prompt": "A small stout knight made of clay by hand, helmet with a black slit and two white eyes, a short comb on top, a plate on the back, no hands (they are separate pictures), rolled up into a ball, turned to the right. The clay is pale cream with fine cracks. Thick black outline."
+    },
+    {
+      "name": "dollop-sit-wet",
+      "file": "assets/img/dollop-sit-wet.png",
+      "size": [
+        130,
+        160
+      ],
+      "transparent": true,
+      "ref": "dollop-stand-firm",
+      "refUse": "same",
+      "prompt": "A small stout knight made of clay by hand, helmet with a black slit and two white eyes, a short comb on top, a plate on the back, no hands (they are separate pictures), sitting on the ground, legs forward, turned to the right. The clay is dark red-brown and shining with small highlights. Thick black outline."
+    },
+    {
+      "name": "dollop-sit-firm",
+      "file": "assets/img/dollop-sit-firm.png",
+      "size": [
+        130,
+        160
+      ],
+      "transparent": true,
+      "ref": "dollop-stand-firm",
+      "refUse": "same",
+      "prompt": "A small stout knight made of clay by hand, helmet with a black slit and two white eyes, a short comb on top, a plate on the back, no hands (they are separate pictures), sitting on the ground, legs forward, turned to the right. The clay is even terracotta red with two finger prints. Thick black outline."
+    },
+    {
+      "name": "dollop-sit-dry",
+      "file": "assets/img/dollop-sit-dry.png",
+      "size": [
+        130,
+        160
+      ],
+      "transparent": true,
+      "ref": "dollop-stand-firm",
+      "refUse": "same",
+      "prompt": "A small stout knight made of clay by hand, helmet with a black slit and two white eyes, a short comb on top, a plate on the back, no hands (they are separate pictures), sitting on the ground, legs forward, turned to the right. The clay is pale cream with fine cracks. Thick black outline."
+    },
+    {
+      "name": "hand-mallet-wet",
+      "file": "assets/img/hand-mallet-wet.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "ref": "hand-mallet-firm",
+      "refUse": "same",
+      "prompt": "A clay forearm that ends in a square mallet head, the wrist at the lower left, dark red-brown and shining with small highlights. Thick black outline."
+    },
+    {
+      "name": "hand-mallet-firm",
+      "file": "assets/img/hand-mallet-firm.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A clay forearm that ends in a square mallet head, the wrist at the lower left, even terracotta red with two finger prints. Thick black outline."
+    },
+    {
+      "name": "hand-mallet-dry",
+      "file": "assets/img/hand-mallet-dry.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "ref": "hand-mallet-firm",
+      "refUse": "same",
+      "prompt": "A clay forearm that ends in a square mallet head, the wrist at the lower left, pale cream with fine cracks. Thick black outline."
+    },
+    {
+      "name": "hand-mallet-fired",
+      "file": "assets/img/hand-mallet-fired.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "ref": "hand-mallet-firm",
+      "refUse": "same",
+      "prompt": "A clay forearm that ends in a square mallet head, the wrist at the lower left, black and hard with a few scratched red lines. Thick black outline."
+    },
+    {
+      "name": "hand-hook-wet",
+      "file": "assets/img/hand-hook-wet.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "ref": "hand-hook-firm",
+      "refUse": "same",
+      "prompt": "A clay arm that bends into a hook at the end, the wrist at the lower left, dark red-brown and shining with small highlights. Thick black outline."
+    },
+    {
+      "name": "hand-hook-firm",
+      "file": "assets/img/hand-hook-firm.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A clay arm that bends into a hook at the end, the wrist at the lower left, even terracotta red with two finger prints. Thick black outline."
+    },
+    {
+      "name": "hand-hook-dry",
+      "file": "assets/img/hand-hook-dry.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "ref": "hand-hook-firm",
+      "refUse": "same",
+      "prompt": "A clay arm that bends into a hook at the end, the wrist at the lower left, pale cream with fine cracks. Thick black outline."
+    },
+    {
+      "name": "hand-hook-fired",
+      "file": "assets/img/hand-hook-fired.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "ref": "hand-hook-firm",
+      "refUse": "same",
+      "prompt": "A clay arm that bends into a hook at the end, the wrist at the lower left, black and hard with a few scratched red lines. Thick black outline."
+    },
+    {
+      "name": "hand-plate-wet",
+      "file": "assets/img/hand-plate-wet.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "ref": "hand-plate-firm",
+      "refUse": "same",
+      "prompt": "A clay forearm that ends in a round shield like a plate, the wrist at the lower left, dark red-brown and shining with small highlights. Thick black outline."
+    },
+    {
+      "name": "hand-plate-firm",
+      "file": "assets/img/hand-plate-firm.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A clay forearm that ends in a round shield like a plate, the wrist at the lower left, even terracotta red with two finger prints. Thick black outline."
+    },
+    {
+      "name": "hand-plate-dry",
+      "file": "assets/img/hand-plate-dry.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "ref": "hand-plate-firm",
+      "refUse": "same",
+      "prompt": "A clay forearm that ends in a round shield like a plate, the wrist at the lower left, pale cream with fine cracks. Thick black outline."
+    },
+    {
+      "name": "hand-plate-fired",
+      "file": "assets/img/hand-plate-fired.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "ref": "hand-plate-firm",
+      "refUse": "same",
+      "prompt": "A clay forearm that ends in a round shield like a plate, the wrist at the lower left, black and hard with a few scratched red lines. Thick black outline."
+    },
+    {
+      "name": "frog",
+      "file": "assets/img/frog.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Black-figure silhouette, a squat frog with two high eyes and blue dots on its belly, turned to the right, the long eye of old vases, details scratched into the black."
+    },
+    {
+      "name": "frog-up",
+      "file": "assets/img/frog-up.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "ref": "frog",
+      "refUse": "same",
+      "prompt": "The same figure just before it strikes: raised or leaning back."
+    },
+    {
+      "name": "flame",
+      "file": "assets/img/flame.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Black-figure silhouette, a walking flame, black outside, red and yellow inside, turned to the right, the long eye of old vases, details scratched into the black."
+    },
+    {
+      "name": "flame-up",
+      "file": "assets/img/flame-up.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "ref": "flame",
+      "refUse": "same",
+      "prompt": "The same figure just before it strikes: raised or leaning back."
+    },
+    {
+      "name": "rat",
+      "file": "assets/img/rat.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Black-figure silhouette, a hedgehog-like rat with long spines on its back and a red nose, turned to the right, the long eye of old vases, details scratched into the black."
+    },
+    {
+      "name": "rat-up",
+      "file": "assets/img/rat-up.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "ref": "rat",
+      "refUse": "same",
+      "prompt": "The same figure just before it strikes: raised or leaning back."
+    },
+    {
+      "name": "bellows",
+      "file": "assets/img/bellows.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Black-figure silhouette, a standing pair of bellows with folds, a nozzle to the right and a wooden top, turned to the right, the long eye of old vases, details scratched into the black."
+    },
+    {
+      "name": "bellows-up",
+      "file": "assets/img/bellows-up.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "ref": "bellows",
+      "refUse": "same",
+      "prompt": "The same figure just before it strikes: raised or leaning back."
+    },
+    {
+      "name": "moss",
+      "file": "assets/img/moss.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Black-figure silhouette, a ball of moss with small green scratches, turned to the right, the long eye of old vases, details scratched into the black."
+    },
+    {
+      "name": "moss-up",
+      "file": "assets/img/moss-up.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "ref": "moss",
+      "refUse": "same",
+      "prompt": "The same figure just before it strikes: raised or leaning back."
+    },
+    {
+      "name": "soldier",
+      "file": "assets/img/soldier.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Black-figure silhouette, an old clay soldier with a red crested helmet, a round shield with a whirl and a spear, turned to the right, the long eye of old vases, details scratched into the black."
+    },
+    {
+      "name": "soldier-up",
+      "file": "assets/img/soldier-up.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "ref": "soldier",
+      "refUse": "same",
+      "prompt": "The same figure just before it strikes: raised or leaning back."
+    },
+    {
+      "name": "bee",
+      "file": "assets/img/bee.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Black-figure silhouette, a bee with yellow bands and white wings, turned to the right, the long eye of old vases, details scratched into the black."
+    },
+    {
+      "name": "bee-up",
+      "file": "assets/img/bee-up.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "ref": "bee",
+      "refUse": "same",
+      "prompt": "The same figure just before it strikes: raised or leaning back."
+    },
+    {
+      "name": "mill",
+      "file": "assets/img/mill.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Black-figure silhouette, a millstone with curved furrows and a face in the red middle, turned to the right, the long eye of old vases, details scratched into the black."
+    },
+    {
+      "name": "mill-up",
+      "file": "assets/img/mill-up.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "ref": "mill",
+      "refUse": "same",
+      "prompt": "The same figure just before it strikes: raised or leaning back."
+    },
+    {
+      "name": "vat",
+      "file": "assets/img/vat.png",
+      "size": [
+        300,
+        300
+      ],
+      "transparent": true,
+      "prompt": "Large black figure, a huge water jar with two handles, large eyes, a Greek key band and water at the brim, seen from the front."
+    },
+    {
+      "name": "vat-up",
+      "file": "assets/img/vat-up.png",
+      "size": [
+        300,
+        300
+      ],
+      "transparent": true,
+      "ref": "vat",
+      "refUse": "same",
+      "prompt": "The same figure just before it strikes."
+    },
+    {
+      "name": "wheel",
+      "file": "assets/img/wheel.png",
+      "size": [
+        300,
+        300
+      ],
+      "transparent": true,
+      "prompt": "Large black figure, a potter's wheel with a round jar body, two long arms and a turning red disc below, seen from the front."
+    },
+    {
+      "name": "wheel-up",
+      "file": "assets/img/wheel-up.png",
+      "size": [
+        300,
+        300
+      ],
+      "transparent": true,
+      "ref": "wheel",
+      "refUse": "same",
+      "prompt": "The same figure just before it strikes."
+    },
+    {
+      "name": "kiln",
+      "file": "assets/img/kiln.png",
+      "size": [
+        300,
+        300
+      ],
+      "transparent": true,
+      "prompt": "Large black figure, a domed brick kiln with a chimney, eyes in the bricks and a face in the fire of its mouth, seen from the front."
+    },
+    {
+      "name": "kiln-up",
+      "file": "assets/img/kiln-up.png",
+      "size": [
+        300,
+        300
+      ],
+      "transparent": true,
+      "ref": "kiln",
+      "refUse": "same",
+      "prompt": "The same figure just before it strikes."
+    },
+    {
+      "name": "vat-1",
+      "file": "assets/img/vat-1.png",
+      "size": [
+        300,
+        300
+      ],
+      "transparent": true,
+      "ref": "vat",
+      "refUse": "same",
+      "prompt": "The same jar with 1 bright blue zigzag crack from which water shines."
+    },
+    {
+      "name": "vat-2",
+      "file": "assets/img/vat-2.png",
+      "size": [
+        300,
+        300
+      ],
+      "transparent": true,
+      "ref": "vat",
+      "refUse": "same",
+      "prompt": "The same jar with 2 bright blue zigzag cracks from which water shines."
+    },
+    {
+      "name": "vat-3",
+      "file": "assets/img/vat-3.png",
+      "size": [
+        300,
+        300
+      ],
+      "transparent": true,
+      "ref": "vat",
+      "refUse": "same",
+      "prompt": "The same jar with 3 bright blue zigzag cracks from which water shines."
+    },
+    {
+      "name": "ground-0",
+      "file": "assets/img/ground-0.png",
+      "size": [
+        1660,
+        1000
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A room seen from above at a slant: buff floor of large, barely visible tiles, on the upper quarter a black wall with a painted band of palm leaves above a Greek key. The floor calm, nothing standing on it."
+    },
+    {
+      "name": "ground-1",
+      "file": "assets/img/ground-1.png",
+      "size": [
+        1660,
+        1000
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A room seen from above at a slant: buff floor of large, barely visible tiles, on the upper quarter a black wall with a painted band of rings and waves above a Greek key. The floor calm, nothing standing on it."
+    },
+    {
+      "name": "ground-2",
+      "file": "assets/img/ground-2.png",
+      "size": [
+        1660,
+        1000
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A room seen from above at a slant: buff floor of large, barely visible tiles, on the upper quarter a black wall with a painted band of red and cream triangles above a Greek key. The floor calm, nothing standing on it."
+    },
+    {
+      "name": "ground-3",
+      "file": "assets/img/ground-3.png",
+      "size": [
+        1660,
+        1000
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A room seen from above at a slant: buff floor of large, barely visible tiles, on the upper quarter a black wall with a painted band of flames above a Greek key. The floor calm, nothing standing on it."
+    },
+    {
+      "name": "opening",
+      "file": "assets/img/opening.png",
+      "size": [
+        1660,
+        930
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "cover",
+      "refUse": "same",
+      "prompt": "The cover without the knight; the fire face of the kiln in the middle."
+    },
+    {
+      "name": "bead-wet",
+      "file": "assets/img/bead-wet.png",
+      "size": [
+        20,
+        14
+      ],
+      "transparent": true,
+      "prompt": "One small flat bead, blue, black outline."
+    },
+    {
+      "name": "bead-firm",
+      "file": "assets/img/bead-firm.png",
+      "size": [
+        20,
+        14
+      ],
+      "transparent": true,
+      "prompt": "One small flat bead, terracotta red, black outline."
+    },
+    {
+      "name": "bead-dry",
+      "file": "assets/img/bead-dry.png",
+      "size": [
+        20,
+        14
+      ],
+      "transparent": true,
+      "prompt": "One small flat bead, yellow, black outline."
+    },
+    {
+      "name": "bead-none",
+      "file": "assets/img/bead-none.png",
+      "size": [
+        20,
+        14
+      ],
+      "transparent": true,
+      "prompt": "One small flat bead, pale brown, faint outline, black outline."
+    },
+    {
+      "name": "shadow",
+      "file": "assets/img/shadow.png",
+      "size": [
+        100,
+        40
+      ],
+      "transparent": true,
+      "prompt": "Only a soft flat shadow."
+    },
+    {
+      "name": "puddle",
+      "file": "assets/img/puddle.png",
+      "size": [
+        300,
+        230
+      ],
+      "transparent": true,
+      "prompt": "A flat blue pool with cream rings."
+    },
+    {
+      "name": "hot",
+      "file": "assets/img/hot.png",
+      "size": [
+        300,
+        210
+      ],
+      "transparent": true,
+      "prompt": "A rectangle of warm floor, orange-yellow, with a cream sun in it, flat."
+    },
+    {
+      "name": "hot-off",
+      "file": "assets/img/hot-off.png",
+      "size": [
+        300,
+        210
+      ],
+      "transparent": true,
+      "prompt": "The same rectangle gone cold, only pale brown outlines."
+    },
+    {
+      "name": "turntable",
+      "file": "assets/img/turntable.png",
+      "size": [
+        900,
+        620
+      ],
+      "transparent": true,
+      "prompt": "A flat round disc of clay floor with rings and twelve red marks at the rim."
+    },
+    {
+      "name": "bars",
+      "file": "assets/img/bars.png",
+      "size": [
+        60,
+        110
+      ],
+      "transparent": true,
+      "prompt": "Two iron spikes with a cross bar, a piece of a fence."
+    },
+    {
+      "name": "press",
+      "file": "assets/img/press.png",
+      "size": [
+        130,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A round step plate, red with a black ring."
+    },
+    {
+      "name": "press-down",
+      "file": "assets/img/press-down.png",
+      "size": [
+        130,
+        90
+      ],
+      "transparent": true,
+      "prompt": "The same plate pressed down, green with a cream tick."
+    },
+    {
+      "name": "pot",
+      "file": "assets/img/pot.png",
+      "size": [
+        110,
+        120
+      ],
+      "transparent": true,
+      "prompt": "A red vase with a black Greek key."
+    },
+    {
+      "name": "fan",
+      "file": "assets/img/fan.png",
+      "size": [
+        120,
+        130
+      ],
+      "transparent": true,
+      "prompt": "A black blower with a wide red mouth to the right."
+    },
+    {
+      "name": "gust",
+      "file": "assets/img/gust.png",
+      "size": [
+        120,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Three cream lines of wind to the right."
+    },
+    {
+      "name": "lump",
+      "file": "assets/img/lump.png",
+      "size": [
+        70,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A lump of red clay with two finger dents."
+    },
+    {
+      "name": "print",
+      "file": "assets/img/print.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A cream tile with the red print of a small hand."
+    },
+    {
+      "name": "shard",
+      "file": "assets/img/shard.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A black potsherd with a red Greek key."
+    },
+    {
+      "name": "gate",
+      "file": "assets/img/gate.png",
+      "size": [
+        110,
+        220
+      ],
+      "transparent": true,
+      "prompt": "A black wooden door with red bands."
+    },
+    {
+      "name": "gate-open",
+      "file": "assets/img/gate-open.png",
+      "size": [
+        110,
+        220
+      ],
+      "transparent": true,
+      "prompt": "The same door frame, open and light."
+    },
+    {
+      "name": "drop",
+      "file": "assets/img/drop.png",
+      "size": [
+        54,
+        54
+      ],
+      "transparent": true,
+      "prompt": "A ball of water."
+    },
+    {
+      "name": "ember",
+      "file": "assets/img/ember.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A ball of fire."
+    },
+    {
+      "name": "ring",
+      "file": "assets/img/ring.png",
+      "size": [
+        200,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A flat black ring on the ground."
+    },
+    {
+      "name": "burn",
+      "file": "assets/img/burn.png",
+      "size": [
+        200,
+        120
+      ],
+      "transparent": true,
+      "prompt": "A low flame."
+    },
+    {
+      "name": "aim",
+      "file": "assets/img/aim.png",
+      "size": [
+        110,
+        50
+      ],
+      "transparent": true,
+      "prompt": "Four red corner pieces of a flat ring."
+    },
+    {
+      "name": "arc",
+      "file": "assets/img/arc.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "A cream crescent, the swing of a blow to the right."
+    },
+    {
+      "name": "rope",
+      "file": "assets/img/rope.png",
+      "size": [
+        200,
+        30
+      ],
+      "transparent": true,
+      "prompt": "A straight band of red clay with black edges."
+    },
+    {
+      "name": "puff",
+      "file": "assets/img/puff.png",
+      "size": [
+        140,
+        100
+      ],
+      "transparent": true,
+      "prompt": "A small cloud of cream dust."
+    },
+    {
+      "name": "splash",
+      "file": "assets/img/splash.png",
+      "size": [
+        150,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Blue drops in a half circle."
+    },
+    {
+      "name": "chip",
+      "file": "assets/img/chip.png",
+      "size": [
+        44,
+        44
+      ],
+      "transparent": true,
+      "prompt": "A splinter of pale clay."
+    },
+    {
+      "name": "bit",
+      "file": "assets/img/bit.png",
+      "size": [
+        44,
+        44
+      ],
+      "transparent": true,
+      "prompt": "A black potsherd splinter."
+    },
+    {
+      "name": "track",
+      "file": "assets/img/track.png",
+      "size": [
+        60,
+        30
+      ],
+      "transparent": true,
+      "prompt": "A wet foot print."
+    },
+    {
+      "name": "warn",
+      "file": "assets/img/warn.png",
+      "size": [
+        40,
+        64
+      ],
+      "transparent": true,
+      "prompt": "A red exclamation mark with black outline."
+    },
+    {
+      "name": "dizzy",
+      "file": "assets/img/dizzy.png",
+      "size": [
+        84,
+        36
+      ],
+      "transparent": true,
+      "prompt": "Two black loops."
+    },
+    {
+      "name": "arrow",
+      "file": "assets/img/arrow.png",
+      "size": [
+        100,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A red arrow to the right."
+    },
+    {
+      "name": "pause",
+      "file": "assets/img/pause.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Two upright black bars."
+    },
+    {
+      "name": "back",
+      "file": "assets/img/back.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A black arrow head to the left."
+    },
+    {
+      "name": "lock",
+      "file": "assets/img/lock.png",
+      "size": [
+        70,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A closed padlock."
+    },
+    {
+      "name": "heart",
+      "file": "assets/img/heart.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A red heart."
+    },
+    {
+      "name": "tumble",
+      "file": "assets/img/tumble.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A black arrow bent to a circle."
+    },
+    {
+      "name": "knead",
+      "file": "assets/img/knead.png",
+      "size": [
+        170,
+        150
+      ],
+      "transparent": true,
+      "prompt": "A clay mallet hand on a lump of clay."
+    },
+    {
+      "name": "add",
+      "file": "assets/img/add.png",
+      "size": [
+        170,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Three balls of clay, a plus on the upper one."
+    },
+    {
+      "name": "glaze",
+      "file": "assets/img/glaze.png",
+      "size": [
+        170,
+        150
+      ],
+      "transparent": true,
+      "prompt": "A black jar with green glaze running down and a brush."
+    },
+    {
+      "name": "green",
+      "file": "assets/img/green.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A black jar with green glaze."
+    },
+    {
+      "name": "white",
+      "file": "assets/img/white.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A black jar with white glaze."
+    },
+    {
+      "name": "gold",
+      "file": "assets/img/gold.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A black jar with amber glaze."
+    },
+    {
+      "name": "mouth",
+      "file": "assets/img/mouth.png",
+      "size": [
+        620,
+        620
+      ],
+      "transparent": true,
+      "prompt": "The mouth of a large black kiln, dark red glow inside, open below."
+    },
+    {
+      "name": "fires",
+      "file": "assets/img/fires.png",
+      "size": [
+        420,
+        160
+      ],
+      "transparent": true,
+      "prompt": "A low row of flames, red and yellow."
+    },
+    {
+      "name": "node-done",
+      "file": "assets/img/node-done.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A black disc with a red ring."
+    },
+    {
+      "name": "node-now",
+      "file": "assets/img/node-now.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "prompt": "A black disc with a yellow ring and cream middle."
+    },
+    {
+      "name": "node-shut",
+      "file": "assets/img/node-shut.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A pale brown disc."
+    },
+    {
+      "name": "tick",
+      "file": "assets/img/tick.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A green tick."
+    },
+    {
+      "name": "cat",
+      "file": "assets/img/cat.png",
+      "size": [
+        140,
+        150
+      ],
+      "transparent": true,
+      "prompt": "A black cat with a red collar sitting, looking at us."
+    },
+    {
+      "name": "plate-paper",
+      "file": "assets/img/plate-paper.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Cream slip with a red Greek key along the upper and lower edge, black outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-main",
+      "file": "assets/img/plate-main.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Terracotta red with a light line at the top, black outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-side",
+      "file": "assets/img/plate-side.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Buff clay, black outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-slot",
+      "file": "assets/img/plate-slot.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Light buff, black outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-lit",
+      "file": "assets/img/plate-lit.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pale yellow, black outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-dim",
+      "file": "assets/img/plate-dim.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Dull brown, black outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-dark",
+      "file": "assets/img/plate-dark.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Black, black outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-hint",
+      "file": "assets/img/plate-hint.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Plain cream, black outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-bubble",
+      "file": "assets/img/plate-bubble.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Cream speech bubble, pointer below, black outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-dish",
+      "file": "assets/img/plate-dish.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Half transparent cream disc, black outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-knob",
+      "file": "assets/img/plate-knob.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Cream disc, black outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-round",
+      "file": "assets/img/plate-round.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Buff disc with black rim, black outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-round-main",
+      "file": "assets/img/plate-round-main.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pale yellow disc with black rim, black outline. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-focus",
+      "file": "assets/img/plate-focus.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Only a yellow frame with a dark edge, empty and transparent inside. It will be cut in nine parts and stretched."
+    }
+  ]
+}

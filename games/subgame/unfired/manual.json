@@ -1,0 +1,155 @@
+{
+  "en": {
+    "goal": "You are a knight of wet clay. Wet, you can change your hands. Dry, you hit hard and chip. Decide when to be which.",
+    "steps": [
+      "The ring at your feet shows the water in you. Pools fill it, warm floor empties it.",
+      "When wet, hold a hand button: the hand turns into a mallet, a hook or a plate.",
+      "Dry on warm floor and strike: that is the heaviest blow. But each hit you take while dry breaks off a piece.",
+      "Every second floor one part of you goes into the kiln. It is stronger from then on and never changes again.",
+      "Four rooms make a floor. With the clay you find you knead, add and glaze yourself."
+    ],
+    "controls": [
+      {
+        "input": "Drag on the left",
+        "does": "Walk"
+      },
+      {
+        "input": "The large hand button",
+        "does": "Right hand; held while wet: next shape"
+      },
+      {
+        "input": "The hand button beside it",
+        "does": "Left hand; held while wet: next shape"
+      },
+      {
+        "input": "The round arrow",
+        "does": "Roll"
+      },
+      {
+        "input": "Arrow keys or W, A, S, D",
+        "does": "Walk"
+      },
+      {
+        "input": "X or J, Z or H, C or K",
+        "does": "Right hand, left hand, roll"
+      },
+      {
+        "input": "Esc or P",
+        "does": "A short break"
+      },
+      {
+        "input": "Gamepad stick, A, X, B, Start",
+        "does": "The same with a gamepad"
+      }
+    ],
+    "tips": [
+      "Let a frog hit you if you want to get wet.",
+      "Bees fly too high for a mallet. Take the hook.",
+      "Push a millstone with the plate and it rolls over the others.",
+      "A soldier only fears the mallet.",
+      "Halfway between wet and dry you stand firmest."
+    ]
+  },
+  "ja": {
+    "goal": "あなたは濡れた土の騎士。濡れれば手の形が変わり、乾けば強いけれど欠ける。いつどちらになるかを決めよう。",
+    "steps": [
+      "足もとの輪が体の水。水たまりで増え、あたたかい床で減ります。",
+      "濡れている時に手のボタンを長押しすると、槌・鉤・皿に変わります。",
+      "あたたかい床で乾いてから打つと、いちばん重い。ただし乾いた時に打たれると欠けます。",
+      "二つの間ごとに、体のどこかをひとつ窯へ。強くなりますが、もう変わりません。",
+      "部屋が四つでひとつの間。集めた土で、こねる・足す・釉をかける。"
+    ],
+    "controls": [
+      {
+        "input": "左側をなぞる",
+        "does": "歩く"
+      },
+      {
+        "input": "大きい手のボタン",
+        "does": "右手。濡れて長押しで形が変わる"
+      },
+      {
+        "input": "となりの手のボタン",
+        "does": "左手。濡れて長押しで形が変わる"
+      },
+      {
+        "input": "まるい矢印",
+        "does": "ころがる"
+      },
+      {
+        "input": "矢印キー、W・A・S・D",
+        "does": "歩く"
+      },
+      {
+        "input": "X か J、Z か H、C か K",
+        "does": "右手、左手、ころがる"
+      },
+      {
+        "input": "Esc、P",
+        "does": "ひと休み"
+      },
+      {
+        "input": "ゲームパッドのスティック、A・X・B・Start",
+        "does": "同じことができます"
+      }
+    ],
+    "tips": [
+      "濡れたい時は、蛙の水をわざと受けよう。",
+      "蜂には鉤の手。槌は届かない。",
+      "石臼を皿で押すと、ほかの相手をひいてくれる。",
+      "古い兵士にきくのは槌だけ。",
+      "濡れすぎず乾きすぎず、その時がいちばん丈夫。"
+    ]
+  },
+  "zh": {
+    "goal": "你是一块湿泥捏的骑士。湿了能换手形，干了打得重，也容易崩。什么时候湿、什么时候干，由你安排。",
+    "steps": [
+      "脚边那一圈是身上的水。水洼里会涨，热地板上会掉。",
+      "湿的时候按住手的按钮，那只手就换成锤、钩、盘。",
+      "在热地板上晒干再打，那一下最重。不过干的时候每挨一下就崩掉一块。",
+      "每过两层，挑身上一处送进窑。它从此更结实，再也不能变。",
+      "四个房间是一层。捡来的泥料用来揉泥、添泥、上釉。"
+    ],
+    "controls": [
+      {
+        "input": "在左边拖动",
+        "does": "走路"
+      },
+      {
+        "input": "大的手按钮",
+        "does": "右手；湿的时候按住：换形状"
+      },
+      {
+        "input": "旁边的手按钮",
+        "does": "左手；湿的时候按住：换形状"
+      },
+      {
+        "input": "圆箭头",
+        "does": "翻滚"
+      },
+      {
+        "input": "方向键或 W、A、S、D",
+        "does": "走路"
+      },
+      {
+        "input": "X 或 J，Z 或 H，C 或 K",
+        "does": "右手，左手，翻滚"
+      },
+      {
+        "input": "Esc、P",
+        "does": "歇一会儿"
+      },
+      {
+        "input": "手柄摇杆、A、X、B、Start",
+        "does": "手柄上一样"
+      }
+    ],
+    "tips": [
+      "想变湿，就故意去接雨蛙喷的水。",
+      "釉蜂飞得高，锤子够不着，用钩子。",
+      "用盘子推石磨，它会替你压过别人。",
+      "旧陶兵只怕锤子。",
+      "半干不湿的时候站得最稳。"
+    ]
+  }
+}
