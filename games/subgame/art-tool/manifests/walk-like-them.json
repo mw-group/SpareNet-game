@@ -1,0 +1,2791 @@
+{
+ "style": "Brush drawing on rice paper: uneven black ink lines, thick and dry at the ends, flat washes of thin colour that run a little over the line. Night in grey-blue, ochre straw hats, warm lantern orange, one dark red. People are simple, round and quiet, seen from the side. Never bloody, no frightening grimaces. Invented costumes and customs, no real temple, festival or funeral. No writing, no letters or digits.",
+ "items": [
+  {
+   "name": "me_a",
+   "file": "assets/art/me_a.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, walks to the right, left foot in front: the player: a young person in an ochre coat, straw hat and a red scarf."
+  },
+  {
+   "name": "me_b",
+   "file": "assets/art/me_b.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, walks to the right, right foot in front: the player: a young person in an ochre coat, straw hat and a red scarf.",
+   "ref": "me_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "me_s",
+   "file": "assets/art/me_s.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, stands: the player: a young person in an ochre coat, straw hat and a red scarf.",
+   "ref": "me_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "me_bow",
+   "file": "assets/art/me_bow.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Whole figure with head, bows low to the right: the player: a young person in an ochre coat, straw hat and a red scarf.",
+   "ref": "me_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "me_sit",
+   "file": "assets/art/me_sit.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, sits on a low stool: the player: a young person in an ochre coat, straw hat and a red scarf.",
+   "ref": "me_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "me_h0",
+   "file": "assets/art/me_h0.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, seen from the side, looks to the right: the player: a young person in an ochre coat, straw hat and a red scarf.",
+   "ref": "me_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "me_h1",
+   "file": "assets/art/me_h1.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, half turned to the viewer, a white face without features under the hat: the player: a young person in an ochre coat, straw hat and a red scarf.",
+   "ref": "me_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "me_h2",
+   "file": "assets/art/me_h2.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, seen from the front, a white quiet face with closed smiling eyes: the player: a young person in an ochre coat, straw hat and a red scarf.",
+   "ref": "me_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "me_arm",
+   "file": "assets/art/me_arm.png",
+   "size": [
+    315,
+    66
+   ],
+   "prompt": "The right arm alone, stretched to the right, sleeve and hand: the player: a young person in an ochre coat, straw hat and a red scarf.",
+   "ref": "me_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "umbrella_a",
+   "file": "assets/art/umbrella_a.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, walks to the right, left foot in front: a tall woman in dark blue with long black hair and a red paper umbrella."
+  },
+  {
+   "name": "umbrella_b",
+   "file": "assets/art/umbrella_b.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, walks to the right, right foot in front: a tall woman in dark blue with long black hair and a red paper umbrella.",
+   "ref": "umbrella_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "umbrella_s",
+   "file": "assets/art/umbrella_s.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, stands: a tall woman in dark blue with long black hair and a red paper umbrella.",
+   "ref": "umbrella_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "umbrella_bow",
+   "file": "assets/art/umbrella_bow.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Whole figure with head, bows low to the right: a tall woman in dark blue with long black hair and a red paper umbrella.",
+   "ref": "umbrella_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "umbrella_sit",
+   "file": "assets/art/umbrella_sit.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, sits on a low stool: a tall woman in dark blue with long black hair and a red paper umbrella.",
+   "ref": "umbrella_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "umbrella_h0",
+   "file": "assets/art/umbrella_h0.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, seen from the side, looks to the right: a tall woman in dark blue with long black hair and a red paper umbrella.",
+   "ref": "umbrella_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "umbrella_h1",
+   "file": "assets/art/umbrella_h1.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, half turned to the viewer, a white face without features under the hat: a tall woman in dark blue with long black hair and a red paper umbrella.",
+   "ref": "umbrella_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "umbrella_h2",
+   "file": "assets/art/umbrella_h2.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, seen from the front, a white quiet face with closed smiling eyes: a tall woman in dark blue with long black hair and a red paper umbrella.",
+   "ref": "umbrella_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "umbrella_arm",
+   "file": "assets/art/umbrella_arm.png",
+   "size": [
+    315,
+    66
+   ],
+   "prompt": "The right arm alone, stretched to the right, sleeve and hand: a tall woman in dark blue with long black hair and a red paper umbrella.",
+   "ref": "umbrella_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "elder_a",
+   "file": "assets/art/elder_a.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, walks to the right, left foot in front: an old man with a bent back, grey robe, a red bundle."
+  },
+  {
+   "name": "elder_b",
+   "file": "assets/art/elder_b.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, walks to the right, right foot in front: an old man with a bent back, grey robe, a red bundle.",
+   "ref": "elder_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "elder_s",
+   "file": "assets/art/elder_s.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, stands: an old man with a bent back, grey robe, a red bundle.",
+   "ref": "elder_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "elder_bow",
+   "file": "assets/art/elder_bow.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Whole figure with head, bows low to the right: an old man with a bent back, grey robe, a red bundle.",
+   "ref": "elder_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "elder_sit",
+   "file": "assets/art/elder_sit.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, sits on a low stool: an old man with a bent back, grey robe, a red bundle.",
+   "ref": "elder_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "elder_h0",
+   "file": "assets/art/elder_h0.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, seen from the side, looks to the right: an old man with a bent back, grey robe, a red bundle.",
+   "ref": "elder_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "elder_h1",
+   "file": "assets/art/elder_h1.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, half turned to the viewer, a white face without features under the hat: an old man with a bent back, grey robe, a red bundle.",
+   "ref": "elder_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "elder_h2",
+   "file": "assets/art/elder_h2.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, seen from the front, a white quiet face with closed smiling eyes: an old man with a bent back, grey robe, a red bundle.",
+   "ref": "elder_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "elder_arm",
+   "file": "assets/art/elder_arm.png",
+   "size": [
+    315,
+    66
+   ],
+   "prompt": "The right arm alone, stretched to the right, sleeve and hand: an old man with a bent back, grey robe, a red bundle.",
+   "ref": "elder_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "drum_a",
+   "file": "assets/art/drum_a.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, walks to the right, left foot in front: a stout man in brown with a white drum on his back."
+  },
+  {
+   "name": "drum_b",
+   "file": "assets/art/drum_b.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, walks to the right, right foot in front: a stout man in brown with a white drum on his back.",
+   "ref": "drum_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "drum_s",
+   "file": "assets/art/drum_s.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, stands: a stout man in brown with a white drum on his back.",
+   "ref": "drum_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "drum_bow",
+   "file": "assets/art/drum_bow.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Whole figure with head, bows low to the right: a stout man in brown with a white drum on his back.",
+   "ref": "drum_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "drum_sit",
+   "file": "assets/art/drum_sit.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, sits on a low stool: a stout man in brown with a white drum on his back.",
+   "ref": "drum_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "drum_h0",
+   "file": "assets/art/drum_h0.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, seen from the side, looks to the right: a stout man in brown with a white drum on his back.",
+   "ref": "drum_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "drum_h1",
+   "file": "assets/art/drum_h1.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, half turned to the viewer, a white face without features under the hat: a stout man in brown with a white drum on his back.",
+   "ref": "drum_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "drum_h2",
+   "file": "assets/art/drum_h2.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, seen from the front, a white quiet face with closed smiling eyes: a stout man in brown with a white drum on his back.",
+   "ref": "drum_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "drum_arm",
+   "file": "assets/art/drum_arm.png",
+   "size": [
+    315,
+    66
+   ],
+   "prompt": "The right arm alone, stretched to the right, sleeve and hand: a stout man in brown with a white drum on his back.",
+   "ref": "drum_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "kids_a",
+   "file": "assets/art/kids_a.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, walks to the right, left foot in front: two children in blue, close together under two hats."
+  },
+  {
+   "name": "kids_b",
+   "file": "assets/art/kids_b.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, walks to the right, right foot in front: two children in blue, close together under two hats.",
+   "ref": "kids_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "kids_s",
+   "file": "assets/art/kids_s.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, stands: two children in blue, close together under two hats.",
+   "ref": "kids_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "kids_bow",
+   "file": "assets/art/kids_bow.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Whole figure with head, bows low to the right: two children in blue, close together under two hats.",
+   "ref": "kids_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "kids_sit",
+   "file": "assets/art/kids_sit.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, sits on a low stool: two children in blue, close together under two hats.",
+   "ref": "kids_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "kids_h0",
+   "file": "assets/art/kids_h0.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, seen from the side, looks to the right: two children in blue, close together under two hats.",
+   "ref": "kids_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "kids_h1",
+   "file": "assets/art/kids_h1.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, half turned to the viewer, a white face without features under the hat: two children in blue, close together under two hats.",
+   "ref": "kids_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "kids_h2",
+   "file": "assets/art/kids_h2.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, seen from the front, a white quiet face with closed smiling eyes: two children in blue, close together under two hats.",
+   "ref": "kids_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "kids_arm",
+   "file": "assets/art/kids_arm.png",
+   "size": [
+    315,
+    66
+   ],
+   "prompt": "The right arm alone, stretched to the right, sleeve and hand: two children in blue, close together under two hats.",
+   "ref": "kids_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "jar_a",
+   "file": "assets/art/jar_a.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, walks to the right, left foot in front: a figure with a dark cloth hood that covers the head, grey-blue robe."
+  },
+  {
+   "name": "jar_b",
+   "file": "assets/art/jar_b.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, walks to the right, right foot in front: a figure with a dark cloth hood that covers the head, grey-blue robe.",
+   "ref": "jar_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "jar_s",
+   "file": "assets/art/jar_s.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, stands: a figure with a dark cloth hood that covers the head, grey-blue robe.",
+   "ref": "jar_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "jar_bow",
+   "file": "assets/art/jar_bow.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Whole figure with head, bows low to the right: a figure with a dark cloth hood that covers the head, grey-blue robe.",
+   "ref": "jar_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "jar_sit",
+   "file": "assets/art/jar_sit.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, sits on a low stool: a figure with a dark cloth hood that covers the head, grey-blue robe.",
+   "ref": "jar_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "jar_h0",
+   "file": "assets/art/jar_h0.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, seen from the side, looks to the right: a figure with a dark cloth hood that covers the head, grey-blue robe.",
+   "ref": "jar_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "jar_h1",
+   "file": "assets/art/jar_h1.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, half turned to the viewer, a white face without features under the hat: a figure with a dark cloth hood that covers the head, grey-blue robe.",
+   "ref": "jar_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "jar_h2",
+   "file": "assets/art/jar_h2.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, seen from the front, a white quiet face with closed smiling eyes: a figure with a dark cloth hood that covers the head, grey-blue robe.",
+   "ref": "jar_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "jar_arm",
+   "file": "assets/art/jar_arm.png",
+   "size": [
+    315,
+    66
+   ],
+   "prompt": "The right arm alone, stretched to the right, sleeve and hand: a figure with a dark cloth hood that covers the head, grey-blue robe.",
+   "ref": "jar_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "shoes_a",
+   "file": "assets/art/shoes_a.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, walks to the right, left foot in front: a young man in blue-grey with new red clogs."
+  },
+  {
+   "name": "shoes_b",
+   "file": "assets/art/shoes_b.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, walks to the right, right foot in front: a young man in blue-grey with new red clogs.",
+   "ref": "shoes_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "shoes_s",
+   "file": "assets/art/shoes_s.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, stands: a young man in blue-grey with new red clogs.",
+   "ref": "shoes_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "shoes_bow",
+   "file": "assets/art/shoes_bow.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Whole figure with head, bows low to the right: a young man in blue-grey with new red clogs.",
+   "ref": "shoes_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "shoes_sit",
+   "file": "assets/art/shoes_sit.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, sits on a low stool: a young man in blue-grey with new red clogs.",
+   "ref": "shoes_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "shoes_h0",
+   "file": "assets/art/shoes_h0.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, seen from the side, looks to the right: a young man in blue-grey with new red clogs.",
+   "ref": "shoes_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "shoes_h1",
+   "file": "assets/art/shoes_h1.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, half turned to the viewer, a white face without features under the hat: a young man in blue-grey with new red clogs.",
+   "ref": "shoes_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "shoes_h2",
+   "file": "assets/art/shoes_h2.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, seen from the front, a white quiet face with closed smiling eyes: a young man in blue-grey with new red clogs.",
+   "ref": "shoes_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "shoes_arm",
+   "file": "assets/art/shoes_arm.png",
+   "size": [
+    315,
+    66
+   ],
+   "prompt": "The right arm alone, stretched to the right, sleeve and hand: a young man in blue-grey with new red clogs.",
+   "ref": "shoes_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "plain_a",
+   "file": "assets/art/plain_a.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, walks to the right, left foot in front: a villager in blue-grey, straw hat."
+  },
+  {
+   "name": "plain_b",
+   "file": "assets/art/plain_b.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, walks to the right, right foot in front: a villager in blue-grey, straw hat.",
+   "ref": "plain_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "plain_s",
+   "file": "assets/art/plain_s.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, stands: a villager in blue-grey, straw hat.",
+   "ref": "plain_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "plain_bow",
+   "file": "assets/art/plain_bow.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Whole figure with head, bows low to the right: a villager in blue-grey, straw hat.",
+   "ref": "plain_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "plain_sit",
+   "file": "assets/art/plain_sit.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, sits on a low stool: a villager in blue-grey, straw hat.",
+   "ref": "plain_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "plain_h0",
+   "file": "assets/art/plain_h0.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, seen from the side, looks to the right: a villager in blue-grey, straw hat.",
+   "ref": "plain_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "plain_h1",
+   "file": "assets/art/plain_h1.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, half turned to the viewer, a white face without features under the hat: a villager in blue-grey, straw hat.",
+   "ref": "plain_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "plain_h2",
+   "file": "assets/art/plain_h2.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, seen from the front, a white quiet face with closed smiling eyes: a villager in blue-grey, straw hat.",
+   "ref": "plain_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "plain_arm",
+   "file": "assets/art/plain_arm.png",
+   "size": [
+    315,
+    66
+   ],
+   "prompt": "The right arm alone, stretched to the right, sleeve and hand: a villager in blue-grey, straw hat.",
+   "ref": "plain_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "long_a",
+   "file": "assets/art/long_a.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, walks to the right, left foot in front: a tall thin villager in pale blue-grey, straw hat."
+  },
+  {
+   "name": "long_b",
+   "file": "assets/art/long_b.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, walks to the right, right foot in front: a tall thin villager in pale blue-grey, straw hat.",
+   "ref": "long_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "long_s",
+   "file": "assets/art/long_s.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, stands: a tall thin villager in pale blue-grey, straw hat.",
+   "ref": "long_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "long_bow",
+   "file": "assets/art/long_bow.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Whole figure with head, bows low to the right: a tall thin villager in pale blue-grey, straw hat.",
+   "ref": "long_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "long_sit",
+   "file": "assets/art/long_sit.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, sits on a low stool: a tall thin villager in pale blue-grey, straw hat.",
+   "ref": "long_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "long_h0",
+   "file": "assets/art/long_h0.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, seen from the side, looks to the right: a tall thin villager in pale blue-grey, straw hat.",
+   "ref": "long_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "long_h1",
+   "file": "assets/art/long_h1.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, half turned to the viewer, a white face without features under the hat: a tall thin villager in pale blue-grey, straw hat.",
+   "ref": "long_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "long_h2",
+   "file": "assets/art/long_h2.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, seen from the front, a white quiet face with closed smiling eyes: a tall thin villager in pale blue-grey, straw hat.",
+   "ref": "long_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "long_arm",
+   "file": "assets/art/long_arm.png",
+   "size": [
+    315,
+    66
+   ],
+   "prompt": "The right arm alone, stretched to the right, sleeve and hand: a tall thin villager in pale blue-grey, straw hat.",
+   "ref": "long_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "short_a",
+   "file": "assets/art/short_a.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, walks to the right, left foot in front: a small stout villager in grey-blue, straw hat."
+  },
+  {
+   "name": "short_b",
+   "file": "assets/art/short_b.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, walks to the right, right foot in front: a small stout villager in grey-blue, straw hat.",
+   "ref": "short_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "short_s",
+   "file": "assets/art/short_s.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, stands: a small stout villager in grey-blue, straw hat.",
+   "ref": "short_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "short_bow",
+   "file": "assets/art/short_bow.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Whole figure with head, bows low to the right: a small stout villager in grey-blue, straw hat.",
+   "ref": "short_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "short_sit",
+   "file": "assets/art/short_sit.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, sits on a low stool: a small stout villager in grey-blue, straw hat.",
+   "ref": "short_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "short_h0",
+   "file": "assets/art/short_h0.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, seen from the side, looks to the right: a small stout villager in grey-blue, straw hat.",
+   "ref": "short_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "short_h1",
+   "file": "assets/art/short_h1.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, half turned to the viewer, a white face without features under the hat: a small stout villager in grey-blue, straw hat.",
+   "ref": "short_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "short_h2",
+   "file": "assets/art/short_h2.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, seen from the front, a white quiet face with closed smiling eyes: a small stout villager in grey-blue, straw hat.",
+   "ref": "short_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "short_arm",
+   "file": "assets/art/short_arm.png",
+   "size": [
+    315,
+    66
+   ],
+   "prompt": "The right arm alone, stretched to the right, sleeve and hand: a small stout villager in grey-blue, straw hat.",
+   "ref": "short_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "asker_a",
+   "file": "assets/art/asker_a.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, walks to the right, left foot in front: a clerk in black with a tall black cap, pale face, white paper slips in the hand."
+  },
+  {
+   "name": "asker_b",
+   "file": "assets/art/asker_b.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, walks to the right, right foot in front: a clerk in black with a tall black cap, pale face, white paper slips in the hand.",
+   "ref": "asker_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "asker_s",
+   "file": "assets/art/asker_s.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, right arm and lamp, stands: a clerk in black with a tall black cap, pale face, white paper slips in the hand.",
+   "ref": "asker_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "asker_bow",
+   "file": "assets/art/asker_bow.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Whole figure with head, bows low to the right: a clerk in black with a tall black cap, pale face, white paper slips in the hand.",
+   "ref": "asker_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "asker_sit",
+   "file": "assets/art/asker_sit.png",
+   "size": [
+    450,
+    480
+   ],
+   "prompt": "Body without head, sits on a low stool: a clerk in black with a tall black cap, pale face, white paper slips in the hand.",
+   "ref": "asker_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "asker_h0",
+   "file": "assets/art/asker_h0.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, seen from the side, looks to the right: a clerk in black with a tall black cap, pale face, white paper slips in the hand.",
+   "ref": "asker_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "asker_h1",
+   "file": "assets/art/asker_h1.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, half turned to the viewer, a white face without features under the hat: a clerk in black with a tall black cap, pale face, white paper slips in the hand.",
+   "ref": "asker_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "asker_h2",
+   "file": "assets/art/asker_h2.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Head alone, seen from the front, a white quiet face with closed smiling eyes: a clerk in black with a tall black cap, pale face, white paper slips in the hand.",
+   "ref": "asker_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "asker_arm",
+   "file": "assets/art/asker_arm.png",
+   "size": [
+    315,
+    66
+   ],
+   "prompt": "The right arm alone, stretched to the right, sleeve and hand: a clerk in black with a tall black cap, pale face, white paper slips in the hand.",
+   "ref": "asker_a",
+   "refUse": "cast"
+  },
+  {
+   "name": "lamp",
+   "file": "assets/art/lamp.png",
+   "size": [
+    90,
+    126
+   ],
+   "prompt": "Round paper lantern, warm orange."
+  },
+  {
+   "name": "lamp_mine",
+   "file": "assets/art/lamp_mine.png",
+   "size": [
+    90,
+    126
+   ],
+   "prompt": "Round paper lantern, yellow, with one ink mark: the player's own.",
+   "ref": "lamp",
+   "refUse": "part"
+  },
+  {
+   "name": "lamp_back",
+   "file": "assets/art/lamp_back.png",
+   "size": [
+    90,
+    126
+   ],
+   "prompt": "Round paper lantern, pale blue, seen from behind.",
+   "ref": "lamp",
+   "refUse": "part"
+  },
+  {
+   "name": "parasol",
+   "file": "assets/art/parasol.png",
+   "size": [
+    300,
+    225
+   ],
+   "prompt": "The red paper umbrella, open, from the side."
+  },
+  {
+   "name": "glow",
+   "file": "assets/art/glow.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Round warm orange light, soft edge, fades to nothing."
+  },
+  {
+   "name": "glow_mine",
+   "file": "assets/art/glow_mine.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Round yellow light, soft edge, fades to nothing.",
+   "ref": "glow",
+   "refUse": "part"
+  },
+  {
+   "name": "shade",
+   "file": "assets/art/shade.png",
+   "size": [
+    180,
+    34
+   ],
+   "prompt": "Soft dark shadow on the ground, flat ellipse."
+  },
+  {
+   "name": "paper",
+   "file": "assets/art/paper.png",
+   "size": [
+    960,
+    720
+   ],
+   "prompt": "Night sky painted with wet grey-blue ink on rice paper, uneven clouds, no moon.",
+   "transparent": false
+  },
+  {
+   "name": "moon",
+   "file": "assets/art/moon.png",
+   "size": [
+    225,
+    225
+   ],
+   "prompt": "Full moon, pale cream, a little ink cloud over it."
+  },
+  {
+   "name": "far",
+   "file": "assets/art/far.png",
+   "size": [
+    1280,
+    260
+   ],
+   "prompt": "Far row of round trees and roofs in pale blue ink, fills the width, joins left to right."
+  },
+  {
+   "name": "ground",
+   "file": "assets/art/ground.png",
+   "size": [
+    1280,
+    250
+   ],
+   "prompt": "Sandy street, few ink strokes, joins left to right."
+  },
+  {
+   "name": "w_tile",
+   "file": "assets/art/w_tile.png",
+   "size": [
+    640,
+    470
+   ],
+   "prompt": "One house front of an old street at night, seen straight on, feet on the lower edge, joins left and right with the others: low white wall with a tiled roof edge."
+  },
+  {
+   "name": "w_shop",
+   "file": "assets/art/w_shop.png",
+   "size": [
+    640,
+    470
+   ],
+   "prompt": "One house front of an old street at night, seen straight on, feet on the lower edge, joins left and right with the others: two-storey shop, lit paper windows upstairs, open door.",
+   "ref": "w_tile",
+   "refUse": "part"
+  },
+  {
+   "name": "w_door",
+   "file": "assets/art/w_door.png",
+   "size": [
+    640,
+    470
+   ],
+   "prompt": "One house front of an old street at night, seen straight on, feet on the lower edge, joins left and right with the others: house with a dark red double door and two paper slips.",
+   "ref": "w_tile",
+   "refUse": "part"
+  },
+  {
+   "name": "w_curtain",
+   "file": "assets/art/w_curtain.png",
+   "size": [
+    640,
+    470
+   ],
+   "prompt": "One house front of an old street at night, seen straight on, feet on the lower edge, joins left and right with the others: shop with dark blue door curtains and a long lit window.",
+   "ref": "w_tile",
+   "refUse": "part"
+  },
+  {
+   "name": "w_jars",
+   "file": "assets/art/w_jars.png",
+   "size": [
+    640,
+    470
+   ],
+   "prompt": "One house front of an old street at night, seen straight on, feet on the lower edge, joins left and right with the others: yard wall with big brown soy jars.",
+   "ref": "w_tile",
+   "refUse": "part"
+  },
+  {
+   "name": "w_river",
+   "file": "assets/art/w_river.png",
+   "size": [
+    640,
+    470
+   ],
+   "prompt": "One house front of an old street at night, seen straight on, feet on the lower edge, joins left and right with the others: low railing by the river, far hills behind.",
+   "ref": "w_tile",
+   "refUse": "part"
+  },
+  {
+   "name": "w_pawn",
+   "file": "assets/art/w_pawn.png",
+   "size": [
+    640,
+    470
+   ],
+   "prompt": "One house front of an old street at night, seen straight on, feet on the lower edge, joins left and right with the others: pawnshop front with barred windows.",
+   "ref": "w_tile",
+   "refUse": "part"
+  },
+  {
+   "name": "w_blossom",
+   "file": "assets/art/w_blossom.png",
+   "size": [
+    640,
+    470
+   ],
+   "prompt": "One house front of an old street at night, seen straight on, feet on the lower edge, joins left and right with the others: wall with a blossoming tree above it.",
+   "ref": "w_tile",
+   "refUse": "part"
+  },
+  {
+   "name": "w_reeds",
+   "file": "assets/art/w_reeds.png",
+   "size": [
+    640,
+    470
+   ],
+   "prompt": "One house front of an old street at night, seen straight on, feet on the lower edge, joins left and right with the others: reeds by the river and a mooring post.",
+   "ref": "w_tile",
+   "refUse": "part"
+  },
+  {
+   "name": "w_mirror",
+   "file": "assets/art/w_mirror.png",
+   "size": [
+    640,
+    470
+   ],
+   "prompt": "One house front of an old street at night, seen straight on, feet on the lower edge, joins left and right with the others: long front of dull old mirrors in wooden frames.",
+   "ref": "w_tile",
+   "refUse": "part"
+  },
+  {
+   "name": "w_plates",
+   "file": "assets/art/w_plates.png",
+   "size": [
+    640,
+    470
+   ],
+   "prompt": "One house front of an old street at night, seen straight on, feet on the lower edge, joins left and right with the others: long low house, over each door a paper name plate.",
+   "ref": "w_tile",
+   "refUse": "part"
+  },
+  {
+   "name": "w_home",
+   "file": "assets/art/w_home.png",
+   "size": [
+    640,
+    470
+   ],
+   "prompt": "One house front of an old street at night, seen straight on, feet on the lower edge, joins left and right with the others: home street: two storeys, every window lit.",
+   "ref": "w_tile",
+   "refUse": "part"
+  },
+  {
+   "name": "gate",
+   "file": "assets/art/gate.png",
+   "size": [
+    135,
+    630
+   ],
+   "prompt": "One post of a wooden street gate, red."
+  },
+  {
+   "name": "beam",
+   "file": "assets/art/beam.png",
+   "size": [
+    600,
+    114
+   ],
+   "prompt": "The double cross beam of a wooden street gate, red."
+  },
+  {
+   "name": "gate_blue",
+   "file": "assets/art/gate_blue.png",
+   "size": [
+    135,
+    630
+   ],
+   "prompt": "One post of a wooden street gate, blue.",
+   "ref": "gate",
+   "refUse": "same"
+  },
+  {
+   "name": "beam_blue",
+   "file": "assets/art/beam_blue.png",
+   "size": [
+    600,
+    114
+   ],
+   "prompt": "The double cross beam of a wooden street gate, blue.",
+   "ref": "beam",
+   "refUse": "same"
+  },
+  {
+   "name": "bridge",
+   "file": "assets/art/bridge.png",
+   "size": [
+    960,
+    195
+   ],
+   "prompt": "A piece of a wooden bridge from the side, posts in the water."
+  },
+  {
+   "name": "moonpool",
+   "file": "assets/art/moonpool.png",
+   "size": [
+    450,
+    90
+   ],
+   "prompt": "A puddle with the moon in it."
+  },
+  {
+   "name": "dog",
+   "file": "assets/art/dog.png",
+   "size": [
+    300,
+    255
+   ],
+   "prompt": "A black dog sits, looks to the right, drooping ears, long snout, red collar, thin chain."
+  },
+  {
+   "name": "caller",
+   "file": "assets/art/caller.png",
+   "size": [
+    330,
+    450
+   ],
+   "prompt": "A lit window with a paper blind, someone behind it calls."
+  },
+  {
+   "name": "tree",
+   "file": "assets/art/tree.png",
+   "size": [
+    540,
+    630
+   ],
+   "prompt": "A bare tree with one bent trunk."
+  },
+  {
+   "name": "petal",
+   "file": "assets/art/petal.png",
+   "size": [
+    33,
+    24
+   ],
+   "prompt": "One pale red petal."
+  },
+  {
+   "name": "others",
+   "file": "assets/art/others.png",
+   "size": [
+    930,
+    495
+   ],
+   "prompt": "Far off: a row of small figures with blue lamps, walks to the left."
+  },
+  {
+   "name": "shadow",
+   "file": "assets/art/shadow.png",
+   "size": [
+    390,
+    510
+   ],
+   "prompt": "A tall dark figure with a wide hat, only a shape, no face."
+  },
+  {
+   "name": "shadow_h0",
+   "file": "assets/art/shadow_h0.png",
+   "size": [
+    270,
+    165
+   ],
+   "prompt": "The hat and head of the dark shape, looks away."
+  },
+  {
+   "name": "shadow_h1",
+   "file": "assets/art/shadow_h1.png",
+   "size": [
+    270,
+    165
+   ],
+   "prompt": "The hat and head of the dark shape, two pale dots look at us.",
+   "ref": "shadow_h0",
+   "refUse": "part"
+  },
+  {
+   "name": "child",
+   "file": "assets/art/child.png",
+   "size": [
+    195,
+    300
+   ],
+   "prompt": "A child in a red coat, white face, holds up a hand."
+  },
+  {
+   "name": "yard",
+   "file": "assets/art/yard.png",
+   "size": [
+    640,
+    420
+   ],
+   "prompt": "A dark gap between two houses, black at the far end."
+  },
+  {
+   "name": "bell",
+   "file": "assets/art/bell.png",
+   "size": [
+    144,
+    195
+   ],
+   "prompt": "An old bronze bell on a rope."
+  },
+  {
+   "name": "puff",
+   "file": "assets/art/puff.png",
+   "size": [
+    180,
+    135
+   ],
+   "prompt": "A small cloud of breath."
+  },
+  {
+   "name": "wave1",
+   "file": "assets/art/wave1.png",
+   "size": [
+    135,
+    135
+   ],
+   "prompt": "Three ink arcs: sound spreads."
+  },
+  {
+   "name": "drumbig",
+   "file": "assets/art/drumbig.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "A big round drum, from the front."
+  },
+  {
+   "name": "fog",
+   "file": "assets/art/fog.png",
+   "size": [
+    256,
+    288
+   ],
+   "prompt": "White fog, thick at the right edge, thin at the left."
+  },
+  {
+   "name": "veil",
+   "file": "assets/art/veil.png",
+   "size": [
+    160,
+    288
+   ],
+   "prompt": "White fog, one soft patch."
+  },
+  {
+   "name": "dim",
+   "file": "assets/art/dim.png",
+   "size": [
+    160,
+    288
+   ],
+   "prompt": "Darkness, thick at the right edge, gone at the left."
+  },
+  {
+   "name": "s_knife",
+   "file": "assets/art/s_knife.png",
+   "size": [
+    285,
+    255
+   ],
+   "prompt": "Small thing beside the way: a grindstone with a knife."
+  },
+  {
+   "name": "s_cat0",
+   "file": "assets/art/s_cat0.png",
+   "size": [
+    234,
+    144
+   ],
+   "prompt": "Small thing beside the way: a cat walks on a wall, legs together."
+  },
+  {
+   "name": "s_cat1",
+   "file": "assets/art/s_cat1.png",
+   "size": [
+    234,
+    144
+   ],
+   "prompt": "Small thing beside the way: the cat, legs apart.",
+   "ref": "s_cat0",
+   "refUse": "cast"
+  },
+  {
+   "name": "s_robe",
+   "file": "assets/art/s_robe.png",
+   "size": [
+    195,
+    495
+   ],
+   "prompt": "Small thing beside the way: a robe on a hook."
+  },
+  {
+   "name": "s_vat",
+   "file": "assets/art/s_vat.png",
+   "size": [
+    225,
+    180
+   ],
+   "prompt": "Small thing beside the way: an open soy vat."
+  },
+  {
+   "name": "s_lid",
+   "file": "assets/art/s_lid.png",
+   "size": [
+    126,
+    45
+   ],
+   "prompt": "Small thing beside the way: the lid of a vat."
+  },
+  {
+   "name": "s_bottle",
+   "file": "assets/art/s_bottle.png",
+   "size": [
+    90,
+    165
+   ],
+   "prompt": "Small thing beside the way: a brown bottle."
+  },
+  {
+   "name": "s_boat",
+   "file": "assets/art/s_boat.png",
+   "size": [
+    390,
+    195
+   ],
+   "prompt": "Small thing beside the way: a small boat with a lantern."
+  },
+  {
+   "name": "s_sunk",
+   "file": "assets/art/s_sunk.png",
+   "size": [
+    150,
+    135
+   ],
+   "prompt": "Small thing beside the way: a hat that floats in the water."
+  },
+  {
+   "name": "s_bowl",
+   "file": "assets/art/s_bowl.png",
+   "size": [
+    105,
+    60
+   ],
+   "prompt": "Small thing beside the way: a bowl of rice."
+  },
+  {
+   "name": "s_tail",
+   "file": "assets/art/s_tail.png",
+   "size": [
+    225,
+    195
+   ],
+   "prompt": "Small thing beside the way: a dog tail behind a corner."
+  },
+  {
+   "name": "s_hand",
+   "file": "assets/art/s_hand.png",
+   "size": [
+    285,
+    90
+   ],
+   "prompt": "Small thing beside the way: a pale hand on a windowsill."
+  },
+  {
+   "name": "s_noshade",
+   "file": "assets/art/s_noshade.png",
+   "size": [
+    225,
+    390
+   ],
+   "prompt": "Small thing beside the way: a man without a shadow."
+  },
+  {
+   "name": "s_cloud",
+   "file": "assets/art/s_cloud.png",
+   "size": [
+    255,
+    135
+   ],
+   "prompt": "Small thing beside the way: a flat cloud."
+  },
+  {
+   "name": "s_sugar",
+   "file": "assets/art/s_sugar.png",
+   "size": [
+    330,
+    300
+   ],
+   "prompt": "Small thing beside the way: a sugar seller stall."
+  },
+  {
+   "name": "s_oar",
+   "file": "assets/art/s_oar.png",
+   "size": [
+    315,
+    225
+   ],
+   "prompt": "Small thing beside the way: an oar against a wall."
+  },
+  {
+   "name": "s_twin",
+   "file": "assets/art/s_twin.png",
+   "size": [
+    630,
+    165
+   ],
+   "prompt": "Small thing beside the way: two hats in a mirror."
+  },
+  {
+   "name": "s_bare",
+   "file": "assets/art/s_bare.png",
+   "size": [
+    255,
+    330
+   ],
+   "prompt": "Small thing beside the way: a bare head in a mirror."
+  },
+  {
+   "name": "s_cloth",
+   "file": "assets/art/s_cloth.png",
+   "size": [
+    255,
+    345
+   ],
+   "prompt": "Small thing beside the way: a mirror with a cloth over it."
+  },
+  {
+   "name": "s_plate",
+   "file": "assets/art/s_plate.png",
+   "size": [
+    135,
+    90
+   ],
+   "prompt": "Small thing beside the way: a name plate without a name."
+  },
+  {
+   "name": "s_bower",
+   "file": "assets/art/s_bower.png",
+   "size": [
+    375,
+    345
+   ],
+   "prompt": "Small thing beside the way: a bowing clerk."
+  },
+  {
+   "name": "s_clogs",
+   "file": "assets/art/s_clogs.png",
+   "size": [
+    240,
+    90
+   ],
+   "prompt": "Small thing beside the way: a row of clogs."
+  },
+  {
+   "name": "s_float",
+   "file": "assets/art/s_float.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "Small thing beside the way: a lamp that hangs in the air."
+  },
+  {
+   "name": "s_eyes",
+   "file": "assets/art/s_eyes.png",
+   "size": [
+    285,
+    135
+   ],
+   "prompt": "Small thing beside the way: two half open eyes in the fog."
+  },
+  {
+   "name": "s_homegate",
+   "file": "assets/art/s_homegate.png",
+   "size": [
+    390,
+    495
+   ],
+   "prompt": "Small thing beside the way: the open red door of home, light inside."
+  },
+  {
+   "name": "drop",
+   "file": "assets/art/drop.png",
+   "size": [
+    135,
+    90
+   ],
+   "prompt": "A red wooden clog that somebody lost."
+  },
+  {
+   "name": "stool",
+   "file": "assets/art/stool.png",
+   "size": [
+    195,
+    111
+   ],
+   "prompt": "A low wooden stool."
+  },
+  {
+   "name": "thread",
+   "file": "assets/art/thread.png",
+   "size": [
+    200,
+    8
+   ],
+   "prompt": "One white thread, straight."
+  },
+  {
+   "name": "mask_no",
+   "file": "assets/art/mask_no.png",
+   "size": [
+    84,
+    93
+   ],
+   "prompt": "Outline of a small blank mask."
+  },
+  {
+   "name": "mask_on",
+   "file": "assets/art/mask_on.png",
+   "size": [
+    84,
+    93
+   ],
+   "prompt": "A small white mask with closed smiling eyes.",
+   "ref": "mask_no",
+   "refUse": "part"
+  },
+  {
+   "name": "grain",
+   "file": "assets/art/grain.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "Three grains of rice."
+  },
+  {
+   "name": "sheet",
+   "file": "assets/art/sheet.png",
+   "size": [
+    1080,
+    672
+   ],
+   "prompt": "A sheet of old paper with torn edges.",
+   "transparent": true
+  },
+  {
+   "name": "tall",
+   "file": "assets/art/tall.png",
+   "size": [
+    504,
+    672
+   ],
+   "prompt": "A tall sheet of old paper with torn edges.",
+   "ref": "sheet",
+   "refUse": "part"
+  },
+  {
+   "name": "strip",
+   "file": "assets/art/strip.png",
+   "size": [
+    912,
+    101
+   ],
+   "prompt": "A narrow strip of paper."
+  },
+  {
+   "name": "dark",
+   "file": "assets/art/dark.png",
+   "size": [
+    912,
+    101
+   ],
+   "prompt": "A narrow strip painted with dark ink."
+  },
+  {
+   "name": "say",
+   "file": "assets/art/say.png",
+   "size": [
+    552,
+    132
+   ],
+   "prompt": "A white paper slip for spoken words."
+  },
+  {
+   "name": "card",
+   "file": "assets/art/card.png",
+   "size": [
+    240,
+    300
+   ],
+   "prompt": "A small upright paper card."
+  },
+  {
+   "name": "slip",
+   "file": "assets/art/slip.png",
+   "size": [
+    300,
+    89
+   ],
+   "prompt": "A small paper note."
+  },
+  {
+   "name": "tagw",
+   "file": "assets/art/tagw.png",
+   "size": [
+    396,
+    89
+   ],
+   "prompt": "A small dark name strip."
+  },
+  {
+   "name": "btn",
+   "file": "assets/art/btn.png",
+   "size": [
+    408,
+    106
+   ],
+   "prompt": "A button: one broad stroke of dark blue ink."
+  },
+  {
+   "name": "btn_on",
+   "file": "assets/art/btn_on.png",
+   "size": [
+    408,
+    106
+   ],
+   "prompt": "The chosen button: one broad stroke of dark red with a light rim.",
+   "ref": "btn",
+   "refUse": "part"
+  },
+  {
+   "name": "btn_s",
+   "file": "assets/art/btn_s.png",
+   "size": [
+    264,
+    91
+   ],
+   "prompt": "A small button: one broad stroke of dark blue ink.",
+   "ref": "btn",
+   "refUse": "part"
+  },
+  {
+   "name": "btn_s_on",
+   "file": "assets/art/btn_s_on.png",
+   "size": [
+    264,
+    91
+   ],
+   "prompt": "A small chosen button: one broad stroke of dark red.",
+   "ref": "btn_on",
+   "refUse": "part"
+  },
+  {
+   "name": "k_bow",
+   "file": "assets/art/k_bow.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round button, paper disc with an ink ring: a figure bows."
+  },
+  {
+   "name": "k_bow_on",
+   "file": "assets/art/k_bow_on.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round button, paper disc with an ink ring, lit up in lamp yellow: a figure bows.",
+   "ref": "k_bow",
+   "refUse": "same"
+  },
+  {
+   "name": "i_bow",
+   "file": "assets/art/i_bow.png",
+   "size": [
+    120,
+    130
+   ],
+   "prompt": "Small ink sign: a figure bows."
+  },
+  {
+   "name": "k_lift",
+   "file": "assets/art/k_lift.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round button, paper disc with an ink ring: a figure lifts its lamp."
+  },
+  {
+   "name": "k_lift_on",
+   "file": "assets/art/k_lift_on.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round button, paper disc with an ink ring, lit up in lamp yellow: a figure lifts its lamp.",
+   "ref": "k_lift",
+   "refUse": "same"
+  },
+  {
+   "name": "i_lift",
+   "file": "assets/art/i_lift.png",
+   "size": [
+    120,
+    130
+   ],
+   "prompt": "Small ink sign: a figure lifts its lamp."
+  },
+  {
+   "name": "k_turn",
+   "file": "assets/art/k_turn.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round button, paper disc with an ink ring: a figure turns its back, red arrow."
+  },
+  {
+   "name": "k_turn_on",
+   "file": "assets/art/k_turn_on.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round button, paper disc with an ink ring, lit up in lamp yellow: a figure turns its back, red arrow.",
+   "ref": "k_turn",
+   "refUse": "same"
+  },
+  {
+   "name": "i_turn",
+   "file": "assets/art/i_turn.png",
+   "size": [
+    120,
+    130
+   ],
+   "prompt": "Small ink sign: a figure turns its back, red arrow."
+  },
+  {
+   "name": "k_walk",
+   "file": "assets/art/k_walk.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round button, paper disc with an ink ring: the player walks."
+  },
+  {
+   "name": "k_walk_on",
+   "file": "assets/art/k_walk_on.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round button, paper disc with an ink ring, lit up in lamp yellow: the player walks.",
+   "ref": "k_walk",
+   "refUse": "same"
+  },
+  {
+   "name": "i_walk",
+   "file": "assets/art/i_walk.png",
+   "size": [
+    120,
+    130
+   ],
+   "prompt": "Small ink sign: the player walks."
+  },
+  {
+   "name": "k_pick",
+   "file": "assets/art/k_pick.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round button, paper disc with an ink ring: a hand takes a red clog."
+  },
+  {
+   "name": "k_pick_on",
+   "file": "assets/art/k_pick_on.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round button, paper disc with an ink ring, lit up in lamp yellow: a hand takes a red clog.",
+   "ref": "k_pick",
+   "refUse": "same"
+  },
+  {
+   "name": "i_pick",
+   "file": "assets/art/i_pick.png",
+   "size": [
+    120,
+    130
+   ],
+   "prompt": "Small ink sign: a hand takes a red clog."
+  },
+  {
+   "name": "k_voice",
+   "file": "assets/art/k_voice.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round button, paper disc with an ink ring: a head that answers."
+  },
+  {
+   "name": "k_voice_on",
+   "file": "assets/art/k_voice_on.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round button, paper disc with an ink ring, lit up in lamp yellow: a head that answers.",
+   "ref": "k_voice",
+   "refUse": "same"
+  },
+  {
+   "name": "i_voice",
+   "file": "assets/art/i_voice.png",
+   "size": [
+    120,
+    130
+   ],
+   "prompt": "Small ink sign: a head that answers."
+  },
+  {
+   "name": "k_stop",
+   "file": "assets/art/k_stop.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round button, paper disc with an ink ring: a red ring: stand still."
+  },
+  {
+   "name": "k_stop_on",
+   "file": "assets/art/k_stop_on.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round button, paper disc with an ink ring, lit up in lamp yellow: a red ring: stand still.",
+   "ref": "k_stop",
+   "refUse": "same"
+  },
+  {
+   "name": "i_stop",
+   "file": "assets/art/i_stop.png",
+   "size": [
+    120,
+    130
+   ],
+   "prompt": "Small ink sign: a red ring: stand still."
+  },
+  {
+   "name": "k_none",
+   "file": "assets/art/k_none.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round button, paper disc with an ink ring: one ink stroke: do nothing."
+  },
+  {
+   "name": "k_none_on",
+   "file": "assets/art/k_none_on.png",
+   "size": [
+    195,
+    195
+   ],
+   "prompt": "Round button, paper disc with an ink ring, lit up in lamp yellow: one ink stroke: do nothing.",
+   "ref": "k_none",
+   "refUse": "same"
+  },
+  {
+   "name": "i_none",
+   "file": "assets/art/i_none.png",
+   "size": [
+    120,
+    130
+   ],
+   "prompt": "Small ink sign: one ink stroke: do nothing."
+  },
+  {
+   "name": "lock",
+   "file": "assets/art/lock.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "A small old padlock."
+  },
+  {
+   "name": "pause",
+   "file": "assets/art/pause.png",
+   "size": [
+    114,
+    114
+   ],
+   "prompt": "A round paper disc with two ink strokes."
+  },
+  {
+   "name": "seal",
+   "file": "assets/art/seal.png",
+   "size": [
+    135,
+    135
+   ],
+   "prompt": "A square red seal with a smiling face."
+  },
+  {
+   "name": "seal_no",
+   "file": "assets/art/seal_no.png",
+   "size": [
+    135,
+    135
+   ],
+   "prompt": "The empty place for a square seal, thin line.",
+   "ref": "seal",
+   "refUse": "part"
+  },
+  {
+   "name": "finger",
+   "file": "assets/art/finger.png",
+   "size": [
+    120,
+    144
+   ],
+   "prompt": "A hand that points down with one finger."
+  },
+  {
+   "name": "arrow",
+   "file": "assets/art/arrow.png",
+   "size": [
+    135,
+    135
+   ],
+   "prompt": "A round disc with an ink arrow to the right."
+  },
+  {
+   "name": "arrow_l",
+   "file": "assets/art/arrow_l.png",
+   "size": [
+    135,
+    135
+   ],
+   "prompt": "A round disc with an ink arrow to the left.",
+   "ref": "arrow",
+   "refUse": "part"
+  },
+  {
+   "name": "g_gate",
+   "file": "assets/art/g_gate.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Small ink sign, clear at 40 pixels: a red gate."
+  },
+  {
+   "name": "g_gate2",
+   "file": "assets/art/g_gate2.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Small ink sign, clear at 40 pixels: a blue gate."
+  },
+  {
+   "name": "g_bell",
+   "file": "assets/art/g_bell.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Small ink sign, clear at 40 pixels: one bell."
+  },
+  {
+   "name": "g_bells",
+   "file": "assets/art/g_bells.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Small ink sign, clear at 40 pixels: two bells."
+  },
+  {
+   "name": "g_bridge",
+   "file": "assets/art/g_bridge.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Small ink sign, clear at 40 pixels: an arched bridge."
+  },
+  {
+   "name": "g_sneeze",
+   "file": "assets/art/g_sneeze.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Small ink sign, clear at 40 pixels: a head that sneezes."
+  },
+  {
+   "name": "g_dog",
+   "file": "assets/art/g_dog.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Small ink sign, clear at 40 pixels: the black dog."
+  },
+  {
+   "name": "g_moon",
+   "file": "assets/art/g_moon.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Small ink sign, clear at 40 pixels: a pool with the moon in it."
+  },
+  {
+   "name": "g_name",
+   "file": "assets/art/g_name.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Small ink sign, clear at 40 pixels: a window that calls."
+  },
+  {
+   "name": "g_petal",
+   "file": "assets/art/g_petal.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Small ink sign, clear at 40 pixels: falling petals."
+  },
+  {
+   "name": "g_other",
+   "file": "assets/art/g_other.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Small ink sign, clear at 40 pixels: a paper strip with small lamps coming the other way."
+  },
+  {
+   "name": "g_shadow",
+   "file": "assets/art/g_shadow.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Small ink sign, clear at 40 pixels: a dark hatted shadow."
+  },
+  {
+   "name": "g_child",
+   "file": "assets/art/g_child.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Small ink sign, clear at 40 pixels: a child in red."
+  },
+  {
+   "name": "g_drum",
+   "file": "assets/art/g_drum.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Small ink sign, clear at 40 pixels: a drum that is silent."
+  },
+  {
+   "name": "g_yard",
+   "file": "assets/art/g_yard.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Small ink sign, clear at 40 pixels: a dark gap between houses."
+  },
+  {
+   "name": "ware_notes",
+   "file": "assets/art/ware_notes.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "Three paper notes."
+  },
+  {
+   "name": "ware_lamp",
+   "file": "assets/art/ware_lamp.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A new lantern shade."
+  },
+  {
+   "name": "ware_clogs",
+   "file": "assets/art/ware_clogs.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A pair of wooden clogs."
+  },
+  {
+   "name": "ware_mask",
+   "file": "assets/art/ware_mask.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A white paper mask."
+  },
+  {
+   "name": "ware_warm",
+   "file": "assets/art/ware_warm.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A small hand warmer with a handle."
+  },
+  {
+   "name": "wall0_0",
+   "file": "assets/art/wall0_0.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: the grinder's roof with a stone. Few pale strokes, half finished."
+  },
+  {
+   "name": "wall0_1",
+   "file": "assets/art/wall0_1.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: the grinder's roof with a stone. All strokes, no colour.",
+   "ref": "wall0_0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall0_2",
+   "file": "assets/art/wall0_2.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: the grinder's roof with a stone. Finished, with pale colour.",
+   "ref": "wall0_0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall1_0",
+   "file": "assets/art/wall1_0.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: five cloths on a line. Few pale strokes, half finished."
+  },
+  {
+   "name": "wall1_1",
+   "file": "assets/art/wall1_1.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: five cloths on a line. All strokes, no colour.",
+   "ref": "wall1_0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall1_2",
+   "file": "assets/art/wall1_2.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: five cloths on a line. Finished, with pale colour.",
+   "ref": "wall1_0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall2_0",
+   "file": "assets/art/wall2_0.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: three jars. Few pale strokes, half finished."
+  },
+  {
+   "name": "wall2_1",
+   "file": "assets/art/wall2_1.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: three jars. All strokes, no colour.",
+   "ref": "wall2_0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall2_2",
+   "file": "assets/art/wall2_2.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: three jars. Finished, with pale colour.",
+   "ref": "wall2_0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall3_0",
+   "file": "assets/art/wall3_0.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: a lantern bridge. Few pale strokes, half finished."
+  },
+  {
+   "name": "wall3_1",
+   "file": "assets/art/wall3_1.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: a lantern bridge. All strokes, no colour.",
+   "ref": "wall3_0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall3_2",
+   "file": "assets/art/wall3_2.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: a lantern bridge. Finished, with pale colour.",
+   "ref": "wall3_0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall4_0",
+   "file": "assets/art/wall4_0.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: a dog. Few pale strokes, half finished."
+  },
+  {
+   "name": "wall4_1",
+   "file": "assets/art/wall4_1.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: a dog. All strokes, no colour.",
+   "ref": "wall4_0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall4_2",
+   "file": "assets/art/wall4_2.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: a dog. Finished, with pale colour.",
+   "ref": "wall4_0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall5_0",
+   "file": "assets/art/wall5_0.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: barred pawnshop door. Few pale strokes, half finished."
+  },
+  {
+   "name": "wall5_1",
+   "file": "assets/art/wall5_1.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: barred pawnshop door. All strokes, no colour.",
+   "ref": "wall5_0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall5_2",
+   "file": "assets/art/wall5_2.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: barred pawnshop door. Finished, with pale colour.",
+   "ref": "wall5_0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall6_0",
+   "file": "assets/art/wall6_0.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: a branch in blossom. Few pale strokes, half finished."
+  },
+  {
+   "name": "wall6_1",
+   "file": "assets/art/wall6_1.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: a branch in blossom. All strokes, no colour.",
+   "ref": "wall6_0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall6_2",
+   "file": "assets/art/wall6_2.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: a branch in blossom. Finished, with pale colour.",
+   "ref": "wall6_0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall7_0",
+   "file": "assets/art/wall7_0.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: a ferry boat. Few pale strokes, half finished."
+  },
+  {
+   "name": "wall7_1",
+   "file": "assets/art/wall7_1.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: a ferry boat. All strokes, no colour.",
+   "ref": "wall7_0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall7_2",
+   "file": "assets/art/wall7_2.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: a ferry boat. Finished, with pale colour.",
+   "ref": "wall7_0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall8_0",
+   "file": "assets/art/wall8_0.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: a mirror. Few pale strokes, half finished."
+  },
+  {
+   "name": "wall8_1",
+   "file": "assets/art/wall8_1.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: a mirror. All strokes, no colour.",
+   "ref": "wall8_0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall8_2",
+   "file": "assets/art/wall8_2.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: a mirror. Finished, with pale colour.",
+   "ref": "wall8_0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall9_0",
+   "file": "assets/art/wall9_0.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: a door with a question slip. Few pale strokes, half finished."
+  },
+  {
+   "name": "wall9_1",
+   "file": "assets/art/wall9_1.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: a door with a question slip. All strokes, no colour.",
+   "ref": "wall9_0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall9_2",
+   "file": "assets/art/wall9_2.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: a door with a question slip. Finished, with pale colour.",
+   "ref": "wall9_0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall10_0",
+   "file": "assets/art/wall10_0.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: fog over a street. Few pale strokes, half finished."
+  },
+  {
+   "name": "wall10_1",
+   "file": "assets/art/wall10_1.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: fog over a street. All strokes, no colour.",
+   "ref": "wall10_0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall10_2",
+   "file": "assets/art/wall10_2.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: fog over a street. Finished, with pale colour.",
+   "ref": "wall10_0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall11_0",
+   "file": "assets/art/wall11_0.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: an open gate with light. Few pale strokes, half finished."
+  },
+  {
+   "name": "wall11_1",
+   "file": "assets/art/wall11_1.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: an open gate with light. All strokes, no colour.",
+   "ref": "wall11_0",
+   "refUse": "same"
+  },
+  {
+   "name": "wall11_2",
+   "file": "assets/art/wall11_2.png",
+   "size": [
+    150,
+    195
+   ],
+   "prompt": "Small brush painting on a paper sheet: an open gate with light. Finished, with pale colour.",
+   "ref": "wall11_0",
+   "refUse": "same"
+  },
+  {
+   "name": "blank",
+   "file": "assets/art/blank.png",
+   "size": [
+    100,
+    130
+   ],
+   "prompt": "An empty paper with three faint lines."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A line of quiet people with straw hats and lanterns walks through an old street at night, all alike; in the middle the player in ochre with a yellow lamp, the only one who looks at us. Ink and pale colour on rice paper, moon, tiled roofs. Room for the title at the top.",
+   "transparent": false
+  }
+ ]
+}

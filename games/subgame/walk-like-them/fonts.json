@@ -1,0 +1,6 @@
+{
+  "brush-zh": { "from": "zhimangxing", "to": "fonts/brush-zh.ttf", "files": ["words.ts"], "extra": "0123456789+/·" },
+  "brush-ja": { "from": "yujiboku", "to": "fonts/brush-ja.ttf", "files": ["words.ts"], "extra": "0123456789+/·’'" },
+  "body-zh": { "from": "lxgwwenkai", "to": "fonts/body-zh.ttf", "files": ["words.ts", "street.ts"], "extra": "0123456789+/·…“”" },
+  "body-ja": { "from": "kaiseitokumin", "to": "fonts/body-ja.ttf", "files": ["words.ts", "street.ts"], "extra": "0123456789+/·…’“”'" }
+}

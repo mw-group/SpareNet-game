@@ -1,0 +1,184 @@
+{
+ "title": "Walk Like Them",
+ "game": "At night a line of people with lamps walks through an old town. The player walks among them and must do what they do: bow at the gate, lift the lamp at two bells, stand still at the dog. Who errs is looked at.",
+ "player": "Holds a finger down to walk, listens and watches the people in front, does the same in time. Quiet tension, never shock.",
+ "mood": "Night walk among strangers: calm, a little uncanny, polite, at the end warm like coming home. No sudden loud sounds.",
+ "music": [
+  {
+   "name": "home",
+   "seconds": 60,
+   "what": "The door of home opens after a long night walk: relief, warm light, somebody waited. Only at the end of the last street.",
+   "zh": "到家"
+  },
+  {
+   "name": "song",
+   "seconds": 30,
+   "what": "Loop. The empty night street under everything: far wind, a few insects, hardly there. Must join without a seam.",
+   "zh": "夜里的街（循环）"
+  }
+ ],
+ "effects": [
+  {
+   "name": "step",
+   "seconds": 0.15,
+   "often": "twice a second",
+   "what": "One step in wooden clogs on a sandy street, soft; many of them make the line.",
+   "count": 3,
+   "zh": "脚步"
+  },
+  {
+   "name": "bell",
+   "seconds": 1.6,
+   "often": "every 15 s",
+   "what": "One small old bell somewhere ahead: stand still. Clear, not loud. Two of them close together mean something else, so it must be short enough to count.",
+   "zh": "铃"
+  },
+  {
+   "name": "bow",
+   "seconds": 0.4,
+   "often": "every 6 s",
+   "what": "Several sleeves bow at once, cloth.",
+   "zh": "低头"
+  },
+  {
+   "name": "lift",
+   "seconds": 0.35,
+   "often": "every 6 s",
+   "what": "A paper lamp is lifted, a creak of its handle.",
+   "zh": "抬灯"
+  },
+  {
+   "name": "turn",
+   "seconds": 0.4,
+   "often": "every 10 s",
+   "what": "Somebody turns their back, cloth and one clog.",
+   "zh": "背身"
+  },
+  {
+   "name": "sneeze",
+   "seconds": 0.5,
+   "often": "every 20 s",
+   "what": "Somebody in the line sneezes, politely held back.",
+   "zh": "打喷嚏"
+  },
+  {
+   "name": "chain",
+   "seconds": 0.6,
+   "often": "every 20 s",
+   "what": "A dog moves on a thin chain. No bark.",
+   "zh": "狗链"
+  },
+  {
+   "name": "drum",
+   "seconds": 0.3,
+   "often": "once a second",
+   "what": "A quiet drum that keeps the step; its silence is the sign.",
+   "zh": "鼓"
+  },
+  {
+   "name": "call",
+   "seconds": 0.7,
+   "often": "every 20 s",
+   "what": "Behind a window somebody calls a name, without words one can understand.",
+   "zh": "窗里叫名字"
+  },
+  {
+   "name": "say",
+   "seconds": 0.3,
+   "often": "at every spoken line",
+   "what": "A short murmur as someone in the line speaks.",
+   "zh": "说话"
+  },
+  {
+   "name": "other",
+   "seconds": 2,
+   "often": "every 30 s",
+   "what": "Another line passes far off, a cold breath of air.",
+   "zh": "对面的队伍"
+  },
+  {
+   "name": "petal",
+   "seconds": 0.5,
+   "often": "every 20 s",
+   "what": "Petals fall, almost nothing.",
+   "zh": "落花"
+  },
+  {
+   "name": "water",
+   "seconds": 1,
+   "often": "every 20 s",
+   "what": "Water under the bridge.",
+   "zh": "桥下的水"
+  },
+  {
+   "name": "look",
+   "seconds": 0.8,
+   "often": "at a mistake",
+   "what": "Heads turn to the player: old wood creaks. Uneasy, not loud.",
+   "zh": "被看了一眼"
+  },
+  {
+   "name": "away",
+   "seconds": 0.4,
+   "often": "after good steps",
+   "what": "A head turns back, the tension goes.",
+   "zh": "转回去了"
+  },
+  {
+   "name": "right",
+   "seconds": 0.12,
+   "often": "every 4 s",
+   "what": "Tiny sign that it was right. Must never cover the bell.",
+   "zh": "跟上了"
+  },
+  {
+   "name": "rice",
+   "seconds": 0.6,
+   "often": "after a street",
+   "what": "A handful of rice runs into a bag.",
+   "zh": "米"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.4,
+   "often": "at the stall",
+   "what": "Something changes hands on a wooden board.",
+   "zh": "买东西"
+  },
+  {
+   "name": "page",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A paper sheet is put down.",
+   "zh": "翻纸"
+  },
+  {
+   "name": "won",
+   "seconds": 1.6,
+   "often": "at the end of a street",
+   "what": "The street lies behind: quiet relief.",
+   "zh": "走完一条街"
+  },
+  {
+   "name": "sit",
+   "seconds": 0.9,
+   "often": "when a walk fails",
+   "what": "A stool is set down, somebody sits. Kind, not a punishment.",
+   "zh": "请坐"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "often",
+   "what": "A button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "seldom",
+   "what": "Not possible now.",
+   "zh": "不行"
+  }
+ ]
+}
