@@ -1,0 +1,128 @@
+{
+  "en": {
+    "goal": "Let sea water run through seven pans until it gives white salt. Six gates open by themselves at the numbers you set.",
+    "steps": [
+      "Drag the rake over the last pan when its rim turns white.",
+      "Tap a tag between two pans and set at how many degrees the gate opens.",
+      "When Granny expects rain, close the roof before noon.",
+      "Let the bitter water go before the salt tastes of it.",
+      "Every seven days the merchant pays by grade. Buy black floors, roofs and more."
+    ],
+    "controls": [
+      {
+        "input": "Drag down over the last pan, or tap it",
+        "does": "Rake the salt"
+      },
+      {
+        "input": "Tap or drag a tag",
+        "does": "Change the number of a gate"
+      },
+      {
+        "input": "Button with two arrows, Space, mouse wheel",
+        "does": "Hurry to the next thing that matters"
+      },
+      {
+        "input": "1 to 6, then arrow keys",
+        "does": "Choose a gate, change it"
+      },
+      {
+        "input": "R, C, B, Q",
+        "does": "Rake, roof, let the water go, buy"
+      },
+      {
+        "input": "Gamepad",
+        "does": "Stick chooses, A presses, X rake, Y roof, RB go on, LB let the water go"
+      }
+    ],
+    "tips": [
+      "Gate six matters most: below 21.5 degrees gypsum runs along and the salt is grey.",
+      "Higher is not always better: the pans behind it stand empty meanwhile.",
+      "A changed number shows after about ten days.",
+      "An hour away is a day here, up to a season. Granny minds the roof, but nobody lets the bitter water go."
+    ]
+  },
+  "ja": {
+    "goal": "海の水を七枚の田に流し、白い塩になるまで濃くします。六つの木戸は、決めた度数でひとりでに開きます。",
+    "steps": [
+      "最後の田の縁が白くなったら、熊手でなぞります。",
+      "田と田のあいだの札にふれて、何度で開くかを決めます。",
+      "ばあちゃんが雨と言ったら、昼までに屋根をかけます。",
+      "塩が苦くなる前に、残りの水を流します。",
+      "七日ごとに塩買いが来て、等級で払います。黒い床や屋根を買えます。"
+    ],
+    "controls": [
+      {
+        "input": "最後の田を下へなぞる、またはふれる",
+        "does": "塩をかき寄せる"
+      },
+      {
+        "input": "札にふれる、上下になぞる",
+        "does": "木戸の度数を変える"
+      },
+      {
+        "input": "二重矢印のボタン、スペース、ホイール",
+        "does": "次の出来事まで進める"
+      },
+      {
+        "input": "1〜6、それから矢印キー",
+        "does": "木戸をえらぶ、変える"
+      },
+      {
+        "input": "R、C、B、Q",
+        "does": "かき寄せる、屋根、流す、買う"
+      },
+      {
+        "input": "ゲームパッド",
+        "does": "スティックでえらぶ、Aで決定、X熊手、Y屋根、RB進める、LB流す"
+      }
+    ],
+    "tips": [
+      "いちばん大事なのは六番。21.5度より低いと石膏がまじり、塩が灰色になります。",
+      "高ければいいわけでもありません。後ろの田が待ちぼうけになります。",
+      "度数を変えた結果は、十日ほどで見えてきます。",
+      "一時間はなれると、ここでは一日。ひと季節まで進みます。屋根はばあちゃんが見ますが、苦い水はだれも流しません。"
+    ]
+  },
+  "zh": {
+    "goal": "让海水流过七格浅水，越晒越浓，直到长出白盐。六道闸会照你定的度数自己开。",
+    "steps": [
+      "最后一格边上发白了，就拖着耙子收盐。",
+      "点两格之间的木牌，定这道闸几度放水。",
+      "阿婆说要下雨，中午以前把棚盖上。",
+      "盐发苦以前，把苦卤倒掉。",
+      "每七天盐商来一趟，按等付钱。可以添黑陶底、棚子和别的。"
+    ],
+    "controls": [
+      {
+        "input": "在最后一格往下拖，或点一下",
+        "does": "收盐"
+      },
+      {
+        "input": "点木牌，或上下拖",
+        "does": "改闸的度数"
+      },
+      {
+        "input": "双箭头按钮、空格、滚轮",
+        "does": "快进到下一件要紧的事"
+      },
+      {
+        "input": "1 到 6，再按方向键",
+        "does": "选闸，改度数"
+      },
+      {
+        "input": "R、C、B、Q",
+        "does": "收盐、盖棚、倒苦卤、添置"
+      },
+      {
+        "input": "手柄",
+        "does": "摇杆选，A 确定，X 收盐，Y 盖棚，RB 快进，LB 倒苦卤"
+      }
+    ],
+    "tips": [
+      "第六道闸最要紧，低于 21.5 度石膏会跟着跑，盐就灰了。",
+      "也不是越高越好，后面几格会空等着。",
+      "改了度数，过十来天才看得出。",
+      "离开一小时，这里过一天，最多一季。棚子阿婆会看，苦卤没人倒。"
+    ]
+  }
+}

@@ -1,0 +1,155 @@
+{
+ "title": "Seven Salt Pans",
+ "zh": "七格盐田",
+ "game": "A quiet game about seven salt pans by the sea. One sets the numbers of six gates, rakes white salt, closes the roof before rain and lets the bitter water go. One day lasts fourteen seconds.",
+ "player": "Somebody who wants to look at water for ten minutes and get one thing a little better.",
+ "mood": "Quiet, dry, sunny, patient; close to real sounds, nothing sudden, no jingles",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 40,
+   "what": "Calm piece for the title, slow, like looking over flat water on a windless morning; may sound a little lonely",
+   "zh": "标题，慢，像无风的早上看一片平水"
+  },
+  {
+   "name": "year",
+   "seconds": 45,
+   "what": "Played by hand at the end of a year and at the end of the game: an old small tune, tired and content, with air in it",
+   "zh": "年末和片尾，一段手拉的旧调子，累了，也满意"
+  }
+ ],
+ "loops": [
+  {
+   "name": "sea",
+   "seconds": 12,
+   "what": "Small waves far away on sand, no gulls",
+   "zh": "远处的小浪"
+  },
+  {
+   "name": "wind",
+   "seconds": 10,
+   "what": "Light wind over open flat land",
+   "zh": "开阔地上的轻风"
+  },
+  {
+   "name": "rain",
+   "seconds": 10,
+   "what": "Soft rain falling into shallow water",
+   "zh": "落进浅水的小雨"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "very often",
+   "what": "A button of dry wood",
+   "count": "one",
+   "zh": "按木头按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.15,
+   "often": "sometimes",
+   "what": "A dull knock: not now",
+   "count": "one",
+   "zh": "闷闷一声，现在不行"
+  },
+  {
+   "name": "tick",
+   "seconds": 0.08,
+   "often": "often",
+   "what": "A wooden tag moved by one notch",
+   "count": "one",
+   "zh": "木牌拨一格"
+  },
+  {
+   "name": "crackle",
+   "seconds": 1.2,
+   "often": "often",
+   "what": "Very fine crackling like ice in a glass: salt is growing",
+   "count": "three a little different",
+   "zh": "盐在结晶，像冰在杯里的细响"
+  },
+  {
+   "name": "rake",
+   "seconds": 1.4,
+   "often": "often",
+   "what": "A wide wooden rake drawn through wet coarse salt",
+   "count": "three",
+   "zh": "木耙拖过湿盐"
+  },
+  {
+   "name": "heap",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "Coarse salt sliding into a basket",
+   "count": "two",
+   "zh": "盐滑进筐里"
+  },
+  {
+   "name": "gate",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "A small wooden gate opens and a little water runs",
+   "count": "three",
+   "zh": "小木闸开了，水流过去"
+  },
+  {
+   "name": "roof",
+   "seconds": 0.8,
+   "often": "often",
+   "what": "Straw mats pushed over poles",
+   "count": "two",
+   "zh": "草席棚推过去"
+  },
+  {
+   "name": "drain",
+   "seconds": 1.5,
+   "often": "sometimes",
+   "what": "Thick water running out through a hole",
+   "count": "one",
+   "zh": "苦卤从塞子口流走"
+  },
+  {
+   "name": "coins",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "A few copper coins put on wood",
+   "count": "two",
+   "zh": "几枚铜钱放在木板上"
+  },
+  {
+   "name": "cart",
+   "seconds": 1.0,
+   "often": "sometimes",
+   "what": "A wooden cart comes to a stop on sand",
+   "count": "one",
+   "zh": "木车在沙路上停下"
+  },
+  {
+   "name": "page",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "A sheet of thick paper turned",
+   "count": "one",
+   "zh": "翻一张厚纸"
+  },
+  {
+   "name": "build",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "Clay tiles laid down and patted firm",
+   "count": "two",
+   "zh": "陶砖放下拍实"
+  },
+  {
+   "name": "morning",
+   "seconds": 1.5,
+   "often": "sometimes",
+   "what": "Coming back in the morning: a door opens, open air",
+   "count": "one",
+   "zh": "早上推门出来"
+  }
+ ]
+}
