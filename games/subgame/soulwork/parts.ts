@@ -23,6 +23,7 @@ export function parts(t: Tables): Parts {
     hero: (d) => fight.heroBody(gear.build(d)),
     refit: (f, d, full) => { fight.refit(f.hero, gear.build(d)); if (full) fight.refresh(f.hero); },
     foe: (sort) => fight.foeBody(sort, t.foes[sort]),
+    moves: (sort) => Object.keys(t.foes[sort].moves),
     worth: (sort) => t.foes[sort].weight,
     think: (f, dt) => { field = f; return pack.step(dt, f.hero, f.foes, f); },
     forget: () => pack.reset(),

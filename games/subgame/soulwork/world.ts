@@ -4,7 +4,8 @@
 // One step: the foes think (foes/), the fight turns wishes into moves (fight/), the walk carries the bodies (walk.ts), the blows land
 // (fight/), and at last the world looks at what came of it.
 
-import type { Area, Body, Deeds, Field, Floor, FoePlace, Ground, HeroBody, Link, News, Order, Room, Spot, Wish } from './types';
+import type { Folk } from './talk';
+import type { Area, Body, Deeds, Field, Floor, FoePlace, Ground, HeroBody, Link, News, Order, PersonPlace, Room, Spot, Wish } from './types';
 import { DEG, STEP } from './types';
 import { long, Walk } from './walk';
 
@@ -27,6 +28,8 @@ export interface Parts {
   /** Fits life, stamina, load and the rest to what the hero wears and carries now. `full` heals as well. */
   refit(field: Field, deeds: Deeds, full: boolean): void;
   foe(sort: string): Body;
+  /** The names of all its blows. */
+  moves(sort: string): string[];
   /** Weight it leaves. */
   worth(sort: string): number;
   think(field: Field, dt: number): Map<number, Order>;
@@ -79,6 +82,8 @@ export class World implements Field {
   room: Room | null = null; boss: Body | null = null;
   /** Where a lift stands now: 0 at its low end, 1 at the high one. */
   lifts = new Map<string, number>();
+  /** What the people have to say; without it nobody speaks. */
+  folk: Folk | null = null;
   /** The hint was touched. */
   wantUse = false;
   readonly parts: Parts; private news: News[] = []; private seed: number; private ids = 1; private places = new Map<number, FoePlace>();
@@ -222,7 +227,7 @@ export class World implements Field {
   }
   /** Seconds since the hero died, 0 while alive. The picture decides when to wake him. */
   get dead(): number { return this.hero.stance === 'dead' ? Math.max(this.deadT, 1e-6) : 0; }
-  wake(): void { this.deadT = 0; this.raiseAll(); this.toRest(); this.parts.refit(this, this.deeds, true); this.look(); this.tell({ t: 'woke' }); }
+  wake(): void { this.deadT = 0; this.folk?.rested(); this.raiseAll(); this.toRest(); this.parts.refit(this, this.deeds, true); this.look(); this.tell({ t: 'woke' }); }
   private toRest(): void {
     const all = this.areas.flatMap((a) => a.rests), start = this.areas[0]?.start; let r = all.find((q) => q.id === this.deeds.rest);
     if (!r && start) { this.walk.put(this.hero, ...start); return; }
@@ -233,7 +238,7 @@ export class World implements Field {
     const d = this.deeds, first = !d.lit.includes(id); d.rest = id; d.restArea = this.areas.find((a) => a.rests.some((q) => q.id === id))?.id ?? ''; if (first) { d.lit.push(id); this.tell({ t: 'lit', rest: id }); return; }
     const h = this.hero, r = this.areas.flatMap((a) => a.rests).find((q) => q.id === id)!;
     h.face = Math.atan2(r.at[0] - h.x, r.at[2] - h.z) * DEG; h.way = 'still'; h.wayT = 0; h.vx = h.vz = 0;
-    this.raiseAll(); this.parts.refit(this, d, true); this.tell({ t: 'rested', rest: id });
+    this.folk?.rested(); this.raiseAll(); this.parts.refit(this, d, true); this.tell({ t: 'rested', rest: id });
   }
   /** Up from the rest point, away from the door, the talk is over. */
   free(): void { const h = this.hero; if (h.way === 'still') { h.way = 'ground'; h.wayT = 0; } }
@@ -265,11 +270,13 @@ export class World implements Field {
       if (calm) for (const r of a.rests) see(d.lit.includes(r.id) ? 'rest' : 'light', r.id, r.at, 2);
       for (const i of a.items) if (!this.did(i.id)) see(i.chest ? 'chest' : 'item', i.id, i.at, 1.7, i.item);
       for (const q of a.doors) if (!this.did(q.id)) see('door', q.id, q.at, q.wide / 2 + 1.3);
-      if (calm) for (const p of a.people) if (!p.stage || (d.people[p.who] ?? '') === p.stage) see('talk', p.id, p.at, 2.2, p.who);
+      if (calm) for (const p of a.people) if (this.there(p) && !this.folk?.silent(p.who, d)) see('talk', p.id, p.at, 2.2, p.who);
       for (const q of a.signs ?? []) see('read', q.id, q.at, 1.8);
       for (const l of a.links) for (const at of [l.low, l.high]) see(l.kind, l.id, at, l.kind === 'lift' ? 1.6 : 1.3);
     }
   }
+  /** Whether this person stands at this place now. */
+  there(p: PersonPlace): boolean { return (!p.stage || (this.deeds.people[p.who] ?? '') === p.stage) && !this.folk?.gone(p.who, this.deeds); }
   private find<T extends { id: string }>(of: (a: Area) => T[], id: string): T { for (const a of this.areas) { const q = of(a).find((o) => o.id === id); if (q) return q; } throw new Error(id); }
   use(): void {
     const n = this.near, h = this.hero, d = this.deeds; if (!n) return;

@@ -35,14 +35,8 @@ def mist(w=512, h=256):
     return Image.fromarray(out, 'RGBA')
 
 
-def light(n=256):
-    y, x = np.mgrid[-1:1:n * 1j, -1:1:n * 1j]
-    return Image.fromarray(((1 - np.hypot(x, y)).clip(0, 1)[..., None]**2 * np.array([74, 46, 11])).astype(np.uint8))
-
-
 if __name__ == '__main__':
     src, dst = sys.argv[1:3]
     for name, (size, strength) in FAR.items():
         clear(f'{src}/{name}.png', size, strength).save(f'{dst}/{name}.png')
     mist().save(f'{dst}/mist.png')
-    light().save(f'{dst}/lit.png')

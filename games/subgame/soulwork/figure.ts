@@ -4,7 +4,7 @@
 import type { Stage3D, Thing } from '../../../engine/api/stage3d';
 import { TOOLS, inked, type Cut } from './puppet';
 import type { Mood } from './boxfoe';
-import type { Shape } from './models';
+import { MODELS, type Shape } from './models';
 import { DEG, type Body } from './types';
 
 const CALM: Mood = { phase: 0, awake: true, shed: 0 };
@@ -58,11 +58,14 @@ export class Figure {
       const mesh = side === 'right' ? 'sword' : 'shield', own = OWN[name] === mesh && this.parts.has(mesh); if (this.parts.has(mesh)) this.man.show(mesh, own);
       const blocks = TOOLS[name]; if (own || !blocks?.length) continue;
       // Blocks point along z; in the hand the blade runs along the bone's y.
-      this.stage.model('tool-' + name, inked(blocks));
-      if (side === 'right') this.tool.right = this.stage.add('tool-' + name, { parent: this.man.joint('gripR'), rx: -90 });
-      else { const hung = this.tool.left = this.stage.add(null, { parent: this.man.joint('gripL') }); this.plate = this.stage.add('tool-' + name, { parent: hung }); this.bear(); }
+      const tool = MODELS['held-' + name] ? 'held-' + name : 'tool-' + name; if (tool.startsWith('tool-')) this.stage.model(tool, inked(blocks));
+      if (side === 'right') this.tool.right = this.stage.add(tool, { parent: this.man.joint('gripR'), rx: -90 });
+      else { const hung = this.tool.left = this.stage.add(null, { parent: this.man.joint('gripL') }); this.plate = this.stage.add(tool, { parent: hung }); this.bear(); }
     }
   }
+
+  /** Whether the file has a clip for each of these moves, in one of its phases. */
+  can(moves: string[]): boolean { const has = this.man.clips, heads = ['', ...(this.shape.foe?.phases ?? []).map((p) => p.prefix)]; return moves.every((m) => heads.some((h) => has.includes(h + m))); }
 
   private bears = [...BENT]; private plate: Thing | null = null;
   private bear(): void { const t = this.tool.left, b = this.bears; if (t && this.plate) { t.rx = b[0]; t.rz = b[2]; this.plate.ry = b[1]; } }

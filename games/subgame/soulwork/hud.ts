@@ -65,6 +65,25 @@ export class Hud {
     s.run(long, (k) => { const v = Math.min(1, k * 4, (1 - k) * 4); t.alpha = v; back.alpha = v * 0.86; if (k >= 1) { t.kill(); back.kill(); } });
   }
 
+  // ───────── What people and foes say ─────────
+  private line: Actor[] = [];
+  /** One line of a person on a strip of paper; '' takes it away. A finger anywhere asks for the next. */
+  speech(text: string, next: (() => void) | null = null): void {
+    for (const a of this.line) a.kill(); this.line = []; if (!text) return; const s = this.s;
+    this.line.push(s.box(0, -232, 900, 104, '#e9e4d9ee', L.big, 6), s.text(0, -232, text, 28, INK, L.big + 1, { width: 830 }));
+    if (next) { const z = s.box(0, 0, 2600, 1500, '#00000001', L.big + 2); z.onTap(next); this.line.push(z); }
+  }
+  private cries: { body: Body; it: Actor; t: number }[] = [];
+  /** Words over the head of a foe, for as long as one needs to read three of them. */
+  cry(body: Body, text: string): void { this.cries = this.cries.filter((c) => { if (c.body === body) c.it.kill(); return c.body !== body; }); const it = this.s.text(0, 0, text, 26, INK, L.hud + 1); it.alpha = 0; this.cries.push({ body, it, t: 0 }); }
+  /** `at` tells where on the screen the head of a body is, or that it cannot be seen. */
+  hover(dt: number, at: (b: Body) => { x: number; y: number } | null): void {
+    this.cries = this.cries.filter((c) => {
+      c.t += dt; if (c.t > 1.7 || c.body.stance === 'dead') { c.it.kill(); return false; }
+      const p = at(c.body); c.it.visible = !!p; if (p) { c.it.x = p.x; c.it.y = Math.min(250, p.y); } c.it.alpha = Math.min(1, c.t * 6, (1.7 - c.t) * 4); return true;
+    });
+  }
+
   update(dt: number, boss: { body: Body; name: string } | null, playing: boolean): void {
     const w = this.w, h = w.hero, s = this.s;
     this.life.set(h.hp / h.hpMax, dt); this.breath.set(h.stamina / h.staminaMax, dt); s.set(this.drinks, String(h.drinks)); this.flask.alpha = h.drinks ? 1 : 0.35;

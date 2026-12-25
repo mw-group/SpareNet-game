@@ -12,7 +12,7 @@ export const WORDS: Record<string, Line> = {
   // Pause
   pause: ['Pause', '一時停止', '暂停'], resume: ['Go on', '戻る', '继续'], worn: ['Equipment', '装備', '装备'], bag: ['Belongings', '持ち物', '物品'], put: ['Set weight down', '重みを下ろす', '放下重量'], toTitle: ['Leave to the title', 'タイトルへ', '回到标题'], back: ['Back', '戻る', '返回'],
   putAll: ['All of it (#)', 'ぜんぶ（#）', '全部（#）'], putHalf: ['Half of it (#)', '半分（#）', '一半（#）'], nothing: ['You carry no weight.', '重みは持っていない。', '身上没有重量。'],
-  loses: ['What you left before (#) will be gone.', '前に残した重み（#）は消えます。', '之前留下的那一堆（#）会消失。'], saved: ['The journey is kept.', '旅は記録されています。', '进度已经保存。'],
+  loses: ['What you left before (#) will be gone.', '前に残した重み（#）は消えます。', '之前留下的那一堆（#）会消失。'], cries: ['Words of the foes', '敵のことば', '怪物的话'], shown: ['Shown', '表示', '显示'], hidden: ['Hidden', '非表示', '不显示'], saved: ['The journey is kept.', '旅は記録されています。', '进度已经保存。'],
   // At the lamp
   lamp: ['Scale Lamp', '秤灯', '秤灯'], level: ['Take it in', '身に沈める', '沉进身体'], stand: ['Stand up', '立ち上がる', '起身'], price: ['Needs #, you carry @', '必要 #　所持 @', '需要 #，身上有 @'], mend: ['Reinforce arms', '武器を鍛える', '强化武器'], undo: ['Take apart (5)', 'ばらす（5）', '拆开（5）'],
   rivets: ['# rivets and @ weight', '鋲 #　重み @', '铆钉 # 个，重量 @'], full: ['As good as it gets.', 'これ以上は鍛えられない。', '已经不能再强化了。'],

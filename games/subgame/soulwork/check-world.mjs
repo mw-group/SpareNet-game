@@ -54,6 +54,14 @@ const teleport = (w, at, face = 0) => { w.walk.put(w.hero, at[0], at[1], at[2], 
   h.hp = 1; run(w, 25); ok(w.dead > 0, 'the boss wins'); w.wake(); ok(!w.room, 'the mist is open again');
   const c = w.all.find((f) => w.place(f)?.room === r.id); w.all = [c]; w.walk.put(h, mx, c.y, mz, 0); run(w, 0.5); news.length = 0; c.hp = 0; c.stance = 'dead'; w.tell({ t: 'died', who: c, by: h }); ok(!w.room && w.did(w.place(c).id), 'the boss is down for good'); if (r.gives) ok(w.deeds.bag[r.gives] === 1, 'and leaves its thing'); w.wake(); ok(!w.all.some((f) => w.place(f)?.room === r.id), 'and does not come back');
 }
+{ // Talking: each talk once, the lines for afterwards, silence until he rests, what changes hands, who is gone, which foe is understood
+  const { Folk } = await import('./talk.ts'), all = await get('people'), folk = new Folk(all), w = begin(), d = w.deeds, first = (who) => folk.speak(who, d)[0]?.[0], of = (who, id) => all.people[who].talks.find((t) => t.id === id); w.folk = folk; w.all = [];
+  const p = areas[0].people.find((q) => q.who === 'scribe'); teleport(w, [p.at[0] + 1, p.at[1], p.at[2]]); ok(w.near?.what === 'talk', 'sees the scribe'); news.length = 0; run(w, 1 / 60, () => ({ use: true })); ok(had('talk') && w.hero.way === 'still', 'stands and listens'); w.free();
+  ok(folk.cry('tethered', 'stonefall', d) === null, 'does not understand them yet'); ok(first('scribe') === of('scribe', 'scribe-first').lines[0][0], 'the first talk'); ok(!!folk.cry('tethered', 'stonefall', d) && !folk.cry('tethered', 'ropewhirl', d) && !folk.cry('leadback', 'haul', d), 'understands what was taught');
+  ok(first('scribe') === of('scribe', 'scribe-first').again[0][0], 'the line for afterwards'); ok(folk.silent('scribe', d), 'then silence'); run(w, 0.1); ok(w.near?.what !== 'talk', 'no hint for the silent'); folk.rested(); ok(!folk.silent('scribe', d), 'speaks again after a rest');
+  first('bowls'); d.bag.fish = 2; ok(first('bowls') === of('bowls', 'bowls-fish').lines[0][0] && d.bag.fish === 1, 'takes one fish'); first('ahead'); ok(first('ahead') === of('ahead', 'ahead-first').lines[0][0], 'says it all once more');
+  const a = areas[0].people.find((q) => q.who === 'ahead'); ok(w.there(a), 'sits there'); d.done.push('gate-swallower'); ok(!w.there(a), 'is gone after the gate');
+}
 { // A minute of aimless pushing about: never under the ground, never without a number
   const w = begin(), h = w.hero; let a = 0; for (let i = 0; i < 3600 * 4; i++) { if (i % 90 === 0) a = w.rnd() * 6.28; w.step({ ...still(), x: Math.sin(a), z: Math.cos(a), run: i % 400 > 250, roll: i % 97 === 0, light: i % 53 === 0, use: i % 41 === 0, heavy: i % 311 === 0 }); if (h.way === 'still') w.free(); if (w.dead > 3) w.wake(); if (![h.x, h.y, h.z, h.hp, h.stamina].every(Number.isFinite)) { ok(false, 'numbers stay numbers'); break; } } ok(true, '');
 }

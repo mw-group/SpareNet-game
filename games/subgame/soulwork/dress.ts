@@ -8,15 +8,17 @@ import { DEG, type Area, type Floor, type Wall } from './types';
 
 export interface Kit {
   /** Names in assets.models. A part that is not made yet is left out, and its blocks stay. */
-  road?: string; steps?: string; wall?: string; pier?: string;
-  /** High walls: quiet storeys that take turns, and the uppermost with its cap; without them `wall` stands on itself. */
-  mid?: string[]; top?: string;
+  road?: string; steps?: string; pier?: string; pillar?: string;
   /** What closes the corner of two high walls above the pier, a storey each. */
   corner?: string;
-  /** Another set of storeys for the walls of one look. */
-  other?: Record<string, { mid: string[]; top: string }>;
-  /** Looks (Floor.look, Wall.look) that the parts stand for. */
-  roads: string[]; walls: string[];
+  /** Looks of floors that the road stands for. */
+  roads: string[];
+  /** The walls by their look: storeys of 4 m that take turns, the uppermost with its cap, `high` metres; `front`: it has no back, and its face lies so far before its middle line; `deep` else its thickness. `tall`: may be stretched so far upwards. */
+  walls: Record<string, { mid: string[]; top: string; high: number; front?: number; deep: number; pier?: boolean; tall?: number }>;
+  /** What stands for a heap of crates (look `crate`): 2.6 wide, 1.5 high, 1.6 deep. */
+  crates?: string;
+  /** Names in the map (Area.props) that stand for a part. */
+  props?: Record<string, string>;
   /** Only inside this piece of the land, x0 z0 x1 z1. Default everywhere. */
   only?: [number, number, number, number];
 }
@@ -31,6 +33,11 @@ const times = (long: number, size: number): number => { const n = Math.max(1, Ma
 
 /** High up nobody sees more than the simple form. */
 const plain = (name: string): string => (MODELS[name + '-far'] ? name + '-far' : name);
+
+/** Whether x, z lies on a floor (an outline without dents). */
+function over(f: Floor, x: number, z: number): boolean {
+  let side = 0; for (let i = 0; i < f.p.length; i++) { const a = f.p[i], b = f.p[(i + 1) % f.p.length], s = (b[0] - a[0]) * (z - a[1]) - (b[1] - a[1]) * (x - a[0]); if (s && side && s > 0 !== side > 0) return false; if (s) side = s; } return true;
+}
 
 /** The rectangle of a floor along the axes, or null. */
 function box(f: Floor): { x0: number; z0: number; x1: number; z1: number } | null {
@@ -68,24 +75,51 @@ export function dress(a: Area, kit: Kit): Dressed {
     const k = `${Math.round(x * 2)},${Math.round(z * 2)}`, p = piers.get(k);
     if (p) { p.y0 = Math.min(p.y0, w.y0); p.y1 = Math.max(p.y1, w.y1); p.t = Math.max(p.t, w.t); p.bend ||= Math.abs(Math.sin((p.turn - turn) / DEG)) > 0.2; } else piers.set(k, { x, z, y0: w.y0, y1: w.y1, turn, t: w.t, bend: false });
   };
-  /** The part for storey k of m, the i-th along: the same place always shows the same one. */
-  const storey = (look: string, i: number, k: number, m: number): string => {
-    const o = kit.other?.[look], mid = o && o.mid.every(made) ? o.mid : kit.mid?.every(made) ? kit.mid : null, top = o && made(o.top) ? o.top : kit.top;
-    if (m < 2 && !o) return kit.wall!; if (mid && made(top)) return k === m - 1 ? top : mid[(i + k) % mid.length]; return k > 1 ? plain(kit.wall!) : kit.wall!;
+  /** Low walls have no piers: where one meets another round a corner, both go on a little, so that no gap is left between them. */
+  const round = (w: Wall): [number, number] => {
+    const along = Math.atan2(w.b[1] - w.a[1], w.b[0] - w.a[0]), meets = (p: [number, number]): number => (a.walls.some((o) => o !== w && o.look === 'low' && Math.abs(o.y0 - w.y0) < 1 && [o.a, o.b].some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < 0.3) && Math.abs(Math.sin(Math.atan2(o.b[1] - o.a[1], o.b[0] - o.a[0]) - along)) > 0.2) ? 0.2 : 0);
+    return [meets(w.a), meets(w.b)];
   };
-  if (kit.wall && kit.pier) for (const w of a.walls) {
-    const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], long = Math.hypot(dx, dz); if (w.door || !kit.walls.includes(w.look) || !inside((w.a[0] + w.b[0]) / 2, (w.a[1] + w.b[1]) / 2)) continue;
-    const n = times(long, 4), m = times(w.y1 - w.y0, 4); if (!n || !m) continue; const turn = Math.atan2(-dz, dx) * DEG, wide = long / n, high = (w.y1 - w.y0) / m;
-    for (let i = 0; i < n; i++) for (let k = 0; k < m; k++) {
-      const u = (i + 0.5) / n; put(storey(w.look, i, k, m), w.a[0] + dx * u, w.y0 + k * high, w.a[1] + dz * u, turn + ((i + k) % 2) * 180, [wide / 4, high / 4, Math.max(0.8, w.t / 0.6)]);
+  /** Whether a wall is seen from this side: there is ground at its foot (above 0), nothing at all (0), or it holds up the ground there (below 0). */
+  const beside = (w: Wall, side: number): number => {
+    const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], l = Math.hypot(dx, dz), off = (w.t / 2 + 0.8) * side; let sum = 0;
+    for (const u of [0.25, 0.5, 0.75]) {
+      const x = w.a[0] + dx * u - dz / l * off, z = w.a[1] + dz * u + dx / l * off; let y = -Infinity; for (const f of a.floors) if (over(f, x, z)) { const q = f.p.reduce((n, c) => n + c[2], 0) / f.p.length; if (q < w.y1 + 0.8) y = Math.max(y, q); }
+      if (y > w.y0 - 3) sum += w.y1 - y < (w.y1 - w.y0) * 0.4 ? -1 : 1;
     }
-    for (const i of [0, n]) pier(w.a[0] + dx * i / n, w.a[1] + dz * i / n, w, turn);
+    return sum;
+  };
+  for (const w of a.walls) {
+    const s = kit.walls[w.look], [e0, e1] = w.look === 'low' ? round(w) : [0, 0], l0 = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) || 1, ux = (w.b[0] - w.a[0]) / l0, uz = (w.b[1] - w.a[1]) / l0, ax = w.a[0] - ux * e0, az = w.a[1] - uz * e0, long = l0 + e0 + e1, dx = ux * long, dz = uz * long, all = w.y1 - w.y0; if (!s || w.door || !made(s.top) || !s.mid.every(made) || !inside((w.a[0] + w.b[0]) / 2, (w.a[1] + w.b[1]) / 2)) continue;
+    // From below: whole storeys, and the uppermost with its cap, which may be lower.
+    const n = times(long, 4), m = Math.max(0, Math.round((all - s.high) / 4)), k = all / (m * 4 + s.high); if (!n || k < LEAST || k > (s.tall ?? MOST)) continue; const turn = Math.atan2(-dz, dx) * DEG, wide = long / n;
+    // What has only a front looks to the lower side; standing free or over the abyss, where it is seen from anywhere, it gets one each way.
+    let ways = [0]; const nx = -dz / long, nz = dx / long; if (s.front) { const p = beside(w, 1), q = beside(w, -1), d = p - q; ways = Math.abs(d) < 1 || Math.max(p, q) <= 0 ? [0, 180] : [d > 0 ? 0 : 180]; }
+    for (let i = 0; i < n; i++) for (let q = 0; q <= m; q++) for (const f of ways) {
+      const u = (i + 0.5) / n, name = q === m ? s.top : s.mid[(i + q) % s.mid.length], out = s.front ? (w.t / 2 - s.front) * (f ? -1 : 1) : 0;
+      // Far down nobody sees more than the simple form.
+      put(m - q > 3 ? plain(name) : name, ax + dx * u + nx * out, w.y0 + q * 4 * k, az + dz * u + nz * out, turn + (s.front ? f : ((i + q) % 2) * 180), [wide / 4, k, s.front ? 1 : Math.max(0.8, w.t / s.deep)]);
+    }
+    if (s.pier) for (const i of [0, 1]) pier(ax + dx * i, az + dz * i, w, turn);
     out.gone.add(w);
+  }
+  if (made(kit.pillar)) for (const w of a.walls) {
+    const long = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]); if (w.look !== 'pillar' || Math.abs(long - w.t) > 0.3) continue; const m = Math.max(1, Math.round((w.y1 - w.y0) / 4)), k = (w.y1 - w.y0) / m;
+    for (let q = 0; q < m; q++) put(kit.pillar, (w.a[0] + w.b[0]) / 2, w.y0 + q * k, (w.a[1] + w.b[1]) / 2, 0, [w.t / 0.9, k / 4, w.t / 0.9]); out.gone.add(w);
   }
   if (kit.pier) for (const p of piers.values()) {
     const high = p.y1 - p.y0 + 0.4, m = Math.max(1, Math.round(high / 4.4)), wide = Math.max(1, p.t / 0.6), up = made(kit.corner) ? kit.corner : plain(kit.pier);
-    for (let k = 0; k < (p.bend ? m : 1); k++) { const w = wide * (1 + 0.05 * (m - 1 - k)); put(k ? up : kit.pier, p.x, p.y0 + k * high / m, p.z, p.turn + (k % 2) * 180, [w, high / m / 4.4, w]); }
+    for (let k = 0; k < (p.bend && made(kit.corner) ? m : 1); k++) { const w = wide * (1 + 0.05 * (m - 1 - k)); put(k ? up : kit.pier, p.x, p.y0 + k * high / m, p.z, p.turn + (k % 2) * 180, [w, high / m / 4.4, w]); }
   }
-  for (const p of a.props) if (MODELS[p.model]) put(p.model, p.at[0], p.at[1], p.at[2], p.yaw ?? 0, [1, 1, 1]);
+  // Heaps of crates: as many as fit side by side, behind and on each other.
+  if (made(kit.crates)) for (const w of a.walls) {
+    if (w.look !== 'crate' || w.door) continue; const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], long = Math.hypot(dx, dz), n = times(long, 2.6), m = times(w.y1 - w.y0, 1.5), r = times(w.t, 1.6); if (!n || !m || !r) continue;
+    const turn = Math.atan2(-dz, dx) * DEG, nx = -dz / long, nz = dx / long;
+    for (let i = 0; i < n; i++) for (let k = 0; k < m; k++) for (let q = 0; q < r; q++) {
+      const u = (i + 0.5) / n, v = ((q + 0.5) / r - 0.5) * w.t; put(kit.crates, w.a[0] + dx * u + nx * v, w.y0 + k * (w.y1 - w.y0) / m, w.a[1] + dz * u + nz * v, turn + ((i + k + q) % 2) * 180, [long / n / 2.6, (w.y1 - w.y0) / m / 1.5, w.t / r / 1.64]);
+    }
+    out.gone.add(w);
+  }
+  for (const q of a.props) { const p = { ...q, model: kit.props?.[q.model] ?? q.model }; if (MODELS[p.model]) put(p.model, p.at[0], p.at[1], p.at[2], p.yaw ?? 0, [1, 1, 1]); }
   return out;
 }

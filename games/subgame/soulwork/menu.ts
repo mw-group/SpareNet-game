@@ -53,15 +53,16 @@ export function controls(s: Screen): void {
   ['move', 'look', 'light', 'heavy', 'guard', 'roll', 'lock', 'drink', 'use', 'toss', 'lay', 'menu'].forEach((k, i) => { const y = 248 - i * 42; if (s.key(k)) sheet.add(s.left(-430, y, s.key(k), 23, AMBER, L.sheet, 320), s.left(-90, y, s.say('h-' + k), 23, INK, L.sheet, 560)); });
 }
 
-export interface Doings { resume(): void; leave(): void; /** Something was worn, bought, laid down. */ changed(sound?: string): void }
+export interface Doings { resume(): void; leave(): void; /** Whether the words of the foes are shown; `turn` changes it. */ cries(turn: boolean): boolean; /** Something was worn, bought, laid down. */ changed(sound?: string): void }
 
 export function pause(s: Screen, w: World, t: Texts, on: Doings): void {
   const back = (): void => { sheet.close(); on.resume(); };
-  const sheet: Sheet = new Sheet(s, s.say('pause'), [
+  const rows = (): Row[] => [
     { label: s.say('resume'), fn: back }, { label: s.say('worn'), fn: () => equipment(s, w, t, on) }, { label: s.say('bag'), fn: () => belongings(s, w, t) },
     { label: s.say('put'), dead: !w.deeds.weight || w.hero.way !== 'ground', fn: () => lay(s, w, (done) => { if (done) { sheet.close(); on.changed(); on.resume(); } }) },
-    { label: s.say('how'), fn: () => controls(s) }, { label: s.say('toTitle'), fn: () => { s.shutAll(); on.leave(); } },
-  ], back);
+    { label: s.say('how'), fn: () => controls(s) }, { label: s.say('cries'), note: s.say(on.cries(false) ? 'shown' : 'hidden'), fn: () => { on.cries(true); sheet.fill(rows()); } }, { label: s.say('toTitle'), fn: () => { s.shutAll(); on.leave(); } },
+  ];
+  const sheet: Sheet = new Sheet(s, s.say('pause'), rows(), back);
   sheet.add(s.text(0, -300, s.say('saved'), 20, FAINT, L.sheet));
 }
 
