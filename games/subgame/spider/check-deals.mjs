@@ -2,7 +2,7 @@
 // Which deals can be won? Looks for a way with all cards known and plays every one through the rules of the game.
 //
 //   node games/subgame/spider/check-deals.mjs [last deal] [first deal] [widths, as 12,60]   a report
-//   node games/subgame/spider/check-deals.mjs 300 --write                                   also writes deals.ts
+//   node games/subgame/spider/check-deals.mjs 300 --write                                   also writes content/deals.ts
 
 import { registerHooks } from 'node:module';
 import { writeFileSync } from 'node:fs';
@@ -41,10 +41,11 @@ if (write) {
   // One bit a deal, four deals a letter from A to P.
   const pack = (list) => { let out = ''; for (let i = 1; i <= upTo; i += 4) out += String.fromCharCode(65 + [0, 1, 2, 3].reduce((v, k) => v + (list.includes(i + k) ? 1 << k : 0), 0)); return out; };
   const lines = (text) => text.match(/.{1,150}/g).map((l) => `'${l}'`).join(' +\n    ');
-  writeFileSync(new URL('./deals.ts', import.meta.url), `// Written by check-deals.mjs: for which of the first ${upTo} deals a way to win is known. One bit each, four deals a letter.\n\nexport const DEALS = ${upTo};\nconst GOOD: Record<number, string> = {\n${[1, 2, 4].map((n) => `  ${n}: ${lines(pack(good[n]))},`).join('\n')}\n};\n
-/** 'yes' when a way to win deal \`n\` with so many suits is known. */
-export function known(n: number, suits: number): 'yes' | 'unknown' {
-  return n > 0 && n <= DEALS && ((GOOD[suits].charCodeAt((n - 1) >> 2) - 65) >> ((n - 1) & 3)) & 1 ? 'yes' : 'unknown';
-}
+  writeFileSync(new URL('./content/deals.ts', import.meta.url), `// Written by check-deals.mjs: for which of the first ${upTo} deals a way to win is known. One bit each, four deals a letter.
+import type { Deals } from '../deals';
+
+const good: Deals['good'] = {\n${[1, 2, 4].map((n) => `  ${n}: ${lines(pack(good[n]))},`).join('\n')}\n};
+
+export default { count: ${upTo}, good } satisfies Deals;
 `);
 }
