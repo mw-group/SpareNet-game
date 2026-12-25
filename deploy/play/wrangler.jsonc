@@ -9,13 +9,17 @@
   "preview_urls": false,
   "observability": { "enabled": true },
   "r2_buckets": [{ "binding": "BUILDS", "bucket_name": "game-builds" }],
+  // The gate (server/gate.ts) decides and keeps things in the website's database.
+  "d1_databases": [{ "binding": "DB", "database_name": "game-db", "database_id": "17cb6adf-bef9-408e-ae27-1a5f9f63b711" }],
+  // 0:00 Japan time: a new signing key, and old records go away.
+  "triggers": { "crons": ["0 15 * * *"] },
   // One object per room of players (src/net.ts).
   "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "NetRoom" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["NetRoom"] }],
   "vars": {
     // The only pages allowed to show a game in a frame. Separate several with a space.
     "SITE_ORIGINS": "https://nendory.com",
-    // Advertising settings for the games; release.mjs replaces this with the values of web/.env.local.
+    // Settings for the games (advertising, address of the gate); release.mjs replaces this.
     "CONFIG": "{}"
   }
 }

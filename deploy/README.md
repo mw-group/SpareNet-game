@@ -5,7 +5,7 @@
 | 目录 | 名字 | 做什么 | 地址 |
 |---|---|---|---|
 | `site/` | sparenets-game-site | 网站页面（`web/dist`）和接口（`server/app.ts`），上线前要输密码 | nendory.com |
-| `play/` | sparenets-game-play | 运行游戏，联机房间（`/net/`），给游戏的广告设置（`config.json`）；不带登录和付款 | 买域名之前用免费的 workers.dev 地址 |
+| `play/` | sparenets-game-play | 运行游戏，联机房间（`/net/`），关口（`/gate/`），给游戏的设置（`config.json`）；不带登录和付款 | 买域名之前用免费的 workers.dev 地址 |
 | `builder/` | sparenets-game-builder | 生成服务：在容器里跑完整的生成流程（`gen/`），包括编译 | 没有对外地址 |
 
 用到的资源：R2 桶 `game-projects`（私有，工作台里每个游戏的工程文件）、`game-builds`（编译好的游戏），D1 数据库 `game-db`。
@@ -29,6 +29,14 @@
 规则和协议在 `server/rooms.ts`，本机开发服务器（`server/relay.ts`）和线上（`play/src/net.ts`）用的是同一份。线上每个房间是一个 Durable Object，只存在内存里，人走光就结束。重新发布 `play/` 会断开正在进行的对局。
 
 用量：现在引擎用 HTTP，每个玩家每秒最多 20 次请求。免费额度是整个账号每天 10 万次，和 sparenets.com 共用，两人连续对战约 40 分钟就用完。`/net/socket` 是省请求的 WebSocket 入口，线上已经有，引擎还没有用。对外开放之前，引擎要改用它，或者开通 Workers Paid。
+
+## 关口和游戏内容
+
+规则在 `server/gate.ts`，本机开发服务器和线上（`play/src/index.ts`）用的是同一份。每天日本时间 0:00 有一次定时任务，换签名密钥、清理旧记录。
+
+主密钥 `GATE_MASTER` 由本人在 `deploy/play` 里用 `wrangler secret put GATE_MASTER` 放一次，以后不能换。没有它，`node release.mjs` 会在改动线上之前停下；`--site` 可以照常发布，这时游戏的设置里不写关口地址。
+
+有 `content/` 的游戏，关卡等内容在编译时放进 `.data/content/<游戏>.json`。`upload.mjs` 把它按版本写进 D1 的 `game_content`，然后才切换到新版本，并把这款游戏的级别从“无”“弱”改成“中”（“强”不动）。内容改了就是新版本。旧版本的内容留着，回退时要用。
 
 ## 广告
 
@@ -76,7 +84,7 @@ node release.mjs --site --builder
 ## 还没定或没做的
 
 - 发布时会自动给线上已有的表补上 `schema.sql` 里新增的列和新表（`shared/migrate.mjs`）。改名、删除或修改已有的列不会处理，要另外写步骤。
-- 银行卡充值：在 `deploy/site` 里用 `wrangler secret put` 放 `STRIPE_KEY`（Stripe 的 secret key）和 `STRIPE_NOTICE_SECRET`（webhook 签名密钥）后开通，不放就显示“尚未开通”。通知地址 `https://nendory.com/api/pay/notice`；密码保护打开时 Stripe 的通知进不来，充值要等作者从付款页回到网站时才到账。
+- 银行卡充值：在 `deploy/site` 里用 `wrangler secret put` 放 `STRIPE_KEY`（Stripe 的 secret key）和 `STRIPE_NOTICE_SECRET`（webhook 签名密钥）后开通，不放就显示“尚未开通”。通知地址 `https://nendory.com/api/pay/notice` 不经网站密码，只认 Stripe 的签名。
 - 素材上传：接口还没有。头像存在 D1 里，不需要 R2。
 - 线上管理员：`server/config.ts` 的 `SUPER_ADMINS` 里的账号，登录后自动成为超级管理员。
 - 游戏运行域名：买好以后在 `play/wrangler.jsonc` 加 `routes`，把 `workers_dev` 改成 `false`。

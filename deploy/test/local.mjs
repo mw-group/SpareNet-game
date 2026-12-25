@@ -11,6 +11,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { contentSql } from '../shared/content.mjs';
 import { COLUMNS, missingColumns } from '../shared/migrate.mjs';
 import { relay } from '../../server/relay.ts';
 import { MOVED_FIRST, OLD_INDEXES, OLD_TABLES, renames } from '../../server/tables.ts';
@@ -123,7 +124,7 @@ async function rooms(base) {
   assert.equal((await c.has('host')).host, c.me);
   await c.send({ k: 'leave' });
 }
-let passed = 0;
+let passed = 0, contentVersion = '';
 const only = process.argv[2] ?? '';
 async function test(name, body) { if (!name.includes(only)) return; await body(); passed++; console.log('ok  ' + name); }
 
@@ -168,8 +169,32 @@ try {
     assert.deepEqual([...new Set(columns().map((c) => c.t))].filter((t) => !t.startsWith('game_') && t !== 'd1_migrations'), []);
     assert.match(run('site', 'd1', 'execute', 'game-db', '--json', '--command', 'select email from game_users'), /a@test\.local/);
   });
+  await test('content: goes into the database with its version, long texts whole, and the game counts scores through the gate', async () => {
+    run('site', 'd1', 'execute', 'game-db', '--file', '../../server/schema.sql', '--yes');
+    run('site', 'd1', 'execute', 'game-db', '--yes', '--command', "insert into game_games(id, owner_id, title, blurb, category, orientation, cover_a, cover_b, created_at, updated_at) values ('demo', 'u1', 'Demo', '', 'arcade', 'portrait', '#000', '#fff', '2026-01-01', '2026-01-01')");
+    const long = "それは 'quoted'; 😀 text\n".repeat(9000);
+    const level = (n) => ({ n, text: n === 2 ? long : 'short' });
+    const list = (text) => ({ kind: 'list', count: 3, batch: 1, line: true, group: false, ahead: 1, index: null, limits: { score: 100 }, parts: [[level(0)], [level(1)], [{ ...level(2), text }]] });
+    const file = join(state, 'demo.json');
+    const sendWith = (text) => { writeFileSync(file, JSON.stringify({ game: 'demo', sets: { levels: list(text) } })); return spawnSync(process.execPath, [join(root, 'upload.mjs'), 'demo', '--content', file, ...twice.slice(1)], { env, encoding: 'utf8' }); };
+    const version = (r) => { assert.equal(r.status, 0, r.stdout + r.stderr); return /demo (b\w+) is published/.exec(r.stdout)[1]; };
+    const first = version(sendWith('old')), second = version(sendWith(long));
+    assert.notEqual(first, second);
+    assert.match(sendWith(long).stdout, /is online already/);
+    contentVersion = second;
+    const t = run('site', 'd1', 'execute', 'game-db', '--json', '--command', `select part, data from game_content where version = '${second}' order by part`);
+    const rows = JSON.parse(t.slice(t.indexOf('[')))[0].results;
+    assert.deepEqual(rows.map((r) => r.part), [-1, 0, 1, 2]);
+    assert.equal(JSON.parse(rows[3].data)[0].text, long);
+    assert.ok(contentSql({ game: 'demo', sets: { levels: list(long) } }, 'v').split(';\n').every((s) => Buffer.byteLength(s) < 100_000));
+    assert.match(run('site', 'd1', 'execute', 'game-db', '--json', '--command', "select gate from game_games where id = 'demo'"), /medium/);
+    // The other tests expect version v2 to be the published one.
+    const back = spawnSync(process.execPath, [join(root, 'upload.mjs'), 'demo', '--version', 'v2', ...twice.slice(1)], { env, encoding: 'utf8' });
+    assert.equal(back.status, 0, back.stdout + back.stderr);
+  });
   // One after another: they share one state folder, and two that start at once can lock each other out.
-  const play = await start('play', 18801, { CONFIG: '{"ads":{"provider":"adsense","frequency":"120s"}}' });
+  const play = await start('play', 18801, { CONFIG: '{"ads":{"provider":"adsense","frequency":"120s"}}', GATE_MASTER: 'only for this test' });
+  const noMaster = await start('play', 18806);
   const site = await start('site', 18802, { GATE_USER: 'me', GATE_PASS: 'pä:ss' });
   const noPassword = await start('site', 18803);
   const open = await start('site', 18804, { GATE: 'off' });
@@ -201,6 +226,28 @@ try {
     const picture = await get(`${play}/demo/v1/cover.png`, { 'accept-encoding': 'gzip' });
     assert.equal(picture.headers.get('content-encoding'), null);
     assert.equal(await picture.text(), 'picture');
+  });
+  await test('gate: a play on D1 gets its token and its content, one level after the other', async () => {
+    const ask = async (base, path, value, origin = base) => { const r = await fetch(`${base}/gate${path}`, { method: 'POST', headers: { origin, 'content-type': 'application/json' }, body: JSON.stringify(value) }); return { status: r.status, cache: r.headers.get('cache-control'), body: await r.json() }; };
+    const hello = { game: 'demo', version: contentVersion, device: 'a'.repeat(20) };
+    const begun = await ask(play, '/start', hello);
+    assert.equal(begun.status, 200, JSON.stringify(begun.body));
+    assert.equal(begun.cache, 'no-store');
+    assert.equal(begun.body.level, 'medium');
+    assert.equal(begun.body.content.levels.count, 3);
+    assert.equal(begun.body.content.levels.limits, undefined);
+    const { token } = begun.body, part = (n) => ask(play, '/content', { token, set: 'levels', part: n });
+    assert.equal((await part(0)).body.items[0].n, 0);
+    assert.equal((await part(1)).status, 403);
+    assert.equal((await ask(play, '/result', { token, set: 'levels', i: 0, won: true, score: 500 })).body.ok, false);
+    assert.equal((await ask(play, '/result', { token, set: 'levels', i: 0, won: true, score: 50 })).body.reached, 1);
+    assert.equal((await part(1)).status, 200);
+    assert.equal((await ask(play, '/start', hello, 'https://evil.example')).status, 403);
+    const keys = await (await get(`${play}/gate/keys`)).json();
+    assert.equal(keys.keys.length, 1);
+    assert.equal((await ask(noMaster, '/start', hello)).status, 503);
+    // The daily task, with and without the secret.
+    for (const base of [play, noMaster]) assert.equal((await get(`${base}/cdn-cgi/handler/scheduled`)).status, 200);
   });
   await test('play: advertising settings are found from a game and from the top', async () => {
     for (const path of ['/config.json', '/demo/config.json']) assert.equal((await (await get(play + path)).json()).ads.frequency, '120s');

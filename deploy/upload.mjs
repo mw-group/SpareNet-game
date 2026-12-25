@@ -1,10 +1,11 @@
 // Puts a game that was built on this computer online: uploads it to the bucket game-builds
 // and makes it the published version. Changes Cloudflare.
 //
-//   node upload.mjs <game> [--version <name>] [--dir <folder>]
+//   node upload.mjs <game> [--version <name>] [--dir <folder>] [--content <file>]
 //
 // The folder defaults to ../dist/<game>. The version defaults to a fingerprint of the files, so a
 // build that is online already is not sent again. Files that shrink well are stored compressed.
+// Content the game keeps on the platform (../.data/content/<game>.json) goes into the database, never into the bucket.
 // Extra options after -- go to wrangler, for example: -- --local --persist-to <dir>
 
 import { spawnSync } from 'node:child_process';
@@ -14,6 +15,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
+import { packFile } from '../tools/content.mjs';
+import { contentSql } from './shared/content.mjs';
 import { contentType, worthPacking } from './shared/mime.ts';
 import { WRANGLER } from './shared/wrangler.mjs';
 
@@ -22,7 +25,7 @@ const args = process.argv.slice(2);
 const cut = args.indexOf('--');
 const target = cut >= 0 ? args.splice(cut).slice(1) : ['--remote'];
 const opt = (name) => { const i = args.indexOf('--' + name); return i >= 0 ? args.splice(i, 2)[1] : undefined; };
-const wanted = opt('version'), dir = opt('dir');
+const wanted = opt('version'), dir = opt('dir'), contentFile = opt('content');
 const game = args[0];
 const valid = (id) => /^[a-z0-9][a-z0-9-]{0,63}$/.test(id ?? '');
 
@@ -31,6 +34,10 @@ if (!WRANGLER) fail('wrangler was not found. Run "npm install" in deploy/ first.
 if (!valid(game) || (wanted !== undefined && !valid(wanted))) fail('usage: node upload.mjs <game> [--version <name>] [--dir <folder>]; names use a-z, 0-9 and "-"');
 const source = resolve(dir ?? join(here, '..', 'dist', game));
 if (!existsSync(join(source, 'index.html'))) fail(`${source} has no index.html. Build the game first.`);
+
+// A build knows the names of its sets; without the content behind them the game could not begin.
+const packPath = contentFile ?? (dir ? undefined : packFile(game));
+const pack = packPath && existsSync(packPath) ? readFileSync(packPath, 'utf8') : undefined;
 
 // The local stand-in of R2 is one database file, which takes only one writer at a time.
 const PARALLEL = target.includes('--remote') ? '20' : '1';
@@ -64,6 +71,8 @@ const files = readdirSync(source, { recursive: true, withFileTypes: true }).filt
   .map((e) => join(e.parentPath, e.name).slice(source.length + 1).replaceAll('\\', '/')).filter((path) => path !== 'build.json').sort();
 const sum = createHash('sha256').update(PACKING);
 for (const path of files) sum.update(`\n${path}\n`).update(createHash('sha256').update(readFileSync(join(source, path))).digest());
+// The content belongs to the build: changed levels are a new version, even when no file of the game changed.
+if (pack) sum.update('\ncontent\n').update(pack);
 const version = wanted ?? 'b' + sum.digest('hex').slice(0, 16);
 
 const now = wrangler(['r2', 'object', 'get', `game-builds/${game}/current`, '--pipe']);
@@ -94,6 +103,13 @@ for (const { type, packed, list } of groups.values()) {
     await put(type, ['r2', 'bulk', 'put', 'game-builds', '--filename', names, '--content-type', type, '--concurrency', PARALLEL, ...(packed ? ['--content-encoding', 'gzip'] : [])]);
     await sleep(Math.max(0, portion.length / PER_SECOND - (Date.now() - began) / 1000));
   }
+}
+
+// Before the switch: the new version asks for its content at once.
+if (pack) {
+  const file = join(temp, 'content.sql');
+  writeFileSync(file, contentSql(JSON.parse(pack), version));
+  await put('content', ['d1', 'execute', 'game-db', '--yes', '--file', file]);
 }
 
 // Last step, so visitors never see a half-uploaded version.

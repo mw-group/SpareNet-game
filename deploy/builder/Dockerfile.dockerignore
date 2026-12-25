@@ -7,6 +7,7 @@
 !tools/fonts.mjs
 !tools/shrink.mjs
 !tools/manual.mjs
+!tools/content.mjs
 !engine
 !examples
 !server

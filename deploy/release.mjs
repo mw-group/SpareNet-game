@@ -19,6 +19,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { engineState } from '../tools/engine-state.mjs';
+import { contentFiles, packFile } from '../tools/content.mjs';
 import { COLUMNS, missingColumns } from './shared/migrate.mjs';
 import { WRANGLER } from './shared/wrangler.mjs';
 import { seed } from '../server/seed.ts';
@@ -47,7 +48,7 @@ function changedAt(dir) {
 function isFresh(game, dir, engine) {
   try {
     const made = JSON.parse(readFileSync(join(root, 'dist', game, 'build.json'), 'utf8'));
-    return made.engine.hash === engine.hash && !made.engine.dirty && made.checked !== false && changedAt(dir) < Date.parse(made.built);
+    return made.engine.hash === engine.hash && !made.engine.dirty && made.checked !== false && (contentFiles(dir).size === 0 || existsSync(packFile(game))) && changedAt(dir) < Date.parse(made.built);
   } catch { return false; }
 }
 
@@ -78,6 +79,11 @@ if (accounts.length !== 1 && !process.env.CLOUDFLARE_ACCOUNT_ID) {
 }
 console.log(`account: ${accounts.find((a) => a.id === process.env.CLOUDFLARE_ACCOUNT_ID)?.name ?? accounts[0]?.name}`);
 
+// Games ask the gate only when the settings name it, and games that keep their levels on the platform cannot be
+// played without it. So its secret comes first; the person who owns it types it in, once and for good.
+const gated = /"GATE_MASTER"/.test(wrangler(['secret', 'list', '--format', 'json'], { cwd: join(here, 'play'), may: true }).text);
+if (!gated && !process.argv.includes('--site')) fail('GATE_MASTER is not set. Run "wrangler secret put GATE_MASTER" in deploy/play first (a long random text that is never changed again). Nothing was changed.');
+
 say('storage for the games (R2 buckets game-builds and game-projects)');
 for (const name of ['game-builds', 'game-projects']) {
   const bucket = wrangler(['r2', 'bucket', 'create', name], { may: true });
@@ -88,10 +94,14 @@ for (const name of ['game-builds', 'game-projects']) {
 const { loadEnv } = await import(pathToFileURL(join(root, 'web', 'node_modules', 'vite', 'dist', 'node', 'index.js')).href);
 const ad = loadEnv('production', join(root, 'web'), 'VITE_AD');
 const adsense = ad.VITE_AD_PROVIDER === 'adsense' && /^ca-pub-\d{6,20}$/.test(ad.VITE_ADSENSE_CLIENT ?? '');
-const gameConfig = adsense ? { ads: { provider: 'adsense', client: ad.VITE_ADSENSE_CLIENT, test: ad.VITE_AD_TEST === 'on', frequency: ad.VITE_AD_FREQUENCY || '120s' } } : {};
+const gameConfig = {
+  ...(adsense ? { ads: { provider: 'adsense', client: ad.VITE_ADSENSE_CLIENT, test: ad.VITE_AD_TEST === 'on', frequency: ad.VITE_AD_FREQUENCY || '120s' } } : {}),
+  ...(gated ? { gate: { url: '/gate' } } : {}),
+};
 
 say('address for playing games');
 console.log(adsense ? `advertising: AdSense ${ad.VITE_ADSENSE_CLIENT}${ad.VITE_AD_TEST === 'on' ? ', test ads' : ''}` : 'advertising: none');
+console.log(gated ? 'gate: on' : 'gate: off, GATE_MASTER is not set');
 const play = /https:\/\/sparenets-game-play\.[a-z0-9.-]+\.workers\.dev/.exec(wrangler(['deploy', '--var', `CONFIG:${JSON.stringify(gameConfig)}`], { cwd: join(here, 'play') }).out)?.[0];
 if (!play) fail('wrangler did not print the workers.dev address of sparenets-game-play.');
 console.log(play);

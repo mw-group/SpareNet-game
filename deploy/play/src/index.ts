@@ -7,17 +7,23 @@
 // The published version is the text in the object <game>/current. Publishing and rolling back
 // only change that object.
 //
-//   /config.json, /<game>/config.json  → advertising settings, asked for by every game (engine/cocos/ads.ts)
+//   /config.json, /<game>/config.json  → settings, asked for by every game (engine/cocos/config.ts)
+//   /gate/...                          → what the platform decides and keeps for a play (server/gate.ts)
 //   /net/...                           → rooms for playing together (net.ts)
 
+import { gate, rotate, sweep } from '../../../server/gate';
+import { openD1 } from '../../shared/d1';
 import { net, type NetEnv } from './net';
 export { NetRoom } from './net';
 
 interface Env extends NetEnv {
   BUILDS: R2Bucket;
   SITE_ORIGINS: string;
-  /** The text of config.json; release.mjs fills it in from web/.env.local. */
+  /** The text of config.json; release.mjs fills it in. */
   CONFIG: string;
+  DB: D1Database;
+  /** Signing keys are stored encrypted with it. Once set it must never change. Without it the gate answers 503. */
+  GATE_MASTER?: string;
 }
 
 const plain = (status: number, text: string, headers: HeadersInit = {}) => new Response(text, { status, headers });
@@ -57,8 +63,11 @@ async function serve(req: Request, env: Env): Promise<Response> {
 
 export default {
   async fetch(req, env) {
+    const { pathname } = new URL(req.url);
     // Rooms answer with streams and WebSockets, which must not be wrapped in a new answer.
-    if (new URL(req.url).pathname.startsWith('/net/')) return net(req, env);
+    if (pathname.startsWith('/net/')) return net(req, env);
+    // The gate sets its own headers for caching and for other addresses.
+    if (pathname.startsWith('/gate/')) return gate(req, { db: openD1(env.DB), master: env.GATE_MASTER ?? '' });
     const res = await serve(req, env);
     const headers = new Headers(res.headers);
     const origins = env.SITE_ORIGINS.split(' ');
@@ -70,5 +79,10 @@ export default {
     if (origin && origins.includes(origin)) headers.set('access-control-allow-origin', origin);
     headers.append('vary', 'origin');
     return new Response(res.body, { status: res.status, headers, encodeBody: headers.has('content-encoding') ? 'manual' : 'automatic' });
+  },
+  async scheduled(_event, env) {
+    const db = openD1(env.DB);
+    await sweep(db, new Date());
+    if (env.GATE_MASTER) await rotate({ db, master: env.GATE_MASTER });
   },
 } satisfies ExportedHandler<Env>;

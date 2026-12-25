@@ -34,7 +34,7 @@ COPY --from=cocos --chown=builder /app/.tools .tools
 # The type checker and the model provider's SDK.
 COPY --chown=builder package.json package-lock.json ./
 RUN npm ci && rm -rf ~/.npm
-COPY --chown=builder tools/build.mjs tools/engine-state.mjs tools/fonts.mjs tools/shrink.mjs tools/manual.mjs tools/
+COPY --chown=builder tools/build.mjs tools/engine-state.mjs tools/fonts.mjs tools/shrink.mjs tools/manual.mjs tools/content.mjs tools/
 COPY --chown=builder engine engine
 COPY --chown=builder examples examples
 # Build one example now and keep its project: every real build starts from this copy,
