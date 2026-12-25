@@ -104,7 +104,7 @@ export function enterHouse(ctx: Ctx): void {
     t += dt; const n = night; for (const [i, a] of snow.entries()) { a.x += (wild ? 260 : 14) * dt * (0.6 + (i % 4) * 0.2); a.y -= (wild ? 90 : 44) * dt * (0.7 + (i % 5) * 0.12); if (a.y < -380) a.y += 760; if (a.x > 760) a.x -= 1520; }
     if (tipT > 0 && tipT < 900 && (tipT -= dt) <= 0) line.setText('');
     if (n && !over) {
-      const tutor = first && w.burnt.length === 0; n.cover = n.hidden > 0 || bank; n.step(dt * (tutor && !n.task ? 0.2 : 1));
+      const tutor = first && w.burnt.length === 0; n.cover = n.hidden > 0 || bank; n.step(dt * (tutor && !n.task ? 0.2 : 1)); if (tutor) { /* While the first chair waits, the hall stays light enough to reach it. */ n.warm = Math.max(n.warm, 18); for (const r of ROOMS) n.dark[r] = Math.min(n.dark[r], 0.35); }
       for (const q of n.notes) {
         if (q.kind === 'knock') { hear(ctx, 'knock', 0.8); visitor.visible = true; visitor.setImage('who_' + q.who); visitor.x = -half - 120; if (!save.met.includes(q.who!)) save.met.push(q.who!); }
         if (q.kind === 'nod') hear(ctx, 'nod', 0.6); if (q.kind === 'fooled' || q.kind === 'child') hear(ctx, 'nod', 0.4, 0.8); if (q.kind === 'took') { hear(ctx, 'took', 0.8); smoke.alpha = 0; } if (q.kind === 'fed') { hear(ctx, q.id && THING[q.id]?.kind === 'sound' ? 'sing' : q.id ? 'burn' : 'wood', 0.7); refresh(); smoke.alpha = 1; void smoke.tween({ alpha: 0 }, 0.9, 'out'); if (q.id && q.id !== 'plank' && !save.burnt.includes(q.id)) save.burnt.push(q.id); if (first && w.burnt.length === 1 && once(save, 'dark')) tell(s(UI.hDark), 6); if (q.id === 'clock') [dial, hand, reach].forEach((a) => { a.visible = false; }); show(); }
