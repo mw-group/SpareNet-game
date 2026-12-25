@@ -2,7 +2,7 @@
 //
 //   node seed-sql.mjs > seed.sql
 
-import { seed } from '../server/seed.ts';
+import { seed } from '../server/first.ts';
 
 const quote = (v) => (v === null ? 'null' : typeof v === 'number' ? String(v) : `'${v.replaceAll("'", "''")}'`);
 await seed({

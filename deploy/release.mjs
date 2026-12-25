@@ -22,7 +22,7 @@ import { engineState } from '../tools/engine-state.mjs';
 import { contentFiles, packFile } from '../tools/content.mjs';
 import { COLUMNS, missingColumns } from './shared/migrate.mjs';
 import { WRANGLER } from './shared/wrangler.mjs';
-import { seed } from '../server/seed.ts';
+import { seed } from '../server/first.ts';
 import { renames } from '../server/tables.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
