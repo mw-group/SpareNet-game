@@ -22,6 +22,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, r
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { engineState, typeCheck } from './engine-state.mjs';
+import { buildContent, contentFiles } from './content.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -101,7 +102,8 @@ const sources = new Map(); // path relative to the game folder → absolute path
 if (isMain) {
   const walk = (dir, rel) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      if (entry.name.startsWith('.') || (rel === '' && entry.name === 'assets')) continue;
+      // content/ holds what the platform keeps for the game (tools/content.mjs): it must not be built into the game.
+      if (entry.name.startsWith('.') || (rel === '' && (entry.name === 'assets' || entry.name === 'content'))) continue;
       const path = rel ? rel + '/' + entry.name : entry.name;
       if (entry.isDirectory()) walk(join(dir, entry.name), path);
       else if (entry.name.endsWith('.ts') && !entry.name.endsWith('.d.ts') && !entry.name.endsWith('.test.ts')) sources.set(path, join(dir, entry.name));
@@ -119,13 +121,20 @@ tellProgress(2, 'check');
 // Type check before anything is built. MW_SKIP_CHECK=1 leaves it out; such a build is marked as unchecked.
 const checked = process.env.MW_SKIP_CHECK !== '1';
 if (checked) {
-  const faults = typeCheck({ cliDir, work, files: [...sources.values()] });
+  const faults = typeCheck({ cliDir, work, files: [...sources.values(), ...(isMain ? contentFiles(gameDir).values() : [])] });
   if (faults.length) {
     console.error(`build: ${name} was NOT built, the type check found ${faults.length} fault${faults.length === 1 ? '' : 's'}:`);
     for (const line of faults.slice(0, 30)) console.error('  ' + line);
     if (faults.length > 30) console.error(`  ... and ${faults.length - 30} more`);
     fail('fix these first. The old build, if there is one, was left as it is.');
   }
+}
+// What the game keeps on the platform is put together now, so that a fault in it stops the build like any other.
+if (isMain) {
+  try {
+    const made = await buildContent(gameDir, name);
+    if (made) console.log(`build: content kept on the platform: ${Object.entries(made.sets).map(([n, c]) => `${n} (${c})`).join(', ')}`);
+  } catch (e) { fail(e.message + '. The old build, if there is one, was left as it is.'); }
 }
 // The engine as it is now, before the minute the build takes: this is what goes into the game.
 const engine = engineState();
