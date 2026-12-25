@@ -1,0 +1,422 @@
+{
+ "game": "long-shadows",
+ "style": "Big flat shapes of a desert evening, no outline and no line anywhere, no texture: orange #e36a37, amber #f2a94b, sand #fbdca6, wine #83284a, violet #4a2350, ink blue #24317a, a little teal. Each shape at most two tones, the half away from the light a little darker. Shadows are the strongest shapes. Warm, calm, a little funny. No letters, no logo, no border. Original design.",
+ "items": [
+  {
+   "name": "s-yan",
+   "file": "assets/s-yan.png",
+   "size": [
+    380,
+    520
+   ],
+   "prompt": "Full figure, standing, from the front: a young ink-maker in an ink blue robe, top knot with an amber hairpin, a stick of ink in the hand. Large head, simple friendly face. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "s-chun",
+   "file": "assets/s-chun.png",
+   "size": [
+    380,
+    520
+   ],
+   "prompt": "Full figure, standing, from the front: a flower seller in coral red with a basket of flowers on the head. Large head, simple friendly face. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "s-yan",
+   "refUse": "part"
+  },
+  {
+   "name": "s-geng",
+   "file": "assets/s-geng.png",
+   "size": [
+    380,
+    520
+   ],
+   "prompt": "Full figure, standing, from the front: an old night watchman in green with a straw hat, a white beard and a lantern on a pole. Large head, simple friendly face. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "s-yan",
+   "refUse": "part"
+  },
+  {
+   "name": "s-mo",
+   "file": "assets/s-mo.png",
+   "size": [
+    380,
+    520
+   ],
+   "prompt": "Full figure, standing, from the front: a very broad miller in cream white with a red-brown belt, beard and hair. Large head, simple friendly face. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "s-yan",
+   "refUse": "part"
+  },
+  {
+   "name": "s-keeper",
+   "file": "assets/s-keeper.png",
+   "size": [
+    380,
+    520
+   ],
+   "prompt": "Full figure, standing, from the front: the keeper of the sundial, an old man in violet with a long white beard, a small sundial on his cap. Large head, simple friendly face. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "s-yan",
+   "refUse": "part"
+  },
+  {
+   "name": "f-tile",
+   "file": "assets/f-tile.png",
+   "size": [
+    380,
+    580
+   ],
+   "prompt": "A walking shadow, all in dark violet, only two lit amber eyes: a low roof with four roof tiles and a short body. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-pole",
+   "file": "assets/f-pole.png",
+   "size": [
+    380,
+    580
+   ],
+   "prompt": "A walking shadow, all in dark violet, only two lit amber eyes: a very thin bamboo pole with two leaves. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f-tile",
+   "refUse": "part"
+  },
+  {
+   "name": "f-door",
+   "file": "assets/f-door.png",
+   "size": [
+    380,
+    580
+   ],
+   "prompt": "A walking shadow, all in dark violet, only two lit amber eyes: a wide old door board on two short feet, the knob glowing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f-tile",
+   "refUse": "part"
+  },
+  {
+   "name": "f-lamp",
+   "file": "assets/f-lamp.png",
+   "size": [
+    380,
+    580
+   ],
+   "prompt": "A walking shadow, all in dark violet, only two lit amber eyes: a running lantern on two running legs. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f-tile",
+   "refUse": "part"
+  },
+  {
+   "name": "f-tower",
+   "file": "assets/f-tower.png",
+   "size": [
+    380,
+    580
+   ],
+   "prompt": "A walking shadow, all in dark violet, only two lit amber eyes: a stone pagoda of three storeys. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f-tile",
+   "refUse": "part"
+  },
+  {
+   "name": "f-brolly",
+   "file": "assets/f-brolly.png",
+   "size": [
+    380,
+    580
+   ],
+   "prompt": "A walking shadow, all in dark violet, only two lit amber eyes: an umbrella with one big eye, one leg and a tongue. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f-tile",
+   "refUse": "part"
+  },
+  {
+   "name": "f-dial",
+   "file": "assets/f-dial.png",
+   "size": [
+    380,
+    580
+   ],
+   "prompt": "A walking shadow, all in dark violet, only two lit amber eyes: a tall figure whose head is a big sundial with glowing hours. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f-tile",
+   "refUse": "part"
+  },
+  {
+   "name": "tree",
+   "file": "assets/tree.png",
+   "size": [
+    260,
+    300
+   ],
+   "prompt": "A round tree seen a little from above. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tree2",
+   "file": "assets/tree2.png",
+   "size": [
+    260,
+    300
+   ],
+   "prompt": "A fir-like pointed tree seen a little from above. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "tree",
+   "refUse": "part"
+  },
+  {
+   "name": "stand",
+   "file": "assets/stand.png",
+   "size": [
+    220,
+    260
+   ],
+   "prompt": "A lantern on three legs, lit. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sun",
+   "file": "assets/sun.png",
+   "size": [
+    320,
+    320
+   ],
+   "prompt": "A plain sun disc. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "moon",
+   "file": "assets/moon.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A plain moon disc with a few spots. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bell",
+   "file": "assets/bell.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A small bronze bell. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "eye",
+   "file": "assets/eye.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "An open eye. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "undo",
+   "file": "assets/undo.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "An arrow turning back. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bars",
+   "file": "assets/bars.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Two upright bars, pause. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "left",
+   "file": "assets/left.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A simple arrow to the left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A copper coin with a square hole. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A small padlock. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A tick. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/finger.png",
+   "size": [
+    164,
+    200
+   ],
+   "prompt": "A pointing hand, cream white. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sealA",
+   "file": "assets/sealA.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A round wine red seal with three small people. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sealB",
+   "file": "assets/sealB.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A round ink blue seal with a bell. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "sealA",
+   "refUse": "part"
+  },
+  {
+   "name": "sealO",
+   "file": "assets/sealO.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "An empty round place for a seal, dim. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "sealA",
+   "refUse": "part"
+  },
+  {
+   "name": "stripes",
+   "file": "assets/stripes.png",
+   "size": [
+    176,
+    176
+   ],
+   "prompt": "A square of slanting crimson stripes with nothing between them. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hat",
+   "file": "assets/hat.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A tall pointed straw hat. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pad",
+   "file": "assets/pad.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Two red shoulder pads. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "clogs",
+   "file": "assets/clogs.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A pair of wooden clogs from above. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "coat",
+   "file": "assets/coat.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A padded green coat. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cape",
+   "file": "assets/cape.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A straw rain cape. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "dunes",
+   "file": "assets/dunes.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "Two rows of dunes as flat see-through violet shapes, upper part empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "city",
+   "file": "assets/city.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A desert city at sunset, landscape format: a huge pale sun low in the middle right with rings of orange around it, flat red and wine houses with tiled roofs, dark violet dune along the lower third. Nobody there.",
+   "transparent": false
+  },
+  {
+   "name": "dialface",
+   "file": "assets/dialface.png",
+   "size": [
+    1280,
+    1280
+   ],
+   "prompt": "A big round sundial seen from above, sand and amber, dark rim, one slim pointer. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "Flat shapes, no lines: a desert city at sunset with a huge pale sun. In front, side by side, a young ink-maker in blue, a flower seller in coral, a very broad miller in cream and an old watchman with a straw hat. Their long ink blue shadows all run to the left across the violet ground, towards a tall dark figure with a glowing sundial for a head."
+  }
+ ]
+}

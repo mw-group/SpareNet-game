@@ -1,0 +1,125 @@
+{
+ "en": {
+  "goal": "Drive the shadow folk off the field between sunrise and sunset. Only shadows hit: whoever stands in one loses strength when the bell rings.",
+  "steps": [
+   "Every hour the others walk first. Then drag your people so that their blue shadows lie under the others and they themselves stand in no red one.",
+   "In the morning shadows are long and point west, at noon they are one step long, in the afternoon they grow towards the east.",
+   "The number over a head is what will be lost. Ring when it looks right; both sides count at once.",
+   "In the shade of a tree you cast nothing and nothing reaches you. At night you move the lamp yourself.",
+   "Buy hats, clogs and coats with the coppers. Losing brings coppers, too."
+  ],
+  "controls": [
+   {
+    "input": "Drag a person, or tap and tap a place",
+    "does": "Move"
+   },
+   {
+    "input": "The bell",
+    "does": "Ring: the hour counts and goes by"
+   },
+   {
+    "input": "Hold the bell",
+    "does": "Keep ringing until somebody can be reached"
+   },
+   {
+    "input": "The arc in the sky",
+    "does": "See the shadows of later hours"
+   },
+   {
+    "input": "Arrows and Enter, Tab, Space, Q, Z",
+    "does": "Choose, next person, ring, later hour, take back"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick and A choose, X rings, Y later hour, bumpers next person and take back"
+   }
+  ],
+  "tips": [
+   "Coming from the west, wait for the afternoon. From the east, hurry before noon.",
+   "They always go where their shadow covers most of you. Use that.",
+   "You can take back three rings a day."
+  ]
+ },
+ "ja": {
+  "goal": "日の出から日の入りまでに、影の者をぜんぶ退ける。打つのは影だけ。影の中に立つと、鐘が鳴ったときに体力が減る。",
+  "steps": [
+   "刻ごとに、まず相手が動く。それから人を動かして、青い影を相手の足もとへ。赤い影の中には立たないように。",
+   "朝の影は長くて西向き。昼は一ます。午後は東へ、また伸びる。",
+   "頭の上の数字が、減る体力。よければ鐘をつく。どちらの影も、いっしょに数える。",
+   "木かげでは影ができず、打たれもしない。夜は、灯を自分で動かす。",
+   "銅銭で帽子や下駄や綿入れが買える。負けても銅銭はもらえる。"
+  ],
+  "controls": [
+   {
+    "input": "人をドラッグ、またはタップして場所をタップ",
+    "does": "動かす"
+   },
+   {
+    "input": "鐘",
+    "does": "つく。刻がひとつ進む"
+   },
+   {
+    "input": "鐘を長押し",
+    "does": "だれかにとどく刻まで、つづけてつく"
+   },
+   {
+    "input": "空の弧",
+    "does": "先の刻の影を見る"
+   },
+   {
+    "input": "矢印と Enter、Tab、スペース、Q、Z",
+    "does": "えらぶ、つぎの人、鐘、先の刻、もどす"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックと A でえらぶ、X で鐘、Y で先の刻、LB・RB でもどす・つぎの人"
+   }
+  ],
+  "tips": [
+   "西から入ったら午後を待つ。東から入ったら昼までにいそぐ。",
+   "相手はいつも、影がいちばん多くとどく所へ行く。さそい出そう。",
+   "一日に三回、もどせる。"
+  ]
+ },
+ "zh": {
+  "goal": "从日出到日落，把影人都赶走。动手的只有影子：站在影子里的人，敲钟的时候掉体力。",
+  "steps": [
+   "每个时辰影人先走。然后拖动自己的人，让蓝影子落在他们脚下，自己别站进红影子里。",
+   "早上影子长，朝西；中午只有一格；下午朝东，又长回来。",
+   "头上的数是会掉的体力。看好了就敲钟，双方的影子一起算。",
+   "站在树荫里没有影子，也打不到你。夜里没有太阳，灯由你自己挪。",
+   "用铜片买帽子、木屐、棉袄。输了也有铜片。"
+  ],
+  "controls": [
+   {
+    "input": "拖动人，或点人再点地方",
+    "does": "移动"
+   },
+   {
+    "input": "钟",
+    "does": "敲一下，过一个时辰"
+   },
+   {
+    "input": "按住钟",
+    "does": "一直敲到够得着谁为止"
+   },
+   {
+    "input": "天上的弧线",
+    "does": "看以后几个时辰的影子"
+   },
+   {
+    "input": "方向键加回车、Tab、空格、Q、Z",
+    "does": "选、换人、敲钟、看以后、退一回合"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆加 A 选，X 敲钟，Y 看以后，LB、RB 退一回合和换人"
+   }
+  ],
+  "tips": [
+   "从西边来就等下午，从东边来就赶在中午以前。",
+   "影人总是走到影子能盖住最多人的地方，可以引它。",
+   "每天能退三个回合。"
+  ]
+ }
+}

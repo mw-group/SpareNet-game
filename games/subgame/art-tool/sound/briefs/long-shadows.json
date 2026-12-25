@@ -1,0 +1,119 @@
+{
+ "title": "Where the Shadow Falls",
+ "game": "A turn-based story on small fields. The others walk, the player places people so that their shadows fall on somebody, then a bell is rung and the sun moves one hour. A field takes five to ten minutes, the whole story about three hours.",
+ "player": "Someone who likes to look long at a small board and then be right about it.",
+ "mood": "Dry warmth, wide sky, unhurried cleverness. A town whose shadows walked off, told with a straight face. Towards evening a gentle wish to be done in time, never fear.",
+ "music": [
+  {
+   "name": "city",
+   "seconds": 70,
+   "what": "Title, city, shop, the last evening. Late sun on walls, people closing their shops and still talking. Friendly, a little sleepy; seamless loop.",
+   "zh": "城里"
+  },
+  {
+   "name": "day",
+   "seconds": 100,
+   "what": "By day on the field. Early quiet with doors opening far away, a noon in which nothing wants to move, and room for the bell. Must bear an hour of thinking; seamless loop.",
+   "zh": "白天"
+  },
+  {
+   "name": "night",
+   "seconds": 80,
+   "what": "The three nights. Only a lamp and steps: close, dark, attentive, with a small warmth in the middle. Seamless loop.",
+   "zh": "夜里"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "every button",
+   "what": "A fingertip on sun-warm clay.",
+   "zh": "按"
+  },
+  {
+   "name": "move",
+   "seconds": 0.05,
+   "often": "keys going from place to place",
+   "what": "The faintest tick.",
+   "zh": "换"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.15,
+   "often": "something that cannot be done now",
+   "what": "A short kind no.",
+   "zh": "不行"
+  },
+  {
+   "name": "step",
+   "seconds": 0.12,
+   "often": "a person is put somewhere, the others walk",
+   "what": "A cloth shoe on sand.",
+   "zh": "脚步"
+  },
+  {
+   "name": "pick",
+   "seconds": 0.12,
+   "often": "a person is picked up",
+   "what": "A light lift, cloth moving.",
+   "zh": "拿起"
+  },
+  {
+   "name": "bell",
+   "seconds": 1.2,
+   "often": "every hour, over ten times a field",
+   "what": "One stroke that says: that is settled. Clear and small, with a short warm tail; it must not tire anybody.",
+   "zh": "敲钟"
+  },
+  {
+   "name": "hit",
+   "seconds": 0.4,
+   "often": "a shadow falls on one of them",
+   "what": "Light, like a breath putting out a candle.",
+   "zh": "影子盖住"
+  },
+  {
+   "name": "ouch",
+   "seconds": 0.3,
+   "often": "a shadow falls on one of us",
+   "what": "A cool short breath, a chill on the back.",
+   "zh": "我们被盖住"
+  },
+  {
+   "name": "gone",
+   "seconds": 0.7,
+   "often": "one of them comes apart",
+   "what": "Dark cloth sinking to the ground and staying there.",
+   "zh": "影子躺下"
+  },
+  {
+   "name": "talk",
+   "seconds": 0.18,
+   "often": "each line; faster and slower for different people",
+   "what": "A short friendly murmur without words.",
+   "zh": "说话"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.4,
+   "often": "something is bought",
+   "what": "A few coppers put on a wooden table.",
+   "zh": "买"
+  },
+  {
+   "name": "won",
+   "seconds": 1.8,
+   "often": "a field is won",
+   "what": "The street is quiet again and somebody opens a window.",
+   "zh": "赢"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.4,
+   "often": "sunset or all fallen",
+   "what": "Tired, with tomorrow already in it.",
+   "zh": "没打完"
+  }
+ ]
+}
