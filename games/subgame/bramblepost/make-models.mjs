@@ -82,7 +82,7 @@ const jpeg = (img, quality) => img.jpeg({ quality, mozjpeg: true }).toBuffer();
 for (const set of plan.sets.filter((s) => s.own)) {
   console.log(set.from);
   for (const [name, file] of Object.entries(set.files)) {
-    const f = open(join(games, set.from, file + '.glb'));
+    const f = open(join(games, set.from, file + '.glb')); if (set.part) await part(f);
     const pictures = await Promise.all(f.images.map((b) => jpeg(sharp(b).removeAlpha().resize(set.own, set.own, { kernel: 'lanczos3' }), set.quality ?? 84)));
     tell(name, f, save(name, f, pictures));
   }

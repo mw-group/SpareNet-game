@@ -38,6 +38,24 @@
     {"from": "art-tool/models/maren/out", "own": 512, "files": {"maren": "maren"}},
     {"from": "art-tool/models/thornling/out", "own": 512, "files": {"thornling": "thornling"}},
     {"from": "art-tool/models/m2-nils/out", "own": 512, "files": {"m2-nils": "m2-nils"}},
-    {"from": "art-tool/models/m2-lantern/out", "own": 512, "files": {"m2-lantern": "m2-lantern"}}
+    {"from": "art-tool/models/m2-lantern/out", "own": 512, "files": {"m2-lantern": "m2-lantern"}},
+    {"from": "art-tool/models/m2-crab/out", "own": 512, "files": {"m2-crab": "m2-crab"}},
+    {"from": "art-tool/models/m2-ebba/out", "own": 512, "files": {"m2-ebba": "m2-ebba"}},
+    {"from": "art-tool/models/m2-orlo/out", "own": 512, "files": {"m2-orlo": "m2-orlo"}},
+    {"from": "art-tool/models/m2-goat/out", "own": 512, "files": {"m2-goat": "m2-goat"}},
+    {"from": "art-tool/models/m3-femke/out", "own": 512, "files": {"m3-femke": "m3-femke"}},
+    {"from": "art-tool/models/m3-joost/out", "own": 512, "files": {"m3-joost": "m3-joost"}},
+    {"from": "art-tool/models/m3-crab/out", "own": 512, "files": {"m3-crab": "m3-crab"}},
+    {"from": "art-tool/models/m3-gull/out", "own": 512, "files": {"m3-gull": "m3-gull"}},
+    {"from": "art-tool/models/m4-halvar/out", "own": 512, "files": {"m4-halvar": "m4-halvar"}},
+    {"from": "art-tool/models/m4-signe/out", "own": 512, "files": {"m4-signe": "m4-signe"}},
+    {"from": "art-tool/models/m4-boar/out", "own": 512, "files": {"m4-boar": "m4-boar"}},
+    {"from": "art-tool/models/foe-shots/out", "own": 256, "part": true, "files": {"m2-spark": "m2-spark", "m4-page": "m4-page", "m5-page": "m5-page", "m5-thorn": "m5-thorn"}},
+    {"from": "art-tool/models/m4-owl/out", "own": 512, "files": {"m4-owl": "m4-owl"}},
+    {"from": "art-tool/models/m3-mirre/out", "own": 512, "files": {"m3-mirre": "m3-mirre"}},
+    {"from": "art-tool/models/m5-arm/out", "own": 512, "files": {"m5-arm": "m5-arm"}},
+    {"from": "art-tool/models/m5-heart/out", "own": 512, "files": {"m5-heart": "m5-heart"}},
+    {"from": "art-tool/models/m4-tove/out", "own": 512, "files": {"m4-tove": "m4-tove"}},
+    {"from": "art-tool/models/m5-jorun/out", "own": 512, "files": {"m5-jorun": "m5-jorun"}}
   ]
 }

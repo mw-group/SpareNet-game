@@ -340,6 +340,7 @@ export class Scene {
         if (clip !== f.clip || (!loop && e.t < 0.02)) { f.it.play(clip, { loop, fade, speed, restart: !loop }); f.clip = clip; }
         f.squash = soft(f.squash, 0, 13, dt); const q = f.squash; f.it.scale(1 + 0.24 * q, 1 - 0.22 * q, 1 + 0.24 * q);
         f.it.speed = stopped ? 0.05 : speed * (w.slow > 0 ? 0.3 : 1);
+        const on = this.seen(e.x, e.z, 4); show(f.it, on); show(f.shadow, on);
         f.it.x = e.x; f.it.y = e.y; f.it.z = e.z; f.it.ry = turnTo(f.it.ry, e.yaw, 700 * dt);
         if (big && f.bark !== e.bark > 0) { f.bark = e.bark > 0; f.it.show("shield", f.bark); }
         this.lay(f.shadow, e.x, w.place.floor(e.x, e.z, e.y).y + 0.05, e.z, false);
