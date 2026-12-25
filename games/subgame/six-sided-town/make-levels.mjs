@@ -1,5 +1,5 @@
 // Draws the levels: starts from random towns and keeps every change that makes the shortest answer more
-// interesting. Prints lines for levels.ts. Run: node make-levels.mjs [level ...] [--seconds 60]
+// interesting. Prints lines for content/towns.ts. Run: node make-levels.mjs [level ...] [--seconds 60]
 import { Surface, Town, solve } from './rules.ts';
 
 /**

@@ -3,7 +3,7 @@ import type { Actor, Ctx } from '../../../engine/api/core';
 import type { Fx } from '../../../engine/api/fx';
 import { STAR } from './effects';
 import { Globe } from './globe';
-import { LEVELS, marks, starsFor } from './levels';
+import { marks, openTown, pointsFor, starsFor, type Visit } from './levels';
 import { H, PAL, W } from './look';
 import { Panel, dress } from './panel';
 import { NORMALS, Town, minus, type V } from './rules';
@@ -11,10 +11,9 @@ import type { Frame } from './space';
 import { TEXT, langOf, type Words } from './text';
 import { hear } from './sounds';
 
+/** Fewest steps and stars by town. Which towns are open and the points are the platform's. */
 export interface Saved { best: number[]; stars: number[] }
 export const loadSaved = (ctx: Ctx): Saved => ctx.save.get<Saved>('towns', { best: [], stars: [] });
-/** Towns that may be played: three unsolved ones at a time, so that nobody is stuck at one. */
-export function openTowns(s: Saved): number { let free = 3, i = 0; while (i < LEVELS.length && (s.stars[i] || free-- > 0)) i++; return i; }
 
 const SWIPE = 26; // how far a finger moves for one step
 const wayOf = (v: V): number => NORMALS.findIndex((n) => n.every((x, i) => x === v[i]));
@@ -40,10 +39,16 @@ export class Play {
   private script: number[] = [];
   private helped = false;
   private over = -1;
+  private told = false;
   private last = { x: 0, y: 0 };
 
-  constructor(private ctx: Ctx, private level: number, help = false) {
-    const w = (this.words = TEXT[langOf(ctx)]), def = LEVELS[level];
+  private readonly level: number;
+  /** The fewest steps this town can be done in. */
+  private readonly least: number;
+
+  constructor(private ctx: Ctx, { level, town: def, help }: Visit) {
+    const w = (this.words = TEXT[langOf(ctx)]);
+    this.level = level; this.least = def.answer.length;
     this.town = new Town(def);
     this.fire = dress(ctx);
     this.globe = new Globe(ctx, this.town, def.size, Math.floor(level / 6), this.fire);
@@ -54,7 +59,7 @@ export class Play {
     b.dot(-210, top, 25, PAL.main, 1); b.text(-210, top, String(level + 1), 27, PAL.paper, 'center', undefined, { font: 'number' });
     b.text(-126, top + 20, w.steps, 18, PAL.dim);
     this.count = b.title(-126, top - 11, '0', 34, { font: 'number' });
-    marks(level).forEach((m, i) => {
+    marks(this.least).forEach((m, i) => {
       const x = -36 + i * 76;
       this.stars.push(b.star(x, top + 11, 15, true));
       b.text(x, top - 22, `≤${m}`, 18, PAL.dim);
@@ -92,7 +97,7 @@ export class Play {
     if (this.over >= 0) {
       this.over += dt;
       globe.update(dt);
-      if (this.over > 1.7) void this.result();
+      if (this.over > 1.7 && !this.told) { this.told = true; void this.result(); }
       return;
     }
     if (input.pressed('pause')) { this.pause(); return; }
@@ -160,7 +165,7 @@ export class Play {
   }
   private show(): void {
     this.count.setText(String(this.town.steps));
-    marks(this.level).forEach((m, i) => { this.stars[i].alpha = this.town.steps <= m ? 1 : 0.22; });
+    marks(this.least).forEach((m, i) => { this.stars[i].alpha = this.town.steps <= m ? 1 : 0.22; });
   }
 
   private undo(): void {
@@ -176,7 +181,7 @@ export class Play {
     this.want = null;
     if (this.globe.loose) { this.globe.home(); this.say(''); } else if (!this.globe.busy) { this.globe.loose = true; this.say(this.words.look, 1e9); }
   }
-  private again(): void { this.tap(); this.ctx.goto('play', { level: this.level }); }
+  private again(): void { this.tap(); void openTown(this.ctx, this.level); }
 
   pause(): void {
     const { ctx, words: w, level } = this, m = (this.menu = new Panel(ctx));
@@ -193,7 +198,7 @@ export class Play {
       m.open = false;
       const seen = await ctx.platform.ads.reward();
       m.open = true;
-      if (seen) ctx.goto('play', { level, help: true });
+      if (seen) void openTown(ctx, level, true);
     }, w.hint, 22);
   }
 
@@ -207,16 +212,21 @@ export class Play {
   }
 
   private async result(): Promise<void> {
-    const { ctx, words: w, level, town } = this, saved = loadSaved(ctx), before = saved.best[level] ?? 0, least = LEVELS[level].answer.length;
-    const stars = Math.min(this.helped ? 2 : 3, starsFor(level, town.steps)), better = !before || town.steps < before;
+    const { ctx, words: w, level, town, least } = this;
+    const won = ctx.content.won('towns', level);
+    // Help brings on, but no points.
+    const verdict = await ctx.content.result('towns', level, { won: true, score: this.helped ? 0 : pointsFor(least, town.steps) });
+    const saved = loadSaved(ctx), before = won ? saved.best[level] ?? 0 : 0;
+    const stars = Math.min(this.helped ? 2 : 3, starsFor(least, town.steps)), better = !before || town.steps < before;
     const m = (this.menu = new Panel(ctx, 50, 0.3));
-    if (better && !this.helped) saved.best[level] = town.steps;
-    saved.stars[level] = Math.max(saved.stars[level] ?? 0, stars);
-    ctx.save.set('towns', saved);
-    ctx.platform.rank.submit(saved.best.reduce((a, b, i) => a + (b ? Math.round((LEVELS[i].answer.length / b) * 100) : 0), 0));
+    if (verdict.ok) {
+      if (better && !this.helped) saved.best[level] = town.steps;
+      saved.stars[level] = Math.max(saved.stars[level] ?? 0, stars);
+      ctx.save.set('towns', saved);
+    }
     ctx.platform.event('level_complete', { level: level + 1, score: town.steps });
     await ctx.platform.ads.break();
-    const last = level + 1 >= LEVELS.length, y = -H / 2 + 186;
+    const last = level + 1 >= ctx.content.count('towns'), y = -H / 2 + 186;
     m.board(0, H / 2 - 126, 516, 226);
     m.title(0, H / 2 - 66, last ? w.end : town.steps === least ? w.perfect : w.done, 32);
     for (let i = 0; i < 3; i++) {
@@ -225,7 +235,7 @@ export class Play {
     }
     m.text(96, H / 2 - 122, `${w.steps} ${town.steps}`, 32);
     m.text(96, H / 2 - 164, better && before && !this.helped ? w.newBest : `${w.fewest} ${least}${before ? `   ${w.best} ${before}` : ''}`, 20, PAL.dim);
-    if (!last) m.button(0, y, 390, 80, 'main', () => { this.tap(); ctx.goto('play', { level: level + 1 }); }, w.next, 30);
+    if (!last && level < verdict.reached) m.button(0, y, 390, 80, 'main', () => { this.tap(); void openTown(ctx, level + 1); }, w.next, 30);
     m.button(-100, y - 92, 190, 74, last ? 'main' : 'side', () => this.again(), w.retry, 23);
     m.button(100, y - 92, 190, 74, 'side', () => { this.tap(); ctx.goto('map'); }, w.home, 23);
   }
