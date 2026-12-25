@@ -1,0 +1,411 @@
+{
+ "title": "Lighter Than the Dead",
+ "zh": "比死者更轻",
+ "game": "A dark, slow, hard third-person action game. In this world the dead have weight: sorrow, debts and what one could not let go of make a person heavy enough to sink into the earth and rest. A city stole everybody's weight, cast it into lead and hung it on the other end of a scale taller than a mountain, and so lifted itself above the clouds. Then the scale stuck. Those above are too light, drift, and tie stones to their feet so that the wind does not take them. Those below carry the weight of others, are bent and pressed flat and grown together with lead. Nobody can die. The player died once and was weighed wrongly, so he cannot stay dead either. He walks through the first region, an old customs gate where people used to queue to hand over their weight: scales of all sizes, hemp ropes, crates, a floor full of receipts, a slope, a weighing hall, a cliff with hanging cargo. What he takes from the defeated is their weight, and it really is heavy. This order holds the places, the creatures, the great scale and the few pieces of music. The sounds of weapons, shields, steps and rolls exist already.",
+ "player": "A grown-up player, alone, with headphones or on a phone speaker, tense and attentive. He is afraid of the next corner and loves the moment when a lamp comes in sight. He should HEAR light and heavy: whether what comes around the corner drifts or drags.",
+ "mood": "Stone, hemp, old lead, wood under load, thin cold wind from far above and dull depth from far below. The city hangs overhead by chains whose links are as large as houses, and one can hear it. Sadness without tears, for nobody here can cry any more; now and then something almost tender. Never a horror-film trick, never gory, no fantasy sparkle.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 75,
+   "what": "The title: a lone figure looks up at a city hanging in the sky by chains. A simple, unforgettable tune of a world that has forgotten how to weep. Much emptiness between the thoughts. It should feel like something very heavy that hangs and does not fall.",
+   "zh": "标题曲"
+  },
+  {
+   "name": "lamp",
+   "seconds": 60,
+   "what": "At a scale lamp, the only warm light in the world, the player sits down and is safe. Hardly a piece at all: a few thoughts of the title tune with long silences, close and warm like someone humming without noticing. After twenty minutes of fear and wind the shoulders drop. One wants to stay longer than necessary.",
+   "zh": "秤灯旁"
+  },
+  {
+   "name": "boss1",
+   "seconds": 48,
+   "what": "The first part of the great fight. The old gatekeeper secretly kept back weight for people and swallowed it; he has become a mountain of flesh and lead, with a friendly old face. He is enormously heavy and slow. The music is dragged along by its own weight; every heavy beat is a step of his. Fear and also pity.",
+   "zh": "吞砝码的 一"
+  },
+  {
+   "name": "boss2",
+   "seconds": 48,
+   "what": "The same music, the same tempo and length, so that the game can fade from one to the other at any moment. Lead has poured out of him: he is lighter and faster and does not understand what is happening to him. More drive, more urgent, the ground begins to give way.",
+   "zh": "吞砝码的 二"
+  },
+  {
+   "name": "boss3",
+   "seconds": 48,
+   "what": "Again the same music, tempo and length. Now he has almost no weight left: he floats and attacks from the air, light and terrible, faster than ever. What was at the bottom of the music is gone; it no longer touches the ground. A desperate dance and, for the first time, clearly the title tune, almost beautiful.",
+   "zh": "吞砝码的 三"
+  }
+ ],
+ "note": "boss1, boss2 and boss3 have exactly the same tempo, the same number of bars and the same harmony bar by bar; the game switches between them at any point with a short fade. While the player walks through the world there is NO music at all, only the places listed among the effects. The places loop for many minutes: nothing in them may stand out so that one notices the repetition; the single far sounds are separate files, and the game strews them in rarely. Places are almost mono (left and right nearly the same) and 10 s long to stay small.",
+ "effects": [
+  {
+   "name": "air-pit",
+   "seconds": 10,
+   "often": "loops for minutes",
+   "what": "The pit of thrown-away things, where the player wakes: deep, narrow, dead air. Hardly anything, a breath of wind across the opening far above. Quiet.",
+   "zh": "弃物坑的空气",
+   "loop": true
+  },
+  {
+   "name": "air-gate",
+   "seconds": 10,
+   "often": "loops for minutes",
+   "what": "Outdoors on the slope before the gate, under an enormous hanging city that takes the light away: steady thin wind in ropes and cloth, and great height above.",
+   "zh": "关口的风",
+   "loop": true
+  },
+  {
+   "name": "air-hall",
+   "seconds": 10,
+   "often": "loops for minutes",
+   "what": "Inside the great weighing hall: a high stone room, a draught, loose paper that hardly stirs, wood and rope under load that never quite rest.",
+   "zh": "称重厅里",
+   "loop": true
+  },
+  {
+   "name": "air-cliff",
+   "seconds": 10,
+   "often": "loops for minutes",
+   "what": "On the cliff where cargo hung from cranes: wide open wind over a bottomless depth. One does not want to stand near the edge.",
+   "zh": "悬崖的风",
+   "loop": true
+  },
+  {
+   "name": "far-chain",
+   "seconds": 5,
+   "often": "every minute or so, far away",
+   "what": "One link of the chains that carry the city shifts, very far above. A link as large as a house. Slow, enormous, distant; the whole sky answers. One looks up.",
+   "zh": "远处的大铁链",
+   "count": 3
+  },
+  {
+   "name": "far-fall",
+   "seconds": 3.5,
+   "often": "every few minutes",
+   "what": "Something has fallen from the city above and arrives somewhere far off in the wasteland: a long nothing, then the impact, small with distance. It begins with the faint passage through the air.",
+   "zh": "远处有东西掉下来",
+   "count": 2
+  },
+  {
+   "name": "far-rope",
+   "seconds": 1.6,
+   "often": "every half minute",
+   "what": "A hemp rope as thick as an arm works on a beam somewhere in the building. One is not sure whether it was a person.",
+   "zh": "绳子受力",
+   "count": 4
+  },
+  {
+   "name": "paper",
+   "seconds": 1.0,
+   "often": "now and then",
+   "what": "Loose receipts slide over the stone floor in a draught.",
+   "zh": "收条被风吹动",
+   "count": 3
+  },
+  {
+   "name": "scale-small",
+   "seconds": 1.4,
+   "often": "now and then",
+   "what": "A small abandoned balance somewhere tips by itself and comes to rest again. Who touched it?",
+   "zh": "小秤自己动",
+   "count": 3
+  },
+  {
+   "name": "scale-moves",
+   "seconds": 9,
+   "often": "once in a region, unforgettable",
+   "what": "THE GREATEST EVENT OF THE GAME. After a great creature is beaten the scale of the world moves: first a jolt that comes from everywhere, then something as large as a mountain turns slowly after hundreds of years, chains take up load one after the other, and exactly at 7 s it comes to rest with one deep final stop. Awe. It works on a phone speaker too.",
+   "zh": "大秤动了"
+  },
+  {
+   "name": "lamp-near",
+   "seconds": 6,
+   "often": "loops near a lamp",
+   "what": "A small flame in a scale lamp: close, warm, dry, alive. The one sound in the world that promises safety; the player hears it before he sees it.",
+   "zh": "秤灯的火",
+   "loop": true
+  },
+  {
+   "name": "lamp-lit",
+   "seconds": 2.2,
+   "often": "rarely",
+   "what": "For the first time the player lights a lamp: a small flame catches, the tiny pans of the lamp swing and come to rest level. Tension falls away.",
+   "zh": "点亮秤灯"
+  },
+  {
+   "name": "rest",
+   "seconds": 1.8,
+   "often": "every ten minutes",
+   "what": "The player sits down at a lamp and lays everything down: weapon, shield, breath.",
+   "zh": "坐下休息"
+  },
+  {
+   "name": "wake",
+   "seconds": 2.4,
+   "often": "after every death",
+   "what": "The player wakes at the lamp again, weighed and found to be nothing: a first breath, cloth on stone, small scale pans swinging level.",
+   "zh": "在灯旁醒来"
+  },
+  {
+   "name": "weight",
+   "seconds": 0.9,
+   "often": "every half minute, after a creature falls",
+   "what": "The weight of the beaten one passes to the player and settles on his shoulders. A reward that one feels as a load: something dull and dense comes to rest, close to the body. Satisfying, a little sad.",
+   "zh": "重量落到身上",
+   "count": 3
+  },
+  {
+   "name": "weight-left",
+   "seconds": 1.6,
+   "often": "after a death or when he lays it down",
+   "what": "The player's whole load of weight drops from him and stays lying on the ground: dense and dull, and lightness remains.",
+   "zh": "重量留在地上",
+   "count": 2
+  },
+  {
+   "name": "weight-back",
+   "seconds": 1.5,
+   "often": "rarely, a great relief",
+   "what": "The player finds the load he had lost and takes it up again. Heavy, but it is his. Relief.",
+   "zh": "捡回重量"
+  },
+  {
+   "name": "grow",
+   "seconds": 1.6,
+   "often": "every ten minutes",
+   "what": "At the lamp the player turns weight into strength: a load melts into the body and becomes part of it.",
+   "zh": "升级"
+  },
+  {
+   "name": "found",
+   "seconds": 1.0,
+   "often": "every few minutes",
+   "what": "The player picks something up from a dead man's hand. Curiosity; a small dignified find, no fanfare.",
+   "zh": "拿到东西"
+  },
+  {
+   "name": "door",
+   "seconds": 2.6,
+   "often": "every few minutes",
+   "what": "A heavy wooden gate with iron fittings is pushed open with the shoulder. Exactly at 0.3 s it gives way.",
+   "zh": "推开大门"
+  },
+  {
+   "name": "door-shut",
+   "seconds": 0.6,
+   "often": "now and then",
+   "what": "The door does not move: locked, or barred from the other side. Clearly no.",
+   "zh": "门打不开",
+   "count": 2
+  },
+  {
+   "name": "bar",
+   "seconds": 1.4,
+   "often": "rarely, a great moment",
+   "what": "From the inside the player lifts the bar of a gate: the way back to the lamp is open. Wood and iron fall aside. A deep satisfaction: so that is where I am!",
+   "zh": "拿开门闩，近道通了"
+  },
+  {
+   "name": "lift",
+   "seconds": 8,
+   "often": "loops while a platform moves",
+   "what": "A cargo platform on hemp ropes and wooden wheels goes down with a load.",
+   "zh": "升降台在走",
+   "loop": true
+  },
+  {
+   "name": "lift-stop",
+   "seconds": 0.9,
+   "often": "now and then",
+   "what": "The platform reaches the ground and stands.",
+   "zh": "升降台到了"
+  },
+  {
+   "name": "too-light",
+   "seconds": 1.3,
+   "often": "now and then",
+   "what": "The player steps on a platform of the scales and is not heavy enough: it gives a hand's breadth, thinks about it and comes back up. Slightly mocking, clearly: come back with more.",
+   "zh": "太轻了"
+  },
+  {
+   "name": "too-heavy",
+   "seconds": 1.2,
+   "often": "now and then",
+   "what": "A bridge or board warns the player that he carries too much: wood and rope stretched to the limit. He should step back at once.",
+   "zh": "太重了"
+  },
+  {
+   "name": "mist",
+   "seconds": 2.0,
+   "often": "rarely",
+   "what": "The player pushes through a wall of cold mist into the room of a great creature. The world behind closes. No way back.",
+   "zh": "穿过雾门"
+  },
+  {
+   "name": "tied-near",
+   "seconds": 1.2,
+   "often": "every few seconds near one",
+   "what": "THE TOO LIGHT ONES drift, a stone tied to each foot. One hears cloth in the air and a stone that only brushes the ground. Almost nothing, and just that is uncanny.",
+   "zh": "拴脚的 靠近",
+   "count": 3
+  },
+  {
+   "name": "tied-windup",
+   "seconds": 0.7,
+   "often": "in every fight",
+   "what": "A too light one gathers itself in the air for its leap: thin breath drawn in, rope going taut. A clear warning; the attack comes exactly at the end.",
+   "zh": "拴脚的 要扑了",
+   "count": 2
+  },
+  {
+   "name": "tied-stone",
+   "seconds": 0.45,
+   "often": "in every fight",
+   "what": "Its two foot stones hit the ground after the leap and hold it there for a moment. The signal: strike now!",
+   "zh": "拴脚的 石头落地",
+   "count": 3
+  },
+  {
+   "name": "tied-dies",
+   "seconds": 1.8,
+   "often": "every minute",
+   "what": "The rope of a too light one is cut. It does not fall. It rises and is gone upwards, with something like a sigh; the stone remains lying.",
+   "zh": "拴脚的 死，飘走",
+   "count": 2
+  },
+  {
+   "name": "laden-step",
+   "seconds": 0.5,
+   "often": "once a second near one",
+   "what": "THE TOO HEAVY ONES carry plates of lead grown into their backs. One step of such a one: the ground takes it badly.",
+   "zh": "背铅的 脚步",
+   "count": 4
+  },
+  {
+   "name": "laden-windup",
+   "seconds": 1.0,
+   "often": "in every fight",
+   "what": "A too heavy one lifts its load for a blow: plates shift, something in it groans that was once a voice. The blow comes exactly at the end.",
+   "zh": "背铅的 抬手",
+   "count": 2
+  },
+  {
+   "name": "laden-blow",
+   "seconds": 0.8,
+   "often": "in every fight",
+   "what": "The blow of a too heavy one falls to the ground beside the player. Terrible weight; one is glad to stand elsewhere.",
+   "zh": "背铅的 砸下来",
+   "count": 2
+  },
+  {
+   "name": "laden-topple",
+   "seconds": 1.6,
+   "often": "every minute",
+   "what": "It missed, and its own load pulls it over: it staggers, the lead slides, exactly at 0.7 s it lies on the ground. The player's chance.",
+   "zh": "背铅的 自己带倒",
+   "count": 2
+  },
+  {
+   "name": "laden-dies",
+   "seconds": 2.2,
+   "often": "every minute",
+   "what": "A too heavy one collapses for good, plate upon plate, and is still.",
+   "zh": "背铅的 死",
+   "count": 2
+  },
+  {
+   "name": "hook-windup",
+   "seconds": 0.9,
+   "often": "in every fight",
+   "what": "THE WEIGHERS were the officials of the gate; their arms have been drawn out into long hooks. From behind the others one of them swings its hook in circles, faster and faster. One hears it before one sees it.",
+   "zh": "钩秤的 转钩子",
+   "count": 2
+  },
+  {
+   "name": "hook-throw",
+   "seconds": 0.7,
+   "often": "in every fight",
+   "what": "The hook flies past on its long arm, scraping and thin.",
+   "zh": "钩秤的 甩钩",
+   "count": 2
+  },
+  {
+   "name": "hook-caught",
+   "seconds": 0.9,
+   "often": "now and then",
+   "what": "The hook has caught the player and drags him over the ground. Fright.",
+   "zh": "被钩住拖过去"
+  },
+  {
+   "name": "hook-dies",
+   "seconds": 1.5,
+   "often": "every minute",
+   "what": "A weigher breaks down; its long iron arms fall after it, one and then the other.",
+   "zh": "钩秤的 死",
+   "count": 2
+  },
+  {
+   "name": "notice",
+   "seconds": 0.6,
+   "often": "every minute",
+   "what": "Any creature here has noticed the player: a short sound of something that was a person once and turns its head. The hair rises.",
+   "zh": "怪物发现了人",
+   "count": 4
+  },
+  {
+   "name": "gate-voice",
+   "seconds": 2.2,
+   "often": "every ten seconds in the great fight",
+   "what": "THE GREAT ONE, the gatekeeper who swallowed the weights, murmurs while he fights: the friendly mumbling of a very old man out of a mountain. No words of any language.",
+   "zh": "大怪 嘟囔",
+   "count": 4
+  },
+  {
+   "name": "gate-step",
+   "seconds": 0.9,
+   "often": "once a second in the great fight",
+   "what": "A step of the great one while he is full of lead. The hall trembles.",
+   "zh": "大怪 沉重的脚步",
+   "count": 3
+  },
+  {
+   "name": "gate-slam",
+   "seconds": 1.4,
+   "often": "every five seconds in the great fight",
+   "what": "The great one, full of lead, lets himself fall upon the place where the player just stood. The heaviest blow of the game.",
+   "zh": "大怪 压下来",
+   "count": 2
+  },
+  {
+   "name": "gate-swipe",
+   "seconds": 0.8,
+   "often": "every five seconds in the great fight",
+   "what": "His arm, thick as a tree, sweeps through the air above the ground.",
+   "zh": "大怪 横扫",
+   "count": 2
+  },
+  {
+   "name": "gate-spill",
+   "seconds": 2.4,
+   "often": "a few times in the great fight",
+   "what": "A blow opens him and a heap of lead weights rolls out over the stone floor, large ones and small ones, until the last lies still. Triumph and a new worry: now he is lighter.",
+   "zh": "大怪 滚出一堆铅",
+   "count": 3
+  },
+  {
+   "name": "gate-drift",
+   "seconds": 1.6,
+   "often": "every five seconds late in the great fight",
+   "what": "Without weight he sweeps past through the air, huge and almost soundless. The absence of his weight is what frightens now.",
+   "zh": "大怪 飘着掠过",
+   "count": 3
+  },
+  {
+   "name": "gate-dies",
+   "seconds": 5,
+   "often": "once, unforgettable",
+   "what": "The great one has lost the last weight he kept for others. He does not fall; he rises, still murmuring kindly, thinner and thinner, and is gone. What remains is a single small weight that drops exactly at 3.6 s and rolls to rest. Pity more than victory.",
+   "zh": "大怪 死"
+  }
+ ]
+}
