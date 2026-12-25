@@ -21,8 +21,8 @@
   {
    "name": "sw-wall-top",
    "triangles": 80,
-   "what": "The upper end of a wall, same borders below, height 0..4: the last 0.4 m are worn cap stones in the same calm grey, two of them gone, so that the outline against the sky is uneven (between 3.6 and 4.05).",
-   "far": "one simple closed form of at most 10 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
+   "what": "The upper end of a wall, same borders below, height 0..4: the last 0.3 m are worn cap stones in the same calm grey, lying close together as ONE almost level row over the whole length, uneven by only 3 to 8 cm; a single shallow gap, 0.8 m wide and 0.2 m deep, off the middle. At x -2 and x 2 the caps run on into the next piece at height 3.95. Never battlements, never a row of teeth.",
+   "far": "one simple closed form of at most 10 triangles, its top one level line at 3.95, the same average brightness, painted from a corner of the SAME texture; ten in a row must not make a zigzag line against the sky."
   },
   {
    "name": "sw-low",
@@ -63,7 +63,7 @@
   {
    "name": "sw-pillar",
    "triangles": 96,
-   "what": "A free standing pillar of the gate halls, 0.9 m thick at the foot, 0.75 above, height 0..4, for stacking without a visible joint. Border above and below the same outline, open there. A little darker than the walls, calm.",
+   "what": "A free standing pillar of the gate halls, 0.9 m thick, height 0..4, for stacking without a visible joint: ONE plain shaft of the same outline and tone from below to above, no foot, no collar, no band, because it stands three times on top of itself. Border above and below the same outline, open there. A little darker than the walls, calm.",
    "far": "one simple closed form of at most 12 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
   },
   {
@@ -77,6 +77,12 @@
    "triangles": 130,
    "what": "The frame of a small gateway in a wall: free opening x -1..1, height 0..3, the whole part x -2..2, y -0.36..0.36, height 0..4, lintel of one long broken stone; borders like sw-wall-mid at both ends and above.",
    "far": "one simple closed form of at most 24 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
+  },
+  {
+   "name": "sw-corner",
+   "triangles": 40,
+   "what": "A quiet pillar for the corners of walls, x -0.45..0.45, y -0.45..0.45, height 0..4, seen from all four sides, for stacking: outline and tone below and above are the same, open there, no foot, no collar, no band. Corners worn by 3 to 6 cm in two or three long soft breaks. The same wash and brightness as sw-wall-mid (average 135 to 155); on two of its sides one or two blocks show faintly. From a wall to it nothing but a small step in tone.",
+   "far": "one simple closed form of at most 8 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
   }
  ],
  "refs": [

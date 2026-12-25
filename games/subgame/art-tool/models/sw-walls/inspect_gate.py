@@ -30,8 +30,9 @@ def welded(pts,idx):
     vs,mapidx=np.unique(pts,axis=0,return_inverse=True)
     return vs,mapidx.ravel()[idx]
 
-def validate(parts):
-    rows={}
+def validate(parts,partial=False):
+    path=Path('tmp/mesh.json')
+    rows=json.loads(path.read_text()) if partial and path.exists() else {}
     for name,model in parts.items():
         pts,uv,idx=unpack(name)
         assert len(idx)<=model.limit
@@ -92,17 +93,36 @@ def mask(v,t,angle):
         buf[y:b,x:a]|=(l>=0)&(h>=0)&(l+h<=1)
     return buf
 
-def report(parts):
+def join_outline(v,t):
+    # The outer silhouette at a modular joint includes the cross-section.
+    # Measure that outline independently of how much of the hollow interior
+    # can be seen through an unjoined end. No end polygons enter the GLB.
+    faces=[]
+    for x in (-2,2):
+        rim=[]
+        for y,z in [(-.3,0),(.3,0),(.3,3.95),(-.3,3.95)]:
+            ids=np.flatnonzero(np.all(np.isclose(v,(x,y,z)),axis=1))
+            assert len(ids)
+            rim.append(ids[0])
+        faces.extend([rim[:3],rim[2:]+rim[:1]])
+    return np.vstack([t,faces])
+
+def report(parts,partial=False):
     im=pigment.read_image('tmp/ink.jpg',True)[:,:,:3]@np.array([.2126,.7152,.0722])*255.
     assert im.shape==(1024,1024)
     print('JPEG',im.min(),im.mean(),im.max(),np.mean((im>=110)&(im<=180)))
-    stats={}
+    path=Path('tmp/stats.json')
+    stats=json.loads(path.read_text()) if partial and path.exists() else {}
     for name in parts:
         if name.endswith('-far'): continue
         p,u,t=unpack(name)
         v,w,i=unpack(name+'-far')
         near=tone(p,t,u,im)
         far=tone(v,i,w,im)
+        if name=='sw-wall-top':
+            assert np.allclose(np.max(v[:,2]),3.95)
+            assert np.allclose(v[v[:,2]>3.7,2],3.95)
+            t,i=join_outline(p,t),join_outline(v,i)
         overlap=[]
         for angle in [0,15,30,45,60,75,80,82,84,85,86,87,88,89,90,91,92,93,94,95,96,98,100,105,120,135,150,165]:
             a=mask(p,t,angle)
@@ -115,12 +135,12 @@ def report(parts):
         assert abs(near[0]-far[0])<2.5
         stats[name]=[near,far,overlap]
     Path('tmp/stats.json').write_text(json.dumps(stats,indent=1))
-    notes(stats)
+    if len(stats)==13:notes(stats)
 
 def notes(stats):
     counts=json.loads(Path('tmp/mesh.json').read_text())
     lines=['# Weighing Gate · III','',
-           'All 24 GLBs embed the same 1024 × 1024 JPEG. The bottom right holds the distance trims. The single material is `set`, with unlit base colour. Each mesh is `hard`.','',
+           'All 26 GLBs embed the same 1024 × 1024 JPEG. The bottom right holds the distance trims. The single material is `set`, with unlit base colour. Each mesh is `hard`.','',
            'The two counts in each column are near / far. Shells count connected surfaces after welding coincident positions. Brightness is area-weighted sRGB luma.','',
            '| Module | Triangles | Shells | Brightness |','|---|---:|---:|---:|']
     for name,(near,far,overlap) in stats.items():
@@ -130,7 +150,7 @@ def notes(stats):
     bp=min(min(t[0][1],t[1][1]) for t in stats.values())
     lines+=['',f'Across 100,000 samples per GLB, at least {bp:.1f}% fell between 110 and 180 on each. The lowest silhouette overlap was {mn:.1f}% across 28 horizontal views. Near triangles meet 100 texels/m by area.','',
            '## Tradeoffs','',
-           'The joins stay open on both versions. A closed rectangular wall takes 12 triangles and would cap the joins. The middle walls therefore have two skins. The swinging door is closed, with the ring in shallow relief. Only the low wall and frame have a 30 cm buried skirt.','',
-           'I can still pick out the roots in a long run. The two lost capstones simplify to one dip at distance, most visible against clear sky.','',
-           'Run `node blender.mjs make.py` to rebuild. The mist, painted horizon, floor and scale figures are presentation elements only.']
+           'The joins stay open on both versions. Wall-top silhouette measurements include the end profile at each join. Looking straight through an isolated open end, the flat far cap is edge-on. The middle walls have two skins. The swinging door is closed, with the ring in shallow relief. Only the low wall and frame have a 30 cm buried skirt.','',
+           'I can still pick out the roots in a long run. Against clear sky, the 20 cm dip in the coping disappears at the switch to the level far mesh.','',
+           'Run `node blender.mjs make.py` to rebuild everything. Use `node blender.mjs make.py revise` for the pillar, corner and wall top only, then `node blender.mjs make.py sheet` for the sheet. The mist, painted horizon, floor and scale figures are presentation elements only.']
     Path('out/notes.md').write_text('\n'.join(lines)+'\n')

@@ -1,5 +1,6 @@
-"""Run using node blender.mjs make.py [paint | check | sheet | build | part name].
+"""Run using node blender.mjs make.py [revise | sheet | paint | check | build | part name].
 With no arguments, rebuild the atlas, all meshes, checks and presentation.
+revise exports and tests only the three stackable revisions with the existing JPEG.
 All dimensions are metres in Blender space. Source image coordinates start at top left.
 """
 import bpy, os, sys, time
@@ -30,18 +31,19 @@ if action in ('all','build','paint') or not Path('tmp/ink.jpg').exists():
     elapsed()
 if action!='paint':
     import stone
-    parts=stone.models()
-    if action in ('all','build','part'):
+    changed=['sw-'+k+suffix for k in ('wall-top','pillar','corner') for suffix in ('','-far')]
+    parts=stone.models(changed if action=='revise' else args[1:] if action=='part' else
+                       None if action in ('all','check','build','audit') else [])
+    if action in ('all','build','part','revise'):
         for name,part in parts.items():
-            if action!='part' or name in args:
-                part.export(name)
+            part.export(name)
         elapsed()
-    if action in ('all','check','build','audit'):
+    if action in ('all','check','build','audit','revise'):
         import inspect_gate
-        inspect_gate.validate(parts)
-        inspect_gate.report(parts)
+        inspect_gate.validate(parts,action=='revise')
+        inspect_gate.report(parts,action=='revise')
         elapsed()
-    if action in ('all','check','sheet','stage','proof','turn','review','plates'):
+    if action in ('all','check','sheet','stage','proof','turn','review','plates','revise'):
         import show
         show.render(parts,action)
         elapsed()

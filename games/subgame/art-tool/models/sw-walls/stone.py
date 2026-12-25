@@ -61,34 +61,49 @@ def top_plane(m,rims,far,steep=()):
         else:
             m.face([a,b,c,d],lambda p:uv('fsky' if far else 'sky',.5+p[0]*.25,.5+p[1]*1.66),UP)
 
-def battlement(far):
+def coping(far):
     m=Part(10 if far else 80)
-    # Two lost capstones. Both short vertical scars are part of the top skin.
-    xs=[-2,-1.53,-1.43,-1.09,-.92,-.84,.01,.115,.71,.79,1.23,1.32,2]
-    zs=[3.97,3.92,3.67,3.613,3.65,3.98,4,3.927,3.854,3.646,3.625,3.945,3.97]
-    ys=[.3,.292,.261,.285,.29,.298,.272,.296,.28,.245,.272,.296,.30]
+    # One continuous bed. The shallow saddle from x=.42 to 1.22 has
+    # worn shoulders, with the low point carried across the entire coping.
+    # x, front height, back height, front and back wear, back offset
+    profile=[
+        (-2,   3.95, 3.95,  0,    0,    0),
+        (-1.57,3.934,3.951,.021,.008, .06),
+        (-1.12,3.968,3.958,.011,.016, .02),
+        (-1.01,3.996,3.978,.031,.009, .038),
+        (-.54, 4.0,  3.985,.008,.024,-.057),
+        (-.08, 3.958,3.926,.017,.039, .065),
+        (.42,  3.95, 3.95, .013,.017, 0),
+        (.584, 3.789,3.82, .046,.026, .032),
+        (.736, 3.75, 3.75, .028,.019, .018),
+        (1.028,3.793,3.775,.015,.039, .047),
+        (1.22, 3.95, 3.95, .037,.018, 0),
+        (1.68, 3.976,3.962,.01, .027,-.036),
+        (2,    3.95, 3.95,  0,    0,   0)]
+    seat=[(-2,3.65),(-1.14,3.633),(-.92,3.666),(-.17,3.647),
+          (.436,3.657),(.768,3.622),(1.27,3.641),(2,3.65)]
     rims=[]
     for s in (-1,1):
-        top=[(x+(s>0)*[0,.03,.002,.02,-.028,.01,.02,.06,-.022,.003,-.017,.022,0][i],
-              s*ys[i],zs[i]-(s>0)*[0,.039,-.014,-.02,.028,.044,.03,.042,.048,.02,-.025,.025,0][i])
-             for i,x in enumerate(xs)]
-        foot=[(-2,.30*s,0),(2,.30*s,0)]
+        base=[(-2,.3*s,0),(2,.3*s,0)]
         if far:
-            top=[top[0],(.74,.30*s,3.616),top[-1]]
-            m.patch([foot,top],lambda p:uv('fcrown',.5+p[0]/4,int(p in foot)),look(s))
+            top=[(x,.3*s,3.95) for x in (-2,2)]
+            bed=[(x,.3*s,3.65) for x in (-2,2)]
+            for lo,hi,v,w in [(base,bed,1,.102),(bed,top,.102,0)]:
+                m.patch([lo,hi],lambda p:uv('fcrown',.5+p[0]/4,v if p in lo else w),look(s))
         else:
-            bed=[(x,s*.3,h) for x,th,h in [(-2,.30,3.575),(-1.43,.278,3.556),(-.88,.31,3.57),
-                (-.093,.289,3.588),(.32,.257,3.562),(.79,.302,3.565),(1.276,.336,3.556),(2,.30,3.575)]]
-            m.patch([foot,bed],lambda p:uv('a',.5-p[0]/4,0 if p in foot else .825),look(s))
-            for i,j,ia,ib,l,r in [(0,2,0,1,0,.16),(2,4,1,2,.31,.47),(4,6,2,3,.18,.449),
-                                  (6,9,3,5,.44,.696),(9,10,5,6,.32,.465),(10,12,6,7,.772,1)]:
-                def face(p):
-                    if p in top:q=(p[0]-top[i][0])/(top[j][0]-top[i][0])
-                    else:q=(p[0]-bed[ia][0])/(bed[ib][0]-bed[ia][0])
-                    return uv('cap',l+q*(r-l),(.06 if i in (2,9) else 0) if p in top else (.33 if i in (2,9) else 1))
-                m.patch([bed[ia:ib+1],top[i:j+1]],face,look(s))
+            top=[(x,-.3+d,h) if s<0 else (x+dx,.3-f,k) for x,h,k,d,f,dx in profile]
+            bed=[(x,.3*s,z) for x,z in seat]
+            m.patch([base,bed],lambda p:uv('a',.5-p[0]/4,0 if p in base else .825),look(s))
+            # Retain the painted glint on the lip even where the bed shows
+            # through. Compress the dark underside only on the fallen stone.
+            def cove(p):
+                x,y,z=p
+                v=.014 if p in top else .94
+                if p in bed and .6<x<1:v=.52
+                return uv('cap',.5+x*.25,v)
+            m.patch([bed,top],cove,look(s))
         rims.append(top)
-    top_plane(m,rims,far,() if far else (1,4,8,10))
+    top_plane(m,rims,far)
     return m
 
 def parapet(far):
@@ -113,33 +128,64 @@ def parapet(far):
     else:top_plane(m,rims,False)
     return m
 
-def pier(far):
-    m=Part(12 if far else 96)
+def shaft(far,corner=False):
+    # Every pair of vertical edges bounds a face or one hand-worn arris.
+    # Keep both stack rings identical, including the paint coordinates.
+    m=Part((8 if far else 40) if corner else (12 if far else 96))
+    d=.45
     if far:
-        outline=[(-.342,-.371),(.341,-.371),(.405,0),(.343,.371),(-.342,.371),(-.405,0)]
-        rings=[[(x,y,z) for x,y in outline] for z in (0,4)]
+        chains=[[(x,y,0),(x,y,4)] for x,y in
+                ([(-d,-d),(d,-d),(d,d),(-d,d)] if corner else
+                 [(-d,-d),(.34,-d),(d,-.34),(d,d),(-.34,d),(-d,.34)])]
     else:
-        rings=[]
-        for z,d,r in [(0,.45,.127),(.287,.439,.112),(.77,.419,.093),(.856,.376,.076),
-                      (2.09,.375,.114),(3.68,.375,.073),(4,.45,.127)]:
-            line=[]
-            for i,(x,y) in enumerate([(-d+r,-d),(d-r,-d),(d,-d+r),(d,d-r),(d-r,d),(-d+r,d),(-d,d-r),(-d,-d+r)]):
-                h=z
-                if z not in (0,4):
-                    h+=[.009,-.025,-.004,.035,.014,-.013,-.003,.024][i]
-                    x*=1+.025*sin(i*4+z)
-                    y*=1+.026*cos(i*5+z*3)
-                line.append((x,y,h))
-            rings.append(line)
-    for a,b in zip(rings,rings[1:]):
-        for i,p in enumerate(a):
-            j=(i+1)%len(a)
-            n=(p[0]+a[j][0],p[1]+a[j][1],0)
-            x,y=([(0,.78),(.16,.91),(.76,1),(.96,.18),(.8,.04),(.23,0)] if far else
-                [(.12,.743),(.75,.98),(.3,.999),(.97,.735),(.87,.186),(.21,.015),(.78,.115),(.208,.006)])[i]
-            def tex(v):
-                return uv('fpost' if far else 'post',x if v in (a[i],b[i]) else y,1-v[2]/4)
-            m.face([p,a[j],b[j],b[i]],tex,n)
+        # The corner is a softer cut of the wall stone. Stagger the wear
+        # on opposing sides of each bevel, without disturbing the flats.
+        cuts=[(.039,[(1.24,.058),(2.82,.032)]),(.048,[(2.42,.033)]),
+              (.041,[(1.52,.031),(3.14,.058)]),(.053,[(1.86,.033)]),
+              (.038,[(.81,.056),(2.34,.031)]),(.034,[(1.45,.058)]),
+              (.043,[(1.75,.053),(2.27,.059)]),(.055,[(2.87,.032)])]
+        chains=[]
+        for i,(r,wear) in enumerate(cuts):
+            if not corner:
+                r=[.058,.11,.11,.064,.058,.11,.11,.064][i]
+                wear=[]
+            def xy(a):
+                return [(-d+a,-d),(d-a,-d),(d,-d+a),(d,d-a),
+                        (d-a,d),(-d+a,d),(-d,d-a),(-d,-d+a)][i]
+            chains.append([(*xy(a),z) for z,a in [(0,r),*wear,(4,r)]])
+    # Quiet lengths of wash. Two fragments of masonry continue into
+    # plain stone on the returns. Both ends sample the matched selvage.
+    corners=[('a',.098,.313),('b',.647,.681),('b',.357,.128),('a',.19,.154),
+             ('b',.984,.765),('b',.716,.68),('a',.691,.927),('a',.159,.202)]
+    for i,left in enumerate(chains):
+        right=chains[(i+1)%len(chains)]
+        j=([0,2,4,6] if corner else [0,1,2,4,5,6])[i] if far else i
+        def tex(p):
+            a=p in left
+            t=p[2]*.25
+            if corner:
+                key,u,v=corners[j]
+                return uv(('f' if far else '')+key,u if a else v,1-t)
+            # Turn a quiet length of wall glaze across the front of the shaft.
+            # Never cross the horizontal marks of the old foot. The broad
+            # planes run all the way through, with shade on opposing cuts.
+            key,l,r,hi,lo={
+                0:('a',.417,.599,0,1),
+                1:('post',.70732,.91057,0,.61827),
+                2:('a',.682,.49,0,1),
+                3:('post',.78862,1,.59251,0),
+                4:('a',.276,.468,1,0),
+                5:('post',.91057,.70732,.61827,0),
+                6:('b',.525,.316,1,0),
+                7:('post',1,.78862,0,.59251)
+            }[j]
+            if far and key=='post':
+                l,r,hi,lo=(.69565,.82609,0,.31148) if j==1 else (.82609,.69565,.31148,0)
+            key=('f' if far else '')+key
+            if j==0:return uv(key,1-t,l if a else r)
+            return uv(key,l if a else r,lo if t==0 else hi)
+        mid=[left[0][k]+right[0][k] for k in range(2)]
+        m.patch([left,right],tex,(*mid,0))
     return m
 
 def leaf(far):
@@ -235,14 +281,15 @@ def gate(far):
             (0,0,1,1) if far else (.012,.63,.59,.999))
     return m
 
-def models():
+def models(only=None):
     from terrain import bank,elbow,brink
     result={}
     for k,fn in [('wall-mid-a',lambda f:mid(False,f)),('wall-mid-b',lambda f:mid(True,f)),
-                 ('wall-top',battlement),('low',parapet),
+                 ('wall-top',coping),('low',parapet),
                  ('cliff',lambda f:bank(False,f)),('cliff-top',lambda f:brink(False,f)),
                  ('cliff-corner',elbow),('earth',lambda f:bank(True,f)),('earth-top',lambda f:brink(True,f)),
-                 ('pillar',pier),('door',leaf),('frame',gate)]:
+                 ('pillar',shaft),('door',leaf),('frame',gate),('corner',lambda f:shaft(f,True))]:
         for far in [False,True]:
-            result['sw-'+k+('-far' if far else '')]=fn(far)
+            name='sw-'+k+('-far' if far else '')
+            if only is None or name in only:result[name]=fn(far)
     return result

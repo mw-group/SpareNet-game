@@ -96,7 +96,7 @@ def snap(file,w,h,samples=2):
     scene.render.filepath=str(Path(file).resolve())
     bpy.ops.render.render(write_still=True)
 def proofs():
-    for k,names in enumerate([['wall-mid-a','wall-mid-b','wall-top','low'],['frame','door','pillar'],['cliff','cliff-top','earth','earth-top','cliff-corner']]):
+    for k,names in enumerate([['wall-mid-a','wall-mid-b','wall-top','low'],['frame','door','pillar','corner'],['cliff','cliff-top','earth','earth-top','cliff-corner']]):
         clear()
         W=2000
         H=515*len(names)
@@ -111,10 +111,18 @@ library={}
 def render(parts,action):
     global ink
     ink=painted()[0]
+    if action=='revise':
+        revised_views()
+        repetitions()
     if action in ('proof','turn','check','all'):
         proofs()
         distant_studies()
     if action in ('plates','all','sheet'):
+        runs=Path('tmp/runs.png')
+        if action!='sheet' or not runs.exists() or any(
+            Path('out/sw-'+k+ext+'.glb').stat().st_mtime > runs.stat().st_mtime
+            for k in ('pillar','corner','wall-top') for ext in ('','-far')):
+            repetitions()
         for far in (0,1):catalogue(far)
     if action in ('stage','sheet','all','check','review'):
         for pit in (False,True):
@@ -245,7 +253,7 @@ def wall_run():
             place('wall-top' if k=='t' else 'wall-mid-'+k,-10+i*4,0,z*4,180*turn)
     for end in (-1,1):
         for z in (0,4,8):
-            place('pillar',12*end,-.153,z)
+            place('corner',12*end,-.153,z)
             place('wall-top' if z==8 else 'wall-mid-b',end*12,2,z,90)
     for i in range(4):
         x=14+i*4
@@ -305,8 +313,8 @@ def label(text,x,y,size,mat):
     return spawn(text,data,(x,y,300))
 def catalogue(far):
     clear()
-    names=['wall-mid-a','wall-mid-b','wall-top','low','frame','door','cliff','cliff-top','earth','earth-top','cliff-corner','pillar']
-    if far:names=['wall-mid-a','wall-mid-b','wall-top','low','frame','door','cliff','cliff-top','cliff-corner','earth','earth-top','pillar']
+    names=['wall-mid-a','wall-mid-b','wall-top','low','frame','door','cliff','cliff-top','earth','earth-top','cliff-corner','pillar','corner']
+    if far:names=['wall-mid-a','wall-mid-b','wall-top','low','frame','door','cliff','cliff-top','cliff-corner','earth','earth-top','pillar','corner']
     cols=3 if far else 2
     w=1600
     step=298 if far else 429
@@ -316,13 +324,15 @@ def catalogue(far):
     caption=paper('lampblack',(51,45,40))
     rule=paper('rule',(136,127,112))
     for i,k in enumerate(names):
-        cx=(i%cols+.5-cols/2)*w/cols
-        cy=h/2-16-(i//cols+.5)*step
+        row=min(i//cols,12//cols-1)
+        count=cols+int(row==12//cols-1)
+        cx=(i-row*cols+.5-count/2)*w/count
+        cy=h/2-16-(row+.5)*step
         name='sw-'+k+('-far' if far else '')
         # A second oblique on parts open to the mountain, looking in along the face.
         angles=[(0,0),(155,11)]
         if k=='door':angles=[(-18,5),(139,13)]
-        if k=='pillar':angles=[(-24,7),(143,15)]
+        if k in ('pillar','corner'):angles=[(-24,7),(143,15)]
         if k=='low':angles=[(-10,17),(155,30)]
         if k in ('cliff-top','earth-top'):angles=[(-14,8),(39,27)]
         if k in ('cliff','earth'):angles=[(-6,3),(41,14)]
@@ -331,7 +341,8 @@ def catalogue(far):
         if k=='frame':angles=[(-5,3),(151,9)]
         if k in ('wall-mid-a','wall-mid-b'):angles=[(0,0),(161,8)]
         gap=126 if far else 190
-        if k in ('pillar','cliff-corner','door'):gap=81 if far else 128
+        if k in ('pillar','corner','cliff-corner','door'):gap=81 if far else 112
+        if count==4:gap=min(gap,94)
         for j,(ang,t) in enumerate(angles):
             study(name,cx+(-1 if not j else 1)*gap,cy+17,(gap*1.89,step-76),ang,t)
         y=cy-step/2+24
@@ -339,12 +350,12 @@ def catalogue(far):
         bpy.context.view_layer.update()
         for sign in (-1,1):
             a=cx+sign*(obj.dimensions.x*.5+19)
-            b=cx+sign*(w/cols*.5-31)
+            b=cx+sign*(w/count*.5-25)
             polygon('rule',[(a,y-.5,250),(a,y+.5,250),(b,y+.5,250),(b,y-.5,250)],rule)
     snap('tmp/'+['near','far'][far]+'.png',w,h,8)
 def assemble():
     segments=[]
-    for key in ('wall','pit','near','far'):
+    for key in ('wall','pit','runs','near','far'):
         if segments:segments.append(np.full((2,1600,3),.119,np.float32))
         segments.append(linear(read_image('tmp/'+key+'.png',True)[:,:,:3]))
     write_image('out/sheet.png',np.vstack(segments))
@@ -359,10 +370,68 @@ def distant_studies():
     eye=spawn('eye',cam,(0,0,0))
     eye.rotation_euler.x=pi/2
     scene.camera=eye
-    names=['wall-mid-a','wall-mid-b','wall-top','low','cliff','cliff-top','cliff-corner','earth','earth-top','pillar','door','frame']
+    names=['wall-mid-a','wall-mid-b','wall-top','low','cliff','cliff-top','cliff-corner','earth','earth-top','pillar','door','frame','corner']
     for r,d in enumerate((50,50,120)):
         for j,k in enumerate(names):
-            x=(j-5.5)*d*.105
+            x=(j-6)*d*.097
             h=1.1 if k=='low' else 3 if k in ('door','cliff-top') else 2.5 if k=='earth-top' else 4
             place(k+('-far' if r else ''),x-(.5 if k=='door' else 0),d,(1-r)*.095*d-h/2,-33 if k=='cliff-corner' else 0)
     snap('tmp/range.png',1600,352,8)
+
+def revised_views():
+    clear()
+    orth(1800,1520)
+    bg((227,221,209))
+    for k,angle in enumerate([0,-40,90,180,-138,-90]):
+        for j,name in enumerate(['pillar','corner']):
+            study('sw-'+name,-830+151*k,507-j*511,(143,482),angle,0)
+            study('sw-'+name+'-far',79+151*k,507-j*511,(143,482),angle,0)
+    for x,yaw,tilt,width in [(-657,0,0,475),(-166,180,0,475),(330,-24,24,467),(612,90,1,81),(773,0,73,242)]:
+        study('sw-wall-top',x,-508,(width,470),yaw,tilt)
+    snap('tmp/revised.png',1800,1520,4)
+    clear()
+    bg((226,221,212))
+    cam=bpy.data.cameras.new('50 metres')
+    cam.lens=28
+    eye=spawn('eye',cam,(0,0,0))
+    eye.rotation_euler.x=pi/2
+    scene.camera=eye
+    for r,d in enumerate((50,50,120)):
+        for j in range(10):
+            place('wall-top'+('-far' if r else ''),4*j-18,d,(1-r)*.1*d-2)
+        for j in (-1,1):
+            for k in (22,25,28):
+                place(('pillar' if j<0 else 'corner')+('-far' if r else ''),j*k,d,
+                      (1-r)*.1*d-2,(k-22)*15)
+    snap('tmp/revised-range.png',1600,372,6)
+
+def repetitions():
+    # Elevations from the exported files. Match scale within each comparison.
+    clear()
+    orth(1600,1300)
+    bg((228,223,213))
+    caption=paper('lampblack',(51,45,40))
+    rule=paper('rule',(136,127,112))
+    def note(body,x,y,half):
+        ob=label(body,x,y,24,caption)
+        bpy.context.view_layer.update()
+        for sign in (-1,1):
+            a=x+sign*(ob.dimensions.x*.5+16)
+            b=x+sign*half
+            polygon('rule',[(a,y-.5,250),(a,y+.5,250),(b,y+.5,250),(b,y-.5,250)],rule)
+    for j,k in enumerate(['pillar','pillar-far','corner','corner-far']):
+        cx=-600+400*j
+        for a,yaw in enumerate((0,-38)):
+            for h in range(3):
+                study('sw-'+k,cx+156*a-78,486-h*240,(145,240),yaw,0)
+        note('sw-'+k+'   /   3x',cx,-156,169)
+    for r in range(2):
+        name='sw-wall-top'+('-far' if r else '')
+        # A common 37.5 pixels/m on both rows, with a shared baseline.
+        for i in range(10):
+            obj=piece(name)
+            obj.rotation_euler.x=-pi/2
+            obj.scale=(37.5,)*3
+            obj.location=(150*(i-4.5),-367-r*233,0)
+        note(name+'   /   10x',0,-394-r*233,751)
+    snap('tmp/runs.png',1600,1300,8)
