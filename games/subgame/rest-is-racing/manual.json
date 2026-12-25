@@ -1,0 +1,92 @@
+{
+ "en": {
+  "goal": "Bring eight sled dogs home inside the time. They run by themselves; you decide when they stop, how long they sleep and who leads.",
+  "steps": [
+   "Look at the strip: high means hard snow, fast and easy. It is hardest at four in the morning and softest at four in the afternoon; weather changes it.",
+   "Let them run, and tap Camp before they are worn out.",
+   "In camp: soup for everybody, ice out of a paw, a fresh dog to the front.",
+   "Choose how many hours to sleep. The second, third and fourth give the most.",
+   "Spend prize money on a lighter sled, booties and straw."
+  ],
+  "controls": [
+   {
+    "input": "Touch or mouse",
+    "does": "Tap Camp to stop, slide over the dogs for soup, drag a dog to the front, drag the white part of the strip"
+   },
+   {
+    "input": "Keyboard",
+    "does": "Enter camps or sleeps, left and right choose a dog, up makes it lead, Space gives soup or calls a dog, Q and E change the hours, F runs faster, Esc stops"
+   },
+   {
+    "input": "Gamepad",
+    "does": "A camps or sleeps, stick chooses, Y leads, X soup or call, LB and RB hours, RT faster, B stops"
+   }
+  ],
+  "tips": [
+   "The line below a dog is its strength. Below about sixty the whole team slows down.",
+   "The leader tires fastest. Change it at every camp.",
+   "Dogs sleep better in the woods and in the sun.",
+   "If a dog sits down, everybody rests four hours."
+  ]
+ },
+ "ja": {
+  "goal": "八ぴきのそり犬を、時間内にゴールへ。走るのは犬、いつ止めて、何時間寝て、だれを先頭にするかを決めるのがあなた。",
+  "steps": [
+   "下の帯を見る。高いところは雪がかたく、速くて楽。朝四時がいちばんかたく、午後四時がいちばんゆるい。天気でも変わる。",
+   "走らせて、疲れきる前に「野営」。",
+   "野営では、みんなにスープ、足の氷を取って、元気な犬を先頭に。",
+   "寝る時間を決める。二、三、四時間目がいちばん回復する。",
+   "賞金で、軽いそり、犬のくつ、干し草を買う。"
+  ],
+  "controls": [
+   {
+    "input": "タッチ・マウス",
+    "does": "「野営」で止まる。犬をなぞってスープ、犬を前へ引っぱって先頭に、帯の白いところを引いて時間を決める"
+   },
+   {
+    "input": "キーボード",
+    "does": "Enterで野営・おやすみ、←→で犬をえらぶ、↑で先頭に、スペースでスープ・呼ぶ、QとEで時間、Fで早送り、Escで休む"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "Aで野営・おやすみ、スティックでえらぶ、Yで先頭、Xでスープ・呼ぶ、LB・RBで時間、RTで早送り、Bで休む"
+   }
+  ],
+  "tips": [
+   "犬の下の線が元気。六割をわると、全体がおそくなる。",
+   "先頭がいちばん早く疲れる。野営のたびにかえる。",
+   "森の中と日なたでは、よく眠れる。",
+   "一ぴきでも座ったら、みんなで四時間休む。"
+  ]
+ },
+ "zh": {
+  "goal": "带八只雪橇狗在限时里跑到终点。狗自己会跑，你决定什么时候停、睡几个钟头、谁领头。",
+  "steps": [
+   "看底下的带子：高的地方雪硬，跑得快又省力。凌晨四点最硬，下午四点最软，天气也会变。",
+   "让它们跑，没累垮之前点“扎营”。",
+   "营地里：每只喂汤，把脚里的冰弄掉，换一只有劲的到最前面。",
+   "定好睡几个钟头，第二、三、四个钟头恢复最快。",
+   "奖金换轻雪橇、脚套和干草。"
+  ],
+  "controls": [
+   {
+    "input": "触屏、鼠标",
+    "does": "点“扎营”停下，手指划过狗喂汤，把狗拖到最前面领头，拖带子上白色的一段定钟头"
+   },
+   {
+    "input": "键盘",
+    "does": "回车扎营或睡觉，左右选狗，上键让它领头，空格喂汤或叫狗，Q、E 改钟头，F 快进，Esc 停一停"
+   },
+   {
+    "input": "手柄",
+    "does": "A 扎营或睡觉，摇杆选狗，Y 领头，X 喂汤或叫狗，LB、RB 改钟头，RT 快进，B 停一停"
+   }
+  ],
+  "tips": [
+   "狗底下那条线是精神，低于六成全队变慢。",
+   "领头的累得最快，每次扎营都换一换。",
+   "林子里和太阳底下睡得更香。",
+   "有一只坐下，全队就要歇四个钟头。"
+  ]
+ }
+}

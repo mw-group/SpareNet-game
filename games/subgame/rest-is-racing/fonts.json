@@ -1,0 +1,31 @@
+{
+ "title-zh": {
+  "from": "notoserifsc",
+  "to": "fonts/title-zh.ttf",
+  "weight": 300
+ },
+ "title-ja": {
+  "from": "kaiseitokumin",
+  "to": "fonts/title-ja.ttf"
+ },
+ "title-en": {
+  "from": "notoserifsc",
+  "to": "fonts/title-en.ttf",
+  "weight": 300
+ },
+ "text-zh": {
+  "from": "notosanssc",
+  "to": "fonts/text-zh.ttf",
+  "weight": 500
+ },
+ "text-ja": {
+  "from": "notosansjp",
+  "to": "fonts/text-ja.ttf",
+  "weight": 500
+ },
+ "text-en": {
+  "from": "notosanssc",
+  "to": "fonts/text-en.ttf",
+  "weight": 500
+ }
+}
