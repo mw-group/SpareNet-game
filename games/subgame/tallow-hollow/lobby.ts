@@ -1,5 +1,5 @@
 // The Last Night of Tallow Hollow, the way to a friend: a room of one's own or the code of a friend's room, and the
-// room itself, in which the host chooses how dark the night is and where it begins.
+// room itself, in which the host chooses where the night begins.
 
 import type { Actor, Ctx, SceneDef } from '../../../engine/api/core';
 import { net, type NetError, type Room } from '../../../engine/api/net';
@@ -8,7 +8,6 @@ import { CREAM, GOLD, PALE, RED } from './look';
 import { LATER } from './models';
 import { AREAS } from './maps';
 import type { Night } from './pair';
-import type { Level } from './rules';
 
 /** What a code is made of. */
 const KEYS = ['ABCDEFGH', 'JKMNPQRS', 'TUVWXYZ2', '3456789'];
@@ -66,7 +65,7 @@ export function lobbyScene(): SceneDef {
       /** Both sit down; the host begins the night. */
       const wait = (room: Room): void => {
         let there = room.peers.length, from = Math.min(AREAS.length - 1, ctx.save.get('pairArea', 0)), begun = false;
-        const go = (level: number) => (): void => { if (begun) return; begun = true; room.start({ area: AREAS[from].id, level: level as Level, tally: { time: 0, kills: 0, deaths: 0 } } satisfies Night); };
+        const go = (): void => { if (begun) return; begun = true; room.start({ area: AREAS[from].id, tally: { time: 0, kills: 0, deaths: 0 } } satisfies Night); };
         const draw = (): void => {
           const both = room.peers.length > 1, host = room.me.host, q = plate(860, 580, s.say('code') + '  ' + room.code);
           [0, 1].forEach((i) => {
@@ -74,9 +73,9 @@ export function lobbyScene(): SceneDef {
             q.sign(x, 118, who ? s.say(who.me ? 'you' : 'friend') : '…', 34, who ? (who.here ? CREAM : PALE) : PALE);
           });
           q.text(0, 118, '+', 34, GOLD);
-          q.text(0, 60, s.say(both ? (host ? 'chooseNight' : 'hostStarts') : 'share'), 25, both ? CREAM : GOLD, 700);
+          q.text(0, 60, s.say(both ? (host ? 'bothHere' : 'hostStarts') : 'share'), 25, both ? CREAM : GOLD, 700);
           if (both && host) {
-            (['easy', 'normal', 'hard'] as const).forEach((name, i) => q.button(-252 + i * 252, -30, 236, 88, s.say(name), i === 1 ? 'red' : i ? 'gold' : 'blue', name, go(i)));
+            q.button(0, -30, 400, 88, s.say('begin'), 'red', 'begin', go);
             const reached = Math.min(AREAS.length - 1, ctx.save.get('pairArea', 0));
             if (reached > 0) q.button(0, -128, 520, 72, s.say('startAt', s.say(AREAS[from].id)), 'blue', 'area', () => { from = (from + 1) % (reached + 1); due = draw; });
           }

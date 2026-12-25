@@ -13,14 +13,14 @@ import { CREAM, INK, PALE, W } from './look';
 import { AREAS, areaOf } from './maps';
 import { settings } from './menu';
 import type { Tally } from './play';
-import { alive, still, World, type Event, type Level, type Player } from './rules';
+import { alive, LEVEL, settled, still, World, type Event, type Player } from './rules';
 import { View } from './scene';
 import { Ears } from './sounds';
 import { begin, crowd, Together, type Kept } from './together';
 import { NOTES } from './words';
 
 /** What the host starts a round with. */
-export interface Night { area: string; level: Level; tally: Tally }
+export interface Night { area: string; tally: Tally }
 const STEP = 1 / 60;
 
 export function pairScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx: Ctx, dt: number): void } {
@@ -83,7 +83,7 @@ export function pairScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
     ctx.platform.event('level_end', { won: won, area: world.area.id, level: world.s.level, players: 2, time: Math.round(t.time) });
     ctx.save.set('pair', null);
     if (!won) {
-      const next: Night = { area: AREAS[i + 1].id, level: world.s.level, tally: t };
+      const next: Night = { area: AREAS[i + 1].id, tally: t };
       // What one carries stays with this machine; the health of somebody who lay is made good by `begin`.
       ctx.save.set('pairKit', world.s.player);
       ctx.save.set('pairArea', Math.max(ctx.save.get('pairArea', 0), i + 1));
@@ -117,8 +117,9 @@ export function pairScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
       if (!round && !data) { ctx.goto('lobby'); return; }
       night = (round?.data ?? data) as Night;
       const area = crowd(areaOf(night.area)), was = ctx.save.get<Kept | null>('pair', null), kept = round && was?.at === round.at ? was : null;
+      if (kept) { settled(kept.state); settled(kept.mark); }
       s = new Screen(ctx);
-      world = new World(area, kept?.state ?? begin(area, night.level, room?.me.seat ?? 0, night.area === 'town' ? undefined : ctx.save.get<Player | null>('pairKit', null) ?? undefined), () => ctx.random.next());
+      world = new World(area, kept?.state ?? begin(area, LEVEL, room?.me.seat ?? 0, night.area === 'town' ? undefined : ctx.save.get<Player | null>('pairKit', null) ?? undefined), () => ctx.random.next());
       two = new Together(world, round ? room : null, round?.at ?? 0, kept);
       hands = new Hands(ctx, world, prefsOf(ctx));
       ears = new Ears(ctx, world);
@@ -131,7 +132,7 @@ export function pairScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
       if (room && round) {
         room.onFinish((d) => { const n = d as Night; if (n?.area && room!.me.host) room!.start(n); });
         room.onStart(() => ctx.goto('pair'));
-        room.onHost(() => { if (mode === 'over' && !world.s.over && room!.me.host && room!.phase === 'playing') room!.finish({ area: AREAS[AREAS.findIndex((a) => a.id === night.area) + 1].id, level: night.level, tally: total() } satisfies Night); });
+        room.onHost(() => { if (mode === 'over' && !world.s.over && room!.me.host && room!.phase === 'playing') room!.finish({ area: AREAS[AREAS.findIndex((a) => a.id === night.area) + 1].id, tally: total() } satisfies Night); });
         room.onGone(() => { company.left = true; hud.tell(s.say('friendLeft'), 4); });
         room.onLine((l) => { if (l !== 'back') hud.tell(s.say(l === 'lost' ? 'lineLost' : 'lineDown'), 4); });
         store(ctx);
@@ -141,7 +142,7 @@ export function pairScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
       const title = (sign = s.sign(0, 185, s.say(area.id), 60, CREAM, L.hud + 3));
       void s.run(1, (k) => { title.alpha = 1 - k; }, 2.6).then(() => { if (title.alive) title.kill(); });
       ctx.input.capture(true);
-      if (!kept) ctx.platform.event('level_start', { area: area.id, level: night.level, players: 2 });
+      if (!kept) ctx.platform.event('level_start', { area: area.id, level: LEVEL, players: 2 });
       rest = 0; saving = 0; bossOn = false; wasCaught = false; panel = null; hidden = null; shots = 0; walked = 0; there = false;
       start();
       view.update(0, false, false);

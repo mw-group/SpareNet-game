@@ -113,8 +113,17 @@ export interface Pact { readonly lead: boolean; ask(deed: Deed): void; act(a: Ac
 export interface Wish { x: number; z: number; run: boolean; fire: boolean; /** The button went down now. */ pull: boolean; reload: boolean; use: boolean; gun?: Gun; /** Degrees to turn. */ yaw: number; pitch: number }
 export const still = (): Wish => ({ x: 0, z: 0, run: false, fire: false, pull: false, reload: false, use: false, yaw: 0, pitch: 0 });
 
-/** How the three levels differ: harm to the player, strength of the dead, ammunition found. */
+/** What a level does: harm to the player, strength of the dead, ammunition found. Everybody plays `LEVEL`; the others are for check-areas.mjs. */
 export const LEVELS: { harm: number; foe: number; ammo: number }[] = [{ harm: 0.5, foe: 0.75, ammo: 1.5 }, { harm: 1, foe: 1, ammo: 1 }, { harm: 1.4, foe: 1.15, ammo: 1 }];
+export const LEVEL: Level = 1;
+/** A night kept from the time when one could choose goes on at the one level there is, the dead as hurt as they were. */
+export function settled(s: State): State {
+  if (s.level === LEVEL) return s;
+  const k = LEVELS[LEVEL].foe / LEVELS[s.level].foe;
+  for (const f of s.foes) { f.hp *= k; f.wax *= k; }
+  s.level = LEVEL;
+  return s;
+}
 
 const RAD = Math.PI / 180;
 const clamp = (v: number, a: number, b: number): number => Math.max(a, Math.min(b, v));

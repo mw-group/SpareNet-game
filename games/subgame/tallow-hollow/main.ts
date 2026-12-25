@@ -29,13 +29,12 @@ import { defineGame, type Ctx } from '../../../engine/api/core';
 import { net } from '../../../engine/api/net';
 import * as E from './effects';
 import { L, Panel, Screen } from './kit';
-import { CREAM, GOLD, H, IMAGES, PALE, W } from './look';
+import { CREAM, GOLD, H, IMAGES, W } from './look';
 import { lobbyScene } from './lobby';
 import { settings } from './menu';
 import { FILES, LATER } from './models';
 import { pairScene } from './pair';
 import { playScene, type PlayData, type Saved } from './play';
-import type { Level } from './rules';
 import { MUSIC, SOUNDS } from './sounds';
 
 function titleScene(ctx: Ctx, from?: unknown): void {
@@ -57,20 +56,9 @@ function titleScene(ctx: Ctx, from?: unknown): void {
   let y = saved ? 34 : 14;
   const add = (label: string, kind: 'red' | 'gold' | 'blue', tag: string, fn: () => void): void => { s.button(x, y, 360, saved ? 80 : 88, label, kind, tag, L.hud, free(fn)); y -= saved ? 90 : 100; };
   if (saved) add(s.say('resume'), 'red', 'resume', () => ctx.goto('play', { saved: saved.state, tally: saved.tally } satisfies PlayData));
-  add(s.say('start'), saved ? 'gold' : 'red', 'start', () => { open = levels(s, () => { open = null; }); });
+  add(s.say('start'), saved ? 'gold' : 'red', 'start', () => ctx.goto('play', { area: 'town' } satisfies PlayData));
   add(s.say('two'), 'gold', 'two', () => ctx.goto('lobby'));
   add(s.say('settings'), 'blue', 'settings', () => { open = settings(s, () => { open = null; }); });
-}
-
-function levels(s: Screen, done: () => void): Panel {
-  const p = new Panel(s, 840, 560, s.say('choose'));
-  (['easy', 'normal', 'hard'] as const).forEach((name, i) => {
-    const y = 108 - i * 104;
-    p.button(-244, y, 260, 84, s.say(name), i === 1 ? 'red' : i ? 'gold' : 'blue', name, () => s.ctx.goto('play', { area: 'town', level: i as Level } satisfies PlayData));
-    p.left(-90, y, s.say(name + 'Text'), s.lang === 'en' ? 25 : 26, PALE, 490);
-  });
-  p.button(0, -206, 240, 72, s.say('back'), 'blue', 'back', () => { p.close(); done(); });
-  return p;
 }
 
 export default defineGame({

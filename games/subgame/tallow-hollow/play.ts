@@ -9,12 +9,12 @@ import { CREAM, INK, PALE, W } from './look';
 import { LATER } from './models';
 import { AREAS, areaOf } from './maps';
 import { settings } from './menu';
-import { alive, fresh, World, type Event, type Level, type State } from './rules';
+import { alive, fresh, LEVEL, settled, World, type Event, type State } from './rules';
 import { View } from './scene';
 import { Ears } from './sounds';
 import { NOTES } from './words';
 
-export interface PlayData { area?: string; level?: Level; from?: State['player']; saved?: State; tally?: Tally }
+export interface PlayData { area?: string; from?: State['player']; saved?: State; tally?: Tally }
 /** What is counted over all areas. */
 export interface Tally { time: number; kills: number; deaths: number }
 export interface Saved { state: State; tally: Tally }
@@ -88,7 +88,7 @@ export function playScene(): SceneDef {
       const shade = s.box(0, 0, W, 720, '#07050d', L.panel + 5);
       shade.alpha = 0;
       ctx.audio.play('goal', { volume: 0.6 });
-      void s.run(0.9, (k) => { shade.alpha = k; }).then(async () => { await ctx.platform.ads.break(); ctx.goto('play', { area: next.id, level: world.s.level, from: world.s.player, tally: t } satisfies PlayData); });
+      void s.run(0.9, (k) => { shade.alpha = k; }).then(async () => { await ctx.platform.ads.break(); ctx.goto('play', { area: next.id, from: world.s.player, tally: t } satisfies PlayData); });
       return;
     }
     const won = over === 'won';
@@ -121,7 +121,7 @@ export function playScene(): SceneDef {
       ready = true;
       const d = (data ?? {}) as PlayData, area = areaOf(d.saved?.area ?? d.area ?? 'town');
       s = new Screen(ctx);
-      const state = d.saved ?? fresh(area, d.level ?? 1, d.from);
+      const state = d.saved ? settled(d.saved) : fresh(area, LEVEL, d.from);
       tally = d.tally ?? { time: 0, kills: 0, deaths: 0 };
       world = new World(area, state, () => ctx.random.next());
       hands = new Hands(ctx, world, prefsOf(ctx));
