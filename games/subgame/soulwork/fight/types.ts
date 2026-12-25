@@ -139,7 +139,7 @@ export interface Sort {
 export interface Act { time: number; /** From then on: roll, next blow, guard, walking. */ roll?: number; next?: number; block?: number; walk?: number }
 /** Numbers that hold for everybody: content/blows.ts. */
 export interface Common {
-  acts: Record<'hurt' | 'hurt-big' | 'down' | 'rise' | 'guard-hit' | 'guard-broken' | 'bounce' | 'clang' | 'drink' | 'kill' | 'killed' | 'backstab' | 'stabbed' | 'backstep' | 'roll' | 'hard-landing' | 'caught', Act>;
+  acts: Record<'hurt' | 'hurt-big' | 'down' | 'rise' | 'guard-hit' | 'guard-broken' | 'bounce' | 'clang' | 'drink' | 'kill' | 'killed' | 'backstab' | 'stabbed' | 'backstep' | 'roll' | 'hard-landing' | 'caught' | 'toss', Act>;
   grades: Record<Load, Grade>;
   speed: { walk: number; jog: number; run: number; guard: number; drink: number };
   cost: { roll: number; backstep: number; run: number; parry: number };
@@ -152,7 +152,16 @@ export interface Common {
   /** The moment of an execution, of a stab and of the drink that counts. */
   bite: { kill: number; backstab: number }; gulp: number;
   open: number;
+  /** A small thing thrown: when it leaves the hand, metres it goes without an aim, metres a second, damage. */
+  toss: { at: number; far: number; speed: number; damage: number };
 }
+
+/** Wished besides the rest of Wish: throw this thing (only when there is one in the bag), towards this spot if nobody is kept in view. */
+export interface Toss { toss?: string; aim?: { x: number; y: number; z: number } | null }
+/** Something in the air: where it is, where it was a step ago, and how fast it goes. */
+export interface Shot { id: number; what: string; x: number; y: number; z: number; was: { x: number; y: number; z: number }; vx: number; vy: number; vz: number; t: number }
+/** Where it came down, and whom it struck. */
+export interface Drop { what: string; at: { x: number; y: number; z: number }; who: Body | null }
 
 /** What the fight remembers about a body between two steps. Nobody else reads it. */
 export interface Mind {
@@ -166,7 +175,7 @@ export interface Mind {
   touched: Set<string>;
   /** Seconds the guard is up, seconds it was down before, and whether it may turn a blow aside. */
   up: number; off: number; fresh: boolean;
-  want: '' | 'light' | 'heavy' | 'roll' | 'drink'; wantT: number; holding: boolean;
+  want: '' | 'light' | 'heavy' | 'roll' | 'drink' | 'toss'; wantT: number; holding: boolean;
   /** Direction of a roll, and whether it is a step back. */
   dx: number; dz: number;
   /** How far it is still pushed, and which way. */
@@ -180,6 +189,8 @@ export interface Mind {
   pair: Body | null;
   /** A foe: where it is carrying the hero to. */
   door: { x: number; z: number } | null;
+  /** What he throws and where to; what is in the air; the number of the next one. */
+  toss: string; aim: { x: number; y: number; z: number } | null; shots: Shot[]; shot: number;
   /** How often it was interrupted in a row. */
   row: number;
 }

@@ -9,7 +9,7 @@ const common: Common = {
     hurt: { time: 0.5, roll: 0.34, block: 0.38 }, 'hurt-big': { time: 0.9, roll: 0.72, block: 0.76 }, down: { time: 1.1 }, rise: { time: 0.8, roll: 0.62, block: 0.7 },
     'guard-hit': { time: 0.35, roll: 0.16, next: 0.2, walk: 0.24 }, 'guard-broken': { time: 1.6 }, bounce: { time: 0.62, roll: 0.5, block: 0.5 }, clang: { time: 0.58, roll: 0.42, block: 0.44 },
     drink: { time: 1.1, roll: 0.95 }, kill: { time: 1.6 }, killed: { time: 1.6 }, backstab: { time: 1.5 }, stabbed: { time: 1.5 }, backstep: { time: 0.46, next: 0.3, roll: 0.36, block: 0.32 },
-    roll: { time: 0.62 }, caught: { time: 1.2 }, 'hard-landing': { time: 0.7, roll: 0.55 },
+    roll: { time: 0.62 }, caught: { time: 1.2 }, toss: { time: 0.72, roll: 0.5, next: 0.56, block: 0.52 }, 'hard-landing': { time: 0.7, roll: 0.55 },
   },
   grades: {
     light: { metres: 4.2, time: 0.55, safe: 0.38, run: 1.1, back: 1.1, push: 0.85, firm: 0 }, even: { metres: 3.6, time: 0.62, safe: 0.32, run: 1, back: 1, push: 1, firm: 0 },
@@ -17,7 +17,7 @@ const common: Common = {
   },
   speed: { walk: 1.6, jog: 4.4, run: 6.6, guard: 2.2, drink: 1.3 },
   cost: { roll: 22, backstep: 12, run: 13, parry: 6 }, backstep: { metres: 1.7, safe: 0.16 },
-  buffer: 0.42, fresh: 0.4, calm: 3, whole: 0.35, bite: { kill: 0.6, backstab: 0.55 }, gulp: 0.62, open: 2.2,
+  buffer: 0.42, fresh: 0.4, calm: 3, whole: 0.35, bite: { kill: 0.6, backstab: 0.55 }, gulp: 0.62, open: 2.2, toss: { at: 0.3, far: 11, speed: 15, damage: 4 },
 };
 
 const m = (id: string, hit: number, miss: number, free: number, damage: number, push: number, cost: number, rest: Partial<Move> & { reach: number }): Move =>

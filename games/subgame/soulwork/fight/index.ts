@@ -8,10 +8,10 @@
 import type { Body, Field, HeroBody, Order, Wish } from '../types';
 import { DEG } from '../types';
 import { angle, bearing, flat, gap, meet, touches, turned } from './reach';
-import type { Act, Build, Common, Edge, Grade, Load, Mind, Move, Sort } from './types';
+import type { Act, Build, Common, Drop, Edge, Grade, Load, Mind, Move, Shot, Sort, Toss } from './types';
 
 export { angle, bearing, flat, gap } from './reach';
-export type { Build, Common, Move, Shield, Sort } from './types';
+export type { Build, Common, Drop, Move, Shield, Shot, Sort, Toss } from './types';
 
 const LOADS: Load[] = ['light', 'even', 'heavy', 'pressed'];
 /** An execution is possible from this near and this far off the nose; a stab in the back, within this angle of the back. */
@@ -28,7 +28,7 @@ export function prepare(common: Common): void { C = common; }
 const mind = (b: Body): Mind => b.fight as Mind;
 const fresh = (build: Build | null, sort: Sort | null, moves: Record<string, Move>, grade: Grade): Mind => ({
   build, sort, moves, mv: null, grade, held: 0, times: 1, touched: new Set(), up: 0, off: 9, fresh: true, want: '', wantT: 0, holding: false,
-  dx: 0, dz: 0, sx: 0, sz: 0, left: 0, gx: 0, gz: 0, calm: 9, rest: 9, runT: 0, rolledT: 9, winded: false, plunge: false, bitten: false, pair: null, door: null, row: 0,
+  dx: 0, dz: 0, sx: 0, sz: 0, left: 0, gx: 0, gz: 0, calm: 9, rest: 9, runT: 0, rolledT: 9, winded: false, plunge: false, bitten: false, pair: null, door: null, row: 0, toss: '', aim: null, shots: [], shot: 1,
 });
 const body = (sort: string, r: number, tall: number, hp: number, poise: number): Body => ({
   id: 0, sort, key: '', x: 0, y: 0, z: 0, face: 0, r, tall, stance: 'idle', t: 0, way: 'ground', wayT: 0, move: '', landed: '', vx: 0, vz: 0, vy: 0, from: 0,
@@ -121,7 +121,7 @@ function goOn(f: Field, b: Body, dt: number): void {
 
 // ───────── The hero ─────────
 
-export function heroStep(f: Field, w: Wish, dt: number): void {
+export function heroStep(f: Field, w: Wish & Toss, dt: number): void {
   const h = f.hero, m = mind(h), B = m.build as Build;
   h.target = w.target && w.target.stance !== 'dead' ? w.target : null;
   listen(h, w);
@@ -139,9 +139,10 @@ export function heroStep(f: Field, w: Wish, dt: number): void {
 /** While the hero falls: only what he wants is noted. A light blow wanted in the air is struck on landing. */
 export function heroFalls(f: Field, w: Wish): void { listen(f.hero, w); if (f.hero.stance === 'idle' && w.light && mind(f.hero).moves['fall-hit']) mind(f.hero).plunge = true; }
 
-function listen(h: HeroBody, w: Wish): void {
+function listen(h: HeroBody, w: Wish & Toss): void {
   const m = mind(h);
-  const want: Mind['want'] = w.roll ? 'roll' : w.heavy ? 'heavy' : w.light ? 'light' : w.drink ? 'drink' : '';
+  if (w.toss) m.toss = w.toss; m.aim = w.aim ?? null;
+  const want: Mind['want'] = w.roll ? 'roll' : w.heavy ? 'heavy' : w.light ? 'light' : w.drink ? 'drink' : w.toss ? 'toss' : '';
   if (want) { m.want = want; m.wantT = C.buffer; }
   m.holding = w.heavyHold;
   if (w.guardPress) m.fresh = m.off >= C.fresh;
@@ -189,6 +190,7 @@ function answer(f: Field, w: Wish): boolean {
   const h = f.hero, m = mind(h), want = m.want;
   if (want === 'roll') { m.want = ''; return roll(f, w); }
   if (want === 'drink') { m.want = ''; if (h.drinks <= 0) { f.tell({ t: 'empty', who: h }); return false; } stance(h, 'act', 'drink'); m.mv = null; m.bitten = false; h.busy = 'drink'; h.running = false; return true; }
+  if (want === 'toss') { m.want = ''; stance(h, 'act', 'toss'); m.mv = null; m.bitten = false; h.busy = 'free'; h.running = false; m.gx = m.gz = 0; return true; }
   if (want !== 'light' && want !== 'heavy') return false;
   m.want = '';
   const o = victim(f, h);
@@ -258,12 +260,53 @@ function busy(f: Field, w: Wish, dt: number): void {
     const n = Math.min(1, Math.hypot(w.x, w.z)); if (n > 0.1) { h.vx += w.x / Math.max(1, n) * C.speed.drink; h.vz += w.z / Math.max(1, n) * C.speed.drink; face(h, h.target ? bearing(h, h.target) : Math.atan2(w.x, w.z) * DEG, 300, dt); }
     if (!m.bitten && h.t >= C.gulp) { m.bitten = true; h.drinks--; h.hp = Math.min(h.hpMax, h.hp + (m.build as Build).heal); f.tell({ t: 'drank', who: h }); }
   }
+  if (h.move === 'toss' && !m.bitten) {
+    const to = h.target ?? m.aim; if (to) face(h, bearing(h, to), 720, dt);
+    if (h.t >= C.toss.at) { m.bitten = true; loose(f); }
+  }
   if (h.stance === 'down') { if (h.t >= T) { if (h.move === 'down') stance(h, 'down', 'rise'); else free(h); } return; }
   if (h.move === 'caught' && m.pair) return;
   if (h.move === 'caught') { if (h.t >= (m.held || T)) suffer(h, 'down', 'down'); return; }
   if (m.want === 'roll' && a?.roll !== undefined && h.t >= a.roll) { m.want = ''; if (roll(f, w)) return; }
   if ((m.want === 'light' || m.want === 'heavy') && a?.next !== undefined && h.t >= a.next) { stance(h, 'idle'); if (answer(f, w)) return; }
   if (h.t >= T || (h.guard && a?.block !== undefined && h.t >= a.block)) free(h);
+}
+
+// ───────── Throwing ─────────
+
+/** Metres a second it falls faster in every second: a light arc, so that one sees where it goes. */
+const PULL = 13;
+/** What is in the air now: for the picture, and for whatever may be cut by it on its way from `was`. */
+export function flying(h: HeroBody): readonly Shot[] { return mind(h).shots; }
+/** It leaves the hand: at the chest of whom he keeps in view, at the spot aimed for, or some way ahead onto the ground. */
+function loose(f: Field): void {
+  const h = f.hero, m = mind(h), a = h.face / DEG, o = h.target;
+  const x = h.x + Math.sin(a) * 0.45 + Math.cos(a) * 0.25, z = h.z + Math.cos(a) * 0.45 - Math.sin(a) * 0.25, y = h.y + 1.55;
+  const to = o ? { x: o.x, y: o.y + o.lift + Math.min(2, o.tall * 0.6), z: o.z } : m.aim ?? { x: h.x + Math.sin(a) * C.toss.far, y: h.y, z: h.z + Math.cos(a) * C.toss.far };
+  const dx = to.x - x, dz = to.z - z, d = Math.hypot(dx, dz) || 1, k = Math.min(1, C.toss.far * 1.4 / d), T = Math.max(0.18, d * k / C.toss.speed);
+  m.shots.push({ id: m.shot++, what: m.toss, x, y, z, was: { x, y, z }, vx: dx * k / T, vz: dz * k / T, vy: Math.max(-14, Math.min(12, (to.y - y) / T)) + PULL * T / 2, t: 0 });
+  f.tell({ t: 'thrown', who: h, what: m.toss });
+}
+/** Moves everything that was thrown on by one step, and gives back what came down in it. Called once a step, after land(). */
+export function fly(f: Field, dt: number): Drop[] {
+  const m = mind(f.hero), down: Drop[] = []; if (!m.shots.length) return down;
+  m.shots = m.shots.filter((s) => {
+    const a = { x: s.x, y: s.y, z: s.z }; s.was = a; s.t += dt;
+    s.x += s.vx * dt; s.z += s.vz * dt; s.y += s.vy * dt - PULL * dt * dt / 2; s.vy -= PULL * dt;
+    const drop = (at: Drop['at'], who: Body | null): boolean => { down.push({ what: s.what, at, who }); return false; };
+    const wall = f.ground.ray(a, s); if (wall < 1) return drop({ x: a.x + (s.x - a.x) * wall, y: a.y + (s.y - a.y) * wall, z: a.z + (s.z - a.z) * wall }, null);
+    for (const o of f.foes) {
+      if (o.stance === 'dead' || s.y < o.y + o.lift - 0.1 || s.y > o.y + o.lift + o.tall + 0.1) continue;
+      // The nearest point of its way in this step.
+      const l = (s.x - a.x) ** 2 + (s.z - a.z) ** 2, q = l > 0 ? Math.max(0, Math.min(1, ((o.x - a.x) * (s.x - a.x) + (o.z - a.z) * (s.z - a.z)) / l)) : 0;
+      if (Math.hypot(a.x + (s.x - a.x) * q - o.x, a.z + (s.z - a.z) * q - o.z) > o.r + 0.12) continue;
+      const at = { x: s.x, y: s.y, z: s.z }; harm(f, o, f.hero, C.toss.damage * (mind(o).sort?.taken ?? 1), false, at); return drop(at, o);
+    }
+    const floor = s.vy < 0 ? f.ground.floorAt(s.x, s.z, a.y) : null;
+    if (floor !== null && s.y <= floor) return drop({ x: s.x, y: floor, z: s.z }, null);
+    return s.t < 6;
+  });
+  return down;
 }
 
 // ───────── Executions ─────────

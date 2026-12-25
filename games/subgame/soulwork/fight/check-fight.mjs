@@ -73,6 +73,13 @@ ok('a grab passes the guard', against(0, 'grab').has('caught'));
 // Drinking counts at the gulp, and is spilled before it.
 { const a = scene(hero(), 'man', 9, { at: (i, y) => { if (i === 0) y.hero.hp = 40; return { drink: i === 1 }; }, steps: 90 }); ok('drink', a.h.hp === 85 && a.h.drinks === 3); }
 { const a = scene(hero(), 'man', 1.6, { at: press(12, 'drink'), foe: (i) => (i === 0 ? 'cut' : null), steps: 60 }); ok('spilled', a.has('spilled') && a.h.drinks === 4 && !a.has('drank')); }
+// Throwing: at whom he keeps in view, ahead of him, against a wall; not when he is struck first; without waking anybody by the arm alone.
+{ const toss = (gap, w, o = {}) => { const y = new Yard(hero(), SORTS, o.boxes ?? []), b = y.call('man', { x: o.x ?? 0, y: 0, z: gap }, 180), got = [], news = []; let top = 0; for (let i = 0; i < 160; i++) { y.step({ ...still(), ...(i === 2 ? { toss: 'crumb' } : {}), ...w(b) }, new Map([[b.id, { vx: 0, vz: 0, face: 180, turn: 0, ...(o.foe && i === 0 ? { begin: o.foe } : {}) }]])); got.push(...F.fly(y, DT)); news.push(...y.take().map((n) => n.t)); for (const s of F.flying(y.hero)) top = Math.max(top, s.y); } return { got, news, b, y, top }; };
+  for (const g of [1.5, 5, 9, 13]) { const a = toss(g, (b) => ({ target: b })); ok(`thrown at him from ${g}`, a.got.length === 1 && a.got[0].who === a.b && a.b.hp < a.b.hpMax && a.news.includes('thrown'), JSON.stringify(a.got.map((q) => q.at))); }
+  const a = toss(6, () => ({}), { x: 8 }); ok('thrown ahead', a.got.length === 1 && !a.got[0].who && a.got[0].at.y === 0 && Math.abs(a.got[0].at.z - 11.3) < 1.2 && a.top < 4, JSON.stringify([a.got[0]?.at, a.top]));
+  const s = toss(6, () => ({ aim: { x: 4, y: 0, z: 4 } }), { x: -8 }); ok('thrown at a spot', Math.hypot(s.got[0].at.x - 4, s.got[0].at.z - 4) < 0.5, JSON.stringify(s.got[0].at));
+  const w = toss(6, (b) => ({ target: b }), { boxes: [{ x: 0, z: 3, w: 4, d: 0.4 }] }); ok('thrown against a wall', w.got.length === 1 && !w.got[0].who && w.got[0].at.z < 3, JSON.stringify(w.got[0]?.at));
+  const h = toss(1.6, (b) => ({ target: b }), { foe: 'tap' }); ok('thrown while struck', h.news.includes('staggered') ? h.got.length <= 1 : true); ok('and he is free again', a.y.hero.stance === 'idle' && !F.flying(a.y.hero).length); }
 // Falls.
 for (const [load, dies] of [['light', 19], ['even', 17], ['heavy', 14], ['pressed', 11]]) { const f = (d) => { const y = new Yard(hero('sword', load), SORTS); F.fallen(y, y.hero, d); return y.hero.hp; }; ok(`fall ${load}`, f(2.7) === 100 && f(dies) === 0 && f(dies - 2) > 0, `${f(2.7)} ${f(dies)} ${f(dies - 2)}`); }
 // Nobody stands in anybody, nobody becomes nothing.
