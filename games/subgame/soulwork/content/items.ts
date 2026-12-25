@@ -171,6 +171,15 @@ const items: Record<string, Item> = {
       '膝盖外面磨破了，是跪的。里面也磨破了，是又站起来的。',
     ] },
 
+  'old-shoes': {
+    name: ['Deposited Shoes', '預けられた靴', '寄存的鞋'],
+    use: ['No weight at all, and no protection. Foes hear you from only half as far. They still see you.', '重さがなく、守りにもならない。足音が敵に届く距離が半分になる。姿は見える。', '没有重量，也挡不住什么。脚步很轻，敌人要近一半才听得见，但还是看得见。'],
+    text: [
+      'On the ticket: "One pair of shoes. Eleventh deposit. Collected: never."\nThe size has been crossed out ten times, each time for one a little larger.',
+      '札に「靴、一足。預かり、十一度目。受け取り、なし」とある。\n寸法が十回、書き直されている。そのたびに、少しずつ大きい。',
+      '单子上写着：“鞋一双。第十一次寄存。取走：没有。”\n尺码划掉过十次，每次都改大一点。',
+    ] },
+
   // ───────── Charms ─────────
   'empty-pan': {
     name: ['Empty Pan', '空の皿', '空秤盘'],
