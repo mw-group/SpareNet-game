@@ -11,8 +11,8 @@ export interface Kit {
   road?: string; steps?: string; pier?: string; pillar?: string;
   /** Looks of floors that the road stands for. */
   roads: string[];
-  /** The walls by their look: storeys of 4 m that take turns, the uppermost with its cap, `high` metres; `front`: it has no back, and its face lies so far before its middle line; `deep` else its thickness. `tall`: may be stretched so far upwards. */
-  walls: Record<string, { mid: string[]; top: string; high: number; front?: number; deep: number; pier?: boolean; tall?: number }>;
+  /** The walls by their look: storeys of 4 m that take turns, the uppermost with its cap, `high` metres; `front`: it has no back, and its face lies so far before its middle line, its hollows `back` behind that; `deep` else its thickness. `tall`: may be stretched so far upwards. */
+  walls: Record<string, { mid: string[]; top: string; high: number; front?: number; back?: number; deep: number; pier?: boolean; tall?: number }>;
   /** What stands for a heap of crates (look `crate`): 2.6 wide, 1.5 high, 1.6 deep. */
   crates?: string;
   /** Names in the map (Area.props) that stand for a part. */
@@ -95,20 +95,24 @@ export function dress(a: Area, kit: Kit): Dressed {
   for (const w of a.walls) {
     const s = kit.walls[w.look], [e0, e1] = w.look === 'low' ? round(w) : [0, 0], l0 = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) || 1, ux = (w.b[0] - w.a[0]) / l0, uz = (w.b[1] - w.a[1]) / l0, ax = w.a[0] - ux * e0, az = w.a[1] - uz * e0, long = l0 + e0 + e1, dx = ux * long, dz = uz * long, all = w.y1 - w.y0; if (!s || w.door || !made(s.top) || !s.mid.every(made) || !inside((w.a[0] + w.b[0]) / 2, (w.a[1] + w.b[1]) / 2)) continue;
     const n = times(long, 4); if (!n) continue; const turn = Math.atan2(-dz, dx) * DEG, wide = long / n;
-    // What has only a front looks to where there is ground at its foot; standing free or over the abyss, where it is seen from anywhere, it gets one each way.
-    let ways = [0], cap = s.mid.length === 0 || !roofed(w); const nx = -dz / long, nz = dx / long;
-    if (s.front) { const p = beside(w, 1), q = beside(w, -1), d = p - q; ways = Math.abs(d) < 1 || Math.max(p, q) <= 0 ? [0, 180] : [d > 0 ? 0 : 180]; if (Math.min(p, q) < 0) cap = false; }
+    // What has only a front looks to where there is ground at its foot; its back, seen from afar at most, is the simple form. Holding up the ground there, it needs none.
+    let ways = [0], cap = s.mid.length === 0 || !roofed(w), open = false, holds = false; const nx = -dz / long, nz = dx / long;
+    if (s.front) { const p = beside(w, 1), q = beside(w, -1), first = p >= q ? 0 : 180; open = Math.abs(p - q) < 1 || Math.max(p, q) <= 0; holds = Math.min(p, q) < 0; ways = holds && !open ? [first] : [first, 180 - first]; if (holds) cap = false; }
+    // Before a slab of ground the relief is pressed flat and laid wholly in front of it, else the slab would look out of the hollows.
+    const press = holds && !open, fold = press ? (s.back ? 0.17 : 0.3) : s.back && !open ? 0.5 : 1, fore = press ? w.t / 2 + 0.03 + (s.back ?? 0) * fold : w.t / 2 - (s.front ?? 0) * fold;
+    // The back lies close behind the middle line, where the slab below it ends: farther out one would look up between the two.
+    const behind = (f: number): boolean => !!s.front && !open && f !== ways[0];
     // From below: whole storeys with a straight upper edge, and the cap, which keeps its height, only where the sky is above it.
     const rest = all - s.high, alone = !s.mid.length || rest < 4 * LEAST; let m = 0, k = 1, ck = 1;
     if (cap && alone) ck = all / s.high; else { const h = cap ? rest : all; m = Math.max(1, Math.round(h / 4)); k = h / m / 4; }
     if (k < 0.3 || k > MOST || ck < LEAST || ck > (s.tall ?? MOST)) continue;
     for (let i = 0; i < n; i++) for (let q = 0; q < m + (cap ? 1 : 0); q++) for (const f of ways) {
-      const u = (i + 0.5) / n, name = q === m ? s.top : s.mid[(i + q) % s.mid.length], out = s.front ? (w.t / 2 - s.front) * (f ? -1 : 1) : 0;
+      const u = (i + 0.5) / n, name = q === m ? s.top : s.mid[(i + q) % s.mid.length], out = s.front ? (behind(f) ? 0.1 : fore) * (f ? -1 : 1) : 0;
       // Far down nobody sees more than the simple form.
-      put(m - q > 3 ? plain(name) : name, ax + dx * u + nx * out, w.y0 + q * 4 * k, az + dz * u + nz * out, turn + (s.front ? f : ((i + q) % 2) * 180), [wide / 4, q === m ? ck : k, s.front ? 1 : Math.max(0.8, w.t / s.deep)]);
+      put(m - q > 3 || behind(f) ? plain(name) : name, ax + dx * u + nx * out, w.y0 + q * 4 * k, az + dz * u + nz * out, turn + (s.front ? f : ((i + q) % 2) * 180), [wide / 4, q === m ? ck : k, s.front ? (behind(f) ? 0.17 : fold) : Math.max(0.8, w.t / s.deep)]);
     }
     // Two faces back to back are open at their ends: a pier closes them there.
-    const open = ways.length > 1; if (s.pier || open) for (const i of [0, 1]) pier(ax + dx * i, az + dz * i, open ? { ...w, y1: w.y1 - (cap ? 0.9 : 0.1), t: w.t * 0.7 } : w, turn);
+    const ends = open || !!s.back; if (s.pier || ends) for (const i of [0, 1]) pier(ax + dx * i, az + dz * i, ends ? { ...w, y1: w.y1 - (cap ? 0.9 : 0.1), t: w.t * 0.7 } : w, turn);
     out.gone.add(w);
   }
   if (made(kit.pillar)) for (const w of a.walls) {

@@ -16,9 +16,13 @@ export const MARKS: Record<string, [hit: number, miss: number, long: number]> = 
 };
 /** Metres a second at which the feet of a clip do not slide. */
 const PACE: Record<string, number> = { walk: 1.6, jog: 4.4, run: 6.6, strafeL: 2.2, strafeR: 2.2, back: 2, 'guard-walk': 2.2 };
+/** How long the clips are that are seen through once while nothing else is done; `land` is left a little early. */
+const ONCE: Record<string, number> = { land: 0.65, take: 0.9, push: 1.8, wake: 2.6, notice: 0.9, shed: 1.1 };
+/** Seconds it takes to sit down, seconds and metres of one round of climbing. */
+const SIT = 1.4, ROUND = 0.9, RISE = 0.72;
 /** What to show instead while a clip is not made yet. */
 const ELSE: Record<string, string> = {
-  light1: 'light', light2: 'light', light3: 'light', 'run-hit': 'light', 'roll-hit': 'light', poke: 'light', toss: 'light3', 'fall-hit': 'heavy', kill: 'heavy', backstab: 'heavy', 'roll-light': 'roll', 'roll-heavy': 'roll', backstep: 'hurt',
+  light1: 'light', light2: 'light', light3: 'light', 'run-hit': 'light', 'roll-hit': 'light', poke: 'light', toss: 'light3', take: 'ready', push: 'ready', wake: 'ready', dragged: 'caught', 'sit-down': 'rest', 'fall-hit': 'heavy', kill: 'heavy', backstab: 'heavy', 'roll-light': 'roll', 'roll-heavy': 'roll', backstep: 'hurt',
   'hurt-big': 'hurt', killed: 'down', stabbed: 'down', clang: 'bounce', caught: 'hurt-big', down: 'hurt', rise: 'hurt', die: 'down', 'guard-hit': 'guard', 'guard-broken': 'hurt', bounce: 'hurt', parry: 'guard', drink: 'ready', fall: 'ready', land: 'ready', rest: 'ready', climb: 'fall',
   idle: 'ready', walk: 'jog', jog: 'run', strafeL: 'walk', strafeR: 'walk', back: 'walk', guard: 'ready', 'guard-walk': 'walk',
 };
@@ -37,7 +41,9 @@ export class Figure {
   private face = 0; private y = 0; private lift = 0; private sink = 0; private nod = 0; private nodTo = 0; private last = ''; private lastT = 0; private calm = 9; private once = ''; private onceT = 0;
   private tool: Record<string, Thing | null> = { right: null, left: null }; private held: Record<string, string> = { right: '-', left: '-' };
 
-  private shape: Shape; private phase = -1; private woke = true;
+  private shape: Shape; private phase = -1; private woke = true; private shed = 0; private sit = -1;
+  /** Caught by a hook it is pulled over the ground, else held. */
+  dragged = false;
 
   constructor(stage: Stage3D, sort: string, shape: Shape, tall: number) {
     const { model, parts } = shape; this.shape = shape; this.stage = stage; this.sort = sort; this.size = shape.tall ? tall / shape.tall : 1; this.parts = new Set(parts);
@@ -46,10 +52,12 @@ export class Figure {
   }
   set visible(v: boolean) { if (this.root.visible !== v) { this.root.visible = v; this.shadow.visible = v; } }
   get visible(): boolean { return this.root.visible; }
-  wear(b: Body): void { this.body = b; this.face = b.face; this.y = b.y; this.lift = b.lift; this.sink = 0; this.last = ''; this.once = ''; this.nod = 0; this.phase = -1; this.woke = false; }
+  wear(b: Body): void { this.body = b; this.face = b.face; this.y = b.y; this.lift = b.lift; this.sink = 0; this.last = ''; this.once = ''; this.nod = 0; this.phase = -1; this.woke = false; this.shed = -1; }
   nudge(to: number, by: number): void { this.nod = by; this.nodTo = to; }
-  /** A clip that is seen through once as long as it does nothing else: coming down from a height. */
-  show(clip: string): void { this.once = this.clip(clip); this.onceT = 0; }
+  /** A clip that is seen through once as long as it does nothing else: coming down from a height, picking something up. */
+  show(clip: string): void { if (this.man.clips.includes(clip)) { this.once = clip; this.onceT = 0; } }
+  /** Down at a rest point: it stays so until it may walk again. */
+  seat(): void { this.sit = 0; }
   remove(): void { this.root.remove(); this.shadow.remove(); }
 
   hold(right: string, left: string): void {
@@ -79,14 +87,17 @@ export class Figure {
   private which(b: Body, cut: Cut | null, busy: string, v: number): { name: string; at?: number; speed?: number } {
     if (b.stance === 'dead') return { name: 'die', at: b.t };
     if (b.way === 'fall') return { name: 'fall', speed: 1 };
-    if (b.way === 'climb') return { name: 'climb', speed: v / 1.6 };
-    if (b.way === 'still') return { name: 'rest', speed: 1 };
+    // Hands and feet go with the rungs, up and down.
+    if (b.way === 'climb') return { name: 'climb', at: (((b.y / RISE) % 1) + 1) % 1 * ROUND };
+    if (b.way === 'still' && this.sit >= 0) return this.sit < SIT ? { name: 'sit-down', at: this.sit } : { name: 'rest', speed: 1 };
+    if (b.way === 'still') return { name: 'ready', speed: 1 };
     if (b.stance === 'act') {
       if (busy === 'roll') return { name: b.move === 'backstep' ? 'backstep' : b.load >= 2 ? 'roll-heavy' : b.load ? 'roll' : 'roll-light', at: b.t };
       return { name: b.move, at: this.along(b.move, b.t, cut) };
     }
     if (b.stance === 'open') return { name: 'guard-broken', at: b.t };
     if (b.stance === 'down') return { name: b.move === 'rise' ? 'rise' : 'down', at: b.t };
+    if (b.stance === 'hurt' && b.move === 'caught') return { name: this.dragged ? 'dragged' : 'caught', at: b.t % (this.dragged ? 0.8 : 1.2) };
     if (b.stance === 'hurt') return { name: ELSE[b.move] ? b.move : 'hurt', at: b.t };
     if (v < 0.3) return { name: b.guard ? 'guard' : this.calm > 5 && b.sort === 'hero' ? 'idle' : 'ready', speed: 1 };
     const a = way(b.face, Math.atan2(b.vx, b.vz) * DEG), side = Math.abs(a);
@@ -103,14 +114,14 @@ export class Figure {
     if (b.stance === 'act') return { name: own(b.move), at: b.t };
     if (b.stance === 'open') return { name: own('open'), at: b.t };
     if (b.stance === 'hurt' || b.stance === 'down') return { name: own(b.move === 'stabbed' ? 'killed' : b.move === 'killed' || b.move === 'rise' ? b.move : 'hurt'), at: b.t };
-    if (v <= 0.3) return { name: own('idle'), speed: 1 };
+    if (v <= 0.3) return { name: s?.idle ?? (m.awake ? own('idle') : this.man.clips.includes(m.pose ?? 'weigh') ? m.pose ?? 'weigh' : own('idle')), speed: 1 };
     const walk = own(s?.walk ?? 'walk'); return { name: walk, speed: v / (q.pace[walk] ?? 1.6) };
   }
   /** One that floats lies on the ground in these, and its clips are made so. */
-  private lies(b: Body): boolean { return b.stance === 'dead' || b.stance === 'open' || (b.stance === 'down' && b.move !== 'rise') || (b.stance === 'act' && b.move === 'drop' && b.t > 1.55); }
+  private lies(b: Body): boolean { return b.stance === 'dead' || b.stance === 'open' || (b.stance === 'down' && b.move !== 'rise') || (b.stance === 'act' && ((b.move === 'drop' && b.t > 1.55) || (b.move === 'retch' && b.t < 2.6))); }
   /** The moment of the clip that belongs to second t of the rules: hit to hit, miss to miss, the rest drawn out if the move is longer. */
   private along(move: string, t: number, cut: Cut | null): number {
-    if (move === 'toss') return t < 0.3 ? t / 0.3 * 0.4 : t + 0.1;
+    if (move === 'toss' && this.clip(move) !== move) return t < 0.3 ? t / 0.3 * 0.4 : t + 0.1;
     const m = MARKS[this.clip(move)]; if (!cut || !m || !(cut.reach > 0)) return t;
     if (t < cut.hit) return t / cut.hit * m[0];
     if (t < cut.miss) return m[0] + (t - cut.hit) / Math.max(0.01, cut.miss - cut.hit) * (m[1] - m[0]);
@@ -126,12 +137,13 @@ export class Figure {
       this.face += way(this.face, face) * (rolls ? 1 : 1 - Math.exp(-22 * dt)); this.lift += ((this.shape.foe && this.lies(b) ? 0 : b.lift) - this.lift) * (1 - Math.exp(-5 * dt));
       const dy = b.y - this.y; this.y += b.way !== 'ground' || Math.abs(dy) > 0.8 ? dy : dy * (1 - Math.exp(-18 * dt));
     }
+    if (b.way !== 'still') this.sit = -1; else if (this.sit >= 0) this.sit += dt;
     let w = this.shape.foe ? this.beast(b, mood, v) : this.which(b, cut, busy, v);
-    if (this.once && (b.stance !== 'idle' || b.way !== 'ground' || v > 1 || (this.onceT += dt) > (this.shape.foe ? 0.9 : 0.65))) this.once = '';
+    if (this.once && (b.stance !== 'idle' || b.way !== 'ground' || v > 1 || (this.onceT += dt) > ((this.once === 'notice' && this.shape.foe?.notice) || ONCE[this.once]))) this.once = '';
     // Whom it sees it turns up its head to, unless it strikes at once.
-    if (this.shape.foe) { if (mood.awake && !this.woke && this.man.clips.includes('notice') && b.stance === 'idle') { this.once = 'notice'; this.onceT = 0; } this.woke = mood.awake; }
+    if (this.shape.foe) { if (mood.awake && !this.woke && this.man.clips.includes('notice') && b.stance === 'idle') this.show('notice'); else if (this.shed >= 0 && mood.shed > this.shed && !mood.phase) this.show('shed'); this.woke = mood.awake; this.shed = mood.shed; }
     if (this.once) w = { name: this.once, at: this.onceT };
-    const clip = this.shape.foe ? w.name : this.clip(w.name), timed = w.at !== undefined, anew = timed && (w.name !== this.last || (w.at as number) < this.lastT - 0.05);
+    const clip = this.shape.foe ? w.name : this.clip(w.name), timed = w.at !== undefined, anew = timed && b.way !== 'climb' && (w.name !== this.last || (w.at as number) < this.lastT - 0.05);
     this.man.play(clip, { loop: !timed, fade: timed ? (b.stance === 'act' && !rolls ? 0.09 : 0.05) : 0.16, restart: anew, flow: !timed });
     this.man.speed = timed || !go ? 0 : Math.max(0.4, Math.min(1.7, w.speed ?? 1));
     if (this.plate) { const to = BEARING[clip] ?? BENT, k = 1 - Math.exp(-14 * dt); this.bears = this.bears.map((q, i) => q + (to[i] - q) * k); this.bear(); }

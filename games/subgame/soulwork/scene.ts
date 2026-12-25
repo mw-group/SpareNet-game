@@ -76,7 +76,7 @@ export class Scene {
     s.model('plate', [{ kind: 'box', size: [2.4, 0.16, 2.4], at: [0, -0.08, 0], color: '#737a84', bevel: 0.03 }, { kind: 'box', size: [0.1, 1.1, 0.1], at: [-1.1, 0.55, 1.1], color: '#50555c' }, { kind: 'box', size: [0.1, 1.1, 0.1], at: [1.1, 0.55, 1.1], color: '#50555c' }]);
     s.model('mark', [{ kind: 'sphere', radius: 0.07, color: '#b03a26', bright: true }], 'shine');
     s.model('spark', [{ kind: 'sphere', radius: 0.08, detail: 4, color: '#f0a040', bright: true }], 'shine'); s.model('chip', [{ kind: 'box', size: [0.09, 0.09, 0.09], color: '#3a3733' }]);
-    s.model('flash', [{ kind: 'sphere', radius: 0.26, detail: 8, color: '#24211e50', bright: true }], 'clear'); s.model('dust', [{ kind: 'sphere', radius: 0.13, detail: 5, color: '#5d585038' }], 'clear'); s.model('lead', [{ kind: 'sphere', radius: 0.09, detail: 5, color: WARM, bright: true }], 'shine');
+    s.model('flash', [{ kind: 'sphere', radius: 0.26, detail: 8, color: '#24211e50', bright: true }], 'clear'); s.model('dust', [{ kind: 'sphere', radius: 0.13, detail: 5, color: '#5d585038' }], 'clear'); s.model('drop', [{ kind: 'sphere', radius: 0.05, detail: 5, scale: [0.8, 1.7, 0.8], color: '#5f5a52' }]); s.model('lead', [{ kind: 'sphere', radius: 0.09, detail: 5, color: WARM, bright: true }], 'shine');
     s.card('halo', { image: 'halo', height: 1, width: 1, origin: 'middle', paint: 'clear' });
     this.heap = s.add('heap', { visible: false }); this.lock = s.add('mark', { visible: false, face: 'viewer' });
     this.hero = this.make('hero', world.hero.tall) as Puppet | Figure; this.hero.wear(world.hero);
@@ -104,7 +104,7 @@ export class Scene {
     }
     for (const q of a.walls) if (!q.door && q.look !== 'unseen' && !low?.gone.has(q)) put((q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2, upright(q), q.look);
     for (const l of a.links) if (l.kind === 'ladder') {
-      const high = l.high[1] - l.low[1], c = Math.cos(l.yaw / DEG), n = Math.sin(l.yaw / DEG), at = (u: number, y: number): V => [l.low[0] + c * u + n * 0.34, l.low[1] + y, l.low[2] - n * u + c * 0.34];
+      const high = l.high[1] - l.low[1], c = Math.cos(l.yaw / DEG), n = Math.sin(l.yaw / DEG), at = (u: number, y: number): V => [l.low[0] + c * u + n * 0.2, l.low[1] + y, l.low[2] - n * u + c * 0.2];
       for (const u of [-0.28, 0.28]) put(l.low[0], l.low[2], { kind: 'box', size: [0.07, high + 0.9, 0.07], at: at(u, (high + 0.9) / 2), turn: [0, l.yaw, 0], color: '#5a5148' });
       for (let y = 0.3; y < high + 0.6; y += 0.36) put(l.low[0], l.low[2], { kind: 'box', size: [0.52, 0.05, 0.05], at: at(0, y), turn: [0, l.yaw, 0], color: '#6a6055' });
     }
@@ -147,6 +147,14 @@ export class Scene {
   burst(model: 'spark' | 'chip' | 'dust' | 'lead', at: Spot, count: number, speed: number, long: number, size = 1): void {
     for (let i = 0; i < count && this.sparks.length < 70; i++) { const s = this.one(model, at.x, at.y, at.z, long * (0.6 + Math.random() * 0.5), size * (0.6 + Math.random() * 0.6)), a = Math.random() * 6.283, v = speed * (0.4 + Math.random() * 0.8); s.vx = Math.sin(a) * v; s.vz = Math.cos(a) * v; s.vy = model === 'dust' ? 0.5 : speed * (0.3 + Math.random() * 0.9); if (model === 'dust') s.grow = 1.4; }
   }
+  /** What the big one throws up: dark water and small weights, far out while it bites, and once in a heap before its feet. */
+  private spout(b: Body, dt: number): void {
+    const c = b.stance === 'act' ? this.cut(b) : null, spew = !!c && b.move === 'spew' && b.t > c.hit - 0.1 && b.t < c.miss, all = b.move === 'retch' && b.stance === 'act' && b.t > 1.9 && b.t < 2.9; if (dt <= 0 || (!spew && !all)) return;
+    for (let i = 0; i < 2 && this.sparks.length < 60; i++) {
+      const a = (b.face + (Math.random() - 0.5) * (spew ? 44 : 60)) / DEG, v = spew ? 6 + Math.random() * 9 : 1.2 + Math.random() * 2.4, m = i ? 'drop' : Math.random() < 0.3 ? 'chip' : 'drop', out = b.r * 0.75;
+      const s = this.one(m, b.x + Math.sin(b.face / DEG) * out, b.y + b.tall * (spew ? 0.62 : 0.4), b.z + Math.cos(b.face / DEG) * out, 0.62, 0.7 + Math.random()); s.vx = Math.sin(a) * v; s.vz = Math.cos(a) * v; s.vy = spew ? -1.5 + Math.random() * 1.5 : 0.5;
+    }
+  }
   /** How high a jump has carried the body as it is drawn. */
   high(b: Body): number { const p = this.bodies.get(b.id); return b.lift + (p instanceof BoxFoe ? p.high : 0); }
   nudge(b: Body, to: number, by: number): void { (b === this.world.hero ? this.hero : this.bodies.get(b.id))?.nudge(to, by); }
@@ -179,12 +187,24 @@ export class Scene {
   private toss(): void { const l = this.world.parts.flying(); for (let i = 0; i < Math.max(l.length, this.thrown.length); i++) { const it = this.thrown[i] ??= this.stage.add('chip', { scale: 1.3 }), q = l[i]; it.visible = !!q; if (q) { it.x = q.x; it.y = q.y; it.z = q.z; it.rx = q.y * 400; } } }
   /** Coming down from a height is seen in the knees. */
   landed(b: Body): void { const p = b === this.world.hero ? this.hero : this.bodies.get(b.id); if (p instanceof Figure) p.show('land'); }
+  /** The hero does this once, if he is left the time. */
+  shows(clip: 'take' | 'push' | 'wake'): void { if (this.hero instanceof Figure) this.hero.show(clip); }
+  seat(): void { if (this.hero instanceof Figure) this.hero.seat(); }
+  drag(on: boolean): void { if (this.hero instanceof Figure) this.hero.dragged = on; }
   private puppet(b: Body): Puppet | BoxFoe | Figure {
     let p = this.bodies.get(b.id);
     if (!p) { const i = this.spare.findIndex((q) => q.sort === b.sort); p = i >= 0 ? this.spare.splice(i, 1)[0] : this.make(b.sort, b.tall); p.wear(b); p.visible = true; this.bodies.set(b.id, p); }
     return p;
   }
-  update(dt: number, look: Look, room: number, target: Body | null, show: Record<string, string>): void {
+  /** Farther off, whoever stands wholly behind walls is neither posed nor drawn. A rim around him is asked for, so that he is there before he comes into view. */
+  private cover = new Map<number, { wait: number; hid: boolean }>();
+  private covered(f: Body, d: number, look: Look, dt: number): boolean {
+    let c = this.cover.get(f.id); if (!c) this.cover.set(f.id, c = { wait: 0, hid: false }); if (d < 9) return c.hid = false;
+    if ((c.wait -= dt) > 0) return c.hid; c.wait = 0.1;
+    const side = f.r + 1, nx = (f.z - look.eye.z) / d * side, nz = -(f.x - look.eye.x) / d * side;
+    return c.hid = [-1, 0, 1].every((k) => [0.4, f.tall + 0.5].every((y) => this.world.ground.ray(look.eye, { x: f.x + nx * k, y: f.y + f.lift + y, z: f.z + nz * k }) < 1));
+  }
+  update(dt: number, look: Look, room: number, target: Body | null, show: Record<string, string>, real = dt): void {
     const w = this.world, s = this.stage; this.time += dt;
     s.view.fov = look.fov; s.view.look(look.eye, look.at); this.far.update(look.eye);
     const on = (it: Thing, v: boolean): void => { if (it.visible !== v) it.visible = v; };
@@ -200,17 +220,19 @@ export class Scene {
     for (const m of this.mists) on(m.it, w.room?.id === m.id);
     for (const l of this.lifts) { const k = w.lifts.get(l.id) ?? 0; for (const a of w.areas) for (const q of a.links) if (q.id === l.id) { l.it.x = q.low[0] + (q.high[0] - q.low[0]) * k; l.it.y = q.low[1] + (q.high[1] - q.low[1]) * k + 0.02; l.it.z = q.low[2] + (q.high[2] - q.low[2]) * k; } }
     const h = w.deeds.drop; on(this.heap, !!h); if (h) { this.heap.x = h.at[0]; this.heap.y = h.at[1]; this.heap.z = h.at[2]; this.heap.scale(0.8 + Math.min(1, h.weight / 60)); }
-    this.hero.hold(show.right ?? '', show.left ?? ''); on(this.hero.root, room > 0.7); this.hero.update(dt, this.cut(w.hero), w.hero.busy);
+    this.hero.hold(show.right ?? '', show.left ?? ''); on(this.hero.root, room > 0.7); this.hero.update(w.hero.way === 'still' ? real : dt, this.cut(w.hero), w.hero.busy);
     const here = new Set(w.foes.map((f) => f.id));
     for (const [id, p] of this.bodies) if (!here.has(id)) { p.visible = false; this.bodies.delete(id); this.spare.push(p); }
     for (const f of w.foes) {
       const p = this.puppet(f), d = Math.hypot(f.x - look.eye.x, f.z - look.eye.z);
       // Behind the eye nobody is posed.
       if (d > 5 && (f.x - look.eye.x) * (look.at.x - look.eye.x) + (f.z - look.eye.z) * (look.at.z - look.eye.z) < 0) { p.visible = false; continue; }
+      if (this.covered(f, d, look, dt)) { p.visible = false; continue; }
       // Whoever stands in front of the eye itself is left out, and comes back a little further off.
       const near = f !== target || d < f.r + 0.5 ? f.r + (p.visible ? 0.55 : 0.85) : 0; if (d < near && look.eye.y < f.y + f.lift + f.tall + 0.3) { p.visible = false; continue; }
       if (!(f.stance === 'dead' && f.t > 4)) p.visible = true;
       const mood = { phase: w.parts.phase(f), awake: w.parts.awake(f), pose: w.place(f)?.pose, shed: w.parts.shed(f) };
+      if (f.tall > 3) this.spout(f, dt);
       if (p instanceof BoxFoe) p.update(dt, this.cut(f), mood); else if (p instanceof Figure) p.update(dt, this.cut(f), 'swing', mood); else p.update(dt, this.cut(f), f.stance === 'act' ? 'swing' : '');
     }
     this.bare(look, dt);

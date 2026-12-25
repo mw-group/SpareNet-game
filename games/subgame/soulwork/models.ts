@@ -23,14 +23,16 @@ export interface Shape {
     pace: Record<string, number>;
     /** How long it takes to fall for good, if longer than 2.6 seconds. */
     die?: number;
+    /** How long it looks up when it notices somebody, if not 0.9 seconds. */
+    notice?: number;
     /** From phase to phase another body: which mesh, how its clips begin, what it walks with. `after`: it is seen from that second of that move on. */
-    phases?: { show: string; prefix: string; walk: string; after?: [move: string, t: number] }[];
+    phases?: { show: string; prefix: string; walk: string; idle?: string; after?: [move: string, t: number] }[];
   };
 }
 export const FIGURES: Record<string, Shape> = {
   hero: { model: 'hero', tall: 1.8, parts: ['sword'] },
   leadback: { model: 'leadback', parts: [], foe: { pace: { walk: 1.5 } } },
-  swallower: { model: 'swallower', parts: ['heavy', 'light'], foe: { pace: { walk: 1.7, float: 1.7 }, die: 5, phases: [{ show: 'heavy', prefix: '', walk: 'walk' }, { show: 'light', prefix: 'light-', walk: 'float', after: ['retch', 2.6] }] } },
+  swallower: { model: 'swallower', parts: ['heavy', 'light'], foe: { pace: { walk: 1.7, 'light-fly': 4.2 }, die: 5, notice: 2.4, phases: [{ show: 'heavy', prefix: '', walk: 'walk' }, { show: 'light', prefix: 'light-', walk: 'light-fly', idle: 'float', after: ['retch', 2.6] }] } },
 };
 
 /** Painted parts of the land by area (dress.ts), and the picture they are painted on. An area without them stays blocks. */
@@ -38,7 +40,7 @@ export const KITS: Record<string, Kit> = { gate: {
   crates: 'p-crates', props: { crane: 'p-hoist' }, steps: 'p-steps', pier: 'p-corner', pillar: 'p-pillar', roads: [],
   walls: {
     wall: { mid: ['p-wall-mid-a', 'p-wall-mid-b'], top: 'p-wall-top', high: 4, deep: 0.6, pier: true },
-    earth: { mid: ['p-earth'], top: 'p-earth-top', high: 2.5, front: 0.12, deep: 0.8 }, cliff: { mid: ['p-cliff'], top: 'p-cliff-top', high: 3, front: 0.4, deep: 0.8 },
+    earth: { mid: ['p-earth'], top: 'p-earth-top', high: 2.5, front: 0.12, deep: 0.8 }, cliff: { mid: ['p-cliff'], top: 'p-cliff-top', high: 3, front: 0.4, back: 0.36, deep: 0.8 },
     low: { mid: [], top: 'p-low', high: 1.1, deep: 0.5, tall: 2.1 },
   },
 } };

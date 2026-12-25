@@ -49,7 +49,7 @@ export class Play {
     this.lid = this.s.box(0, 0, W * 2, H * 2, PAPER, L.big - 2); this.eye.behind(world.hero);
   }
   stop(): void { this.ear.stop(); }
-  start(): void { this.ready = true; this.ctx.input.controls(this.buttons()); this.ctx.input.capture(true); this.hud.teach('try-move'); this.hud.teach('try-look'); }
+  start(): void { this.ready = true; const d = this.world.deeds; if (!d.rest && !d.deaths && !d.done.length) this.scene.shows('wake'); this.ctx.input.controls(this.buttons()); this.ctx.input.capture(true); this.hud.teach('try-move'); this.hud.teach('try-look'); }
   save(): void { this.ctx.save.set('deeds', this.world.keep()); }
 
   // ───────── Sheets ─────────
@@ -131,7 +131,7 @@ export class Play {
     const held = this.target && this.target.stance !== 'dead' ? this.target : null, { input } = this.ctx;
     this.eye.update(dt, h, w.ground, held, this.open ? { x: 0, y: 0 } : input.look, input.device === 'touch', held ? this.scene.high(held) : 0);
     this.ear.update(dt, this.open);
-    this.scene.update(this.open ? 0 : dt, this.eye.look, this.eye.room, held, w.deeds.worn); this.cryOut(this.open ? 0 : dt);
+    this.scene.update(this.open ? 0 : dt, this.eye.look, this.eye.room, held, w.deeds.worn, dt); this.cryOut(this.open ? 0 : dt);
     this.hud.burden = gear.burden(w.deeds); const grade = menu.gradeOf(w.deeds);
     if (this.hud.graded(grade) && grade >= 2) this.hud.teach('try-lay');
     this.hud.update(dt, w.boss && w.boss.stance !== 'dead' ? { body: w.boss, name: menu.placed(this.s, this.t, 'foe-' + w.boss.sort) } : null, !this.open && !w.dead && !this.talk);
@@ -195,15 +195,18 @@ export class Play {
       case 'weight': u.weighed(); s.burst('lead', chest(h), 4, 0.8, 0.5, 0.6); break;
       case 'dropped': u.weighed(); break;
       case 'lost-weight': u.tell(say('lost', n.count), 3.2); break;
-      case 'picked-up': u.weighed(); u.say(say('regained'), AMBER, 2.4); s.burst('lead', chest(h), 12, 1.8, 0.8); this.save(); break;
+      case 'picked-up': u.weighed(); u.say(say('regained'), AMBER, 2.4); s.burst('lead', chest(h), 12, 1.8, 0.8); s.shows('take'); this.save(); break;
       case 'laid-down': u.weighed(); u.learned('try-lay'); u.tell(say('laid', n.count)); this.save(); break;
       case 'lit': u.say(say('lit'), AMBER, 2.6); this.save(); break;
-      case 'rested': this.target = null; this.halt(); this.save(); menu.rest(this.s, w, this.t, this.doings()); break;
-      case 'opened': this.save(); break;
+      case 'caught': s.drag(n.by.sort === 'hookarm'); break;
+      case 'woke': s.shows('wake'); break;
+      case 'rested': s.seat(); this.target = null; this.halt(); this.save(); menu.rest(this.s, w, this.t, this.doings()); break;
+      case 'opened': if (w.areas.some((a) => a.doors.some((d) => d.id === n.id))) s.shows('push'); this.save(); break;
       case 'locked': { const key = w.areas.flatMap((a) => a.doors).find((d) => d.id === n.id)?.key; u.tell(key ? `${say('locked')}  ${say('key', name(key))}` : say('locked')); break; }
       case 'other-side': case 'too-light': u.tell(say(n.t)); break;
       case 'broke': s.burst('chip', feet(h), 14, 3, 0.8, 1.6); break;
       case 'found': {
+        s.shows('take');
         if (n.item === 'crumb') { u.teach('try-toss'); u.counted(); this.ctx.input.controls(this.buttons()); }
         u.tell(say('got', name(n.item)) + (n.count > 1 ? ' × ' + n.count : ''), 3.4);
         // An empty hand takes it at once.
