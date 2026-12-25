@@ -1,7 +1,7 @@
 // The twelve roofs. Every number here was tried out with check-levels.mjs.
-import type { LevelDef } from './rules';
+import type { LevelDef } from '../rules';
 
-export const LEVELS: LevelDef[] = [
+const levels: LevelDef[] = [
   // 1: one gutter, umbrellas only.
   {
     money: 150, sources: ['in'], tools: ['umbrella'], growth: 0.25,
@@ -112,3 +112,24 @@ export const LEVELS: LevelDef[] = [
     rain: ['12 drop/0.8', '6 mud/1.2, 12 mist/0.4', '5 big/1.8', '14 hail/0.7', '36 mist/0.2', '10 mud/0.8, 5 big/1.5', '1 storm/2, 8 drop/0.8', '24 hail/0.45', '10 big/1.2, 12 mud/0.7', '40 drop/0.28', '14 hail/0.6, 10 big/1', '1 storm/8, 20 mist/0.3, 1 storm/2, 14 mud/0.6'],
   },
 ];
+
+export default levels;
+
+/**
+ * Seconds until the last drop has left its cloud when every shower is called the moment it can be: no roof is over before that.
+ * The game runs up to three times as fast; half of what is left is asked for.
+ */
+const soonest = (l: LevelDef): number => l.rain.reduce((sum, text) => {
+  const clock: Record<string, number> = {};
+  let last = 0;
+  for (const part of text.split(',')) {
+    const [, n, every, source = '0', wait = '0'] = /(\d+)\s+\w+\/([\d.]+)(?:\s+#(\d))?(?:\s+\+([\d.]+))?/.exec(part)!;
+    const from = (clock[source] ?? 0) + Number(wait);
+    last = Math.max(last, from + (Number(n) - 1) * Number(every));
+    clock[source] = from + Number(n) * Number(every);
+  }
+  return sum + last;
+}, 0);
+// A dry town is worth 20 times ten times the number of the roof. The platform adds up the best of all roofs.
+export const limits = levels.map((l, i) => ({ score: 200 * (i + 1), seconds: Math.floor(soonest(l) / 6), rank: 'sum' }));
+export const batch = 1;

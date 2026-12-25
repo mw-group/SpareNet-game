@@ -2,14 +2,14 @@
 // umbrellas, sponges, stoves and fans catch it on the way. Gates send the water over a wheel, which pays
 // coins but is a short cut.
 //
-// rules.ts holds the rules without any picture, levels.ts the twelve roofs, play.ts shows a level, look.ts
+// rules.ts holds the rules without any picture, content/ the twelve roofs and the numbers of tools and water
+// (kept on the platform, not in the game's files), play.ts shows a level, look.ts
 // has everything that is drawn, panel.ts the buttons, text.ts the words. This file has the scenes.
 import { defineGame, type Ctx } from '../../../engine/api/core';
-import { LEVELS } from './levels';
 import { IMAGES, PAL, Rain, W, Walker, roof, toolFigure } from './look';
 import { Panel, dress } from './panel';
-import { Play, loadStars } from './play';
-import { TOOL_KINDS, type WaterKind } from './rules';
+import { Play, openRoof, starsOf } from './play';
+import { TOOL_KINDS, type LevelDef, type WaterKind } from './rules';
 import { FONTS } from './skin';
 import { TEXT, langOf } from './text';
 import { hear, MUSIC, SOUNDS } from './sounds';
@@ -70,7 +70,7 @@ export default defineGame({
     map: {
       controls: 'none',
       enter(ctx: Ctx) {
-        const lang = langOf(ctx), w = TEXT[lang], { stars } = loadStars(ctx);
+        const lang = langOf(ctx), w = TEXT[lang], open = ctx.content.reached('levels');
         dress(ctx);
         ctx.audio.music('attic', { volume: 0.5 });
         falling = [];
@@ -80,15 +80,15 @@ export default defineGame({
         m.board(0, 224, 420, 62, 'plaque');
         m.title(0, 225, w.map, 32);
         m.button(-410, 224, 100, 64, 'side', () => { hear(ctx, 'tap'); ctx.goto('title'); }, '←', 32);
-        LEVELS.forEach((_, i) => {
-          const x = -390 + (i % 6) * 156, y = 90 - Math.floor(i / 6) * 200, open = i === 0 || stars[i - 1] !== undefined;
-          const b = m.button(x, y, 148, 186, 'tile', () => { hear(ctx, 'tap'); ctx.goto('play', i); });
-          b.on = open;
-          b.parts.push(m.title(x, y + 44, String(i + 1), 46, { font: 'number', ...(open ? {} : { gradient: ['#aab6cf', '#7685a6'] }) }));
-          if (!open) b.parts[0].alpha = 0.7;
-          m.text(x, y - 14, w.roofs[i], 18, open ? PAL.paper : '#c9d3ea', 'center', 130);
-          if (open) for (let k = 0; k < 3; k++) m.star(x + (k - 1) * 36, y - 60, 14, (stars[i] ?? 0) > k);
-        });
+        for (let i = 0; i < ctx.content.count('levels'); i++) {
+          const x = -390 + (i % 6) * 156, y = 90 - Math.floor(i / 6) * 200, on = i <= open, stars = starsOf(ctx, i);
+          const b = m.button(x, y, 148, 186, 'tile', () => { hear(ctx, 'tap'); void openRoof(ctx, i); });
+          b.on = on;
+          b.parts.push(m.title(x, y + 44, String(i + 1), 46, { font: 'number', ...(on ? {} : { gradient: ['#aab6cf', '#7685a6'] }) }));
+          if (!on) b.parts[0].alpha = 0.7;
+          m.text(x, y - 14, w.roofs[i], 18, on ? PAL.paper : '#c9d3ea', 'center', 130);
+          if (on) for (let k = 0; k < 3; k++) m.star(x + (k - 1) * 36, y - 60, 14, stars > k);
+        }
         // Keys begin at the newest open roof; the first button is the way back.
         m.first = m.buttons.filter((b) => b.on).length - 1;
       },
@@ -97,7 +97,7 @@ export default defineGame({
 
     play: {
       controls: 'none',
-      enter(ctx: Ctx, data?: unknown) { menu = null; rain = null; falling = []; play = new Play(ctx, (data as number) ?? 0); },
+      enter(ctx: Ctx, data?: unknown) { menu = null; rain = null; falling = []; const { n, level } = data as { n: number; level: LevelDef }; play = new Play(ctx, n, level); },
       update(_ctx: Ctx, dt: number) { play?.update(dt); },
       leave() { play = null; },
     },

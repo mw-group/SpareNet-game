@@ -1,8 +1,11 @@
 // Plays every level with simple players and prints how they do. Run: node check-levels.mjs [--tune]
 // "block" always sends the water the long way, "wheel" always over the wheel, "choose" looks at how much
 // water is up there, "late" chooses but reacts slowly and never upgrades, "idle" builds nothing.
-import { CELL, COLS, Game, ROWS, TOOLS, starsFor } from './rules.ts';
-import { LEVELS } from './levels.ts';
+import { CELL, COLS, Game, ROWS, TOOLS, learn, starsFor } from './rules.ts';
+import LEVELS from './content/levels.ts';
+import tables from './content/tables.ts';
+
+learn(tables);
 
 const RUNS = 20;
 

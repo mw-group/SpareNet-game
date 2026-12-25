@@ -4,18 +4,30 @@ import type { Fx } from '../../../engine/api/fx';
 import type { Bar } from '../../../engine/api/skin';
 import { CANNOT, COIN, FLOOD, GAIN, PAID, PLACE, POUR, SOLD, STAR, STEAM, SUNNY, TOUCH, WIN, burst, gust, heat, strike, suck } from './effects';
 import { HelperView } from './helpers';
-import { LEVELS } from './levels';
 import { Figure, GateView, H, LAYER, PAL, Rain, SIZES, UP, W, Walker, plumbing, roof, themeOf, toolFigure, waterColor, waterFigure } from './look';
 import { Panel, dress, type Button } from './panel';
-import { CELL, COLS, DRY, Game, HELP, ROWS, TOOLS, cellX, cellY, starsFor, type Tool, type ToolKind, type Water } from './rules';
+import { CELL, COLS, DRY, Game, HELP, ROWS, TOOLS, cellX, cellY, learn, starsFor, type LevelDef, type Tables, type Tool, type ToolKind, type Water } from './rules';
 import { TEXT, langOf, type Words } from './text';
 import { hear } from './sounds';
 
 const BAR = -H / 2 + 38;
 const STEP = 1 / 60; // longest step of the rules, seconds
 
-export interface Stars { stars: number[]; dry: number[] }
-export const loadStars = (ctx: Ctx): Stars => ctx.save.get<Stars>('roofs', { stars: [], dry: [] });
+/** What roof `n` (from 0) is worth with a town that is still this dry. */
+const worth = (n: number, dry: number): number => dry * 10 * (n + 1);
+/** The stars of a roof, from the best result the platform holds. */
+export const starsOf = (ctx: Ctx, n: number): number => starsFor(ctx.content.best('levels', n) / worth(n, 1));
+
+let opening = false;
+/** Fetches roof `n` (from 0) and begins it. */
+export async function openRoof(ctx: Ctx, n: number): Promise<void> {
+  if (opening) return;
+  opening = true;
+  try {
+    learn(await ctx.content.get<Tables>('tables'));
+    ctx.goto('play', { n, level: await ctx.content.get<LevelDef>('levels', n) });
+  } finally { opening = false; }
+}
 
 interface ToolView {
   fig: Figure; pips: Actor[]; bump: number; spin: number; turn: number;
@@ -66,9 +78,9 @@ export class Play {
   private coin!: Actor; private dryText!: Actor; private dryBar!: Bar; private dryColor = ''; private showerText!: Actor; private callText!: Actor; private call!: Button; private callParts: (Actor | Figure)[] = []; private speedText!: Actor;
   private shown = { money: -1, dry: -1, shower: -1, call: '' };
 
-  constructor(private ctx: Ctx, private n: number) {
+  constructor(private ctx: Ctx, private n: number, level: LevelDef) {
     this.w = TEXT[langOf(ctx)];
-    const g = (this.game = new Game(LEVELS[n]));
+    const g = (this.game = new Game(level));
     this.fire = dress(ctx);
     roof(ctx, themeOf(n));
     this.helpers = g.helpers.map((h) => new HelperView(ctx, this.fire, h));
@@ -430,7 +442,7 @@ export class Play {
     this.ctx.platform.mayLeave(true);
     m.title(0, 162, w.pause, 46); m.text(0, 114, `${this.n + 1}. ${w.roofs[this.n]}`, 24, PAL.gold);
     m.button(0, 56, 350, 74, 'main', () => { m.close(); this.menu = null; this.ctx.platform.mayLeave(false); }, w.resume);
-    m.button(0, -30, 350, 74, 'side', () => this.ctx.goto('play', this.n), w.retry);
+    m.button(0, -30, 350, 74, 'side', () => void openRoof(this.ctx, this.n), w.retry);
     m.button(0, -116, 350, 74, 'side', () => this.ctx.goto('map'), w.map);
   }
 
@@ -449,16 +461,11 @@ export class Play {
   }
 
   private async result(): Promise<void> {
-    const { ctx, game: g, w, n } = this, won = g.over === 'win', stars = won ? starsFor(g.dry) : 0, m = this.cover(), last = n === LEVELS.length - 1;
-    if (won) {
-      const s = loadStars(ctx);
-      s.stars[n] = Math.max(s.stars[n] ?? 0, stars); s.dry[n] = Math.max(s.dry[n] ?? 0, g.dry);
-      for (let i = 0; i < n; i++) { s.stars[i] ??= 0; s.dry[i] ??= 0; }
-      ctx.save.set('roofs', s);
-      ctx.platform.rank.submit(s.dry.reduce((a, b, i) => a + b * 10 * (i + 1), 0));
-    }
+    const { ctx, game: g, w, n } = this, won = g.over === 'win', stars = won ? starsFor(g.dry) : 0, m = this.cover(), last = n === ctx.content.count('levels') - 1;
     ctx.platform.event('level_end', { level: n + 1, won, dry: g.dry, stars });
     m.open = false;
+    await ctx.content.result('levels', n, { won, score: won ? worth(n, g.dry) : 0 });
+    const next = won && !last && ctx.content.reached('levels') > n;
     await ctx.platform.ads.break();
     m.open = true;
     m.board(0, 14, 600, 450, 'panel', 1);
@@ -468,9 +475,10 @@ export class Play {
       const x = (i - 1) * 92, a = m.star(x, 62, i === 1 ? 31 : 25, false);
       if (i < stars) ctx.time.after(0.3 + i * 0.28, () => { if (!a.alive) return; a.alpha = 1; a.scaleX = a.scaleY = 1.7; void a.tween({ scaleX: 1, scaleY: 1 }, 0.25, 'out'); this.fire.burst(STAR, x, 62, { layer: LAYER.menu + 8 }); });
     }
-    if (won && !last) m.button(0, -34, 360, 76, 'main', () => ctx.goto('play', n + 1), w.next);
-    else m.button(0, -34, 360, 76, 'main', () => ctx.goto(won ? 'map' : 'play', n), won ? w.map : w.retry);
-    m.button(-94, -124, 180, 72, 'side', () => ctx.goto(won ? 'play' : 'map', n), won ? w.retry : w.map, 20);
+    const again = (): void => void openRoof(ctx, n), map = (): void => ctx.goto('map');
+    if (next) m.button(0, -34, 360, 76, 'main', () => void openRoof(ctx, n + 1), w.next);
+    else m.button(0, -34, 360, 76, 'main', won ? map : again, won ? w.map : w.retry);
+    m.button(-94, -124, 180, 72, 'side', won ? again : map, won ? w.retry : w.map, 20);
     m.button(94, -124, 180, 72, 'side', () => ctx.platform.rank.show(), w.rank, 20);
   }
 }
