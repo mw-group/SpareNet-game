@@ -15,40 +15,40 @@
    "name": "front",
    "file": "assets/front.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "Wide opening picture: left of the middle a small runner in a red coat and a red round cap with two short white horns charges head first to the right; right of the middle an angry round kettle in a white star of impact against the tall cyan iron shield of a stout figure in a dotted coat and cyan cap. Black speed lines to all edges, the lower quarter a floor of dense screen dots. The top quarter only speed lines. Fills the picture.",
+   "prompt": "Wide opening picture: left of the middle a small runner in a red coat and a red round cap with two short white horns charges head first to the right; right of the middle an angry round kettle in a white star of impact against the tall cyan iron shield of a stout figure in a dotted coat and cyan cap. Black speed lines to all edges, the lower quarter a floor of dense screen dots. The top quarter only speed lines. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "transparent": false
   },
   {
    "name": "page",
    "file": "assets/page.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "An empty sheet of white comic paper with an even field of small black screen dots, sparse in the middle, denser toward the corners. Nothing else. Fills the picture.",
+   "prompt": "An empty sheet of white comic paper with an even field of small black screen dots, sparse in the middle, denser toward the corners. Nothing else. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "transparent": false
   },
   {
    "name": "st-0",
    "file": "assets/st-0.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "A small stone yard at night, seen from above at a slant. Along the upper fifth, in layers: black sky of dense screen dots with a white moon, black roof silhouettes, a row of low old houses with tiled roofs, a string of four white paper lanterns with a red middle; between the houses a pyramid of three wooden barrels. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture.",
+   "prompt": "A small stone yard at night, seen from above at a slant. Along the upper fifth, in layers: black sky of dense screen dots with a white moon, black roof silhouettes, a row of low old houses with tiled roofs, a string of four white paper lanterns with a red middle; between the houses a pyramid of three wooden barrels. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "transparent": false
   },
   {
    "name": "st-1",
    "file": "assets/st-1.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "The same yard at night on another street, houses in another order; between them a low well with a roof; on the stones flat cyan sheets of ice. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture.",
+   "prompt": "The same yard at night on another street, houses in another order; between them a low well with a roof; on the stones flat cyan sheets of ice. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "ref": "st-0",
    "refUse": "cast",
    "transparent": false
@@ -57,10 +57,10 @@
    "name": "st-2",
    "file": "assets/st-2.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "The same yard at night on another street, houses in another order; between them a tall cupboard standing in a gap between the houses. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture.",
+   "prompt": "The same yard at night on another street, houses in another order; between them a tall cupboard standing in a gap between the houses. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "ref": "st-0",
    "refUse": "cast",
    "transparent": false
@@ -69,10 +69,10 @@
    "name": "st-3",
    "file": "assets/st-3.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "The same yard at night on another street, houses in another order; between them a slim bell tower with a small white bell. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture.",
+   "prompt": "The same yard at night on another street, houses in another order; between them a slim bell tower with a small white bell. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "ref": "st-0",
    "refUse": "cast",
    "transparent": false
@@ -81,10 +81,10 @@
    "name": "st-4",
    "file": "assets/st-4.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "The same yard at night on another street, houses in another order; between them a row of white pillars with a dark beam; the yard is lower and wider than usual. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture.",
+   "prompt": "The same yard at night on another street, houses in another order; between them a row of white pillars with a dark beam; the yard is lower and wider than usual. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "ref": "st-0",
    "refUse": "cast",
    "transparent": false
@@ -93,10 +93,10 @@
    "name": "st-5",
    "file": "assets/st-5.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "The same yard at night on another street, houses in another order; between them a tall dotted chimney with three round puffs of smoke. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture.",
+   "prompt": "The same yard at night on another street, houses in another order; between them a tall dotted chimney with three round puffs of smoke. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "ref": "st-0",
    "refUse": "cast",
    "transparent": false
@@ -105,10 +105,10 @@
    "name": "st-6",
    "file": "assets/st-6.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "The same yard at night on another street, houses in another order; between them a washing line with iron hooks. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture.",
+   "prompt": "The same yard at night on another street, houses in another order; between them a washing line with iron hooks. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "ref": "st-0",
    "refUse": "cast",
    "transparent": false
@@ -117,10 +117,10 @@
    "name": "st-7",
    "file": "assets/st-7.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "The same yard at night on another street, houses in another order; between them an open cyan umbrella; on the stones flat cyan puddles with rings. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture.",
+   "prompt": "The same yard at night on another street, houses in another order; between them an open cyan umbrella; on the stones flat cyan puddles with rings. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "ref": "st-0",
    "refUse": "cast",
    "transparent": false
@@ -129,10 +129,10 @@
    "name": "st-8",
    "file": "assets/st-8.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "The same yard at night on another street, houses in another order; between them two slim bell towers side by side. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture.",
+   "prompt": "The same yard at night on another street, houses in another order; between them two slim bell towers side by side. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "ref": "st-0",
    "refUse": "cast",
    "transparent": false
@@ -141,10 +141,10 @@
    "name": "st-9",
    "file": "assets/st-9.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "The same yard at night on another street, houses in another order; between them a huge black iron stove with a glowing red door. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture.",
+   "prompt": "The same yard at night on another street, houses in another order; between them a huge black iron stove with a glowing red door. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "ref": "st-0",
    "refUse": "cast",
    "transparent": false

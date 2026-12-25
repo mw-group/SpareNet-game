@@ -14,7 +14,7 @@ export const wipe = (l: Made): void => { for (const a of l) if ('remove' in a) a
 /** Paints pictures for later, one per moment, while the scene already stands. */
 export function ahead(s: Stage, names: string[]): void { const l = [...names]; let t = 0.4; s.each((dt) => { t -= dt; if (t > 0 || !l.length) return; t = 0.04; look(s.ctx, l.shift()!); }); }
 /** The picture of a street; it is painted when it is first needed. */
-export function streetPic(s: Stage, n: number, x: number, y: number, layer: number, w = 1280): Actor { const small = w < 700 && !IMAGES['st-' + n], k = (small ? 'sm-' : 'st-') + n; if (small) ART[k] ??= streetArt(n, STREETS[n].w, STREETS[n].h, true); return s.pic(k, x, y, layer, { w }); }
+export function streetPic(s: Stage, n: number, x: number, y: number, layer: number, w = 1280): Actor { const small = w < 700 && !IMAGES['st-' + n], k = (small ? 'sm-' : 'st-') + n; if (small) ART[k] ??= streetArt(n, STREETS[n].w, STREETS[n].h, true); return s.pic(k, x, y, layer, small || w < 700 ? { w } : {}); }
 const DEG = 180 / Math.PI, other = (r: Role): Role => (r === 'hammer' ? 'anvil' : 'hammer');
 
 export function street(s: Stage): void {
