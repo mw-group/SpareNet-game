@@ -132,7 +132,11 @@ const person = (b: Brush, o: Look, p: Pose): void => {
 const cap = (s: Shape, x: number, y: number, a: number): Shape => both(s, turn((_u, v) => y - v, a, x, y));
 const bob = (b: Brush, x: number, y: number, r: number, o: Look): void => { cut(b, without(melt(4, circle(x - 1, y + 2, r + 3), oval(x - r * 0.8, y - r * 0.4, r * 0.55, r * 0.7)), poly([[x - r * 0.35, y + r * 0.42], [x + r * 1.6, y + r * 0.5], [x + r * 1.6, y - r * 2], [x - r * 0.45, y - r * 2]])), o.hair, { edge: 0.8 }); };
 const HERO: Look = { w: 21, h: 38, skin: '#f4cfae', coat: TEAL, legs: '#34496b', hair: '#2f2430', mood: 'glad', r: 14, do: (b, x, y, r, o) => { bob(b, x, y, r, o); cut(b, both(rim(circle(x, y + 1, r + 2), 4), (_u, v) => y + r * 0.35 - v), RED, { edge: 0.6 }); cut(b, melt(2, circle(x - r * 0.95, y + r * 0.75, 3.6), circle(x - r * 1.25, y + r * 0.45, 3)), RED, { edge: 0.6 }); }, extra: (b, x, t) => { flat(b, rect(x, t - 7, 12, 3), '#e9e0cd'); flat(b, rect(x, t - 13, 14, 3), '#e9e0cd'); } };
-for (const p of Object.keys(POSE) as Pose[]) add('girl-' + p, 76, 92, (b) => person(b, HERO, p));
+/** A bright paper edge round what is painted, so that one finds oneself on any wallpaper. */
+const rimmed = (b: Brush, wide: number, c: string): void => {
+  const r = Math.round(wide * b.sharp), k = hex(c), was = b.px.slice(); for (let y = 0; y < b.ph; y++) for (let x = 0; x < b.pw; x++) { const m = (y * b.pw + x) * 4, a = was[m + 3]; if (a > 0.995) continue; let most = 0; for (let v = -r; v <= r; v++) for (let u = -r; u <= r; u++) { if (u * u + v * v > r * r || x + u < 0 || y + v < 0 || x + u >= b.pw || y + v >= b.ph) continue; most = Math.max(most, was[((y + v) * b.pw + x + u) * 4 + 3]); } if (most <= a) continue; for (let q = 0; q < 3; q++) b.px[m + q] = (was[m + q] * a + k[q] * (most - a)) / most; b.px[m + 3] = most; }
+};
+for (const p of Object.keys(POSE) as Pose[]) add('girl-' + p, 86, 102, (b) => { person(b, HERO, p); rimmed(b, 3.6, '#fffdf2'); });
 const bowler = (c: string) => (b: Brush, x: number, y: number, r: number): void => { cut(b, both(circle(x, y + r * 0.45, r * 0.86), (_u, v) => y + r * 0.4 - v), c); cut(b, rect(x, y + r * 0.45, r * 2.3, 4, 2), c, { edge: 0.8 }); flat(b, rect(x, y + r * 0.62, r * 1.66, 3), INK, 0.7); };
 const suit = (o: Partial<Look>): Look => ({ w: 24, h: 40, skin: '#e8c4a4', coat: '#8d9097', legs: '#63666f', hair: INK, mood: 'cross', tie: '#4a4d57', do: bowler('#6c6f78'), ...o });
 const MEN: Record<string, Look> = {
