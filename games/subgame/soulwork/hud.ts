@@ -22,7 +22,7 @@ class Bar {
 }
 
 export class Hud {
-  private s: Screen; private w: World; private life: Bar; private breath: Bar; private boss: Bar; private bossName: Actor; private drinks: Actor; private flask: Actor; private stone: Actor; private beam: Actor[] = []; private marks: number[]; private count: Actor; private hint: Actor; private hintBack: Actor; private said: Actor; private place: Actor; private lesson: Actor; private saidT = 0; private placeT = 0; private countT = 0; private kx = 0; private big: Actor[] = [];
+  private s: Screen; private w: World; private life: Bar; private breath: Bar; private boss: Bar; private bossName: Actor; private drinks: Actor; private flask: Actor; private stone: Actor; private scrap: Actor; private scrapBox: Actor; private beam: Actor[] = []; private marks: number[]; private count: Actor; private hint: Actor; private hintBack: Actor; private said: Actor; private place: Actor; private lesson: Actor; private saidT = 0; private placeT = 0; private countT = 0; private kx = 0; private big: Actor[] = [];
   /** Set by what makes the hero: burden from 0 upwards, 1 is all he can bear. */
   burden = 0;
   /** What is being learned: what it says, and the mark under which it counts as learned. */
@@ -37,6 +37,7 @@ export class Hud {
     const y = TOP - 48; this.beam.push(s.box(X + LONG / 2, y, LONG, 3, INK, L.hud), s.box(X + 2, y, 4, 14, INK, L.hud)); for (const m of marks) this.beam.push(s.box(X + this.at(m), y, 2, 12, m >= 1 ? RED : INK, L.hud));
     this.stone = s.box(X, y - 10, 15, 15, AMBER, L.hud + 1, 3); this.count = s.left(X + LONG - 130, y - 34, '', 20, AMBER, L.hud, 120);
     this.flask = s.box(X + 9, TOP - 82, 14, 20, AMBER, L.hud, 5); this.drinks = s.left(X + 26, TOP - 82, '', 22, INK, L.hud, 90);
+    this.scrapBox = s.box(X + 76, TOP - 84, 13, 11, INK, L.hud, 3); this.scrap = s.left(X + 91, TOP - 82, '', 22, INK, L.hud, 60); this.counted();
     this.boss = new Bar(s, -320, -286, 640, 11, RED); this.boss.visible = false; this.bossName = s.left(-320, -262, '', 23, INK, L.hud);
     this.hintBack = s.box(0, -212, 420, 44, '#e9e4d9d0', L.hud, 6); this.hint = s.text(0, -212, '', 23, INK, L.hud + 1); this.hintBack.onTap(() => { w.wantUse = true; });
     this.said = s.text(0, -160, '', 24, INK, L.hud + 1); this.place = s.title(0, 150, '', 46, INK, L.big); this.place.alpha = 0; this.lesson = s.text(0, 268, '', 24, INK, L.hud + 1);
@@ -47,6 +48,8 @@ export class Hud {
   enter(name: string): void { this.s.set(this.place, name); this.placeT = 4.2; }
   /** Weight came or went. */
   weighed(): void { this.countT = 2.4; }
+  /** Lead scrap went out of the bag. */
+  counted(): void { this.s.set(this.scrap, this.w.deeds.bag.crumb ? String(this.w.deeds.bag.crumb) : ''); this.scrapBox.visible = !!this.w.deeds.bag.crumb; }
   /** Which of the four grades the burden is in; its name stands beside the beam for a while when it changes. */
   private grade = -1; private gradeT = 0;
   graded(n: number): boolean { if (n === this.grade) return false; const first = this.grade < 0; this.grade = n; this.gradeT = 3; return !first; }

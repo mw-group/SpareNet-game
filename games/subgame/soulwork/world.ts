@@ -36,6 +36,10 @@ export interface Parts {
   foeStep(field: Field, foe: Body, order: Order, dt: number): void;
   land(field: Field, dt: number): void;
   fallen(field: Field, body: Body, deep: number): void;
+  /** Moves on what was thrown; foes near where it comes down hear it. */
+  fly(field: Field, dt: number): void;
+  /** What is in the air. */
+  flying(): readonly { id: number; x: number; y: number; z: number }[];
 }
 
 /** Something within reach of the hand, and what the button would do. */
@@ -174,7 +178,7 @@ export class World implements Field {
     if (h.stop <= 0) this.walk.step(h, dt, up, wish.run);
     for (const f of this.foes) if (f.stop <= 0) this.walk.step(f, dt);
     this.keepIn(); this.boards(dt);
-    this.parts.land(this, dt);
+    this.parts.land(this, dt); this.parts.fly(this, dt);
     this.liftsMove(dt);
     if (h.stance === 'dead') { this.near = null; if (this.deadT === 0) this.lose(); this.deadT += dt; return; }
     this.reach(); if (wish.use || this.wantUse) this.use(); this.wantUse = false;
@@ -234,6 +238,8 @@ export class World implements Field {
   /** Up from the rest point, away from the door, the talk is over. */
   free(): void { const h = this.hero; if (h.way === 'still') { h.way = 'ground'; h.wayT = 0; } }
   /** After the menu changed what is worn or bought. */
+  /** One is out of the hand. */
+  spent(what: string): void { const b = this.deeds.bag; b[what] = Math.max(0, (b[what] ?? 0) - 1); this.changed(); }
   changed(): void { this.parts.refit(this, this.deeds, false); }
   /** Lays weight on the ground. Only one heap is the hero's own: `lostBy` says what would be lost. */
   get heap(): number { return this.deeds.drop?.weight ?? 0; }

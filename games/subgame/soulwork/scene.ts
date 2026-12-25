@@ -127,6 +127,9 @@ export class Scene {
 
   // ───────── Every frame ─────────
   private make(sort: string, tall: number): Puppet | BoxFoe | Figure { const f = FIGURES[sort]; return f ? new Figure(this.stage, sort, f.model, tall, f.parts) : BOXES[sort] ? new BoxFoe(this.stage, sort) : new Puppet(this.stage, sort, tall); }
+  /** What was thrown flies as a small dark lump. */
+  private thrown: Thing[] = [];
+  private toss(): void { const l = this.world.parts.flying(); for (let i = 0; i < Math.max(l.length, this.thrown.length); i++) { const it = this.thrown[i] ??= this.stage.add('chip', { scale: 1.3 }), q = l[i]; it.visible = !!q; if (q) { it.x = q.x; it.y = q.y; it.z = q.z; it.rx = q.y * 400; } } }
   /** Coming down from a height is seen in the knees. */
   landed(b: Body): void { const p = b === this.world.hero ? this.hero : this.bodies.get(b.id); if (p instanceof Figure) p.show('land'); }
   private puppet(b: Body): Puppet | BoxFoe | Figure {
@@ -138,6 +141,7 @@ export class Scene {
     const w = this.world, s = this.stage; this.time += dt;
     s.view.fov = look.fov; s.view.look(look.eye, look.at); this.far.update(look.eye);
     const on = (it: Thing, v: boolean): void => { if (it.visible !== v) it.visible = v; };
+    this.toss();
     for (const b of this.boards) on(b.it, !w.gone.has(b.floor));
     for (const d of this.doors) on(d.it, !w.did(d.id));
     for (const i of this.items) { on(i.it, !w.did(i.id)); }

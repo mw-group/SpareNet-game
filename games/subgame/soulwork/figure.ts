@@ -5,20 +5,25 @@ import type { Stage3D, Thing } from '../../../engine/api/stage3d';
 import { TOOLS, inked, type Cut } from './puppet';
 import { DEG, type Body } from './types';
 
-/** When the blow of a clip begins and ends to bite. docs/FIGURES.md; the lengths stand in the files. */
-export const MARKS: Record<string, [hit: number, miss: number]> = {
-  light: [0.33, 0.45], light1: [0.28, 0.38], light2: [0.24, 0.34], light3: [0.4, 0.5], heavy: [0.6, 0.72], 'run-hit': [0.3, 0.42], 'roll-hit': [0.2, 0.3], 'fall-hit': [0.02, 0.1], kill: [0.6, 0.6], backstab: [0.55, 0.55],
+/** When the blow of a clip begins and ends to bite, and how long it is. docs/FIGURES.md. */
+export const MARKS: Record<string, [hit: number, miss: number, long: number]> = {
+  light: [0.33, 0.45, 0.9], light1: [0.28, 0.38, 0.86], light2: [0.24, 0.34, 0.84], light3: [0.4, 0.5, 1.08], heavy: [0.6, 0.72, 1.3], 'run-hit': [0.3, 0.42, 0.98], 'roll-hit': [0.2, 0.3, 0.78],
+  'fall-hit': [0.02, 0.1, 0.9], kill: [0.6, 0.6, 1.6], backstab: [0.55, 0.55, 1.5],
 };
 /** Metres a second at which the feet of a clip do not slide. */
 const PACE: Record<string, number> = { walk: 1.6, jog: 4.4, run: 6.6, strafeL: 2.2, strafeR: 2.2, back: 2, 'guard-walk': 2.2 };
 /** What to show instead while a clip is not made yet. */
 const ELSE: Record<string, string> = {
-  light1: 'light', light2: 'light', light3: 'light', 'run-hit': 'light', 'roll-hit': 'light', poke: 'light', 'fall-hit': 'heavy', kill: 'heavy', backstab: 'heavy', 'roll-light': 'roll', 'roll-heavy': 'roll', backstep: 'hurt',
-  'hurt-big': 'hurt', killed: 'hurt-big', stabbed: 'hurt-big', down: 'hurt', rise: 'hurt', die: 'down', 'guard-hit': 'guard', 'guard-broken': 'hurt', bounce: 'hurt', parry: 'guard', drink: 'ready', fall: 'ready', land: 'ready', rest: 'ready', climb: 'fall',
+  light1: 'light', light2: 'light', light3: 'light', 'run-hit': 'light', 'roll-hit': 'light', poke: 'light', toss: 'light3', 'fall-hit': 'heavy', kill: 'heavy', backstab: 'heavy', 'roll-light': 'roll', 'roll-heavy': 'roll', backstep: 'hurt',
+  'hurt-big': 'hurt', killed: 'down', stabbed: 'down', clang: 'bounce', caught: 'hurt-big', down: 'hurt', rise: 'hurt', die: 'down', 'guard-hit': 'guard', 'guard-broken': 'hurt', bounce: 'hurt', parry: 'guard', drink: 'ready', fall: 'ready', land: 'ready', rest: 'ready', climb: 'fall',
   idle: 'ready', walk: 'jog', jog: 'run', strafeL: 'walk', strafeR: 'walk', back: 'walk', guard: 'ready', 'guard-walk': 'walk',
 };
 /** Hands that hold something the file has itself: the item and the name of its mesh. */
 const OWN: Record<string, string> = { sword: 'sword', lid: 'shield' };
+
+/** How a shield sits on the left hand, as turns in degrees: before a raised arm, along the leg on a hanging one, upright on a bent one. */
+const RAISED = [45, 0, 0], HANGING = [-90, 90, 0], BENT = [0, 0, -45];
+const BEARING: Record<string, number[]> = { guard: RAISED, 'guard-walk': RAISED, 'guard-hit': RAISED, drink: RAISED, roll: RAISED, 'roll-light': RAISED, 'roll-heavy': RAISED, idle: HANGING, walk: HANGING, jog: HANGING, run: HANGING };
 
 const way = (from: number, to: number): number => ((((to - from) % 360) + 540) % 360) - 180;
 
@@ -44,13 +49,18 @@ export class Figure {
 
   hold(right: string, left: string): void {
     for (const [side, name] of [['right', right], ['left', left]] as const) {
-      if (this.held[side] === name) continue; this.held[side] = name; this.tool[side]?.remove(); this.tool[side] = null;
+      if (this.held[side] === name) continue; this.held[side] = name; this.tool[side]?.remove(); this.tool[side] = null; if (side === 'left') this.plate = null;
       const mesh = side === 'right' ? 'sword' : 'shield', own = OWN[name] === mesh && this.parts.has(mesh); if (this.parts.has(mesh)) this.man.show(mesh, own);
       const blocks = TOOLS[name]; if (own || !blocks?.length) continue;
       // Blocks point along z; in the hand the blade runs along the bone's y.
-      this.stage.model('tool-' + name, inked(blocks)); this.tool[side] = this.stage.add('tool-' + name, { parent: this.man.joint(side === 'right' ? 'gripR' : 'gripL'), rx: -90 });
+      this.stage.model('tool-' + name, inked(blocks));
+      if (side === 'right') this.tool.right = this.stage.add('tool-' + name, { parent: this.man.joint('gripR'), rx: -90 });
+      else { const hung = this.tool.left = this.stage.add(null, { parent: this.man.joint('gripL') }); this.plate = this.stage.add('tool-' + name, { parent: hung }); this.bear(); }
     }
   }
+
+  private bears = [...BENT]; private plate: Thing | null = null;
+  private bear(): void { const t = this.tool.left, b = this.bears; if (t && this.plate) { t.rx = b[0]; t.rz = b[2]; this.plate.ry = b[1]; } }
 
   private clip(name: string): string {
     let c = this.known.get(name); if (c !== undefined) return c;
@@ -75,12 +85,14 @@ export class Figure {
     const name = side > 130 ? 'back' : side > 50 ? (a > 0 ? 'strafeR' : 'strafeL') : b.guard ? 'guard-walk' : v < 2.8 ? 'walk' : v < 5.6 ? 'jog' : 'run';
     return { name, speed: v / this.size / (PACE[this.clip(name)] ?? PACE[name] ?? 4.4) };
   }
-  /** The moment of the clip that belongs to second t of the rules: hit to hit, miss to miss, the rest at its own pace. */
+  /** The moment of the clip that belongs to second t of the rules: hit to hit, miss to miss, the rest drawn out if the move is longer. */
   private along(move: string, t: number, cut: Cut | null): number {
+    if (move === 'toss') return t < 0.3 ? t / 0.3 * 0.4 : t + 0.1;
     const m = MARKS[this.clip(move)]; if (!cut || !m || !(cut.reach > 0)) return t;
     if (t < cut.hit) return t / cut.hit * m[0];
     if (t < cut.miss) return m[0] + (t - cut.hit) / Math.max(0.01, cut.miss - cut.hit) * (m[1] - m[0]);
-    return m[1] + (t - cut.miss);
+    // A heavier thing takes longer to come back than the clip.
+    return Math.min(m[2], m[1] + (t - cut.miss) * Math.min(1, (m[2] - m[1]) / Math.max(0.01, cut.free - cut.miss)));
   }
 
   update(dt: number, cut: Cut | null, busy = ''): void {
@@ -97,6 +109,7 @@ export class Figure {
     const clip = this.clip(w.name), timed = w.at !== undefined, anew = timed && (w.name !== this.last || (w.at as number) < this.lastT - 0.05);
     this.man.play(clip, { loop: !timed, fade: timed ? (b.stance === 'act' && !rolls ? 0.09 : 0.05) : 0.16, restart: anew, flow: !timed });
     this.man.speed = timed || !go ? 0 : Math.max(0.4, Math.min(1.7, w.speed ?? 1));
+    if (this.plate) { const to = BEARING[clip] ?? BENT, k = 1 - Math.exp(-14 * dt); this.bears = this.bears.map((q, i) => q + (to[i] - q) * k); this.bear(); }
     if (timed) this.man.time = w.at as number; this.last = w.name; this.lastT = w.at ?? 0;
     if (b.stance === 'dead' && b.sort !== 'hero' && b.t > 2.6) this.sink = Math.min(1, this.sink + dt * 0.5);
     const r = this.root; r.x = b.x; r.z = b.z; r.y = this.y + this.lift - this.sink * 1.2 * this.size; r.ry = this.face;

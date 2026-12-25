@@ -134,6 +134,8 @@ export interface Wish {
   /** The guard button went down in this step (a parry when the blow comes just then), and is held. */
   guardPress: boolean; guard: boolean;
   roll: boolean; drink: boolean; use: boolean;
+  /** Throw one of these out of the bag; at the target, else at `aim`, else some way ahead. */
+  toss?: string; aim?: Spot | null;
   target: Body | null;
 }
 
@@ -165,6 +167,7 @@ export type News =
   | { t: 'died'; who: Body; by: Body | null }
   | { t: 'notice' | 'lost'; who: Body }
   | { t: 'thrown'; who: Body; what: string }
+  | { t: 'lead-fell'; at: Spot }
   | { t: 'fell' | 'landed'; who: Body; deep: number }
   /** Weight taken from the dead; left where the hero fell; taken up again; lost for good; laid down by hand. */
   | { t: 'weight' | 'dropped' | 'picked-up' | 'lost-weight' | 'laid-down'; count: number }

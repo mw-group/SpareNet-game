@@ -4,10 +4,10 @@
 import type { Kit } from './dress';
 
 /** Files under assets/models. */
-export const MODELS: Record<string, string> = {};
+export const MODELS: Record<string, string> = { hero: 'models/hero.glb' };
 export const LATER = Object.keys(MODELS);
 /** Sort of a body: its file, its height in it is 1.8, and which meshes of it can be shown and hidden; as { hero: { model: 'hero', parts: ['sword', 'shield'] } }. */
-export const FIGURES: Record<string, { model: string; parts: string[] }> = {};
+export const FIGURES: Record<string, { model: string; parts: string[] }> = { hero: { model: 'hero', parts: ['sword'] } };
 
 /** Painted parts of the land by area (dress.ts), and the picture they are painted on. Empty: everything stays blocks. */
 export const KITS: Record<string, Kit> = {};

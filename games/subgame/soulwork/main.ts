@@ -33,6 +33,7 @@ export default defineGame({
     lock: { kind: 'button', label: 'Lock', keys: ['Mouse1', 'Tab'] },
     menu: { kind: 'button', label: 'Menu', keys: ['Escape', 'KeyP'] },
     mod: { kind: 'button', label: 'Mod', keys: ['ShiftLeft', 'ShiftRight'] },
+    toss: { kind: 'button', label: 'Throw', keys: ['KeyQ'] },
   },
   start: 'title',
   scenes: {

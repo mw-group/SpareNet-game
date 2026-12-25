@@ -50,7 +50,7 @@ export function ask(s: Screen, text: string, yes: () => void): void {
 export function controls(s: Screen): void {
   const sheet: Sheet = new Sheet(s, '', [{ label: s.say('back'), fn: () => sheet.close() }], () => sheet.close(), { y: -300, w: 300, shade: 0.94 });
   sheet.add(s.title(0, 306, s.say('how'), 36, INK, L.sheet));
-  ['move', 'look', 'light', 'heavy', 'guard', 'roll', 'lock', 'drink', 'use', 'lay', 'menu'].forEach((k, i) => { const y = 248 - i * 46; if (s.key(k)) sheet.add(s.left(-430, y, s.key(k), 23, AMBER, L.sheet, 320), s.left(-90, y, s.say('h-' + k), 23, INK, L.sheet, 560)); });
+  ['move', 'look', 'light', 'heavy', 'guard', 'roll', 'lock', 'drink', 'use', 'toss', 'lay', 'menu'].forEach((k, i) => { const y = 248 - i * 42; if (s.key(k)) sheet.add(s.left(-430, y, s.key(k), 23, AMBER, L.sheet, 320), s.left(-90, y, s.say('h-' + k), 23, INK, L.sheet, 560)); });
 }
 
 export interface Doings { resume(): void; leave(): void; /** Something was worn, bought, laid down. */ changed(sound?: string): void }

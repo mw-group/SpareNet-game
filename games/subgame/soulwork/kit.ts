@@ -10,7 +10,7 @@ export const L = { hud: 30, big: 60, shade: 80, sheet: 90 };
 /** Keys, buttons of a gamepad and places on the glass, by what they do. */
 const KEYS: Record<string, [keys: string, pad: string, touch: string]> = {
   move: ['wasd', 'stickL', 'ring'], look: ['mouse', 'stickR', 'drag'], light: ['mouseL', 'RB', 't-light'], heavy: ['shiftL', 'RT', 't-heavy'], guard: ['mouseR', 'LB', 't-guard'], roll: ['space', 'B', 't-roll'],
-  lock: ['mouseM', 'LT', 't-lock'], drink: ['R', 'X', 't-drink'], use: ['E', 'A', 't-use'], lay: ['G', 'Y', 'II'], menu: ['esc', 'Start', 'II'],
+  lock: ['mouseM', 'LT', 't-lock'], drink: ['R', 'X', 't-drink'], use: ['E', 'A', 't-use'], toss: ['Q', 'LB + Y', 't-toss'], lay: ['G', 'Y', 'II'], menu: ['esc', 'Start', 'II'],
 };
 export interface Row { label: string; note?: string; dead?: boolean; mark?: string; fn?: () => void }
 

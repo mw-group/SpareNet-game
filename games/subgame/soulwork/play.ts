@@ -27,7 +27,7 @@ const cutOf = (b: Body): Cut | null => (b.stance === 'act' ? ((b.fight as { mv: 
 
 /** The words on the round buttons of a touch screen; the hints in words.ts (t-…) call them by the same names. */
 const FLAT = { edge: 0, gloss: 0, highlight: 0 };
-const TOUCH = { controls: { alpha: 0.7, button: { color: '#e9e4d9', color2: '#e9e4d9', ...FLAT, text: { color: INK } }, stick: { base: { color: '#e9e4d9', color2: '#e9e4d9', ...FLAT }, knob: { color: '#4a4640', color2: '#4a4640', ...FLAT } }, buttons: { light: { label: { en: 'Strike', ja: '攻撃', zh: '攻击' } }, heavy: { label: { en: 'Heavy', ja: '強攻撃', zh: '重击' } }, guard: { label: { en: 'Guard', ja: '防御', zh: '防御' } }, roll: { label: { en: 'Roll', ja: '転がる', zh: '翻滚' } }, lock: { label: { en: 'Lock', ja: '注視', zh: '盯住' } }, drink: { label: { en: 'Drink', ja: '薬', zh: '喝药' } }, use: { label: { en: 'Use', ja: '調べる', zh: '使用' } } } } };
+const TOUCH = { controls: { alpha: 0.7, button: { color: '#e9e4d9', color2: '#e9e4d9', ...FLAT, text: { color: INK } }, stick: { base: { color: '#e9e4d9', color2: '#e9e4d9', ...FLAT }, knob: { color: '#4a4640', color2: '#4a4640', ...FLAT } }, buttons: { light: { label: { en: 'Strike', ja: '攻撃', zh: '攻击' } }, heavy: { label: { en: 'Heavy', ja: '強攻撃', zh: '重击' } }, guard: { label: { en: 'Guard', ja: '防御', zh: '防御' } }, roll: { label: { en: 'Roll', ja: '転がる', zh: '翻滚' } }, lock: { label: { en: 'Lock', ja: '注視', zh: '盯住' } }, drink: { label: { en: 'Drink', ja: '薬', zh: '喝药' } }, use: { label: { en: 'Use', ja: '調べる', zh: '使用' } }, toss: { label: { en: 'Throw', ja: '投げる', zh: '扔' } } } } };
 
 export class Play {
   world: World; scene: Scene; eye = new Eye(); s: Screen; hud: Hud; ready = false;
@@ -44,12 +44,12 @@ export class Play {
     this.lid = this.s.box(0, 0, W * 2, H * 2, PAPER, L.big - 2); this.eye.behind(world.hero);
   }
   stop(): void { this.ear.stop(); }
-  start(): void { this.ready = true; this.ctx.input.capture(true); this.hud.teach('try-move'); this.hud.teach('try-look'); }
+  start(): void { this.ready = true; this.ctx.input.controls(this.buttons()); this.ctx.input.capture(true); this.hud.teach('try-move'); this.hud.teach('try-look'); }
   save(): void { this.ctx.save.set('deeds', this.world.keep()); }
 
   // ───────── Sheets ─────────
   private halt(): void { this.open = true; this.hud.quiet(); this.ctx.input.controls('none'); this.ctx.input.capture(false); this.caught = false; }
-  private go = (): void => { this.open = false; this.ctx.platform.mayLeave(false); this.ctx.input.controls(BUTTONS); this.ctx.input.capture(true); this.wish = still(); this.rollFor = 0; this.world.free(); this.save(); };
+  private go = (): void => { this.open = false; this.ctx.platform.mayLeave(false); this.ctx.input.controls(this.buttons()); this.ctx.input.capture(true); this.wish = still(); this.rollFor = 0; this.world.free(); this.save(); };
   private changed = (sound = 'gear'): void => { hear(this.ctx, sound); this.hud.weighed(); for (const n of this.world.take()) this.tell(n); };
   private doings(): menu.Doings { return { resume: this.go, changed: this.changed, leave: () => { this.save(); this.ctx.platform.mayLeave(false); this.ctx.goto('title'); } }; }
   pause(): void { if (this.open || !this.ready || this.world.dead) return; this.halt(); this.save(); this.ctx.platform.mayLeave(true); menu.pause(this.s, this.world, this.t, this.doings()); }
@@ -61,15 +61,22 @@ export class Play {
     const strong = input.down('mod'), light = input.pressed('light');
     w.light ||= light && !strong; w.heavy ||= input.pressed('heavy') || (light && strong); w.heavyHold = input.down('heavy') || (strong && input.down('light'));
     w.guardPress ||= input.pressed('guard'); w.guard = input.down('guard'); w.drink ||= input.pressed('drink'); w.use ||= input.pressed('use');
+    // A gamepad has no button left for throwing: it is the one for laying down while the guard is up.
+    const both = input.device === 'pad' && input.down('guard') && input.pressed('lay');
+    if ((both || input.pressed('toss')) && this.world.deeds.bag.crumb) { w.toss = 'crumb'; w.aim = this.ahead(); }
     if (input.down('roll')) this.rollFor += dt; else { if (this.rollFor > 0 && this.rollFor <= TAP) w.roll = true; this.rollFor = 0; }
     w.run = this.rollFor > TAP && l > 0.3;
     if (input.pressed('lock')) this.lock();
     this.keepLock(dt); w.target = this.target;
     if (input.pressed('menu')) this.pause();
-    else if (input.pressed('lay') && this.world.deeds.weight && h.way === 'ground' && h.stance === 'idle') { this.halt(); menu.lay(this.s, this.world, (done) => { if (done) this.changed(); this.go(); }); }
+    else if (!both && input.pressed('lay') && this.world.deeds.weight && h.way === 'ground' && h.stance === 'idle') { this.halt(); menu.lay(this.s, this.world, (done) => { if (done) this.changed(); this.go(); }); }
     // Escape gives the mouse back to the browser first; that is a wish for a pause as well.
     if (input.captured) this.caught = true; else if (this.caught && !this.open) { this.caught = false; this.pause(); }
   }
+  /** Where the eye looks at the ground, no nearer than a few steps: there one throws who has nobody in view. */
+  private ahead(): Spot { const h = this.world.hero, a = this.eye.yaw / DEG, far = Math.max(4, Math.min(14, 11 - this.eye.pitch * 0.3)); return { x: h.x + Math.sin(a) * far, y: h.y, z: h.z + Math.cos(a) * far }; }
+  /** The round buttons: throwing only while there is something to throw. */
+  private buttons(): string[] { return this.world.deeds.bag.crumb ? [...BUTTONS, 'toss'] : BUTTONS; }
   private lock(): void {
     if (this.target) { this.target = null; return; }
     const w = this.world, h = w.hero, up = w.foes.filter((f) => w.parts.awake(f));
@@ -91,7 +98,7 @@ export class Play {
     const w = this.world, h = w.hero;
     if (!this.open) {
       this.hands(dt); this.left = Math.min(0.1, this.left + dt);
-      while (this.left >= STEP && !this.open) { this.left -= STEP; w.step(this.wish); const q = this.wish; q.light = q.heavy = q.guardPress = q.roll = q.drink = q.use = false; for (const n of w.take()) this.tell(n); }
+      while (this.left >= STEP && !this.open) { this.left -= STEP; w.step(this.wish); const q = this.wish; q.light = q.heavy = q.guardPress = q.roll = q.drink = q.use = false; q.toss = ''; for (const n of w.take()) this.tell(n); }
       this.learn(dt);
       if ((this.saveT -= dt) <= 0) { this.saveT = 15; if (h.way === 'ground' && !w.dead && !w.foes.some((f) => w.parts.awake(f))) this.save(); }
       if (w.dead > 3.4) void this.wake();
@@ -148,6 +155,8 @@ export class Play {
         break;
       case 'guarded': s.burst('spark', n.at, 4, 2.4, 0.3); u.learned('try-guard'); break;
       case 'guard-broken': break;
+      case 'thrown': w.spent(n.what); u.learned('try-toss'); u.counted(); if (!w.deeds.bag.crumb) this.ctx.input.controls(this.buttons()); break;
+      case 'lead-fell': s.burst('chip', n.at, 5, 1.8, 0.4); break;
       case 'parried': s.flash(n.at, 2.2); s.burst('spark', n.at, 12, 5, 0.45); u.learned('try-guard'); break;
       case 'riposte': case 'backstab': s.flash(n.at, 2); s.burst('chip', n.at, 12, 4, 0.6); break;
       case 'opened-up': s.burst('spark', chest(n.who), 8, 3, 0.5); break;
@@ -169,6 +178,7 @@ export class Play {
       case 'other-side': case 'too-light': u.tell(say(n.t)); break;
       case 'broke': s.burst('chip', feet(h), 14, 3, 0.8, 1.6); break;
       case 'found': {
+        if (n.item === 'crumb') { u.teach('try-toss'); u.counted(); this.ctx.input.controls(this.buttons()); }
         u.tell(say('got', name(n.item)) + (n.count > 1 ? ' × ' + n.count : ''), 3.4);
         // An empty hand takes it at once.
         const slot = gear.slotOf(n.item), both = gear.tables().weapons[w.deeds.worn.right ?? '']?.both;

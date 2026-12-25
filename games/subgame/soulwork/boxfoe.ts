@@ -57,7 +57,7 @@ export class BoxFoe {
     if (b.stance === 'act') return [has(b.move) ? b.move : at(f.stand), b.t];
     if (b.stance === 'open' || b.stance === 'down') { const n = m.phase && has('open2') ? 'open2' : 'open'; return [has(n) ? n : at(f.stand), b.stance === 'down' ? Math.min(b.t, 1) : b.t]; }
     if (b.stance === 'hurt') return [has('hurt') ? 'hurt' : has('open') ? 'open' : at(f.stand), b.move === 'killed' || b.move === 'stabbed' ? Math.min(b.t, 0.05) : Math.min(b.t, 0.6)];
-    if (!m.awake && m.pose && has(m.pose)) return [m.pose, this.clock];
+    if (!m.awake && m.pose && v <= 0.3 && has(m.pose)) return [m.pose, this.clock];
     return [at(v > 0.3 ? f.walk : f.stand), this.clock];
   }
 
