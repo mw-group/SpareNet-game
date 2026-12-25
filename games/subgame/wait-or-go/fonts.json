@@ -1,0 +1,36 @@
+{
+ "sign": {
+  "from": "ofl/leaguespartan/LeagueSpartan[wght].ttf",
+  "to": "sign.ttf",
+  "extra": "×+−/·・★—，。、",
+  "weight": 800
+ },
+ "sign-ja": {
+  "from": "ofl/zenkakugothicnew/ZenKakuGothicNew-Black.ttf",
+  "to": "sign-ja.ttf",
+  "extra": "×+−/·・★—，。、"
+ },
+ "sign-zh": {
+  "from": "notosanssc",
+  "to": "sign-zh.ttf",
+  "extra": "×+−/·・★—，。、",
+  "weight": 900
+ },
+ "body": {
+  "from": "notosanssc",
+  "to": "body.ttf",
+  "extra": "×+−/·・★—，。、",
+  "weight": 650
+ },
+ "body-ja": {
+  "from": "ofl/zenkakugothicnew/ZenKakuGothicNew-Bold.ttf",
+  "to": "body-ja.ttf",
+  "extra": "×+−/·・★—，。、"
+ },
+ "body-en": {
+  "from": "ofl/figtree/Figtree[wght].ttf",
+  "to": "body-en.ttf",
+  "extra": "×+−/·・★—，。、",
+  "weight": 650
+ }
+}

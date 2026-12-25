@@ -1,0 +1,131 @@
+{
+ "en": {
+  "goal": "Drive country bus Line 3 for eight weeks, one morning and one evening run a day. At every stop decide: close the door, or wait for the one who is running? Enough hearts each week keep the line going, one stop farther every time, as far as the station.",
+  "steps": [
+   "When everybody is aboard, close the door. As long as you press nothing, the bus waits.",
+   "Waiting after the time on the board costs hearts for every person aboard. An empty bus waits for nothing.",
+   "The small clock above a head shows how late that person may still arrive.",
+   "On the road, hold the button to make up time. Held too long, the bus rocks and people mind.",
+   "Somebody with a phone, a sleeper, a heart above the head: tap them. What you overhear goes into the notebook.",
+   "On Saturday buy something for the bus and, from the third week, move minutes in the timetable."
+  ],
+  "controls": [
+   {
+    "input": "Big button, Space, gamepad A",
+    "does": "Close the door; within a second, open it again"
+   },
+   {
+    "input": "Hold the big button, Space or right arrow, gamepad A",
+    "does": "Hurry on the road"
+   },
+   {
+    "input": "Tap a passenger, mouse over him, arrow up or down",
+    "does": "See who he is and where he goes"
+   },
+   {
+    "input": "X key, gamepad X",
+    "does": "Tend to the person with a sign above the head"
+   },
+   {
+    "input": "Book button, Tab, gamepad Y",
+    "does": "Notebook; time stands still"
+   },
+   {
+    "input": "Esc, gamepad B",
+    "does": "Pause"
+   }
+  ],
+  "tips": [
+   "Faces drawn faintly beside the sign are people the notebook still expects.",
+   "Not everybody who runs wants the bus.",
+   "The novelist asks you not to wait. Believe it.",
+   "A week that falls short is simply driven again; what you learnt stays."
+  ]
+ },
+ "ja": {
+  "goal": "田舎のバス三号線を八週間、毎日朝と夕方の二便。停留所ごとに決めるのは、ドアを閉めるか、走ってくる人を待つか。一週間の「気持ち」が足りれば線はつづき、ひとつずつ先へのび、最後は駅までとどく。",
+  "steps": [
+   "みんな乗ったらドアを閉める。何も押さなければ、バスは待っている。",
+   "定刻をすぎて待つと、乗っている人数ぶんの気持ちがへる。空いたバスなら、待っても平気。",
+   "頭の上の小さな時計は、その人があとどれだけ遅れてもよいか。",
+   "走っているあいだはボタンを押しつづけていそげる。押しすぎると車がゆれて、いやがられる。",
+   "電話の人、眠っている人、ハートの出た人はタップ。聞こえたことは手帳に残る。",
+   "土曜日は整備場で買いもの。三週目からは時刻表の「分」も動かせる。"
+  ],
+  "controls": [
+   {
+    "input": "大きいボタン、スペース、ゲームパッド A",
+    "does": "ドアを閉める。一秒以内ならもう一度開く"
+   },
+   {
+    "input": "大きいボタン、スペースか → を押しつづける、ゲームパッド A",
+    "does": "走行中にいそぐ"
+   },
+   {
+    "input": "乗客をタップ、カーソルをのせる、↑ ↓",
+    "does": "だれで、どこまで行くかを見る"
+   },
+   {
+    "input": "X キー、ゲームパッド X",
+    "does": "頭の上にしるしの出た人にこたえる"
+   },
+   {
+    "input": "手帳のボタン、Tab、ゲームパッド Y",
+    "does": "手帳。時間は止まる"
+   },
+   {
+    "input": "Esc、ゲームパッド B",
+    "does": "一時停止"
+   }
+  ],
+  "tips": [
+   "停留所のそばにうすく見える顔は、手帳によるとこれから来る人。",
+   "走ってくる人が、みんな乗るとはかぎらない。",
+   "小説家は「待たないで」と言う。そのとおりにしてよい。",
+   "足りない週は、もう一週走るだけ。覚えたことは残る。"
+  ]
+ },
+ "zh": {
+  "goal": "开八周乡下的三号线公交，每天早晚各一趟。每一站都要决定：关门，还是等那个正在跑的人？一周的心意够了，线路就接着开，每次往前延一站，最后通到火车站。",
+  "steps": [
+   "人都上来了，就关门。只要什么都不按，车就在等。",
+   "过了点还等，车上每个人都会少一点心意。空车随便等。",
+   "头上的小表是这个人还能迟多少。",
+   "在路上按住按钮可以赶一赶。按太久车会晃，大家不舒服。",
+   "打电话的、睡着的、头上有心的，点一下。听见的事会记进本子。",
+   "周六给车添东西；从第三周起，还能把时刻表里的分钟挪一挪。"
+  ],
+  "controls": [
+   {
+    "input": "大按钮、空格、手柄 A",
+    "does": "关门；一秒之内再按一次，重新开门"
+   },
+   {
+    "input": "按住大按钮、空格或 →、手柄 A",
+    "does": "在路上赶一赶"
+   },
+   {
+    "input": "点乘客、鼠标移上去、↑ ↓",
+    "does": "看他是谁、到哪儿"
+   },
+   {
+    "input": "X 键、手柄 X",
+    "does": "理一理头上有记号的人"
+   },
+   {
+    "input": "本子按钮、Tab、手柄 Y",
+    "does": "记事本，时间会停"
+   },
+   {
+    "input": "Esc、手柄 B",
+    "does": "暂停"
+   }
+  ],
+  "tips": [
+   "站牌边淡淡的脸，是本子上说还会来的人。",
+   "跑过来的人不一定要坐车。",
+   "写小说的人说“别等我”，可以照办。",
+   "差一点的那周再开一周就好，记住的事都在。"
+  ]
+ }
+}

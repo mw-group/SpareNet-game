@@ -1,0 +1,162 @@
+{
+ "title": "Wait or Go",
+ "game": "A country bus, two short runs a day for eight weeks. At every stop the driver decides whether to close the door or to wait for somebody who is running.",
+ "player": "Calm, a little torn: one finger over the button, one eye on the mirror. Glad when somebody makes it.",
+ "mood": "Early light, a warm old bus, people who know each other. Unhurried and friendly, with a small tug in every pause.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 60,
+   "what": "The line before the first run: friendly, bright, a little sleepy. Closes without a seam.",
+   "zh": "曲子"
+  },
+  {
+   "name": "road",
+   "seconds": 60,
+   "what": "The road in the morning: light, going forward, leaves room for voices and doors. Closes without a seam.",
+   "zh": "曲子"
+  },
+  {
+   "name": "evening",
+   "seconds": 60,
+   "what": "The way home: slower, warm, lamps in the windows. Closes without a seam.",
+   "zh": "曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "engine",
+   "seconds": 4,
+   "often": "loop",
+   "what": "The engine of an old country bus at a standstill, breathing softly. Closes without a seam.",
+   "zh": "发动机"
+  },
+  {
+   "name": "rain",
+   "seconds": 10,
+   "often": "loop",
+   "what": "Steady rain on a bus roof. Closes without a seam.",
+   "zh": "雨"
+  },
+  {
+   "name": "wind",
+   "seconds": 6,
+   "often": "loop",
+   "what": "A quiet snowy wind. Closes without a seam.",
+   "zh": "风雪"
+  },
+  {
+   "name": "open",
+   "seconds": 0.6,
+   "often": "all the time",
+   "what": "An old folding door opens: soft, with years in it.",
+   "zh": "开门"
+  },
+  {
+   "name": "shut",
+   "seconds": 0.6,
+   "often": "all the time",
+   "what": "The same door closes. A sound one likes to hear a thousand times.",
+   "zh": "关门"
+  },
+  {
+   "name": "go",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "The bus lets go of its brake and rolls off.",
+   "zh": "起步"
+  },
+  {
+   "name": "step",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A foot on the step, the whole bus sinks a little.",
+   "count": 3,
+   "zh": "上车"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "Somebody got off in time: a small bright thank you.",
+   "zh": "准时"
+  },
+  {
+   "name": "sorry",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "Somebody was left or came too late. No blame, only a small breath out.",
+   "zh": "没赶上"
+  },
+  {
+   "name": "bell",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "The stop bell of a bus, friendly.",
+   "zh": "铃"
+  },
+  {
+   "name": "phone",
+   "seconds": 0.7,
+   "often": "sometimes",
+   "what": "A telephone hums in a coat pocket.",
+   "zh": "电话"
+  },
+  {
+   "name": "heart",
+   "seconds": 0.7,
+   "often": "rare",
+   "what": "Somebody wants to tell something.",
+   "zh": "有话说"
+  },
+  {
+   "name": "page",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A page of a small note book.",
+   "zh": "翻本子"
+  },
+  {
+   "name": "won",
+   "seconds": 1.5,
+   "often": "rare",
+   "what": "A day on which nobody was left behind.",
+   "zh": "谁也没落下"
+  },
+  {
+   "name": "done",
+   "seconds": 1,
+   "often": "often",
+   "what": "The run is over, the engine is off.",
+   "zh": "收车"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.6,
+   "often": "rare",
+   "what": "Something new is fitted to the bus.",
+   "zh": "装上"
+  },
+  {
+   "name": "put",
+   "seconds": 0.2,
+   "often": "sometimes",
+   "what": "A small tile set in its place.",
+   "zh": "挪分钟"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A light touch.",
+   "zh": "点"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "rare",
+   "what": "A dull small no.",
+   "zh": "不行"
+  }
+ ]
+}

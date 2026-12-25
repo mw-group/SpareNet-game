@@ -1,0 +1,3353 @@
+{
+ "style": "A picture drawn like the map of an underground line. Flat areas of one colour, thick lines that bend only at 45 degrees, round corners, white ground. Colours: blue, yellow, green, orange, magenta, black, light grey. No outlines, no gradients, no texture. People are simple blocks of colour with a round head and two dots for eyes. Seen from the side.",
+ "items": [
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "prompt": "Cover picture as an underground map. A blue country bus with a yellow door seen from the side, passengers as blocks of colour in its long window; from the left a woman in a green jacket and a brown cap runs to catch it. A thick blue line, a yellow and a magenta line with white round stops cross the white ground above. Title space in the upper left empty.",
+   "transparent": false
+  },
+  {
+   "name": "p-kiku",
+   "file": "assets/p-kiku.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: an old woman with a white hair bun, magenta jacket, navy skirt, a green bag. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-kiku-0",
+   "file": "assets/p-kiku-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-kiku",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-kiku-1",
+   "file": "assets/p-kiku-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-kiku",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-kiku-2",
+   "file": "assets/p-kiku-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-kiku",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-kiku-3",
+   "file": "assets/p-kiku-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-kiku",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-kiku",
+   "file": "assets/b-kiku.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: an old woman with a white hair bun, magenta jacket, navy skirt, a green bag. Only this one thing, transparent background, nothing else.",
+   "ref": "p-kiku",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-kiku",
+   "file": "assets/face-kiku.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-kiku",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-kenta",
+   "file": "assets/p-kenta.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: a small boy with spiky black hair, orange shirt, blue trousers, a black school bag. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-kenta-0",
+   "file": "assets/p-kenta-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-kenta",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-kenta-1",
+   "file": "assets/p-kenta-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-kenta",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-kenta-2",
+   "file": "assets/p-kenta-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-kenta",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-kenta-3",
+   "file": "assets/p-kenta-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-kenta",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-kenta",
+   "file": "assets/b-kenta.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: a small boy with spiky black hair, orange shirt, blue trousers, a black school bag. Only this one thing, transparent background, nothing else.",
+   "ref": "p-kenta",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-kenta",
+   "file": "assets/face-kenta.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-kenta",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-yoko",
+   "file": "assets/p-yoko.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: a woman with a brown cap, green jacket, black trousers, a brown post bag. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-yoko-0",
+   "file": "assets/p-yoko-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-yoko",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-yoko-1",
+   "file": "assets/p-yoko-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-yoko",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-yoko-2",
+   "file": "assets/p-yoko-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-yoko",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-yoko-3",
+   "file": "assets/p-yoko-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-yoko",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-yoko",
+   "file": "assets/b-yoko.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: a woman with a brown cap, green jacket, black trousers, a brown post bag. Only this one thing, transparent background, nothing else.",
+   "ref": "p-yoko",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-yoko",
+   "file": "assets/face-yoko.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-yoko",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-gen",
+   "file": "assets/p-gen.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: a broad bald man, pale blue shirt with a blue belt, blue trousers, a grey tub with white tofu. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-gen-0",
+   "file": "assets/p-gen-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-gen",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-gen-1",
+   "file": "assets/p-gen-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-gen",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-gen-2",
+   "file": "assets/p-gen-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-gen",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-gen-3",
+   "file": "assets/p-gen-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-gen",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-gen",
+   "file": "assets/b-gen.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: a broad bald man, pale blue shirt with a blue belt, blue trousers, a grey tub with white tofu. Only this one thing, transparent background, nothing else.",
+   "ref": "p-gen",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-gen",
+   "file": "assets/face-gen.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-gen",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-aoi",
+   "file": "assets/p-aoi.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: a small girl with two black hair tails, yellow shirt, magenta skirt, a magenta school bag. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-aoi-0",
+   "file": "assets/p-aoi-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-aoi",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-aoi-1",
+   "file": "assets/p-aoi-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-aoi",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-aoi-2",
+   "file": "assets/p-aoi-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-aoi",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-aoi-3",
+   "file": "assets/p-aoi-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-aoi",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-aoi",
+   "file": "assets/b-aoi.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: a small girl with two black hair tails, yellow shirt, magenta skirt, a magenta school bag. Only this one thing, transparent background, nothing else.",
+   "ref": "p-aoi",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-aoi",
+   "file": "assets/face-aoi.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-aoi",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-ryo",
+   "file": "assets/p-ryo.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: a broad young man with a pale baker cap, sand coloured shirt, brown trousers, a brown box with three loaves. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-ryo-0",
+   "file": "assets/p-ryo-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-ryo",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-ryo-1",
+   "file": "assets/p-ryo-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-ryo",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-ryo-2",
+   "file": "assets/p-ryo-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-ryo",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-ryo-3",
+   "file": "assets/p-ryo-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-ryo",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-ryo",
+   "file": "assets/b-ryo.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: a broad young man with a pale baker cap, sand coloured shirt, brown trousers, a brown box with three loaves. Only this one thing, transparent background, nothing else.",
+   "ref": "p-ryo",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-ryo",
+   "file": "assets/face-ryo.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-ryo",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-sanpei",
+   "file": "assets/p-sanpei.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: a man with a straw hat, pale green shirt, navy trousers, a fishing rod and a blue box. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-sanpei-0",
+   "file": "assets/p-sanpei-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-sanpei",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-sanpei-1",
+   "file": "assets/p-sanpei-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-sanpei",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-sanpei-2",
+   "file": "assets/p-sanpei-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-sanpei",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-sanpei-3",
+   "file": "assets/p-sanpei-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-sanpei",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-sanpei",
+   "file": "assets/b-sanpei.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: a man with a straw hat, pale green shirt, navy trousers, a fishing rod and a blue box. Only this one thing, transparent background, nothing else.",
+   "ref": "p-sanpei",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-sanpei",
+   "file": "assets/face-sanpei.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-sanpei",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-maki",
+   "file": "assets/p-maki.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: a woman with brown hair to the chin, pale blue nurse clothes with an orange cross. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-maki-0",
+   "file": "assets/p-maki-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-maki",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-maki-1",
+   "file": "assets/p-maki-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-maki",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-maki-2",
+   "file": "assets/p-maki-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-maki",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-maki-3",
+   "file": "assets/p-maki-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-maki",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-maki",
+   "file": "assets/b-maki.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: a woman with brown hair to the chin, pale blue nurse clothes with an orange cross. Only this one thing, transparent background, nothing else.",
+   "ref": "p-maki",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-maki",
+   "file": "assets/face-maki.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-maki",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-shu",
+   "file": "assets/p-shu.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: an old man with long grey hair and a grey beard, violet jacket, a picture under his arm. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-shu-0",
+   "file": "assets/p-shu-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-shu",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-shu-1",
+   "file": "assets/p-shu-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-shu",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-shu-2",
+   "file": "assets/p-shu-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-shu",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-shu-3",
+   "file": "assets/p-shu-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-shu",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-shu",
+   "file": "assets/b-shu.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: an old man with long grey hair and a grey beard, violet jacket, a picture under his arm. Only this one thing, transparent background, nothing else.",
+   "ref": "p-shu",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-shu",
+   "file": "assets/face-shu.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-shu",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-tetsu",
+   "file": "assets/p-tetsu.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: a broad man with a yellow cap, orange shirt, navy trousers, a red tool box. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-tetsu-0",
+   "file": "assets/p-tetsu-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-tetsu",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-tetsu-1",
+   "file": "assets/p-tetsu-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-tetsu",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-tetsu-2",
+   "file": "assets/p-tetsu-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-tetsu",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-tetsu-3",
+   "file": "assets/p-tetsu-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-tetsu",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-tetsu",
+   "file": "assets/b-tetsu.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: a broad man with a yellow cap, orange shirt, navy trousers, a red tool box. Only this one thing, transparent background, nothing else.",
+   "ref": "p-tetsu",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-tetsu",
+   "file": "assets/face-tetsu.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-tetsu",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-captain",
+   "file": "assets/p-captain.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: a man with a navy cap with a yellow band, short white beard, navy coat with three yellow buttons. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-captain-0",
+   "file": "assets/p-captain-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-captain",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-captain-1",
+   "file": "assets/p-captain-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-captain",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-captain-2",
+   "file": "assets/p-captain-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-captain",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-captain-3",
+   "file": "assets/p-captain-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-captain",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-captain",
+   "file": "assets/b-captain.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: a man with a navy cap with a yellow band, short white beard, navy coat with three yellow buttons. Only this one thing, transparent background, nothing else.",
+   "ref": "p-captain",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-captain",
+   "file": "assets/face-captain.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-captain",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-chiyo",
+   "file": "assets/p-chiyo.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: a woman with a black pony tail and a round belly, light blue dress. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-chiyo-0",
+   "file": "assets/p-chiyo-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-chiyo",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-chiyo-1",
+   "file": "assets/p-chiyo-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-chiyo",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-chiyo-2",
+   "file": "assets/p-chiyo-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-chiyo",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-chiyo-3",
+   "file": "assets/p-chiyo-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-chiyo",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-chiyo",
+   "file": "assets/b-chiyo.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: a woman with a black pony tail and a round belly, light blue dress. Only this one thing, transparent background, nothing else.",
+   "ref": "p-chiyo",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-chiyo",
+   "file": "assets/face-chiyo.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-chiyo",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-lily",
+   "file": "assets/p-lily.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: a girl with long red hair, green shirt, black trousers, a yellow bag. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-lily-0",
+   "file": "assets/p-lily-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-lily",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-lily-1",
+   "file": "assets/p-lily-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-lily",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-lily-2",
+   "file": "assets/p-lily-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-lily",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-lily-3",
+   "file": "assets/p-lily-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-lily",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-lily",
+   "file": "assets/b-lily.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: a girl with long red hair, green shirt, black trousers, a yellow bag. Only this one thing, transparent background, nothing else.",
+   "ref": "p-lily",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-lily",
+   "file": "assets/face-lily.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-lily",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-okami",
+   "file": "assets/p-okami.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: a woman with a black hair bun, violet kimono with a yellow belt. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-okami-0",
+   "file": "assets/p-okami-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-okami",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-okami-1",
+   "file": "assets/p-okami-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-okami",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-okami-2",
+   "file": "assets/p-okami-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-okami",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-okami-3",
+   "file": "assets/p-okami-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-okami",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-okami",
+   "file": "assets/b-okami.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: a woman with a black hair bun, violet kimono with a yellow belt. Only this one thing, transparent background, nothing else.",
+   "ref": "p-okami",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-okami",
+   "file": "assets/face-okami.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-okami",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-wheel",
+   "file": "assets/p-wheel.png",
+   "size": [
+    170,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: a father with brown hair and a blue jacket who pushes his son, yellow shirt, in a wheelchair. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-wheel-0",
+   "file": "assets/p-wheel-0.png",
+   "size": [
+    170,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-wheel",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-wheel-1",
+   "file": "assets/p-wheel-1.png",
+   "size": [
+    170,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-wheel",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-wheel-2",
+   "file": "assets/p-wheel-2.png",
+   "size": [
+    170,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-wheel",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-wheel-3",
+   "file": "assets/p-wheel-3.png",
+   "size": [
+    170,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-wheel",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-wheel",
+   "file": "assets/b-wheel.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: a father with brown hair and a blue jacket who pushes his son, yellow shirt, in a wheelchair. Only this one thing, transparent background, nothing else.",
+   "ref": "p-wheel",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-wheel",
+   "file": "assets/face-wheel.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-wheel",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-writer",
+   "file": "assets/p-writer.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: a man with black curls and round glasses, black jumper, a yellow note book. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-writer-0",
+   "file": "assets/p-writer-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-writer",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-writer-1",
+   "file": "assets/p-writer-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-writer",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-writer-2",
+   "file": "assets/p-writer-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-writer",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-writer-3",
+   "file": "assets/p-writer-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-writer",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-writer",
+   "file": "assets/b-writer.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: a man with black curls and round glasses, black jumper, a yellow note book. Only this one thing, transparent background, nothing else.",
+   "ref": "p-writer",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-writer",
+   "file": "assets/face-writer.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-writer",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-hayashi",
+   "file": "assets/p-hayashi.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: an old man with short grey hair and glasses, grey suit, a brown case with a clock on it. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-hayashi-0",
+   "file": "assets/p-hayashi-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-hayashi",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-hayashi-1",
+   "file": "assets/p-hayashi-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-hayashi",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-hayashi-2",
+   "file": "assets/p-hayashi-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-hayashi",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-hayashi-3",
+   "file": "assets/p-hayashi-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-hayashi",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-hayashi",
+   "file": "assets/b-hayashi.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: an old man with short grey hair and glasses, grey suit, a brown case with a clock on it. Only this one thing, transparent background, nothing else.",
+   "ref": "p-hayashi",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-hayashi",
+   "file": "assets/face-hayashi.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-hayashi",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-hikaru",
+   "file": "assets/p-hikaru.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: a young man with a grey woollen cap, blue grey jacket, a lamp. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-hikaru-0",
+   "file": "assets/p-hikaru-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-hikaru",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-hikaru-1",
+   "file": "assets/p-hikaru-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-hikaru",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-hikaru-2",
+   "file": "assets/p-hikaru-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-hikaru",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-hikaru-3",
+   "file": "assets/p-hikaru-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-hikaru",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-hikaru",
+   "file": "assets/b-hikaru.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: a young man with a grey woollen cap, blue grey jacket, a lamp. Only this one thing, transparent background, nothing else.",
+   "ref": "p-hikaru",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-hikaru",
+   "file": "assets/face-hikaru.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-hikaru",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-misaki",
+   "file": "assets/p-misaki.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: a girl with black hair to the chin, navy school clothes with an orange scarf, a book. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-misaki-0",
+   "file": "assets/p-misaki-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-misaki",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-misaki-1",
+   "file": "assets/p-misaki-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-misaki",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-misaki-2",
+   "file": "assets/p-misaki-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-misaki",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-misaki-3",
+   "file": "assets/p-misaki-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-misaki",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-misaki",
+   "file": "assets/b-misaki.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: a girl with black hair to the chin, navy school clothes with an orange scarf, a book. Only this one thing, transparent background, nothing else.",
+   "ref": "p-misaki",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-misaki",
+   "file": "assets/face-misaki.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-misaki",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-grandpa",
+   "file": "assets/p-grandpa.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: an old man with a brown cap and a white beard, brown jacket, three magenta flowers. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-grandpa-0",
+   "file": "assets/p-grandpa-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-grandpa",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-grandpa-1",
+   "file": "assets/p-grandpa-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-grandpa",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-grandpa-2",
+   "file": "assets/p-grandpa-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-grandpa",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-grandpa-3",
+   "file": "assets/p-grandpa-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-grandpa",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-grandpa",
+   "file": "assets/b-grandpa.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: an old man with a brown cap and a white beard, brown jacket, three magenta flowers. Only this one thing, transparent background, nothing else.",
+   "ref": "p-grandpa",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-grandpa",
+   "file": "assets/face-grandpa.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-grandpa",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-twins",
+   "file": "assets/p-twins.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: two small girls with red hair tails, one in turquoise and orange, one in orange and turquoise. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-twins-0",
+   "file": "assets/p-twins-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-twins",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-twins-1",
+   "file": "assets/p-twins-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-twins",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-twins-2",
+   "file": "assets/p-twins-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-twins",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-twins-3",
+   "file": "assets/p-twins-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-twins",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-twins",
+   "file": "assets/b-twins.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: two small girls with red hair tails, one in turquoise and orange, one in orange and turquoise. Only this one thing, transparent background, nothing else.",
+   "ref": "p-twins",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-twins",
+   "file": "assets/face-twins.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-twins",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-vet",
+   "file": "assets/p-vet.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: a woman with a brown pony tail, pale green coat, a grey animal box with two yellow eyes in it. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-vet-0",
+   "file": "assets/p-vet-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-vet",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-vet-1",
+   "file": "assets/p-vet-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-vet",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-vet-2",
+   "file": "assets/p-vet-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-vet",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-vet-3",
+   "file": "assets/p-vet-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-vet",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-vet",
+   "file": "assets/b-vet.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: a woman with a brown pony tail, pale green coat, a grey animal box with two yellow eyes in it. Only this one thing, transparent background, nothing else.",
+   "ref": "p-vet",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-vet",
+   "file": "assets/face-vet.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-vet",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-cello",
+   "file": "assets/p-cello.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: a woman with long black hair, magenta dress, a brown cello on her back. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-cello-0",
+   "file": "assets/p-cello-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-cello",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-cello-1",
+   "file": "assets/p-cello-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-cello",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-cello-2",
+   "file": "assets/p-cello-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-cello",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-cello-3",
+   "file": "assets/p-cello-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-cello",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-cello",
+   "file": "assets/b-cello.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: a woman with long black hair, magenta dress, a brown cello on her back. Only this one thing, transparent background, nothing else.",
+   "ref": "p-cello",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-cello",
+   "file": "assets/face-cello.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-cello",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-bee",
+   "file": "assets/p-bee.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: a person with a wide straw hat, pale yellow bee clothes, a jar of honey. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-bee-0",
+   "file": "assets/p-bee-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-bee",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-bee-1",
+   "file": "assets/p-bee-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-bee",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-bee-2",
+   "file": "assets/p-bee-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-bee",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-bee-3",
+   "file": "assets/p-bee-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-bee",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-bee",
+   "file": "assets/b-bee.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: a person with a wide straw hat, pale yellow bee clothes, a jar of honey. Only this one thing, transparent background, nothing else.",
+   "ref": "p-bee",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-bee",
+   "file": "assets/face-bee.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-bee",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-jogger",
+   "file": "assets/p-jogger.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: a slim man with a magenta head band, mint shirt, black shorts, brown skin. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-jogger-0",
+   "file": "assets/p-jogger-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-jogger",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-jogger-1",
+   "file": "assets/p-jogger-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-jogger",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-jogger-2",
+   "file": "assets/p-jogger-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-jogger",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-jogger-3",
+   "file": "assets/p-jogger-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-jogger",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-jogger",
+   "file": "assets/b-jogger.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: a slim man with a magenta head band, mint shirt, black shorts, brown skin. Only this one thing, transparent background, nothing else.",
+   "ref": "p-jogger",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-jogger",
+   "file": "assets/face-jogger.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-jogger",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-walker",
+   "file": "assets/p-walker.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: a woman with long brown hair, yellow jacket, blue trousers. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-walker-0",
+   "file": "assets/p-walker-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-walker",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-walker-1",
+   "file": "assets/p-walker-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-walker",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-walker-2",
+   "file": "assets/p-walker-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-walker",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-walker-3",
+   "file": "assets/p-walker-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-walker",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-walker",
+   "file": "assets/b-walker.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: a woman with long brown hair, yellow jacket, blue trousers. Only this one thing, transparent background, nothing else.",
+   "ref": "p-walker",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-walker",
+   "file": "assets/face-walker.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-walker",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-duckman",
+   "file": "assets/p-duckman.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands and waits, turned a little to the right: an old man with a straw hat and a white beard, olive jacket, brown trousers. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-duckman-0",
+   "file": "assets/p-duckman-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-duckman",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-duckman-1",
+   "file": "assets/p-duckman-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-duckman",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-duckman-2",
+   "file": "assets/p-duckman-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-duckman",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-duckman-3",
+   "file": "assets/p-duckman-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right, bent forward: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-duckman",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-duckman",
+   "file": "assets/b-duckman.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest, as seen through a bus window: an old man with a straw hat and a white beard, olive jacket, brown trousers. Only this one thing, transparent background, nothing else.",
+   "ref": "p-duckman",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-duckman",
+   "file": "assets/face-duckman.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-duckman",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-driver",
+   "file": "assets/p-driver.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands: a bus driver with a blue cap and a yellow band, blue jacket. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-driver-0",
+   "file": "assets/p-driver-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-driver",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-driver-1",
+   "file": "assets/p-driver-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-driver",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-driver-2",
+   "file": "assets/p-driver-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-driver",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-driver-3",
+   "file": "assets/p-driver-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-driver",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-driver",
+   "file": "assets/b-driver.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest. Only this one thing, transparent background, nothing else.",
+   "ref": "p-driver",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-driver",
+   "file": "assets/face-driver.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-driver",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-boss",
+   "file": "assets/p-boss.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "A whole figure that stands: an old bald man with glasses, black suit. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-boss-0",
+   "file": "assets/p-boss-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right: one leg far ahead, the other behind, both feet near the ground. Only this one thing, transparent background, nothing else.",
+   "ref": "p-boss",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-boss-1",
+   "file": "assets/p-boss-1.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right: the back leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-boss",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-boss-2",
+   "file": "assets/p-boss-2.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right: the other leg far ahead. Only this one thing, transparent background, nothing else.",
+   "ref": "p-boss",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-boss-3",
+   "file": "assets/p-boss-3.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "The same figure runs to the right: the first leg passes under the body, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "p-boss",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "b-boss",
+   "file": "assets/b-boss.png",
+   "size": [
+    84,
+    110
+   ],
+   "prompt": "The same figure, only head and chest. Only this one thing, transparent background, nothing else.",
+   "ref": "p-boss",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-boss",
+   "file": "assets/face-boss.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "The same head and chest in a round light grey picture with a black ring. Only this one thing, transparent background, nothing else.",
+   "ref": "b-boss",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "scarecrow",
+   "file": "assets/scarecrow.png",
+   "size": [
+    150,
+    180
+   ],
+   "prompt": "A scarecrow on a wooden cross: blue shirt, straw hat, two crosses for eyes. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "dog-0",
+   "file": "assets/dog-0.png",
+   "size": [
+    90,
+    70
+   ],
+   "prompt": "A small brown dog walks to the right. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "dog-1",
+   "file": "assets/dog-1.png",
+   "size": [
+    90,
+    70
+   ],
+   "prompt": "The same dog, legs in the other step, tail up. Only this one thing, transparent background, nothing else.",
+   "ref": "dog-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "duck-0",
+   "file": "assets/duck-0.png",
+   "size": [
+    60,
+    50
+   ],
+   "prompt": "A white duck walks to the right. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "duck-1",
+   "file": "assets/duck-1.png",
+   "size": [
+    60,
+    50
+   ],
+   "prompt": "The same duck, the other foot in front. Only this one thing, transparent background, nothing else.",
+   "ref": "duck-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "bus-back",
+   "file": "assets/bus-back.png",
+   "size": [
+    760,
+    300
+   ],
+   "prompt": "The back layer of a blue country bus from the side, front on the right: body, the inner wall seen through one very long window, pale blue, a yellow rail. No people, no wheels. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "bus-front",
+   "file": "assets/bus-front.png",
+   "size": [
+    760,
+    300
+   ],
+   "prompt": "The front layer of the same bus: only the lower body with a white and a yellow stripe, two wheels, the window posts and the windscreen; the long window is empty and transparent. Only this one thing, transparent background, nothing else.",
+   "ref": "bus-back",
+   "refUse": "part",
+   "transparent": true
+  },
+  {
+   "name": "door-open",
+   "file": "assets/door-open.png",
+   "size": [
+    110,
+    210
+   ],
+   "prompt": "The open folding door of the bus: black frame, warm pale yellow light inside, a grey step. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "door-shut",
+   "file": "assets/door-shut.png",
+   "size": [
+    110,
+    210
+   ],
+   "prompt": "The same door shut: two yellow wings with small windows. Only this one thing, transparent background, nothing else.",
+   "ref": "door-open",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "seat",
+   "file": "assets/seat.png",
+   "size": [
+    70,
+    60
+   ],
+   "prompt": "A pale blue bus seat from the side. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "mark",
+   "file": "assets/mark.png",
+   "size": [
+    90,
+    10
+   ],
+   "prompt": "One white road mark. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "tree",
+   "file": "assets/tree.png",
+   "size": [
+    120,
+    170
+   ],
+   "prompt": "A tree: brown trunk, round green crown. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "pole",
+   "file": "assets/pole.png",
+   "size": [
+    60,
+    200
+   ],
+   "prompt": "A grey wooden wire pole. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "hut",
+   "file": "assets/hut.png",
+   "size": [
+    150,
+    120
+   ],
+   "prompt": "A small pale house with an orange roof. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sign",
+   "file": "assets/sign.png",
+   "size": [
+    90,
+    220
+   ],
+   "prompt": "A bus stop sign: a black post, a blue ring with white inside, a small white timetable with three grey lines. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "bench",
+   "file": "assets/bench.png",
+   "size": [
+    130,
+    60
+   ],
+   "prompt": "An orange bench. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "l-dam",
+   "file": "assets/l-dam.png",
+   "size": [
+    340,
+    230
+   ],
+   "prompt": "What stands behind a bus stop: a grey dam with three blue streams. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "l-pears",
+   "file": "assets/l-pears.png",
+   "size": [
+    340,
+    230
+   ],
+   "prompt": "What stands behind a bus stop: three round green trees with yellow pears. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "l-bridge",
+   "file": "assets/l-bridge.png",
+   "size": [
+    340,
+    230
+   ],
+   "prompt": "What stands behind a bus stop: a grey stone bridge over blue water lines. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "l-school",
+   "file": "assets/l-school.png",
+   "size": [
+    340,
+    230
+   ],
+   "prompt": "What stands behind a bus stop: a white school with an orange clock tower. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "l-post",
+   "file": "assets/l-post.png",
+   "size": [
+    340,
+    230
+   ],
+   "prompt": "What stands behind a bus stop: a green post office with a white envelope sign, an orange letter box. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "l-market",
+   "file": "assets/l-market.png",
+   "size": [
+    340,
+    230
+   ],
+   "prompt": "What stands behind a bus stop: three market stalls with striped roofs, orange, blue, green. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "l-clinic",
+   "file": "assets/l-clinic.png",
+   "size": [
+    340,
+    230
+   ],
+   "prompt": "What stands behind a bus stop: a white clinic with a magenta cross. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "l-wharf",
+   "file": "assets/l-wharf.png",
+   "size": [
+    340,
+    230
+   ],
+   "prompt": "What stands behind a bus stop: an orange ferry with a yellow funnel on blue water lines. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "l-spring",
+   "file": "assets/l-spring.png",
+   "size": [
+    340,
+    230
+   ],
+   "prompt": "What stands behind a bus stop: a brown bath house with a navy roof and three curls of steam. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "l-fork",
+   "file": "assets/l-fork.png",
+   "size": [
+    340,
+    230
+   ],
+   "prompt": "What stands behind a bus stop: a road that forks, one green and one orange arrow sign. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "l-station",
+   "file": "assets/l-station.png",
+   "size": [
+    340,
+    230
+   ],
+   "prompt": "What stands behind a bus stop: a sand coloured station with a black roof and a clock, a rail in front. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "far",
+   "file": "assets/far.png",
+   "size": [
+    1280,
+    240
+   ],
+   "prompt": "A long low strip of far hills with flat tops, two pale greens. Above it transparent background. The left and right edge fit together.",
+   "transparent": true
+  },
+  {
+   "name": "fields",
+   "file": "assets/fields.png",
+   "size": [
+    1280,
+    200
+   ],
+   "prompt": "A strip of pale green fields with thick green, mint and yellow lines that jog at 45 degrees. Transparent background above. The left and right edge fit together.",
+   "transparent": true
+  },
+  {
+   "name": "road",
+   "file": "assets/road.png",
+   "size": [
+    1280,
+    240
+   ],
+   "prompt": "A strip of road from the side: a white kerb line, a wide grey road, a blue line, below it light grey. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "heart",
+   "file": "assets/heart.png",
+   "size": [
+    60,
+    56
+   ],
+   "prompt": "A sign: a magenta heart. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "heart-off",
+   "file": "assets/heart-off.png",
+   "size": [
+    60,
+    56
+   ],
+   "prompt": "A sign: a grey heart. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    50,
+    50
+   ],
+   "prompt": "A sign: a yellow coin with a square hole. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "book",
+   "file": "assets/book.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A sign: an orange note book with a black back and a white label. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "run",
+   "file": "assets/run.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign: a black sign of a running person. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "zzz",
+   "file": "assets/zzz.png",
+   "size": [
+    50,
+    50
+   ],
+   "prompt": "A sign: two navy letters like z. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "phone",
+   "file": "assets/phone.png",
+   "size": [
+    50,
+    50
+   ],
+   "prompt": "A sign: a black telephone with a pale screen. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "ask",
+   "file": "assets/ask.png",
+   "size": [
+    50,
+    50
+   ],
+   "prompt": "A sign: a black question mark. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    50,
+    50
+   ],
+   "prompt": "A sign: a green tick. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "cross",
+   "file": "assets/cross.png",
+   "size": [
+    50,
+    50
+   ],
+   "prompt": "A sign: a magenta cross. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/finger.png",
+   "size": [
+    70,
+    90
+   ],
+   "prompt": "A sign: a hand that points up. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "stop",
+   "file": "assets/stop.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "A sign: a stop of the map: black ring, white inside. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "stop-on",
+   "file": "assets/stop-on.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "A sign: a stop of the map: black ring, yellow inside. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "cab",
+   "file": "assets/cab.png",
+   "size": [
+    64,
+    36
+   ],
+   "prompt": "A sign: a tiny yellow bus from the side with a white window. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "needle",
+   "file": "assets/needle.png",
+   "size": [
+    30,
+    60
+   ],
+   "prompt": "A sign: a black pointer that points down. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "jar",
+   "file": "assets/jar.png",
+   "size": [
+    90,
+    100
+   ],
+   "prompt": "A sign: a glass jar, half full of magenta, brown lid. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "medal",
+   "file": "assets/medal.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign: a yellow medal with a magenta heart. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "stripe",
+   "file": "assets/stripe.png",
+   "size": [
+    120,
+    20
+   ],
+   "prompt": "A sign: three thin stripes, magenta, yellow, green. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign: a grey padlock. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "drop",
+   "file": "assets/drop.png",
+   "size": [
+    12,
+    40
+   ],
+   "prompt": "A sign: one slanted blue rain stroke. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "flake",
+   "file": "assets/flake.png",
+   "size": [
+    20,
+    20
+   ],
+   "prompt": "A sign: one white snow flake with a pale blue rim. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "watch-0",
+   "file": "assets/watch-0.png",
+   "size": [
+    50,
+    50
+   ],
+   "prompt": "A small round clock with a black ring, white, a magenta exclamation mark: too late. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "watch-1",
+   "file": "assets/watch-1.png",
+   "size": [
+    50,
+    50
+   ],
+   "prompt": "A small round clock with a black ring, one fifth filled orange. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "watch-2",
+   "file": "assets/watch-2.png",
+   "size": [
+    50,
+    50
+   ],
+   "prompt": "The same clock, two fifths filled orange. Only this one thing, transparent background, nothing else.",
+   "ref": "watch-1",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "watch-3",
+   "file": "assets/watch-3.png",
+   "size": [
+    50,
+    50
+   ],
+   "prompt": "The same clock, three fifths filled green. Only this one thing, transparent background, nothing else.",
+   "ref": "watch-1",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "watch-4",
+   "file": "assets/watch-4.png",
+   "size": [
+    50,
+    50
+   ],
+   "prompt": "The same clock, four fifths filled green. Only this one thing, transparent background, nothing else.",
+   "ref": "watch-1",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "watch-5",
+   "file": "assets/watch-5.png",
+   "size": [
+    50,
+    50
+   ],
+   "prompt": "The same clock, quite filled green. Only this one thing, transparent background, nothing else.",
+   "ref": "watch-1",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign in white: an angle that points left. Thick, simple. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-back",
+   "file": "assets/k-back.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same sign in black. Only this one thing, transparent background, nothing else.",
+   "ref": "i-back",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "i-next",
+   "file": "assets/i-next.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign in white: an angle that points right. Thick, simple. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-next",
+   "file": "assets/k-next.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same sign in black. Only this one thing, transparent background, nothing else.",
+   "ref": "i-next",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "i-pause",
+   "file": "assets/i-pause.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign in white: two upright bars. Thick, simple. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-pause",
+   "file": "assets/k-pause.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same sign in black. Only this one thing, transparent background, nothing else.",
+   "ref": "i-pause",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "i-door",
+   "file": "assets/i-door.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign in white: two door wings with windows. Thick, simple. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-door",
+   "file": "assets/k-door.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same sign in black. Only this one thing, transparent background, nothing else.",
+   "ref": "i-door",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "i-fast",
+   "file": "assets/i-fast.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign in white: two angles that point right. Thick, simple. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-fast",
+   "file": "assets/k-fast.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same sign in black. Only this one thing, transparent background, nothing else.",
+   "ref": "i-fast",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "i-plus",
+   "file": "assets/i-plus.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign in white: a plus. Thick, simple. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-plus",
+   "file": "assets/k-plus.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same sign in black. Only this one thing, transparent background, nothing else.",
+   "ref": "i-plus",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "i-minus",
+   "file": "assets/i-minus.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign in white: a minus. Thick, simple. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-minus",
+   "file": "assets/k-minus.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same sign in black. Only this one thing, transparent background, nothing else.",
+   "ref": "i-minus",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "g-step",
+   "file": "assets/g-step.png",
+   "size": [
+    120,
+    110
+   ],
+   "prompt": "Something for the bus: a low orange and yellow step beside a pole. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "g-mirror",
+   "file": "assets/g-mirror.png",
+   "size": [
+    120,
+    110
+   ],
+   "prompt": "Something for the bus: a large rear mirror with a runner in it. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "g-book",
+   "file": "assets/g-book.png",
+   "size": [
+    120,
+    110
+   ],
+   "prompt": "Something for the bus: two note books, green and orange. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "g-seat",
+   "file": "assets/g-seat.png",
+   "size": [
+    120,
+    110
+   ],
+   "prompt": "Something for the bus: a soft magenta bus seat. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "g-radio",
+   "file": "assets/g-radio.png",
+   "size": [
+    120,
+    110
+   ],
+   "prompt": "Something for the bus: a navy radio set with an aerial. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "g-back",
+   "file": "assets/g-back.png",
+   "size": [
+    120,
+    110
+   ],
+   "prompt": "Something for the bus: a blue rear door with two yellow wings. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "g-gear",
+   "file": "assets/g-gear.png",
+   "size": [
+    120,
+    110
+   ],
+   "prompt": "Something for the bus: a grey cog wheel. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "g-heat",
+   "file": "assets/g-heat.png",
+   "size": [
+    120,
+    110
+   ],
+   "prompt": "Something for the bus: an orange heater with three waves of warm air. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "desk",
+   "file": "assets/desk.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "An empty sheet of an underground map: white, very pale lines in blue, yellow, magenta and grey that cross, a few pale round stops, a blue edge above and below. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "plate-main",
+   "file": "assets/plate-main.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "An empty wide button: flat yellow, a darker yellow edge below, small shadow, round corners. Stretches: corners 30 px. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-quiet",
+   "file": "assets/plate-quiet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in blue. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-gold",
+   "file": "assets/plate-gold.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in magenta. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-round",
+   "file": "assets/plate-round.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in blue with quite round ends. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-card",
+   "file": "assets/plate-card.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same piece in white with a thin black edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-on",
+   "file": "assets/plate-on.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same piece in yellow without the darker edge: chosen. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-off",
+   "file": "assets/plate-off.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same piece in light grey: not possible. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-sheet",
+   "file": "assets/plate-sheet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A larger sheet in white with a thick blue edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-tag",
+   "file": "assets/plate-tag.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same piece in black. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-say",
+   "file": "assets/plate-say.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same piece in white with a thin black edge: speech. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-press",
+   "file": "assets/plate-press.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in orange. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  }
+ ]
+}
