@@ -1,0 +1,929 @@
+{
+ "style": "Wax crayon and pastel chalk on rough paper, the grain of the paper shows in every colour, broken dark brown crayon outlines, light from the upper left. Colours only grass green, lemon yellow, orange, cherry red, sky blue, cream and dark brown. No text.",
+ "items": [
+  {
+   "name": "meadow",
+   "file": "assets/img/meadow.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "summer meadow seen straight from above, short grass, small daisies and buttercups near the edges, the middle plain and quiet"
+  },
+  {
+   "name": "poster",
+   "file": "assets/img/poster.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a boy with a metal colander as a helmet and blue dungarees guards a cherry cake on a red checked picnic blanket, a wet cloth in his hand; a long winding line of ants with crumbs passes him; the right third is calm grass"
+  },
+  {
+   "name": "book",
+   "file": "assets/img/book.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "an open page of a rough paper notebook lying on a meadow, brown cloth edges left and right, the paper itself empty"
+  },
+  {
+   "name": "nest",
+   "file": "assets/img/nest.png",
+   "size": [
+    192,
+    184
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an ant hill with a dark hole in the middle, sandy crumbs of soil around, from above"
+  },
+  {
+   "name": "bowl",
+   "file": "assets/img/bowl.png",
+   "size": [
+    216,
+    184
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a blue bowl full of fruit pips with a tuft of long grass behind it"
+  },
+  {
+   "name": "stream",
+   "file": "assets/img/stream.png",
+   "size": [
+    208,
+    1272
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a straight narrow brook running from top to bottom, light blue with a few white strokes, seen from above"
+  },
+  {
+   "name": "bridge",
+   "file": "assets/img/bridge.png",
+   "size": [
+    256,
+    184
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a big green leaf lying as a bridge from left to right, seen from above"
+  },
+  {
+   "name": "plank",
+   "file": "assets/img/plank.png",
+   "size": [
+    440,
+    364
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "three old brown boards nailed side by side, seen from above, thick, with a soft shadow"
+  },
+  {
+   "name": "melon",
+   "file": "assets/img/melon.png",
+   "size": [
+    280,
+    228
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a cut slice of watermelon with a few seeds lying beside it, seen from above"
+  },
+  {
+   "name": "cloth",
+   "file": "assets/img/cloth.png",
+   "size": [
+    160,
+    140
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a crumpled wet dishcloth, white with red stripes"
+  },
+  {
+   "name": "pen",
+   "file": "assets/img/pen.png",
+   "size": [
+    160,
+    140
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a squeeze bottle of golden syrup with a pointed red nozzle, lying slanted"
+  },
+  {
+   "name": "mint",
+   "file": "assets/img/mint.png",
+   "size": [
+    156,
+    144
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "four fresh mint leaves in a star"
+  },
+  {
+   "name": "lantern",
+   "file": "assets/img/lantern.png",
+   "size": [
+    136,
+    176
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small camping lantern glowing warm yellow, front view"
+  },
+  {
+   "name": "flag",
+   "file": "assets/img/flag.png",
+   "size": [
+    136,
+    140
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small red paper flag on a stick, pointing to the right"
+  },
+  {
+   "name": "leafmark",
+   "file": "assets/img/leafmark.png",
+   "size": [
+    116,
+    108
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one fallen yellow leaf"
+  },
+  {
+   "name": "snail",
+   "file": "assets/img/snail.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a friendly snail looking to the right"
+  },
+  {
+   "name": "pause",
+   "file": "assets/img/pause.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "two thick brown chalk strokes side by side"
+  },
+  {
+   "name": "cap",
+   "file": "assets/img/cap.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a red bottle cap from above"
+  },
+  {
+   "name": "star",
+   "file": "assets/img/star.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a yellow chalk star"
+  },
+  {
+   "name": "bell",
+   "file": "assets/img/bell.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small golden bell"
+  },
+  {
+   "name": "lock",
+   "file": "assets/img/lock.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small brass padlock"
+  },
+  {
+   "name": "notes",
+   "file": "assets/img/notes.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small old notebook with a red ribbon"
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a white hand with the pointing finger up, dark outline"
+  },
+  {
+   "name": "crumb",
+   "file": "assets/img/crumb.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one crumb of sponge cake"
+  },
+  {
+   "name": "pip",
+   "file": "assets/img/pip.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one brown fruit pip"
+  },
+  {
+   "name": "wave",
+   "file": "assets/img/wave.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a short light blue wave stroke"
+  },
+  {
+   "name": "basket",
+   "file": "assets/img/basket.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a wicker picnic basket with a handle"
+  },
+  {
+   "name": "flower",
+   "file": "assets/img/flower.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one small daisy from above"
+  },
+  {
+   "name": "cloth0",
+   "file": "assets/img/cloth0.png",
+   "size": [
+    2264,
+    1340
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a square picnic blanket with a soft wavy hem, very pale red checks on cream so that nothing on it is hard to see, straight from above"
+  },
+  {
+   "name": "cloth1",
+   "file": "assets/img/cloth1.png",
+   "size": [
+    2264,
+    1340
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same blanket with pale blue checks"
+  },
+  {
+   "name": "cloth2",
+   "file": "assets/img/cloth2.png",
+   "size": [
+    2264,
+    1340
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same blanket with pale green checks"
+  },
+  {
+   "name": "cloth3",
+   "file": "assets/img/cloth3.png",
+   "size": [
+    2264,
+    1340
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same blanket with pale violet checks"
+  },
+  {
+   "name": "cloth4",
+   "file": "assets/img/cloth4.png",
+   "size": [
+    2264,
+    1340
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same blanket with pale checks in the blue light of dusk"
+  },
+  {
+   "name": "cake0",
+   "file": "assets/img/cake0.png",
+   "size": [
+    260,
+    224
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an empty plate with a few crumbs left"
+  },
+  {
+   "name": "cake1",
+   "file": "assets/img/cake1.png",
+   "size": [
+    260,
+    224
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same plate with one third of a cherry cake"
+  },
+  {
+   "name": "cake2",
+   "file": "assets/img/cake2.png",
+   "size": [
+    260,
+    224
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same plate with two thirds of the cherry cake"
+  },
+  {
+   "name": "cake3",
+   "file": "assets/img/cake3.png",
+   "size": [
+    260,
+    224
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same plate with the whole round cherry cake, three cherries on top"
+  },
+  {
+   "name": "stone0",
+   "file": "assets/img/stone0.png",
+   "size": [
+    112,
+    116
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one round grey garden stone from above"
+  },
+  {
+   "name": "stone1",
+   "file": "assets/img/stone1.png",
+   "size": [
+    112,
+    116
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of stone, a little flatter"
+  },
+  {
+   "name": "stone2",
+   "file": "assets/img/stone2.png",
+   "size": [
+    112,
+    116
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of stone with a crack"
+  },
+  {
+   "name": "root0",
+   "file": "assets/img/root0.png",
+   "size": [
+    116,
+    116
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a gnarled brown oak root from above"
+  },
+  {
+   "name": "root1",
+   "file": "assets/img/root1.png",
+   "size": [
+    116,
+    116
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same root, turned"
+  },
+  {
+   "name": "root2",
+   "file": "assets/img/root2.png",
+   "size": [
+    116,
+    116
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same root with a knot"
+  },
+  {
+   "name": "cup0",
+   "file": "assets/img/cup0.png",
+   "size": [
+    184,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an empty drinking glass, front view"
+  },
+  {
+   "name": "cup1",
+   "file": "assets/img/cup1.png",
+   "size": [
+    184,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same glass, one third of water"
+  },
+  {
+   "name": "cup2",
+   "file": "assets/img/cup2.png",
+   "size": [
+    184,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same glass, two thirds of water"
+  },
+  {
+   "name": "cup3",
+   "file": "assets/img/cup3.png",
+   "size": [
+    184,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same glass, full of water"
+  },
+  {
+   "name": "ant-plain-0",
+   "file": "assets/img/ant-plain-0.png",
+   "size": [
+    168,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a brown garden ant with a round head and big friendly eyes, seen from above, walking to the right of the picture"
+  },
+  {
+   "name": "ant-plain-1",
+   "file": "assets/img/ant-plain-1.png",
+   "size": [
+    168,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ant with the legs in the other half of the step"
+  },
+  {
+   "name": "ant-lead-0",
+   "file": "assets/img/ant-lead-0.png",
+   "size": [
+    168,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ant with a small straw hat, seen from above, walking to the right of the picture"
+  },
+  {
+   "name": "ant-lead-1",
+   "file": "assets/img/ant-lead-1.png",
+   "size": [
+    168,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ant with the legs in the other half of the step"
+  },
+  {
+   "name": "ant-scout-0",
+   "file": "assets/img/ant-scout-0.png",
+   "size": [
+    168,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ant with a green leaf on its back, seen from above, walking to the right of the picture"
+  },
+  {
+   "name": "ant-scout-1",
+   "file": "assets/img/ant-scout-1.png",
+   "size": [
+    168,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ant with the legs in the other half of the step"
+  },
+  {
+   "name": "ant-fast-0",
+   "file": "assets/img/ant-fast-0.png",
+   "size": [
+    168,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ant in bright red, slim, long legs, seen from above, walking to the right of the picture"
+  },
+  {
+   "name": "ant-fast-1",
+   "file": "assets/img/ant-fast-1.png",
+   "size": [
+    168,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ant with the legs in the other half of the step"
+  },
+  {
+   "name": "ant-big-0",
+   "file": "assets/img/ant-big-0.png",
+   "size": [
+    168,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ant, dark grey, with a big round belly, seen from above, walking to the right of the picture"
+  },
+  {
+   "name": "ant-big-1",
+   "file": "assets/img/ant-big-1.png",
+   "size": [
+    168,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ant with the legs in the other half of the step"
+  },
+  {
+   "name": "ant-mind-0",
+   "file": "assets/img/ant-mind-0.png",
+   "size": [
+    168,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ant with a turquoise scarf, seen from above, walking to the right of the picture"
+  },
+  {
+   "name": "ant-mind-1",
+   "file": "assets/img/ant-mind-1.png",
+   "size": [
+    168,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ant with the legs in the other half of the step"
+  },
+  {
+   "name": "ant-wing-0",
+   "file": "assets/img/ant-wing-0.png",
+   "size": [
+    168,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ant with two clear wings, seen from above, walking to the right of the picture"
+  },
+  {
+   "name": "ant-wing-1",
+   "file": "assets/img/ant-wing-1.png",
+   "size": [
+    168,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ant with the legs in the other half of the step"
+  },
+  {
+   "name": "ant-queen-0",
+   "file": "assets/img/ant-queen-0.png",
+   "size": [
+    168,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ant as a queen, dark red, larger, with a small golden crown, seen from above, walking to the right of the picture"
+  },
+  {
+   "name": "ant-queen-1",
+   "file": "assets/img/ant-queen-1.png",
+   "size": [
+    168,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ant with the legs in the other half of the step"
+  },
+  {
+   "name": "boy-calm",
+   "file": "assets/img/boy-calm.png",
+   "size": [
+    200,
+    280
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of a small boy with a metal colander as a helmet and blue striped shirt with red braces, serious"
+  },
+  {
+   "name": "boy-glad",
+   "file": "assets/img/boy-glad.png",
+   "size": [
+    200,
+    280
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same boy laughing with closed eyes"
+  },
+  {
+   "name": "boy-oh",
+   "file": "assets/img/boy-oh.png",
+   "size": [
+    200,
+    280
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same boy with round eyes and open mouth"
+  },
+  {
+   "name": "granny-0",
+   "file": "assets/img/granny-0.png",
+   "size": [
+    188,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "bust of a granny with white curls, round glasses and a violet shawl, asleep"
+  },
+  {
+   "name": "granny-1",
+   "file": "assets/img/granny-1.png",
+   "size": [
+    188,
+    208
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same granny awake with raised eyebrows"
+  },
+  {
+   "name": "mini1",
+   "file": "assets/img/mini1.png",
+   "size": [
+    314,
+    194
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a tiny drawing of a picnic blanket from above, framed by a dark crayon line: red blanket, one hole left, a cake right"
+  },
+  {
+   "name": "mini2",
+   "file": "assets/img/mini2.png",
+   "size": [
+    314,
+    194
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of tiny drawing: blue blanket, one bowl below"
+  },
+  {
+   "name": "mini3",
+   "file": "assets/img/mini3.png",
+   "size": [
+    314,
+    194
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of tiny drawing: green blanket, grey stones"
+  },
+  {
+   "name": "mini4",
+   "file": "assets/img/mini4.png",
+   "size": [
+    314,
+    194
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of tiny drawing: violet blanket, brown roots with three gates"
+  },
+  {
+   "name": "mini5",
+   "file": "assets/img/mini5.png",
+   "size": [
+    314,
+    194
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of tiny drawing: red blanket, holes on both sides"
+  },
+  {
+   "name": "mini6",
+   "file": "assets/img/mini6.png",
+   "size": [
+    314,
+    194
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of tiny drawing: blue blanket, a slice of melon in the middle"
+  },
+  {
+   "name": "mini7",
+   "file": "assets/img/mini7.png",
+   "size": [
+    314,
+    194
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of tiny drawing: green blanket, a brook with two bridges"
+  },
+  {
+   "name": "mini8",
+   "file": "assets/img/mini8.png",
+   "size": [
+    314,
+    194
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of tiny drawing: violet blanket, two brown boards"
+  },
+  {
+   "name": "mini9",
+   "file": "assets/img/mini9.png",
+   "size": [
+    314,
+    194
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of tiny drawing: red blanket with a flag"
+  },
+  {
+   "name": "mini10",
+   "file": "assets/img/mini10.png",
+   "size": [
+    314,
+    194
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of tiny drawing: blue blanket with three bowls"
+  },
+  {
+   "name": "mini11",
+   "file": "assets/img/mini11.png",
+   "size": [
+    314,
+    194
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of tiny drawing: green blanket with two bowls and water drops"
+  },
+  {
+   "name": "mini12",
+   "file": "assets/img/mini12.png",
+   "size": [
+    314,
+    194
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of tiny drawing: violet blanket with three small cakes"
+  },
+  {
+   "name": "mini13",
+   "file": "assets/img/mini13.png",
+   "size": [
+    314,
+    194
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of tiny drawing: dark blue blanket with two lights"
+  },
+  {
+   "name": "mini14",
+   "file": "assets/img/mini14.png",
+   "size": [
+    314,
+    194
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of tiny drawing: green blanket with paving stones"
+  },
+  {
+   "name": "mini15",
+   "file": "assets/img/mini15.png",
+   "size": [
+    314,
+    194
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same kind of tiny drawing: green blanket, two holes, the cake in the middle"
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    1280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "seen from above: a cherry cake on a red checked blanket; a glowing yellow road of ants bends away from it to a blue bowl of pips; a child's hand draws that road with a bottle of syrup"
+  }
+ ]
+}

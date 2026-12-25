@@ -1,0 +1,186 @@
+{
+ "title": "Crumb Line",
+ "zh": "别让蚂蚁记住路",
+ "game": "Ants walk after the smell of other ants. The player wipes their road or draws a false one that leads to a bowl of pips.",
+ "player": "Amused and busy, four or five minutes at a time.",
+ "mood": "A lazy summer afternoon on a blanket. Nothing threatens; the ants are serious, everybody else is close to laughing. When only ten crumbs are left there is more space between the sounds, never more speed.",
+ "music": [
+  {
+   "name": "noon",
+   "seconds": 24,
+   "often": "",
+   "what": "A drowsy afternoon outdoors: warm air, insects far away, single soft notes with long gaps. Loops without a seam.",
+   "zh": "懒洋洋的午后"
+  },
+  {
+   "name": "march",
+   "seconds": 2.4,
+   "often": "",
+   "what": "Hundreds of tiny feet that have found one step. Comes up when a trail has become a road, so that one looks back. Loops without a seam.",
+   "zh": "路变大以后的脚步"
+  },
+  {
+   "name": "wind",
+   "seconds": 8,
+   "often": "",
+   "what": "A mild wind over grass, for the windy picnic. Loops without a seam.",
+   "zh": "草上的风"
+  },
+  {
+   "name": "rub",
+   "seconds": 1.2,
+   "often": "",
+   "what": "A wet cloth rubbed over fabric for as long as the finger moves. Loops without a seam.",
+   "zh": "湿布擦"
+  },
+  {
+   "name": "ink",
+   "seconds": 1.2,
+   "often": "",
+   "what": "Thick syrup drawn over fabric for as long as the finger moves. Loops without a seam.",
+   "zh": "糖水画线"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "very often",
+   "what": "A finger on thick paper",
+   "zh": "点纸"
+  },
+  {
+   "name": "spread",
+   "seconds": 0.8,
+   "often": "once a round",
+   "what": "A blanket is shaken out and settles",
+   "zh": "铺布"
+  },
+  {
+   "name": "dip",
+   "seconds": 1.2,
+   "often": "often",
+   "what": "A cloth is dipped into a glass of water and wrung",
+   "zh": "沾水"
+  },
+  {
+   "name": "leaf",
+   "seconds": 0.35,
+   "often": "sometimes",
+   "what": "A fresh leaf is put down",
+   "zh": "放叶子"
+  },
+  {
+   "name": "crumb",
+   "seconds": 0.16,
+   "often": "very often",
+   "what": "A crumb is broken off a cake, tiny and dry",
+   "zh": "掰下一块"
+  },
+  {
+   "name": "fed",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "A very small satisfied sound, one ant has eaten",
+   "zh": "吃到果核"
+  },
+  {
+   "name": "full",
+   "seconds": 1,
+   "often": "sometimes",
+   "what": "A bowl is empty now, a friendly close",
+   "zh": "一碗喂满"
+  },
+  {
+   "name": "giggle",
+   "seconds": 1,
+   "often": "sometimes",
+   "what": "Somebody holds back a giggle, a whole line was fooled",
+   "zh": "忍着笑"
+  },
+  {
+   "name": "road",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "Look here, a trail has become a road; attentive, not alarming",
+   "zh": "又有大路了"
+  },
+  {
+   "name": "page",
+   "seconds": 0.5,
+   "often": "rarely",
+   "what": "A page is turned and something is written down",
+   "zh": "本子多一页"
+  },
+  {
+   "name": "slow",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "Time grows slow and soft",
+   "zh": "慢下来"
+  },
+  {
+   "name": "quick",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Time runs on as before",
+   "zh": "恢复"
+  },
+  {
+   "name": "few",
+   "seconds": 1.4,
+   "often": "once a round",
+   "what": "Only a little cake is left; quiet, a held breath",
+   "zh": "只剩十块"
+  },
+  {
+   "name": "rain",
+   "seconds": 2.2,
+   "often": "sometimes",
+   "what": "A garden sprinkler passes over",
+   "zh": "洒水"
+  },
+  {
+   "name": "rush",
+   "seconds": 1.6,
+   "often": "once a round",
+   "what": "The whole nest comes out, cheerful and important",
+   "zh": "全洞出动"
+  },
+  {
+   "name": "queen",
+   "seconds": 2,
+   "often": "rarely",
+   "what": "The queen steps out, slow and dignified",
+   "zh": "蚁后出门"
+  },
+  {
+   "name": "murmur",
+   "seconds": 0.36,
+   "often": "sometimes",
+   "what": "Somebody says half a sentence, no words to be heard",
+   "zh": "有人说话"
+  },
+  {
+   "name": "win",
+   "seconds": 2.8,
+   "often": "once a round",
+   "what": "A grown-up calls everybody to the table, glad and warm",
+   "zh": "开饭"
+  },
+  {
+   "name": "lose",
+   "seconds": 2,
+   "often": "sometimes",
+   "what": "Only the plate is left; a shrug, not sad",
+   "zh": "只剩盘子"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "Bottle caps are counted into a hand",
+   "zh": "付瓶盖"
+  }
+ ]
+}
