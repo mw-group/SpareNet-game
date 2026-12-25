@@ -69,6 +69,8 @@ cd deploy && node release.mjs
 
 本机编译好的游戏（`dist/<游戏>`）用 `node upload.mjs <游戏>` 上线，全部传完才切换到新版本。脚本、模型、WAV 等文件先压缩好再上传，因为 Cloudflare 不会自动压缩 `.bin` 和 `.wav`。
 
+上传有两条路。运行过 `node set-key.mjs`（由本人在终端里输入 R2 密钥，只能读写 `game-builds` 这一个桶）的电脑走 R2 的 S3 接口，不受下面的限制。没有密钥时用 `wrangler`，它受账号每 5 分钟 1,200 次请求的限制，所以每秒只传 3.5 个文件。密钥存在 `~/.sparenet/r2-game-builds.json`，不在仓库里。
+
 ## 发布生成服务
 
 需要 Workers Paid，本机要启动 Docker：

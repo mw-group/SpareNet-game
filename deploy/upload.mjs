@@ -6,6 +6,7 @@
 // The folder defaults to ../dist/<game>. The version defaults to a fingerprint of the files, so a
 // build that is online already is not sent again. Files that shrink well are stored compressed.
 // Content the game keeps on the platform (../.data/content/<game>.json) goes into the database, never into the bucket.
+// With a key from set-key.mjs the files take the fast way (shared/s3.mjs), otherwise wrangler's slow one.
 // Extra options after -- go to wrangler, for example: -- --local --persist-to <dir>
 
 import { spawnSync } from 'node:child_process';
@@ -18,6 +19,7 @@ import { gzipSync } from 'node:zlib';
 import { packFile } from '../tools/content.mjs';
 import { contentSql } from './shared/content.mjs';
 import { contentType, worthPacking } from './shared/mime.ts';
+import { savedKey, store } from './shared/s3.mjs';
 import { WRANGLER } from './shared/wrangler.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -44,12 +46,15 @@ const PARALLEL = target.includes('--remote') ? '20' : '1';
 const ATTEMPTS = 3;
 // Cloudflare allows one account user 1,200 API calls in five minutes, every stored file is one call, and going over
 // closes the API for five minutes, also for the other projects of that user. So files go out in portions, slowly enough to stay below.
+// The S3 interface has no such limit.
 const PORTION = 100;
 const PER_SECOND = target.includes('--remote') ? 3.5 : Infinity;
 const CLOSED_FOR = 330;
 const sleep = (seconds) => new Promise((done) => setTimeout(done, seconds * 1000));
 /** How files are packed is part of the fingerprint: raise this when it changes. */
 const PACKING = '1';
+const key = target.includes('--remote') ? savedKey() : null;
+const AT_ONCE = 24;
 
 const wrangler = (list) => {
   const r = spawnSync(WRANGLER, [...list, ...target], { cwd: join(here, 'play'), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
@@ -90,11 +95,16 @@ for (const path of files) {
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, gzipSync(readFileSync(join(source, path)), { level: 9 }));
   }
-  const key = `${type}|${packed}`;
-  if (!groups.has(key)) groups.set(key, { type, packed, list: [] });
-  groups.get(key).list.push({ key: `${game}/${version}/${path}`, file });
+  const kind = `${type}|${packed}`;
+  if (!groups.has(kind)) groups.set(kind, { type, packed, list: [] });
+  groups.get(kind).list.push({ key: `${game}/${version}/${path}`, file });
 }
-for (const { type, packed, list } of groups.values()) {
+if (key) {
+  const waiting = [...groups.values()].flatMap(({ type, packed, list }) => list.map((f) => ({ ...f, type, packed })));
+  console.log(`upload: ${waiting.length} files through the S3 interface`);
+  const worker = async () => { for (let f = waiting.pop(); f; f = waiting.pop()) await store(key, f.key, readFileSync(f.file), f.type, f.packed ? 'gzip' : undefined); };
+  try { await Promise.all(Array.from({ length: AT_ONCE }, worker)); } catch (e) { fail(`not stored. The published version is unchanged.\n${e.message}`); }
+} else for (const { type, packed, list } of groups.values()) {
   console.log(`upload: ${list.length} × ${type}${packed ? ', compressed' : ''}`);
   const names = join(temp, 'list.json');
   for (let i = 0; i < list.length; i += PORTION) {
