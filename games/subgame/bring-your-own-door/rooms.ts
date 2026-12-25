@@ -1,7 +1,7 @@
 // Around the running: the title written on a door, the four houses with their windows, new hinges, the painted door, long runs and short puzzles, the way home.
 
 import type { Actor, Ctx } from '../../../engine/api/core';
-import { painted, pic, ready } from './art';
+import { isMade, painted, pic, ready } from './art';
 import { FITS } from './house';
 import { CREAM, DEEP, easeOut, Heap, INK, lengthOf, LIT, PAPER, RED, SOFT, Stage, WOOD, Z } from './kit';
 import { clock, fit, nameOf, sky } from './play';
@@ -15,8 +15,21 @@ const purse = (s: Stage, g: Saved): Actor => { s.panel(556, 317, 140, 58, Z.hud,
 function rooms(ctx: Ctx, zone: number, y: number, k: number, layer = Z.room): void { const w = 392 * k; for (let x = -3; x <= 3; x++) { pic(ctx, `room${zone}-${(x + 12) % 6}`, x * w, y, layer, k * 1.003); pic(ctx, 'wall' + zone, (x + 0.5) * w, y, layer + 2, k); pic(ctx, 'slab' + zone, x * w, y - 126 * k, layer + 3, k * 1.003); } }
 const lay = (ctx: Ctx, names: string[]): void => { for (const n of names) ready(ctx, n); };
 
-export function titleScene(ctx: Ctx): void {
-  const s = new Stage(ctx), g = load(ctx), known = g.told.includes('taught'); ctx.platform.mayLeave(true); const amb = ctx.audio.loop('calm', { volume: 0.28 }), dance = ctx.audio.loop('run1', { volume: 0.12 }), leave = (to: string, d?: unknown): void => { amb.stop(0.4); dance.stop(0.4); ctx.goto(to, d); };
+/** On a slow machine the pictures take a while: until they are painted she runs along a bare wall, so that nothing is ever empty. */
+function soon(s: Stage, names: string[], go: () => void): void {
+  const list = names.filter((n) => !isMade(n)); if (!list.length) { go(); return; }
+  const { ctx } = s, h = new Heap(); let t = 0, done = false; for (const [y, tall, c, z] of [[0, 1200, '#e9c9a4', 0], [-168, 50, '#7d4d39', 1], [-460, 540, '#d9a88f', 1], [340, 46, '#7d4d39', 1]] as const) h.add(s.box(0, y, 2600, tall, c, Z.room + z));
+  const girl = h.add(pic(ctx, 'girl-runa', -330, -106, Z.hero, 1.3)), bar = h.add(s.box(0, -240, 300, 10, '#fbf4e6', Z.hud, 5)), dot = h.add(s.dot(-150, -240, 15, '#ffc91f', Z.hud + 1)), all = list.length; void bar;
+  s.each((dt) => {
+    t += dt; const foot = Math.floor(t * 7) & 1, w = ctx.screen.full.width / 2 + 90; girl.x = ((-330 + t * 300 + w) % (2 * w)) - w; girl.y = -106 + (foot ? 4 : 0); if (isMade('girl-runb')) girl.setImage(foot ? 'girl-runb' : 'girl-runa'); dot.x = -150 + 300 * (1 - list.length / all);
+    const t0 = Date.now(); while (list.length && Date.now() - t0 < 12) ready(ctx, list.shift() as string); if (!list.length && !done) { done = true; go(); h.clear(); }
+  }, () => !done);
+}
+const FRONT = ['girl-runb', 'room0-4', 'room0-1', 'room0-3', 'room0-2', 'slab0', 'wall0', 'door-big', 'door', 'cat', 'd-window', 'd-frame', 'd-plant', 'man-runa', 'man-runb', 'man-flat', 'man-stun', 'puff', 'star'];
+
+export function titleScene(ctx: Ctx): void { const s = new Stage(ctx); ctx.platform.mayLeave(true); soon(s, FRONT, () => title(ctx, s)); }
+function title(ctx: Ctx, s: Stage): void {
+  const g = load(ctx), known = g.told.includes('taught'); ctx.platform.mayLeave(true); const amb = ctx.audio.loop('calm', { volume: 0.28 }), dance = ctx.audio.loop('run1', { volume: 0.12 }), leave = (to: string, d?: unknown): void => { amb.stop(0.4); dance.stop(0.4); ctx.goto(to, d); };
   // One big wall. The name of the game is written on the door; people run into it below.
   for (const [i, x] of [-790, 0, 790].entries()) pic(ctx, 'room0-' + [4, 1, 3][i], x, 92, Z.room, 2.02); for (let x = -2; x <= 2; x++) { pic(ctx, 'slab0', x * 392, -168, Z.room + 3, 1.003); pic(ctx, 'room0-2', x * 392, -304, Z.room + 1, 1.003); } pic(ctx, 'wall0', -396, 92, Z.room + 2, 2.02); pic(ctx, 'wall0', 396, 92, Z.room + 2, 2.02); s.box(0, 340, 2400, 46, '#7d4d39', Z.room + 2); s.box(0, -168, 2400, 50, '#7d4d39', Z.room + 1.5); pic(ctx, 'd-window', -520, 170, Z.decor, 1.5).alpha = 0.8; pic(ctx, 'd-frame', 540, 190, Z.decor, 1.4).alpha = 0.8; pic(ctx, 'd-plant', 560, -84, Z.decor, 1.4).alpha = 0.85;
   const dx = 160, door = pic(ctx, 'door-big', dx, 92, Z.thing, 1.34), parts = s.lang === 'en' ? ['Bring', 'Your', 'Own', 'Door'] : s.lang === 'ja' ? ['ドア', 'しょって', '走れ'] : ['背着', '门跑'], z = Math.min(s.lang === 'zh' ? 122 : 92, ...parts.map((p) => (s.lang === 'ja' ? 226 : 262) / lengthOf(p, 1.08))), text = parts.map((p, i) => s.text(dx, 92 + ((parts.length - 1) / 2 - i) * z * 1.16, p, z, INK, Z.thing + 2, { font: 'title' })); pic(ctx, 'cat', dx + 226, 128, Z.thing + 3, 1.05);
