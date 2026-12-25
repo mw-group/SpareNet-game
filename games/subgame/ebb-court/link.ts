@@ -4,12 +4,11 @@
 
 import type { Ctx } from '../../../engine/api/core';
 import { net, type Peer, type Room, type Round } from '../../../engine/api/net';
-import type { Level } from './bot';
 import type { PlaceId } from './look';
 import type { Ahead, Match, Shot } from './match';
 
 /** What the host sends to begin: for each of the four players a seat, or -1 for the computer, and who it is. */
-export interface Start { place: PlaceId; level: Level; goal: number; seats: number[]; who: number[] }
+export interface Start { place: PlaceId; goal: number; seats: number[]; who: number[] }
 type Row = [i: number, x: number, z: number, vx: number, vz: number];
 const EVERY = 1 / 18, cut = (v: number): number => Math.round(v * 100) / 100;
 

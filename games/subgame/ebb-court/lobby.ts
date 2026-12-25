@@ -2,7 +2,6 @@
 
 import type { Ctx, SceneDef } from '../../../engine/api/core';
 import { net, type NetError, type Room } from '../../../engine/api/net';
-import type { Level } from './bot';
 import { CAST } from './cast';
 import type { Start } from './link';
 import { COLORS, type PlaceId } from './look';
@@ -18,7 +17,7 @@ let last: Start | null = null;
 /** The room is drawn again a moment after news from the others, never while a finger is on a button: that press would be lost. */
 let again: (() => void) | null = null, calm = 0;
 /** What each seat has chosen: figure and team; and what the host has chosen. */
-let picks: Record<number, { who: number; team: number }> = {}, rules: { place: PlaceId; level: Level; goal: number } = { place: 'bank', level: 0, goal: 7 };
+let picks: Record<number, { who: number; team: number }> = {}, rules: { place: PlaceId; goal: number } = { place: 'bank', goal: 7 };
 
 const REASON = { 'no-room': 'noRoom', full: 'full', playing: 'playing', offline: 'offline' } as const;
 async function enter(ctx: Ctx, code: string | null): Promise<void> {
@@ -70,7 +69,7 @@ function inside(ctx: Ctx, room: Room): void {
   const kept = last ? last.seats.indexOf(room.me.seat) : -1;
   const mine = (): { who: number; team: number } => (picks[room.me.seat] ??= kept >= 0 ? { who: last!.who[kept], team: kept >> 1 } : { who: c.who[0], team: room.me.seat % 2 });
   const tellAll = (): void => { room.send('pick', mine()); if (room.me.host) room.send('rules', rules); };
-  if (room.me.host && !count) rules = { place: c.place, level: c.level, goal: c.goal };
+  if (room.me.host && !count) rules = { place: c.place, goal: c.goal };
   const redraw = (): void => draw(page?.focus.state);
   const draw = (keep?: { at: number; used: boolean }): void => {
     page?.clear(); again = null;
@@ -82,8 +81,7 @@ function inside(ctx: Ctx, room: Room): void {
     p.text(-262, 188, TEXT.share[l], 15, { ...LIGHT, font: 'text', width: 420 });
     places(ctx, p, -262, 108, 130, rules.place, host ? (place) => rule({ place }) : null);
     if (host) {
-      p.text(-462, 24, TEXT.rivals[l], 18, { ...LIGHT, align: 'left' }); p.keys(-205, 24, 94, [[0, TEXT.easy[l]], [1, TEXT.middle[l]], [2, TEXT.hard[l]]], rules.level, (level) => rule({ level: level as Level }), 40);
-      p.text(-462, -30, TEXT.goal[l], 18, { ...LIGHT, align: 'left' }); p.keys(-205, -30, 94, [[7, '7'], [11, '11'], [15, '15']], rules.goal, (goal) => rule({ goal }), 40, true);
+      p.text(-462, 0, TEXT.goal[l], 18, { ...LIGHT, align: 'left' }); p.keys(-205, 0, 94, [[7, '7'], [11, '11'], [15, '15']], rules.goal, (goal) => rule({ goal }), 40, true);
     } else p.text(-262, 10, TEXT.hostPicks[l], 18, { ...LIGHT, font: 'text' });
     p.button(404, 238, 116, 44, TEXT.leave[l], () => { room.leave(); ctx.goto('title'); }, 'small');
     // Everybody stands on the sand, coral on the left, blue on the right.

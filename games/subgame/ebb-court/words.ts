@@ -16,7 +16,6 @@ export const TEXT = all({
   start: ['Start', 'はじめる', '开始'],
   mode: ['Match', '試合', '赛制'],
   against: ['Against each other', '対戦', '对打'], together: ['Same team', '同じチーム', '同一队'],
-  rivals: ['Rivals', '相手', '对手'], easy: ['Easy', 'やさしい', '轻松'], middle: ['Good', 'ふつう', '一般'], hard: ['Strong', 'つよい', '高手'],
   goal: ['Points to win', '何点で勝ち', '先得几分'],
   aid: ['Helping hand', 'アシスト', '辅助'], on: ['On', 'あり', '开'], off: ['Off', 'なし', '关'],
   aidNote: ['Runs to the ball and keeps it in play if you do nothing.', '何もしなくても、ボールへ走ってつないでくれます。', '你不动时会自己跑去接球，不让球落地。'],

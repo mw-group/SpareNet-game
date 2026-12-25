@@ -3,7 +3,7 @@
 import type { Ctx, SceneDef } from '../../../engine/api/core';
 import { net } from '../../../engine/api/net';
 import type { Stage3D } from '../../../engine/api/stage3d';
-import { Bot, type Level } from './bot';
+import { Bot } from './bot';
 import { CAST } from './cast';
 import { COLORS, has, ORDER, PLACE, type PlaceId } from './look';
 import { Match, TICK } from './match';
@@ -65,8 +65,8 @@ export class Yard {
   }
 }
 
-export interface Choice { place: PlaceId; level: Level; goal: number; together: boolean; who: number[] }
-const FIRST: Choice = { place: 'bank', level: 0, goal: 7, together: false, who: [0, 3, 2, 4] };
+export interface Choice { place: PlaceId; goal: number; together: boolean; who: number[] }
+const FIRST: Choice = { place: 'bank', goal: 7, together: false, who: [0, 3, 2, 4] };
 export const choiceOf = (ctx: Ctx): Choice => ({ ...FIRST, ...ctx.save.get<Partial<Choice>>('ebb.choice', {}) });
 export const keepChoice = (ctx: Ctx, more: Partial<Choice>): void => ctx.save.set('ebb.choice', { ...choiceOf(ctx), ...more });
 
@@ -98,15 +98,14 @@ export const setup: SceneDef = {
       p.add(rect(ctx, -388, 0, 900, 700, '#14244a', 60)).alpha = 0.78;
       p.text(-462, 236, TEXT[two ? 'two' : 'one'][l], 30, { ...LIGHT, align: 'left' });
       places(ctx, p, -211, 142, 160, c.place, (place) => set({ place }));
-      let y = 44;
-      const row = (label: string, make: (y: number) => void): void => { p.text(-462, y, label, 19, { ...LIGHT, align: 'left', width: 200 }); make(y); y -= 53; };
+      const step = two ? 66 : 84; let y = two ? 34 : 24;
+      const row = (label: string, make: (y: number) => void): void => { p.text(-462, y, label, 19, { ...LIGHT, align: 'left', width: 200 }); make(y); y -= step; };
       if (two) row(TEXT.mode[l], (q) => p.keys(-132, q, 172, [[false, TEXT.against[l]], [true, TEXT.together[l]]], c.together, (together) => set({ together }), 40));
-      row(TEXT.rivals[l], (q) => p.keys(-132, q, 112, [[0, TEXT.easy[l]], [1, TEXT.middle[l]], [2, TEXT.hard[l]]], c.level, (level) => set({ level: level as Level }), 40));
       row(TEXT.goal[l], (q) => p.keys(-132, q, 112, [[7, '7'], [11, '11'], [15, '15']], c.goal, (goal) => set({ goal }), 40, true));
       row(TEXT.aid[l], (q) => p.keys(-132, q, 172, [[true, TEXT.on[l]], [false, TEXT.off[l]]], aid, (on) => { ctx.save.set('ebb.aid', on); build(p.focus.state); }, 40));
-      p.text(-212, y + 14, TEXT.aidNote[l], 15, { ...LIGHT, font: 'text', width: 490 });
+      p.text(-212, y + step - 39, TEXT.aidNote[l], 15, { ...LIGHT, font: 'text', width: 490 });
       const at = p.items.length;
-      p.button(-140, -222, 280, 64, TEXT.start[l], () => { const s: Setup = { mode: two ? (c.together ? 'together' : 'against') : 'one', place: c.place, level: c.level, goal: c.goal, aid, who: team(c, two) }; ctx.goto(two ? 'duel' : 'play', s); }, 'primary');
+      p.button(-140, -222, 280, 64, TEXT.start[l], () => { const s: Setup = { mode: two ? (c.together ? 'together' : 'against') : 'one', place: c.place, goal: c.goal, aid, who: team(c, two) }; ctx.goto(two ? 'duel' : 'play', s); }, 'primary');
       p.button(-376, -222, 150, 52, TEXT.back[l], () => ctx.goto('title'));
       // Whoever stands there, with arrows on both sides.
       (two ? [0, 1] : [0]).forEach((n) => {

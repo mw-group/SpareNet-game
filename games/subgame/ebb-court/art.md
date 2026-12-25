@@ -12,5 +12,5 @@
 - **Fonts**: after every change of words `node tools/fonts.mjs games/subgame/ebb-court`.
 
 Checks without pictures: `check-match.mjs` (the computer against itself) and `check-people.mjs` (stand-ins for people of several
-skills against each strength; run it after every change to `match.ts` or `bot.ts`). With the helping hand an easy match should be
-won by "usual", a middling one be close, and a strong one mostly lost.
+skills against each strength; run it after every change to `match.ts` or `bot.ts`). With the helping hand a match against level 0
+should be won by "usual", level 1 be close, and level 2 mostly lost. The game itself always plays level 2 (`STRENGTH` in `bot.ts`).

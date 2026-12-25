@@ -5,7 +5,7 @@ import type { Actor, Ctx, Loop, SceneDef } from '../../../engine/api/core';
 import { fx, type Fx, type ParticleDef } from '../../../engine/api/fx';
 import { net } from '../../../engine/api/net';
 import { skin } from '../../../engine/api/skin';
-import { Bot, type Level } from './bot';
+import { Bot, STRENGTH } from './bot';
 import { CAST } from './cast';
 import { Link } from './link';
 import { closed } from './lobby';
@@ -17,7 +17,7 @@ import { Thumbs } from './thumbs';
 import { View } from './view';
 import { BUTTONS, TEXT } from './words';
 
-export interface Setup { mode: 'one' | 'against' | 'together' | 'net'; place: PlaceId; level: Level; goal: number; aid: boolean; /** Players 0 and 1 on the left, 2 and 3 on the right. */ who: number[] }
+export interface Setup { mode: 'one' | 'against' | 'together' | 'net'; place: PlaceId; goal: number; aid: boolean; /** Players 0 and 1 on the left, 2 and 3 on the right. */ who: number[] }
 type Seat = 'one' | 'left' | 'right';
 
 const CONFETTI: ParticleDef = { look: 'paper', count: 80, life: [1.8, 3], speed: [160, 560], angle: 90, spread: 120, gravity: 420, drag: 1.4, size: [14, 10], color: ['#ff6a48', '#ffc53d', '#fff3dc', '#2f63e6', '#8b1f6b'], pickColor: true, spin: [80, 300], alpha: [1, 1, 0] };
@@ -78,7 +78,7 @@ function begin(ctx: Ctx, data: unknown): Game {
   const lang = langOf(ctx), next = (): number => ctx.random.next();
   let match!: Match;
   const link = data ? null : new Link(ctx, () => match), aid = ctx.save.get<boolean>('ebb.aid', true);
-  const setup: Setup = link ? { mode: 'net', place: link.start.place, level: link.start.level, goal: link.start.goal, aid, who: link.start.who } : (data as Setup);
+  const setup: Setup = link ? { mode: 'net', place: link.start.place, goal: link.start.goal, aid, who: link.start.who } : (data as Setup);
   match = new Match(setup.goal, link ? ((link.round.seed % 2) as 0 | 1) : ctx.random.chance(0.5) ? 0 : 1, next);
   const mine = link ? [link.mine] : setup.mode === 'one' ? [0] : setup.mode === 'against' ? [0, 2] : [0, 1], flip = !!link && link.mine > 1;
   match.men.forEach((m, i) => { const c = CAST[setup.who[i]]; m.run = c.run; m.force = c.force; m.help = mine.includes(i) && aid; });
@@ -100,7 +100,7 @@ function begin(ctx: Ctx, data: unknown): Game {
 function bot(ctx: Ctx, g: Game, i: number): Bot {
   // The partner of a person sets well and never leaves balls; he is as good as the middle strength.
   const kind = g.mine.some((m) => m >> 1 === i >> 1) || !!g.link?.start.seats.some((s, k) => s >= 0 && k >> 1 === i >> 1);
-  return (g.bots[i] ??= new Bot(g.match, i, kind ? (Math.max(1, g.setup.level) as Level) : g.setup.level, () => ctx.random.next(), kind));
+  return (g.bots[i] ??= new Bot(g.match, i, STRENGTH, () => ctx.random.next(), kind));
 }
 
 function say(ctx: Ctx, g: Game, text: string, size: number, color: string, life = 1.2): void {

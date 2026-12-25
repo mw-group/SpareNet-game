@@ -3,6 +3,8 @@ import { LONG, spot, WIDE } from './ball';
 import { REST, type Match, type Wish } from './match';
 
 export type Level = 0 | 1 | 2;
+/** Everybody meets the same rivals, and the computer's players beside people are as strong. Only the title shows weaker ones. */
+export const STRENGTH: Level = 2;
 interface Skill { see: number; run: number; force: number; /** Spread of the moment of pressing, seconds. */ time: number; attack: number; block: number; clever: number; serve: [number, number]; miss: number }
 const SKILL: Skill[] = [
   { see: 0.32, run: 0.84, force: 0.78, time: 0.15, attack: 0.6, block: 0, clever: 0.2, serve: [0.3, 0.6], miss: 0.06 },

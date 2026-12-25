@@ -3,7 +3,7 @@
     "goal": "Play volleyball two against two on a sandbank and be the first to reach the chosen number of points, two ahead.",
     "steps": [
       "Choose \"Play\" for a match with a computer partner, \"Two players\" for two people at one screen (against each other or as a team), or \"Online with friends\" for two to four people on their own machines.",
-      "Pick a place, how strong the rivals are and how many points win.",
+      "Pick a place and how many points win.",
       "Your side may touch the ball three times: receive it, set it high, hit it over. The two of you take turns; nobody touches it twice in a row.",
       "The ring on the sand shows where the ball comes down. Its colour says whose ball it is. Stand in it.",
       "Press Hit when the closing ring meets the ball. The better the moment, the better the ball flies.",
@@ -52,7 +52,7 @@
     "goal": "砂州のコートで二対二のバレーボール。決めた点数に、二点差をつけて先に届けば勝ちです。",
     "steps": [
       "「ひとりで遊ぶ」はコンピューターの相棒と組みます。「ふたりで遊ぶ」は一つの画面で、対戦も同じチームもできます。「友だちとオンライン」は2〜4人です。",
-      "場所、相手の強さ、何点で勝ちかをえらびます。",
+      "場所と、何点で勝ちかをえらびます。",
       "自分たちの側では三回までさわれます。受けて、高く上げて、打ちこみます。二人は交互にさわり、続けて二回はさわれません。",
       "砂の上の輪がボールの落ちる場所です。色でどちらのボールかがわかります。その中に立ちましょう。",
       "せばまる輪がボールに重なった瞬間に「打つ」。ぴったりなほど、いいボールになります。",
@@ -101,7 +101,7 @@
     "goal": "在沙洲上打二对二排球，先拿到选定的分数并领先两分的一队获胜。",
     "steps": [
       "“单人比赛”和电脑搭档一起打；“双人同屏”两个人用一个屏幕，可以对打，也可以同一队；“和朋友联网”是二到四人各用自己的设备。",
-      "选场地、对手强弱、先得几分获胜。",
+      "选场地，再选先得几分获胜。",
       "自己这边最多碰三次球：接起来、传高、扣过去。两个人轮流碰球，同一个人不能连续碰两次。",
       "沙上的圈是球要落下的地方，颜色表示轮到哪一队。先站到圈里。",
       "等收拢的圆圈碰到球时按“击球”。时机越准，球飞得越好。",
