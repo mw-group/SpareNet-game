@@ -1,9 +1,11 @@
-// The animals: name, what they like, and one line about them.
-import type { T } from './words';
+// The animals in the book: name, what they like, and one line about them. The platform keeps this file; it is not part of
+// the built game.
+
+import type { T } from '../words';
 
 const t = (en: string, ja: string, zh: string): T => ({ en, ja, zh });
 
-export const BEASTS_T: Record<string, [T, T, T]> = {
+const words: Record<string, [T, T, T]> = {
   ladybird: [t('Ladybird', 'てんとうむし', '瓢虫'), t('three flowers', '花が三つ', '三朵花'), t('Counts her spots every morning. Still seven.', '毎朝、星の数をかぞえる。今日も七つ。', '每天早上数一遍自己的点，还是七个。')],
   snail: [t('Snail', 'かたつむり', '蜗牛'), t('damp earth and two plants', 'しめった土と、草花を二つ', '湿润的泥土和两株植物'), t('Is never late, because it never says when.', '着く時間を言わないから、遅刻しない。', '从不说几点到，所以从不迟到。')],
   worm: [t('Earthworm', 'みみず', '蚯蚓'), t('much damp earth', 'たっぷりのしめった土', '一大片湿土'), t('Keeps the earth loose for everybody else.', 'みんなのために土をほぐしている。', '替大家把土松得软软的。')],
@@ -34,3 +36,5 @@ export const BEASTS_T: Record<string, [T, T, T]> = {
   penguin: [t('Penguin', 'ペンギン', '企鹅'), t('snow beside a pond', '池のそばの雪', '池塘边的雪'), t('Dressed for dinner since breakfast.', '朝から晩ごはん用の服を着ている。', '从早饭起就穿好了晚宴的衣服。')],
   fox: [t('Arctic fox', 'ほっきょくぎつね', '北极狐'), t('much snow and two pines', 'たくさんの雪と松が二本', '很多雪和两棵松树'), t('Sleeps in its own scarf.', '自分のしっぽをマフラーにして眠る。', '睡觉时拿自己的尾巴当围巾。')],
 };
+
+export default words;

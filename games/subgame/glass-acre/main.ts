@@ -4,6 +4,7 @@
 // paint.ts and light.ts paint, view.ts shows a box, play.ts holds the tools, book.ts and shelf.ts are the panels, starts.ts what a new box
 // begins with, words.ts every word. check-ground.mjs and check-box.mjs run the rules alone.
 import { defineGame, type Ctx } from '../../../engine/api/core';
+import { BEASTS, take, type Beings } from './beings';
 import { BookPanel } from './book';
 import { Box, type Kept } from './box';
 import { BEAST_SHEETS, FONTS, IMAGES, SH, SHEETS, SW } from './look';
@@ -11,11 +12,18 @@ import { Panel, dress } from './panel';
 import { Play } from './play';
 import { shelf, SLOTS } from './shelf';
 import { hear, MUSIC, SOUNDS } from './sounds';
-import { begin, showpiece, type Start } from './starts';
+import { begin, showpiece, takeShapes, type Shapes, type Start } from './starts';
 import { View } from './view';
-import { UI, langOf } from './words';
+import { BEASTS_T, UI, langOf } from './words';
 
 let menu: Panel | null = null, view: View | null = null, demo: Box | null = null, play: Play | null = null, visit = 0;
+
+/** Everything that lives in a box, its words and the first shapes come from the platform, once, before the title. */
+async function fetchAll(ctx: Ctx): Promise<void> {
+  if (BEASTS.length) return;
+  const c = ctx.content, [beings, words, shapes] = await Promise.all([c.get<Beings>('beings'), c.get<typeof BEASTS_T>('words'), c.get<Shapes>('starts')]);
+  Object.assign(BEASTS_T, words); takeShapes(shapes); take(beings);
+}
 
 export default defineGame({
   screen: { width: SW, height: SH, orientation: 'landscape' },
@@ -31,8 +39,9 @@ export default defineGame({
   scenes: {
     title: {
       controls: 'none',
-      enter(ctx: Ctx) {
-        const lang = langOf(ctx); dress(ctx); ctx.audio.music('day', { volume: 0.45 });
+      async enter(ctx: Ctx) {
+        const lang = langOf(ctx), mine = ++visit; dress(ctx); ctx.audio.music('day', { volume: 0.45 });
+        await fetchAll(ctx); if (mine !== visit) return;
         demo = new Box(); showpiece(demo); view = new View(ctx, demo);
         const m = (menu = new Panel(ctx));
         m.title(0, 244, UI.title[lang], lang === 'en' ? 104 : lang === 'ja' ? 84 : 112); m.board(0, 162, 440, 48, 'plaque', -2); m.fit(0, 163, UI.subtitle[lang], 24, 400);
@@ -42,7 +51,7 @@ export default defineGame({
         void ctx.load(BEAST_SHEETS);
       },
       update(_ctx: Ctx, dt: number) { if (demo) { demo.ground.step(); demo.update(Math.min(dt, 0.05)); demo.take(); } view?.update(dt); menu?.update(dt); },
-      leave() { menu = null; view = null; demo = null; },
+      leave() { menu = null; view = null; demo = null; visit++; },
     },
     shelf: {
       controls: 'none',

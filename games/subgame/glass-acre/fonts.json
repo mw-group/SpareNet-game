@@ -1,5 +1,5 @@
 {
-  "title": { "from": "kaiseitokumin", "to": "fonts/title.ttf" },
-  "title-zh": { "from": "mashanzheng", "to": "fonts/title-zh.ttf" },
-  "text": { "from": "lxgwwenkai", "to": "fonts/text.ttf" }
+  "title": { "from": "kaiseitokumin", "to": "fonts/title.ttf", "files": ["main.ts", "words.ts", "book.ts", "shelf.ts", "content/words.ts"] },
+  "title-zh": { "from": "mashanzheng", "to": "fonts/title-zh.ttf", "files": ["main.ts", "words.ts", "book.ts", "shelf.ts", "content/words.ts"] },
+  "text": { "from": "lxgwwenkai", "to": "fonts/text.ttf", "files": ["main.ts", "words.ts", "book.ts", "shelf.ts", "content/words.ts"] }
 }

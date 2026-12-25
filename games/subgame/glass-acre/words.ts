@@ -41,4 +41,5 @@ export const KEYS: Record<string, T> = {
   pad: t('Stick moves, A uses the tool, X and RB change it, Y takes back.', 'スティックで移動、Aで使う、XとRBで道具、Yでもどす。', '摇杆移动，A 使用，X 和 RB 换工具，Y 退回。'),
   touch: t('One finger does it all. Touch an animal to see its name.', '指一本で遊べます。動物にさわると名前が出ます。', '一根手指就够了。碰碰动物，能看到它的名字。'),
 };
-export { BEASTS_T } from './words-beasts';
+/** The animals: name, what they like, one line about them. Filled with what the platform keeps (content/words.ts). */
+export const BEASTS_T: Record<string, [T, T, T]> = {};

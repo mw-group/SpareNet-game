@@ -1,38 +1,53 @@
-// What a new box can begin with.
-import { Box } from './box';
+// What a new box can begin with. The shapes are in content/starts.ts and come from the platform.
+import type { Box } from './box';
 import { EARTH, H, SAND, STONE, W, WATER } from './ground';
 import { HOME, PLANT } from './beings';
 
 export type Start = 'bed' | 'meadow' | 'shore' | 'hills' | 'empty';
 export const STARTS: Start[] = ['bed', 'meadow', 'shore', 'hills', 'empty'];
+/** Plants by name, where they stand (cells from the left) and how far they are grown, 0 to 1. */
+type Planted = [string, number][];
+export interface Shape {
+  /** Depth of the surface in cells from the top, waves on it [height, width, shift], hills [depth, middle, width]; negative hills rise. */
+  base: number; waves?: [number, number, number][]; hills?: [number, number, number][];
+  /** From here on the ground falls evenly: by how much a cell, and how far at most. */
+  slope?: { from: number; fall: number; most: number };
+  /** Depth at which water stands; from where on sand lies instead of earth, and how much further in with every cell of depth. */
+  water?: number; sand?: { from: number; lean: number };
+  /** Moisture of the earth; without it, wet at the top and drier below. */
+  damp?: number; grass?: boolean; plants?: Planted; grown?: number;
+}
+export interface Shapes { starts: Record<Start, Shape>; /** What is added to the meadow behind the title. */ showpiece: { homes: Planted; plants: Planted; grown: number } }
+let shapes: Shapes | null = null;
+export const takeShapes = (s: Shapes): void => { shapes = s; };
+
 const wave = (x: number, a: number, b: number): number => Math.sin(x / a + b);
+const set = (box: Box, list: Planted, grown: number): void => { for (const [id, x] of list) { const k = PLANT[id], q = box.plant(x, box.ground.top(x), k >= PLANT.apple, k); if (q) q.g = grown; } };
 
 export function begin(box: Box, start: Start): void {
-  const g = box.ground, line = (x: number): number => {
-    if (start === 'bed') return 84 + 3 * wave(x, 17, 1) + 34 * Math.exp(-(((x - 168) / 34) ** 2)) - 14 * Math.exp(-(((x - 52) / 40) ** 2)) - 8 * Math.exp(-(((x - 256) / 30) ** 2));
-    if (start === 'meadow') return 82 + 5 * wave(x, 26, 0.4) + 2 * wave(x, 9, 0) + 30 * Math.exp(-(((x - 186) / 36) ** 2)) - 10 * Math.exp(-(((x - 80) / 40) ** 2));
-    if (start === 'shore') return x < 120 ? 76 + 4 * wave(x, 20, 0) : 76 + Math.min(42, (x - 120) * 0.62);
-    if (start === 'hills') return 92 - 44 * Math.exp(-(((x - 66) / 38) ** 2)) - 30 * Math.exp(-(((x - 208) / 44) ** 2)) + 2 * wave(x, 7, 0);
-    return H;
+  const g = box.ground, s = shapes!.starts[start], line = (x: number): number => {
+    if (s.slope && x >= s.slope.from) return s.base + Math.min(s.slope.most, (x - s.slope.from) * s.slope.fall);
+    let y = s.base;
+    for (const [high, wide, shift] of s.waves ?? []) y += high * wave(x, wide, shift);
+    for (const [deep, middle, wide] of s.hills ?? []) y += deep * Math.exp(-(((x - middle) / wide) ** 2));
+    return Math.min(H, y);
   };
   for (let x = 0; x < W; x++) {
     const top = Math.round(line(x));
-    for (let y = top; y < H; y++) g.set(x, y, y > H - 7 + wave(x, 11, 2) * 2 ? STONE : start === 'shore' && x > 92 + (y - top) * 0.6 ? SAND : EARTH);
-    for (let y = top, n = 0; y < H && n < 40; y++, n++) if (g.mat[y * W + x] === EARTH) g.wet[y * W + x] = start === 'bed' ? 6 : Math.max(0, 16 - (n >> 1));
-    if (start === 'bed' || start === 'meadow') g.grass[top * W + x] = 1 + ((g.rnd() * 5) | 0);
-    if (start === 'meadow' && top > 90) for (let y = 90; y < top; y++) g.set(x, y, WATER);
-    if (start === 'shore' && top > 92) for (let y = 92; y < top; y++) g.set(x, y, WATER);
+    for (let y = top; y < H; y++) g.set(x, y, y > H - 7 + wave(x, 11, 2) * 2 ? STONE : s.sand && x > s.sand.from + (y - top) * s.sand.lean ? SAND : EARTH);
+    for (let y = top, n = 0; y < H && n < 40; y++, n++) if (g.mat[y * W + x] === EARTH) g.wet[y * W + x] = s.damp ?? Math.max(0, 16 - (n >> 1));
+    if (s.grass) g.grass[top * W + x] = 1 + ((g.rnd() * 5) | 0);
+    if (s.water && top > s.water) for (let y = s.water; y < top; y++) g.set(x, y, WATER);
   }
-  if (start === 'meadow') { for (const [x, k] of [[40, PLANT.apple], [84, PLANT.poppy], [92, PLANT.daisy], [99, PLANT.cornflower], [108, PLANT.poppy], [70, PLANT.buttercup]]) { const q = box.plant(x, g.top(x), k >= PLANT.apple, k); if (q) q.g = 0.7; } }
-  if (start === 'hills') { const q = box.plant(60, g.top(60), true, PLANT.pine); if (q) q.g = 0.6; }
+  set(box, s.plants ?? [], s.grown ?? 1);
   for (let i = 0; i < 300 && g.busy; i++) g.step();
   g.wakeAll(); box.take(); box.look();
 }
 /** The box behind the title: everything at once. */
 export function showpiece(box: Box): void {
-  begin(box, 'meadow'); const g = box.ground;
-  box.build(HOME.cottage, 128, 0); box.build(HOME.lantern, 150, 0); box.build(HOME.bench, 106, 0);
-  for (const [x, k] of [[20, PLANT.oak], [256, PLANT.cherry], [236, PLANT.willow], [222, PLANT.cattail], [152, PLANT.iris], [217, PLANT.cattail], [186, PLANT.lily], [176, PLANT.weed], [196, PLANT.weed], [62, PLANT.clover], [54, PLANT.poppy], [30, PLANT.fern], [246, PLANT.daisy], [266, PLANT.cornflower], [10, PLANT.mushroom], [272, PLANT.poppy], [116, PLANT.buttercup]]) { const q = box.plant(x, g.top(x), k >= PLANT.apple, k); if (q) q.g = 0.98; }
+  begin(box, 'meadow'); const g = box.ground, more = shapes!.showpiece;
+  for (const [id, x] of more.homes) box.build(HOME[id], x, 0);
+  set(box, more.plants, more.grown);
   for (const q of box.plants) q.g = 1;
   for (let i = 0; i < W; i++) { const y = g.top(i); if (y < H && g.mat[y * W + i] === EARTH && !(y > 0 && g.mat[(y - 1) * W + i] === WATER)) g.grass[y * W + i] = 5 + (i % 4); }
   box.look();

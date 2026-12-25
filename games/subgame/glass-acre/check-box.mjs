@@ -2,7 +2,8 @@
 // in which much is poured, dug and built for ten minutes: nothing may break, nobody may stand in the earth or in the air.
 import { registerHooks } from 'node:module'; import { existsSync } from 'node:fs'; import { fileURLToPath } from 'node:url';
 registerHooks({ resolve: (s, c, n) => { if (s.startsWith('.') && !/\.\w+$/.test(s) && existsSync(fileURLToPath(new URL(s + '.ts', c.parentURL)))) s += '.ts'; return n(s, c); } });
-const { Box } = await import('./box.ts'), { BEASTS, HOME, PLANT, PLANTS } = await import('./beings.ts'), { begin } = await import('./starts.ts'), G = await import('./ground.ts'), { W, H, EARTH, SAND, WATER, STONE, SNOW, AIR } = G;
+const { Box } = await import('./box.ts'), { BEASTS, HOME, PLANT, PLANTS, take } = await import('./beings.ts'), { begin, takeShapes } = await import('./starts.ts'), G = await import('./ground.ts'), { W, H, EARTH, SAND, WATER, STONE, SNOW, AIR } = G;
+take((await import('./content/beings.ts')).default); takeShapes((await import('./content/starts.ts')).default);
 const say = (ok, text) => { console.log(ok ? 'ok   ' : 'FAULT', text); if (!ok) process.exitCode = 1; };
 const run = (b, sec, each) => { for (let t = 0; t < sec; t += 1 / 30) { b.ground.step(); b.ground.step(); b.ground.step(); b.ground.step(); b.update(1 / 30); each?.(t); } };
 const put = (b, x, id) => { const q = b.plant(x, b.ground.top(x), PLANTS[PLANT[id]].sheet === 'trees', PLANT[id]); if (q) q.g = 1; return q; };

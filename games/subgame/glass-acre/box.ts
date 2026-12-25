@@ -1,5 +1,5 @@
 // The whole small world: ground, weather, light, plants, houses and animals. Rules only; view.ts shows it, play.ts lets people touch it.
-import { BEASTS, HOMES, PLANT, PLANTS, type Beast, type Offer } from './beings';
+import { BEASTS, HOMES, likes, PLANT, PLANTS, type Beast, type Offer } from './beings';
 import { AIR, BUILT, EARTH, Ground, H, SAND, SNOW, SOLID, STONE, W, WATER } from './ground';
 
 export interface Plant { k: number; x: number; y: number; /** 0 to 1. */ g: number; flip: boolean; size: number; id: number; /** Seconds it has been buried or without anything it can live on. */ bad: number }
@@ -198,7 +198,7 @@ export class Box {
     const { offer: o, ready, missed } = this; this.clock.come -= dt;
     const list: number[] = [];
     BEASTS.forEach((b, s) => {
-      const fine = b.need(o), n = this.guests.filter((a) => a.s === s && !a.going).length;
+      const fine = likes(b, o), n = this.guests.filter((a) => a.s === s && !a.going).length;
       ready[s] = fine ? ready[s] + dt : 0; missed[s] = fine ? 0 : missed[s] + dt;
       if (fine && n < b.most && ready[s] >= 4 + n * 22) list.push(s);
       if (n && missed[s] > (b.way === 'glow' ? 2 : 24)) { const a = this.guests.find((q) => q.s === s && !q.going)!; a.going = true; missed[s] = 14; if (n === 1 && b.way !== 'glow') this.news.push({ what: 'left', s }); }
