@@ -20,7 +20,7 @@ export function titleScene(ctx: Ctx): void {
 /** The potter gives the pot away: three sentences, one press. */
 export function potterScene(ctx: Ctx): void {
   const { s, L, k, t } = maker(ctx, null); clear(ctx, 'title'); s.pic('title', 0, 0, 0); s.pic('dusk', 0, 0, 1).alpha = 0.25; s.pic('house2', -430, -90, 2, 1.7); s.pic('window', -355, -134, 2.1, 1.7); const me = new Helper(s, k, 130, -262, 1.1, 5); ctx.world.spawn({ x: 0, y: 0, update: () => me.set(2, 0.75) });
-  let n = 0, part = new Sheet(); const outer = s.sheet; const draw = (): void => { part.kill(); s.sheet = part = new Sheet(); s.plate('card', 0, 210, 980, 190, 20); s.pic('potter', -380, 224, 21, 0.86); s.text(110, 210, POTTER[n][L], 34, INK, 21, { width: 700, max: 3 }); s.button(430, -280, 330, 100, n < 2 ? '' : t('start'), 20, 'go', () => { if (n < 2) { n++; hear(ctx, 'page', { volume: 0.4 }); draw(); } else { begin(k, 0, 0); keep(ctx, k); ctx.goto('road'); } }, { look: 'primary', first: true, size: 38, icon: n < 2 ? 'i-go' : undefined }); s.sheet = outer; }; draw();
+  let n = 0, part = new Sheet(); const outer = s.sheet; const draw = (): void => { part.kill(); s.sheet = part = new Sheet(); s.plate('card', 0, 210, 980, 190, 20); s.pic('potter', -380, 224, 21, 0.86); s.text(110, 210, POTTER[n][L], 34, INK, 21, { width: 700, max: 3 }); s.button(430, -280, 330, 100, n < 1 ? '' : t('start'), 20, 'go', () => { if (n < 1) { n++; hear(ctx, 'page', { volume: 0.4 }); draw(); } else { begin(k, 0, 0); keep(ctx, k); ctx.goto('road'); } }, { look: 'primary', first: true, size: 38, icon: n < 1 ? 'i-go' : undefined }); s.sheet = outer; }; draw();
   const all = s.box(0, 0, 1280, 720, '#ffffff', 0.5); all.alpha = 0.01;
 }
 
