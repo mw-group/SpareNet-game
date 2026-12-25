@@ -4,13 +4,29 @@ import { AIR } from './effects';
 import { clamp, CREAM, GOLD, H, INK, L, Stage, W } from './kit';
 import { BEAR, PLACES } from './look';
 import { places, type Picture } from './pictures';
-import { GROUND, HEARTS } from './rules';
+import { GROUND, HEARTS, type Night } from './rules';
 
-export interface Saved { open: number; stars: number[]; best: number }
+/** What stays on the device: the three stars of every night. How far one is and the best score are the platform's. */
+export interface Saved { stars: number[] }
 export function progress(ctx: Ctx): Saved {
   const v = ctx.save.get<Partial<Saved>>('book', {});
-  return { open: v.open ?? 1, stars: v.stars ?? [], best: v.best ?? 0 };
+  return { stars: v.stars ?? [] };
 }
+
+/** The best endless score: the platform keeps one for every round in which a run has ended. */
+export const endlessBest = (ctx: Ctx): number => Math.max(0, ...Array.from({ length: ctx.content.count('endless') }, (_, i) => ctx.content.best('endless', i)));
+
+let opening = false;
+/** Fetches first and changes the scene then; a second tap in between does nothing. */
+async function after<T>(work: Promise<T>, go: (v: T) => void): Promise<void> {
+  if (opening) return;
+  opening = true;
+  try { go(await work); } finally { opening = false; }
+}
+export const openNight = (ctx: Ctx, no: number): void => void after(ctx.content.get<Night>('nights', no - 1), (night) => ctx.goto('play', { no: no, night: night }));
+export const openEndless = (ctx: Ctx): void => void after(ctx.content.get<Night>('endless', 0), (night) => ctx.goto('play', { no: 0, night: night }));
+/** The star book shows the pictures that are finished, so it needs those nights. */
+export const openBook = (ctx: Ctx): void => void after(Promise.all(Array.from({ length: ctx.content.done('nights') }, (_, i) => ctx.content.get<Night>('nights', i))), (nights) => ctx.goto('book', { nights: nights }));
 
 const EDGE: [number, string][] = [[0.35, '#2c1c1b'], [0.226, '#142c31'], [0.296, '#1d2740'], [0.281, '#3a3148']];
 

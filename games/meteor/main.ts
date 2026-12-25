@@ -1,8 +1,9 @@
 // Star Catcher: a small bear with a basket on its head catches the stars that fall from the sky
 // and dodges the meteors between them. Every star flies back up, until a picture is whole.
 //
-// rules.ts    what falls, the bear and the twelve nights, without any drawing; check-nights.mjs plays them
-// pictures.ts the twelve pictures in the sky
+// content/    the twelve nights and the rounds of the endless one, with their pictures; the platform keeps them
+// rules.ts    what falls and the bear, without any drawing; check-nights.mjs plays the nights
+// pictures.ts where the stars of a picture go
 // words.ts    every word in English, Japanese and Chinese
 // look.ts     every picture with its size on screen
 // effects.ts  particles for every event
@@ -15,14 +16,13 @@ import { defineGame, type Ctx } from '../../engine/api/core';
 import * as FX from './effects';
 import { clamp, CORAL, CREAM, easeBack, GOLD, L, Stage, TEAL } from './kit';
 import { IMAGES, SHEETS } from './look';
-import { Bear, Chart, progress, scenery } from './pieces';
-import { PICTURES } from './pictures';
+import { Bear, Chart, endlessBest, openBook, openEndless, openNight, progress, scenery } from './pieces';
 import { playScene } from './play';
-import { GROUND, NIGHTS } from './rules';
+import { GROUND, type Night } from './rules';
 import { hear, MUSIC, SOUNDS } from './sounds';
 
 function titleScene(ctx: Ctx): void {
-  const s = new Stage(ctx), saved = progress(ctx);
+  const s = new Stage(ctx), best = endlessBest(ctx);
   ctx.audio.music('title', { volume: 0.55, fade: 0.8 });
   scenery(s, 0);
 
@@ -67,26 +67,26 @@ function titleScene(ctx: Ctx): void {
   s.text(0, 296, s.say('subtitle'), 32, CREAM, L.hud);
   void s.run(0.5, (k) => { name.scaleX = name.scaleY = Math.max(0.01, easeBack(k)); });
 
-  const next = clamp(saved.open, 1, NIGHTS.length);
-  s.button(0, 132, 430, 112, s.say('start') + '  ·  ' + s.say('night', next), CORAL, L.hud, 'start', () => ctx.goto('play', { night: next }));
-  s.button(0, 2, 430, 94, s.say('endless'), TEAL, L.hud, 'endless', () => ctx.goto('play', { night: 0 }));
-  s.button(-112, -112, 206, 84, s.say('book'), TEAL, L.hud, 'book', () => ctx.goto('book'));
+  const next = ctx.content.reached('nights') + 1;
+  s.button(0, 132, 430, 112, s.say('start') + '  ·  ' + s.say('night', next), CORAL, L.hud, 'start', () => openNight(ctx, next));
+  s.button(0, 2, 430, 94, s.say('endless'), TEAL, L.hud, 'endless', () => openEndless(ctx));
+  s.button(-112, -112, 206, 84, s.say('book'), TEAL, L.hud, 'book', () => openBook(ctx));
   s.button(112, -112, 206, 84, s.say('ranking'), TEAL, L.hud, 'ranking', () => ctx.platform.rank.show());
-  if (saved.best) s.text(0, -598, s.say('endless') + '  ' + s.say('best', saved.best), 28, CREAM, L.hud);
+  if (best) s.text(0, -598, s.say('endless') + '  ' + s.say('best', best), 28, CREAM, L.hud);
 }
 
 /** The star book: twelve nights; a finished one shows its picture. */
-function bookScene(ctx: Ctx): void {
-  const s = new Stage(ctx), saved = progress(ctx);
+function bookScene(ctx: Ctx, data?: unknown): void {
+  const s = new Stage(ctx), saved = progress(ctx), done = (data as { nights: Night[] }).nights, reached = ctx.content.reached('nights');
   ctx.audio.music('title', { volume: 0.55, fade: 0.8 });
   scenery(s, 3);
   s.skin('banner', 0, 590, 540, 112, L.hud - 2);
   s.sign(0, 596, s.say('book'), 52, CREAM, L.hud);
-  NIGHTS.forEach((n, i) => {
-    const x = -224 + (i % 3) * 224, y = 424 - Math.floor(i / 3) * 232, bits = saved.stars[i] ?? 0, open = i < saved.open;
+  for (let i = 0; i < ctx.content.count('nights'); i++) {
+    const x = -224 + (i % 3) * 224, y = 424 - Math.floor(i / 3) * 232, n = done[i], bits = n ? saved.stars[i] || 1 : 0, open = i <= reached;
     s.skin('plate', x, y - 10, 206, 214, L.hud - 1).alpha = open ? 1 : 0.55;
-    if (bits & 1) {
-      const c = new Chart(s, PICTURES[i], n.goal, x, y + 26, 58, L.hud, 0);
+    if (n) {
+      const c = new Chart(s, n, n.goal, x, y + 26, 58, L.hud, 0);
       c.dots.forEach((_, k) => c.light(k));
       void c.join(0);
     } else {
@@ -94,8 +94,8 @@ function bookScene(ctx: Ctx): void {
       s.sign(x, y + 28, open ? String(i + 1) : '?', 50, CREAM, L.hud + 1).alpha = open ? 1 : 0.5;
     }
     if (open) for (let k = 0; k < 3; k++) s.pic('star', x - 44 + k * 44, y - 80, L.hud + 1, 0.56).alpha = (bits >> k) & 1 ? 1 : 0.25;
-    s.spot(x, y - 10, 206, 214, 'night-' + (i + 1), L.hud + 2, () => { if (open) ctx.goto('play', { night: i + 1 }); else hear(ctx, 'nope', { volume: 0.5 }); });
-  });
+    s.spot(x, y - 10, 206, 214, 'night-' + (i + 1), L.hud + 2, () => { if (open) openNight(ctx, i + 1); else hear(ctx, 'nope', { volume: 0.5 }); });
+  }
   s.button(0, -580, 280, 92, s.say('back'), CORAL, L.hud, 'back', () => ctx.goto('title'));
 }
 

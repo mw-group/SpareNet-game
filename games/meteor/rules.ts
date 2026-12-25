@@ -1,5 +1,8 @@
-// Star Catcher, the rules without any drawing: the bear, what falls, the twelve nights.
+// Star Catcher, the rules without any drawing: the bear and what falls. The nights themselves are in content/.
 // check-nights.mjs plays them with stand-ins for people of three skills.
+
+import type { Picture } from './pictures';
+import type { Line } from './words';
 
 export const W = 720;
 /** Height of the ground, and where things start to fall. */
@@ -36,7 +39,11 @@ export interface Thing {
 }
 export interface Flame { x: number; t: number; id: number }
 
-export interface Night {
+/** One night, or one round of the endless night, as the platform hands it out: what falls and the picture to fill. */
+export interface Night extends Picture {
+  name: Line;
+  /** What is told when the picture is whole; only in the star book. */
+  tale?: Line;
   place: number;
   goal: number;
   /** Seconds between stones, at the start and at the end of the night. */
@@ -50,33 +57,17 @@ export interface Night {
   showers: number[];
   /** Third star of the night: a chain this long. */
   chain: number;
+  /** Whether blue stars and bubbles come. */
+  comets: boolean;
+  gifts: boolean;
   /** The new thing that the first panel explains. */
   fresh?: string;
 }
 
-const night = (place: number, goal: number, every: [number, number], speed: [number, number], mix: Night['mix'], more: Partial<Night> = {}): Night =>
-  ({ place, goal, every, speed, mix, wind: 0, showers: [], chain: 8, ...more });
-
-export const NIGHTS: Night[] = [
-  night(0, 18, [2.4, 1.8], [270, 320], { rock: 1 }, { chain: 5, fresh: 'dash' }),
-  night(0, 22, [2, 1.5], [300, 360], { rock: 1 }, { chain: 6, fresh: 'comet' }),
-  night(0, 24, [1.9, 1.45], [310, 380], { rock: 4, big: 1 }, { showers: [0.6], chain: 7, fresh: 'big' }),
-  night(1, 26, [1.8, 1.35], [320, 400], { rock: 5, big: 1 }, { chain: 8, fresh: 'gift' }),
-  night(1, 28, [1.75, 1.3], [330, 410], { rock: 4, big: 1 }, { wind: 60, chain: 9, fresh: 'wind' }),
-  night(1, 30, [1.65, 1.25], [340, 430], { rock: 4, big: 1.4 }, { wind: -50, showers: [0.35, 0.75], chain: 10 }),
-  night(2, 30, [1.75, 1.3], [340, 430], { rock: 3, ice: 1.2 }, { chain: 10, fresh: 'ice' }),
-  night(2, 32, [1.65, 1.2], [350, 450], { rock: 3, ice: 1.2, big: 1 }, { wind: 50, chain: 11, fresh: 'plum' }),
-  night(2, 34, [1.55, 1.12], [360, 470], { rock: 3, ice: 2, big: 1 }, { showers: [0.3, 0.7], chain: 12 }),
-  night(3, 34, [1.6, 1.15], [360, 470], { rock: 3, fire: 1.8 }, { chain: 12, fresh: 'fire' }),
-  night(3, 36, [1.5, 1.08], [370, 490], { rock: 3, fire: 1.5, ice: 1, big: 1 }, { wind: 60, showers: [0.5], chain: 13 }),
-  night(3, 40, [1.4, 1.0], [380, 510], { rock: 3, fire: 1.5, ice: 1.3, big: 1.2 }, { showers: [0.25, 0.5, 0.8], chain: 15 }),
-];
-
-/** The endless night: every finished picture leads to the next place, and more falls. */
-export function endless(round: number): Night {
-  const k = Math.min(1, round / 9), base = NIGHTS[Math.min(11, 2 + round)];
-  const every = 1.75 - 0.8 * k, speed = 310 + 190 * k + 8 * Math.max(0, round - 9);
-  return { ...base, place: round % 4, goal: Math.min(32, 18 + round * 2), every: [every, every * 0.75], speed: [speed, speed * 1.18], wind: round % 3 === 2 ? (round % 2 ? 55 : -55) : 0, showers: round ? [0.6] : [] };
+/** The endless night after its last entry: that one goes on, a little faster each time, with the pictures from the beginning. */
+export function later(last: Night, count: number, picture: Night, round: number): Night {
+  const more = 8 * (round - count + 1);
+  return { ...last, place: round % 4, goal: 32, speed: [last.speed[0] + more, last.speed[1] + more * 1.18], wind: round % 3 === 2 ? (round % 2 ? 55 : -55) : 0, name: picture.name, lines: picture.lines };
 }
 
 export type Happening =
@@ -174,7 +165,7 @@ export class Sky {
   }
 
   private star(): void {
-    const n = this.night, roll = this.rnd(), late = NIGHTS.indexOf(n) !== 0;
+    const n = this.night, roll = this.rnd(), late = n.comets;
     if (late && roll < 0.13) {
       const side = this.rnd() < 0.5 ? -1 : 1;
       this.add('comet', side * (W / 2 + 40), this.range(330, 620), -side * this.range(230, 330), -this.range(300, 380));
@@ -222,7 +213,7 @@ export class Sky {
       this.nextGift = this.range(13, 19);
       const x = this.range(-W / 2 + 90, W / 2 - 90);
       if (this.hearts < HEARTS && this.rnd() < 0.45) this.add('heart', x, SKY + 40, 0, -190);
-      else if (this.night !== NIGHTS[0] && this.night !== NIGHTS[1] && this.night !== NIGHTS[2]) {
+      else if (this.night.gifts) {
         const g = this.add('gift', x, SKY + 50, 0, -170);
         g.gift = (['umbrella', 'lodestone', 'clock'] as const)[Math.floor(this.rnd() * 3)];
         if (g.gift === 'umbrella' && this.umbrella) g.gift = 'clock';

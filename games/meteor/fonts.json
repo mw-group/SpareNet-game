@@ -1,6 +1,6 @@
 {
-  "sign": { "from": "cherrybomb", "to": "sign.ttf" },
-  "sign-ja": { "from": "mochiypop", "to": "sign-ja.ttf" },
-  "sign-zh": { "from": "zcoolkuaile", "to": "sign-zh.ttf" },
-  "body": { "from": "lxgwwenkai", "to": "body.ttf" }
+  "sign": { "from": "cherrybomb", "to": "sign.ttf", "files": ["main.ts", "play.ts", "words.ts", "content/nights.ts", "content/endless.ts"] },
+  "sign-ja": { "from": "mochiypop", "to": "sign-ja.ttf", "files": ["main.ts", "play.ts", "words.ts", "content/nights.ts", "content/endless.ts"] },
+  "sign-zh": { "from": "zcoolkuaile", "to": "sign-zh.ttf", "files": ["main.ts", "play.ts", "words.ts", "content/nights.ts", "content/endless.ts"] },
+  "body": { "from": "lxgwwenkai", "to": "body.ttf", "files": ["main.ts", "play.ts", "words.ts", "content/nights.ts", "content/endless.ts"] }
 }

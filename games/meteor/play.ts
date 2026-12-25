@@ -4,24 +4,25 @@ import type { Emitter } from '../../engine/api/fx';
 import * as FX from './effects';
 import { clamp, CORAL, CREAM, easeIn, easeOut, GOLD, GREY, INK, L, Stage, TEAL } from './kit';
 import { DUST } from './look';
-import { Bear, Chart, hearts, Panel, progress, scenery } from './pieces';
-import { PICTURES } from './pictures';
-import { DASH_REST, endless, GROUND, isStone, NIGHTS, RADIUS, Sky, STEP, type Happening, type Kind, type Thing } from './rules';
+import { Bear, Chart, endlessBest, hearts, openBook, openEndless, openNight, Panel, progress, scenery } from './pieces';
+import { DASH_REST, GROUND, isStone, later, RADIUS, Sky, STEP, type Happening, type Kind, type Night, type Thing } from './rules';
 import { hear } from './sounds';
 
 const FACE: Record<Kind, string> = { star: 'star', comet: 'comet', plum: 'plum-star', heart: 'heart', gift: 'bubble', rock: 'rock', big: 'rock-big', fire: 'rock-fire', ice: 'rock-ice', pebble: 'pebble' };
 const CHART = { x: 0, y: 318, r: 208 };
 
-export interface PlayData { night: number }
+/** `no` 0 is the endless night; `night` is what the platform handed out for it. */
+export interface PlayData { no: number; night: Night }
 interface View { main: Actor; more: Actor[]; mark: Actor | null; tail: Emitter | null }
 
 export function playScene(ctx: Ctx, data?: unknown): void {
-  const s = new Stage(ctx), no = (data as PlayData | undefined)?.night ?? 1, free = no === 0;
-  let night = free ? endless(0) : NIGHTS[no - 1], round = 0;
+  const s = new Stage(ctx), { no, night: first } = data as PlayData, free = no === 0;
+  let night = first, round = 0;
+  const again = (): void => ctx.goto('play', { no: no, night: first });
   const sky = new Sky(night, () => ctx.random.range(0, 1));
+  const leave = (): void => { if (free) ctx.goto('title'); else openBook(ctx); };
   let leavePlace = scenery(s, night.place);
-  let pic = PICTURES[free ? 0 : no - 1];
-  let chart = new Chart(s, pic, night.goal, CHART.x, CHART.y, CHART.r, L.chart);
+  let chart = new Chart(s, night, night.goal, CHART.x, CHART.y, CHART.r, L.chart);
   const bear = new Bear(s, 0);
   const calm = (): void => ctx.audio.music(night.place < 2 && !free ? 'night' : 'shower', { volume: 0.5, fade: 1.2 });
   calm();
@@ -53,7 +54,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   // ───────── panels ─────────
   const open = (p: Panel): Panel => { panel = p; return p; };
   const start = (): void => {
-    const p = open(new Panel(s, 840, s.say('night', no) + '  ' + s.say(pic.id)));
+    const p = open(new Panel(s, 840, s.say('night', no) + '  ' + s.pick(night.name)));
     p.sign(0, 296, s.say('goal', night.goal), 38, CORAL);
     const goals = [s.say('medal1'), s.say('medal2'), s.say('medal3', night.chain)];
     const mine = progress(ctx).stars[no - 1] ?? 0;
@@ -80,8 +81,8 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     p.button(0, 130, 380, 104, s.say('resume'), CORAL, 'resume', () => goOn?.());
     goOn = () => { goOn = null; p.close(); panel = null; ctx.platform.mayLeave(false); };
     ctx.platform.mayLeave(true);
-    p.button(0, 6, 380, 92, s.say('again'), TEAL, 'again', () => ctx.goto('play', { night: no }));
-    p.button(0, -110, 380, 92, s.say('back'), TEAL, 'back', () => ctx.goto(free ? 'title' : 'book'));
+    p.button(0, 6, 380, 92, s.say('again'), TEAL, 'again', again);
+    p.button(0, -110, 380, 92, s.say('back'), TEAL, 'back', leave);
     p.text(0, -226, s.say(ctx.input.device), 26, GREY);
   };
 
@@ -94,48 +95,50 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     await s.run(0.8, () => undefined);
     s.fx.burst(FX.whole, CHART.x, CHART.y);
     await chart.join(1.5);
-    if (free) { onward(); return; }
+    if (free) { void onward(); return; }
     const got = sky.medals(), saved = progress(ctx), bits = got.reduce((sum, v, i) => sum + (v ? 1 << i : 0), 0);
-    saved.stars[no - 1] = (saved.stars[no - 1] ?? 0) | bits;
-    saved.open = Math.max(saved.open, Math.min(NIGHTS.length, no + 1));
-    ctx.save.set('book', saved);
+    // The platform opens the next night; the stars stay on the device, for nights it took as won.
+    const verdict = await ctx.content.result('nights', no - 1, { won: true });
+    if (verdict.ok) { saved.stars[no - 1] = (saved.stars[no - 1] ?? 0) | bits; ctx.save.set('book', saved); }
     ctx.platform.event('level_complete', { night: no, score: sky.score, hits: sky.hits });
     await s.run(1, () => undefined);
-    const p = open(new Panel(s, 1010, s.say(pic.id)));
-    const small = new Chart(s, pic, night.goal, 0, 240, 150, L.panel + 1, 0);
+    const p = open(new Panel(s, 1010, s.pick(night.name)));
+    const small = new Chart(s, night, night.goal, 0, 240, 150, L.panel + 1, 0);
     small.dots.forEach((_, i) => small.light(i));
     void small.join(0, '#e0a63c');
-    p.text(0, 24, s.say('tale-' + pic.id), 31, INK);
+    p.text(0, 24, night.tale ? s.pick(night.tale) : '', 31, INK);
     [s.say('medal1'), s.say('medal2'), s.say('medal3', night.chain)].forEach((g, i) => {
       const y = -92 - i * 58, star = p.pic('star', -216, y, 0.66);
       p.left(-176, y, g, 27, got[i] ? INK : GREY);
       star.alpha = got[i] ? 1 : 0.25;
       if (got[i]) void s.run(0.35, (k) => { if (star.alive) star.scaleX = star.scaleY = 1 + 0.4 * Math.sin(k * Math.PI); }, 0.35 + i * 0.3).then(() => hear(ctx, 'catch', { volume: 0.5, rate: 1 + i * 0.12 }));
     });
-    const last = no === NIGHTS.length;
-    p.button(0, -308, 380, 100, last ? s.say('endless') : s.say('next'), CORAL, 'next', () => ctx.goto('play', { night: last ? 0 : no + 1 }));
-    p.button(-126, -424, 236, 84, s.say('again'), TEAL, 'again', () => ctx.goto('play', { night: no }));
-    p.button(126, -424, 236, 84, s.say('book'), TEAL, 'book', () => ctx.goto('book'));
+    const last = no === ctx.content.count('nights');
+    if (last) p.button(0, -308, 380, 100, s.say('endless'), CORAL, 'next', () => openEndless(ctx));
+    else if (verdict.reached >= no) p.button(0, -308, 380, 100, s.say('next'), CORAL, 'next', () => openNight(ctx, no + 1));
+    p.button(-126, -424, 236, 84, s.say('again'), TEAL, 'again', again);
+    p.button(126, -424, 236, 84, s.say('book'), TEAL, 'book', () => openBook(ctx));
   };
 
   /** The endless night: the finished picture sinks back into the sky and the next place comes. */
-  const onward = (): void => {
+  const onward = async (): Promise<void> => {
     round++;
-    night = endless(round);
-    void s.run(0.8, (k) => { chart.fade(0.8 * (1 - k)); }, 0.5).then(() => {
-      chart.kill();
-      const old = leavePlace;
-      leavePlace = scenery(s, night.place);
-      old();
-      pic = PICTURES[round % PICTURES.length];
-      chart = new Chart(s, pic, night.goal, CHART.x, CHART.y, CHART.r, L.chart);
-      lit = 0;
-      s.shout(0, 40, s.say(pic.id), 54, CREAM, 0.9);
-      sky.carryOn(night);
-      showHearts(sky.hearts);
-      calm();
-      state = 'run';
-    });
+    const count = ctx.content.count('endless'), at = Math.min(count, round) - 1;
+    const gone = s.run(0.8, (k) => { chart.fade(0.8 * (1 - k)); }, 0.5);
+    await ctx.content.result('endless', at, { won: true });
+    const [next, picture] = await Promise.all([ctx.content.get<Night>('endless', Math.min(count - 1, round)), ctx.content.get<Night>('endless', round % count), gone]);
+    night = round < count ? next : later(next, count, picture, round);
+    chart.kill();
+    const old = leavePlace;
+    leavePlace = scenery(s, night.place);
+    old();
+    chart = new Chart(s, night, night.goal, CHART.x, CHART.y, CHART.r, L.chart);
+    lit = 0;
+    s.shout(0, 40, s.pick(night.name), 54, CREAM, 0.9);
+    sky.carryOn(night);
+    showHearts(sky.hearts);
+    calm();
+    state = 'run';
   };
 
   const lost = async (): Promise<void> => {
@@ -144,24 +147,25 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     bear.show('sit', 99);
     ctx.audio.music(null, { fade: 0.8 });
     hear(ctx, 'lose', { volume: 0.7 });
-    const saved = progress(ctx), record = free && sky.score > saved.best;
-    if (record) { saved.best = sky.score; ctx.save.set('book', saved); }
-    if (free) ctx.platform.rank.submit(sky.score);
+    const best = endlessBest(ctx), record = free && sky.score > best;
+    // The best score and the ranking are kept by the platform.
+    if (free) await ctx.content.result('endless', Math.min(ctx.content.count('endless') - 1, round), { won: false, score: sky.score, rank: sky.score });
+    else await ctx.content.result('nights', no - 1, { won: false });
     ctx.platform.event('game_over', { night: no, score: sky.score, time: Math.round(sky.time) });
     await s.run(1.7, () => undefined);
     await ctx.platform.ads.break();
     const p = open(new Panel(s, 660, s.say('tired')));
     if (free) {
       p.sign(0, 178, s.say('score', sky.score), 52, CORAL);
-      p.text(0, 104, record ? s.say('record') : s.say('best', saved.best), 32, INK);
+      p.text(0, 104, record ? s.say('record') : s.say('best', best), 32, INK);
       p.text(0, 50, s.say('pictures', round), 28, GREY);
       if (record) hear(ctx, 'best', { volume: 0.6 });
     } else {
       p.sign(0, 176, sky.lights + ' / ' + night.goal, 54, CORAL);
       p.text(0, 90, s.say('tiredText'), 29, INK);
     }
-    p.button(0, -70, 380, 104, s.say('again'), CORAL, 'again', () => ctx.goto('play', { night: no }));
-    p.button(-126, -196, 236, 84, s.say('back'), TEAL, 'back', () => ctx.goto(free ? 'title' : 'book'));
+    p.button(0, -70, 380, 104, s.say('again'), CORAL, 'again', again);
+    p.button(-126, -196, 236, 84, s.say('back'), TEAL, 'back', leave);
     p.button(126, -196, 236, 84, s.say('ranking'), TEAL, 'ranking', () => ctx.platform.rank.show());
   };
 

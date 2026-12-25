@@ -1,6 +1,10 @@
 // Plays every night with stand-ins for people of three skills and says how often each one wins.
 //   node games/meteor/check-nights.mjs [runs]
-import { BASKET, GROUND, NIGHTS, RADIUS, Sky, STEP, W, endless, isStone } from './rules.ts';
+import { BASKET, GROUND, RADIUS, Sky, STEP, W, isStone, later } from './rules.ts';
+import NIGHTS, { limits } from './content/nights.ts';
+import ROUNDS, { limits as most } from './content/endless.ts';
+
+const endless = (r) => r < ROUNDS.length ? ROUNDS[r] : later(ROUNDS.at(-1), ROUNDS.length, ROUNDS[r % ROUNDS.length], r);
 
 const runs = Number(process.argv[2]) || 40;
 const dice = (a) => () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -47,12 +51,13 @@ console.log('night  goal | ' + Object.keys(PEOPLE).map((w) => w + ': won, second
 NIGHTS.forEach((n, i) => {
   const row = Object.keys(PEOPLE).map((who) => {
     let won = 0, time = 0, stars = 0;
-    for (let k = 0; k < runs; k++) { const { sky } = play(n, who, 100 * i + k); if (sky.done === 'won') { won++; time += sky.time; stars += sky.medals().filter(Boolean).length; } }
+    for (let k = 0; k < runs; k++) { const { sky } = play(n, who, 100 * i + k); if (sky.done === 'won') { if (sky.time < limits[i].seconds * 1.5) throw new Error('night ' + (i + 1) + ' was won in ' + sky.time + ' s: its limit is too close'); won++; time += sky.time; stars += sky.medals().filter(Boolean).length; } }
     return `${String(Math.round((won / runs) * 100)).padStart(3)} %  ${won ? Math.round(time / won) : '-'} s  ${won ? (stars / won).toFixed(1) : '-'}`;
   });
   console.log(String(i + 1).padStart(5), String(n.goal).padStart(5), '|', row.join(' | '));
 });
 for (const who of Object.keys(PEOPLE)) {
   const all = Array.from({ length: runs }, (_, k) => play(endless(0), who, 7000 + k, true)).sort((a, b) => a.sky.score - b.sky.score), m = all[runs >> 1];
+  for (const { sky, rounds } of all) if (sky.score > most[Math.min(rounds, ROUNDS.length - 1)].score * 0.8) throw new Error('endless: ' + sky.score + ' points in round ' + rounds + ': the limit is too close');
   console.log('endless,', who + ': middle score', m.sky.score, 'pictures', m.rounds, 'seconds', Math.round(m.sky.time));
 }
