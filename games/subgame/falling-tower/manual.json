@@ -1,0 +1,122 @@
+{
+  "en": {
+    "goal": "This side of the canyon will not hold, and six old towers are lying down towards the other. Each takes exactly four minutes. Tilda goes in at the bottom, collects whoever is still inside, and is on the roof when it touches the far bank. The fallen tower is the bridge.",
+    "steps": [
+      "Climb to the top before the tower has come to rest, with as many people as the trip asks for.",
+      "Every way up is open only between two angles. The chart at the top shows them for this floor, and the pointer shows the lean now. A bright hatch is open.",
+      "People can be reached only between two angles as well. Stand beside them and hold Grab; press again each time the ring closes and it goes faster.",
+      "At 62 degrees the right wall becomes the floor. Run along it.",
+      "At the top, or when a floor has no way left, sit down: time runs eight times as fast.",
+      "Timber buys four tools. Each tower is climbed three times; all eight of a tower light a house on the other bank."
+    ],
+    "controls": [
+      {
+        "input": "Drag on the left, arrow keys or stick",
+        "does": "Run; push up to take a way, and along it to climb"
+      },
+      {
+        "input": "Jump, Z or space, A",
+        "does": "Hop over holes; below a bright hatch: climb"
+      },
+      {
+        "input": "Grab, X",
+        "does": "Pull somebody up, held down"
+      },
+      {
+        "input": "Call, C, Y",
+        "does": "Whoever waits comes a few steps nearer; held down: sit"
+      },
+      {
+        "input": "Esc or P; Start",
+        "does": "A breather"
+      }
+    ],
+    "tips": [
+      "Slow ways come early, fast ways come late.",
+      "On a slope above 24 degrees one slides when standing still. The wall below holds you.",
+      "The cabinet lets go at 32 degrees, with a knock first.",
+      "A climb you leave goes on from the floor you had reached.",
+      "After the last trip each tower can also be climbed leaning the other way."
+    ]
+  },
+  "ja": {
+    "goal": "谷のこちら側は、もうもたない。古い塔が六つ、向こう岸へ倒れていく。立ってから寝るまで、きっかり四分。ナナメは下から入り、残った人の手を引いて登り、てっぺんが向こう岸につく時、みんなを渡す。倒れた塔が、橋になる。",
+    "steps": [
+      "塔が横になる前に、決まった人数を連れて、てっぺんへ。",
+      "上への道は、決まった角度の間だけとおれる。上の表に、この階の道と今の角度が出る。明るい出口は、今とおれる。",
+      "人に手が届くのも、決まった角度の間だけ。そばで「つかむ」を長押し。輪が重なる時に押し直すと早い。",
+      "62度で、右の壁が床になる。その上を走ろう。",
+      "てっぺんや、道のない階では「すわる」。時間が八倍で進む。",
+      "木材で道具を四つ作れる。塔はそれぞれ三回。八人そろうと、向こう岸の家に灯りがつく。"
+    ],
+    "controls": [
+      {
+        "input": "左側をなぞる、矢印キー、スティック",
+        "does": "走る。上へたおすと道に入り、そのまま登る"
+      },
+      {
+        "input": "とぶ、Z、スペース、A",
+        "does": "穴をとびこえる。明るい出口の下なら登る"
+      },
+      {
+        "input": "つかむ、X",
+        "does": "長押しで人を引き起こす"
+      },
+      {
+        "input": "呼ぶ、C、Y",
+        "does": "待っている人が近づく。長押しで、すわる"
+      },
+      {
+        "input": "Esc、P、Start",
+        "does": "ひと休み"
+      }
+    ],
+    "tips": [
+      "ゆっくりの道は早くから、早い道はあとから。",
+      "24度をこえると、止まっているとすべる。低いほうの壁なら止まれる。",
+      "戸だなは32度で動く。先にコトンと鳴る。",
+      "途中でやめても、着いた階からつづけられる。",
+      "最後の塔のあとは、反対がわに倒れる塔にも登れる。"
+    ]
+  },
+  "zh": {
+    "goal": "峡谷这边的地要塌了，六座老塔正一座座朝对岸倒下去，从笔直到躺平，不多不少四分钟。阿斜从塔底进去，把还没走的人接上，在塔顶搭到对岸的那一刻带大家走过去。倒下的塔，就是桥。",
+    "steps": [
+      "在塔躺平之前，带够人数爬到塔顶。",
+      "每条往上的路只在两个角度之间走得通。上面那张表写着这一层的路，竖线是现在的角度。亮着的洞口就是走得通的。",
+      "人也只在一段角度里够得着。站到旁边按住“拉”，圈合拢时再按一下更快。",
+      "斜到 62 度，右边的墙就是地，在上面跑。",
+      "到了塔顶，或者这层没有路了，就坐下，时间走得快八倍。",
+      "材料能做四样工具。每座塔走三趟；一座塔的八个人都接齐，对岸就亮起一间屋子。"
+    ],
+    "controls": [
+      {
+        "input": "左边拖动、方向键或摇杆",
+        "does": "跑；往上推就走上那条路，顺着推就爬"
+      },
+      {
+        "input": "跳、Z 或空格、A",
+        "does": "跳过洞；站在亮着的洞口底下就是往上爬"
+      },
+      {
+        "input": "拉、X",
+        "does": "按住，把人拉起来"
+      },
+      {
+        "input": "喊、C、Y",
+        "does": "等着的人走近几步；按住就坐下"
+      },
+      {
+        "input": "Esc 或 P；手柄 Start",
+        "does": "歇一下"
+      }
+    ],
+    "tips": [
+      "慢的路开得早，快的路开得晚。",
+      "斜过 24 度，站着不动会往下滑，靠到低的那面墙就停住。",
+      "柜子到 32 度才滑，滑之前先响一声。",
+      "爬到一半离开，下次从到过的那一层接着爬。",
+      "走完最后一趟，每座塔还能朝另一边倒一次。"
+    ]
+  }
+}

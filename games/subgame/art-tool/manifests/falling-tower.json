@@ -1,0 +1,3668 @@
+{
+  "style": "An architect's model of card and wood: clean flat faces, light side and cool side, thick cream cut edges, tiny shadows, no outlines. People are turned wooden dolls with round heads. Warm evening light. Colours: cream #f7eedd, terracotta #cc6a4c, duck-egg blue #a8d0c9, teal #4f8a8b, amber #f6b95c, wood #b98658, night blue #33475a. No text, no letters. No text, no letters, no numbers, no logo, no signature.",
+  "items": [
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "An old tower as an architect's model of card and wood, cut open at the front like a doll's house, leaning far to the right over a canyon with green water, evening sky in orange. Its rooms lie one behind the other along the slant: white walls, terracotta floors, fish and nets on the back walls. A girl in a terracotta coat with short black hair and a pale blue scarf runs ahead, holding hands with a sailor in white, a child and an old man with a white beard; they all stand upright although the floor slants. A red lamp hangs straight down from its chain. Calm sky in the upper right."
+    },
+    {
+      "name": "opening",
+      "file": "assets/img/opening.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "cover",
+      "refUse": "same",
+      "prompt": "The cover once more, a little wider on all sides."
+    },
+    {
+      "name": "canyon",
+      "file": "assets/img/canyon.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "cover",
+      "refUse": "cast",
+      "prompt": "The canyon from the side in evening light: two flat cliffs left and right with thin grass on top, green water between them, far hills. Nothing stands on the cliffs."
+    },
+    {
+      "name": "bridge",
+      "file": "assets/img/bridge.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "canyon",
+      "refUse": "cast",
+      "prompt": "The same canyon; a long pale tower of twelve card boxes lies across it as a bridge, its red roof on the right cliff."
+    },
+    {
+      "name": "bank",
+      "file": "assets/img/bank.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "canyon",
+      "refUse": "cast",
+      "prompt": "The far bank: a wide empty meadow with bare sandy ground in front, far hills, orange sky."
+    },
+    {
+      "name": "far",
+      "file": "assets/img/far.png",
+      "size": [
+        1580,
+        540
+      ],
+      "transparent": true,
+      "ref": "canyon",
+      "refUse": "cast",
+      "prompt": "Only two rows of far hills and a strip of green water below them."
+    },
+    {
+      "name": "sky-0",
+      "file": "assets/img/sky-0.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Clear pale blue evening sky, cream at the horizon, thin clouds."
+    },
+    {
+      "name": "sky-1",
+      "file": "assets/img/sky-1.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "sky-0",
+      "refUse": "cast",
+      "prompt": "The same sky a little later, sand and pale gold."
+    },
+    {
+      "name": "sky-2",
+      "file": "assets/img/sky-2.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "sky-0",
+      "refUse": "cast",
+      "prompt": "The same sky later still, apricot."
+    },
+    {
+      "name": "sky-3",
+      "file": "assets/img/sky-3.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "sky-0",
+      "refUse": "cast",
+      "prompt": "The same sky at the last light, dusty rose and amber."
+    },
+    {
+      "name": "room-0-0",
+      "file": "assets/img/room-0-0.png",
+      "size": [
+        716,
+        384
+      ],
+      "transparent": true,
+      "prompt": "One room of the mill, a box of card and wood looked into from the front: wooden floor strip, pale back wall with a big wooden gear wheel, slanting side walls, thick cut edges of cream card. The right wall is as clean as a floor."
+    },
+    {
+      "name": "room-0-1",
+      "file": "assets/img/room-0-1.png",
+      "size": [
+        716,
+        384
+      ],
+      "transparent": true,
+      "ref": "room-0-0",
+      "refUse": "cast",
+      "prompt": "One room of the mill, a box of card and wood looked into from the front: wooden floor strip, pale back wall with sacks of flour in two heaps, slanting side walls, thick cut edges of cream card. The right wall is as clean as a floor."
+    },
+    {
+      "name": "room-0-2",
+      "file": "assets/img/room-0-2.png",
+      "size": [
+        716,
+        384
+      ],
+      "transparent": true,
+      "ref": "room-0-0",
+      "refUse": "cast",
+      "prompt": "One room of the mill, a box of card and wood looked into from the front: wooden floor strip, pale back wall with bundles of straw hanging and a bench, slanting side walls, thick cut edges of cream card. The right wall is as clean as a floor."
+    },
+    {
+      "name": "roof-0",
+      "file": "assets/img/roof-0.png",
+      "size": [
+        720,
+        240
+      ],
+      "transparent": true,
+      "ref": "room-0-0",
+      "refUse": "cast",
+      "prompt": "Only the roof of the mill: a terracotta mill roof with four sails."
+    },
+    {
+      "name": "mini-0",
+      "file": "assets/img/mini-0.png",
+      "size": [
+        120,
+        270
+      ],
+      "transparent": true,
+      "ref": "roof-0",
+      "refUse": "cast",
+      "prompt": "The whole mill, small and narrow, from the front, many floors."
+    },
+    {
+      "name": "house-0-0",
+      "file": "assets/img/house-0-0.png",
+      "size": [
+        270,
+        240
+      ],
+      "transparent": true,
+      "ref": "room-0-0",
+      "refUse": "cast",
+      "prompt": "A small card house in the wall and wood colours of the mill, dark windows."
+    },
+    {
+      "name": "house-0-1",
+      "file": "assets/img/house-0-1.png",
+      "size": [
+        270,
+        240
+      ],
+      "transparent": true,
+      "ref": "house-0-0",
+      "refUse": "same",
+      "prompt": "The same house with warm lit windows."
+    },
+    {
+      "name": "room-1-0",
+      "file": "assets/img/room-1-0.png",
+      "size": [
+        716,
+        384
+      ],
+      "transparent": true,
+      "ref": "room-0-0",
+      "refUse": "cast",
+      "prompt": "One room of the clock tower, a box of card and wood looked into from the front: wooden floor strip, pale back wall with a big round clock face, slanting side walls, thick cut edges of cream card. The right wall is as clean as a floor."
+    },
+    {
+      "name": "room-1-1",
+      "file": "assets/img/room-1-1.png",
+      "size": [
+        716,
+        384
+      ],
+      "transparent": true,
+      "ref": "room-1-0",
+      "refUse": "cast",
+      "prompt": "One room of the clock tower, a box of card and wood looked into from the front: wooden floor strip, pale back wall with four brass bells of different size, slanting side walls, thick cut edges of cream card. The right wall is as clean as a floor."
+    },
+    {
+      "name": "room-1-2",
+      "file": "assets/img/room-1-2.png",
+      "size": [
+        716,
+        384
+      ],
+      "transparent": true,
+      "ref": "room-1-0",
+      "refUse": "cast",
+      "prompt": "One room of the clock tower, a box of card and wood looked into from the front: wooden floor strip, pale back wall with three wooden gears, slanting side walls, thick cut edges of cream card. The right wall is as clean as a floor."
+    },
+    {
+      "name": "roof-1",
+      "file": "assets/img/roof-1.png",
+      "size": [
+        720,
+        240
+      ],
+      "transparent": true,
+      "ref": "room-1-0",
+      "refUse": "cast",
+      "prompt": "Only the roof of the clock tower: a green gable with a small clock."
+    },
+    {
+      "name": "mini-1",
+      "file": "assets/img/mini-1.png",
+      "size": [
+        120,
+        270
+      ],
+      "transparent": true,
+      "ref": "roof-1",
+      "refUse": "cast",
+      "prompt": "The whole clock tower, small and narrow, from the front, many floors."
+    },
+    {
+      "name": "house-1-0",
+      "file": "assets/img/house-1-0.png",
+      "size": [
+        270,
+        240
+      ],
+      "transparent": true,
+      "ref": "room-1-0",
+      "refUse": "cast",
+      "prompt": "A small card house in the wall and wood colours of the clock tower, dark windows."
+    },
+    {
+      "name": "house-1-1",
+      "file": "assets/img/house-1-1.png",
+      "size": [
+        270,
+        240
+      ],
+      "transparent": true,
+      "ref": "house-1-0",
+      "refUse": "same",
+      "prompt": "The same house with warm lit windows."
+    },
+    {
+      "name": "room-2-0",
+      "file": "assets/img/room-2-0.png",
+      "size": [
+        716,
+        384
+      ],
+      "transparent": true,
+      "ref": "room-0-0",
+      "refUse": "cast",
+      "prompt": "One room of the water tower, a box of card and wood looked into from the front: wooden floor strip, pale back wall with pipes with red valve wheels, slanting side walls, thick cut edges of cream card. The right wall is as clean as a floor."
+    },
+    {
+      "name": "room-2-1",
+      "file": "assets/img/room-2-1.png",
+      "size": [
+        716,
+        384
+      ],
+      "transparent": true,
+      "ref": "room-2-0",
+      "refUse": "cast",
+      "prompt": "One room of the water tower, a box of card and wood looked into from the front: wooden floor strip, pale back wall with a big pale blue water tank, slanting side walls, thick cut edges of cream card. The right wall is as clean as a floor."
+    },
+    {
+      "name": "room-2-2",
+      "file": "assets/img/room-2-2.png",
+      "size": [
+        716,
+        384
+      ],
+      "transparent": true,
+      "ref": "room-2-0",
+      "refUse": "cast",
+      "prompt": "One room of the water tower, a box of card and wood looked into from the front: wooden floor strip, pale back wall with a row of five round pressure gauges, slanting side walls, thick cut edges of cream card. The right wall is as clean as a floor."
+    },
+    {
+      "name": "roof-2",
+      "file": "assets/img/roof-2.png",
+      "size": [
+        720,
+        240
+      ],
+      "transparent": true,
+      "ref": "room-2-0",
+      "refUse": "cast",
+      "prompt": "Only the roof of the water tower: a round pale blue tank roof."
+    },
+    {
+      "name": "mini-2",
+      "file": "assets/img/mini-2.png",
+      "size": [
+        120,
+        270
+      ],
+      "transparent": true,
+      "ref": "roof-2",
+      "refUse": "cast",
+      "prompt": "The whole water tower, small and narrow, from the front, many floors."
+    },
+    {
+      "name": "house-2-0",
+      "file": "assets/img/house-2-0.png",
+      "size": [
+        270,
+        240
+      ],
+      "transparent": true,
+      "ref": "room-2-0",
+      "refUse": "cast",
+      "prompt": "A small card house in the wall and wood colours of the water tower, dark windows."
+    },
+    {
+      "name": "house-2-1",
+      "file": "assets/img/house-2-1.png",
+      "size": [
+        270,
+        240
+      ],
+      "transparent": true,
+      "ref": "house-2-0",
+      "refUse": "same",
+      "prompt": "The same house with warm lit windows."
+    },
+    {
+      "name": "room-3-0",
+      "file": "assets/img/room-3-0.png",
+      "size": [
+        716,
+        384
+      ],
+      "transparent": true,
+      "ref": "room-0-0",
+      "refUse": "cast",
+      "prompt": "One room of the lighthouse, a box of card and wood looked into from the front: wooden floor strip, pale back wall with fishing nets with red floats, slanting side walls, thick cut edges of cream card. The right wall is as clean as a floor."
+    },
+    {
+      "name": "room-3-1",
+      "file": "assets/img/room-3-1.png",
+      "size": [
+        716,
+        384
+      ],
+      "transparent": true,
+      "ref": "room-3-0",
+      "refUse": "cast",
+      "prompt": "One room of the lighthouse, a box of card and wood looked into from the front: wooden floor strip, pale back wall with the big lens of the lighthouse lamp on a wooden stand, slanting side walls, thick cut edges of cream card. The right wall is as clean as a floor."
+    },
+    {
+      "name": "room-3-2",
+      "file": "assets/img/room-3-2.png",
+      "size": [
+        716,
+        384
+      ],
+      "transparent": true,
+      "ref": "room-3-0",
+      "refUse": "cast",
+      "prompt": "One room of the lighthouse, a box of card and wood looked into from the front: wooden floor strip, pale back wall with three fish on hooks, slanting side walls, thick cut edges of cream card. The right wall is as clean as a floor."
+    },
+    {
+      "name": "roof-3",
+      "file": "assets/img/roof-3.png",
+      "size": [
+        720,
+        240
+      ],
+      "transparent": true,
+      "ref": "room-3-0",
+      "refUse": "cast",
+      "prompt": "Only the roof of the lighthouse: a lit lantern room under a red roof."
+    },
+    {
+      "name": "mini-3",
+      "file": "assets/img/mini-3.png",
+      "size": [
+        120,
+        270
+      ],
+      "transparent": true,
+      "ref": "roof-3",
+      "refUse": "cast",
+      "prompt": "The whole lighthouse, small and narrow, from the front, many floors."
+    },
+    {
+      "name": "house-3-0",
+      "file": "assets/img/house-3-0.png",
+      "size": [
+        270,
+        240
+      ],
+      "transparent": true,
+      "ref": "room-3-0",
+      "refUse": "cast",
+      "prompt": "A small card house in the wall and wood colours of the lighthouse, dark windows."
+    },
+    {
+      "name": "house-3-1",
+      "file": "assets/img/house-3-1.png",
+      "size": [
+        270,
+        240
+      ],
+      "transparent": true,
+      "ref": "house-3-0",
+      "refUse": "same",
+      "prompt": "The same house with warm lit windows."
+    },
+    {
+      "name": "room-4-0",
+      "file": "assets/img/room-4-0.png",
+      "size": [
+        716,
+        384
+      ],
+      "transparent": true,
+      "ref": "room-0-0",
+      "refUse": "cast",
+      "prompt": "One room of the library, a box of card and wood looked into from the front: wooden floor strip, pale back wall with three long shelves full of books, slanting side walls, thick cut edges of cream card. The right wall is as clean as a floor."
+    },
+    {
+      "name": "room-4-1",
+      "file": "assets/img/room-4-1.png",
+      "size": [
+        716,
+        384
+      ],
+      "transparent": true,
+      "ref": "room-4-0",
+      "refUse": "cast",
+      "prompt": "One room of the library, a box of card and wood looked into from the front: wooden floor strip, pale back wall with shelves and a globe on a stand, slanting side walls, thick cut edges of cream card. The right wall is as clean as a floor."
+    },
+    {
+      "name": "room-4-2",
+      "file": "assets/img/room-4-2.png",
+      "size": [
+        716,
+        384
+      ],
+      "transparent": true,
+      "ref": "room-4-0",
+      "refUse": "cast",
+      "prompt": "One room of the library, a box of card and wood looked into from the front: wooden floor strip, pale back wall with two long shelves with gaps, slanting side walls, thick cut edges of cream card. The right wall is as clean as a floor."
+    },
+    {
+      "name": "roof-4",
+      "file": "assets/img/roof-4.png",
+      "size": [
+        720,
+        240
+      ],
+      "transparent": true,
+      "ref": "room-4-0",
+      "refUse": "cast",
+      "prompt": "Only the roof of the library: a brown roof with three small windows."
+    },
+    {
+      "name": "mini-4",
+      "file": "assets/img/mini-4.png",
+      "size": [
+        120,
+        270
+      ],
+      "transparent": true,
+      "ref": "roof-4",
+      "refUse": "cast",
+      "prompt": "The whole library, small and narrow, from the front, many floors."
+    },
+    {
+      "name": "house-4-0",
+      "file": "assets/img/house-4-0.png",
+      "size": [
+        270,
+        240
+      ],
+      "transparent": true,
+      "ref": "room-4-0",
+      "refUse": "cast",
+      "prompt": "A small card house in the wall and wood colours of the library, dark windows."
+    },
+    {
+      "name": "house-4-1",
+      "file": "assets/img/house-4-1.png",
+      "size": [
+        270,
+        240
+      ],
+      "transparent": true,
+      "ref": "house-4-0",
+      "refUse": "same",
+      "prompt": "The same house with warm lit windows."
+    },
+    {
+      "name": "room-5-0",
+      "file": "assets/img/room-5-0.png",
+      "size": [
+        716,
+        384
+      ],
+      "transparent": true,
+      "ref": "room-0-0",
+      "refUse": "cast",
+      "prompt": "One room of the palace, a box of card and wood looked into from the front: wooden floor strip, pale back wall with a golden throne on a red carpet, slanting side walls, thick cut edges of cream card. The right wall is as clean as a floor."
+    },
+    {
+      "name": "room-5-1",
+      "file": "assets/img/room-5-1.png",
+      "size": [
+        716,
+        384
+      ],
+      "transparent": true,
+      "ref": "room-5-0",
+      "refUse": "cast",
+      "prompt": "One room of the palace, a box of card and wood looked into from the front: wooden floor strip, pale back wall with three portraits in golden frames, slanting side walls, thick cut edges of cream card. The right wall is as clean as a floor."
+    },
+    {
+      "name": "room-5-2",
+      "file": "assets/img/room-5-2.png",
+      "size": [
+        716,
+        384
+      ],
+      "transparent": true,
+      "ref": "room-5-0",
+      "refUse": "cast",
+      "prompt": "One room of the palace, a box of card and wood looked into from the front: wooden floor strip, pale back wall with four pale columns with red cloth between them, slanting side walls, thick cut edges of cream card. The right wall is as clean as a floor."
+    },
+    {
+      "name": "roof-5",
+      "file": "assets/img/roof-5.png",
+      "size": [
+        720,
+        240
+      ],
+      "transparent": true,
+      "ref": "room-5-0",
+      "refUse": "cast",
+      "prompt": "Only the roof of the palace: three rosy turrets with slate cones."
+    },
+    {
+      "name": "mini-5",
+      "file": "assets/img/mini-5.png",
+      "size": [
+        120,
+        270
+      ],
+      "transparent": true,
+      "ref": "roof-5",
+      "refUse": "cast",
+      "prompt": "The whole palace, small and narrow, from the front, many floors."
+    },
+    {
+      "name": "house-5-0",
+      "file": "assets/img/house-5-0.png",
+      "size": [
+        270,
+        240
+      ],
+      "transparent": true,
+      "ref": "room-5-0",
+      "refUse": "cast",
+      "prompt": "A small card house in the wall and wood colours of the palace, dark windows."
+    },
+    {
+      "name": "house-5-1",
+      "file": "assets/img/house-5-1.png",
+      "size": [
+        270,
+        240
+      ],
+      "transparent": true,
+      "ref": "house-5-0",
+      "refUse": "same",
+      "prompt": "The same house with warm lit windows."
+    },
+    {
+      "name": "girl-stand",
+      "file": "assets/img/girl-stand.png",
+      "size": [
+        120,
+        150
+      ],
+      "transparent": true,
+      "prompt": "A girl like a turned wooden doll with a round head: short black hair, terracotta coat with small yellow buttons, pale blue scarf, dark trousers, brown shoes, standing, turned a little to the right."
+    },
+    {
+      "name": "girl-run0",
+      "file": "assets/img/girl-run0.png",
+      "size": [
+        120,
+        150
+      ],
+      "transparent": true,
+      "ref": "girl-stand",
+      "refUse": "same",
+      "prompt": "A girl like a turned wooden doll with a round head: short black hair, terracotta coat with small yellow buttons, pale blue scarf, dark trousers, brown shoes, running to the right, legs far apart."
+    },
+    {
+      "name": "girl-run1",
+      "file": "assets/img/girl-run1.png",
+      "size": [
+        120,
+        150
+      ],
+      "transparent": true,
+      "ref": "girl-stand",
+      "refUse": "same",
+      "prompt": "A girl like a turned wooden doll with a round head: short black hair, terracotta coat with small yellow buttons, pale blue scarf, dark trousers, brown shoes, running to the right, legs under the body."
+    },
+    {
+      "name": "girl-run2",
+      "file": "assets/img/girl-run2.png",
+      "size": [
+        120,
+        150
+      ],
+      "transparent": true,
+      "ref": "girl-stand",
+      "refUse": "same",
+      "prompt": "A girl like a turned wooden doll with a round head: short black hair, terracotta coat with small yellow buttons, pale blue scarf, dark trousers, brown shoes, running to the right, the other leg in front."
+    },
+    {
+      "name": "girl-jump",
+      "file": "assets/img/girl-jump.png",
+      "size": [
+        120,
+        150
+      ],
+      "transparent": true,
+      "ref": "girl-stand",
+      "refUse": "same",
+      "prompt": "A girl like a turned wooden doll with a round head: short black hair, terracotta coat with small yellow buttons, pale blue scarf, dark trousers, brown shoes, jumping, arms up."
+    },
+    {
+      "name": "girl-climb0",
+      "file": "assets/img/girl-climb0.png",
+      "size": [
+        120,
+        150
+      ],
+      "transparent": true,
+      "ref": "girl-stand",
+      "refUse": "same",
+      "prompt": "A girl like a turned wooden doll with a round head: short black hair, terracotta coat with small yellow buttons, pale blue scarf, dark trousers, brown shoes, climbing, right hand high."
+    },
+    {
+      "name": "girl-climb1",
+      "file": "assets/img/girl-climb1.png",
+      "size": [
+        120,
+        150
+      ],
+      "transparent": true,
+      "ref": "girl-stand",
+      "refUse": "same",
+      "prompt": "A girl like a turned wooden doll with a round head: short black hair, terracotta coat with small yellow buttons, pale blue scarf, dark trousers, brown shoes, climbing, right hand low."
+    },
+    {
+      "name": "girl-pull0",
+      "file": "assets/img/girl-pull0.png",
+      "size": [
+        120,
+        150
+      ],
+      "transparent": true,
+      "ref": "girl-stand",
+      "refUse": "same",
+      "prompt": "A girl like a turned wooden doll with a round head: short black hair, terracotta coat with small yellow buttons, pale blue scarf, dark trousers, brown shoes, leaning back, both hands stretched to the right as if pulling."
+    },
+    {
+      "name": "girl-pull1",
+      "file": "assets/img/girl-pull1.png",
+      "size": [
+        120,
+        150
+      ],
+      "transparent": true,
+      "ref": "girl-stand",
+      "refUse": "same",
+      "prompt": "A girl like a turned wooden doll with a round head: short black hair, terracotta coat with small yellow buttons, pale blue scarf, dark trousers, brown shoes, pulling hard, hands close to the body."
+    },
+    {
+      "name": "girl-sit",
+      "file": "assets/img/girl-sit.png",
+      "size": [
+        120,
+        150
+      ],
+      "transparent": true,
+      "ref": "girl-stand",
+      "refUse": "same",
+      "prompt": "A girl like a turned wooden doll with a round head: short black hair, terracotta coat with small yellow buttons, pale blue scarf, dark trousers, brown shoes, sitting on the ground, legs stretched out."
+    },
+    {
+      "name": "girl-hang",
+      "file": "assets/img/girl-hang.png",
+      "size": [
+        120,
+        150
+      ],
+      "transparent": true,
+      "ref": "girl-stand",
+      "refUse": "same",
+      "prompt": "A girl like a turned wooden doll with a round head: short black hair, terracotta coat with small yellow buttons, pale blue scarf, dark trousers, brown shoes, hanging by both hands."
+    },
+    {
+      "name": "girl-call",
+      "file": "assets/img/girl-call.png",
+      "size": [
+        120,
+        150
+      ],
+      "transparent": true,
+      "ref": "girl-stand",
+      "refUse": "same",
+      "prompt": "A girl like a turned wooden doll with a round head: short black hair, terracotta coat with small yellow buttons, pale blue scarf, dark trousers, brown shoes, one hand beside the mouth, calling."
+    },
+    {
+      "name": "girl-down",
+      "file": "assets/img/girl-down.png",
+      "size": [
+        120,
+        150
+      ],
+      "transparent": true,
+      "ref": "girl-stand",
+      "refUse": "same",
+      "prompt": "A girl like a turned wooden doll with a round head: short black hair, terracotta coat with small yellow buttons, pale blue scarf, dark trousers, brown shoes, sitting on the ground, eyes closed, surprised."
+    },
+    {
+      "name": "p0-a",
+      "file": "assets/img/p0-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "girl-stand",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the miller. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p0-b",
+      "file": "assets/img/p0-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p0-wait",
+      "file": "assets/img/p0-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f0",
+      "file": "assets/img/f0.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p1-a",
+      "file": "assets/img/p1-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: his donkey. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p1-b",
+      "file": "assets/img/p1-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p1-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p1-wait",
+      "file": "assets/img/p1-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p1-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f1",
+      "file": "assets/img/f1.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p1-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p2-a",
+      "file": "assets/img/p2-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: two children, one scarf. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p2-b",
+      "file": "assets/img/p2-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p2-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p2-wait",
+      "file": "assets/img/p2-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p2-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f2",
+      "file": "assets/img/f2.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p2-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p3-a",
+      "file": "assets/img/p3-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the stonemason. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p3-b",
+      "file": "assets/img/p3-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p3-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p3-wait",
+      "file": "assets/img/p3-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p3-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f3",
+      "file": "assets/img/f3.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p3-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p4-a",
+      "file": "assets/img/p4-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the sleepy apprentice. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p4-b",
+      "file": "assets/img/p4-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p4-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p4-wait",
+      "file": "assets/img/p4-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p4-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f4",
+      "file": "assets/img/f4.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p4-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p5-a",
+      "file": "assets/img/p5-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the old lady with a basket. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p5-b",
+      "file": "assets/img/p5-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p5-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p5-wait",
+      "file": "assets/img/p5-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p5-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f5",
+      "file": "assets/img/f5.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p5-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p6-a",
+      "file": "assets/img/p6-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the sack counter. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p6-b",
+      "file": "assets/img/p6-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p6-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p6-wait",
+      "file": "assets/img/p6-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p6-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f6",
+      "file": "assets/img/f6.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p6-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p7-a",
+      "file": "assets/img/p7-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: a woman and her cat. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p7-b",
+      "file": "assets/img/p7-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p7-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p7-wait",
+      "file": "assets/img/p7-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p7-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f7",
+      "file": "assets/img/f7.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p7-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p8-a",
+      "file": "assets/img/p8-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the ticket girl. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p8-b",
+      "file": "assets/img/p8-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p8-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p8-wait",
+      "file": "assets/img/p8-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p8-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f8",
+      "file": "assets/img/f8.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p8-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p9-a",
+      "file": "assets/img/p9-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the smallest singer. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p9-b",
+      "file": "assets/img/p9-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p9-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p9-wait",
+      "file": "assets/img/p9-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p9-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f9",
+      "file": "assets/img/f9.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p9-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p10-a",
+      "file": "assets/img/p10-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the oldest singer. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p10-b",
+      "file": "assets/img/p10-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p10-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p10-wait",
+      "file": "assets/img/p10-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p10-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f10",
+      "file": "assets/img/f10.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p10-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p11-a",
+      "file": "assets/img/p11-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the brass polisher. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p11-b",
+      "file": "assets/img/p11-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p11-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p11-wait",
+      "file": "assets/img/p11-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p11-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f11",
+      "file": "assets/img/f11.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p11-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p12-a",
+      "file": "assets/img/p12-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the lost postman. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p12-b",
+      "file": "assets/img/p12-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p12-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p12-wait",
+      "file": "assets/img/p12-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p12-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f12",
+      "file": "assets/img/f12.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p12-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p13-a",
+      "file": "assets/img/p13-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the bell-ringer’s brother. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p13-b",
+      "file": "assets/img/p13-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p13-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p13-wait",
+      "file": "assets/img/p13-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p13-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f13",
+      "file": "assets/img/f13.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p13-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p14-a",
+      "file": "assets/img/p14-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the bell-ringer. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p14-b",
+      "file": "assets/img/p14-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p14-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p14-wait",
+      "file": "assets/img/p14-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p14-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f14",
+      "file": "assets/img/f14.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p14-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p15-a",
+      "file": "assets/img/p15-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: a hatful of pigeons. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p15-b",
+      "file": "assets/img/p15-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p15-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p15-wait",
+      "file": "assets/img/p15-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p15-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f15",
+      "file": "assets/img/f15.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p15-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p16-a",
+      "file": "assets/img/p16-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the elder twin. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p16-b",
+      "file": "assets/img/p16-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p16-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p16-wait",
+      "file": "assets/img/p16-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p16-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f16",
+      "file": "assets/img/f16.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p16-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p17-a",
+      "file": "assets/img/p17-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the younger twin. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p17-b",
+      "file": "assets/img/p17-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p17-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p17-wait",
+      "file": "assets/img/p17-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p17-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f17",
+      "file": "assets/img/f17.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p17-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p18-a",
+      "file": "assets/img/p18-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the plumber. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p18-b",
+      "file": "assets/img/p18-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p18-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p18-wait",
+      "file": "assets/img/p18-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p18-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f18",
+      "file": "assets/img/f18.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p18-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p19-a",
+      "file": "assets/img/p19-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the secret swimmer. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p19-b",
+      "file": "assets/img/p19-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p19-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p19-wait",
+      "file": "assets/img/p19-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p19-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f19",
+      "file": "assets/img/f19.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p19-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p20-a",
+      "file": "assets/img/p20-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: his swimming teacher. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p20-b",
+      "file": "assets/img/p20-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p20-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p20-wait",
+      "file": "assets/img/p20-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p20-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f20",
+      "file": "assets/img/f20.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p20-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p21-a",
+      "file": "assets/img/p21-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the meter reader. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p21-b",
+      "file": "assets/img/p21-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p21-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p21-wait",
+      "file": "assets/img/p21-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p21-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f21",
+      "file": "assets/img/f21.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p21-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p22-a",
+      "file": "assets/img/p22-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the painter behind the tank. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p22-b",
+      "file": "assets/img/p22-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p22-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p22-wait",
+      "file": "assets/img/p22-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p22-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f22",
+      "file": "assets/img/f22.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p22-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p23-a",
+      "file": "assets/img/p23-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the one who shut the valve. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p23-b",
+      "file": "assets/img/p23-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p23-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p23-wait",
+      "file": "assets/img/p23-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p23-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f23",
+      "file": "assets/img/f23.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p23-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p24-a",
+      "file": "assets/img/p24-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the fishmonger. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p24-b",
+      "file": "assets/img/p24-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p24-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p24-wait",
+      "file": "assets/img/p24-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p24-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f24",
+      "file": "assets/img/f24.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p24-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p25-a",
+      "file": "assets/img/p25-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the hooked customer. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p25-b",
+      "file": "assets/img/p25-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p25-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p25-wait",
+      "file": "assets/img/p25-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p25-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f25",
+      "file": "assets/img/f25.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p25-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p26-a",
+      "file": "assets/img/p26-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the keeper's wife. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p26-b",
+      "file": "assets/img/p26-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p26-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p26-wait",
+      "file": "assets/img/p26-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p26-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f26",
+      "file": "assets/img/f26.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p26-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p27-a",
+      "file": "assets/img/p27-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the sketching student. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p27-b",
+      "file": "assets/img/p27-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p27-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p27-wait",
+      "file": "assets/img/p27-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p27-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f27",
+      "file": "assets/img/f27.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p27-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p28-a",
+      "file": "assets/img/p28-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the keeper's daughter. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p28-b",
+      "file": "assets/img/p28-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p28-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p28-wait",
+      "file": "assets/img/p28-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p28-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f28",
+      "file": "assets/img/f28.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p28-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p29-a",
+      "file": "assets/img/p29-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the retired captain. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p29-b",
+      "file": "assets/img/p29-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p29-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p29-wait",
+      "file": "assets/img/p29-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p29-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f29",
+      "file": "assets/img/f29.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p29-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p30-a",
+      "file": "assets/img/p30-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the first mate. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p30-b",
+      "file": "assets/img/p30-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p30-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p30-wait",
+      "file": "assets/img/p30-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p30-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f30",
+      "file": "assets/img/f30.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p30-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p31-a",
+      "file": "assets/img/p31-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the lighthouse keeper. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p31-b",
+      "file": "assets/img/p31-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p31-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p31-wait",
+      "file": "assets/img/p31-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p31-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f31",
+      "file": "assets/img/f31.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p31-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p32-a",
+      "file": "assets/img/p32-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: a child with a late book. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p32-b",
+      "file": "assets/img/p32-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p32-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p32-wait",
+      "file": "assets/img/p32-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p32-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f32",
+      "file": "assets/img/f32.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p32-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p33-a",
+      "file": "assets/img/p33-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: someone out of the rain. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p33-b",
+      "file": "assets/img/p33-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p33-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p33-wait",
+      "file": "assets/img/p33-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p33-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f33",
+      "file": "assets/img/f33.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p33-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p34-a",
+      "file": "assets/img/p34-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the jacket maker. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p34-b",
+      "file": "assets/img/p34-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p34-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p34-wait",
+      "file": "assets/img/p34-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p34-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f34",
+      "file": "assets/img/f34.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p34-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p35-a",
+      "file": "assets/img/p35-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: lost in the dictionary. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p35-b",
+      "file": "assets/img/p35-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p35-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p35-wait",
+      "file": "assets/img/p35-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p35-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f35",
+      "file": "assets/img/f35.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p35-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p36-a",
+      "file": "assets/img/p36-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: two quarrelling scholars. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p36-b",
+      "file": "assets/img/p36-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p36-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p36-wait",
+      "file": "assets/img/p36-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p36-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f36",
+      "file": "assets/img/f36.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p36-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p37-a",
+      "file": "assets/img/p37-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the library card clerk. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p37-b",
+      "file": "assets/img/p37-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p37-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p37-wait",
+      "file": "assets/img/p37-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p37-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f37",
+      "file": "assets/img/f37.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p37-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p38-a",
+      "file": "assets/img/p38-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the last-page reader. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p38-b",
+      "file": "assets/img/p38-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p38-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p38-wait",
+      "file": "assets/img/p38-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p38-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f38",
+      "file": "assets/img/f38.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p38-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p39-a",
+      "file": "assets/img/p39-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the head librarian. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p39-b",
+      "file": "assets/img/p39-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p39-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p39-wait",
+      "file": "assets/img/p39-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p39-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f39",
+      "file": "assets/img/f39.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p39-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p40-a",
+      "file": "assets/img/p40-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the last doorman. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p40-b",
+      "file": "assets/img/p40-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p40-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p40-wait",
+      "file": "assets/img/p40-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p40-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f40",
+      "file": "assets/img/f40.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p40-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p41-a",
+      "file": "assets/img/p41-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: forty years at the throne. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p41-b",
+      "file": "assets/img/p41-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p41-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p41-wait",
+      "file": "assets/img/p41-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p41-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f41",
+      "file": "assets/img/f41.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p41-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p42-a",
+      "file": "assets/img/p42-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the royal cook. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p42-b",
+      "file": "assets/img/p42-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p42-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p42-wait",
+      "file": "assets/img/p42-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p42-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f42",
+      "file": "assets/img/f42.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p42-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p43-a",
+      "file": "assets/img/p43-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: a family on a visit. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p43-b",
+      "file": "assets/img/p43-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p43-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p43-wait",
+      "file": "assets/img/p43-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p43-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f43",
+      "file": "assets/img/f43.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p43-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p44-a",
+      "file": "assets/img/p44-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the lamplighter of empty rooms. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p44-b",
+      "file": "assets/img/p44-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p44-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p44-wait",
+      "file": "assets/img/p44-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p44-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f44",
+      "file": "assets/img/f44.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p44-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p45-a",
+      "file": "assets/img/p45-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the last court musician. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p45-b",
+      "file": "assets/img/p45-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p45-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p45-wait",
+      "file": "assets/img/p45-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p45-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f45",
+      "file": "assets/img/f45.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p45-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p46-a",
+      "file": "assets/img/p46-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the notice writer. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p46-b",
+      "file": "assets/img/p46-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p46-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p46-wait",
+      "file": "assets/img/p46-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p46-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f46",
+      "file": "assets/img/f46.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p46-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "p47-a",
+      "file": "assets/img/p47-a.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p0-a",
+      "refUse": "cast",
+      "prompt": "A small wooden-doll person: the king, the doorman's nephew. Walking to the right, one hand stretched forward, one back, left foot in front."
+    },
+    {
+      "name": "p47-b",
+      "file": "assets/img/p47-b.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p47-a",
+      "refUse": "same",
+      "prompt": "The same, the other foot in front."
+    },
+    {
+      "name": "p47-wait",
+      "file": "assets/img/p47-wait.png",
+      "size": [
+        120,
+        176
+      ],
+      "transparent": true,
+      "ref": "p47-a",
+      "refUse": "same",
+      "prompt": "The same person sitting on the ground, waving."
+    },
+    {
+      "name": "f47",
+      "file": "assets/img/f47.png",
+      "size": [
+        76,
+        96
+      ],
+      "transparent": true,
+      "ref": "p47-a",
+      "refUse": "part",
+      "prompt": "Only the head of this person."
+    },
+    {
+      "name": "stairs",
+      "file": "assets/img/stairs.png",
+      "size": [
+        340,
+        392
+      ],
+      "transparent": true,
+      "prompt": "A steep wooden staircase from the lower right to the upper left."
+    },
+    {
+      "name": "pole",
+      "file": "assets/img/pole.png",
+      "size": [
+        44,
+        392
+      ],
+      "transparent": true,
+      "prompt": "An upright wooden pole with pale rope around it."
+    },
+    {
+      "name": "chain",
+      "file": "assets/img/chain.png",
+      "size": [
+        14,
+        240
+      ],
+      "transparent": true,
+      "prompt": "An upright thin chain."
+    },
+    {
+      "name": "lamp",
+      "file": "assets/img/lamp.png",
+      "size": [
+        130,
+        110
+      ],
+      "transparent": true,
+      "prompt": "A terracotta lampshade with a warm bulb and soft light below."
+    },
+    {
+      "name": "flap",
+      "file": "assets/img/flap.png",
+      "size": [
+        170,
+        300
+      ],
+      "transparent": true,
+      "prompt": "A steep ramp of two boards with rungs."
+    },
+    {
+      "name": "cabinet",
+      "file": "assets/img/cabinet.png",
+      "size": [
+        150,
+        300
+      ],
+      "transparent": true,
+      "prompt": "A tall wooden cabinet with four doors."
+    },
+    {
+      "name": "cabinet-back",
+      "file": "assets/img/cabinet-back.png",
+      "size": [
+        150,
+        300
+      ],
+      "transparent": true,
+      "ref": "cabinet",
+      "refUse": "same",
+      "prompt": "The back of that cabinet, with pale steps like a ladder."
+    },
+    {
+      "name": "ledge",
+      "file": "assets/img/ledge.png",
+      "size": [
+        80,
+        34
+      ],
+      "transparent": true,
+      "prompt": "A pale blue window ledge."
+    },
+    {
+      "name": "carpet",
+      "file": "assets/img/carpet.png",
+      "size": [
+        52,
+        340
+      ],
+      "transparent": true,
+      "prompt": "A long narrow red carpet with two yellow stripes, upright."
+    },
+    {
+      "name": "gap",
+      "file": "assets/img/gap.png",
+      "size": [
+        90,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A dark hole in floor boards, seen slanted."
+    },
+    {
+      "name": "sash",
+      "file": "assets/img/sash.png",
+      "size": [
+        90,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A window with warm light, seen slanted."
+    },
+    {
+      "name": "chair",
+      "file": "assets/img/chair.png",
+      "size": [
+        80,
+        100
+      ],
+      "transparent": true,
+      "prompt": "A teal chair."
+    },
+    {
+      "name": "hatch",
+      "file": "assets/img/hatch.png",
+      "size": [
+        96,
+        58
+      ],
+      "transparent": true,
+      "prompt": "A dark closed hatch."
+    },
+    {
+      "name": "hatch-on",
+      "file": "assets/img/hatch-on.png",
+      "size": [
+        96,
+        58
+      ],
+      "transparent": true,
+      "ref": "hatch",
+      "refUse": "same",
+      "prompt": "The hatch open, warm yellow light in it and around it."
+    },
+    {
+      "name": "here",
+      "file": "assets/img/here.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A small red arrowhead down."
+    },
+    {
+      "name": "light",
+      "file": "assets/img/light.png",
+      "size": [
+        300,
+        240
+      ],
+      "transparent": true,
+      "prompt": "A slanted patch of evening light, see-through."
+    },
+    {
+      "name": "base",
+      "file": "assets/img/base.png",
+      "size": [
+        1100,
+        300
+      ],
+      "transparent": true,
+      "prompt": "A block of rock with grass on top."
+    },
+    {
+      "name": "shadow",
+      "file": "assets/img/shadow.png",
+      "size": [
+        100,
+        24
+      ],
+      "transparent": true,
+      "prompt": "Only a flat soft shadow."
+    },
+    {
+      "name": "dust",
+      "file": "assets/img/dust.png",
+      "size": [
+        70,
+        50
+      ],
+      "transparent": true,
+      "prompt": "A small cream cloud of dust."
+    },
+    {
+      "name": "beat",
+      "file": "assets/img/beat.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "prompt": "A red ring with cream rims."
+    },
+    {
+      "name": "star",
+      "file": "assets/img/star.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A yellow star."
+    },
+    {
+      "name": "bell",
+      "file": "assets/img/bell.png",
+      "size": [
+        70,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Two cream arcs of a call."
+    },
+    {
+      "name": "zzz",
+      "file": "assets/img/zzz.png",
+      "size": [
+        80,
+        70
+      ],
+      "transparent": true,
+      "prompt": "Two sleepy letters z."
+    },
+    {
+      "name": "w-S",
+      "file": "assets/img/w-S.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A simple dark sign: stairs."
+    },
+    {
+      "name": "w-S-lit",
+      "file": "assets/img/w-S-lit.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "ref": "w-S",
+      "refUse": "same",
+      "prompt": "The same sign in cream."
+    },
+    {
+      "name": "w-P",
+      "file": "assets/img/w-P.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A simple dark sign: a pole with rope."
+    },
+    {
+      "name": "w-P-lit",
+      "file": "assets/img/w-P-lit.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "ref": "w-P",
+      "refUse": "same",
+      "prompt": "The same sign in cream."
+    },
+    {
+      "name": "w-L",
+      "file": "assets/img/w-L.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A simple dark sign: a hanging lamp."
+    },
+    {
+      "name": "w-L-lit",
+      "file": "assets/img/w-L-lit.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "ref": "w-L",
+      "refUse": "same",
+      "prompt": "The same sign in cream."
+    },
+    {
+      "name": "w-C",
+      "file": "assets/img/w-C.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A simple dark sign: an arrow slanting up."
+    },
+    {
+      "name": "w-C-lit",
+      "file": "assets/img/w-C-lit.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "ref": "w-C",
+      "refUse": "same",
+      "prompt": "The same sign in cream."
+    },
+    {
+      "name": "w-B",
+      "file": "assets/img/w-B.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A simple dark sign: a cabinet with shelves."
+    },
+    {
+      "name": "w-B-lit",
+      "file": "assets/img/w-B-lit.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "ref": "w-B",
+      "refUse": "same",
+      "prompt": "The same sign in cream."
+    },
+    {
+      "name": "w-E",
+      "file": "assets/img/w-E.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A simple dark sign: three ledges on a wall."
+    },
+    {
+      "name": "w-E-lit",
+      "file": "assets/img/w-E-lit.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "ref": "w-E",
+      "refUse": "same",
+      "prompt": "The same sign in cream."
+    },
+    {
+      "name": "w-W",
+      "file": "assets/img/w-W.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A simple dark sign: an arrow along the ground."
+    },
+    {
+      "name": "w-W-lit",
+      "file": "assets/img/w-W-lit.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "ref": "w-W",
+      "refUse": "same",
+      "prompt": "The same sign in cream."
+    },
+    {
+      "name": "jump",
+      "file": "assets/img/jump.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A cream arrow that hops."
+    },
+    {
+      "name": "grab",
+      "file": "assets/img/grab.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A cream open hand."
+    },
+    {
+      "name": "shout",
+      "file": "assets/img/shout.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A cream megaphone with two arcs."
+    },
+    {
+      "name": "sit",
+      "file": "assets/img/sit.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Two cream arrowheads to the right."
+    },
+    {
+      "name": "hook",
+      "file": "assets/img/hook.png",
+      "size": [
+        150,
+        130
+      ],
+      "transparent": true,
+      "prompt": "A yellow rope with an iron hook."
+    },
+    {
+      "name": "spikes",
+      "file": "assets/img/spikes.png",
+      "size": [
+        150,
+        130
+      ],
+      "transparent": true,
+      "prompt": "A red shoe with iron spikes."
+    },
+    {
+      "name": "horn",
+      "file": "assets/img/horn.png",
+      "size": [
+        150,
+        130
+      ],
+      "transparent": true,
+      "prompt": "A yellow horn."
+    },
+    {
+      "name": "belt",
+      "file": "assets/img/belt.png",
+      "size": [
+        150,
+        130
+      ],
+      "transparent": true,
+      "prompt": "A teal strap with three rings."
+    },
+    {
+      "name": "coin",
+      "file": "assets/img/coin.png",
+      "size": [
+        70,
+        70
+      ],
+      "transparent": true,
+      "prompt": "Two small beams of timber."
+    },
+    {
+      "name": "face",
+      "file": "assets/img/face.png",
+      "size": [
+        70,
+        70
+      ],
+      "transparent": true,
+      "prompt": "A head and shoulders."
+    },
+    {
+      "name": "back",
+      "file": "assets/img/back.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "An arrowhead to the left."
+    },
+    {
+      "name": "pause",
+      "file": "assets/img/pause.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Two upright strokes."
+    },
+    {
+      "name": "lock",
+      "file": "assets/img/lock.png",
+      "size": [
+        60,
+        70
+      ],
+      "transparent": true,
+      "prompt": "A padlock."
+    },
+    {
+      "name": "tick",
+      "file": "assets/img/tick.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A teal tick."
+    },
+    {
+      "name": "finger",
+      "file": "assets/img/finger.png",
+      "size": [
+        90,
+        110
+      ],
+      "transparent": true,
+      "prompt": "A cream pointing hand."
+    },
+    {
+      "name": "knob",
+      "file": "assets/img/knob.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "prompt": "A cream round knob with four small red arrowheads."
+    },
+    {
+      "name": "dish",
+      "file": "assets/img/dish.png",
+      "size": [
+        210,
+        210
+      ],
+      "transparent": true,
+      "prompt": "A see-through round dish for a thumb."
+    },
+    {
+      "name": "needle",
+      "file": "assets/img/needle.png",
+      "size": [
+        40,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A red pointer."
+    },
+    {
+      "name": "wait",
+      "file": "assets/img/wait.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "An hourglass."
+    }
+  ]
+}

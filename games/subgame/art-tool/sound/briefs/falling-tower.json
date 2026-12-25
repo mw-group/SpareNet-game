@@ -1,0 +1,245 @@
+{
+  "title": "The Tower Takes Four Minutes to Fall",
+  "zh": "塔要倒四分钟",
+  "game": "A climbing game: a tower lies down across a canyon in four minutes, and a girl leads its last people up through it while the floors turn into walls and the walls into floors.",
+  "player": "Alone on a phone or computer, awake, a little out of breath, never frightened.",
+  "mood": "A warm evening, old timber that takes its time, a hurry with a smile, and great quiet at the end.",
+  "music": [
+    {
+      "name": "canyon",
+      "seconds": 21,
+      "what": "Calm and hopeful, somebody walking uphill at sunset. No seam.",
+      "zh": "标题、峡谷、对岸"
+    },
+    {
+      "name": "low",
+      "seconds": 23,
+      "what": "The same thought, sparse, with a lot of room for the creaking tower. No seam.",
+      "zh": "塔还不太斜"
+    },
+    {
+      "name": "steep",
+      "seconds": 30,
+      "what": "The same thought in a light hurry: everything slides, the ways change quickly. No seam.",
+      "zh": "塔很斜"
+    },
+    {
+      "name": "wind",
+      "seconds": 16,
+      "what": "Everything has gone quiet, only wind and one clear drop now and then. No seam.",
+      "zh": "最后十秒、过桥"
+    }
+  ],
+  "effects": [
+    {
+      "name": "tap",
+      "seconds": 0.2,
+      "often": "on every button",
+      "what": "A small knock on wood.",
+      "zh": "按钮"
+    },
+    {
+      "name": "move",
+      "seconds": 0.1,
+      "often": "often",
+      "what": "The mark moves on.",
+      "zh": "移动选框"
+    },
+    {
+      "name": "no",
+      "seconds": 0.3,
+      "often": "now and then",
+      "what": "Not possible. Kind.",
+      "zh": "不行"
+    },
+    {
+      "name": "step",
+      "seconds": 0.2,
+      "often": "all the time, very soft",
+      "what": "A small shoe on boards.",
+      "zh": "脚步"
+    },
+    {
+      "name": "jump",
+      "seconds": 0.35,
+      "often": "often",
+      "what": "A light hop.",
+      "zh": "跳"
+    },
+    {
+      "name": "land",
+      "seconds": 0.3,
+      "often": "often",
+      "what": "Down again.",
+      "zh": "落地"
+    },
+    {
+      "name": "climb",
+      "seconds": 0.3,
+      "often": "very often, soft",
+      "what": "A hand and a foot on wood.",
+      "zh": "爬"
+    },
+    {
+      "name": "floor",
+      "seconds": 1,
+      "often": "very often",
+      "what": "One floor higher.",
+      "zh": "上了一层"
+    },
+    {
+      "name": "open",
+      "seconds": 0.9,
+      "often": "very often",
+      "what": "A way has just become possible, tempting.",
+      "zh": "路开了"
+    },
+    {
+      "name": "warn",
+      "seconds": 0.9,
+      "often": "often",
+      "what": "A cabinet lets go: a knock, then a long sound. Watch out.",
+      "zh": "柜子要滑了"
+    },
+    {
+      "name": "slide",
+      "seconds": 0.9,
+      "often": "often",
+      "what": "A chair slides away.",
+      "zh": "椅子滑"
+    },
+    {
+      "name": "hit",
+      "seconds": 0.7,
+      "often": "now and then",
+      "what": "Knocked over, comical, not painful.",
+      "zh": "撞倒"
+    },
+    {
+      "name": "gap",
+      "seconds": 0.9,
+      "often": "now and then",
+      "what": "Slipped into a hole and holding on.",
+      "zh": "挂住了"
+    },
+    {
+      "name": "back",
+      "seconds": 0.5,
+      "often": "now and then",
+      "what": "Up again.",
+      "zh": "爬回来"
+    },
+    {
+      "name": "pull",
+      "seconds": 0.5,
+      "often": "often",
+      "what": "Taking hold of somebody.",
+      "zh": "抓住人"
+    },
+    {
+      "name": "beat",
+      "seconds": 0.5,
+      "often": "very often",
+      "what": "A good pull, exactly in time.",
+      "zh": "拉在点上"
+    },
+    {
+      "name": "got",
+      "seconds": 1.3,
+      "often": "often",
+      "what": "Somebody has got up and comes along.",
+      "zh": "接到人"
+    },
+    {
+      "name": "call",
+      "seconds": 0.7,
+      "often": "often",
+      "what": "A girl calls, no words.",
+      "zh": "喊"
+    },
+    {
+      "name": "sit",
+      "seconds": 0.7,
+      "often": "now and then",
+      "what": "Sits down with a sigh.",
+      "zh": "坐下"
+    },
+    {
+      "name": "creak",
+      "seconds": 1.3,
+      "often": "all the time, soft",
+      "what": "The old tower gives a little.",
+      "zh": "塔吱呀"
+    },
+    {
+      "name": "groan",
+      "seconds": 2,
+      "often": "all the time, soft",
+      "what": "The tower leans heavily.",
+      "zh": "塔沉沉地响"
+    },
+    {
+      "name": "top",
+      "seconds": 2,
+      "often": "now and then",
+      "what": "Out into the open air.",
+      "zh": "到顶"
+    },
+    {
+      "name": "thud",
+      "seconds": 2.8,
+      "often": "now and then",
+      "what": "The tower is laid down on the other bank, huge and gentle.",
+      "zh": "搭上对岸"
+    },
+    {
+      "name": "cross",
+      "seconds": 2.6,
+      "often": "now and then",
+      "what": "Everybody is across.",
+      "zh": "过来了"
+    },
+    {
+      "name": "word",
+      "seconds": 0.6,
+      "often": "often",
+      "what": "Somebody says a few words, no language.",
+      "zh": "说话"
+    },
+    {
+      "name": "coin",
+      "seconds": 0.6,
+      "often": "often",
+      "what": "Timber is put down.",
+      "zh": "得材料"
+    },
+    {
+      "name": "buy",
+      "seconds": 1,
+      "often": "now and then",
+      "what": "A new tool is made.",
+      "zh": "做了工具"
+    },
+    {
+      "name": "house",
+      "seconds": 2.6,
+      "often": "six times in all",
+      "what": "A house is finished and its windows light up.",
+      "zh": "亮灯"
+    },
+    {
+      "name": "fail",
+      "seconds": 2,
+      "often": "now and then",
+      "what": "Not enough this time. Light-hearted.",
+      "zh": "差一点"
+    },
+    {
+      "name": "final",
+      "seconds": 8,
+      "often": "once",
+      "what": "The last bridge. All of them stand on the other side.",
+      "zh": "结局"
+    }
+  ]
+}
