@@ -1,0 +1,128 @@
+{
+  "en": {
+    "goal": "Let neighbours on the square lend each other hats, scarves and shoes until three in a row have two things alike. They march off, and the evening counts how many.",
+    "steps": [
+      "Take somebody by the hat, the scarf or the shoes and drag to a person next to him. The two swap that one thing.",
+      "Three or more in a row or a column with two things alike form a parade and leave. All three alike, or a fourth person, is worth more.",
+      "The others move up and new people come. If they happen to match, they march as well.",
+      "Reach the first star to pass, the second for a full house. The wanted list above gives extra points.",
+      "You earn sweets. Spend them in your trunk, or for one more borrowing when you are only a few points short."
+    ],
+    "controls": [
+      {
+        "input": "Drag a hat, scarf or shoes",
+        "does": "Lend it to that neighbour"
+      },
+      {
+        "input": "Tap a person, a thing, a neighbour",
+        "does": "The same in three taps"
+      },
+      {
+        "input": "Arrow keys, Space",
+        "does": "Choose a person; then an arrow lends"
+      },
+      {
+        "input": "1, 2, 3",
+        "does": "Hat, scarf, shoes"
+      },
+      {
+        "input": "Escape",
+        "does": "Menu, or let go"
+      },
+      {
+        "input": "Gamepad: stick, A, B",
+        "does": "Choose, take, let go or menu"
+      }
+    ],
+    "tips": [
+      "Look for two people who already match, then for the third one’s missing thing.",
+      "One favour can send off two parades: 60 points on top.",
+      "Whoever sleeps wakes up when a neighbour leaves.",
+      "The gentleman with the star fits into every parade."
+    ]
+  },
+  "ja": {
+    "goal": "広場の人たちが、ぼうし、マフラー、くつを貸し借り。二つおそろいで三人ならぶと、太鼓にあわせて出発します。",
+    "steps": [
+      "ぼうし、マフラー、くつのどれかをつまんで、となりの人へ引っぱると、ふたりのその一つが入れかわります。",
+      "たてか横に三人以上、二つおそろいでならぶと行列になって出発。三つともおそろい、四人めがいると、点がふえます。",
+      "あいた所には、うしろの人がつめて、新しい人が来ます。たまたまそろえば、つづけて出発します。",
+      "一つめの星で合格、二つめの星で大入り。上の「注文」の品がそろうと、おまけの点。",
+      "あめがもらえます。衣しょう箱の服に使うか、あと少し足りないときに、もう一回借りられます。"
+    ],
+    "controls": [
+      {
+        "input": "ぼうし・マフラー・くつを引っぱる",
+        "does": "となりの人に貸す"
+      },
+      {
+        "input": "人、品物、となりの人の順にふれる",
+        "does": "同じことを三回で"
+      },
+      {
+        "input": "矢印キーとスペース",
+        "does": "人をえらぶ。つぎの矢印で貸す"
+      },
+      {
+        "input": "1、2、3",
+        "does": "ぼうし、マフラー、くつ"
+      },
+      {
+        "input": "Escape",
+        "does": "メニュー、やめる"
+      },
+      {
+        "input": "ゲームパッド：スティック、A、B",
+        "does": "えらぶ、つかむ、やめる・メニュー"
+      }
+    ],
+    "tips": [
+      "もう二つおそろいのふたりをさがし、三人めに足りないものを見ます。",
+      "一回の貸し借りで二組出発すると、さらに60点。",
+      "寝ている人は、となりのだれかが出発すると起きます。",
+      "星の紳士は、どの行列にも入れます。"
+    ]
+  },
+  "zh": {
+    "goal": "广场上的人互相借帽子、围巾和鞋。三个人挨着、有两样相同，就跟着鼓点走出去。",
+    "steps": [
+      "按住一个人的帽子、围巾或鞋，拖到他旁边的人身上，两个人就换了这一样。",
+      "横着或竖着连着三个人以上，有两样一样，就成一队走掉。三样全一样、或者有第四个人，分更多。",
+      "空出来的地方后面的人往前挪，新的人补进来。碰巧配上了，也会接着走。",
+      "到第一颗星算过关，到第二颗星是满堂彩。上面点名要的打扮，另外加分。",
+      "会挣到糖，可以给自己买衣服；差一点点没过的时候，也能用来再借一次。"
+    ],
+    "controls": [
+      {
+        "input": "拖帽子、围巾或鞋",
+        "does": "借给旁边那个人"
+      },
+      {
+        "input": "依次点人、点东西、点邻居",
+        "does": "三下做同样的事"
+      },
+      {
+        "input": "方向键和空格",
+        "does": "选人；选好后按方向键就借出去"
+      },
+      {
+        "input": "1、2、3",
+        "does": "帽子、围巾、鞋"
+      },
+      {
+        "input": "Escape",
+        "does": "菜单，或放手"
+      },
+      {
+        "input": "手柄：摇杆、A、B",
+        "does": "选、拿、放手或菜单"
+      }
+    ],
+    "tips": [
+      "先找已经有两样一样的两个人，再看第三个人差什么。",
+      "借一次走两支队伍，另加 60 分。",
+      "睡着的人，旁边有人走了就会醒。",
+      "戴星星的百搭先生，跟谁都是一队。"
+    ]
+  }
+}

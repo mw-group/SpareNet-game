@@ -1,0 +1,24 @@
+{
+  "sign-en": {
+    "from": "fredoka",
+    "to": "sign-en.ttf"
+  },
+  "sign-ja": {
+    "from": "mochiypop",
+    "to": "sign-ja.ttf"
+  },
+  "sign-zh": {
+    "from": "zcoolkuaile",
+    "to": "sign-zh.ttf"
+  },
+  "body-ja": {
+    "from": "notosansjp",
+    "to": "body-ja.ttf",
+    "weight": 600
+  },
+  "body-zh": {
+    "from": "notosanssc",
+    "to": "body-zh.ttf",
+    "weight": 600
+  }
+}

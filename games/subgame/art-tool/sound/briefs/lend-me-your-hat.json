@@ -1,0 +1,118 @@
+{
+ "title": "Lend Me Your Hat",
+ "zh": "借你帽子戴戴",
+ "game": "Clay people on a square lend each other hats, scarves and shoes; three with two things alike march off to a drum.",
+ "player": "Someone who likes small puzzles and laughs easily.",
+ "mood": "A village feast where nobody has rehearsed: proud, warm, a little crooked.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 60,
+   "what": "Before the feast: somebody tries the march once, softly, humming along.",
+   "zh": "标题和日历"
+  },
+  {
+   "name": "square",
+   "seconds": 90,
+   "what": "The square: a small round march that leaves much room, can be heard for an hour, and seems to gain a player whenever a parade leaves.",
+   "zh": "广场"
+  },
+  {
+   "name": "last",
+   "seconds": 90,
+   "what": "The last evening: the same march with everybody, happy, almost too fast.",
+   "zh": "最后一晚"
+  }
+ ],
+ "loops": [],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A finger on soft clay.",
+   "count": 2,
+   "zh": "点"
+  },
+  {
+   "name": "pop",
+   "seconds": 0.12,
+   "often": "often",
+   "what": "A hat comes off a head.",
+   "count": 3,
+   "zh": "拔起来"
+  },
+  {
+   "name": "swap",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "Two things pass each other in the air and land.",
+   "count": 3,
+   "zh": "互借"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "It does not come off: a short soft stretch.",
+   "count": 2,
+   "zh": "拔不下"
+  },
+  {
+   "name": "drum",
+   "seconds": 0.4,
+   "often": "very often",
+   "what": "The drum calls: two are alike, off you go. Rises a little with every wave.",
+   "count": 4,
+   "zh": "成队"
+  },
+  {
+   "name": "step",
+   "seconds": 0.12,
+   "often": "very often",
+   "what": "Clay feet on cobbles, one of them late.",
+   "count": 4,
+   "zh": "踏步"
+  },
+  {
+   "name": "chime",
+   "seconds": 0.6,
+   "often": "twice an evening",
+   "what": "A star is reached.",
+   "count": 2,
+   "zh": "星星"
+  },
+  {
+   "name": "cheer",
+   "seconds": 1.2,
+   "often": "now and then",
+   "what": "A few people are pleased, not a stadium.",
+   "count": 3,
+   "zh": "叫好"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.2,
+   "often": "seldom",
+   "what": "Sweets are counted out.",
+   "count": 2,
+   "zh": "糖"
+  },
+  {
+   "name": "wake",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "Somebody wakes up: huh?",
+   "count": 3,
+   "zh": "醒了"
+  },
+  {
+   "name": "paper",
+   "seconds": 0.3,
+   "often": "seldom",
+   "what": "A calendar page.",
+   "count": 2,
+   "zh": "翻页"
+  }
+ ]
+}
