@@ -156,7 +156,12 @@ export class Stage {
   button(o: { x: number; y: number; w: number; h: number; label?: string; icon?: string; iconSize?: number; note?: string; layer: number; tag: string; go: () => void; kind?: string; color?: string; off?: boolean; size?: number; focus?: () => void }): Button {
     const all: Actor[] = [this.plate(o.kind ?? 'button', o.x, o.y, o.w, o.h, o.layer)], face = all[0], ink = o.color ?? this.look.ink, room = o.w - 30 - (o.icon && o.label ? o.h * 0.7 : 0), shift = o.icon && o.label ? o.h * 0.34 : 0;
     if (o.icon) { const s = o.iconSize ?? o.h * 0.62; all.push(this.pic(o.icon, o.label ? o.x - o.w / 2 + 14 + s / 2 : o.x, o.y, o.layer + 1, { width: s, height: s })); }
-    if (o.label) all.push(this.text(o.x + shift, o.y + (o.note ? o.h * 0.15 : 1), o.label, Math.min(o.size ?? 27, room / Math.max(1, lengthOf(o.label, this.look.body(this.lang)[1]))), ink, o.layer + 1));
+    if (o.label) {
+      // A long label stands in two rows before it gets too small to read on a phone.
+      const f = this.look.body(this.lang)[1], fit = (t: string): number => Math.min(o.size ?? 27, room / Math.max(1, lengthOf(t, f))); let label = o.label, size = fit(label);
+      if (size < 25 && !o.note) label.split(' ').forEach((_, i, w) => { if (!i) return; const a = w.slice(0, i).join(' '), b = w.slice(i).join(' '), two = Math.min(fit(a), fit(b), o.h * 0.38); if (two > size) { size = two; label = a + '\n' + b; } });
+      all.push(this.text(o.x + shift, o.y + (o.note ? o.h * 0.15 : 1), label, size, ink, o.layer + 1));
+    }
     if (o.note) all.push(this.text(o.x + shift, o.y - o.h * 0.25, o.note, Math.min(24, room / Math.max(1, lengthOf(o.note, 1))), ink, o.layer + 1));
     if (o.off) for (const a of all) a.alpha = 0.5;
     const home = all.map((a) => [a.x - o.x, a.y - o.y]);
