@@ -1,5 +1,5 @@
 // The way to each other: open a room and tell its code, or type in the code of a friend's. The guest says "ready", the one
-// who opened the room chooses the hill and how hard it is, and starts.
+// who opened the room chooses the hill and starts.
 import type { Ctx } from '../../../engine/api/core';
 import { net, type NetError, type Room } from '../../../engine/api/net';
 import type { Start } from './link';
@@ -23,7 +23,7 @@ export class Lobby {
   /** The room has changed; it is drawn anew when no finger is on a button. */
   private stale: (() => void) | null = null;
   private readonly w;
-  constructor(private ctx: Ctx, private level: number, private hard: number) {
+  constructor(private ctx: Ctx, private level: number) {
     this.w = TEXT[langOf(ctx)];
     const n = net(ctx);
     if (n.room) this.seated(n.room); else if (n.invited) void this.enter(n.invited); else this.door();
@@ -92,7 +92,7 @@ export class Lobby {
   }
 
   private seated(room: Room): void {
-    const start = (): void => { const d = room.round!.data as Start; Lobby.over = room.round!.seed; this.ctx.goto('play', { mode: 'online', level: d.level, hard: d.hard } satisfies Setup); };
+    const start = (): void => { const d = room.round!.data as Start; Lobby.over = room.round!.seed; this.ctx.goto('play', { mode: 'online', level: d.level } satisfies Setup); };
     room.onStart(start);
     if (!room.round) { this.table(room); return; }
     // Who reloaded the page goes on; who comes back from the result waits until the host has closed the round.
@@ -107,25 +107,19 @@ export class Lobby {
   private table(room: Room): void {
     const { ctx, w } = this;
     let there = room.peers.length, drawn = false;
-    const tell = (): void => { if (room.me.host) room.send('choice', [this.level, this.hard]); };
+    const tell = (): void => { if (room.me.host) room.send('choice', [this.level]); };
     const draw = (): void => {
       if (!this.live || room.phase !== 'lobby' || net(ctx).room !== room) return;
-      const spot = this.p?.spot ?? -1, m = this.fresh(0), host = room.me.host, choose = (level: number, hard: number) => (): void => { this.tap(); room.send('choice', [level, hard]); };
+      const spot = this.p?.spot ?? -1, m = this.fresh(0), host = room.me.host, choose = (level: number) => (): void => { this.tap(); room.send('choice', [level]); };
       m.button(-W / 2 + 62, H / 2 - 54, 92, 70, 'side', () => this.home(), '←', 32);
       m.board(0, H / 2 - 54, 520, 74, 'plaque');
       m.text(-230, H / 2 - 53, w.code, 22, PAL.dim, 'left');
       m.text(90, H / 2 - 53, room.code.split('').join(' '), 40, PAL.gold, 'center', undefined, { font: 'number' });
       m.board(0, 4, 860, 440);
-      m.title(0, 172, w.hill.replace('#', String(this.level + 1)), 34);
-      if (host) for (const d of [-1, 1]) m.button(230 * d, 172, 92, 72, 'side', choose((this.level + d + MAPS.length) % MAPS.length, this.hard), d < 0 ? '‹' : '›', 40);
-      w.hard.forEach((name, i) => {
-        const x = (i - 1) * 210;
-        if (i === this.hard) m.board(x, 88, 204, 72, 'mark', 1);
-        const b = m.button(x, 88, 190, 60, 'side', choose(this.level, i), name, 23);
-        if (!host) { b.on = false; if (i !== this.hard) for (const a of b.parts) a.alpha = 0.5; }
-      });
+      m.title(0, 156, w.hill.replace('#', String(this.level + 1)), 36);
+      if (host) for (const d of [-1, 1]) m.button(230 * d, 156, 92, 72, 'side', choose((this.level + d + MAPS.length) % MAPS.length), d < 0 ? '‹' : '›', 40);
       for (let i = 0; i < room.max; i++) {
-        const y = -i * 84, q = room.peers.find((o) => o.seat === i);
+        const y = 48 - i * 98, q = room.peers.find((o) => o.seat === i);
         m.board(0, y, 720, 74, 'tile', 1).alpha = q ? 1 : 0.7;
         m.dot(-316, y + 1, 15, i ? '#4fa8d8' : '#e8a838', 3);
         const name = m.text(-284, y + 1, w.player.replace('#', String(i + 1)), 26, PAL.ink, 'left', undefined, { shadow: undefined });
@@ -136,14 +130,14 @@ export class Lobby {
       m.swap(null, 0, -166, others.length === 0 ? w.share : host ? (go ? w.allReady : w.someWait) : room.me.ready ? w.hostStarts : w.sayReady, 22, PAL.gold, 800);
       m.first = m.buttons.length;
       if (host) {
-        const b = m.button(0, -H / 2 + 76, 420, 90, go ? 'main' : 'side', () => { if (!go) return; this.tap(); room.start({ level: this.level, hard: this.hard } satisfies Start); }, w.begin, 36);
+        const b = m.button(0, -H / 2 + 76, 420, 90, go ? 'main' : 'side', () => { if (!go) return; this.tap(); room.start({ level: this.level } satisfies Start); }, w.begin, 36);
         if (!go) for (const a of b.parts) a.alpha = 0.55;
       } else m.button(0, -H / 2 + 76, 420, 90, room.me.ready ? 'side' : 'main', () => { this.tap(); room.ready(!room.me.ready); }, room.me.ready ? w.notReady : w.ready, 32);
       if (drawn) m.resume(spot);
       drawn = true;
     };
     const again = (): void => { this.stale = draw; };
-    room.on('choice', (d) => { [this.level, this.hard] = d as [number, number]; again(); });
+    room.on('choice', (d) => { [this.level] = d as [number]; again(); });
     room.onPeers(() => {
       // Who comes later has not heard what was chosen before.
       if (room.peers.length > there) { hear(ctx, 'star', { volume: 0.5 }); tell(); }

@@ -24,7 +24,6 @@ let lobby: Lobby | null = null;
 let show: { game: Game; view: View; credit: number; wait: number } | null = null;
 /** An invitation is followed once; who then goes home stays there. */
 let asked = false;
-let hard = -1;
 
 function menuStep(ctx: Ctx, dt: number): void {
   if (show) {
@@ -61,7 +60,7 @@ export default defineGame({
       controls: 'none',
       enter(ctx: Ctx) {
         if (net(ctx).invited && !asked) { asked = true; ctx.goto('online'); return; }
-        const lang = langOf(ctx), w = TEXT[lang], fire = dress(ctx), game = newGame({ mode: 'one', level: 0, hard: 0 }, ctx.random.int(1, 9999));
+        const lang = langOf(ctx), w = TEXT[lang], fire = dress(ctx), game = newGame({ mode: 'one', level: 0 }, ctx.random.int(1, 9999), 0);
         game.order({ do: 'build', pad: 0, device: 'wheel' }); game.order({ do: 'call' });
         show = { game, view: new View(ctx, game, 0, fire), credit: 0, wait: 3 };
         ctx.audio.music('calm', { volume: 0.5 });
@@ -81,21 +80,14 @@ export default defineGame({
       controls: 'none',
       enter(ctx: Ctx, data) {
         const w = TEXT[langOf(ctx)], saved = loadSaved(ctx), mode = (data as Setup | undefined)?.mode === 'two' ? 'two' : 'one';
-        // Beginners start on easy.
-        if (hard < 0) hard = ctx.save.get('ricewarden.hard', 0);
         dress(ctx); ground(ctx);
         ctx.audio.music('calm', { volume: 0.45 });
         const m = (menu = new Panel(ctx));
         m.button(-W / 2 + 62, H / 2 - 54, 92, 70, 'side', () => { hear(ctx, 'tap'); ctx.goto('title', 'home'); }, '←', 32);
-        m.board(-250, H / 2 - 54, 460, 70, 'plaque'); m.title(-250, H / 2 - 53, w.hills, 34);
-        w.hard.forEach((name, i) => {
-          const x = 130 + i * 178;
-          if (i === hard) m.board(x, H / 2 - 54, 180, 80, 'mark', 1);
-          m.button(x, H / 2 - 54, 166, 66, 'side', () => { hear(ctx, 'tap'); hard = i; ctx.save.set('ricewarden.hard', i); ctx.goto('hills', { mode }); }, name, 24);
-        });
+        m.board(0, H / 2 - 54, 460, 70, 'plaque'); m.title(0, H / 2 - 53, w.hills, 34);
         MAPS.forEach((_, i) => {
-          const x = ((i % 5) - 2) * 236, y = 176 - Math.floor(i / 5) * 190, open = i === 0 || starsOf(saved, i - 1) > 0, got = saved.stars[hard][i] ?? 0;
-          const b = m.button(x, y, 212, 164, 'tile', () => { hear(ctx, open ? 'tap' : 'no', { volume: 0.6 }); if (open) ctx.goto('play', { mode, level: i, hard } satisfies Setup); });
+          const x = ((i % 5) - 2) * 236, y = 176 - Math.floor(i / 5) * 190, open = i === 0 || starsOf(saved, i - 1) > 0, got = starsOf(saved, i);
+          const b = m.button(x, y, 212, 164, 'tile', () => { hear(ctx, open ? 'tap' : 'no', { volume: 0.6 }); if (open) ctx.goto('play', { mode, level: i } satisfies Setup); });
           b.parts.push(m.text(x, y + 26, String(i + 1), 58, open ? PAL.ink : '#9a8f78', 'center', undefined, { font: 'number', shadow: undefined }));
           for (let k = 0; k < 3; k++) { const s = m.star(x + (k - 1) * 46, y - 44, 18, k < got); if (!open) s.alpha = 0.1; b.parts.push(s); }
           if (!open) b.parts[0].alpha = 0.7;
@@ -107,14 +99,14 @@ export default defineGame({
     },
     online: {
       controls: 'none',
-      enter(ctx: Ctx, data) { dress(ctx); ground(ctx); ctx.audio.music('calm', { volume: 0.45 }); const s = data as Setup | undefined; lobby = new Lobby(ctx, s?.level ?? 0, s?.hard ?? 1); },
+      enter(ctx: Ctx, data) { dress(ctx); ground(ctx); ctx.audio.music('calm', { volume: 0.45 }); const s = data as Setup | undefined; lobby = new Lobby(ctx, s?.level ?? 0); },
       update(_, dt) { lobby?.update(dt); },
       leave() { lobby?.leave(); lobby = null; },
     },
     play: {
       controls: 'none',
       async enter(ctx: Ctx, data) {
-        const s = (data as Setup | undefined) ?? { mode: 'one', level: 0, hard: 1 }, room = s.mode === 'online' ? net(ctx).room : null;
+        const s = (data as Setup | undefined) ?? { mode: 'one', level: 0 }, room = s.mode === 'online' ? net(ctx).room : null;
         if (s.mode === 'online' && !room?.round) { ctx.goto('online'); return; }
         // After a reload the messages of the round come again at once, so who listens to them must be there before the pictures.
         const game = newGame(s, room?.round?.seed ?? ctx.random.int(1, 9999)), link = room ? new Link(room, game) : null;

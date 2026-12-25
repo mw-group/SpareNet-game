@@ -1,7 +1,7 @@
 import type { Words } from './words';
 export const ZH: Words = {
   title: '梯田看水人', subtitle: '水往低处流，虫往高处爬', start: '去看水', two: '同一台设备 2 人', online: '联网 2 人', rank: '排行榜', back: '返回',
-  hills: '选择梯田', hill: '第 # 片梯田', hard: ['轻松', '普通', '困难'], wave: '第 # 批，共 @ 批', last: '最后一批', begin: '开始', call: '下一批 #', calm: '守住了，喘口气',
+  hills: '选择梯田', hill: '第 # 片梯田', wave: '第 # 批，共 @ 批', last: '最后一批', begin: '开始', call: '下一批 #', calm: '守住了，喘口气',
   pause: '歇一会儿', resume: '继续', retry: '再守一次', next: '下一片梯田', home: '选择梯田', won: '丰收了！', lost: '稻子没保住', lostWhy: '稻子只剩不到三分之一。', kept: '保住的稻子', washed: '冲走 # 只，赶走 @ 只', end: '所有梯田都守住了！',
   build: '造', better: '升级', sell: '拆掉', top: '已经最好', poor: '米不够', twoHint: '两个人都能开闸、造东西，米一起用|1 号：WASD 和空格，2 号：方向键和回车|每人一个手柄：左摇杆和 A',
   devices: { wheel: ['水车', '水越急转得越快，把水泼到虫子身上'], knocker: ['惊虫竹筒', '接满水就敲一下，附近的虫子全吓呆'], ducks: ['鸭棚', '有水的地方鸭子才下去，最爱吃螺'], lamp: ['水盆灯', '把飞蛾引到水盆里，盆里得有水'], pump: ['竹水炮', '先存水再喷，能打动硬壳虫'] },

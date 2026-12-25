@@ -12,13 +12,15 @@ import { hear } from './sounds';
 import { View } from './view';
 import { TEXT, langOf, pick, type Words } from './words';
 
-export interface Setup { mode: 'one' | 'two' | 'online'; level: number; hard: number }
-/** Best stars and best share of rice of every hill, for each hardness. */
+export interface Setup { mode: 'one' | 'two' | 'online'; level: number }
+/** Everybody plays this hardness; the others are for check-hills.mjs. */
+export const HARD = 1;
+/** Best stars and best share of rice of every hill, for each hardness: older saves hold three. */
 export interface Saved { stars: number[][]; rice: number[][] }
 export const loadSaved = (ctx: Ctx): Saved => ctx.save.get<Saved>('ricewarden.done', { stars: [[], [], []], rice: [[], [], []] });
 export const starsOf = (s: Saved, level: number): number => Math.max(0, ...s.stars.map((l) => l[level] ?? 0));
 /** Two people face a third more insects than one. */
-export const newGame = (s: Setup, seed: number): Game => new Game(MAPS[s.level], s.hard, s.mode === 'one' ? 1 : 1.35, seed);
+export const newGame = (s: Setup, seed: number, hard = HARD): Game => new Game(MAPS[s.level], hard, s.mode === 'one' ? 1 : 1.35, seed);
 
 /** One of up to two wardens at this device: a frame that walks over gates and stones, and the menu they have open. */
 interface Hand { field: Panel; menu: Panel | null; pad: number; disc: Actor | null; chosen: Device | null }
@@ -187,7 +189,7 @@ export class Play {
 
   /** The first hill is learned in three steps: one gate, then the gates of the fields, then the stones. */
   private lesson(): void {
-    const { game, view } = this, first = this.setup.level === 0 && this.setup.mode === 'one' && this.setup.hard < 2;
+    const { game, view } = this, first = this.setup.level === 0 && this.setup.mode === 'one';
     const now = !first ? 3 : game.wave < 0 ? 1 : game.wave === 0 && game.rest < 0 ? 1 : game.wave === 0 || (game.wave === 1 && game.rest < 0) ? 2 : 3;
     if (now === this.learned) return;
     this.learned = now;
@@ -318,7 +320,7 @@ export class Play {
     this.plate.visible = false; if (this.note) this.note.visible = false;
     if (won && setup.mode === 'one') {
       const s = loadSaved(ctx), better = (l: number[], v: number): void => { l[setup.level] = Math.max(l[setup.level] ?? 0, v); };
-      better(s.stars[setup.hard], stars); better(s.rice[setup.hard], kept);
+      better(s.stars[HARD], stars); better(s.rice[HARD], kept);
       ctx.save.set('ricewarden.done', s);
       // The ranking counts all stars, the harder ones more.
       ctx.platform.rank.submit(s.stars.reduce((a, l, i) => a + l.reduce((b, n) => b + (n ?? 0), 0) * (i + 1), 0));

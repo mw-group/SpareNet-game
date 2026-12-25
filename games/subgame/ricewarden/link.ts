@@ -6,7 +6,7 @@ import type { Room } from '../../../engine/api/net';
 import type { Game, Order } from './rules';
 
 /** What the host decides at the start. */
-export interface Start { level: number; hard: number }
+export interface Start { level: number }
 const EVERY = 0.15; // seconds between two announcements
 const AHEAD = 3; // steps announced each time: as many as pass meanwhile
 

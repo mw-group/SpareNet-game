@@ -1,7 +1,7 @@
 import type { Words } from './words';
 export const EN: Words = {
   title: 'Ricewarden', subtitle: 'Water runs down, insects climb up', start: 'To the terraces', two: 'Two, one device', online: 'Two online', rank: 'Ranking', back: 'Back',
-  hills: 'Choose a hillside', hill: 'Hillside #', hard: ['Easy', 'Normal', 'Hard'], wave: 'Wave # of @', last: 'Last wave', begin: 'Begin', call: 'Next wave #', calm: 'They are gone. Take a breath',
+  hills: 'Choose a hillside', hill: 'Hillside #', wave: 'Wave # of @', last: 'Last wave', begin: 'Begin', call: 'Next wave #', calm: 'They are gone. Take a breath',
   pause: 'Paused', resume: 'Resume', retry: 'Try again', next: 'Next hillside', home: 'All hillsides', won: 'A good harvest!', lost: 'The rice is lost', lostWhy: 'Less than a third of the rice is left.', kept: 'Rice kept', washed: '# washed away, @ driven off', end: 'Every hillside is safe!',
   build: 'Build', better: 'Improve', sell: 'Remove', top: 'Best there is', poor: 'Not enough rice', twoHint: 'Both of you open gates and build. The rice is shared|No. 1: WASD and Space. No. 2: arrows and Enter|One gamepad each: left stick and A',
   devices: { wheel: ['Water wheel', 'Splashes insects, faster in fast water'], knocker: ['Bamboo knocker', 'Fills up, then knocks: insects near it freeze'], ducks: ['Duck house', 'Ducks swim only where there is water. They love snails'], lamp: ['Basin lamp', 'Draws moths into its basin, if there is water in it'], pump: ['Bamboo squirt', 'Saves water, then shoots. Hard shells feel it'] },

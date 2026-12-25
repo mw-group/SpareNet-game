@@ -12,7 +12,7 @@ export function pick(ctx: Ctx, text: string): string { const all = text.split('|
 
 export interface Words {
   title: string; subtitle: string; start: string; two: string; online: string; rank: string; back: string;
-  hills: string; hill: string; hard: [string, string, string]; wave: string; last: string; begin: string; call: string; calm: string;
+  hills: string; hill: string; wave: string; last: string; begin: string; call: string; calm: string;
   pause: string; resume: string; retry: string; next: string; home: string; won: string; lost: string; lostWhy: string; kept: string; washed: string; end: string;
   build: string; better: string; sell: string; top: string; poor: string; twoHint: string;
   devices: Record<Device, [name: string, does: string]>;
