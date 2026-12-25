@@ -15,30 +15,30 @@
    "name": "front",
    "file": "assets/front.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "Wide opening picture: three great pointed windows with pale blue sky and an amber sun over a cobalt sea in a violet glass wall; before them a long table of amber glass right across the middle, seven small round-headed pirates of different hats behind it, three with a hand up. The lower half is the table front and dark blue glass, calm, room for a title and buttons. Fills the picture.",
+   "prompt": "Wide opening picture: three great pointed windows with pale blue sky and an amber sun over a cobalt sea in a violet glass wall; before them a long table of amber glass right across the middle, seven small round-headed pirates of different hats behind it, three with a hand up. The lower half is the table front and dark blue glass, calm, room for a title and buttons. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "transparent": false
   },
   {
    "name": "cabin-0",
    "file": "assets/cabin-0.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "The cabin of a ship seen from the side, no people: three great pointed windows with thin amber frames in a dark violet glass wall, behind them morning: pale amber sky, green and blue sea at the foot. Right across the picture, from 55 to 78 percent of the height, the front of a long table of brown amber glass with a thin gold edge on top; under it dark blue glass, very calm. Fills the picture.",
+   "prompt": "The cabin of a ship seen from the side, no people: three great pointed windows with thin amber frames in a dark violet glass wall, behind them morning: pale amber sky, green and blue sea at the foot. Right across the picture, from 55 to 78 percent of the height, the front of a long table of brown amber glass with a thin gold edge on top; under it dark blue glass, very calm. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "transparent": false
   },
   {
    "name": "cabin-1",
    "file": "assets/cabin-1.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "The same cabin, only the light behind the windows changed: noon: pale blue sky, amber sun, blue sea. Fills the picture.",
+   "prompt": "The same cabin, only the light behind the windows changed: noon: pale blue sky, amber sun, blue sea. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "ref": "cabin-0",
    "refUse": "same",
    "transparent": false
@@ -47,10 +47,10 @@
    "name": "cabin-2",
    "file": "assets/cabin-2.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "The same cabin, only the light behind the windows changed: evening: pale ruby sky, low ruby sun, violet and blue sea. Fills the picture.",
+   "prompt": "The same cabin, only the light behind the windows changed: evening: pale ruby sky, low ruby sun, violet and blue sea. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "ref": "cabin-0",
    "refUse": "same",
    "transparent": false
@@ -59,10 +59,10 @@
    "name": "cabin-3",
    "file": "assets/cabin-3.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "The same cabin, only the light behind the windows changed: night: pale violet and blue sky, a milk white moon, dark blue sea. Fills the picture.",
+   "prompt": "The same cabin, only the light behind the windows changed: night: pale violet and blue sky, a milk white moon, dark blue sea. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "ref": "cabin-0",
    "refUse": "same",
    "transparent": false
@@ -71,30 +71,30 @@
    "name": "page",
    "file": "assets/page.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "An even field of dark blue glass panes with a violet one here and there. Nothing else, calm. Fills the picture.",
+   "prompt": "An even field of dark blue glass panes with a violet one here and there. Nothing else, calm. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "transparent": false
   },
   {
    "name": "shore",
    "file": "assets/shore.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "Land in sight: pale blue sky, an amber evening light and round emerald hills on the right, a small ship with a milk white sail and a ruby hull at anchor left of the middle, the lower half cobalt sea, calm. No people. Fills the picture.",
+   "prompt": "Land in sight: pale blue sky, an amber evening light and round emerald hills on the right, a small ship with a milk white sail and a ruby hull at anchor left of the middle, the lower half cobalt sea, calm. No people. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "transparent": false
   },
   {
    "name": "bunk",
    "file": "assets/bunk.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "The sleeping deck at night: dark blue glass wall, in the middle of the upper half one big round window with a milk white moon over the sea, a small amber lamp hanging beside it. The lower half dark and calm. No people. Fills the picture.",
+   "prompt": "The sleeping deck at night: dark blue glass wall, in the middle of the upper half one big round window with a milk white moon over the sea, a small amber lamp hanging beside it. The lower half dark and calm. No people. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "transparent": false
   },
   {
@@ -1821,20 +1821,20 @@
    "name": "cloth-0",
    "file": "assets/cloth-0.png",
    "size": [
-    1280,
+    1720,
     46
    ],
-   "prompt": "A long narrow table cloth hanging over the edge of a table, zigzag lower edge, panes of cobalt blue glass. Lies right across. Only this one thing, cut out, transparent background, nothing else.",
+   "prompt": "A long narrow table cloth hanging over the edge of a table, zigzag lower edge, panes of cobalt blue glass. Lies right across. Only this one thing, cut out, transparent background, nothing else. The cloth goes on evenly over the whole width.",
    "transparent": true
   },
   {
    "name": "cloth-1",
    "file": "assets/cloth-1.png",
    "size": [
-    1280,
+    1720,
     46
    ],
-   "prompt": "The same table cloth in emerald glass. Lies right across. Only this one thing, cut out, transparent background, nothing else.",
+   "prompt": "The same table cloth in emerald glass. Lies right across. Only this one thing, cut out, transparent background, nothing else. The cloth goes on evenly over the whole width.",
    "ref": "cloth-0",
    "refUse": "same",
    "transparent": true
@@ -1843,10 +1843,10 @@
    "name": "cloth-2",
    "file": "assets/cloth-2.png",
    "size": [
-    1280,
+    1720,
     46
    ],
-   "prompt": "The same table cloth in ruby glass. Lies right across. Only this one thing, cut out, transparent background, nothing else.",
+   "prompt": "The same table cloth in ruby glass. Lies right across. Only this one thing, cut out, transparent background, nothing else. The cloth goes on evenly over the whole width.",
    "ref": "cloth-0",
    "refUse": "same",
    "transparent": true
@@ -1855,10 +1855,10 @@
    "name": "cloth-3",
    "file": "assets/cloth-3.png",
    "size": [
-    1280,
+    1720,
     46
    ],
-   "prompt": "The same table cloth in violet glass. Lies right across. Only this one thing, cut out, transparent background, nothing else.",
+   "prompt": "The same table cloth in violet glass. Lies right across. Only this one thing, cut out, transparent background, nothing else. The cloth goes on evenly over the whole width.",
    "ref": "cloth-0",
    "refUse": "same",
    "transparent": true

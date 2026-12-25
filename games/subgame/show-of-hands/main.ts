@@ -17,7 +17,7 @@ import { bunk, chart, end, shore, title } from './sheets';
 import { MUSIC, SOUNDS } from './sounds';
 
 export default defineGame({
-  screen: { width: 1280, height: 720, orientation: 'landscape' },
+  screen: { width: 1280, height: 720, orientation: 'landscape', fill: true },
   assets: {
     images: IMAGES, sounds: SOUNDS, music: MUSIC,
     fonts: { sign: { en: 'sign.ttf', ja: 'sign-ja.ttf', zh: 'sign-zh.ttf' }, body: { en: 'body-en.ttf', ja: 'body-ja.ttf', zh: 'body.ttf' } },

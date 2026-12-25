@@ -6,7 +6,7 @@ import type { Hat, Thing } from './rules';
 export const C = { lead: '#17131e', ruby: '#d0263c', blue: '#2456c4', green: '#1f9a63', amber: '#f3ad22', violet: '#7a3fb0', milk: '#fbf1d8' };
 /** Files that take the place of a painted picture: name → path under assets/. */
 export const IMAGES: Record<string, string> = {};
-export interface Art { w: number; h: number; k?: number; draw: (s: Pic) => void }
+export interface Art { w: number; h: number; k?: number; draw: (s: Pic) => void; /** How much the picture is carried on beyond its size: at each side, above, below. */ grow?: [number, number, number] }
 export const STYLE = {
   ink: C.lead, dim: '#17131eb8', ring: C.amber, digits: false, least: 25, broad: 1.22,
   buttons: {
@@ -122,3 +122,6 @@ export function plate(kind: string, w: number, h: number): Art {
   // Lead round everything; buttons have small coloured corner panes, sheets a border of panes
   return { w, h, k: big ? 1.25 : w > 700 ? 1.5 : 2, draw: (s) => { if (kind === 'round') { g(s, circle(0, 0, Math.min(W, H) / 2 - 1), C.milk, 3); return; } if (kind === 'tag') { s.fill(box(0, 0, w - 2, h - 2, r), C.lead, 0.92); return; } const b = box(0, 0, W, H, r); s.fill(grow(b, 3), C.lead); if (kind === 'sheet') { s.fill(b, glass((x, y) => (hh(Math.round(x / 31), Math.round(y / 31)) > 0.5 ? C.ruby : hh(Math.round(x / 29) + 3, Math.round(y / 31)) > 0.5 ? C.blue : C.amber), 30, 5, 1.6)); s.fill(box(0, 0, W - 40, H - 40, 6), C.lead); s.fill(box(0, 0, W - 46, H - 46, 5), pane(C.milk)); return; } s.fill(b, pane(face)); if (kind === 'main' || kind === 'blue' || kind === 'quiet') { const c = kind === 'quiet' ? C.amber : C.amber; for (const [a, d] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const t = both(b, poly([[a * (W / 2 + 4), d * (H / 2 + 4)], [a * (W / 2 - 24), d * (H / 2 + 4)], [a * (W / 2 + 4), d * (H / 2 - 24)]])); s.fill(grow(t, 2), C.lead); s.fill(t, pane(c)); } s.fill(ringed(b, 1.4), C.lead); } } };
 }
+// A screen wider or taller than the design sees more: the edge of these goes on as its own mirror image
+for (const n in ART) { if (n.startsWith('cabin-')) ART[n].grow = [220, 120, 120]; if (n.startsWith('cloth-')) ART[n].grow = [220, 0, 0]; }
+for (const n of ['front', 'page', 'shore', 'bunk']) ART[n].grow = [220, 120, 120];
