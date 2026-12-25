@@ -13,7 +13,7 @@ function breath(ctx: Ctx, s: Stage, x: number, y: number, z: number, layer: numb
 
 export function titleScene(ctx: Ctx): void {
   const { s, k, t } = maker(ctx, 'title'), on = started(ctx) && (k.day > 0 || !!k.now?.moves.length), day = Math.min(30, k.day + 1); clear(ctx, 'title'); s.pic('title', 0, 0, 0); breath(ctx, s, 0, -230, 1.7, 1); ctx.audio.loop('wind', { volume: 0.06 });
-  s.print(0, 520, t('title'), s.lang === 0 ? 66 : 98, CREAM, 6, 640, INK); s.plate('chip', 0, 426, 660, 92, 5); s.text(0, 426, t('intro'), 27, CREAM, 6, { width: 630, max: 2 }); const last = k.day >= 30;
+  s.print(0, 580, t('title'), s.lang === 0 ? 66 : 90, CREAM, 6, 640, INK); s.plate('chip', 0, 498, 660, 76, 5); s.text(0, 498, t('intro'), 27, CREAM, 6, { width: 630, max: 2 }); const last = k.day >= 30;
   s.button(0, -494, 460, 112, on ? (last ? t('days') : t('on', day)) : t('start'), 6, 'start', () => ctx.goto(last ? (k.ended ? 'days' : 'end') : 'town', last ? undefined : k.day), { look: 'primary', first: true, size: 44 }); if (on && !last) s.button(0, -592, 340, 78, t('days'), 6, 'days', () => ctx.goto('days'), { icon: 'i-days', size: 30 });
   const flakes = Array.from({ length: 40 }, (_v, i) => { const a = s.pic('flake', ((i * 223) % 980) - 490, ((i * 331) % 1700) - 850, 4, 0.5 + (i % 4) * 0.2); a.alpha = 0.85; return a; }); ctx.world.spawn({ x: 0, y: 0, update: (_a, dt) => flakes.forEach((a, i) => { a.y -= dt * (34 + (i % 5) * 9); a.x += Math.sin(ctx.time.now * 0.5 + i) * dt * 14; if (a.y < -850) a.y += 1700; }) });
 }
