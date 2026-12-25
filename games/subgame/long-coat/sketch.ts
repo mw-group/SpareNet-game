@@ -101,7 +101,7 @@ const grain = (x: number, y: number): number => { const u = Math.floor(x), v = M
 
 // ───────── Paper, pencil, years ─────────
 
-export const PAPERWHITE = '#fbf5e6', GRAPHITE = '#4b4642';
+export const PAPERWHITE = '#fbf5e6', GRAPHITE = '#2f2a28';
 let years = 1;
 /** How much colour there is: early years are nearly without, today has all of it. */
 export const inYear = (y: number | null): void => { years = y === null ? 1 : Math.max(0.1, Math.min(1, ((y - 1922) / 78) ** 1.15)); };
@@ -173,11 +173,11 @@ export class Pic {
     return this;
   }
   /** A pencil line round a shape: uneven pressure, the grain of the paper in it. */
-  lead(s: Shape, w = 0.95, color = GRAPHITE, inside?: Shape): this {
+  lead(s: Shape, w = 1.25, color = GRAPHITE, inside?: Shape): this {
     const c = rgb(color), r = ringed(s, w + 1.4);
     this.blocks(r, 1, 1e8, (x, y, i) => {
       const d = Math.abs(s.d(x, y) + (soft(x * 0.05, y * 0.05 + 40) - 0.5) * 1.7) - w * (0.65 + 0.7 * soft(x * 0.03 + 70, y * 0.03)); let a = Math.min(1, Math.max(0, 0.5 - d * this.k)); if (inside) a *= Math.min(1, Math.max(0, 0.5 - inside.d(x, y) * this.k)); if (a <= 0) return;
-      this.put(i, c[0], c[1], c[2], a * (0.5 + 0.5 * grain(x * this.k, y * this.k)));
+      this.put(i, c[0], c[1], c[2], a * (0.68 + 0.32 * grain(x * this.k, y * this.k)));
     });
     return this;
   }
