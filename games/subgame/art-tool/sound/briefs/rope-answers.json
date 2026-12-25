@@ -1,0 +1,197 @@
+{
+ "title": "The Rope Answers",
+ "game": "Somebody goes down into an old salt mine with one rope. A tug on the rope is answered from above. Sometimes the answer comes too early.",
+ "player": "Walks from room to room, tugs, counts the seconds until the answer comes, feels whose hand it is, shakes off the wrong hand, brings back a name plate.",
+ "mood": "Snow night, deep mine, very much silence. The fear is in counting, not in noise: nothing jumps out, no screams, no loud blows. Above there are kind people and a warm hut.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 60,
+   "what": "Title: snow at night over an old well, lonely and a little warm. Loops, must join without a seam.",
+   "zh": "标题"
+  },
+  {
+   "name": "well",
+   "seconds": 60,
+   "what": "At the well, shop and shelf: people wait together, calm. Loops, must join without a seam.",
+   "zh": "井口"
+  },
+  {
+   "name": "end",
+   "seconds": 70,
+   "what": "The end: twelve years are over, sad and light at once. Loops, must join without a seam.",
+   "zh": "结局"
+  }
+ ],
+ "effects": [
+  {
+   "name": "pull",
+   "seconds": 0.35,
+   "often": "every second",
+   "what": "The answer comes through the rope: one dull tug, felt more than heard. Must bear being played slower, faster, softer and harder: three people have three hands.",
+   "zh": "绳子回了一下"
+  },
+  {
+   "name": "tugme",
+   "seconds": 0.3,
+   "often": "every second",
+   "what": "The player tugs at the rope: cloth and hemp, dry.",
+   "zh": "自己拉一下"
+  },
+  {
+   "name": "drip",
+   "seconds": 0.4,
+   "often": "twice a second",
+   "what": "A drop falls somewhere in a big cave. When it stops, something is there.",
+   "zh": "滴水"
+  },
+  {
+   "name": "step",
+   "seconds": 0.25,
+   "often": "twice a second",
+   "what": "A step on salt and snow-like grains.",
+   "count": 3,
+   "zh": "脚步"
+  },
+  {
+   "name": "salt",
+   "seconds": 0.3,
+   "often": "every few seconds",
+   "what": "A small sack of salt is picked up or put down.",
+   "zh": "捡盐晶"
+  },
+  {
+   "name": "hammer",
+   "seconds": 0.5,
+   "often": "every minute",
+   "what": "A spike is driven into rock, two dry blows.",
+   "zh": "打岩钉"
+  },
+  {
+   "name": "bell",
+   "seconds": 0.8,
+   "often": "every few minutes",
+   "what": "A small copper bell far along the rope.",
+   "zh": "铜铃"
+  },
+  {
+   "name": "gust",
+   "seconds": 1.6,
+   "often": "every minute",
+   "what": "Cold wind comes down the shaft, the lamp bends.",
+   "zh": "井口起风"
+  },
+  {
+   "name": "fall",
+   "seconds": 0.8,
+   "often": "every few minutes",
+   "what": "Some stones fall not far away.",
+   "zh": "掉石头"
+  },
+  {
+   "name": "cart",
+   "seconds": 1.5,
+   "often": "every few minutes",
+   "what": "A mine cart rolls on rails.",
+   "zh": "推矿车"
+  },
+  {
+   "name": "splash",
+   "seconds": 0.7,
+   "often": "every few minutes",
+   "what": "A foot next to the path, into the salt pool.",
+   "zh": "踩进水里"
+  },
+  {
+   "name": "cloth",
+   "seconds": 0.5,
+   "often": "every minute",
+   "what": "The rope is tied around the belt.",
+   "zh": "系绳子"
+  },
+  {
+   "name": "haul",
+   "seconds": 1.2,
+   "often": "once a dive",
+   "what": "The rope gets tight and pulls, slow and strong.",
+   "zh": "往上收"
+  },
+  {
+   "name": "free",
+   "seconds": 0.5,
+   "often": "every minute",
+   "what": "The foreign hand lets go, the rope springs back.",
+   "zh": "它松手了"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.4,
+   "often": "every minute",
+   "what": "That was the wrong hand: a deep soft sound from below, never loud.",
+   "zh": "上当了"
+  },
+  {
+   "name": "dim",
+   "seconds": 0.8,
+   "often": "once a dive",
+   "what": "The lamp becomes small.",
+   "zh": "灯暗了"
+  },
+  {
+   "name": "out",
+   "seconds": 1.2,
+   "often": "once a dive",
+   "what": "The lamp goes out.",
+   "zh": "灯灭了"
+  },
+  {
+   "name": "found",
+   "seconds": 1.4,
+   "often": "once a dive",
+   "what": "A name plate after twelve years in the dark.",
+   "zh": "找到名牌"
+  },
+  {
+   "name": "glad",
+   "seconds": 1.2,
+   "often": "once a dive",
+   "what": "Up in the air, everybody is there.",
+   "zh": "上来了"
+  },
+  {
+   "name": "air",
+   "seconds": 10,
+   "often": "always",
+   "what": "Air of a big mine, very low and soft. Loops, must join without a seam.",
+   "zh": "井里的风"
+  },
+  {
+   "name": "air2",
+   "seconds": 10,
+   "often": "always from the seventh dive",
+   "what": "Deeper air, as if water moved far below. Loops, must join without a seam.",
+   "zh": "深处"
+  },
+  {
+   "name": "page",
+   "seconds": 0.4,
+   "often": "every minute",
+   "what": "A page or a card.",
+   "zh": "翻页"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "every second",
+   "what": "A light tap on wood.",
+   "zh": "点一下"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "every minute",
+   "what": "Not possible: a soft dull knock.",
+   "zh": "不行"
+  }
+ ]
+}

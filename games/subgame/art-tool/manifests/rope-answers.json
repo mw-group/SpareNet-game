@@ -1,0 +1,1353 @@
+{
+ "style": "Snow night silhouettes: flat shapes without outline, seven layers of mist from deep indigo to milk white, soft snow light, a little grain. The only strong colour is the red of the rope. Quiet and wide, never ugly. No blood, no faces that frighten. No writing, no letters or digits.",
+ "items": [
+  {
+   "name": "d_s0",
+   "file": "assets/art/d_s0.png",
+   "size": [
+    260,
+    340
+   ],
+   "prompt": "The same diver walks to the right, left foot in front.",
+   "ref": "d_st",
+   "refUse": "same"
+  },
+  {
+   "name": "d_s1",
+   "file": "assets/art/d_s1.png",
+   "size": [
+    260,
+    340
+   ],
+   "prompt": "The same diver walks to the right, right foot in front.",
+   "ref": "d_st",
+   "refUse": "same"
+  },
+  {
+   "name": "d_st",
+   "file": "assets/art/d_st.png",
+   "size": [
+    260,
+    340
+   ],
+   "prompt": "The diver: dark indigo figure of a person in a miner coat, helmet, small lamp in the hand, red belt of rope, seen from the side, looks to the right, feet at the bottom edge."
+  },
+  {
+   "name": "d_b0",
+   "file": "assets/art/d_b0.png",
+   "size": [
+    260,
+    340
+   ],
+   "prompt": "The same diver walks away from us, left foot in front.",
+   "ref": "d_st",
+   "refUse": "same"
+  },
+  {
+   "name": "d_b1",
+   "file": "assets/art/d_b1.png",
+   "size": [
+    260,
+    340
+   ],
+   "prompt": "The same diver walks away from us, right foot in front.",
+   "ref": "d_st",
+   "refUse": "same"
+  },
+  {
+   "name": "d_tug",
+   "file": "assets/art/d_tug.png",
+   "size": [
+    260,
+    340
+   ],
+   "prompt": "The same diver both hands on the red rope, leans back and tugs.",
+   "ref": "d_st",
+   "refUse": "same"
+  },
+  {
+   "name": "d_kneel",
+   "file": "assets/art/d_kneel.png",
+   "size": [
+    260,
+    340
+   ],
+   "prompt": "The same diver kneels and works with both hands on the ground.",
+   "ref": "d_st",
+   "refUse": "same"
+  },
+  {
+   "name": "p_he",
+   "file": "assets/art/p_he.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "Round portrait in blue tones, pale rim: old man, white beard, black fur cap, heavy coat, calm."
+  },
+  {
+   "name": "p_qing",
+   "file": "assets/art/p_qing.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "Round portrait in blue tones, pale rim: young woman with a side pony tail, open curious face, scarf.",
+   "ref": "p_he",
+   "refUse": "part"
+  },
+  {
+   "name": "p_sao",
+   "file": "assets/art/p_sao.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "Round portrait in blue tones, pale rim: middle aged woman, hair in a high knot, thick shawl, warm face.",
+   "ref": "p_he",
+   "refUse": "part"
+  },
+  {
+   "name": "p_knock",
+   "file": "assets/art/p_knock.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "Round portrait in blue tones, pale rim: broad man who knocks on wood before every tug, cap to the side.",
+   "ref": "p_he",
+   "refUse": "part"
+  },
+  {
+   "name": "p_twins",
+   "file": "assets/art/p_twins.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "Round portrait in blue tones, pale rim: two almost equal brothers, one half behind the other.",
+   "ref": "p_he",
+   "refUse": "part"
+  },
+  {
+   "name": "p_left",
+   "file": "assets/art/p_left.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "Round portrait in blue tones, pale rim: thin man with the lamp in his left hand.",
+   "ref": "p_he",
+   "refUse": "part"
+  },
+  {
+   "name": "p_new",
+   "file": "assets/art/p_new.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "Round portrait in blue tones, pale rim: very young boy, helmet too big.",
+   "ref": "p_he",
+   "refUse": "part"
+  },
+  {
+   "name": "p_sleepy",
+   "file": "assets/art/p_sleepy.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "Round portrait in blue tones, pale rim: round man with half closed eyes.",
+   "ref": "p_he",
+   "refUse": "part"
+  },
+  {
+   "name": "p_counter",
+   "file": "assets/art/p_counter.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "Round portrait in blue tones, pale rim: thin woman with round glasses, counts on her fingers.",
+   "ref": "p_he",
+   "refUse": "part"
+  },
+  {
+   "name": "p_singer",
+   "file": "assets/art/p_singer.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "Round portrait in blue tones, pale rim: big woman, mouth open, she sings.",
+   "ref": "p_he",
+   "refUse": "part"
+  },
+  {
+   "name": "p_you",
+   "file": "assets/art/p_you.png",
+   "size": [
+    270,
+    270
+   ],
+   "prompt": "Round portrait in blue tones, pale rim: the diver seen from the front, helmet, face in shadow.",
+   "ref": "p_he",
+   "refUse": "part"
+  },
+  {
+   "name": "r_hall",
+   "file": "assets/art/r_hall.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Room of an old salt mine, seen from the side and a little from above: great hall: a very wide empty cave, tall pale salt columns far behind, open floor. Horizon of the floor at two fifths from the bottom to the back wall at the middle, left side an opening in the dark, dark rock all around the rim. No people, no way out in the back wall.",
+   "transparent": false
+  },
+  {
+   "name": "r_gap",
+   "file": "assets/art/r_gap.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Room of an old salt mine, seen from the side and a little from above: narrow gap: a tight passage, floor only a middle strip, rock close above and below. Horizon of the floor at two fifths from the bottom to the back wall at the middle, left side an opening in the dark, dark rock all around the rim. No people, no way out in the back wall.",
+   "ref": "r_hall",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "r_slope",
+   "file": "assets/art/r_slope.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Room of an old salt mine, seen from the side and a little from above: slope: floor lines fall slowly to the right. Horizon of the floor at two fifths from the bottom to the back wall at the middle, left side an opening in the dark, dark rock all around the rim. No people, no way out in the back wall.",
+   "ref": "r_hall",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "r_canteen",
+   "file": "assets/art/r_canteen.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Room of an old salt mine, seen from the side and a little from above: canteen of the miners: flat back wall with three dark boards, floor of planks. Horizon of the floor at two fifths from the bottom to the back wall at the middle, left side an opening in the dark, dark rock all around the rim. No people, no way out in the back wall.",
+   "ref": "r_hall",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "r_pillars",
+   "file": "assets/art/r_pillars.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Room of an old salt mine, seen from the side and a little from above: pillar forest: many pale pillars far behind in the haze. Horizon of the floor at two fifths from the bottom to the back wall at the middle, left side an opening in the dark, dark rock all around the rim. No people, no way out in the back wall.",
+   "ref": "r_hall",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "r_bridge",
+   "file": "assets/art/r_bridge.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Room of an old salt mine, seen from the side and a little from above: wooden trestle bridge: a deck of planks from left to right, below it only black. Horizon of the floor at two fifths from the bottom to the back wall at the middle, left side an opening in the dark, dark rock all around the rim. No people, no way out in the back wall.",
+   "ref": "r_hall",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "r_rails",
+   "file": "assets/art/r_rails.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Room of an old salt mine, seen from the side and a little from above: rail tunnel: two rails with sleepers cross the picture from left to right, round tunnel mouth behind. Horizon of the floor at two fifths from the bottom to the back wall at the middle, left side an opening in the dark, dark rock all around the rim. No people, no way out in the back wall.",
+   "ref": "r_hall",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "r_carts",
+   "file": "assets/art/r_carts.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Room of an old salt mine, seen from the side and a little from above: cart yard: three tracks, big empty hall. Horizon of the floor at two fifths from the bottom to the back wall at the middle, left side an opening in the dark, dark rock all around the rim. No people, no way out in the back wall.",
+   "ref": "r_hall",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "r_gate",
+   "file": "assets/art/r_gate.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Room of an old salt mine, seen from the side and a little from above: air gate: bare corridor with frames of beams. Horizon of the floor at two fifths from the bottom to the back wall at the middle, left side an opening in the dark, dark rock all around the rim. No people, no way out in the back wall.",
+   "ref": "r_hall",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "r_pool",
+   "file": "assets/art/r_pool.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Room of an old salt mine, seen from the side and a little from above: salt pool: a wide still pale pool with one lighter line to follow. Horizon of the floor at two fifths from the bottom to the back wall at the middle, left side an opening in the dark, dark rock all around the rim. No people, no way out in the back wall.",
+   "ref": "r_hall",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "r_shaft",
+   "file": "assets/art/r_shaft.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Room of an old salt mine, seen from the side and a little from above: old shaft: head of a shaft with timber. Horizon of the floor at two fifths from the bottom to the back wall at the middle, left side an opening in the dark, dark rock all around the rim. No people, no way out in the back wall.",
+   "ref": "r_hall",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "r_fallen",
+   "file": "assets/art/r_fallen.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Room of an old salt mine, seen from the side and a little from above: fallen road: big rocks behind, leaning broken beams. Horizon of the floor at two fifths from the bottom to the back wall at the middle, left side an opening in the dark, dark rock all around the rim. No people, no way out in the back wall.",
+   "ref": "r_hall",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "r_chapel",
+   "file": "assets/art/r_chapel.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Room of an old salt mine, seen from the side and a little from above: small chapel of the miners: one niche with a tiny warm flame, calm. Horizon of the floor at two fifths from the bottom to the back wall at the middle, left side an opening in the dark, dark rock all around the rim. No people, no way out in the back wall.",
+   "ref": "r_hall",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "r_empty",
+   "file": "assets/art/r_empty.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Room of an old salt mine, seen from the side and a little from above: empty room: nothing at all, on the floor a thin circle. Horizon of the floor at two fifths from the bottom to the back wall at the middle, left side an opening in the dark, dark rock all around the rim. No people, no way out in the back wall.",
+   "ref": "r_hall",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "arch",
+   "file": "assets/art/arch.png",
+   "size": [
+    255,
+    315
+   ],
+   "prompt": "Dark way out in the back wall: an arch cut in the rock."
+  },
+  {
+   "name": "side",
+   "file": "assets/art/side.png",
+   "size": [
+    195,
+    420
+   ],
+   "prompt": "Dark way out at the right edge, seen from the side."
+  },
+  {
+   "name": "front",
+   "file": "assets/art/front.png",
+   "size": [
+    315,
+    165
+   ],
+   "prompt": "Dark way out at the bottom edge, only its upper rim is seen."
+  },
+  {
+   "name": "m_hall",
+   "file": "assets/art/m_hall.png",
+   "size": [
+    180,
+    128
+   ],
+   "prompt": "Chalk sign over a way out, white on nothing, one brush of chalk: a wide arch."
+  },
+  {
+   "name": "m_gap",
+   "file": "assets/art/m_gap.png",
+   "size": [
+    180,
+    128
+   ],
+   "prompt": "Chalk sign over a way out, white on nothing, one brush of chalk: two lines close together.",
+   "ref": "m_hall",
+   "refUse": "part"
+  },
+  {
+   "name": "m_slope",
+   "file": "assets/art/m_slope.png",
+   "size": [
+    180,
+    128
+   ],
+   "prompt": "Chalk sign over a way out, white on nothing, one brush of chalk: a slanting line.",
+   "ref": "m_hall",
+   "refUse": "part"
+  },
+  {
+   "name": "m_canteen",
+   "file": "assets/art/m_canteen.png",
+   "size": [
+    180,
+    128
+   ],
+   "prompt": "Chalk sign over a way out, white on nothing, one brush of chalk: a bowl.",
+   "ref": "m_hall",
+   "refUse": "part"
+  },
+  {
+   "name": "m_pillars",
+   "file": "assets/art/m_pillars.png",
+   "size": [
+    180,
+    128
+   ],
+   "prompt": "Chalk sign over a way out, white on nothing, one brush of chalk: three pillars.",
+   "ref": "m_hall",
+   "refUse": "part"
+  },
+  {
+   "name": "m_bridge",
+   "file": "assets/art/m_bridge.png",
+   "size": [
+    180,
+    128
+   ],
+   "prompt": "Chalk sign over a way out, white on nothing, one brush of chalk: planks of a bridge.",
+   "ref": "m_hall",
+   "refUse": "part"
+  },
+  {
+   "name": "m_rails",
+   "file": "assets/art/m_rails.png",
+   "size": [
+    180,
+    128
+   ],
+   "prompt": "Chalk sign over a way out, white on nothing, one brush of chalk: rails with sleepers.",
+   "ref": "m_hall",
+   "refUse": "part"
+  },
+  {
+   "name": "m_carts",
+   "file": "assets/art/m_carts.png",
+   "size": [
+    180,
+    128
+   ],
+   "prompt": "Chalk sign over a way out, white on nothing, one brush of chalk: a mine cart.",
+   "ref": "m_hall",
+   "refUse": "part"
+  },
+  {
+   "name": "m_gate",
+   "file": "assets/art/m_gate.png",
+   "size": [
+    180,
+    128
+   ],
+   "prompt": "Chalk sign over a way out, white on nothing, one brush of chalk: a gate.",
+   "ref": "m_hall",
+   "refUse": "part"
+  },
+  {
+   "name": "m_pool",
+   "file": "assets/art/m_pool.png",
+   "size": [
+    180,
+    128
+   ],
+   "prompt": "Chalk sign over a way out, white on nothing, one brush of chalk: three waves.",
+   "ref": "m_hall",
+   "refUse": "part"
+  },
+  {
+   "name": "m_shaft",
+   "file": "assets/art/m_shaft.png",
+   "size": [
+    180,
+    128
+   ],
+   "prompt": "Chalk sign over a way out, white on nothing, one brush of chalk: a circle with a dot.",
+   "ref": "m_hall",
+   "refUse": "part"
+  },
+  {
+   "name": "m_fallen",
+   "file": "assets/art/m_fallen.png",
+   "size": [
+    180,
+    128
+   ],
+   "prompt": "Chalk sign over a way out, white on nothing, one brush of chalk: two heaps of rock.",
+   "ref": "m_hall",
+   "refUse": "part"
+  },
+  {
+   "name": "m_chapel",
+   "file": "assets/art/m_chapel.png",
+   "size": [
+    180,
+    128
+   ],
+   "prompt": "Chalk sign over a way out, white on nothing, one brush of chalk: a small flame.",
+   "ref": "m_hall",
+   "refUse": "part"
+  },
+  {
+   "name": "m_empty",
+   "file": "assets/art/m_empty.png",
+   "size": [
+    180,
+    128
+   ],
+   "prompt": "Chalk sign over a way out, white on nothing, one brush of chalk: an empty circle.",
+   "ref": "m_hall",
+   "refUse": "part"
+  },
+  {
+   "name": "m_cross",
+   "file": "assets/art/m_cross.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A chalk cross: no way through here."
+  },
+  {
+   "name": "m_arrow",
+   "file": "assets/art/m_arrow.png",
+   "size": [
+    140,
+    100
+   ],
+   "prompt": "A chalk arrow."
+  },
+  {
+   "name": "col0",
+   "file": "assets/art/col0.png",
+   "size": [
+    240,
+    585
+   ],
+   "prompt": "A salt pillar, thick at the foot and the head, thin in the middle."
+  },
+  {
+   "name": "col1",
+   "file": "assets/art/col1.png",
+   "size": [
+    240,
+    585
+   ],
+   "prompt": "Another salt pillar, more slender.",
+   "ref": "col0",
+   "refUse": "part"
+  },
+  {
+   "name": "col2",
+   "file": "assets/art/col2.png",
+   "size": [
+    240,
+    585
+   ],
+   "prompt": "Another salt pillar, taller, with a notch.",
+   "ref": "col0",
+   "refUse": "part"
+  },
+  {
+   "name": "table",
+   "file": "assets/art/table.png",
+   "size": [
+    330,
+    195
+   ],
+   "prompt": "A long simple wooden table of the miners."
+  },
+  {
+   "name": "bowl",
+   "file": "assets/art/bowl.png",
+   "size": [
+    60,
+    44
+   ],
+   "prompt": "A small white bowl."
+  },
+  {
+   "name": "cart0",
+   "file": "assets/art/cart0.png",
+   "size": [
+    225,
+    195
+   ],
+   "prompt": "A mine cart on its wheels, seen from the side."
+  },
+  {
+   "name": "cart1",
+   "file": "assets/art/cart1.png",
+   "size": [
+    255,
+    195
+   ],
+   "prompt": "The same mine cart tipped over on its side, salt has run out.",
+   "ref": "cart0",
+   "refUse": "part"
+  },
+  {
+   "name": "heap0",
+   "file": "assets/art/heap0.png",
+   "size": [
+    285,
+    225
+   ],
+   "prompt": "A heap of fallen rocks."
+  },
+  {
+   "name": "heap1",
+   "file": "assets/art/heap1.png",
+   "size": [
+    285,
+    225
+   ],
+   "prompt": "Another heap of rocks, wider and lower.",
+   "ref": "heap0",
+   "refUse": "part"
+  },
+  {
+   "name": "beam0",
+   "file": "assets/art/beam0.png",
+   "size": [
+    120,
+    495
+   ],
+   "prompt": "A leaning broken mine beam."
+  },
+  {
+   "name": "hole",
+   "file": "assets/art/hole.png",
+   "size": [
+    345,
+    180
+   ],
+   "prompt": "A round hole in the floor with a rope ladder, seen from above at a slant."
+  },
+  {
+   "name": "gate",
+   "file": "assets/art/gate.png",
+   "size": [
+    285,
+    495
+   ],
+   "prompt": "A heavy wooden air gate hanging in its frame, half open."
+  },
+  {
+   "name": "oldrope",
+   "file": "assets/art/oldrope.png",
+   "size": [
+    60,
+    630
+   ],
+   "prompt": "An old grey rope that hangs from above, frayed."
+  },
+  {
+   "name": "salt",
+   "file": "assets/art/salt.png",
+   "size": [
+    140,
+    132
+   ],
+   "prompt": "A small white sack of salt crystals, tied up."
+  },
+  {
+   "name": "plate",
+   "file": "assets/art/plate.png",
+   "size": [
+    148,
+    108
+   ],
+   "prompt": "A white name plate of tin with a hole, two dark strokes instead of writing."
+  },
+  {
+   "name": "spike",
+   "file": "assets/art/spike.png",
+   "size": [
+    68,
+    120
+   ],
+   "prompt": "A rock spike with a ring, driven in."
+  },
+  {
+   "name": "drop",
+   "file": "assets/art/drop.png",
+   "size": [
+    16,
+    68
+   ],
+   "prompt": "A long drop of water."
+  },
+  {
+   "name": "post",
+   "file": "assets/art/post.png",
+   "size": [
+    90,
+    195
+   ],
+   "prompt": "A short post with the red rope tied around it."
+  },
+  {
+   "name": "grain",
+   "file": "assets/art/grain.png",
+   "size": [
+    16,
+    16
+   ],
+   "prompt": "One grain of salt."
+  },
+  {
+   "name": "light",
+   "file": "assets/art/light.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "A round soft lamp light, fades to nothing."
+  },
+  {
+   "name": "dark",
+   "file": "assets/art/dark.png",
+   "size": [
+    900,
+    550
+   ],
+   "prompt": "Darkness around a wide soft opening in the middle."
+  },
+  {
+   "name": "shade",
+   "file": "assets/art/shade.png",
+   "size": [
+    130,
+    40
+   ],
+   "prompt": "A flat soft shadow on the ground."
+  },
+  {
+   "name": "rope",
+   "file": "assets/art/rope.png",
+   "size": [
+    128,
+    24
+   ],
+   "prompt": "A piece of twisted red rope that can be repeated to the right without a seam."
+  },
+  {
+   "name": "knot",
+   "file": "assets/art/knot.png",
+   "size": [
+    52,
+    52
+   ],
+   "prompt": "A red knot of the rope, one every ten metres."
+  },
+  {
+   "name": "bump",
+   "file": "assets/art/bump.png",
+   "size": [
+    240,
+    160
+   ],
+   "prompt": "The wave of a tug that runs along the red rope."
+  },
+  {
+   "name": "ghost",
+   "file": "assets/art/ghost.png",
+   "size": [
+    240,
+    160
+   ],
+   "prompt": "The same wave as a pale outline: how the true hand feels.",
+   "ref": "bump",
+   "refUse": "part"
+  },
+  {
+   "name": "bellring",
+   "file": "assets/art/bellring.png",
+   "size": [
+    120,
+    132
+   ],
+   "prompt": "The small copper bell on the rope with two sound lines."
+  },
+  {
+   "name": "watch",
+   "file": "assets/art/watch.png",
+   "size": [
+    360,
+    360
+   ],
+   "prompt": "The face of a wrist watch, 60 fine strokes, no digits, no hand."
+  },
+  {
+   "name": "needle",
+   "file": "assets/art/needle.png",
+   "size": [
+    320,
+    320
+   ],
+   "prompt": "The red second hand alone, turning point in the middle."
+  },
+  {
+   "name": "mark",
+   "file": "assets/art/mark.png",
+   "size": [
+    320,
+    320
+   ],
+   "prompt": "A small red sign at the rim of the watch: when the answer may come."
+  },
+  {
+   "name": "mark_ok",
+   "file": "assets/art/mark_ok.png",
+   "size": [
+    320,
+    320
+   ],
+   "prompt": "The same sign in pale white.",
+   "ref": "mark",
+   "refUse": "same"
+  },
+  {
+   "name": "band",
+   "file": "assets/art/band.png",
+   "size": [
+    200,
+    60
+   ],
+   "prompt": "The leather strap of the watch."
+  },
+  {
+   "name": "btn",
+   "file": "assets/art/btn.png",
+   "size": [
+    480,
+    138
+   ],
+   "prompt": "Button: a night blue plate with cut corners and a pale rim."
+  },
+  {
+   "name": "btn_on",
+   "file": "assets/art/btn_on.png",
+   "size": [
+    480,
+    138
+   ],
+   "prompt": "The same shape when chosen: filled with the red of the rope, rim brighter.",
+   "ref": "btn",
+   "refUse": "same"
+  },
+  {
+   "name": "row",
+   "file": "assets/art/row.png",
+   "size": [
+    630,
+    315
+   ],
+   "prompt": "Wide plate for one thing in the shop, night blue, cut corners."
+  },
+  {
+   "name": "row_on",
+   "file": "assets/art/row_on.png",
+   "size": [
+    630,
+    315
+   ],
+   "prompt": "The same shape when chosen: filled with the red of the rope, rim brighter.",
+   "ref": "row",
+   "refUse": "same"
+  },
+  {
+   "name": "card",
+   "file": "assets/art/card.png",
+   "size": [
+    480,
+    630
+   ],
+   "prompt": "Tall card for one figure of salt, night blue, waves of mist at the lower rim."
+  },
+  {
+   "name": "card_on",
+   "file": "assets/art/card_on.png",
+   "size": [
+    480,
+    630
+   ],
+   "prompt": "The same shape when chosen: filled with the red of the rope, rim brighter.",
+   "ref": "card",
+   "refUse": "same"
+  },
+  {
+   "name": "cell",
+   "file": "assets/art/cell.png",
+   "size": [
+    225,
+    255
+   ],
+   "prompt": "Small square plate of the shelf."
+  },
+  {
+   "name": "cell_on",
+   "file": "assets/art/cell_on.png",
+   "size": [
+    225,
+    255
+   ],
+   "prompt": "The same shape when chosen: filled with the red of the rope, rim brighter.",
+   "ref": "cell",
+   "refUse": "same"
+  },
+  {
+   "name": "small",
+   "file": "assets/art/small.png",
+   "size": [
+    300,
+    126
+   ],
+   "prompt": "Small button with cut corners."
+  },
+  {
+   "name": "small_on",
+   "file": "assets/art/small_on.png",
+   "size": [
+    300,
+    126
+   ],
+   "prompt": "The same shape when chosen: filled with the red of the rope, rim brighter.",
+   "ref": "small",
+   "refUse": "same"
+  },
+  {
+   "name": "panel",
+   "file": "assets/art/panel.png",
+   "size": [
+    900,
+    560
+   ],
+   "prompt": "Big night blue panel with cut corners and layers of mist at the lower rim."
+  },
+  {
+   "name": "strip",
+   "file": "assets/art/strip.png",
+   "size": [
+    900,
+    80
+   ],
+   "prompt": "Dark band behind a line of words, fades out at both ends."
+  },
+  {
+   "name": "tug",
+   "file": "assets/art/tug.png",
+   "size": [
+    220,
+    220
+   ],
+   "prompt": "Round button: a hand holds the red rope."
+  },
+  {
+   "name": "tug_on",
+   "file": "assets/art/tug_on.png",
+   "size": [
+    220,
+    220
+   ],
+   "prompt": "The same shape when chosen: filled with the red of the rope, rim brighter.",
+   "ref": "tug",
+   "refUse": "same"
+  },
+  {
+   "name": "nail",
+   "file": "assets/art/nail.png",
+   "size": [
+    220,
+    220
+   ],
+   "prompt": "Round button: a rock spike."
+  },
+  {
+   "name": "nail_on",
+   "file": "assets/art/nail_on.png",
+   "size": [
+    220,
+    220
+   ],
+   "prompt": "The same shape when chosen: filled with the red of the rope, rim brighter.",
+   "ref": "nail",
+   "refUse": "same"
+  },
+  {
+   "name": "take",
+   "file": "assets/art/take.png",
+   "size": [
+    220,
+    220
+   ],
+   "prompt": "Round button: a small sack and an arrow down to it."
+  },
+  {
+   "name": "take_on",
+   "file": "assets/art/take_on.png",
+   "size": [
+    220,
+    220
+   ],
+   "prompt": "The same shape when chosen: filled with the red of the rope, rim brighter.",
+   "ref": "take",
+   "refUse": "same"
+  },
+  {
+   "name": "drop1",
+   "file": "assets/art/drop1.png",
+   "size": [
+    220,
+    220
+   ],
+   "prompt": "Round button: a small sack with an arrow away from it."
+  },
+  {
+   "name": "drop1_on",
+   "file": "assets/art/drop1_on.png",
+   "size": [
+    220,
+    220
+   ],
+   "prompt": "The same shape when chosen: filled with the red of the rope, rim brighter.",
+   "ref": "drop1",
+   "refUse": "same"
+  },
+  {
+   "name": "pause",
+   "file": "assets/art/pause.png",
+   "size": [
+    220,
+    220
+   ],
+   "prompt": "Round button: two bars."
+  },
+  {
+   "name": "pause_on",
+   "file": "assets/art/pause_on.png",
+   "size": [
+    220,
+    220
+   ],
+   "prompt": "The same shape when chosen: filled with the red of the rope, rim brighter.",
+   "ref": "pause",
+   "refUse": "same"
+  },
+  {
+   "name": "oil",
+   "file": "assets/art/oil.png",
+   "size": [
+    120,
+    152
+   ],
+   "prompt": "A small lamp with oil."
+  },
+  {
+   "name": "halo",
+   "file": "assets/art/halo.png",
+   "size": [
+    320,
+    120
+   ],
+   "prompt": "A pale flat ring on the ground around something that can be taken."
+  },
+  {
+   "name": "finger",
+   "file": "assets/art/finger.png",
+   "size": [
+    200,
+    248
+   ],
+   "prompt": "A hand with one pointing finger."
+  },
+  {
+   "name": "g_oil",
+   "file": "assets/art/g_oil.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Thing in the shop of the well, flat, pale with a little red: a lamp oil can."
+  },
+  {
+   "name": "g_rope",
+   "file": "assets/art/g_rope.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Thing in the shop of the well, flat, pale with a little red: a coil of thin red rope."
+  },
+  {
+   "name": "g_nail",
+   "file": "assets/art/g_nail.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Thing in the shop of the well, flat, pale with a little red: three rock spikes."
+  },
+  {
+   "name": "g_boots",
+   "file": "assets/art/g_boots.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Thing in the shop of the well, flat, pale with a little red: a pair of work boots."
+  },
+  {
+   "name": "g_sack",
+   "file": "assets/art/g_sack.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Thing in the shop of the well, flat, pale with a little red: a full cloth sack."
+  },
+  {
+   "name": "g_bell",
+   "file": "assets/art/g_bell.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Thing in the shop of the well, flat, pale with a little red: a small copper bell."
+  },
+  {
+   "name": "b_wick",
+   "file": "assets/art/b_wick.png",
+   "size": [
+    200,
+    240
+   ],
+   "prompt": "Small figure of white salt, looks like a cat, on its belly the dark sign of a drop of oil."
+  },
+  {
+   "name": "b_sole",
+   "file": "assets/art/b_sole.png",
+   "size": [
+    200,
+    240
+   ],
+   "prompt": "Small figure of white salt, looks like a round hatted man, on its belly the dark sign of a foot sole.",
+   "ref": "b_wick",
+   "refUse": "part"
+  },
+  {
+   "name": "b_knot",
+   "file": "assets/art/b_knot.png",
+   "size": [
+    200,
+    240
+   ],
+   "prompt": "Small figure of white salt, looks like a bear, on its belly the dark sign of a knot.",
+   "ref": "b_wick",
+   "refUse": "part"
+  },
+  {
+   "name": "b_mutecord",
+   "file": "assets/art/b_mutecord.png",
+   "size": [
+    200,
+    240
+   ],
+   "prompt": "Small figure of white salt, looks like a bear, on its belly the dark sign of a crossed bar.",
+   "ref": "b_wick",
+   "refUse": "part"
+  },
+  {
+   "name": "b_ear",
+   "file": "assets/art/b_ear.png",
+   "size": [
+    200,
+    240
+   ],
+   "prompt": "Small figure of white salt, looks like a rabbit, on its belly the dark sign of an ear.",
+   "ref": "b_wick",
+   "refUse": "part"
+  },
+  {
+   "name": "b_light",
+   "file": "assets/art/b_light.png",
+   "size": [
+    200,
+    240
+   ],
+   "prompt": "Small figure of white salt, looks like a snow man, on its belly the dark sign of a ring.",
+   "ref": "b_wick",
+   "refUse": "part"
+  },
+  {
+   "name": "b_double",
+   "file": "assets/art/b_double.png",
+   "size": [
+    200,
+    240
+   ],
+   "prompt": "Small figure of white salt, looks like a woman with a hair knot, on its belly the dark sign of two bars.",
+   "ref": "b_wick",
+   "refUse": "part"
+  },
+  {
+   "name": "b_chalk",
+   "file": "assets/art/b_chalk.png",
+   "size": [
+    200,
+    240
+   ],
+   "prompt": "Small figure of white salt, looks like a bear, on its belly the dark sign of a stick of chalk.",
+   "ref": "b_wick",
+   "refUse": "part"
+  },
+  {
+   "name": "b_mate",
+   "file": "assets/art/b_mate.png",
+   "size": [
+    200,
+    240
+   ],
+   "prompt": "Small figure of white salt, looks like a cat, on its belly the dark sign of two dots.",
+   "ref": "b_wick",
+   "refUse": "part"
+  },
+  {
+   "name": "b_quick",
+   "file": "assets/art/b_quick.png",
+   "size": [
+    200,
+    240
+   ],
+   "prompt": "Small figure of white salt, looks like a round hatted man, on its belly the dark sign of a flash.",
+   "ref": "b_wick",
+   "refUse": "part"
+  },
+  {
+   "name": "b_wayback",
+   "file": "assets/art/b_wayback.png",
+   "size": [
+    200,
+    240
+   ],
+   "prompt": "Small figure of white salt, looks like a woman with a hair knot, on its belly the dark sign of an arrow to the left.",
+   "ref": "b_wick",
+   "refUse": "part"
+  },
+  {
+   "name": "b_dare",
+   "file": "assets/art/b_dare.png",
+   "size": [
+    200,
+    240
+   ],
+   "prompt": "Small figure of white salt, looks like a woman with a hair knot, on its belly the dark sign of a square.",
+   "ref": "b_wick",
+   "refUse": "part"
+  },
+  {
+   "name": "b_no",
+   "file": "assets/art/b_no.png",
+   "size": [
+    200,
+    240
+   ],
+   "prompt": "An empty dark place where a figure of salt will stand."
+  },
+  {
+   "name": "well",
+   "file": "assets/art/well.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "The well at night: snow, seven layers of hills in the mist, wooden head frame with the red rope at the right, a small hut with one lit window at the left.",
+   "transparent": false
+  },
+  {
+   "name": "dim",
+   "file": "assets/art/dim.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "The same well very dark and quiet, room for a panel.",
+   "ref": "well",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "morning",
+   "file": "assets/art/morning.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "The same well in the early morning, pale milk white light, the snow has stopped.",
+   "ref": "well",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "father",
+   "file": "assets/art/father.png",
+   "size": [
+    225,
+    270
+   ],
+   "prompt": "The father: a man of pale salt, seen from the side, only his outline and the red rope in his hands. Friendly and still, never a monster."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "In a pale salt cave the diver stands small with a lamp, a red rope runs from the belt to the left; far on the right in the dark another hand holds the same rope. Only the rope is red. No writing.",
+   "transparent": false
+  }
+ ]
+}
