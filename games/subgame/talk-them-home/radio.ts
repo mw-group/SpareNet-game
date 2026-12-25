@@ -4,9 +4,16 @@ import { C } from './art';
 import { crewName, FOG, Heap, L, nightOf, Scene, spoken, voice, type Run } from './common';
 import { after, allSea, answer, belief, best, can, DIRS, FIXES, heard, isWater, norm, NIGHTS, outcomes, over, speak, TOOLS, ways, worth, type Act, type Ask, type Belief, type Dir, type Night, type Quirk, type Said } from './rules';
 import { hear } from './sounds';
-import { clamp, ease } from './stage';
+import { clamp, ease, lengthOf } from './stage';
 import { CHAT, HABIT, LATE, SAY, TALES, WHO, type Line, type Word } from './words';
 
+/** Rows that break between words, also where a language writes none of the gaps. */
+function words(s: Scene, text: string, size: number, width: number): string {
+  const Cut = (Intl as unknown as { Segmenter?: new (lang: string, o: { granularity: 'word' }) => { segment(t: string): Iterable<{ segment: string }> } }).Segmenter; if (s.lang === 'en' || !Cut) return s.wrapped(text, size, width); const f = s.look.body(s.lang)[1], rows = ['']; let last = '';
+  // A particle stays with the word in front of it, a mark with whatever it closes.
+  const bits: string[] = []; for (const { segment: v } of new Cut(s.lang, { granularity: 'word' }).segment(text)) { if (bits.length && (/^[、。，！？：；」』”）…]/.test(v) || (s.lang === 'ja' && !/[、。！？]$/.test(last) && /^(の|は|が|を|に|へ|で|と|も|や|か|て|た|だ|な|ね|よ|さ|から|まで|より|いる|ます|です|ない|たい|れる|って|せる)$/.test(v)) || (s.lang === 'zh' && /^[的了吧呢吗]$/.test(v)) || /[「『“（]$/.test(last))) bits[bits.length - 1] += v; else bits.push(v); last = v; }
+  for (const v of bits) { const r = rows.length - 1; if (rows[r] && lengthOf(rows[r] + v, size * f) > width + (/[、。，！？]$/.test(v) ? size * 0.5 : 0)) rows.push(v); else rows[r] += v; } return rows.join('\n');
+}
 const CX = -30, CY = -30, SIZE = 600, ASKS: Ask[] = ['n', 'e', 's', 'w', 'depth', 'bell'];
 export function radio(ctx: Ctx): void { const s = new Scene(ctx, 'night'), run = s.kept.run ?? nightOf(s, 0); if (!s.kept.run) { s.kept.run = run; s.save(); } new Radio(s, run); }
 
@@ -61,7 +68,7 @@ class Radio {
   /** Something said, on the strip over the chart. kind: paper is the voice, tip is advice. */
   private say(text: string, kind: 'paper' | 'tip' | 'board' = 'tip'): void { if (kind === 'tip') { this.advise(text); return; } const { s, words: h } = this; h.clear(); const t = s.wrapped(text, 27, 590), two = t.includes('\n'); h.add(s.plate(kind, CX, 322, SIZE + 22, 76, L.tip)); h.add(s.text(CX, 323, t, two ? 26 : 29, C.cream, L.tip + 1)); }
   /** Advice, on a slip of paper low on the left; it goes with the next press. */
-  private advise(text: string): void { const { s, note: h } = this, size = 26, t = s.wrapped(text, size, 236), tall = t.split('\n').length * size * 1.36 + 30, y = -346 + tall / 2, born = s.ctx.time.now; h.clear(); h.add(s.plate('tip', -500, y, 272, tall, L.tip)); h.add(s.text(-500, y, t, size, C.ink, L.tip + 1)); const p = s.ctx.input; let on = true; s.each(() => { if (s.ctx.time.now - born > 0.6 && (p.pointer.pressed || p.pressed('use'))) { on = false; h.clear(); } }, () => on && h.busy); }
+  private advise(text: string): void { const { s, note: h } = this, size = 26, t = words(s, text, size, 244), tall = t.split('\n').length * size * 1.36 + 30, y = -346 + tall / 2, born = s.ctx.time.now; h.clear(); h.add(s.plate('tip', -500, y, 272, tall, L.tip)); h.add(s.text(-500, y, t, size, C.ink, L.tip + 1)); const p = s.ctx.input; let on = true; s.each(() => { if (s.ctx.time.now - born > 0.6 && (p.pointer.pressed || p.pressed('use'))) { on = false; h.clear(); } }, () => on && h.busy); }
   private async open(): Promise<void> {
     const { s, r } = this; if (!r.lines) { this.busy = true; await s.wait(0.25); if (this.story) { const t = TALES[this.run.n]; this.hearing(); this.say(s.line(t.call), 'paper'); await s.wait(this.run.n ? 2.2 : 0.7); } this.busy = false; if (this.story && this.run.n) await this.log(true); } else { const e = r.ships[this.i].log; if (e.length) this.say(this.told(this.i, e[e.length - 1].said), 'paper'); } this.hint();
   }
