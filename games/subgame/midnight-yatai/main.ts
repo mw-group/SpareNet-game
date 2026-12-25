@@ -40,8 +40,8 @@ interface Step {
   fresh: { id: number; kind: number; to: number; drop: number }[];
 }
 
-interface Order { guest: number; dish: number; need: [item: number, count: number][] }
-interface Level {
+export interface Order { guest: number; dish: number; need: [item: number, count: number][] }
+export interface Level {
   moves: number;
   kinds: number;
   /** Moves that must be left for three and for two stars. */
@@ -491,45 +491,7 @@ class Night {
   }
 }
 
-const TOMATO = 0, EGG = 1, RICE = 2, LEEK = 3, SHRIMP = 4, NASU = 5;
-
-const LEVELS: Level[] = [
-  { moves: 16, kinds: 5, stars: [8, 4], tip: 'swap', orders: [{ guest: 0, dish: 0, need: [[TOMATO, 12]] }] },
-  { moves: 18, kinds: 5, stars: [8, 4], tip: 'four', lesson: 'four', orders: [{ guest: 1, dish: 1, need: [[EGG, 12], [RICE, 12]] }] },
-  { moves: 20, kinds: 5, stars: [8, 4], tip: 'corner', lesson: 'corner', orders: [{ guest: 2, dish: 2, need: [[LEEK, 12]] }, { guest: 0, dish: 3, need: [[SHRIMP, 12]] }] },
-  { moves: 18, kinds: 5, stars: [8, 4], tip: 'five', lesson: 'five', orders: [{ guest: 3, dish: 4, need: [[SHRIMP, 16], [RICE, 14]] }] },
-  { moves: 23, kinds: 5, stars: [8, 4], tip: 'combo', orders: [{ guest: 4, dish: 5, need: [[EGG, 14], [TOMATO, 14]] }, { guest: 1, dish: 6, need: [[LEEK, 12]] }] },
-  { moves: 18, kinds: 5, stars: [8, 4], tip: 'ice', orders: [{ guest: 2, dish: 7, need: [[ICE, 0], [SHRIMP, 14]] }],
-    map: ['.......', '.......', '.......', '.......', '..111..', '.11111.', '.......', '.......'] },
-  { moves: 25, kinds: 5, stars: [8, 4], orders: [{ guest: 0, dish: 1, need: [[RICE, 14]] }, { guest: 3, dish: 4, need: [[SHRIMP, 14], [LEEK, 14]] }],
-    map: ['#.....#', '.......', '.......', '.......', '.......', '.......', '.......', '#.....#'] },
-  { moves: 21, kinds: 5, stars: [8, 4], orders: [{ guest: 1, dish: 0, need: [[TOMATO, 18], [ICE, 0]] }],
-    map: ['.......', '.......', '1.....1', '11...11', '11...11', '1.....1', '.......', '.......'] },
-  { moves: 33, kinds: 6, stars: [8, 4], orders: [{ guest: 4, dish: 8, need: [[NASU, 14]] }, { guest: 2, dish: 2, need: [[LEEK, 14]] }] },
-  { moves: 17, kinds: 5, stars: [8, 4], tip: 'crate', orders: [{ guest: 0, dish: 9, need: [[CRATE, 0], [EGG, 14]] }],
-    map: ['.......', '.......', '.......', '.......', '..aaa..', '..aaa..', '.......', '.......'] },
-  { moves: 26, kinds: 5, stars: [8, 4], orders: [{ guest: 3, dish: 3, need: [[SHRIMP, 16]] }, { guest: 1, dish: 5, need: [[TOMATO, 14], [EGG, 14]] }],
-    map: ['.......', '.......', '.......', 'a.....a', 'aa...aa', 'a.....a', '.......', '.......'] },
-  { moves: 33, kinds: 6, stars: [8, 4], orders: [{ guest: 2, dish: 8, need: [[NASU, 14], [TOMATO, 14]] }, { guest: 4, dish: 6, need: [[RICE, 10]] }],
-    map: ['##...##', '#.....#', '.......', '.......', '.......', '.......', '.......', '.......'] },
-  { moves: 22, kinds: 5, stars: [8, 4], tip: 'thick', orders: [{ guest: 0, dish: 7, need: [[ICE, 0]] }, { guest: 3, dish: 4, need: [[SHRIMP, 12], [RICE, 12]] }],
-    map: ['.......', '.......', '.......', '...2...', '..222..', '...2...', '.......', '.......'] },
-  { moves: 24, kinds: 5, stars: [8, 4], orders: [{ guest: 1, dish: 9, need: [[CRATE, 0]] }, { guest: 2, dish: 2, need: [[LEEK, 16], [TOMATO, 14]] }],
-    map: ['.......', '.......', '.......', '.a...a.', '.a.a.a.', '.a...a.', '.......', '.......'] },
-  { moves: 29, kinds: 6, stars: [8, 4], orders: [{ guest: 4, dish: 5, need: [[EGG, 14], [TOMATO, 14]] }, { guest: 0, dish: 7, need: [[ICE, 0]] }],
-    map: ['#.....#', '.......', '.......', '.......', '.......', '.......', '.11111.', '#.111.#'] },
-  { moves: 32, kinds: 5, stars: [8, 4], orders: [{ guest: 3, dish: 3, need: [[SHRIMP, 16]] }, { guest: 2, dish: 1, need: [[RICE, 16]] }, { guest: 1, dish: 0, need: [[TOMATO, 16]] }] },
-  { moves: 23, kinds: 5, stars: [8, 4], orders: [{ guest: 0, dish: 9, need: [[CRATE, 0], [ICE, 0]] }, { guest: 4, dish: 6, need: [[LEEK, 14]] }],
-    map: ['.......', '.......', '.......', '1..a..1', '1.aaa.1', '1..a..1', '.......', '.......'] },
-  { moves: 36, kinds: 6, stars: [8, 4], orders: [{ guest: 2, dish: 8, need: [[NASU, 16], [LEEK, 14]] }, { guest: 3, dish: 4, need: [[SHRIMP, 14]] }],
-    map: ['#.....#', '.......', '.......', '.......', '...a...', '..aaa..', '.......', '#.....#'] },
-  { moves: 29, kinds: 5, stars: [8, 4], orders: [{ guest: 1, dish: 7, need: [[ICE, 0], [EGG, 16]] }, { guest: 0, dish: 9, need: [[CRATE, 0], [RICE, 14]] }],
-    map: ['.......', '.......', '.......', 'b.....b', '.......', '.22222.', '.......', 'a.....a'] },
-  { moves: 43, kinds: 6, stars: [8, 4], tip: 'last', orders: [{ guest: 4, dish: 5, need: [[EGG, 12], [TOMATO, 12]] }, { guest: 3, dish: 3, need: [[SHRIMP, 14]] }, { guest: 2, dish: 9, need: [[CRATE, 0], [NASU, 12]] }],
-    map: ['#.....#', '.......', '.......', '.......', '.a...a.', '..a.a..', '.......', '#.....#'] },
-];
-
-export { COLS, CRATE, ICE, KINDS, Kitchen, LEVELS, Night, ROWS };
+export { COLS, CRATE, ICE, KINDS, Kitchen, Night, ROWS };
 
 // ───────── Words ─────────
 
@@ -842,14 +804,17 @@ function startMusic(ctx: Ctx): void {
   ctx.audio.music('night', { volume: 0.42 });
 }
 
-interface Progress { best: number[]; stars: number[]; open: number }
+/** The stars of every night, only to be shown: what is open and the best scores are kept by the platform. */
+interface Progress { stars: number[] }
 
 function progress(ctx: Ctx): Progress {
-  return ctx.save.get<Progress>('progress', { best: [], stars: [], open: 1 });
+  return ctx.save.get<Progress>('progress', { stars: [] });
 }
 
-function total(p: Progress): number {
-  return p.best.reduce((sum, v) => sum + (v || 0), 0);
+/** Asks the platform for a night and begins it. A night that is not open yet leads to the list. */
+function start(ctx: Ctx, level: number): void {
+  if (level - 1 > ctx.content.reached('levels')) { ctx.goto('nights'); return; }
+  void ctx.content.get<Level>('levels', level - 1).then((plan) => ctx.goto('play', { level: level, plan: plan }));
 }
 
 // ───────── Scenes ─────────
@@ -885,11 +850,11 @@ function titleScene(ctx: Ctx): void {
   s.text(0, 340, s.say('subtitle'), 32, GOLD, L.panel);
   void s.run(0.5, (k) => { name.scaleX = name.scaleY = Math.max(0.01, easeBack(k)); });
 
-  const next = clamp(saved.open, 1, LEVELS.length);
-  s.button(0, -290, 420, 104, s.say('open'), 'red', L.panel, 'open', () => ctx.goto('play', { level: next }));
+  const next = ctx.content.reached('levels') + 1;
+  s.button(0, -290, 420, 104, s.say('open'), 'red', L.panel, 'open', () => start(ctx, next));
   s.button(-112, -412, 206, 84, s.say('nights'), 'indigo', L.panel, 'nights', () => ctx.goto('nights'));
   s.button(112, -412, 206, 84, s.say('ranking'), 'indigo', L.panel, 'ranking', () => ctx.platform.rank.show());
-  s.text(-14, -520, s.say('night', next) + '   ' + saved.stars.reduce((sum, v) => sum + (v || 0), 0) + ' / ' + LEVELS.length * 3, 30, CREAM, L.panel);
+  s.text(-14, -520, s.say('night', next) + '   ' + saved.stars.reduce((sum, v) => sum + (v || 0), 0) + ' / ' + ctx.content.count('levels') * 3, 30, CREAM, L.panel);
   s.pic('star', 146, -518, L.panel, 0.34);
 }
 
@@ -901,34 +866,33 @@ function nightsScene(ctx: Ctx): void {
   s.pic('awning', 0, 616, L.stall, 1.14);
   s.skin('sign', 0, 530, 420, 100, L.panel - 1);
   const saved = progress(ctx);
-  s.keys.first = 'night-' + clamp(saved.open, 1, LEVELS.length);
+  s.keys.first = 'night-' + (ctx.content.reached('levels') + 1);
   s.sign(0, 533, s.say('nights'), 44, CREAM, L.panel);
-  LEVELS.forEach((_, n) => {
+  for (let n = 0; n < ctx.content.count('levels'); n++) {
     const x = -249 + (n % 4) * 166;
     const y = 392 - Math.floor(n / 4) * 178;
-    const open = n < saved.open;
+    const open = n <= ctx.content.reached('levels');
     const lamp = open ? lantern(s, x, y, 0.86, L.front) : s.pic('lantern-off', x, y, L.front, 0.86);
     const label = s.sign(x, y - 5, String(n + 1), 40, open ? '#ffffff' : '#8d82a8', L.panel);
-    if (!open) return;
+    if (!open) continue;
     const stars = saved.stars[n] || 0;
     for (let i = 0; i < 3; i++) s.pic(i < stars ? 'star' : 'star-off', x - 32 + i * 32, y - 78, L.panel, 0.26);
     ctx.world.spawn({ x: x, y: y, tags: ['button', 'night-' + (n + 1)] });
     const go = (): void => {
       hear(ctx, 'tap', { volume: 0.85 });
       for (const a of [lamp, label]) void a.tween({ scaleX: 1.12, scaleY: 1.12 }, 0.09);
-      ctx.time.after(0.12, () => ctx.goto('play', { level: n + 1 }));
+      ctx.time.after(0.12, () => start(ctx, n + 1));
     };
     lamp.onTap(go);
     s.keys.add(lamp, 'night-' + (n + 1), 118, 128, go);
-  });
+  }
   s.button(0, -560, 260, 84, s.say('back'), 'indigo', L.panel, 'back', () => ctx.goto('title'));
 }
 
 interface PieceView { body: Group; mark: Group | null; sp: Special; kind: number; cell: number }
 
 function playScene(ctx: Ctx, data?: unknown): void {
-  const levelNo = clamp((data as { level?: number } | undefined)?.level ?? 1, 1, LEVELS.length);
-  const level = LEVELS[levelNo - 1];
+  const { level: levelNo, plan: level } = data as { level: number; plan: Level };
   const s = new Stage(ctx);
   const night = new Night(level, () => ctx.random.next());
   const board = grid<number>(ctx, { cols: COLS, rows: ROWS, cell: CELL, center: { x: 0, y: BOARD_Y } });
@@ -1539,9 +1503,9 @@ function playScene(ctx: Ctx, data?: unknown): void {
     void s.run(0.3, (k) => { parts.forEach((a, i) => { if (i > 0) a.y = home[i] - 60 * (1 - easeBack(k)); }); });
   };
 
-  const leave = async (scene: string, to?: unknown): Promise<void> => {
+  const leave = async (scene: string, to?: { level: number }): Promise<void> => {
     await ctx.platform.ads.break();
-    ctx.goto(scene, to);
+    if (to) start(ctx, to.level); else ctx.goto(scene);
   };
 
   const pauseMenu = (): void => {
@@ -1552,7 +1516,7 @@ function playScene(ctx: Ctx, data?: unknown): void {
     const parts = panel(ctx.input.device === 'keys' ? 530 : 470, s.say('paused'));
     const close = (): void => { for (const a of parts) a.kill(); menuOpen = false; ctx.platform.mayLeave(false); };
     parts.push(...s.button(0, 100, 400, 88, s.say('resume'), 'red', L.panel, 'resume', close));
-    parts.push(...s.button(0, -20, 400, 88, s.say('retry'), 'gold', L.panel, 'retry', () => ctx.goto('play', { level: levelNo })));
+    parts.push(...s.button(0, -20, 400, 88, s.say('retry'), 'gold', L.panel, 'retry', () => start(ctx, levelNo)));
     parts.push(...s.button(0, -140, 400, 88, s.say('nights'), 'indigo', L.panel, 'nights', () => ctx.goto('nights')));
     if (ctx.input.device === 'keys') parts.push(s.text(0, -212, s.say('keys'), 25, INK, L.panel));
     pop(parts);
@@ -1580,19 +1544,18 @@ function playScene(ctx: Ctx, data?: unknown): void {
       await s.run(0.4, () => undefined);
     }
     const saved = progress(ctx);
-    const old = saved.best[levelNo - 1] || 0;
-    for (let i = 0; i < levelNo; i++) { saved.best[i] = saved.best[i] || 0; saved.stars[i] = saved.stars[i] || 0; }
-    saved.best[levelNo - 1] = Math.max(old, night.score);
+    const old = ctx.content.best('levels', levelNo - 1);
+    for (let i = 0; i < levelNo; i++) saved.stars[i] = saved.stars[i] || 0;
     saved.stars[levelNo - 1] = Math.max(saved.stars[levelNo - 1], stars);
-    saved.open = clamp(Math.max(saved.open, levelNo + 1), 1, LEVELS.length);
     ctx.save.set('progress', saved);
-    ctx.platform.rank.submit(total(saved));
+    // The platform opens the next night and adds up the best scores for the ranking.
+    await ctx.content.result('levels', levelNo - 1, { won: true, score: night.score });
     ctx.platform.event('level_end', { level: levelNo, won: true, score: night.score, stars: stars, moves_left: kept });
     ctx.platform.event('game_over', { level: levelNo, score: night.score });
 
     sound('win');
     s.fx.emitter(FX.petals, { x: 60, y: H / 2, rate: 5, layer: L.panel - 2 });
-    const last = levelNo === LEVELS.length;
+    const last = levelNo === ctx.content.count('levels');
     const parts = panel(640, s.say('served'));
     const pale = [0, 1, 2].map((i) => s.pic('star-off', -140 + i * 140, 170 + (i === 1 ? 20 : 0), L.panel));
     const scoreLine = s.sign(0, 40, s.say('score') + ' 0', 46, INK, L.panel);
@@ -1618,7 +1581,11 @@ function playScene(ctx: Ctx, data?: unknown): void {
     sound('lose');
     // The light goes out.
     lamp.setImage('lantern-off');
-    ctx.platform.rank.submit(total(progress(ctx)));
+    // A lost night is handed in when the player goes, because an advertisement may still bring more moves.
+    const go = (scene: string, to?: { level: number }): void => {
+      void ctx.content.result('levels', levelNo - 1, { won: false, score: 0 });
+      void leave(scene, to);
+    };
     ctx.platform.event('level_end', { level: levelNo, won: false, score: night.score, stars: 0, moves_left: 0 });
     ctx.platform.event('game_over', { level: levelNo, score: night.score });
     const offer = !continued && ctx.platform.ads.rewardReady;
@@ -1649,8 +1616,8 @@ function playScene(ctx: Ctx, data?: unknown): void {
       }));
     }
     const low = offer ? -80 : -20;
-    parts.push(...s.button(0, low, 420, 92, s.say('retry'), 'red', L.panel, 'retry', () => { void leave('play', { level: levelNo }); }));
-    parts.push(...s.button(0, low - 118, 420, 80, s.say('nights'), 'indigo', L.panel, 'nights', () => { void leave('nights'); }));
+    parts.push(...s.button(0, low, 420, 92, s.say('retry'), 'red', L.panel, 'retry', () => { go('play', { level: levelNo }); }));
+    parts.push(...s.button(0, low - 118, 420, 80, s.say('nights'), 'indigo', L.panel, 'nights', () => { go('nights'); }));
     pop(parts);
   };
 

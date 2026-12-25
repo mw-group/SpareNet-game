@@ -11,7 +11,8 @@ import { registerHooks } from 'node:module';
 registerHooks({
   resolve: (name, context, next) => next(/^\.\.?\/(.*\/)?\w+$/.test(name) ? name + '.ts' : name, context),
 });
-const { ICE, KINDS, LEVELS, Night } = await import('./main.ts');
+const { ICE, KINDS, Night } = await import('./main.ts');
+const { default: LEVELS, limits } = await import('./content/levels.ts');
 
 const games = Number(process.argv[2] ?? 200);
 
@@ -52,7 +53,9 @@ function play(level, seed, look) {
     night.kitchen.pieces.forEach((p, i) => { if (!p !== (night.kitchen.hole[i] || night.kitchen.crate[i] > 0)) throw new Error('empty cell'); });
     while (night.ready) night.serve();
   }
-  return { won: night.won, left: night.moves, stars: night.won ? night.stars : 0, shuffles };
+  // Closing time as in the game: up to twelve skewers, and fifty points for every move left.
+  if (night.won) { for (const s of night.kitchen.bonus(Math.min(night.moves, 12))) night.take(s); night.score += night.moves * 50; }
+  return { score: night.score, won: night.won, left: night.moves, stars: night.won ? night.stars : 0, shuffles };
 }
 
 let bad = 0;
@@ -63,6 +66,7 @@ LEVELS.forEach((level, n) => {
     const wins = all.filter((r) => r.won);
     return {
       win: wins.length / games,
+      top: Math.max(0, ...wins.map((r) => r.score)),
       left: wins.reduce((s, r) => s + r.left, 0) / Math.max(1, wins.length),
       three: wins.filter((r) => r.stars === 3).length / games,
       shuffles: all.reduce((s, r) => s + r.shuffles, 0) / games,
@@ -71,6 +75,8 @@ LEVELS.forEach((level, n) => {
   const pct = (v) => (v * 100).toFixed(0).padStart(4) + '%';
   const show = (r) => `${pct(r.win)} ${r.left.toFixed(1).padStart(5)}  ${pct(r.three)}`;
   console.log(`${String(n + 1).padStart(5)} ${String(level.moves).padStart(5)} |    ${show(row[0])}     |   ${show(row[1])}     | ${row[1].shuffles.toFixed(2)}`);
+  const top = Math.max(row[0].top, row[1].top);
+  if (top * 2 > limits[n].score) { bad++; console.log(`      ^ the best score ${top} comes too close to the limit ${limits[n].score}`); }
   if (!row[0].win) { bad++; console.log('      ^ never won'); }
 });
-if (bad) { console.error(`${bad} level(s) were never won`); process.exit(1); }
+if (bad) { console.error(`${bad} level(s) were never won or have a limit that is too low`); process.exit(1); }
