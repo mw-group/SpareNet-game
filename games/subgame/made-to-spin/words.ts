@@ -9,7 +9,7 @@ export const langOf = (ctx: Ctx): Lang => { const l = ctx.platform.lang; return 
 export const L = {
   title: t('Made to Spin', 'まわるための服', '转起来才好看'), blurb: t('Nobody will see it standing still.', '立っているところは、だれも見ない。', '没人会看它站着的样子。'),
   start: t('To the workroom', '仕立て部屋へ', '去裁缝间'), back: t('Back', 'もどる', '回去'), goOn: t('Next', 'つぎへ', '继续'),
-  top: t('From the top', 'あたまから、もう一度', '从头走一遍'), again: t('Look again', 'もう一度見る', '再看一遍'), left: t('{n} rehearsals left', 'けいこ、あと{n}回', '还能排练 {n} 次'), none: t('No rehearsals left', 'けいこは、おしまい', '排练用完了'), change: t('Change something first', 'どこか変えてから', '先改一样再走'),
+  top: t('From the top', 'あたまから、もう一度', '从头走一遍'), again: t('Look again', 'もう一度見る', '再看一遍'), one: t('1 rehearsal left', 'けいこ、あと1回', '还能排练 1 次'), left: t('{n} rehearsals left', 'けいこ、あと{n}回', '还能排练 {n} 次'), none: t('No rehearsals left', 'けいこは、おしまい', '排练用完了'), change: t('Change something first', 'どこか変えてから', '先改一样再走'),
   perform: t('Perform', '本番', '正式演出'), lights: t('House lights down', '客席の灯り、おとします', '场灯暗'), dye: t('Choose the cloth', '柄をえらぶ', '挑花色'), evening: t('Evening {n}', '{n}日目の夜', '第 {n} 晚'), done: t('done', 'できた', '跳成了'),
   cloth: t('Cloth', '布', '布'), flare: t('Width', 'ひろさ', '裙摆'), length: t('Length', '長さ', '长短'), chain: t('Chains', 'くさり', '链子'),
   dances: t('Twelve dances', '十二の踊り', '十二支舞'), rail: t('The long rail', '長い衣装かけ', '长衣架'), shop: t('Patterns', '布の柄', '花色'), more: t('After the curtain', '幕のあと', '谢幕以后'), money: t('{n} coins', '{n} コイン', '{n} 枚'),
