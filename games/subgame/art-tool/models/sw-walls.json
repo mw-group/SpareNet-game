@@ -1,0 +1,56 @@
+{
+ "game": "soulwork",
+ "thin": "4 cm",
+ "gap": "2 cm",
+ "what": "The third set of parts of the WEIGHING GATE, an old customs gate on a mountain pass, in a dark, melancholy action adventure seen from behind the hero.\nTHE LOOK IS CHOSEN: refs/ink-a.jpg is the owner's choice. A real 3D world that seems painted with brush and black ink on old paper. refs/style-ink.jpg shows the ACCEPTED first set (road, steps, wall, pier, arch, lamp): yours stand directly beside them and must have the same stone, the same ink black, the same paper white, the same width of brush strokes. You now make the walls that the map repeats hundreds of times, and doors. The accepted wall was judged: its blocks are too regular, every block has the same light and dark, and the\neye finds the repetition. So here: blocks of very different size, some joints drowned in ink so that three or four blocks melt into one black mass, other places left almost empty paper with a few dry strokes; the big masses of black and\nwhite run ACROSS the blocks and are seen before the blocks are seen. Darkest places nearly black, lightest nearly paper, little middle grey. Compare with the rock and the walls in refs/ink-a.jpg. In words: broad wet strokes for the dark planes, dry streaky brush on worn edges and lit planes, the paper colour showing through on the lit side; warm greys, never blue; ink pools in joints and at the foot; every big edge is told by a light dry-brushed line beside a dark one, not by a thin black outline. Almost no colour: the paper is a warm grey white (about #d9d5cc), ink a warm black (about #1d1b19). In this set nothing is coloured. No writing anywhere.\nSOURCE OF THE PAINT: paint the pieces of material with the built-in image tool, with refs/ink-a.jpg as the style reference: flat, straight from the front, without perspective, filling the whole picture. Not photographs, not noise, not a filter over stone. Three or four such pictures (a wall of very uneven rough blocks half drowned in ink; the same wall drier and paler; weathered timber; iron) are enough.\nTHERE ARE NO OLD MODELS of these parts: sizes and places are given below and count exactly, because the map is already built on them and the parts stand side by side again and again.\nUSE OF THE TEXTURE: one 1024 x 1024 picture for the set, used as a trim sheet: a few excellent pieces, and many faces use them turned, mirrored and shifted. At least 100 pixels per metre on what the player stands beside. The same part stands three times in a row without the eye finding the repetition: no single striking stain in its middle.\nLIGHT: soft light from high above on the left is painted in, but weak on walls, because every part is also used turned by 90 and 180 degrees; tops are lightest, undersides and feet darkest.\nTIME: other people wait for this computer. No call of Blender may take longer than 3 minutes: numpy instead of Python loops over pixels, build one model per call where you can.",
+ "size": "The player, 1.8 m tall with real human proportions, walks right up to these things and sees them up to 120 metres away through pale mist. Everything must stay calm when the camera moves: no fine hatching or thin lines that turn into dancing pixels; ink strokes are broad (at least 3 cm).",
+ "keep": "- Origin and directions: written in Blender's axes, X to the right, Y into the depth, Z up; front is -Y. 'x -2..2' means the part reaches exactly from -2 to 2.\n- Where two parts meet (sides of road, steps and wall) the border is a straight line at exactly the given place, the outline of both ends is the same, and there is NO end face: the end stays open. So two parts side by side never have two faces in the same place.\n- What goes into the ground goes 0.3 m below 0 and is open underneath.\n- Irregular on purpose: no top or edge is one straight line over the whole length except at the borders; blocks step in and out by 2 to 8 cm, broken corners, worn hollows. The collision is a plain box: nothing sticks out more than 12 cm from the given size.\n- One material named 'set', every mesh named 'hard'. No transparency.\n- All walls of this set have the same border line at x -2 and x 2 and, where they are stacked, the same line below and above, so that every one fits beside and on every other in any order.\n- The map stretches walls along x by up to 1.5: no round or square mark that would betray it.\n- sheet.png shows besides the single parts one picture 1600 wide: a wall three storeys high and six pieces long, mixed from sw-wall-mid-a, sw-wall-mid-b and sw-wall-top with pillars, a low wall before it, the door in it, in paper-coloured mist. The repetition must not be found in it.",
+ "models": [
+  {
+   "name": "sw-wall-mid-a",
+   "triangles": 130,
+   "what": "A storey of high wall for stacking, x -2..2, y -0.3..0.3, height 0..4, both faces, no cap, open above, below and at the ends. Wet version: one great black mass runs through it from the upper left to the lower middle.",
+   "far": "one simple closed form of at most 8 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
+  },
+  {
+   "name": "sw-wall-mid-b",
+   "triangles": 130,
+   "what": "The same place and borders, dry version: mostly paper with dry strokes, a crack, one block missing (a dark hollow 25 cm deep).",
+   "far": "one simple closed form of at most 8 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
+  },
+  {
+   "name": "sw-wall-top",
+   "triangles": 170,
+   "what": "The upper end of a wall, same borders below, height 0..4: the last 0.5 m are worn cap stones, two of them gone, so that the outline against the sky is uneven (between 3.6 and 4.05).",
+   "far": "one simple closed form of at most 14 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
+  },
+  {
+   "name": "sw-low",
+   "triangles": 110,
+   "what": "A low wall, x -2..2, y -0.25..0.25, height 1.1, both faces, uneven worn top stones, one leaning.",
+   "far": "one simple closed form of at most 10 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
+  },
+  {
+   "name": "sw-pillar",
+   "triangles": 180,
+   "what": "A round-cornered free standing pillar of the gate halls, 0.9 m thick at the foot, 0.75 above, height 0..4, for stacking; an iron band with a ring at height 2.2. Border above and below the same outline, open there.",
+   "far": "one simple closed form of at most 16 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
+  },
+  {
+   "name": "sw-door",
+   "triangles": 170,
+   "what": "One leaf of a heavy door of old planks with two iron straps and a ring, x 0..1 (hinge line at x 0), y -0.06..0.06, height 0..3, both sides, closed all round because it swings open.",
+   "far": "one simple closed form of at most 12 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
+  },
+  {
+   "name": "sw-frame",
+   "triangles": 200,
+   "what": "The frame of a small gateway in a wall: free opening x -1..1, height 0..3, the whole part x -2..2, y -0.36..0.36, height 0..4, lintel of one long broken stone; borders like sw-wall-mid at both ends and above.",
+   "far": "one simple closed form of at most 28 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
+  }
+ ],
+ "refs": [
+  "soulwork/art/concepts/ink-a.jpg",
+  "art-tool/models/style-ink.jpg"
+ ]
+}

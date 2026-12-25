@@ -6,7 +6,7 @@ import { stage3d, type Stage3D } from '../../../engine/api/stage3d';
 /** One of four quarter turns, the same for the same place. */
 const turnOf = (x: number, z: number): number => (((x * 7 + z * 13) / 2 % 4 + 4) % 4 | 0) * 90;
 const PAPER = '#e2ddd3', NEAR = 48;
-let s: { stage: Stage3D; time: number; mode: string; yaw: number; pitch: number; back: { it: { x: number; z: number }; x: number; z: number }[]; swap: { x: number; z: number; near: { visible: boolean }; far: { visible: boolean } }[] } | null = null;
+let s: { stage: Stage3D; time: number; mode: string; held: { x: number; y: number } | null; yaw: number; pitch: number; back: { it: { x: number; z: number }; x: number; z: number }[]; swap: { x: number; z: number; near: { visible: boolean }; far: { visible: boolean } }[] } | null = null;
 
 export default defineGame({
   screen: { width: 1280, height: 720, orientation: 'landscape' },
@@ -41,13 +41,13 @@ export default defineGame({
         stage.card('lit', { image: 'lit', height: 6, width: 6, origin: 'middle', paint: 'glow' });
         stage.add('lit', { x: 4.3, y: 0.05, z: -1.6, rx: -90 });
         const hills = [-2, -1, 0, 1, 2].map((i) => stage.add('hills', { x: i * 176, y: -15, z: 116 })), balance = stage.add('balance', { x: 9, y: -2, z: 118 });
-        s = { stage, time: 0, mode: 'stand', yaw: 0, pitch: 7, back: [...hills, balance].map((it) => ({ it, x: it.x, z: it.z })), swap };
+        s = { stage, time: 0, mode: 'stand', held: null, yaw: 0, pitch: 7, back: [...hills, balance].map((it) => ({ it, x: it.x, z: it.z })), swap };
         const set = (mode: string) => () => { s!.mode = mode; s!.time = 0; s!.yaw = 0; };
         ([['站着', 'stand'], ['往前走', 'walk'], ['原地转', 'turn']] as const).forEach(([label, mode], i) => ctx.ui.button({ anchor: 'bottom', dx: (i - 1) * 204, dy: 44, label, onTap: set(mode) }));
         (globalThis as { __corner?: (mode: string, time: number) => void }).__corner = (mode, time) => { s!.mode = mode; s!.time = time; };
       },
       update(ctx, dt) {
-        const v = s!, look = ctx.input.look; v.time += v.mode.endsWith('!') ? 0 : dt; const mode = v.mode.replace('!', '');
+        const v = s!, now = ctx.input.pointer, look = now.down && v.held ? { x: (v.held.x - now.x) * 0.12, y: (now.y - v.held.y) * -0.12 } : { x: 0, y: 0 }; v.held = now.down ? { x: now.x, y: now.y } : null; v.time += v.mode.endsWith('!') ? 0 : dt; const mode = v.mode.replace('!', '');
         if (look.x || look.y) { v.yaw += look.x; v.pitch = Math.max(-20, Math.min(40, v.pitch + look.y)); }
         const go = mode === 'walk' ? (v.time * 3.2) % 52 : 0, z = -9 + go, ground = Math.max(0, Math.min(2, (z + 4 - 20) / 2)), yaw = v.yaw + (mode === 'turn' ? Math.sin(v.time * 0.5) * 40 : 0);
         const a = (yaw * Math.PI) / 180, p = (v.pitch * Math.PI) / 180, eye = { x: 0.6, y: 2.7 + ground, z };

@@ -1,0 +1,7 @@
+Four grounds, seen exactly from above, each filling the whole square picture evenly to the border: no perspective, no light from one side, no vignette, no frame. Each is
+repeated side by side in the game hundreds of times: what leaves the picture on the right comes in again on the left, the same above and below. No striking single stone, stain or stroke that would betray the repetition. Even
+in tone over the whole picture. They lie next to the stone of refs/ink-a.jpg: warm greys, ink black, paper; broad brush strokes; readable and calm, lighter than the walls, because the hero must stand out on them.
+stone.png - old slabs of a road, very different in size and shape, about 5 across, joints full of ink, dry brush on the worn faces. The road of ink-a.jpg.
+earth.png - trodden earth and thin mud: broad soft washes, a few flat stones and wheel marks that lead nowhere, some dry strokes.
+rock.png - bare rock of the mountain, big flat planes with long broken edges, wet and dry strokes.
+planks.png - a floor of old planks lying side by side from left to right, about 8 across, uneven widths, some gaps black, joints of the boards at different places, nails as single small dabs.
