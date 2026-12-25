@@ -3,7 +3,7 @@
 import type { Actor, Color, Ctx } from '../../../engine/api/core';
 import { Arena, DOORS, GAP, type Foe, type Gear, type Happening, type Thing } from './arena';
 import { kindOf, ofGrade } from './asks';
-import { BACK, buildFloor, Tutor, WEAPONS, type Floor, type Notes, type Way, type WeaponId } from './dungeon';
+import { BACK, buildFloor, Tutor, WEAPONS, type Floor, type FloorPlan, type Notes, type Way, type WeaponId } from './dungeon';
 import { Formula } from './formula';
 import { depth, ease, Fig, fold, H, has as IMG, HIDDEN, LAYER, Page, PAL, sfx, sk, sparks, W } from './kit';
 import { dice } from './maths';
@@ -12,7 +12,7 @@ import { say, T, WEAPON_NAMES, type Lang } from './words';
 
 /** A climb as it is kept between rooms. */
 export interface Kept { gear: Gear; notes: Notes; seed: number; done: number[]; seen: number[]; at: number; from: Way | null; time: number; falls: number; told: number }
-export interface Result { won: boolean; score: number; right: number; learnt: number; time: number; falls: number; grade: number; mode: string }
+export interface Result { won: boolean; score: number; right: number; learnt: number; time: number; falls: number; grade: number; mode: string; /** The floor it ended on, from 0. */ floor: number }
 export const RUN_KEY = 'sumlight.run';
 export const yearName = (grade: number, lang: Lang): string => (grade < 7 ? say(T.yearP, lang, grade) : grade < 10 ? say(T.yearL, lang, grade - 6) : say(T.yearU, lang, grade - 9));
 
@@ -37,7 +37,7 @@ export class Climb {
   private pad: { id: number; x: number; y: number; t: number; far: boolean } | null = null; private base: Actor; private knob: Actor; private use = false;
   private rings: Actor[] = []; private aims: Actor[] = []; private streaks: { a: Actor; t: number; long: number }[] = [];
 
-  constructor(private ctx: Ctx, private lang: Lang, readonly kept: Kept, private finish: (r: Result) => void, private leave: () => void) {
+  constructor(private ctx: Ctx, private lang: Lang, readonly kept: Kept, private plan: FloorPlan, private finish: (r: Result) => void, private leave: () => void) {
     const w = ctx.world, disc = (radius: number, color: Color, layer: number): Actor => w.spawn({ x: HIDDEN, y: 0, shape: { kind: 'circle', radius, color }, layer });
     this.tutor = new Tutor(kept.notes, dice(kept.seed + kept.notes.asked * 31 + 7));
     this.halo = [new Fig(ctx, 'soft', LAYER.dark + 0.1, 1.25).alpha(0.34)];
@@ -73,7 +73,7 @@ export class Climb {
     if (fresh || !this.ownedAt) this.ownedAt = (this.ctx.save.get<WeaponId[] | null>('sumlight.owned', null) && !fresh ? this.ctx.save.get<WeaponId[]>('sumlight.owned', owned) : owned);
     this.ctx.save.set('sumlight.owned', this.ownedAt);
     // The same seed and the same tools at the foot of the stairs always give the same floor.
-    this.floor = buildFloor(this.gear.floor, kept.seed, this.ownedAt);
+    this.floor = buildFloor(this.gear.floor, this.plan, kept.seed, this.ownedAt);
     this.ctx.audio.music('floor' + this.gear.floor, { volume: 0.45 });
     if (kept.told <= this.gear.floor) this.open(storySheet(this.ctx, this.lang, this.gear.floor, `${say(T.floorNo, this.lang, this.gear.floor + 1)}  ${say(T['floor' + this.gear.floor] as [string, string, string], this.lang)}`, () => { kept.told = this.gear.floor + 1; this.close(); }));
     this.enter();
@@ -274,8 +274,15 @@ export class Climb {
       this.gear.floor++; this.gear.score += 100;
       this.gear.hp = Math.min(this.gear.full, this.gear.hp + 4);
       if (this.gear.floor > 4) { this.gear.floor = 4; this.end(true); return; }
-      this.enterFloor(true);
+      void this.upstairs();
     });
+  }
+  /** The floor below is done: the platform opens the next one. */
+  private async upstairs(): Promise<void> {
+    const { content } = this.ctx, n = this.gear.floor;
+    await content.result('floors', n - 1, { won: true, score: Math.round(this.gear.score) });
+    this.plan = await content.get<FloorPlan>('floors', n);
+    this.enterFloor(true);
   }
   private fall(): void {
     const { ctx, lang, kept, gear } = this;
@@ -294,7 +301,7 @@ export class Climb {
   private end(won: boolean): void {
     const { book } = this.kept.notes, all = Object.values(book);
     this.ctx.save.set(RUN_KEY, null);
-    this.finish({ won, score: Math.round(this.gear.score), right: all.reduce((a, b) => a + b[0], 0), learnt: all.filter((b) => b[1] > 0 && b[0] > 0).length, time: this.kept.time, falls: this.kept.falls, grade: this.kept.notes.grade, mode: this.gear.mode });
+    this.finish({ won, score: Math.round(this.gear.score), right: all.reduce((a, b) => a + b[0], 0), learnt: all.filter((b) => b[1] > 0 && b[0] > 0).length, time: this.kept.time, falls: this.kept.falls, grade: this.kept.notes.grade, mode: this.gear.mode, floor: this.gear.floor });
   }
 
   // ───────── Every frame ─────────

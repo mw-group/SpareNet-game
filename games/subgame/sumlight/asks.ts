@@ -5,6 +5,7 @@ import { LOWER } from './asks-lower';
 import { PRIMARY } from './asks-primary';
 import { UPPER } from './asks-upper';
 import { dice, num, value, type Dice } from './maths';
+import { DEEP, PARTS } from './tables';
 
 export const KINDS: readonly Kind[] = [...PRIMARY, ...LOWER, ...UPPER];
 export const kindOf = (id: string): Kind => KINDS.find((k) => k.id === id)!;
@@ -41,14 +42,6 @@ export function dressed(d: Dice, grade: number, v: number): string {
   return d.pick(forms[grade - 1])();
 }
 
-const DEEP: string[][] = [
-  ['-5', '-frac(1,2)', '-2^2', '(-3)^2', '2^3', '0', 'frac(7,2)', '(-2)^3', '-1.5', '6'],
-  ['root(5)', '2', '3', 'root(11)', '2root(3)', '4', 'root(2)', '1', 'root(29)', '3root(2)', '5', 'frac(root(2),2)'],
-  ['sin(deg(30))', 'cos(deg(30))', 'tan(deg(60))', '0', 'cos(deg(120))', 'tan(deg(45))', 'abs(-3)', 'comb(4,2)', '-1', 'root(6)'],
-  ['log(2,8)', 'log(3,3)', '4^(frac(1,2))', '2^(-1)', 'log(10,1)', 'log(2,30)', '27^(frac(2,3))', 'log(2,frac(1,2))', 'root(2)', '2^3'],
-  ['e', 'pi', 'ln(e)', 'e^2', 'ln(1)', 'frac(1,e)', 'root(3)', 'ln(frac(1,e))', 'e^0+1', 'frac(pi,2)', '6'],
-];
-const PARTS = ['frac(1,2)', 'frac(1,3)', 'frac(2,3)', 'frac(1,4)', 'frac(3,4)', 'frac(1,5)', 'frac(2,5)', 'frac(4,5)', '0.3', '0.6', '0.45', '0.9', '0.7', '0.15', 'pct(35)', 'pct(55)', 'pct(85)'];
 /** Four things of different worth, from the least to the greatest. */
 export function ranked(d: Dice, grade: number): string[] {
   const four = (lo: number, hi: number, gap = 1): number[] => { for (;;) { const l = [0, 0, 0, 0].map(() => d.int(lo, hi)).sort((a, b) => a - b); if (l.every((v, i) => !i || v - l[i - 1] >= gap)) return l; } };

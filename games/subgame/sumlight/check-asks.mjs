@@ -10,6 +10,7 @@ registerHooks({ resolve: (name, context, next) => next(/^\.\/[\w-]+$/.test(name)
 const { KINDS, ask, dressed, ranked } = await import('./asks.ts');
 const { SAY } = await import('./ask-kit.ts');
 const { dice } = await import('./maths.ts');
+(await import('./tables.ts')).learn((await import('./content/tables.ts')).default);
 const rounds = Number(process.argv[2] ?? 400);
 
 // ───────── a second reader: recursive descent straight to complex numbers ─────────

@@ -14,6 +14,8 @@ registerHooks({ resolve: (name, context, next) => next(/^\.\/[\w-]+$/.test(name)
 const { Arena, newGear, DOORS, GAP, MODES } = await import('./arena.ts');
 const { buildFloor, newNotes, Tutor, WEAPONS, BACK } = await import('./dungeon.ts');
 const { dice } = await import('./maths.ts');
+const { default: floors } = await import('./content/floors.ts'), { default: tables } = await import('./content/tables.ts');
+(await import('./tables.ts')).learn(tables);
 
 const years = process.argv[2] === 'years', runs = Number(process.argv[years ? 3 : 2] ?? (years ? 10 : 24));
 const PEOPLE = { new: { dodge: 0.3, knows: 0.6, keep: false }, good: { dodge: 0.85, knows: 0.92, keep: true } };
@@ -76,9 +78,9 @@ function hands(a, p, r, mind) {
 function play(grade, mode, who, seed) {
   const r = dice(seed), p = PEOPLE[who], notes = newNotes(grade), tutor = new Tutor(notes, dice(seed + 1)), gear = newGear(mode), make = tutor.make.bind(tutor);
   tutor.make = (kind, stars) => { const q = make(kind, stars); out.asks.push(q); return q; };
-  const out = { won: false, falls: 0, floor: 0, time: 0, stuck: '', asks: [] };
+  const out = { get score() { return Math.round(gear.score); }, won: false, falls: 0, floor: 0, time: 0, stuck: '', asks: [] };
   for (gear.floor = 0; gear.floor < 5; gear.floor++) {
-    const { rooms } = buildFloor(gear.floor, seed, gear.owned), done = new Set(), chestAt = rooms.find((q) => q.kind === 'chest').id, springAt = rooms.find((q) => q.kind === 'spring').id;
+    const { rooms } = buildFloor(gear.floor, floors[gear.floor], seed, gear.owned), done = new Set(), chestAt = rooms.find((q) => q.kind === 'chest').id, springAt = rooms.find((q) => q.kind === 'spring').id;
     out.floor = gear.floor;
     let at = 0, from = null;
     for (;;) {
@@ -141,8 +143,8 @@ for (const mode of Object.keys(MODES)) for (const who of Object.keys(PEOPLE)) {
   const all = [];
   for (let i = 0; i < runs; i++) all.push(play(1 + (i % 12), mode, who, 1000 + i * 37));
   const won = all.filter((o) => o.won).length, mean = (f) => (all.reduce((s, o) => s + f(o), 0) / all.length).toFixed(1);
-  const floors = [0, 1, 2, 3, 4].map((f) => all.filter((o) => !o.won && o.floor === f).length).join(' ');
-  console.log(`${mode.padEnd(6)} ${who.padEnd(5)} won ${won}/${runs}, falls ${mean((o) => o.falls)}, minutes ${mean((o) => o.time / 60)}, ended on floor ${floors}`);
+  const ended = [0, 1, 2, 3, 4].map((f) => all.filter((o) => !o.won && o.floor === f).length).join(' ');
+  console.log(`${mode.padEnd(6)} ${who.padEnd(5)} won ${won}/${runs}, falls ${mean((o) => o.falls)}, minutes ${mean((o) => o.time / 60)}, points ${Math.max(...all.map((o) => o.score))} at most, ended on floor ${ended}`);
   for (const o of all) if (o.stuck) { bad++; if (bad < 8) console.log('  stuck: ' + o.stuck); }
 }
 process.exit(bad ? 1 : 0);

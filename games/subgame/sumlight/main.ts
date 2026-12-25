@@ -1,16 +1,17 @@
 // Sumlight. A small dungeon adventure in which every lock is a formula.
 //
 // maths.ts reads and works out formulas, asks*.ts make the questions of twelve school years, check-asks.mjs proves them.
-// dungeon.ts holds the floors, tools and foes, arena.ts plays one room without drawing it, check-fights.mjs plays them all.
+// content/ holds the floors and the numbers of tools and foes (kept on the platform, not in the game's files), dungeon.ts builds a floor, arena.ts plays one room without drawing it, check-fights.mjs plays them all.
 // formula.ts sets formulas, kit.ts is the look, sheets.ts the pages over the game, climb.ts the climb, words.ts every word.
 import { defineGame, type Ctx } from '../../../engine/api/core';
 import { newGear, type Mode } from './arena';
 import { ofGrade } from './asks';
 import { Climb, RUN_KEY, yearName, type Kept, type Result } from './climb';
-import { newNotes, type Notes } from './dungeon';
+import { newNotes, type FloorPlan, type Notes } from './dungeon';
 import { dress, Fig, FONTS, has, IMAGES, langOf, LAYER, Page, PAL, sfx, sparks, tick } from './kit';
 import { bookSheet, storySheet } from './sheets';
 import { MUSIC, SOUNDS } from './sounds';
+import { learn, type Tables } from './tables';
 import { readAs, say, T } from './words';
 
 const YEAR_KEY = 'sumlight.year', BEST_KEY = 'sumlight.best', BOOK_KEY = 'sumlight.book', MODE_KEY = 'sumlight.mode';
@@ -29,8 +30,14 @@ function backdrop(ctx: Ctx, name: 'title' | 'ending'): void {
 }
 const book = (ctx: Ctx, grade: number): Notes['book'] => ctx.save.get<Record<string, Notes['book']>>(BOOK_KEY, {})[grade] ?? {};
 
+/** The climb left behind; one on a floor that is not open for this player cannot go on. */
+function running(ctx: Ctx): Kept | null {
+  const kept = ctx.save.get<Kept | null>(RUN_KEY, null);
+  return kept && kept.gear.floor <= ctx.content.reached('floors') ? kept : null;
+}
+
 function home(ctx: Ctx): void {
-  const lang = langOf(ctx), p = (page = new Page(ctx, lang)), kept = ctx.save.get<Kept | null>(RUN_KEY, null), grade = ctx.save.get<number>(YEAR_KEY, 0), best = ctx.save.get<Record<string, number>>(BEST_KEY, {})[grade] ?? 0;
+  const lang = langOf(ctx), p = (page = new Page(ctx, lang)), kept = running(ctx), grade = ctx.save.get<number>(YEAR_KEY, 0), best = ctx.save.get<Record<string, number>>(BEST_KEY, {})[grade] ?? 0;
   readAs(kept ? kept.notes.grade : grade);
   const head = p.text(0, 330, say(T.title, lang), lang === 'en' ? 92 : 104, PAL.gold, 500, { one: true, font: 'title', gradient: ['#fff6df', '#ffc04a'], outline: { color: '#2a1c3a', width: 9 }, shadow: { color: '#0e0b22', dy: -5, blur: 10 } });
   p.text(0, 246, say(T.subtitle, lang), 24, PAL.cream, 480, { one: true, outline: { color: '#1c1838', width: 4 } });
@@ -39,7 +46,7 @@ function home(ctx: Ctx): void {
   // The apprentice of the picture stands below, the name above.
   let y = 136;
   if (kept) { p.button(0, y, 330, 72, `${say(T.goOn, lang)}  ${yearName(kept.notes.grade, lang)}`, go('play', kept), 'main', 28); y -= 84; }
-  else if (grade) { p.button(0, y, 330, 72, `${say(T.goFresh, lang)}  ${yearName(grade, lang)}`, () => { p.kill(); begin(ctx, grade, ctx.save.get<Mode>(MODE_KEY, 'calm')); }, 'main', 28); y -= 84; }
+  else if (grade) { p.button(0, y, 330, 72, `${say(T.goFresh, lang)}  ${yearName(grade, lang)}`, () => { p.kill(); void begin(ctx, grade, ctx.save.get<Mode>(MODE_KEY, 'calm')); }, 'main', 28); y -= 84; }
   const more = kept || grade > 0;
   p.button(0, y, 330, more ? 62 : 72, say(kept ? T.start : grade ? T.change : T.goFresh, lang), () => { p.kill(); schools(ctx); }, more ? 'side' : 'main', more ? 25 : 30); y -= more ? 74 : 84;
   p.button(-86, y, 158, 58, say(T.notebook, lang), () => { p.kill(); const g = grade || 1; page = bookSheet(ctx, lang, { ...newNotes(g), book: book(ctx, g) }, ofGrade(g).map((k) => k.id), yearName(g, lang), () => home(ctx)); }, 'side', 23);
@@ -75,7 +82,7 @@ function modes(ctx: Ctx, grade: number): void {
   p.flow(0, 268, say(T.pickMode, lang), 28, PAL.ink, 420, { bold: true });
   (['calm', 'usual', 'brave'] as Mode[]).forEach((m, i) => {
     const y = 170 - i * 116;
-    p.button(0, y, 420, 100, '', () => { p.kill(); begin(ctx, grade, m); }, i ? 'card' : 'good');
+    p.button(0, y, 420, 100, '', () => { p.kill(); void begin(ctx, grade, m); }, i ? 'card' : 'good');
     p.text(0, y + 18, say(T[m], lang), 28, PAL.ink, 380, { one: true, bold: true });
     p.text(0, y - 20, say(T[m + 'Line'], lang), 19, PAL.soft, 384, { one: true });
   });
@@ -83,7 +90,8 @@ function modes(ctx: Ctx, grade: number): void {
   p.button(0, -240, 190, 58, say(T.back, lang), () => { p.kill(); years(ctx, grade < 7 ? 0 : grade < 10 ? 1 : 2); }, 'side', 24);
   p.first(Math.max(0, ['calm', 'usual', 'brave'].indexOf(ctx.save.get<Mode>(MODE_KEY, 'calm'))));
 }
-function begin(ctx: Ctx, grade: number, mode: Mode): void {
+async function begin(ctx: Ctx, grade: number, mode: Mode): Promise<void> {
+  learn(await ctx.content.get<Tables>('tables'));
   const notes = newNotes(grade);
   ctx.save.set('sumlight.owned', null); ctx.save.set(MODE_KEY, mode);
   const kept: Kept = { gear: newGear(mode), notes, seed: ctx.random.int(1, 1e8), done: [], seen: [], at: 0, from: null, time: 0, falls: 0, told: 0 };
@@ -115,11 +123,12 @@ export default defineGame({
     },
     play: {
       controls: 'none',
-      enter(ctx, data) {
+      async enter(ctx, data) {
         dress(ctx);
         const kept = data as Kept;
         readAs(kept.notes.grade);
-        climb = new Climb(ctx, langOf(ctx), kept, (r) => { remember(ctx, r.grade, kept.notes.book); ctx.goto('result', r); }, () => ctx.goto('title'));
+        learn(await ctx.content.get<Tables>('tables'));
+        climb = new Climb(ctx, langOf(ctx), kept, await ctx.content.get<FloorPlan>('floors', kept.gear.floor), (r) => { remember(ctx, r.grade, kept.notes.book); ctx.goto('result', r); }, () => ctx.goto('title'));
       },
       update(_ctx, dt) { tick(dt); climb?.update(dt); },
       leave() { climb = null; },
@@ -133,8 +142,9 @@ export default defineGame({
         backdrop(ctx, r.won ? 'ending' : 'title');
         ctx.audio.music(r.won ? 'ending' : 'title', { volume: 0.5 });
         if (r.score > before) { all[r.grade] = r.score; ctx.save.set(BEST_KEY, all); }
-        ctx.platform.rank.submit(r.score, 'year' + r.grade);
-        ctx.platform.event('game_over', { ...r });
+        const { floor, ...facts } = r;
+        ctx.platform.event('game_over', facts);
+        await ctx.content.result('floors', floor, { won: r.won, score: r.score, rank: r.score, board: 'year' + r.grade });
         const sum = (): void => {
           const p = (page = new Page(ctx, lang)), min = Math.floor(r.time / 60), sec = ('0' + Math.floor(r.time % 60)).slice(-2);
           p.panel(0, -30, 480, 590);
