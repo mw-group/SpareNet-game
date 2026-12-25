@@ -1,13 +1,15 @@
 // Answer Isle. A small island to look after, ten minutes a day: garden, tide, fishing, repairs, and the people who come.
 //
-// rules.ts is the whole game without a picture, map.ts the ground and the ways, data.ts the numbers, scenes.ts the story,
-// words.ts every other word. view.ts shows the island, play.ts lets the player into it, sheets.ts are the panels.
+// rules.ts is the whole game without a picture, map.ts the ground and the ways, data.ts what there is, scenes.ts what a scene is,
+// content/ the tables and the story, which the platform keeps, words.ts every other word. view.ts shows the island, play.ts lets the player into it, sheets.ts are the panels.
 // check-days.mjs plays the rules for weeks, with short days, long breaks and clocks set back.
 import { defineGame, type Ctx } from '../../../engine/api/core';
+import { fillTables, type Tables } from './data';
 import { H, LATER, MODELS, PAL, W } from './look';
 import { Panel, dress } from './panel';
 import { Play, hourOf, loadIsle } from './play';
 import { Isle, fresh } from './rules';
+import { fillStory, type Story } from './scenes';
 import { FONTS, ICONS, IMAGES } from './skin';
 import { hear, MUSIC, SOUNDS } from './sounds';
 import { View } from './view';
@@ -15,7 +17,14 @@ import { UI, langOf } from './words';
 
 /** Counts the scenes: one that was left while its ground was still loading must not begin any more. */
 let visit = 0;
+let numbers = false, story = false;
+/** Fetches the tables, and the story too when the island is entered. */
+async function fetchIsle(ctx: Ctx, whole: boolean): Promise<void> {
+  if (!numbers) { fillTables(await ctx.content.get<Tables>('numbers')); numbers = true; }
+  if (whole && !story) { fillStory(await ctx.content.get<Story>('story')); story = true; }
+}
 let menu: Panel | null = null, view: View | null = null, play: Play | null = null;
+/** Needs the tables: call it after fetchIsle(). */
 const seasonOf = (ctx: Ctx): number => { const s = loadIsle(ctx); return s ? new Isle(s).season : 0; };
 
 export default defineGame({
@@ -35,6 +44,7 @@ export default defineGame({
       async enter(ctx: Ctx) {
         const lang = langOf(ctx), fire = dress(ctx), s = loadIsle(ctx);
         const mine = ++visit;
+        await fetchIsle(ctx, false);
         await ctx.load(['land' + seasonOf(ctx)]);
         if (mine !== visit) return;
         ctx.audio.music('title', { volume: 0.5 });
@@ -53,7 +63,9 @@ export default defineGame({
       controls: 'none',
       async enter(ctx: Ctx, data?: unknown) {
         // A new day can bring a new season: the ground of the next one is fetched when that is near.
-        const s = loadIsle(ctx), now = seasonOf(ctx), mine = ++visit;
+        const mine = ++visit;
+        await fetchIsle(ctx, true);
+        const s = loadIsle(ctx), now = seasonOf(ctx);
         await ctx.load(['land' + now, ...(s && s.day % 7 === 0 ? ['land' + ((now + 1) % 4)] : [])]);
         if (mine !== visit) return;
         play = new Play(ctx, !!(data as { home?: boolean } | undefined)?.home);

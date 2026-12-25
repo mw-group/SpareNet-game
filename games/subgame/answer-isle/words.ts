@@ -99,33 +99,11 @@ export const WORK_WORDS: Record<WorkId, [T3, T3]> = {
   frame: [t('the bell frame', '鐘の枠', '钟架'), t('The bell hangs on the hill again', '鐘が丘にもどる', '钟重新挂在山上')],
 };
 
-/** What people say when there is nothing special. The last one of each is for rain, snow and fog. */
-export const CHAT: Record<Who, T3[]> = {
-  oto: [t('Sit down for a moment. The sea does not run away.', 'すこしすわりな。海はにげないよ。', '坐一会儿吧。海又不会跑。'), t('Your radishes look at me when I pass.', 'あんたの大根、通るたびにこっちを見てるよ。', '我路过的时候，你那些萝卜都在看我。'), t('I counted the planks of the pier. I do that instead of sheep.', '桟橋の板を数えたよ。羊のかわりさ。', '我数了数码头的木板。别人数羊，我数这个。'), t('Good weather for soup.', '汁ものによい天気だ。', '这种天气，适合喝汤。')],
-  maro: [t('Eleven minutes on the water, and nobody asks me anything. I like my work.', '海の上に十一分。だれもなにも聞いてこない。いい仕事だよ。', '在海上十一分钟，没人问我任何事。我喜欢这份工作。'), t('She pulls a little to the left today. The boat. Not my wife.', '今日はすこし左にまがる。船の話だよ。女房じゃない。', '今天有点往左偏。我说的是船，不是我太太。'), t('From out there your island looks like a loaf of bread.', '沖から見ると、この島はパンみたいだ。', '从海上看，这座岛像一块面包。'), t('In this weather I steer by the smell of soup.', 'こんな日は、汁のにおいをたよりに舵をとる。', '这种天气，我靠汤的香味认路。')],
-  bibi: [t('If it is broken, it is old. If it is very broken, it is antique!', 'こわれてたら中古。ひどくこわれてたら、骨とう品！', '坏了的叫旧货。坏得厉害的，叫古董！'), t('I sold a chair today and bought it back. I missed it.', '今日いすを売って、買いもどしちゃった。さみしくて。', '我今天卖了把椅子，又买回来了。想它。'), t('Show me what you have. No, slowly. I enjoy this part.', '見せて見せて。あ、ゆっくりね。ここが楽しいんだから。', '给我看看你有什么。慢点儿，我最喜欢这一步。'), t('Rain is free water. Do you want to buy some?', '雨はただの水。ねえ、買わない？', '雨是免费的水。你要买点吗？')],
-  teo: [t('I found a crab with one big hand. He won.', '片手だけ大きいカニがいたよ。負けた。', '我碰到一只大钳子螃蟹。它赢了。'), t('Can you walk the path without stepping on a shadow? I can.', '影をふまないで道を歩ける？ ぼくはできる。', '你能不踩到影子走完这条路吗？我能。'), t('Running on the pier is not allowed. So I walk very fast.', '桟橋は走っちゃだめなんだ。だから、すごく速く歩いてる。', '码头上不准跑。所以我走得特别快。'), t('This puddle is deeper than yesterday. I checked.', 'この水たまり、きのうより深い。たしかめた。', '这个水坑比昨天深。我试过了。')],
-  ines: [t('That nail is not crooked. It is thinking.', 'そのくぎは曲がってるんじゃない。考えてるの。', '那根钉子没歪。它在想事情。'), t('Do you hear the pier? It creaks in a different place every day.', '桟橋の音、聞こえる？ 毎日ちがうところがきしむの。', '你听码头，每天吱呀响的地方都不一样。'), t('I will finish it tomorrow. I even wrote it down.', '明日しあげるつもり。ちゃんと書いておいた。', '明天就做完。我都记下来了。'), t('Wet wood is honest. It shows every mistake.', 'ぬれた木は正直ね。失敗がぜんぶ見える。', '湿木头很老实，哪里做错了都看得见。')],
-  rui: [t('Smell that. No, not with your nose. With your stomach.', 'においをかいで。鼻じゃなくて、おなかで。', '闻闻看。别用鼻子，用肚子闻。'), t('A gull stole a dumpling. I am a little proud.', 'カモメに団子をとられた。ちょっと、うれしい。', '海鸥偷了我一个丸子。我有点得意。'), t('Salt from here, water from here. Only the cook is from somewhere else.', '塩もここ、水もここ。よそから来たのは料理人だけだ。', '盐是这儿的，水是这儿的，只有厨子是外来的。'), t('Come under the roof. Soup counts as an umbrella.', '屋根の下へおいで。汁も、かさのうちさ。', '到棚子底下来。热汤也算一把伞。')],
-  pell: [t('The tide is moving nicely today. I am almost relaxed.', '今日の潮はきれいに動いています。めずらしく、くつろいでいます。', '今天的潮水走得很漂亮。我几乎放松下来了。'), t('I have numbered the puddles. That one is forty.', '水たまりに番号をつけました。あれは四十番です。', '我给水坑编了号。那个是四十号。'), t('A snail needs one whole tide to cross this stone. Did you know?', 'この石をわたるのに、貝は潮ひとつぶんかかるんですよ。', '你知道吗，螺要花一整个潮汐才能爬过这块石头。'), t('Do not worry about my notebook. It is waterproof. I am not.', '手帳のご心配はいりません。防水です。わたしはちがいますが。', '请别担心我的笔记本，它防水。我不防。')],
-  lune: [t('Stand on my left. Good. Now the sea is louder than you.', '左がわに立って。そう。これで海のほうが、あなたより大きい。', '站我左边。好。现在海的声音比你大了。'), t('Your steps are in three-four time. Did you know?', 'あなたの足音、三拍子なのよ。知ってた？', '你走路是三拍子的，你知道吗？'), t('I used to dislike gulls. They are only flat, not mean.', '昔はカモメがきらいだった。音が低めなだけで、わるい子じゃないの。', '我以前不喜欢海鸥。它们只是音偏低，不是坏。'), t('Everything is softer today. I like that.', '今日はなにもかも、音がやわらかい。好きよ。', '今天什么声音都软软的。我喜欢。')],
-};
-export const THANKS: Record<Who, T3> = {
-  oto: t('Hm. Good. Take this, and do not argue.', 'ふん、いいね。とっときな。文句は聞かないよ。', '嗯，不错。拿着，别跟我推。'), maro: t('That goes into the log, under "good things".', '日誌の「よかったこと」に書いておくよ。', '这得写进日志，记在“好事”那一页。'), bibi: t('Oh! I would have paid double. Do not tell me I said that.', 'わあ！ 倍でも買ったのに。いまのは聞かなかったことにして。', '哇！出双倍我都买。刚才那句当没听见。'), teo: t('For me? All of it?', 'ぼくに？ ぜんぶ？', '给我的？全部？'),
-  ines: t('Exactly what I needed. I think. Yes.', 'ちょうどほしかったもの。たぶん。うん、そう。', '正是我要的。大概。嗯，没错。'), rui: t('Look at that! Tonight nobody goes to bed hungry.', 'いいのが来た！ 今夜はだれもひもじくないぞ。', '瞧瞧这个！今晚谁也不会饿着睡。'), pell: t('Thank you. I shall enter it as a very good sample.', 'ありがとうございます。とてもよい標本、と記録します。', '谢谢。我会记成“非常好的样本”。'), lune: t('It even sounds fresh.', '音まで新鮮だわ。', '连声音都是新鲜的。'),
-};
 /** Once, when the tide first matters: called over from wherever she is, then what the screen has for it. */
 export const TIDE: Record<'low' | 'high' | 'glass', T3> = {
   low: t('The water is out! Go and look at the sandbank in the west. Kelp, clams, crabs. The sea takes it back soon.', '潮が引いたよ！ 西の砂州を見ておいで。こんぶに、あさりに、かに。ぐずぐずしてると、海がしまっちまうよ。', '退潮了！去西边沙洲看看，海带、蛤蜊、螃蟹都有。别磨蹭，海一会儿就收回去。'),
   high: t('Kelp? Clams? They are on the sandbank in the west, and that is under water now. Wait a little. The sea always goes out again.', 'こんぶも、あさりも、西の砂州だよ。いまは水の下。まあ待ちな。潮は、かならず引くから。', '海带、蛤蜊都在西边沙洲上，现在泡在水里呢。等等吧，潮水总会退的。'),
   glass: t('The little glass at the top shows how high the water stands. Touch it to see when the tide turns.', '上の小さなガラス管は、潮の高さ。さわると、いつ潮が変わるかわかる。', '上面的小玻璃管，是潮水的高低。点一下，就知道还要等多久。'),
 };
-/** The evening in the fog, when the bell answers. */
-export const FINALE: T3[] = [
-  t('The bell says one word, and the whole island says it too.', '鐘がひとこと。それを、島じゅうがくりかえす。', '钟说了一个字，整座岛都跟着说了一遍。'),
-  t('Out in the fog a light turns round. It does not turn away.', '霧の沖で、明かりがひとつ、むきをかえる。遠ざからない。', '雾里有一盏灯转了方向。它没有转身离开。'),
-  t('The ferry comes in at night, for the first time in twenty-two years. Somebody is standing at the bow.', '二十二年ぶりに、夜の船が着く。へさきに、だれか立っている。', '二十二年来第一次，渡轮在夜里靠岸。船头站着一个人。'),
-  t('Oto lets go of the rope. "You are late," she says. "I know," says her daughter.', 'オトが綱をはなす。「おそかったね」。「うん」と、娘が言う。', '阿音婆松开绳子。“你来晚了。”她说。“我知道。”女儿说。'),
-];
 
 export const fill = (s: string, ...v: (string | number)[]): string => s.replace(/\{(\d)\}/g, (_, i) => String(v[+i] ?? ''));

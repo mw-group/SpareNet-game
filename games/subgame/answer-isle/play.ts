@@ -7,12 +7,12 @@ import { H, PAL, W } from './look';
 import { BEDS, DECOR, DRIFT, FRUITS, PLACES, SHELLS, WATERS, ground, inland, type Spot, type WaterId } from './map';
 import { Panel, dress, icon, plate } from './panel';
 import { Isle, fresh, type Save, type Wish } from './rules';
-import type { Line, Scene } from './scenes';
+import { CHAT, FINALE, THANKS, type Line, type Scene } from './scenes';
 import { Sheets } from './sheets';
 import { LABEL } from './skin';
 import { hear } from './sounds';
 import { RIPPLE, TWINKLE, View } from './view';
-import { ADORN, ANSWERS, CHAT, DO, FINALE, GOAL, HELP, ITEMS, NAMES, SEASONS, THANKS, TIDE, UI, WEATHERS, WORK_WORDS, fill, langOf, type Deed, type Lang, type T3 } from './words';
+import { ADORN, ANSWERS, DO, GOAL, HELP, ITEMS, NAMES, SEASONS, TIDE, UI, WEATHERS, WORK_WORDS, fill, langOf, type Deed, type Lang, type T3 } from './words';
 
 export const loadIsle = (ctx: Ctx): Save | null => { const s = ctx.save.get<Save | null>('isle', null); return s && s.v === 1 ? s : null; };
 /** The clock on the wall as an hour, unless the player wants daylight always. */

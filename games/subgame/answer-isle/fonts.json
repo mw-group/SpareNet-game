@@ -1,5 +1,5 @@
 {
-  "title": { "from": "mochiypop", "to": "fonts/title.ttf" },
-  "title-zh": { "from": "zcoolkuaile", "to": "fonts/title-zh.ttf" },
-  "text": { "from": "lxgwwenkai", "to": "fonts/text.ttf" }
+  "title": { "from": "mochiypop", "to": "fonts/title.ttf", "files": ["data.ts", "look.ts", "map.ts", "play.ts", "rules.ts", "words.ts", "content/story.ts"] },
+  "title-zh": { "from": "zcoolkuaile", "to": "fonts/title-zh.ttf", "files": ["data.ts", "look.ts", "map.ts", "play.ts", "rules.ts", "words.ts", "content/story.ts"] },
+  "text": { "from": "lxgwwenkai", "to": "fonts/text.ttf", "files": ["data.ts", "look.ts", "map.ts", "play.ts", "rules.ts", "words.ts", "content/story.ts"] }
 }

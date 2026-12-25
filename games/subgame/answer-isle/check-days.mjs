@@ -4,10 +4,12 @@
 import { registerHooks } from 'node:module';
 // The game writes its imports without an ending; plain Node wants one.
 registerHooks({ resolve: (name, ctx, next) => next(/^\.\/[a-z]+$/.test(name) ? name + '.ts' : name, ctx) });
-const { CROPS, WORKS, PEOPLE, isFood } = await import('./data.ts');
+const data = await import('./data.ts'), scenes = await import('./scenes.ts');
+data.fillTables((await import('./content/numbers.ts')).default);
+scenes.fillStory((await import('./content/story.ts')).default);
+const { CROPS, WORKS, PEOPLE, isFood } = data, { SCENES } = scenes;
 const { DRIFT, SHELLS, BEDS } = await import('./map.ts');
 const { Isle, fresh } = await import('./rules.ts');
-const { SCENES } = await import('./scenes.ts');
 const DAY = 86400e3, start = new Date(2026, 3, 1, 20, 0).getTime();
 let faults = 0; const bad = (t) => { faults++; console.log('FAULT', t); };
 
