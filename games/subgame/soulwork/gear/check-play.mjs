@@ -10,16 +10,18 @@ registerHooks({ resolve: (name, from, next) => {
   const at = fileURLToPath(new URL(name, from.parentURL));
   return next(existsSync(at + '.ts') ? name + '.ts' : name + '/index.ts', from);
 } });
-const F = await import('../fight/fight.ts');
+const F = await import('../fight/index.ts'), { Yard, still } = await import('../fight/yard.ts');
 const { Pack, bearing, angle } = await import('../foes/pack.ts');
 const G = await import('./gear.ts');
 const gear = (await import('../content/gear.ts')).default, blows = (await import('../content/blows.ts')).default;
 const SORTS = existsSync(fileURLToPath(new URL('../content/foes.ts', import.meta.url))) ? (await import('../content/foes.ts')).default : (await import('../foes/grey.ts')).GREY;
 G.learn(gear, blows);
-F.learn?.(blows.common ?? blows);
+// Trying a number without touching anybody's table: TRY='{"calm":8}' for the common ones, FOE='{"swallower":{"poise":120}}' for a foe.
+Object.assign(blows.common, JSON.parse(process.env.TRY ?? '{}'));
+for (const [id, change] of Object.entries(JSON.parse(process.env.FOE ?? '{}'))) Object.assign(SORTS[id], change);
+F.prepare(blows.common);
 
 const DT = 1 / 60, DEG = 180 / Math.PI;
-const LOAD = { light: 0, even: 1, heavy: 2, pressed: 3 };
 const rnd = (seed) => () => (seed = (seed * 48271) % 2147483647) / 2147483647;
 /** read: share of blows seen in time. late: seconds of error. greed: chance to strike into a windup. knows: has learnt the answer to this foe. */
 export const WHO = {
@@ -36,21 +38,13 @@ export function deeds(weapon, { shield = 'lid', weight = 0, clothes = 'rags', st
   return d;
 }
 
-/** A flat yard with a wall round it. */
-function yard(size) {
-  const cut = (v) => Math.max(-size, Math.min(size, v));
-  return { floorAt: () => 0, blocked: (x, z) => Math.abs(x) > size || Math.abs(z) > size, move: (x, z, y, dx, dz) => ({ x: cut(x + dx), z: cut(z + dz) }), ray: () => 1, open() {}, mist() {} };
-}
-
-export function play(kinds, who, seed, d, { picks = true, seconds = 480 } = {}) {
+export function play(kinds, who, seed, d, { picks = true, seconds = 480, style = 'roll' } = {}) {
   const r = rnd(seed), p = WHO[who], boss = kinds.some((k) => SORTS[k].boss);
   let build = G.build(d), stale = false;
-  const news = [], lumps = [];
-  const field = { now: 0, hero: null, foes: [], ground: yard(boss ? 12 : 9), rnd: rnd(seed + 7), tell: (n) => news.push({ ...n, at2: field.now }), weight: d.weight, call: () => null, place: () => null };
-  field.hero = F.heroBody(build); field.hero.x = 0; field.hero.z = 0; field.hero.face = 0; field.hero.load = LOAD[build.load];
-  kinds.forEach((k, i) => { const b = F.foeBody(SORTS[k]); Object.assign(b, { id: i + 1, sort: k, key: k + i, x: (i - (kinds.length - 1) / 2) * 2.2, y: 0, z: (boss ? 7 : 6) + (k === 'hookarm' ? 2 : 0), face: 180 }); field.foes.push(b); });
-  const pack = new Pack(SORTS, rnd(seed + 11)), plans = new Map(), h = field.hero, out = { rolls: 0, taken: 0, blows: 0, opened: 0, hits: {}, spent: 0 };
-  let side = 1, was = '', rollFor = 0;
+  const lumps = [], field = new Yard(build, SORTS, [], seed + 7, boss ? 12 : 9), h = field.hero;
+  kinds.forEach((k, i) => field.call(k, { x: (i - (kinds.length - 1) / 2) * 2.2, y: 0, z: (boss ? 7 : 6) + (k === 'hookarm' ? 2 : 0) }, 180));
+  const pack = new Pack(SORTS, rnd(seed + 11)), plans = new Map(), out = { rolls: 0, taken: 0, blows: 0, opened: 0, hits: {}, spent: 0 };
+  let side = 1, was = '';
   const end = (won) => ({ won, s: field.now, hp: h.hp, drinks: h.drinks, weight: d.weight, ...out });
   while (field.now < seconds) {
     const up = field.foes.filter((b) => b.stance !== 'dead');
@@ -61,11 +55,19 @@ export function play(kinds, who, seed, d, { picks = true, seconds = 480 } = {}) 
     const dist = (b) => Math.hypot(b.x - h.x, b.z - h.z) - b.r - h.r;
     const soft = (b) => { const m = mv(b); return b.stance === 'open' || b.stance === 'hurt' || (m && m.free - b.t > 0.55 && b.t > m.miss); };
     up.sort((a, b) => dist(a) - (soft(a) ? 2.5 : 0) - dist(b) + (soft(b) ? 2.5 : 0));
-    const t = up[0], w = { x: 0, z: 0, run: false, light: false, heavy: false, heavyHold: false, guardPress: false, guard: false, roll: false, drink: false, use: false, target: t };
+    const t = up[0], w = { ...still(), target: t };
     const go = (a, k = 1) => { w.x = Math.sin(a) * k; w.z = Math.cos(a) * k; };
     const to = bearing(h, t) / DEG, gap = dist(t), able = h.stance === 'idle';
     const first = build.moves.light1, reach = first.reach - h.r - 0.25, near = Math.max(0.1, (first.tip ?? first.inner ?? 0) - h.r);
 
+    // So early that the safe part of the roll lies around the blow: whoever rolls less far has learnt to roll later.
+    // An edge that sweeps comes by at one moment; anything else has to be outlasted.
+    const comes = (b, m) => {
+      if (m.shape !== 'sweep') return { at: m.hit, long: m.miss - m.hit };
+      const off = angle(bearing(b, h) - b.face), k = Math.max(0, Math.min(1, (off - m.path[0]) / (m.path[1] - m.path[0])));
+      return { at: m.hit + (m.miss - m.hit) * (0.5 + (k - 0.5) * 0.8), long: 0.06 };
+    };
+    const early = (m, pace) => Math.max(0.03, Math.min(0.16, (blows.common.grades[build.load].safe - comes(danger.b, m).long / pace) / 2 + 0.02));
     let danger = null;
     for (const b of up) {
       const m = mv(b);
@@ -76,10 +78,12 @@ export function play(kinds, who, seed, d, { picks = true, seconds = 480 } = {}) 
       if (range && (!danger || left < danger.left)) danger = { b, m, left, plan: plans.get(key) };
     }
     if (danger && danger.plan.read && who !== 'masher') {
-      const { b, m, left, plan } = danger, at = bearing(h, b) / DEG;
+      const { b, m, left, plan } = danger, pace = b.pace || 1, at = bearing(h, b) / DEG;
       if (m.parry && plan.know && build.shield?.parry && !m.grab) {
         if (!plan.done && left < 0.12 + plan.err) { w.guardPress = w.guard = true; plan.done = true; } else if (plan.done) w.guard = true; else if (dist(b) > 1) go(at, 0.3);
-      } else if (left < 0.16 + plan.err && left > -0.12) {
+      } else if (style === 'guard' && build.shield && !m.grab && !m.pierce && h.stamina > m.guard * (1 - build.shield.steady)) {
+        if (left < 0.45 + plan.err) w.guard = true; else if (left > 0.7 && dist(b) > reach) go(at, 0.5);
+      } else if ((comes(b, m).at - b.t) / pace < early(m, pace) + plan.err && (comes(b, m).at - b.t) / pace > -0.12) {
         const wide = m.arc >= 150 || m.dir;
         w.roll = !plan.done; go(at + (wide ? Math.PI : m.inner && dist(b) < 4 ? 0.2 : plan.side * 1.75)); if (able) plan.done = true;
       } else if (left > 0.35 && m.arc >= 150) go(at + Math.PI);
@@ -92,7 +96,7 @@ export function play(kinds, who, seed, d, { picks = true, seconds = 480 } = {}) 
       if (who === 'masher') { if (gap > reach) go(to); else if (h.stamina > 5) w.light = true; }
       else {
         const calm = !danger || danger.left > 1.1, open = soft(t) || (t.stance === 'idle' && r() < 0.03);
-        const leave = t.sort === 'tethered' && m && m.id === 'stonefall' && t.t > 1.35 && p.knows > r() * 0.9;
+        const leave = t.sort === 'tethered' && m && m.id === 'stonefall' && t.t > 1.85 && p.knows > r() * 0.9;
         if (h.hp < h.hpMax * 0.5 && h.drinks > 0 && calm && (gap > 3.4 || (rest > 1.5 && m && t.t > m.miss))) w.drink = true;
         else if (h.hp < h.hpMax * 0.35 && h.drinks > 0 && gap < 3.6 && !soft(t)) go(to + Math.PI);
         else if (leave) go(to + Math.PI);
@@ -105,48 +109,31 @@ export function play(kinds, who, seed, d, { picks = true, seconds = 480 } = {}) 
         else { if (r() < 0.004) side = -side; go(to + 1.6 * side, 0.4); }
       }
     }
-    // One order of steps, as in docs/CONTRACT.md.
-    F.heroStep(field, w, DT);
-    for (const b of field.foes) {
-      const o = orders.get(b.id);
-      if (o.drop) for (let i = 0; i < o.drop; i++) { const a = r() * 6.28; lumps.push({ x: b.x + Math.sin(a) * 2.4, z: b.z + Math.cos(a) * 2.4, n: 8, gone: false }); }
-      F.foeStep(field, b, o, DT);
-    }
-    for (const b of [h, ...field.foes]) if (b.stop <= 0) { const q = field.ground.move(b.x, b.z, b.y, b.vx * DT, b.vz * DT, b.r); b.x = q.x; b.z = q.z; }
-    const all = [h, ...field.foes].filter((b) => b.stance !== 'dead');
-    for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
-      const a = all[i], b = all[j], q = Math.hypot(b.x - a.x, b.z - a.z) || 0.01, over = a.r + b.r - q;
-      if (over <= 0 || (a === h && h.busy === 'roll')) continue;
-      const k = b.r > 1 ? 1 : 0.5, nx = (b.x - a.x) / q, nz = (b.z - a.z) / q;
-      a.x -= nx * over * k; a.z -= nz * over * k; b.x += nx * over * (1 - k); b.z += nz * over * (1 - k);
-    }
-    F.land(field, DT);
-    field.now += DT;
+    for (const b of field.foes) for (let i = 0; i < (orders.get(b.id)?.drop ?? 0); i++) { const a = r() * 6.28; lumps.push({ x: b.x + Math.sin(a) * 2.4, z: b.z + Math.cos(a) * 2.4, n: gear.lump, gone: false }); }
+    field.step(w, orders);
     for (const l of lumps) if (!l.gone && picks && Math.hypot(l.x - h.x, l.z - h.z) < 0.9) { l.gone = true; d = { ...d, weight: d.weight + l.n }; stale = true; }
-    if (stale && h.stance === 'idle') { build = G.build(d); field.weight = d.weight; F.rebuild?.(h, build); h.load = LOAD[build.load]; stale = false; }
+    if (stale && h.stance === 'idle') { build = G.build(d); field.weight = d.weight; F.refit(h, build); stale = false; }
     if (h.busy === 'roll' && was !== 'roll') out.rolls++;
     was = h.busy;
-    for (const n of news) {
+    for (const n of field.take()) {
       if (n.t === 'hit' && n.who === h) { out.taken += n.damage; const k = n.by ? n.by.sort + '.' + (n.by.move || '?') : '?'; out.hits[k] = (out.hits[k] ?? 0) + 1; }
       if (n.t === 'hit' && n.who !== h) out.blows++;
       if (n.t === 'opened-up' && n.who !== h) out.opened++;
     }
-    news.length = 0;
-    void rollFor;
   }
   return end(false);
 }
 
 if (process.argv[1].endsWith('check-play.mjs')) {
-  const runs = +(process.argv[2] ?? 40), foes = process.argv[3], arm = process.argv[4], carried = process.argv[5];
+  const stats = JSON.parse(process.env.STATS ?? '{}'), more = { stats, up: +(process.env.UP ?? 0), clothes: process.env.WEAR ?? 'rags', shield: process.env.SHIELD ?? 'lid' }, picks = process.env.PICKS !== '0', runs = +(process.argv[2] ?? 40), foes = process.argv[3], arm = process.argv[4], carried = process.argv[5];
   const sets = foes ? [foes.split('+')] : [['tethered'], ['leadback'], ['hookarm'], ['tethered', 'tethered'], ['leadback', 'hookarm'], ['swallower']];
   const arms = arm ? [arm] : Object.keys(blows.arms), loads = carried !== undefined ? [+carried] : [0, 25, 50];
-  for (const set of sets) for (const a of arms) for (const weight of loads) {
-    let line = `${set.join('+').padEnd(20)} ${a.padEnd(6)} ${String(weight).padStart(2)} ${G.build(deeds(a, { weight })).load.padEnd(6)}`;
+  for (const set of sets) for (const a of arms) for (const weight of loads) for (const style of (process.env.STYLE ?? 'roll,guard').split(',')) {
+    let line = `${set.join('+').padEnd(20)} ${a.padEnd(6)} ${String(weight).padStart(2)} ${G.build(deeds(a, { ...more, weight })).load.padEnd(7)} ${style.padEnd(5)}`;
     for (const who of Object.keys(WHO)) {
-      const l = Array.from({ length: runs }, (_, i) => play(set, who, 1000 + i * 37, deeds(a, { weight })));
+      const l = Array.from({ length: runs }, (_, i) => play(set, who, 1000 + i * 37, deeds(a, { ...more, weight }), { style, picks }));
       const won = l.filter((x) => x.won), mean = (q, f) => (q.length ? q.reduce((n, x) => n + f(x), 0) / q.length : 0);
-      line += `| ${who} ${String(Math.round(won.length / runs * 100)).padStart(3)}% ${mean(won.length ? won : l, (x) => x.s).toFixed(0).padStart(3)}s ${mean(l, (x) => x.blows).toFixed(0).padStart(2)}b d${mean(won, (x) => x.drinks).toFixed(1)} `;
+      line += `| ${who} ${String(Math.round(won.length / runs * 100)).padStart(3)}% ${mean(won.length ? won : l, (x) => x.s).toFixed(0).padStart(3)}s ${mean(l, (x) => x.blows).toFixed(0).padStart(2)}b o${mean(l, (x) => x.opened).toFixed(1)} d${mean(won, (x) => x.drinks).toFixed(1)} `;
       if (process.env.WHY && who === process.env.WHY) { const all = {}; for (const x of l) for (const [k, v] of Object.entries(x.hits)) all[k] = (all[k] ?? 0) + v; line += JSON.stringify(all); }
     }
     console.log(line);

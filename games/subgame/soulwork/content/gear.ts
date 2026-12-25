@@ -34,7 +34,7 @@ const tables: GearTables = {
     },
     pole: {
       weight: 8, damage: 17, poise: 10, stamina: 17, arm: 0.5, hand: 0.5, kill: 4.1, backstab: 3.4,
-      blows: { light1: [1, 1, 1], light2: [1.06, 1.1, 1], poke: [0.82, 0.9, 1.18], heavy: [1.53, 2.6, 1.88], 'run-hit': [1.65, 2, 1.53], 'roll-hit': [0.94, 1, 1], 'fall-hit': [3.76, 6, 1.18] },
+      blows: { light1: [1, 1, 1], light2: [1.06, 1.1, 1], poke: [0.8, 0.8, 1.2], heavy: [1.53, 2.6, 1.88], 'run-hit': [1.65, 2, 1.53], 'roll-hit': [0.94, 1, 1], 'fall-hit': [3.76, 6, 1.18] },
     },
     maul: {
       weight: 16, damage: 40, poise: 34, stamina: 32, arm: 0.9, hand: 0.1, kill: 2.4, backstab: 1.8,
@@ -67,6 +67,8 @@ const tables: GearTables = {
   traits: { 'quick-breath': 0.35, 'empty-pan': 0.05, 'lead-tongue': 10, rooted: 1, 'soft-step': 0.5 },
   charms: { 'empty-pan': { weight: 0 }, 'luggage-tag': { weight: 0 }, 'lead-tongue': { weight: 0 }, 'beam-star': { weight: 0 } },
   shop: { lid: { price: 15, count: 1 }, 'coat-body': { price: 18, count: 1 }, 'coat-head': { price: 6, count: 1 }, 'coat-arms': { price: 6, count: 1 }, 'coat-legs': { price: 6, count: 1 }, rivet: { price: 40, count: 1 }, crumb: { price: 1, count: 99 } },
+  /** Weight in one piece of lead that falls out of a boss. */
+  lump: 5,
   /** What a common foe has in its hands: the chance each time, and the time at which it surely lets go. */
   loot: { chance: 0.12, sure: 10 },
   start: { stats: { bone: 0, breath: 0, shoulder: 0, arm: 0, hand: 0 }, bag: { 'rags-body': 1 }, worn: { body: 'rags-body' } },

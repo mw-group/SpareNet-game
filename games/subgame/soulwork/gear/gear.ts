@@ -30,6 +30,7 @@ export interface GearTables {
   traits: Record<string, number>;
   charms: Record<string, { weight: number }>;
   shop: Record<string, { price: number; count: number }>;
+  lump: number;
   loot: { chance: number; sure: number };
   start: { stats: Record<string, number>; bag: Record<string, number>; worn: Record<string, string> };
 }
