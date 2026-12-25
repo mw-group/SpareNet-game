@@ -1,9 +1,9 @@
-// Chooses the deals of all levels and writes deals.ts. A careful player who sees the beach but not
+// Chooses the deals of all levels and writes them into content/levels.ts. A careful player who sees the beach but not
 // the stock wins about as often as `goal` says, from 85% at level 1 to 35% at the last level, and a
 // player who knew the stock could win with five cards to spare.
 // node games/subgame/tide-cards/make-deals.mjs
-import { writeFileSync } from 'node:fs';
-import { LAYOUTS } from './layouts.ts';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { layouts as LAYOUTS } from './content/levels.ts';
 import { canTake, covers, deal, dice, startOf, THREE } from './rules.ts';
 import { person, solve } from './solve.mjs';
 
@@ -26,4 +26,5 @@ for (let n = 1; n <= LEVELS; n++) {
   out.push([at, found[1]]);
   console.log(`level ${n}  layout ${at + 1}  seed ${found[1]}  goal ${Math.round(goal * 100)}%, off by ${Math.round(found[0] * 100)}`);
 }
-writeFileSync(new URL('./deals.ts', import.meta.url), `// Tide Solitaire, the deals: layout and seed of every level. Written by make-deals.mjs.\nexport const DEALS: [layout: number, seed: number][] = [\n${out.map((d) => `  [${d.join(', ')}],`).join('\n')}\n];\n`);
+const file = new URL('./content/levels.ts', import.meta.url);
+writeFileSync(file, readFileSync(file, 'utf8').replace(/(const deals: .*= \[\n)[^]*?(\n\];)/, (_, head, foot) => head + out.map((d) => `  [${d.join(', ')}],`).join('\n') + foot));

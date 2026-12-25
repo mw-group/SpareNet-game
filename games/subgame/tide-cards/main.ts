@@ -1,7 +1,7 @@
 // Tide Solitaire: a card game on a beach. Black cards bring the tide, red cards send it back.
 //
 // rules.ts    the rules, without any drawing
-// layouts.ts  the 20 layouts; deals.ts the 40 levels, chosen by make-deals.mjs
+// content/    the 40 levels, kept by the platform and not in the game; chosen by make-deals.mjs
 // solve.mjs   plays the game; check-deals.mjs proves every level with it
 // words.ts    every word in English, Japanese and Chinese
 // look.ts     every picture with its size on screen
@@ -15,18 +15,12 @@
 
 import { defineGame, type Ctx } from '../../../engine/api/core';
 import { Card } from './cards';
-import { DEALS } from './deals';
 import { CREAM, easeBack, GREEN, Group, H, INK, L, mix, PLUM, RED, Stage, W } from './kit';
 import { NAV } from './keys';
 import { IMAGES, look, SIZES } from './look';
-import { beach, dust, nextLevel, progress, sea, showHelp, startMusic, total } from './pieces';
+import { beach, dust, nextLevel, progress, sea, showHelp, start, startMusic, total } from './pieces';
 import { playScene } from './play';
 import { hear, MUSIC, SOUNDS } from './sounds';
-
-const start = (ctx: Ctx, level: number): void => {
-  ctx.platform.event('level_start', { level: level });
-  ctx.goto('play', { level: level });
-};
 
 function titleScene(ctx: Ctx): void {
   const s = new Stage(ctx);
@@ -34,7 +28,6 @@ function titleScene(ctx: Ctx): void {
   startMusic(ctx);
   s.pic('bg-title', 0, 0, L.back);
   dust(s);
-  const saved = progress(ctx);
   // Four cards in the sand; the tide comes and goes over them.
   const cards = [38, 24, 10, 48].map((c, i) => {
     const g = new Card(s, c, -204 + i * 136, 130 + (i % 2) * 34, L.card + i);
@@ -55,12 +48,12 @@ function titleScene(ctx: Ctx): void {
   void s.run(0.5, (k) => { name.scaleX = name.scaleY = Math.max(0.01, easeBack(k)); });
   s.caption(0, 404, s.say('subtitle'), s.lang === 'en' ? 26 : 28, L.hud);
 
-  const level = nextLevel(saved);
+  const level = nextLevel(ctx);
   s.button(0, -190, 460, 110, s.say('play', level), RED, L.hud, 'start', () => start(ctx, level));
   s.button(0, -316, 460, 88, s.say('levels'), GREEN, L.hud, 'levels', () => ctx.goto('levels'));
   s.button(-119, -428, 222, 80, s.say('help'), PLUM, L.hud, 'help', () => showHelp(s, () => undefined));
   s.button(119, -428, 222, 80, s.say('ranking'), PLUM, L.hud, 'ranking', () => ctx.platform.rank.show());
-  s.text(0, -520, s.say('total', total(saved)), 29, CREAM, L.hud);
+  s.text(0, -520, s.say('total', total(ctx)), 29, CREAM, L.hud);
 }
 
 function levelsScene(ctx: Ctx): void {
@@ -69,12 +62,12 @@ function levelsScene(ctx: Ctx): void {
   startMusic(ctx);
   beach(s);
   const saved = progress(ctx);
-  s.keys.first = 'level-' + nextLevel(saved);
+  s.keys.first = 'level-' + nextLevel(ctx);
   s.skin('banner', 0, 622, 520, 104, L.hud - 2);
   s.sign(0, 628, s.say('levels'), 46, CREAM, L.hud);
-  DEALS.forEach((_, i) => {
+  for (let i = 0; i < ctx.content.count('levels'); i++) {
     const x = -272 + (i % 5) * 136, y = 496 - Math.floor(i / 5) * 128;
-    const open = i < saved.open;
+    const open = i <= ctx.content.reached('levels');
     const face = s.pic('tile', x, y, L.hud + 1);
     if (!open) face.alpha = 0.5;
     s.sign(x, y + (open ? 18 : 4), String(i + 1), 44, INK, L.hud + 2).alpha = open ? 1 : 0.5;
@@ -90,7 +83,7 @@ function levelsScene(ctx: Ctx): void {
     };
     face.onTap(go);
     if (open) s.keys.add(face, 'level-' + (i + 1), ...SIZES['tile'], go);
-  });
+  }
   s.button(0, -578, 340, 88, s.say('toTitle'), PLUM, L.hud, 'title', () => ctx.goto('title'));
 }
 

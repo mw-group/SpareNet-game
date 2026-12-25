@@ -2,13 +2,11 @@
 
 import type { Ctx } from '../../../engine/api/core';
 import { Card } from './cards';
-import { DEALS } from './deals';
 import * as FX from './effects';
 import { CREAM, easeBack, easeOut, GOLD, GREEN, GREY, Group, INK, L, mix, PLUM, RED, Stage } from './kit';
-import { LAYOUTS } from './layouts';
 import { CARD_H, CARD_W, look, suit } from './look';
-import { beach, Panel, progress, sea, showHelp, startMusic, total } from './pieces';
-import { bail, canTake, CHAIN, covers, deal, dry, EXTRA, free, MOST_BUCKETS, PEARL, pointsOf, startOf, starsOf, stockLeft, stuck, take, topRow, turn, type State } from './rules';
+import { beach, Panel, progress, sea, showHelp, start, startMusic } from './pieces';
+import { bail, canTake, CHAIN, covers, deal, dry, EXTRA, free, MOST_BUCKETS, PEARL, pointsOf, startOf, starsOf, stockLeft, stuck, take, topRow, turn, type Level, type State } from './rules';
 import { hear } from './sounds';
 
 const HUD_Y = 622;
@@ -25,8 +23,8 @@ const UNDOS = 3;
 export function playScene(ctx: Ctx, data?: unknown): void {
   const s = new Stage(ctx);
   startMusic(ctx);
-  const level = (data as { level: number }).level;
-  const d = deal(LAYOUTS[DEALS[level - 1][0]], DEALS[level - 1][1]);
+  const { level, plan } = data as { level: number; plan: Level };
+  const d = deal(plan.layout, plan.seed);
   const cover = covers(d.layout);
   const saved = progress(ctx);
   const sound = (name: string, volume = 0.95, rate = 1): void => hear(ctx, name, { volume: volume, rate: rate });
@@ -253,7 +251,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   });
 
   // ── panels ──
-  const go = (n: number): void => { ctx.platform.event('level_start', { level: n }); ctx.goto('play', { level: n }); };
+  const go = (n: number): void => start(ctx, n);
   const pause = (): void => {
     if (blocked) return;
     blocked = true; ctx.platform.mayLeave(true);
@@ -268,20 +266,20 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     // Cards from an advertisement help to win but give no stars and no points.
     const end = helped ? { ...state, next: d.stock.length } : state;
     const stars = starsOf(d, end), points = pointsOf(d, end), rest = stockLeft(d, end);
-    const old = saved.best[level - 1] || 0;
-    saved.best[level - 1] = Math.max(old, points);
+    const old = ctx.content.best('levels', level - 1);
     saved.stars[level - 1] = Math.max(saved.stars[level - 1] || 0, stars);
-    saved.open = Math.max(saved.open, Math.min(DEALS.length, level + 1));
-    for (let i = 0; i < saved.open; i++) { saved.best[i] = saved.best[i] || 0; saved.stars[i] = saved.stars[i] || 0; }
+    for (let i = 0; i < level; i++) saved.stars[i] = saved.stars[i] || 0;
     ctx.save.set('progress', saved);
-    ctx.platform.rank.submit(total(saved));
+    // The platform opens the next level and adds up the best points for the ranking.
+    const told = ctx.content.result('levels', level - 1, { won: true, score: points });
     ctx.platform.event('level_end', { level: level, won: true, score: points, stars: stars, rest: rest });
     // A crab walks over the empty beach.
     const crab = new Group(ctx, look('crab'), -500, 200, L.effect);
     void s.run(2.2, (k) => crab.at(mix(-480, 480, k), 190 + 8 * Math.abs(Math.sin(k * 24))));
     await s.run(0.9, () => undefined);
+    await told;
     sound('win');
-    const last = level === DEALS.length;
+    const last = level === ctx.content.count('levels');
     const p = new Panel(s, 700, s.say('won'));
     for (let i = 0; i < 3; i++) {
       const x = (i - 1) * 140, y = 206 + (i === 1 ? 24 : 0);
@@ -309,7 +307,10 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     const canUndo = undos > 0 && past.length > 0;
     const lines = [offered, canUndo, true, true].filter(Boolean).length;
     const p = new Panel(s, 190 + lines * 118, s.say('lost'));
-    const give = (): void => ctx.platform.event('level_end', { level: level, won: false, score: 0, left: state.left });
+    const give = (): void => {
+      ctx.platform.event('level_end', { level: level, won: false, score: 0, left: state.left });
+      void ctx.content.result('levels', level - 1, { won: false, score: 0 });
+    };
     let y = (190 + lines * 118) / 2 - 134;
     if (offered) {
       p.button(0, y, 540, 92, s.say('more', EXTRA), GOLD, 'more', () => {

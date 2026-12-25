@@ -21,6 +21,8 @@ export interface Layout {
   water: number;
   pearls: number;
 }
+/** What the platform hands out for a level. */
+export interface Level { layout: Layout; seed: number }
 export interface Deal { layout: Layout; cards: number[]; stock: number[]; spare: number[]; open: number }
 
 export const CHAIN = 5;
