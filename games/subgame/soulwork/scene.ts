@@ -18,12 +18,12 @@ import type { World } from './world';
 
 /** Light ground and dark walls, as if washed in with ink; warm is only what gives rest or is worth something. */
 const FLOORS: Record<string, string> = { stone: '#a8a39a', mud: '#837e77', planks: '#79736a', steps: '#afaaa1', tiles: '#9f9b92', crate: '#777065', pan: '#908b83', rock: '#928e85', wood: '#767069', earth: '#8c867d', lead: '#66645f', iron: '#6c6965', water: '#7b7a77', roof: '#5f5c58' };
-const WALLS: Record<string, string> = { wall: '#7d7972', low: '#8d8981', cliff: '#5b5852', counter: '#6b655c', crate: '#77705f', pillar: '#8a867e', roof: '#5f5b56', rock: '#5f5c56', rail: '#4f4b46', wood: '#57524b', lead: '#4c4a48', iron: '#4a4846', door: '#4f473d' };
+const WALLS: Record<string, string> = { wall: '#7d7972', low: '#8d8981', cliff: '#5b5852', earth: '#625c54', counter: '#6b655c', crate: '#77705f', pillar: '#8a867e', roof: '#5f5b56', rock: '#5f5c56', rail: '#4f4b46', wood: '#57524b', lead: '#4c4a48', iron: '#4a4846', door: '#4f473d' };
 /** The sky is the paper itself, and what is far away fades into it. */
-export const WARM = '#f0a040', SKY = { top: '#d8d3c8', horizon: '#e2ddd3', bottom: '#e2ddd3' }, FOG = { color: '#e2ddd3', near: 9, far: 260 };
+export const WARM = '#f0a040', SKY = { top: '#d8d3c8', horizon: '#e2ddd3', bottom: '#e2ddd3' }, FOG = { color: '#e2ddd3', near: 5, far: 190 };
 const CELL = 20;
 /** From here on a cell of the land shows its simple forms. */
-const PLAIN = 40;
+const PLAIN = 32;
 
 const hue = (table: Record<string, string>, look: string, other: string): string => table[look] ?? table[look.split('-')[0]] ?? other;
 type V = [number, number, number];
@@ -71,6 +71,7 @@ export class Scene {
     s.model('mark', [{ kind: 'sphere', radius: 0.07, color: '#b03a26', bright: true }], 'shine');
     s.model('spark', [{ kind: 'sphere', radius: 0.08, detail: 4, color: '#f0a040', bright: true }], 'shine'); s.model('chip', [{ kind: 'box', size: [0.09, 0.09, 0.09], color: '#3a3733' }]);
     s.model('flash', [{ kind: 'sphere', radius: 0.26, detail: 8, color: '#24211e50', bright: true }], 'clear'); s.model('dust', [{ kind: 'sphere', radius: 0.13, detail: 5, color: '#5d585038' }], 'clear'); s.model('lead', [{ kind: 'sphere', radius: 0.09, detail: 5, color: WARM, bright: true }], 'shine');
+    s.card('halo', { image: 'halo', height: 1, width: 1, origin: 'middle', paint: 'clear' });
     this.heap = s.add('heap', { visible: false }); this.lock = s.add('mark', { visible: false, face: 'viewer' });
     this.hero = this.make('hero', world.hero.tall) as Puppet | Figure; this.hero.wear(world.hero);
     this.swish = new Swish(s); this.far = new Far(s, world.deeds.bag['bare-weight'] ? 1 : 0);
@@ -136,6 +137,19 @@ export class Scene {
 
   // ───────── Every frame ─────────
   private make(sort: string, tall: number): Puppet | BoxFoe | Figure { const f = FIGURES[sort]; return f ? new Figure(this.stage, sort, f, tall) : BOXES[sort] ? new BoxFoe(this.stage, sort) : new Puppet(this.stage, sort, tall); }
+  /** Behind every figure near by the paper stays bare, so that it stands out from a dark wall; not where somebody else is behind it, who would pale. */
+  private halos = new Map<Figure, { it: Thing; k: number }>();
+  private bare(look: Look, dt: number): void {
+    const all = [this.hero, ...this.bodies.values()], seen = all.filter((p) => p.visible && p.body).map((p) => { const b = p.body!, dx = b.x - look.eye.x, dz = b.z - look.eye.z; return { p, b, d: Math.hypot(dx, dz) || 1, a: Math.atan2(dx, dz) }; }), done = new Set<Figure>();
+    for (const q of seen) {
+      const { p, b, d } = q; if (!(p instanceof Figure) || d > 26 || (b.stance === 'dead' && b !== this.world.hero)) continue; done.add(p);
+      const hides = seen.some((o) => o !== q && o.d > d && o.d < d + 14 && Math.abs(Math.sin((o.a - q.a) / 2)) * 2 < (b.r + 0.6) / d + (o.b.r + 0.3) / o.d);
+      let h = this.halos.get(p); if (!h) this.halos.set(p, h = { it: this.stage.add('halo', { face: 'viewer' }), k: 0 }); h.k += ((hides ? 0 : 1) - h.k) * (1 - Math.exp(-6 * dt));
+      const it = h.it, back = b.r + 0.35, k = b.tall * 1.5 * h.k, v = h.k > 0.05; if (it.visible !== v) it.visible = v; if (!v) continue;
+      it.x = b.x + Math.sin(q.a) * back; it.z = b.z + Math.cos(q.a) * back; it.y = b.y + b.lift + b.tall * 0.62; it.scale(k * (b.r > 0.5 ? 1.15 : 0.85), k, 1);
+    }
+    for (const [p, h] of this.halos) if (!done.has(p)) { h.k = 0; if (h.it.visible) h.it.visible = false; }
+  }
   /** What was thrown flies as a small dark lump. */
   private thrown: Thing[] = []; private pools: { it: Thing; x: number; z: number }[] = []; private swaps: { x: number; z: number; near: Thing; far: Thing }[] = [];
   private toss(): void { const l = this.world.parts.flying(); for (let i = 0; i < Math.max(l.length, this.thrown.length); i++) { const it = this.thrown[i] ??= this.stage.add('chip', { scale: 1.3 }), q = l[i]; it.visible = !!q; if (q) { it.x = q.x; it.y = q.y; it.z = q.z; it.rx = q.y * 400; } } }
@@ -174,6 +188,7 @@ export class Scene {
       const mood = { phase: w.parts.phase(f), awake: w.parts.awake(f), pose: w.place(f)?.pose, shed: w.parts.shed(f) };
       if (p instanceof BoxFoe) p.update(dt, this.cut(f), mood); else if (p instanceof Figure) p.update(dt, this.cut(f), 'swing', mood); else p.update(dt, this.cut(f), f.stance === 'act' ? 'swing' : '');
     }
+    this.bare(look, dt);
     this.swish.update(dt, [w.hero, ...w.foes], this.cut);
     on(this.lock, !!target); if (target) { this.lock.x = target.x; this.lock.y = target.y + this.high(target) + target.tall * 0.62; this.lock.z = target.z; }
     this.sparks = this.sparks.filter((q) => {
