@@ -4,8 +4,8 @@ import type { Actor, Ctx } from '../../../engine/api/core';
 import * as FX from './effects';
 import { BLUE, clamp, CREAM, easeBack, easeIn, GOLD, easeOut, GREY, Group, INK, L, mix, PLUM, ROSE, Stage, TEAL } from './kit';
 import { CELL, cellX, cellY, FLOOR, hueOf, look, stoneLook, TOP } from './look';
-import { Bird, Lover, Panel, progress, sky, startMusic } from './pieces';
-import { cellsOf, CLOUD, COLS, endless, FLOCK, LEVELS, River, ROWS, type Beat, type Spot } from './rules';
+import { Bird, Lover, Panel, progress, sky, start, startMusic } from './pieces';
+import { cellsOf, CLOUD, COLS, endless, FLOCK, River, ROWS, type Beat, type Endless, type Level, type Spot } from './rules';
 import { hear } from './sounds';
 
 const PADS_Y = -608;
@@ -15,9 +15,10 @@ interface View { group: Group; halo: Actor; kind: number; press: number }
 
 export function playScene(ctx: Ctx, data?: unknown): void {
   const s = new Stage(ctx);
-  const stageNo = (data as { stage?: number } | undefined)?.stage ?? 1;
-  const free = stageNo === 0;
-  const river = new River(free ? endless(0) : LEVELS[stageNo - 1], () => ctx.random.next());
+  // What the platform handed out: a stage, or the numbers of the endless river.
+  const { stage: stageNo, level: plan, endless: wild } = data as { stage: number; level?: Level; endless?: Endless };
+  const free = !!wild;
+  const river = new River(wild ? endless(wild, 0) : plan!, () => ctx.random.next());
   const sound = (name: string, volume = 0.95): void => hear(ctx, name, { volume: volume });
   startMusic(ctx);
   ctx.platform.event('level_start', { level: free ? 'endless' : stageNo });
@@ -339,9 +340,9 @@ export function playScene(ctx: Ctx, data?: unknown): void {
         for (const f of b.falls) { const v = views.get(f.id); if (v) v.press = 1; }
       }
       if (!wasReady && river.ready) { sound('moon'); s.shout(0, PADS_Y + 120, s.say('moon'), 40, GOLD, 0.8); }
-      if (free) {
-        river.level = endless(river.bridges);
-        if (Math.floor(river.bridges / 4) > step) { sound('faster'); s.shout(0, 200, s.say('faster'), 56, CREAM, 0.7); }
+      if (wild) {
+        river.level = endless(wild, river.bridges);
+        if (Math.floor(river.bridges / wild.every) > step) { sound('faster'); s.shout(0, 200, s.say('faster'), 56, CREAM, 0.7); }
       }
     }
   };
@@ -498,9 +499,9 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   });
 
   // ── panels ──
-  const leave = async (scene: string, to?: unknown): Promise<void> => {
+  const leave = async (scene: string, to?: { stage: number }): Promise<void> => {
     await ctx.platform.ads.break();
-    ctx.goto(scene, to);
+    if (to) start(ctx, to.stage); else ctx.goto(scene);
   };
 
   const intro = (): void => {
@@ -567,8 +568,9 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     const saved = progress(ctx);
     for (let i = 0; i < stageNo; i++) saved.stars[i] = saved.stars[i] || 0;
     saved.stars[stageNo - 1] = Math.max(saved.stars[stageNo - 1], stars);
-    saved.open = clamp(Math.max(saved.open, stageNo + 1), 1, LEVELS.length);
     ctx.save.set('progress', saved);
+    // The platform opens the next stage.
+    const told = ctx.content.result('levels', stageNo - 1, { won: true, score: river.score });
     ctx.platform.event('level_end', { level: stageNo, won: true, score: river.score, stars: stars, pieces: river.pieces });
     ctx.platform.event('game_over', { level: stageNo, score: river.score });
     await s.run(1.1, () => undefined);
@@ -576,11 +578,12 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     for (const who of lovers) who.hop();
     s.fx.burst(FX.meeting, 0, 456, { layer: L.fly });
     await s.run(0.7, () => undefined);
+    await told;
     const p = new Panel(s, 680, s.say('won'));
     for (let i = 0; i < 3; i++) p.icon('nostar', -140 + i * 140, 186 + (i === 1 ? 20 : 0), 1.9);
     p.sign(0, 58, s.say('score', river.score), 44);
     p.text(0, 4, s.say('pieces', river.pieces) + '   ·   ' + s.say('par', river.level.par[0]), 22, GREY);
-    const last = stageNo === LEVELS.length;
+    const last = stageNo === ctx.content.count('levels');
     p.button(0, -90, 420, 96, last ? s.say('endless') : s.say('onward'), ROSE, 'next', () => { void leave('play', { stage: last ? 0 : stageNo + 1 }); });
     p.button(-108, -214, 204, 80, s.say('retry'), GOLD, 'retry', () => { void leave('play', { stage: stageNo }); });
     p.button(108, -214, 204, 80, s.say('stages'), PLUM, 'stages', () => { void leave('stages'); });
@@ -600,10 +603,13 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     sad = true;
     void s.run(0.6, (k) => { views.forEach((v) => { v.group.fade(1 - 0.5 * k); }); });
     await s.run(0.8, () => undefined);
-    const saved = progress(ctx);
-    const record = free && river.score > saved.best;
-    if (record) { saved.best = river.score; saved.bridges = river.bridges; ctx.save.set('progress', saved); }
-    if (free) ctx.platform.rank.submit(river.score);
+    const best = ctx.content.best('endless', 0), record = free && river.score > best;
+    if (free) void ctx.content.result('endless', 0, { won: false, score: river.score, rank: river.score });
+    // A lost stage is handed in when the player goes, because the magpies may still carry stones away.
+    const go = (scene: string, to?: { stage: number }): void => {
+      if (!free) void ctx.content.result('levels', stageNo - 1, { won: false, score: 0 });
+      void leave(scene, to);
+    };
     ctx.platform.event('level_end', { level: free ? 'endless' : stageNo, won: false, score: river.score, stars: 0, pieces: river.pieces, bridges: river.bridges });
     ctx.platform.event('game_over', { level: free ? 'endless' : stageNo, score: river.score });
     const offer = !helped && ctx.platform.ads.rewardReady;
@@ -612,7 +618,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     let y = height / 2 - 110;
     p.text(0, y, s.say('score', river.score) + '   ·   ' + s.say('built', river.bridges), 36, INK);
     y -= 50;
-    p.text(0, y, free ? (record ? s.say('record') : s.say('best', saved.best)) : s.say('goal', river.level.bridges), 26, record ? ROSE : GREY);
+    p.text(0, y, free ? (record ? s.say('record') : s.say('best', best)) : s.say('goal', river.level.bridges), 26, record ? ROSE : GREY);
     y -= 92;
     if (offer) {
       p.button(0, y, 480, 92, s.say('more'), TEAL, 'more', () => {
@@ -634,8 +640,8 @@ export function playScene(ctx: Ctx, data?: unknown): void {
       });
       y -= 116;
     }
-    p.button(0, y, 420, 92, s.say('retry'), ROSE, 'retry', () => { void leave('play', { stage: stageNo }); });
-    p.button(0, y - 112, 420, 80, s.say(free ? 'back' : 'stages'), PLUM, 'stages', () => { void leave(free ? 'title' : 'stages'); });
+    p.button(0, y, 420, 92, s.say('retry'), ROSE, 'retry', () => { go('play', { stage: stageNo }); });
+    p.button(0, y - 112, 420, 80, s.say(free ? 'back' : 'stages'), PLUM, 'stages', () => { go(free ? 'title' : 'stages'); });
   };
 
   refresh();

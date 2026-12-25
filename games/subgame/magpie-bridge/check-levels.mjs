@@ -6,7 +6,11 @@
 // The player looks at the piece in hand only and may place it anywhere it can be moved to; a "tired"
 // player puts one piece in four down at random. Falling speed is not part of this check.
 
-import { COLS, LEVELS, River, ROWS, cellsOf, endless } from './rules.ts';
+import ENDLESS, { limits as wide } from './content/endless.ts';
+import LEVELS, { limits } from './content/levels.ts';
+import { COLS, River, ROWS, cellsOf, endless as river } from './rules.ts';
+
+const endless = (bridges) => river(ENDLESS[0], bridges);
 
 const games = Number(process.argv[2] ?? 100);
 
@@ -80,9 +84,12 @@ LEVELS.forEach((level, n) => {
   const won = (l) => l.filter((x) => x.won);
   console.log(`${String(n + 1).padStart(5)} | ${pct(a, (x) => x.won)} ${mean(won(a), (x) => x.pieces)} ${pct(a, (x) => x.won && x.stars === 3)} ${mean(a, (x) => x.chain)} | ${pct(b, (x) => x.won)} ${mean(won(b), (x) => x.pieces)} ${pct(b, (x) => x.won && x.stars === 3)}`);
   if (!won(a).length) bad++;
+  const top = Math.max(...won([...a, ...b]).map((x) => x.score));
+  if (top * 2 > limits[n].score) { bad++; console.log(`      the best score ${top} comes too close to the limit ${limits[n].score}`); }
 });
 for (const slip of [0, 0.25]) {
   const all = Array.from({ length: Math.min(games, 30) }, (_, i) => play(endless(0), 5000000 + i, slip));
   console.log(`endless, slip ${slip}: pieces ${mean(all, (x) => x.pieces)} bridges ${mean(all, (x) => x.bridges)} score ${mean(all, (x) => x.score)} longest chain ${mean(all, (x) => x.chain)}`);
+  if (Math.max(...all.map((x) => x.score)) * 2 > wide.score) { bad++; console.log('endless: a score comes too close to the limit'); }
 }
-if (bad) { console.error(`${bad} stage(s) were never won`); process.exit(1); }
+if (bad) { console.error(`${bad} stage(s) were never won or have a limit that is too low`); process.exit(1); }

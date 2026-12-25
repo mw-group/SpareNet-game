@@ -1,5 +1,5 @@
-// Magpie Bridge, the rules without any drawing: the river, the pieces, bridges and chains, and the 15 stages.
-// check-levels.mjs plays every stage with them.
+// Magpie Bridge, the rules without any drawing: the river, the pieces, bridges and chains.
+// The stages are in content/; check-levels.mjs plays every one with these rules.
 
 export const COLS = 8;
 export const ROWS = 12;
@@ -24,7 +24,7 @@ export interface Beat {
   score: number;
 }
 
-/** Piece shapes. None has four cells; the diagonal ones only hold together because corners count. */
+/** Piece shapes: pair, kite, line, nest, wings, slope, boat, cross. None has four cells; the diagonal ones only hold together because corners count. */
 const SHAPES: { size: number; cells: [number, number][] }[] = [
   { size: 2, cells: [[0, 0], [1, 0]] },
   { size: 2, cells: [[0, 0], [1, 1]] },
@@ -35,7 +35,6 @@ const SHAPES: { size: number; cells: [number, number][] }[] = [
   { size: 3, cells: [[0, 1], [0, 0], [1, 0], [2, 0], [2, 1]] },
   { size: 3, cells: [[1, 1], [0, 0], [2, 0], [0, 2], [2, 2]] },
 ];
-const PAIR = 0, KITE = 1, LINE = 2, NEST = 3, WINGS = 4, SLOPE = 5, BOAT = 6, CROSS = 7;
 
 export function cellsOf(shape: number, turn: number): [number, number][] {
   const { size, cells } = SHAPES[shape];
@@ -316,33 +315,22 @@ export class River {
   }
 }
 
-const SMALL = [PAIR, KITE, NEST, WINGS];
-const MOST = [PAIR, KITE, LINE, NEST, WINGS, SLOPE];
-const ALL = [PAIR, KITE, LINE, NEST, WINGS, SLOPE, BOAT, CROSS];
-
-export const LEVELS: Level[] = [
-  { bridges: 2, colors: 2, shapes: [PAIR, LINE, NEST], pace: 0.9, mixed: 0, par: [12, 18], tip: 'tip1' },
-  { bridges: 3, colors: 2, shapes: [PAIR, KITE, WINGS], pace: 0.85, mixed: 0, par: [16, 22], tip: 'tip2' },
-  { bridges: 3, colors: 3, shapes: SMALL, pace: 0.8, mixed: 0, par: [24, 32], tip: 'tip3' },
-  { bridges: 2, colors: 2, shapes: MOST, pace: 0.8, mixed: 0, par: [16, 24], clouds: ['##....##'], tip: 'tip4' },
-  { bridges: 4, colors: 3, shapes: MOST, pace: 0.75, mixed: 0, par: [28, 38], tip: 'tip5' },
-  { bridges: 4, colors: 3, shapes: ALL, pace: 0.7, mixed: 0.2, par: [28, 38], tip: 'tip6' },
-  { bridges: 3, colors: 3, shapes: MOST, pace: 0.7, mixed: 0.2, par: [28, 38], clouds: ['#..##..#', '#..##..#'] },
-  { bridges: 5, colors: 3, shapes: ALL, pace: 0.65, mixed: 0.3, par: [32, 44] },
-  { bridges: 3, colors: 3, shapes: ALL, pace: 0.62, mixed: 0.3, par: [32, 44], clouds: ['#......#', '##....##', '###..###'] },
-  { bridges: 6, colors: 3, shapes: ALL, pace: 0.58, mixed: 0.4, par: [38, 52] },
-  { bridges: 2, colors: 4, shapes: MOST, pace: 0.65, mixed: 0, par: [22, 32], tip: 'tip7' },
-  { bridges: 3, colors: 3, shapes: ALL, pace: 0.55, mixed: 0.4, par: [32, 46], clouds: ['#......#', '##.##.##', '##.##.##'] },
-  { bridges: 3, colors: 4, shapes: MOST, pace: 0.6, mixed: 0, par: [28, 40] },
-  { bridges: 8, colors: 3, shapes: ALL, pace: 0.5, mixed: 0.4, par: [44, 60], clouds: ['########'] },
-  { bridges: 4, colors: 4, shapes: MOST, pace: 0.55, mixed: 0, par: [34, 48] },
-];
-
+/** The numbers of the endless river, as the platform hands them out: every `every` bridges it takes a step. */
+export interface Endless {
+  every: number;
+  /** Colours at the start, colours later, and the number of bridges from which it is later. */
+  colors: [first: number, later: number, from: number];
+  shapes: [first: number[], later: number[]];
+  /** Seconds for one cell at the start, by how much a step shortens them, and the shortest. */
+  pace: [first: number, by: number, least: number];
+  /** What a step adds to the chance of two colours, and the most it gets. */
+  mixed: [by: number, most: number];
+}
 /** The endless river gets faster and gains colours as bridges are built. */
-export function endless(bridges: number): Level {
-  const step = Math.floor(bridges / 4);
+export function endless(e: Endless, bridges: number): Level {
+  const step = Math.floor(bridges / e.every);
   return {
-    bridges: Infinity, colors: bridges < 16 ? 3 : 4, shapes: step < 1 ? MOST : ALL,
-    pace: Math.max(0.12, 0.75 * Math.pow(0.88, step)), mixed: Math.min(0.35, step * 0.07), par: [0, 0],
+    bridges: Infinity, colors: bridges < e.colors[2] ? e.colors[0] : e.colors[1], shapes: step < 1 ? e.shapes[0] : e.shapes[1],
+    pace: Math.max(e.pace[2], e.pace[0] * Math.pow(e.pace[1], step)), mixed: Math.min(e.mixed[1], step * e.mixed[0]), par: [0, 0],
   };
 }

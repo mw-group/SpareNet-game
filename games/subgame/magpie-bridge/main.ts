@@ -3,7 +3,8 @@
 // Star stones sink onto the river. Stones of one colour that touch each other all the way from
 // the left bank to the right bank (corners count) become a bridge of magpies and fly off.
 //
-// rules.ts   the river, the pieces and the 15 stages, without any drawing; check-levels.mjs plays them
+// rules.ts   the river and the pieces, without any drawing
+// content/   the 15 stages and the numbers of the endless river, kept by the platform and not in the game; check-levels.mjs plays them
 // words.ts   every word in English, Japanese and Chinese
 // look.ts    every picture with its size on screen
 // effects.ts particles for every event
@@ -13,11 +14,10 @@
 // main.ts    the title, the list of stages, and the game itself
 
 import { defineGame, type Ctx } from '../../../engine/api/core';
-import { BLUE, clamp, CREAM, easeBack, GOLD, INK, L, PLUM, ROSE, Stage } from './kit';
+import { BLUE, CREAM, easeBack, GOLD, INK, L, PLUM, ROSE, Stage } from './kit';
 import { IMAGES } from './look';
-import { Bird, Lover, progress, sky, startMusic } from './pieces';
+import { Bird, Lover, progress, sky, start, startMusic } from './pieces';
 import { playScene } from './play';
-import { LEVELS } from './rules';
 import { hear, MUSIC, SOUNDS } from './sounds';
 
 function titleScene(ctx: Ctx): void {
@@ -60,13 +60,13 @@ function titleScene(ctx: Ctx): void {
   s.text(0, 274, s.say('subtitle'), 32, CREAM, L.hud);
   void s.run(0.5, (k) => { name.scaleX = name.scaleY = Math.max(0.01, easeBack(k)); });
 
-  const next = clamp(saved.open, 1, LEVELS.length);
-  s.button(0, -190, 420, 104, s.say('start') + '  ·  ' + s.say('stage', next), ROSE, L.hud, 'start', () => ctx.goto('play', { stage: next }));
-  s.button(0, -318, 420, 88, s.say('endless'), BLUE, L.hud, 'endless', () => ctx.goto('play', { stage: 0 }));
+  const next = ctx.content.reached('levels') + 1;
+  s.button(0, -190, 420, 104, s.say('start') + '  ·  ' + s.say('stage', next), ROSE, L.hud, 'start', () => start(ctx, next));
+  s.button(0, -318, 420, 88, s.say('endless'), BLUE, L.hud, 'endless', () => start(ctx, 0));
   s.button(-109, -432, 202, 80, s.say('stages'), PLUM, L.hud, 'stages', () => ctx.goto('stages'));
   s.button(109, -432, 202, 80, s.say('ranking'), PLUM, L.hud, 'ranking', () => ctx.platform.rank.show());
   s.pic('star', -214, -530, L.hud, 0.66);
-  s.text(24, -530, `${saved.stars.reduce((sum, v) => sum + (v || 0), 0)} / ${LEVELS.length * 3}     ${s.say('endless')} ${s.say('best', saved.best)}`, 28, CREAM, L.hud);
+  s.text(24, -530, `${saved.stars.reduce((sum, v) => sum + (v || 0), 0)} / ${ctx.content.count('levels') * 3}     ${s.say('endless')} ${s.say('best', ctx.content.best('endless', 0))}`, 28, CREAM, L.hud);
 }
 
 function stagesScene(ctx: Ctx): void {
@@ -75,25 +75,25 @@ function stagesScene(ctx: Ctx): void {
   const saved = progress(ctx);
   s.skin('banner', 0, 590, 520, 104, L.hud - 2);
   s.sign(0, 596, s.say('stages'), 46, CREAM, L.hud);
-  LEVELS.forEach((_, n) => {
+  for (let n = 0; n < ctx.content.count('levels'); n++) {
     const x = -200 + (n % 3) * 200;
     const y = 400 - Math.floor(n / 3) * 180;
-    const open = n < saved.open;
+    const open = n <= ctx.content.reached('levels');
     const face = s.pic('medal', x, y, L.hud);
     if (!open) face.alpha = 0.4;
     const label = s.sign(x, y + 2, String(n + 1), 46, INK, L.hud + 1);
     if (!open) label.alpha = 0.5;
-    if (!open) return;
+    if (!open) continue;
     for (let i = 0; i < 3; i++) s.pic(i < (saved.stars[n] || 0) ? 'star' : 'nostar', x - 34 + i * 34, y - 80, L.hud, 0.62);
     ctx.world.spawn({ x: x, y: y, tags: ['button', 'stage-' + (n + 1)] });
     const go = (): void => {
       hear(ctx, 'tap', { volume: 0.85 });
       for (const a of [face, label]) void a.tween({ scaleX: 1.06, scaleY: 1.06 }, 0.09);
-      ctx.time.after(0.12, () => ctx.goto('play', { stage: n + 1 }));
+      ctx.time.after(0.12, () => start(ctx, n + 1));
     };
     face.onTap(go);
     s.reach(face, go);
-  });
+  }
   s.button(0, -560, 260, 84, s.say('back'), PLUM, L.hud, 'back', () => ctx.goto('title'));
   s.each(() => { if (ctx.input.pressed('pause')) ctx.goto('title'); });
 }

@@ -2,12 +2,20 @@
 
 import type { Actor, Ctx } from '../../../engine/api/core';
 import * as FX from './effects';
+import type { Endless, Level } from './rules';
 import { CREAM, Group, H, INK, L, Stage, W } from './kit';
 import { look } from './look';
 import { hear } from './sounds';
 
-export interface Progress { stars: number[]; open: number; best: number; bridges: number }
-export const progress = (ctx: Ctx): Progress => ctx.save.get<Progress>('progress', { stars: [], open: 1, best: 0, bridges: 0 });
+export interface Progress { stars: number[] }
+export const progress = (ctx: Ctx): Progress => ctx.save.get<Progress>('progress', { stars: [] });
+
+/** Asks the platform for a stage, or for the endless river when `stage` is 0, and begins it. A stage that is not open yet leads to the list. */
+export function start(ctx: Ctx, stage: number): void {
+  if (stage - 1 > ctx.content.reached('levels')) { ctx.goto('stages'); return; }
+  if (stage) void ctx.content.get<Level>('levels', stage - 1).then((level) => ctx.goto('play', { stage: stage, level: level }));
+  else void ctx.content.get<Endless>('endless', 0).then((river) => ctx.goto('play', { stage: 0, endless: river }));
+}
 
 let musicOn = false;
 export function startMusic(ctx: Ctx): void {
