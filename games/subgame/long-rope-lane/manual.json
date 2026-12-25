@@ -1,0 +1,119 @@
+{
+ "en": {
+  "goal": "Jump the rope your neighbours turn, then turn it for them and choose what they have to jump. Win twelve lanes, up to the last one with the whole street watching.",
+  "steps": [
+   "The arrows on the band run to the line on the left. Arrow at the line: jump. Blue square: duck. Grey ring: no rope comes, stay on the ground.",
+   "A perfect jump gives the most. Between two turns there is a free beat: use it for a trick from your pocket.",
+   "Then you turn. Every card costs strength and comes two bars later. If they trip you get the points, if they clear it they get one and a half times as many.",
+   "Everybody has something they are afraid of. Trip them with it once and it is written in your book.",
+   "Each first win brings a new card. Stickers buy tricks and clothes."
+  ],
+  "controls": [
+   {
+    "input": "Buttons on the right, Space / up / down, gamepad A / down",
+    "does": "Jump and duck"
+   },
+   {
+    "input": "Round buttons on the left, X C V, gamepad X B Y",
+    "does": "Tricks"
+   },
+   {
+    "input": "Tap a card or drag it to the band; left / right and Space",
+    "does": "Play a card while you turn"
+   },
+   {
+    "input": "Hold a card a little, or X",
+    "does": "Play it face down (from the seventh lane on)"
+   },
+   {
+    "input": "Two players: W A S D and the arrow keys, or one half of the screen each",
+    "does": "Jump, duck and two tricks; while turning: choose, play, hide"
+   }
+  ],
+  "tips": [
+   "Listen to the rope on the ground. It is always clearer than the song.",
+   "The same trick twice in a row counts half.",
+   "Slow and Nothing catch those who only follow the beat.",
+   "Going last gives four more strength.",
+   "You sit down when you trip, nothing worse, and you are back after two bars."
+  ]
+ },
+ "ja": {
+  "goal": "まずは近所の子が回すなわを跳ぶ。つぎは自分が回して、みんなに何を跳ばせるか決める。路地は十二本。最後は通りのみんなが見ている。",
+  "steps": [
+   "帯の矢印が左の線に来たら跳ぶ。青い四角はしゃがむ。灰色の丸はなわが来ないので、跳ばない。",
+   "ぴったり跳ぶほど点が高い。なわとなわの間の一拍で、ポケットの技を入れられる。",
+   "回す番になったらカードを出す。力を使い、二小節あとに来る。引っかかれば自分の点、跳ばれたら相手に一倍半の点。",
+   "だれにでも苦手な一枚がある。それで一度引っかけると、手帳に書かれる。",
+   "はじめて勝つとカードが一枚ふえる。シールは技や服と交換できる。"
+  ],
+  "controls": [
+   {
+    "input": "右のボタン、スペース・↑・↓、ゲームパッド A・下",
+    "does": "跳ぶ、しゃがむ"
+   },
+   {
+    "input": "左の丸いボタン、X・C・V、ゲームパッド X・B・Y",
+    "does": "技"
+   },
+   {
+    "input": "カードを押す、帯まで引く、←→とスペース",
+    "does": "回す番にカードを出す"
+   },
+   {
+    "input": "カードを長めに押す、X",
+    "does": "ふせて出す（七本目の路地から）"
+   },
+   {
+    "input": "ふたりのとき：WASD と矢印キー、または画面を半分ずつ",
+    "does": "跳ぶ、しゃがむ、技ふたつ。回す番は、えらぶ、出す、ふせる"
+   }
+  ],
+  "tips": [
+   "なわが地面をこする音を聞く。歌よりいつもはっきり聞こえる。",
+   "同じ技を続けると点は半分。",
+   "「ゆっくり」と「からっぽ」は、拍だけで跳ぶ子に効く。",
+   "最後に回すと、力が四つ多い。",
+   "引っかかっても、すわるだけ。二小節でもどれる。"
+  ]
+ },
+ "zh": {
+  "goal": "先跳街坊摇的绳，再换你摇，由你决定他们跳什么。一共十二条巷子，最后一条，整条街都来看。",
+  "steps": [
+   "上面的箭头走到左边那条线，就跳。蓝方块要蹲。灰圈是绳子不来，站着别动。",
+   "跳得越准分越高。两圈中间空着一拍，可以从口袋里拿一招花式出来。",
+   "轮到你摇的时候放牌：牌要花力气，两小节以后才到。绊住了你得分，跳过去了他们得一倍半。",
+   "每个人都有怕的一张牌，用它绊住一次，就记进小本子。",
+   "每条巷子头一回赢，得一张新牌。贴纸可以换花式和衣服。"
+  ],
+  "controls": [
+   {
+    "input": "右边的按钮，空格、↑、↓，手柄 A、下",
+    "does": "跳、蹲"
+   },
+   {
+    "input": "左边的圆按钮，X、C、V，手柄 X、B、Y",
+    "does": "花式"
+   },
+   {
+    "input": "点一张牌，或把它拖到上面；←→ 选，空格放",
+    "does": "摇绳的时候出牌"
+   },
+   {
+    "input": "牌按久一点，或按 X",
+    "does": "藏着放（第七条巷子以后）"
+   },
+   {
+    "input": "两个人玩：WASD 和方向键，或者一人半边屏幕",
+    "does": "跳、蹲、两招花式；摇绳时是选牌、放牌、藏牌"
+   }
+  ],
+  "tips": [
+   "听绳子擦地的声音，它总比歌清楚。",
+   "同一招连着用，第二次只算一半。",
+   "“慢绳”和“空一下”专治只会跟拍子的人。",
+   "最后摇，力气多四点。",
+   "绊住了只是坐一下，两小节就起来。"
+  ]
+ }
+}

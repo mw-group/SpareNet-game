@@ -1,0 +1,291 @@
+{
+ "title": "Long Rope Lane",
+ "game": "Children and neighbours jump a long rope in twelve lanes. Whoever turns the rope chooses its tricks two bars ahead, the others have to jump or duck exactly on the beat; then they change places.",
+ "player": "Jumps on the beat for about two minutes, then plots against the others. Has to hear the beat and the rope at all times, also on a phone speaker.",
+ "mood": "Summer evening, funny, neighbourly. As if children had made up the songs themselves; grown-ups want to stamp along.",
+ "music": [
+  {
+   "id": "song0",
+   "file": "song0.mp3",
+   "seconds": 111,
+   "often": "one per lane",
+   "what": "44 bars of four beats without any change of speed: 4 bars to come in, eight times 8 bars with 2 bars between them, 2 bars to bow. The beat has to be clear in every bar. A counting rhyme a six year old made up, steps of the same size. The speed must stay exactly as it is now, the game counts on it.",
+   "zh": "豆豆数豆豆"
+  },
+  {
+   "id": "song1",
+   "file": "song1.mp3",
+   "seconds": 106,
+   "often": "one per lane",
+   "what": "44 bars of four beats without any change of speed: 4 bars to come in, eight times 8 bars with 2 bars between them, 2 bars to bow. The beat has to be clear in every bar. Two brothers who answer each other, a little cheeky. The speed must stay exactly as it is now, the game counts on it.",
+   "zh": "阿左和阿右"
+  },
+  {
+   "id": "song2",
+   "file": "song2.mp3",
+   "seconds": 101,
+   "often": "one per lane",
+   "what": "44 bars of four beats without any change of speed: 4 bars to come in, eight times 8 bars with 2 bars between them, 2 bars to bow. The beat has to be clear in every bar. Running about in the ten minutes between lessons. The speed must stay exactly as it is now, the game counts on it.",
+   "zh": "课间十分钟"
+  },
+  {
+   "id": "song3",
+   "file": "song3.mp3",
+   "seconds": 99,
+   "often": "one per lane",
+   "what": "44 bars of four beats without any change of speed: 4 bars to come in, eight times 8 bars with 2 bars between them, 2 bars to bow. The beat has to be clear in every bar. Three sisters, proud, light on their feet. The speed must stay exactly as it is now, the game counts on it.",
+   "zh": "三姐妹"
+  },
+  {
+   "id": "song4",
+   "file": "song4.mp3",
+   "seconds": 98,
+   "often": "one per lane",
+   "what": "44 bars of four beats without any change of speed: 4 bars to come in, eight times 8 bars with 2 bars between them, 2 bars to bow. The beat has to be clear in every bar. After the rain, drops still fall, fresh. The speed must stay exactly as it is now, the game counts on it.",
+   "zh": "雨停了"
+  },
+  {
+   "id": "song5",
+   "file": "song5.mp3",
+   "seconds": 97,
+   "often": "one per lane",
+   "what": "44 bars of four beats without any change of speed: 4 bars to come in, eight times 8 bars with 2 bars between them, 2 bars to bow. The beat has to be clear in every bar. An old song hummed by a granny, unhurried, with a pause that catches people. The speed must stay exactly as it is now, the game counts on it.",
+   "zh": "奶奶的旧歌"
+  },
+  {
+   "id": "song6",
+   "file": "song6.mp3",
+   "seconds": 96,
+   "often": "one per lane",
+   "what": "44 bars of four beats without any change of speed: 4 bars to come in, eight times 8 bars with 2 bars between them, 2 bars to bow. The beat has to be clear in every bar. The whole school shouts along. The speed must stay exactly as it is now, the game counts on it.",
+   "zh": "学校后门"
+  },
+  {
+   "id": "song7",
+   "file": "song7.mp3",
+   "seconds": 95,
+   "often": "one per lane",
+   "what": "44 bars of four beats without any change of speed: 4 bars to come in, eight times 8 bars with 2 bars between them, 2 bars to bow. The beat has to be clear in every bar. Up and down stone steps, the second beat a touch early. The speed must stay exactly as it is now, the game counts on it.",
+   "zh": "石阶巷"
+  },
+  {
+   "id": "song8",
+   "file": "song8.mp3",
+   "seconds": 92,
+   "often": "one per lane",
+   "what": "44 bars of four beats without any change of speed: 4 bars to come in, eight times 8 bars with 2 bars between them, 2 bars to bow. The beat has to be clear in every bar. Work song at a ferry, heavy and swinging. The speed must stay exactly as it is now, the game counts on it.",
+   "zh": "渡口"
+  },
+  {
+   "id": "song9",
+   "file": "song9.mp3",
+   "seconds": 90,
+   "often": "one per lane",
+   "what": "44 bars of four beats without any change of speed: 4 bars to come in, eight times 8 bars with 2 bars between them, 2 bars to bow. The beat has to be clear in every bar. A school team that has practised, exact and quick. The speed must stay exactly as it is now, the game counts on it.",
+   "zh": "队长"
+  },
+  {
+   "id": "song10",
+   "file": "song10.mp3",
+   "seconds": 88,
+   "often": "one per lane",
+   "what": "44 bars of four beats without any change of speed: 4 bars to come in, eight times 8 bars with 2 bars between them, 2 bars to bow. The beat has to be clear in every bar. Lanterns are lit one after the other, a little festive. The speed must stay exactly as it is now, the game counts on it.",
+   "zh": "灯笼"
+  },
+  {
+   "id": "song11",
+   "file": "song11.mp3",
+   "seconds": 85,
+   "often": "one per lane",
+   "what": "44 bars of four beats without any change of speed: 4 bars to come in, eight times 8 bars with 2 bars between them, 2 bars to bow. The beat has to be clear in every bar. The whole street is here, the feast of the year. The speed must stay exactly as it is now, the game counts on it.",
+   "zh": "最后一条巷子"
+  },
+  {
+   "id": "street",
+   "file": "street.wav",
+   "seconds": 8,
+   "often": "always in the menus",
+   "what": "LOOP. The lane in the evening: far voices, a bicycle, dishes, crickets.",
+   "zh": "巷子里",
+   "loop": true
+  }
+ ],
+ "effects": [
+  {
+   "id": "slap",
+   "file": "slap.wav",
+   "seconds": 0.22,
+   "often": "very often",
+   "what": "The rope touches the ground. The most important sound: always clearer than the song.",
+   "zh": "绳子擦地"
+  },
+  {
+   "id": "high",
+   "file": "high.wav",
+   "seconds": 0.26,
+   "often": "often",
+   "what": "The rope passes at the height of the head.",
+   "zh": "高绳"
+  },
+  {
+   "id": "hop",
+   "file": "hop.wav",
+   "seconds": 0.12,
+   "often": "very often",
+   "what": "A child jumps.",
+   "zh": "跳"
+  },
+  {
+   "id": "duck",
+   "file": "duck.wav",
+   "seconds": 0.14,
+   "often": "often",
+   "what": "A child ducks.",
+   "zh": "蹲"
+  },
+  {
+   "id": "trip",
+   "file": "trip.wav",
+   "seconds": 0.7,
+   "often": "sometimes",
+   "what": "Tangled: sits down in a funny way, no pain.",
+   "zh": "绊住"
+  },
+  {
+   "id": "fooled",
+   "file": "fooled.wav",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "Jumped although no rope came.",
+   "zh": "白跳"
+  },
+  {
+   "id": "clap",
+   "file": "clap.wav",
+   "seconds": 0.16,
+   "often": "often",
+   "what": "One clap of the hands.",
+   "zh": "拍手"
+  },
+  {
+   "id": "whoosh",
+   "file": "whoosh.wav",
+   "seconds": 0.24,
+   "often": "often",
+   "what": "A cap or an arm through the air.",
+   "zh": "呼"
+  },
+  {
+   "id": "point",
+   "file": "point.wav",
+   "seconds": 0.45,
+   "often": "often",
+   "what": "Points for you.",
+   "zh": "得分"
+  },
+  {
+   "id": "cheer",
+   "file": "cheer.wav",
+   "seconds": 1.2,
+   "often": "sometimes",
+   "what": "The people around call out after something beautiful.",
+   "zh": "叫好"
+  },
+  {
+   "id": "place",
+   "file": "place.wav",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A card is put on the bar.",
+   "zh": "放牌"
+  },
+  {
+   "id": "hide",
+   "file": "hide.wav",
+   "seconds": 0.3,
+   "often": "rare",
+   "what": "A card is turned face down.",
+   "zh": "藏牌"
+  },
+  {
+   "id": "nope",
+   "file": "nope.wav",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "That does not work.",
+   "zh": "不行"
+  },
+  {
+   "id": "tap",
+   "file": "tap.wav",
+   "seconds": 0.09,
+   "often": "often",
+   "what": "A button.",
+   "zh": "按钮"
+  },
+  {
+   "id": "move",
+   "file": "move.wav",
+   "seconds": 0.05,
+   "often": "often",
+   "what": "The choice moves on.",
+   "zh": "移动"
+  },
+  {
+   "id": "stick",
+   "file": "stick.wav",
+   "seconds": 0.08,
+   "often": "four times per song",
+   "what": "Counts in.",
+   "zh": "数拍子"
+  },
+  {
+   "id": "bell",
+   "file": "bell.wav",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "Change of places.",
+   "zh": "换人"
+  },
+  {
+   "id": "meow",
+   "file": "meow.wav",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "The cat crosses, everybody waits.",
+   "zh": "猫"
+  },
+  {
+   "id": "win",
+   "file": "win.wav",
+   "seconds": 2.2,
+   "often": "rare",
+   "what": "First.",
+   "zh": "赢了"
+  },
+  {
+   "id": "aww",
+   "file": "aww.wav",
+   "seconds": 1,
+   "often": "sometimes",
+   "what": "Not first today, friendly.",
+   "zh": "差一点"
+  },
+  {
+   "id": "buy",
+   "file": "buy.wav",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "Something swapped for stickers.",
+   "zh": "换来"
+  },
+  {
+   "id": "grow",
+   "file": "grow.wav",
+   "seconds": 1.9,
+   "often": "rare",
+   "what": "The blocks of points grow on the result page.",
+   "zh": "长高"
+  }
+ ]
+}

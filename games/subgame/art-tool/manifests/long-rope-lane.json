@@ -1,0 +1,3120 @@
+{
+ "style": "A drawn cartoon with two flat tones per colour: one light, one shadow, with a clean edge between them, and dark slate outlines of even thickness. Late summer evening in a narrow lane of old houses: apricot, brick, cream, slate blue; long shadows to the right. Children with big round heads and big shoes. Friendly, funny, clear at small size. No text, no numbers, no logo, no border.",
+ "items": [
+  {
+   "name": "head-me-calm",
+   "file": "assets/head-me-calm.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; small calm smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-calm0",
+   "file": "assets/head-me-calm0.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; small calm smile. Here with a red baseball cap. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-calm1",
+   "file": "assets/head-me-calm1.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; small calm smile. Here with a straw hat with a red ribbon. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-calm2",
+   "file": "assets/head-me-calm2.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; small calm smile. Here with a white headband. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-calm3",
+   "file": "assets/head-me-calm3.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; small calm smile. Here with a green knitted cap. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-calm4",
+   "file": "assets/head-me-calm4.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; small calm smile. Here with a blue beret. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-calm5",
+   "file": "assets/head-me-calm5.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; small calm smile. Here with a pair of cat ears. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-calm6",
+   "file": "assets/head-me-calm6.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; small calm smile. Here with a checked headcloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-calm7",
+   "file": "assets/head-me-calm7.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; small calm smile. Here with a golden paper crown. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-up",
+   "file": "assets/head-me-up.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; mouth round, looking up, in the air. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-up0",
+   "file": "assets/head-me-up0.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; mouth round, looking up, in the air. Here with a red baseball cap. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-up1",
+   "file": "assets/head-me-up1.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; mouth round, looking up, in the air. Here with a straw hat with a red ribbon. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-up2",
+   "file": "assets/head-me-up2.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; mouth round, looking up, in the air. Here with a white headband. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-up3",
+   "file": "assets/head-me-up3.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; mouth round, looking up, in the air. Here with a green knitted cap. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-up4",
+   "file": "assets/head-me-up4.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; mouth round, looking up, in the air. Here with a blue beret. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-up5",
+   "file": "assets/head-me-up5.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; mouth round, looking up, in the air. Here with a pair of cat ears. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-up6",
+   "file": "assets/head-me-up6.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; mouth round, looking up, in the air. Here with a checked headcloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-up7",
+   "file": "assets/head-me-up7.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; mouth round, looking up, in the air. Here with a golden paper crown. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-ouch",
+   "file": "assets/head-me-ouch.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; eyes pressed shut, wavy mouth, comical, not hurt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-ouch0",
+   "file": "assets/head-me-ouch0.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; eyes pressed shut, wavy mouth, comical, not hurt. Here with a red baseball cap. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-ouch1",
+   "file": "assets/head-me-ouch1.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; eyes pressed shut, wavy mouth, comical, not hurt. Here with a straw hat with a red ribbon. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-ouch2",
+   "file": "assets/head-me-ouch2.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; eyes pressed shut, wavy mouth, comical, not hurt. Here with a white headband. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-ouch3",
+   "file": "assets/head-me-ouch3.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; eyes pressed shut, wavy mouth, comical, not hurt. Here with a green knitted cap. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-ouch4",
+   "file": "assets/head-me-ouch4.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; eyes pressed shut, wavy mouth, comical, not hurt. Here with a blue beret. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-ouch5",
+   "file": "assets/head-me-ouch5.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; eyes pressed shut, wavy mouth, comical, not hurt. Here with a pair of cat ears. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-ouch6",
+   "file": "assets/head-me-ouch6.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; eyes pressed shut, wavy mouth, comical, not hurt. Here with a checked headcloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-ouch7",
+   "file": "assets/head-me-ouch7.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; eyes pressed shut, wavy mouth, comical, not hurt. Here with a golden paper crown. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-glad",
+   "file": "assets/head-me-glad.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; eyes closed with joy, open laughing mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-glad0",
+   "file": "assets/head-me-glad0.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; eyes closed with joy, open laughing mouth. Here with a red baseball cap. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-glad1",
+   "file": "assets/head-me-glad1.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; eyes closed with joy, open laughing mouth. Here with a straw hat with a red ribbon. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-glad2",
+   "file": "assets/head-me-glad2.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; eyes closed with joy, open laughing mouth. Here with a white headband. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-glad3",
+   "file": "assets/head-me-glad3.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; eyes closed with joy, open laughing mouth. Here with a green knitted cap. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-glad4",
+   "file": "assets/head-me-glad4.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; eyes closed with joy, open laughing mouth. Here with a blue beret. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-glad5",
+   "file": "assets/head-me-glad5.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; eyes closed with joy, open laughing mouth. Here with a pair of cat ears. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-glad6",
+   "file": "assets/head-me-glad6.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; eyes closed with joy, open laughing mouth. Here with a checked headcloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-me-glad7",
+   "file": "assets/head-me-glad7.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes; eyes closed with joy, open laughing mouth. Here with a golden paper crown. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-me",
+   "file": "assets/body-me.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-me",
+   "file": "assets/arm-me.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-me0",
+   "file": "assets/body-me0.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Here with other clothes: a shirt yellow with red dots. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-me0",
+   "file": "assets/arm-me0.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Here with other clothes: a shirt yellow with red dots. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-me1",
+   "file": "assets/body-me1.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Here with other clothes: a shirt slate blue with cream stripes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-me1",
+   "file": "assets/arm-me1.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Here with other clothes: a shirt slate blue with cream stripes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-me2",
+   "file": "assets/body-me2.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Here with other clothes: a shirt red with a yellow star. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-me2",
+   "file": "assets/arm-me2.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Here with other clothes: a shirt red with a yellow star. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-me3",
+   "file": "assets/body-me3.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Here with other clothes: a shirt cream with a blue collar. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-me3",
+   "file": "assets/arm-me3.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Here with other clothes: a shirt cream with a blue collar. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-me4",
+   "file": "assets/body-me4.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Here with other clothes: a shirt green and cream checks. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-me4",
+   "file": "assets/arm-me4.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Here with other clothes: a shirt green and cream checks. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-me5",
+   "file": "assets/body-me5.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Here with other clothes: a shirt dark blue festival coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-me5",
+   "file": "assets/arm-me5.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Here with other clothes: a shirt dark blue festival coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-me6",
+   "file": "assets/body-me6.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Here with other clothes: a shirt pink with a pocket. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-me6",
+   "file": "assets/arm-me6.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Here with other clothes: a shirt pink with a pocket. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-me7",
+   "file": "assets/body-me7.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Here with other clothes: a shirt orange with a cream sash. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-me7",
+   "file": "assets/arm-me7.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Here with other clothes: a shirt orange with a cream sash. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-me",
+   "file": "assets/leg-me.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-me0",
+   "file": "assets/leg-me0.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Here with other clothes: red shoes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-me1",
+   "file": "assets/leg-me1.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Here with other clothes: slate shoes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-me2",
+   "file": "assets/leg-me2.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Here with other clothes: green shoes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-me3",
+   "file": "assets/leg-me3.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Here with other clothes: yellow shoes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-me4",
+   "file": "assets/leg-me4.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Here with other clothes: violet shoes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-me5",
+   "file": "assets/leg-me5.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Here with other clothes: black shoes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-me6",
+   "file": "assets/leg-me6.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Here with other clothes: mint shoes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-me7",
+   "file": "assets/leg-me7.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of the hero, a cheerful child with short brown hair, orange shirt with one cream stripe, slate blue shorts, cream shoes. Here with other clothes: orange shoes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-pal-calm",
+   "file": "assets/head-pal-calm.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a child with a dark bob, teal shirt with cream dots, brown shorts; small calm smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-pal-up",
+   "file": "assets/head-pal-up.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a child with a dark bob, teal shirt with cream dots, brown shorts; mouth round, looking up, in the air. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-pal-ouch",
+   "file": "assets/head-pal-ouch.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a child with a dark bob, teal shirt with cream dots, brown shorts; eyes pressed shut, wavy mouth, comical, not hurt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-pal-glad",
+   "file": "assets/head-pal-glad.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a child with a dark bob, teal shirt with cream dots, brown shorts; eyes closed with joy, open laughing mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-pal",
+   "file": "assets/body-pal.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of a child with a dark bob, teal shirt with cream dots, brown shorts. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-pal",
+   "file": "assets/arm-pal.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of a child with a dark bob, teal shirt with cream dots, brown shorts. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-pal",
+   "file": "assets/leg-pal.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of a child with a dark bob, teal shirt with cream dots, brown shorts. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-bean-calm",
+   "file": "assets/head-bean-calm.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a six year old girl with two brown pigtails and a white flower, yellow dotted shirt, red shorts; small calm smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-bean-up",
+   "file": "assets/head-bean-up.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a six year old girl with two brown pigtails and a white flower, yellow dotted shirt, red shorts; mouth round, looking up, in the air. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-bean-ouch",
+   "file": "assets/head-bean-ouch.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a six year old girl with two brown pigtails and a white flower, yellow dotted shirt, red shorts; eyes pressed shut, wavy mouth, comical, not hurt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-bean-glad",
+   "file": "assets/head-bean-glad.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a six year old girl with two brown pigtails and a white flower, yellow dotted shirt, red shorts; eyes closed with joy, open laughing mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-bean",
+   "file": "assets/body-bean.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of a six year old girl with two brown pigtails and a white flower, yellow dotted shirt, red shorts. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-bean",
+   "file": "assets/arm-bean.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of a six year old girl with two brown pigtails and a white flower, yellow dotted shirt, red shorts. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-bean",
+   "file": "assets/leg-bean.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of a six year old girl with two brown pigtails and a white flower, yellow dotted shirt, red shorts. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-lefty-calm",
+   "file": "assets/head-lefty-calm.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a boy with a dark bowl cut, blue and white striped shirt, grey shorts; small calm smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-lefty-up",
+   "file": "assets/head-lefty-up.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a boy with a dark bowl cut, blue and white striped shirt, grey shorts; mouth round, looking up, in the air. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-lefty-ouch",
+   "file": "assets/head-lefty-ouch.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a boy with a dark bowl cut, blue and white striped shirt, grey shorts; eyes pressed shut, wavy mouth, comical, not hurt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-lefty-glad",
+   "file": "assets/head-lefty-glad.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a boy with a dark bowl cut, blue and white striped shirt, grey shorts; eyes closed with joy, open laughing mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-lefty",
+   "file": "assets/body-lefty.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of a boy with a dark bowl cut, blue and white striped shirt, grey shorts. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-lefty",
+   "file": "assets/arm-lefty.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of a boy with a dark bowl cut, blue and white striped shirt, grey shorts. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-lefty",
+   "file": "assets/leg-lefty.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of a boy with a dark bowl cut, blue and white striped shirt, grey shorts. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-righty-calm",
+   "file": "assets/head-righty-calm.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the twin of the boy with the bowl cut, the same shirt in orange; small calm smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-righty-up",
+   "file": "assets/head-righty-up.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the twin of the boy with the bowl cut, the same shirt in orange; mouth round, looking up, in the air. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-righty-ouch",
+   "file": "assets/head-righty-ouch.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the twin of the boy with the bowl cut, the same shirt in orange; eyes pressed shut, wavy mouth, comical, not hurt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-righty-glad",
+   "file": "assets/head-righty-glad.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the twin of the boy with the bowl cut, the same shirt in orange; eyes closed with joy, open laughing mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-righty",
+   "file": "assets/body-righty.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of the twin of the boy with the bowl cut, the same shirt in orange. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-righty",
+   "file": "assets/arm-righty.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of the twin of the boy with the bowl cut, the same shirt in orange. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-righty",
+   "file": "assets/leg-righty.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of the twin of the boy with the bowl cut, the same shirt in orange. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-minnow-calm",
+   "file": "assets/head-minnow-calm.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a slim girl with a brown ponytail, light blue shirt with a white collar; small calm smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-minnow-up",
+   "file": "assets/head-minnow-up.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a slim girl with a brown ponytail, light blue shirt with a white collar; mouth round, looking up, in the air. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-minnow-ouch",
+   "file": "assets/head-minnow-ouch.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a slim girl with a brown ponytail, light blue shirt with a white collar; eyes pressed shut, wavy mouth, comical, not hurt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-minnow-glad",
+   "file": "assets/head-minnow-glad.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a slim girl with a brown ponytail, light blue shirt with a white collar; eyes closed with joy, open laughing mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-minnow",
+   "file": "assets/body-minnow.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of a slim girl with a brown ponytail, light blue shirt with a white collar. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-minnow",
+   "file": "assets/arm-minnow.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of a slim girl with a brown ponytail, light blue shirt with a white collar. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-minnow",
+   "file": "assets/leg-minnow.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of a slim girl with a brown ponytail, light blue shirt with a white collar. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-specs-calm",
+   "file": "assets/head-specs-calm.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a boy with round glasses, cream shirt with a green line; small calm smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-specs-up",
+   "file": "assets/head-specs-up.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a boy with round glasses, cream shirt with a green line; mouth round, looking up, in the air. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-specs-ouch",
+   "file": "assets/head-specs-ouch.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a boy with round glasses, cream shirt with a green line; eyes pressed shut, wavy mouth, comical, not hurt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-specs-glad",
+   "file": "assets/head-specs-glad.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a boy with round glasses, cream shirt with a green line; eyes closed with joy, open laughing mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-specs",
+   "file": "assets/body-specs.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of a boy with round glasses, cream shirt with a green line. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-specs",
+   "file": "assets/arm-specs.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of a boy with round glasses, cream shirt with a green line. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-specs",
+   "file": "assets/leg-specs.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of a boy with round glasses, cream shirt with a green line. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-bighead-calm",
+   "file": "assets/head-bighead-calm.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a child of the lane, the one called \"bighead\", simple summer clothes; small calm smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-bighead-up",
+   "file": "assets/head-bighead-up.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a child of the lane, the one called \"bighead\", simple summer clothes; mouth round, looking up, in the air. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-bighead-ouch",
+   "file": "assets/head-bighead-ouch.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a child of the lane, the one called \"bighead\", simple summer clothes; eyes pressed shut, wavy mouth, comical, not hurt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-bighead-glad",
+   "file": "assets/head-bighead-glad.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a child of the lane, the one called \"bighead\", simple summer clothes; eyes closed with joy, open laughing mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-bighead",
+   "file": "assets/body-bighead.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of a child of the lane, the one called \"bighead\", simple summer clothes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-bighead",
+   "file": "assets/arm-bighead.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of a child of the lane, the one called \"bighead\", simple summer clothes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-bighead",
+   "file": "assets/leg-bighead.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of a child of the lane, the one called \"bighead\", simple summer clothes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-rose-calm",
+   "file": "assets/head-rose-calm.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the eldest of three sisters, black bun with a red flower, red coat; small calm smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-rose-up",
+   "file": "assets/head-rose-up.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the eldest of three sisters, black bun with a red flower, red coat; mouth round, looking up, in the air. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-rose-ouch",
+   "file": "assets/head-rose-ouch.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the eldest of three sisters, black bun with a red flower, red coat; eyes pressed shut, wavy mouth, comical, not hurt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-rose-glad",
+   "file": "assets/head-rose-glad.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the eldest of three sisters, black bun with a red flower, red coat; eyes closed with joy, open laughing mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-rose",
+   "file": "assets/body-rose.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of the eldest of three sisters, black bun with a red flower, red coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-rose",
+   "file": "assets/arm-rose.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of the eldest of three sisters, black bun with a red flower, red coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-rose",
+   "file": "assets/leg-rose.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of the eldest of three sisters, black bun with a red flower, red coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-plum-calm",
+   "file": "assets/head-plum-calm.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the second sister, black bun, violet coat; small calm smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-plum-up",
+   "file": "assets/head-plum-up.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the second sister, black bun, violet coat; mouth round, looking up, in the air. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-plum-ouch",
+   "file": "assets/head-plum-ouch.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the second sister, black bun, violet coat; eyes pressed shut, wavy mouth, comical, not hurt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-plum-glad",
+   "file": "assets/head-plum-glad.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of the second sister, black bun, violet coat; eyes closed with joy, open laughing mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-plum",
+   "file": "assets/body-plum.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of the second sister, black bun, violet coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-plum",
+   "file": "assets/arm-plum.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of the second sister, black bun, violet coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-plum",
+   "file": "assets/leg-plum.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of the second sister, black bun, violet coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-peach-calm",
+   "file": "assets/head-peach-calm.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a child of the lane, the one called \"peach\", simple summer clothes; small calm smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-peach-up",
+   "file": "assets/head-peach-up.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a child of the lane, the one called \"peach\", simple summer clothes; mouth round, looking up, in the air. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-peach-ouch",
+   "file": "assets/head-peach-ouch.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a child of the lane, the one called \"peach\", simple summer clothes; eyes pressed shut, wavy mouth, comical, not hurt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-peach-glad",
+   "file": "assets/head-peach-glad.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a child of the lane, the one called \"peach\", simple summer clothes; eyes closed with joy, open laughing mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-peach",
+   "file": "assets/body-peach.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of a child of the lane, the one called \"peach\", simple summer clothes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-peach",
+   "file": "assets/arm-peach.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of a child of the lane, the one called \"peach\", simple summer clothes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-peach",
+   "file": "assets/leg-peach.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of a child of the lane, the one called \"peach\", simple summer clothes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-aqing-calm",
+   "file": "assets/head-aqing-calm.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a young newspaper carrier with a blue cap and a blue jacket; small calm smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-aqing-up",
+   "file": "assets/head-aqing-up.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a young newspaper carrier with a blue cap and a blue jacket; mouth round, looking up, in the air. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-aqing-ouch",
+   "file": "assets/head-aqing-ouch.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a young newspaper carrier with a blue cap and a blue jacket; eyes pressed shut, wavy mouth, comical, not hurt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-aqing-glad",
+   "file": "assets/head-aqing-glad.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a young newspaper carrier with a blue cap and a blue jacket; eyes closed with joy, open laughing mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-aqing",
+   "file": "assets/body-aqing.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of a young newspaper carrier with a blue cap and a blue jacket. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-aqing",
+   "file": "assets/arm-aqing.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of a young newspaper carrier with a blue cap and a blue jacket. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-aqing",
+   "file": "assets/leg-aqing.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of a young newspaper carrier with a blue cap and a blue jacket. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-granny-calm",
+   "file": "assets/head-granny-calm.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of an old woman with a grey bun, violet blouse and a cream apron; small calm smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-granny-up",
+   "file": "assets/head-granny-up.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of an old woman with a grey bun, violet blouse and a cream apron; mouth round, looking up, in the air. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-granny-ouch",
+   "file": "assets/head-granny-ouch.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of an old woman with a grey bun, violet blouse and a cream apron; eyes pressed shut, wavy mouth, comical, not hurt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-granny-glad",
+   "file": "assets/head-granny-glad.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of an old woman with a grey bun, violet blouse and a cream apron; eyes closed with joy, open laughing mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-granny",
+   "file": "assets/body-granny.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of an old woman with a grey bun, violet blouse and a cream apron. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-granny",
+   "file": "assets/arm-granny.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of an old woman with a grey bun, violet blouse and a cream apron. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-granny",
+   "file": "assets/leg-granny.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of an old woman with a grey bun, violet blouse and a cream apron. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-shorty-calm",
+   "file": "assets/head-shorty-calm.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a short school child with cropped brown hair, white shirt with a blue collar; small calm smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-shorty-up",
+   "file": "assets/head-shorty-up.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a short school child with cropped brown hair, white shirt with a blue collar; mouth round, looking up, in the air. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-shorty-ouch",
+   "file": "assets/head-shorty-ouch.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a short school child with cropped brown hair, white shirt with a blue collar; eyes pressed shut, wavy mouth, comical, not hurt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-shorty-glad",
+   "file": "assets/head-shorty-glad.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a short school child with cropped brown hair, white shirt with a blue collar; eyes closed with joy, open laughing mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-shorty",
+   "file": "assets/body-shorty.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of a short school child with cropped brown hair, white shirt with a blue collar. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-shorty",
+   "file": "assets/arm-shorty.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of a short school child with cropped brown hair, white shirt with a blue collar. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-shorty",
+   "file": "assets/leg-shorty.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of a short school child with cropped brown hair, white shirt with a blue collar. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-lanky-calm",
+   "file": "assets/head-lanky-calm.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a tall school child with long black hair, white shirt with a blue collar; small calm smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-lanky-up",
+   "file": "assets/head-lanky-up.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a tall school child with long black hair, white shirt with a blue collar; mouth round, looking up, in the air. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-lanky-ouch",
+   "file": "assets/head-lanky-ouch.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a tall school child with long black hair, white shirt with a blue collar; eyes pressed shut, wavy mouth, comical, not hurt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-lanky-glad",
+   "file": "assets/head-lanky-glad.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a tall school child with long black hair, white shirt with a blue collar; eyes closed with joy, open laughing mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-lanky",
+   "file": "assets/body-lanky.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of a tall school child with long black hair, white shirt with a blue collar. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-lanky",
+   "file": "assets/arm-lanky.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of a tall school child with long black hair, white shirt with a blue collar. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-lanky",
+   "file": "assets/leg-lanky.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of a tall school child with long black hair, white shirt with a blue collar. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-capkid-calm",
+   "file": "assets/head-capkid-calm.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a child of the lane, the one called \"capkid\", simple summer clothes; small calm smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-capkid-up",
+   "file": "assets/head-capkid-up.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a child of the lane, the one called \"capkid\", simple summer clothes; mouth round, looking up, in the air. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-capkid-ouch",
+   "file": "assets/head-capkid-ouch.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a child of the lane, the one called \"capkid\", simple summer clothes; eyes pressed shut, wavy mouth, comical, not hurt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-capkid-glad",
+   "file": "assets/head-capkid-glad.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a child of the lane, the one called \"capkid\", simple summer clothes; eyes closed with joy, open laughing mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-capkid",
+   "file": "assets/body-capkid.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of a child of the lane, the one called \"capkid\", simple summer clothes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-capkid",
+   "file": "assets/arm-capkid.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of a child of the lane, the one called \"capkid\", simple summer clothes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-capkid",
+   "file": "assets/leg-capkid.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of a child of the lane, the one called \"capkid\", simple summer clothes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-eldest-calm",
+   "file": "assets/head-eldest-calm.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a big sunburnt ferry man with a striped headcloth, dark blue shirt; small calm smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-eldest-up",
+   "file": "assets/head-eldest-up.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a big sunburnt ferry man with a striped headcloth, dark blue shirt; mouth round, looking up, in the air. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-eldest-ouch",
+   "file": "assets/head-eldest-ouch.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a big sunburnt ferry man with a striped headcloth, dark blue shirt; eyes pressed shut, wavy mouth, comical, not hurt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-eldest-glad",
+   "file": "assets/head-eldest-glad.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a big sunburnt ferry man with a striped headcloth, dark blue shirt; eyes closed with joy, open laughing mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-eldest",
+   "file": "assets/body-eldest.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of a big sunburnt ferry man with a striped headcloth, dark blue shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-eldest",
+   "file": "assets/arm-eldest.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of a big sunburnt ferry man with a striped headcloth, dark blue shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-eldest",
+   "file": "assets/leg-eldest.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of a big sunburnt ferry man with a striped headcloth, dark blue shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-third-calm",
+   "file": "assets/head-third-calm.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a sunburnt ferry boy with a straw hat, brown and cream striped shirt; small calm smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-third-up",
+   "file": "assets/head-third-up.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a sunburnt ferry boy with a straw hat, brown and cream striped shirt; mouth round, looking up, in the air. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-third-ouch",
+   "file": "assets/head-third-ouch.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a sunburnt ferry boy with a straw hat, brown and cream striped shirt; eyes pressed shut, wavy mouth, comical, not hurt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-third-glad",
+   "file": "assets/head-third-glad.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a sunburnt ferry boy with a straw hat, brown and cream striped shirt; eyes closed with joy, open laughing mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-third",
+   "file": "assets/body-third.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of a sunburnt ferry boy with a straw hat, brown and cream striped shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-third",
+   "file": "assets/arm-third.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of a sunburnt ferry boy with a straw hat, brown and cream striped shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-third",
+   "file": "assets/leg-third.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of a sunburnt ferry boy with a straw hat, brown and cream striped shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-fourth-calm",
+   "file": "assets/head-fourth-calm.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a child of the lane, the one called \"fourth\", simple summer clothes; small calm smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-fourth-up",
+   "file": "assets/head-fourth-up.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a child of the lane, the one called \"fourth\", simple summer clothes; mouth round, looking up, in the air. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-fourth-ouch",
+   "file": "assets/head-fourth-ouch.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a child of the lane, the one called \"fourth\", simple summer clothes; eyes pressed shut, wavy mouth, comical, not hurt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-fourth-glad",
+   "file": "assets/head-fourth-glad.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a child of the lane, the one called \"fourth\", simple summer clothes; eyes closed with joy, open laughing mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-fourth",
+   "file": "assets/body-fourth.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of a child of the lane, the one called \"fourth\", simple summer clothes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-fourth",
+   "file": "assets/arm-fourth.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of a child of the lane, the one called \"fourth\", simple summer clothes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-fourth",
+   "file": "assets/leg-fourth.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of a child of the lane, the one called \"fourth\", simple summer clothes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-captain-calm",
+   "file": "assets/head-captain-calm.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a school team captain with a ponytail and a white headband, red sports shirt; small calm smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-captain-up",
+   "file": "assets/head-captain-up.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a school team captain with a ponytail and a white headband, red sports shirt; mouth round, looking up, in the air. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-captain-ouch",
+   "file": "assets/head-captain-ouch.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a school team captain with a ponytail and a white headband, red sports shirt; eyes pressed shut, wavy mouth, comical, not hurt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-captain-glad",
+   "file": "assets/head-captain-glad.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a school team captain with a ponytail and a white headband, red sports shirt; eyes closed with joy, open laughing mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-captain",
+   "file": "assets/body-captain.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of a school team captain with a ponytail and a white headband, red sports shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-captain",
+   "file": "assets/arm-captain.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of a school team captain with a ponytail and a white headband, red sports shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-captain",
+   "file": "assets/leg-captain.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of a school team captain with a ponytail and a white headband, red sports shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-runner-calm",
+   "file": "assets/head-runner-calm.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a quick child with spiky brown hair, yellow sports shirt; small calm smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-runner-up",
+   "file": "assets/head-runner-up.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a quick child with spiky brown hair, yellow sports shirt; mouth round, looking up, in the air. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-runner-ouch",
+   "file": "assets/head-runner-ouch.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a quick child with spiky brown hair, yellow sports shirt; eyes pressed shut, wavy mouth, comical, not hurt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-runner-glad",
+   "file": "assets/head-runner-glad.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a quick child with spiky brown hair, yellow sports shirt; eyes closed with joy, open laughing mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-runner",
+   "file": "assets/body-runner.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of a quick child with spiky brown hair, yellow sports shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-runner",
+   "file": "assets/arm-runner.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of a quick child with spiky brown hair, yellow sports shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-runner",
+   "file": "assets/leg-runner.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of a quick child with spiky brown hair, yellow sports shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-whistle-calm",
+   "file": "assets/head-whistle-calm.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a child of the lane, the one called \"whistle\", simple summer clothes; small calm smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-whistle-up",
+   "file": "assets/head-whistle-up.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a child of the lane, the one called \"whistle\", simple summer clothes; mouth round, looking up, in the air. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-whistle-ouch",
+   "file": "assets/head-whistle-ouch.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a child of the lane, the one called \"whistle\", simple summer clothes; eyes pressed shut, wavy mouth, comical, not hurt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-whistle-glad",
+   "file": "assets/head-whistle-glad.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of a child of the lane, the one called \"whistle\", simple summer clothes; eyes closed with joy, open laughing mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-whistle",
+   "file": "assets/body-whistle.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of a child of the lane, the one called \"whistle\", simple summer clothes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-whistle",
+   "file": "assets/arm-whistle.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of a child of the lane, the one called \"whistle\", simple summer clothes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-whistle",
+   "file": "assets/leg-whistle.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of a child of the lane, the one called \"whistle\", simple summer clothes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-liang-calm",
+   "file": "assets/head-liang-calm.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of an old man, bald, white hair at the sides, white beard, blue grey coat, black cloth shoes; small calm smile. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-liang-up",
+   "file": "assets/head-liang-up.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of an old man, bald, white hair at the sides, white beard, blue grey coat, black cloth shoes; mouth round, looking up, in the air. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-liang-ouch",
+   "file": "assets/head-liang-ouch.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of an old man, bald, white hair at the sides, white beard, blue grey coat, black cloth shoes; eyes pressed shut, wavy mouth, comical, not hurt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "head-liang-glad",
+   "file": "assets/head-liang-glad.png",
+   "size": [
+    248,
+    252
+   ],
+   "prompt": "Only the head, seen from the front, of an old man, bald, white hair at the sides, white beard, blue grey coat, black cloth shoes; eyes closed with joy, open laughing mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "body-liang",
+   "file": "assets/body-liang.png",
+   "size": [
+    152,
+    160
+   ],
+   "prompt": "Only the trunk without head, arms and legs, from the front, of an old man, bald, white hair at the sides, white beard, blue grey coat, black cloth shoes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "arm-liang",
+   "file": "assets/arm-liang.png",
+   "size": [
+    68,
+    152
+   ],
+   "prompt": "Only one arm hanging straight down, hand at the bottom, of an old man, bald, white hair at the sides, white beard, blue grey coat, black cloth shoes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "leg-liang",
+   "file": "assets/leg-liang.png",
+   "size": [
+    92,
+    144
+   ],
+   "prompt": "Only one leg, standing straight, shoe at the bottom, of an old man, bald, white hair at the sides, white beard, blue grey coat, black cloth shoes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-top0",
+   "file": "assets/i-top0.png",
+   "size": [
+    180,
+    168
+   ],
+   "prompt": "A child's shirt, yellow with red dots, laid flat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-shoe0",
+   "file": "assets/i-shoe0.png",
+   "size": [
+    180,
+    168
+   ],
+   "prompt": "A pair of red canvas shoes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-cap0",
+   "file": "assets/i-cap0.png",
+   "size": [
+    240,
+    168
+   ],
+   "prompt": "A red baseball cap. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-top1",
+   "file": "assets/i-top1.png",
+   "size": [
+    180,
+    168
+   ],
+   "prompt": "A child's shirt, slate blue with cream stripes, laid flat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-shoe1",
+   "file": "assets/i-shoe1.png",
+   "size": [
+    180,
+    168
+   ],
+   "prompt": "A pair of slate canvas shoes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-cap1",
+   "file": "assets/i-cap1.png",
+   "size": [
+    240,
+    168
+   ],
+   "prompt": "A straw hat with a red ribbon. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-top2",
+   "file": "assets/i-top2.png",
+   "size": [
+    180,
+    168
+   ],
+   "prompt": "A child's shirt, red with a yellow star, laid flat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-shoe2",
+   "file": "assets/i-shoe2.png",
+   "size": [
+    180,
+    168
+   ],
+   "prompt": "A pair of green canvas shoes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-cap2",
+   "file": "assets/i-cap2.png",
+   "size": [
+    240,
+    168
+   ],
+   "prompt": "A white headband. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-top3",
+   "file": "assets/i-top3.png",
+   "size": [
+    180,
+    168
+   ],
+   "prompt": "A child's shirt, cream with a blue collar, laid flat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-shoe3",
+   "file": "assets/i-shoe3.png",
+   "size": [
+    180,
+    168
+   ],
+   "prompt": "A pair of yellow canvas shoes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-cap3",
+   "file": "assets/i-cap3.png",
+   "size": [
+    240,
+    168
+   ],
+   "prompt": "A green knitted cap. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-top4",
+   "file": "assets/i-top4.png",
+   "size": [
+    180,
+    168
+   ],
+   "prompt": "A child's shirt, green and cream checks, laid flat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-shoe4",
+   "file": "assets/i-shoe4.png",
+   "size": [
+    180,
+    168
+   ],
+   "prompt": "A pair of violet canvas shoes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-cap4",
+   "file": "assets/i-cap4.png",
+   "size": [
+    240,
+    168
+   ],
+   "prompt": "A blue beret. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-top5",
+   "file": "assets/i-top5.png",
+   "size": [
+    180,
+    168
+   ],
+   "prompt": "A child's shirt, dark blue festival coat, laid flat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-shoe5",
+   "file": "assets/i-shoe5.png",
+   "size": [
+    180,
+    168
+   ],
+   "prompt": "A pair of black canvas shoes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-cap5",
+   "file": "assets/i-cap5.png",
+   "size": [
+    240,
+    168
+   ],
+   "prompt": "A pair of cat ears. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-top6",
+   "file": "assets/i-top6.png",
+   "size": [
+    180,
+    168
+   ],
+   "prompt": "A child's shirt, pink with a pocket, laid flat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-shoe6",
+   "file": "assets/i-shoe6.png",
+   "size": [
+    180,
+    168
+   ],
+   "prompt": "A pair of mint canvas shoes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-cap6",
+   "file": "assets/i-cap6.png",
+   "size": [
+    240,
+    168
+   ],
+   "prompt": "A checked headcloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-top7",
+   "file": "assets/i-top7.png",
+   "size": [
+    180,
+    168
+   ],
+   "prompt": "A child's shirt, orange with a cream sash, laid flat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-shoe7",
+   "file": "assets/i-shoe7.png",
+   "size": [
+    180,
+    168
+   ],
+   "prompt": "A pair of orange canvas shoes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i-cap7",
+   "file": "assets/i-cap7.png",
+   "size": [
+    240,
+    168
+   ],
+   "prompt": "A golden paper crown. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-slow",
+   "file": "assets/c-slow.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a playing card, readable at a glance at small size: a snail. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-low",
+   "file": "assets/c-low.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a playing card, readable at a glance at small size: two feet above a low wave of rope. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-fast",
+   "file": "assets/c-fast.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a playing card, readable at a glance at small size: three arrow heads to the right. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-skip",
+   "file": "assets/c-skip.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a playing card, readable at a glance at small size: a dotted arc with a cross in the middle: the rope that does not come. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-high",
+   "file": "assets/c-high.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a playing card, readable at a glance at small size: a head ducking under a high rope. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-behind",
+   "file": "assets/c-behind.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a playing card, readable at a glance at small size: an arrow that comes from behind a child. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-reverse",
+   "file": "assets/c-reverse.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a playing card, readable at a glance at small size: an arrow in a circle, turned the other way. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-hold",
+   "file": "assets/c-hold.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a playing card, readable at a glance at small size: two hands holding a rope still above. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-double",
+   "file": "assets/c-double.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a playing card, readable at a glance at small size: two ropes, one cream, one orange. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-updown",
+   "file": "assets/c-updown.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a playing card, readable at a glance at small size: one arrow up and one arrow down. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-chain",
+   "file": "assets/c-chain.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a playing card, readable at a glance at small size: three links of a chain. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-cross",
+   "file": "assets/c-cross.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a playing card, readable at a glance at small size: two crossing ropes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-patter",
+   "file": "assets/c-patter.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a playing card, readable at a glance at small size: four little shoes in a row. Only this object, no people, no scenery."
+  },
+  {
+   "name": "c-finale",
+   "file": "assets/c-finale.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a playing card, readable at a glance at small size: a paper flower like a firework. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-clap",
+   "file": "assets/t-clap.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a button, readable at a glance at small size: two clapping hands. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-half",
+   "file": "assets/t-half.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a button, readable at a glance at small size: a child turning, a curved arrow around it. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-squat",
+   "file": "assets/t-squat.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a button, readable at a glance at small size: a child squatting, two small arrows down. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-touch",
+   "file": "assets/t-touch.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a button, readable at a glance at small size: a child touching the ground with one hand. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-foot",
+   "file": "assets/t-foot.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a button, readable at a glance at small size: a child on one leg. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-cross",
+   "file": "assets/t-cross.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a button, readable at a glance at small size: two crossed legs with orange shoes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-pal",
+   "file": "assets/t-pal.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a button, readable at a glance at small size: two children with their arms on each other's shoulders. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-hat",
+   "file": "assets/t-hat.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a button, readable at a glance at small size: a red cap flying up. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-copy",
+   "file": "assets/t-copy.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a button, readable at a glance at small size: one child and its grey copy, an arrow between them. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-bow",
+   "file": "assets/t-bow.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A sign for a button, readable at a glance at small size: a child bowing under three small stars. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bt-jump",
+   "file": "assets/bt-jump.png",
+   "size": [
+    400,
+    420
+   ],
+   "prompt": "A round orange button with a dark edge, empty. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bt-duck",
+   "file": "assets/bt-duck.png",
+   "size": [
+    320,
+    340
+   ],
+   "prompt": "A round blue button with a dark edge, empty. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bt-trick",
+   "file": "assets/bt-trick.png",
+   "size": [
+    260,
+    280
+   ],
+   "prompt": "A round cream button with a dark edge, empty. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bt-up",
+   "file": "assets/bt-up.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "A thick white arrow up with a dark edge. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bt-down",
+   "file": "assets/bt-down.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "A thick white arrow down with a dark edge. Only this object, no people, no scenery."
+  },
+  {
+   "name": "knot",
+   "file": "assets/knot.png",
+   "size": [
+    52,
+    60
+   ],
+   "prompt": "A knot of cream rope. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dust",
+   "file": "assets/dust.png",
+   "size": [
+    120,
+    80
+   ],
+   "prompt": "Three small puffs of dust. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hatfly",
+   "file": "assets/hatfly.png",
+   "size": [
+    180,
+    140
+   ],
+   "prompt": "A red cap in the air, from below. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sticker",
+   "file": "assets/sticker.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "A square golden sticker with a smiling face, one corner peeled. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    144,
+    168
+   ],
+   "prompt": "A child's hand pointing up. Only this object, no people, no scenery."
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "An old round brass coin with a square hole, no characters. Only this object, no people, no scenery."
+  },
+  {
+   "name": "puddle",
+   "file": "assets/puddle.png",
+   "size": [
+    400,
+    52
+   ],
+   "prompt": "A flat puddle that mirrors a warm evening sky. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-home-a",
+   "file": "assets/h-home-a.png",
+   "size": [
+    648,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls cream: a narrow old house with a sliding lattice door, a lit window with a flower box. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-home-b",
+   "file": "assets/h-home-b.png",
+   "size": [
+    648,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls slate blue: a narrow old house with a sliding lattice door, a lit window with a flower box. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-home-c",
+   "file": "assets/h-home-c.png",
+   "size": [
+    648,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls brick red: a narrow old house with a sliding lattice door, a lit window with a flower box. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-home-d",
+   "file": "assets/h-home-d.png",
+   "size": [
+    648,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls apricot: a narrow old house with a sliding lattice door, a lit window with a flower box. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-home-e",
+   "file": "assets/h-home-e.png",
+   "size": [
+    648,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls grey sand: a narrow old house with a sliding lattice door, a lit window with a flower box. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-shop-a",
+   "file": "assets/h-shop-a.png",
+   "size": [
+    708,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls cream: a small corner shop with a red and cream striped awning and jars on the counter. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-shop-b",
+   "file": "assets/h-shop-b.png",
+   "size": [
+    708,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls slate blue: a small corner shop with a red and cream striped awning and jars on the counter. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-shop-c",
+   "file": "assets/h-shop-c.png",
+   "size": [
+    708,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls brick red: a small corner shop with a red and cream striped awning and jars on the counter. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-shop-d",
+   "file": "assets/h-shop-d.png",
+   "size": [
+    708,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls apricot: a small corner shop with a red and cream striped awning and jars on the counter. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-shop-e",
+   "file": "assets/h-shop-e.png",
+   "size": [
+    708,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls grey sand: a small corner shop with a red and cream striped awning and jars on the counter. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-pipe-a",
+   "file": "assets/h-pipe-a.png",
+   "size": [
+    608,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls cream: a house front with a drain pipe, a round lit window and a brown door. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-pipe-b",
+   "file": "assets/h-pipe-b.png",
+   "size": [
+    608,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls slate blue: a house front with a drain pipe, a round lit window and a brown door. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-pipe-c",
+   "file": "assets/h-pipe-c.png",
+   "size": [
+    608,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls brick red: a house front with a drain pipe, a round lit window and a brown door. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-pipe-d",
+   "file": "assets/h-pipe-d.png",
+   "size": [
+    608,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls apricot: a house front with a drain pipe, a round lit window and a brown door. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-pipe-e",
+   "file": "assets/h-pipe-e.png",
+   "size": [
+    608,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls grey sand: a house front with a drain pipe, a round lit window and a brown door. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-garage-a",
+   "file": "assets/h-garage-a.png",
+   "size": [
+    748,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls cream: a house with a half open roller shutter, tools inside. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-garage-b",
+   "file": "assets/h-garage-b.png",
+   "size": [
+    748,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls slate blue: a house with a half open roller shutter, tools inside. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-garage-c",
+   "file": "assets/h-garage-c.png",
+   "size": [
+    748,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls brick red: a house with a half open roller shutter, tools inside. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-garage-d",
+   "file": "assets/h-garage-d.png",
+   "size": [
+    748,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls apricot: a house with a half open roller shutter, tools inside. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-garage-e",
+   "file": "assets/h-garage-e.png",
+   "size": [
+    748,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls grey sand: a house with a half open roller shutter, tools inside. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-stage-a",
+   "file": "assets/h-stage-a.png",
+   "size": [
+    888,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls cream: a small wooden open air stage with a curtain. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-stage-b",
+   "file": "assets/h-stage-b.png",
+   "size": [
+    888,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls slate blue: a small wooden open air stage with a curtain. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-stage-c",
+   "file": "assets/h-stage-c.png",
+   "size": [
+    888,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls brick red: a small wooden open air stage with a curtain. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-stage-d",
+   "file": "assets/h-stage-d.png",
+   "size": [
+    888,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls apricot: a small wooden open air stage with a curtain. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-stage-e",
+   "file": "assets/h-stage-e.png",
+   "size": [
+    888,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls grey sand: a small wooden open air stage with a curtain. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-school-a",
+   "file": "assets/h-school-a.png",
+   "size": [
+    888,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls cream: a school building with four tall windows above a red brick base. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-school-b",
+   "file": "assets/h-school-b.png",
+   "size": [
+    888,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls slate blue: a school building with four tall windows above a red brick base. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-school-c",
+   "file": "assets/h-school-c.png",
+   "size": [
+    888,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls brick red: a school building with four tall windows above a red brick base. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-school-d",
+   "file": "assets/h-school-d.png",
+   "size": [
+    888,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls apricot: a school building with four tall windows above a red brick base. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-school-e",
+   "file": "assets/h-school-e.png",
+   "size": [
+    888,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls grey sand: a school building with four tall windows above a red brick base. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-temple-a",
+   "file": "assets/h-temple-a.png",
+   "size": [
+    484,
+    440
+   ],
+   "prompt": "One house front from straight ahead, the walls cream: the gate of a small temple, red posts, dark wooden doors, orange lanterns. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "h-temple-b",
+   "file": "assets/h-temple-b.png",
+   "size": [
+    484,
+    440
+   ],
+   "prompt": "One house front from straight ahead, the walls slate blue: the gate of a small temple, red posts, dark wooden doors, orange lanterns. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "h-temple-c",
+   "file": "assets/h-temple-c.png",
+   "size": [
+    484,
+    440
+   ],
+   "prompt": "One house front from straight ahead, the walls brick red: the gate of a small temple, red posts, dark wooden doors, orange lanterns. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "h-temple-d",
+   "file": "assets/h-temple-d.png",
+   "size": [
+    484,
+    440
+   ],
+   "prompt": "One house front from straight ahead, the walls apricot: the gate of a small temple, red posts, dark wooden doors, orange lanterns. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "h-temple-e",
+   "file": "assets/h-temple-e.png",
+   "size": [
+    484,
+    440
+   ],
+   "prompt": "One house front from straight ahead, the walls grey sand: the gate of a small temple, red posts, dark wooden doors, orange lanterns. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "h-wall-a",
+   "file": "assets/h-wall-a.png",
+   "size": [
+    768,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls cream: a garden wall of pale stones with a dark tiled top. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-wall-b",
+   "file": "assets/h-wall-b.png",
+   "size": [
+    768,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls slate blue: a garden wall of pale stones with a dark tiled top. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-wall-c",
+   "file": "assets/h-wall-c.png",
+   "size": [
+    768,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls brick red: a garden wall of pale stones with a dark tiled top. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-wall-d",
+   "file": "assets/h-wall-d.png",
+   "size": [
+    768,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls apricot: a garden wall of pale stones with a dark tiled top. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-wall-e",
+   "file": "assets/h-wall-e.png",
+   "size": [
+    768,
+    880
+   ],
+   "prompt": "One house front from straight ahead, the walls grey sand: a garden wall of pale stones with a dark tiled top. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-low",
+   "file": "assets/h-low.png",
+   "size": [
+    768,
+    880
+   ],
+   "prompt": "A low wall with a dark tiled top and a big green tree behind it, from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-river",
+   "file": "assets/h-river.png",
+   "size": [
+    888,
+    880
+   ],
+   "prompt": "The evening river with an iron railing in front and a wooden boat with a round cover, from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h-water",
+   "file": "assets/h-water.png",
+   "size": [
+    888,
+    880
+   ],
+   "prompt": "The evening river with an iron railing in front, no boat, from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sky0",
+   "transparent": false,
+   "file": "assets/sky0.png",
+   "size": [
+    640,
+    360
+   ],
+   "prompt": "A plain summer evening sky as a soft gradient: apricot. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sky1",
+   "transparent": false,
+   "file": "assets/sky1.png",
+   "size": [
+    640,
+    360
+   ],
+   "prompt": "A plain summer evening sky as a soft gradient: peach and pale blue. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sky2",
+   "transparent": false,
+   "file": "assets/sky2.png",
+   "size": [
+    640,
+    360
+   ],
+   "prompt": "A plain summer evening sky as a soft gradient: grey with a warm rim, after rain. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sky3",
+   "transparent": false,
+   "file": "assets/sky3.png",
+   "size": [
+    640,
+    360
+   ],
+   "prompt": "A plain summer evening sky as a soft gradient: deep orange, lanterns will be lit soon. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cloud",
+   "file": "assets/cloud.png",
+   "size": [
+    600,
+    180
+   ],
+   "prompt": "A flat evening cloud. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-dry",
+   "transparent": false,
+   "file": "assets/g-dry.png",
+   "size": [
+    800,
+    360
+   ],
+   "prompt": "The ground of an old lane in perspective, few large paving slabs with little contrast: dry and warm. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "g-wet",
+   "transparent": false,
+   "file": "assets/g-wet.png",
+   "size": [
+    800,
+    360
+   ],
+   "prompt": "The ground of an old lane in perspective, few large paving slabs with little contrast: wet, soft reflections. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "g-dusk",
+   "transparent": false,
+   "file": "assets/g-dusk.png",
+   "size": [
+    800,
+    360
+   ],
+   "prompt": "The ground of an old lane in perspective, few large paving slabs with little contrast: at dusk, violet brown. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "g-sand",
+   "transparent": false,
+   "file": "assets/g-sand.png",
+   "size": [
+    800,
+    360
+   ],
+   "prompt": "The ground of an old lane in perspective, few large paving slabs with little contrast: trodden sand by a ferry. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "steps",
+   "file": "assets/steps.png",
+   "size": [
+    840,
+    120
+   ],
+   "prompt": "Two wide stone steps from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "pole",
+   "file": "assets/pole.png",
+   "size": [
+    120,
+    1040
+   ],
+   "prompt": "A wooden street post with a rope tied to it and a few pipes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "line",
+   "file": "assets/line.png",
+   "size": [
+    1400,
+    260
+   ],
+   "prompt": "A clothes line with ten small cloths. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sheet",
+   "file": "assets/sheet.png",
+   "size": [
+    660,
+    500
+   ],
+   "prompt": "A large white bed sheet with a few blue flowers, moving in the wind. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cat",
+   "file": "assets/cat.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "An orange striped cat walking, from the side. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lantern",
+   "file": "assets/lantern.png",
+   "size": [
+    140,
+    200
+   ],
+   "prompt": "A round paper lantern, lit, orange. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lantern0",
+   "file": "assets/lantern0.png",
+   "size": [
+    140,
+    200
+   ],
+   "prompt": "The same round paper lantern, not lit, grey. Only this object, no people, no scenery."
+  },
+  {
+   "name": "pots",
+   "file": "assets/pots.png",
+   "size": [
+    340,
+    180
+   ],
+   "prompt": "Three flower pots with green plants. Only this object, no people, no scenery."
+  },
+  {
+   "name": "crate",
+   "file": "assets/crate.png",
+   "size": [
+    220,
+    180
+   ],
+   "prompt": "A wooden crate full of oranges. Only this object, no people, no scenery."
+  },
+  {
+   "name": "barrel",
+   "file": "assets/barrel.png",
+   "size": [
+    180,
+    200
+   ],
+   "prompt": "A wooden rain barrel. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bikes",
+   "file": "assets/bikes.png",
+   "size": [
+    400,
+    240
+   ],
+   "prompt": "Two bicycles leaning on each other. Only this object, no people, no scenery."
+  },
+  {
+   "name": "crowd",
+   "file": "assets/crowd.png",
+   "size": [
+    1280,
+    300
+   ],
+   "prompt": "A row of about twelve people seen as dark warm silhouettes, from the waist up. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bulbs",
+   "file": "assets/bulbs.png",
+   "size": [
+    1400,
+    180
+   ],
+   "prompt": "A string of light bulbs hanging in a bow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "asphalt",
+   "transparent": false,
+   "file": "assets/asphalt.png",
+   "size": [
+    800,
+    800
+   ],
+   "prompt": "Plain dark slate asphalt, very little contrast, repeats in all directions. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stone",
+   "file": "assets/stone.png",
+   "size": [
+    100,
+    80
+   ],
+   "prompt": "A small flat white pebble. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cover",
+   "transparent": false,
+   "file": "cover.png",
+   "size": [
+    1200,
+    900
+   ],
+   "prompt": "A narrow lane of old houses on a summer evening, long shadows; a child in orange with a straw hat turns a long cream rope that is tied to a post on the right; a small girl with pigtails in yellow and an old man with a white beard jump over it, high in the air, laughing; the rope passes just under their feet, its shadow on the ground"
+  }
+ ]
+}
