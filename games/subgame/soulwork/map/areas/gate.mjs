@@ -187,10 +187,11 @@ t.rest('lamp2', -4, 24, -50, 180); sign('board-leaving', -7, 24, -62, 90);
 // ───── Great dark things that lean in from one side of the picture. Bodies a little smaller than the parts, so that neither a hero nor
 // a camera goes through; the hanging ones begin above the heads.
 for (const z of [-127, -131, -135]) { prop('p-gallery', 21.5, 5, z, -90); block(20, z - 1.9, 21.5, z + 1.9, 3.1, 5, 'unseen'); }
-prop('p-hoist', 21.5, 7, -139.5, -90); block(19.6, -140.6, 21.5, -138.4, 3.6, 6.7, 'unseen');
+// The braces of a hoist reach 1.2 behind it: they have to end inside the wall.
+prop('p-hoist', 21, 7, -139.5, -90); block(19.1, -140.6, 21.5, -138.4, 3.6, 6.7, 'unseen');
 // Over the door of the hall, whose opening ends at 7.
 for (const x of [-10, -6]) { prop('p-gallery', x, 9.1, -189.5, 0); block(x - 1.9, -189.5, x + 1.9, -188, 7.2, 5, 'unseen'); }
-prop('p-hoist', -13.6, 9.1, -189.5, 0); block(-14.7, -189.5, -12.5, -187.6, 5.7, 6.7, 'unseen');
+prop('p-hoist', -13.6, 9.1, -189, 0); block(-14.7, -189.5, -12.5, -187.1, 5.7, 6.7, 'unseen');
 for (const z of [-172, -176]) { prop('p-gallery', 22.5, 20, z, 90); block(22.5, z - 1.9, 24, z + 1.9, 18.1, 5, 'unseen'); }
 for (const x of [-17.4, -21.4]) { prop('p-gallery', x, 29.3, -66.7, 180); block(x - 1.9, -68.2, x + 1.9, -66.7, 27.4, 5, 'unseen'); }
 prop('p-scale', -19.4, 2, -172, 90); block(-20.2, -174.7, -18.6, -169.3, 2, 4.6, 'unseen');
