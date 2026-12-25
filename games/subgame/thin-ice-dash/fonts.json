@@ -1,0 +1,6 @@
+{
+ "num": { "from": "fredoka", "to": "fonts/num.ttf", "weight": 700, "extra": "×+-−/–.0123456789" },
+ "title": { "from": "yujiboku", "to": "fonts/title.ttf" },
+ "title-zh": { "from": "zhimangxing", "to": "fonts/title-zh.ttf" },
+ "text": { "from": "lxgwwenkai", "to": "fonts/text.ttf" }
+}
