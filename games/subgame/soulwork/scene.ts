@@ -10,7 +10,7 @@ import { Swish } from './fight/swish';
 import { BOXES } from './foes/boxes';
 import { Figure } from './figure';
 import { dress, LIGHT } from './dress';
-import { FIGURES, GROUND, KITS, MODELS, SHEETS, sheetOf, TILE } from './models';
+import { FIGURES, GROUND, KITS, MODELS, SHEETS, sheetOf, TILE, PEOPLE } from './models';
 import { Puppet, type Cut } from './puppet';
 import type { Area, Body, Floor, PersonPlace, Spot, Wall } from './types';
 import { DEG } from './types';
@@ -143,7 +143,7 @@ export class Scene {
       else if (kit && MODELS['p-door'] && wide < 3.1 && high > 2) s.model(name, [leaf(q.a, turn + 180), leaf(q.b, turn)], { image: sheetOf(a.id, 'p-door'), fit: 'file' }); else s.model(name, [upright(q)]); this.doors.push({ it: s.add(name), id: q.door });
     }
     for (const i of a.items) this.items.push({ it: s.add(i.chest ? 'chest' : 'item', { x: i.at[0], y: i.at[1], z: i.at[2], ry: i.yaw ?? 0 }), id: i.id });
-    for (const p of a.people) this.people.push({ it: s.add('person', { x: p.at[0], y: p.at[1], z: p.at[2], ry: p.yaw ?? 0 }), place: p });
+    for (const p of a.people) this.people.push({ clip: '', t: 0, it: s.add(PEOPLE[p.who]?.model ?? 'person', { x: p.at[0], y: p.at[1], z: p.at[2], ry: p.yaw ?? 0 }), place: p });
     if (!kit || !MODELS['p-sign']) for (const q of a.signs ?? []) s.add('sign', { x: q.at[0], y: q.at[1], z: q.at[2], ry: q.yaw ?? 0 });
     for (const l of a.links) if (l.kind === 'lift') { const it = s.add('plate', { ry: l.yaw }); this.lifts.push({ it, id: l.id }); if (MODELS['p-basket']) this.ropes.push(s.add('rope', { parent: it, y: 4 })); }
     for (const r of a.rooms) for (const m of r.mist) {
@@ -196,7 +196,21 @@ export class Scene {
   }
   /** The rope of each lift, from its ring up to where the wheel is. */
   private ropes: Thing[] = [];
-  private people: { it: Thing; place: PersonPlace }[] = [];
+  private people: { it: Thing; place: PersonPlace; /** What it does once, and since when. */ clip: string; t: number }[] = [];
+  /** Who is speaking with the hero now, '' if nobody. */
+  speaker = '';
+  /** Somebody was given something. */
+  took(who: string): void { const p = this.people.find((q) => q.place.who === who), c = PEOPLE[who]?.takes; if (p && c) { p.clip = c; p.t = 0; } }
+  /** They sit and stand and breathe, turn to talk, and shrink back when a blade passes close by. */
+  private folk(dt: number, look: Look): void {
+    const h = this.world.hero, blade = h.busy === 'swing';
+    for (const p of this.people) {
+      const it = p.it, there = this.world.there(p.place) && (!PEOPLE[p.place.who] || Math.hypot(it.x - look.eye.x, it.z - look.eye.z) < 60); if (it.visible !== there) it.visible = there; if (!there || !it.clips.length) continue;
+      if (!p.clip && blade && h.t < 0.3 && Math.hypot(it.x - h.x, it.z - h.z) < 2.6 && Math.abs(it.y - h.y) < 1.5) { p.clip = 'flinch'; p.t = 0; }
+      if (p.clip && (p.t += dt) > (p.clip === 'flinch' ? 1.2 : 2.4)) p.clip = '';
+      const clip = p.clip || (this.speaker === p.place.who ? 'talk' : 'stay'), name = it.clips.includes(clip) ? clip : 'stay'; it.play(name, { loop: !p.clip, fade: 0.25 });
+    }
+  }
   /** What was thrown flies as a small dark lump. */
   private thrown: Thing[] = []; private pools: { it: Thing; x: number; z: number }[] = []; private swaps: { x: number; z: number; near: Thing; far: Thing }[] = [];
   private toss(): void { const l = this.world.parts.flying(); for (let i = 0; i < Math.max(l.length, this.thrown.length); i++) { const it = this.thrown[i] ??= this.stage.add('chip', { scale: 1.3 }), q = l[i]; it.visible = !!q; if (q) { it.x = q.x; it.y = q.y; it.z = q.z; it.rx = q.y * 400; } } }
@@ -230,7 +244,7 @@ export class Scene {
     for (const b of this.boards) on(b.it, !w.gone.has(b.floor));
     for (const d of this.doors) on(d.it, !w.did(d.id));
     for (const i of this.items) { on(i.it, !w.did(i.id)); }
-    for (const p of this.people) on(p.it, w.there(p.place));
+    this.folk(dt, look);
     for (const l of this.lamps) on(l.it, w.deeds.lit.includes(l.id));
     for (const m of this.mists) on(m.it, w.room?.id === m.id);
     this.lifts.forEach((l, i) => { const k = w.lifts.get(l.id) ?? 0; for (const a of w.areas) for (const q of a.links) if (q.id === l.id) { l.it.x = q.low[0] + (q.high[0] - q.low[0]) * k; l.it.y = q.low[1] + (q.high[1] - q.low[1]) * k + 0.02; l.it.z = q.low[2] + (q.high[2] - q.low[2]) * k; const rope = this.ropes[i]; if (rope) rope.scale(1, Math.max(0.05, q.high[1] + 4.6 - l.it.y - 4), 1); } });

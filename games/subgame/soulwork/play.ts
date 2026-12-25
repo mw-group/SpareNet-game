@@ -62,13 +62,14 @@ export class Play {
   // ───────── Talking ─────────
   /** The world goes on; the hero stands and listens. One line for each press. */
   private listen(who: string): void {
-    this.talk = this.folk.speak(who, this.world.deeds).map((l) => this.s.pick(l)); this.world.changed(); this.hud.quiet(); this.ctx.input.controls('none'); this.further();
+    const bag = this.world.deeds.bag, has = (): number => Object.values(bag).reduce((n, c) => n + c, 0), before = has();
+    this.talk = this.folk.speak(who, this.world.deeds).map((l) => this.s.pick(l)); this.scene.speaker = who; if (has() < before) this.scene.took(who); this.world.changed(); this.hud.quiet(); this.ctx.input.controls('none'); this.further();
   }
   private further = (): void => {
     const text = this.talk?.shift(); if (text) { this.hud.speech(text, this.ctx.input.device === 'touch' ? this.further : null); return; }
     this.hush(); this.save();
   };
-  private hush(): void { if (!this.talk) return; this.talk = null; this.hud.speech(''); this.world.free(); this.ctx.input.controls(this.buttons()); this.wish = still(); this.rollFor = 0; }
+  private hush(): void { if (!this.talk) return; this.talk = null; this.scene.speaker = ''; this.hud.speech(''); this.world.free(); this.ctx.input.controls(this.buttons()); this.wish = still(); this.rollFor = 0; }
   private hears(): void { const { input } = this.ctx; this.wish = still(); const away = this.caught && !input.captured; this.caught = input.captured; if (away || input.pressed('menu')) { this.hush(); this.pause(); } else if (input.pressed('use') || input.pressed('light')) this.further(); }
   /** The eye goes a little to the side, so that the hero does not hide whoever speaks. */
   private aside(dt: number): void { const e = this.eye, off = (((e.yaw - this.world.hero.face) % 360) + 540) % 360 - 180, to = off < 0 ? -32 : 32; if (Math.abs(off) < 32) e.yaw += (to - off) * (1 - Math.exp(-3 * dt)); }
