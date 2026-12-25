@@ -1,0 +1,709 @@
+{
+ "style": "A small puppet stage of modelling clay photographed in soft daylight: rounded lumps with faint thumb ridges, no outlines, grey-green, cream and straw colours; the giant alone is warm orange. Side view. No text.",
+ "items": [
+  {
+   "name": "valley",
+   "file": "assets/img/valley.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "the whole valley seen from the side: soft clay hills in grey-green, cream sky with small clouds, four little houses with yellow windows far left and four with blue windows far right, a pale path along the flat ground in front, middle left empty"
+  },
+  {
+   "name": "table",
+   "file": "assets/img/table.png",
+   "size": [
+    3360,
+    660
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a long rough wooden table top seen from the front, plain, for the foreground"
+  },
+  {
+   "name": "snow",
+   "file": "assets/img/snow.png",
+   "size": [
+    3360,
+    260
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a strip of low soft snow patches lying on ground"
+  },
+  {
+   "name": "road",
+   "file": "assets/img/road.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a wide clay meadow from slightly above with one pale road that runs from left to right, turns at the right edge and comes back lower down, no buildings"
+  },
+  {
+   "name": "curtain",
+   "file": "assets/img/curtain.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a heavy dark red stage curtain with even folds and one gold line near the bottom"
+  },
+  {
+   "name": "giant",
+   "file": "assets/img/giant.png",
+   "size": [
+    500,
+    660
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "the giant from the front: a huge pear-shaped friendly creature of warm orange clay, small ears, three brown tufts, round nose, calm open eyes, arms hanging, pale belly, no legs"
+  },
+  {
+   "name": "giant-shut",
+   "file": "assets/img/giant-shut.png",
+   "size": [
+    500,
+    660
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "the giant with closed sleepy eyes, same pose and size, no legs"
+  },
+  {
+   "name": "giant-glad",
+   "file": "assets/img/giant-glad.png",
+   "size": [
+    500,
+    660
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "the giant with laughing closed eyes and a wide smile, same pose and size, no legs"
+  },
+  {
+   "name": "leg",
+   "file": "assets/img/leg.png",
+   "size": [
+    136,
+    152
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one short thick orange clay leg with a foot pointing right"
+  },
+  {
+   "name": "strap",
+   "file": "assets/img/strap.png",
+   "size": [
+    500,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "two brown carrying straps that run down over the shoulders, nothing else"
+  },
+  {
+   "name": "bowl0",
+   "file": "assets/img/bowl0.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small yellow clay bowl heaped with white rice"
+  },
+  {
+   "name": "bowl1",
+   "file": "assets/img/bowl1.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small blue clay bowl heaped with white rice"
+  },
+  {
+   "name": "nest0",
+   "file": "assets/img/nest0.png",
+   "size": [
+    88,
+    64
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small yellow clay bowl from the side with a thin line of rice, made to be stacked"
+  },
+  {
+   "name": "nest1",
+   "file": "assets/img/nest1.png",
+   "size": [
+    88,
+    64
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small blue clay bowl from the side with a thin line of rice, made to be stacked"
+  },
+  {
+   "name": "pot0",
+   "file": "assets/img/pot0.png",
+   "size": [
+    320,
+    272
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a dark clay rice pot, full, with a yellow band on its belly left empty for a number"
+  },
+  {
+   "name": "pot1",
+   "file": "assets/img/pot1.png",
+   "size": [
+    320,
+    272
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a dark clay rice pot, full, with a blue band on its belly left empty for a number"
+  },
+  {
+   "name": "cloth",
+   "file": "assets/img/cloth.png",
+   "size": [
+    808,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a long folded pale blue cloth with a few white dots that hides something flat"
+  },
+  {
+   "name": "glow",
+   "file": "assets/img/glow.png",
+   "size": [
+    300,
+    104
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a soft flat oval of warm light on the ground"
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    180,
+    216
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a cream clay hand pointing with one finger, from above"
+  },
+  {
+   "name": "pause",
+   "file": "assets/img/pause.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "two short dark bars, pause sign"
+  },
+  {
+   "name": "book",
+   "file": "assets/img/book.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small red account book with two lines"
+  },
+  {
+   "name": "seal",
+   "file": "assets/img/seal.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a round red seal with a rice bowl"
+  },
+  {
+   "name": "grain",
+   "file": "assets/img/grain.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "three golden grains of rice in the husk"
+  },
+  {
+   "name": "up",
+   "file": "assets/img/up.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a thick red arrow upwards"
+  },
+  {
+   "name": "downward",
+   "file": "assets/img/downward.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a thick blue arrow downwards"
+  },
+  {
+   "name": "flake",
+   "file": "assets/img/flake.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a simple white snowflake"
+  },
+  {
+   "name": "load-wood",
+   "file": "assets/img/load-wood.png",
+   "size": [
+    440,
+    220
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a big load of logs as it lies on a carrier's back, from the front"
+  },
+  {
+   "name": "icon-wood",
+   "file": "assets/img/icon-wood.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a tiny sign for logs, easy to tell by its shape"
+  },
+  {
+   "name": "site-wood",
+   "file": "assets/img/site-wood.png",
+   "size": [
+    428,
+    460
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a round green tree with a cut log beside it"
+  },
+  {
+   "name": "spare-wood",
+   "file": "assets/img/spare-wood.png",
+   "size": [
+    160,
+    132
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "two small logs left over"
+  },
+  {
+   "name": "load-clay",
+   "file": "assets/img/load-clay.png",
+   "size": [
+    440,
+    220
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a big load of red clay as it lies on a carrier's back, from the front"
+  },
+  {
+   "name": "icon-clay",
+   "file": "assets/img/icon-clay.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a tiny sign for red clay, easy to tell by its shape"
+  },
+  {
+   "name": "site-clay",
+   "file": "assets/img/site-clay.png",
+   "size": [
+    428,
+    460
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small heap of red clay with a hollow and two lumps"
+  },
+  {
+   "name": "spare-clay",
+   "file": "assets/img/spare-clay.png",
+   "size": [
+    160,
+    132
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a tiny doll of red clay with two eyes"
+  },
+  {
+   "name": "load-stone",
+   "file": "assets/img/load-stone.png",
+   "size": [
+    440,
+    220
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a big load of grey-blue stone as it lies on a carrier's back, from the front"
+  },
+  {
+   "name": "icon-stone",
+   "file": "assets/img/icon-stone.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a tiny sign for grey-blue stone, easy to tell by its shape"
+  },
+  {
+   "name": "site-stone",
+   "file": "assets/img/site-stone.png",
+   "size": [
+    428,
+    460
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "two standing grey-blue rocks and a pebble"
+  },
+  {
+   "name": "spare-stone",
+   "file": "assets/img/spare-stone.png",
+   "size": [
+    160,
+    132
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a low stone stool"
+  },
+  {
+   "name": "man",
+   "file": "assets/img/man.png",
+   "size": [
+    280,
+    344
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "Mina, a twelve-year-old girl with a red headband and a yellow coat, smiling a little, half figure behind a table, hands in front, facing us"
+  },
+  {
+   "name": "e1",
+   "file": "assets/img/e1.png",
+   "size": [
+    280,
+    344
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an old man with a flat green cap and a white beard, sleepy and kind, half figure behind a table, hands in front, facing us"
+  },
+  {
+   "name": "e2",
+   "file": "assets/img/e2.png",
+   "size": [
+    280,
+    344
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "twin brothers side by side in blue coats, one glancing at the other, half figure behind a table, hands in front, facing us"
+  },
+  {
+   "name": "e3",
+   "file": "assets/img/e3.png",
+   "size": [
+    280,
+    344
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a woman potter with a cream headscarf and a brick-red coat, half figure behind a table, hands in front, facing us"
+  },
+  {
+   "name": "e4",
+   "file": "assets/img/e4.png",
+   "size": [
+    280,
+    344
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a broad quarryman with grey hair and a short grey beard, slate coat, half figure behind a table, hands in front, facing us"
+  },
+  {
+   "name": "e5",
+   "file": "assets/img/e5.png",
+   "size": [
+    280,
+    344
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an old fisherwoman under a wide straw hat, sea-green coat, half figure behind a table, hands in front, facing us"
+  },
+  {
+   "name": "e6",
+   "file": "assets/img/e6.png",
+   "size": [
+    280,
+    344
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a slim pedlar with a brown cap and an ochre coat, eager, half figure behind a table, hands in front, facing us"
+  },
+  {
+   "name": "e7",
+   "file": "assets/img/e7.png",
+   "size": [
+    280,
+    344
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a careful man with a dark topknot and a pale teal coat, half figure behind a table, hands in front, facing us"
+  },
+  {
+   "name": "e8",
+   "file": "assets/img/e8.png",
+   "size": [
+    280,
+    344
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a forest warden in a green hood with a brown beard, half figure behind a table, hands in front, facing us"
+  },
+  {
+   "name": "e9",
+   "file": "assets/img/e9.png",
+   "size": [
+    280,
+    344
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a bald round bell ringer in a violet coat, half figure behind a table, hands in front, facing us"
+  },
+  {
+   "name": "e10",
+   "file": "assets/img/e10.png",
+   "size": [
+    280,
+    344
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a sturdy hill dweller in a brown hood, half figure behind a table, hands in front, facing us"
+  },
+  {
+   "name": "e11",
+   "file": "assets/img/e11.png",
+   "size": [
+    280,
+    344
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a rice merchant with a red-brown bun and a dark green coat, shrewd, half figure behind a table, hands in front, facing us"
+  },
+  {
+   "name": "e12",
+   "file": "assets/img/e12.png",
+   "size": [
+    280,
+    344
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a grandmother with a white bun and a plum coat, warm and sly, half figure behind a table, hands in front, facing us"
+  },
+  {
+   "name": "work1",
+   "file": "assets/img/work1.png",
+   "size": [
+    400,
+    400
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small plank bridge with a rope rail over a ditch, from the front, standing alone"
+  },
+  {
+   "name": "work2",
+   "file": "assets/img/work2.png",
+   "size": [
+    400,
+    400
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an open resting shelter with a straw roof and a bench, from the front, standing alone"
+  },
+  {
+   "name": "work3",
+   "file": "assets/img/work3.png",
+   "size": [
+    400,
+    400
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a domed red clay kiln with a fire inside, from the front, standing alone"
+  },
+  {
+   "name": "work4",
+   "file": "assets/img/work4.png",
+   "size": [
+    400,
+    400
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a round stone well with a roof and a bucket, from the front, standing alone"
+  },
+  {
+   "name": "work5",
+   "file": "assets/img/work5.png",
+   "size": [
+    400,
+    400
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "two big red storage jars with lids, from the front, standing alone"
+  },
+  {
+   "name": "work6",
+   "file": "assets/img/work6.png",
+   "size": [
+    400,
+    400
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an arched wooden bridge with a rope rail and a red knob, from the front, standing alone"
+  },
+  {
+   "name": "work7",
+   "file": "assets/img/work7.png",
+   "size": [
+    400,
+    400
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a stone channel with water and a wooden sluice gate, from the front, standing alone"
+  },
+  {
+   "name": "work8",
+   "file": "assets/img/work8.png",
+   "size": [
+    400,
+    400
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a stone windmill with four cream sails, from the front, standing alone"
+  },
+  {
+   "name": "work9",
+   "file": "assets/img/work9.png",
+   "size": [
+    400,
+    400
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a stone bell tower with a golden bell under a red roof, from the front, standing alone"
+  },
+  {
+   "name": "work10",
+   "file": "assets/img/work10.png",
+   "size": [
+    400,
+    400
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a round stone hut with a red clay roof and a chimney, from the front, standing alone"
+  },
+  {
+   "name": "work11",
+   "file": "assets/img/work11.png",
+   "size": [
+    400,
+    400
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a raised wooden granary with a red roof and two sacks, from the front, standing alone"
+  },
+  {
+   "name": "work12",
+   "file": "assets/img/work12.png",
+   "size": [
+    400,
+    400
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a stone gate with a red roof, a golden disc and two red lanterns, from the front, standing alone"
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    1280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The orange clay giant fills the middle, two logs on his back; left a girl with a red headband behind three yellow bowls of rice, right an old man with a green cap behind three blue bowls, a tree, a rock and soft grey-green hills behind. No text."
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+  "title": "One Giant Between Us",
+  "zh": "只有一个巨人",
+  "game": "Two villages bid bowls of rice unseen, every day, for the only giant who can carry things; what is spent goes to the other side.",
+  "player": "Calm and thinking, alone or with one other person at the same screen, five minutes at a time.",
+  "mood": "A village just waking up: friendly, a little sly, warm. Never hurried.",
+  "music": [
+    {
+      "name": "morning",
+      "seconds": 60,
+      "what": "Early morning in a valley: far birds, much air, single warm sounds a long way apart. It must stay out of the way of thinking. Loops without a seam.",
+      "zh": "清早村子刚醒"
+    },
+    {
+      "name": "wind",
+      "seconds": 30,
+      "what": "A low soft winter wind that is laid over the morning once snow lies. Loops without a seam.",
+      "zh": "下雪以后低低的风"
+    }
+  ],
+  "effects": [
+    {
+      "name": "tap",
+      "seconds": 0.1,
+      "often": "very often",
+      "what": "A fingertip pressing soft clay",
+      "zh": "按软泥"
+    },
+    {
+      "name": "bowl",
+      "seconds": 0.35,
+      "often": "very often",
+      "what": "A clay bowl set down on a wooden table",
+      "zh": "陶碗放上木桌"
+    },
+    {
+      "name": "back",
+      "seconds": 0.3,
+      "often": "often",
+      "what": "A clay bowl taken back, duller",
+      "zh": "把碗收回去"
+    },
+    {
+      "name": "cloth",
+      "seconds": 0.4,
+      "often": "often",
+      "what": "A cloth pulled away in one go; everybody has held their breath",
+      "zh": "一下子掀开布"
+    },
+    {
+      "name": "win",
+      "seconds": 0.6,
+      "often": "often",
+      "what": "A neighbour answers gladly, two short wordless calls",
+      "zh": "邻居高兴地应一声"
+    },
+    {
+      "name": "aw",
+      "seconds": 0.6,
+      "often": "often",
+      "what": "One short sigh of regret, not sad",
+      "zh": "可惜地叹一声"
+    },
+    {
+      "name": "pour",
+      "seconds": 0.9,
+      "often": "often",
+      "what": "A whole pot of rice poured into another pot, a little painful to hear",
+      "zh": "一锅饭倒进别人锅里"
+    },
+    {
+      "name": "step",
+      "seconds": 0.35,
+      "often": "very often",
+      "what": "A huge soft foot on earth, heavy and gentle",
+      "zh": "巨人沉而软的一步"
+    },
+    {
+      "name": "lift",
+      "seconds": 0.5,
+      "often": "often",
+      "what": "A big load goes up on a broad back with a small grunt",
+      "zh": "把东西背上身"
+    },
+    {
+      "name": "drop",
+      "seconds": 0.5,
+      "often": "often",
+      "what": "A load set down in a yard, then it settles",
+      "zh": "东西卸在院子里"
+    },
+    {
+      "name": "hum",
+      "seconds": 0.5,
+      "often": "often",
+      "what": "The giant agrees, very low and friendly",
+      "zh": "巨人低低应一声"
+    },
+    {
+      "name": "snore",
+      "seconds": 1.5,
+      "often": "now and then",
+      "what": "The giant sleeps through the day",
+      "zh": "巨人睡着"
+    },
+    {
+      "name": "built",
+      "seconds": 3.2,
+      "often": "rarely",
+      "what": "The work is finished and the village walks over it: warm, rising, small feet",
+      "zh": "修好了，全村走上去"
+    },
+    {
+      "name": "over",
+      "seconds": 2.2,
+      "often": "rarely",
+      "what": "It went to the others this time, calm",
+      "zh": "这回让给他们"
+    },
+    {
+      "name": "grain",
+      "seconds": 0.7,
+      "often": "now and then",
+      "what": "A handful of grain into a clay jar",
+      "zh": "谷子倒进罐子"
+    },
+    {
+      "name": "snow",
+      "seconds": 2.4,
+      "often": "rarely",
+      "what": "The first snow: the air goes quiet",
+      "zh": "第一场雪"
+    },
+    {
+      "name": "talk",
+      "seconds": 0.4,
+      "often": "often",
+      "what": "Three wordless syllables of somebody speaking",
+      "zh": "有人说一句，听不出字"
+    }
+  ]
+}
