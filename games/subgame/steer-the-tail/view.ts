@@ -1,0 +1,56 @@
+// The town as it is seen from above: only what is near is there. The view keeps its own eye, so that plates and buttons stay
+// where they are while the street moves below them.
+import type { Actor, Ctx } from '../../../engine/api/core';
+import { M, PAL, prepare } from './art';
+import { blocks, corners, fences, fit, gate, HW, HY, VW, VX, type Call, type Node } from './city';
+import { HALF, hulls, L2, tailEnd, type Box, type Truck } from './drive';
+import { hash } from './brush';
+import type { Lines } from './pilot';
+
+export const FIT = { wide: '#4f9482', swing: '#eeb736', tight: '#e07b39' };
+/** Something in the street: place in metres, size in metres. */
+export interface Thing { x: number; y: number; w: number; h: number; image?: string; color?: string; text?: string; size?: number; ink?: string; layer: number; angle?: number; radius?: number; gone?: boolean; up?: number; a?: Actor | null }
+const DEG = 180 / Math.PI;
+export class View {
+  readonly things: Thing[] = []; x = 0; y = 0; z = 0.8; private seenAt = [1e9, 1e9]; private ctx: Ctx; readonly folk: { t: Thing; x: number; y: number; dx: number; dy: number; k: number; hop: number }[] = []; private truck: Record<string, Actor> = {}; private gap: Actor[] = []; private fogA: Actor | null = null; private long = 1;
+  constructor(ctx: Ctx, call: Call, route: Node[], snow: number, level: number, line: Lines | null, booth: string, badge: string, event: string) {
+    this.ctx = ctx; prepare(ctx, [...Array.from({ length: 8 }, (_, i) => `house${i}`), 'tree0', 'tree1', 'tree2', 'cab', 'cabtop', 'trail', 'ladder', 'wheel', booth, 'shade0', 'shade1', 'fence', 'yard', 'post', 'dot0', 'dot1', 'flag', event, ...(badge ? [badge] : []), ...Array.from({ length: 6 }, (_, i) => `folk${i}`)]);
+    ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: 3400, height: 2400, color: snow ? '#d5d8d6' : PAL.road }, layer: -20 }); const T = (t: Thing): Thing => { this.things.push(t); return t; };
+    const all = blocks(call, snow), side = snow ? 1.05 : 0.75;
+    for (const b of all) { const w = b.x2 - b.x1, h = b.y2 - b.y1, x = (b.x1 + b.x2) / 2, y = (b.y1 + b.y2) / 2; T({ x, y, w: w + side * 2, h: h + side * 2, color: snow ? '#fbfcfb' : '#efe5ca', layer: -12, radius: 0.5 }); T({ x, y, w, h, color: snow ? '#e6ebe6' : '#a9c49a', layer: -10 }); this.houses(b, snow); }
+    if (!snow) { VX.forEach((x, i) => { for (let y = -36; y < 440; y += 5) if (!HY.some((q, j) => Math.abs(q - y) < HW[j] / 2 + 1)) T({ x, y, w: 0.24, h: 2.2, color: '#efe9d6', layer: -13 }); void i; }); HY.forEach((y) => { for (let x = 4; x < 400; x += 5) if (!VX.some((q, i) => Math.abs(q - x) < VW[i] / 2 + 1)) T({ x, y, w: 2.2, h: 0.24, color: '#efe9d6', layer: -13 }); }); }
+    for (const f of fences(call.shut)) { const w = f.x2 - f.x1, h = f.y2 - f.y1, long = Math.max(w, h); T({ x: (f.x1 + f.x2) / 2, y: (f.y1 + f.y2) / 2, w: long, h: 1.5, image: 'fence', angle: h > w ? 90 : 0, layer: 2 }); }
+    if (call.yard) { const g = gate(call.yard, snow), y = call.yard; T({ x: g.x, y: g.y + (y.side * y.deep) / 2, w: y.w, h: y.deep, image: 'yard', angle: y.side > 0 ? 0 : 180, layer: -8 }); for (const s of [-1, 1]) T({ x: g.x + s * (y.w / 2 + 0.7), y: g.y + y.side * 0.6, w: 1.9, h: 1.9, image: 'post', layer: 3 }); T({ x: g.x, y: g.y + y.side * (y.deep + 4.5), w: 8, h: 8, image: event, layer: 6 }); T({ x: g.x, y: g.y + y.side * (y.deep - 3.4), w: 3, h: 3, image: 'flag', layer: -4 }); }
+    else if (event) { const x = VX[call.to[0]], y = HY[call.to[1]]; T({ x: x + VW[call.to[0]] / 2 + 5.5, y: y + HW[call.to[1]] / 2 + 6, w: 8, h: 8, image: event, layer: 6 }); T({ x, y, w: 14, h: 9, color: '#a8d5c2', layer: -9, radius: 1.4 }); T({ x, y, w: 3.4, h: 3.4, image: 'flag', layer: -4 }); }
+    const bends = corners(route, snow); for (const c of bends) { const x = VX[c.at[0]], y = HY[c.at[1]]; T({ x, y, w: 5.4, h: 2.3, color: FIT[fit(c.w, level)], layer: -6, radius: 0.5 }); T({ x, y, w: 0, h: 0, text: `${c.w.toFixed(1)}`, size: 1.7, ink: PAL.black, layer: -5.9 }); }
+    if (line) { const near = (x: number, y: number): boolean => bends.some((c) => Math.hypot(VX[c.at[0]] - x, HY[c.at[1]] - y) < 24); line.head.forEach((p, i) => { if (i > 8 && i % 5 === 0) T({ x: p[0], y: p[1], w: 0.95, h: 0.95, image: 'dot0', layer: -3 }); }); line.tail.forEach((p, i) => { if (i % 3 === 0 && near(p[0], p[1])) T({ x: p[0], y: p[1], w: 0.75, h: 0.75, image: 'dot1', layer: -3.1 }); }); line.back?.tail.forEach((p, i) => { if (i % 3 === 0) T({ x: p[0], y: p[1], w: 0.75, h: 0.75, image: 'dot1', layer: -3 }); }); }
+    // People at the bends of the way: they step back into the doors before anything comes near.
+    bends.concat(bends.length ? [] : [{ at: call.to, w: 9, turn: 1 }]).forEach((c, k) => { for (const [u, v] of [[1, 1], [-1, 1], [1, -1]].slice(0, 2 + (k % 2))) { const x = VX[c.at[0]] + u * (VW[c.at[0]] / 2 + 0.7 + hash(k, u + 2) * 2.6), y = HY[c.at[1]] + v * (HW[c.at[1]] / 2 - 0.1), t = T({ x, y, w: 1.9, h: 2.8, image: `folk${(k * 2 + u + 1 + (v > 0 ? 3 : 0)) % 6}`, layer: 4 }); this.folk.push({ t, x, y, dx: u * 0.5, dy: v * 1.5, k: 0, hop: 0 }); } });
+    const S = (n: string, image: string, w: number, h: number, layer: number): void => { this.truck[n] = ctx.world.spawn({ x: 0, y: 0, image, size: { width: w, height: h }, layer }); };
+    S('s1', 'shade1', 266, 60, 7); S('s0', 'shade0', 146, 60, 7); for (const n of ['w0', 'w1', 'w2', 'w3']) S(n, 'wheel', 36, 15, 8); S('trail', 'trail', 266, 60, 9); S('cab', 'cab', 146, 60, 9.1); S('top', 'cabtop', 68, 48, 10); S('ladder', 'ladder', 280, 32, 11); S('booth', booth, 50, 48, 12); if (badge) S('badge', badge, 60, 60, 12.5);
+    for (const c of ['#4f9482', '#eeb736', '#d2312a']) { const a = ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: 100, height: 10, color: c, radius: 4 }, layer: 13 }); a.visible = false; this.gap.push(a); }
+  }
+  fog(): void { prepare(this.ctx, ['fog']); this.fogA = this.ctx.world.spawn({ x: 0, y: 0, image: 'fog', size: { width: 3440, height: 3440 }, layer: 30 }); }
+  private houses(b: Box, snow: number): void {
+    const w = b.x2 - b.x1, h = b.y2 - b.y1, nx = Math.max(1, Math.round(w / 12)), ny = Math.max(1, Math.round(h / 12)); for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const x = b.x1 + ((i + 0.5) * w) / nx, y = b.y1 + ((j + 0.5) * h) / ny, r = hash(Math.round(x), Math.round(y)); if (i === 0 || j === 0 || i === nx - 1 || j === ny - 1) this.things.push({ x, y, w: w / nx, h: h / ny, image: `house${Math.floor(r * 8)}`, layer: 1 }); else if (r < 0.62) this.things.push({ x: x + (r - 0.3) * 5, y: y + (hash(i, j) - 0.5) * 4, w: 5.6 + r * 2, h: 5.8 + r * 2, image: `tree${Math.floor(r * 30) % 3}`, layer: 1.1 }); } void snow;
+  }
+  add(t: Thing): Thing { this.things.push(t); this.seenAt = [1e9, 1e9]; return t; }
+  private make(t: Thing): void { const { ctx } = this, w = t.w * M, h = t.h * M; t.a = t.text ? ctx.world.spawn({ x: 0, y: 0, text: { text: t.text, size: (t.size ?? 1) * M, font: 'text', color: t.ink ?? PAL.black }, layer: t.layer }) : t.image ? ctx.world.spawn({ x: 0, y: 0, image: t.image, size: { width: w, height: h }, layer: t.layer }) : ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: w, height: h, color: t.color ?? PAL.cream, radius: (t.radius ?? 0) * M }, layer: t.layer }); t.a.angle = t.angle ?? 0; }
+  /** From metres to the screen. */
+  at(x: number, y: number): [number, number] { return [(x - this.x) * M * this.z, (y - this.y) * M * this.z]; }
+  /** The eye moves softly towards a place and a nearness. */
+  look(x: number, y: number, z: number, dt: number, at = false): void { const k = at ? 1 : 1 - Math.exp(-dt * 2.6), q = at ? 1 : 1 - Math.exp(-dt * 0.9); this.x += (x - this.x) * k; this.y += (y - this.y) * k; this.z += (z - this.z) * q; }
+  draw(t: Truck, dt: number, ladder = 0): void {
+    const { ctx, z } = this, full = ctx.screen.full, rx = full.width / 2 / M / 0.6 + 4, ry = full.height / 2 / M / 0.6 + 4; if (Math.hypot(this.x - this.seenAt[0], this.y - this.seenAt[1]) > 3) { this.seenAt = [this.x, this.y]; for (const q of this.things) { const on = !q.gone && Math.abs(q.x - this.x) < rx + q.w / 2 && Math.abs(q.y - this.y) < ry + q.h / 2; if (on && !q.a) this.make(q); else if (!on && q.a) { q.a.kill(); q.a = null; } } }
+    for (const q of this.things) if (q.a) { if (q.gone) { q.a.kill(); q.a = null; continue; } const [x, y] = this.at(q.x, q.y); q.a.x = x; q.a.y = y + (q.up ?? 0) * M * z; q.a.scaleX = q.a.scaleY = z; }
+    for (const f of this.folk) { const d = Math.min(Math.hypot(t.x - f.x, t.y - f.y), Math.hypot(tailEnd(t)[0] - f.x, tailEnd(t)[1] - f.y)); f.k += Math.max(-dt, Math.min(dt, (d < 10 ? 1 : 0) - f.k)) * 1.2; f.k = Math.max(0, Math.min(1, f.k)); f.t.x = f.x + f.dx * f.k; f.t.y = f.y + f.dy * f.k; f.hop = Math.max(0, f.hop - dt); f.t.up = Math.abs(Math.sin(f.hop * 5)) * 0.35; }
+    const put = (n: string, x: number, y: number, a: number, up = 0): void => { const q = this.truck[n]; if (!q) return; const [u, v] = this.at(x, y); q.x = u; q.y = v + up * z; q.angle = a * DEG; q.scaleX = q.scaleY = z; }, [p, q] = hulls(t), ca = Math.cos(t.a), sa = Math.sin(t.a), cb = Math.cos(t.b), sb = Math.sin(t.b);
+    put('s0', p.x + 0.35, p.y - 0.4, t.a); put('s1', q.x + 0.35, q.y - 0.4, t.b); put('cab', p.x, p.y, t.a); put('trail', q.x, q.y, t.b); put('top', t.x + ca * 2.9, t.y + sa * 2.9, t.a, 7); for (const s of [-1, 1]) { put(s < 0 ? 'w0' : 'w1', t.x + ca * 4.6 - sa * s * 1.2, t.y + sa * 4.6 + ca * s * 1.2, t.a + t.d); put(s < 0 ? 'w2' : 'w3', t.x - cb * L2 - sb * s * 1.2, t.y - sb * L2 + cb * s * 1.2, t.b + t.e); }
+    const up = ladder * 5; put('ladder', q.x + cb * (0.2 + up), q.y + sb * (0.2 + up), t.b + ladder * 0.35, 12 + ladder * 60); put('booth', t.x - cb * (L2 - 0.1), t.y - sb * (L2 - 0.1), t.b, 8); put('badge', q.x - cb * 1, q.y - sb * 1, 0, 16); if (this.fogA) { const [u, v] = this.at(t.x, t.y); this.fogA.x = u; this.fogA.y = v; this.fogA.scaleX = this.fogA.scaleY = z; }
+  }
+  /** The thin line between the engine and the nearest wall; gives the room that is left. */
+  room(t: Truck, near: Box[]): number {
+    let best = 9, A = [0, 0], B = [0, 0]; for (const h of hulls(t)) { const c = Math.cos(h.a), s = Math.sin(h.a); for (const w of near) { for (const u of [-1, 1]) for (const v of [-1, 1]) { const x = h.x + c * h.l * u - s * HALF * v, y = h.y + s * h.l * u + c * HALF * v, X = Math.max(w.x1, Math.min(w.x2, x)), Y = Math.max(w.y1, Math.min(w.y2, y)), d = Math.hypot(X - x, Y - y); if (d < best) { best = d; A = [x, y]; B = [X, Y]; } } for (const X of [w.x1, w.x2]) for (const Y of [w.y1, w.y2]) { const u = (X - h.x) * c + (Y - h.y) * s, v = -(X - h.x) * s + (Y - h.y) * c, U = Math.max(-h.l, Math.min(h.l, u)), V = Math.max(-HALF, Math.min(HALF, v)), d = Math.hypot(u - U, v - V); if (d < best) { best = d; A = [h.x + U * c - V * s, h.y + U * s + V * c]; B = [X, Y]; } } } }
+    const k = best > 1.5 ? -1 : best > 0.9 ? 0 : best > 0.4 ? 1 : 2; this.gap.forEach((a, i) => { a.visible = i === k; }); if (k >= 0) { const a = this.gap[k], [x, y] = this.at(A[0], A[1]), [X, Y] = this.at(B[0], B[1]), l = Math.max(6, Math.hypot(X - x, Y - y)); a.x = (x + X) / 2; a.y = (y + Y) / 2; a.angle = Math.atan2(Y - y, X - x) * DEG; a.scaleX = l / 100; a.scaleY = 0.4 + Math.min(1, best) * 0.8; } void this.long; return best;
+  }
+}

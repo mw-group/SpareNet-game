@@ -1,0 +1,29 @@
+{
+ "title-zh": {
+  "from": "zcoolkuaile",
+  "to": "fonts/title-zh.ttf"
+ },
+ "title-ja": {
+  "from": "rocknroll",
+  "to": "fonts/title-ja.ttf"
+ },
+ "title-en": {
+  "from": "bangers",
+  "to": "fonts/title-en.ttf"
+ },
+ "text-zh": {
+  "from": "notosanssc",
+  "weight": 700,
+  "to": "fonts/text-zh.ttf"
+ },
+ "text-ja": {
+  "from": "notosansjp",
+  "weight": 700,
+  "to": "fonts/text-ja.ttf"
+ },
+ "text-en": {
+  "from": "fredoka",
+  "weight": 600,
+  "to": "fonts/text-en.ttf"
+ }
+}

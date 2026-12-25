@@ -1,0 +1,92 @@
+{
+ "en": {
+  "goal": "Bring a sixteen metre fire engine through an old town in time. It has a steering wheel in front and another one at the very back.",
+  "steps": [
+   "Look at the map: crossed streets are shut. Draw a route from crossing to crossing up to the flag.",
+   "Choose who sits where: you take both wheels, or Lenny takes one of them. Two players share the two wheels.",
+   "In a tight corner the tail swings out first; once the front is past the wall, bring it back.",
+   "A wall only stops you. Back up a little and try again.",
+   "Many calls end in a yard: back into it. The front may let go, the tail aims.",
+   "Every call in time earns a lesson: tail angle, backing up or cornering."
+  ],
+  "controls": [
+   {
+    "input": "Touch",
+    "does": "Left thumb: push up to go, down to back up, sideways to steer. Right thumb: the tail"
+   },
+   {
+    "input": "Keyboard",
+    "does": "WASD drives, left and right arrows are the tail, 1 2 3 call to Lenny, Space rings the bell, Esc stops"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Left stick steers, RT goes, LT backs up, right stick is the tail. A second gamepad takes the tail with its left stick"
+   }
+  ],
+  "tips": [
+   "Red dots are the way for the front, white dots for the tail.",
+   "Pushing the tail wheel right always sends the tail to the right of the engine.",
+   "Slow down before the corner, not in it."
+  ]
+ },
+ "ja": {
+  "goal": "十六メートルの消防車で、細い道の古い町を時間内に走りぬけよう。ハンドルはまえにひとつ、いちばんうしろにもひとつ。",
+  "steps": [
+   "地図を見る。×の道は通れない。角から角へ、旗まで道を引く。",
+   "席を決める。両方とも自分で、または片方を灯くんに。ふたりで一つずつ持ってもいい。",
+   "細い角では、うしろをまず外へ振る。まえが塀の角をすぎたら戻す。",
+   "塀に当たっても止まるだけ。少し下がってやりなおす。",
+   "庭にはバックで入る。まえは手を放してよく、うしろでねらう。",
+   "間に合うたびに訓練をひとつ。切れ角、バック、コーナー。"
+  ],
+  "controls": [
+   {
+    "input": "タッチ",
+    "does": "左の親指：上で前へ、下でバック、左右で向き。右の親指：うしろの車輪"
+   },
+   {
+    "input": "キーボード",
+    "does": "WASDでまえ、←→でうしろ、1・2・3で灯くんに声、スペースでベル、Escで停車"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "左スティックで向き、RTで前へ、LTでバック、右スティックでうしろ。二台目は左スティックでうしろを担当"
+   }
+  ],
+  "tips": [
+   "赤い点はまえの道、白い点はうしろの道。",
+   "うしろのハンドルを右へ押せば、うしろはいつも車の右へ行く。",
+   "減速は角の中ではなく、角の手前で。"
+  ]
+ },
+ "zh": {
+  "goal": "开着十六米长的云梯消防车，在老城的窄街里按时赶到。车头有一把方向盘，车尾也有一把。",
+  "steps": [
+   "先看地图，打叉的街过不去。从路口点到路口，把路线连到旗子。",
+   "决定谁坐哪儿：两把都由人来开，或者让小灯管其中一把。两个人可以一人一把。",
+   "窄街角：车尾先往外甩，车头过了墙角再收回来。",
+   "碰到墙只会停住，退一点再来。",
+   "很多地方要倒车进院子。车头可以松手，用车尾去对准。",
+   "每次准时到就得一堂训练课：车尾打角、倒车、过弯。"
+  ],
+  "controls": [
+   {
+    "input": "触屏",
+    "does": "左手拇指：往上推是走，往下是倒，左右是转向。右手拇指管车尾"
+   },
+   {
+    "input": "键盘",
+    "does": "WASD 开车头，左右方向键管车尾，1 2 3 叫小灯，空格按铃，Esc 停车"
+   },
+   {
+    "input": "手柄",
+    "does": "左摇杆转向，RT 走，LT 倒，右摇杆管车尾。第二只手柄用左摇杆管车尾"
+   }
+  ],
+  "tips": [
+   "红点是车头的路，白点是车尾的路。",
+   "往右推车尾的方向盘，车尾永远往车的右边去。",
+   "在街角前减速，不要在街角里减速。"
+  ]
+ }
+}
