@@ -290,3 +290,16 @@ test('progress stays: a guest by the device, a signed-in player by the account; 
   await db.run(`update game_games set gate = 'strong' where id = 'meteor'`);
   assert.equal((await site('POST', '/api/games/meteor/score', { score: 99999 }, cookie)).body.error, 'by_gate');
 });
+
+test("rank 'sum': the ranking is the sum of the accepted bests, not what the game says", async () => {
+  const { db, site, ask, login, clock } = await world();
+  await withContent(db);
+  await db.run(`update game_content set data = replace(data, '"rank":13000', '"rank":"sum"') where part = -1`);
+  const cookie = await login('player@dev.local');
+  const t = (await ask('/start', { game: 'meteor', version: 'v1', ticket: (await site('POST', '/api/games/meteor/ticket', {}, cookie)).body.ticket })).body.token;
+  await ask('/content', { token: t, set: 'levels', part: 0 });
+  clock.at += 11_000;
+  assert.equal((await ask('/result', { token: t, set: 'levels', i: 0, won: true, score: 70, rank: 999999 })).body.ranked, 70);
+  clock.at += 11_000;
+  assert.equal((await ask('/result', { token: t, set: 'levels', i: 1, won: true, score: 30 })).body.ranked, 100);
+});

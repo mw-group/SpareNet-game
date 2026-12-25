@@ -126,9 +126,9 @@ async function progressOf(db: Db, game: string, who: string): Promise<Progress> 
 }
 
 /** The limits that hold for entry `i` of a set: one for all entries, or one each. */
-function limitsOf(info: SetInfo, i: number): { score?: number; seconds?: number; rank?: number } {
+function limitsOf(info: SetInfo, i: number): { score?: number; seconds?: number; rank?: number | 'sum' } {
   const l = Array.isArray(info.limits) ? info.limits[i] : info.limits;
-  return l && typeof l === 'object' ? (l as { score?: number; seconds?: number; rank?: number }) : {};
+  return l && typeof l === 'object' ? (l as { score?: number; seconds?: number; rank?: number | 'sum' }) : {};
 }
 
 // ───── signing keys ─────
@@ -411,8 +411,10 @@ export async function gate(req: Request, deps: GateDeps, path = new URL(req.url)
       await db.run(`update game_runs set last_at = ? where id = ?`, nowMs, claims.p);
       // The ranking takes only what passed here, and only from players who are signed in.
       let ranked: number | null = null;
-      const rank = Math.floor(Number(b.rank));
-      if (b.rank !== undefined && claims.u && Number.isFinite(rank) && rank >= 0 && rank <= SCORE_MAX && !(typeof limits.rank === 'number' && rank > limits.rank)) {
+      // With rank 'sum' the platform adds up the best results it has accepted itself, whatever the game says.
+      const sum = limits.rank === 'sum';
+      const rank = sum ? Object.values(progress.b[name] ?? {}).reduce((a, n) => a + n, 0) : Math.floor(Number(b.rank));
+      if ((sum || b.rank !== undefined) && claims.u && Number.isFinite(rank) && rank >= 0 && rank <= SCORE_MAX && !(typeof limits.rank === 'number' && rank > limits.rank)) {
         const board = typeof b.board === 'string' && /^[\w-]{1,32}$/.test(b.board) ? b.board : 'main';
         await db.run(`insert into game_scores(game_id, user_id, board, score, at) values (?, ?, ?, ?, ?)
           on conflict(game_id, user_id, board) do update set score = excluded.score, at = excluded.at where excluded.score > game_scores.score`, claims.g, claims.u, board, rank, now.toISOString());
