@@ -32,7 +32,7 @@ export const CALLS: Call[] = [
 ];
 /** Snow lies along the houses: every street is narrower, and the fourth northward street cannot be used at all. */
 export const SNOW = 0.3, SNOWSHUT: Part[] = [0, 1, 2, 3, 4].map((j) => `v3:${j}`);
-export const snowed = (c: Call): Call => { if (c.to[0] !== 3) return { ...c, shut: [...c.shut.filter((p) => p !== 'h0:2'), ...SNOWSHUT], limit: Math.round(c.limit * 1.25) }; const y = c.yard; return { ...c, to: [2, c.to[1]], shut: [...c.shut.filter((p) => p !== 'h0:2' && p !== 'v2:2'), ...SNOWSHUT], yard: y && { ...y, x: 236 }, limit: Math.round(c.limit * 1.25) }; };
+export const snowed = (c: Call): Call => { if (c.to[0] !== 3) return { ...c, shut: [...c.shut.filter((p) => p !== 'h0:2'), ...SNOWSHUT], limit: Math.round(c.limit * 1.25) }; const y = c.yard; return { ...c, to: [2, c.to[1]], shut: [...c.shut.filter((p) => p !== 'h0:2' && p !== 'v2:2' && p !== 'h3:2'), ...SNOWSHUT], yard: y && { ...y, x: 236 }, limit: Math.round(c.limit * 1.25) }; };
 
 const rows = (n: number): number[] => Array.from({ length: n }, (_, i) => i);
 export const gate = (y: Yard, snow = 0): { x: number; y: number } => ({ x: y.x, y: HY[y.j] + y.side * (HW[y.j] / 2 - snow / 2) });
