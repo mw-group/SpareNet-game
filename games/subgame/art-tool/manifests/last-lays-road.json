@@ -1,0 +1,1518 @@
+{
+ "style": "Painted wooden building blocks lying on a floor, seen straight from above, light from the upper left. Full, clean toy colours, thick rounded edges, a darker side below each piece, a thin light rim, fine wood grain, soft short shadow. Round, cheerful, never glossy plastic. Colours: red #e2452f, orange #ef8a2e, yellow #f7c531, green #4fa34d, blue #2f7fc4, pink #ee6f8e, purple #8660bd, wood #e3bd80, ink #3a2a24, cream #fff3dc. No text, no letters, no brands.",
+ "items": [
+  {
+   "name": "s-plain",
+   "file": "assets/s-plain.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Straight piece of toy road running from the left edge to the right edge, 144 of 236 wide, above and below transparent: bare pale wood with a dashed middle line. Driving goes to the right.",
+   "transparent": true
+  },
+  {
+   "name": "c-plain",
+   "file": "assets/c-plain.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Quarter bend of toy road from the middle of the left edge to the middle of the bottom edge, same width, rest transparent: bare pale wood with a dashed middle line. Driving goes from left to bottom.",
+   "transparent": true,
+   "ref": "s-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "s-plank",
+   "file": "assets/s-plank.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Straight piece of toy road running from the left edge to the right edge, 144 of 236 wide, above and below transparent: orange with two cream stripes and small arrows. Driving goes to the right.",
+   "transparent": true,
+   "ref": "s-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "c-plank",
+   "file": "assets/c-plank.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Quarter bend of toy road from the middle of the left edge to the middle of the bottom edge, same width, rest transparent: orange with two cream stripes and small arrows. Driving goes from left to bottom.",
+   "transparent": true,
+   "ref": "s-plank",
+   "refUse": "same"
+  },
+  {
+   "name": "s-mud-0",
+   "file": "assets/s-mud-0.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Straight piece of toy road running from the left edge to the right edge, 144 of 236 wide, above and below transparent: brown mud with paw prints and one dry sandy rut left of the middle. Driving goes to the right.",
+   "transparent": true,
+   "ref": "s-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "c-mud-0",
+   "file": "assets/c-mud-0.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Quarter bend of toy road from the middle of the left edge to the middle of the bottom edge, same width, rest transparent: brown mud with paw prints and one dry sandy rut left of the middle. Driving goes from left to bottom.",
+   "transparent": true,
+   "ref": "s-mud-0",
+   "refUse": "same"
+  },
+  {
+   "name": "s-mud-1",
+   "file": "assets/s-mud-1.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Straight piece of toy road running from the left edge to the right edge, 144 of 236 wide, above and below transparent: brown mud with paw prints and one dry sandy rut right of the middle. Driving goes to the right.",
+   "transparent": true,
+   "ref": "s-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "c-mud-1",
+   "file": "assets/c-mud-1.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Quarter bend of toy road from the middle of the left edge to the middle of the bottom edge, same width, rest transparent: brown mud with paw prints and one dry sandy rut right of the middle. Driving goes from left to bottom.",
+   "transparent": true,
+   "ref": "s-mud-1",
+   "refUse": "same"
+  },
+  {
+   "name": "s-door",
+   "file": "assets/s-door.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Straight piece of toy road running from the left edge to the right edge, 144 of 236 wide, above and below transparent: red with a closed double swing door across the middle, brass knobs. Driving goes to the right.",
+   "transparent": true,
+   "ref": "s-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "c-door",
+   "file": "assets/c-door.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Quarter bend of toy road from the middle of the left edge to the middle of the bottom edge, same width, rest transparent: red with a closed double swing door across the middle, brass knobs. Driving goes from left to bottom.",
+   "transparent": true,
+   "ref": "s-door",
+   "refUse": "same"
+  },
+  {
+   "name": "s-ice",
+   "file": "assets/s-ice.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Straight piece of toy road running from the left edge to the right edge, 144 of 236 wide, above and below transparent: pale blue ice with long white gleams and arrows. Driving goes to the right.",
+   "transparent": true,
+   "ref": "s-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "c-ice",
+   "file": "assets/c-ice.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Quarter bend of toy road from the middle of the left edge to the middle of the bottom edge, same width, rest transparent: pale blue ice with long white gleams and arrows. Driving goes from left to bottom.",
+   "transparent": true,
+   "ref": "s-ice",
+   "refUse": "same"
+  },
+  {
+   "name": "s-ramp",
+   "file": "assets/s-ramp.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Straight piece of toy road running from the left edge to the right edge, 144 of 236 wide, above and below transparent: yellow with a ramp that ends in a red edge just after the middle. Driving goes to the right.",
+   "transparent": true,
+   "ref": "s-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "c-ramp",
+   "file": "assets/c-ramp.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Quarter bend of toy road from the middle of the left edge to the middle of the bottom edge, same width, rest transparent: yellow with a ramp that ends in a red edge just after the middle. Driving goes from left to bottom.",
+   "transparent": true,
+   "ref": "s-ramp",
+   "refUse": "same"
+  },
+  {
+   "name": "s-spring",
+   "file": "assets/s-spring.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Straight piece of toy road running from the left edge to the right edge, 144 of 236 wide, above and below transparent: pink with a large round target-like spring in the middle. Driving goes to the right.",
+   "transparent": true,
+   "ref": "s-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "c-spring",
+   "file": "assets/c-spring.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Quarter bend of toy road from the middle of the left edge to the middle of the bottom edge, same width, rest transparent: pink with a large round target-like spring in the middle. Driving goes from left to bottom.",
+   "transparent": true,
+   "ref": "s-spring",
+   "refUse": "same"
+  },
+  {
+   "name": "s-log",
+   "file": "assets/s-log.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Straight piece of toy road running from the left edge to the right edge, 144 of 236 wide, above and below transparent: green water with one narrow brown log bridge along the middle. Driving goes to the right.",
+   "transparent": true,
+   "ref": "s-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "c-log",
+   "file": "assets/c-log.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Quarter bend of toy road from the middle of the left edge to the middle of the bottom edge, same width, rest transparent: green water with one narrow brown log bridge along the middle. Driving goes from left to bottom.",
+   "transparent": true,
+   "ref": "s-log",
+   "refUse": "same"
+  },
+  {
+   "name": "s-pool",
+   "file": "assets/s-pool.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Straight piece of toy road running from the left edge to the right edge, 144 of 236 wide, above and below transparent: blue pool with small waves. Driving goes to the right.",
+   "transparent": true,
+   "ref": "s-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "c-pool",
+   "file": "assets/c-pool.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Quarter bend of toy road from the middle of the left edge to the middle of the bottom edge, same width, rest transparent: blue pool with small waves. Driving goes from left to bottom.",
+   "transparent": true,
+   "ref": "s-pool",
+   "refUse": "same"
+  },
+  {
+   "name": "s-hurdle",
+   "file": "assets/s-hurdle.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Straight piece of toy road running from the left edge to the right edge, 144 of 236 wide, above and below transparent: purple with a low striped bar across the middle, yellow posts. Driving goes to the right.",
+   "transparent": true,
+   "ref": "s-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "c-hurdle",
+   "file": "assets/c-hurdle.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Quarter bend of toy road from the middle of the left edge to the middle of the bottom edge, same width, rest transparent: purple with a low striped bar across the middle, yellow posts. Driving goes from left to bottom.",
+   "transparent": true,
+   "ref": "s-hurdle",
+   "refUse": "same"
+  },
+  {
+   "name": "s-tunnel",
+   "file": "assets/s-tunnel.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Straight piece of toy road running from the left edge to the right edge, 144 of 236 wide, above and below transparent: teal with a round dark hole on the right half and yellow arrows towards it. Driving goes to the right.",
+   "transparent": true,
+   "ref": "s-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "c-tunnel",
+   "file": "assets/c-tunnel.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Quarter bend of toy road from the middle of the left edge to the middle of the bottom edge, same width, rest transparent: teal with a round dark hole on the right half and yellow arrows towards it. Driving goes from left to bottom.",
+   "transparent": true,
+   "ref": "s-tunnel",
+   "refUse": "same"
+  },
+  {
+   "name": "s-belt",
+   "file": "assets/s-belt.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Straight piece of toy road running from the left edge to the right edge, 144 of 236 wide, above and below transparent: dark conveyor belt with green arrows along the way. Driving goes to the right.",
+   "transparent": true,
+   "ref": "s-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "c-belt",
+   "file": "assets/c-belt.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Quarter bend of toy road from the middle of the left edge to the middle of the bottom edge, same width, rest transparent: dark conveyor belt with green arrows along the way. Driving goes from left to bottom.",
+   "transparent": true,
+   "ref": "s-belt",
+   "refUse": "same"
+  },
+  {
+   "name": "s-belt-back",
+   "file": "assets/s-belt-back.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Straight piece of toy road running from the left edge to the right edge, 144 of 236 wide, above and below transparent: dark conveyor belt with red arrows against the way. Driving goes to the right.",
+   "transparent": true,
+   "ref": "s-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "c-belt-back",
+   "file": "assets/c-belt-back.png",
+   "size": [
+    472,
+    472
+   ],
+   "prompt": "Quarter bend of toy road from the middle of the left edge to the middle of the bottom edge, same width, rest transparent: dark conveyor belt with red arrows against the way. Driving goes from left to bottom.",
+   "transparent": true,
+   "ref": "s-belt-back",
+   "refUse": "same"
+  },
+  {
+   "name": "block-plain",
+   "file": "assets/block-plain.png",
+   "size": [
+    524,
+    552
+   ],
+   "prompt": "Square wooden block with rounded corners, plain, in one colour (plain), its darker side visible below.",
+   "transparent": true
+  },
+  {
+   "name": "block-plank",
+   "file": "assets/block-plank.png",
+   "size": [
+    524,
+    552
+   ],
+   "prompt": "Square wooden block with rounded corners, plain, in one colour (plank), its darker side visible below.",
+   "transparent": true,
+   "ref": "block-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "block-mud",
+   "file": "assets/block-mud.png",
+   "size": [
+    524,
+    552
+   ],
+   "prompt": "Square wooden block with rounded corners, plain, in one colour (mud), its darker side visible below.",
+   "transparent": true,
+   "ref": "block-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "block-door",
+   "file": "assets/block-door.png",
+   "size": [
+    524,
+    552
+   ],
+   "prompt": "Square wooden block with rounded corners, plain, in one colour (door), its darker side visible below.",
+   "transparent": true,
+   "ref": "block-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "block-ice",
+   "file": "assets/block-ice.png",
+   "size": [
+    524,
+    552
+   ],
+   "prompt": "Square wooden block with rounded corners, plain, in one colour (ice), its darker side visible below.",
+   "transparent": true,
+   "ref": "block-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "block-ramp",
+   "file": "assets/block-ramp.png",
+   "size": [
+    524,
+    552
+   ],
+   "prompt": "Square wooden block with rounded corners, plain, in one colour (ramp), its darker side visible below.",
+   "transparent": true,
+   "ref": "block-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "block-spring",
+   "file": "assets/block-spring.png",
+   "size": [
+    524,
+    552
+   ],
+   "prompt": "Square wooden block with rounded corners, plain, in one colour (spring), its darker side visible below.",
+   "transparent": true,
+   "ref": "block-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "block-log",
+   "file": "assets/block-log.png",
+   "size": [
+    524,
+    552
+   ],
+   "prompt": "Square wooden block with rounded corners, plain, in one colour (log), its darker side visible below.",
+   "transparent": true,
+   "ref": "block-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "block-pool",
+   "file": "assets/block-pool.png",
+   "size": [
+    524,
+    552
+   ],
+   "prompt": "Square wooden block with rounded corners, plain, in one colour (pool), its darker side visible below.",
+   "transparent": true,
+   "ref": "block-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "block-hurdle",
+   "file": "assets/block-hurdle.png",
+   "size": [
+    524,
+    552
+   ],
+   "prompt": "Square wooden block with rounded corners, plain, in one colour (hurdle), its darker side visible below.",
+   "transparent": true,
+   "ref": "block-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "block-tunnel",
+   "file": "assets/block-tunnel.png",
+   "size": [
+    524,
+    552
+   ],
+   "prompt": "Square wooden block with rounded corners, plain, in one colour (tunnel), its darker side visible below.",
+   "transparent": true,
+   "ref": "block-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "block-belt",
+   "file": "assets/block-belt.png",
+   "size": [
+    524,
+    552
+   ],
+   "prompt": "Square wooden block with rounded corners, plain, in one colour (belt), its darker side visible below.",
+   "transparent": true,
+   "ref": "block-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "block-swap",
+   "file": "assets/block-swap.png",
+   "size": [
+    524,
+    552
+   ],
+   "prompt": "Square wooden block with rounded corners, plain, in one colour (swap), its darker side visible below.",
+   "transparent": true,
+   "ref": "block-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "block-seal",
+   "file": "assets/block-seal.png",
+   "size": [
+    524,
+    552
+   ],
+   "prompt": "Square wooden block with rounded corners, plain, in one colour (seal), its darker side visible below.",
+   "transparent": true,
+   "ref": "block-plain",
+   "refUse": "same"
+  },
+  {
+   "name": "line",
+   "file": "assets/line.png",
+   "size": [
+    120,
+    300
+   ],
+   "prompt": "Black and cream chequered finish line across a road, upright strip.",
+   "transparent": true
+  },
+  {
+   "name": "floor",
+   "file": "assets/floor.png",
+   "size": [
+    2000,
+    1100
+   ],
+   "prompt": "Light wooden floor boards from above, warm and calm, no objects.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "rug",
+   "file": "assets/rug.png",
+   "size": [
+    2000,
+    1100
+   ],
+   "prompt": "Blue rug with rows of small pale dots and a few yellow ones, from above.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "car-0-0",
+   "file": "assets/car-0-0.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: low pointed racing car with a rear wing, its own colour: red, brown, green or yellow by shape. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true
+  },
+  {
+   "name": "car-0-1",
+   "file": "assets/car-0-1.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: low pointed racing car with a rear wing, navy blue. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-0-2",
+   "file": "assets/car-0-2.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: low pointed racing car with a rear wing, mint green. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-0-3",
+   "file": "assets/car-0-3.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: low pointed racing car with a rear wing, pink. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-0-4",
+   "file": "assets/car-0-4.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: low pointed racing car with a rear wing, cream. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-0-5",
+   "file": "assets/car-0-5.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: low pointed racing car with a rear wing, violet. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-0-6",
+   "file": "assets/car-0-6.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: low pointed racing car with a rear wing, orange. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-1-0",
+   "file": "assets/car-1-0.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: square cross-country car with fat tyres, its own colour: red, brown, green or yellow by shape. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-1-1",
+   "file": "assets/car-1-1.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: square cross-country car with fat tyres, navy blue. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-1-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-1-2",
+   "file": "assets/car-1-2.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: square cross-country car with fat tyres, mint green. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-1-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-1-3",
+   "file": "assets/car-1-3.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: square cross-country car with fat tyres, pink. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-1-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-1-4",
+   "file": "assets/car-1-4.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: square cross-country car with fat tyres, cream. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-1-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-1-5",
+   "file": "assets/car-1-5.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: square cross-country car with fat tyres, violet. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-1-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-1-6",
+   "file": "assets/car-1-6.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: square cross-country car with fat tyres, orange. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-1-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-2-0",
+   "file": "assets/car-2-0.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: oval car on spring legs with two lamps, its own colour: red, brown, green or yellow by shape. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-2-1",
+   "file": "assets/car-2-1.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: oval car on spring legs with two lamps, navy blue. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-2-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-2-2",
+   "file": "assets/car-2-2.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: oval car on spring legs with two lamps, mint green. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-2-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-2-3",
+   "file": "assets/car-2-3.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: oval car on spring legs with two lamps, pink. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-2-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-2-4",
+   "file": "assets/car-2-4.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: oval car on spring legs with two lamps, cream. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-2-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-2-5",
+   "file": "assets/car-2-5.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: oval car on spring legs with two lamps, violet. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-2-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-2-6",
+   "file": "assets/car-2-6.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: oval car on spring legs with two lamps, orange. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-2-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-3-0",
+   "file": "assets/car-3-0.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: round-ended plain car, its own colour: red, brown, green or yellow by shape. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-3-1",
+   "file": "assets/car-3-1.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: round-ended plain car, navy blue. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-3-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-3-2",
+   "file": "assets/car-3-2.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: round-ended plain car, mint green. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-3-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-3-3",
+   "file": "assets/car-3-3.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: round-ended plain car, pink. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-3-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-3-4",
+   "file": "assets/car-3-4.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: round-ended plain car, cream. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-3-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-3-5",
+   "file": "assets/car-3-5.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: round-ended plain car, violet. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-3-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-3-6",
+   "file": "assets/car-3-6.png",
+   "size": [
+    240,
+    200
+   ],
+   "prompt": "Toy car from above driving to the right: round-ended plain car, orange. An empty dark seat a little behind the middle; no driver.",
+   "transparent": true,
+   "ref": "car-3-0",
+   "refUse": "same"
+  },
+  {
+   "name": "car-shade",
+   "file": "assets/car-shade.png",
+   "size": [
+    260,
+    160
+   ],
+   "prompt": "Soft dark oval shadow.",
+   "transparent": true
+  },
+  {
+   "name": "ring-me",
+   "file": "assets/ring-me.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Thin double ring round a car, white with dark edges, nothing inside.",
+   "transparent": true
+  },
+  {
+   "name": "ring-p1",
+   "file": "assets/ring-p1.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Thin double ring round a car, white with dark edges, nothing inside.",
+   "transparent": true,
+   "ref": "ring-me",
+   "refUse": "same"
+  },
+  {
+   "name": "ring-p2",
+   "file": "assets/ring-p2.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Thin double ring round a car, blue with dark edges, nothing inside.",
+   "transparent": true,
+   "ref": "ring-me",
+   "refUse": "same"
+  },
+  {
+   "name": "ring-p3",
+   "file": "assets/ring-p3.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Thin double ring round a car, pink with dark edges, nothing inside.",
+   "transparent": true,
+   "ref": "ring-me",
+   "refUse": "same"
+  },
+  {
+   "name": "ring-p4",
+   "file": "assets/ring-p4.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Thin double ring round a car, purple with dark edges, nothing inside.",
+   "transparent": true,
+   "ref": "ring-me",
+   "refUse": "same"
+  },
+  {
+   "name": "face-0",
+   "file": "assets/face-0.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Head of a white rabbit, from the front, like a carved and painted wooden block. Everyday face.",
+   "transparent": true
+  },
+  {
+   "name": "face-0-glad",
+   "file": "assets/face-0-glad.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Head of a white rabbit, from the front, like a carved and painted wooden block. Laughing, eyes closed.",
+   "transparent": true,
+   "ref": "face-0",
+   "refUse": "same"
+  },
+  {
+   "name": "face-1",
+   "file": "assets/face-1.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Head of a brown bear, from the front, like a carved and painted wooden block. Everyday face.",
+   "transparent": true,
+   "ref": "face-0",
+   "refUse": "same"
+  },
+  {
+   "name": "face-1-glad",
+   "file": "assets/face-1-glad.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Head of a brown bear, from the front, like a carved and painted wooden block. Laughing, eyes closed.",
+   "transparent": true,
+   "ref": "face-1",
+   "refUse": "same"
+  },
+  {
+   "name": "face-2",
+   "file": "assets/face-2.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Head of a green frog, from the front, like a carved and painted wooden block. Everyday face.",
+   "transparent": true,
+   "ref": "face-0",
+   "refUse": "same"
+  },
+  {
+   "name": "face-2-glad",
+   "file": "assets/face-2-glad.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Head of a green frog, from the front, like a carved and painted wooden block. Laughing, eyes closed.",
+   "transparent": true,
+   "ref": "face-2",
+   "refUse": "same"
+  },
+  {
+   "name": "face-3",
+   "file": "assets/face-3.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Head of a white goose with an orange bill, from the front, like a carved and painted wooden block. Everyday face.",
+   "transparent": true,
+   "ref": "face-0",
+   "refUse": "same"
+  },
+  {
+   "name": "face-3-glad",
+   "file": "assets/face-3-glad.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Head of a white goose with an orange bill, from the front, like a carved and painted wooden block. Laughing, eyes closed.",
+   "transparent": true,
+   "ref": "face-3",
+   "refUse": "same"
+  },
+  {
+   "name": "face-4",
+   "file": "assets/face-4.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Head of a sleepy turtle with its shell behind the head, from the front, like a carved and painted wooden block. Everyday face.",
+   "transparent": true,
+   "ref": "face-0",
+   "refUse": "same"
+  },
+  {
+   "name": "face-4-glad",
+   "file": "assets/face-4-glad.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Head of a sleepy turtle with its shell behind the head, from the front, like a carved and painted wooden block. Laughing, eyes closed.",
+   "transparent": true,
+   "ref": "face-4",
+   "refUse": "same"
+  },
+  {
+   "name": "face-5",
+   "file": "assets/face-5.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Head of a hedgehog with stern brows, from the front, like a carved and painted wooden block. Everyday face.",
+   "transparent": true,
+   "ref": "face-0",
+   "refUse": "same"
+  },
+  {
+   "name": "face-5-glad",
+   "file": "assets/face-5-glad.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Head of a hedgehog with stern brows, from the front, like a carved and painted wooden block. Laughing, eyes closed.",
+   "transparent": true,
+   "ref": "face-5",
+   "refUse": "same"
+  },
+  {
+   "name": "face-6",
+   "file": "assets/face-6.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Head of a vain blue peacock with a crown of feathers, from the front, like a carved and painted wooden block. Everyday face.",
+   "transparent": true,
+   "ref": "face-0",
+   "refUse": "same"
+  },
+  {
+   "name": "face-6-glad",
+   "file": "assets/face-6-glad.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Head of a vain blue peacock with a crown of feathers, from the front, like a carved and painted wooden block. Laughing, eyes closed.",
+   "transparent": true,
+   "ref": "face-6",
+   "refUse": "same"
+  },
+  {
+   "name": "face-7",
+   "file": "assets/face-7.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Head of a kind ox with horns and one brown patch, from the front, like a carved and painted wooden block. Everyday face.",
+   "transparent": true,
+   "ref": "face-0",
+   "refUse": "same"
+  },
+  {
+   "name": "face-7-glad",
+   "file": "assets/face-7-glad.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Head of a kind ox with horns and one brown patch, from the front, like a carved and painted wooden block. Laughing, eyes closed.",
+   "transparent": true,
+   "ref": "face-7",
+   "refUse": "same"
+  },
+  {
+   "name": "face-8",
+   "file": "assets/face-8.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Head of a orange squirrel with two front teeth, from the front, like a carved and painted wooden block. Everyday face.",
+   "transparent": true,
+   "ref": "face-0",
+   "refUse": "same"
+  },
+  {
+   "name": "face-8-glad",
+   "file": "assets/face-8-glad.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Head of a orange squirrel with two front teeth, from the front, like a carved and painted wooden block. Laughing, eyes closed.",
+   "transparent": true,
+   "ref": "face-8",
+   "refUse": "same"
+  },
+  {
+   "name": "face-9",
+   "file": "assets/face-9.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Head of a purple squirrel with two front teeth, from the front, like a carved and painted wooden block. Everyday face.",
+   "transparent": true,
+   "ref": "face-0",
+   "refUse": "same"
+  },
+  {
+   "name": "face-9-glad",
+   "file": "assets/face-9-glad.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "Head of a purple squirrel with two front teeth, from the front, like a carved and painted wooden block. Laughing, eyes closed.",
+   "transparent": true,
+   "ref": "face-9",
+   "refUse": "same"
+  },
+  {
+   "name": "helmet",
+   "file": "assets/helmet.png",
+   "size": [
+    220,
+    160
+   ],
+   "prompt": "Yellow safety helmet from the front.",
+   "transparent": true
+  },
+  {
+   "name": "flag",
+   "file": "assets/flag.png",
+   "size": [
+    160,
+    220
+   ],
+   "prompt": "Red pennant on a dark stick.",
+   "transparent": true
+  },
+  {
+   "name": "pin",
+   "file": "assets/pin.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "Round cream wooden disc, empty.",
+   "transparent": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Yellow padlock.",
+   "transparent": true
+  },
+  {
+   "name": "arrow",
+   "file": "assets/arrow.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Cream wooden arrow pointing right.",
+   "transparent": true
+  },
+  {
+   "name": "i-pause",
+   "file": "assets/i-pause.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Two cream bars: pause.",
+   "transparent": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Cream triangle pointing left.",
+   "transparent": true
+  },
+  {
+   "name": "i-next",
+   "file": "assets/i-next.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Cream triangle pointing right.",
+   "transparent": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Yellow wooden coin with a ring.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Green tick with a cream edge.",
+   "transparent": true
+  },
+  {
+   "name": "star",
+   "file": "assets/star.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Yellow wooden star.",
+   "transparent": true
+  },
+  {
+   "name": "dust",
+   "file": "assets/dust.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Small soft puff of dust.",
+   "transparent": true
+  },
+  {
+   "name": "chip",
+   "file": "assets/chip.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "Small cream splinter.",
+   "transparent": true
+  },
+  {
+   "name": "drop",
+   "file": "assets/drop.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "Water drop, light blue.",
+   "transparent": true
+  },
+  {
+   "name": "clod",
+   "file": "assets/clod.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "Small clod of mud.",
+   "transparent": true
+  },
+  {
+   "name": "i-swap",
+   "file": "assets/i-swap.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Two dark arrows, one to the right, one to the left.",
+   "transparent": true
+  },
+  {
+   "name": "i-seal",
+   "file": "assets/i-seal.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Two crossed strips of paper tape.",
+   "transparent": true
+  },
+  {
+   "name": "tape",
+   "file": "assets/tape.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "Two crossed strips of cream paper tape with a red button in the middle, laid over a square block.",
+   "transparent": true
+  },
+  {
+   "name": "hole",
+   "file": "assets/hole.png",
+   "size": [
+    520,
+    520
+   ],
+   "prompt": "Empty dark square place with a yellow edge and a cream plus in the middle.",
+   "transparent": true
+  },
+  {
+   "name": "glow",
+   "file": "assets/glow.png",
+   "size": [
+    560,
+    560
+   ],
+   "prompt": "Square yellow frame with dark edges, nothing inside.",
+   "transparent": true
+  },
+  {
+   "name": "pointer",
+   "file": "assets/pointer.png",
+   "size": [
+    220,
+    260
+   ],
+   "prompt": "White pointing hand, one finger up, dark outline.",
+   "transparent": true
+  },
+  {
+   "name": "ring",
+   "file": "assets/ring.png",
+   "size": [
+    440,
+    440
+   ],
+   "prompt": "Thin cream ring, inside slightly dark.",
+   "transparent": true
+  },
+  {
+   "name": "knob",
+   "file": "assets/knob.png",
+   "size": [
+    220,
+    220
+   ],
+   "prompt": "Round cream wooden knob.",
+   "transparent": true
+  },
+  {
+   "name": "jump",
+   "file": "assets/jump.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "Round red wooden button with a cream arrow pointing up.",
+   "transparent": true
+  },
+  {
+   "name": "part-0",
+   "file": "assets/part-0.png",
+   "size": [
+    280,
+    260
+   ],
+   "prompt": "Red toy engine with three pipes and a dial.",
+   "transparent": true
+  },
+  {
+   "name": "part-1",
+   "file": "assets/part-1.png",
+   "size": [
+    280,
+    260
+   ],
+   "prompt": "Black tyre with a yellow hub.",
+   "transparent": true
+  },
+  {
+   "name": "part-2",
+   "file": "assets/part-2.png",
+   "size": [
+    280,
+    260
+   ],
+   "prompt": "Coiled spring with a pink top.",
+   "transparent": true
+  },
+  {
+   "name": "part-3",
+   "file": "assets/part-3.png",
+   "size": [
+    280,
+    260
+   ],
+   "prompt": "Grey head lamp with a yellow beam to the right.",
+   "transparent": true
+  },
+  {
+   "name": "room-0",
+   "file": "assets/room-0.png",
+   "size": [
+    280,
+    260
+   ],
+   "prompt": "Small wooden toy: small blue rug.",
+   "transparent": true
+  },
+  {
+   "name": "room-1",
+   "file": "assets/room-1.png",
+   "size": [
+    280,
+    260
+   ],
+   "prompt": "Small wooden toy: white fridge.",
+   "transparent": true
+  },
+  {
+   "name": "room-2",
+   "file": "assets/room-2.png",
+   "size": [
+    280,
+    260
+   ],
+   "prompt": "Small wooden toy: green garden hose with a yellow nozzle.",
+   "transparent": true
+  },
+  {
+   "name": "room-3",
+   "file": "assets/room-3.png",
+   "size": [
+    280,
+    260
+   ],
+   "prompt": "Small wooden toy: open cardboard box.",
+   "transparent": true
+  },
+  {
+   "name": "room-4",
+   "file": "assets/room-4.png",
+   "size": [
+    280,
+    260
+   ],
+   "prompt": "Small wooden toy: red toy house.",
+   "transparent": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "From straight above: a closed ring of twelve wooden road blocks on a light wooden floor, each pair in another colour. A laughing rabbit in a red racer leads, a frog and a goose follow, a bear with a yellow safety helmet comes last. In the middle of the ring three road pieces lie like cards, mud, ice and spring, and a white hand points at the ice."
+  }
+ ]
+}

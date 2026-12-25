@@ -1,0 +1,9 @@
+{
+  "sign": { "from": "lilita", "to": "sign.ttf" },
+  "sign-ja": { "from": "delagothic", "to": "sign-ja.ttf" },
+  "title-ja": { "from": "rampart", "to": "title-ja.ttf" },
+  "title-zh": { "from": "zcoolhuangyou", "to": "title-zh.ttf" },
+  "sign-zh": { "from": "notosanssc", "to": "sign-zh.ttf", "weight": 900 },
+  "body": { "from": "notosansjp", "to": "body.ttf", "weight": 700 },
+  "body-zh": { "from": "notosanssc", "to": "body-zh.ttf", "weight": 600 }
+}

@@ -1,0 +1,240 @@
+{
+ "title": "Last One Lays the Road",
+ "game": "Four toy cars on a ring of twelve blocks on the floor. After each lap the last one changes two blocks.",
+ "player": "Leans into the bends, groans when mud appears, giggles while choosing where to put it.",
+ "mood": "The hallway after school: busy, cheerful, a little unfair. During the laying it goes quiet, as if everybody holds back a laugh; the moment the new blocks turn over should make people say ah. Whoever ends up in the mud sounds funny, never ugly. The finish is short and glad.",
+ "music": [
+  {
+   "name": "drum",
+   "seconds": 60,
+   "what": "Runs through the race and the menus, light, with a steady push; the game lowers it while somebody lays. Loops without a seam.",
+   "zh": "热闹的一圈又一圈"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "every button",
+   "what": "A fingertip on painted wood.",
+   "count": 1,
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "Not possible, friendly.",
+   "count": 1,
+   "zh": "不行"
+  },
+  {
+   "name": "page",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "Paper tape is pulled off and stuck down.",
+   "count": 1,
+   "zh": "贴封条、翻页"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Wooden coins fall into a box.",
+   "count": 1,
+   "zh": "奖金"
+  },
+  {
+   "name": "clack",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A thick wooden block is put down on a floor; three variations.",
+   "count": 3,
+   "zh": "放积木"
+  },
+  {
+   "name": "hat",
+   "seconds": 0.25,
+   "often": "once a lap",
+   "what": "A small helmet is put on.",
+   "count": 1,
+   "zh": "戴上安全帽"
+  },
+  {
+   "name": "yours",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "Now it is your turn to lay, a wink.",
+   "count": 1,
+   "zh": "轮到你"
+  },
+  {
+   "name": "count",
+   "seconds": 0.3,
+   "often": "once a race",
+   "what": "Ready.",
+   "count": 1,
+   "zh": "预备"
+  },
+  {
+   "name": "go",
+   "seconds": 0.4,
+   "often": "once a lap",
+   "what": "Off they go.",
+   "count": 1,
+   "zh": "出发"
+  },
+  {
+   "name": "hop",
+   "seconds": 0.15,
+   "often": "often",
+   "what": "A small toy car leaves the ground.",
+   "count": 1,
+   "zh": "跳"
+  },
+  {
+   "name": "land",
+   "seconds": 0.15,
+   "often": "often",
+   "what": "Four small wheels land.",
+   "count": 1,
+   "zh": "落地"
+  },
+  {
+   "name": "bump",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "Two wooden cars touch.",
+   "count": 1,
+   "zh": "碰车"
+  },
+  {
+   "name": "door",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "A little swing door is pushed open at speed.",
+   "count": 1,
+   "zh": "撞开门"
+  },
+  {
+   "name": "thud",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "A slow car stops against wood.",
+   "count": 1,
+   "zh": "顶住"
+  },
+  {
+   "name": "splash",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "A toy car drives through a puddle.",
+   "count": 1,
+   "zh": "水坑"
+  },
+  {
+   "name": "spring",
+   "seconds": 0.35,
+   "often": "often",
+   "what": "A big spring throws something up.",
+   "count": 1,
+   "zh": "弹簧"
+  },
+  {
+   "name": "tunnel",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "Into the hole, or out of it (played higher).",
+   "count": 1,
+   "zh": "钻地道"
+  },
+  {
+   "name": "creak",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "A wheel slips off a log.",
+   "count": 1,
+   "zh": "独木桥打滑"
+  },
+  {
+   "name": "mud",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "Wheels sink into thick mud, comical.",
+   "count": 1,
+   "zh": "进泥地"
+  },
+  {
+   "name": "star",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "The guess was right.",
+   "count": 1,
+   "zh": "猜中"
+  },
+  {
+   "name": "swing",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "A conveyor belt turns round.",
+   "count": 1,
+   "zh": "传送带反向"
+  },
+  {
+   "name": "motor",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "A wind-up toy motor starts.",
+   "count": 1,
+   "zh": "选车"
+  },
+  {
+   "name": "lap",
+   "seconds": 0.5,
+   "often": "once a lap",
+   "what": "You cross the line.",
+   "count": 1,
+   "zh": "过线"
+  },
+  {
+   "name": "lastlap",
+   "seconds": 0.9,
+   "often": "once a race",
+   "what": "The last lap begins.",
+   "count": 1,
+   "zh": "最后一圈"
+  },
+  {
+   "name": "win",
+   "seconds": 1.2,
+   "often": "once a race",
+   "what": "Among the first two.",
+   "count": 1,
+   "zh": "赢了"
+  },
+  {
+   "name": "lost",
+   "seconds": 1,
+   "often": "sometimes",
+   "what": "Not this time, a shrug.",
+   "count": 1,
+   "zh": "没进"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "A new part clicks into the car.",
+   "count": 1,
+   "zh": "装零件"
+  },
+  {
+   "name": "grand",
+   "seconds": 2.5,
+   "often": "once",
+   "what": "All rooms are done, everybody drives together.",
+   "count": 1,
+   "zh": "结局"
+  }
+ ]
+}
