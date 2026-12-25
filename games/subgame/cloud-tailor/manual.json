@@ -5,7 +5,7 @@
       "Listen. Everything a guest wishes for is in what they say; each has three wishes.",
       "Choose a part of the outfit on the shelves below, then its cut, cloth, pattern, two colours and hem. Or simply touch what the guest is wearing.",
       "A golden button lights up whenever a wish has come true. \"Ask\" makes the guest speak more plainly.",
-      "Press \"Ready!\" and take the picture. A parcel with new cloth comes back for your shelves."
+      "Press \"Ready!\" and take the picture. A parcel with something new for your shelves comes back, and the next guest is on the way."
     ],
     "controls": [
       { "input": "Tap or click", "does": "Choose, read on, touch a garment" },
@@ -28,7 +28,7 @@
       "まず話を聞きます。願いは一人に三つ、ぜんぶ話の中にあります。",
       "下の棚で場所をえらび、かたち、きじ、がら、ふたつの色、すそを決めます。着ている服にふれてもえらべます。",
       "願いがかなうと金ボタンが光ります。「聞いてみる」で、はっきり教えてくれます。",
-      "「できた！」を押して写真をとりましょう。お礼の小包で、新しい布が届きます。"
+      "「できた！」を押して写真をとりましょう。お礼の小包で新しい布や服が届き、次のお客さんがやってきます。"
     ],
     "controls": [
       { "input": "タップ、クリック", "does": "えらぶ、読みすすむ、服にふれる" },
@@ -51,7 +51,7 @@
       "先听客人说话。每人有三个愿望，都藏在话里。",
       "在下面的货架上选一件，再挑款式、料子、花纹、两种颜色和花边。直接点客人身上的衣服也行。",
       "实现一个愿望，就亮起一颗金纽扣。点“问问”，客人会说得更明白。",
-      "点“好了！”，拍一张照片。客人会寄来包裹，货架上就多了新布料。"
+      "点“好了！”，拍一张照片。客人会寄来包裹，货架上多了新东西，下一位客人也就来了。"
     ],
     "controls": [
       { "input": "点按、鼠标点击", "does": "选择、往下读、点身上的衣服" },

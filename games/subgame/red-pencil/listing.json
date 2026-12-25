@@ -1,0 +1,13 @@
+{
+  "title": { "en": "The Red Pencil", "ja": "赤えんぴつと雪の宿", "zh": "雪夜红铅笔" },
+  "blurb": {
+    "en": "Snowed in at a mountain inn, a proofreader strikes out the one line that cannot be true. Three gentle mysteries about seven people, a silent bell and a missing page.",
+    "ja": "雪に閉ざされた山の宿で、校正者が「ありえない一行」に赤線を引く。鳴らなかった鈴と、消えた一頁をめぐる三つの謎。",
+    "zh": "大雪封山的旅馆里，一位校对员拿起红铅笔，划掉不可能成立的那句话。三个温和的谜案，一只没响的铃，一页不见的登记簿。"
+  },
+  "about": {
+    "en": "You read other people's sentences for a living, and tonight you are snowed in at an old mountain inn. The lights go out for fifteen minutes. When they come back, a bell as big as a cooking pot is gone, and nobody heard it ring.\n\nWalk through the inn, look at things and ask everyone what they saw. What people say and what you find with your own eyes collects in your notebook. When a sentence and a fact cannot both be true, strike the sentence out in red. Whoever said it will tell you a little more, and that helps you catch the next one. At the end you write the one sentence that is left.\n\nNobody is hurt in this story, and nobody is simply bad. People leave things out because they are ashamed, or because they are fond of someone. You cannot get stuck: a wrong stroke only costs ten minutes of the night.\n\nThree cases, opened one after another, for one player. Your progress is kept after every step, so you can stop at any time.",
+    "ja": "人の書いた文を直すのが仕事のあなたは、古い山の宿で雪に閉じこめられています。十五分の停電のあと、鍋ほどもある大きな鈴が消えていました。なのに、だれも音を聞いていないのです。\n\n宿の中を歩いて品を調べ、みんなに話を聞きましょう。人の「ことば」と、自分の目で見た「しるし」が手帳にたまっていきます。両方が本当ではありえない組みあわせを見つけたら、ことばのほうに赤線を引きます。見ぬかれた人は、もう少しだけ話してくれます。それが次のうそを見ぬく手がかりです。最後に残った一文を書きあげれば、一件落着です。\n\nだれも傷つかず、根っからの悪人もいません。言えなかったのは、恥ずかしかったから、だれかを大切に思っているからです。まちがえても夜が10分すぎるだけで、行きづまることはありません。\n\n話は全部で三つ、ひとつ解くと次が開きます。ひとりで遊ぶゲームです。一手ごとに保存されるので、いつでもやめられます。",
+    "zh": "你的工作是替别人改稿子。这天夜里，你被大雪困在山里的一家老旅馆。停电十五分钟，灯再亮起来，一口锅那么大的铃不见了，却没有一个人听到铃声。\n\n在旅馆里走一走，看看东西，问问每个人看见了什么。别人说过的话和你亲眼看到的事，都会记进笔记本。如果一句话和一件事不可能同时成立，就用红铅笔把那句话划掉。被识破的人会再多说一点，而这一点正好帮你识破下一个人。最后剩下的那句话，由你写完。\n\n故事里没有人受伤，也没有真正的坏人。他们没有说实话，有的是因为难为情，有的是因为舍不得谁。划错了只是让夜晚过去十分钟，绝不会卡住。\n\n一共三个案子，破了一案才会打开下一案，一个人玩。每走一步都会保存，随时可以停下来。"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "title": { "en": "Paper Duel", "ja": "折り紙の決闘", "zh": "纸上对决" },
+  "blurb": {
+    "en": "Fold small animals and face what paper fears: turn-based card battles. Alone, or a duel against a friend, side by side or online.",
+    "ja": "折り紙の動物を机にならべて、雨やはさみ、シュレッダーに立ち向かうカードバトル。ひとりでも、友だちとの対戦でも遊べます。",
+    "zh": "折出小动物摆在桌上，对付纸最怕的东西：雨、剪刀、碎纸机。回合制卡牌对战，可以一个人玩，也可以和朋友对决。"
+  },
+  "about": {
+    "en": "It is night on the writing desk, and everything that paper is afraid of has come: drizzle, a candle, a pair of scissors, the cat. All you have is a few sheets and three folds a turn.\n\nPlay a card and it becomes an animal on one of the three places in front of you. Red marks show where the next blow will land, so you decide who stands there. Animals stay and act every turn, and if you fold a new one over an old one, it gains a crease and works harder. Planes, tape, glue and confetti do the rest.\n\nA run has seven battles with three quiet stops in between, where you can rest, improve a card or throw one away. After each battle you add a card to your deck, out of 17 animals and a drawer full of paper tricks. At the end waits the shredder. There are five levels, and winning one opens the next. A run is kept between battles, so you can go on later.\n\nYou can also duel a friend, in turns on one device or online with a room code. Both of you pick five cards from the same offers, and then it is paper against paper.",
+    "ja": "夜の机の上に、紙のきらいなものが集まってきました。こさめ、ろうそく、はさみ、そしてねこ。こちらにあるのは何枚かの紙と、1ターンに3つの「折り」だけです。\n\nカードを使うと、目の前の3つの場所のどれかに動物が立ちます。敵のねらう場所には赤い印が出るので、そこにだれを置くかを考えましょう。動物は机に残って毎ターンはたらき、上から新しい動物を折り重ねると折り目が付いて強くなります。紙ひこうきやテープ、のり、紙ふぶきも役に立ちます。\n\n1回の挑戦は7つの戦いと、休んだりカードを強くしたりできる3つの「しずかな机」でできています。勝つたびに、17種類の動物やいろいろな紙の技から1枚を選んで山札に加えます。最後に待っているのはシュレッダーです。レベルは5つあり、勝つと次が開きます。戦いの合間に保存されるので、つづきはあとからでも遊べます。\n\n友だちとの対戦もできます。1台で交代に遊んでも、ルームコードを使ってネットで遊んでもかまいません。ふたりとも同じ候補から5枚を選び、紙と紙で勝負します。",
+    "zh": "夜里的书桌上，纸怕的东西都来了：小雨、蜡烛、剪刀，还有猫。你手里只有几张纸，每回合能折三下。\n\n打出一张牌，面前三个位置之一就会站上一只小动物。红色标记告诉你下一击打在哪里，让谁站在那里由你决定。小动物会留在桌上，每回合都行动；把新的折在旧的上面，会多一道折痕，干活更卖力。纸飞机、胶带、胶水和纸屑也都能帮上忙。\n\n一趟要打七场，中间有三张“安静的书桌”，可以休息、强化一张牌，或者扔掉一张。每赢一场，就从 17 种动物和各种纸的小把戏里挑一张加进牌堆。最后等着你的是碎纸机。一共五级，打赢一级才会打开下一级。两场之间会自动保存，可以下次接着打。\n\n也可以和朋友对决，在同一台设备上轮流玩，或者凭房间号联网玩。两个人先从同样的牌里各选五张，然后纸对纸，分个高下。"
+  }
+}

@@ -5,7 +5,7 @@
       "Walk through the rooms of the inn. Touch things to look at them and people to question them. Neither costs any time.",
       "All that matters goes into your notebook: sentences somebody said, and findings you saw yourself.",
       "In the notebook, choose a sentence and something that cannot be true together with it, and strike it out. Whoever said it will then tell you more.",
-      "When every false line is gone, fill the three gaps of the last sentence."
+      "When every false line is gone, fill the three gaps of the last sentence. That closes the case and opens the next one. There are three."
     ],
     "controls": [
       { "input": "Tap or click", "does": "Look, ask, read on" },
@@ -27,7 +27,7 @@
       "宿の部屋をまわり、品にふれて調べ、人にふれて話を聞きます。どちらも時間はかかりません。",
       "大事なことは手帳にたまります。人の「ことば」と、自分の目で見た「しるし」です。",
       "手帳で、ことばと、それと食いちがうものを一つずつ選んで消します。見ぬかれた人は、続きを話してくれます。",
-      "うそが全部消えたら、最後の一文の三つの空らんをうめます。"
+      "うそが全部消えたら、最後の一文の三つの空らんをうめます。これで一件落着、次の話が開きます。話は全部で三つです。"
     ],
     "controls": [
       { "input": "タップ、クリック", "does": "調べる、聞く、読みすすむ" },
@@ -49,7 +49,7 @@
       "在旅馆的各个房间里走动，点东西查看，点人物问话。这些都不花时间。",
       "要紧的内容会自动记进笔记本：别人说过的“证词”，和你亲眼看到的“发现”。",
       "在笔记本里选一句证词，再选一条与它矛盾的内容，把假话划掉。被识破的人会接着说出更多。",
-      "假话全部划掉以后，填好最后一句话的三个空。"
+      "假话全部划掉以后，填好最后一句话的三个空。这样就结案了，下一案随之打开。一共三案。"
     ],
     "controls": [
       { "input": "点按或单击", "does": "查看、问话、往下读" },
