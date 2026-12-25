@@ -21,6 +21,9 @@ export const LEVELS = 3;
 /** Where the sheet of song `song` in difficulty `level` lies in content/charts.ts. */
 export const sheetAt = (song: number, level: number): number => song * LEVELS + level;
 
+/** The last song that may be played, when the platform says that sheet `reached` is the last one open. */
+export const lastOpen = (reached: number): number => Math.max(0, Math.min(SONGS.length - 1, Math.floor(reached / LEVELS)));
+
 export function chartOf(sheet: Sheet): Chart {
   const beat = 60 / sheet.bpm;
   return { notes: sheet.notes.map(([b, hand]) => ({ t: b * beat, hand })), rolls: sheet.rolls.map(([b, len]) => ({ t: b * beat, end: (b + len) * beat, hits: 0 })) };

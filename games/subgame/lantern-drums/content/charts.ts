@@ -226,8 +226,8 @@ const sheets: Sheet[] = PARTS.flatMap(({ song, bpm, beatsPerBar, seconds, notes,
 }));
 export default sheets;
 export const batch = 3;
-// Every song can be chosen from the first evening on, in every difficulty.
-export const open = 'all';
+// The three difficulties of a song open together; one great lantern in any of them opens the next song.
+export const open = 'groups';
 
 /** The most a sheet can bring (judge.ts, score): a faultless song, every double, and thirty strokes a second in the rolls. */
 const most = sheets.map((s) => 1_000_000 + 1000 * s.notes.filter((n) => n[1] === 'B').length + s.rolls.reduce((sum, r) => sum + 300 * Math.ceil(((r[1] * 60) / s.bpm + 0.16) * 30), 0));

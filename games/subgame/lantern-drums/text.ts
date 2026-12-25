@@ -8,6 +8,7 @@ export const fill = (text: string, n: string | number): string => text.replace('
 export const TEXT = {
   zh: {
     keysHere: '细圈合到草圈上，左边按 #，右边按 #', goodEarly: '不错，早一点', goodLate: '不错，晚一点', pace: '照这样能亮 # 盏大灯', change: '换个难度', short: '再亮 #%，就有第一盏大灯', further: '再亮 #%，就多一盏大灯', harder: '打得好！下次试试“#”', moreKeys: '再按 # 下',
+    locked: '打通上一首后开放', howOpen: '一个人打“#”\n亮到 60% 就算打通', goOpen: '去打“#”', toOpen: '再亮 #%，就开放下一首', opened: '下一首开放了：#',
     title: '点灯太鼓', subtitle: '一声鼓，一盏灯', solo: '一个人打', duo: '两个人一起打', timing: '校准声音', rank: '排行榜',
     levels: ['慢慢来', '跟上了', '鼓手'], start: '开始', first: '左边的人', second: '右边的人', best: '最好 #', never: '还没打过', speed: '灯笼速度', speeds: ['慢', '中', '快'],
     left: '左手', right: '右手', tap: '点这里', tapHere: '细圈合到草圈上，就点那一边', gold: '金色的灯笼：两只手一起', roll: '随便哪只手，连着敲！',
@@ -18,6 +19,7 @@ export const TEXT = {
   },
   ja: {
     keysHere: '細い輪が重なったら、左は #、右は #', goodEarly: 'よし、少し早い', goodLate: 'よし、少し遅い', pace: 'この調子で # つ灯る', change: '難しさを変える', short: 'あと #% で最初の大ちょうちん', further: 'あと #% でもう1つ灯る', harder: 'お見事！次は「#」に挑戦', moreKeys: 'あと # 回',
+    locked: '前の曲をクリアすると開きます', howOpen: '「#」をひとりで打って\n灯り60%でクリア', goOpen: '「#」へ', toOpen: 'あと #% で次の曲が開く', opened: '次の曲が開いた：#',
     title: 'ともし太鼓', subtitle: 'ひと打ち、ひとつ灯る', solo: 'ひとりで打つ', duo: 'ふたりで打つ', timing: '音のタイミング', rank: 'ランキング',
     levels: ['のんびり', 'いい調子', '太鼓打ち'], start: 'はじめる', first: '左の人', second: '右の人', best: 'ベスト #', never: 'まだ打っていません', speed: 'ちょうちんの速さ', speeds: ['ゆっくり', 'ふつう', '速い'],
     left: '左手', right: '右手', tap: 'タップ', tapHere: '細い輪が重なったら、その側をタップ', gold: '金のちょうちんは両手で', roll: 'どちらの手でもいい、つづけて打て！',
@@ -28,6 +30,7 @@ export const TEXT = {
   },
   en: {
     keysHere: 'When the circle meets the ring: # left, # right', goodEarly: 'Good, a bit early', goodLate: 'Good, a bit late', pace: 'On pace for #', change: 'Change level', short: '#% more light for the first great lantern', further: '#% more light for one more', harder: 'Well played! Try “#” next', moreKeys: 'Press # more times',
+    locked: 'Clear the song before to open it', howOpen: 'Play “#” alone\nand light 60% of it', goOpen: 'Go to “#”', toOpen: '#% more light opens the next song', opened: 'New song open: #',
     title: 'Lantern Drums', subtitle: 'One beat, one light', solo: 'Play alone', duo: 'Two together', timing: 'Sound timing', rank: 'Ranking',
     levels: ['Easy-going', 'In the groove', 'Drummer'], start: 'Start', first: 'Left player', second: 'Right player', best: 'Best #', never: 'Not played yet', speed: 'Lantern speed', speeds: ['Slow', 'Medium', 'Fast'],
     left: 'Left', right: 'Right', tap: 'Tap', tapHere: 'When the thin circle meets the ring, tap that side', gold: 'Golden lanterns: both hands', roll: 'Any hand, keep drumming!',

@@ -6,7 +6,7 @@
       "A thin circle closes on the straw ring: strike when the two meet. Go by the music more than by the eyes.",
       "Golden lanterns come on both ropes at once: use both hands together. One hand counts as well, both bring extra points.",
       "Pink beads are a drum roll: keep drumming with any hand until they end.",
-      "At the end up to three great lanterns are lit, at 60, 80 and 95 percent of light."
+      "At the end up to three great lanterns are lit, at 60, 80 and 95 percent of light. Playing alone, the first one also opens the next song."
     ],
     "controls": [
       { "input": "Tap the left or right half of the screen", "does": "Left or right hand" },
@@ -28,7 +28,7 @@
       "細い輪がちぢんで、わらの輪に重なったときが打ちどき。目より、曲のリズムにのるのがコツです。",
       "金のちょうちんは左右いっしょに来ます。両手で打ちましょう。片手でも灯りますが、両手なら点が増えます。",
       "桃色の玉がつづいたら連打。どちらの手でも、終わるまで打ちつづけます。",
-      "曲の終わりに、明るさ60%、80%、95%で大ちょうちんが1つずつ灯ります。"
+      "曲の終わりに、明るさ60%、80%、95%で大ちょうちんが1つずつ灯ります。ひとりで打って1つ目が灯ると、次の曲が開きます。"
     ],
     "controls": [
       { "input": "画面の左半分・右半分をタップ", "does": "左手・右手で打つ" },
@@ -50,7 +50,7 @@
       "一个细圈会向草圈收拢，合上的时候就敲。跟着音乐走，比盯着看更准。",
       "金色灯笼两边一起来，两只手同时敲。只敲一下也会亮，两只手一起敲另外加分。",
       "看到一串粉色小珠子就连着敲，哪只手都行，敲到珠子没了为止。",
-      "一首歌结束时，亮度到 60%、80%、95%，各点亮一盏大灯笼。"
+      "一首歌结束时，亮度到 60%、80%、95%，各点亮一盏大灯笼。一个人打的时候，亮起第一盏就会开放下一首。"
     ],
     "controls": [
       { "input": "点屏幕的左半边或右半边", "does": "左手敲、右手敲" },
