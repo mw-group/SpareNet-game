@@ -15,30 +15,30 @@
    "name": "disc",
    "file": "assets/disc.png",
    "size": [
-    1280,
+    1560,
     720
    ],
-   "prompt": "The empty board, a large flat ellipse seen from outside and above: green middle with fine lathe rings, a broad cream road round it, a light brown rim, a dark wooden edge at the front. Lies exactly as in the picture it replaces. Nothing on it. Only this one thing, transparent background, nothing else.",
+   "prompt": "The empty board, a large flat ellipse seen from outside and above: green middle with fine lathe rings, a broad cream road round it, a light brown rim, a dark wooden edge at the front. Lies exactly as in the picture it replaces. Nothing on it. Only this one thing, transparent background, nothing else. The board is a little wider than 1280, its rim may not be cut off.",
    "transparent": true
   },
   {
    "name": "sky-0",
    "file": "assets/sky-0.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "Background: a wide sky over three rows of low hills, all made of flat wooden slats, before dawn, blue grey and apricot. Calm, the middle low in contrast. No sun, no clouds, no houses.",
+   "prompt": "Background: a wide sky over three rows of low hills, all made of flat wooden slats, before dawn, blue grey and apricot. Calm, the middle low in contrast. No sun, no clouds, no houses. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "transparent": false
   },
   {
    "name": "sky-1",
    "file": "assets/sky-1.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "Background: a wide sky over three rows of low hills, all made of flat wooden slats, morning, light blue and pale yellow. Calm, the middle low in contrast. No sun, no clouds, no houses.",
+   "prompt": "Background: a wide sky over three rows of low hills, all made of flat wooden slats, morning, light blue and pale yellow. Calm, the middle low in contrast. No sun, no clouds, no houses. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "ref": "sky-0",
    "refUse": "same",
    "transparent": false
@@ -47,10 +47,10 @@
    "name": "sky-2",
    "file": "assets/sky-2.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "Background: a wide sky over three rows of low hills, all made of flat wooden slats, clear forenoon, blue and light green. Calm, the middle low in contrast. No sun, no clouds, no houses.",
+   "prompt": "Background: a wide sky over three rows of low hills, all made of flat wooden slats, clear forenoon, blue and light green. Calm, the middle low in contrast. No sun, no clouds, no houses. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "ref": "sky-0",
    "refUse": "same",
    "transparent": false
@@ -59,10 +59,10 @@
    "name": "sky-3",
    "file": "assets/sky-3.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "Background: a wide sky over three rows of low hills, all made of flat wooden slats, late afternoon, orange and honey. Calm, the middle low in contrast. No sun, no clouds, no houses.",
+   "prompt": "Background: a wide sky over three rows of low hills, all made of flat wooden slats, late afternoon, orange and honey. Calm, the middle low in contrast. No sun, no clouds, no houses. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "ref": "sky-0",
    "refUse": "same",
    "transparent": false
@@ -71,10 +71,10 @@
    "name": "sky-4",
    "file": "assets/sky-4.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "Background: a wide sky over three rows of low hills, all made of flat wooden slats, first evening, violet and blue. Calm, the middle low in contrast. No sun, no clouds, no houses.",
+   "prompt": "Background: a wide sky over three rows of low hills, all made of flat wooden slats, first evening, violet and blue. Calm, the middle low in contrast. No sun, no clouds, no houses. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "ref": "sky-0",
    "refUse": "same",
    "transparent": false
@@ -83,10 +83,10 @@
    "name": "table",
    "file": "assets/table.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "A light wooden table top from above, four long planks lying across, calm, nothing on it.",
+   "prompt": "A light wooden table top from above, four long planks lying across, calm, nothing on it. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "transparent": false
   },
   {

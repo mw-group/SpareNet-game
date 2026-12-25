@@ -27,7 +27,7 @@ export function day(s: Stage, data: unknown): void {
   const dawn = s.keep(ctx.world.spawn({ x: 0, y: 0, layer: -25, shape: { kind: 'rect', width: 2600, height: 1600, color: '#3b3f86' } })), sun = s.pic('sun', 400, 0, -24), cloud = s.pic('cloud', -300, 292, -23), ring = new Ring(s, d.cells, d.pos, d.lap), nico = new Nico(s), mutt = s.pic('dog-0', 0, 0, 20); mutt.visible = false;
   const light = (): void => { const t = endless ? 0.5 + 0.5 * Math.sin((d.lap % 5) / 1.6) : Math.min(1, (d.lap + 0.2) / vil.laps); dawn.alpha = endless ? 0 : 0.34 * (1 - t); sun.y = 20 + 190 * t; };
   light();
-  s.each((dt) => { cloud.x += dt * 7; if (cloud.x > 760) cloud.x = -760; });
+  s.each((dt) => { cloud.x += dt * 7; if (cloud.x > 960) cloud.x = -960; });
 
   // ── What is counted
   const hearts: Actor[] = [], plate = (x: number, w: number): void => { s.face('tag', x, 322, w, 58, 42); };
@@ -47,7 +47,7 @@ export function day(s: Stage, data: unknown): void {
   const know = (k: string): void => { if (!saved.met.includes(k)) { saved.met.push(k); store(ctx, saved); } };
 
   // ── The two halves of the screen
-  const pads = (['slide', 'jump'] as const).map((k, i) => { const x = i ? 540 : -540, f = s.face(k, x, -296, 170, 96, 42), p = s.pic('i-' + k, x, -293, 43, { w: 76 }); return { all: [f, p], lit: 0, x }; });
+  const pads = (['slide', 'jump'] as const).map((k, i) => { const x = (i ? 1 : -1) * (540 + s.side), f = s.face(k, x, -296, 170, 96, 42), p = s.pic('i-' + k, x, -293, 43, { w: 76 }); return { all: [f, p], lit: 0, x }; });
   s.each((dt) => { for (const p of pads) { p.lit = Math.max(0, p.lit - dt); const k = p.lit > 0 ? 0.92 : 1; for (const a of p.all) a.scaleX = a.scaleY = k; } });
   const showPads = (on: boolean): void => { for (const p of pads) for (const a of p.all) a.visible = on; };
 

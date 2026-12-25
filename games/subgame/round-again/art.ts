@@ -5,7 +5,7 @@ import { both, box, circle, curve, cut, grow, join, line, mix, noise, oval, Pic,
 export const C = { ink: '#4a2c1a', cream: '#fff3d9', wood: '#dfb27a', pale: '#f0d3a4', jump: '#f08a24', slide: '#2f7fc2', roof: '#c93f2c', leaf: '#6f9f4d', moss: '#3f7a63', sun: '#f7c948', milk: '#fdfaf0' };
 /** Files that take the place of a painted picture: name → path under assets/. */
 export const IMAGES: Record<string, string> = {};
-export interface Art { w: number; h: number; k?: number; draw: (s: Pic) => void }
+export interface Art { w: number; h: number; k?: number; draw: (s: Pic) => void; /** How much the picture is carried on beyond its size: at each side, above, below. */ grow?: [number, number, number] }
 
 export const STYLE = {
   ink: C.ink, dim: '#3a2012a8', ring: '#ffffff', digits: false, least: 25, broad: 1.42,
@@ -153,12 +153,12 @@ for (const [k, p] of Object.entries(POSE)) ART['nico-' + k] = { w: 150, h: 160, 
 /** The round seen from outside and above: angle in degrees, distance (1 is the middle of the road), height. y up. */
 export const EYE = { cx: 0, cy: 22, rx: 520, ry: 214, p: 0.2 };
 export function spot(deg: number, r: number, up = 0): { x: number; y: number; s: number } { const a = (deg * Math.PI) / 180, v = Math.sin(a) * r, s = 1 / (1 + EYE.p * v); return { x: EYE.cx + EYE.rx * Math.cos(a) * r * s, y: EYE.cy + EYE.ry * v * s + up * s, s }; }
-ART.disc = { w: 1280, h: 720, k: 1.5, draw: (s) => {
+ART.disc = { w: 1560, h: 720, k: 1.5, draw: (s) => {
   const dirt = rgb('#f3dcb2'), grass = rgb('#a9c37c'), rim = rgb('#d9a566'), dark = rgb('#a06a38'), far = (x: number, y: number): number => { const v = (-y - EYE.cy) / EYE.ry, w = v / (1 - EYE.p * v), q = 1 / (1 + EYE.p * w); return Math.hypot((x - EYE.cx) / EYE.rx / q, w); };
   s.shadow(oval(0, 40, 700, 300), 0, 20, 60, 0.4, '#5a2c10');
   // The edge of the board, straight down
-  s.fill({ d: (x, y) => { let b = 9; for (let i = 0; i <= 3; i++) b = Math.min(b, far(x, y - i * 12)); return (b - 1.2) * 300; }, box: [-640, -360, 640, 360] }, (x, y) => { const n = noise(x * 0.03, y * 0.6) * 0.16 + 0.86, u = 1 - Math.abs(x) / 1100; return [dark[0] * n * u, dark[1] * n * u, dark[2] * n * u]; });
-  s.fill({ d: (x, y) => (far(x, y) - 1.2) * 300, box: [-640, -360, 640, 360] }, (x, y) => {
+  s.fill({ d: (x, y) => { let b = 9; for (let i = 0; i <= 3; i++) b = Math.min(b, far(x, y - i * 12)); return (b - 1.2) * 300; }, box: [-780, -360, 780, 360] }, (x, y) => { const n = noise(x * 0.03, y * 0.6) * 0.16 + 0.86, u = 1 - Math.abs(x) / 1100; return [dark[0] * n * u, dark[1] * n * u, dark[2] * n * u]; });
+  s.fill({ d: (x, y) => (far(x, y) - 1.2) * 300, box: [-780, -360, 780, 360] }, (x, y) => {
     const r = far(x, y), road = r > 0.86 && r < 1.14, c = road ? dirt : r >= 1.14 ? rim : grass, n = noise(x * 0.022 + r * 3, r * 90) * 0.07 + noise(x * 0.4, y * 0.4) * 0.03, turn = Math.sin(r * 130) * 0.018, e = Math.min(Math.abs(r - 0.86), Math.abs(r - 1.14)); let m = 0.95 + n + turn; if (e < 0.012) m *= 0.8; if (r > 1.18) m *= 1.1; if (r < 0.86 && r > 0.8) m *= 0.94;
     return [c[0] * m, c[1] * m, c[2] * m];
   });
@@ -188,3 +188,5 @@ export function plate(kind: string, w: number, h: number): Art {
     wood(s, f, c, { round: press ? 9 : kind === 'sheet' ? 12 : 6, grain: kind === 'sheet' ? 1.8 : 1.1, shine: press ? 0.6 : 0.3 }); if (kind === 'sheet') s.fill(ringed(grow(f, -16), 1.2), '#b9834a', 0.6);
   } };
 }
+// A screen wider or taller than the design sees more: the edge of these goes on as its own mirror image
+for (const n of [0, 1, 2, 3, 4].map((i) => 'sky-' + i).concat('table')) ART[n].grow = [220, 120, 120];
