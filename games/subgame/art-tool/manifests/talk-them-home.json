@@ -1,0 +1,934 @@
+{
+ "game": "talk-them-home",
+ "style": "An old radar screen at night: one green in thin glowing lines on almost black green, #07130f, flat dark green fills, no other shading. The only other colour is a warm amber for candles, lamps, the boat and the harbour. Simple rounded shapes, even line width. Quiet, close, a little funny. No letters, no logo, no border. Original design.",
+ "items": [
+  {
+   "name": "c-.",
+   "file": "assets/c-..png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Chart sign for deep water: one tiny dot. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c-塔",
+   "refUse": "cast"
+  },
+  {
+   "name": "c-~",
+   "file": "assets/c-~.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Chart sign for middling water: two small waves. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c-塔",
+   "refUse": "cast"
+  },
+  {
+   "name": "c--",
+   "file": "assets/c--.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Chart sign for shallow water: a field of fine dots. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c-塔",
+   "refUse": "cast"
+  },
+  {
+   "name": "c-#",
+   "file": "assets/c-#.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Chart sign: a jagged rock. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c-塔",
+   "refUse": "cast"
+  },
+  {
+   "name": "c->",
+   "file": "assets/c->.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Chart sign: three small chevrons pointing right. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c-塔",
+   "refUse": "cast"
+  },
+  {
+   "name": "c-<",
+   "file": "assets/c-<.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Chart sign: three small chevrons pointing left. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c-塔",
+   "refUse": "cast"
+  },
+  {
+   "name": "c-^",
+   "file": "assets/c-^.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Chart sign: three small chevrons pointing up. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c-塔",
+   "refUse": "cast"
+  },
+  {
+   "name": "c-v",
+   "file": "assets/c-v.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Chart sign: three small chevrons pointing down. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c-塔",
+   "refUse": "cast"
+  },
+  {
+   "name": "c-石",
+   "file": "assets/c-石.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Chart sign: a tall stone leaning over. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c-塔",
+   "refUse": "cast"
+  },
+  {
+   "name": "c-塔",
+   "file": "assets/c-塔.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Chart sign: a small lighthouse, its lantern amber. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "c-鸟",
+   "file": "assets/c-鸟.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Chart sign: a low island with three birds. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c-塔",
+   "refUse": "cast"
+  },
+  {
+   "name": "c-屋",
+   "file": "assets/c-屋.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Chart sign: a small house with one amber window. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c-塔",
+   "refUse": "cast"
+  },
+  {
+   "name": "c-钟",
+   "file": "assets/c-钟.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Chart sign: a bell buoy. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c-塔",
+   "refUse": "cast"
+  },
+  {
+   "name": "c-P",
+   "file": "assets/c-P.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Chart sign: a harbour mouth with a light, all amber. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "c-塔",
+   "refUse": "cast"
+  },
+  {
+   "name": "boat",
+   "file": "assets/boat.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small sailing boat, amber. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ghost",
+   "file": "assets/ghost.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Four amber corners marking a square. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "crash",
+   "file": "assets/crash.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A cross, warm orange. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lit",
+   "file": "assets/lit.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A plain glowing green square with soft corners. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "second",
+   "file": "assets/second.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "An amber dot. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "a-n",
+   "file": "assets/a-n.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "An open eye with a small arrow pointing up. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "a-e",
+   "file": "assets/a-e.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "An open eye with a small arrow pointing right. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "a-n",
+   "refUse": "same"
+  },
+  {
+   "name": "a-s",
+   "file": "assets/a-s.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "An open eye with a small arrow pointing down. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "a-n",
+   "refUse": "same"
+  },
+  {
+   "name": "a-w",
+   "file": "assets/a-w.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "An open eye with a small arrow pointing left. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "a-n",
+   "refUse": "same"
+  },
+  {
+   "name": "g-n",
+   "file": "assets/g-n.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A broad filled arrow pointing up. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g-e",
+   "file": "assets/g-e.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A broad filled arrow pointing right. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g-n",
+   "refUse": "same"
+  },
+  {
+   "name": "g-s",
+   "file": "assets/g-s.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A broad filled arrow pointing down. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g-n",
+   "refUse": "same"
+  },
+  {
+   "name": "g-w",
+   "file": "assets/g-w.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A broad filled arrow pointing left. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g-n",
+   "refUse": "same"
+  },
+  {
+   "name": "depth",
+   "file": "assets/depth.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A sounding lead on a line under the water. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bell",
+   "file": "assets/bell.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A bell. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bars",
+   "file": "assets/bars.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Two upright bars, pause. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "back",
+   "file": "assets/back.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A simple arrow to the left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "book",
+   "file": "assets/book.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "An open book. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small padlock, dim. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A tick. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A pointing hand, cream. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "swap",
+   "file": "assets/swap.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Two arrows, one each way. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small brass bell, amber. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "thanks",
+   "file": "assets/thanks.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small parcel with a bow, amber. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "candle",
+   "file": "assets/candle.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A candle. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "flame",
+   "file": "assets/flame.png",
+   "size": [
+    140,
+    180
+   ],
+   "prompt": "A candle flame, amber. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-depth",
+   "file": "assets/f-depth.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Two arrows, one up, one down. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-ew",
+   "file": "assets/f-ew.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Two arrows, one left, one right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-dist",
+   "file": "assets/f-dist.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "Three bars in a row, the last one crossed out. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-like",
+   "file": "assets/f-like.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A speech bubble with three dots. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "horn",
+   "file": "assets/horn.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "A loud-hailer. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lamp",
+   "file": "assets/lamp.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "An oil lamp, lit. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tea",
+   "file": "assets/tea.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "A cup of tea, steaming. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tide",
+   "file": "assets/tide.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "A small table of tides: a sheet with three waves. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mic",
+   "file": "assets/mic.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "A table microphone. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "s-1",
+   "file": "assets/s-1.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "A bottle with a wave inside. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "s-2",
+   "file": "assets/s-2.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Half an oar, broken. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "s-3",
+   "file": "assets/s-3.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "A very round stone. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "s-4",
+   "file": "assets/s-4.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "One key of an accordion. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "s-5",
+   "file": "assets/s-5.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "A compass, a sticker on its east. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "s-6",
+   "file": "assets/s-6.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "A foreign tin. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "s-7",
+   "file": "assets/s-7.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Two paper boats. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "s-8",
+   "file": "assets/s-8.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "The clapper of a bell, amber. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "fog",
+   "file": "assets/fog.png",
+   "size": [
+    660,
+    600
+   ],
+   "prompt": "A soft patch of fog, half transparent. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sweep",
+   "file": "assets/sweep.png",
+   "size": [
+    1240,
+    1240
+   ],
+   "prompt": "The turning beam of a radar screen, a faint wedge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "room",
+   "file": "assets/room.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "An almost black green screen with a faint grid, landscape format. Nothing on it.",
+   "transparent": false
+  },
+  {
+   "name": "front",
+   "file": "assets/front.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A radar screen as a landscape: rings and a turning beam, small jagged rocks, one amber boat near the middle, on the right a black coast with a small radio hut, an amber window and an aerial. The left third is empty. Landscape format.",
+   "transparent": false
+  },
+  {
+   "name": "desk",
+   "file": "assets/desk.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A radio room in the morning, landscape format: a wide window with a pale sun over a calm sea, a desk with an old radio. Nobody there.",
+   "transparent": false
+  },
+  {
+   "name": "chairs",
+   "file": "assets/chairs.png",
+   "size": [
+    1520,
+    920
+   ],
+   "prompt": "Two people in chairs seen from behind, side by side: a young one, and a slightly bigger older one in a knitted sweater. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p-tide",
+   "file": "assets/p-tide.png",
+   "size": [
+    660,
+    660
+   ],
+   "prompt": "Head and shoulders from the front: a young fisherman in a sou’wester and oilskins, mouth open, talking. Friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p-twins",
+   "file": "assets/p-twins.png",
+   "size": [
+    660,
+    660
+   ],
+   "prompt": "Head and shoulders from the front: two curly-haired sixteen-year-old twins side by side, one in a knitted sweater, one in oilskins. Friendly. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-tide",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-wave",
+   "file": "assets/p-wave.png",
+   "size": [
+    660,
+    660
+   ],
+   "prompt": "Head and shoulders from the front: a curly-haired sixteen-year-old in a knitted sweater, talking. Friendly. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-tide",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-small",
+   "file": "assets/p-small.png",
+   "size": [
+    660,
+    660
+   ],
+   "prompt": "Head and shoulders from the front: a curly-haired sixteen-year-old in oilskins, a crooked smile. Friendly. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-tide",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-reef",
+   "file": "assets/p-reef.png",
+   "size": [
+    660,
+    660
+   ],
+   "prompt": "Head and shoulders from the front: a broad old sailor with a peaked cap and a full beard. Friendly. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-tide",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-mate",
+   "file": "assets/p-mate.png",
+   "size": [
+    660,
+    660
+   ],
+   "prompt": "Head and shoulders from the front: a ferry officer with a bun, round glasses and a tie. Friendly. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-tide",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-sail",
+   "file": "assets/p-sail.png",
+   "size": [
+    660,
+    660
+   ],
+   "prompt": "Head and shoulders from the front: a girl with two braids and a scarf. Friendly. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-tide",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-cargo",
+   "file": "assets/p-cargo.png",
+   "size": [
+    660,
+    660
+   ],
+   "prompt": "Head and shoulders from the front: a big sailor with a knitted hat and a moustache. Friendly. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-tide",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-father",
+   "file": "assets/p-father.png",
+   "size": [
+    660,
+    660
+   ],
+   "prompt": "Head and shoulders from the front: a quiet man of fifty with short hair and a small chin beard, knitted sweater. Friendly. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-tide",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-g0",
+   "file": "assets/p-g0.png",
+   "size": [
+    660,
+    660
+   ],
+   "prompt": "Head and shoulders from the front: somebody with a bun, glasses and a scarf. Friendly. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-tide",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-g1",
+   "file": "assets/p-g1.png",
+   "size": [
+    660,
+    660
+   ],
+   "prompt": "Head and shoulders from the front: a bald round man with a moustache and a tie. Friendly. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-tide",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-g2",
+   "file": "assets/p-g2.png",
+   "size": [
+    660,
+    660
+   ],
+   "prompt": "Head and shoulders from the front: somebody with long hair and oilskins. Friendly. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-tide",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-g3",
+   "file": "assets/p-g3.png",
+   "size": [
+    660,
+    660
+   ],
+   "prompt": "Head and shoulders from the front: a young man with a beret. Friendly. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-tide",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-g4",
+   "file": "assets/p-g4.png",
+   "size": [
+    660,
+    660
+   ],
+   "prompt": "Head and shoulders from the front: somebody with curls, glasses and a tie. Friendly. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-tide",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-g5",
+   "file": "assets/p-g5.png",
+   "size": [
+    660,
+    660
+   ],
+   "prompt": "Head and shoulders from the front: an old man with a straw hat and a full beard. Friendly. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-tide",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-g6",
+   "file": "assets/p-g6.png",
+   "size": [
+    660,
+    660
+   ],
+   "prompt": "Head and shoulders from the front: somebody with spiky hair, chin beard and scarf. Friendly. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-tide",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-g7",
+   "file": "assets/p-g7.png",
+   "size": [
+    660,
+    660
+   ],
+   "prompt": "Head and shoulders from the front: somebody with long hair and a straw hat. Friendly. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-tide",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-g8",
+   "file": "assets/p-g8.png",
+   "size": [
+    660,
+    660
+   ],
+   "prompt": "Head and shoulders from the front: a round woman with a headscarf. Friendly. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-tide",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-g9",
+   "file": "assets/p-g9.png",
+   "size": [
+    660,
+    660
+   ],
+   "prompt": "Head and shoulders from the front: a girl with braids and a knitted hat. Friendly. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-tide",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-g10",
+   "file": "assets/p-g10.png",
+   "size": [
+    660,
+    660
+   ],
+   "prompt": "Head and shoulders from the front: a stern woman with a bun and a tie. Friendly. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-tide",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-g11",
+   "file": "assets/p-g11.png",
+   "size": [
+    660,
+    660
+   ],
+   "prompt": "Head and shoulders from the front: a man with a peaked cap, moustache and scarf. Friendly. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-tide",
+   "refUse": "cast"
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "A radar screen as a night landscape: thin green rings and a turning beam over dark water, jagged rocks in green lines, one small amber sailing boat near the middle. On the right a black coast with a small radio hut, an amber window and an aerial sending waves. Thin glowing green lines on almost black."
+  }
+ ]
+}

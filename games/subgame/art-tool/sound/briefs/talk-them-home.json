@@ -1,0 +1,126 @@
+{
+ "title": "Talk Them Home",
+ "game": "A quiet game of questions. Somebody sits in a small radio room at night with a chart; people lost in the fog answer over the radio. Every sentence costs a quarter of an hour, and a storm is coming. A night takes about ten minutes, everything together about five hours.",
+ "player": "Someone who likes a calm voice at night and a puzzle that is made of people.",
+ "mood": "Close and warm inside, wide and uncertain outside. The voices are the main thing; everything else leaves room for them. The missing father is never pointed at, he is only noticed. When a boat is in, everything opens and real waves are heard.",
+ "music": [
+  {
+   "name": "home",
+   "seconds": 80,
+   "what": "Title, log book, shelf. A small warm room before the watch begins. Seamless loop.",
+   "zh": "电台小屋"
+  },
+  {
+   "name": "night",
+   "seconds": 120,
+   "what": "The nights at the radio. Fog, far water, patience; must carry long thinking without pushing, and never cover a voice. Seamless loop.",
+   "zh": "雾夜"
+  },
+  {
+   "name": "end",
+   "seconds": 100,
+   "what": "The morning after the last night. The fog is gone; can be sat through to its end. Seamless loop.",
+   "zh": "早上"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "every button",
+   "what": "A soft switch.",
+   "zh": "按"
+  },
+  {
+   "name": "move",
+   "seconds": 0.05,
+   "often": "choosing a direction, going from button to button",
+   "what": "The faintest tick.",
+   "zh": "换"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.15,
+   "often": "something that cannot be done now",
+   "what": "A short kind no.",
+   "zh": "不行"
+  },
+  {
+   "name": "talk",
+   "seconds": 0.3,
+   "often": "every answer; faster and slower for different people",
+   "what": "A short murmur of somebody far away through a radio, no words. Never tiring.",
+   "zh": "电台里的人声"
+  },
+  {
+   "name": "key",
+   "seconds": 0.15,
+   "often": "every sentence sent, up to forty times a night",
+   "what": "The talk key goes down.",
+   "zh": "按下通话键"
+  },
+  {
+   "name": "dark",
+   "seconds": 0.4,
+   "often": "squares go dark",
+   "what": "Many small lights going out together, soft.",
+   "zh": "格子暗掉"
+  },
+  {
+   "name": "found",
+   "seconds": 0.5,
+   "often": "only one square is left",
+   "what": "Something becomes clear.",
+   "zh": "找到了"
+  },
+  {
+   "name": "row",
+   "seconds": 0.6,
+   "often": "a boat moves",
+   "what": "A hull through calm water, muffled.",
+   "zh": "船在走"
+  },
+  {
+   "name": "scrape",
+   "seconds": 0.4,
+   "often": "the hull touches a rock",
+   "what": "Wood on stone, short and clear, not harsh.",
+   "zh": "擦到礁石"
+  },
+  {
+   "name": "page",
+   "seconds": 0.3,
+   "often": "the log book opens and closes",
+   "what": "One page of thick paper.",
+   "zh": "翻值班本"
+  },
+  {
+   "name": "storm",
+   "seconds": 1.6,
+   "often": "the candle is burnt down",
+   "what": "Wind takes hold of the hut; inside it is safe.",
+   "zh": "风暴来了"
+  },
+  {
+   "name": "home",
+   "seconds": 2,
+   "often": "a boat is in",
+   "what": "Everything opens: the fog goes, real waves, people.",
+   "zh": "进港"
+  },
+  {
+   "name": "won",
+   "seconds": 1.8,
+   "often": "a night is done",
+   "what": "A quiet well done.",
+   "zh": "这一夜好了"
+  },
+  {
+   "name": "bell",
+   "seconds": 0.5,
+   "often": "something is put on the shelf",
+   "what": "One small clean bell.",
+   "zh": "摆上"
+  }
+ ]
+}

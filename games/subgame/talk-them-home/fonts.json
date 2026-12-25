@@ -1,0 +1,63 @@
+{
+ "body": {
+  "from": "dotgothic",
+  "to": "body.ttf",
+  "files": [
+   "words.ts",
+   "radio.ts",
+   "home.ts",
+   "common.ts"
+  ]
+ },
+ "body-ja": {
+  "from": "dotgothic",
+  "to": "body-ja.ttf",
+  "files": [
+   "words.ts",
+   "radio.ts",
+   "home.ts",
+   "common.ts"
+  ]
+ },
+ "body-zh": {
+  "from": "notosanssc",
+  "to": "body-zh.ttf",
+  "files": [
+   "words.ts",
+   "radio.ts",
+   "home.ts",
+   "common.ts"
+  ],
+  "weight": 600
+ },
+ "sign": {
+  "from": "dotgothic",
+  "to": "sign.ttf",
+  "files": [
+   "words.ts",
+   "radio.ts",
+   "home.ts",
+   "common.ts"
+  ]
+ },
+ "sign-ja": {
+  "from": "dotgothic",
+  "to": "sign-ja.ttf",
+  "files": [
+   "words.ts",
+   "radio.ts",
+   "home.ts",
+   "common.ts"
+  ]
+ },
+ "sign-zh": {
+  "from": "zcoolhuangyou",
+  "to": "sign-zh.ttf",
+  "files": [
+   "words.ts",
+   "radio.ts",
+   "home.ts",
+   "common.ts"
+  ]
+ }
+}

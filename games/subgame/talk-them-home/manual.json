@@ -1,0 +1,152 @@
+{
+ "en": {
+  "goal": "Boats are lost in the fog. Find out by radio where they are, and talk them into the harbour before the candle has burnt down.",
+  "steps": [
+   "Every lit square could be the boat. Ask what they see to the north, east, south or west (three squares far), how deep it is, or whether they hear a bell. Squares that don’t fit go dark.",
+   "Tell them where to go: tap an arrow, tap again for further, then the middle. Or draw a line on the chart.",
+   "Every sentence burns a quarter of an hour.",
+   "Some always get one thing wrong. Tap that habit on the left, and the chart is worked out again.",
+   "Too late, or three scrapes: everybody is safe. The next night has the same chart and a longer candle."
+  ],
+  "controls": [
+   {
+    "input": "Tap an eye, the sounding lead or the bell",
+    "does": "Ask"
+   },
+   {
+    "input": "Arrows on the right, then the middle",
+    "does": "Tell them to go"
+   },
+   {
+    "input": "Tap a square",
+    "does": "See what somebody would say from there"
+   },
+   {
+    "input": "Arrow keys and Enter",
+    "does": "Choose and press"
+   },
+   {
+    "input": "1 to 6",
+    "does": "Ask at once"
+   },
+   {
+    "input": "Space",
+    "does": "Say the move"
+   },
+   {
+    "input": "Tab",
+    "does": "Other ship"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick and A choose, X says the move, B back"
+   }
+  ],
+  "tips": [
+   "You don’t have to be sure. The yellow corners show where every possible boat would end; a cross means a rock.",
+   "Moving is asking, too: some of the lit squares would have hit the shore.",
+   "In a swell one square is always one square; two or three may come out one short.",
+   "Stop on a current and it carries you one more square."
+  ]
+ },
+ "ja": {
+  "goal": "霧で船がまよっている。無線できいて居場所をつきとめ、ろうそくが燃えつきるまでに港へ連れて帰る。",
+  "steps": [
+   "光っているますの、どれかが船。東西南北に何が見えるか（三つ先まで）、水の深さ、鐘が聞こえるかを、きく。合わないますは消える。",
+   "進む先をつたえる。矢印をおして、もう一度おすと遠くへ、まん中でつたえる。海図に線を引いてもいい。",
+   "ひとことで、十五分。",
+   "いつも同じことを言いちがえる人がいる。左の「くせ」をおすと、海図がやりなおされる。",
+   "間に合わなくても、三度こすっても、みんな無事。つぎの夜は同じ海図で、ろうそくが長くなる。"
+  ],
+  "controls": [
+   {
+    "input": "目、おもり、鐘をタップ",
+    "does": "きく"
+   },
+   {
+    "input": "右の矢印、それからまん中",
+    "does": "進ませる"
+   },
+   {
+    "input": "ますをタップ",
+    "does": "そこにいたら何と言うかを見る"
+   },
+   {
+    "input": "矢印キーと Enter",
+    "does": "えらぶ、おす"
+   },
+   {
+    "input": "1〜6",
+    "does": "すぐにきく"
+   },
+   {
+    "input": "スペース",
+    "does": "進む先をつたえる"
+   },
+   {
+    "input": "Tab",
+    "does": "もう一そう"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックと A でえらぶ、X でつたえる、B でもどる"
+   }
+  ],
+  "tips": [
+   "はっきりしなくてもいい。黄色いかどは、どのますからでも着く先。ばつは岩。",
+   "進ませるのも、きくのと同じ。陸にぶつかるはずのますが消える。",
+   "うねりの日も、一つならいつも一つ。二つ三つは、一つ足りないことがある。",
+   "潮の上で止まると、もう一つ流される。"
+  ]
+ },
+ "zh": {
+  "goal": "船在雾里迷了路。用电台问出他在哪一格，在蜡烛烧完以前把他带进港。",
+  "steps": [
+   "亮着的格子，每一格都可能是船。问他东南西北看得见什么（三格以内）、水多深、听不听得见钟，对不上的格子就暗掉。",
+   "告诉他往哪走：点方向，再点走得更远，中间那个是说出去。也可以直接在海图上画一条线。",
+   "一句话烧掉一刻钟。",
+   "有的人总说错同一样。点左边的毛病，海图会照改过的重新算。",
+   "来不及，或者擦了三次礁，人都平安。第二夜还是这张海图，蜡烛更长。"
+  ],
+  "controls": [
+   {
+    "input": "点眼睛、测深锤、钟",
+    "does": "问"
+   },
+   {
+    "input": "右边的箭头，再点中间",
+    "does": "叫他走"
+   },
+   {
+    "input": "点一格",
+    "does": "看他在那里会怎么说"
+   },
+   {
+    "input": "方向键加回车",
+    "does": "选和按"
+   },
+   {
+    "input": "1 到 6",
+    "does": "直接问"
+   },
+   {
+    "input": "空格",
+    "does": "把“走”说出去"
+   },
+   {
+    "input": "Tab",
+    "does": "另一条船"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆加 A 选，X 说出去，B 返回"
+   }
+  ],
+  "tips": [
+   "不用弄清楚。黄色的角是每一格走完会到哪里，叉是会撞上礁石。",
+   "叫他走，也等于在问：本来会碰到岸的那些格子就排除了。",
+   "有涌浪时，走一格永远是一格；两三格可能少走一格。",
+   "停在急流上，会被多推一格。"
+  ]
+ }
+}

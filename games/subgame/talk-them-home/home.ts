@@ -1,0 +1,48 @@
+// Between the nights: title, the log book with its fourteen pages, the shelf with the thank-yous, the morning after the last night.
+import type { Ctx } from '../../../engine/api/core';
+import { C } from './art';
+import { FOG, Heap, L, nightOf, Scene } from './common';
+import { NIGHTS, TOOLS, type Tool } from './rules';
+import { hear } from './sounds';
+import { ease } from './stage';
+import { GUESTS, PIECES, TALES, TOOL, WHO, type Word } from './words';
+
+export function title(ctx: Ctx): void {
+  const s = new Scene(ctx, 'home'), { art, kept } = s; s.pic(art.get('front'), 0, 0, L.back, { width: 1660, height: 760 }); const one = !s.word('title').includes('\n'); s.sign(-360, 176, s.word('title'), one ? 96 : 80, C.lit, L.hud, { line: '#06110c', width: 12 }); for (const a of s.tag(-360, -4, s.word('sub'), 27, L.hud, 'board', 640)) void a;
+  const been = kept.best.length || kept.run; s.button({ x: -360, y: -156, w: 380, h: 112, label: s.word(been ? 'goOn' : 'play'), size: 40, kind: 'main', color: C.ink, layer: L.hud, tag: 'start', go: () => ctx.goto(kept.run || !been ? 'radio' : 'book') }); s.lead('start'); s.warm(() => ['room', 'sweep', 'fog', 'p-tide', 'c-~', 'c--', 'c-#', 'lit', 'a-n', 'a-e', 'a-s', 'a-w', 'depth', 'bell', 'flame', 'c-P', 'c-钟', 'c-塔', 'c-石']);
+}
+const head = (s: Scene, w: Word, to: string): void => { const { art, ctx, kept } = s; s.pic(art.get('room'), 0, 0, L.back, { width: 1660, height: 760 }); s.button({ x: -584, y: 306, w: 80, h: 76, icon: art.get('back'), iconSize: 40, layer: L.hud, tag: 'home', go: () => ctx.goto(to) }); s.onBack = () => ctx.goto(to); s.sign(-514, 306, s.word(w), 44, C.lit, L.hud, { align: 'left' }); s.pic(art.get('thanks'), 180, 306, L.hud, { width: 58, height: 58 }); void kept; };
+
+const free = (k: Scene['kept'], i: number): boolean => i === 0 || !!k.best[i - 1];
+export function book(ctx: Ctx): void {
+  const s = new Scene(ctx, 'home'), { art, kept } = s, h = new Heap(); head(s, 'book', 'title'); s.text(220, 306, String(kept.thanks), 40, C.amber, L.hud, { align: 'left' }); s.button({ x: 500, y: 306, w: 250, h: 78, label: s.word('shelf'), size: 31, layer: L.hud, tag: 'shelf', go: () => ctx.goto('shelf') }); if (kept.thanks >= 5 && !kept.tools.length) s.dot(618, 340, 9, C.amber, L.hud + 4);
+  const go = (n: number): void => { if (kept.run?.n !== n) { if (kept.at !== n) kept.late = 0; kept.run = nightOf(s, n); } kept.at = n; s.save(); ctx.goto('radio'); };
+  const show = (i: number): void => {
+    h.clear(); const y = -258; h.add(s.plate('board', 0, y, 1240, 178, L.hud)); const put = (name: string, a: string, b: string): void => { h.add(s.text(-590, y + 48, name, 33, C.amber, L.hud + 1, { align: 'left' })); h.add(s.text(-590, y - 6, a, 25, C.cream, L.hud + 1, { align: 'left' })); h.add(s.text(-590, y - 52, b, 23, C.pale, L.hud + 1, { align: 'left' })); };
+    if (i === FOG) put(s.word('day', kept.fog + 1), s.word('week', Math.floor(kept.fog / 7) + 1), kept.fog >= 7 ? s.word('unknown') : ''); else { if (!free(kept, i)) { put(s.word('night', i + 1), s.word('first'), ''); return; } const p = NIGHTS[i]; put(`${i + 1}  ${s.line(TALES[i].name)}`, p.crew.map((w) => s.line(WHO[w][0]).split(/[,、，]/)[0]).join(s.lang === 'en' ? ' & ' : '、') + '　' + s.word('candle', p.ticks + Math.min(18, (kept.at === i ? kept.late : 0) * 3)), kept.best[i] ? s.word('done', kept.best[i]) + '　' + s.word('bellFor', p.coin) : s.word('bellFor', p.coin)); }
+    h.add(s.button({ x: 494, y: y, w: 220, h: 118, label: s.word(kept.run?.n === i ? 'goOn' : 'start'), size: 34, kind: 'main', color: C.ink, layer: L.hud + 1, tag: 'go', go: () => go(i) }));
+  };
+  TALES.forEach((t, i) => { const x = -546 + (i % 7) * 182, y = 146 - Math.floor(i / 7) * 190, on = free(kept, i), who = NIGHTS[i].crew; s.button({ x: x, y: y, w: 172, h: 178, kind: on ? 'button' : 'soft', layer: L.folk, tag: 'd' + i, go: () => show(i), focus: () => show(i) }); s.sign(x - 62, y + 62, String(i + 1), 28, on ? C.lit : C.dim, L.folk + 2); if (!on) { s.pic(art.get('lock'), x, y, L.folk + 2, { width: 54, height: 54 }); return; } const done = !!kept.best[i]; who.forEach((w, k) => { const a = s.pic(art.get('p-' + w), x + (who.length > 1 ? k * 62 - 31 : 0), y - 18, L.folk + 2 + k, { width: who.length > 1 ? 112 : 136, height: who.length > 1 ? 112 : 136 }); a.alpha = done ? 1 : 0.22; }); if (kept.bells[i]) s.pic(art.get('coin'), x + 60, y + 60, L.folk + 6, { width: 42, height: 42 }); });
+  if (kept.ended) s.button({ x: -70, y: 306, w: 330, h: 78, label: s.word('fog'), size: 28, kind: 'light', layer: L.hud, tag: 'fog', go: () => show(FOG), focus: () => show(FOG) });
+  const next = NIGHTS.findIndex((_, i) => !kept.best[i]); show(kept.run ? kept.run.n : next < 0 ? kept.at : next); s.lead('go'); s.warm(() => ['sweep', 'fog', 'boat', 'ghost', 'crash', ...'nesw'].map((v) => v.length === 1 ? 'g-' + v : v));
+}
+
+export function shelf(ctx: Ctx): void {
+  const s = new Scene(ctx, 'home'), { art, kept } = s, h = new Heap(), all = new Heap(); head(s, 'shelf', 'book'); const purse = s.text(220, 306, String(kept.thanks), 40, C.amber, L.hud, { align: 'left' });
+  const pay = (n: number): boolean => { if (kept.thanks < n) { hear(ctx, 'nope', { volume: 0.4 }); return false; } kept.thanks -= n; purse.setText(String(kept.thanks)); hear(ctx, 'bell', { volume: 0.4 }); return true; };
+  const info = (name: string, text: string, act?: [string, number, () => void]): void => { h.clear(); h.add(s.plate('board', 0, -272, 1240, 150, L.hud)); h.add(s.text(-590, -232, name, 32, C.amber, L.hud + 1, { align: 'left' })); h.add(s.text(-590, -292, s.wrapped(text, 25, 850), 25, C.cream, L.hud + 1, { align: 'left' })); if (act) { const ok = kept.thanks >= act[1]; h.add(s.button({ x: 470, y: -272, w: 270, h: 100, label: `${act[0]}  ${act[1]}`, size: 31, kind: ok ? 'main' : 'soft', color: ok ? C.ink : C.pale, layer: L.hud + 1, tag: 'act', go: act[2] })); } };
+  const tool = (t: Tool, n: number): void => info(s.line(TOOL[t][0]), s.line(TOOL[t][1]), kept.tools.includes(t) ? undefined : [s.word('buy'), n, () => { if (!pay(n)) return; kept.tools.push(t); s.save(); draw(); tool(t, n); s.lead('t-' + t); }]);
+  const piece = (i: number): void => { const [name, text] = PIECES[i], has = kept.pieces.includes(i), day = [1, 2, 3, 6, 9, 11, 12, 13][i]; if (!kept.best[day]) { info('?', s.word('night', day + 1)); return; } info(s.line(name), s.line(text), has ? undefined : [s.word('buy'), 2, () => { if (!pay(2)) return; kept.pieces.push(i); s.save(); draw(); piece(i); s.lead('s-' + i); }]); };
+  const face = (i: number): void => info(kept.faces[i] ? s.line(GUESTS[i]) : '?', s.word('seen', Math.min(3, kept.faces[i] ?? 0)));
+  const draw = (): void => { all.clear(); all.add(s.text(-620, 232, s.word('tools'), 26, C.pale, L.hud, { align: 'left' })); TOOLS.forEach(([t, n], i) => { const big = !kept.ended, x = big ? -540 + (i % 3) * 186 : -560 + i * 128, y = big ? 122 - Math.floor(i / 3) * 184 : 150, has = kept.tools.includes(t); all.add(s.button({ x: x, y: y, w: big ? 176 : 120, h: big ? 174 : 126, icon: art.get(t), iconSize: big ? 130 : 92, kind: has ? 'light' : 'soft', layer: L.hud, tag: 't-' + t, go: () => tool(t, n), focus: () => tool(t, n) })).all[1].alpha = has ? 1 : 0.55; if (!has) all.add(s.text(x + (big ? 60 : 38), y - (big ? 60 : 44), String(n), big ? 32 : 26, C.amber, L.hud + 2)); });
+    all.add(s.text(kept.ended ? -620 : 40, kept.ended ? 50 : 232, s.word('pieces'), 26, C.pale, L.hud, { align: 'left' })); PIECES.forEach((_, i) => { const big = !kept.ended, x = big ? 104 + (i % 4) * 146 : -566 + (i % 4) * 118, y = big ? 134 - Math.floor(i / 4) * 162 : -26 - Math.floor(i / 4) * 116, has = kept.pieces.includes(i); all.add(s.button({ x: x, y: y, w: big ? 136 : 110, h: big ? 152 : 108, icon: art.get(has ? 's-' + (i + 1) : 'lock'), iconSize: has ? 84 : 44, kind: has ? 'button' : 'soft', layer: L.hud, tag: 's-' + i, go: () => piece(i), focus: () => piece(i) })); });
+    if (kept.ended) { all.add(s.text(100, 232, s.word('wall'), 26, C.pale, L.hud, { align: 'left' })); GUESTS.forEach((_, i) => { const x = 160 + (i % 4) * 134, y = 142 - Math.floor(i / 4) * 134, n = kept.faces[i] ?? 0; all.add(s.button({ x: x, y: y, w: 126, h: 126, icon: art.get(n ? 'p-g' + i : 'lock'), iconSize: n ? 110 : 40, kind: 'soft', layer: L.hud, tag: 'f-' + i, go: () => face(i), focus: () => face(i) })).all[1].alpha = n > 2 || !n ? 1 : 0.14 + 0.2 * n; }); } };
+  draw(); const [t, n] = TOOLS.find(([v]) => !kept.tools.includes(v)) ?? TOOLS[0]; tool(t, n); s.lead('t-' + t);
+}
+
+/** Morning. The fog is gone, and the second chair is taken. */
+export async function end(ctx: Ctx): Promise<void> {
+  const s = new Scene(ctx, 'end'), { art, kept } = s; kept.ended = true; s.save(); s.pic(art.get('desk'), 0, 0, L.back, { width: 1660, height: 760 }); const v = s.box(0, 0, 3000, 1600, '#04100b', L.fly), two = s.pic(art.get('chairs'), 90, -170, L.folk, { width: 760, height: 460 }); two.alpha = 0; void s.run(2.6, (k) => { v.alpha = 1 - k; }); await s.wait(2.2); await s.run(2.4, (k) => { two.alpha = ease(k); }); await s.wait(0.8);
+  const a = s.sign(0, 258, s.word('end1'), 40, C.cream, L.hud, { line: '#06110c', width: 9 }); a.alpha = 0; await s.run(1.4, (k) => { a.alpha = k; }); await s.wait(2.4); const b = s.tag(0, -326, s.word('end2'), 27, L.hud, 'board', 1000); b.forEach((x) => { x.alpha = 0; x.x -= 150; }); await s.run(1.4, (k) => b.forEach((x) => { x.alpha = k; })); await s.wait(1.6);
+  s.button({ x: 500, y: -322, w: 250, h: 62, label: s.word('toBook'), size: 26, kind: 'main', color: C.ink, layer: L.hud, tag: 'on', go: () => ctx.goto('book') }); s.lead('on');
+}
