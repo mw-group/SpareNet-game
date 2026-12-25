@@ -1,0 +1,127 @@
+{
+ "title": "Meet You at the Dumplings",
+ "game": "Five stalls at a winter night market. Everybody says where he is going, then everybody decides where he really goes.",
+ "player": "Says a stall, reads the others, chooses in secret, watches everybody walk, eats.",
+ "mood": "Warm light in cold air, low talk of many people, small surprises, laughter. Friendly teasing, never loud.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 60,
+   "what": "Title: a snowy evening, looking forward to food and people. Loops, must join without a seam.",
+   "zh": "标题"
+  },
+  {
+   "name": "map",
+   "seconds": 50,
+   "what": "Between the evenings, swapping, the neighbours: calm. Loops, must join without a seam.",
+   "zh": "夜晚之间"
+  },
+  {
+   "name": "end",
+   "seconds": 60,
+   "what": "The end: everybody at one table. Loops, must join without a seam.",
+   "zh": "结尾"
+  },
+  {
+   "name": "market",
+   "seconds": 20,
+   "what": "Background while playing: a night market in winter, low voices, pans, steps in snow far away. No words to understand. Loops, must join without a seam.",
+   "zh": "夜市的声音"
+  }
+ ],
+ "effects": [
+  {
+   "name": "hm",
+   "seconds": 0.35,
+   "often": "several times a round",
+   "what": "One person says a short hm, no word. Must bear being played higher and lower: every neighbour has his own height.",
+   "zh": "各人“嗯”一声"
+  },
+  {
+   "name": "step",
+   "seconds": 0.2,
+   "often": "several times a round",
+   "what": "A step on trampled snow.",
+   "count": 3,
+   "zh": "脚步"
+  },
+  {
+   "name": "bowls",
+   "seconds": 0.4,
+   "often": "every round",
+   "what": "Bowls are put down in a row.",
+   "zh": "摆碗"
+  },
+  {
+   "name": "slurp",
+   "seconds": 0.6,
+   "often": "every round",
+   "what": "Somebody sips soup, content.",
+   "zh": "喝汤"
+  },
+  {
+   "name": "boil",
+   "seconds": 1,
+   "often": "every few rounds",
+   "what": "The clay pot boils, the lid lifts.",
+   "zh": "砂锅开火"
+  },
+  {
+   "name": "laugh",
+   "seconds": 0.5,
+   "often": "every round",
+   "what": "Two or three people laugh, warm.",
+   "count": 2,
+   "zh": "一起笑"
+  },
+  {
+   "name": "aww",
+   "seconds": 0.7,
+   "often": "every few rounds",
+   "what": "Some people are disappointed, half in fun.",
+   "zh": "两个人抢一只红薯"
+  },
+  {
+   "name": "paper",
+   "seconds": 0.4,
+   "often": "every minute",
+   "what": "A page of a notebook is turned.",
+   "zh": "翻本子"
+  },
+  {
+   "name": "right",
+   "seconds": 0.4,
+   "often": "every few rounds",
+   "what": "Guessed right: short and light.",
+   "zh": "猜中"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.4,
+   "often": "every few minutes",
+   "what": "Bowls are swapped for a thing.",
+   "zh": "换东西"
+  },
+  {
+   "name": "win",
+   "seconds": 1.2,
+   "often": "every evening",
+   "what": "The evening was enough: full and happy.",
+   "zh": "吃饱了"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A button is pressed.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "seldom",
+   "what": "Not possible.",
+   "zh": "不行"
+  }
+ ]
+}

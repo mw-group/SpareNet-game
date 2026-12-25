@@ -1,0 +1,107 @@
+{
+ "en": {
+  "goal": "Five stalls at a winter market. First everybody says where he is going, then everybody decides where he really goes. Whoever guesses the others eats best. Eight rounds make one evening.",
+  "steps": [
+   "The number at a stall is what it has this round. Dumplings, noodles and sweet soup are shared by all who come.",
+   "The pot cooks only for three people or more, and then everybody gets the whole number. The sweet potato is for one alone: if two come, nobody gets anything.",
+   "Tap a stall to say it. Then look at what the others said and tap the stall where you really go.",
+   "If you go where you said, you get 2 more. The same stall twice in a row gives only half.",
+   "Eat as much as stands behind the stroke at the top. If it is not enough, the same neighbours come again."
+  ],
+  "controls": [
+   {
+    "input": "Tap a stall; arrows and Enter, or 1 to 5 and Enter; pad stick and A",
+    "does": "Say it, then go"
+   },
+   {
+    "input": "Tap a face; B or Tab; left and right; pad X",
+    "does": "What a neighbour said and did, and guess where they go"
+   },
+   {
+    "input": "Several people, one device: the device is passed on, each picks in secret",
+    "does": "Two to six people"
+   },
+   {
+    "input": "Esc; pad Start",
+    "does": "Pause"
+   }
+  ],
+  "tips": [
+   "Every neighbour has one habit and never changes it.",
+   "Four neighbours listen. Your words send them elsewhere.",
+   "If you say “the pot”, Lingzi comes along.",
+   "People who have just had dumplings rarely come back at once.",
+   "Nobody at the sweet potato? Look who has not said the truth yet."
+  ]
+ },
+ "ja": {
+  "goal": "冬の夜市に屋台が五つ。まず、みんなが行き先を言う。それから、本当の行き先を決める。人の行き先を読めた人が、一番食べられる。一晩は八回。",
+  "steps": [
+   "屋台の数字が、その回にある杯数。餃子、麺、お汁粉は、来た人で山分け。",
+   "寄せ鍋は三人以上で火が入り、ひとりずつ数字のぶんだけもらえる。焼き芋はひとり分で、ふたり来たらだれももらえない。",
+   "屋台をタップして行き先を言う。みんなの言葉を見てから、本当に行く屋台をタップする。",
+   "言ったとおりに行けば＋2。同じ屋台につづけて行くと半分。",
+   "上の数字の右側まで食べれば満腹。足りなければ、同じ顔ぶれでもう一晩。"
+  ],
+  "controls": [
+   {
+    "input": "屋台をタップ。矢印とEnter、または1〜5とEnter。スティックとA",
+    "does": "言う、そして行く"
+   },
+   {
+    "input": "顔をタップ。BかTab、左右。パッドのX",
+    "does": "その人の言ったことと、したことを見る。行き先を当てる"
+   },
+   {
+    "input": "一台をまわして、ひとりずつこっそり選ぶ",
+    "does": "二人から六人で遊ぶ"
+   },
+   {
+    "input": "Esc、パッドのStart",
+    "does": "ひと休み"
+   }
+  ],
+  "tips": [
+   "ご近所さんのくせは、ひとりにひとつ。変わらない。",
+   "四人は人の話を聞く。あなたの言葉で行き先が変わる。",
+   "「鍋」と言えば、鈴ちゃんが来る。",
+   "餃子を食べたばかりの人は、すぐには戻らない。",
+   "焼き芋にだれも来ない？ まだ本当のことを言っていない人をさがそう。"
+  ]
+ },
+ "zh": {
+  "goal": "冬天的夜市，五个摊子。大家先说去哪儿，再各自决定真去哪儿。猜得准别人的，吃得最饱。一晚八轮。",
+  "steps": [
+   "摊子上的数字是这一轮有几份。饺子、面、糖水，去的人平分。",
+   "砂锅要三个人以上才开火，开了人人都有这么多。红薯只给一个人，来两个人谁也没有。",
+   "点一个摊子，说出口。看过大家说的，再点真的要去的摊子。",
+   "说到做到多 2 份。同一个摊连着去，只给一半。",
+   "吃够上面斜线后头那个数就饱了。不够就再来一晚，街坊还是那几位。"
+  ],
+  "controls": [
+   {
+    "input": "点摊子；方向键加回车，或 1 到 5 加回车；手柄摇杆加 A",
+    "does": "说一声，再真的去"
+   },
+   {
+    "input": "点头像；B 或 Tab，左右键；手柄 X",
+    "does": "看这位说过什么、去了哪儿，猜他这回去哪儿"
+   },
+   {
+    "input": "几个人传一台设备，轮流悄悄选",
+    "does": "二到六个人一起玩"
+   },
+   {
+    "input": "Esc；手柄 Start",
+    "does": "歇一下"
+   }
+  ],
+  "tips": [
+   "每位街坊只有一个毛病，从头到尾不变。",
+   "有四位会听话，你一句话就能把他支走。",
+   "说一句“砂锅”，铃子就会来。",
+   "刚吃过饺子的人，多半不会马上再来。",
+   "红薯没人去？先看看谁还没说过真话。"
+  ]
+ }
+}

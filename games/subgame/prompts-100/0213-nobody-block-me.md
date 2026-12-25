@@ -5,7 +5,7 @@
   "id": "nobody-block-me",
   "title": { "en": "Can Everyone Be Seen?", "ja": "集合写真、見えてますか", "zh": "合影，别挡我" },
   "category": "party",
-  "tags": ["multi", "online", "cartoon", "2d", "min-3", "touch", "keyboard", "gamepad", "funny"],
+  "tags": ["multi", "cartoon", "2d", "min-3", "touch", "keyboard", "gamepad", "funny"],
   "orientation": "landscape",
   "players": 6,
   "scope": "medium",
