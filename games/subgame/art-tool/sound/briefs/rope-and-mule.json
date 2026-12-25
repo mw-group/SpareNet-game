@@ -1,0 +1,365 @@
+{
+  "title": "Rope and Mule",
+  "zh": "一根绳一头骡",
+  "game": "A child and a stubborn mule, tied to both ends of one rope, trip, wrap and swing beasts of stone and mend sixteen bridges.",
+  "player": "Anybody from eight up, alone or two at one screen, one valley takes three to four minutes.",
+  "mood": "High, clear air, dry humour. The rope is the voice of the game: it scrapes when it is slack and rings when it is tight. One must hear without looking whether it holds. When a bridge is mended everything grows quiet for a moment.",
+  "music": [
+    {
+      "name": "path",
+      "seconds": 40,
+      "what": "A walking song at the pace of hoofs. No seam.",
+      "zh": "路上"
+    },
+    {
+      "name": "big",
+      "seconds": 30,
+      "what": "The great ones: the same song, lower and faster. No seam.",
+      "zh": "大石兽"
+    },
+    {
+      "name": "hut",
+      "seconds": 28,
+      "what": "Title, mountain, straw hut: a few slow notes, wind, now and then a far bell. No seam.",
+      "zh": "地图和草棚"
+    }
+  ],
+  "effects": [
+    {
+      "name": "tap",
+      "seconds": 0.2,
+      "often": "on every button",
+      "what": "A small knock on wood.",
+      "zh": "按钮"
+    },
+    {
+      "name": "move",
+      "seconds": 0.1,
+      "often": "many times in a row",
+      "what": "The mark moves on.",
+      "zh": "换一样"
+    },
+    {
+      "name": "no",
+      "seconds": 0.3,
+      "often": "now and then",
+      "what": "Not possible. Kind.",
+      "zh": "不行"
+    },
+    {
+      "name": "step",
+      "seconds": 0.1,
+      "often": "all the time, very soft",
+      "what": "A step of the child.",
+      "zh": "孩子脚步"
+    },
+    {
+      "name": "hoof",
+      "seconds": 0.1,
+      "often": "all the time, very soft",
+      "what": "A hoof.",
+      "zh": "骡子脚步"
+    },
+    {
+      "name": "taut",
+      "seconds": 0.8,
+      "often": "very often",
+      "what": "The rope snaps tight. It should wake one up.",
+      "zh": "绳子绷直"
+    },
+    {
+      "name": "slack",
+      "seconds": 0.2,
+      "often": "very often",
+      "what": "The rope falls slack and scrapes.",
+      "zh": "绳子松了"
+    },
+    {
+      "name": "trip",
+      "seconds": 0.7,
+      "often": "very often",
+      "what": "Something runs into the rope and falls.",
+      "zh": "绊倒"
+    },
+    {
+      "name": "turn",
+      "seconds": 0.35,
+      "often": "very often",
+      "what": "One circle more.",
+      "zh": "缠一圈"
+    },
+    {
+      "name": "swing",
+      "seconds": 0.9,
+      "often": "often",
+      "what": "A bound beast flies in a curve and lands on others.",
+      "zh": "甩出去"
+    },
+    {
+      "name": "sling",
+      "seconds": 1,
+      "often": "often",
+      "what": "The held rope lets go like a sling.",
+      "zh": "弹弓"
+    },
+    {
+      "name": "hang",
+      "seconds": 0.8,
+      "often": "often",
+      "what": "It is lifted off the ground.",
+      "zh": "吊起来"
+    },
+    {
+      "name": "sweep",
+      "seconds": 0.35,
+      "often": "very often",
+      "what": "The rope brushes over someone.",
+      "zh": "扫过"
+    },
+    {
+      "name": "jerk",
+      "seconds": 0.4,
+      "often": "often",
+      "what": "A short hard pull.",
+      "zh": "猛拉"
+    },
+    {
+      "name": "kick",
+      "seconds": 0.45,
+      "often": "often",
+      "what": "The mule kicks.",
+      "zh": "尥蹶子"
+    },
+    {
+      "name": "post",
+      "seconds": 0.8,
+      "often": "often",
+      "what": "Someone runs into a wooden post.",
+      "zh": "撞桩"
+    },
+    {
+      "name": "yield",
+      "seconds": 1,
+      "often": "very often",
+      "what": "It gives in and lies down.",
+      "zh": "服了"
+    },
+    {
+      "name": "fall",
+      "seconds": 0.8,
+      "often": "often",
+      "what": "Stone falls to pieces.",
+      "zh": "散成石块"
+    },
+    {
+      "name": "ouch",
+      "seconds": 0.35,
+      "often": "often",
+      "what": "One of the two is pushed.",
+      "zh": "挨了一下"
+    },
+    {
+      "name": "down",
+      "seconds": 0.9,
+      "often": "now and then",
+      "what": "One of the two sits down.",
+      "zh": "倒下"
+    },
+    {
+      "name": "up",
+      "seconds": 0.8,
+      "often": "now and then",
+      "what": "And is pulled up again.",
+      "zh": "拉起来"
+    },
+    {
+      "name": "pull",
+      "seconds": 0.35,
+      "often": "very often",
+      "what": "Two metres of rope are pulled in.",
+      "zh": "拉绳"
+    },
+    {
+      "name": "miss",
+      "seconds": 0.16,
+      "often": "often",
+      "what": "Pulled on nothing.",
+      "zh": "拉空"
+    },
+    {
+      "name": "loop",
+      "seconds": 0.4,
+      "often": "often",
+      "what": "A noose flies and catches.",
+      "zh": "套住"
+    },
+    {
+      "name": "dig",
+      "seconds": 0.25,
+      "often": "very often",
+      "what": "Heels dig in.",
+      "zh": "站桩"
+    },
+    {
+      "name": "stay",
+      "seconds": 0.3,
+      "often": "very often",
+      "what": "Stand. Two knocks.",
+      "zh": "站住"
+    },
+    {
+      "name": "come",
+      "seconds": 0.6,
+      "often": "very often",
+      "what": "A whistle.",
+      "zh": "跟来"
+    },
+    {
+      "name": "balk",
+      "seconds": 0.6,
+      "often": "now and then",
+      "what": "The mule does not want to. A little funny every time.",
+      "zh": "骡子不肯"
+    },
+    {
+      "name": "wind",
+      "seconds": 0.2,
+      "often": "very often",
+      "what": "Something is about to charge.",
+      "zh": "要冲了"
+    },
+    {
+      "name": "slam",
+      "seconds": 1.1,
+      "often": "often",
+      "what": "A heavy one strikes the ground.",
+      "zh": "砸地"
+    },
+    {
+      "name": "hop",
+      "seconds": 0.2,
+      "often": "often",
+      "what": "A goat jumps.",
+      "zh": "跳"
+    },
+    {
+      "name": "rumble",
+      "seconds": 1.8,
+      "often": "now and then",
+      "what": "The mountain rumbles far above.",
+      "zh": "山响"
+    },
+    {
+      "name": "snow",
+      "seconds": 2.4,
+      "often": "now and then",
+      "what": "A wave of snow comes past.",
+      "zh": "雪浪"
+    },
+    {
+      "name": "gust",
+      "seconds": 1.6,
+      "often": "now and then",
+      "what": "A gust.",
+      "zh": "大风"
+    },
+    {
+      "name": "lamp",
+      "seconds": 1,
+      "often": "often",
+      "what": "A lamp is lit.",
+      "zh": "点灯"
+    },
+    {
+      "name": "tug",
+      "seconds": 0.4,
+      "often": "often",
+      "what": "A strong pull that counts.",
+      "zh": "一起拉"
+    },
+    {
+      "name": "open",
+      "seconds": 1,
+      "often": "several times a valley",
+      "what": "The way is open.",
+      "zh": "路通了"
+    },
+    {
+      "name": "bridge",
+      "seconds": 2.4,
+      "often": "once a valley",
+      "what": "Planks fall into place one after the other, then bells.",
+      "zh": "接桥"
+    },
+    {
+      "name": "leap",
+      "seconds": 0.6,
+      "often": "often",
+      "what": "A swing over a gap.",
+      "zh": "荡过去"
+    },
+    {
+      "name": "slip",
+      "seconds": 0.4,
+      "often": "often",
+      "what": "Sliding on ice or steep ground.",
+      "zh": "打滑"
+    },
+    {
+      "name": "end",
+      "seconds": 0.8,
+      "often": "forty-eight times in all",
+      "what": "A piece of old rope found.",
+      "zh": "旧绳头"
+    },
+    {
+      "name": "untied",
+      "seconds": 1.6,
+      "often": "once",
+      "what": "The old rope falls off the mountain.",
+      "zh": "解开"
+    },
+    {
+      "name": "coin",
+      "seconds": 0.2,
+      "often": "very often",
+      "what": "Hay money.",
+      "zh": "草料钱"
+    },
+    {
+      "name": "bell",
+      "seconds": 0.9,
+      "often": "very often",
+      "what": "A mule bell is hung on.",
+      "zh": "系铃"
+    },
+    {
+      "name": "page",
+      "seconds": 0.24,
+      "often": "now and then",
+      "what": "On to the next line.",
+      "zh": "翻页"
+    },
+    {
+      "name": "done",
+      "seconds": 2.6,
+      "often": "after a valley",
+      "what": "The bridge holds.",
+      "zh": "过关"
+    },
+    {
+      "name": "fail",
+      "seconds": 2,
+      "often": "now and then",
+      "what": "Back at the last bridge. More wry than sad.",
+      "zh": "退回去"
+    },
+    {
+      "name": "final",
+      "seconds": 6.4,
+      "often": "once",
+      "what": "The rope is let go.",
+      "zh": "结局"
+    }
+  ]
+}

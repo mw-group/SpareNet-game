@@ -1,0 +1,167 @@
+{
+  "en": {
+    "goal": "You are at one end of a rope, a mule at the other. Tight, the rope trips, winds up and throws beasts of stone. Mend sixteen bridges.",
+    "steps": [
+      "Walk until the rope is tight. Only a tight rope, bright red, does anything.",
+      "Let a charging beast run into it. When it lies down, run round it: the number above it says how many circles it still wants.",
+      "After two circles, pull and it flies into the others.",
+      "Tell the mule to stay and it is a post you can work round. Call again and it follows.",
+      "Every valley has one place that needs the rope for something else. With hay money you make rope and mule stronger."
+    ],
+    "controls": [
+      {
+        "input": "Drag on the left",
+        "does": "Walk"
+      },
+      {
+        "input": "The boot, held",
+        "does": "Dig in: nobody can pull you away"
+      },
+      {
+        "input": "The mule",
+        "does": "Stay, or come along"
+      },
+      {
+        "input": "The rope",
+        "does": "Pull; near a stone, a log or something that flies it throws a loop"
+      },
+      {
+        "input": "W, A, S, D or arrow keys",
+        "does": "Walk"
+      },
+      {
+        "input": "J, K, L",
+        "does": "Dig in, call the mule, pull"
+      },
+      {
+        "input": "Two at one keyboard",
+        "does": "W A S D with F and G; arrow keys with , . and /"
+      },
+      {
+        "input": "Gamepad stick, B, X, A, Start",
+        "does": "Dig in, call, pull, break; a second gamepad is the mule"
+      },
+      {
+        "input": "Esc or P",
+        "does": "A short break"
+      }
+    ],
+    "tips": [
+      "The weaker a beast is, the fewer circles it wants.",
+      "Lay the rope round a post, dig in, wait until something leans on it, and let go.",
+      "A short rope is tight sooner. You can choose the length before each valley.",
+      "If one goes down, the other pulls three times.",
+      "What gave in and got a bell can help you high up."
+    ]
+  },
+  "ja": {
+    "goal": "綱の片ほうにきみ、もう片ほうにラバ。ぴんとした綱で石の獣を転ばせ、巻いて、投げよう。橋を十六かけなおす旅。",
+    "steps": [
+      "綱がぴんとするまで歩く。あざやかな赤の時だけ、綱は役に立つ。",
+      "突っこんでくる獣を綱で転ばせ、まわりを回る。頭の数字が、あと何回りかを教えてくれる。",
+      "二回り巻いたら引いて、ほかの相手へ投げる。",
+      "ラバに「とまれ」と言えば杭のかわりになる。もう一度呼べばついてくる。",
+      "どの谷にも、綱を別のことに使う場所がひとつ。草代で綱とラバを強くしよう。"
+    ],
+    "controls": [
+      {
+        "input": "左側をなぞる",
+        "does": "歩く"
+      },
+      {
+        "input": "靴のボタンを押しつづける",
+        "does": "ふんばる。だれにも引かれない"
+      },
+      {
+        "input": "ラバのボタン",
+        "does": "とまれ・おいで"
+      },
+      {
+        "input": "綱のボタン",
+        "does": "引く。石や丸太、飛ぶ相手の近くでは輪を投げる"
+      },
+      {
+        "input": "W・A・S・D、矢印キー",
+        "does": "歩く"
+      },
+      {
+        "input": "J、K、L",
+        "does": "ふんばる、ラバを呼ぶ、引く"
+      },
+      {
+        "input": "一つのキーボードでふたり",
+        "does": "W A S D と F・G、矢印キーと , . /"
+      },
+      {
+        "input": "ゲームパッドのスティック、B・X・A・Start",
+        "does": "ふんばる、呼ぶ、引く、休む。二つ目はラバ"
+      },
+      {
+        "input": "Esc、P",
+        "does": "ひと休み"
+      }
+    ],
+    "tips": [
+      "弱った獣ほど、少ない回数で降参する。",
+      "杭に綱をかけてふんばり、相手が寄りかかったら放す。",
+      "短い綱は早くぴんとする。長さは谷に入る前に選べる。",
+      "ひとりが倒れたら、もうひとりが三回引く。",
+      "鈴をつけた獣は、山の上で助けに来てくれる。"
+    ]
+  },
+  "zh": {
+    "goal": "绳子一头是你，一头是骡子。绷直的绳子能把石兽绊倒、缠住、甩出去。一路把十六座桥接回来。",
+    "steps": [
+      "走到绳子绷直为止。只有绷直了、变成鲜红色，绳子才管用。",
+      "让冲过来的石兽撞上绳子，趁它倒下绕着跑。头上的数字就是还差几圈。",
+      "缠了两圈再拉绳，能把它甩到别的身上。",
+      "叫骡站住，它就是一根桩，你绕着它使劲；再叫一声，它就跟来。",
+      "每段山谷都有一处要拿绳子做别的事。草料钱用来把绳子和骡子养得更结实。"
+    ],
+    "controls": [
+      {
+        "input": "在左边拖动",
+        "does": "走路"
+      },
+      {
+        "input": "按住靴子",
+        "does": "站桩，谁也拉不动"
+      },
+      {
+        "input": "骡子按钮",
+        "does": "站住、跟来"
+      },
+      {
+        "input": "绳子按钮",
+        "does": "拉绳；旁边有石头、倒木或飞着的，就抛出绳圈"
+      },
+      {
+        "input": "W、A、S、D 或方向键",
+        "does": "走路"
+      },
+      {
+        "input": "J、K、L",
+        "does": "站桩、叫骡、拉绳"
+      },
+      {
+        "input": "两人同用键盘",
+        "does": "W A S D 加 F、G，方向键加 , . /"
+      },
+      {
+        "input": "手柄摇杆、B、X、A、Start",
+        "does": "站桩、叫骡、拉绳、歇一会儿；第二个手柄当骡子"
+      },
+      {
+        "input": "Esc、P",
+        "does": "歇一会儿"
+      }
+    ],
+    "tips": [
+      "石兽命越少，要的圈数越少。",
+      "绳子绕过木桩，站桩绷住，等它压上来再松手。",
+      "绳子放短更容易绷直，出发前可以选长短。",
+      "一头倒下，另一头拉三次绳就能救起来。",
+      "系过铃铛的石兽，到了高处会来帮忙。"
+    ]
+  }
+}

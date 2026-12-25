@@ -1,0 +1,1170 @@
+{
+  "style": "Style: a layered mountain print in a few flat blocks of colour, no outlines, every shape with one darker shaded side and a little grain where the ink was thin; everything further off is paler and bluer. Ink blue #1d3043, snow #f5f8f6, mist #cddbe0, rock #7d97a8, slate #3d586e, mustard #e6a93c for the coat. Bright red #d93a2b belongs to the rope alone. Friendly round shapes, no blood. No text, no letters, no numbers, no logo, no signature.",
+  "items": [
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "First light over snowy mountains, ridge behind ridge with mist between them. On two ledges with nothing between them a child in a mustard-yellow quilted coat with hood on the left leans back and pulls, and a pale grey mule with a blue blanket on the right leans the other way, ears laid back. Between them one tight bright red rope. Far off a small hanging bridge with lamps."
+    },
+    {
+      "name": "child-stand",
+      "file": "assets/img/child-stand.png",
+      "size": [
+        110,
+        140
+      ],
+      "transparent": true,
+      "prompt": "A child in a mustard-yellow quilted coat with hood, cream scarf, brown pack on the back, standing, both hands on the rope at the belly, turned to the right. No rope in the picture."
+    },
+    {
+      "name": "child-step",
+      "file": "assets/img/child-step.png",
+      "size": [
+        110,
+        140
+      ],
+      "transparent": true,
+      "ref": "child-stand",
+      "refUse": "same",
+      "prompt": "A child in a mustard-yellow quilted coat with hood, cream scarf, brown pack on the back, taking a step, turned to the right. No rope in the picture."
+    },
+    {
+      "name": "child-dig",
+      "file": "assets/img/child-dig.png",
+      "size": [
+        110,
+        140
+      ],
+      "transparent": true,
+      "ref": "child-stand",
+      "refUse": "same",
+      "prompt": "A child in a mustard-yellow quilted coat with hood, cream scarf, brown pack on the back, standing with feet wide apart, knees bent, heels dug in, turned to the right. No rope in the picture."
+    },
+    {
+      "name": "child-pull",
+      "file": "assets/img/child-pull.png",
+      "size": [
+        110,
+        140
+      ],
+      "transparent": true,
+      "ref": "child-stand",
+      "refUse": "same",
+      "prompt": "A child in a mustard-yellow quilted coat with hood, cream scarf, brown pack on the back, leaning back and pulling with both hands, mouth pressed together, turned to the right. No rope in the picture."
+    },
+    {
+      "name": "child-down",
+      "file": "assets/img/child-down.png",
+      "size": [
+        110,
+        140
+      ],
+      "transparent": true,
+      "ref": "child-stand",
+      "refUse": "same",
+      "prompt": "A child in a mustard-yellow quilted coat with hood, cream scarf, brown pack on the back, sitting on the ground, tired, legs forward, turned to the right. No rope in the picture."
+    },
+    {
+      "name": "mule-stand",
+      "file": "assets/img/mule-stand.png",
+      "size": [
+        190,
+        160
+      ],
+      "transparent": true,
+      "prompt": "A pale grey mule with a dark mane, blue blanket and two brown bundles, standing, ears up, turned to the right. No rope in the picture."
+    },
+    {
+      "name": "mule-step",
+      "file": "assets/img/mule-step.png",
+      "size": [
+        190,
+        160
+      ],
+      "transparent": true,
+      "ref": "mule-stand",
+      "refUse": "same",
+      "prompt": "A pale grey mule with a dark mane, blue blanket and two brown bundles, walking, turned to the right. No rope in the picture."
+    },
+    {
+      "name": "mule-dig",
+      "file": "assets/img/mule-dig.png",
+      "size": [
+        190,
+        160
+      ],
+      "transparent": true,
+      "ref": "mule-stand",
+      "refUse": "same",
+      "prompt": "A pale grey mule with a dark mane, blue blanket and two brown bundles, standing with legs apart, firmly planted, turned to the right. No rope in the picture."
+    },
+    {
+      "name": "mule-balk",
+      "file": "assets/img/mule-balk.png",
+      "size": [
+        190,
+        160
+      ],
+      "transparent": true,
+      "ref": "mule-stand",
+      "refUse": "same",
+      "prompt": "A pale grey mule with a dark mane, blue blanket and two brown bundles, leaning back, ears laid flat, angry little brow, turned to the right. No rope in the picture."
+    },
+    {
+      "name": "mule-down",
+      "file": "assets/img/mule-down.png",
+      "size": [
+        190,
+        160
+      ],
+      "transparent": true,
+      "ref": "mule-stand",
+      "refUse": "same",
+      "prompt": "A pale grey mule with a dark mane, blue blanket and two brown bundles, lying on its belly, eyes closed, turned to the right. No rope in the picture."
+    },
+    {
+      "name": "hopper",
+      "file": "assets/img/hopper.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Seen from the side: a grasshopper of stone with long legs, a little snow on top, turned to the right, not frightening."
+    },
+    {
+      "name": "hopper-up",
+      "file": "assets/img/hopper-up.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "ref": "hopper",
+      "refUse": "same",
+      "prompt": "The same animal just before it strikes: head lowered or body raised."
+    },
+    {
+      "name": "ram",
+      "file": "assets/img/ram.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Seen from the side: a small ram of stone with curled horns, a little snow on top, turned to the right, not frightening."
+    },
+    {
+      "name": "ram-up",
+      "file": "assets/img/ram-up.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "ref": "ram",
+      "refUse": "same",
+      "prompt": "The same animal just before it strikes: head lowered or body raised."
+    },
+    {
+      "name": "mole",
+      "file": "assets/img/mole.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Seen from the side: a mole of stone that looks out of a heap of earth, large pale claws, a little snow on top, turned to the right, not frightening."
+    },
+    {
+      "name": "mole-up",
+      "file": "assets/img/mole-up.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "ref": "mole",
+      "refUse": "same",
+      "prompt": "The same animal just before it strikes: head lowered or body raised."
+    },
+    {
+      "name": "kite",
+      "file": "assets/img/kite.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Seen from the side: a kite, a bird of pale slate, wings spread, a little snow on top, turned to the right, not frightening."
+    },
+    {
+      "name": "kite-up",
+      "file": "assets/img/kite-up.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "ref": "kite",
+      "refUse": "same",
+      "prompt": "The same animal just before it strikes: head lowered or body raised."
+    },
+    {
+      "name": "goat",
+      "file": "assets/img/goat.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Seen from the side: a mountain goat of pale stone with long horns and a beard, a little snow on top, turned to the right, not frightening."
+    },
+    {
+      "name": "goat-up",
+      "file": "assets/img/goat-up.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "ref": "goat",
+      "refUse": "same",
+      "prompt": "The same animal just before it strikes: head lowered or body raised."
+    },
+    {
+      "name": "roller",
+      "file": "assets/img/roller.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Seen from the side: a round boulder with a face, a little snow on top, turned to the right, not frightening."
+    },
+    {
+      "name": "roller-up",
+      "file": "assets/img/roller-up.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "ref": "roller",
+      "refUse": "same",
+      "prompt": "The same animal just before it strikes: head lowered or body raised."
+    },
+    {
+      "name": "snake",
+      "file": "assets/img/snake.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Seen from the side: a snake of stone segments, head raised, a little snow on top, turned to the right, not frightening."
+    },
+    {
+      "name": "snake-up",
+      "file": "assets/img/snake-up.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "ref": "snake",
+      "refUse": "same",
+      "prompt": "The same animal just before it strikes: head lowered or body raised."
+    },
+    {
+      "name": "slab",
+      "file": "assets/img/slab.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Seen from the side: an upright stone slab with short legs and a face, a little snow on top, turned to the right, not frightening."
+    },
+    {
+      "name": "slab-up",
+      "file": "assets/img/slab-up.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "ref": "slab",
+      "refUse": "same",
+      "prompt": "The same animal just before it strikes: head lowered or body raised."
+    },
+    {
+      "name": "bigram",
+      "file": "assets/img/bigram.png",
+      "size": [
+        310,
+        290
+      ],
+      "transparent": true,
+      "prompt": "A huge ram of stone with great curled horns and grass on its back, turned to the right."
+    },
+    {
+      "name": "bigram-up",
+      "file": "assets/img/bigram-up.png",
+      "size": [
+        310,
+        290
+      ],
+      "transparent": true,
+      "ref": "bigram",
+      "refUse": "same",
+      "prompt": "The same figure just before it strikes."
+    },
+    {
+      "name": "kite3",
+      "file": "assets/img/kite3.png",
+      "size": [
+        310,
+        290
+      ],
+      "transparent": true,
+      "prompt": "A large bird of slate with three heads."
+    },
+    {
+      "name": "kite3-up",
+      "file": "assets/img/kite3-up.png",
+      "size": [
+        310,
+        290
+      ],
+      "transparent": true,
+      "ref": "kite3",
+      "refUse": "same",
+      "prompt": "The same figure just before it strikes."
+    },
+    {
+      "name": "guard",
+      "file": "assets/img/guard.png",
+      "size": [
+        310,
+        290
+      ],
+      "transparent": true,
+      "prompt": "A guardian statue of a gate, broad, in stone armour, seen from the front."
+    },
+    {
+      "name": "guard-up",
+      "file": "assets/img/guard-up.png",
+      "size": [
+        310,
+        290
+      ],
+      "transparent": true,
+      "ref": "guard",
+      "refUse": "same",
+      "prompt": "The same figure just before it strikes."
+    },
+    {
+      "name": "lord",
+      "file": "assets/img/lord.png",
+      "size": [
+        310,
+        290
+      ],
+      "transparent": true,
+      "prompt": "A mountain with a face, two arms and small fir trees on its shoulders, seen from the front."
+    },
+    {
+      "name": "lord-up",
+      "file": "assets/img/lord-up.png",
+      "size": [
+        310,
+        290
+      ],
+      "transparent": true,
+      "ref": "lord",
+      "refUse": "same",
+      "prompt": "The same figure just before it strikes."
+    },
+    {
+      "name": "ground-0",
+      "file": "assets/img/ground-0.png",
+      "size": [
+        1560,
+        760
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A mountain path seen from above at a slant: green spring meadow, blue-grey ridges behind it, ridge behind ridge with mist. The lower three quarters a calm open ground, a dark edge below."
+    },
+    {
+      "name": "ground-1",
+      "file": "assets/img/ground-1.png",
+      "size": [
+        1560,
+        760
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "ground-0",
+      "refUse": "cast",
+      "prompt": "A mountain path seen from above at a slant: ochre autumn ground, mauve ridges behind it, ridge behind ridge with mist. The lower three quarters a calm open ground, a dark edge below."
+    },
+    {
+      "name": "ground-2",
+      "file": "assets/img/ground-2.png",
+      "size": [
+        1560,
+        760
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "ground-0",
+      "refUse": "cast",
+      "prompt": "A mountain path seen from above at a slant: pale blue ice and snow, blue ridges behind it, ridge behind ridge with mist. The lower three quarters a calm open ground, a dark edge below."
+    },
+    {
+      "name": "ground-3",
+      "file": "assets/img/ground-3.png",
+      "size": [
+        1560,
+        760
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "ground-0",
+      "refUse": "cast",
+      "prompt": "A mountain path seen from above at a slant: white snow, violet ridges behind it, ridge behind ridge with mist. The lower three quarters a calm open ground, a dark edge below."
+    },
+    {
+      "name": "opening",
+      "file": "assets/img/opening.png",
+      "size": [
+        1560,
+        880
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "cover",
+      "refUse": "same",
+      "prompt": "The cover without the two and without the rope."
+    },
+    {
+      "name": "mountain",
+      "file": "assets/img/mountain.png",
+      "size": [
+        1560,
+        880
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "One whole broad mountain from the front, four bands of colour from below: green, ochre, pale blue, white. Mist at its foot, other ridges far behind. Calm, room for a path on it."
+    },
+    {
+      "name": "shadow",
+      "file": "assets/img/shadow.png",
+      "size": [
+        110,
+        44
+      ],
+      "transparent": true,
+      "prompt": "Only a soft flat shadow."
+    },
+    {
+      "name": "post",
+      "file": "assets/img/post.png",
+      "size": [
+        60,
+        130
+      ],
+      "transparent": true,
+      "prompt": "A short wooden post with snow on top and two notches."
+    },
+    {
+      "name": "tree",
+      "file": "assets/img/tree.png",
+      "size": [
+        200,
+        250
+      ],
+      "transparent": true,
+      "prompt": "A crooked pine with one strong branch to the right and snow."
+    },
+    {
+      "name": "rock",
+      "file": "assets/img/rock.png",
+      "size": [
+        170,
+        150
+      ],
+      "transparent": true,
+      "prompt": "A rounded rock with a cap of snow."
+    },
+    {
+      "name": "pillar",
+      "file": "assets/img/pillar.png",
+      "size": [
+        80,
+        140
+      ],
+      "transparent": true,
+      "prompt": "A slim old stone pillar, a square base, a ring round its middle."
+    },
+    {
+      "name": "pillar-lit",
+      "file": "assets/img/pillar-lit.png",
+      "size": [
+        80,
+        140
+      ],
+      "transparent": true,
+      "prompt": "The same pillar, warm light in its rings."
+    },
+    {
+      "name": "boulder",
+      "file": "assets/img/boulder.png",
+      "size": [
+        150,
+        130
+      ],
+      "transparent": true,
+      "prompt": "A round boulder one could drag."
+    },
+    {
+      "name": "log",
+      "file": "assets/img/log.png",
+      "size": [
+        210,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A fallen log, bark, pale cut end to the right."
+    },
+    {
+      "name": "board",
+      "file": "assets/img/board.png",
+      "size": [
+        54,
+        110
+      ],
+      "transparent": true,
+      "prompt": "One narrow wooden plank, upright."
+    },
+    {
+      "name": "rail",
+      "file": "assets/img/rail.png",
+      "size": [
+        60,
+        14
+      ],
+      "transparent": true,
+      "prompt": "A straight piece of bright red rope."
+    },
+    {
+      "name": "rail-dull",
+      "file": "assets/img/rail-dull.png",
+      "size": [
+        60,
+        14
+      ],
+      "transparent": true,
+      "prompt": "The same piece of rope, dull and brownish."
+    },
+    {
+      "name": "gate",
+      "file": "assets/img/gate.png",
+      "size": [
+        150,
+        330
+      ],
+      "transparent": true,
+      "prompt": "A tall stone door with an iron ring."
+    },
+    {
+      "name": "lamp",
+      "file": "assets/img/lamp.png",
+      "size": [
+        80,
+        130
+      ],
+      "transparent": true,
+      "prompt": "A small wooden lamp on a post, unlit."
+    },
+    {
+      "name": "lamp-lit",
+      "file": "assets/img/lamp-lit.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "The same lamp, lit, a soft warm glow."
+    },
+    {
+      "name": "icefield",
+      "file": "assets/img/icefield.png",
+      "size": [
+        800,
+        470
+      ],
+      "transparent": true,
+      "prompt": "A wide flat field of clear blue ice with a few scratches."
+    },
+    {
+      "name": "steps",
+      "file": "assets/img/steps.png",
+      "size": [
+        880,
+        440
+      ],
+      "transparent": true,
+      "prompt": "Eight broad snowy steps that rise to the right, seen from above."
+    },
+    {
+      "name": "dark-hole",
+      "file": "assets/img/dark-hole.png",
+      "size": [
+        3200,
+        1900
+      ],
+      "transparent": true,
+      "prompt": "Dark blue all over, a soft round hole in the middle."
+    },
+    {
+      "name": "powder",
+      "file": "assets/img/powder.png",
+      "size": [
+        1000,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A wide wave of powder snow."
+    },
+    {
+      "name": "gust",
+      "file": "assets/img/gust.png",
+      "size": [
+        180,
+        70
+      ],
+      "transparent": true,
+      "prompt": "Three curved lines of wind to the right."
+    },
+    {
+      "name": "end",
+      "file": "assets/img/end.png",
+      "size": [
+        80,
+        70
+      ],
+      "transparent": true,
+      "prompt": "A short frayed piece of old golden rope."
+    },
+    {
+      "name": "hay",
+      "file": "assets/img/hay.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A small bale of hay."
+    },
+    {
+      "name": "bell",
+      "file": "assets/img/bell.png",
+      "size": [
+        60,
+        66
+      ],
+      "transparent": true,
+      "prompt": "A brass mule bell."
+    },
+    {
+      "name": "ring",
+      "file": "assets/img/ring.png",
+      "size": [
+        200,
+        100
+      ],
+      "transparent": true,
+      "prompt": "A flat dark ring on the ground."
+    },
+    {
+      "name": "coil",
+      "file": "assets/img/coil.png",
+      "size": [
+        120,
+        60
+      ],
+      "transparent": true,
+      "prompt": "One loop of red rope lying flat, seen from the side."
+    },
+    {
+      "name": "coil-old",
+      "file": "assets/img/coil-old.png",
+      "size": [
+        260,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A wide loop of old brown rope."
+    },
+    {
+      "name": "loop",
+      "file": "assets/img/loop.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "prompt": "A red noose thrown through the air."
+    },
+    {
+      "name": "warn",
+      "file": "assets/img/warn.png",
+      "size": [
+        44,
+        70
+      ],
+      "transparent": true,
+      "prompt": "An ochre exclamation mark with dark outline."
+    },
+    {
+      "name": "dizzy",
+      "file": "assets/img/dizzy.png",
+      "size": [
+        90,
+        40
+      ],
+      "transparent": true,
+      "prompt": "Two small loops, dizziness."
+    },
+    {
+      "name": "puff",
+      "file": "assets/img/puff.png",
+      "size": [
+        150,
+        110
+      ],
+      "transparent": true,
+      "prompt": "A small cloud of snow dust."
+    },
+    {
+      "name": "star",
+      "file": "assets/img/star.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A yellow star of impact with white rim."
+    },
+    {
+      "name": "chip",
+      "file": "assets/img/chip.png",
+      "size": [
+        40,
+        40
+      ],
+      "transparent": true,
+      "prompt": "A splinter of stone."
+    },
+    {
+      "name": "arrow",
+      "file": "assets/img/arrow.png",
+      "size": [
+        110,
+        100
+      ],
+      "transparent": true,
+      "prompt": "A dark arrow to the right."
+    },
+    {
+      "name": "turnway",
+      "file": "assets/img/turnway.png",
+      "size": [
+        160,
+        90
+      ],
+      "transparent": true,
+      "prompt": "An arrow bent round to the left, walk round this way."
+    },
+    {
+      "name": "pause",
+      "file": "assets/img/pause.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Two upright bars."
+    },
+    {
+      "name": "back",
+      "file": "assets/img/back.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "An arrow head to the left."
+    },
+    {
+      "name": "lock",
+      "file": "assets/img/lock.png",
+      "size": [
+        70,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A closed padlock."
+    },
+    {
+      "name": "tick",
+      "file": "assets/img/tick.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A green tick."
+    },
+    {
+      "name": "heart",
+      "file": "assets/img/heart.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A heart."
+    },
+    {
+      "name": "lamp-dot",
+      "file": "assets/img/lamp-dot.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A tiny warm light."
+    },
+    {
+      "name": "node-now",
+      "file": "assets/img/node-now.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "prompt": "A red disc with white rim."
+    },
+    {
+      "name": "node-done",
+      "file": "assets/img/node-done.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "prompt": "A white disc with blue-grey rim."
+    },
+    {
+      "name": "node-open",
+      "file": "assets/img/node-open.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "prompt": "A pale yellow disc with ochre rim."
+    },
+    {
+      "name": "node-shut",
+      "file": "assets/img/node-shut.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "prompt": "A grey-blue disc."
+    },
+    {
+      "name": "do-dig",
+      "file": "assets/img/do-dig.png",
+      "size": [
+        100,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Icon: a brown boot with spikes that dig in."
+    },
+    {
+      "name": "do-call",
+      "file": "assets/img/do-call.png",
+      "size": [
+        100,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Icon: the head and body of the mule with sound waves coming from the right."
+    },
+    {
+      "name": "do-stay",
+      "file": "assets/img/do-stay.png",
+      "size": [
+        100,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Icon: the mule standing on a line."
+    },
+    {
+      "name": "do-pull",
+      "file": "assets/img/do-pull.png",
+      "size": [
+        100,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Icon: a red rope with an arrow to the left."
+    },
+    {
+      "name": "do-kick",
+      "file": "assets/img/do-kick.png",
+      "size": [
+        100,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Icon: the hind leg of a mule, kicking to the left."
+    },
+    {
+      "name": "twist",
+      "file": "assets/img/twist.png",
+      "size": [
+        170,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Icon: a thick twisted red rope."
+    },
+    {
+      "name": "splice",
+      "file": "assets/img/splice.png",
+      "size": [
+        170,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Icon: a red and a brown rope tied together with black cord."
+    },
+    {
+      "name": "pad",
+      "file": "assets/img/pad.png",
+      "size": [
+        170,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Icon: a quilted yellow pad."
+    },
+    {
+      "name": "feed",
+      "file": "assets/img/feed.png",
+      "size": [
+        170,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Icon: a wooden bowl of hay."
+    },
+    {
+      "name": "loose",
+      "file": "assets/img/loose.png",
+      "size": [
+        100,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Icon: a simple loop of red rope."
+    },
+    {
+      "name": "pulley",
+      "file": "assets/img/pulley.png",
+      "size": [
+        100,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Icon: a red rope over a wheel."
+    },
+    {
+      "name": "bellknot",
+      "file": "assets/img/bellknot.png",
+      "size": [
+        100,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Icon: a red rope with a small bell."
+    },
+    {
+      "name": "double",
+      "file": "assets/img/double.png",
+      "size": [
+        100,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Icon: two red ropes side by side."
+    },
+    {
+      "name": "plate-paper",
+      "file": "assets/img/plate-paper.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "White-blue paper with a pale line of mountains at the bottom, thin blue-grey edge. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-main",
+      "file": "assets/img/plate-main.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Dark slate blue with a light line at the top, thin blue-grey edge. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-side",
+      "file": "assets/img/plate-side.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pale blue, thin blue-grey edge. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-slot",
+      "file": "assets/img/plate-slot.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Very pale blue, thin blue-grey edge. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-lit",
+      "file": "assets/img/plate-lit.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pale yellow, ochre edge, thin blue-grey edge. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-dim",
+      "file": "assets/img/plate-dim.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Dull blue-grey, thin blue-grey edge. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-dark",
+      "file": "assets/img/plate-dark.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Dark blue, thin blue-grey edge. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-hint",
+      "file": "assets/img/plate-hint.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Plain white, thin blue-grey edge. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-bubble",
+      "file": "assets/img/plate-bubble.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "White speech bubble, pointer below, thin blue-grey edge. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-dish",
+      "file": "assets/img/plate-dish.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Half transparent white disc, thin blue-grey edge. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-knob",
+      "file": "assets/img/plate-knob.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "White disc, thin blue-grey edge. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-round",
+      "file": "assets/img/plate-round.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pale disc with dark rim, thin blue-grey edge. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-round-main",
+      "file": "assets/img/plate-round-main.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pale yellow disc with dark rim, thin blue-grey edge. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-focus",
+      "file": "assets/img/plate-focus.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Only an ochre frame with a dark edge, empty and transparent inside. It will be cut in nine parts and stretched."
+    }
+  ]
+}
