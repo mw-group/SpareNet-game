@@ -1,0 +1,94 @@
+// Mind the Ladder: the start page, sixteen jobs, the plan with the neighbours, rush orders, settings and the end of a run.
+import { defineGame, type Actor, type Ctx } from '../../../engine/api/core';
+import { PICTURES, need } from './art';
+import { C, LAYER, ahead, load, store, type Store } from './look';
+import { Play, type End, type Mode } from './play';
+import { Sheet, dress, write } from './sheet';
+import { HELPS, JOBS, RUSHES, pulls, rush, seats, sort, type Kind } from './street';
+import { HELP, JOB, REST, T, TITLE, WHO, langOf, say } from './words';
+
+let sheet: Sheet | null = null, play: Play | null = null, s: Store, kept: { end: End; mode: Mode; fresh: number[]; best: boolean; bare: boolean; stamp: boolean } | null = null;
+const week = (): number => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000 + 3 * 86400000) / 604800000);
+const open = (ctx: Ctx): Sheet => { sheet?.kill(); return (sheet = new Sheet(ctx)); };
+const enter = (ctx: Ctx): void => { s = load(ctx); if (!s.start) { s.start = week(); store(ctx, s); } dress(ctx); play = null; sheet?.kill(); sheet = null; };
+const pic = (ctx: Ctx, image: string, x: number, y: number, w: number, h: number, layer: number = LAYER.back): Actor => { need(ctx, [image]); return ctx.world.spawn({ x, y, image, size: { width: w, height: h }, layer }); };
+const behind = (ctx: Ctx): void => { const k = Math.max(760, ctx.screen.full.width + 10) / 760; pic(ctx, 'title', 0, 0, 760 * k, 1200 * k); pic(ctx, 'film', 0, 0, 760 * k, 1200 * k, LAYER.back + 1).alpha = 0.7; };
+const plain = (ctx: Ctx): void => { ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: 1400, height: 1400, color: '#d9ccae' }, layer: LAYER.back }); const k = Math.max(760, ctx.screen.full.width + 10) / 760; pic(ctx, 'film', 0, 0, 760 * k, 1200 * k, LAYER.back + 1); };
+const top = (p: Sheet, t: string, back: () => void): void => { p.panel(0, 424, 530, 84, 'bar', -1); p.key(-222, 424, 68, 68, back, p.image(-222, 424, 'b-back', 66)); p.back = back; p.text(24, 424, t, 32, C.ink, { font: 'title', room: 400 }); };
+const known = (i: number): number[] => HELPS.map((_, w) => w).filter((w) => w < i || !!s.done[w]);
+
+// ───────── The start page ─────────
+function title(ctx: Ctx): void { enter(ctx); const l = langOf(ctx); behind(ctx); const t = write(ctx, 0, 376, say(TITLE, l), l === 'zh' ? 104 : 70, C.ink, LAYER.hud, { font: 'title' }); if (t.width > 500) t.scaleX = t.scaleY = 500 / t.width; write(ctx, 0, 292, say(T.under, l), 24, C.ink, LAYER.hud, { width: 460 }); menu(ctx); ctx.audio.music('day', { volume: 0.3 }); }
+function menu(ctx: Ctx): void {
+  const p = open(ctx), l = langOf(ctx), again = (): void => menu(ctx), begun = !!s.done[0] || !!s.lost[0]; p.button(0, -216, 330, 92, say(T.begin, l), () => { if (!begun) ctx.goto('play', { kind: 'job', i: 0, off: [] }); else ctx.goto('plan', { i: ahead(s) }); }, 'main', 40); p.first();
+  const b: [string, () => void][] = begun ? [[say(T.jobs, l), () => ctx.goto('jobs')], [`${say(T.two, l)}: ${say(s.duo ? T.on : T.off, l)}`, () => { s.duo = !s.duo; if (s.duo) s.one = false; store(ctx, s); menu(ctx); }], [say(T.friends, l), () => friends(ctx, again)], [say(T.rush, l), () => ctx.goto('rushes')], [say(T.help, l), () => help(ctx, again)], [say(T.set, l), () => settings(ctx, again)]] : [[say(T.help, l), () => help(ctx, again)]];
+  b.forEach(([t, fn], i) => p.button(b.length === 1 ? 0 : i % 2 ? 126 : -126, -310 - Math.floor(i / 2) * 64, 240, 56, t, fn, 'side', 23)); p.first(0);
+}
+function help(ctx: Ctx, close: () => void): void {
+  const p = open(ctx), l = langOf(ctx), d = ctx.input.device; p.shade(); p.panel(0, 0, 512, 880); p.text(0, 392, say(T.help, l), 36, C.ink, { font: 'title' }); p.text(0, 300, say(T.how, l), 21, C.ink, { width: 456 });
+  ([['i-g2', T.gate], ['i-s3', T.single], ['i-p2', T.hole], ['i-l3', T.post], ['i-w0', T.wall]] as const).forEach(([n, t], i) => { const y = 202 - i * 74; p.panel(0, y, 470, 68, 'row'); p.image(-168, y, n, 104, 57); p.text(-102, y, say(t, l), 19, C.ink, { width: 316 }).x = 62; }); p.text(0, -206, say(T.how2, l), 20, C.teal, { width: 456 }); p.text(0, -308, say(d === 'touch' ? T.touch : d === 'pad' ? T.pad : T.keys, l), 20, C.gold, { width: 456 }); p.button(0, -384, 240, 68, say(T.close, l), close, 'main', 27); p.first(); p.back = close;
+}
+function settings(ctx: Ctx, close: () => void): void {
+  const p = open(ctx), l = langOf(ctx), again = (): void => settings(ctx, close); p.shade(); p.panel(0, 0, 500, 600); p.text(0, 248, say(T.set, l), 36, C.ink, { font: 'title' });
+  p.text(-90, 164, say(T.oneHand, l), 26, C.ink, { room: 240 }); p.button(140, 164, 150, 66, say(s.one ? T.on : T.off, l), () => { s.one = !s.one; if (s.one) s.duo = false; store(ctx, s); again(); }, s.one ? 'picked' : 'quiet', 25); p.text(0, 92, say(T.oneWhat, l), 20, C.soft, { width: 430 });
+  p.text(-90, -8, say(s.duo ? T.two : T.one, l), 26, C.ink, { room: 240 }); p.button(140, -8, 150, 66, say(s.duo ? T.one : T.two, l), () => { s.duo = !s.duo; if (s.duo) s.one = false; store(ctx, s); again(); }, 'side', 21); p.text(0, -78, say(T.duoWhat, l), 20, C.soft, { width: 430 }); p.button(0, -210, 260, 78, say(T.close, l), close, 'main', 28); p.first(); p.back = close;
+}
+function friends(ctx: Ctx, close: () => void): void {
+  const p = open(ctx), l = langOf(ctx), have = WHO.map((_, i) => !!s.done[i]); p.shade(); p.panel(0, 0, 526, 920); p.text(0, 412, say(T.friends, l), 36, C.ink, { font: 'title' }); p.text(0, 366, `${say(T.know, l, have.filter(Boolean).length)} · ${say(T.helpsYou, l)}`, 20, C.soft, { room: 480 });
+  WHO.forEach((n, i) => { const x = -166 + (i % 3) * 166, y = 276 - Math.floor(i / 3) * 136, k = HELPS[i] as 'g'; p.panel(x, y, 160, 130, have[i] ? 'row' : 'closed'); if (have[i]) { p.image(x, y + 24, 'w-' + i, 74); p.text(x, y - 26, say(n, l), 19, C.ink, { room: 150 }); p.text(x, y - 48, say(HELP[k], l), 19, C.teal, { room: 150 }); } else p.text(x, y, '?', 34, C.soft, { font: 'num' }); }); p.button(0, -400, 240, 66, say(T.close, l), close, 'main', 27); p.first(); p.back = close;
+}
+
+// ───────── Jobs, and the plan of a street ─────────
+function jobs(ctx: Ctx): void {
+  enter(ctx); ctx.platform.mayLeave(true); plain(ctx); const l = langOf(ctx), p = open(ctx), now = ahead(s); ctx.audio.music('day', { volume: 0.3 }); top(p, say(T.jobs, l), () => ctx.goto('title'));
+  JOB.forEach((j, i) => { const x = i % 2 ? 133 : -133, y = 330 - Math.floor(i / 2) * 102, can = i <= now, a = p.panel(x, y, 258, 96, i === now && !s.done[i] ? 'main' : can ? 'row' : 'closed'), c = i === now && !s.done[i] ? '#f3e8cd' : can ? C.ink : C.soft; if (can) p.image(x - 90, y, 'job-' + i, 66); else p.image(x - 90, y, 'lock', 40, 43); p.text(x - 50, y + 18, String(i + 1), 24, c, { font: 'num', align: 'left' }); p.text(x + 38, y - 14, say(j.name, l), 20, c, { width: 164 }); if (s.done[i]) { p.image(x + 106, y + 24, s.stamp[i] ? 'stamp' : 'stamp-0', 42); if (s.bare[i]) p.image(x + 68, y + 24, 'star', 32); } if (can) { p.key(x, y, 258, 96, () => ctx.goto('plan', { i }), a); if (i === now) p.first(); } }); p.image(-150, -462, 'stamp', 30); p.text(-128, -462, say(T.stamp, l), 19, C.ink, { align: 'left', room: 380 });
+}
+function plan(ctx: Ctx, i: number, msg = ''): void {
+  const l = langOf(ctx), p = open(ctx), j = JOBS[i], lost = s.lost[i] ?? 0, max = Math.min(seats(i, lost), known(i).length), off = (s.off[i] ??= []), left: Record<string, number> = { g: 0, p: 0, l: 0, w: 0 }; for (const w of known(i)) left[HELPS[w]]++; for (const q of off) left[sort(j.list[q].k)]--;
+  if (off.length > max || Object.values(left).some((v) => v < 0)) { s.off[i] = []; plan(ctx, i); return; } ctx.platform.mayLeave(true); top(p, `${i + 1}  ${say(JOB[i].name, l)}`, () => ctx.goto('jobs')); p.image(-222, 340, 'qing', 76); p.panel(38, 340, 430, 72, 'side'); p.text(38, 340, say(JOB[i].go, l), 21, C.ink, { width: 404 });
+  p.text(-250, 282, say(T.len, l, j.len), 21, C.ink, { align: 'left', room: 220 }); p.text(250, 282, max ? say(T.asked, l, off.length, max) : say(T.things, l, j.list.length), 21, max ? C.teal : C.ink, { align: 'right', room: 260 }); const hard = lost && max ? pulls(j, off).map((v, q) => [v, q]).filter((x) => left[sort(j.list[x[1]].k)] > 0 && !off.includes(x[1])).sort((a, b) => b[0] - a[0])[0]?.[1] ?? -1 : -1;
+  const pool = known(i).slice(), who = off.map((q) => { const n = pool.findIndex((w) => HELPS[w] === sort(j.list[q].k)); return pool.splice(n, 1)[0]; }); j.list.forEach((t, q) => { const x = -208 + (q % 5) * 104, y = 234 - Math.floor(q / 5) * 58, n = off.indexOf(q), a = p.image(x, y, `i-${t.k}${t.x}`, 100, 55); if (n >= 0) { a.alpha = 0.3; p.image(x, y, 'w-' + who[n], 52, 52, 1); } if (q === hard && off.length < max) p.image(x, y, 'ring', 116, 72, 2); if (max) p.key(x, y, 102, 58, () => {
+    if (n >= 0) off.splice(n, 1); else if (off.length >= max) { plan(ctx, i, say(T.full, l)); return; } else if (left[sort(t.k)] < 1) { ctx.audio.play('soft', { volume: 0.4 }); plan(ctx, i, say(T.noOne, l)); return; } else { off.push(q); ctx.audio.play('help', { volume: 0.4 }); } store(ctx, s); plan(ctx, i); }, a); });
+  if (max) { p.panel(0, -334, 516, 60, 'quiet'); (['g', 'p', 'l', 'w'] as Kind[]).forEach((k, n) => { const x = -190 + n * 127; p.image(x - 14, -334, { g: 'i-g2', p: 'i-p2', l: 'i-l3', w: 'i-w0', s: '' }[k], 74, 41).alpha = left[k] ? 1 : 0.4; p.text(x + 40, -334, '×' + left[k], 24, left[k] ? C.ink : C.soft, { font: 'num' }); }); }
+  p.text(0, -290, msg || (hard >= 0 && off.length < max ? say(T.point, l) : lost && max ? say(T.more, l) : max ? say(T.ask, l) : i >= 2 ? say(T.none, l) : ''), 20, msg ? C.gold : C.teal, { room: 500 }); const go = (): void => { store(ctx, s); ctx.goto('play', { kind: 'job', i, off: off.slice() }); }; p.button(max ? 70 : 0, -414, 300, 86, say(T.begin, l), go, 'main', 38); p.first(); if (max) p.button(-178, -414, 160, 62, say(T.clear, l), () => { s.off[i] = []; store(ctx, s); plan(ctx, i); }, 'side', 20);
+}
+function rushes(ctx: Ctx, page = -1): void {
+  enter(ctx); ctx.platform.mayLeave(true); plain(ctx); const l = langOf(ctx), p = open(ctx), n = Math.max(0, week() - s.start), can = !!s.done[15]; if (page < 0) page = Math.floor(n / 5); top(p, say(T.rush, l), () => ctx.goto('title')); p.panel(0, 316, 510, 90, 'side'); p.text(0, 316, can ? say(T.rushWhat, l) : say(T.lockRush, l), 22, C.ink, { width: 470 }); if (!can) { p.image(0, 60, 'lock', 130, 140); p.image(0, -170, 'job-15', 160); p.button(0, -380, 260, 74, say(T.jobs, l), () => ctx.goto('jobs'), 'main', 28); p.first(); return; }
+  for (let k = 0; k < 5; k++) { const w = page * 5 + k, y = 206 - k * 108; if (w > n) break; const r = rush(w % RUSHES), a = p.panel(0, y, 510, 100, w === n ? 'main' : 'row'), c = w === n ? '#f3e8cd' : C.ink, b = s.rush[w % RUSHES]; p.text(-230, y + 20, w === n ? say(T.week, l) : say(T.rushN, l, w + 1), 26, c, { align: 'left', font: 'title', room: 200 }); p.text(-230, y - 20, `${say(T.len, l, r.len)} → ${r.len2}`, 20, c, { align: 'left', room: 260 }); p.text(236, y - 20, b === undefined || b === null ? say(T.notYet, l) : say(T.best, l, b), 20, c, { align: 'right', room: 210 }); if (b !== undefined && b !== null && b <= 1) p.image(214, y + 22, 'stamp', 40); p.key(0, y, 510, 100, () => ctx.goto('play', { kind: 'rush', n: w % RUSHES }), a); if (w === n) p.first(); }
+  if (page > 0) p.key(-120, -400, 70, 70, () => rushes(ctx, page - 1), p.image(-120, -400, 'b-left', 66)); if ((page + 1) * 5 <= n) p.key(120, -400, 70, 70, () => rushes(ctx, page + 1), p.image(120, -400, 'b-right', 66));
+}
+
+// ───────── On the street ─────────
+const shut = (ctx: Ctx): void => { sheet?.kill(); sheet = null; ctx.platform.mayLeave(false); };
+function pause(ctx: Ctx): void {
+  if (sheet) return; const m = play!.mode, l = langOf(ctx), p = open(ctx); ctx.platform.mayLeave(true); p.shade(0.55); p.panel(0, 0, 430, 540); p.text(0, 208, say(T.paused, l), 36, C.ink, { font: 'title' }); p.button(0, 118, 330, 82, say(T.resume, l), () => shut(ctx), 'main', 31); p.button(0, 26, 330, 64, say(T.restart, l), () => ctx.goto('play', m), 'side'); p.button(0, -54, 330, 64, say(T.help, l), () => help(ctx, () => { sheet?.kill(); sheet = null; pause(ctx); }), 'side'); p.button(0, -134, 330, 64, say(T.leave, l), () => (m.kind === 'rush' ? ctx.goto('rushes') : ctx.goto('plan', { i: m.i })), 'side'); p.button(0, -212, 330, 60, say(T.title, l), () => ctx.goto('title'), 'quiet'); p.back = () => shut(ctx);
+}
+function ended(ctx: Ctx, e: End): void {
+  const m = play!.mode; if (m.kind === 'drill') { ctx.platform.event('drill', { job: m.i + 1 }); ctx.goto('plan', { i: m.i }); return; } const fresh: number[] = []; let best = false, bare = false, stamp = false;
+  if (m.kind === 'job') { const { i } = m; if (e.ok) { if (!s.done[i] && i < 15) fresh.push(i); stamp = e.hits <= 1; bare = !m.off.length && i >= 2; best = !s.least[i] || e.moved < s.least[i]; s.done[i] = (s.done[i] ?? 0) + 1; s.hits[i] = Math.min(s.hits[i] ?? 9, e.hits); s.least[i] = Math.min(s.least[i] || 9999, e.moved); if (stamp) s.stamp[i] = 1; if (bare) s.bare[i] = 1; s.lost[i] = 0; } else s.lost[i] = (s.lost[i] ?? 0) + 1; ctx.platform.event(e.ok ? 'level_pass' : 'level_fail', { job: i + 1, bumps: e.hits, helpers: m.off.length, reached: e.reached, two: s.duo ? 1 : 0 }); } else { if (e.ok) { best = s.rush[m.n] === undefined || s.rush[m.n] === null || e.hits < s.rush[m.n]; s.rush[m.n] = Math.min(s.rush[m.n] ?? 9, e.hits); stamp = e.hits <= 1; } ctx.platform.event(e.ok ? 'level_pass' : 'level_fail', { rush: m.n + 1, bumps: e.hits }); }
+  store(ctx, s); kept = { end: e, mode: m, fresh, best, bare, stamp }; result(ctx, true);
+}
+function result(ctx: Ctx, loud: boolean): void {
+  const { end: e, mode: m, fresh, best, bare, stamp } = kept!, l = langOf(ctx), p = open(ctx), i = m.kind === 'job' ? m.i : -1, n = i >= 0 ? s.lost[i] ?? 0 : 0; ctx.platform.mayLeave(true); p.shade(0.5); p.panel(0, 0, 512, 900); p.text(0, 402, say(e.ok ? T.up : T.fail, l), 36, C.ink, { font: 'title', room: 470 });
+  if (e.ok) {
+    p.image(0, 210, 'done', 440, 316); p.image(120, 296, i >= 0 ? 'job-' + i : 'job-15', 104, 104, 1); if (stamp) p.image(-152, 300, 'stamp', 96, 96, 1); p.panel(0, 6, 460, 72, 'side'); p.text(0, 6, i >= 0 ? say(JOB[i].done, l) : say(REST[0], l), 21, C.ink, { width: 430 }); let y = -62; p.text(-220, y, say(T.bumps, l, e.hits), 24, C.ink, { align: 'left', room: 200 }); p.text(220, y, say(T.steps, l, e.moved), 24, C.ink, { align: 'right', room: 220 }); y -= 38;
+    if (i >= 0) p.text(220, y, best ? '★' : say(T.least, l, s.least[i]), 20, best ? C.gold : C.soft, { align: 'right', room: 220 }).visible = !best; if (stamp) p.text(-220, y, say(T.stamp, l), 20, C.gold, { align: 'left', room: 280 }); y -= 60; if (fresh.length) { p.panel(0, y, 460, 78, 'picked'); p.image(-184, y, 'w-' + fresh[0], 70); p.text(-140, y + 14, say(T.knows, l, say(WHO[fresh[0]], l)), 22, C.white, { align: 'left', room: 350 }); p.text(-140, y - 16, say(HELP[HELPS[fresh[0]] as 'g'], l), 20, '#d8ece8', { align: 'left', room: 350 }); } else if (i === 15 && s.done[15] === 1) p.text(0, y, say(T.all, l), 24, C.ink, { room: 460 }); else if (bare) { p.image(-130, y, 'star', 46); p.text(-98, y, say(T.alone, l), 24, C.ink, { align: 'left', room: 300 }); }
+  } else {
+    p.image(0, 226, 'rest', 400, 287); p.text(0, 60, say(REST[(i + n + 30) % 3], l), 21, C.ink, { width: 450 }); if (e.spot) for (const [k, at, t] of [[0, e.spot.at, say(T.stood, l)], [1, e.spot.to, say(T.better, l, e.spot.need)]] as const) { const x = k ? 122 : -122; p.image(x, -38, `i-${e.spot.thing.k}${e.spot.thing.x}`, 226, 125); at.forEach((c, w) => { const q = p.image(x - 93.5 + c * 31.2 + (at[0] === at[1] ? (w ? 7 : -7) : 0), -56 + (at[0] === at[1] ? (w ? 14 : -6) : 0), w ? 'lit-b1' : 'lit-a1', 30, 30, 1); void q; }); p.text(x, -122, t, 19, k ? C.teal : C.soft, { width: 226 }); }
+  }
+  const again = (): void => { if (m.kind === 'job' && n) ctx.goto('plan', { i }); else ctx.goto('play', m); }; let y = -264; p.button(0, y, 340, 84, say(e.ok ? T.next : T.again, l), () => { if (!e.ok) again(); else void ctx.platform.ads.break().then(() => (i < 0 ? ctx.goto('rushes') : i === 15 ? ctx.goto('title') : ctx.goto('plan', { i: i + 1 }))); }, 'main', 32); p.first(); y -= 82;
+  if (!e.ok && n >= 3) p.button(0, y, 340, 58, say(T.drill, l), () => ctx.goto('play', { kind: 'drill', i, off: (m as { off: number[] }).off }), 'side', 22); else { p.button(-86, y, 164, 58, e.ok ? say(T.restart, l) : say(T.friends, l), () => (e.ok ? ctx.goto('play', m) : friends(ctx, () => result(ctx, false))), 'side', 20); p.button(86, y, 164, 58, say(m.kind === 'rush' ? T.rush : T.jobs, l), () => ctx.goto(m.kind === 'rush' ? 'rushes' : 'jobs'), 'side', 21); } p.button(0, y - 62, 240, 48, say(T.title, l), () => ctx.goto('title'), 'quiet', 20); p.back = () => ctx.goto('jobs'); if (loud) ctx.audio.play(e.ok ? 'won' : 'lost', { volume: 0.5 });
+}
+
+const SFX = ['tap', 'step', 'slide', 'creak', 'pass', 'over', 'bump', 'nice', 'off', 'swap', 'drop', 'up', 'help', 'soft', 'won', 'lost'], quiet = { controls: 'none' as const, update(_c: Ctx, dt: number): void { sheet?.update(dt); } };
+export default defineGame({
+  screen: { width: 540, height: 960, orientation: 'portrait', fill: true },
+  assets: { images: PICTURES, sounds: Object.fromEntries(SFX.map((n) => [n, `sfx/${n}.wav`])), music: { day: 'sfx/day.wav', night: 'sfx/night.wav' }, fonts: { num: 'fonts/num.ttf', title: { ja: 'fonts/title.ttf', en: 'fonts/title.ttf', zh: 'fonts/title-zh.ttf' }, text: { ja: 'fonts/text.ttf', en: 'fonts/text.ttf', zh: 'fonts/text-zh.ttf' } } },
+  actions: { move: { kind: 'stick', label: 'Left man', keys: 'wasd' }, right: { kind: 'stick', label: 'Right man', keys: 'arrows' }, ok: { kind: 'button', label: 'OK', keys: ['Enter', 'Space', 'NumpadEnter'] }, undo: { kind: 'button', label: 'Back', keys: ['Backspace'] }, pause: { kind: 'button', label: 'II', keys: ['Escape', 'KeyP'] } },
+  start: 'title',
+  scenes: {
+    title: { ...quiet, enter(ctx) { title(ctx); } }, jobs: { ...quiet, enter(ctx) { jobs(ctx); } }, rushes: { ...quiet, enter(ctx) { rushes(ctx); } },
+    plan: { ...quiet, enter(ctx, d) { enter(ctx); plain(ctx); ctx.audio.music('day', { volume: 0.3 }); plan(ctx, (d as { i: number } | undefined)?.i ?? 0); } },
+    play: { controls: 'none', enter(ctx, d) { enter(ctx); ctx.platform.mayLeave(false); const m = (d ?? { kind: 'job', i: 0, off: [] }) as Mode; ctx.platform.event('level_start', { kind: m.kind, job: m.kind === 'rush' ? m.n + 1 : m.i + 1 }); ctx.audio.music((m.kind === 'job' && m.i >= 13) || (m.kind === 'rush' && m.n % 4 === 3) ? 'night' : 'day', { volume: 0.26 }); play = new Play(ctx, s, m, { pause: () => pause(ctx), end: (e) => ended(ctx, e) }); }, update(_c, dt) { dt = Math.min(dt, 0.1); const was = !sheet; if (sheet) sheet.update(dt); play?.update(dt, was); } },
+  },
+});
