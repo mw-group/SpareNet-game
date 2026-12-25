@@ -732,6 +732,8 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const board = str(b.board, 32) || 'main';
     need(Number.isFinite(score) && score >= 0 && score <= 1e12, 400, 'bad_score', 'That score is not valid.');
     await openTo(m[1]);
+    // A game whose results the platform decides itself hands its scores in at the gate (server/gate.ts), not here.
+    need(!['medium', 'strong'].includes(String((await db.get(`select gate from game_games where id = ?`, m[1]))?.gate)), 403, 'by_gate', 'This game hands in its scores itself.');
     await db.run(`insert into game_scores(game_id, user_id, board, score, at) values (?, ?, ?, ?, ?)
       on conflict(game_id, user_id, board) do update set score = excluded.score, at = excluded.at where excluded.score > game_scores.score`, m[1], u.id, board, score, now);
     const best = await db.get(`select score from game_scores where game_id = ? and user_id = ? and board = ?`, m[1], u.id, board);

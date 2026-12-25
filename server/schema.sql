@@ -373,7 +373,8 @@ create table if not exists game_runs (
   version    text not null default '',
   user_id    text,                         -- null for a guest
   origin     text not null default '',     -- the address the game was opened from
-  started_at text not null
+  started_at text not null,
+  last_at    integer not null default 0    -- when content was last handed out or a result taken, in ms
 );
 create index if not exists game_runs_started on game_runs(started_at);
 
@@ -405,4 +406,27 @@ create table if not exists game_gate_reports (
   origin  text not null,
   n       integer not null,
   primary key (day, game_id, reason, origin)
+);
+
+-- Content of games that is kept here and not in the game's files (tools/content.mjs), per build version.
+-- Part -1 of a set says what the set is (JSON: kind, count, batch, line, index, limits); parts from 0 hold the
+-- entries, a few at a time, as JSON text.
+create table if not exists game_content (
+  game_id text not null,
+  version text not null,
+  name    text not null,
+  part    integer not null,
+  data    text not null,
+  primary key (game_id, version, name, part)
+);
+
+-- What the platform has decided for a player in a game: how far each set of content is open and the best result
+-- of each entry, as JSON. `who` is an account's id, or "g:" and the id of a guest's device. Only a result that
+-- passed the gate changes a row.
+create table if not exists game_progress (
+  game_id    text not null,
+  who        text not null,
+  data       text not null,
+  updated_at text not null,
+  primary key (game_id, who)
 );

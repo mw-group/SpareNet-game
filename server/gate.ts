@@ -18,6 +18,17 @@ export interface GateDeps {
   local?: boolean;
   ip?: (req: Request) => string | null;
   now?: () => Date;
+  /** Where the content of games is read from. Without it: the table game_content. */
+  content?: ContentSource;
+}
+
+/** What a set of content is, without its entries: the part of it a game may know from the start. */
+export interface SetInfo { kind: 'list' | 'one'; count: number; batch: number; line: boolean; index: unknown[] | null; limits: unknown }
+/** Content that is kept for games (tools/content.mjs makes it from a game's content/ folder). */
+export interface ContentSource {
+  sets(game: string, version: string): Promise<Record<string, SetInfo>>;
+  /** One part of a set as JSON text: a list of entries, or the one piece. Null when there is none. */
+  part(game: string, version: string, set: string, part: number): Promise<string | null>;
 }
 
 /** What staff can change, with the standard values. server/app.ts shows these on the settings page. */
@@ -44,6 +55,7 @@ const SAVE_TOTAL_CHARS = 256_000;
 const BODY_CHARS = 400_000;
 const PER_MINUTE = 240;
 const JAPAN_MS = 9 * 3_600_000;
+const SCORE_MAX = 1e12;
 
 class Refuse extends Error {
   status: number; code: string;
@@ -78,6 +90,45 @@ async function settings(db: Db): Promise<Record<string, string>> {
 /** A list of addresses as staff typed it: commas, spaces or lines between them. Only well-formed ones are kept. */
 export function originList(text: string): string[] {
   return text.split(/[\s,]+/).map((s) => s.trim().toLowerCase().replace(/\/+$/, '')).filter((s) => /^https?:\/\/[a-z0-9.-]+(:\d+)?$/.test(s));
+}
+
+// ───── content ─────
+
+// A build never changes, so what a set is can be remembered for as long as this program runs.
+const known = new Map<string, Record<string, SetInfo>>();
+
+function fromTable(db: Db): ContentSource {
+  return {
+    async sets(game, version) {
+      const id = game + '/' + version;
+      const have = known.get(id);
+      if (have) return have;
+      const rows = await db.all<{ name: string; data: string }>(`select name, data from game_content where game_id = ? and version = ? and part = -1`, game, version);
+      const sets: Record<string, SetInfo> = {};
+      for (const r of rows) { try { sets[r.name] = JSON.parse(r.data) as SetInfo; } catch { /* a row that cannot be read is a set that is not there */ } }
+      if (rows.length) { if (known.size > 300) known.clear(); known.set(id, sets); }
+      return sets;
+    },
+    async part(game, version, set, part) {
+      return (await db.get<{ data: string }>(`select data from game_content where game_id = ? and version = ? and name = ? and part = ?`, game, version, set, part))?.data ?? null;
+    },
+  };
+}
+
+/** What the platform has decided for one player in one game: how far each set is open, and the best result of each entry. */
+interface Progress { r: Record<string, number>; b: Record<string, Record<string, number>> }
+
+async function progressOf(db: Db, game: string, who: string): Promise<Progress> {
+  if (!who) return { r: {}, b: {} };
+  const row = await db.get<{ data: string }>(`select data from game_progress where game_id = ? and who = ?`, game, who);
+  try { const p = row ? (JSON.parse(row.data) as Progress) : null; if (p && p.r && p.b) return p; } catch { /* starts again */ }
+  return { r: {}, b: {} };
+}
+
+/** The limits that hold for entry `i` of a set: one for all entries, or one each. */
+function limitsOf(info: SetInfo, i: number): { score?: number; seconds?: number; rank?: number } {
+  const l = Array.isArray(info.limits) ? info.limits[i] : info.limits;
+  return l && typeof l === 'object' ? (l as { score?: number; seconds?: number; rank?: number }) : {};
 }
 
 // ───── signing keys ─────
@@ -172,7 +223,7 @@ async function signer(deps: GateDeps, nowMs: number): Promise<{ n: number; key: 
 // ───── tokens ─────
 
 /** What a token says. Times are in seconds. */
-export interface Claims { k: number; g: string; v: string; p: string; u: string; o: string; l: GateLevel; i: number; e: number }
+export interface Claims { k: number; g: string; v: string; p: string; u: string; /** A guest's device, so that what a guest reached is still there next time. */ d: string; o: string; l: GateLevel; i: number; e: number }
 
 async function sign(deps: GateDeps, claims: Omit<Claims, 'k'>, nowMs: number): Promise<string> {
   const { n, key } = await signer(deps, nowMs);
@@ -248,6 +299,7 @@ export async function gate(req: Request, deps: GateDeps, path = new URL(req.url)
   let cors: Record<string, string> = { vary: 'origin' };
   try {
     const s = await settings(db);
+    const source = deps.content ?? fromTable(db);
     const listed = originList(s.gate_origins);
     const own = origin === url.origin.toLowerCase() || (!!deps.local && /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(origin));
     if (origin && !own && listed.includes(origin)) cors = { ...cors, 'access-control-allow-origin': origin, 'access-control-allow-headers': 'content-type', 'access-control-max-age': '600' };
@@ -291,10 +343,15 @@ export async function gate(req: Request, deps: GateDeps, path = new URL(req.url)
       }
       const version = typeof b.version === 'string' && /^[a-z0-9][a-z0-9-]{0,63}$/.test(b.version) ? b.version : '';
       const run = randomId(12);
-      await db.run(`insert into game_runs(id, game_id, version, user_id, origin, started_at) values (?, ?, ?, ?, ?, ?)`, run, game, version, user || null, origin, now.toISOString());
+      const device = !user && typeof b.device === 'string' && /^[a-z0-9]{16,40}$/.test(b.device) ? b.device : '';
+      await db.run(`insert into game_runs(id, game_id, version, user_id, origin, started_at, last_at) values (?, ?, ?, ?, ?, ?, ?)`, run, game, version, user || null, origin, now.toISOString(), nowMs);
       const saves = user ? (await db.all<{ key: string; value: string; at: number }>(`select key, value, at from game_saves where game_id = ? and user_id = ?`, game, user)).map((r): SaveRow => [r.key, r.value, Number(r.at)]) : [];
-      const token = await fresh({ g: game, v: version, p: run, u: user, o: origin, l: level });
-      return json(200, { level, token, minutes, user: user || null, saves, now: nowMs }, cors);
+      const token = await fresh({ g: game, v: version, p: run, u: user, d: device, o: origin, l: level });
+      // What the game may know of its content from the start: how much there is and what menus show. Never the limits.
+      const sets = await source.sets(game, version);
+      const content = Object.fromEntries(Object.entries(sets).map(([name, s]) => [name, { kind: s.kind, count: s.count, batch: s.batch, line: s.line, index: s.index }]));
+      const progress = await progressOf(db, game, user || (device ? 'g:' + device : ''));
+      return json(200, { level, token, minutes, user: user || null, saves, content, progress, now: nowMs }, cors);
     }
 
     const claims = await verify(deps, b.token, nowMs);
@@ -305,13 +362,63 @@ export async function gate(req: Request, deps: GateDeps, path = new URL(req.url)
       if (claims.e * 1000 - nowMs > minutes * 30_000) return undefined;
       const run = await db.get<{ started_at: string }>(`select started_at from game_runs where id = ?`, claims.p);
       if (!run || nowMs - Date.parse(run.started_at) > RUN_HOURS * 3_600_000) return undefined;
-      return fresh({ g: claims.g, v: claims.v, p: claims.p, u: claims.u, o: claims.o, l: claims.l });
+      return fresh({ g: claims.g, v: claims.v, p: claims.p, u: claims.u, d: claims.d ?? '', o: claims.o, l: claims.l });
     };
 
     if (path === '/renew') {
       const run = await db.get<{ started_at: string }>(`select started_at from game_runs where id = ?`, claims.p);
       if (!run || nowMs - Date.parse(run.started_at) > RUN_HOURS * 3_600_000) throw new Refuse(401, 'token_expired');
-      return json(200, { token: await fresh({ g: claims.g, v: claims.v, p: claims.p, u: claims.u, o: claims.o, l: claims.l }), minutes }, cors);
+      return json(200, { token: await fresh({ g: claims.g, v: claims.v, p: claims.p, u: claims.u, d: claims.d ?? '', o: claims.o, l: claims.l }), minutes }, cors);
+    }
+
+    if (path === '/content' || path === '/result') {
+      const who = claims.u || (claims.d ? 'g:' + claims.d : '');
+      const name = typeof b.set === 'string' ? b.set : '';
+      const info = (await source.sets(claims.g, claims.v))[name];
+      if (!info) throw new Refuse(404, 'no_content');
+      const progress = await progressOf(db, claims.g, who);
+      const reached = progress.r[name] ?? 0;
+
+      if (path === '/content') {
+        const part = Number(b.part);
+        if (!Number.isInteger(part) || part < 0 || part * info.batch >= info.count) throw new Refuse(400, 'bad_part');
+        // One after the other: a part is handed out once the player has reached its first entry.
+        if (info.line && part * info.batch > reached) throw new Refuse(403, 'locked');
+        const text = await source.part(claims.g, claims.v, name, part);
+        if (text === null) throw new Refuse(404, 'no_content');
+        // From here the clock of this play runs: a result that comes sooner than the entry can be played is not believed.
+        await db.run(`update game_runs set last_at = ? where id = ?`, nowMs, claims.p);
+        const next = await again();
+        return new Response(`{"items":${text}${next ? `,"token":${JSON.stringify(next)}` : ''}}`, { status: 200, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...cors } });
+      }
+
+      // A result. The platform decides what it counts for; the game only reports what happened.
+      const i = Number(b.i);
+      if (info.kind !== 'list' || !Number.isInteger(i) || i < 0 || i >= info.count) throw new Refuse(400, 'bad_entry');
+      if (info.line && i > reached) throw new Refuse(403, 'locked');
+      const limits = limitsOf(info, i);
+      const score = Math.floor(Number(b.score ?? 0)), won = b.won === true;
+      if (!Number.isFinite(score) || score < 0 || score > SCORE_MAX) throw new Refuse(400, 'bad_score');
+      const run = await db.get<{ last_at: number }>(`select last_at from game_runs where id = ?`, claims.p);
+      if (!run) throw new Refuse(401, 'token_expired');
+      const best = () => progress.b[name]?.[String(i)] ?? 0;
+      const no = async (why: string) => { await report(db, now, claims.g, 'result_' + why, origin); return json(200, { ok: false, why, reached, best: best(), token: await again() }, cors); };
+      if (typeof limits.score === 'number' && score > limits.score) return no('over');
+      if (typeof limits.seconds === 'number' && nowMs - Number(run.last_at) < limits.seconds * 1000) return no('fast');
+      (progress.b[name] ??= {})[String(i)] = Math.max(best(), score);
+      if (won && i + 1 > reached) progress.r[name] = i + 1;
+      if (who) await db.run(`insert into game_progress(game_id, who, data, updated_at) values (?, ?, ?, ?) on conflict(game_id, who) do update set data = excluded.data, updated_at = excluded.updated_at`, claims.g, who, JSON.stringify(progress), now.toISOString());
+      await db.run(`update game_runs set last_at = ? where id = ?`, nowMs, claims.p);
+      // The ranking takes only what passed here, and only from players who are signed in.
+      let ranked: number | null = null;
+      const rank = Math.floor(Number(b.rank));
+      if (b.rank !== undefined && claims.u && Number.isFinite(rank) && rank >= 0 && rank <= SCORE_MAX && !(typeof limits.rank === 'number' && rank > limits.rank)) {
+        const board = typeof b.board === 'string' && /^[\w-]{1,32}$/.test(b.board) ? b.board : 'main';
+        await db.run(`insert into game_scores(game_id, user_id, board, score, at) values (?, ?, ?, ?, ?)
+          on conflict(game_id, user_id, board) do update set score = excluded.score, at = excluded.at where excluded.score > game_scores.score`, claims.g, claims.u, board, rank, now.toISOString());
+        ranked = Number((await db.get(`select score from game_scores where game_id = ? and user_id = ? and board = ?`, claims.g, claims.u, board))!.score);
+      }
+      return json(200, { ok: true, reached: progress.r[name] ?? 0, best: best(), ranked, token: await again() }, cors);
     }
 
     if (path === '/save') {

@@ -210,3 +210,83 @@ test('the hours between keys can be changed by staff without tokens going bad; w
   await assert.rejects(rotate(gateDeps));
   assert.equal(Number((await db.get(`select count(*) as n from game_sign_keys`))!.n), 5);
 });
+
+/** Thirteen levels, five at a time, one after the other; a table of prices as one piece. */
+async function withContent(db: any, version = 'v1') {
+  const put = (name: string, part: number, data: unknown) => db.run(`insert into game_content(game_id, version, name, part, data) values ('meteor', ?, ?, ?, ?)`, version, name, part, JSON.stringify(data));
+  const levels = Array.from({ length: 13 }, (_, i) => ({ rows: 'level ' + i }));
+  await put('levels', -1, { kind: 'list', count: 13, batch: 5, line: true, index: levels.map((_, i) => ({ name: 'L' + i })), limits: { score: 1000, seconds: 10, rank: 13000 } });
+  for (let p = 0; p < 3; p++) await put('levels', p, levels.slice(p * 5, p * 5 + 5));
+  await put('prices', -1, { kind: 'one', count: 1, batch: 1, line: false, index: null, limits: null });
+  await put('prices', 0, { sword: 30 });
+}
+
+test('content: the start says what there is, never the entries or the limits; parts open as the player gets on', async () => {
+  const { db, ask, clock } = await world();
+  await withContent(db);
+  const s = (await ask('/start', { game: 'meteor', version: 'v1', device: 'abcdefgh12345678' })).body;
+  assert.deepEqual(Object.keys(s.content).sort(), ['levels', 'prices']);
+  assert.deepEqual([s.content.levels.count, s.content.levels.batch, s.content.levels.index[2].name], [13, 5, 'L2']);
+  assert.ok(!JSON.stringify(s).includes('level 0') && !JSON.stringify(s).includes('limits') && !JSON.stringify(s).includes('1000'));
+  assert.deepEqual(s.progress, { r: {}, b: {} });
+  const t = s.token;
+  assert.deepEqual((await ask('/content', { token: t, set: 'levels', part: 0 })).body.items.map((x: any) => x.rows), ['level 0', 'level 1', 'level 2', 'level 3', 'level 4']);
+  assert.deepEqual((await ask('/content', { token: t, set: 'prices', part: 0 })).body.items, { sword: 30 });
+  // The second part is closed until the fifth level is won.
+  assert.equal((await ask('/content', { token: t, set: 'levels', part: 1 })).body.error, 'locked');
+  assert.equal((await ask('/content', { token: t, set: 'levels', part: 9 })).body.error, 'bad_part');
+  assert.equal((await ask('/content', { token: t, set: 'nothing', part: 0 })).body.error, 'no_content');
+  assert.equal((await ask('/result', { token: t, set: 'levels', i: 3, won: true, score: 5 })).body.error, 'locked');
+  for (let i = 0; i < 5; i++) {
+    clock.at += 11_000;
+    const r = (await ask('/result', { token: t, set: 'levels', i, won: true, score: 100 + i })).body;
+    assert.deepEqual([r.ok, r.reached, r.best], [true, i + 1, 100 + i]);
+  }
+  assert.equal((await ask('/content', { token: t, set: 'levels', part: 1 })).body.items[0].rows, 'level 5');
+  assert.equal((await ask('/content', { token: t, set: 'levels', part: 2 })).body.error, 'locked');
+  // Another build of the game has its own content, and none here.
+  assert.deepEqual((await ask('/start', { game: 'meteor', version: 'v2' })).body.content, {});
+});
+
+test('results: too high or too soon is not believed, losing opens nothing, the best stays', async () => {
+  const { db, ask, clock } = await world();
+  await withContent(db);
+  const t = (await ask('/start', { game: 'meteor', version: 'v1', device: 'abcdefgh12345678' })).body.token;
+  await ask('/content', { token: t, set: 'levels', part: 0 });
+  // Sooner than the level can be played.
+  clock.at += 2000;
+  assert.deepEqual((await ask('/result', { token: t, set: 'levels', i: 0, won: true, score: 10 })).body.why, 'fast');
+  clock.at += 9000;
+  assert.deepEqual((await ask('/result', { token: t, set: 'levels', i: 0, won: true, score: 1001 })).body.why, 'over');
+  const lost = (await ask('/result', { token: t, set: 'levels', i: 0, won: false, score: 400 })).body;
+  assert.deepEqual([lost.ok, lost.reached, lost.best], [true, 0, 400]);
+  clock.at += 11_000;
+  const won = (await ask('/result', { token: t, set: 'levels', i: 0, won: true, score: 300 })).body;
+  assert.deepEqual([won.ok, won.reached, won.best], [true, 1, 400]);
+  assert.deepEqual((await db.all(`select reason, n from game_gate_reports order by reason`)).map((r: any) => [r.reason, Number(r.n)]), [['result_fast', 1], ['result_over', 1]]);
+});
+
+test('progress stays: a guest by the device, a signed-in player by the account; scores reach the ranking only through the gate', async () => {
+  const { db, site, ask, login, clock } = await world();
+  await withContent(db);
+  const play = async (start: any) => { await ask('/content', { token: start.token, set: 'levels', part: 0 }); clock.at += 11_000; return (await ask('/result', { token: start.token, set: 'levels', i: 0, won: true, score: 50, rank: 50 })).body; };
+  const guest = await play((await ask('/start', { game: 'meteor', version: 'v1', device: 'abcdefgh12345678' })).body);
+  assert.equal(guest.ranked, null);
+  assert.deepEqual((await ask('/start', { game: 'meteor', version: 'v1', device: 'abcdefgh12345678' })).body.progress.r, { levels: 1 });
+  assert.deepEqual((await ask('/start', { game: 'meteor', version: 'v1', device: 'zzzzzzzz12345678' })).body.progress.r, {});
+  const cookie = await login('player@dev.local');
+  const mine = async () => (await ask('/start', { game: 'meteor', version: 'v1', ticket: (await site('POST', '/api/games/meteor/ticket', {}, cookie)).body.ticket })).body;
+  const first = await mine();
+  assert.deepEqual(first.progress.r, {});
+  assert.equal((await play(first)).ranked, 50);
+  assert.deepEqual((await mine()).progress, { r: { levels: 1 }, b: { levels: { 0: 50 } } });
+  // A rank above what the game can give is left out; the result itself still counts.
+  const again = await mine();
+  clock.at += 11_000;
+  assert.equal((await ask('/result', { token: again.token, set: 'levels', i: 1, won: true, score: 60, rank: 99999 })).body.ranked, null);
+  assert.equal(Number((await db.get(`select score from game_scores where game_id = 'meteor'`))!.score), 50);
+  // Once the platform decides a game's results, the page can no longer hand in a score for it.
+  assert.equal((await site('POST', '/api/games/meteor/score', { score: 999 }, cookie)).status, 200);
+  await db.run(`update game_games set gate = 'strong' where id = 'meteor'`);
+  assert.equal((await site('POST', '/api/games/meteor/score', { score: 99999 }, cookie)).body.error, 'by_gate');
+});

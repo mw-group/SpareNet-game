@@ -12,7 +12,23 @@ import { ACCOUNTS } from './config.ts';
 import { openLocal } from './local.ts';
 import { seed } from './seed.ts';
 import { fakePay, stripePay } from './stripe.ts';
-import { gate, randomId, type GateDeps } from './gate.ts';
+import { gate, randomId, type ContentSource, type GateDeps, type SetInfo } from './gate.ts';
+
+/**
+ * Content of games on this machine: the packs tools/build.mjs leaves in .data/content/, read anew each time, so a
+ * game that was just built again is served with its new content. Online the same comes from the table game_content.
+ */
+export function localContent(dir: string): ContentSource {
+  const pack = (game: string): { sets: Record<string, SetInfo & { parts: unknown[] }> } | null => {
+    const file = join(dir, game + '.json');
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(game) || !existsSync(file)) return null;
+    try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return null; }
+  };
+  return {
+    sets: async (game) => Object.fromEntries(Object.entries(pack(game)?.sets ?? {}).map(([name, s]) => [name, { kind: s.kind, count: s.count, batch: s.batch, line: s.line, index: s.index, limits: s.limits }])),
+    part: async (game, _version, set, part) => { const p = pack(game)?.sets[set]?.parts[part]; return p === undefined ? null : JSON.stringify(p); },
+  };
+}
 
 /**
  * The generation worker, inside the development server. It only ever runs jobs a member of staff has started
@@ -96,7 +112,7 @@ export async function devApi(file?: string) {
   // The gate's master secret on this machine: made once, kept beside the database, never in the repository.
   const masterFile = resolve(here, '..', '.data', 'gate-master.key');
   if (!existsSync(masterFile)) { mkdirSync(dirname(masterFile), { recursive: true }); writeFileSync(masterFile, randomId(32) + '\n', { mode: 0o600 }); }
-  const gateDeps: GateDeps = { db, master: readFileSync(masterFile, 'utf8').trim(), local: true, ip: () => null };
+  const gateDeps: GateDeps = { db, master: readFileSync(masterFile, 'utf8').trim(), local: true, ip: () => null, content: localContent(resolve(here, '..', '.data', 'content')) };
 
   await generation(db, resolve(here, '..'));
 
