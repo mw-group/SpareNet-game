@@ -49,8 +49,8 @@ const THEMES: Theme[] = [
 
 // ───────── Text ─────────
 
-type Lang = 'ja' | 'en' | 'zh';
-type Words = Record<Lang, string>;
+export type Lang = 'ja' | 'en' | 'zh';
+export type Words = Record<Lang, string>;
 
 const TEXT = {
   title: { ja: 'サビの庭', en: 'Rust Garden', zh: '铁锈花园' },
@@ -83,14 +83,6 @@ const TEXT = {
   flag: { ja: 'ここから再開できる', en: 'Checkpoint', zh: '已记录位置' },
 } as const;
 
-const STAGE_NAMES: Words[] = [
-  { ja: '朝の温室', en: 'Morning Glasshouse', zh: '清晨温室' },
-  { ja: 'ボイラー棟', en: 'Boiler House', zh: '锅炉房' },
-];
-const BOSS_NAMES: Words[] = [
-  { ja: '刈込機 ガリガリ', en: 'Hedge Crusher', zh: '绿篱粉碎机' },
-  { ja: '総管理機 ミズマキ', en: 'The Overwaterer', zh: '浇水总机' },
-];
 const WEAPON_NAMES: Words[] = [
   { ja: 'マメ', en: 'Pea', zh: '豌豆' },
   { ja: '花粉', en: 'Pollen', zh: '花粉' },
@@ -114,6 +106,9 @@ function langOf(ctx: Ctx): Lang {
 
 // ───────── Stages ─────────
 //
+// The stages are in content/stages.ts and the numbers of the machines in content/foes.ts. The platform keeps them and
+// hands a stage out when it is open.
+//
 // A stage is a list of segments from left to right: [width, ground height, things], in tiles.
 // Ground height 0 is a pit. A thing is "<kind><column>,<height>,<extra>,<extra2>"; the column counts
 // from the segment's left edge, the height from its ground (in a pit, from the ground before it).
@@ -124,53 +119,19 @@ function langOf(ctx: Ctx): Lang {
 //   W wave: extra is the kind (0 roller, 1 walker, 2 drone), extra2 the number
 //   p tall plant   q flower pot   v pipe
 
-type Segment = [number, number, string];
-interface Stage { par: number; segments: Segment[] }
+export type Segment = [number, number, string];
+export interface Stage { par: number; boss: { name: Words; hp: number }; segments: Segment[] }
 
-const STAGES: Stage[] = [
-  {
-    par: 130,
-    segments: [
-      [16, 3, '@3 p1 h7,4,0 q9 r12 r14'],
-      [8, 4, 'd6,3 p6 h4,4,1'],
-      [13, 3, 'c5,4,1 h5,5.6,2 p1 r8 q7'],
-      [2, 0, ''],
-      [15, 3, '=3,2.2,4 t9 p13 w12'],
-      [5, 0, '=1,1,3 d3,4.5'],
-      [12, 4, 'w6 t9 q2 p4 h2,4,3'],
-      [10, 3, 'C3 p6 q8'],
-      [18, 3, 'W2,0,0,6 =5,2.2,4 =10,4.2,4 t12,4.2 p1 p15'],
-      [6, 0, 'x2.5,0.8,1.4'],
-      [13, 5, 'w5 t9 c6,3.8,2 w11 p2'],
-      [11, 3, 'r3 r5 r7 q9 d8,4.4'],
-      [4, 0, '=1,1,2'],
-      [18, 3, 'W3,0,1,3 =4,2.2,3 =9,2.2,3 =13,4.2,3 c12,6,3 q2'],
-      [8, 3, 'C3 c5,4,0 p6'],
-      [22, 3, 'B1 =4,2.3,4 =12,2.3,4'],
-    ],
-  },
-  {
-    par: 160,
-    segments: [
-      [14, 3, '@3 v1 c8,4,1 r11 v12'],
-      [10, 3, 'j3,0,0 j6,0,0.8 h4,4.4,5 t9'],
-      [6, 0, '=0.5,1,2 =3.5,2.4,2 d3,5'],
-      [12, 5, 'w5 w9 v3 d7,4.2'],
-      [9, 7, '=-5,-0.6,3 t6 v2 c4,3.6,2'],
-      [8, 0, 'x2,0,1.5 x6,-1.6,1.5 d4,3.4'],
-      [12, 5, 'C2 v4 j7,0,0 j9,0,0.6 r11'],
-      [18, 3, 'W2,0,2,3 =3,2.2,4 =8,4.2,4 =13,2.2,3 t9,4.2 v1 v16 h4,4.6,4'],
-      [6, 0, 'y1.5,1,1.6 y4.5,2.6,1.6'],
-      [12, 7, 'w5 t10 v2 c6,3.6,3'],
-      [7, 4, 'j2,0,0 j5,0,0.9 r4'],
-      [16, 3, 'W2,0,1,4 =4,2.2,4 =10,2.2,4 d8,4.4 v7'],
-      [5, 0, 'x2,0.8,1.2 d2,4.8'],
-      [10, 5, 't4 t8 w6 q2 =3,2.2,4'],
-      [9, 3, 'C3 c6,4,0 c8,4.4,1 v1'],
-      [22, 3, 'B1 =3,2.3,4 =13,2.3,4'],
-    ],
-  },
-];
+/** What the menu shows of a stage before it is open. */
+export interface StageInfo { name: Words }
+
+const stageName = (ctx: Ctx, i: number, lang: Lang): string => ctx.content.info<StageInfo>('stages', i)?.name[lang] ?? '';
+
+/** Fetch a stage and play it. Only for stages that are open. */
+function play(ctx: Ctx, data: Omit<PlayData, 'map' | 'kinds'>): void {
+  void Promise.all([ctx.content.get<Stage>('stages', data.stage), ctx.content.get<FoeKinds>('foes')])
+    .then(([map, kinds]) => ctx.goto('play', { ...data, map, kinds } satisfies PlayData));
+}
 
 interface Thing { kind: string; x: number; y: number; extra: number; more: number }
 interface Block { x: number; w: number; top: number }
@@ -376,13 +337,12 @@ function warmSounds(ctx: Ctx): void {
   for (const name of Object.keys(SOUNDS)) ctx.audio.play(name, { volume: 0 });
 }
 
-const SAVE = 'progress';
-interface Progress { cleared: number; best: number[]; medals: string[] }
+const SAVE = 'medals';
 
-function loadProgress(ctx: Ctx): Progress {
-  const p = ctx.save.get<Progress | null>(SAVE, null);
-  if (p && Array.isArray(p.best) && Array.isArray(p.medals)) return p;
-  return { cleared: 0, best: STAGES.map(() => 0), medals: STAGES.map(() => '') };
+/** The best medal of every stage. What is open and the best scores are kept by the platform. */
+function loadMedals(ctx: Ctx): string[] {
+  const kept = ctx.save.get<string[] | null>(SAVE, null);
+  return Array.from({ length: ctx.content.count('stages') }, (_, i) => (Array.isArray(kept) && typeof kept[i] === 'string' ? kept[i] : ''));
 }
 
 // ───────── Effects ─────────
@@ -668,11 +628,11 @@ class Menu {
 
 // ───────── Scene data ─────────
 
-interface PlayData { stage: number; from?: number; score?: number; kills?: number; hits?: number; time?: number; weapon?: number; level?: number; retries?: number }
-interface ResultData { won: boolean; stage: number; score: number; kills: number; hits: number; time: number; hearts: number; retries: number; from?: number }
+interface PlayData { stage: number; map: Stage; kinds: FoeKinds; from?: number; score?: number; kills?: number; hits?: number; time?: number; weapon?: number; level?: number; retries?: number }
+interface ResultData { won: boolean; stage: number; score: number; /** The score with the bonuses for hearts and time. */ total: number; newBest: boolean; kills: number; hits: number; time: number; hearts: number; retries: number; from?: number }
 
 /** Medal of a cleared stage: S for hardly a scratch, C after using a checkpoint. */
-const medalOf = (r: ResultData): string => (r.retries > 0 ? 'C' : r.hits <= 2 ? 'S' : r.hits <= 5 ? 'A' : 'B');
+const medalOf = (r: Pick<ResultData, 'retries' | 'hits'>): string => (r.retries > 0 ? 'C' : r.hits <= 2 ? 'S' : r.hits <= 5 ? 'A' : 'B');
 
 // ───────── Title ─────────
 
@@ -683,7 +643,7 @@ function follow(ctx: Ctx, line: Actor, texts: Record<'keys' | 'pad' | 'touch', R
 }
 
 function enterTitle(ctx: Ctx, raw?: unknown): void {
-  const lang = langOf(ctx), progress = loadProgress(ctx), sky = backdrop(ctx, 0), hero = new Hero(ctx);
+  const lang = langOf(ctx), medals = loadMedals(ctx), sky = backdrop(ctx, 0), hero = new Hero(ctx);
   warmSounds(ctx);
   ctx.audio.music('garden', { volume: 0.48 });
   groundFloor(ctx, 0);
@@ -696,17 +656,18 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
   label(ctx, 0, 84, TEXT.pick[lang], 19, PAL.gold);
   follow(ctx, label(ctx, 0, -246, TEXT.keys[lang], 18, PAL.text), { keys: TEXT.keys, pad: TEXT.pad, touch: TEXT.touch }, lang);
 
+  const stages = ctx.content, count = stages.count('stages'), reached = stages.reached('stages');
   const asked = (raw as { stage?: number } | undefined)?.stage;
-  const menu = new Menu(ctx, STAGES.map((_, i) => ({
-    x: (i - 0.5) * 300, y: -8, w: 272, h: 124, text: '', enabled: i <= progress.cleared,
-    onPick: () => ctx.goto('play', { stage: i } satisfies PlayData),
-  })), clamp(asked ?? progress.cleared, 0, STAGES.length - 1));
-  STAGES.forEach((_, i) => {
-    const x = (i - 0.5) * 300, open = i <= progress.cleared;
-    label(ctx, x, 26, STAGE_NAMES[i][lang], 25, open ? PAL.text : PAL.dim);
-    label(ctx, x, -16, open ? `${TEXT.best[lang]} ${progress.best[i]}` : TEXT.locked[lang], 18, open ? PAL.gold : PAL.dim);
-    if (progress.medals[i]) label(ctx, x + 104, -42, progress.medals[i], 32, PAL.accent);
-  });
+  const menu = new Menu(ctx, Array.from({ length: count }, (_, i) => ({
+    x: (i - 0.5) * 300, y: -8, w: 272, h: 124, text: '', enabled: i <= reached,
+    onPick: () => play(ctx, { stage: i }),
+  })), clamp(asked ?? reached, 0, count - 1));
+  for (let i = 0; i < count; i++) {
+    const x = (i - 0.5) * 300, open = i <= reached;
+    label(ctx, x, 26, stageName(ctx, i, lang), 25, open ? PAL.text : PAL.dim);
+    label(ctx, x, -16, open ? `${TEXT.best[lang]} ${stages.best('stages', i)}` : TEXT.locked[lang], 18, open ? PAL.gold : PAL.dim);
+    if (medals[i]) label(ctx, x + 104, -42, medals[i], 32, PAL.accent);
+  }
 
   // The gardener patrols the bottom of the screen and waters nothing in particular.
   const p: HeroPose = { x: -260, foot: -212, face: 1, vx: 0, vy: 0, grounded: true, lying: false, aim: 0, hurt: false };
@@ -735,19 +696,8 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
 
 function enterResult(ctx: Ctx, raw?: unknown): void {
   const r = raw as ResultData, lang = langOf(ctx), sky = backdrop(ctx, r.stage), sparks = fx(ctx, { layer: 24 }), hero = new Hero(ctx);
-  const last = r.stage === STAGES.length - 1, progress = loadProgress(ctx), medal = r.won ? medalOf(r) : '';
-  const bonus = r.won ? r.hearts * 300 + Math.max(0, Math.round((STAGES[r.stage].par - r.time) * 20)) : 0;
-  const total = r.score + bonus, newBest = r.won && total > progress.best[r.stage];
-  if (r.won) {
-    progress.cleared = Math.max(progress.cleared, r.stage + 1);
-    progress.best[r.stage] = Math.max(progress.best[r.stage], total);
-    const order = 'SABC', old = progress.medals[r.stage];
-    if (!old || order.indexOf(medal) < order.indexOf(old)) progress.medals[r.stage] = medal;
-    ctx.save.set(SAVE, progress);
-  }
-  ctx.platform.event(r.won ? 'level_end' : 'game_over', { level: r.stage + 1, score: total, time: Math.round(r.time) });
-  // The ranking counts the sum of the best result of every stage.
-  ctx.platform.rank.submit(Math.max(progress.best.reduce((a, b) => a + b, 0), total));
+  const last = r.stage === ctx.content.count('stages') - 1, medal = r.won ? medalOf(r) : '';
+  const total = r.total, newBest = r.newBest;
   if (r.won) ctx.audio.music('garden', { volume: 0.42 });
 
   const th = THEMES[r.stage];
@@ -774,25 +724,25 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
 
   let leaving = false;
   /** Leave through the platform's ad break: this is the natural pause of the game. */
-  const leave = (scene: string, data: unknown): void => {
+  const leave = (go: () => void): void => {
     if (leaving) return;
     leaving = true;
-    void ctx.platform.ads.break().then(() => ctx.goto(scene, data));
+    void ctx.platform.ads.break().then(go);
   };
-  const back: PlayData = { stage: r.stage, from: r.from, kills: r.kills, hits: r.hits, time: r.time, score: Math.floor(r.score / 2), retries: r.retries + 1, weapon: 1 };
+  const back: Omit<PlayData, 'map' | 'kinds'> = { stage: r.stage, from: r.from, kills: r.kills, hits: r.hits, time: r.time, score: Math.floor(r.score / 2), retries: r.retries + 1, weapon: 1 };
   const saved = !r.won && r.from !== undefined;
   const items: Pick<MenuItem, 'text' | 'primary' | 'onPick'>[] = [];
-  if (r.won && !last) items.push({ text: TEXT.next[lang], primary: true, onPick: () => leave('play', { stage: r.stage + 1 }) });
-  if (saved) items.push({ text: TEXT.goOn[lang], primary: true, onPick: () => leave('play', back) });
-  items.push({ text: r.won ? TEXT.again[lang] : TEXT.restart[lang], primary: items.length === 0, onPick: () => leave('play', { stage: r.stage }) });
+  if (r.won && ctx.content.reached('stages') > r.stage) items.push({ text: TEXT.next[lang], primary: true, onPick: () => leave(() => play(ctx, { stage: r.stage + 1 })) });
+  if (saved) items.push({ text: TEXT.goOn[lang], primary: true, onPick: () => leave(() => play(ctx, back)) });
+  items.push({ text: r.won ? TEXT.again[lang] : TEXT.restart[lang], primary: items.length === 0, onPick: () => leave(() => play(ctx, { stage: r.stage })) });
   if (saved && ctx.platform.ads.rewardReady) items.push({
     text: TEXT.revive[lang],
     onPick: () => {
-      void ctx.platform.ads.reward().then((seen) => { if (seen) ctx.goto('play', { ...back, score: r.score, retries: r.retries, weapon: 1, level: 2 }); else menu.again(); });
+      void ctx.platform.ads.reward().then((seen) => { if (seen) play(ctx, { ...back, score: r.score, retries: r.retries, weapon: 1, level: 2 }); else menu.again(); });
     },
   });
   else items.push({ text: TEXT.rank[lang], onPick: () => { ctx.platform.rank.show(); menu.again(); } });
-  items.push({ text: TEXT.toTitle[lang], onPick: () => leave('title', { stage: r.stage }) });
+  items.push({ text: TEXT.toTitle[lang], onPick: () => leave(() => ctx.goto('title', { stage: r.stage })) });
   const menu: Menu = new Menu(ctx, items.map((it, i) => ({ ...it, x: (i - (items.length - 1) / 2) * 186, y: -46, w: 170, h: 62 })));
 
   const p: HeroPose = { x: 0, foot: -212, face: 1, vx: 0, vy: 0, grounded: true, lying: !r.won, aim: r.won ? 90 : 0, hurt: false, win: r.won };
@@ -815,7 +765,9 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
 // ───────── Play: things ─────────
 
 interface Top { l: number; r: number; y: number; solid: boolean; a: Actor }
-type FoeKind = 'roller' | 'walker' | 'turret' | 'drone' | 'pod';
+export type FoeKind = 'roller' | 'walker' | 'turret' | 'drone' | 'pod';
+/** Size of the hit box, health and points. Ground kinds stand on y, flying kinds have y at their centre. */
+export type FoeKinds = Record<FoeKind, { w: number; h: number; hp: number; score: number; air: boolean }>;
 interface Foe {
   kind: FoeKind; look: Look; x: number; y: number; vy: number; dir: number; hp: number; t: number; cool: number; flash: number;
   home: number; wave: boolean; dead: boolean; gift: number; aim: number;
@@ -824,15 +776,6 @@ interface Foe {
   /** Turning barrel of a turret. */
   barrel?: Actor;
 }
-/** Size of the hit box, health and points. Ground kinds stand on y, flying kinds have y at their centre. */
-const FOES: Record<FoeKind, { w: number; h: number; hp: number; score: number; air: boolean }> = {
-  roller: { w: 56, h: 40, hp: 2, score: 50, air: false },
-  walker: { w: 40, h: 68, hp: 4, score: 100, air: false },
-  turret: { w: 48, h: 46, hp: 6, score: 150, air: false },
-  drone: { w: 54, h: 36, hp: 2, score: 80, air: true },
-  pod: { w: 48, h: 40, hp: 2, score: 50, air: true },
-};
-
 interface Shot { parts: Actor[]; kind: string; x: number; y: number; vx: number; vy: number; g: number; life: number; r: number; dmg: number; bounces: number; pierce: boolean; done: Set<unknown>; mine: boolean; trail?: number }
 interface Pickup { kind: number; x: number; y: number; vy: number; look: Look; t: number; taken: boolean }
 /** Garden things that answer to seeds and boots: pots break, pipes let off steam, plants give way. */
@@ -870,8 +813,8 @@ const WAKES: Record<string, { color: string | string[]; scale?: number }> = { pe
 const SEED_COLORS = [PAL.pea, PAL.fan, PAL.nut, PAL.beam];
 
 function enterPlay(ctx: Ctx, raw?: unknown): void {
-  const data = (raw as PlayData | undefined) ?? { stage: 0 };
-  const stage = STAGES[data.stage], th = THEMES[data.stage], lang = langOf(ctx), map = layout(stage), r = ctx.random;
+  const data = raw as PlayData, FOES = data.kinds;
+  const stage = data.map, th = THEMES[data.stage], lang = langOf(ctx), map = layout(stage), r = ctx.random;
   const pf = platformer(ctx, { gravity: { x: 0, y: -GRAVITY } });
   const sky = backdrop(ctx, data.stage), sparks = fx(ctx, { layer: 24 });
   const startX = data.from ?? map.things.find((k) => k.kind === '@')!.x;
@@ -1077,20 +1020,20 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     scoreText.set(String(score));
   };
   const bossBar = [plate('groove', 0, 26 - H / 2, 416, 26, 40), plate('fill', 0, 26 - H / 2, 400, 14, 41)];
-  const bossName = pinText(0, 52 - H / 2, BOSS_NAMES[data.stage][lang], 17, PAL.text);
+  const bossName = pinText(0, 52 - H / 2, stage.boss.name[lang], 17, PAL.text);
   for (const a of [...bossBar, bossName]) a.visible = false;
   const pauseButton = plate('round', W / 2 - 44, TOP, 52, 52, 41);
   pin(W / 2 - 51, TOP, 42, rect(6, 20, PAL.text, 2));
   pin(W / 2 - 37, TOP, 42, rect(6, 20, PAL.text, 2));
   const pause = (): void => {
     if (mode !== 'play') return;
-    void ctx.ui.dialog({ title: TEXT.paused[lang], text: STAGE_NAMES[data.stage][lang], buttons: [TEXT.resume[lang], TEXT.restart[lang], TEXT.toTitle[lang]], back: 0 }).then((i) => {
-      if (i === 1) ctx.goto('play', { stage: data.stage } satisfies PlayData);
+    void ctx.ui.dialog({ title: TEXT.paused[lang], text: stageName(ctx, data.stage, lang), buttons: [TEXT.resume[lang], TEXT.restart[lang], TEXT.toTitle[lang]], back: 0 }).then((i) => {
+      if (i === 1) play(ctx, { stage: data.stage });
       if (i === 2) ctx.goto('title', { stage: data.stage });
     });
   };
   pauseButton.onTap(pause);
-  const banner = ctx.ui.text({ anchor: 'center', dy: 120, text: STAGE_NAMES[data.stage][lang], size: 54, gradient: ['#fffbe0', '#ffc44d'], ...inked(54) });
+  const banner = ctx.ui.text({ anchor: 'center', dy: 120, text: stageName(ctx, data.stage, lang), size: 54, gradient: ['#fffbe0', '#ffc44d'], ...inked(54) });
   ctx.time.after(1.6, () => { banner.visible = false; });
 
   // ── Small actions ──
@@ -1184,7 +1127,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     boss.on = true;
     // Every retry makes the machine a little weaker, so nobody stays stuck here. The score already pays for it.
     const mercy = Math.max(0.55, 1 - 0.12 * (data.retries ?? 0));
-    boss.max = boss.hp = (data.stage === 0 ? 100 : 115) * mercy;
+    boss.max = boss.hp = stage.boss.hp * mercy;
     boss.pods = boss.pods.map((hp) => hp * mercy);
     for (const x of [arena - 20, arena + W + 20]) pf.wall(ctx.world.spawn({ x, y: arenaY + 600, hit: { kind: 'rect', width: 40, height: 2400 } }));
     for (const f of foes) if (!f.dead) giveUp(f);
@@ -1772,7 +1715,19 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   const finish = (won: boolean): void => {
     if (finished) return;
     finished = true;
-    ctx.goto('result', { won, stage: data.stage, score, kills, hits, time: elapsed, hearts, retries: data.retries ?? 0, from } satisfies ResultData);
+    const c = ctx.content, i = data.stage, retries = data.retries ?? 0, before = c.best('stages', i);
+    const total = score + (won ? hearts * 300 + Math.max(0, Math.round((stage.par - elapsed) * 20)) : 0);
+    if (won) {
+      const medals = loadMedals(ctx), medal = medalOf({ retries, hits }), order = 'SABC';
+      if (!medals[i] || order.indexOf(medal) < order.indexOf(medals[i])) medals[i] = medal;
+      ctx.save.set(SAVE, medals);
+    }
+    ctx.platform.event(won ? 'level_end' : 'game_over', { level: i + 1, score: total, time: Math.round(elapsed) });
+    // The best of a stage is that of a clear, so a lost try hands in no score for it. The ranking counts the sum of the
+    // best of every stage, which the platform adds up itself (`limits` in content/stages.ts).
+    void c.result('stages', i, { won, score: won ? total : 0 }).then((v) => ctx.goto('result', {
+      won, stage: i, score, total, newBest: won && v.ok && total > before, kills, hits, time: elapsed, hearts, retries, from,
+    } satisfies ResultData));
   };
 
   ctx.world.spawn({

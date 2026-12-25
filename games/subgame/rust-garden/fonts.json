@@ -1,5 +1,5 @@
 {
-  "sign": { "from": "rocknroll", "to": "fonts/sign.ttf" },
-  "sign-zh": { "from": "zcoolkuaile", "to": "fonts/sign-zh.ttf" },
-  "title-zh": { "from": "zcoolhuangyou", "to": "fonts/title-zh.ttf" }
+  "sign": { "from": "rocknroll", "to": "fonts/sign.ttf", "files": ["main.ts", "content/stages.ts"] },
+  "sign-zh": { "from": "zcoolkuaile", "to": "fonts/sign-zh.ttf", "files": ["main.ts", "content/stages.ts"] },
+  "title-zh": { "from": "zcoolhuangyou", "to": "fonts/title-zh.ttf", "files": ["main.ts", "content/stages.ts"] }
 }
