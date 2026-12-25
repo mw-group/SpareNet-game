@@ -24,6 +24,9 @@ export const ACTIONS: Record<string, ActionDef> = {
 
 interface Spot { face: Actor; tag: string; w: number; h: number; go: () => void }
 
+/** Never chosen by themselves: they have their own keys, and Enter pressed too early must not open them. */
+const ASIDE = ['pause', 'notes', 'lamp', 'bell'];
+
 export class Stage {
   readonly ctx: Ctx;
   readonly lang: Lang;
@@ -86,7 +89,7 @@ export class Stage {
     this.spots = this.spots.filter((s) => s.face.alive);
     const over = this.spots.filter((s) => s.face.layer >= L.panel), all = over.length ? over : this.menu ? this.spots : [];
     this.still = count === this.spots.length ? this.still + dt : 0;
-    if (!this.at || !all.includes(this.at)) { this.at = all.find((s) => s.tag === this.first) ?? all[0] ?? null; this.still = 0; }
+    if (!this.at || !all.includes(this.at)) { const at = (tag: string): Spot | undefined => all.find((s) => s.tag === tag); this.at = at(this.first) ?? at('go') ?? all.find((s) => !ASIDE.includes(s.tag)) ?? null; this.still = 0; }
     if (input.pressed('pause')) {
       const s = (over.length ? over : this.spots).find((q) => ['resume', 'ok', 'back', 'pause'].includes(q.tag));
       if (s) { s.go(); return; }
@@ -109,6 +112,8 @@ export class Stage {
   }
 
   // ── Pictures, words, buttons ──
+  /** A ground picture that reaches every edge of a long or wide screen. */
+  ground(name: string): Actor { const { width, height } = this.ctx.screen.full; return this.pic(name, 0, 0, L.back, Math.max(1, (height + 8) / 1500, (width + 8) / 1100)); }
   pic(name: string, x: number, y: number, layer: number, scale = 1): Actor {
     const a = this.ctx.world.spawn({ x: x, y: y, image: this.art.need(name), layer: layer });
     a.scaleX = a.scaleY = scale;
