@@ -131,8 +131,8 @@ class FieldDay {
   }
   /** The very first morning: the hand carries the spoons to the scarecrow. */
   private aim(): void {
-    const { s, k } = this; if (today(k) !== 1 || k.wear[0][2] === SPOONS) return; this.speak(this.t('spoons')); const a = this.point = s.pic('point', 129, -300, 30, 1); let c = 0;
-    this.ctx.world.spawn({ x: 0, y: 0, update: (_q, dt) => { if (!a.alive || s.depth) return; c = (c + dt) % 2.8; const q = Math.min(1, Math.max(0, (c - 0.6) / 1.3)), e = q * q * (3 - 2 * q); a.x = 129 + (MX + 120 - 129) * e; a.y = -300 + 360 * e; a.alpha = c > 2.4 ? (2.8 - c) / 0.4 : 1; } });
+    const { s, k } = this; if (today(k) !== 1 || k.wear[0][2] === SPOONS) return; this.speak(this.t('spoons')); const a = this.point = s.pic('point', 206, -262, 30, 1); let c = 0;
+    this.ctx.world.spawn({ x: 0, y: 0, update: (_q, dt) => { if (!a.alive || s.depth) return; c = (c + dt) % 2.8; const q = Math.min(1, Math.max(0, (c - 0.6) / 1.3)), e = q * q * (3 - 2 * q); a.x = 206 + (MX + 120 - 206) * e; a.y = -262 + 322 * e; a.alpha = c > 2.4 ? (2.8 - c) / 0.4 : 1; } });
   }
 
   private pause(): void {
@@ -174,7 +174,7 @@ class FieldDay {
 
   private evening(day: Day): void {
     const { s, k, ctx } = this, X = spots(day.fields.length); if (this.part.gone) return; s.steer = false; s.menu = true; this.busy = false; for (const a of this.notes) if (a.alive) a.kill(); hear(ctx, 'harvest', { volume: 0.6 }); const dusk = s.box(0, 0, 1720, 1000, '#c9682f', 7); dusk.alpha = 0; void s.run(0.8, (r) => { if (dusk.alive) dusk.alpha = 0.2 * r; }); s.plate('drawer', 0, -330, 1720, 270, 9);
-    day.fields.forEach((f, p) => { const x = X[p]; s.plate(f.all ? 'good' : 'card', x, -172, 250, 64, 10); s.pic('basket', x - 84, -172, 11, 0.8); s.print(x + 22, -172, this.t('harvest', f.baskets), 32, INK, 11, 150); if (f.all) { s.plate('chip', x, 316, 270, 54, 10); s.print(x, 316, this.t('perfect'), 26, '#4c7028', 11, 250); } });
+    day.fields.forEach((f, p) => { const x = X[p]; s.plate(f.all ? 'good' : 'card', x, -206, 250, 60, 10); s.pic('basket', x - 84, -206, 11, 0.8); s.print(x + 22, -206, this.t('harvest', f.baskets), 32, INK, 11, 150); if (f.all) { s.plate('chip', x, 316, 270, 54, 10); s.print(x, 316, this.t('perfect'), 26, '#4c7028', 11, 250); } });
     if (day.fields.every((f) => f.all)) hear(ctx, 'gift', { volume: 0.5 }); ctx.platform.event('level_end', { level: (day.year - 1) * 112 + day.day, success: day.fields.some((f) => f.all), score: day.baskets });
     let feed = false, part = new Sheet(); const outer = s.sheet, kids = k.w.year > 1 && !k.w.tame, ask = (day.year > 1 || day.day >= 6) && (k.gifts < GIFT.length || kids), next = k.stage;
     const draw = (): void => {

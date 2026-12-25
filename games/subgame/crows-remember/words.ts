@@ -31,7 +31,7 @@ export const MEN: T[] = [['Beanpole', 'ノッポ', '杆子'], ['Bundle', 'まる
 export const THING: T[] = [
   ['Straw hat', '麦わら帽', '草帽'], ['Tin funnel', 'ブリキのじょうご', '铁皮漏斗'], ['Feather hat', '羽根の高ぼうし', '羽毛高帽'], ['Melon face', 'スイカの顔', '瓜皮脸'], ['Bell hat', '鈴のかさ', '斗笠铃'],
   ['Old shirt', '古いシャツ', '旧衬衫'], ['Sequin vest', 'スパンコール', '亮片马甲'], ['Raincoat', '長い雨がっぱ', '长雨衣'], ['Ribbons', '五色のぬの', '彩条布'], ['Padded coat', '綿入れ', '大棉袄'], ['Fishing net', '魚とりあみ', '渔网'],
-  ['Empty glove', '片方の手ぶくろ', '空手套'], ['Spoons', 'スプーン', '铁勺串'], ['Pinwheel', '風車', '风车'], ['Flag', '旗', '旗子'], ['Eye balloon', '目玉風船', '大眼气球'], ['Rattle drum', 'でんでん太鼓', '拨浪鼓'],
+  ['Empty glove', '片手ぶくろ', '空手套'], ['Spoons', 'スプーン', '铁勺串'], ['Pinwheel', '風車', '风车'], ['Flag', '旗', '旗子'], ['Eye balloon', '目玉風船', '大眼气球'], ['Rattle drum', 'でんでん太鼓', '拨浪鼓'],
   ['Mint bunch', 'ミントの束', '薄荷束'], ['Mirror', '手かがみ', '镜片'], ['Gourds', 'ひょうたん', '葫芦'], ['Painted eyes', 'かいた目', '画的眼睛'],
 ];
 
