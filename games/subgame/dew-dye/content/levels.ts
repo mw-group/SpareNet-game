@@ -42,6 +42,5 @@ const most = levels.map((l) => {
   const all = l.rows.join('').replace(/\./g, ''), bugs = all.split('l').length - 1;
   return (all.length - bugs) * 30 + bugs * 130 + l.shots * 100;
 });
-const sum = most.reduce((a, b) => a + b, 0);
-// About half the time the shortest way takes; it leaves 6 or 7 shots over. The ranking adds up the best of every level.
-export const limits = levels.map((l, i) => ({ score: most[i], seconds: Math.floor(2 + 0.35 * (l.shots - 7)), rank: sum }));
+// About half the time the shortest way takes; it leaves 6 or 7 shots over. For the ranking the platform adds up the best of every level.
+export const limits = levels.map((l, i) => ({ score: most[i], seconds: Math.floor(2 + 0.35 * (l.shots - 7)), rank: 'sum' }));

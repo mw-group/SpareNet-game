@@ -5,7 +5,7 @@ import { Bug } from './bug';
 import * as FX from './effects';
 import { clamp, CREAM, easeBack, easeIn, easeOut, GOLD, GREEN, Group, L, mix, RED, Stage } from './kit';
 import { DEW, look } from './look';
-import { branch, garden, levelCount, openLevel, Panel, progress, showHelp, startMusic, total } from './pieces';
+import { branch, garden, levelCount, openLevel, Panel, progress, showHelp, startMusic } from './pieces';
 import { bugs, EXTRA, fieldOf, fly, FROM, land, LEAN, near, dye, PER_BUG, PER_SHOT, pointsOf, starsOf, TOP, xOf, yOf, type Flight, type Level } from './rules';
 import { hear } from './sounds';
 
@@ -402,8 +402,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     }
     covered = true;
     const old = ctx.content.best('levels', index - 1);
-    // The ranking adds up the best score of every level.
-    const verdict = await ctx.content.result('levels', index - 1, { won: true, score: score, rank: total(ctx) - old + Math.max(old, score) });
+    const verdict = await ctx.content.result('levels', index - 1, { won: true, score: score });
     if (verdict.ok) {
       for (let i = 0; i < index; i++) saved.stars[i] = saved.stars[i] || 0;
       saved.stars[index - 1] = Math.max(saved.stars[index - 1], stars);

@@ -25,7 +25,7 @@ LEVELS.forEach((level, i) => {
   ok &&= bugs(field) === 0 && loose(start).length === 0 && level.queue.length === level.shots + EXTRA + 1;
   // What the platform believes at most must leave room for this way.
   score += (level.shots - (way?.length ?? 0)) * PER_SHOT;
-  ok &&= score <= limits[i].score && limits[i].rank >= limits[i].score;
+  ok &&= score <= limits[i].score && limits[i].rank === 'sum';
   if (!ok) bad++;
   let won = 0, left = 0;
   for (let g = 0; g < games; g++) { const l = stroll(start, level.queue, level.shots, Math.random); if (l >= 0) { won++; left += l; } }
