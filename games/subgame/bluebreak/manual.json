@@ -7,7 +7,7 @@
       "Badges make you stronger, one step each, up to five. The picture shows the weapon: needles straight ahead, a wide fan, or swallows that look for a target.",
       "A bottle of clear sky wipes every bullet from the screen. Open one before it gets tight, not after.",
       "Suns, and bullets that just miss you, fill the bar under the bottle button. A full bar is one more bottle.",
-      "At the end of each stage a big machine waits. It changes its way of shooting several times."
+      "At the end of each stage a big machine waits. It changes its way of shooting several times. Stop it and the next stage opens."
     ],
     "controls": [
       {
@@ -63,7 +63,7 @@
       "バッジを取ると一段ずつ、五段まで強くなります。絵が武器のしるしです。まっすぐの針、広がる扇、敵を追うつばめ。",
       "晴れビンは、画面の弾をぜんぶ消します。追いつめられる少し前に開けるのがこつです。",
       "おひさまを集めたり、弾をすれすれでよけたりすると、ビンのボタンの下の線がのびます。いっぱいになるとビンが一本ふえます。",
-      "どのステージも、最後に大きな機械が待っています。とちゅうで何度か撃ち方が変わります。"
+      "どのステージも、最後に大きな機械が待っています。とちゅうで何度か撃ち方が変わります。止めると、次のステージが開きます。"
     ],
     "controls": [
       {
@@ -119,7 +119,7 @@
       "每拿一个徽章，火力升一级，最多五级。图案就是武器：直射的飞针、散开的扇面、会找目标的燕子。",
       "晴天瓶能清掉满屏子弹。要在被逼到角落之前开，别等到来不及。",
       "捡小太阳、让子弹贴身擦过，瓶子按钮下面的横条会变长。满了就多一个瓶子。",
-      "每一关最后都有一台大机器，中途会换几次打法。"
+      "每一关最后都有一台大机器，中途会换几次打法。停下它，下一关就会打开。"
     ],
     "controls": [
       {

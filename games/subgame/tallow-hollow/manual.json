@@ -1,6 +1,6 @@
 {
   "en": {
-    "goal": "Go through the town, the wax works and the bell tower and light the great candle before dawn.",
+    "goal": "Go through the town, the wax works and the bell tower and light the great candle before dawn. Each place opens when you have come through the one before.",
     "steps": [
       "Follow the goal at the top left. Ada tells you over the radio what comes next.",
       "Walk over ammunition, honey, keys and guns to take them. Open doors, read papers and turn valves with the use button.",
@@ -64,7 +64,7 @@
     ]
   },
   "ja": {
-    "goal": "町、蝋工場、鐘の塔を抜けて、夜明けまでに大蝋燭を灯します。",
+    "goal": "町、蝋工場、鐘の塔を抜けて、夜明けまでに大蝋燭を灯します。ひとつ抜けると、次の場所が開きます。",
     "steps": [
       "左上の目標に従って進みます。次に何をするかは、エイダが無線で教えてくれます。",
       "弾、蜂蜜、鍵、銃は、上を歩けば手に入ります。扉、紙、バルブは「使う」ボタンです。",
@@ -128,7 +128,7 @@
     ]
   },
   "zh": {
-    "goal": "穿过小镇、蜡烛工厂和钟楼，在天亮前点燃大蜡烛。",
+    "goal": "穿过小镇、蜡烛工厂和钟楼，在天亮前点燃大蜡烛。走完一处，下一处才会打开。",
     "steps": [
       "跟着左上角的目标走，艾达会在无线电里告诉你接下来做什么。",
       "子弹、蜂蜜、钥匙和枪走过去就能拿到。开门、看纸条、转阀门用“使用”。",
@@ -183,7 +183,7 @@
       }
     ],
     "tips": [
-      "枪声会惊醒附近的僵尸。",
+      "枪声会惊醒附近的死者。",
       "木桶里装满油脂，打两枪就会炸，伤到旁边所有人，自己也要离远。木箱打三枪会碎，有的里面藏着补给。",
       "趁头上着火的站在同伴中间时打爆它。",
       "视角速度、走路晃动和瞄准辅助可以在设置里调整。",
