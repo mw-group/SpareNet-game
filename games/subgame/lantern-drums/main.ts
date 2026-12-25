@@ -158,12 +158,10 @@ export default defineGame({
           m.text(x, -141, r.greats >= 2 && r.level < 2 ? fill(w.harder, w.levels[r.level + 1]) : r.greats < 3 ? fill(r.greats ? w.further : w.short, need) : '', 20, { color: PAL.paper }, wide - 90);
           if (duo && r.score >= rounds[1 - i].score) m.text(x, 164, r.score === rounds[1 - i].score ? w.tie : w.win, 22, { color: PAL.gold });
         });
-        // Alone, the platform keeps the best of every sheet; the ranking goes by all of them together.
+        // Alone, the platform keeps the best of every sheet; and adds them up for the ranking.
         if (!duo) {
           const [r] = rounds, c = ctx.content, at = sheetAt(setup.song, r.level), old = c.best('charts', at);
-          let rank = Math.max(old, r.score);
-          for (let i = 0; i < c.count('charts'); i++) if (i !== at) rank += c.best('charts', i);
-          void c.result('charts', at, { won: r.greats > 0, score: r.score, rank }).then((v) => { if (menu === m && v.ok && old && r.greats && r.score > old) m.text(226, 6, w.record, 26, { color: PAL.gold }, 150); });
+          void c.result('charts', at, { won: r.greats > 0, score: r.score }).then((v) => { if (menu === m && v.ok && old && r.greats && r.score > old) m.text(226, 6, w.record, 26, { color: PAL.gold }, 150); });
         }
         const on = (scene: string, to: unknown) => () => { void ctx.platform.ads.break().then(() => ctx.goto(scene, to)); };
         m.button(-170, -218, 300, 70, 'side', SONGS.length > 1 ? w.songs : w.change, 25, on('songs', rounds.length));

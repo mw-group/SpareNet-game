@@ -58,8 +58,8 @@ export const open = 'all';
 
 /** The most a sheet can bring (judge.ts, score): a faultless song, every double, and thirty strokes a second in the rolls. */
 const most = sheets.map((s) => 1_000_000 + 1000 * s.notes.filter((n) => n[1] === 'B').length + s.rolls.reduce((sum, r) => sum + 300 * Math.ceil(((r[1] * 60) / s.bpm + 0.16) * 30), 0));
-/** A song ends when its music does, so no result can come much sooner. The ranking adds up the best of all sheets. */
-export const limits = sheets.map((s, i) => ({ score: most[i], seconds: Math.floor(s.seconds * 0.8), rank: most.reduce((a, b) => a + b, 0) }));
+/** A song ends when its music does, so no result can come much sooner. For the ranking the platform adds up the best of all sheets. */
+export const limits = sheets.map((s, i) => ({ score: most[i], seconds: Math.floor(s.seconds * 0.8), rank: 'sum' }));
 `);
 
 if (only) process.exit(0);
