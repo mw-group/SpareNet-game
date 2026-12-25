@@ -1,0 +1,113 @@
+{
+ "en": {
+  "goal": "Reach enough stops before the others. The first two go on to the next race.",
+  "steps": [
+   "Your yellow train runs by itself, but only on tracks that carry your plate.",
+   "Tap the track ahead to claim it. A track holds one train, and the first plate counts.",
+   "Follow your yellow lantern. When you arrive, a new one lights up.",
+   "You have three plates. With all three out, every track takes two seconds more.",
+   "If a track is taken, wait or go round. Tap your own plate to take it and everything after it back."
+  ],
+  "controls": [
+   {
+    "input": "Touch",
+    "does": "Tap a track, or a stop to go toward it. Drag along the tracks to claim several."
+   },
+   {
+    "input": "Mouse",
+    "does": "The same with clicks and dragging."
+   },
+   {
+    "input": "Keyboard",
+    "does": "Arrows choose a track, Space or Enter claims it, X takes the last one back, E claims the quickest way. Esc pauses."
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick chooses, A claims, X takes back, Y claims the quickest way."
+   },
+   {
+    "input": "Several on one device",
+    "does": "Up to four. Everyone taps the track in front of their own train. If two could mean the same track, hold your corner while you tap."
+   }
+  ],
+  "tips": [
+   "The others' lanterns tell you which track they will want next.",
+   "Two plates out is often best: far enough ahead, and no slower.",
+   "Let a train pass and claim the track right behind it."
+  ]
+ },
+ "ja": {
+  "goal": "決まった数の駅へ、だれよりも早く。二着までに入れば次のレースへ。",
+  "steps": [
+   "黄色い列車がきみの車。ひとりでに走るけれど、自分の札がある線路だけ。",
+   "前の線路をタップして札をかける。一区間に一列車、早い者勝ち。",
+   "黄色い灯りの駅が行き先。着くと、次の灯りがともる。",
+   "札は三枚。三枚とも出すと、一区間ごとに二秒おそくなる。",
+   "ふさがっていたら、待つか、まわり道。自分の札をおすと、その先の分もまとめてもどる。"
+  ],
+  "controls": [
+   {
+    "input": "タッチ",
+    "does": "線路をタップ。駅をタップすると、そちらへ一区間。なぞれば続けてかけられる。"
+   },
+   {
+    "input": "マウス",
+    "does": "クリックとドラッグで同じように。"
+   },
+   {
+    "input": "キーボード",
+    "does": "矢印で線路をえらび、スペースかEnterで札。Xで最後の一枚をもどす。Eで近道に札。Escで休む。"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックでえらび、Aで札、Xでもどす、Yで近道に札。"
+   },
+   {
+    "input": "一台でみんなと",
+    "does": "四人まで。それぞれ自分の列車の前をタップ。まぎらわしいときは、自分のかどをおさえながら。"
+   }
+  ],
+  "tips": [
+   "相手の灯りを見れば、次にほしがる線路がわかる。",
+   "二枚だけ出しておくのが、たいていちょうどいい。",
+   "先に行かせて、すぐうしろに札をかけるのも手。"
+  ]
+ },
+ "zh": {
+  "goal": "比别人先送够站数。前两名就能去下一场。",
+  "steps": [
+   "黄色的火车是你的。它自己会跑，但只走挂了你牌子的铁轨。",
+   "点前面的铁轨挂牌。一段铁轨只容一列车，谁先挂归谁。",
+   "黄灯笼亮在哪一站，就往哪儿开。到了会亮起下一个。",
+   "一共三块牌。三块全挂出去，每段要多走两秒。",
+   "前面被占了，就等一等，或者绕路。点自己的牌子，它和后面的会一起收回来。"
+  ],
+  "controls": [
+   {
+    "input": "手指",
+    "does": "点铁轨挂牌；点车站，就往那边挂一段；顺着铁轨拖，可以连挂几段。"
+   },
+   {
+    "input": "鼠标",
+    "does": "点击和拖动，做法一样。"
+   },
+   {
+    "input": "键盘",
+    "does": "方向键挑铁轨，空格或回车挂牌，X 收回最后一块，E 自动往目的地挂一段，Esc 暂停。"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆挑铁轨，A 挂牌，X 收回，Y 往目的地挂一段。"
+   },
+   {
+    "input": "一台设备几个人",
+    "does": "最多四个人，各点自己车前面的铁轨。两个人都可能点到同一段时，按住自己那一角再点。"
+   }
+  ],
+  "tips": [
+   "看看别人的灯笼，就知道他们下一步想要哪段。",
+   "常常挂两块最合适：想得够远，又不变慢。",
+   "让别人先过，紧跟着在他后面挂上，也是个办法。"
+  ]
+ }
+}

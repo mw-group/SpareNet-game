@@ -1,0 +1,190 @@
+{
+ "title": "Track Ahead Taken",
+ "game": "Four toy trains on single lines: whoever hangs a plate first may use the track.",
+ "player": "Looks one stop ahead, hangs a plate half a second before another, waits, goes round.",
+ "mood": "A toy railway on a big table on a quiet afternoon, tin and wood, four friends who tease each other. Hanging a plate is one dry, sure sound. Waiting is a place where the small town can be heard. When the train runs without a stop its wheels fall into an even beat.",
+ "music": [
+  {
+   "name": "run",
+   "seconds": 60,
+   "what": "Moves on evenly like wheels over rail joints, light and curious, a little tense but never loud. Loops without a seam.",
+   "zh": "比赛"
+  },
+  {
+   "name": "table",
+   "seconds": 60,
+   "what": "Calm afternoon around the table, warm, leaves room to think. Loops without a seam.",
+   "zh": "菜单"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "every button",
+   "what": "A fingertip on enamel.",
+   "count": 1,
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "Not possible, short and kind.",
+   "count": 1,
+   "zh": "不行"
+  },
+  {
+   "name": "page",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A timetable card is turned.",
+   "count": 1,
+   "zh": "翻时刻表"
+  },
+  {
+   "name": "claim",
+   "seconds": 0.2,
+   "often": "very often",
+   "what": "An enamel plate drops onto its hook, dry and sure.",
+   "count": 3,
+   "zh": "挂牌"
+  },
+  {
+   "name": "first",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "The same plate, snatched just before another; pleased with itself.",
+   "count": 1,
+   "zh": "抢先挂上"
+  },
+  {
+   "name": "theirs",
+   "seconds": 0.2,
+   "often": "very often",
+   "what": "Somebody else's plate, further away and softer.",
+   "count": 1,
+   "zh": "别人挂牌"
+  },
+  {
+   "name": "back",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A plate is lifted off its hook.",
+   "count": 1,
+   "zh": "收回"
+  },
+  {
+   "name": "go",
+   "seconds": 0.8,
+   "often": "very often",
+   "what": "A small tin engine starts rolling.",
+   "count": 2,
+   "zh": "发车"
+  },
+  {
+   "name": "pass",
+   "seconds": 0.2,
+   "often": "very often",
+   "what": "Wheels over one rail joint.",
+   "count": 1,
+   "zh": "过站"
+  },
+  {
+   "name": "home",
+   "seconds": 0.7,
+   "often": "often",
+   "what": "The little bell of a station: arrived.",
+   "count": 1,
+   "zh": "到站"
+  },
+  {
+   "name": "other",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "The same bell from the other end of the table, muffled.",
+   "count": 1,
+   "zh": "别人到站"
+  },
+  {
+   "name": "wait",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Brakes, then steam runs out: standing.",
+   "count": 1,
+   "zh": "干等"
+  },
+  {
+   "name": "warn",
+   "seconds": 0.5,
+   "often": "rare",
+   "what": "Amber lamp clicks on, a small alarm clock tick.",
+   "count": 1,
+   "zh": "快要修路"
+  },
+  {
+   "name": "fix",
+   "seconds": 0.5,
+   "often": "rare",
+   "what": "A wooden barrier falls shut.",
+   "count": 1,
+   "zh": "修路"
+  },
+  {
+   "name": "clack",
+   "seconds": 0.25,
+   "often": "rare",
+   "what": "A new piece of track snaps into place.",
+   "count": 2,
+   "zh": "铺轨"
+  },
+  {
+   "name": "ready",
+   "seconds": 0.8,
+   "often": "once a race",
+   "what": "The guard lifts his signal: get ready.",
+   "count": 1,
+   "zh": "准备"
+  },
+  {
+   "name": "last",
+   "seconds": 1.2,
+   "often": "once a race",
+   "what": "One stop to go, everything leans forward.",
+   "count": 1,
+   "zh": "最后一站"
+  },
+  {
+   "name": "win",
+   "seconds": 1.8,
+   "often": "after a race",
+   "what": "First to arrive, cheerful, short.",
+   "count": 1,
+   "zh": "第一"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.6,
+   "often": "after a race",
+   "what": "Too late, a shrug, not sad.",
+   "count": 1,
+   "zh": "没过"
+  },
+  {
+   "name": "open",
+   "seconds": 1.8,
+   "often": "three times",
+   "what": "A new railway lies on the table.",
+   "count": 1,
+   "zh": "新铁路"
+  },
+  {
+   "name": "grand",
+   "seconds": 4,
+   "often": "once",
+   "what": "The last station: all four trains whistle together.",
+   "count": 1,
+   "zh": "终点"
+  }
+ ]
+}

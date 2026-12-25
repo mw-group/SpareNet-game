@@ -1,0 +1,577 @@
+{
+ "style": "A model railway on a table covered with deep green felt, seen from straight above. Toy trains and houses of painted tin, simple round shapes, dark ink line around every part, one soft light from the upper left, small shadow to the lower right. Felt green #2f6b50, cream #fdf3dc, yellow #f9c83c, blue #3f8ee0, red #e2553f, light green #93d96b, ink #14242a. Clean and friendly, readable from two chairs away. No text, no brands.",
+ "items": [
+  {
+   "name": "table",
+   "file": "assets/table.png",
+   "size": [
+    1920,
+    1020
+   ],
+   "prompt": "Table top of deep green felt, a little lighter in the middle, darker to the edges, nothing on it.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "map-0",
+   "file": "assets/map-0.png",
+   "size": [
+    1400,
+    780
+   ],
+   "prompt": "Table map from straight above on green felt: an oval lake, a railway bridge straight across it and a ring of six stops around it, a small sailing boat. Grey empty tracks with pale sleepers, round cream discs for the stops, a few round trees at the edge, no houses and no trains. Tracks and stops must lie exactly where the reference has them.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "map-1",
+   "file": "assets/map-1.png",
+   "size": [
+    1400,
+    780
+   ],
+   "prompt": "Table map from straight above on green felt: three fields side by side, yellow, green and red brown; two long lines above and below, four short lines join them, eight stops. Grey empty tracks with pale sleepers, round cream discs for the stops, a few round trees at the edge, no houses and no trains. Tracks and stops must lie exactly where the reference has them.",
+   "transparent": false,
+   "plain": true,
+   "ref": "map-0",
+   "refUse": "same"
+  },
+  {
+   "name": "map-2",
+   "file": "assets/map-2.png",
+   "size": [
+    1400,
+    780
+   ],
+   "prompt": "Table map from straight above on green felt: three snowy mountains in the middle with one short line over the pass, two small lakes, three loops of track, nine stops. Grey empty tracks with pale sleepers, round cream discs for the stops, a few round trees at the edge, no houses and no trains. Tracks and stops must lie exactly where the reference has them.",
+   "transparent": false,
+   "plain": true,
+   "ref": "map-0",
+   "refUse": "same"
+  },
+  {
+   "name": "map-3",
+   "file": "assets/map-3.png",
+   "size": [
+    1400,
+    780
+   ],
+   "prompt": "Table map from straight above on green felt: two big six-sided fields like honeycomb cells, green and sea blue, side by side, tracks along all their sides, one more loop around the top and one around the bottom, ten stops. Grey empty tracks with pale sleepers, round cream discs for the stops, a few round trees at the edge, no houses and no trains. Tracks and stops must lie exactly where the reference has them.",
+   "transparent": false,
+   "plain": true,
+   "ref": "map-0",
+   "refUse": "same"
+  },
+  {
+   "name": "house-0",
+   "file": "assets/house-0.png",
+   "size": [
+    232,
+    216
+   ],
+   "prompt": "Small cream station house, front view tilted a little, blue roof, sign with a mountain.",
+   "transparent": true
+  },
+  {
+   "name": "house-1",
+   "file": "assets/house-1.png",
+   "size": [
+    232,
+    216
+   ],
+   "prompt": "Small cream station house, front view tilted a little, yellow roof, sign with an apple.",
+   "transparent": true,
+   "ref": "house-0",
+   "refUse": "same"
+  },
+  {
+   "name": "house-2",
+   "file": "assets/house-2.png",
+   "size": [
+    232,
+    216
+   ],
+   "prompt": "Small cream station house, front view tilted a little, green roof, sign with a clock.",
+   "transparent": true,
+   "ref": "house-0",
+   "refUse": "same"
+  },
+  {
+   "name": "house-3",
+   "file": "assets/house-3.png",
+   "size": [
+    232,
+    216
+   ],
+   "prompt": "Small cream station house, front view tilted a little, red roof, sign with a fish.",
+   "transparent": true,
+   "ref": "house-0",
+   "refUse": "same"
+  },
+  {
+   "name": "house-4",
+   "file": "assets/house-4.png",
+   "size": [
+    232,
+    216
+   ],
+   "prompt": "Small cream station house, front view tilted a little, purple roof, sign with rising steam.",
+   "transparent": true,
+   "ref": "house-0",
+   "refUse": "same"
+  },
+  {
+   "name": "house-5",
+   "file": "assets/house-5.png",
+   "size": [
+    232,
+    216
+   ],
+   "prompt": "Small cream station house, front view tilted a little, pink roof, sign with crossed tools.",
+   "transparent": true,
+   "ref": "house-0",
+   "refUse": "same"
+  },
+  {
+   "name": "house-6",
+   "file": "assets/house-6.png",
+   "size": [
+    232,
+    216
+   ],
+   "prompt": "Small cream station house, front view tilted a little, orange roof, sign with an open book.",
+   "transparent": true,
+   "ref": "house-0",
+   "refUse": "same"
+  },
+  {
+   "name": "house-7",
+   "file": "assets/house-7.png",
+   "size": [
+    232,
+    216
+   ],
+   "prompt": "Small cream station house, front view tilted a little, rose roof, sign with a flower.",
+   "transparent": true,
+   "ref": "house-0",
+   "refUse": "same"
+  },
+  {
+   "name": "house-8",
+   "file": "assets/house-8.png",
+   "size": [
+    232,
+    216
+   ],
+   "prompt": "Small cream station house, front view tilted a little, brown roof, sign with a boat.",
+   "transparent": true,
+   "ref": "house-0",
+   "refUse": "same"
+  },
+  {
+   "name": "house-9",
+   "file": "assets/house-9.png",
+   "size": [
+    232,
+    216
+   ],
+   "prompt": "Small cream station house, front view tilted a little, sea green roof, sign with a letter.",
+   "transparent": true,
+   "ref": "house-0",
+   "refUse": "same"
+  },
+  {
+   "name": "loco-0",
+   "file": "assets/loco-0.png",
+   "size": [
+    232,
+    144
+   ],
+   "prompt": "Toy engine from straight above, facing right, yellow: round chimney near the front, two small white lamps in front.",
+   "transparent": true
+  },
+  {
+   "name": "wagon-0",
+   "file": "assets/wagon-0.png",
+   "size": [
+    156,
+    124
+   ],
+   "prompt": "Small wagon from straight above, facing right, yellow, its load visible.",
+   "transparent": true,
+   "ref": "loco-0",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-0",
+   "file": "assets/plate-0.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Round enamel plate, yellow rim, a dark round chimney as its sign.",
+   "transparent": true
+  },
+  {
+   "name": "lamp-0",
+   "file": "assets/lamp-0.png",
+   "size": [
+    176,
+    208
+   ],
+   "prompt": "Paper lantern with a point below, yellow, glowing middle with a dark round chimney.",
+   "transparent": true
+  },
+  {
+   "name": "loco-1",
+   "file": "assets/loco-1.png",
+   "size": [
+    232,
+    144
+   ],
+   "prompt": "Toy engine from straight above, facing right, blue: square front, flat roof with a white T-shaped bar, two small white lamps in front.",
+   "transparent": true,
+   "ref": "loco-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wagon-1",
+   "file": "assets/wagon-1.png",
+   "size": [
+    156,
+    124
+   ],
+   "prompt": "Small wagon from straight above, facing right, blue, its load visible.",
+   "transparent": true,
+   "ref": "wagon-0",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-1",
+   "file": "assets/plate-1.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Round enamel plate, blue rim, a dark square engine front as its sign.",
+   "transparent": true,
+   "ref": "plate-0",
+   "refUse": "same"
+  },
+  {
+   "name": "lamp-1",
+   "file": "assets/lamp-1.png",
+   "size": [
+    176,
+    208
+   ],
+   "prompt": "Paper lantern with a point below, blue, glowing middle with a dark square engine front.",
+   "transparent": true,
+   "ref": "lamp-0",
+   "refUse": "same"
+  },
+  {
+   "name": "loco-2",
+   "file": "assets/loco-2.png",
+   "size": [
+    232,
+    144
+   ],
+   "prompt": "Toy engine from straight above, facing right, red: two round humps on the roof, two small white lamps in front.",
+   "transparent": true,
+   "ref": "loco-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wagon-2",
+   "file": "assets/wagon-2.png",
+   "size": [
+    156,
+    124
+   ],
+   "prompt": "Small wagon from straight above, facing right, red, its load visible.",
+   "transparent": true,
+   "ref": "wagon-0",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-2",
+   "file": "assets/plate-2.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Round enamel plate, red rim, a dark two humps as its sign.",
+   "transparent": true,
+   "ref": "plate-0",
+   "refUse": "same"
+  },
+  {
+   "name": "lamp-2",
+   "file": "assets/lamp-2.png",
+   "size": [
+    176,
+    208
+   ],
+   "prompt": "Paper lantern with a point below, red, glowing middle with a dark two humps.",
+   "transparent": true,
+   "ref": "lamp-0",
+   "refUse": "same"
+  },
+  {
+   "name": "loco-3",
+   "file": "assets/loco-3.png",
+   "size": [
+    232,
+    144
+   ],
+   "prompt": "Toy engine from straight above, facing right, light green: low flat car with one long dark bar, two small white lamps in front.",
+   "transparent": true,
+   "ref": "loco-0",
+   "refUse": "same"
+  },
+  {
+   "name": "wagon-3",
+   "file": "assets/wagon-3.png",
+   "size": [
+    156,
+    124
+   ],
+   "prompt": "Small wagon from straight above, facing right, light green, its load visible.",
+   "transparent": true,
+   "ref": "wagon-0",
+   "refUse": "same"
+  },
+  {
+   "name": "plate-3",
+   "file": "assets/plate-3.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Round enamel plate, light green rim, a dark long flat bar as its sign.",
+   "transparent": true,
+   "ref": "plate-0",
+   "refUse": "same"
+  },
+  {
+   "name": "lamp-3",
+   "file": "assets/lamp-3.png",
+   "size": [
+    176,
+    208
+   ],
+   "prompt": "Paper lantern with a point below, light green, glowing middle with a dark long flat bar.",
+   "transparent": true,
+   "ref": "lamp-0",
+   "refUse": "same"
+  },
+  {
+   "name": "p-0",
+   "file": "assets/p-0.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders, driver with a yellow cap, open friendly face.",
+   "transparent": true
+  },
+  {
+   "name": "p-1",
+   "file": "assets/p-1.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders, young driver in blue with goggles, leaning forward, grinning.",
+   "transparent": true,
+   "ref": "p-0",
+   "refUse": "same"
+  },
+  {
+   "name": "p-2",
+   "file": "assets/p-2.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders, broad driver in red with a large moustache, content.",
+   "transparent": true,
+   "ref": "p-0",
+   "refUse": "same"
+  },
+  {
+   "name": "p-3",
+   "file": "assets/p-3.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders, grandmother in light green with grey hair in a bun, half closed eyes.",
+   "transparent": true,
+   "ref": "p-0",
+   "refUse": "same"
+  },
+  {
+   "name": "tea",
+   "file": "assets/tea.png",
+   "size": [
+    112,
+    120
+   ],
+   "prompt": "Small white tea cup with two lines of steam.",
+   "transparent": true
+  },
+  {
+   "name": "fix-0",
+   "file": "assets/fix-0.png",
+   "size": [
+    168,
+    140
+   ],
+   "prompt": "Small amber lamp on a stand, not yet closed.",
+   "transparent": true
+  },
+  {
+   "name": "fix-1",
+   "file": "assets/fix-1.png",
+   "size": [
+    168,
+    140
+   ],
+   "prompt": "Red lamp above a red and white barrier.",
+   "transparent": true
+  },
+  {
+   "name": "glow",
+   "file": "assets/glow.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "Soft round warm glow, fading to nothing.",
+   "transparent": true
+  },
+  {
+   "name": "next",
+   "file": "assets/next.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "Cream ring with a plus in it.",
+   "transparent": true
+  },
+  {
+   "name": "smoke",
+   "file": "assets/smoke.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "Small round puff of white smoke.",
+   "transparent": true
+  },
+  {
+   "name": "star",
+   "file": "assets/star.png",
+   "size": [
+    68,
+    68
+   ],
+   "prompt": "Small golden five-pointed star.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "Cream tick on a green round.",
+   "transparent": true
+  },
+  {
+   "name": "cross",
+   "file": "assets/cross.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Two crossed cream boards with red ends, a railway cross.",
+   "transparent": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/finger.png",
+   "size": [
+    180,
+    208
+   ],
+   "prompt": "Pointing white glove hand, one finger up.",
+   "transparent": true
+  },
+  {
+   "name": "stripe",
+   "file": "assets/stripe.png",
+   "size": [
+    120,
+    44
+   ],
+   "prompt": "Short white painted stripe with an ink rim.",
+   "transparent": true
+  },
+  {
+   "name": "i-pause",
+   "file": "assets/i-pause.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "Two cream bars: pause.",
+   "transparent": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "Cream triangle pointing left.",
+   "transparent": true
+  },
+  {
+   "name": "i-next",
+   "file": "assets/i-next.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "Cream triangle pointing right.",
+   "transparent": true
+  },
+  {
+   "name": "i-undo",
+   "file": "assets/i-undo.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "Bent cream arrow turning back.",
+   "transparent": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "Green felt table from above: a big yellow toy engine just enters a track that has turned yellow, a glove finger still on the yellow plate; a blue train has to stop, red and light green trains wait on other tracks. Tin houses, fields."
+  }
+ ]
+}
