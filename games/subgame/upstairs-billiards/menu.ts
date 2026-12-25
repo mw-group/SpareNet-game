@@ -7,7 +7,8 @@ import { Panel, prefsOf, setPrefs, type Screen } from './kit';
 import { PUZZLES } from './puzzles';
 import { CLOTHS, CREAM, CUES, GOLD, PALE } from './look';
 
-export const GUESTS = ['mina', 'gan', 'ryo'];
+/** The regular at the bar, and how strong she plays, by `SKILLS` in brain.ts. */
+export const GUEST = { name: 'ryo', skill: 2 };
 
 export function settings(s: Screen, dress: (() => void) | null, done: () => void): Panel {
   const { ctx } = s, p = new Panel(s, 760, 560, s.say('settings'));
@@ -44,19 +45,16 @@ export function rules(s: Screen, p: Panel, x: number, y: number, now: Choice, ch
   draw();
 }
 
-/** Who sits at the bar tonight. */
-export function guests(s: Screen, go: (skill: number, c: Choice) => void, done: () => void): Panel {
-  const p = new Panel(s, 1080, 670, s.say('opponent')), now = s.ctx.save.get<Choice>('choice', { game: 'eight', race: 2 }), beaten = s.ctx.save.get<number[]>('beaten', [0, 0, 0]);
-  GUESTS.forEach((name, i) => {
-    const x = -330 + i * 330;
-    p.pic('face-' + name, x, 152);
-    p.sign(x, 66, s.say(name), 30, CREAM);
-    p.text(x, 32, s.say(name + 'Text'), 19, PALE, 300);
-    if (beaten[i]) p.pic('trophy', x + 76, 114, 0.3);
-    p.button(x, -24, 220, 68, s.say('start'), i === 1 ? 'red' : 'gold', name, () => { s.ctx.save.set('choice', now); go(i, now); });
-  });
-  rules(s, p, -120, -112, now);
-  p.button(330, -224, 220, 70, s.say('back'), 'green', 'back', () => { p.close(); done(); });
+/** A match with the guest at the bar. */
+export function guest(s: Screen, go: (c: Choice) => void, done: () => void): Panel {
+  const p = new Panel(s, 940, 520, s.say('solo')), now = s.ctx.save.get<Choice>('choice', { game: 'eight', race: 2 }), beaten = s.ctx.save.get<number[]>('beaten', []);
+  p.pic('face-' + GUEST.name, -250, 82, 1.1);
+  if (beaten[GUEST.skill]) p.pic('trophy', -168, 40, 0.32);
+  p.sign(-250, -14, s.say(GUEST.name), 32, CREAM);
+  p.text(-250, -52, s.say(GUEST.name + 'Text'), 20, PALE, 340);
+  rules(s, p, 180, 90, now);
+  p.button(-130, -170, 230, 76, s.say('back'), 'green', 'back', () => { p.close(); done(); });
+  p.button(130, -170, 230, 76, s.say('start'), 'red', 'start', () => { s.ctx.save.set('choice', now); go(now); });
   return p;
 }
 export function two(s: Screen, go: (c: Choice) => void, done: () => void): Panel {

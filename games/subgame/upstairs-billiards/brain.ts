@@ -13,6 +13,7 @@ export interface Skill {
   /** How much it thinks of the next ball and of safety, 0 to 1. */
   care: number;
 }
+/** Three strengths; the guest always plays with the last (`GUEST` in menu.ts). */
 export const SKILLS: Skill[] = [
   { aim: 0.95, power: 0.1, ideas: 5, spin: false, care: 0.1 },
   { aim: 0.38, power: 0.06, ideas: 12, spin: true, care: 0.6 },

@@ -16,7 +16,7 @@ const EDGE = '#1d110a';
 /** Pictures of the flat screen: width and height. */
 export const SIZES: Record<string, [width: number, height: number]> = {
   'bg-title': [1280, 720], 'btn-menu': [64, 64], 'btn-view': [64, 64], 'cue-gauge': [50, 375], trophy: [176, 192], chalk: [60, 60], star: [40, 40], 'star-off': [40, 40], spin: [116, 116],
-  'face-mina': [132, 132], 'face-gan': [132, 132], 'face-ryo': [132, 132], 'face-you': [132, 132], 'face-guest': [132, 132],
+  'face-ryo': [132, 132], 'face-you': [132, 132], 'face-guest': [132, 132],
 };
 for (let i = 0; i < 16; i++) SIZES['icon-' + i] = [32, 32];
 const OTHER = ['panel', 'plate', 'btn-red', 'btn-gold', 'btn-green', 'shade', 'shade-top', 'shadow'];

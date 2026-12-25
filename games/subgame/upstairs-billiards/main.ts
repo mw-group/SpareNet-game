@@ -1,5 +1,5 @@
-// Upstairs Billiards: eight-ball, nine-ball and trick shots in a small room above a rainy street, against three
-// guests, with a friend at the same device or at a distance.
+// Upstairs Billiards: eight-ball, nine-ball and trick shots in a small room above a rainy street, against a
+// guest, with a friend at the same device or at a distance.
 //
 // physics.ts how the balls slide, roll, spin and fall; the same on every machine (check-balls.mjs)
 // rules.ts   eight-ball and nine-ball (check-rules.mjs)
@@ -25,7 +25,7 @@ import { L, Panel, Screen, type Kind } from './kit';
 import { lobbyScene } from './lobby';
 import { CREAM, GOLD, H, IMAGES, MODELS, W } from './look';
 import type { Mode, Setup } from './match';
-import { GUESTS, guests, puzzles, settings, two, type Choice } from './menu';
+import { GUEST, guest, puzzles, settings, two, type Choice } from './menu';
 import { playScene } from './play';
 import { MUSIC, SOUNDS } from './sounds';
 
@@ -46,7 +46,7 @@ function titleScene(ctx: Ctx, from?: unknown): void {
   const go = (mode: Mode, c: Choice, skill: number, names: [string, string], faces: [string, string]): void => ctx.goto('play', { mode: mode, game: c.game, race: c.race, skill: skill, seed: ctx.random.int(1, 2e9), names: names, faces: faces, me: 0 } satisfies Setup);
   let y = 96;
   const add = (tag: string, kind: Kind, fn: () => void): void => { s.button(x, y, 380, 74, s.say(tag), kind, tag, L.hud, () => { if (!open) fn(); }); y -= 80; };
-  add('solo', 'red', () => { open = guests(s, (skill, c) => go('solo', c, skill, [s.say('you'), s.say(GUESTS[skill])], ['face-you', 'face-' + GUESTS[skill]]), shut); });
+  add('solo', 'red', () => { open = guest(s, (c) => go('solo', c, GUEST.skill, [s.say('you'), s.say(GUEST.name)], ['face-you', 'face-' + GUEST.name]), shut); });
   add('duo', 'gold', () => { open = two(s, (c) => go('duo', c, 0, [s.say('p1'), s.say('p2')], ['face-you', 'face-guest']), shut); });
   add('online', 'gold', () => ctx.goto('lobby'));
   add('free', 'green', () => go('free', { game: 'free', race: 1 }, 0, [s.say('free'), ''], ['face-you', 'face-guest']));
