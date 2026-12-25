@@ -47,6 +47,11 @@ export function area(id, next = []) {
       const wide = x1 - x0, deep = z1 - z0;
       a.walls.push(wide > deep ? { a: [x0, r3((z0 + z1) / 2)], b: [x1, r3((z0 + z1) / 2)], y0: y, y1: r3(y + high), t: r3(deep), look } : { a: [r3((x0 + x1) / 2), z0], b: [r3((x0 + x1) / 2), z1], y0: y, y1: r3(y + high), t: r3(wide), look });
     },
+    /** The body of somebody or something that stands turned: `wide` across, from `back` to `front` along the way it faces. Not drawn. */
+    body(x, y, z, yaw, wide, back, front, high) {
+      const c = Math.cos(yaw * Math.PI / 180), n = Math.sin(yaw * Math.PI / 180), m = (back + front) / 2, at = (u) => [r3(x + c * u + n * m), r3(z - n * u + c * m)];
+      a.walls.push({ a: at(-wide / 2), b: at(wide / 2), y0: y, y1: r3(y + high), t: r3(front - back), look: 'unseen' });
+    },
     /** Where a new journey wakes up. */
     start(x, y, z, yaw) { a.start = [x, y, z, yaw]; },
     rest(n, x, y, z, yaw = 0) { a.rests.push({ id: name(n), at: [x, y, z], yaw }); a.lamps.push({ at: [x, r3(y + 1.7), z], radius: 10 }); },
