@@ -1,0 +1,164 @@
+{
+  "en": {
+    "goal": "Carry a pot of embers over the mountains. The open lid warms you; the closed lid saves the fire for the villages. Every fifteen parts of fire light one window.",
+    "steps": [
+      "Look at both roads: how cold, where it rains, where the wind blows, what lies there.",
+      "Walk. The lid has three notches: closed, half, open.",
+      "Pick up dry things and burn them when the pot has room.",
+      "Rain and wind eat an open fire. Heat your hands before them and close the lid inside.",
+      "In the village tap the stoves. In the morning the pot is full again."
+    ],
+    "controls": [
+      {
+        "input": "Tap the road ahead, behind you",
+        "does": "Walk, stop"
+      },
+      {
+        "input": "Hold",
+        "does": "Hurry"
+      },
+      {
+        "input": "Slide or tap at the right edge",
+        "does": "Set the lid"
+      },
+      {
+        "input": "Tap a find, tap the bag",
+        "does": "Pick up, burn"
+      },
+      {
+        "input": "D and A, arrow keys",
+        "does": "Walk, stop"
+      },
+      {
+        "input": "Q and E, mouse wheel",
+        "does": "Close and open the lid"
+      },
+      {
+        "input": "F, 1 to 4",
+        "does": "Pick up, burn"
+      },
+      {
+        "input": "Space",
+        "does": "Look into the pot"
+      },
+      {
+        "input": "Gamepad",
+        "does": "Stick walks, A picks up or looks, X burns, shoulder buttons set the lid"
+      }
+    ],
+    "tips": [
+      "Cold hands are no disaster. Reaching the village with a little warmth left is best.",
+      "A wet twig dries in three miles when the lid is not closed.",
+      "The short road is colder, but gives you one more moss next morning.",
+      "A lit window stays lit. Walk a road again for the ones still dark."
+    ]
+  },
+  "ja": {
+    "goal": "火だねの壺を抱えて、山の村々へ。ふたを開ければ自分が温まり、閉めれば火が残ります。火十五で、窓がひとつともります。",
+    "steps": [
+      "二つの道をくらべます。寒さ、雨、風、落ちているもの。",
+      "歩きます。ふたは三段、閉・半・開。",
+      "乾いたものを拾い、壺に余裕ができたらくべます。",
+      "雨と風は、開いた壺の火を食べます。手前で手を温め、中では閉めます。",
+      "村についたら、かまどにふれます。朝には、壺はまたいっぱいです。"
+    ],
+    "controls": [
+      {
+        "input": "前の道、後ろにふれる",
+        "does": "歩く、止まる"
+      },
+      {
+        "input": "長おし",
+        "does": "急ぐ"
+      },
+      {
+        "input": "右はしをなぞる、ふれる",
+        "does": "ふたを動かす"
+      },
+      {
+        "input": "落とし物、袋にふれる",
+        "does": "拾う、くべる"
+      },
+      {
+        "input": "D と A、矢印キー",
+        "does": "歩く、止まる"
+      },
+      {
+        "input": "Q と E、ホイール",
+        "does": "ふたを閉める、開ける"
+      },
+      {
+        "input": "F、1〜4",
+        "does": "拾う、くべる"
+      },
+      {
+        "input": "スペース",
+        "does": "壺をのぞく"
+      },
+      {
+        "input": "ゲームパッド",
+        "does": "スティックで歩く、Aで拾う・のぞく、Xでくべる、LとRでふた"
+      }
+    ],
+    "tips": [
+      "少しくらい寒くても平気。温かさを少しだけ残して着くのが一番です。",
+      "しめった枝は、ふたを閉めずに三里歩くと乾きます。",
+      "近道は寒いけれど、つぎの朝に苔がひとつ増えます。",
+      "ともった窓は消えません。残りは、もう一度歩いてともせます。"
+    ]
+  },
+  "zh": {
+    "goal": "抱着一罐炭火走过山路。盖子开着，暖的是自己；关上，火就留给前面的村子。十五份火亮一扇窗。",
+    "steps": [
+      "先比两条路：多冷，哪里有雨，哪里有风，能捡到什么。",
+      "上路。盖子有三档：关、半、开。",
+      "路边的干东西捡起来，罐子放得下就添。",
+      "雨和风会吃掉开着的火。进去以前先把手烤热，进去就关严。",
+      "到了村里，点一户人家的炉子。早上罐子又会装满。"
+    ],
+    "controls": [
+      {
+        "input": "点前面的路、点身后",
+        "does": "走、停"
+      },
+      {
+        "input": "按住",
+        "does": "走快些"
+      },
+      {
+        "input": "在右边上下拖或点",
+        "does": "开关盖子"
+      },
+      {
+        "input": "点路边的东西、点背囊",
+        "does": "捡、添火"
+      },
+      {
+        "input": "D 和 A、方向键",
+        "does": "走、停"
+      },
+      {
+        "input": "Q 和 E、滚轮",
+        "does": "关盖、开盖"
+      },
+      {
+        "input": "F、1 到 4",
+        "does": "捡、添火"
+      },
+      {
+        "input": "空格",
+        "does": "低头看罐"
+      },
+      {
+        "input": "手柄",
+        "does": "摇杆走，A 捡或看罐，X 添火，肩键开关盖"
+      }
+    ],
+    "tips": [
+      "冷一点不要紧，只剩一点点暖意走到村口才最划算。",
+      "湿枝只要盖子没关，走三里就烤干。",
+      "近路冷，可是第二天早上多一把干苔。",
+      "亮了的窗不会再灭，没亮的回头再走一趟补上。"
+    ]
+  }
+}

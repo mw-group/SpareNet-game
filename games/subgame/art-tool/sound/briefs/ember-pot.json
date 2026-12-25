@@ -1,0 +1,163 @@
+{
+ "title": "The Ember Pot",
+ "zh": "火种罐",
+ "game": "Carry a pot of embers over cold mountains; the lid decides whether the fire warms you or the people ahead.",
+ "player": "Someone who likes quiet walks, weather, and one small decision after another.",
+ "mood": "Cold wet mountains without music: steps, rain, wind and the embers in your arms. The sound of the embers is the gauge. Warmth comes only with the first lit window.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 60,
+   "what": "Grey morning at the foot of the mountain: very quiet, somebody is about to leave and does not say much.",
+   "zh": "标题：出门前"
+  },
+  {
+   "name": "map",
+   "seconds": 60,
+   "what": "Looking up at the mountain and planning: calm, patient, a little hopeful with every lit village.",
+   "zh": "看山路图"
+  },
+  {
+   "name": "end",
+   "seconds": 90,
+   "what": "Walking home at night with an empty pot past twelve lit villages: thankful, light, no triumph.",
+   "zh": "走回家"
+  }
+ ],
+ "loops": [
+  {
+   "name": "rain",
+   "seconds": 12,
+   "what": "Steady fine rain on clothes and stones, close, no thunder. Seamless.",
+   "zh": "雨"
+  },
+  {
+   "name": "wind",
+   "seconds": 12,
+   "what": "Wind in a mountain pass, broad, without whistling peaks. Seamless.",
+   "zh": "风"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "often",
+   "what": "A fingertip on a clay lid.",
+   "count": 2,
+   "zh": "点"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "sometimes",
+   "what": "A short soft no.",
+   "count": 1,
+   "zh": "不行"
+  },
+  {
+   "name": "crackle",
+   "seconds": 0.15,
+   "often": "very often",
+   "what": "One single crack of a burning ember, small, dry, close. It is the gauge of the fire, so it must stay pleasant for an hour.",
+   "count": 6,
+   "zh": "炭响一声"
+  },
+  {
+   "name": "feed",
+   "seconds": 0.8,
+   "often": "often",
+   "what": "Dry twigs catch fire in a small pot.",
+   "count": 3,
+   "zh": "添火"
+  },
+  {
+   "name": "lid",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "A clay lid is moved on a clay rim.",
+   "count": 3,
+   "zh": "推盖子"
+  },
+  {
+   "name": "pick",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A dry twig is picked up from wet gravel.",
+   "count": 2,
+   "zh": "捡起来"
+  },
+  {
+   "name": "mud",
+   "seconds": 0.2,
+   "often": "very often",
+   "what": "A boot on wet earth.",
+   "count": 5,
+   "zh": "泥地上一步"
+  },
+  {
+   "name": "stone",
+   "seconds": 0.2,
+   "often": "very often",
+   "what": "A boot on wet stone.",
+   "count": 4,
+   "zh": "石头上一步"
+  },
+  {
+   "name": "plank",
+   "seconds": 0.2,
+   "often": "very often",
+   "what": "A boot on a wooden walkway.",
+   "count": 4,
+   "zh": "木板上一步"
+  },
+  {
+   "name": "snow",
+   "seconds": 0.25,
+   "often": "very often",
+   "what": "A boot in dry snow.",
+   "count": 4,
+   "zh": "雪里一步"
+  },
+  {
+   "name": "pluck",
+   "seconds": 1.4,
+   "often": "often",
+   "what": "One low warm plucked tone, alone; six of them, each higher, answer each other when all windows are lit.",
+   "count": 1,
+   "zh": "亮一扇窗"
+  },
+  {
+   "name": "page",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A sheet of thick paper is unfolded.",
+   "count": 2,
+   "zh": "摊开地图"
+  },
+  {
+   "name": "dark",
+   "seconds": 1.6,
+   "often": "sometimes",
+   "what": "The last ember goes out: a breath, then only distance.",
+   "count": 1,
+   "zh": "火灭了"
+  },
+  {
+   "name": "morning",
+   "seconds": 1.4,
+   "often": "often",
+   "what": "Early in the village: a stove door, a pot is filled.",
+   "count": 1,
+   "zh": "早上装火"
+  },
+  {
+   "name": "gift",
+   "seconds": 0.9,
+   "often": "sometimes",
+   "what": "A small bundle is put into your hands.",
+   "count": 1,
+   "zh": "收到谢礼"
+  }
+ ]
+}
