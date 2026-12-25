@@ -1,0 +1,875 @@
+{
+ "game": "pond-in-time",
+ "style": "Marbled paper (suminagashi and ebru): every shape is cut from paper whose colours were floated on water, with flowing veins and combed swirls inside the outline. Night indigo water, jade and moss leaves, frogs in clear warm colours, cream and gold for light. Seen from above, soft and friendly. No text, no figures, no logo. Original design, not resembling any existing character or brand.",
+ "note": "All figures and words are set by the program.",
+ "items": [
+  {
+   "name": "frog.0.0",
+   "file": "assets/img/frog-0-0.png",
+   "size": [
+    118,
+    112
+   ],
+   "transparent": true,
+   "prompt": "A frog from in front sitting, leaf green, middle sized, big round eyes on top, cream belly, mouth shut in a small smile. Only this, nothing behind it."
+  },
+  {
+   "name": "frog.0.1",
+   "file": "assets/img/frog-0-1.png",
+   "size": [
+    118,
+    112
+   ],
+   "transparent": true,
+   "prompt": "The same leaf green frog calling: throat blown up like a big cream ball, eyes narrowed with joy. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "frog.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "frog.1.0",
+   "file": "assets/img/frog-1-0.png",
+   "size": [
+    118,
+    112
+   ],
+   "transparent": true,
+   "prompt": "A frog from in front sitting, slate blue, large and heavy, big round eyes on top, cream belly, mouth shut in a small smile. Only this, nothing behind it."
+  },
+  {
+   "name": "frog.1.1",
+   "file": "assets/img/frog-1-1.png",
+   "size": [
+    118,
+    112
+   ],
+   "transparent": true,
+   "prompt": "The same slate blue frog calling: throat blown up like a big cream ball, eyes narrowed with joy. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "frog.1.0",
+   "refUse": "same"
+  },
+  {
+   "name": "frog.2.0",
+   "file": "assets/img/frog-2-0.png",
+   "size": [
+    118,
+    112
+   ],
+   "transparent": true,
+   "prompt": "A frog from in front sitting, butter yellow, small and round, big round eyes on top, cream belly, mouth shut in a small smile. Only this, nothing behind it."
+  },
+  {
+   "name": "frog.2.1",
+   "file": "assets/img/frog-2-1.png",
+   "size": [
+    118,
+    112
+   ],
+   "transparent": true,
+   "prompt": "The same butter yellow frog calling: throat blown up like a big cream ball, eyes narrowed with joy. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "frog.2.0",
+   "refUse": "same"
+  },
+  {
+   "name": "frog.3.0",
+   "file": "assets/img/frog-3-0.png",
+   "size": [
+    118,
+    112
+   ],
+   "transparent": true,
+   "prompt": "A frog from in front sitting, violet, slow, half closed eyes, big round eyes on top, cream belly, mouth shut in a small smile. Only this, nothing behind it."
+  },
+  {
+   "name": "frog.3.1",
+   "file": "assets/img/frog-3-1.png",
+   "size": [
+    118,
+    112
+   ],
+   "transparent": true,
+   "prompt": "The same violet frog calling: throat blown up like a big cream ball, eyes narrowed with joy. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "frog.3.0",
+   "refUse": "same"
+  },
+  {
+   "name": "frog.4.0",
+   "file": "assets/img/frog-4-0.png",
+   "size": [
+    118,
+    112
+   ],
+   "transparent": true,
+   "prompt": "A frog from in front sitting, orange, narrow, quick, big round eyes on top, cream belly, mouth shut in a small smile. Only this, nothing behind it."
+  },
+  {
+   "name": "frog.4.1",
+   "file": "assets/img/frog-4-1.png",
+   "size": [
+    118,
+    112
+   ],
+   "transparent": true,
+   "prompt": "The same orange frog calling: throat blown up like a big cream ball, eyes narrowed with joy. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "frog.4.0",
+   "refUse": "same"
+  },
+  {
+   "name": "frog.5.0",
+   "file": "assets/img/frog-5-0.png",
+   "size": [
+    118,
+    112
+   ],
+   "transparent": true,
+   "prompt": "A frog from in front sitting, cream white, round like a button, big round eyes on top, cream belly, mouth shut in a small smile. Only this, nothing behind it."
+  },
+  {
+   "name": "frog.5.1",
+   "file": "assets/img/frog-5-1.png",
+   "size": [
+    118,
+    112
+   ],
+   "transparent": true,
+   "prompt": "The same cream white frog calling: throat blown up like a big cream ball, eyes narrowed with joy. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "frog.5.0",
+   "refUse": "same"
+  },
+  {
+   "name": "frog.6.0",
+   "file": "assets/img/frog-6-0.png",
+   "size": [
+    118,
+    112
+   ],
+   "transparent": true,
+   "prompt": "A frog from in front sitting, jade, slender, big round eyes on top, cream belly, mouth shut in a small smile. Only this, nothing behind it."
+  },
+  {
+   "name": "frog.6.1",
+   "file": "assets/img/frog-6-1.png",
+   "size": [
+    118,
+    112
+   ],
+   "transparent": true,
+   "prompt": "The same jade frog calling: throat blown up like a big cream ball, eyes narrowed with joy. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "frog.6.0",
+   "refUse": "same"
+  },
+  {
+   "name": "frog.7.0",
+   "file": "assets/img/frog-7-0.png",
+   "size": [
+    118,
+    112
+   ],
+   "transparent": true,
+   "prompt": "A frog from in front sitting, brick red, the biggest, big round eyes on top, cream belly, mouth shut in a small smile. Only this, nothing behind it."
+  },
+  {
+   "name": "frog.7.1",
+   "file": "assets/img/frog-7-1.png",
+   "size": [
+    118,
+    112
+   ],
+   "transparent": true,
+   "prompt": "The same brick red frog calling: throat blown up like a big cream ball, eyes narrowed with joy. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "frog.7.0",
+   "refUse": "same"
+  },
+  {
+   "name": "frog.8.0",
+   "file": "assets/img/frog-8-0.png",
+   "size": [
+    118,
+    112
+   ],
+   "transparent": true,
+   "prompt": "A frog from in front sitting, rose pink, middle sized, big round eyes on top, cream belly, mouth shut in a small smile. Only this, nothing behind it."
+  },
+  {
+   "name": "frog.8.1",
+   "file": "assets/img/frog-8-1.png",
+   "size": [
+    118,
+    112
+   ],
+   "transparent": true,
+   "prompt": "The same rose pink frog calling: throat blown up like a big cream ball, eyes narrowed with joy. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "frog.8.0",
+   "refUse": "same"
+  },
+  {
+   "name": "frog.9.0",
+   "file": "assets/img/frog-9-0.png",
+   "size": [
+    118,
+    112
+   ],
+   "transparent": true,
+   "prompt": "A frog from in front sitting, sky blue, small, pointed mouth, big round eyes on top, cream belly, mouth shut in a small smile. Only this, nothing behind it."
+  },
+  {
+   "name": "frog.9.1",
+   "file": "assets/img/frog-9-1.png",
+   "size": [
+    118,
+    112
+   ],
+   "transparent": true,
+   "prompt": "The same sky blue frog calling: throat blown up like a big cream ball, eyes narrowed with joy. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "frog.9.0",
+   "refUse": "same"
+  },
+  {
+   "name": "frog.10.0",
+   "file": "assets/img/frog-10-0.png",
+   "size": [
+    118,
+    112
+   ],
+   "transparent": true,
+   "prompt": "A frog from in front sitting, sandy brown, wide and soft, big round eyes on top, cream belly, mouth shut in a small smile. Only this, nothing behind it."
+  },
+  {
+   "name": "frog.10.1",
+   "file": "assets/img/frog-10-1.png",
+   "size": [
+    118,
+    112
+   ],
+   "transparent": true,
+   "prompt": "The same sandy brown frog calling: throat blown up like a big cream ball, eyes narrowed with joy. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "frog.10.0",
+   "refUse": "same"
+  },
+  {
+   "name": "frog.11.0",
+   "file": "assets/img/frog-11-0.png",
+   "size": [
+    118,
+    112
+   ],
+   "transparent": true,
+   "prompt": "A frog from in front sitting, pale yellow with green and orange patches, patchwork, a little shy, big round eyes on top, cream belly, mouth shut in a small smile. Only this, nothing behind it."
+  },
+  {
+   "name": "frog.11.1",
+   "file": "assets/img/frog-11-1.png",
+   "size": [
+    118,
+    112
+   ],
+   "transparent": true,
+   "prompt": "The same pale yellow with green and orange patches frog calling: throat blown up like a big cream ball, eyes narrowed with joy. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "frog.11.0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf.0",
+   "file": "assets/img/leaf-0.png",
+   "size": [
+    118,
+    106
+   ],
+   "transparent": true,
+   "prompt": "A round lily leaf from above with one narrow cut, jade and moss. Only this, nothing behind it."
+  },
+  {
+   "name": "leaf.1",
+   "file": "assets/img/leaf-1.png",
+   "size": [
+    118,
+    106
+   ],
+   "transparent": true,
+   "prompt": "A round lily leaf from above with one narrow cut, light spring green. Only this, nothing behind it."
+  },
+  {
+   "name": "leaf.2",
+   "file": "assets/img/leaf-2.png",
+   "size": [
+    118,
+    106
+   ],
+   "transparent": true,
+   "prompt": "A round lily leaf from above with one narrow cut, blue green. Only this, nothing behind it."
+  },
+  {
+   "name": "water.0",
+   "file": "assets/img/water-0.png",
+   "size": [
+    1720,
+    960
+   ],
+   "transparent": false,
+   "prompt": "Background: still pond water at night, indigo with slow flowing veins of teal, nothing on it."
+  },
+  {
+   "name": "water.1",
+   "file": "assets/img/water-1.png",
+   "size": [
+    1720,
+    960
+   ],
+   "transparent": false,
+   "prompt": "The same water later at night, more violet.",
+   "ref": "water.0",
+   "refUse": "same"
+  },
+  {
+   "name": "water.2",
+   "file": "assets/img/water-2.png",
+   "size": [
+    1720,
+    960
+   ],
+   "transparent": false,
+   "prompt": "The same water before rain, grey blue and lighter.",
+   "ref": "water.0",
+   "refUse": "same"
+  },
+  {
+   "name": "bank",
+   "file": "assets/img/bank.png",
+   "size": [
+    1720,
+    960
+   ],
+   "transparent": true,
+   "prompt": "A frame of land around a pond seen from above: moss green shore with dark swirls and a thin sandy edge, the whole middle empty and clear. Only this, nothing behind it."
+  },
+  {
+   "name": "bridge",
+   "file": "assets/img/bridge.png",
+   "size": [
+    150,
+    900
+   ],
+   "transparent": true,
+   "prompt": "A narrow stone bridge from above, long and upright in the picture, grey slabs with pale rails. Only this, nothing behind it."
+  },
+  {
+   "name": "reeds",
+   "file": "assets/img/reeds.png",
+   "size": [
+    150,
+    210
+   ],
+   "transparent": true,
+   "prompt": "A clump of cattails, thin leaves and brown heads. Only this, nothing behind it."
+  },
+  {
+   "name": "ripple",
+   "file": "assets/img/ripple.png",
+   "size": [
+    216,
+    216
+   ],
+   "transparent": true,
+   "prompt": "One thin pale ring of a ripple on water, the inside empty. Only this, nothing behind it."
+  },
+  {
+   "name": "near",
+   "file": "assets/img/near.png",
+   "size": [
+    132,
+    122
+   ],
+   "transparent": true,
+   "prompt": "A zigzag ring in orange, the inside empty. Only this, nothing behind it."
+  },
+  {
+   "name": "skip",
+   "file": "assets/img/skip.png",
+   "size": [
+    130,
+    130
+   ],
+   "transparent": true,
+   "prompt": "A smooth ring in pale blue, the inside empty. Only this, nothing behind it."
+  },
+  {
+   "name": "pickRing",
+   "file": "assets/img/pickRing.png",
+   "size": [
+    132,
+    132
+   ],
+   "transparent": true,
+   "prompt": "A smooth thick ring in warm cream, the inside empty. Only this, nothing behind it."
+  },
+  {
+   "name": "ghost",
+   "file": "assets/img/ghost.png",
+   "size": [
+    92,
+    92
+   ],
+   "transparent": true,
+   "prompt": "A thin dashed ring in gold, the inside empty. Only this, nothing behind it."
+  },
+  {
+   "name": "halo",
+   "file": "assets/img/halo.png",
+   "size": [
+    110,
+    110
+   ],
+   "transparent": true,
+   "prompt": "A very thin soft cream ring, the inside empty. Only this, nothing behind it."
+  },
+  {
+   "name": "bead",
+   "file": "assets/img/bead.png",
+   "size": [
+    22,
+    22
+   ],
+   "transparent": true,
+   "prompt": "A tiny round soft light, cream. Only this, nothing behind it."
+  },
+  {
+   "name": "fly",
+   "file": "assets/img/fly.png",
+   "size": [
+    40,
+    40
+   ],
+   "transparent": true,
+   "prompt": "A firefly glow: a small bright yellow point with a soft edge. Only this, nothing behind it."
+  },
+  {
+   "name": "lamp",
+   "file": "assets/img/lamp.png",
+   "size": [
+    80,
+    110
+   ],
+   "transparent": true,
+   "prompt": "A paper lantern with wooden top and foot, warm light. Only this, nothing behind it."
+  },
+  {
+   "name": "basket",
+   "file": "assets/img/basket.png",
+   "size": [
+    84,
+    78
+   ],
+   "transparent": true,
+   "prompt": "A small round woven basket with a handle. Only this, nothing behind it."
+  },
+  {
+   "name": "tub",
+   "file": "assets/img/tub.png",
+   "size": [
+    100,
+    78
+   ],
+   "transparent": true,
+   "prompt": "A purple glazed bowl of water with two tadpoles. Only this, nothing behind it."
+  },
+  {
+   "name": "toad",
+   "file": "assets/img/toad.png",
+   "size": [
+    150,
+    120
+   ],
+   "transparent": true,
+   "prompt": "An old grey brown toad from in front, heavy lids, warts, wide shut mouth, kind. Only this, nothing behind it."
+  },
+  {
+   "name": "mosquito",
+   "file": "assets/img/mosquito.png",
+   "size": [
+    70,
+    60
+   ],
+   "transparent": true,
+   "prompt": "A small mosquito from above, wings open. Only this, nothing behind it."
+  },
+  {
+   "name": "seat",
+   "file": "assets/img/seat.png",
+   "size": [
+    80,
+    76
+   ],
+   "transparent": true,
+   "prompt": "A lily leaf with a small gold plus sign. Only this, nothing behind it."
+  },
+  {
+   "name": "reed",
+   "file": "assets/img/reed.png",
+   "size": [
+    80,
+    80
+   ],
+   "transparent": true,
+   "prompt": "Three cattails side by side. Only this, nothing behind it."
+  },
+  {
+   "name": "therm",
+   "file": "assets/img/therm.png",
+   "size": [
+    50,
+    110
+   ],
+   "transparent": true,
+   "prompt": "A small glass thermometer, red. Only this, nothing behind it."
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    64,
+    84
+   ],
+   "transparent": true,
+   "prompt": "A pointing hand, cream, dark outline, finger up to the left. Only this, nothing behind it."
+  },
+  {
+   "name": "drop",
+   "file": "assets/img/drop.png",
+   "size": [
+    24,
+    40
+   ],
+   "transparent": true,
+   "prompt": "A thin slanted rain drop, pale blue. Only this, nothing behind it."
+  },
+  {
+   "name": "sheet",
+   "file": "assets/img/sheet.png",
+   "size": [
+    80,
+    76
+   ],
+   "transparent": true,
+   "prompt": "A small cream paper with two overlapping blue ripple rings. Only this, nothing behind it."
+  },
+  {
+   "name": "note",
+   "file": "assets/img/note.png",
+   "size": [
+    70,
+    70
+   ],
+   "transparent": true,
+   "prompt": "Two joined music notes, dark blue. Only this, nothing behind it."
+  },
+  {
+   "name": "pause",
+   "file": "assets/img/pause.png",
+   "size": [
+    40,
+    40
+   ],
+   "transparent": true,
+   "prompt": "Two upright cream bars. Only this, nothing behind it."
+  },
+  {
+   "name": "tick",
+   "file": "assets/img/tick.png",
+   "size": [
+    50,
+    44
+   ],
+   "transparent": true,
+   "prompt": "A green tick. Only this, nothing behind it."
+  },
+  {
+   "name": "guest.0",
+   "file": "assets/img/guest-0.png",
+   "size": [
+    200,
+    220
+   ],
+   "transparent": true,
+   "prompt": "A round portrait on dark blue: a boy with black hair in a yellow raincoat. Only this, nothing behind it."
+  },
+  {
+   "name": "guest.1",
+   "file": "assets/img/guest-1.png",
+   "size": [
+    200,
+    220
+   ],
+   "transparent": true,
+   "prompt": "A round portrait on dark blue: an old clockmaker with round glasses, white beard, grey coat. Only this, nothing behind it."
+  },
+  {
+   "name": "guest.2",
+   "file": "assets/img/guest-2.png",
+   "size": [
+    200,
+    220
+   ],
+   "transparent": true,
+   "prompt": "A round portrait on dark blue: a woman with a head scarf and apron, a dishwasher. Only this, nothing behind it."
+  },
+  {
+   "name": "guest.3",
+   "file": "assets/img/guest-3.png",
+   "size": [
+    200,
+    220
+   ],
+   "transparent": true,
+   "prompt": "A round portrait on dark blue: three brothers pressed together, in red, blue and green. Only this, nothing behind it."
+  },
+  {
+   "name": "guest.4",
+   "file": "assets/img/guest-4.png",
+   "size": [
+    200,
+    220
+   ],
+   "transparent": true,
+   "prompt": "A round portrait on dark blue: a bus driver with a dark cap. Only this, nothing behind it."
+  },
+  {
+   "name": "guest.5",
+   "file": "assets/img/guest-5.png",
+   "size": [
+    200,
+    220
+   ],
+   "transparent": true,
+   "prompt": "A round portrait on dark blue: a postman with a red cap and green jacket. Only this, nothing behind it."
+  },
+  {
+   "name": "guest.6",
+   "file": "assets/img/guest-6.png",
+   "size": [
+    200,
+    220
+   ],
+   "transparent": true,
+   "prompt": "A round portrait on dark blue: an old boatman with a straw hat and white beard. Only this, nothing behind it."
+  },
+  {
+   "name": "guest.7",
+   "file": "assets/img/guest-7.png",
+   "size": [
+    200,
+    220
+   ],
+   "transparent": true,
+   "prompt": "A round portrait on dark blue: a white heron from the side, long yellow beak. Only this, nothing behind it."
+  },
+  {
+   "name": "guest.8",
+   "file": "assets/img/guest-8.png",
+   "size": [
+    200,
+    220
+   ],
+   "transparent": true,
+   "prompt": "A round portrait on dark blue: three school children in white collars singing together. Only this, nothing behind it."
+  },
+  {
+   "name": "guest.9",
+   "file": "assets/img/guest-9.png",
+   "size": [
+    200,
+    220
+   ],
+   "transparent": true,
+   "prompt": "A round portrait on dark blue: a bride with a white veil and a groom in black, cheek to cheek. Only this, nothing behind it."
+  },
+  {
+   "name": "guest.10",
+   "file": "assets/img/guest-10.png",
+   "size": [
+    200,
+    220
+   ],
+   "transparent": true,
+   "prompt": "A round portrait on dark blue: a painter with a beret and a colourful scarf. Only this, nothing behind it."
+  },
+  {
+   "name": "guest.11",
+   "file": "assets/img/guest-11.png",
+   "size": [
+    200,
+    220
+   ],
+   "transparent": true,
+   "prompt": "A round portrait on dark blue: the wind as three curling pale ribbons. Only this, nothing behind it."
+  },
+  {
+   "name": "guest.12",
+   "file": "assets/img/guest-12.png",
+   "size": [
+    200,
+    220
+   ],
+   "transparent": true,
+   "prompt": "A round portrait on dark blue: a sleeping village at night, five small roofs with lit windows, a moon. Only this, nothing behind it."
+  },
+  {
+   "name": "guest.13",
+   "file": "assets/img/guest-13.png",
+   "size": [
+    200,
+    220
+   ],
+   "transparent": true,
+   "prompt": "A round portrait on dark blue: rain as five long silver drops above a ripple. Only this, nothing behind it."
+  },
+  {
+   "name": "gift.0",
+   "file": "assets/img/gift-0.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "prompt": "A small keepsake: a folded paper boat, blue sail. Only this, nothing behind it."
+  },
+  {
+   "name": "gift.1",
+   "file": "assets/img/gift-1.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "prompt": "A small keepsake: a small round pocket clock. Only this, nothing behind it."
+  },
+  {
+   "name": "gift.2",
+   "file": "assets/img/gift-2.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "prompt": "A small keepsake: a blue bowl full of foam. Only this, nothing behind it."
+  },
+  {
+   "name": "gift.3",
+   "file": "assets/img/gift-3.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "prompt": "A small keepsake: three marbles, red, blue, yellow. Only this, nothing behind it."
+  },
+  {
+   "name": "gift.4",
+   "file": "assets/img/gift-4.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "prompt": "A small keepsake: a red toy bus. Only this, nothing behind it."
+  },
+  {
+   "name": "gift.5",
+   "file": "assets/img/gift-5.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "prompt": "A small keepsake: a letter with a red stamp. Only this, nothing behind it."
+  },
+  {
+   "name": "gift.6",
+   "file": "assets/img/gift-6.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "prompt": "A small keepsake: a wooden oar. Only this, nothing behind it."
+  },
+  {
+   "name": "gift.7",
+   "file": "assets/img/gift-7.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "prompt": "A small keepsake: one white feather. Only this, nothing behind it."
+  },
+  {
+   "name": "gift.8",
+   "file": "assets/img/gift-8.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "prompt": "A small keepsake: a sheet of music. Only this, nothing behind it."
+  },
+  {
+   "name": "gift.9",
+   "file": "assets/img/gift-9.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "prompt": "A small keepsake: a red bow with a gold knot. Only this, nothing behind it."
+  },
+  {
+   "name": "gift.10",
+   "file": "assets/img/gift-10.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "prompt": "A small keepsake: a paint brush with three colours. Only this, nothing behind it."
+  },
+  {
+   "name": "gift.11",
+   "file": "assets/img/gift-11.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "prompt": "A small keepsake: a paper windmill. Only this, nothing behind it."
+  },
+  {
+   "name": "gift.12",
+   "file": "assets/img/gift-12.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "prompt": "A small keepsake: a small lit window. Only this, nothing behind it."
+  },
+  {
+   "name": "gift.13",
+   "file": "assets/img/gift-13.png",
+   "size": [
+    84,
+    84
+   ],
+   "transparent": true,
+   "prompt": "A small keepsake: a blue umbrella. Only this, nothing behind it."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "Wide cover seen from above: five frogs in green, violet, yellow, orange and blue on lily leaves in a night pond, two of them calling with blown up throats, their ripples crossing in a calm pattern. A lit paper lantern at the right shore, fireflies, moss green banks with dark swirls. Marbled paper. Calm upper third."
+  }
+ ]
+}

@@ -1,0 +1,251 @@
+{
+ "title": "Pond in Time",
+ "zh": "蛙池要对拍",
+ "game": "pond-in-time",
+ "mood": "A warm night by a pond far from the road. The frogs are the music: twelve clearly different voices from very low to very high, short, round, a little funny, never harsh. When they fall into step the night seems to grow wider.",
+ "files": [
+  {
+   "name": "v0",
+   "file": "assets/sfx/v0.wav",
+   "seconds": 0.3,
+   "heard": "frog 1 calls",
+   "prompt": "One short frog call: middle low, plain ribbit. Dry, close, no echo.",
+   "zh": "第 1 只蛙叫一声"
+  },
+  {
+   "name": "v1",
+   "file": "assets/sfx/v1.wav",
+   "seconds": 0.3,
+   "heard": "frog 2 calls",
+   "prompt": "One short frog call: very low, slow and loud like far thunder. Dry, close, no echo.",
+   "zh": "第 2 只蛙叫一声"
+  },
+  {
+   "name": "v2",
+   "file": "assets/sfx/v2.wav",
+   "seconds": 0.3,
+   "heard": "frog 3 calls",
+   "prompt": "One short frog call: high, small, quick. Dry, close, no echo.",
+   "zh": "第 3 只蛙叫一声"
+  },
+  {
+   "name": "v3",
+   "file": "assets/sfx/v3.wav",
+   "seconds": 0.3,
+   "heard": "frog 4 calls",
+   "prompt": "One short frog call: low, lazy, falling at the end. Dry, close, no echo.",
+   "zh": "第 4 只蛙叫一声"
+  },
+  {
+   "name": "v4",
+   "file": "assets/sfx/v4.wav",
+   "seconds": 0.3,
+   "heard": "frog 5 calls",
+   "prompt": "One short frog call: high two part ding. Dry, close, no echo.",
+   "zh": "第 5 只蛙叫一声"
+  },
+  {
+   "name": "v5",
+   "file": "assets/sfx/v5.wav",
+   "seconds": 0.3,
+   "heard": "frog 6 calls",
+   "prompt": "One short frog call: one short round knock, exactly on time. Dry, close, no echo.",
+   "zh": "第 6 只蛙叫一声"
+  },
+  {
+   "name": "v6",
+   "file": "assets/sfx/v6.wav",
+   "seconds": 0.3,
+   "heard": "frog 7 calls",
+   "prompt": "One short frog call: high, thin, a little trembling. Dry, close, no echo.",
+   "zh": "第 7 只蛙叫一声"
+  },
+  {
+   "name": "v7",
+   "file": "assets/sfx/v7.wav",
+   "seconds": 0.3,
+   "heard": "frog 8 calls",
+   "prompt": "One short frog call: very low and warm. Dry, close, no echo.",
+   "zh": "第 8 只蛙叫一声"
+  },
+  {
+   "name": "v8",
+   "file": "assets/sfx/v8.wav",
+   "seconds": 0.3,
+   "heard": "frog 9 calls",
+   "prompt": "One short frog call: middle high, falls downward. Dry, close, no echo.",
+   "zh": "第 9 只蛙叫一声"
+  },
+  {
+   "name": "v9",
+   "file": "assets/sfx/v9.wav",
+   "seconds": 0.3,
+   "heard": "frog 10 calls",
+   "prompt": "One short frog call: very high whistle rising. Dry, close, no echo.",
+   "zh": "第 10 只蛙叫一声"
+  },
+  {
+   "name": "v10",
+   "file": "assets/sfx/v10.wav",
+   "seconds": 0.3,
+   "heard": "frog 11 calls",
+   "prompt": "One short frog call: low and soft, muffled. Dry, close, no echo.",
+   "zh": "第 11 只蛙叫一声"
+  },
+  {
+   "name": "v11",
+   "file": "assets/sfx/v11.wav",
+   "seconds": 0.3,
+   "heard": "frog 12 calls",
+   "prompt": "One short frog call: middle high, slightly hoarse. Dry, close, no echo.",
+   "zh": "第 12 只蛙叫一声"
+  },
+  {
+   "name": "tap",
+   "file": "assets/sfx/tap.wav",
+   "seconds": 0.1,
+   "heard": "any button",
+   "prompt": "A small wet wooden click.",
+   "zh": "按钮"
+  },
+  {
+   "name": "no",
+   "file": "assets/sfx/no.wav",
+   "seconds": 0.2,
+   "heard": "not possible",
+   "prompt": "A short dull knock.",
+   "zh": "不行"
+  },
+  {
+   "name": "page",
+   "file": "assets/sfx/page.wav",
+   "seconds": 0.3,
+   "heard": "a page opens",
+   "prompt": "A sheet of thick paper is turned.",
+   "zh": "翻页"
+  },
+  {
+   "name": "up",
+   "file": "assets/sfx/up.wav",
+   "seconds": 0.25,
+   "heard": "a frog is picked up",
+   "prompt": "A tiny water plop, rising.",
+   "zh": "拿起蛙"
+  },
+  {
+   "name": "down",
+   "file": "assets/sfx/down.wav",
+   "seconds": 0.4,
+   "heard": "a frog is put on a leaf",
+   "prompt": "A soft plop and a small splash.",
+   "zh": "放到叶子上"
+  },
+  {
+   "name": "lead",
+   "file": "assets/sfx/lead.wav",
+   "seconds": 0.5,
+   "heard": "a frog leads",
+   "prompt": "One clear small glass tick with a drop.",
+   "zh": "带头"
+  },
+  {
+   "name": "lamp",
+   "file": "assets/sfx/lamp.wav",
+   "seconds": 1.2,
+   "heard": "the lamp is lit",
+   "prompt": "A match is struck, then a warm glow.",
+   "zh": "点灯"
+  },
+  {
+   "name": "fly",
+   "file": "assets/sfx/fly.wav",
+   "seconds": 0.4,
+   "heard": "fireflies come",
+   "prompt": "A very small bright glimmer.",
+   "zh": "萤火"
+  },
+  {
+   "name": "buy",
+   "file": "assets/sfx/buy.wav",
+   "seconds": 0.6,
+   "heard": "something is bought",
+   "prompt": "Two happy small glass ticks.",
+   "zh": "买到"
+  },
+  {
+   "name": "tub",
+   "file": "assets/sfx/tub.wav",
+   "seconds": 0.9,
+   "heard": "a tadpole grows up again",
+   "prompt": "Five small bubbles in a bowl.",
+   "zh": "重新养"
+  },
+  {
+   "name": "hush",
+   "file": "assets/sfx/hush.wav",
+   "seconds": 1.2,
+   "heard": "the heron lands",
+   "prompt": "One slow wing beat of a big bird, then nothing.",
+   "zh": "白鹭落下"
+  },
+  {
+   "name": "drop",
+   "file": "assets/sfx/drop.wav",
+   "seconds": 0.25,
+   "heard": "a rain drop hits a frog",
+   "prompt": "One fat rain drop on a leaf.",
+   "zh": "雨点"
+  },
+  {
+   "name": "good",
+   "file": "assets/sfx/good.wav",
+   "seconds": 3,
+   "heard": "the guest is happy",
+   "prompt": "A gentle warm glimmer that opens slowly.",
+   "zh": "唱成了"
+  },
+  {
+   "name": "nearly",
+   "file": "assets/sfx/nearly.wav",
+   "seconds": 1.4,
+   "heard": "not yet",
+   "prompt": "Two soft low glassy drops.",
+   "zh": "差一点"
+  },
+  {
+   "name": "end",
+   "file": "assets/sfx/end.wav",
+   "seconds": 6.5,
+   "heard": "the rain has come",
+   "prompt": "A slow warm glimmer like drops in a bowl, calm.",
+   "zh": "结局"
+  }
+ ],
+ "music": [
+  {
+   "name": "night",
+   "file": "assets/bgm/night.mp3",
+   "seconds": 40,
+   "bpm": 0,
+   "prompt": "Not music: a warm summer night, crickets far away, still water, seamless loop.",
+   "zh": "夏夜，可循环"
+  },
+  {
+   "name": "hum",
+   "file": "assets/bgm/hum.mp3",
+   "seconds": 20,
+   "bpm": 0,
+   "prompt": "Not music: a very soft low air tone, almost not heard, seamless loop.",
+   "zh": "对上拍以后的低低的底声，可循环"
+  },
+  {
+   "name": "rain",
+   "file": "assets/bgm/rain.mp3",
+   "seconds": 40,
+   "bpm": 0,
+   "prompt": "Not music: soft steady rain on a pond, seamless loop.",
+   "zh": "雨，可循环"
+  }
+ ],
+ "note": "All computed now by sound/make.py."
+}

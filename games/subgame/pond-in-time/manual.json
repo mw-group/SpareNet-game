@@ -1,0 +1,113 @@
+{
+ "en": {
+  "goal": "Frogs are not conducted. Neighbours take turns, frogs one leaf apart call together. Seat them so that they sing what tonight’s guest wishes to hear.",
+  "steps": [
+   "Look at the wish on the guest card: how many parts, how many frogs in each.",
+   "Move frogs to other leaves and listen. They need a few seconds to fall into step.",
+   "When the round is right, light the lamp and keep it for 20 seconds.",
+   "Buy leaves, food and reeds with fireflies. Raise a frog again when it is too fast or too slow.",
+   "Fourteen nights, then a free pond, twelve places for songs and twenty ripple scores."
+  ],
+  "controls": [
+   {
+    "input": "Drag / arrows and Space / stick and A",
+    "does": "move a frog"
+   },
+   {
+    "input": "Tap / Enter / B",
+    "does": "let this frog lead"
+   },
+   {
+    "input": "Hold / Shift / Y",
+    "does": "hear only this frog"
+   },
+   {
+    "input": "Button / T / RB",
+    "does": "light the lamp"
+   },
+   {
+    "input": "Button / 1, 2 / LB",
+    "does": "basket, tadpole tub"
+   }
+  ],
+  "tips": [
+   "The light round each head goes once per call and calls at the top.",
+   "In a triangle three frogs sing in three parts. Tap them one after another.",
+   "You can play with the sound off: watch the ripples."
+  ]
+ },
+ "ja": {
+  "goal": "かえるに指揮はいりません。となりどうしは、かわりばんこ。葉っぱ一枚あけると、いっしょに鳴きます。今夜のお客さんが聞きたい歌になるように、座らせてあげましょう。",
+  "steps": [
+   "お客さんのカードで、何部で何匹ずつかを見ます。",
+   "かえるを別の葉へ動かして、しばらく聞きます。",
+   "そろったら灯りをつけて、20秒そのまま。",
+   "ほたるで、葉っぱ、蚊のごちそう、あしを買います。速すぎる子、遅すぎる子は桶でそだて直せます。",
+   "全部で十四夜。そのあとは自由の池、歌を残す場所が十二、波紋の楽譜が二十枚。"
+  ],
+  "controls": [
+   {
+    "input": "ドラッグ／矢印とスペース／スティックとA",
+    "does": "動かす"
+   },
+   {
+    "input": "タップ／Enter／B",
+    "does": "このかえるが先頭"
+   },
+   {
+    "input": "長押し／Shift／Y",
+    "does": "一匹だけ聞く"
+   },
+   {
+    "input": "ボタン／T／RB",
+    "does": "灯りをつける"
+   },
+   {
+    "input": "ボタン／1、2／LB",
+    "does": "かご、おたまの桶"
+   }
+  ],
+  "tips": [
+   "頭のまわりの光は、一声で一周。上に来たら鳴きます。",
+   "三角に座ると三部になります。順番にタップしてみて。",
+   "音を消していても、波紋を見れば遊べます。"
+  ]
+ },
+ "zh": {
+  "goal": "青蛙不听指挥。挨着坐，轮流叫；隔一片叶子，一起叫。给它们排好座位，唱出今晚客人想听的。",
+  "steps": [
+   "看客人的卡片：分几部，每部几只。",
+   "把蛙搬到别的叶子上，听一会儿，它们要几秒才合得上。",
+   "对上了就点灯，稳住 20 秒。",
+   "用萤火买叶子、蚊子和芦苇。太快或太慢的，放进蝌蚪缸重新养。",
+   "一共十四晚，之后有自由的池子、十二格存歌的地方和二十张波纹谱子。"
+  ],
+  "controls": [
+   {
+    "input": "拖／方向键加空格／摇杆加 A",
+    "does": "搬动一只蛙"
+   },
+   {
+    "input": "点／回车／B",
+    "does": "让它带头"
+   },
+   {
+    "input": "按住／Shift／Y",
+    "does": "只听它一只"
+   },
+   {
+    "input": "按钮／T／RB",
+    "does": "点灯"
+   },
+   {
+    "input": "按钮／1、2／LB",
+    "does": "小篮子、蝌蚪缸"
+   }
+  ],
+  "tips": [
+   "头边的光点叫一声转一圈，转到最上面就叫。",
+   "三只坐成三角就是三部，一只接一只地点它们。",
+   "不开声音也能玩，看波纹就行。"
+  ]
+ }
+}
