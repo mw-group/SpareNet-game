@@ -342,20 +342,23 @@ export function PlusDialog({ onClose }: { onClose: () => void }) {
   };
   const day = (iso: string) => new Date(iso).toLocaleDateString(lang, { year: 'numeric', month: 'long', day: 'numeric' });
   return (
-    <Modal title="Nendory Plus" onClose={onClose}
+    <Modal title="Nendory Plus" onClose={onClose} wide
       footer={!state.data ? undefined : mine
         ? (mine.ending
           ? <Button kind="primary" disabled={busy} onClick={() => void change('resume')}>{t('plus.resume')}</Button>
           : <Button disabled={busy} onClick={() => void change('stop')}>{t('plus.stop')}</Button>)
         : <Button kind="primary" disabled={busy || !state.data.open} onClick={() => void subscribe()} data-plus-subscribe>{t('plus.subscribe', { price: state.data.priceUsd })}</Button>}>
       {!state.data ? <div className="py-6 text-center text-dim">{t('common.loading')}</div> : (
-        <div className="space-y-3 text-[15px]" data-plus={mine ? 'yes' : 'no'}>
+        // One sentence a line from the tablet width up; a phone is too narrow for that and wraps.
+        <div className="space-y-3 text-[15px] sm:whitespace-nowrap" data-plus={mine ? 'yes' : 'no'}>
           <p>{t('plus.what')}</p>
           <p>{t('plus.noAds')}</p>
           <p className="text-dim">{t('plus.voiceIsFree')}</p>
           {mine
             ? <p className="rounded-2xl border border-line px-3 py-2 text-[14px]">{mine.ending ? t('plus.endsOn', { day: day(mine.until) }) : t('plus.renewsOn', { day: day(mine.until) })}</p>
-            : <p className="text-[14px] text-dim">{state.data.open ? t('plus.terms', { price: state.data.priceUsd }) : t('plus.notOpen')}</p>}
+            : state.data.open
+              ? <div className="text-[14px] text-dim"><p>{t('plus.terms', { price: state.data.priceUsd })}</p><p>{t('plus.termsStop')}</p></div>
+              : <p className="text-[14px] text-dim">{t('plus.notOpen')}</p>}
         </div>
       )}
     </Modal>
