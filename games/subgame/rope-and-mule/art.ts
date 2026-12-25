@@ -68,6 +68,9 @@ const BOSS: Record<string, (b: Brush, up: boolean) => void> = {
   lord(b, up) { const d = up ? 6 : 0; block(b, blob([[-140, -116], [-126, -10], [-84, 60 + d], [-30, 104 + d], [30, 116 + d], [84, 72 + d], [124, 0], [142, -116]]), '#6d8699', 0.34, 18); block(b, blob([[-84, -116], [-70, 0], [-30, 50 + d], [30, 56 + d], [74, 6], [90, -116]]), '#8ca2b2', 0.24, 12); cap(b, blob([[-140, -116], [-126, -10], [-84, 60 + d], [-30, 104 + d], [30, 116 + d], [84, 72 + d], [124, 0], [142, -116]]), 26); eye(b, -26, 26 + d, 9); eye(b, 34, 26 + d, 9); line(b, [[-48, 50 + d], [-12, 42 + d]], 9, SD); line(b, [[20, 42 + d], [58, 50 + d]], 9, SD); line(b, [[-20, up ? -8 : -12], [4, up ? 2 : -16], [32, up ? -8 : -12]], 8, PAL.ink); for (const [x, y, k] of [[-96, 34, 1], [92, 46, 0.9], [4, 92 + d, 0.8]] as const) { line(b, [[x, y], [x, y + 20 * k]], 5, '#6c5a48'); for (const v of [0, 1, 2]) flat(b, [[x - (18 - v * 5) * k, y + (8 + v * 12) * k], [x, y + (28 + v * 12) * k], [x + (18 - v * 5) * k, y + (8 + v * 12) * k]], ['#5e7f7c', '#76968f', '#e9f1ee'][v]); } for (const s of [-1, 1]) { line(b, up ? [[s * 96, -50], [s * 126, -20], [s * 128, 34]] : [[s * 96, -40], [s * 128, -58], [s * 122, -92]], 34, SD); block(b, oval(s * (up ? 128 : 121), up ? 40 : -98, 23, 21), ST, 0.3, 7); }; },
 };
 
+/** Beasts are darker and bluer than the rock they stand on; snow and eyes stay light. */
+const darker = (b: Brush): void => { b.each((_x, _y, c) => { if (c[0] > 218 || c[2] < 45) return; c[0] = c[0] * 0.56 + 6; c[1] = c[1] * 0.6 + 6; c[2] = c[2] * 0.72 + 12; }); };
+
 // ───────── Land ─────────
 export const GW = 1560, GH = 760;
 /** One line of peaks with snow on them, paler toward its foot. */
@@ -118,8 +121,8 @@ const ITEMS: Record<string, Item> = {
   opening: { w: GW, h: 880, scale: 0.8, draw: (b) => { opening(b); } },
   cover: { w: 1280, h: 720, scale: 1, draw: (b) => { opening(b); two(b, -350, -108, 372, -98, 1.8); } },
 };
-for (const k of Object.keys(FOE)) for (const up of [false, true]) ITEMS[k + (up ? '-up' : '')] = { w: 150, h: 150, scale: 1.7, draw: (b) => FOE[k](b, up) };
-for (const k of Object.keys(BOSS)) for (const up of [false, true]) ITEMS[k + (up ? '-up' : '')] = { w: 310, h: 290, scale: 1.4, draw: (b) => BOSS[k](b, up) };
+for (const k of Object.keys(FOE)) for (const up of [false, true]) ITEMS[k + (up ? '-up' : '')] = { w: 150, h: 150, scale: 1.7, draw: (b) => { FOE[k](b, up); darker(b); } };
+for (const k of Object.keys(BOSS)) for (const up of [false, true]) ITEMS[k + (up ? '-up' : '')] = { w: 310, h: 290, scale: 1.4, draw: (b) => { BOSS[k](b, up); darker(b); } };
 for (const o of ['stand', 'step', 'dig', 'pull', 'down'] as const) ITEMS['child-' + o] = { w: 110, h: 140, scale: 2, draw: (b) => child(b, o) };
 for (const o of ['stand', 'step', 'dig', 'balk', 'down'] as const) ITEMS['mule-' + o] = { w: 190, h: 160, scale: 1.9, draw: (b) => mule(b, o) };
 for (const i of [0, 1, 2, 3]) ITEMS['ground-' + i] = { w: GW, h: GH, scale: 0.78, draw: (b) => ground(b, i, i + 1) };
