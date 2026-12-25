@@ -34,6 +34,12 @@ async function content(ctx: Ctx): Promise<void> {
   if (top + 1 < c.count('songs')) await c.get('songs', top + 1).then(() => say('next song', 'HANDED OUT'), (e: Error) => say('next song locked', e.message.includes('locked')));
   await c.result('songs', top, { won: true, score: 1 });
   say('songs now', { reached: c.reached('songs'), done: c.done('songs') });
+  // Trick shots open two ahead of those won: the last one that is open is won, skipping the one before it.
+  const shot = c.reached('shots');
+  say('shots', { reached: shot, done: c.done('shots'), won: [0, 1, 2, 3, 4, 5].filter((i) => c.won('shots', i)) });
+  await c.get('shots', shot);
+  await c.result('shots', shot, { won: true, score: 1 });
+  say('shots now', { reached: c.reached('shots'), done: c.done('shots'), won: [0, 1, 2, 3, 4, 5].filter((i) => c.won('shots', i)) });
 }
 
 export default defineGame({

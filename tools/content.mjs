@@ -13,6 +13,8 @@
 //   export const open = 'line';                     // optional: 'line' (one after the other, default), 'all', or
 //                                                   // 'groups': the entries of one batch open together (a song in
 //                                                   // three difficulties); winning any of them opens the next batch
+//   export const ahead = 3;                         // optional, with 'line': that many entries beyond those won are
+//                                                   // open, in any order (won 4 → the first 7 are open)
 //
 // A file whose default export is an object, not a list, is one piece that the game asks for as a whole.
 //
@@ -93,6 +95,9 @@ export async function readContent(gameDir, game = basename(resolve(gameDir))) {
     if (!Number.isInteger(batch) || batch < 1 || batch > BATCH_MAX) throw new Error(`${where}: batch must be a whole number from 1 to ${BATCH_MAX}`);
     const open = mod.open ?? 'line';
     if (open !== 'line' && open !== 'all' && open !== 'groups') throw new Error(`${where}: open must be 'line', 'groups' or 'all'`);
+    const ahead = mod.ahead ?? 1;
+    if (!Number.isInteger(ahead) || ahead < 1 || ahead > data.length) throw new Error(`${where}: ahead must be a whole number from 1 to the length of the list`);
+    if (ahead > 1 && open !== 'line') throw new Error(`${where}: "ahead" only goes with open = 'line'`);
     for (const [key, list] of [['index', mod.index], ['limits', mod.limits]]) {
       if (list === undefined) continue;
       plain(list, `${where} ${key}`);
@@ -102,7 +107,7 @@ export async function readContent(gameDir, game = basename(resolve(gameDir))) {
     const parts = [];
     for (let i = 0; i < data.length; i += batch) parts.push(data.slice(i, i + batch));
     parts.forEach((p, n) => { const size = JSON.stringify(p).length; if (size > PART_CHARS) throw new Error(`${where}: entries ${n * batch} to ${n * batch + p.length - 1} are ${size} characters together, more than ${PART_CHARS}. Use a smaller "batch".`); });
-    sets[name] = { kind: 'list', count: data.length, batch, line: open !== 'all', group: open === 'groups', index: mod.index ?? null, limits: mod.limits ?? null, parts };
+    sets[name] = { kind: 'list', count: data.length, batch, line: open !== 'all', group: open === 'groups', ahead, index: mod.index ?? null, limits: mod.limits ?? null, parts };
   }
   return { game, sets };
 }
@@ -124,7 +129,7 @@ export async function buildContent(gameDir, game = basename(resolve(gameDir))) {
 export function contentRows(pack, version) {
   const rows = [];
   for (const [name, s] of Object.entries(pack.sets)) {
-    rows.push([pack.game, version, name, -1, JSON.stringify({ kind: s.kind, count: s.count, batch: s.batch, line: s.line, group: !!s.group, index: s.index, limits: s.limits })]);
+    rows.push([pack.game, version, name, -1, JSON.stringify({ kind: s.kind, count: s.count, batch: s.batch, line: s.line, group: !!s.group, ahead: s.ahead ?? 1, index: s.index, limits: s.limits })]);
     s.parts.forEach((p, n) => rows.push([pack.game, version, name, n, JSON.stringify(p)]));
   }
   return rows;

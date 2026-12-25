@@ -484,6 +484,10 @@ export interface Content {
   reached(set: string): number;
   /** How many entries of the set the player has got past. With `open = 'groups'` whole groups count: done / batch groups are cleared. */
   done(set: string): number;
+  /** Whether entry `i` may be played now. */
+  open(set: string, i: number): boolean;
+  /** Whether entry `i` has been won. */
+  won(set: string, i: number): boolean;
   /** The best score the platform holds for entry `i`, 0 when there is none. */
   best(set: string, i: number): number;
   /** Entry `i` of a list (`await ctx.content.get<Level>('levels', 3)`), or a whole piece (`get<Prices>('prices')`). */

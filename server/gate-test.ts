@@ -325,3 +325,25 @@ test("open 'groups': a batch opens together, winning any entry of it opens the n
   assert.equal((await ask('/result', { token: t, set: 'charts', i: 8, won: true, score: 9 })).body.reached, 9);
   void clock;
 });
+
+test("ahead: so many entries beyond those won are open, in any order", async () => {
+  const { db, ask } = await world();
+  const put = (part: number, data: unknown) => db.run(`insert into game_content(game_id, version, name, part, data) values ('meteor', 'shots', 'shots', ?, ?)`, part, JSON.stringify(data));
+  await put(-1, { kind: 'list', count: 10, batch: 2, line: true, group: false, ahead: 3, index: null, limits: null });
+  for (let p = 0; p < 5; p++) await put(p, [{ n: p * 2 }, { n: p * 2 + 1 }]);
+  const s = (await ask('/start', { game: 'meteor', version: 'shots', device: 'abcdefgh12345678' })).body;
+  assert.equal(s.content.shots.ahead, 3);
+  const t = s.token, res = async (i: number, won = true) => (await ask('/result', { token: t, set: 'shots', i, won, score: 1 })).body;
+  // Entries 0 to 2 are open: the second part holds entry 2, the third nothing that is open.
+  assert.equal((await ask('/content', { token: t, set: 'shots', part: 1 })).body.items[0].n, 2);
+  assert.equal((await ask('/content', { token: t, set: 'shots', part: 2 })).body.error, 'locked');
+  assert.equal((await res(3)).error, 'locked');
+  assert.equal((await res(2)).reached, 1);
+  // Winning the same one again opens nothing more; one more is open now (0 to 3).
+  assert.equal((await res(2)).reached, 1);
+  assert.equal((await res(4)).error, 'locked');
+  assert.equal((await res(3)).reached, 2);
+  assert.equal((await res(0, false)).reached, 2);
+  assert.equal((await ask('/content', { token: t, set: 'shots', part: 2 })).body.items[0].n, 4);
+  assert.deepEqual((await ask('/start', { game: 'meteor', version: 'shots', device: 'abcdefgh12345678' })).body.progress.w, { shots: [2, 3] });
+});
