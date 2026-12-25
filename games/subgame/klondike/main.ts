@@ -1,6 +1,6 @@
 // Klondike: the title, the menus, and the way between them and the table.
 import { defineGame, type Ctx } from '../../../engine/api/core';
-import { DEALS, known } from './deals';
+import { known, openDeals } from './deals';
 import { Game, LOOK, type Look, type Saved } from './game';
 import { begun, records, solved, type Result } from './record';
 import { MUSIC, SOUNDS } from './sounds';
@@ -18,11 +18,15 @@ let game: Game | null = null;
 /** Opens a page in the place of the one before. */
 function open(ctx: Ctx): Page { page?.kill(); return (page = new Page(ctx)); }
 
+let dealing = false;
 /** A new deal by the present settings. The game left behind counts as lost once a card was moved in it. */
-function fresh(ctx: Ctx): void {
+async function fresh(ctx: Ctx): Promise<void> {
+  if (dealing) return;
+  dealing = true;
+  const { count } = await openDeals(ctx).finally(() => { dealing = false; });
   const { step, sure } = look(ctx);
-  let n = ctx.random.int(1, DEALS);
-  while (sure && known(n, step) !== 'yes') n = (n % DEALS) + 1;
+  let n = ctx.random.int(1, count);
+  while (sure && known(n, step) !== 'yes') n = (n % count) + 1;
   start(ctx, { n, step, moves: [], time: 0 });
 }
 function start(ctx: Ctx, saved: Saved): void { ctx.save.set('klondike.now', null); ctx.platform.event('level_start', { deal: saved.n, turn: saved.step }); ctx.goto('play', { saved, fresh: true }); }
@@ -35,7 +39,7 @@ function home(ctx: Ctx): void {
   p.text(x, 118, say(T.under, lang), 21, PAL.cream, { room: 380, shadow: { color: '#04120ccc', dy: -2, blur: 3 } });
   let y = 48;
   if (old?.moves.length) { p.button(x, y, 320, 64, `${say(T.goOn, lang)}  ${clock(old.time)}`, () => ctx.goto('play', { saved: old, fresh: false }), 'main', 27); y -= 72; }
-  p.button(x, y, 320, old?.moves.length ? 56 : 64, say(T.fresh, lang), () => fresh(ctx), old?.moves.length ? 'side' : 'main', 27); y -= 62;
+  p.button(x, y, 320, old?.moves.length ? 56 : 64, say(T.fresh, lang), () => void fresh(ctx), old?.moves.length ? 'side' : 'main', 27); y -= 62;
   p.choice(x, y, 324, [say(T.one, lang), say(T.three, lang)], l.step === 3 ? 1 : 0, (i) => { ctx.save.set('klondike.look', { ...l, step: i ? 3 : 1 }); home(ctx); }); y -= 58;
   p.button(x - 82, y, 156, 48, say(T.stats, lang), () => stats(ctx, () => home(ctx)), 'side', 20);
   p.button(x + 82, y, 156, 48, say(T.options, lang), () => options(ctx, () => home(ctx)), 'side', 20); y -= 56;
@@ -115,7 +119,7 @@ function pause(ctx: Ctx): void {
       fact.setText(say(T[`still_${s.verdict ?? 'unknown'}`], lang)); fact.scaleX = fact.scaleY = Math.min(1, 540 / fact.width);
     };
   }, 'side', 21);
-  p.button(-97, -22, 186, 50, say(T.fresh, lang), () => fresh(ctx), 'side', 21);
+  p.button(-97, -22, 186, 50, say(T.fresh, lang), () => void fresh(ctx), 'side', 21);
   p.button(97, -22, 186, 50, say(T.same, lang), () => start(ctx, { n: g.saved.n, step: g.saved.step, moves: [], time: 0 }), 'side', 21);
   p.button(-97, -80, 186, 50, say(T.options, lang), () => options(ctx, again), 'side', 21);
   p.button(97, -80, 186, 50, say(T.stats, lang), () => stats(ctx, again), 'side', 21);
@@ -183,6 +187,7 @@ export default defineGame({
       async enter(ctx, data) {
         const { saved, fresh: isNew } = data as { saved: Saved; fresh: boolean }, l = look(ctx);
         dress(ctx);
+        await openDeals(ctx);
         await ctx.load(['felt' + l.felt, ...(l.four ? ['cards4'] : [])]);
         shown = JSON.stringify(l);
         ctx.audio.music('evening', { volume: 0.4 });
