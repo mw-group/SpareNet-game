@@ -3,7 +3,7 @@
     "goal": "Race a tiny kart over a huge writing desk and cross the line first after three laps.",
     "steps": [
       "Choose \"Race\" to drive alone against seven computer drivers, \"Two players\" for two people at one screen, or \"Online with friends\" for two to four people on their own machines.",
-      "Pick a track, a driver and how strong the rivals are. \"Cup\" runs all six tracks one after the other and adds up points.",
+      "Pick a track and a driver. \"Cup\" runs all six tracks one after the other and adds up points.",
       "Press the drift button just as the last start light comes on for a quick start. Too early, and the kart stalls for a moment.",
       "The kart drives by itself. Steer, and stay on the paper: felt and glue are slow, ink is slippery, and orange strokes push you forward.",
       "Hold the drift button in a bend. The sparks turn blue, orange and red. Let go, and the kart shoots forward; the longer the drift, the stronger the push.",
@@ -56,7 +56,7 @@
     "goal": "大きなつくえの上を小さなカートで走り、3周して一番にゴールしよう。",
     "steps": [
       "「ひとりであそぶ」はコンピューター7人と、「ふたりであそぶ」は一つの画面で二人で、「友だちとオンライン」はそれぞれの端末で2〜4人で走ります。",
-      "コース、ドライバー、相手の強さをえらびます。「カップ」は六つのコースをつづけて走り、点を合計します。",
+      "コースとドライバーをえらびます。「カップ」は六つのコースをつづけて走り、点を合計します。",
       "最後のランプがつくころにドリフトのボタンを押すと好スタート。早すぎると一瞬止まってしまいます。",
       "車はひとりでに進みます。ハンドルを切って紙の上を走りましょう。フェルトとのりは遅く、インクはすべり、オレンジの線で加速します。",
       "カーブでドリフトのボタンを押しつづけると、火花が青、オレンジ、赤に変わります。放すと加速。長いほど強くなります。",
@@ -109,7 +109,7 @@
     "goal": "开着小小的卡丁车在一张巨大的书桌上比赛，三圈后第一个冲过终点。",
     "steps": [
       "“单人比赛”是你和七个电脑车手比，“双人同屏”是两个人用同一块屏幕，“和朋友联网”是二到四个人各用各的设备。",
-      "选赛道、选车手、选对手强弱。“杯赛”会连跑六条赛道，把积分加起来。",
+      "选一条赛道，选一位车手。“杯赛”会连跑六条赛道，把积分加起来。",
       "最后一盏灯亮起的一瞬按漂移键，能抢到好起步。太早了车会顿一下。",
       "车会自己往前开。你来转向，别离开纸路：毛毡和胶水会变慢，墨水打滑，橙色笔画会加速。",
       "转弯时按住漂移键，火花会变蓝、变橙、变红。松开车就往前冲，漂得越久冲得越猛。",

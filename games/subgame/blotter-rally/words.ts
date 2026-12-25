@@ -20,8 +20,6 @@ export const TEXT = all({
   tour: ['Cup', 'カップ', '杯赛'],
   tourNote: ['All six desks, points for every place', '六つの机をつづけて走り、順位で点が入る', '连跑六张书桌，按名次积分'],
   single: ['One race', '1レース', '单场'],
-  rivals: ['Rivals', '相手', '对手'],
-  easy: ['Easy', 'やさしい', '轻松'], middle: ['Normal', 'ふつう', '一般'], hard: ['Cheeky', 'てごわい', '难缠'],
   aid: ['Steering help', 'ハンドル補助', '转向辅助'],
   on: ['On', 'あり', '开'], off: ['Off', 'なし', '关'],
   aidNote: ['The kart drives by itself. The help turns with the road a little.', 'アクセルは自動。補助ありなら、カーブで少し曲がってくれます。', '自动前进。开着辅助时，会顺着弯道帮你转一点。'],
