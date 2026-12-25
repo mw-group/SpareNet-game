@@ -16,6 +16,8 @@ const areas: Area[] = [
 ${lines.join('\n')}
 ];
 export default areas;
+/** What is known of every area before it is fetched. */
+export const index = areas.map((a) => ({ id: a.id, next: a.next, rests: a.rests.map((r) => r.id) }));
 export const batch = 1;
 export const open = 'all';
 `);

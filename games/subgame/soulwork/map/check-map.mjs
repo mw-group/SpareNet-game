@@ -15,7 +15,7 @@ const R = 0.35, G = 0.5, SAFE = 4, BOSS_KEY = 'bare-weight';
 let bad = 0;
 const fault = (s) => { bad++; console.log('BAD ', s); };
 const all = (key) => AREAS.flatMap((a) => a[key] ?? []);
-const land = new Land(AREAS), start = [-4, -10, -112];
+const land = new Land(AREAS), start = AREAS.find((a) => a.start).start.slice(0, 3);
 const key = (i, j, y) => `${i},${j},${Math.round(y * 2)}`;
 
 /** Everything reachable from the given points with the doors as they stand. Keeps from where each place can be left. */
@@ -105,7 +105,12 @@ for (const q of all('floors')) {
 }
 
 // Nobody is ever shut in: with the doors as they were first found and with all open, light, from every place back to a lamp.
-for (const [name, g] of [['at first', first], ['with everything open', f]]) {
+// The bridges that can break are broken in the third round, and the far side is looked at too.
+const weak = all('floors').filter((q) => q.bears !== undefined);
+for (const q of weak) land.fall(q);
+const broken = flood([start, ...all('people').map((p) => p.at), ...all('items').map((p) => p.at)], ways(true));
+land.load(AREAS);
+for (const [name, g] of [['at first', first], ['with everything open', f], ['with the bridges broken', broken]]) {
   const light = ways(false), home = new Set(), queue = [];
   const jumps = new Map();
   for (const [a, b] of light) { const p = g.near(a), q = g.near(b); if (p && q) { const k = key(...q); jumps.set(k, [...(jumps.get(k) ?? []), key(...p)]); } }

@@ -47,6 +47,8 @@ export function area(id, next = []) {
       const wide = x1 - x0, deep = z1 - z0;
       a.walls.push(wide > deep ? { a: [x0, r3((z0 + z1) / 2)], b: [x1, r3((z0 + z1) / 2)], y0: y, y1: r3(y + high), t: r3(deep), look } : { a: [r3((x0 + x1) / 2), z0], b: [r3((x0 + x1) / 2), z1], y0: y, y1: r3(y + high), t: r3(wide), look });
     },
+    /** Where a new journey wakes up. */
+    start(x, y, z, yaw) { a.start = [x, y, z, yaw]; },
     rest(n, x, y, z, yaw = 0) { a.rests.push({ id: name(n), at: [x, y, z], yaw }); a.lamps.push({ at: [x, r3(y + 1.7), z], radius: 10 }); },
     foe(n, kind, x, y, z, yaw = 0, more = {}) { a.foes.push({ id: name(n), kind, at: [x, y, z], yaw, ...more }); },
     item(n, what, x, y, z, more = {}) { a.items.push({ id: name(n), item: what, at: [x, y, z], ...more }); },
@@ -59,7 +61,7 @@ export function area(id, next = []) {
     },
     ladder(n, low, high, yaw, more = {}) { a.links.push({ id: name(n), kind: 'ladder', low, high, yaw, ...more }); },
     lift(n, low, high, yaw, more = {}) { a.links.push({ id: name(n), kind: 'lift', low, high, yaw, ...more }); },
-    room(n, boss, p, y0, y1, mist) { a.rooms.push({ id: name(n), boss, p, y0, y1, mist }); },
+    room(n, boss, p, y0, y1, mist, more = {}) { a.rooms.push({ id: name(n), boss, p, y0, y1, mist, ...more }); },
     /** Something to read or to look at: its key in content/places.ts. */
     sign(key, x, y, z, yaw = 0) { a.signs.push({ id: key, at: [x, y, z], yaw }); },
     prop(model, x, y, z, yaw = 0, scale = 1) { a.props.push({ model, at: [x, y, z], yaw, scale }); },

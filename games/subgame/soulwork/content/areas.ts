@@ -365,7 +365,7 @@ const areas: Area[] = [
       {"id":"gate-underladder","kind":"ladder","low":[36.7,9,-124.2],"high":[35,24,-119],"yaw":0,"first":"low"},
     ],
     rooms: [
-      {"id":"gate-yard","boss":"swallower","p":[[-24,-98],[16,-98],[16,-66],[-24,-66]],"y0":23,"y1":40,"mist":[{"a":[16,-94],"b":[16,-90],"y0":24,"y1":29}]},
+      {"id":"gate-yard","boss":"swallower","p":[[-24,-98],[16,-98],[16,-66],[-24,-66]],"y0":23,"y1":40,"mist":[{"a":[16,-94],"b":[16,-90],"y0":24,"y1":29}],"gives":"bare-weight"},
     ],
     signs: [
       {"id":"look-bowl","at":[-10.6,-10,-107],"yaw":0},
@@ -403,8 +403,11 @@ const areas: Area[] = [
       {"from":[8,1.7,-140],"to":[18.6,15.6,-146],"what":"the basket above the first lamp"},
       {"from":[-4,-8.3,-117],"to":[-4,25.2,-98.4],"what":"from the pit up to the edge where he sits"},
     ],
+    start: [-4,-10,-112,0],
   },
 ];
 export default areas;
+/** What is known of every area before it is fetched. */
+export const index = areas.map((a) => ({ id: a.id, next: a.next, rests: a.rests.map((r) => r.id) }));
 export const batch = 1;
 export const open = 'all';

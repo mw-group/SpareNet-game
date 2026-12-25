@@ -89,6 +89,11 @@ export class Land implements Ground {
     for (const u of this.uprights) if (u.room === room) u.gone = !closed;
   }
 
+  /** Takes a floor out of the ground: a bridge that broke. It is there again after load(). */
+  fall(floor: Floor): void {
+    for (const c of this.cells.values()) if (c.slabs.some((s) => s.of === floor)) c.slabs = c.slabs.filter((s) => s.of !== floor);
+  }
+
   /** The slab one stands on with the feet at y: what floorAt measures, with its look and what it bears. */
   under(x: number, z: number, y: number): { floor: Floor; y: number } | null {
     const cell = this.at(x, z);

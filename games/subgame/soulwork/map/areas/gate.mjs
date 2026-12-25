@@ -35,6 +35,7 @@ const ROCK = { look: 'cliff', t: 0.8 }, THICK = { thick: 1 };
   pad(-24, -113.6, -14.5, -110.4, y, 'mud', THICK); walls(-24, -113.6, -14.5, -110.4, y, 3, { look: 'cliff', gaps: { e: false } }); pad(-24, -113.8, -14.9, -110.2, y + 3.4, 'roof');
   t.door('pitdoor', -14.5, -113, -14.5, -111, y, 2.6, [-17, y, -112]);
   foe('pit-1', 'tethered', 0, y, -117, 160, { pose: 'kneel' });
+  t.start(cx, y, cz, 0);
   item('hook', 'hook', 3.6, y, -108);
   sign('look-bowl', -10.6, y, -107); sign('look-blanket', -11.6, y, -109.4); sign('look-steps', -5.4, y, -102.6); sign('board-pit', -12.6, 0, -102.6, 135);
 }
@@ -166,7 +167,7 @@ wall(16, -98, 16, -66, 24, 8, { t: 1, gaps: [[4, 8, 5]] });
 low(-24, -98, -7, -98, 24); low(-1, -98, 16, -98, 24); for (const x of [-7, -3]) wall(x, -98, x + 2, -98, 24, 0.4, { t: 0.3, look: 'low' });
 t.door('pitrail', -5, -98, -3, -98, 24, 0.4, [-4, 24, -96.4], { key: 'bare-weight' });
 foe('swallower', 'swallower', -4, 24, -90, 180, { room: 'gate-yard' });
-t.room('yard', 'swallower', [[-24, -98], [16, -98], [16, -66], [-24, -66]], 23, 40, [{ a: [16, -94], b: [16, -90], y0: 24, y1: 29 }]);
+t.room('yard', 'swallower', [[-24, -98], [16, -98], [16, -66], [-24, -66]], 23, 40, [{ a: [16, -94], b: [16, -90], y0: 24, y1: 29 }], { gives: 'bare-weight' });
 block(-23.4, -72, -19, -67, 24, 3, 'crate'); block(11, -72, 15.4, -67, 24, 2.2, 'crate');
 sign('look-stool', -1.6, 24, -96.6, 180);
 t.door('citygate', -7, -66, -1, -66, 24, 6, [-4, 24, -68], { key: 'bare-weight' });
