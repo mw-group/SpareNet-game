@@ -5,7 +5,7 @@ import { MEMORIES } from './chapters';
 import { GOODS, type Good } from './goods';
 import { ACTS, amountOf, statsOf } from './rules';
 import { hear } from './sounds';
-import { FORCE, has, level, put, save, taste, things, type Game } from './state';
+import { has, level, put, save, taste, things, type Game } from './state';
 import type { Talk } from './talk';
 import { ARTS, NAMES } from './words';
 
@@ -121,12 +121,11 @@ export async function openMenu(s: Stage, g: Game, talk: Talk, page: Page = 'part
       if (from > 0) heap.add(s.button({ x: 505, y: -230, w: 90, h: 70, label: '▼', layer: top, tag: 'down', go: () => { from = Math.max(0, from - 11); again(); } }));
     } else {
       const t = taste(s.ctx);
-      const row = (y: number, key: 'force' | 'speed', now: number, set: (n: number) => void): void => {
+      const row = (y: number, key: 'speed', now: number, set: (n: number) => void): void => {
         heap.add(s.text(-520, y, s.say(key), 28, INK, top, 'left'));
         for (let i = 0; i < 3; i++) heap.add(s.button({ x: 20 + i * 200, y: y, w: 186, h: 70, label: s.say(key + i), layer: top, tag: key + i, red: i === now, go: () => { set(i); again(); } }));
       };
-      row(140, 'force', g.force, (n) => { g.force = n; });
-      row(40, 'speed', t.speed, (n) => { t.speed = n; s.ctx.save.set('taste', t); });
+      row(120, 'speed', t.speed, (n) => { t.speed = n; s.ctx.save.set('taste', t); });
       heap.add(s.button({ x: 0, y: -190, w: 380, h: 80, label: s.say('toTitle'), layer: top, tag: 'totitle', go: () => { out = 'title'; close(); } }));
     }
   });
@@ -167,4 +166,3 @@ export async function explain(s: Stage, text: string): Promise<void> {
   heap.clear();
   s.deep--;
 }
-export const forceOf = (g: Game): number => FORCE[g.force] ?? 1;

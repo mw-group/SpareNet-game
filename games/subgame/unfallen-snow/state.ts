@@ -13,17 +13,14 @@ export interface Game {
   flags: Record<string, 1>;
   /** What to do next, in all three languages. */
   goal: [string, string, string] | null;
-  /** 0 gentle, 1 normal, 2 harsh. */
-  force: number;
 }
-export const FORCE = [0.7, 1, 1.3];
 const START: Record<HeroId, Gear> = {
   iori: { weapon: 'needle1', coat: 'coat1', charm: '' }, doran: { weapon: 'mallet1', coat: 'coat1', charm: '' },
   piri: { weapon: 'spool1', coat: 'coat1', charm: '' }, pell: { weapon: 'stamp1', coat: 'coat1', charm: '' },
 };
 
 export const newGame = (place: string, x: number): Game => ({
-  place: place, x: x, chapter: 1, party: ['iori'], gear: JSON.parse(JSON.stringify(START)) as Record<string, Gear>, bag: { needle1: 1, coat1: 1 }, coins: 15, xp: 0, flags: {}, goal: null, force: 1,
+  place: place, x: x, chapter: 1, party: ['iori'], gear: JSON.parse(JSON.stringify(START)) as Record<string, Gear>, bag: { needle1: 1, coat1: 1 }, coins: 15, xp: 0, flags: {}, goal: null,
 });
 export const has = (g: Game, flag: string): boolean => !!g.flags[flag];
 export const level = (g: Game): number => levelOf(g.xp);
@@ -39,5 +36,5 @@ export function save(ctx: Ctx, g: Game): void { if (!event.on) ctx.save.set('gam
 export const load = (ctx: Ctx): Game | null => ctx.save.get<Game | null>('game', null);
 
 /** How texts are shown; kept apart from the story so far. */
-export interface Taste { speed: number; fast: number; force: number }
-export const taste = (ctx: Ctx): Taste => ({ speed: 1, fast: 1, force: 1, ...ctx.save.get<Partial<Taste>>('taste', {}) });
+export interface Taste { speed: number; fast: number }
+export const taste = (ctx: Ctx): Taste => ({ speed: 1, fast: 1, ...ctx.save.get<Partial<Taste>>('taste', {}) });

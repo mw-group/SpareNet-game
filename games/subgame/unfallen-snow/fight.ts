@@ -5,7 +5,7 @@ import * as FX from './effects';
 import type { Move } from './foes';
 import { GOODS } from './goods';
 import { clamp, CREAM, easeOut, Figure, GOLD, Heap, HUE, INK, L, lengthOf, MOSS, SOFT, THREAD, wrap, type Stage } from './kit';
-import { explain, forceOf, halt } from './menu';
+import { explain, halt } from './menu';
 import { actOf, amountOf, Battle, FOE, levelOf, MAX_KNOTS, vowOf, type Event, type Side } from './rules';
 import { hear } from './sounds';
 import { has, level, members, put, save, taste, things, type Game } from './state';
@@ -45,7 +45,7 @@ class Fight {
 
   constructor(s: Stage, g: Game, ask: FightAsk) {
     this.s = s; this.g = g; this.ask = ask;
-    this.b = new Battle(members(g), ask.foes, { level: level(g), force: forceOf(g), has: (x) => has(g, x), cordless: ask.cordless });
+    this.b = new Battle(members(g), ask.foes, { level: level(g), has: (x) => has(g, x), cordless: ask.cordless });
   }
 
   async play(): Promise<End> {
@@ -461,11 +461,10 @@ class Fight {
       h.add(s.button({ x: 0, y: 40 - height / 2 + 56, w: 220, h: 68, label: s.say('ok'), red: true, tag: 'ok', layer: lay + 2, go: () => this.done(b.foes.some((f) => f.calmed) ? 'calm' : 'won') }));
     } else {
       hear(s.ctx, 'lost', { volume: 0.7 });
-      h.add(s.panel('ui-paper', 0, 40, 700, 380, lay));
+      h.add(s.panel('ui-paper', 0, 80, 700, 300, lay));
       h.add(s.sign(0, 168, s.say('lost'), 44, INK, lay + 2));
       h.add(s.button({ x: 0, y: 84, w: 420, h: 72, label: s.say('retry'), red: true, tag: 'ok', layer: lay + 2, go: () => this.done('again') }));
-      if (g.force > 0) h.add(s.button({ x: 0, y: 2, w: 420, h: 72, label: s.say('easier'), tag: 'easier', layer: lay + 2, go: () => { g.force--; save(s.ctx, g); this.done('again'); } }));
-      h.add(s.button({ x: 0, y: -80, w: 420, h: 72, label: s.say('toTitle'), tag: 'totitle', layer: lay + 2, go: () => this.done('title') }));
+      h.add(s.button({ x: 0, y: 2, w: 420, h: 72, label: s.say('toTitle'), tag: 'totitle', layer: lay + 2, go: () => this.done('title') }));
     }
     if (s.ctx.input.device !== 'touch') s.lead('ok');
   }

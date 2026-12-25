@@ -115,8 +115,6 @@ export type Event =
 
 export interface FightOpts {
   level: number;
-  /** Strength of the foes' blows. */
-  force: number;
   /** Story flags that open words, and the memories found. */
   has(flag: string): boolean;
   /** Without the cord there are no words and no knots. */
@@ -189,7 +187,7 @@ export class Battle {
     this.foes.forEach((f, k) => {
       if (f.hp <= 0 || f.calmed || f.fooled) return;
       if (f.plan?.k === 'hit') out.push({ foe: k, to: f.plan.at === 'all' ? -1 : this.aim(k), n: this.blow(k) });
-      if (f.word && f.word.left <= 1 && f.word.move.then.all) out.push({ foe: k, to: -1, n: Math.round(f.word.move.then.all * this.opts.force) });
+      if (f.word && f.word.left <= 1 && f.word.move.then.all) out.push({ foe: k, to: -1, n: Math.round(f.word.move.then.all) });
     });
     return out;
   }
@@ -205,7 +203,7 @@ export class Battle {
   blow(k: number): number {
     const f = this.foes[k];
     if (f.plan?.k !== 'hit') return 0;
-    return Math.max(1, Math.round(f.plan.n * this.opts.force * (f.held ? 0.5 : 1)));
+    return Math.max(1, Math.round(f.plan.n * (f.held ? 0.5 : 1)));
   }
   private strength(i: number): number {
     const h = this.heroes[i];
@@ -395,7 +393,7 @@ export class Battle {
       const then = f.word.move.then;
       f.word = null;
       this.out.push({ t: 'foekept', who: FOE + k });
-      if (then.all) for (const i of this.living()) this.hurtHero(FOE + k, i, Math.round(then.all * this.opts.force));
+      if (then.all) for (const i of this.living()) this.hurtHero(FOE + k, i, Math.round(then.all));
       if (then.heal) { const n = Math.min(f.max - f.hp, then.heal); f.hp += n; this.out.push({ t: 'heal', to: FOE + k, n: n }); }
       if (then.knots) this.gain(-then.knots, FOE + k);
       this.look();

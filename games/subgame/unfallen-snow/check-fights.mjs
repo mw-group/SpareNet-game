@@ -5,7 +5,7 @@
 //
 // "plain" strikes the weakest foe, guards when a blow would be too much and heals when low; it never gives a word.
 // "clever" looks at every act and word of the round and takes the best. Both leave out the fights that can be
-// walked around. Plain must win everything on the normal strength, or a point of the story would need grinding.
+// walked around. Plain must win everything, or a point of the story would need grinding.
 
 import { registerHooks } from 'node:module';
 registerHooks({ resolve: (name, context, next) => next(/^\.\/\w+$/.test(name) ? name + '.ts' : name, context) });
@@ -63,12 +63,12 @@ let bad = 0, xp = 0, chapter = 0;
 for (const f of ROAD) {
   if (f.chapter !== chapter) { chapter = f.chapter; console.log(`\nchapter ${chapter}`); }
   const level = levelOf(xp), line = [];
-  for (const [mode, force] of [['plain', 1], ['clever', 1], ['clever', 1.3]]) {
-    let b = new Battle(f.party.map((id) => ({ id, gear: { weapon: '', coat: '', charm: '', ...(f.gear?.[id] ?? {}) } })), f.foes, { level, force, has: (x) => f.flags.includes(x), cordless: f.cordless });
+  for (const mode of ['plain', 'clever']) {
+    let b = new Battle(f.party.map((id) => ({ id, gear: { weapon: '', coat: '', charm: '', ...(f.gear?.[id] ?? {}) } })), f.foes, { level, has: (x) => f.flags.includes(x), cordless: f.cordless });
     while (!b.over && b.round < 60) { if (mode === 'plain') plain(b); else b = clever(b); }
     const life = Math.round((b.heroes.reduce((s, h) => s + h.hp, 0) / b.heroes.reduce((s, h) => s + h.max, 0)) * 100);
-    line.push(`${mode}${force > 1 ? ' harsh' : ''}: ${b.over || 'endless'} in ${b.round}, life ${life}%`);
-    if (b.over !== 'won' && !(mode === 'clever' && force > 1 && false)) { bad++; line.push('<<<'); }
+    line.push(`${mode}: ${b.over || 'endless'} in ${b.round}, life ${life}%`);
+    if (b.over !== 'won') { bad++; line.push('<<<'); }
   }
   console.log(`  level ${String(level).padStart(2)}  ${f.foes.join('+').padEnd(34)} ${line.join('   ')}`);
   xp += f.foes.reduce((s, id) => s + FOES[id].xp, 0);
