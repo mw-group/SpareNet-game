@@ -1,0 +1,2 @@
+// Sounds are computed by sound/make.py. What each one is for stands in art-tool/sound/briefs/borrowed-holds.json.
+export const SOUNDS: Record<string, string> = Object.fromEntries(['tap', 'no', 'page', 'grab0', 'grab1', 'grab2', 'grab3', 'spin', 'tape', 'off', 'chalk', 'breath', 'deep', 'slip', 'reach', 'steam', 'leg', 'swing', 'moved', 'bell', 'lost', 'coin', 'learn', 'put', 'talk0', 'talk1', 'talk2', 'hall', 'heart'].map((n) => [n, `sfx/${n}.wav`]));

@@ -1,0 +1,243 @@
+{
+ "title": "Borrowed Holds",
+ "zh": "借你一个岩点",
+ "game": "borrowed-holds",
+ "mood": "A small wooden climbing hall in the evening. Everything is wood, chalk and breath: dry, near, friendly. The bell at the top is the one bright sound, the whole climb is for it.",
+ "files": [
+  {
+   "name": "tap",
+   "file": "assets/sfx/tap.wav",
+   "seconds": 0.1,
+   "heard": "any button",
+   "prompt": "A small dry wooden click.",
+   "zh": "按钮"
+  },
+  {
+   "name": "no",
+   "file": "assets/sfx/no.wav",
+   "seconds": 0.2,
+   "heard": "not possible",
+   "prompt": "A short dull knock on wood.",
+   "zh": "不行"
+  },
+  {
+   "name": "page",
+   "file": "assets/sfx/page.wav",
+   "seconds": 0.3,
+   "heard": "a step is taken back",
+   "prompt": "A sheet of paper turned.",
+   "zh": "翻页、悔棋"
+  },
+  {
+   "name": "grab0",
+   "file": "assets/sfx/grab0.wav",
+   "seconds": 0.3,
+   "heard": "a hand takes a big hold",
+   "prompt": "A full warm pat of a hand on a big wooden hold.",
+   "zh": "抓大把手"
+  },
+  {
+   "name": "grab1",
+   "file": "assets/sfx/grab1.wav",
+   "seconds": 0.3,
+   "heard": "a hand takes a thin edge",
+   "prompt": "Fingertips and nails on a thin wooden edge.",
+   "zh": "抓边条"
+  },
+  {
+   "name": "grab2",
+   "file": "assets/sfx/grab2.wav",
+   "seconds": 0.3,
+   "heard": "a hand pinches",
+   "prompt": "A short firm pinch on wood, two soft clicks.",
+   "zh": "抓捏点"
+  },
+  {
+   "name": "grab3",
+   "file": "assets/sfx/grab3.wav",
+   "seconds": 0.35,
+   "heard": "a hand on a round hold",
+   "prompt": "A palm squeaks a little on smooth wood.",
+   "zh": "抓圆包"
+  },
+  {
+   "name": "spin",
+   "file": "assets/sfx/spin.wav",
+   "seconds": 0.5,
+   "heard": "a hold turns",
+   "prompt": "A wooden wheel turns half round with small clicks.",
+   "zh": "转盘转了"
+  },
+  {
+   "name": "tape",
+   "file": "assets/sfx/tape.wav",
+   "seconds": 0.32,
+   "heard": "a strip of tape comes off",
+   "prompt": "Paper tape is torn.",
+   "zh": "撕掉一条胶带"
+  },
+  {
+   "name": "off",
+   "file": "assets/sfx/off.wav",
+   "seconds": 0.7,
+   "heard": "a hold falls off",
+   "prompt": "Tape gives way, a wooden piece falls on a mat.",
+   "zh": "岩点掉落"
+  },
+  {
+   "name": "chalk",
+   "file": "assets/sfx/chalk.wav",
+   "seconds": 0.55,
+   "heard": "your turn",
+   "prompt": "Two hands clap with chalk, a little dust.",
+   "zh": "拍粉，轮到你"
+  },
+  {
+   "name": "breath",
+   "file": "assets/sfx/breath.wav",
+   "seconds": 0.95,
+   "heard": "resting",
+   "prompt": "One calm breath in and out.",
+   "zh": "歇口气"
+  },
+  {
+   "name": "deep",
+   "file": "assets/sfx/deep.wav",
+   "seconds": 1.7,
+   "heard": "the deep breath",
+   "prompt": "One very long deep breath.",
+   "zh": "深呼吸"
+  },
+  {
+   "name": "slip",
+   "file": "assets/sfx/slip.wav",
+   "seconds": 1,
+   "heard": "slipping down",
+   "prompt": "A funny long slide on wood and a soft landing.",
+   "zh": "滑落"
+  },
+  {
+   "name": "reach",
+   "file": "assets/sfx/reach.wav",
+   "seconds": 0.22,
+   "heard": "a hand starts moving",
+   "prompt": "A small rush of cloth.",
+   "zh": "伸手"
+  },
+  {
+   "name": "steam",
+   "file": "assets/sfx/steam.wav",
+   "seconds": 0.4,
+   "heard": "a warm hold is taken",
+   "prompt": "A tiny friendly hiss.",
+   "zh": "暖点"
+  },
+  {
+   "name": "leg",
+   "file": "assets/sfx/leg.wav",
+   "seconds": 0.35,
+   "heard": "a foot is put in the way",
+   "prompt": "A rubber shoe taps the wall twice.",
+   "zh": "伸脚"
+  },
+  {
+   "name": "swing",
+   "file": "assets/sfx/swing.wav",
+   "seconds": 0.6,
+   "heard": "swinging",
+   "prompt": "A body swings through the air.",
+   "zh": "荡过去"
+  },
+  {
+   "name": "moved",
+   "file": "assets/sfx/moved.wav",
+   "seconds": 0.9,
+   "heard": "the keeper moves a hold",
+   "prompt": "A screw is loosened, a hold is set down at another place.",
+   "zh": "馆长搬点"
+  },
+  {
+   "name": "bell",
+   "file": "assets/sfx/bell.wav",
+   "seconds": 3.2,
+   "heard": "the bell at the top",
+   "prompt": "A beautiful clear small brass bell, struck by hand, long and warm.",
+   "zh": "顶上的铃"
+  },
+  {
+   "name": "lost",
+   "file": "assets/sfx/lost.wav",
+   "seconds": 1.8,
+   "heard": "the other one rang it",
+   "prompt": "The bell from further away, then two soft dull pats.",
+   "zh": "输了"
+  },
+  {
+   "name": "coin",
+   "file": "assets/sfx/coin.wav",
+   "seconds": 0.6,
+   "heard": "tickets",
+   "prompt": "Two light glassy ticks.",
+   "zh": "粉笔票"
+  },
+  {
+   "name": "learn",
+   "file": "assets/sfx/learn.wav",
+   "seconds": 1.6,
+   "heard": "a trick is learned",
+   "prompt": "A small bright rising glimmer.",
+   "zh": "学会招式"
+  },
+  {
+   "name": "put",
+   "file": "assets/sfx/put.wav",
+   "seconds": 0.3,
+   "heard": "a hold is put on a wall",
+   "prompt": "A wooden piece is screwed on, two knocks.",
+   "zh": "放上岩点"
+  },
+  {
+   "name": "talk0",
+   "file": "assets/sfx/talk0.wav",
+   "seconds": 0.55,
+   "heard": "a high voice",
+   "prompt": "Three short mumbled syllables, a child.",
+   "zh": "说话，高"
+  },
+  {
+   "name": "talk1",
+   "file": "assets/sfx/talk1.wav",
+   "seconds": 0.55,
+   "heard": "a middle voice",
+   "prompt": "Three short mumbled syllables, an adult.",
+   "zh": "说话，中"
+  },
+  {
+   "name": "talk2",
+   "file": "assets/sfx/talk2.wav",
+   "seconds": 0.55,
+   "heard": "a low voice",
+   "prompt": "Three short mumbled syllables, an old man.",
+   "zh": "说话，低"
+  }
+ ],
+ "music": [
+  {
+   "name": "hall",
+   "file": "assets/bgm/hall.mp3",
+   "seconds": 60,
+   "bpm": 60,
+   "prompt": "A slow, lazy walk of one deep plucked string, much air between the tones, a soft tick now and then, seamless loop.",
+   "zh": "慢悠悠的低音，可循环"
+  },
+  {
+   "name": "heart",
+   "file": "assets/bgm/heart.mp3",
+   "seconds": 8,
+   "bpm": 60,
+   "prompt": "Not music: only a soft calm heart beat, seamless loop.",
+   "zh": "体力见底时的心跳，可循环"
+  }
+ ],
+ "note": "All computed now by sound/make.py."
+}

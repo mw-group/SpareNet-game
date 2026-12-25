@@ -1,0 +1,75 @@
+// The hall, the puzzles, two at one phone, walls of one's own, and what comes after a climb.
+import type { Actor, Ctx, UIInput } from '../../../engine/api/core';
+import { pic } from './art';
+import { INK, PAL } from './look';
+import { COLS, LEARN, PAY, POWER, RIVALS, ROWS, TRAIN, TRICKS, build, letters, ownWall, read, spotAt, type Trick, type Wall } from './rules';
+import { keep, type Save } from './save';
+import { Page, langOf, say, type Line } from './ui';
+import { T, TALK } from './words';
+
+const eyes = (ctx: Ctx, p: Page, x: number, y: number, s: number, dx = 0, dy = 0): void => { for (const e of [-1, 1]) p.image(x + (e * 13 + dx) * s, y + (1 + dy) * s, pic(ctx, 'pupil'), s, 5); };
+export function face(ctx: Ctx, p: Page, who: number, x: number, y: number, s: number, dx = 0, dy = 0): void { p.image(x, y, pic(ctx, `head.${who}`), s, 4); eyes(ctx, p, x, y, s, dx, dy); p.image(x, y - 23 * s, pic(ctx, 'mouth.0'), s, 5); }
+const cash = (ctx: Ctx, p: Page, x: number, y: number, n: number): void => { p.panel(x, y, 176, 60, 'dark', 1); p.image(x - 52, y, pic(ctx, 'icon.ticket'), 0.95, 3); p.text(x + 26, y + 1, String(n), 32, PAL.cream); };
+export const TRICK: Record<Trick, [icon: string, name: Line, what: Line]> = { match: ['icon.match', T.match, T.matchSay], leg: ['icon.leg', T.leg, T.legSay], swing: ['icon.swing', T.swing, T.swingSay], breath: ['icon.deep', T.breath, T.breathSay] };
+
+export interface Ways { climb(n: number): void; puzzles(): void; duo(): void; own(): void; title(): void }
+/** The hall between two climbs. */
+export class Hall {
+  private p: Page | null = null; private pick: number; private note = '';
+  constructor(private ctx: Ctx, private k: Save, private to: Ways) { this.pick = k.run?.n ?? Math.min(11, k.beaten); this.draw(-1); }
+  private draw(first: number): void {
+    const { ctx, k, to } = this, lang = langOf(ctx), shown = this.p?.shown ?? ctx.input.device !== 'touch'; this.p?.kill(); const p = (this.p = new Page(ctx, 100).awake()), n = this.pick, R = RIVALS[n]; cash(ctx, p, 240, 570, k.cash); p.button(-290, 570, 110, 64, say(T.back, lang), to.title, 'side', 24);
+    p.panel(0, 318, 680, 400, 'card'); face(ctx, p, n + 1, -226, 372, 1.45, 2, -1); p.text(100, 462, say(TALK[n].name, lang), 34, INK, { room: 440, font: lang === 1 ? 'text' : 'title' }); p.text(100, 402, `${say(T.meters, lang, R.h)}　${n ? say(T.power, lang, R.power) : ''}`, 27, PAL.soft); p.text(100, 338, say(TALK[n].wall, lang), 26, INK, { wrap: 420 }); if (n) p.text(0, 252, say(k.beaten > n ? TALK[n].lost : TALK[n].hi, lang), 26, PAL.red, { wrap: 620 });
+    p.button(0, 170, 420, 92, say(T.go, lang), () => to.climb(n), 'main', 38); const lv = k.lv, price = TRAIN(lv), can = k.cash >= price; p.button(0, 60, 680, 86, '', () => { if (k.cash < price) { ctx.audio.play('no', { volume: 0.5 }); this.note = say(T.poor, lang, price - k.cash); this.draw(p.place); return; } k.cash -= price; k.lv++; keep(ctx, k); ctx.audio.play('coin', { volume: 0.6 }); this.note = ''; this.draw(p.place); }, can ? 'gold' : 'side'); p.image(-292, 60, pic(ctx, 'icon.train'), 1); p.text(-160, 61, say(T.train, lang), 30, INK, { room: 190 }); p.text(80, 61, this.note || say(T.trainSay, lang, POWER(lv), POWER(lv + 1)), 27, this.note ? PAL.red : INK, { room: 280 }); if (!this.note) { p.image(246, 61, pic(ctx, 'icon.ticket'), 0.7); p.text(296, 62, String(price), 29, INK); }
+    for (let i = 0; i < 12; i++) { const x = -285 + (i % 6) * 114, y = -62 - Math.floor(i / 6) * 122, open = i <= k.beaten; p.button(x, y, 104, 112, '', () => { if (!open) { ctx.audio.play('no', { volume: 0.4 }); return; } this.pick = i; this.note = ''; this.draw(p.place); }, i === n ? 'gold' : open ? 'side' : 'dull'); if (open) { face(ctx, p, i + 1, x, y + 2, 0.72); if (k.beaten > i) p.image(x + 33, y - 36, pic(ctx, 'icon.tick'), 0.62, 6); } else p.image(x, y, pic(ctx, 'icon.lock'), 0.9); }
+    const row: [string, Line, () => void][] = [['icon.two', T.face, to.duo]]; if (k.beaten > 1) row.push(['icon.steps', T.puzzles, to.puzzles]); if (k.beaten > 3) row.push(['icon.build', T.own, to.own]); if (k.beaten > 0) row.forEach(([ic, l, fn], i) => { const w = row.length === 1 ? 420 : row.length === 2 ? 332 : 220, x = (i - (row.length - 1) / 2) * (w + 14); p.button(x, -330, w, 136, '', fn, 'side'); p.image(x, -306, pic(ctx, ic), 1.15); p.text(x, -366, say(l, lang), 27, INK, { room: w - 16 }); });
+    if (k.tricks.length) { p.text(-226, -452, say(T.learned, lang, ''), 25, PAL.cream, { room: 200 }); k.tricks.forEach((t, i) => { p.panel(-60 + i * 112, -452, 84, 80, 'side', 1); p.image(-60 + i * 112, -452, pic(ctx, TRICK[t][0]), 0.95); }); } if (first >= 0) p.first(first); else p.first(1); if (shown) p.point();
+  }
+  update(dt: number): void { this.p?.update(dt); } kill(): void { this.p?.kill(); }
+}
+export interface After { won: boolean; n: number; practice: boolean; gain: number; learned: Trick | null; what: (() => void) | null; again(): void; hall(): void; next: (() => void) | null; long: boolean }
+export function after(ctx: Ctx, o: After): Page {
+  const lang = langOf(ctx), p = new Page(ctx, 200); p.shade(0.5); p.panel(0, 20, 660, 640); if (o.n >= 0) face(ctx, p, o.n + 1, 0, 210, 1.5, 0, o.won ? 3 : -1); p.text(0, 90, say(o.won ? T.win : o.long ? T.long : T.lose, lang), o.won ? 62 : 32, o.won ? PAL.good : INK, { font: o.won ? 'title' : 'text', room: 600 }); if (o.n >= 0) p.text(0, 8, say(TALK[o.n][o.won ? 'lost' : 'won'], lang), 27, PAL.soft, { wrap: 580 });
+  if (o.gain) { p.image(-86, -62, pic(ctx, 'icon.ticket'), 1); p.text(30, -61, '+' + o.gain, 38, INK); } if (o.learned) { const t = TRICK[o.learned]; p.panel(0, -138, 600, 88, 'gold', 1); p.image(-246, -138, pic(ctx, t[0]), 1.1); p.text(36, -124, say(T.learned, lang, say(t[1], lang)), 28, INK, { room: 470 }); p.text(36, -156, say(t[2], lang), 24, INK, { room: 480 }); }
+  const y = -246; if (o.won && o.next) { p.button(110, y, 380, 88, say(T.next, lang), o.next, 'main', 34); p.button(-206, y, 210, 80, say(T.hall, lang), o.hall, 'side', 26); } else { p.button(110, y, 380, 88, say(T.again, lang), o.again, 'main', 34); p.button(-206, y, 210, 80, say(T.hall, lang), o.hall, 'side', 26); } if (!o.won && o.what) p.button(0, -146, 420, 78, say(T.here, lang), o.what, 'gold', 28); p.first(0); if (ctx.input.device !== 'touch') p.point(); return p;
+}
+export class Puzzles {
+  private p: Page;
+  constructor(private ctx: Ctx, k: Save, go: (i: number) => void, back: () => void) {
+    const lang = langOf(ctx), p = (this.p = new Page(ctx, 100).awake()), open = Math.min(40, Math.ceil((40 / 11) * Math.max(0, k.beaten - 1))); p.text(0, 560, say(T.puzzles, lang), 46, PAL.cream, { font: 'title', outline: { color: '#2a1a14', width: 8 } }); p.panel(0, 496, 680, 50, 'note', 1); p.text(0, 497, `${say(T.puzSay, lang)}　${say(T.opened, lang, k.solved.filter(Boolean).length)}`, 25, INK, { room: 650 });
+    for (let i = 0; i < 40; i++) { const x = ((i % 5) - 2) * 134, y = 400 - Math.floor(i / 5) * 112, on = i < open; p.button(x, y, 122, 100, on ? String(i + 1) : '', () => { if (on) go(i); else ctx.audio.play('no', { volume: 0.4 }); }, on ? (k.solved[i] ? 'gold' : 'side') : 'dull', 36); if (!on) p.image(x, y, pic(ctx, 'icon.lock'), 0.8); if (k.solved[i]) p.image(x + 38, y - 28, pic(ctx, 'icon.tick'), 0.7, 5); } p.button(0, -520, 300, 84, say(T.back, lang), back, 'main', 32); p.back = back; p.first(Math.max(0, k.solved.findIndex((s, i) => !s && i < open))); if (ctx.input.device !== 'touch') p.point();
+  }
+  update(dt: number): void { this.p.update(dt); } kill(): void { this.p.kill(); }
+}
+/** A small drawing of a wall. */
+export function mini(ctx: Ctx, p: Page, w: Wall, x: number, y: number, k: number): void { p.panel(x, y, 4 * k + 14, w.h * k + 22, 'side', 1); const col = ['#f0b93a', '#3173a6', '#4f8f4e', '#7f4f96']; for (const o of w.holds) p.keep(ctx.world.spawn({ x: x + o.x * k, y: y + (o.y - w.h / 2 - 0.1) * k, layer: p.base + 5, shape: { kind: 'circle', radius: o.bell ? k * 0.16 : k * 0.13, color: o.bell ? '#c94a35' : o.spin ? '#f8ebd0' : col[o.kind] } })); }
+export interface DuoState { tricks: [Trick[], Trick[]]; score: [number, number]; picker: 0 | 1; walls: [n: number, seed: number][] }
+const HEIGHTS = [3, 4, 5, 6, 7, 8, 9];
+export const fresh = (ctx: Ctx): [number, number][] => [0, 1, 2].map(() => [ctx.random.pick(HEIGHTS), 5000 + ctx.random.int(0, 4000)]);
+export class Duo {
+  private p: Page | null = null;
+  constructor(private ctx: Ctx, private k: Save, private d: DuoState, private go: (n: number, seed: number) => void, private back: () => void) { if (!d.walls.length) d.walls = fresh(ctx); this.draw(-1); }
+  private draw(first: number): void {
+    const { ctx, k, d } = this, lang = langOf(ctx), shown = this.p?.shown ?? ctx.input.device !== 'touch'; this.p?.kill(); const p = (this.p = new Page(ctx, 100).awake()), start = d.score[0] + d.score[1] === 0; p.text(0, 570, say(T.face, lang), 46, PAL.cream, { font: 'title', outline: { color: '#2a1a14', width: 8 } }); p.panel(0, 506, 640, 50, 'note', 1); p.text(0, 507, start ? `${say(T.best, lang)}　${say(T.pickTwo, lang)}` : say(T.pickWall, lang, say(d.picker ? T.teal : T.orange, lang)), 26, INK, { room: 610 });
+    for (const s of [0, 1] as const) { const y = 392 - s * 190; p.panel(0, y, 680, 172, 'card'); face(ctx, p, s, -266, y + 6, 1.05, 2, 0); if (start) TRICKS.forEach((t, i) => { const on = d.tricks[s].includes(t), x = -130 + i * 128; p.button(x, y + 16, 114, 108, '', () => { const l = d.tricks[s], at = l.indexOf(t); if (at >= 0) l.splice(at, 1); else { if (l.length > 1) l.shift(); l.push(t); } this.draw(s * 4 + i); }, on ? 'gold' : 'side'); p.image(x, y + 30, pic(ctx, TRICK[t][0]), 1.05); p.text(x, y - 18, say(TRICK[t][1], lang), 24, INK, { room: 106 }); }); else p.text(60, y, String(d.score[s]), 90, s ? PAL.teal : PAL.orange, { font: 'title' }); if (start) { const l = d.tricks[s]; void l; } }
+    d.walls.forEach(([n, seed], i) => { const w = build(n, seed), x = (i - 1) * 228, y = -110; p.button(x, y, 212, 330, '', () => this.go(n, seed), 'main'); mini(ctx, p, w, x, y + 14, 27); p.text(x, y - 142, say(T.meters, lang, w.h), 28, PAL.cream); }); const b = start ? 8 : 0; p.button(-170, -350, 320, 82, `${say(T.clock, lang)}：${say(k.clock ? T.on : T.off, lang)}`, () => { k.clock = !k.clock; keep(ctx, k); this.draw(b + 3); }, k.clock ? 'gold' : 'side', 26); p.button(180, -350, 280, 82, say(T.back, lang), this.back, 'side', 30); p.back = this.back; p.first(first >= 0 ? first : b); if (shown) p.point();
+  }
+  update(dt: number): void { this.p?.update(dt); } kill(): void { this.p?.kill(); }
+}
+/** Walls of one's own: a grid, sixteen holds, and letters for a friend. */
+export class Own {
+  private p: Page | null = null; private at = 0; private kind = 0; private note = ''; private field: UIInput | null = null; private dots: Actor[] = []; private K: number; private Y: number; private typing = false;
+  constructor(private ctx: Ctx, private k: Save, at: number, private go: (i: number, vs: boolean) => void, private back: () => void) { this.at = at; this.K = 118; this.Y = 160; this.draw(-1); }
+  private draw(first: number): void {
+    const { ctx, k, K, Y } = this, lang = langOf(ctx), shown = this.p?.shown ?? ctx.input.device !== 'touch', o = k.own[this.at]; this.field?.remove(); this.field = null; this.p?.kill(); const p = (this.p = new Page(ctx, 100).awake()); for (let i = 0; i < 3; i++) p.button(-262 + i * 142, 588, 132, 62, say(T.slot, lang, i + 1), () => { this.at = i; this.note = ''; this.draw(i); }, i === this.at ? 'gold' : 'side', 25); p.button(250, 588, 170, 62, say(T.back, lang), this.back, 'main', 26);
+    p.panel(-70, Y + 12, 4 * K + 36, 6.35 * K, 'side'); const w = ownWall(o.holds); w.holds.forEach((h) => { const a = p.image(-70 + h.x * K, Y + (h.y - 3.05) * K, pic(ctx, h.bell ? 'bell' : `hold.${h.kind}`), 0.6, 3); if (h.y === 0.8) a.alpha = 0.6; }); for (let i = 0; i < 5; i++) { const y = Y + 270 - i * 116; p.button(276, y, 112, 104, '', () => { this.kind = i; this.draw(3 + 1 + i); }, i === this.kind ? 'gold' : 'side'); p.image(276, y, pic(ctx, i < 4 ? `hold.${i}` : 'icon.bin'), 0.95); }
+    p.panel(0, -262, 690, 50, 'note', 1); p.text(0, -261, this.note || (o.ok ? `${say(T.proven, lang)}　${say(T.code, lang)}：${letters(o.holds)}` : say(T.buildSay, lang)), 24, INK, { room: 660 }); p.button(-178, -340, 330, 80, say(T.prove, lang), () => this.go(this.at, false), 'main', 27); p.button(178, -340, 330, 80, say(T.vs, lang), () => { if (!o.ok) { this.note = say(T.first, lang); ctx.audio.play('no', { volume: 0.5 }); this.draw(p.place); } else this.go(this.at, true); }, o.ok ? 'gold' : 'dull', 27); p.button(-178, -434, 330, 74, say(T.enter, lang), () => { this.typing = !this.typing; this.draw(p.place); }, this.typing ? 'gold' : 'side', 26); p.button(178, -434, 330, 74, say(T.clear, lang), () => { o.holds = []; o.ok = false; keep(ctx, k); this.note = ''; this.draw(p.place); }, 'side', 26);
+    if (this.typing) { this.field = ctx.ui.input({ anchor: 'bottom', dy: 60, width: 560, height: 60, size: 26, max: 40, placeholder: say(T.code, lang), color: INK, background: '#fff6e0', onEnter: (t) => { const l = read(t); if (!l) { this.note = say(T.badCode, lang); ctx.audio.play('no', { volume: 0.5 }); } else { o.holds = l; o.ok = false; keep(ctx, k); this.note = ''; ctx.audio.play('put', { volume: 0.5 }); this.typing = false; } this.draw(-1); } }); this.field.focus(); } p.back = this.back; p.first(first >= 0 ? first : 9); if (shown) p.point();
+  }
+  update(dt: number): void {
+    const { ctx, k, K, Y } = this, o = k.own[this.at]; for (const f of ctx.input.pointers) if (f.pressed) { const x = (f.x + 70) / K, y = (f.y - Y) / K + 3.05, gx = Math.round((x + 1.75) / 0.25), gy = Math.round((y - 1.25) / 0.25); if (gx < 0 || gy < 0 || gx >= COLS || gy >= ROWS || Math.abs(f.x + 70) > 2.1 * K) continue; const near = o.holds.findIndex(([a, b]) => { const [u, v] = spotAt(a, b); return Math.hypot(u - x, v - y) < 0.3; }); if (near >= 0) { if (this.kind === 4 || o.holds[near][2] === this.kind) o.holds.splice(near, 1); else o.holds[near][2] = this.kind; } else { if (this.kind === 4) continue; const [u, v] = spotAt(gx, gy); if (o.holds.length >= 16 || o.holds.some(([a, b]) => { const [c, d] = spotAt(a, b); return Math.hypot(c - u, d - v) < 0.49; })) { ctx.audio.play('no', { volume: 0.4 }); continue; } o.holds.push([gx, gy, this.kind]); } o.ok = false; this.note = ''; keep(ctx, k); ctx.audio.play('put', { volume: 0.5 }); this.draw(this.p?.place ?? -1); return; } if (this.field?.focused) return; this.p?.update(dt);
+  }
+  kill(): void { this.field?.remove(); this.p?.kill(); this.dots.forEach((a) => a.kill()); }
+}
+/** Writes what a finished climb changes. */
+export function settle(k: Save, n: number, won: boolean): { gain: number; learned: Trick | null } { const gain = n ? PAY(n, won) : 8; k.cash += gain; k.climbs++; k.played[n]++; k.run = null; let learned: Trick | null = null; if (won && k.beaten === n) { k.beaten = n + 1; const t = LEARN[n]; if (t && !k.tricks.includes(t)) { k.tricks.push(t); learned = t; } } return { gain, learned }; }

@@ -1,0 +1,1569 @@
+{
+ "game": "borrowed-holds",
+ "style": "Marquetry: every shape is a thin sheet of stained wood veneer fitted edge to edge, a thin dark brown joint line between the pieces, visible wood grain running its own way in each piece. Flat, no shading, no gloss. Warm honey maple, walnut, clear stained red, blue, green, yellow, plum. Round, funny cartoon forms. No text, no figures, no logo. Original design, not resembling any existing character or brand.",
+ "note": "All figures and words are set by the program.",
+ "items": [
+  {
+   "name": "head.0",
+   "file": "assets/img/head-0.png",
+   "size": [
+    142,
+    146
+   ],
+   "transparent": true,
+   "prompt": "The head only, from in front, of a climber with a brown hair bun, yellow headband, orange shirt. Two white round eyes left without pupils, small nose, no mouth. Only this, nothing behind it."
+  },
+  {
+   "name": "torso.0",
+   "file": "assets/img/torso-0.png",
+   "size": [
+    90,
+    112
+   ],
+   "transparent": true,
+   "prompt": "The body only, from shoulders to hips, seen from in front, no arms, no head: a climber with a brown hair bun, yellow headband, orange shirt. Only this, nothing behind it.",
+   "ref": "head.0",
+   "refUse": "part"
+  },
+  {
+   "name": "arm.0",
+   "file": "assets/img/arm-0.png",
+   "size": [
+    130,
+    30
+   ],
+   "transparent": true,
+   "prompt": "One upper arm lying flat to the right, a long rounded bar in the colour of the sleeve: a climber with a brown hair bun, yellow headband, orange shirt. Only this, nothing behind it.",
+   "ref": "head.0",
+   "refUse": "part"
+  },
+  {
+   "name": "fore.0",
+   "file": "assets/img/fore-0.png",
+   "size": [
+    130,
+    26
+   ],
+   "transparent": true,
+   "prompt": "One bare forearm lying flat to the right, a long rounded bar in the colour of the skin: a climber with a brown hair bun, yellow headband, orange shirt. Only this, nothing behind it.",
+   "ref": "head.0",
+   "refUse": "part"
+  },
+  {
+   "name": "leg.0",
+   "file": "assets/img/leg-0.png",
+   "size": [
+    130,
+    34
+   ],
+   "transparent": true,
+   "prompt": "One piece of a trouser leg lying flat to the right, a long rounded bar: a climber with a brown hair bun, yellow headband, orange shirt. Only this, nothing behind it.",
+   "ref": "head.0",
+   "refUse": "part"
+  },
+  {
+   "name": "fist.0",
+   "file": "assets/img/fist-0.png",
+   "size": [
+    50,
+    46
+   ],
+   "transparent": true,
+   "prompt": "One closed hand gripping, seen from the back, thumb at the left: a climber with a brown hair bun, yellow headband, orange shirt. Only this, nothing behind it.",
+   "ref": "head.0",
+   "refUse": "part"
+  },
+  {
+   "name": "shoe.0",
+   "file": "assets/img/shoe-0.png",
+   "size": [
+    58,
+    38
+   ],
+   "transparent": true,
+   "prompt": "One climbing shoe seen from the side, toe to the right: a climber with a brown hair bun, yellow headband, orange shirt. Only this, nothing behind it.",
+   "ref": "head.0",
+   "refUse": "part"
+  },
+  {
+   "name": "head.1",
+   "file": "assets/img/head-1.png",
+   "size": [
+    142,
+    146
+   ],
+   "transparent": true,
+   "prompt": "The head only, from in front, of a climber with black curls, teal shirt, yellow scarf. Two white round eyes left without pupils, small nose, no mouth. Only this, nothing behind it."
+  },
+  {
+   "name": "torso.1",
+   "file": "assets/img/torso-1.png",
+   "size": [
+    90,
+    112
+   ],
+   "transparent": true,
+   "prompt": "The body only, from shoulders to hips, seen from in front, no arms, no head: a climber with black curls, teal shirt, yellow scarf. Only this, nothing behind it.",
+   "ref": "head.1",
+   "refUse": "part"
+  },
+  {
+   "name": "arm.1",
+   "file": "assets/img/arm-1.png",
+   "size": [
+    130,
+    30
+   ],
+   "transparent": true,
+   "prompt": "One upper arm lying flat to the right, a long rounded bar in the colour of the sleeve: a climber with black curls, teal shirt, yellow scarf. Only this, nothing behind it.",
+   "ref": "head.1",
+   "refUse": "part"
+  },
+  {
+   "name": "fore.1",
+   "file": "assets/img/fore-1.png",
+   "size": [
+    130,
+    26
+   ],
+   "transparent": true,
+   "prompt": "One bare forearm lying flat to the right, a long rounded bar in the colour of the skin: a climber with black curls, teal shirt, yellow scarf. Only this, nothing behind it.",
+   "ref": "head.1",
+   "refUse": "part"
+  },
+  {
+   "name": "leg.1",
+   "file": "assets/img/leg-1.png",
+   "size": [
+    130,
+    34
+   ],
+   "transparent": true,
+   "prompt": "One piece of a trouser leg lying flat to the right, a long rounded bar: a climber with black curls, teal shirt, yellow scarf. Only this, nothing behind it.",
+   "ref": "head.1",
+   "refUse": "part"
+  },
+  {
+   "name": "fist.1",
+   "file": "assets/img/fist-1.png",
+   "size": [
+    50,
+    46
+   ],
+   "transparent": true,
+   "prompt": "One closed hand gripping, seen from the back, thumb at the left: a climber with black curls, teal shirt, yellow scarf. Only this, nothing behind it.",
+   "ref": "head.1",
+   "refUse": "part"
+  },
+  {
+   "name": "shoe.1",
+   "file": "assets/img/shoe-1.png",
+   "size": [
+    58,
+    38
+   ],
+   "transparent": true,
+   "prompt": "One climbing shoe seen from the side, toe to the right: a climber with black curls, teal shirt, yellow scarf. Only this, nothing behind it.",
+   "ref": "head.1",
+   "refUse": "part"
+  },
+  {
+   "name": "head.2",
+   "file": "assets/img/head-2.png",
+   "size": [
+    142,
+    146
+   ],
+   "transparent": true,
+   "prompt": "The head only, from in front, of a girl of eight with a green bobble hat and orange plaits, green shirt with dots. Two white round eyes left without pupils, small nose, no mouth. Only this, nothing behind it."
+  },
+  {
+   "name": "torso.2",
+   "file": "assets/img/torso-2.png",
+   "size": [
+    90,
+    112
+   ],
+   "transparent": true,
+   "prompt": "The body only, from shoulders to hips, seen from in front, no arms, no head: a girl of eight with a green bobble hat and orange plaits, green shirt with dots. Only this, nothing behind it.",
+   "ref": "head.2",
+   "refUse": "part"
+  },
+  {
+   "name": "arm.2",
+   "file": "assets/img/arm-2.png",
+   "size": [
+    130,
+    30
+   ],
+   "transparent": true,
+   "prompt": "One upper arm lying flat to the right, a long rounded bar in the colour of the sleeve: a girl of eight with a green bobble hat and orange plaits, green shirt with dots. Only this, nothing behind it.",
+   "ref": "head.2",
+   "refUse": "part"
+  },
+  {
+   "name": "fore.2",
+   "file": "assets/img/fore-2.png",
+   "size": [
+    130,
+    26
+   ],
+   "transparent": true,
+   "prompt": "One bare forearm lying flat to the right, a long rounded bar in the colour of the skin: a girl of eight with a green bobble hat and orange plaits, green shirt with dots. Only this, nothing behind it.",
+   "ref": "head.2",
+   "refUse": "part"
+  },
+  {
+   "name": "leg.2",
+   "file": "assets/img/leg-2.png",
+   "size": [
+    130,
+    34
+   ],
+   "transparent": true,
+   "prompt": "One piece of a trouser leg lying flat to the right, a long rounded bar: a girl of eight with a green bobble hat and orange plaits, green shirt with dots. Only this, nothing behind it.",
+   "ref": "head.2",
+   "refUse": "part"
+  },
+  {
+   "name": "fist.2",
+   "file": "assets/img/fist-2.png",
+   "size": [
+    50,
+    46
+   ],
+   "transparent": true,
+   "prompt": "One closed hand gripping, seen from the back, thumb at the left: a girl of eight with a green bobble hat and orange plaits, green shirt with dots. Only this, nothing behind it.",
+   "ref": "head.2",
+   "refUse": "part"
+  },
+  {
+   "name": "shoe.2",
+   "file": "assets/img/shoe-2.png",
+   "size": [
+    58,
+    38
+   ],
+   "transparent": true,
+   "prompt": "One climbing shoe seen from the side, toe to the right: a girl of eight with a green bobble hat and orange plaits, green shirt with dots. Only this, nothing behind it.",
+   "ref": "head.2",
+   "refUse": "part"
+  },
+  {
+   "name": "head.3",
+   "file": "assets/img/head-3.png",
+   "size": [
+    142,
+    146
+   ],
+   "transparent": true,
+   "prompt": "The head only, from in front, of a boy with blond tufts and crumbs on his cheeks, red shirt with a sandwich on it. Two white round eyes left without pupils, small nose, no mouth. Only this, nothing behind it."
+  },
+  {
+   "name": "torso.3",
+   "file": "assets/img/torso-3.png",
+   "size": [
+    90,
+    112
+   ],
+   "transparent": true,
+   "prompt": "The body only, from shoulders to hips, seen from in front, no arms, no head: a boy with blond tufts and crumbs on his cheeks, red shirt with a sandwich on it. Only this, nothing behind it.",
+   "ref": "head.3",
+   "refUse": "part"
+  },
+  {
+   "name": "arm.3",
+   "file": "assets/img/arm-3.png",
+   "size": [
+    130,
+    30
+   ],
+   "transparent": true,
+   "prompt": "One upper arm lying flat to the right, a long rounded bar in the colour of the sleeve: a boy with blond tufts and crumbs on his cheeks, red shirt with a sandwich on it. Only this, nothing behind it.",
+   "ref": "head.3",
+   "refUse": "part"
+  },
+  {
+   "name": "fore.3",
+   "file": "assets/img/fore-3.png",
+   "size": [
+    130,
+    26
+   ],
+   "transparent": true,
+   "prompt": "One bare forearm lying flat to the right, a long rounded bar in the colour of the skin: a boy with blond tufts and crumbs on his cheeks, red shirt with a sandwich on it. Only this, nothing behind it.",
+   "ref": "head.3",
+   "refUse": "part"
+  },
+  {
+   "name": "leg.3",
+   "file": "assets/img/leg-3.png",
+   "size": [
+    130,
+    34
+   ],
+   "transparent": true,
+   "prompt": "One piece of a trouser leg lying flat to the right, a long rounded bar: a boy with blond tufts and crumbs on his cheeks, red shirt with a sandwich on it. Only this, nothing behind it.",
+   "ref": "head.3",
+   "refUse": "part"
+  },
+  {
+   "name": "fist.3",
+   "file": "assets/img/fist-3.png",
+   "size": [
+    50,
+    46
+   ],
+   "transparent": true,
+   "prompt": "One closed hand gripping, seen from the back, thumb at the left: a boy with blond tufts and crumbs on his cheeks, red shirt with a sandwich on it. Only this, nothing behind it.",
+   "ref": "head.3",
+   "refUse": "part"
+  },
+  {
+   "name": "shoe.3",
+   "file": "assets/img/shoe-3.png",
+   "size": [
+    58,
+    38
+   ],
+   "transparent": true,
+   "prompt": "One climbing shoe seen from the side, toe to the right: a boy with blond tufts and crumbs on his cheeks, red shirt with a sandwich on it. Only this, nothing behind it.",
+   "ref": "head.3",
+   "refUse": "part"
+  },
+  {
+   "name": "head.4",
+   "file": "assets/img/head-4.png",
+   "size": [
+    142,
+    146
+   ],
+   "transparent": true,
+   "prompt": "The head only, from in front, of a twin with a blue cap, blue shirt. Two white round eyes left without pupils, small nose, no mouth. Only this, nothing behind it."
+  },
+  {
+   "name": "torso.4",
+   "file": "assets/img/torso-4.png",
+   "size": [
+    90,
+    112
+   ],
+   "transparent": true,
+   "prompt": "The body only, from shoulders to hips, seen from in front, no arms, no head: a twin with a blue cap, blue shirt. Only this, nothing behind it.",
+   "ref": "head.4",
+   "refUse": "part"
+  },
+  {
+   "name": "arm.4",
+   "file": "assets/img/arm-4.png",
+   "size": [
+    130,
+    30
+   ],
+   "transparent": true,
+   "prompt": "One upper arm lying flat to the right, a long rounded bar in the colour of the sleeve: a twin with a blue cap, blue shirt. Only this, nothing behind it.",
+   "ref": "head.4",
+   "refUse": "part"
+  },
+  {
+   "name": "fore.4",
+   "file": "assets/img/fore-4.png",
+   "size": [
+    130,
+    26
+   ],
+   "transparent": true,
+   "prompt": "One bare forearm lying flat to the right, a long rounded bar in the colour of the skin: a twin with a blue cap, blue shirt. Only this, nothing behind it.",
+   "ref": "head.4",
+   "refUse": "part"
+  },
+  {
+   "name": "leg.4",
+   "file": "assets/img/leg-4.png",
+   "size": [
+    130,
+    34
+   ],
+   "transparent": true,
+   "prompt": "One piece of a trouser leg lying flat to the right, a long rounded bar: a twin with a blue cap, blue shirt. Only this, nothing behind it.",
+   "ref": "head.4",
+   "refUse": "part"
+  },
+  {
+   "name": "fist.4",
+   "file": "assets/img/fist-4.png",
+   "size": [
+    50,
+    46
+   ],
+   "transparent": true,
+   "prompt": "One closed hand gripping, seen from the back, thumb at the left: a twin with a blue cap, blue shirt. Only this, nothing behind it.",
+   "ref": "head.4",
+   "refUse": "part"
+  },
+  {
+   "name": "shoe.4",
+   "file": "assets/img/shoe-4.png",
+   "size": [
+    58,
+    38
+   ],
+   "transparent": true,
+   "prompt": "One climbing shoe seen from the side, toe to the right: a twin with a blue cap, blue shirt. Only this, nothing behind it.",
+   "ref": "head.4",
+   "refUse": "part"
+  },
+  {
+   "name": "head.5",
+   "file": "assets/img/head-5.png",
+   "size": [
+    142,
+    146
+   ],
+   "transparent": true,
+   "prompt": "The head only, from in front, of the other twin, the same face with a red cap, red shirt. Two white round eyes left without pupils, small nose, no mouth. Only this, nothing behind it."
+  },
+  {
+   "name": "torso.5",
+   "file": "assets/img/torso-5.png",
+   "size": [
+    90,
+    112
+   ],
+   "transparent": true,
+   "prompt": "The body only, from shoulders to hips, seen from in front, no arms, no head: the other twin, the same face with a red cap, red shirt. Only this, nothing behind it.",
+   "ref": "head.5",
+   "refUse": "part"
+  },
+  {
+   "name": "arm.5",
+   "file": "assets/img/arm-5.png",
+   "size": [
+    130,
+    30
+   ],
+   "transparent": true,
+   "prompt": "One upper arm lying flat to the right, a long rounded bar in the colour of the sleeve: the other twin, the same face with a red cap, red shirt. Only this, nothing behind it.",
+   "ref": "head.5",
+   "refUse": "part"
+  },
+  {
+   "name": "fore.5",
+   "file": "assets/img/fore-5.png",
+   "size": [
+    130,
+    26
+   ],
+   "transparent": true,
+   "prompt": "One bare forearm lying flat to the right, a long rounded bar in the colour of the skin: the other twin, the same face with a red cap, red shirt. Only this, nothing behind it.",
+   "ref": "head.5",
+   "refUse": "part"
+  },
+  {
+   "name": "leg.5",
+   "file": "assets/img/leg-5.png",
+   "size": [
+    130,
+    34
+   ],
+   "transparent": true,
+   "prompt": "One piece of a trouser leg lying flat to the right, a long rounded bar: the other twin, the same face with a red cap, red shirt. Only this, nothing behind it.",
+   "ref": "head.5",
+   "refUse": "part"
+  },
+  {
+   "name": "fist.5",
+   "file": "assets/img/fist-5.png",
+   "size": [
+    50,
+    46
+   ],
+   "transparent": true,
+   "prompt": "One closed hand gripping, seen from the back, thumb at the left: the other twin, the same face with a red cap, red shirt. Only this, nothing behind it.",
+   "ref": "head.5",
+   "refUse": "part"
+  },
+  {
+   "name": "shoe.5",
+   "file": "assets/img/shoe-5.png",
+   "size": [
+    58,
+    38
+   ],
+   "transparent": true,
+   "prompt": "One climbing shoe seen from the side, toe to the right: the other twin, the same face with a red cap, red shirt. Only this, nothing behind it.",
+   "ref": "head.5",
+   "refUse": "part"
+  },
+  {
+   "name": "head.6",
+   "file": "assets/img/head-6.png",
+   "size": [
+    142,
+    146
+   ],
+   "transparent": true,
+   "prompt": "The head only, from in front, of a baker with a tall white hat and brown moustache, white coat. Two white round eyes left without pupils, small nose, no mouth. Only this, nothing behind it."
+  },
+  {
+   "name": "torso.6",
+   "file": "assets/img/torso-6.png",
+   "size": [
+    90,
+    112
+   ],
+   "transparent": true,
+   "prompt": "The body only, from shoulders to hips, seen from in front, no arms, no head: a baker with a tall white hat and brown moustache, white coat. Only this, nothing behind it.",
+   "ref": "head.6",
+   "refUse": "part"
+  },
+  {
+   "name": "arm.6",
+   "file": "assets/img/arm-6.png",
+   "size": [
+    130,
+    30
+   ],
+   "transparent": true,
+   "prompt": "One upper arm lying flat to the right, a long rounded bar in the colour of the sleeve: a baker with a tall white hat and brown moustache, white coat. Only this, nothing behind it.",
+   "ref": "head.6",
+   "refUse": "part"
+  },
+  {
+   "name": "fore.6",
+   "file": "assets/img/fore-6.png",
+   "size": [
+    130,
+    26
+   ],
+   "transparent": true,
+   "prompt": "One bare forearm lying flat to the right, a long rounded bar in the colour of the skin: a baker with a tall white hat and brown moustache, white coat. Only this, nothing behind it.",
+   "ref": "head.6",
+   "refUse": "part"
+  },
+  {
+   "name": "leg.6",
+   "file": "assets/img/leg-6.png",
+   "size": [
+    130,
+    34
+   ],
+   "transparent": true,
+   "prompt": "One piece of a trouser leg lying flat to the right, a long rounded bar: a baker with a tall white hat and brown moustache, white coat. Only this, nothing behind it.",
+   "ref": "head.6",
+   "refUse": "part"
+  },
+  {
+   "name": "fist.6",
+   "file": "assets/img/fist-6.png",
+   "size": [
+    50,
+    46
+   ],
+   "transparent": true,
+   "prompt": "One closed hand gripping, seen from the back, thumb at the left: a baker with a tall white hat and brown moustache, white coat. Only this, nothing behind it.",
+   "ref": "head.6",
+   "refUse": "part"
+  },
+  {
+   "name": "shoe.6",
+   "file": "assets/img/shoe-6.png",
+   "size": [
+    58,
+    38
+   ],
+   "transparent": true,
+   "prompt": "One climbing shoe seen from the side, toe to the right: a baker with a tall white hat and brown moustache, white coat. Only this, nothing behind it.",
+   "ref": "head.6",
+   "refUse": "part"
+  },
+  {
+   "name": "head.7",
+   "file": "assets/img/head-7.png",
+   "size": [
+    142,
+    146
+   ],
+   "transparent": true,
+   "prompt": "The head only, from in front, of a tower mender with a yellow helmet and lamp, yellow vest with white stripes. Two white round eyes left without pupils, small nose, no mouth. Only this, nothing behind it."
+  },
+  {
+   "name": "torso.7",
+   "file": "assets/img/torso-7.png",
+   "size": [
+    90,
+    112
+   ],
+   "transparent": true,
+   "prompt": "The body only, from shoulders to hips, seen from in front, no arms, no head: a tower mender with a yellow helmet and lamp, yellow vest with white stripes. Only this, nothing behind it.",
+   "ref": "head.7",
+   "refUse": "part"
+  },
+  {
+   "name": "arm.7",
+   "file": "assets/img/arm-7.png",
+   "size": [
+    130,
+    30
+   ],
+   "transparent": true,
+   "prompt": "One upper arm lying flat to the right, a long rounded bar in the colour of the sleeve: a tower mender with a yellow helmet and lamp, yellow vest with white stripes. Only this, nothing behind it.",
+   "ref": "head.7",
+   "refUse": "part"
+  },
+  {
+   "name": "fore.7",
+   "file": "assets/img/fore-7.png",
+   "size": [
+    130,
+    26
+   ],
+   "transparent": true,
+   "prompt": "One bare forearm lying flat to the right, a long rounded bar in the colour of the skin: a tower mender with a yellow helmet and lamp, yellow vest with white stripes. Only this, nothing behind it.",
+   "ref": "head.7",
+   "refUse": "part"
+  },
+  {
+   "name": "leg.7",
+   "file": "assets/img/leg-7.png",
+   "size": [
+    130,
+    34
+   ],
+   "transparent": true,
+   "prompt": "One piece of a trouser leg lying flat to the right, a long rounded bar: a tower mender with a yellow helmet and lamp, yellow vest with white stripes. Only this, nothing behind it.",
+   "ref": "head.7",
+   "refUse": "part"
+  },
+  {
+   "name": "fist.7",
+   "file": "assets/img/fist-7.png",
+   "size": [
+    50,
+    46
+   ],
+   "transparent": true,
+   "prompt": "One closed hand gripping, seen from the back, thumb at the left: a tower mender with a yellow helmet and lamp, yellow vest with white stripes. Only this, nothing behind it.",
+   "ref": "head.7",
+   "refUse": "part"
+  },
+  {
+   "name": "shoe.7",
+   "file": "assets/img/shoe-7.png",
+   "size": [
+    58,
+    38
+   ],
+   "transparent": true,
+   "prompt": "One climbing shoe seen from the side, toe to the right: a tower mender with a yellow helmet and lamp, yellow vest with white stripes. Only this, nothing behind it.",
+   "ref": "head.7",
+   "refUse": "part"
+  },
+  {
+   "name": "head.8",
+   "file": "assets/img/head-8.png",
+   "size": [
+    142,
+    146
+   ],
+   "transparent": true,
+   "prompt": "The head only, from in front, of a postwoman with a purple cap and red hair, purple jacket with a bag strap. Two white round eyes left without pupils, small nose, no mouth. Only this, nothing behind it."
+  },
+  {
+   "name": "torso.8",
+   "file": "assets/img/torso-8.png",
+   "size": [
+    90,
+    112
+   ],
+   "transparent": true,
+   "prompt": "The body only, from shoulders to hips, seen from in front, no arms, no head: a postwoman with a purple cap and red hair, purple jacket with a bag strap. Only this, nothing behind it.",
+   "ref": "head.8",
+   "refUse": "part"
+  },
+  {
+   "name": "arm.8",
+   "file": "assets/img/arm-8.png",
+   "size": [
+    130,
+    30
+   ],
+   "transparent": true,
+   "prompt": "One upper arm lying flat to the right, a long rounded bar in the colour of the sleeve: a postwoman with a purple cap and red hair, purple jacket with a bag strap. Only this, nothing behind it.",
+   "ref": "head.8",
+   "refUse": "part"
+  },
+  {
+   "name": "fore.8",
+   "file": "assets/img/fore-8.png",
+   "size": [
+    130,
+    26
+   ],
+   "transparent": true,
+   "prompt": "One bare forearm lying flat to the right, a long rounded bar in the colour of the skin: a postwoman with a purple cap and red hair, purple jacket with a bag strap. Only this, nothing behind it.",
+   "ref": "head.8",
+   "refUse": "part"
+  },
+  {
+   "name": "leg.8",
+   "file": "assets/img/leg-8.png",
+   "size": [
+    130,
+    34
+   ],
+   "transparent": true,
+   "prompt": "One piece of a trouser leg lying flat to the right, a long rounded bar: a postwoman with a purple cap and red hair, purple jacket with a bag strap. Only this, nothing behind it.",
+   "ref": "head.8",
+   "refUse": "part"
+  },
+  {
+   "name": "fist.8",
+   "file": "assets/img/fist-8.png",
+   "size": [
+    50,
+    46
+   ],
+   "transparent": true,
+   "prompt": "One closed hand gripping, seen from the back, thumb at the left: a postwoman with a purple cap and red hair, purple jacket with a bag strap. Only this, nothing behind it.",
+   "ref": "head.8",
+   "refUse": "part"
+  },
+  {
+   "name": "shoe.8",
+   "file": "assets/img/shoe-8.png",
+   "size": [
+    58,
+    38
+   ],
+   "transparent": true,
+   "prompt": "One climbing shoe seen from the side, toe to the right: a postwoman with a purple cap and red hair, purple jacket with a bag strap. Only this, nothing behind it.",
+   "ref": "head.8",
+   "refUse": "part"
+  },
+  {
+   "name": "head.9",
+   "file": "assets/img/head-9.png",
+   "size": [
+    142,
+    146
+   ],
+   "transparent": true,
+   "prompt": "The head only, from in front, of an old goat teacher with curled horns, round glasses and a white beard, brown jacket and red tie. Two white round eyes left without pupils, small nose, no mouth. Only this, nothing behind it."
+  },
+  {
+   "name": "torso.9",
+   "file": "assets/img/torso-9.png",
+   "size": [
+    90,
+    112
+   ],
+   "transparent": true,
+   "prompt": "The body only, from shoulders to hips, seen from in front, no arms, no head: an old goat teacher with curled horns, round glasses and a white beard, brown jacket and red tie. Only this, nothing behind it.",
+   "ref": "head.9",
+   "refUse": "part"
+  },
+  {
+   "name": "arm.9",
+   "file": "assets/img/arm-9.png",
+   "size": [
+    130,
+    30
+   ],
+   "transparent": true,
+   "prompt": "One upper arm lying flat to the right, a long rounded bar in the colour of the sleeve: an old goat teacher with curled horns, round glasses and a white beard, brown jacket and red tie. Only this, nothing behind it.",
+   "ref": "head.9",
+   "refUse": "part"
+  },
+  {
+   "name": "fore.9",
+   "file": "assets/img/fore-9.png",
+   "size": [
+    130,
+    26
+   ],
+   "transparent": true,
+   "prompt": "One bare forearm lying flat to the right, a long rounded bar in the colour of the skin: an old goat teacher with curled horns, round glasses and a white beard, brown jacket and red tie. Only this, nothing behind it.",
+   "ref": "head.9",
+   "refUse": "part"
+  },
+  {
+   "name": "leg.9",
+   "file": "assets/img/leg-9.png",
+   "size": [
+    130,
+    34
+   ],
+   "transparent": true,
+   "prompt": "One piece of a trouser leg lying flat to the right, a long rounded bar: an old goat teacher with curled horns, round glasses and a white beard, brown jacket and red tie. Only this, nothing behind it.",
+   "ref": "head.9",
+   "refUse": "part"
+  },
+  {
+   "name": "fist.9",
+   "file": "assets/img/fist-9.png",
+   "size": [
+    50,
+    46
+   ],
+   "transparent": true,
+   "prompt": "One closed hand gripping, seen from the back, thumb at the left: an old goat teacher with curled horns, round glasses and a white beard, brown jacket and red tie. Only this, nothing behind it.",
+   "ref": "head.9",
+   "refUse": "part"
+  },
+  {
+   "name": "shoe.9",
+   "file": "assets/img/shoe-9.png",
+   "size": [
+    58,
+    38
+   ],
+   "transparent": true,
+   "prompt": "One climbing shoe seen from the side, toe to the right: an old goat teacher with curled horns, round glasses and a white beard, brown jacket and red tie. Only this, nothing behind it.",
+   "ref": "head.9",
+   "refUse": "part"
+  },
+  {
+   "name": "head.10",
+   "file": "assets/img/head-10.png",
+   "size": [
+    142,
+    146
+   ],
+   "transparent": true,
+   "prompt": "The head only, from in front, of a diver with a black hood, yellow goggles and a snorkel, black suit. Two white round eyes left without pupils, small nose, no mouth. Only this, nothing behind it."
+  },
+  {
+   "name": "torso.10",
+   "file": "assets/img/torso-10.png",
+   "size": [
+    90,
+    112
+   ],
+   "transparent": true,
+   "prompt": "The body only, from shoulders to hips, seen from in front, no arms, no head: a diver with a black hood, yellow goggles and a snorkel, black suit. Only this, nothing behind it.",
+   "ref": "head.10",
+   "refUse": "part"
+  },
+  {
+   "name": "arm.10",
+   "file": "assets/img/arm-10.png",
+   "size": [
+    130,
+    30
+   ],
+   "transparent": true,
+   "prompt": "One upper arm lying flat to the right, a long rounded bar in the colour of the sleeve: a diver with a black hood, yellow goggles and a snorkel, black suit. Only this, nothing behind it.",
+   "ref": "head.10",
+   "refUse": "part"
+  },
+  {
+   "name": "fore.10",
+   "file": "assets/img/fore-10.png",
+   "size": [
+    130,
+    26
+   ],
+   "transparent": true,
+   "prompt": "One bare forearm lying flat to the right, a long rounded bar in the colour of the skin: a diver with a black hood, yellow goggles and a snorkel, black suit. Only this, nothing behind it.",
+   "ref": "head.10",
+   "refUse": "part"
+  },
+  {
+   "name": "leg.10",
+   "file": "assets/img/leg-10.png",
+   "size": [
+    130,
+    34
+   ],
+   "transparent": true,
+   "prompt": "One piece of a trouser leg lying flat to the right, a long rounded bar: a diver with a black hood, yellow goggles and a snorkel, black suit. Only this, nothing behind it.",
+   "ref": "head.10",
+   "refUse": "part"
+  },
+  {
+   "name": "fist.10",
+   "file": "assets/img/fist-10.png",
+   "size": [
+    50,
+    46
+   ],
+   "transparent": true,
+   "prompt": "One closed hand gripping, seen from the back, thumb at the left: a diver with a black hood, yellow goggles and a snorkel, black suit. Only this, nothing behind it.",
+   "ref": "head.10",
+   "refUse": "part"
+  },
+  {
+   "name": "shoe.10",
+   "file": "assets/img/shoe-10.png",
+   "size": [
+    58,
+    38
+   ],
+   "transparent": true,
+   "prompt": "One climbing shoe seen from the side, toe to the right: a diver with a black hood, yellow goggles and a snorkel, black suit. Only this, nothing behind it.",
+   "ref": "head.10",
+   "refUse": "part"
+  },
+  {
+   "name": "head.11",
+   "file": "assets/img/head-11.png",
+   "size": [
+    142,
+    146
+   ],
+   "transparent": true,
+   "prompt": "The head only, from in front, of an old museum keeper, grey hair at the sides, one eyeglass, grey moustache, purple jacket and red bow tie. Two white round eyes left without pupils, small nose, no mouth. Only this, nothing behind it."
+  },
+  {
+   "name": "torso.11",
+   "file": "assets/img/torso-11.png",
+   "size": [
+    90,
+    112
+   ],
+   "transparent": true,
+   "prompt": "The body only, from shoulders to hips, seen from in front, no arms, no head: an old museum keeper, grey hair at the sides, one eyeglass, grey moustache, purple jacket and red bow tie. Only this, nothing behind it.",
+   "ref": "head.11",
+   "refUse": "part"
+  },
+  {
+   "name": "arm.11",
+   "file": "assets/img/arm-11.png",
+   "size": [
+    130,
+    30
+   ],
+   "transparent": true,
+   "prompt": "One upper arm lying flat to the right, a long rounded bar in the colour of the sleeve: an old museum keeper, grey hair at the sides, one eyeglass, grey moustache, purple jacket and red bow tie. Only this, nothing behind it.",
+   "ref": "head.11",
+   "refUse": "part"
+  },
+  {
+   "name": "fore.11",
+   "file": "assets/img/fore-11.png",
+   "size": [
+    130,
+    26
+   ],
+   "transparent": true,
+   "prompt": "One bare forearm lying flat to the right, a long rounded bar in the colour of the skin: an old museum keeper, grey hair at the sides, one eyeglass, grey moustache, purple jacket and red bow tie. Only this, nothing behind it.",
+   "ref": "head.11",
+   "refUse": "part"
+  },
+  {
+   "name": "leg.11",
+   "file": "assets/img/leg-11.png",
+   "size": [
+    130,
+    34
+   ],
+   "transparent": true,
+   "prompt": "One piece of a trouser leg lying flat to the right, a long rounded bar: an old museum keeper, grey hair at the sides, one eyeglass, grey moustache, purple jacket and red bow tie. Only this, nothing behind it.",
+   "ref": "head.11",
+   "refUse": "part"
+  },
+  {
+   "name": "fist.11",
+   "file": "assets/img/fist-11.png",
+   "size": [
+    50,
+    46
+   ],
+   "transparent": true,
+   "prompt": "One closed hand gripping, seen from the back, thumb at the left: an old museum keeper, grey hair at the sides, one eyeglass, grey moustache, purple jacket and red bow tie. Only this, nothing behind it.",
+   "ref": "head.11",
+   "refUse": "part"
+  },
+  {
+   "name": "shoe.11",
+   "file": "assets/img/shoe-11.png",
+   "size": [
+    58,
+    38
+   ],
+   "transparent": true,
+   "prompt": "One climbing shoe seen from the side, toe to the right: an old museum keeper, grey hair at the sides, one eyeglass, grey moustache, purple jacket and red bow tie. Only this, nothing behind it.",
+   "ref": "head.11",
+   "refUse": "part"
+  },
+  {
+   "name": "head.12",
+   "file": "assets/img/head-12.png",
+   "size": [
+    142,
+    146
+   ],
+   "transparent": true,
+   "prompt": "The head only, from in front, of a champion with a black cap of hair, long yellow headband, white shirt with a red sash and gold medal. Two white round eyes left without pupils, small nose, no mouth. Only this, nothing behind it."
+  },
+  {
+   "name": "torso.12",
+   "file": "assets/img/torso-12.png",
+   "size": [
+    90,
+    112
+   ],
+   "transparent": true,
+   "prompt": "The body only, from shoulders to hips, seen from in front, no arms, no head: a champion with a black cap of hair, long yellow headband, white shirt with a red sash and gold medal. Only this, nothing behind it.",
+   "ref": "head.12",
+   "refUse": "part"
+  },
+  {
+   "name": "arm.12",
+   "file": "assets/img/arm-12.png",
+   "size": [
+    130,
+    30
+   ],
+   "transparent": true,
+   "prompt": "One upper arm lying flat to the right, a long rounded bar in the colour of the sleeve: a champion with a black cap of hair, long yellow headband, white shirt with a red sash and gold medal. Only this, nothing behind it.",
+   "ref": "head.12",
+   "refUse": "part"
+  },
+  {
+   "name": "fore.12",
+   "file": "assets/img/fore-12.png",
+   "size": [
+    130,
+    26
+   ],
+   "transparent": true,
+   "prompt": "One bare forearm lying flat to the right, a long rounded bar in the colour of the skin: a champion with a black cap of hair, long yellow headband, white shirt with a red sash and gold medal. Only this, nothing behind it.",
+   "ref": "head.12",
+   "refUse": "part"
+  },
+  {
+   "name": "leg.12",
+   "file": "assets/img/leg-12.png",
+   "size": [
+    130,
+    34
+   ],
+   "transparent": true,
+   "prompt": "One piece of a trouser leg lying flat to the right, a long rounded bar: a champion with a black cap of hair, long yellow headband, white shirt with a red sash and gold medal. Only this, nothing behind it.",
+   "ref": "head.12",
+   "refUse": "part"
+  },
+  {
+   "name": "fist.12",
+   "file": "assets/img/fist-12.png",
+   "size": [
+    50,
+    46
+   ],
+   "transparent": true,
+   "prompt": "One closed hand gripping, seen from the back, thumb at the left: a champion with a black cap of hair, long yellow headband, white shirt with a red sash and gold medal. Only this, nothing behind it.",
+   "ref": "head.12",
+   "refUse": "part"
+  },
+  {
+   "name": "shoe.12",
+   "file": "assets/img/shoe-12.png",
+   "size": [
+    58,
+    38
+   ],
+   "transparent": true,
+   "prompt": "One climbing shoe seen from the side, toe to the right: a champion with a black cap of hair, long yellow headband, white shirt with a red sash and gold medal. Only this, nothing behind it.",
+   "ref": "head.12",
+   "refUse": "part"
+  },
+  {
+   "name": "hold.0",
+   "file": "assets/img/hold-0.png",
+   "size": [
+    96,
+    92
+   ],
+   "transparent": true,
+   "prompt": "A big yellow climbing hold like a wide laughing mouth with two dots for eyes. Only this, nothing behind it."
+  },
+  {
+   "name": "hold.1",
+   "file": "assets/img/hold-1.png",
+   "size": [
+    96,
+    92
+   ],
+   "transparent": true,
+   "prompt": "A thin blue climbing hold, a narrow slanted strip with a cream edge. Only this, nothing behind it."
+  },
+  {
+   "name": "hold.2",
+   "file": "assets/img/hold-2.png",
+   "size": [
+    96,
+    92
+   ],
+   "transparent": true,
+   "prompt": "A green climbing hold, an upright horn to pinch. Only this, nothing behind it."
+  },
+  {
+   "name": "hold.3",
+   "file": "assets/img/hold-3.png",
+   "size": [
+    96,
+    92
+   ],
+   "transparent": true,
+   "prompt": "A purple climbing hold, a smooth round bump. Only this, nothing behind it."
+  },
+  {
+   "name": "spin.0",
+   "file": "assets/img/spin-0.png",
+   "size": [
+    92,
+    92
+   ],
+   "transparent": true,
+   "prompt": "A round climbing hold with a screw in the middle, the upper half blue, the lower half yellow, two small arrows at the rim. Only this, nothing behind it."
+  },
+  {
+   "name": "spin.1",
+   "file": "assets/img/spin-1.png",
+   "size": [
+    92,
+    92
+   ],
+   "transparent": true,
+   "prompt": "The same hold turned: upper half yellow, lower half blue. Only this, nothing behind it.",
+   "ref": "spin.0",
+   "refUse": "same"
+  },
+  {
+   "name": "tape.3",
+   "file": "assets/img/tape-3.png",
+   "size": [
+    96,
+    76
+   ],
+   "transparent": true,
+   "prompt": "The same yellow laughing hold, stuck on with three strips of white paper tape. Only this, nothing behind it.",
+   "ref": "hold.0",
+   "refUse": "same"
+  },
+  {
+   "name": "tape.2",
+   "file": "assets/img/tape-2.png",
+   "size": [
+    96,
+    76
+   ],
+   "transparent": true,
+   "prompt": "The same hold with only two strips of tape. Only this, nothing behind it.",
+   "ref": "tape.3",
+   "refUse": "same"
+  },
+  {
+   "name": "tape.1",
+   "file": "assets/img/tape-1.png",
+   "size": [
+    96,
+    76
+   ],
+   "transparent": true,
+   "prompt": "The same hold with only one strip of tape. Only this, nothing behind it.",
+   "ref": "tape.3",
+   "refUse": "same"
+  },
+  {
+   "name": "bell",
+   "file": "assets/img/bell.png",
+   "size": [
+    110,
+    116
+   ],
+   "transparent": true,
+   "prompt": "A brass bell with a red band, hanging from a wooden peg. Only this, nothing behind it."
+  },
+  {
+   "name": "bigbell",
+   "file": "assets/img/bigbell.png",
+   "size": [
+    110,
+    116
+   ],
+   "transparent": true,
+   "prompt": "The same bell with a hand print burnt into its middle. Only this, nothing behind it.",
+   "ref": "bell",
+   "refUse": "same"
+  },
+  {
+   "name": "mat",
+   "file": "assets/img/mat.png",
+   "size": [
+    720,
+    150
+   ],
+   "transparent": true,
+   "prompt": "A thick red floor mat seen from the front, wide, with a cream upper edge. Only this, nothing behind it."
+  },
+  {
+   "name": "ring",
+   "file": "assets/img/ring.png",
+   "size": [
+    104,
+    104
+   ],
+   "transparent": true,
+   "prompt": "A thin cream wooden ring, the inside empty. Only this, nothing behind it."
+  },
+  {
+   "name": "warmring",
+   "file": "assets/img/warmring.png",
+   "size": [
+    104,
+    104
+   ],
+   "transparent": true,
+   "prompt": "A thin orange wooden ring, the inside empty. Only this, nothing behind it."
+  },
+  {
+   "name": "pick",
+   "file": "assets/img/pick.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "prompt": "A thicker yellow wooden ring, the inside empty. Only this, nothing behind it."
+  },
+  {
+   "name": "puff",
+   "file": "assets/img/puff.png",
+   "size": [
+    34,
+    34
+   ],
+   "transparent": true,
+   "prompt": "One soft small cloud of breath, white. Only this, nothing behind it."
+  },
+  {
+   "name": "steam",
+   "file": "assets/img/steam.png",
+   "size": [
+    30,
+    54
+   ],
+   "transparent": true,
+   "prompt": "One curl of steam, white. Only this, nothing behind it."
+  },
+  {
+   "name": "pupil",
+   "file": "assets/img/pupil.png",
+   "size": [
+    14,
+    14
+   ],
+   "transparent": true,
+   "prompt": "A small dark round pupil with one light dot. Only this, nothing behind it."
+  },
+  {
+   "name": "mouth.0",
+   "file": "assets/img/mouth-0.png",
+   "size": [
+    34,
+    18
+   ],
+   "transparent": true,
+   "prompt": "A small smile, only the dark line. Only this, nothing behind it."
+  },
+  {
+   "name": "mouth.1",
+   "file": "assets/img/mouth-1.png",
+   "size": [
+    34,
+    18
+   ],
+   "transparent": true,
+   "prompt": "Clenched teeth, a small white row. Only this, nothing behind it."
+  },
+  {
+   "name": "mouth.2",
+   "file": "assets/img/mouth-2.png",
+   "size": [
+    34,
+    22
+   ],
+   "transparent": true,
+   "prompt": "A laughing open mouth. Only this, nothing behind it."
+  },
+  {
+   "name": "mouth.3",
+   "file": "assets/img/mouth-3.png",
+   "size": [
+    34,
+    22
+   ],
+   "transparent": true,
+   "prompt": "A small round surprised mouth. Only this, nothing behind it."
+  },
+  {
+   "name": "blush",
+   "file": "assets/img/blush.png",
+   "size": [
+    80,
+    50
+   ],
+   "transparent": true,
+   "prompt": "Three soft red spots for cheeks and nose. Only this, nothing behind it."
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    74,
+    84
+   ],
+   "transparent": true,
+   "prompt": "A cream pointing hand, finger up to the left, dark outline. Only this, nothing behind it."
+  },
+  {
+   "name": "plate",
+   "file": "assets/img/plate.png",
+   "size": [
+    56,
+    40
+   ],
+   "transparent": true,
+   "prompt": "A small cream plate with round corners, empty. Only this, nothing behind it."
+  },
+  {
+   "name": "hot",
+   "file": "assets/img/hot.png",
+   "size": [
+    56,
+    40
+   ],
+   "transparent": true,
+   "prompt": "The same plate in orange. Only this, nothing behind it.",
+   "ref": "plate",
+   "refUse": "same"
+  },
+  {
+   "name": "over",
+   "file": "assets/img/over.png",
+   "size": [
+    56,
+    40
+   ],
+   "transparent": true,
+   "prompt": "The same plate in red. Only this, nothing behind it.",
+   "ref": "plate",
+   "refUse": "same"
+  },
+  {
+   "name": "icon.breath",
+   "file": "assets/img/icon-breath.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a white cloud of breath. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.undo",
+   "file": "assets/img/icon-undo.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: an arrow bent back to the left. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.whole",
+   "file": "assets/img/icon-whole.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: an upright frame with four dots. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.pause",
+   "file": "assets/img/icon-pause.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: two upright cream bars. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.match",
+   "file": "assets/img/icon-match.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: two hands side by side on one yellow bar. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.leg",
+   "file": "assets/img/icon-leg.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a leg with a red shoe stretched out. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.swing",
+   "file": "assets/img/icon-swing.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a swinging arrow with a ball at its start. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.deep",
+   "file": "assets/img/icon-deep.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: two pink lungs. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.ticket",
+   "file": "assets/img/icon-ticket.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a cream ticket with an orange dot. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.train",
+   "file": "assets/img/icon-train.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a red dumbbell. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.lock",
+   "file": "assets/img/icon-lock.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a small wooden padlock. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.tick",
+   "file": "assets/img/icon-tick.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a green tick. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.clock",
+   "file": "assets/img/icon-clock.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a small round clock. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.bin",
+   "file": "assets/img/icon-bin.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a red cross. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.two",
+   "file": "assets/img/icon-two.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: two small people, orange and teal. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.steps",
+   "file": "assets/img/icon-steps.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: three rising steps, yellow, blue, green. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.build",
+   "file": "assets/img/icon-build.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a small wooden board with three coloured dots. Only this, nothing behind it."
+  },
+  {
+   "name": "wall.0",
+   "file": "assets/img/wall-0.png",
+   "size": [
+    692,
+    340
+   ],
+   "transparent": false,
+   "prompt": "Background: a climbing wall of upright maple boards with thin joints, repeating upward, nothing on it."
+  },
+  {
+   "name": "wall.1",
+   "file": "assets/img/wall-1.png",
+   "size": [
+    692,
+    340
+   ],
+   "transparent": false,
+   "prompt": "The same wall in darker oak.",
+   "ref": "wall.0",
+   "refUse": "same"
+  },
+  {
+   "name": "hall",
+   "file": "assets/img/hall.png",
+   "size": [
+    720,
+    720
+   ],
+   "transparent": false,
+   "prompt": "Background: dark walnut parquet of triangles, repeating on all sides."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "Wide cover: a honey coloured climbing wall with yellow, blue, green and purple holds. At the left a climber with a bun and orange shirt stretches one rubbery long arm up to a big yellow laughing hold, from the right a girl with a green bobble hat already has two fingers on it. Both look at each other. A brass bell at the top. Marquetry of stained wood. Calm upper third."
+  }
+ ]
+}

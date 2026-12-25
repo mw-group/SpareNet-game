@@ -1,0 +1,137 @@
+{
+ "en": {
+  "goal": "Two climbers on one wall take turns. Move one hand or take a breath. A hold carries only one climber, so every step opens or closes a way for the other. Ring the bell first.",
+  "steps": [
+   "Tap a hold in reach. The number is the strength it costs.",
+   "Yellow is easy, blue 2, green 3, purple 4 more. A long reach and crossed arms cost extra.",
+   "Holds the other one has just let go of are warm: 1.5 cheaper on your next step.",
+   "Rest on two yellow holds for the most strength. Staying in one place stops helping.",
+   "Win tickets, train, learn four tricks, and climb up to last year’s champion."
+  ],
+  "controls": [
+   {
+    "input": "Tap a hold / arrows and Enter / stick and A",
+    "does": "grab it"
+   },
+   {
+    "input": "Drag a hand",
+    "does": "choose hand and hold in one go"
+   },
+   {
+    "input": "Breathe / Space / B",
+    "does": "rest"
+   },
+   {
+    "input": "Undo / U / LB",
+    "does": "take back a step, three times"
+   },
+   {
+    "input": "Q / Y",
+    "does": "other hand"
+   },
+   {
+    "input": "Whole wall / V / RB",
+    "does": "see everything"
+   },
+   {
+    "input": "Hold the other climber",
+    "does": "see what they can reach"
+   }
+  ],
+  "tips": [
+   "Look at their eyes: they look at the hold they want.",
+   "Take it first, even if you do not need it.",
+   "Keep a few points of strength for the last metre."
+  ]
+ },
+ "ja": {
+  "goal": "一つの壁を、ふたりが交代で登ります。片手を動かすか、ひと息つくか。ひとつのホールドには、ひとりだけ。一手ごとに、相手の道がひらいたり、ふさがったり。先に鐘を鳴らしたら勝ちです。",
+  "steps": [
+   "とどくホールドをタップします。数字は、つかう体力です。",
+   "黄色はらく。青は2、緑は3、紫は4、よけいにつかいます。遠い所と、腕の交差もよけいにかかります。",
+   "相手がはなしたばかりの所は、あったかい。すぐ次の一手なら1.5らくです。",
+   "両手とも黄色なら、いちばんよく休めます。同じ所で何度も休むと、きかなくなります。",
+   "チケットで体力をきたえ、技を四つおぼえて、去年のチャンピオンまで。"
+  ],
+  "controls": [
+   {
+    "input": "ホールドをタップ／矢印とEnter／スティックとA",
+    "does": "つかむ"
+   },
+   {
+    "input": "手をドラッグ",
+    "does": "手と場所をいっぺんに"
+   },
+   {
+    "input": "ひと息／スペース／B",
+    "does": "休む"
+   },
+   {
+    "input": "もどす／U／LB",
+    "does": "一手もどす、三回まで"
+   },
+   {
+    "input": "Q／Y",
+    "does": "手をかえる"
+   },
+   {
+    "input": "壁ぜんぶ／V／RB",
+    "does": "壁ぜんぶを見る"
+   },
+   {
+    "input": "相手を長押し",
+    "does": "相手のとどく所を見る"
+   }
+  ],
+  "tips": [
+   "相手の目を見てください。ほしい所を見ています。",
+   "いらなくても、先につかむのも手です。",
+   "最後の一メートルのために、体力を少し残しておきましょう。"
+  ]
+ },
+ "zh": {
+  "goal": "两个人爬同一面墙，轮流走。动一只手，或者歇一口气。一个岩点只能一个人抓，所以每一步都在给对方关上或打开一条路。先敲到铃的赢。",
+  "steps": [
+   "点一个够得着的岩点，数字是要花的体力。",
+   "黄的不加，蓝的多 2，绿的多 3，紫的多 4。伸得远、两手交叉也要多花。",
+   "对方刚松手的点还热着，你下一步马上去抓，省 1.5。",
+   "两只手都抓着黄的，歇得最好。一直待在同一处，歇就不灵了。",
+   "用粉笔票练体力，学会四种招式，一路爬到去年冠军。"
+  ],
+  "controls": [
+   {
+    "input": "点岩点／方向键加回车／摇杆加 A",
+    "does": "抓住"
+   },
+   {
+    "input": "拖一只手",
+    "does": "手和位置一次选好"
+   },
+   {
+    "input": "歇口气／空格／B",
+    "does": "歇"
+   },
+   {
+    "input": "悔棋／U／LB",
+    "does": "退一步，每局三次"
+   },
+   {
+    "input": "Q／Y",
+    "does": "换手"
+   },
+   {
+    "input": "看全墙／V／RB",
+    "does": "看整面墙"
+   },
+   {
+    "input": "按住对方",
+    "does": "看他够得着哪里"
+   }
+  ],
+  "tips": [
+   "看他的眼睛，他会看着想要的点。",
+   "自己不需要的点，先占住也是一步棋。",
+   "给最后一米留几点体力。"
+  ]
+ }
+}
