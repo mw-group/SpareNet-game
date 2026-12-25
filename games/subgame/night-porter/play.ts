@@ -9,14 +9,14 @@ import { L, Panel, prefsOf, Screen } from './kit';
 import { BROWN, CREAM, GOLD, ENDS, HOUSE, INK, PALE } from './look';
 import { settings } from './menu';
 import { ROOMS } from './plan';
-import { fresh, HOURS, LAST, LIMIT, LOST, World, type Aim, type Event, type Level, type State } from './rules';
+import { fresh, HOURS, LAST, LEVEL, LIMIT, LOST, settled, World, type Aim, type Event, type State } from './rules';
 import { FIGURES, View } from './scene';
 import { Ears } from './ears';
 import type { Spot } from './spots';
 import { ENDS as END_TEXT, GUESTS, RULES } from './story';
 import { PLACES } from './words';
 
-export interface PlayData { level?: Level; saved?: State }
+export interface PlayData { saved?: State }
 const STEP = 1 / 60;
 /** The house comes while one reads the title. */
 export const MODELS: Record<string, string> = Object.fromEntries(['house', 'doors', 'things', ...FIGURES, 'g-matthias'].map((n) => [n, n + '.glb']));
@@ -81,7 +81,7 @@ export function playScene(): SceneDef {
     open(() => {
       const st = world.s, p = new Panel(s, 860, 520, s.say('bellTitle'), 'panel', 0.45), may = world.may;
       const rooms = [...placesOf(Object.keys(st.wrong), world)], say = (names: string[]): string => names.map((n) => s.pick(PLACES[n])).join(s.lang === 'en' ? ', ' : '、');
-      const lines = !may ? [s.say('bellFirst')] : !left ? [s.say('bellWell')] : st.level === 2 ? [s.say('bellHard')] : [left === 1 ? s.say('bellOne') : s.say('bellLeft', left), s.say('bellWhere', st.level === 0 ? say(rooms.map((r) => ROOMS[r].name)) : say([...new Set(rooms.map((r) => 'storey' + ROOMS[r].storey))]))];
+      const lines = !may ? [s.say('bellFirst')] : !left ? [s.say('bellWell')] : [left === 1 ? s.say('bellOne') : s.say('bellLeft', left), s.say('bellWhere', say([...new Set(rooms.map((r) => 'storey' + ROOMS[r].storey))]))];
       p.text(0, 86, lines.join('\n'), 25, CREAM, 720);
       const more = [...(st.lying.length ? [s.say('bellLost')] : []), ...(st.carried.length ? [s.say('bellHand')] : []), ...(may && left ? [s.say('warn')] : [])];
       if (more.length) p.text(0, -26, more.join('\n'), 21, PALE, 720);
@@ -200,7 +200,7 @@ export function playScene(): SceneDef {
       for (const a of wait) a.kill();
       ready = true;
       const d = (data ?? {}) as PlayData;
-      world = new World(d.saved ?? fresh(d.level ?? 1, () => ctx.random.next()), () => ctx.random.next());
+      world = new World(d.saved ? settled(d.saved) : fresh(LEVEL, () => ctx.random.next()), () => ctx.random.next());
       hands = new Hands(ctx, prefsOf(ctx)); ears = new Ears(ctx, world); view = new View(ctx, world);
       hud = new Hud(s, world, () => pause(ctx), () => { if (mode === 'run' || mode === 'wait') showBook(ctx, () => run(ctx)); });
       dark = veil(s); dark.alpha = 1; panel = plate = null; busy = false; rest = 0; aim = null; given = [];

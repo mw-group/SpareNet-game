@@ -26,7 +26,7 @@ import { L, Panel, Screen } from './kit';
 import { CREAM, GOLD, H, IMAGES, PALE, W } from './look';
 import { settings } from './menu';
 import { LATER, MODELS, playScene, type PlayData } from './play';
-import type { Level, State } from './rules';
+import type { State } from './rules';
 import { MUSIC, SOUNDS } from './sounds';
 
 const SNOW: ParticleDef[] = [{ look: 'soft', count: 1, life: [9, 13], speed: [26, 60], angle: 262, spread: 16, area: 1500, size: [5, 9], color: ['#ffffff', '#d5e0f2'], alpha: [0, 0.75, 0.75, 0] }];
@@ -46,20 +46,9 @@ function titleScene(ctx: Ctx): void {
   let y = saved ? 62 : 36;
   const add = (label: string, kind: 'green' | 'rose' | 'cream', tag: string, fn: () => void): void => { s.button(x, y, 370, 86, label, kind, tag, L.hud, free(fn)); y -= 102; };
   if (saved) add(s.say('resume'), 'rose', 'resume', () => ctx.goto('play', { saved: saved } satisfies PlayData));
-  add(s.say('start'), saved ? 'green' : 'rose', 'start', () => { open = nights(s, () => { open = null; }); });
+  add(s.say('start'), saved ? 'green' : 'rose', 'start', () => ctx.goto('play', {} satisfies PlayData));
   add(s.say('settings'), 'green', 'settings', () => { open = settings(s, () => { open = null; }); });
   s.text(x, -H / 2 + 46, s.say('ears'), 18, PALE, L.hud, { width: 560 });
-}
-
-function nights(s: Screen, done: () => void): Panel {
-  const p = new Panel(s, 940, 560, s.say('choose'));
-  (['easy', 'normal', 'hard'] as const).forEach((name, i) => {
-    const y = 108 - i * 104;
-    p.button(-262, y, 290, 84, s.say(name), i === 0 ? 'cream' : i === 1 ? 'rose' : 'green', name, () => s.ctx.goto('play', { level: i as Level } satisfies PlayData));
-    p.left(-94, y, s.say(name + 'Text'), 22, PALE, 500);
-  });
-  p.button(0, -206, 240, 72, s.say('back'), 'cream', 'back', () => { p.close(); done(); });
-  return p;
 }
 
 export default defineGame({

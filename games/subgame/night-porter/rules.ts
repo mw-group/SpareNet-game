@@ -10,6 +10,8 @@ export const RADIUS = 0.27;
 const REACH = 2.1, WALK = 2.1, HASTE = 3.7;
 /** So much unrest and the house keeps you. */
 export const LIMIT = [14, 9, 7];
+/** Everybody plays this night; the others are for check-night.mjs. */
+export const LEVEL: Level = 1;
 /** The seven things, each belongs into the room of the same number. */
 export const LOST = ['glasses', 'glove', 'photo', 'train', 'watch', 'score', 'ticket'];
 /** The hours of the night; in the last one the guests stand in the lobby. */
@@ -53,6 +55,12 @@ export interface Aim { spot?: Spot; lost?: Lying }
 const RAD = Math.PI / 180;
 const byId = new Map(SPOTS.map((s) => [s.id, s]));
 export const spotOf = (id: string): Spot => byId.get(id)!;
+
+/** A night kept from the time when one could choose goes on as the one night there is, the house as uneasy as it was. */
+export function settled(s: State): State {
+  if (s.level !== LEVEL) { s.unrest = Math.floor((s.unrest * LIMIT[LEVEL]) / LIMIT[s.level]); s.level = LEVEL; }
+  return s;
+}
 
 export function fresh(level: Level, random: () => number): State {
   const mix = (n: number): number[] => { const a = Array.from({ length: n }, (_, i) => i); for (let i = n - 1; i > 0; i--) { const k = Math.floor(random() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; };

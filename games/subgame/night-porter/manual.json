@@ -14,7 +14,7 @@
       { "input": "E, F, Space or left mouse button, A on a gamepad", "does": "Use what you look at" }, { "input": "Shift, X on a gamepad, or push the stick to the edge", "does": "Hurry" },
       { "input": "B or Tab, Y on a gamepad", "does": "House book" }, { "input": "P or Esc, Start", "does": "Pause, settings" }
     ],
-    "tips": ["Stand in the door and look round once before you touch anything.", "Doors you open fall shut behind you. A door that stands open by itself is not right.", "On the quiet night the bell names the rooms you missed.", "Wear headphones. You often hear what is wrong before you see it."]
+    "tips": ["Stand in the door and look round once before you touch anything.", "Doors you open fall shut behind you. A door that stands open by itself is not right.", "Wear headphones. You often hear what is wrong before you see it."]
   },
   "ja": {
     "goal": "誰もいないホテルの夜番として、冬の一夜を過ごします。一時間ごとに見回り、いつもと違うところを直し、夜明けまでに七つの忘れ物を持ち主へ届けましょう。",
@@ -31,7 +31,7 @@
       { "input": "E、F、スペース、左クリック、ゲームパッドのA", "does": "見ているものに手をのばす" }, { "input": "Shift、ゲームパッドのX、スティックをいっぱいに倒す", "does": "急ぐ" },
       { "input": "B または Tab、ゲームパッドのY", "does": "宿の帳面" }, { "input": "P または Esc、Start", "does": "ひとやすみ、設定" }
     ],
-    "tips": ["さわる前に、戸口で一度ぐるりと見まわしましょう。", "自分で開けたドアは自然に閉まります。ひとりでに開いているドアは異変です。", "「静かな夜」では、見落とした部屋をベルが教えてくれます。", "ヘッドホンがおすすめです。目より先に耳で気づくことがよくあります。"]
+    "tips": ["さわる前に、戸口で一度ぐるりと見まわしましょう。", "自分で開けたドアは自然に閉まります。ひとりでに開いているドアは異変です。", "ヘッドホンがおすすめです。目より先に耳で気づくことがよくあります。"]
   },
   "zh": {
     "goal": "在一家空荡荡的旅馆里值一个冬夜。每个钟点巡一遍，把不对的地方恢复原样，并在天亮前把七件失物还给它们的主人。",
@@ -48,6 +48,6 @@
       { "input": "E、F、空格或鼠标左键，手柄 A", "does": "对看着的东西动手" }, { "input": "Shift，手柄 X，或把摇杆推到底", "does": "快走" },
       { "input": "B 或 Tab，手柄 Y", "does": "旅馆手册" }, { "input": "P 或 Esc，手柄 Start", "does": "暂停、设置" }
     ],
-    "tips": ["动手之前，先站在门口把房间看一圈。", "自己开的门会自动关上。自己敞开着的门就不对劲。", "“平静的夜”里，铃会说出漏掉的房间。", "建议戴耳机，很多不对的地方会先听见，再看见。"]
+    "tips": ["动手之前，先站在门口把房间看一圈。", "自己开的门会自动关上。自己敞开着的门就不对劲。", "建议戴耳机，很多不对的地方会先听见，再看见。"]
   }
 }

@@ -9,11 +9,7 @@ export const WORDS: Record<string, Line> = {
   title: ['Seven Keys Till Dawn', '夜明けまで、七つの鍵', '七把钥匙到天亮'],
   subtitle: ['One night at the Hotel Alderhorn', 'ホテル・アルダーホルンの一夜', '奥德霍恩旅馆的一夜'],
   start: ['Begin the night', '夜勤をはじめる', '开始值夜'], resume: ['Back on duty', 'つづきから', '继续值夜'], settings: ['Settings', '設定', '设置'], ears: ['Best with headphones. Nothing here will startle you with noise.', 'ヘッドホン推奨。大きな音で驚かすことはありません。', '建议戴耳机。游戏里不会突然发出巨响。'],
-  choose: ['Which night?', 'どの夜にしますか', '选哪一夜？'], back: ['Back', '戻る', '返回'], on: ['on', 'オン', '开'], off: ['off', 'オフ', '关'],
-  easy: ['Quiet night', '静かな夜', '平静的夜'], normal: ['Long night', '長い夜', '漫长的夜'], hard: ['Darkest night', 'いちばん暗い夜', '最黑的夜'],
-  easyText: ['Fewer things go wrong. The bell names the rooms you missed.', '異変は少なめ。見落とした部屋をベルが教えてくれます。', '出错的地方较少，铃会告诉你漏了哪个房间。'],
-  normalText: ['The bell tells you only the floor. The house forgives some mistakes.', 'ベルが教えるのは階だけ。少しの失敗は許されます。', '铃只告诉你在哪一层，出一些差错还能挽回。'],
-  hardText: ['The bell says only whether all is well. The house forgives little.', 'ベルは良し悪しだけを告げます。失敗はほとんど許されません。', '铃只说有没有问题，几乎不容出错。'],
+  back: ['Back', '戻る', '返回'], on: ['on', 'オン', '开'], off: ['off', 'オフ', '关'],
   turnSpeed: ['Turning speed', '見まわす速さ', '转头速度'], bob: ['Swaying walk', '歩くときの揺れ', '走路晃动'],
   paused: ['A short rest', 'ひとやすみ', '歇一会儿'], go: ['Go on', 'つづける', '继续'], again: ['From the last bell', '前のベルから', '从上次摇铃重来'], leave: ['Title', 'タイトルへ', '回到标题'], book: ['House book', '宿の帳面', '旅馆手册'],
   click: ['Click to go on', 'クリックでつづける', '点一下继续'],
@@ -42,7 +38,7 @@ export const WORDS: Record<string, Line> = {
   // The bell.
   bellTitle: ['The bell', '受付のベル', '柜台的铃'], bellWell: ['The house is still. All is as it should be.', '宿は静かです。すべて、あるべき姿です。', '旅馆很安静，一切如常。'],
   bellLeft: ['# things in this house are not as they should be.', '宿の中で、#か所がいつもと違います。', '旅馆里还有 # 处不对。'], bellOne: ['One thing in this house is not as it should be.', '宿の中で、一か所がいつもと違います。', '旅馆里还有 1 处不对。'],
-  bellWhere: ['Look here: #', 'この場所をもう一度：#', '再去看看：#'], bellHard: ['Something in this house is not as it should be.', '宿のどこかが、いつもと違います。', '旅馆里有什么地方不对。'],
+  bellWhere: ['Look here: #', 'この場所をもう一度：#', '再去看看：#'],
   bellFirst: ['Finish the evening list first. It stands at the upper left.', '先に左上の仕事を終わらせましょう。', '请先做完左上角的几件事。'], bellLost: ['Something that belongs to a guest is still lying about.', 'お客様の忘れ物が、まだどこかにあります。', '还有一件客人的失物没有找到。'], bellHand: ['You are still carrying something that belongs to a guest.', 'お客様の忘れ物を、まだ手に持っています。', '你手里还拿着客人的东西。'],
   pass: ['Let the hour pass', '次の時刻へ', '等到下一个钟点'], passAnyway: ['Let it pass all the same', 'それでも次の時刻へ', '就这样到下一个钟点'], search: ['Look again', 'もう一度見て回る', '再去看看'], warn: ['Whatever is left wrong makes the house uneasy.', '見すごすほど、宿は落ち着きをなくします。', '放着不管，旅馆会越来越不安。'],
   // Short messages.
