@@ -10,8 +10,11 @@
 import { registerHooks } from 'node:module';
 
 registerHooks({ resolve: (name, context, next) => next(/^\.\/\w+$/.test(name) ? name + '.ts' : name, context) });
-const { Duel, DUEL, seeded, other } = await import('./duel.ts');
-const { cardOf } = await import('./rules.ts');
+const { Duel, seeded, other } = await import('./duel.ts');
+const { cardOf, lay } = await import('./rules.ts');
+const { default: table } = await import('./content/table.ts');
+lay(table);
+const DUEL = table.duel;
 
 const matches = Number(process.argv[2] ?? 400);
 for (const a of process.argv.slice(3)) { const [k, v] = a.split('='); DUEL[k] = v === 'true' ? true : v === 'false' ? false : Number(v); }

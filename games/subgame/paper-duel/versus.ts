@@ -6,12 +6,12 @@
 
 import type { Actor, Ctx, SceneDef } from '../../../engine/api/core';
 import { net, type Room } from '../../../engine/api/net';
-import { Duel, DUEL, other, type Event, type Move, type Seat, type View } from './duel';
+import { Duel, other, type Event, type Move, type Seat, type View } from './duel';
 import * as FX from './effects';
 import { BLUE, clamp, CREAM, easeBack, easeOut, GOLD, Group, H, INK, L, mix, PLUM, RED, Stage, W } from './kit';
 import { look } from './look';
 import { CARD_H, CARD_W, deskTop, draw, guards, lookUp, makeCard, moveArt, Panel, showDuelHelp, startMusic, stick } from './pieces';
-import { cardOf, costOf, FOLDS, PLACES, type Beast, type Card } from './rules';
+import { cardOf, costOf, DUEL, FOLDS, PLACES, type Beast, type Card } from './rules';
 import { hear } from './sounds';
 import { cardName, duelText, wrap } from './words';
 

@@ -8,9 +8,11 @@
 
 import { registerHooks } from 'node:module';
 
-registerHooks({ resolve: (name, context, next) => next(/^\.\/\w+$/.test(name) ? name + '.ts' : name, context) });
+registerHooks({ resolve: (name, context, next) => next(/^\.\.?\/\w+$/.test(name) ? name + '.ts' : name, context) });
 const R = await import('./rules.ts');
-const { Battle, BREATH, cardOf, CARDS, costOf, ENEMIES, enemyOf, fightScore, HEART, LEVELS, newRun, offer, REST, ROAD, strengthOf, valueOf } = R;
+const { Battle, BREATH, cardOf, costOf, enemyOf, fightScore, HEART, newRun, offer, REST, strengthOf, valueOf } = R;
+const LEVELS = (await import('./content/levels.ts')).default;
+R.lay((await import('./content/table.ts')).default);
 
 const runs = Number(process.argv[2] ?? 40);
 
@@ -72,7 +74,8 @@ const LIKE = { swan: 8, dragon: 9, whale: 8, owl: 7, peacock: 7, turtle: 5, peng
 const tally = {};
 function play(level, seed, careful) {
   const rnd = seeded(seed), guess = seeded(seed + 55555);
-  const run = newRun(level, rnd);
+  R.open(LEVELS[level - 1]);
+  const run = newRun(level, rnd), ROAD = R.LEVEL.road;
   const fights = [];
   for (; run.at < ROAD.length; run.at++) {
     if (ROAD[run.at].stop === 'desk') {
@@ -85,7 +88,7 @@ function play(level, seed, careful) {
       continue;
     }
     const id = run.enemies[run.at];
-    const b = new Battle(run.deck, enemyOf(id), run.heart, level, rnd);
+    const b = new Battle(run.deck, enemyOf(id), run.heart, rnd);
     b.record = false;
     b.begin();
     while (!b.over && b.turn < 60) {
@@ -97,7 +100,7 @@ function play(level, seed, careful) {
     if (b.over !== 'won') return { won: false, at: run.at, id, score: run.score, fights };
     t.won++;
     run.heart = Math.min(HEART, b.heart + BREATH);
-    run.score += fightScore(b, level);
+    run.score += fightScore(b);
     fights.push(b.turn);
     if (run.at < ROAD.length - 1) {
       const three = offer(run, rnd);
@@ -109,7 +112,7 @@ function play(level, seed, careful) {
 }
 
 let never = 0;
-for (let level = 1; level <= LEVELS; level++) {
+for (let level = 1; level <= LEVELS.length; level++) {
   for (const careful of [true, false]) {
     for (const k in tally) delete tally[k];
     const all = Array.from({ length: runs }, (_, i) => play(level, level * 100000 + i, careful));
@@ -117,7 +120,7 @@ for (let level = 1; level <= LEVELS; level++) {
     if (careful && !won.length) never++;
     const mean = (l, f) => (l.reduce((s, x) => s + f(x), 0) / Math.max(1, l.length)).toFixed(1);
     console.log(`level ${level} ${careful ? 'careful' : 'simple '}  won ${((won.length / runs) * 100).toFixed(0).padStart(3)}%  heart left ${mean(won, (x) => x.heart)}  turns ${mean(won, (x) => x.fights.reduce((a, b) => a + b, 0))}  score ${mean(all, (x) => x.score)}`);
-    if (level === 1) for (const e of ENEMIES) { const t = tally[e.id]; if (t) console.log(`    ${e.id.padEnd(9)} fights ${String(t.n).padStart(3)}  won ${((t.won / t.n) * 100).toFixed(0).padStart(3)}%  turns ${(t.turns / t.n).toFixed(1)}  heart lost ${(t.lost / t.n).toFixed(1)}`); }
+    if (level === 1) for (const e of LEVELS[0].foes) { const t = tally[e.id]; if (t) console.log(`    ${e.id.padEnd(9)} fights ${String(t.n).padStart(3)}  won ${((t.won / t.n) * 100).toFixed(0).padStart(3)}%  turns ${(t.turns / t.n).toFixed(1)}  heart lost ${(t.lost / t.n).toFixed(1)}`); }
   }
 }
 if (never) { console.error(`${never} level(s) were never won`); process.exit(1); }

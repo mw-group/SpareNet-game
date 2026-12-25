@@ -45,7 +45,7 @@ export function offerScene(ctx: Ctx, data?: unknown): void {
     });
   });
   mark();
-  const go = (): void => { run.offer = null; run.at++; follow(ctx, run); };
+  const go = (): void => { run.offer = null; run.at++; void follow(ctx, run); };
   s.button(0, -345, 440, 100, s.say('take'), RED, L.hud, 'take', () => {
     if (gone) return;
     gone = 0.01;

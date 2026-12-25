@@ -4,12 +4,21 @@ import type { Actor, Ctx } from '../../../engine/api/core';
 import { BLUE, BROWN, clamp, CREAM, Group, H, INK, RUST, L, PLUM, RED, Stage, W } from './kit';
 import * as FX from './effects';
 import { look } from './look';
-import { cardOf, costOf, ROAD, strengthOf, valueOf, type Card, type Run } from './rules';
+import { cardOf, costOf, lay, LEVEL, open, strengthOf, valueOf, type Card, type LevelDef, type Run, type TableDef } from './rules';
 import { hear } from './sounds';
 import { cardName } from './words';
 
-export interface Progress { open: number; best: number; seen: boolean }
-export const progress = (ctx: Ctx): Progress => ctx.save.get<Progress>('progress', { open: 1, best: 0, seen: false });
+export interface Progress { seen: boolean }
+export const progress = (ctx: Ctx): Progress => ctx.save.get<Progress>('progress', { seen: false });
+/** How many levels are open, and the best score of all. The platform keeps both. */
+export const levelCount = (ctx: Ctx): number => ctx.content.count('levels');
+export const opened = (ctx: Ctx): number => ctx.content.reached('levels') + 1;
+export const bestOf = (ctx: Ctx): number => Math.max(...Array.from({ length: levelCount(ctx) }, (_, i) => ctx.content.best('levels', i)));
+
+/** Puts the cards on the desk; a match of two needs nothing else. */
+export const layCards = async (ctx: Ctx): Promise<void> => lay(await ctx.content.get<TableDef>('table'));
+/** The cards and a level; everything of a run needs both. */
+export const openLevel = async (ctx: Ctx, level: number): Promise<void> => { const [def] = await Promise.all([ctx.content.get<LevelDef>('levels', level - 1), layCards(ctx)]); open(def); };
 
 let musicOn = false;
 export function startMusic(ctx: Ctx): void {
@@ -158,20 +167,21 @@ function helpPanel(s: Stage, rows: [string, string][], done: () => void): void {
 }
 
 /** Save the run and go to wherever it stands. */
-export function follow(ctx: Ctx, run: Run): void {
-  if (run.at >= ROAD.length) { ctx.goto('over', { run: run, won: true }); return; }
+export async function follow(ctx: Ctx, run: Run): Promise<void> {
+  await openLevel(ctx, run.level);
+  if (run.at >= LEVEL.road.length) { ctx.goto('over', { run: run, won: true }); return; }
   ctx.save.set('run', run);
-  ctx.goto(run.offer ? 'offer' : ROAD[run.at].stop, run);
+  ctx.goto(run.offer ? 'offer' : LEVEL.road[run.at].stop, run);
 }
 
-export const battlesDone = (at: number): number => ROAD.slice(0, at).filter((r) => r.stop === 'fight').length;
+export const battlesDone = (at: number): number => LEVEL.road.slice(0, at).filter((r) => r.stop === 'fight').length;
 
 /** The road along the top: one paper mark for every stop. */
 export function road(s: Stage, run: Run, y = 640): void {
   s.box(0, y, W, 76, '#1a1210', L.hud - 1).alpha = 0.55;
-  const wide = (ROAD.length - 1) * 52;
+  const wide = (LEVEL.road.length - 1) * 52;
   s.box(-32, y, wide, 3, '#c99a4a', L.hud - 1, 1);
-  ROAD.forEach((r, i) => {
+  LEVEL.road.forEach((r, i) => {
     const x = -32 - wide / 2 + i * 52;
     const now = i === run.at;
     const mark = s.pic(now ? 'aim-hit' : r.tier === 4 ? 'aim-cut' : r.stop === 'fight' ? 'fold' : 'coin', x, y, L.hud, now ? 0.68 : r.tier === 4 ? 0.66 : r.stop === 'fight' ? 0.72 : 0.56);

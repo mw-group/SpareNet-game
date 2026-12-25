@@ -7,25 +7,10 @@
 //
 // Everything follows from the seed and the moves, so two machines that apply the same moves show the same match.
 
-import { type Beast, type Card, cardOf, CARDS, costOf, FOLDS, HAND, MAX_HAND, PLACES, strengthOf, valueOf } from './rules';
+import { type Beast, type Card, cardOf, CARDS, costOf, DUEL, FOLDS, HAND, MAX_HAND, PLACES, strengthOf, valueOf } from './rules';
 
 export type Seat = 0 | 1;
 export const other = (s: Seat): Seat => (s === 0 ? 1 : 0);
-
-/** The numbers check-duel.mjs has weighed. */
-export const DUEL = {
-  heart: 40,
-  /** Cards each player chooses before the match. */
-  picks: 5,
-  /** Whoever begins has this many folds in the first turn. */
-  firstFolds: 2,
-  /** Whoever comes second starts with this much guard and with one spare sheet in the hand. */
-  secondGuard: 2,
-  secondSpare: false,
-  /** From this turn of a player on the paper wears out: 1 heart, then 2, then 3. */
-  wear: 7,
-};
-const START = ['crane', 'crane', 'frog', 'frog', 'dog', 'plane', 'hat', 'crease'];
 
 export type Move =
   | { n: number; kind: 'pick'; seat: Seat; at: number; card: number }
@@ -133,7 +118,7 @@ export class Duel {
     this.phase = 'play';
     this.side.forEach((s, i) => {
       const own = this.picked[i].map((c, k) => this.offers[k][c]);
-      s.draw = shuffled([...START.map((id) => ({ id: id, up: false })), ...own.map((c) => ({ ...c }))], s.rnd);
+      s.draw = shuffled([...DUEL.start.map((id) => ({ id: id, up: false })), ...own.map((c) => ({ ...c }))], s.rnd);
     });
     const second = this.side[other(this.now)];
     second.guard = DUEL.secondGuard;

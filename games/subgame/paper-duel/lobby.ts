@@ -4,7 +4,7 @@ import type { Actor, Ctx, SceneDef } from '../../../engine/api/core';
 import { net, type NetError, type Room } from '../../../engine/api/net';
 import { BLUE, GREEN, Group, INK, L, PLUM, RED, Stage } from './kit';
 import { look } from './look';
-import { deskTop, Panel, showDuelHelp, startMusic } from './pieces';
+import { deskTop, layCards, Panel, showDuelHelp, startMusic } from './pieces';
 import type { Seat } from './duel';
 import { hear } from './sounds';
 import type { Kept } from './versus';
@@ -19,11 +19,12 @@ export function lobbyScene(): SceneDef {
   return {
     controls: 'none',
     update(ctx: Ctx): void { if (due && !ctx.input.pointer.down) due(); },
-    enter(ctx: Ctx, data?: unknown): void {
+    async enter(ctx: Ctx, data?: unknown): Promise<void> {
       const s = new Stage(ctx), n = net(ctx);
       startMusic(ctx);
       deskTop(s);
       due = null;
+      await layCards(ctx);
       let p: Panel | null = null, extra: { kill: () => void }[] = [], free = true;
       const plate = (h: number, title: string): Panel => { due = null; for (const e of extra) e.kill(); extra = []; p?.close(); return (p = new Panel(s, h, title, 660)); };
       const home = (): void => { ctx.save.set('room', ''); n.room?.leave(); ctx.goto('title', 'home'); };

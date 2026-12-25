@@ -22,46 +22,33 @@ export interface CardDef {
   rare: 0 | 1 | 2 | 3;
 }
 
-const animal = (id: string, cost: number, str: [number, number], v: [number, number], rare: 0 | 1 | 2): CardDef => ({ id: id, animal: true, cost: cost, str: str, v: v, need: 'place', rare: rare });
-const trick = (id: string, cost: number, v: [number, number], need: Need, rare: 0 | 1 | 2 | 3, once = false): CardDef => ({ id: id, animal: false, cost: cost, v: v, need: need, rare: rare, once: once });
 
-export const CARDS: CardDef[] = [
-  animal('crane', 1, [4, 6], [3, 4], 0),
-  animal('frog', 1, [5, 7], [3, 4], 0),
-  animal('dog', 1, [9, 12], [1, 2], 1),
-  animal('fish', 0, [2, 3], [2, 3], 1),
-  animal('butterfly', 1, [2, 4], [2, 3], 1),
-  animal('fox', 1, [3, 5], [2, 3], 1),
-  animal('rabbit', 1, [3, 5], [1, 2], 1),
-  animal('snail', 1, [5, 7], [1, 2], 1),
-  animal('wasp', 1, [1, 2], [6, 8], 1),
-  animal('hedgehog', 1, [6, 8], [4, 6], 1),
-  animal('swan', 2, [7, 9], [5, 7], 1),
-  animal('turtle', 2, [12, 15], [5, 7], 1),
-  animal('penguin', 2, [6, 8], [2, 3], 2),
-  animal('owl', 2, [4, 6], [2, 4], 2),
-  animal('peacock', 2, [5, 7], [2, 3], 2),
-  animal('whale', 3, [14, 18], [8, 11], 2),
-  animal('dragon', 3, [10, 13], [5, 7], 2),
-  trick('plane', 1, [5, 8], 'none', 0),
-  trick('hat', 1, [6, 9], 'none', 0),
-  trick('crease', 0, [1, 2], 'animal', 0),
-  trick('tape', 1, [5, 8], 'animal', 1),
-  trick('glue', 1, [3, 5], 'none', 1),
-  trick('confetti', 1, [2, 3], 'none', 1),
-  trick('unfold', 0, [1, 2], 'animal', 1),
-  trick('letter', 1, [2, 3], 'none', 1),
-  trick('press', 1, [1, 2], 'animal', 1),
-  trick('carbon', 2, [0, 1], 'animal', 2),
-  trick('parade', 2, [1, 1], 'none', 2),
-  trick('spare', 0, [2, 3], 'none', 1, true),
-  trick('gold', 1, [6, 9], 'none', 1, true),
-  trick('weight', 2, [1, 1], 'none', 2, true),
-  trick('soggy', 1, [0, 0], 'none', 3, true),
-];
-
+/** The numbers of a match of two; check-duel.mjs has weighed them. */
+export interface DuelDef {
+  heart: number;
+  /** Cards each player chooses before the match. */
+  picks: number;
+  /** Whoever begins has this many folds in the first turn. */
+  firstFolds: number;
+  /** Whoever comes second starts with this much guard and with one spare sheet in the hand. */
+  secondGuard: number;
+  secondSpare: boolean;
+  /** From this turn of a player on the paper wears out: 1 heart, then 2, then 3. */
+  wear: number;
+  /** The cards everybody has. */
+  start: string[];
+}
+/** All cards, and the match of two. The platform keeps them (content/table.ts); `lay` puts them on the desk before anything is played. */
+export interface TableDef { cards: CardDef[]; duel: DuelDef }
+export let CARDS: CardDef[] = [];
+export let DUEL: DuelDef;
 const BY_ID: Record<string, CardDef> = {};
-for (const c of CARDS) BY_ID[c.id] = c;
+export function lay(table: TableDef): void {
+  CARDS = table.cards;
+  DUEL = table.duel;
+  for (const c of CARDS) BY_ID[c.id] = c;
+}
+
 export const cardOf = (id: string): CardDef => BY_ID[id];
 
 /** A card in a deck. */
@@ -97,18 +84,19 @@ export interface Move {
 interface Plan { kind: Move['kind']; aim?: number; n: number; eats?: boolean; soak?: number }
 export interface EnemyDef { id: string; tier: 1 | 2 | 3 | 4; hp: number; plans: Plan[] }
 
-export const ENEMIES: EnemyDef[] = [
-  { id: 'drizzle', tier: 1, hp: 32, plans: [{ kind: 'hit', aim: 3, n: 4 }, { kind: 'hit', aim: 1, n: 9 }, { kind: 'soak', n: 1 }] },
-  { id: 'candle', tier: 1, hp: 30, plans: [{ kind: 'hit', aim: 1, n: 9 }, { kind: 'grow', n: 2 }, { kind: 'hit', aim: 2, n: 6 }] },
-  { id: 'ink', tier: 1, hp: 34, plans: [{ kind: 'hit', aim: 2, n: 5 }, { kind: 'shield', n: 7 }, { kind: 'hit', aim: 2, n: 7 }] },
-  { id: 'scissors', tier: 2, hp: 60, plans: [{ kind: 'cut', aim: 1, n: 5 }, { kind: 'hit', aim: 2, n: 8 }, { kind: 'hit', aim: 1, n: 14 }] },
-  { id: 'wind', tier: 2, hp: 56, plans: [{ kind: 'hit', aim: 3, n: 6 }, { kind: 'blow', aim: 1, n: 0 }, { kind: 'hit', aim: 2, n: 9 }] },
-  { id: 'bookworm', tier: 2, hp: 60, plans: [{ kind: 'hit', aim: 1, n: 12, eats: true }, { kind: 'grow', n: 2 }, { kind: 'hit', aim: 2, n: 8, eats: true }] },
-  { id: 'cat', tier: 3, hp: 80, plans: [{ kind: 'hit', aim: 2, n: 8 }, { kind: 'hit', aim: 1, n: 17 }, { kind: 'shield', n: 10 }] },
-  { id: 'kettle', tier: 3, hp: 76, plans: [{ kind: 'hit', aim: 3, n: 6, soak: 1 }, { kind: 'grow', n: 2 }, { kind: 'hit', aim: 1, n: 14 }] },
-  { id: 'shredder', tier: 4, hp: 125, plans: [{ kind: 'hit', aim: 2, n: 9 }, { kind: 'cut', aim: 2, n: 4 }, { kind: 'hit', aim: 3, n: 7 }, { kind: 'shield', n: 14 }, { kind: 'grow', n: 3 }, { kind: 'rest', n: 0 }] },
-];
-export const enemyOf = (id: string): EnemyDef => ENEMIES.filter((e) => e.id === id)[0];
+/** One level: who waits on the road, how strong they are there, and what a won battle counts. The platform keeps them (content/levels.ts). */
+export interface LevelDef {
+  foes: EnemyDef[];
+  /** Added to every blow, by tier. */
+  power: [number, number, number, number];
+  gain: number;
+  road: { stop: Stop; tier: 1 | 2 | 3 | 4 }[];
+  start: string[];
+}
+/** The level that is being played. */
+export let LEVEL: LevelDef;
+export function open(level: LevelDef): void { LEVEL = level; }
+export const enemyOf = (id: string): EnemyDef => LEVEL.foes.filter((e) => e.id === id)[0];
 
 // ───────── One battle ─────────
 
@@ -160,13 +148,12 @@ export class Battle {
   private log: Happening[] = [];
   private step = 0;
 
-  constructor(deck: Card[], enemy: EnemyDef, heart: number, level: number, rnd: () => number) {
+  constructor(deck: Card[], enemy: EnemyDef, heart: number, rnd: () => number) {
     this.enemy = enemy;
     this.rnd = rnd;
     this.heart = heart;
-    this.foe = this.foeMax = Math.round(enemy.hp * (1 + 0.05 * (level - 1)));
-    // From level 3 the later enemies hit harder, from level 4 all of them.
-    this.power = level >= 4 || (level === 3 && enemy.tier >= 3) ? 1 : 0;
+    this.foe = this.foeMax = enemy.hp;
+    this.power = LEVEL.power[enemy.tier - 1];
     this.draw = this.shuffled(deck);
   }
 
@@ -465,13 +452,6 @@ export class Battle {
 
 /** Stops of a run. A desk stop lets the player rest, improve or throw away a card. */
 export type Stop = 'fight' | 'desk';
-export const ROAD: { stop: Stop; tier: 1 | 2 | 3 | 4 }[] = [
-  { stop: 'fight', tier: 1 }, { stop: 'fight', tier: 1 }, { stop: 'desk', tier: 1 },
-  { stop: 'fight', tier: 2 }, { stop: 'fight', tier: 2 }, { stop: 'desk', tier: 2 },
-  { stop: 'fight', tier: 3 }, { stop: 'fight', tier: 3 }, { stop: 'desk', tier: 3 },
-  { stop: 'fight', tier: 4 },
-];
-export const LEVELS = 5;
 export const REST = 16;
 /** Heart regained after every won battle. */
 export const BREATH = 5;
@@ -487,18 +467,17 @@ export interface Run {
   score: number;
 }
 
-const START = ['crane', 'crane', 'crane', 'frog', 'frog', 'plane', 'plane', 'hat', 'hat', 'crease'];
 
 export function newRun(level: number, rnd: () => number): Run {
   const seen: string[] = [];
-  const enemies = ROAD.map((r) => {
+  const enemies = LEVEL.road.map((r) => {
     if (r.stop !== 'fight') return '';
-    const pool = ENEMIES.filter((e) => e.tier === r.tier && seen.indexOf(e.id) < 0);
+    const pool = LEVEL.foes.filter((e) => e.tier === r.tier && seen.indexOf(e.id) < 0);
     const e = pool[Math.floor(rnd() * pool.length)].id;
     seen.push(e);
     return e;
   });
-  return { level: level, at: 0, heart: HEART, deck: START.map((id) => ({ id: id, up: false })), enemies: enemies, offer: null, score: 0 };
+  return { level: level, at: 0, heart: HEART, deck: LEVEL.start.map((id) => ({ id: id, up: false })), enemies: enemies, offer: null, score: 0 };
 }
 
 /** Three different cards to choose from; later fights show rarer and sometimes improved ones. */
@@ -513,6 +492,6 @@ export function offer(run: Run, rnd: () => number): Card[] {
 }
 
 /** Score of a won battle: quicker and healthier is better. */
-export function fightScore(b: Battle, level: number): number {
-  return Math.round((b.foeMax * 2 + b.heart * 3 + Math.max(0, 12 - b.turn) * 10) * (1 + 0.25 * (level - 1)));
+export function fightScore(b: Battle): number {
+  return Math.round((b.foeMax * 2 + b.heart * 3 + Math.max(0, 12 - b.turn) * 10) * LEVEL.gain);
 }

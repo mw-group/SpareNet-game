@@ -6,7 +6,7 @@ import * as FX from './effects';
 import { BLUE, BROWN, clamp, CREAM, easeBack, easeOut, GOLD, GREEN, Group, H, INK, L, mix, PLUM, RED, Stage, W } from './kit';
 import { look } from './look';
 import { battlesDone, CARD_H, CARD_W, deskTop, draw, follow, guards, lookUp, makeCard, moveArt, Panel, road, showHelp, startMusic, stick } from './pieces';
-import { Battle, BREATH, cardOf, costOf, enemyOf, fightScore, FOLDS, HEART, offer, PLACES, ROAD, type Beast, type Card, type Happening, type Run, type Table } from './rules';
+import { Battle, BREATH, cardOf, costOf, enemyOf, fightScore, FOLDS, HEART, LEVEL, offer, PLACES, type Beast, type Card, type Happening, type Run, type Table } from './rules';
 import { hear } from './sounds';
 import { cardName, cardText, ENEMY_WORDS, planText, wrap } from './words';
 
@@ -26,7 +26,7 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
   startMusic(ctx);
   const run = data as Run;
   const enemy = enemyOf(run.enemies[run.at]);
-  const battle = new Battle(run.deck, enemy, run.heart, run.level, () => ctx.random.next());
+  const battle = new Battle(run.deck, enemy, run.heart, () => ctx.random.next());
   const sound = (name: string, volume = 0.95): void => hear(ctx, name, { volume: volume });
   const foeScale = enemy.tier === 4 ? 1.9 : 1.7;
   let table: Table = battle.table();
@@ -507,17 +507,17 @@ export function fightScene(ctx: Ctx, data?: unknown): void {
     for (let i = 0; i < 3; i++) ctx.time.after(0.15 + i * 0.35, () => s.fx.burst(FX.confetti, [-200, 200, 0][i], 330, { layer: L.fly }));
     void s.run(0.5, (k) => { foe.scale = Math.max(0.01, foeScale * (1 - k)); foeDy = -40 * k; });
     s.shout(0, 60, s.say('won'), 84, GOLD, 0.8);
-    run.score += fightScore(battle, run.level);
+    run.score += fightScore(battle);
     run.heart = Math.min(HEART, battle.heart + BREATH);
     ctx.platform.event('battle_end', { level: run.level, battle: number, enemy: enemy.id, won: true, turns: battle.turn });
-    if (run.at < ROAD.length - 1) {
+    if (run.at < LEVEL.road.length - 1) {
       run.offer = offer(run, () => ctx.random.next());
       // Saved at once: closing the page now does not lose the victory.
       ctx.save.set('run', run);
     } else run.at++;
     await wait(1.5);
     await ctx.platform.ads.break();
-    follow(ctx, run);
+    void follow(ctx, run);
   };
 
   const lost = async (): Promise<void> => {
