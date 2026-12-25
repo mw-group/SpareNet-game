@@ -83,6 +83,13 @@ function keepInSafeArea(): void {
 }
 
 /** The share of its volume the music keeps while the game is paused. */
+/**
+ * Tells the page's loading screen (engine/loading, put into every built game) how far the game's files are, 0 to 1.
+ * At 1 the screen fades away. A page without that screen ignores it.
+ */
+function tellLoading(part: number): void {
+  try { (globalThis as { __mwLoading?: (part: number) => void }).__mwLoading?.(part); } catch { /* the loading screen is not the game's business */ }
+}
 const PAUSE_MUSIC = 0.35;
 /** How long a dialog ignores keys after it opens. */
 const DIALOG_WAIT_MS = 300;
@@ -594,6 +601,8 @@ export class Runtime {
   private json: Record<string, unknown> = {};
   /** 0 to 1 while assets load, 1 when the game runs. */
   loaded = 0;
+  /** Frames drawn since the first scene was entered, counted up to two. */
+  private shownFrames = 0;
   /** Statistics of play; see analytics.ts. */
   readonly analytics = new Analytics();
   private pointer = { x: 0, y: 0, down: false, pressed: false, raw: null as Vec2 | null, justDown: false };
@@ -797,6 +806,8 @@ export class Runtime {
     for (const key of first) this.fetch(key, () => {
       left--;
       this.loaded = 1 - left / first.length;
+      // The page's loading screen follows the files; it is taken away once the first scene has been drawn (see update).
+      if (left > 0) tellLoading(this.loaded);
       if (left === 0) begin();
     });
   }
@@ -1614,6 +1625,8 @@ export class Runtime {
     this.dialogKeys();
     this.tellLeave();
     this.analytics.frame(rawDt, this.sceneName, this.loaded, this.paused);
+    // Two frames after the first scene was entered its picture stands: only then does the loading screen go.
+    if (this.loaded === 1 && this.sceneName && this.shownFrames < 2 && ++this.shownFrames === 2) tellLoading(1);
     this.measure();
     this.placeFields();
     this.placeTurnHint();

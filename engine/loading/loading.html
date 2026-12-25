@@ -1,0 +1,36 @@
+  <!-- The loading screen of the platform, the same for every game (engine/loading). It covers the game until its
+       first scene is drawn; the middle engine reports how far the game's files are through window.__mwLoading. -->
+  <style>
+    #mw-loading { position: fixed; inset: 0; z-index: 2147483000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; background: #0b0c10; opacity: 1; transition: opacity .45s ease; }
+    #mw-loading.mw-gone { opacity: 0; pointer-events: none; }
+    #mw-loading img { width: 84px; height: 84px; animation: mw-breathe 2.6s ease-in-out infinite alternate; }
+    #mw-loading .mw-bar { width: min(240px, 56vw); height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+    #mw-loading .mw-bar i { display: block; width: 100%; height: 100%; border-radius: 3px; background: #8b6cff; transform-origin: 0 50%; transform: scaleX(0); transition: transform .35s linear; }
+    @keyframes mw-breathe { from { transform: scale(.96); opacity: .82; } to { transform: scale(1.04); opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { #mw-loading img { animation: none; } }
+  </style>
+  <div id="mw-loading" aria-hidden="true"><img src="loading.webp" alt="" draggable="false"><div class="mw-bar"><i></i></div></div>
+  <script>
+    (function () {
+      var box = document.getElementById('mw-loading'), bar = box.querySelector('i');
+      var files = 0, shown = 0, began = Date.now(), gone = false;
+      // The first third belongs to the engine itself, which arrives before the game can count anything: the bar
+      // creeps through it by time. The rest follows the game's own files. It never moves backwards.
+      function draw() {
+        var creep = 0.3 * (1 - Math.exp(-(Date.now() - began) / 3500));
+        shown = Math.max(shown, files > 0 ? 0.3 + 0.7 * files : creep);
+        bar.style.transform = 'scaleX(' + shown.toFixed(3) + ')';
+      }
+      var timer = setInterval(draw, 120);
+      window.__mwLoading = function (part) {
+        if (gone) return;
+        files = Math.max(files, Math.min(1, Number(part) || 0));
+        draw();
+        if (files < 1) return;
+        gone = true;
+        clearInterval(timer);
+        box.className = 'mw-gone';
+        setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 600);
+      };
+    })();
+  </script>

@@ -17,7 +17,7 @@
 // Needs the Cocos CLI built from source. Point COCOS_CLI at its folder
 // (default: .tools/cocos-cli next to this repo's root files).
 
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -50,20 +50,41 @@ if (!existsSync(cli)) fail(`Cocos CLI not found at ${cli}. Run "node tools/setup
 
 // On Linux the Cocos shader compiler needs a display; use a virtual one when none exists.
 const needXvfb = process.platform === 'linux' && !process.env.DISPLAY;
-function cocos(cliArgs, label) {
+/**
+ * For a program that runs this tool and shows a person how far it is (MW_PROGRESS=1): lines "progress <0-100> <stage>".
+ * The stages: check, bundles, scripts, assets, settings, files, pictures, done.
+ */
+let told = '';
+const tellProgress = process.env.MW_PROGRESS !== '1' ? () => {} : (percent, stage) => {
+  const line = `progress ${Math.round(percent)} ${stage}`;
+  if (line !== told) console.log(told = line);
+};
+
+/** Runs the Cocos tool to its end. `onLine` gets every line it prints, while it runs. */
+async function cocos(cliArgs, label, onLine) {
   const cmd = needXvfb ? 'xvfb-run' : process.execPath;
   const full = [...(needXvfb ? ['-a', process.execPath] : []), cli, '--no-interactive', ...cliArgs];
   const started = Date.now();
-  const r = spawnSync(cmd, full, { cwd: cliDir, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
-  const log = (r.stdout ?? '') + (r.stderr ?? '');
+  let log = '', open = '';
+  const child = spawn(cmd, full, { cwd: cliDir });
+  const take = (text) => {
+    log += text;
+    if (!onLine) return;
+    const lines = (open + text).split(/\r?\n|\r/);
+    open = lines.pop();
+    for (const line of lines) onLine(line);
+  };
+  child.stdout.setEncoding('utf8').on('data', take);
+  child.stderr.setEncoding('utf8').on('data', take);
+  const status = await new Promise((done) => { child.on('error', done); child.on('close', done); });
   mkdirSync(work, { recursive: true });
   writeFileSync(join(work, label + '.log'), log);
-  if (r.error) fail(`${label}: ${r.error.message}`);
+  if (status instanceof Error) fail(`${label}: ${status.message}`);
   // The Cocos tools hold parts built for one Node version; another Node cannot load them.
-  if (r.status !== 0 && /compiled against a different Node\.js version|NODE_MODULE_VERSION/.test(log)) {
+  if (status !== 0 && /compiled against a different Node\.js version|NODE_MODULE_VERSION/.test(log)) {
     fail(`${label}: the Cocos tools were installed with another Node version than this one (${process.version}). Run the build with the Node that ran tools/setup-cocos.mjs (for example "nvm use 24"), or run the setup again with this Node.`);
   }
-  if (r.status !== 0) fail(`${label} failed (exit ${r.status}). Log: ${join(work, label + '.log')}`);
+  if (status !== 0) fail(`${label} failed (exit ${status}). Log: ${join(work, label + '.log')}`);
   return Date.now() - started;
 }
 
@@ -71,7 +92,7 @@ function cocos(cliArgs, label) {
 const project = join(work, 'project');
 if (!existsSync(join(project, 'package.json'))) {
   mkdirSync(work, { recursive: true });
-  cocos(['create', '--project', project, '--type', '2d'], 'create');
+  await cocos(['create', '--project', project, '--type', '2d'], 'create');
 }
 
 // The files of the game. Collected first, because what the game imports decides what is built in.
@@ -94,6 +115,7 @@ try {
   const { turn } = await import('../games/subgame/art-tool/heavy.mjs');
   await turn('build ' + name);
 } catch (e) { if (e?.code !== 'ERR_MODULE_NOT_FOUND') throw e; }
+tellProgress(2, 'check');
 // Type check before anything is built. MW_SKIP_CHECK=1 leaves it out; such a build is marked as unchecked.
 const checked = process.env.MW_SKIP_CHECK !== '1';
 if (checked) {
@@ -226,7 +248,13 @@ for (const file of readdirSync(join(root, 'engine', 'effects'))) {
 // 12 MB bigger to download and handed out the engine's source with it.
 const config = join(work, 'build-config.json');
 writeFileSync(config, JSON.stringify({ useSplashScreen: false, sourceMaps: false }, null, 2) + '\n');
-const ms = cocos(['build', '--project', project, '--platform', 'web-mobile', '--build-config', config], 'build');
+// The Cocos tool prints how far it is ("38% - Build Assets start"); that becomes this tool's own progress, between
+// the type check before it and the picture work after it. Its tasks stand at fixed places of its own count.
+const stageAt = (percent) => (percent < 28 ? 'bundles' : percent < 38 ? 'scripts' : percent < 48 ? 'assets' : percent < 70 ? 'settings' : 'files');
+const ms = await cocos(['build', '--project', project, '--platform', 'web-mobile', '--build-config', config], 'build', (line) => {
+  const m = /\]\s*(\d+)% - /.exec(line);
+  if (m) tellProgress(8 + Number(m[1]) * 0.84, stageAt(Number(m[1])));
+});
 const built = join(project, 'build', 'web-mobile');
 if (!existsSync(join(built, 'index.html'))) fail('build finished but produced no index.html');
 // The game's frame is not tied to the window: the engine sizes it itself, to the part of the screen that a phone's
@@ -240,8 +268,16 @@ writeFileSync(builtSettingsFile, JSON.stringify(builtSettings));
 const next = out + '.next', old = out + '.old';
 rmSync(next, { recursive: true, force: true });
 cpSync(built, next, { recursive: true });
+// The loading screen every game shows until its first scene is drawn: one look for the whole platform (engine/loading).
+{
+  const page = join(next, 'index.html'), html = readFileSync(page, 'utf8');
+  if (!html.includes('<body>')) fail('build finished but its index.html has no <body> to put the loading screen into');
+  writeFileSync(page, html.replace('<body>', '<body>\n' + readFileSync(join(root, 'engine', 'loading', 'loading.html'), 'utf8')));
+  cpSync(join(root, 'engine', 'loading', 'mark.webp'), join(next, 'loading.webp'));
+}
 // Pictures leave the build as large PNG files; in dist they become much smaller WebP files that look the same.
 // MW_KEEP_PNG=1 switches that off. If the picture library is missing, the build still stands, with its PNG files.
+tellProgress(94, 'pictures');
 if (process.env.MW_KEEP_PNG !== '1') {
   try {
     const { shrink } = await import('./shrink.mjs');
@@ -273,4 +309,5 @@ if (existsSync(out)) renameSync(out, old);
 renameSync(next, out);
 rmSync(old, { recursive: true, force: true });
 if (engine.dirty) console.warn(`build: WARNING, the engine has changes that are not committed; this build is listed by "node tools/stale.mjs" until it is built again from a committed engine`);
+tellProgress(100, 'done');
 console.log(`build: ${name} → ${out} (${(ms / 1000).toFixed(1)} s)`);
