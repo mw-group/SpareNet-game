@@ -1,0 +1,92 @@
+{
+ "en": {
+  "goal": "Drift home on a piece of ice in forty days. It melts all day; at night you pour water and it grows back.",
+  "steps": [
+   "Morning: every stone is an hour of work. Put them on fishing, driftwood and water.",
+   "Evening: one bucket makes a cell thicker, four buckets beside the ice make a new cell.",
+   "Move the fire often; the cell under it melts. Things stand only on cells of 20 cm or more.",
+   "Wood burns every night and also makes five tools. Pick the first one yourself.",
+   "Five days are one sea. If the ice gets too small or home too cold, that sea starts again with thicker ice."
+  ],
+  "controls": [
+   {
+    "input": "Touch or mouse",
+    "does": "Drag stones or tap a job, minus takes one back; tap ice to pour, tap again to undo; drag the fire and furniture"
+   },
+   {
+    "input": "Keyboard",
+    "does": "Arrows choose, Enter or Space pours, G lifts and puts down, F fire, T tools, H furnish, N goes on, V faster, Esc stops"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick chooses, A or X pours, LB lifts, RB fire, RT tools, LT furnish, Y goes on, B stops"
+   }
+  ],
+  "tips": [
+   "Whatever touches the sea melts first.",
+   "Beds next to the fire save wood.",
+   "The mark with a wave tells which cells won't last another day.",
+   "Driftwood gets rare in the south. Save some."
+  ]
+ },
+ "ja": {
+  "goal": "氷にのって四十日、岸まで流れる。昼はとけて、夜に水をまくとまたふえる。",
+  "steps": [
+   "朝：石ひとつが一時間。つり、流木、水くみに分ける。",
+   "夕方：一杯の水でマスが厚くなり、氷のとなりに四杯で新しい一マス。",
+   "火の下はとけるので、よく動かす。ものは20センチ以上のマスにだけ置ける。",
+   "木は毎晩もえて、五つの道具にもなる。どれからかは自由。",
+   "五日でひとつの海。氷がへりすぎたり冷えきったら、少し厚い氷でその海の初めから。"
+  ],
+  "controls": [
+   {
+    "input": "タッチ・マウス",
+    "does": "石を引っぱるか、やることをタップ。−で取りもどす。氷をタップで水、もう一度でもどす。火や家具は引っぱって動かす"
+   },
+   {
+    "input": "キーボード",
+    "does": "矢印でえらぶ、Enter・スペースで水、Gで持つ・置く、Fで火、Tで道具、Hで置きもの、Nで進む、Vで早送り、Escで休む"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックでえらぶ、A・Xで水、LBで持つ、RBで火、RTで道具、LTで置きもの、Yで進む、Bで休む"
+   }
+  ],
+  "tips": [
+   "海にさわるところから、とける。",
+   "寝床のとなりに火があると、木がもつ。",
+   "波のしるしのマスは、つぎの日の夕方までもたない。",
+   "南へ行くほど流木がへる。ためておこう。"
+  ]
+ },
+ "zh": {
+  "goal": "坐在一块冰上漂四十天，漂到岸。冰白天化，晚上泼水又长回来。",
+  "steps": [
+   "早上：一颗石子是一个钟头，分给钓鱼、漂木、提水。",
+   "傍晚：一桶水垫厚一格，挨着冰泼四桶就冻出新的一格。",
+   "火塘底下化得快，常常挪。东西只能放在 20 厘米以上的冰上。",
+   "木头每晚要烧，也能做五样工具，先做哪样自己定。",
+   "五天是一片海。冰太少或家里太冷，就从这片海的第一天再来，冰会厚一点。"
+  ],
+  "controls": [
+   {
+    "input": "触屏、鼠标",
+    "does": "拖石子，或者点一件事放一颗，点减号拿回来；点冰泼水，再点收回；火塘和家具按住拖"
+   },
+   {
+    "input": "键盘",
+    "does": "方向键选，回车或空格泼水，G 拿起放下，F 换火，T 做工具，H 摆东西，N 往下走，V 快进，Esc 停一停"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆选，A 或 X 泼水，LB 拿起放下，RB 换火，RT 做工具，LT 摆东西，Y 往下走，B 停一停"
+   }
+  ],
+  "tips": [
+   "挨着海的那圈化得最快。",
+   "床挨着火塘，木头省一点。",
+   "有波浪记号的格子，撑不过明天傍晚。",
+   "越往南漂木越少，先存一些。"
+  ]
+ }
+}
