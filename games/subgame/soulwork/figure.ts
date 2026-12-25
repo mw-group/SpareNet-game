@@ -37,7 +37,7 @@ export class Figure {
   private face = 0; private y = 0; private lift = 0; private sink = 0; private nod = 0; private nodTo = 0; private last = ''; private lastT = 0; private calm = 9; private once = ''; private onceT = 0;
   private tool: Record<string, Thing | null> = { right: null, left: null }; private held: Record<string, string> = { right: '-', left: '-' };
 
-  private shape: Shape; private phase = -1;
+  private shape: Shape; private phase = -1; private woke = true;
 
   constructor(stage: Stage3D, sort: string, shape: Shape, tall: number) {
     const { model, parts } = shape; this.shape = shape; this.stage = stage; this.sort = sort; this.size = shape.tall ? tall / shape.tall : 1; this.parts = new Set(parts);
@@ -46,7 +46,7 @@ export class Figure {
   }
   set visible(v: boolean) { if (this.root.visible !== v) { this.root.visible = v; this.shadow.visible = v; } }
   get visible(): boolean { return this.root.visible; }
-  wear(b: Body): void { this.body = b; this.face = b.face; this.y = b.y; this.lift = b.lift; this.sink = 0; this.last = ''; this.once = ''; this.nod = 0; this.phase = -1; }
+  wear(b: Body): void { this.body = b; this.face = b.face; this.y = b.y; this.lift = b.lift; this.sink = 0; this.last = ''; this.once = ''; this.nod = 0; this.phase = -1; this.woke = false; }
   nudge(to: number, by: number): void { this.nod = by; this.nodTo = to; }
   /** A clip that is seen through once as long as it does nothing else: coming down from a height. */
   show(clip: string): void { this.once = this.clip(clip); this.onceT = 0; }
@@ -106,6 +106,8 @@ export class Figure {
     if (v <= 0.3) return { name: own('idle'), speed: 1 };
     const walk = own(s?.walk ?? 'walk'); return { name: walk, speed: v / (q.pace[walk] ?? 1.6) };
   }
+  /** One that floats lies on the ground in these, and its clips are made so. */
+  private lies(b: Body): boolean { return b.stance === 'dead' || b.stance === 'open' || (b.stance === 'down' && b.move !== 'rise') || (b.stance === 'act' && b.move === 'drop' && b.t > 1.55); }
   /** The moment of the clip that belongs to second t of the rules: hit to hit, miss to miss, the rest drawn out if the move is longer. */
   private along(move: string, t: number, cut: Cut | null): number {
     if (move === 'toss') return t < 0.3 ? t / 0.3 * 0.4 : t + 0.1;
@@ -121,18 +123,20 @@ export class Figure {
     if (b.stance === 'idle' && !b.target) this.calm += dt; else this.calm = 0;
     if (go) {
       const face = rolls && v > 0.5 && b.move !== 'backstep' ? Math.atan2(b.vx, b.vz) * DEG : b.face;
-      this.face += way(this.face, face) * (rolls ? 1 : 1 - Math.exp(-22 * dt)); this.lift += (b.lift - this.lift) * (1 - Math.exp(-5 * dt));
+      this.face += way(this.face, face) * (rolls ? 1 : 1 - Math.exp(-22 * dt)); this.lift += ((this.shape.foe && this.lies(b) ? 0 : b.lift) - this.lift) * (1 - Math.exp(-5 * dt));
       const dy = b.y - this.y; this.y += b.way !== 'ground' || Math.abs(dy) > 0.8 ? dy : dy * (1 - Math.exp(-18 * dt));
     }
     let w = this.shape.foe ? this.beast(b, mood, v) : this.which(b, cut, busy, v);
-    if (this.once && (b.stance !== 'idle' || b.way !== 'ground' || v > 1 || (this.onceT += dt) > 0.65)) this.once = '';
+    if (this.once && (b.stance !== 'idle' || b.way !== 'ground' || v > 1 || (this.onceT += dt) > (this.shape.foe ? 0.9 : 0.65))) this.once = '';
+    // Whom it sees it turns up its head to, unless it strikes at once.
+    if (this.shape.foe) { if (mood.awake && !this.woke && this.man.clips.includes('notice') && b.stance === 'idle') { this.once = 'notice'; this.onceT = 0; } this.woke = mood.awake; }
     if (this.once) w = { name: this.once, at: this.onceT };
     const clip = this.shape.foe ? w.name : this.clip(w.name), timed = w.at !== undefined, anew = timed && (w.name !== this.last || (w.at as number) < this.lastT - 0.05);
     this.man.play(clip, { loop: !timed, fade: timed ? (b.stance === 'act' && !rolls ? 0.09 : 0.05) : 0.16, restart: anew, flow: !timed });
     this.man.speed = timed || !go ? 0 : Math.max(0.4, Math.min(1.7, w.speed ?? 1));
     if (this.plate) { const to = BEARING[clip] ?? BENT, k = 1 - Math.exp(-14 * dt); this.bears = this.bears.map((q, i) => q + (to[i] - q) * k); this.bear(); }
     if (timed) this.man.time = w.at as number; this.last = w.name; this.lastT = w.at ?? 0;
-    if (b.stance === 'dead' && b.sort !== 'hero' && b.t > 2.6) this.sink = Math.min(1, this.sink + dt * 0.5);
+    if (b.stance === 'dead' && b.sort !== 'hero' && b.t > (this.shape.foe?.die ?? 2.6)) this.sink = Math.min(1, this.sink + dt * 0.5);
     const r = this.root; r.x = b.x; r.z = b.z; r.y = this.y + this.lift - this.sink * 1.2 * this.size; r.ry = this.face;
     this.nod *= Math.exp(-14 * dt); const push = (this.nodTo - this.face) / DEG; r.rx = this.nod * Math.cos(push); r.rz = -this.nod * Math.sin(push);
     const mv = cut as (Cut & { aloft?: readonly [number, number] }) | null;

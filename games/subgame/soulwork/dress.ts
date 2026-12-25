@@ -9,8 +9,6 @@ import { DEG, type Area, type Floor, type Wall } from './types';
 export interface Kit {
   /** Names in assets.models. A part that is not made yet is left out, and its blocks stay. */
   road?: string; steps?: string; pier?: string; pillar?: string;
-  /** What closes the corner of two high walls above the pier, a storey each. */
-  corner?: string;
   /** Looks of floors that the road stands for. */
   roads: string[];
   /** The walls by their look: storeys of 4 m that take turns, the uppermost with its cap, `high` metres; `front`: it has no back, and its face lies so far before its middle line; `deep` else its thickness. `tall`: may be stretched so far upwards. */
@@ -69,11 +67,16 @@ export function dress(a: Area, kit: Kit): Dressed {
     }
   }
 
-  // Where a wall ends there is a pier, one for all walls that meet there. It is one storey high; only a corner goes on above it.
-  const piers = new Map<string, { x: number; z: number; y0: number; y1: number; turn: number; t: number; bend: boolean }>();
+  // Where a wall ends there is a pier, one for all walls that meet there.
+  const piers = new Map<string, { x: number; z: number; y0: number; y1: number; turn: number; t: number }>();
   const pier = (x: number, z: number, w: Wall, turn: number): void => {
     const k = `${Math.round(x * 2)},${Math.round(z * 2)}`, p = piers.get(k);
-    if (p) { p.y0 = Math.min(p.y0, w.y0); p.y1 = Math.max(p.y1, w.y1); p.t = Math.max(p.t, w.t); p.bend ||= Math.abs(Math.sin((p.turn - turn) / DEG)) > 0.2; } else piers.set(k, { x, z, y0: w.y0, y1: w.y1, turn, t: w.t, bend: false });
+    if (p) { p.y0 = Math.min(p.y0, w.y0); p.y1 = Math.max(p.y1, w.y1); p.t = Math.max(p.t, w.t); } else piers.set(k, { x, z, y0: w.y0, y1: w.y1, turn, t: w.t });
+  };
+  /** Whether a roof or a floor lies on it: then its upper edge has to be straight. */
+  const roofed = (w: Wall): boolean => {
+    const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], l = Math.hypot(dx, dz) || 1;
+    return [-1, 0, 1].some((q) => { const x = (w.a[0] + w.b[0]) / 2 - dz / l * (w.t / 2 + 0.5) * q, z = (w.a[1] + w.b[1]) / 2 + dx / l * (w.t / 2 + 0.5) * q; return a.floors.some((f) => over(f, x, z) && f.p.every((c) => c[2] > w.y1 - 0.8 && c[2] < w.y1 + 1.6)); });
   };
   /** Low walls have no piers: where one meets another round a corner, both go on a little, so that no gap is left between them. */
   const round = (w: Wall): [number, number] => {
@@ -91,25 +94,31 @@ export function dress(a: Area, kit: Kit): Dressed {
   };
   for (const w of a.walls) {
     const s = kit.walls[w.look], [e0, e1] = w.look === 'low' ? round(w) : [0, 0], l0 = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) || 1, ux = (w.b[0] - w.a[0]) / l0, uz = (w.b[1] - w.a[1]) / l0, ax = w.a[0] - ux * e0, az = w.a[1] - uz * e0, long = l0 + e0 + e1, dx = ux * long, dz = uz * long, all = w.y1 - w.y0; if (!s || w.door || !made(s.top) || !s.mid.every(made) || !inside((w.a[0] + w.b[0]) / 2, (w.a[1] + w.b[1]) / 2)) continue;
-    // From below: whole storeys, and the uppermost with its cap, which may be lower.
-    const n = times(long, 4), m = Math.max(0, Math.round((all - s.high) / 4)), k = all / (m * 4 + s.high); if (!n || k < LEAST || k > (s.tall ?? MOST)) continue; const turn = Math.atan2(-dz, dx) * DEG, wide = long / n;
-    // What has only a front looks to the lower side; standing free or over the abyss, where it is seen from anywhere, it gets one each way.
-    let ways = [0]; const nx = -dz / long, nz = dx / long; if (s.front) { const p = beside(w, 1), q = beside(w, -1), d = p - q; ways = Math.abs(d) < 1 || Math.max(p, q) <= 0 ? [0, 180] : [d > 0 ? 0 : 180]; }
-    for (let i = 0; i < n; i++) for (let q = 0; q <= m; q++) for (const f of ways) {
+    const n = times(long, 4); if (!n) continue; const turn = Math.atan2(-dz, dx) * DEG, wide = long / n;
+    // What has only a front looks to where there is ground at its foot; standing free or over the abyss, where it is seen from anywhere, it gets one each way.
+    let ways = [0], cap = s.mid.length === 0 || !roofed(w); const nx = -dz / long, nz = dx / long;
+    if (s.front) { const p = beside(w, 1), q = beside(w, -1), d = p - q; ways = Math.abs(d) < 1 || Math.max(p, q) <= 0 ? [0, 180] : [d > 0 ? 0 : 180]; if (Math.min(p, q) < 0) cap = false; }
+    // From below: whole storeys with a straight upper edge, and the cap, which keeps its height, only where the sky is above it.
+    const rest = all - s.high, alone = !s.mid.length || rest < 4 * LEAST; let m = 0, k = 1, ck = 1;
+    if (cap && alone) ck = all / s.high; else { const h = cap ? rest : all; m = Math.max(1, Math.round(h / 4)); k = h / m / 4; }
+    if (k < 0.3 || k > MOST || ck < LEAST || ck > (s.tall ?? MOST)) continue;
+    for (let i = 0; i < n; i++) for (let q = 0; q < m + (cap ? 1 : 0); q++) for (const f of ways) {
       const u = (i + 0.5) / n, name = q === m ? s.top : s.mid[(i + q) % s.mid.length], out = s.front ? (w.t / 2 - s.front) * (f ? -1 : 1) : 0;
       // Far down nobody sees more than the simple form.
-      put(m - q > 3 ? plain(name) : name, ax + dx * u + nx * out, w.y0 + q * 4 * k, az + dz * u + nz * out, turn + (s.front ? f : ((i + q) % 2) * 180), [wide / 4, k, s.front ? 1 : Math.max(0.8, w.t / s.deep)]);
+      put(m - q > 3 ? plain(name) : name, ax + dx * u + nx * out, w.y0 + q * 4 * k, az + dz * u + nz * out, turn + (s.front ? f : ((i + q) % 2) * 180), [wide / 4, q === m ? ck : k, s.front ? 1 : Math.max(0.8, w.t / s.deep)]);
     }
-    if (s.pier) for (const i of [0, 1]) pier(ax + dx * i, az + dz * i, w, turn);
+    // Two faces back to back are open at their ends: a pier closes them there.
+    const open = ways.length > 1; if (s.pier || open) for (const i of [0, 1]) pier(ax + dx * i, az + dz * i, open ? { ...w, y1: w.y1 - (cap ? 0.9 : 0.1), t: w.t * 0.7 } : w, turn);
     out.gone.add(w);
   }
   if (made(kit.pillar)) for (const w of a.walls) {
     const long = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]); if (w.look !== 'pillar' || Math.abs(long - w.t) > 0.3) continue; const m = Math.max(1, Math.round((w.y1 - w.y0) / 4)), k = (w.y1 - w.y0) / m;
     for (let q = 0; q < m; q++) put(kit.pillar, (w.a[0] + w.b[0]) / 2, w.y0 + q * k, (w.a[1] + w.b[1]) / 2, 0, [w.t / 0.9, k / 4, w.t / 0.9]); out.gone.add(w);
   }
-  if (kit.pier) for (const p of piers.values()) {
-    const high = p.y1 - p.y0 + 0.4, m = Math.max(1, Math.round(high / 4.4)), wide = Math.max(1, p.t / 0.6), up = made(kit.corner) ? kit.corner : plain(kit.pier);
-    for (let k = 0; k < (p.bend && made(kit.corner) ? m : 1); k++) { const w = wide * (1 + 0.05 * (m - 1 - k)); put(k ? up : kit.pier, p.x, p.y0 + k * high / m, p.z, p.turn + (k % 2) * 180, [w, high / m / 4.4, w]); }
+  // A little higher and thicker than its walls, so that no two faces lie in one plane.
+  if (made(kit.pier)) for (const p of piers.values()) {
+    const high = p.y1 - p.y0 + 0.05, m = Math.max(1, Math.round(high / 4)), wide = Math.max(1, p.t / 0.6);
+    for (let k = 0; k < m; k++) put(m - k > 3 ? plain(kit.pier) : kit.pier, p.x, p.y0 + k * high / m, p.z, p.turn + (k % 2) * 180, [wide, high / m / 4, wide]);
   }
   // Heaps of crates: as many as fit side by side, behind and on each other.
   if (made(kit.crates)) for (const w of a.walls) {

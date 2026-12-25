@@ -25,9 +25,11 @@ const CELL = 20;
 /** The same for the painted parts, which are light. */
 const WIDE = 32;
 /** Painted blocks that are darker than their picture. */
-const SHADE: Record<string, string> = { roof: '#8a867f', crate: '#c9c4ba', low: '#d8d4cb', counter: '#b5afa4', rail: '#a09a90' };
+const SHADE: Record<string, string> = { roof: '#8a867f', crate: '#e4e0d8', low: '#d8d4cb', counter: '#b5afa4', rail: '#dedad2' };
 /** From here on a cell of the land shows its simple forms. */
 const PLAIN = 32;
+/** How thick the boards of a wooden floor are. */
+const BOARD = 0.1;
 
 const hue = (table: Record<string, string>, look: string, other: string): string => table[look] ?? table[look.split('-')[0]] ?? other;
 type V = [number, number, number];
@@ -94,7 +96,12 @@ export class Scene {
       let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(p);
     };
     for (const f of a.floors) if (f.bears !== undefined) { const name = `f-${a.id}-${this.boards.length}`; const pic = kit ? GROUND[f.look] : undefined; s.model(name, [pic ? { ...slab(f), color: '#ffffff' } : slab(f)], pic ? { image: pic, tile: TILE } : {}); this.boards.push({ it: s.add(name), floor: f }); }
-    for (const f of a.floors) if (f.bears === undefined) { const p = slab(low?.lower.has(f) ? { ...f, p: f.p.map(([x, z, y]): [number, number, number] => [x, z, y - low.lower.get(f)!]) } : f) as Part & { at: V }; put(p.at[0], p.at[2], p, f.look); }
+    for (const f0 of a.floors) if (f0.bears === undefined) {
+      const f: Floor = low?.lower.has(f0) ? { ...f0, p: f0.p.map(([x, z, y]): [number, number, number] => [x, z, y - low.lower.get(f0)!]) } : f0, thick = f.thick ?? 0.4, bed = kit && f.look === 'wood' && thick >= 0.3;
+      const lay = (q: Floor): void => { const p = slab(q) as Part & { at: V }; put(p.at[0], p.at[2], p, q.look); };
+      // Boards lie on a bed of stone: one dark block of wood would be heavier in the picture than the people on it.
+      if (bed) { lay({ ...f, thick: BOARD }); lay({ ...f, look: 'rock', thick: thick - BOARD, p: f.p.map(([x, z, y]): [number, number, number] => [x, z, y - BOARD]) }); } else lay(f);
+    }
     for (const q of a.walls) if (!q.door && q.look !== 'unseen' && !low?.gone.has(q)) put((q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2, upright(q), q.look);
     for (const l of a.links) if (l.kind === 'ladder') {
       const high = l.high[1] - l.low[1], c = Math.cos(l.yaw / DEG), n = Math.sin(l.yaw / DEG), at = (u: number, y: number): V => [l.low[0] + c * u + n * 0.34, l.low[1] + y, l.low[2] - n * u + c * 0.34];
