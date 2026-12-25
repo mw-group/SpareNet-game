@@ -1,0 +1,128 @@
+{
+ "en": {
+  "goal": "Ants and ladybirds share a picnic cloth of six by six squares. In your turn put one friend down, or fold the cloth. Who has more crumbs on the cloth in the end wins.",
+  "steps": [
+   "Each side has eight friends carrying 1, 1, 2, 2, 3, 3, 4 and 5 crumbs.",
+   "When both sides have put down two, the cloth may be folded along any line, three times each. The smaller side turns onto the larger.",
+   "Friends who land in one square meet: your own add up; against the others the one with more takes everything; with the same number all is spilt.",
+   "It ends when all folds are used, or the cloth has four squares left. Crumbs still in the tray do not count."
+  ],
+  "controls": [
+   {
+    "input": "Drag a friend, or tap it and a square",
+    "does": "Put it down"
+   },
+   {
+    "input": "Pull an edge of the cloth, or tap the edge",
+    "does": "Fold; tap the same edge again for the next line"
+   },
+   {
+    "input": "Arrows and Space, Q and E",
+    "does": "Move, put down, choose a friend"
+   },
+   {
+    "input": "F and an arrow, then let F go",
+    "does": "Fold"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick and A put, Y chooses, X and the stick fold, B cancels"
+   },
+   {
+    "input": "Esc or P",
+    "does": "Pause; the game is kept as it lies"
+   }
+  ],
+  "tips": [
+   "While you pull, the discs show who would be left. Nothing counts until you let go beyond the line.",
+   "The five crumbs belong on the cloth early: folds may run out.",
+   "Sugar buys friends with a knack. Losing pays a little too.",
+   "After a game you can try the fold that mattered most in another way.",
+   "Win once on a cloth to open the next; every player leaves you a handkerchief for the back of your cloth."
+  ]
+ },
+ "ja": {
+  "goal": "ありとてんとうむしが、6×6マスの布でパンくずをとり合います。番が来たら、なかまを一ぴき置くか、布をたたむか。さいごに布の上のパンくずが多いほうの勝ち。",
+  "steps": [
+   "どちらも八ひき。せなかのパンくずは1、1、2、2、3、3、4、5。",
+   "ふたりずつ置いたら、どの線でもたためます。ひとり三回。小さいほうが、大きいほうにかぶさります。",
+   "同じマスに来たら、なかまどうしは足し算。相手となら多いほうがぜんぶもらい、同じ数ならどちらもこぼれます。",
+   "折りをぜんぶ使うか、布が四マスになったら、おしまい。お皿に残った分は数えません。"
+  ],
+  "controls": [
+   {
+    "input": "なかまをドラッグ、またはなかまとマスをタップ",
+    "does": "置く"
+   },
+   {
+    "input": "布のはしを引く、またはタップ",
+    "does": "たたむ。同じはしをもう一度タップで、つぎの線"
+   },
+   {
+    "input": "矢印とスペース、QとE",
+    "does": "動く、置く、なかまをえらぶ"
+   },
+   {
+    "input": "F＋矢印、Fをはなす",
+    "does": "たたむ"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックとAで置く、Yでえらぶ、X＋スティックでたたむ、Bでやめる"
+   },
+   {
+    "input": "Esc／P",
+    "does": "休む。布はそのまま残る"
+   }
+  ],
+  "tips": [
+   "引いているあいだ、丸い札がだれが残るかを教えます。線をこえてはなすまでは、決まりません。",
+   "5つぶは早めに布へ。折りは、きゅうに終わります。",
+   "砂糖で、くせのあるなかまを。負けても、少しもらえます。",
+   "終わったら、分かれ目の折りを、べつの折りかたでためせます。",
+   "一度勝つと、つぎの布へ。勝った相手はハンカチをくれます。布のうらに使えます。"
+  ]
+ },
+ "zh": {
+  "goal": "蚂蚁和瓢虫在一块 6×6 的野餐布上抢面包屑。轮到你时放一个伙伴，或者把布折一次。最后布上谁的面包屑多谁赢。",
+  "steps": [
+   "两边各有八个伙伴，背着 1、1、2、2、3、3、4、5 粒。",
+   "两边都放下两个以后，可以沿任何一条线折，每人三次，小的那边盖到大的那边。",
+   "落到同一格就碰头：自己人加起来，碰上对面的，多的全拿走，一样多就都撒光。",
+   "折用完了，或者布只剩四格，就结束。盘子里没放的不算。"
+  ],
+  "controls": [
+   {
+    "input": "拖伙伴，或先点伙伴再点格子",
+    "does": "放下"
+   },
+   {
+    "input": "拉布边，或点布边",
+    "does": "折；再点同一边换下一条线"
+   },
+   {
+    "input": "方向键和空格，Q 和 E",
+    "does": "移动、放下、换伙伴"
+   },
+   {
+    "input": "按住 F 加方向键，松开 F",
+    "does": "折"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆和 A 放，Y 换伙伴，X 加摇杆折，B 取消"
+   },
+   {
+    "input": "Esc 或 P",
+    "does": "暂停，布原样留着"
+   }
+  ],
+  "tips": [
+   "拉着的时候，圆牌写着谁会剩下几粒。没拉过线就松手，不算。",
+   "5 粒的早点放上去，折说完就完。",
+   "糖粒可以请来有特点的伙伴，输了也给一点。",
+   "下完以后，可以把差得最多的那一折换个折法看看。",
+   "每块布赢一次就开下一块；赢过的对手会送一块手帕，可以当布的背面。"
+  ]
+ }
+}

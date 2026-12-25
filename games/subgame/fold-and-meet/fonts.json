@@ -1,0 +1,7 @@
+{
+ "num": { "from": "rocknroll", "to": "fonts/num.ttf", "extra": "+-−→×=/.?0123456789" },
+ "title": { "from": "yujiboku", "to": "fonts/title.ttf" },
+ "title-zh": { "from": "mashanzheng", "to": "fonts/title-zh.ttf" },
+ "text": { "from": "kaiseitokumin", "to": "fonts/text.ttf" },
+ "text-zh": { "from": "notoserifsc", "to": "fonts/text-zh.ttf", "weight": 700 }
+}

@@ -1,0 +1,17 @@
+// node make-sounds.mjs : computes every sound of Fold and Meet into assets/sfx.
+import { TAU, after, bell, chord, exp, hz, low, min, pluck, rnd, sin, sounds, wood } from './synth.mjs';
+const { save, round } = sounds(new URL('./assets/sfx/', import.meta.url));
+save('tap', 0.1, (t) => wood(980, t, 60), 0.3);
+{ const n = low(0.3); save('put', 0.22, (t) => wood(330, t, 30) + 0.5 * n() * exp(-t * 60), 0.42); }
+// Paper: grains of soft noise, thicker in the middle.
+const paper = (d, k, f) => { const n = low(f), g = Array.from({ length: Math.floor(d * 160) }, () => [((rnd() + 1) / 2) * d, 0.3 + (rnd() + 1) * 0.5]); let i = 0; return (t) => { const e = sin((Math.PI * t) / d); let a = 0.25; for (i = 0; i < g.length; i++) { const q = t - g[i][0]; if (q > 0 && q < 0.012) a += g[i][1] * exp(-q * 300); } return n() * a * e * k; }; };
+save('paper', 0.42, paper(0.42, 1, 0.75), 0.34); { const a = paper(0.5, 1, 0.7), b = low(0.2); save('fold', 0.62, (t) => (t < 0.5 ? a(t) : 0) + (t > 0.3 ? 2 * b() * exp(-(t - 0.3) * 30) + 0.6 * wood(170, t - 0.3, 24) : 0), 0.5); }
+const chirp = (f0, f1, d) => (t) => (t > d ? 0 : sin(TAU * (f0 * t + ((f1 - f0) * t * t) / (2 * d))) * sin((Math.PI * t) / d) * (1 + 0.3 * sin(TAU * 34 * t)));
+save('hug', 0.5, after([0, chirp(620, 760, 0.14)], [0.17, chirp(560, 820, 0.18)]), 0.3); save('eat', 0.55, after([0, chirp(420, 700, 0.12)], [0.13, chirp(520, 880, 0.12)], [0.27, (t) => bell(hz(19), t, 9)]), 0.34);
+{ const g = Array.from({ length: 16 }, () => [(rnd() + 1) * 0.22, 1200 + (rnd() + 1) * 900]); save('spill', 0.7, (t) => g.reduce((s, [a, f]) => s + (t < a ? 0 : wood(f, t - a, 70)), 0) * 0.5 + (t < 0.24 ? chirp(560, 300, 0.24)(t) : 0), 0.36); }
+save('soft', 0.4, after([0, (t) => wood(hz(2), t, 14)], [0.12, (t) => wood(hz(-1), t, 12)]), 0.36); save('coin', 0.5, after([0, (t) => bell(hz(19), t, 10)], [0.08, (t) => bell(hz(24), t, 8)]), 0.3);
+save('won', 1.8, after([0, chord([0, 5, 9], 0.08, 1)], [0.32, chord([2, 7, 11], 0.07, 1)], [0.66, chord([5, 9, 12, 17], 0.06, 1.1)]), 0.44); save('lost', 1.3, after([0, chord([9, 5], 0.14, 1, 0.35)], [0.42, chord([4, 0], 0.14, 0.86, 0.35)]), 0.38);
+/** A plucked tune with rests, over a low string: five tones only. */
+const tune = (name, beat, bars, list, bass, bright, level) => round(name, beat * 4 * bars, (add) => { for (const [at, n, d] of list) { const f = pluck(hz(n), 1.9, bright); add(at * beat, 1.9, (t) => 0.5 * f(t) * min(1, (1.9 - t) / 0.4) * (d ?? 1)); } bass.forEach((n, i) => { const f = pluck(hz(n - 12), 2.2, 0.18); add(i * 2 * beat, 2.2, (t) => 0.42 * f(t) * min(1, (2.2 - t) / 0.5)); const g = pluck(hz(n), 1.2, 0.2); add((i * 2 + 1) * beat, 1.2, (t) => 0.2 * g(t) * min(1, (1.2 - t) / 0.3)); }); const w = low(0.02); void w; }, level);
+tune('day', 0.52, 8, [[0, 12], [1, 14], [1.5, 17], [2, 19], [3.5, 17], [4, 14], [5, 12], [6, 9], [8, 12], [9, 14], [9.5, 17], [10, 21], [11.5, 19], [12, 17], [13, 19], [14, 14], [16, 21], [17, 24], [17.5, 21], [18, 19], [19.5, 17], [20, 19], [21, 14], [22, 17], [24, 12], [25, 14], [25.5, 17], [26, 14], [27, 12], [27.5, 9], [28, 5], [29.5, 9], [30, 12]], [5, 2, 0, 5, 5, 2, -2, 0, 5, 9, 0, 2, 5, 0, -2, 0], 0.5, 0.36);
+tune('eve', 0.78, 6, [[0, 12], [1.5, 13], [2, 17], [4, 13], [5, 12], [6, 8], [8, 5], [9.5, 8], [10, 12], [12, 13], [13, 12], [14, 8], [16, 17], [17.5, 20], [18, 17], [20, 13], [21, 12], [22, 8, 0.7], [23, 5, 0.6]], [5, 1, 5, 0, 5, 1, -4, 0, 5, 1, 0, 5], 0.34, 0.34);

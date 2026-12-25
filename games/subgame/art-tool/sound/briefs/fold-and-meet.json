@@ -1,0 +1,100 @@
+{
+ "title": "Fold and Meet",
+ "zh": "对折就碰头",
+ "game": "A quiet board game: a paper picnic cloth is folded, and the ants and ladybirds on it land on each other.",
+ "player": "Someone who likes to look twice before letting go, on the sofa, alone or with one other person.",
+ "mood": "A bright afternoon on a meadow with few people; warm paper, small creatures, nobody in a hurry.",
+ "music": [
+  {
+   "name": "day",
+   "seconds": 16.64,
+   "what": "On the start page and during most games: an unhurried plucked tune with a lot of air in it, like an afternoon in the grass. Closes without a seam.",
+   "zh": "白天"
+  },
+  {
+   "name": "eve",
+   "seconds": 18.72,
+   "what": "On the last cloth in the moonlight: slower, darker and quieter, a little solemn. Closes without a seam.",
+   "zh": "月光布"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "on every button and when a friend is picked up",
+   "what": "A short dry knock on wood.",
+   "zh": "按钮"
+  },
+  {
+   "name": "put",
+   "seconds": 0.22,
+   "often": "a friend is put on the cloth, the most frequent sound",
+   "what": "Something small and soft is set down on paper.",
+   "zh": "放下"
+  },
+  {
+   "name": "paper",
+   "seconds": 0.42,
+   "often": "an edge of the cloth is lifted",
+   "what": "Stiff paper rustles once.",
+   "zh": "拉起布边"
+  },
+  {
+   "name": "fold",
+   "seconds": 0.62,
+   "often": "the cloth comes down",
+   "what": "Paper turns over and a flat hand smooths it.",
+   "zh": "折布"
+  },
+  {
+   "name": "hug",
+   "seconds": 0.5,
+   "often": "two friends of one side meet",
+   "what": "Two tiny voices greet each other, no words.",
+   "zh": "自己人碰头"
+  },
+  {
+   "name": "eat",
+   "seconds": 0.55,
+   "often": "one takes the crumbs of the other",
+   "what": "A small pleased voice, then a bright ping; never loud.",
+   "zh": "吃掉"
+  },
+  {
+   "name": "spill",
+   "seconds": 0.7,
+   "often": "both had the same and all is spilt",
+   "what": "Dry crumbs patter down and a tiny voice sighs; funny.",
+   "zh": "撒光"
+  },
+  {
+   "name": "soft",
+   "seconds": 0.4,
+   "often": "something is not possible",
+   "what": "Two low soft knocks.",
+   "zh": "不行"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.5,
+   "often": "something is bought with sugar",
+   "what": "Two light clear tones.",
+   "zh": "买"
+  },
+  {
+   "name": "won",
+   "seconds": 1.8,
+   "often": "a game is won or a riddle solved",
+   "what": "Three warm steps upwards.",
+   "zh": "赢"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.3,
+   "often": "a game is lost",
+   "what": "Two soft steps down, friendly.",
+   "zh": "输"
+  }
+ ]
+}
