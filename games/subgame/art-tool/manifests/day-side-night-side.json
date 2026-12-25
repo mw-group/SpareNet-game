@@ -1,0 +1,2457 @@
+{
+  "style": "Paper lantern pictures: rounded flat shapes like cut and glued tissue paper, a slightly darker line of the same colour around them, a soft gradient from the lit top to the foot, no black. Day colours apricot, straw, grass green, terracotta, cream; the same things at night in indigo and violet with small warm lights inside. Friendly, tidy, large plain areas, no texture noise. No text, no letters, no numbers, no logo, no signature.",
+  "items": [
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": true,
+      "prompt": "A small round green hill under a sky that is half day and half night. On the left an apricot day with a low sun, a cream hut with a terracotta roof, round trees, one pink flower. On the right an indigo night with a crescent moon and small stars, a roofed well full of glowing moon water, a bamboo rail with three lit bells. A soft rose band runs down the middle. There, facing each other across a small stone and wood table, stand two children of the same height: one in a straw hat with a red band and an orange coat, one in a pointed blue hood and a blue coat with a small lantern. Each has one hand on the table."
+    },
+    {
+      "name": "opening",
+      "file": "assets/img/opening.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "cover",
+      "refUse": "same",
+      "prompt": "The cover once more, a little wider on all sides."
+    },
+    {
+      "name": "sky",
+      "file": "assets/img/sky.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "cover",
+      "refUse": "part",
+      "prompt": "Apricot day sky, very plain: a soft gradient, two or three pale round clouds, nothing else."
+    },
+    {
+      "name": "p-day-stand",
+      "file": "assets/img/p-day-stand.png",
+      "size": [
+        170,
+        220
+      ],
+      "transparent": true,
+      "ref": "cover",
+      "refUse": "part",
+      "prompt": "A child in a straw hat with a red band, brown hair, orange coat with a cream collar, brown shoes. Standing, arms hanging. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p-day-a",
+      "file": "assets/img/p-day-a.png",
+      "size": [
+        170,
+        220
+      ],
+      "transparent": true,
+      "ref": "p-day-stand",
+      "refUse": "same",
+      "prompt": "A child in a straw hat with a red band, brown hair, orange coat with a cream collar, brown shoes. Walking, the front leg forward. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p-day-b",
+      "file": "assets/img/p-day-b.png",
+      "size": [
+        170,
+        220
+      ],
+      "transparent": true,
+      "ref": "p-day-stand",
+      "refUse": "same",
+      "prompt": "A child in a straw hat with a red band, brown hair, orange coat with a cream collar, brown shoes. Walking, legs crossing. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p-day-up",
+      "file": "assets/img/p-day-up.png",
+      "size": [
+        170,
+        220
+      ],
+      "transparent": true,
+      "ref": "p-day-stand",
+      "refUse": "same",
+      "prompt": "A child in a straw hat with a red band, brown hair, orange coat with a cream collar, brown shoes. Both arms lifted, open hands above the head to carry something (the thing itself is not in the picture). Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p-day-act",
+      "file": "assets/img/p-day-act.png",
+      "size": [
+        170,
+        220
+      ],
+      "transparent": true,
+      "ref": "p-day-stand",
+      "refUse": "same",
+      "prompt": "A child in a straw hat with a red band, brown hair, orange coat with a cream collar, brown shoes. One arm stretched forward, working. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p-day-nap",
+      "file": "assets/img/p-day-nap.png",
+      "size": [
+        170,
+        220
+      ],
+      "transparent": true,
+      "ref": "p-day-stand",
+      "refUse": "same",
+      "prompt": "A child in a straw hat with a red band, brown hair, orange coat with a cream collar, brown shoes. Sitting on the ground asleep, head on the chest. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p-night-stand",
+      "file": "assets/img/p-night-stand.png",
+      "size": [
+        170,
+        220
+      ],
+      "transparent": true,
+      "ref": "cover",
+      "refUse": "part",
+      "prompt": "A child in a pointed blue hood, dark hair, dark blue coat with a cream collar, dark shoes. Standing, arms hanging. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p-night-a",
+      "file": "assets/img/p-night-a.png",
+      "size": [
+        170,
+        220
+      ],
+      "transparent": true,
+      "ref": "p-night-stand",
+      "refUse": "same",
+      "prompt": "A child in a pointed blue hood, dark hair, dark blue coat with a cream collar, dark shoes. Walking, the front leg forward. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p-night-b",
+      "file": "assets/img/p-night-b.png",
+      "size": [
+        170,
+        220
+      ],
+      "transparent": true,
+      "ref": "p-night-stand",
+      "refUse": "same",
+      "prompt": "A child in a pointed blue hood, dark hair, dark blue coat with a cream collar, dark shoes. Walking, legs crossing. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p-night-up",
+      "file": "assets/img/p-night-up.png",
+      "size": [
+        170,
+        220
+      ],
+      "transparent": true,
+      "ref": "p-night-stand",
+      "refUse": "same",
+      "prompt": "A child in a pointed blue hood, dark hair, dark blue coat with a cream collar, dark shoes. Both arms lifted, open hands above the head to carry something (the thing itself is not in the picture). Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p-night-act",
+      "file": "assets/img/p-night-act.png",
+      "size": [
+        170,
+        220
+      ],
+      "transparent": true,
+      "ref": "p-night-stand",
+      "refUse": "same",
+      "prompt": "A child in a pointed blue hood, dark hair, dark blue coat with a cream collar, dark shoes. One arm stretched forward, working. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p-night-nap",
+      "file": "assets/img/p-night-nap.png",
+      "size": [
+        170,
+        220
+      ],
+      "transparent": true,
+      "ref": "p-night-stand",
+      "refUse": "same",
+      "prompt": "A child in a pointed blue hood, dark hair, dark blue coat with a cream collar, dark shoes. Sitting on the ground asleep, head on the chest. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p-statue-stand",
+      "file": "assets/img/p-statue-stand.png",
+      "size": [
+        170,
+        220
+      ],
+      "transparent": true,
+      "ref": "p-day-stand",
+      "refUse": "cast",
+      "prompt": "A stone figure of a child, grey all over, eyes closed, a little moss on the head. Standing, arms hanging. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p-statue-a",
+      "file": "assets/img/p-statue-a.png",
+      "size": [
+        170,
+        220
+      ],
+      "transparent": true,
+      "ref": "p-statue-stand",
+      "refUse": "same",
+      "prompt": "A stone figure of a child, grey all over, eyes closed, a little moss on the head. Walking, the front leg forward. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p-statue-b",
+      "file": "assets/img/p-statue-b.png",
+      "size": [
+        170,
+        220
+      ],
+      "transparent": true,
+      "ref": "p-statue-stand",
+      "refUse": "same",
+      "prompt": "A stone figure of a child, grey all over, eyes closed, a little moss on the head. Walking, legs crossing. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p-statue-up",
+      "file": "assets/img/p-statue-up.png",
+      "size": [
+        170,
+        220
+      ],
+      "transparent": true,
+      "ref": "p-statue-stand",
+      "refUse": "same",
+      "prompt": "A stone figure of a child, grey all over, eyes closed, a little moss on the head. Both arms lifted, open hands above the head to carry something (the thing itself is not in the picture). Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p-statue-act",
+      "file": "assets/img/p-statue-act.png",
+      "size": [
+        170,
+        220
+      ],
+      "transparent": true,
+      "ref": "p-statue-stand",
+      "refUse": "same",
+      "prompt": "A stone figure of a child, grey all over, eyes closed, a little moss on the head. One arm stretched forward, working. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p-statue-nap",
+      "file": "assets/img/p-statue-nap.png",
+      "size": [
+        170,
+        220
+      ],
+      "transparent": true,
+      "ref": "p-statue-stand",
+      "refUse": "same",
+      "prompt": "A stone figure of a child, grey all over, eyes closed, a little moss on the head. Sitting on the ground asleep, head on the chest. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "m-log",
+      "file": "assets/img/m-log.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "prompt": "A short brown log. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-stone",
+      "file": "assets/img/m-stone.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A round grey stone. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-hot",
+      "file": "assets/img/m-hot.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-stone",
+      "refUse": "same",
+      "prompt": "The same round stone, warm orange, two small lines of heat. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-seed",
+      "file": "assets/img/m-seed.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "Three brown seeds. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-water",
+      "file": "assets/img/m-water.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A wooden bucket of water. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-dew",
+      "file": "assets/img/m-dew.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "Three drops of dew on a leaf. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-sand",
+      "file": "assets/img/m-sand.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A small heap of yellow sand. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-block",
+      "file": "assets/img/m-block.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A square block of frozen sand, pale blue edges. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-brick",
+      "file": "assets/img/m-brick.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "Two pale salt bricks. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-ice",
+      "file": "assets/img/m-ice.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A clear pale blue block of ice. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-bamboo",
+      "file": "assets/img/m-bamboo.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "Three cut green bamboo canes. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-bell",
+      "file": "assets/img/m-bell.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "One small golden wind bell. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-lens",
+      "file": "assets/img/m-lens.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A round glass lens in a grey rim with a wooden handle. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-pillar",
+      "file": "assets/img/m-pillar.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A short cream stone pillar. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-roof",
+      "file": "assets/img/m-roof.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A small pink curved roof. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-spore",
+      "file": "assets/img/m-spore.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A small paper bag of spawn with a mushroom sign. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-cap",
+      "file": "assets/img/m-cap.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A pink mushroom with a white stem. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-tall",
+      "file": "assets/img/m-tall.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A tall pink mushroom on a long stem. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-plank",
+      "file": "assets/img/m-plank.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "Two wooden planks. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-bronze",
+      "file": "assets/img/m-bronze.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "An ingot of dark bronze. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-glass",
+      "file": "assets/img/m-glass.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A small pointed dome of pale green glass. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-moon",
+      "file": "assets/img/m-moon.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A round bowl full of glowing pale water. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-cloth",
+      "file": "assets/img/m-cloth.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A folded white cloth. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-dye",
+      "file": "assets/img/m-dye.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A pot of violet dye. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-lamp",
+      "file": "assets/img/m-lamp.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A small round paper lamp, lit. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-aurora",
+      "file": "assets/img/m-aurora.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A loose hank of green, blue and pink light. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-sprout",
+      "file": "assets/img/m-sprout.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A green sprout with two leaves in a little earth. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-bud",
+      "file": "assets/img/m-bud.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-sprout",
+      "refUse": "same",
+      "prompt": "The same plant with a closed pink bud. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-flower",
+      "file": "assets/img/m-flower.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-sprout",
+      "refUse": "same",
+      "prompt": "The same plant with an open pink flower. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-cup",
+      "file": "assets/img/m-cup.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A white cup with two ice cubes. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-note",
+      "file": "assets/img/m-note.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A folded old sheet of paper, no writing. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "m-shell",
+      "file": "assets/img/m-shell.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A spiral cream shell. One thing to carry, easy to tell apart when small."
+    },
+    {
+      "name": "i-here",
+      "file": "assets/img/i-here.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "prompt": "An arrow pointing down. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-left",
+      "file": "assets/img/i-left.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "An arrow to the left. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-right",
+      "file": "assets/img/i-right.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "An arrow to the right. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-aim",
+      "file": "assets/img/i-aim.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "A ring around a dot. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-taps",
+      "file": "assets/img/i-taps.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "Three short strokes above a dot. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-hold",
+      "file": "assets/img/i-hold.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "A flat closed hand from above. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-focus",
+      "file": "assets/img/i-focus.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "A small sun and a lens. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-dig",
+      "file": "assets/img/i-dig.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "A spade. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-saw",
+      "file": "assets/img/i-saw.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "A saw. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-drag",
+      "file": "assets/img/i-drag.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "A rope with a hook. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-launch",
+      "file": "assets/img/i-launch.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "A small boat on one wave. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-polish",
+      "file": "assets/img/i-polish.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "A cloth and a spark. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-dry",
+      "file": "assets/img/i-dry.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "A cloth on a line. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-spin",
+      "file": "assets/img/i-spin.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "A spindle. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-sun",
+      "file": "assets/img/i-sun.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "A sun. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-night",
+      "file": "assets/img/i-night.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "A crescent moon. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-heart",
+      "file": "assets/img/i-heart.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "A heart. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-ask",
+      "file": "assets/img/i-ask.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "A question mark (the only sign allowed). Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-chalk",
+      "file": "assets/img/i-chalk.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "A piece of chalk with a short stroke. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-hand",
+      "file": "assets/img/i-hand.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "An open hand. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-coin",
+      "file": "assets/img/i-coin.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "A small golden gear. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-pause",
+      "file": "assets/img/i-pause.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "Two upright bars. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-back",
+      "file": "assets/img/i-back.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "An arrow bent back to the left. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-lock",
+      "file": "assets/img/i-lock.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "A padlock. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-star",
+      "file": "assets/img/i-star.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "A five-pointed star. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-cart",
+      "file": "assets/img/i-cart.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "A hand cart. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-box",
+      "file": "assets/img/i-box.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "A chest with a snow flake. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "i-clock",
+      "file": "assets/img/i-clock.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "i-here",
+      "refUse": "cast",
+      "prompt": "A round clock, half light and half dark. Icon in thick dark plum strokes, few fills, readable at 40 pixels."
+    },
+    {
+      "name": "w-table-0",
+      "file": "assets/img/w-table-0.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "prompt": "An empty place on the ground: only a soft flat shadow."
+    },
+    {
+      "name": "w-table-1",
+      "file": "assets/img/w-table-1.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "Two grey stones. Stage 1 of 2, always on the same spot."
+    },
+    {
+      "name": "w-table-2",
+      "file": "assets/img/w-table-2.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-table-1",
+      "refUse": "same",
+      "prompt": "A table: two stones and a wooden top. Stage 2 of 2, always on the same spot."
+    },
+    {
+      "name": "big-table",
+      "file": "assets/img/big-table.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-table-2",
+      "refUse": "same",
+      "prompt": "The finished stage once more, with finer drawing for a large view."
+    },
+    {
+      "name": "w-field-0",
+      "file": "assets/img/w-field-0.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-table-0",
+      "refUse": "same",
+      "prompt": "An empty place on the ground: only a soft flat shadow."
+    },
+    {
+      "name": "w-field-1",
+      "file": "assets/img/w-field-1.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A patch of earth with green sprouts. Stage 1 of 2, always on the same spot."
+    },
+    {
+      "name": "w-field-2",
+      "file": "assets/img/w-field-2.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-field-1",
+      "refUse": "same",
+      "prompt": "The same patch with three big flowers. Stage 2 of 2, always on the same spot."
+    },
+    {
+      "name": "big-field",
+      "file": "assets/img/big-field.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-field-2",
+      "refUse": "same",
+      "prompt": "The finished stage once more, with finer drawing for a large view."
+    },
+    {
+      "name": "w-arch-0",
+      "file": "assets/img/w-arch-0.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-table-0",
+      "refUse": "same",
+      "prompt": "An empty place on the ground: only a soft flat shadow."
+    },
+    {
+      "name": "w-arch-1",
+      "file": "assets/img/w-arch-1.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A small bridge arch of ice. Stage 1 of 2, always on the same spot."
+    },
+    {
+      "name": "w-arch-2",
+      "file": "assets/img/w-arch-2.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-arch-1",
+      "refUse": "same",
+      "prompt": "The same arch covered with stones. Stage 2 of 2, always on the same spot."
+    },
+    {
+      "name": "big-arch",
+      "file": "assets/img/big-arch.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-arch-2",
+      "refUse": "same",
+      "prompt": "The finished stage once more, with finer drawing for a large view."
+    },
+    {
+      "name": "w-chimes-0",
+      "file": "assets/img/w-chimes-0.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-table-0",
+      "refUse": "same",
+      "prompt": "An empty place on the ground: only a soft flat shadow."
+    },
+    {
+      "name": "w-chimes-1",
+      "file": "assets/img/w-chimes-1.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A bamboo rail on a post. Stage 1 of 2, always on the same spot."
+    },
+    {
+      "name": "w-chimes-2",
+      "file": "assets/img/w-chimes-2.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-chimes-1",
+      "refUse": "same",
+      "prompt": "The same rail with three golden bells. Stage 2 of 2, always on the same spot."
+    },
+    {
+      "name": "big-chimes",
+      "file": "assets/img/big-chimes.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-chimes-2",
+      "refUse": "same",
+      "prompt": "The finished stage once more, with finer drawing for a large view."
+    },
+    {
+      "name": "w-oven-0",
+      "file": "assets/img/w-oven-0.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-table-0",
+      "refUse": "same",
+      "prompt": "An empty place on the ground: only a soft flat shadow."
+    },
+    {
+      "name": "w-oven-1",
+      "file": "assets/img/w-oven-1.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A lens on a stick. Stage 1 of 2, always on the same spot."
+    },
+    {
+      "name": "w-oven-2",
+      "file": "assets/img/w-oven-2.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-oven-1",
+      "refUse": "same",
+      "prompt": "The lens and a round clay oven, a ray of light on its mouth. Stage 2 of 2, always on the same spot."
+    },
+    {
+      "name": "big-oven",
+      "file": "assets/img/big-oven.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-oven-2",
+      "refUse": "same",
+      "prompt": "The finished stage once more, with finer drawing for a large view."
+    },
+    {
+      "name": "w-well-0",
+      "file": "assets/img/w-well-0.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-table-0",
+      "refUse": "same",
+      "prompt": "An empty place on the ground: only a soft flat shadow."
+    },
+    {
+      "name": "w-well-1",
+      "file": "assets/img/w-well-1.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A round stone pit. Stage 1 of 2, always on the same spot."
+    },
+    {
+      "name": "w-well-2",
+      "file": "assets/img/w-well-2.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-well-1",
+      "refUse": "same",
+      "prompt": "The same pit with a roof, full of glowing moon water. Stage 2 of 2, always on the same spot."
+    },
+    {
+      "name": "big-well",
+      "file": "assets/img/big-well.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-well-2",
+      "refUse": "same",
+      "prompt": "The finished stage once more, with finer drawing for a large view."
+    },
+    {
+      "name": "w-arbour-0",
+      "file": "assets/img/w-arbour-0.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-table-0",
+      "refUse": "same",
+      "prompt": "An empty place on the ground: only a soft flat shadow."
+    },
+    {
+      "name": "w-arbour-1",
+      "file": "assets/img/w-arbour-1.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "Two cream pillars. Stage 1 of 2, always on the same spot."
+    },
+    {
+      "name": "w-arbour-2",
+      "file": "assets/img/w-arbour-2.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-arbour-1",
+      "refUse": "same",
+      "prompt": "The same pillars with a pink roof. Stage 2 of 2, always on the same spot."
+    },
+    {
+      "name": "big-arbour",
+      "file": "assets/img/big-arbour.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-arbour-2",
+      "refUse": "same",
+      "prompt": "The finished stage once more, with finer drawing for a large view."
+    },
+    {
+      "name": "w-lift-0",
+      "file": "assets/img/w-lift-0.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-table-0",
+      "refUse": "same",
+      "prompt": "An empty place on the ground: only a soft flat shadow."
+    },
+    {
+      "name": "w-lift-1",
+      "file": "assets/img/w-lift-1.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A tall mushroom with a round cap. Stage 1 of 2, always on the same spot."
+    },
+    {
+      "name": "w-lift-2",
+      "file": "assets/img/w-lift-2.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-lift-1",
+      "refUse": "same",
+      "prompt": "The same mushroom sawn flat, with rungs, a platform. Stage 2 of 2, always on the same spot."
+    },
+    {
+      "name": "big-lift",
+      "file": "assets/img/big-lift.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-lift-2",
+      "refUse": "same",
+      "prompt": "The finished stage once more, with finer drawing for a large view."
+    },
+    {
+      "name": "w-ferry-0",
+      "file": "assets/img/w-ferry-0.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-table-0",
+      "refUse": "same",
+      "prompt": "An empty place on the ground: only a soft flat shadow."
+    },
+    {
+      "name": "w-ferry-1",
+      "file": "assets/img/w-ferry-1.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A stack of three planks. Stage 1 of 3, always on the same spot."
+    },
+    {
+      "name": "w-ferry-2",
+      "file": "assets/img/w-ferry-2.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-ferry-1",
+      "refUse": "same",
+      "prompt": "The same planks on a sheet of ice with a rope. Stage 2 of 3, always on the same spot."
+    },
+    {
+      "name": "w-ferry-3",
+      "file": "assets/img/w-ferry-3.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-ferry-2",
+      "refUse": "same",
+      "prompt": "A small wooden boat with a white sail on a wave. Stage 3 of 3, always on the same spot."
+    },
+    {
+      "name": "big-ferry",
+      "file": "assets/img/big-ferry.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-ferry-3",
+      "refUse": "same",
+      "prompt": "The finished stage once more, with finer drawing for a large view."
+    },
+    {
+      "name": "w-bells-0",
+      "file": "assets/img/w-bells-0.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-table-0",
+      "refUse": "same",
+      "prompt": "An empty place on the ground: only a soft flat shadow."
+    },
+    {
+      "name": "w-bells-1",
+      "file": "assets/img/w-bells-1.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A dark raw bell in a wooden frame. Stage 1 of 3, always on the same spot."
+    },
+    {
+      "name": "w-bells-2",
+      "file": "assets/img/w-bells-2.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-bells-1",
+      "refUse": "same",
+      "prompt": "The same bell, cold and grey blue. Stage 2 of 3, always on the same spot."
+    },
+    {
+      "name": "w-bells-3",
+      "file": "assets/img/w-bells-3.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-bells-2",
+      "refUse": "same",
+      "prompt": "The same bell, polished gold. Stage 3 of 3, always on the same spot."
+    },
+    {
+      "name": "big-bells",
+      "file": "assets/img/big-bells.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-bells-3",
+      "refUse": "same",
+      "prompt": "The finished stage once more, with finer drawing for a large view."
+    },
+    {
+      "name": "w-glasses-0",
+      "file": "assets/img/w-glasses-0.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-table-0",
+      "refUse": "same",
+      "prompt": "An empty place on the ground: only a soft flat shadow."
+    },
+    {
+      "name": "w-glasses-1",
+      "file": "assets/img/w-glasses-1.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A pointed dome of hot glass. Stage 1 of 4, always on the same spot."
+    },
+    {
+      "name": "w-glasses-2",
+      "file": "assets/img/w-glasses-2.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-glasses-1",
+      "refUse": "same",
+      "prompt": "The same dome, cooled, pale green. Stage 2 of 4, always on the same spot."
+    },
+    {
+      "name": "w-glasses-3",
+      "file": "assets/img/w-glasses-3.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-glasses-2",
+      "refUse": "same",
+      "prompt": "An empty sand glass in a wooden frame. Stage 3 of 4, always on the same spot."
+    },
+    {
+      "name": "w-glasses-4",
+      "file": "assets/img/w-glasses-4.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-glasses-3",
+      "refUse": "same",
+      "prompt": "The same sand glass with running sand. Stage 4 of 4, always on the same spot."
+    },
+    {
+      "name": "big-glasses",
+      "file": "assets/img/big-glasses.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-glasses-4",
+      "refUse": "same",
+      "prompt": "The finished stage once more, with finer drawing for a large view."
+    },
+    {
+      "name": "w-fair-0",
+      "file": "assets/img/w-fair-0.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-table-0",
+      "refUse": "same",
+      "prompt": "An empty place on the ground: only a soft flat shadow."
+    },
+    {
+      "name": "w-fair-1",
+      "file": "assets/img/w-fair-1.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "Four white cloths on two posts. Stage 1 of 4, always on the same spot."
+    },
+    {
+      "name": "w-fair-2",
+      "file": "assets/img/w-fair-2.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-fair-1",
+      "refUse": "same",
+      "prompt": "The same cloths, two of them violet. Stage 2 of 4, always on the same spot."
+    },
+    {
+      "name": "w-fair-3",
+      "file": "assets/img/w-fair-3.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-fair-2",
+      "refUse": "same",
+      "prompt": "A market stall with a violet and white awning. Stage 3 of 4, always on the same spot."
+    },
+    {
+      "name": "w-fair-4",
+      "file": "assets/img/w-fair-4.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-fair-3",
+      "refUse": "same",
+      "prompt": "The same stall with two lit lamps. Stage 4 of 4, always on the same spot."
+    },
+    {
+      "name": "big-fair",
+      "file": "assets/img/big-fair.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-fair-4",
+      "refUse": "same",
+      "prompt": "The finished stage once more, with finer drawing for a large view."
+    },
+    {
+      "name": "w-loom-0",
+      "file": "assets/img/w-loom-0.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-table-0",
+      "refUse": "same",
+      "prompt": "An empty place on the ground: only a soft flat shadow."
+    },
+    {
+      "name": "w-loom-1",
+      "file": "assets/img/w-loom-1.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "A wooden frame with loose green, blue and pink light in it. Stage 1 of 4, always on the same spot."
+    },
+    {
+      "name": "w-loom-2",
+      "file": "assets/img/w-loom-2.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-loom-1",
+      "refUse": "same",
+      "prompt": "The same frame with three spindles. Stage 2 of 4, always on the same spot."
+    },
+    {
+      "name": "w-loom-3",
+      "file": "assets/img/w-loom-3.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-loom-2",
+      "refUse": "same",
+      "prompt": "The same spindles, washed pale. Stage 3 of 4, always on the same spot."
+    },
+    {
+      "name": "w-loom-4",
+      "file": "assets/img/w-loom-4.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-loom-3",
+      "refUse": "same",
+      "prompt": "The same frame with a woven striped cloth. Stage 4 of 4, always on the same spot."
+    },
+    {
+      "name": "big-loom",
+      "file": "assets/img/big-loom.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-loom-4",
+      "refUse": "same",
+      "prompt": "The finished stage once more, with finer drawing for a large view."
+    },
+    {
+      "name": "w-hold-0",
+      "file": "assets/img/w-hold-0.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-table-0",
+      "refUse": "same",
+      "prompt": "An empty place on the ground: only a soft flat shadow."
+    },
+    {
+      "name": "w-hold-1",
+      "file": "assets/img/w-hold-1.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "m-log",
+      "refUse": "cast",
+      "prompt": "Two big stones. Stage 1 of 5, always on the same spot."
+    },
+    {
+      "name": "w-hold-2",
+      "file": "assets/img/w-hold-2.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-hold-1",
+      "refUse": "same",
+      "prompt": "The same with a plate of ice on top. Stage 2 of 5, always on the same spot."
+    },
+    {
+      "name": "w-hold-3",
+      "file": "assets/img/w-hold-3.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-hold-2",
+      "refUse": "same",
+      "prompt": "The same with a big round lens on it. Stage 3 of 5, always on the same spot."
+    },
+    {
+      "name": "w-hold-4",
+      "file": "assets/img/w-hold-4.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-hold-3",
+      "refUse": "same",
+      "prompt": "The same with a bowl of moon water above. Stage 4 of 5, always on the same spot."
+    },
+    {
+      "name": "w-hold-5",
+      "file": "assets/img/w-hold-5.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-hold-4",
+      "refUse": "same",
+      "prompt": "The same machine running, a warm glow with eight short rays. Stage 5 of 5, always on the same spot."
+    },
+    {
+      "name": "big-hold",
+      "file": "assets/img/big-hold.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-hold-5",
+      "refUse": "same",
+      "prompt": "The finished stage once more, with finer drawing for a large view."
+    },
+    {
+      "name": "t-lame",
+      "file": "assets/img/t-lame.png",
+      "size": [
+        150,
+        160
+      ],
+      "transparent": true,
+      "ref": "w-table-2",
+      "refUse": "same",
+      "prompt": "The stone table with one leg missing: a stone on the left only, the wooden top leaning down to the right."
+    },
+    {
+      "name": "tree-0",
+      "file": "assets/img/tree-0.png",
+      "size": [
+        160,
+        240
+      ],
+      "transparent": true,
+      "ref": "cover",
+      "refUse": "part",
+      "prompt": "A round green tree, brown trunk."
+    },
+    {
+      "name": "tree-1",
+      "file": "assets/img/tree-1.png",
+      "size": [
+        160,
+        240
+      ],
+      "transparent": true,
+      "ref": "tree-0",
+      "refUse": "cast",
+      "prompt": "A green fir in three tiers, brown trunk."
+    },
+    {
+      "name": "tree-2",
+      "file": "assets/img/tree-2.png",
+      "size": [
+        160,
+        240
+      ],
+      "transparent": true,
+      "ref": "tree-0",
+      "refUse": "cast",
+      "prompt": "A tree with a pale pink crown of three balls, brown trunk."
+    },
+    {
+      "name": "hut",
+      "file": "assets/img/hut.png",
+      "size": [
+        210,
+        226
+      ],
+      "transparent": true,
+      "ref": "cover",
+      "refUse": "part",
+      "prompt": "A cream hut with a pointed terracotta roof, two round windows, a round brown door."
+    },
+    {
+      "name": "tuft-0",
+      "file": "assets/img/tuft-0.png",
+      "size": [
+        80,
+        50
+      ],
+      "transparent": true,
+      "prompt": "A tuft of grass, low on the ground."
+    },
+    {
+      "name": "tuft-1",
+      "file": "assets/img/tuft-1.png",
+      "size": [
+        80,
+        50
+      ],
+      "transparent": true,
+      "prompt": "A tuft of grass with two cream flowers, low on the ground."
+    },
+    {
+      "name": "tuft-2",
+      "file": "assets/img/tuft-2.png",
+      "size": [
+        80,
+        50
+      ],
+      "transparent": true,
+      "prompt": "Two small grey stones, low on the ground."
+    },
+    {
+      "name": "crab",
+      "file": "assets/img/crab.png",
+      "size": [
+        180,
+        130
+      ],
+      "transparent": true,
+      "ref": "p-day-stand",
+      "refUse": "cast",
+      "prompt": "A hermit crab, coral red, in a large cream spiral shell, stalked eyes, looking to the right, always walking."
+    },
+    {
+      "name": "bee",
+      "file": "assets/img/bee.png",
+      "size": [
+        140,
+        140
+      ],
+      "transparent": true,
+      "ref": "p-day-stand",
+      "refUse": "cast",
+      "prompt": "A round friendly bee in a red head scarf, pink cheeks, looking to the right."
+    },
+    {
+      "name": "moth",
+      "file": "assets/img/moth.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "ref": "bee",
+      "refUse": "cast",
+      "prompt": "A slim grey violet moth, wings open, with a monocle, polite."
+    },
+    {
+      "name": "slab",
+      "file": "assets/img/slab.png",
+      "size": [
+        230,
+        130
+      ],
+      "transparent": true,
+      "prompt": "A broad flat stone for writing, empty."
+    },
+    {
+      "name": "base",
+      "file": "assets/img/base.png",
+      "size": [
+        150,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A low stone base of two steps, empty."
+    },
+    {
+      "name": "keeper-0",
+      "file": "assets/img/keeper-0.png",
+      "size": [
+        130,
+        170
+      ],
+      "transparent": true,
+      "ref": "p-day-stand",
+      "refUse": "cast",
+      "prompt": "A stall keeper with a wide robe down to the ground: red pointed hat, red robe; in front a small white tray with three dots. Smiling, seen from the front."
+    },
+    {
+      "name": "keeper-1",
+      "file": "assets/img/keeper-1.png",
+      "size": [
+        130,
+        170
+      ],
+      "transparent": true,
+      "ref": "keeper-0",
+      "refUse": "cast",
+      "prompt": "A stall keeper with a wide robe down to the ground: flat straw hat, green robe; in front a small white tray with three dots. Smiling, seen from the front."
+    },
+    {
+      "name": "keeper-2",
+      "file": "assets/img/keeper-2.png",
+      "size": [
+        130,
+        170
+      ],
+      "transparent": true,
+      "ref": "keeper-0",
+      "refUse": "cast",
+      "prompt": "A stall keeper with a wide robe down to the ground: two hair buns, violet robe; in front a small white tray with three dots. Smiling, seen from the front."
+    },
+    {
+      "name": "keeper-3",
+      "file": "assets/img/keeper-3.png",
+      "size": [
+        130,
+        170
+      ],
+      "transparent": true,
+      "ref": "keeper-0",
+      "refUse": "cast",
+      "prompt": "A stall keeper with a wide robe down to the ground: grey hair, yellow robe; in front a small white tray with three dots. Smiling, seen from the front."
+    },
+    {
+      "name": "keeper-4",
+      "file": "assets/img/keeper-4.png",
+      "size": [
+        130,
+        170
+      ],
+      "transparent": true,
+      "ref": "keeper-0",
+      "refUse": "cast",
+      "prompt": "A stall keeper with a wide robe down to the ground: pink pointed hat, pink robe; in front a small white tray with three dots. Smiling, seen from the front."
+    },
+    {
+      "name": "keeper-5",
+      "file": "assets/img/keeper-5.png",
+      "size": [
+        130,
+        170
+      ],
+      "transparent": true,
+      "ref": "keeper-0",
+      "refUse": "cast",
+      "prompt": "A stall keeper with a wide robe down to the ground: flat straw hat, teal robe; in front a small white tray with three dots. Smiling, seen from the front."
+    },
+    {
+      "name": "keeper-6",
+      "file": "assets/img/keeper-6.png",
+      "size": [
+        130,
+        170
+      ],
+      "transparent": true,
+      "ref": "keeper-0",
+      "refUse": "cast",
+      "prompt": "A stall keeper with a wide robe down to the ground: two hair buns, brown robe; in front a small white tray with three dots. Smiling, seen from the front."
+    },
+    {
+      "name": "keeper-7",
+      "file": "assets/img/keeper-7.png",
+      "size": [
+        130,
+        170
+      ],
+      "transparent": true,
+      "ref": "keeper-0",
+      "refUse": "cast",
+      "prompt": "A stall keeper with a wide robe down to the ground: grey hair, lime robe; in front a small white tray with three dots. Smiling, seen from the front."
+    },
+    {
+      "name": "keeper-8",
+      "file": "assets/img/keeper-8.png",
+      "size": [
+        130,
+        170
+      ],
+      "transparent": true,
+      "ref": "keeper-0",
+      "refUse": "cast",
+      "prompt": "A stall keeper with a wide robe down to the ground: violet pointed hat, lilac robe; in front a small white tray with three dots. Smiling, seen from the front."
+    },
+    {
+      "name": "keeper-9",
+      "file": "assets/img/keeper-9.png",
+      "size": [
+        130,
+        170
+      ],
+      "transparent": true,
+      "ref": "keeper-0",
+      "refUse": "cast",
+      "prompt": "A stall keeper with a wide robe down to the ground: flat straw hat, rose robe; in front a small white tray with three dots. Smiling, seen from the front."
+    },
+    {
+      "name": "keeper-10",
+      "file": "assets/img/keeper-10.png",
+      "size": [
+        130,
+        170
+      ],
+      "transparent": true,
+      "ref": "keeper-0",
+      "refUse": "cast",
+      "prompt": "A stall keeper with a wide robe down to the ground: two hair buns, blue robe; in front a small white tray with three dots. Smiling, seen from the front."
+    },
+    {
+      "name": "keeper-11",
+      "file": "assets/img/keeper-11.png",
+      "size": [
+        130,
+        170
+      ],
+      "transparent": true,
+      "ref": "keeper-0",
+      "refUse": "cast",
+      "prompt": "A stall keeper with a wide robe down to the ground: grey hair, sand robe; in front a small white tray with three dots. Smiling, seen from the front."
+    },
+    {
+      "name": "z-rift-0",
+      "file": "assets/img/z-rift-0.png",
+      "size": [
+        580,
+        330
+      ],
+      "transparent": true,
+      "ref": "cover",
+      "refUse": "cast",
+      "prompt": "A dark crack in the ground, seen a little from above. People walk in front of it."
+    },
+    {
+      "name": "z-rift-1",
+      "file": "assets/img/z-rift-1.png",
+      "size": [
+        580,
+        330
+      ],
+      "transparent": true,
+      "ref": "z-rift-0",
+      "refUse": "same",
+      "prompt": "The same crack with a wide stone bridge. People walk in front of it."
+    },
+    {
+      "name": "z-lake-0",
+      "file": "assets/img/z-lake-0.png",
+      "size": [
+        580,
+        330
+      ],
+      "transparent": true,
+      "ref": "cover",
+      "refUse": "cast",
+      "prompt": "A flat round salt lake, blue. People walk in front of it."
+    },
+    {
+      "name": "z-lake-1",
+      "file": "assets/img/z-lake-1.png",
+      "size": [
+        580,
+        330
+      ],
+      "transparent": true,
+      "ref": "z-lake-0",
+      "refUse": "same",
+      "prompt": "The same lake with a sailing boat. People walk in front of it."
+    },
+    {
+      "name": "z-cliff-0",
+      "file": "assets/img/z-cliff-0.png",
+      "size": [
+        580,
+        330
+      ],
+      "transparent": true,
+      "ref": "cover",
+      "refUse": "cast",
+      "prompt": "A broad brown rock. People walk in front of it."
+    },
+    {
+      "name": "z-cliff-1",
+      "file": "assets/img/z-cliff-1.png",
+      "size": [
+        580,
+        330
+      ],
+      "transparent": true,
+      "ref": "z-cliff-0",
+      "refUse": "same",
+      "prompt": "The same rock with three mushroom platforms. People walk in front of it."
+    },
+    {
+      "name": "z-mount-0",
+      "file": "assets/img/z-mount-0.png",
+      "size": [
+        580,
+        330
+      ],
+      "transparent": true,
+      "ref": "cover",
+      "refUse": "cast",
+      "prompt": "A grey violet mountain with a snow top. People walk in front of it."
+    },
+    {
+      "name": "z-mount-1",
+      "file": "assets/img/z-mount-1.png",
+      "size": [
+        580,
+        330
+      ],
+      "transparent": true,
+      "ref": "z-mount-0",
+      "refUse": "same",
+      "prompt": "The same mountain with a pale path and three lamps. People walk in front of it."
+    },
+    {
+      "name": "rose",
+      "file": "assets/img/rose.png",
+      "size": [
+        300,
+        890
+      ],
+      "transparent": true,
+      "prompt": "A soft upright band of rose light, fading to nothing on both sides."
+    },
+    {
+      "name": "disc",
+      "file": "assets/img/disc.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "prompt": "A pale yellow sun with a wide soft glow."
+    },
+    {
+      "name": "crescent",
+      "file": "assets/img/crescent.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "A cream crescent moon with a faint glow."
+    },
+    {
+      "name": "flake",
+      "file": "assets/img/flake.png",
+      "size": [
+        30,
+        30
+      ],
+      "transparent": true,
+      "prompt": "A small ice crystal."
+    },
+    {
+      "name": "mine",
+      "file": "assets/img/mine.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "prompt": "A cream disc with an unbroken golden ring."
+    },
+    {
+      "name": "his",
+      "file": "assets/img/his.png",
+      "size": [
+        104,
+        104
+      ],
+      "transparent": true,
+      "prompt": "A pale blue disc with a ring of nine blue dashes."
+    },
+    {
+      "name": "ring",
+      "file": "assets/img/ring.png",
+      "size": [
+        144,
+        144
+      ],
+      "transparent": true,
+      "prompt": "A thin rose ring."
+    },
+    {
+      "name": "fitting",
+      "file": "assets/img/fitting.png",
+      "size": [
+        144,
+        144
+      ],
+      "transparent": true,
+      "prompt": "A broad flat golden ring, half see-through."
+    },
+    {
+      "name": "me",
+      "file": "assets/img/me.png",
+      "size": [
+        120,
+        44
+      ],
+      "transparent": true,
+      "prompt": "A flat golden oval for the ground, empty inside."
+    },
+    {
+      "name": "spark",
+      "file": "assets/img/spark.png",
+      "size": [
+        44,
+        44
+      ],
+      "transparent": true,
+      "prompt": "A small four-pointed pale yellow spark."
+    },
+    {
+      "name": "zzz",
+      "file": "assets/img/zzz.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "prompt": "Three cream zigzag strokes, growing, as a sign of sleep."
+    },
+    {
+      "name": "finger",
+      "file": "assets/img/finger.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "prompt": "A golden arrow pointing up with a white edge."
+    },
+    {
+      "name": "puff",
+      "file": "assets/img/puff.png",
+      "size": [
+        64,
+        64
+      ],
+      "transparent": true,
+      "prompt": "A small cream cloud of dust."
+    },
+    {
+      "name": "globe",
+      "file": "assets/img/globe.png",
+      "size": [
+        200,
+        200
+      ],
+      "transparent": true,
+      "prompt": "A round planet from above: upper half green, lower half dark blue, a rose line across, an empty cream disc in the middle."
+    },
+    {
+      "name": "dot-me",
+      "file": "assets/img/dot-me.png",
+      "size": [
+        34,
+        34
+      ],
+      "transparent": true,
+      "prompt": "An orange dot."
+    },
+    {
+      "name": "dot-his",
+      "file": "assets/img/dot-his.png",
+      "size": [
+        34,
+        34
+      ],
+      "transparent": true,
+      "prompt": "A blue dot."
+    },
+    {
+      "name": "dot-job",
+      "file": "assets/img/dot-job.png",
+      "size": [
+        14,
+        14
+      ],
+      "transparent": true,
+      "prompt": "A very small dark dot."
+    },
+    {
+      "name": "foot-0",
+      "file": "assets/img/foot-0.png",
+      "size": [
+        24,
+        24
+      ],
+      "transparent": true,
+      "prompt": "An orange dot for footprints."
+    },
+    {
+      "name": "foot-1",
+      "file": "assets/img/foot-1.png",
+      "size": [
+        24,
+        24
+      ],
+      "transparent": true,
+      "prompt": "A blue dot for footprints."
+    },
+    {
+      "name": "n-1",
+      "file": "assets/img/n-1.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "prompt": "1 dark plum dot, in rows of three."
+    },
+    {
+      "name": "n-2",
+      "file": "assets/img/n-2.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "n-1",
+      "refUse": "cast",
+      "prompt": "2 dark plum dots, in rows of three."
+    },
+    {
+      "name": "n-3",
+      "file": "assets/img/n-3.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "n-1",
+      "refUse": "cast",
+      "prompt": "3 dark plum dots, in rows of three."
+    },
+    {
+      "name": "n-4",
+      "file": "assets/img/n-4.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "n-1",
+      "refUse": "cast",
+      "prompt": "4 dark plum dots, in rows of three."
+    },
+    {
+      "name": "n-5",
+      "file": "assets/img/n-5.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "n-1",
+      "refUse": "cast",
+      "prompt": "5 dark plum dots, in rows of three."
+    },
+    {
+      "name": "n-6",
+      "file": "assets/img/n-6.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "n-1",
+      "refUse": "cast",
+      "prompt": "6 dark plum dots, in rows of three."
+    },
+    {
+      "name": "n-7",
+      "file": "assets/img/n-7.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "n-1",
+      "refUse": "cast",
+      "prompt": "7 dark plum dots, in rows of three."
+    },
+    {
+      "name": "n-8",
+      "file": "assets/img/n-8.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "n-1",
+      "refUse": "cast",
+      "prompt": "8 dark plum dots, in rows of three."
+    },
+    {
+      "name": "n-9",
+      "file": "assets/img/n-9.png",
+      "size": [
+        96,
+        96
+      ],
+      "transparent": true,
+      "ref": "n-1",
+      "refUse": "cast",
+      "prompt": "9 dark plum dots, in rows of three."
+    }
+  ]
+}

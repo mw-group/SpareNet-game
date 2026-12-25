@@ -1,0 +1,8 @@
+{
+  "title-ja": { "from": "kaiseitokumin", "to": "fonts/title-ja.ttf", "extra": "0123456789+%" },
+  "title-zh": { "from": "lxgwwenkai", "to": "fonts/title-zh.ttf", "extra": "0123456789+%" },
+  "title-en": { "from": "lxgwwenkai", "to": "fonts/title-en.ttf" },
+  "text-ja": { "from": "notosansjp", "to": "fonts/text-ja.ttf", "weight": 600, "extra": "+−×<>/:%0123456789" },
+  "text": { "from": "notosanssc", "to": "fonts/text.ttf", "weight": 600, "extra": "+−×<>/:%0123456789" },
+  "text-en": { "from": "notosansjp", "to": "fonts/text-en.ttf", "weight": 600, "extra": "+−×<>/:%0123456789" }
+}

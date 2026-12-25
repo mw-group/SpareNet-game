@@ -1,0 +1,116 @@
+{
+  "en": {
+    "goal": "A tiny planet, half day, half night. You live in one half, somebody else in the other, and neither can stay on the wrong side. But what lies on the ground travels round with the planet. Build fourteen big things together, half by you, half by the other side.",
+    "steps": [
+      "Every part has a gold ring when the next step is yours and a dashed blue ring when it belongs to the other side.",
+      "Fetch the right thing from its heap, put it into the gold ring, and stay ahead of the rose line that follows you.",
+      "Things change with the light: seeds sprout by day, water freezes at night, ice melts within 45 seconds of sunshine.",
+      "A turn takes three to four minutes. Afterwards you see what both of you did, and spend the left-over pieces on better tools."
+    ],
+    "controls": [
+      {
+        "input": "Walk",
+        "does": "left side of the screen, W A S D or arrow keys, left stick."
+      },
+      {
+        "input": "Take and put",
+        "does": "the large round button, J or Space, A."
+      },
+      {
+        "input": "Work",
+        "does": "the second button, K, X."
+      },
+      {
+        "input": "Chalk",
+        "does": "the third button, L, Y."
+      },
+      {
+        "input": "Break",
+        "does": "the button at the upper right, Esc or P, Start."
+      }
+    ],
+    "tips": [
+      "Nothing can be lost for good. A slow turn only means one more turn.",
+      "Leave things well ahead of the line and near the place where they are needed.",
+      "Write a chalk sign when you want a certain thing: the other side reads it.",
+      "Two people can take turns on one device; meanwhile the other half repeats what the friend did.",
+      "After the last work the planet is yours to build on, and twenty small riddles wait in the menu."
+    ]
+  },
+  "ja": {
+    "goal": "ちいさな星。半分は昼、半分は夜。あなたは片方に、だれかがもう片方に住んでいて、反対側には長くいられない。けれど、地面に置いたものは星といっしょにまわって、むこうへ届く。大きなものを十四、昼と夜とで半分ずつ作っていく。",
+    "steps": [
+      "金の輪はあなたの番。青い点線の輪は、むこうの番。",
+      "材料の山から持ってきて、金の輪に置く。うしろから来るバラ色の線より、先を歩くこと。",
+      "ものは光で変わる。種は昼に芽を出し、水は夜に凍り、氷は日なたで45秒もするととける。",
+      "ひとまわりは三、四分。おわると、ふたりの足あとと、できた部品が見られる。あまった部品で道具をよくしよう。"
+    ],
+    "controls": [
+      {
+        "input": "歩く",
+        "does": "画面の左側、WASD か矢印、左スティック。"
+      },
+      {
+        "input": "持つ・置く",
+        "does": "大きな丸いボタン、J か Space、A。"
+      },
+      {
+        "input": "する",
+        "does": "二つめのボタン、K、X。"
+      },
+      {
+        "input": "チョーク",
+        "does": "三つめのボタン、L、Y。"
+      },
+      {
+        "input": "ひと休み",
+        "does": "右上のボタン、Esc か P、Start。"
+      }
+    ],
+    "tips": [
+      "とりかえしのつかない失敗はない。おそければ、もうひとまわりするだけ。",
+      "線よりずっと先、使う場所の近くに置いておくと、むこうが見つけやすい。",
+      "ほしいものはチョークで書く。むこうはそれを読む。",
+      "一台で、ふたり交代でも遊べる。待っているあいだは「さっきの相手」が動く。",
+      "最後のひとつができたら、あとは好きに建てられる。メニューには小さな問題が二十ある。"
+    ]
+  },
+  "zh": {
+    "goal": "一颗很小的星球，一半白天，一半黑夜。你住这一半，另一个人住那一半，谁也没法在对面久待。可是放在地上的东西会跟着星球转过去。你做一半，对面做一半，一起盖出十四件大东西。",
+    "steps": [
+      "金圈是该你做，蓝色虚线圈是该对面做。",
+      "从料堆拿来对的东西，放进金圈。后面有条玫瑰色的线跟着走，要走在它前头。",
+      "东西见了光会变：种子白天发芽，水夜里结冰，冰晒 45 秒就化。",
+      "一转三四分钟。转完能看到两个人的脚印和做好的件数，剩下的零件拿去升级工具。"
+    ],
+    "controls": [
+      {
+        "input": "走",
+        "does": "屏幕左侧，WASD 或方向键，左摇杆。"
+      },
+      {
+        "input": "拿、放",
+        "does": "大圆按钮，J 或空格，A。"
+      },
+      {
+        "input": "动手",
+        "does": "第二个按钮，K，X。"
+      },
+      {
+        "input": "写字",
+        "does": "第三个按钮，L，Y。"
+      },
+      {
+        "input": "歇一歇",
+        "does": "右上角按钮，Esc 或 P，Start。"
+      }
+    ],
+    "tips": [
+      "没有输。做得慢，不过是多转一圈。",
+      "东西放在线前头远一点、离要用的地方近一点，对面最顺手。",
+      "想要什么就写粉笔字，对面看得懂。",
+      "一台机器上可以两个人轮着来，等的时候由“刚才的他”接着做。",
+      "十四件都做成以后随便盖；菜单里还有二十道“一转之内”小题。"
+    ]
+  }
+}

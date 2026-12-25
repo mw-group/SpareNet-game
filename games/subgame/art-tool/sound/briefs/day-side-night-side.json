@@ -1,0 +1,308 @@
+{
+  "title": "Day Side, Night Side",
+  "zh": "白天归你夜里归我",
+  "game": "A tiny planet, half day and half night. Two people build together and never meet: what one leaves on the ground travels to the other.",
+  "player": "Alone or two people taking turns, phone or computer, a few minutes at a time.",
+  "mood": "Warm, sleepy, curious. Day is wood, straw and paper; night is small glass. Never loud, no fright, no hurry in the sound even when the ice melts.",
+  "music": [
+    {
+      "name": "m-day",
+      "seconds": 50,
+      "what": "A slow, light tune on straw and a plucked string. The first half of a pair: whole when heard alone. No seam.",
+      "zh": "过白天、自由盖"
+    },
+    {
+      "name": "m-night",
+      "seconds": 50,
+      "what": "The second half of the pair, small glass and a soft hum in the gaps of the first. Whole when heard alone. No seam.",
+      "zh": "过黑夜"
+    },
+    {
+      "name": "m-line",
+      "seconds": 25,
+      "what": "Both halves at once, quiet. No seam.",
+      "zh": "靠近昏线"
+    },
+    {
+      "name": "m-home",
+      "seconds": 28,
+      "what": "The first bars, slower, with long rests. No seam.",
+      "zh": "标题、各页"
+    }
+  ],
+  "effects": [
+    {
+      "name": "tap",
+      "seconds": 0.15,
+      "often": "on every button",
+      "what": "A knuckle on a thin board.",
+      "zh": "按钮"
+    },
+    {
+      "name": "move",
+      "seconds": 0.1,
+      "often": "often",
+      "what": "A very light tick.",
+      "zh": "移动选框"
+    },
+    {
+      "name": "no",
+      "seconds": 0.34,
+      "often": "now and then",
+      "what": "Not possible. Kind.",
+      "zh": "不行"
+    },
+    {
+      "name": "page",
+      "seconds": 0.26,
+      "often": "now and then",
+      "what": "A sheet of paper turns.",
+      "zh": "翻页"
+    },
+    {
+      "name": "take",
+      "seconds": 0.28,
+      "often": "very often",
+      "what": "Something is picked up.",
+      "zh": "拿起"
+    },
+    {
+      "name": "put",
+      "seconds": 0.35,
+      "often": "very often",
+      "what": "Something is put in its place.",
+      "zh": "放好"
+    },
+    {
+      "name": "drop",
+      "seconds": 0.3,
+      "often": "often",
+      "what": "Something is laid on the grass.",
+      "zh": "放在地上"
+    },
+    {
+      "name": "walk",
+      "seconds": 0.05,
+      "often": "very often",
+      "what": "A step in grass, hardly there.",
+      "zh": "脚步"
+    },
+    {
+      "name": "step",
+      "seconds": 0.8,
+      "often": "often",
+      "what": "One step of a part is done.",
+      "zh": "做好一步"
+    },
+    {
+      "name": "part",
+      "seconds": 1.4,
+      "often": "often",
+      "what": "A whole part is finished. Bright.",
+      "zh": "做好一件"
+    },
+    {
+      "name": "miss",
+      "seconds": 0.4,
+      "often": "often",
+      "what": "Not quite. Kind.",
+      "zh": "差一点"
+    },
+    {
+      "name": "knock",
+      "seconds": 0.22,
+      "often": "often",
+      "what": "One stroke of a tool.",
+      "zh": "敲一下"
+    },
+    {
+      "name": "melt",
+      "seconds": 0.9,
+      "often": "now and then",
+      "what": "Ice turns to water.",
+      "zh": "冰化了"
+    },
+    {
+      "name": "rot",
+      "seconds": 0.6,
+      "often": "now and then",
+      "what": "Something dries up.",
+      "zh": "蔫了"
+    },
+    {
+      "name": "change",
+      "seconds": 0.6,
+      "often": "often",
+      "what": "A thing has become another thing.",
+      "zh": "东西变了样"
+    },
+    {
+      "name": "turn",
+      "seconds": 3.2,
+      "often": "every few minutes",
+      "what": "The planet has gone round once.",
+      "zh": "转完一圈"
+    },
+    {
+      "name": "made",
+      "seconds": 4.2,
+      "often": "fourteen times in a game",
+      "what": "A big thing stands. Warm, whole, both halves of the tune.",
+      "zh": "大东西做成"
+    },
+    {
+      "name": "nap",
+      "seconds": 1.4,
+      "often": "now and then",
+      "what": "A yawn and a breath.",
+      "zh": "睡着了"
+    },
+    {
+      "name": "carried",
+      "seconds": 1.3,
+      "often": "now and then",
+      "what": "Eight small quick legs.",
+      "zh": "被驮回来"
+    },
+    {
+      "name": "letter",
+      "seconds": 1.6,
+      "often": "now and then",
+      "what": "An old sheet is unfolded.",
+      "zh": "旧留言"
+    },
+    {
+      "name": "cup",
+      "seconds": 1,
+      "often": "once",
+      "what": "Ice in a cup, a little water.",
+      "zh": "那只杯子"
+    },
+    {
+      "name": "read",
+      "seconds": 0.5,
+      "often": "often",
+      "what": "The other one has read the sign.",
+      "zh": "对面看到字了"
+    },
+    {
+      "name": "chalk",
+      "seconds": 0.5,
+      "often": "often",
+      "what": "Three strokes of chalk.",
+      "zh": "写粉笔字"
+    },
+    {
+      "name": "buy",
+      "seconds": 0.9,
+      "often": "now and then",
+      "what": "A tool is improved.",
+      "zh": "升级工具"
+    },
+    {
+      "name": "dusk",
+      "seconds": 3.4,
+      "often": "every turn",
+      "what": "The dusk line is near. Low and soft.",
+      "zh": "黄昏线快到"
+    },
+    {
+      "name": "dawn",
+      "seconds": 3.4,
+      "often": "every turn",
+      "what": "The dawn line is near. It opens.",
+      "zh": "黎明线快到"
+    },
+    {
+      "name": "chime",
+      "seconds": 1.4,
+      "often": "now and then",
+      "what": "Wind bells far away: somebody walks there.",
+      "zh": "对面走过风铃"
+    },
+    {
+      "name": "bell",
+      "seconds": 3,
+      "often": "now and then",
+      "what": "A big polished bell, one stroke.",
+      "zh": "双钟"
+    },
+    {
+      "name": "crab",
+      "seconds": 0.7,
+      "often": "now and then",
+      "what": "The hermit crab speaks, out of breath. No words.",
+      "zh": "老赶说话"
+    },
+    {
+      "name": "bee",
+      "seconds": 0.7,
+      "often": "now and then",
+      "what": "The bee speaks. No words.",
+      "zh": "蜜蜂婶说话"
+    },
+    {
+      "name": "moth",
+      "seconds": 0.8,
+      "often": "now and then",
+      "what": "The moth speaks, very politely. No words.",
+      "zh": "蛾先生说话"
+    },
+    {
+      "name": "statue",
+      "seconds": 1,
+      "often": "now and then",
+      "what": "Stone clears its throat and speaks. No words.",
+      "zh": "石像说话"
+    },
+    {
+      "name": "keeper",
+      "seconds": 0.6,
+      "often": "now and then",
+      "what": "A stall keeper calls. No words.",
+      "zh": "摊主说话"
+    },
+    {
+      "name": "meet",
+      "seconds": 0.8,
+      "often": "seldom",
+      "what": "The other one says hello. No words.",
+      "zh": "见面说话"
+    },
+    {
+      "name": "grow",
+      "seconds": 3.6,
+      "often": "twice in a game",
+      "what": "The planet grows. Deep and round.",
+      "zh": "星球长大"
+    },
+    {
+      "name": "still",
+      "seconds": 4,
+      "often": "once or twice",
+      "what": "Everything stops.",
+      "zh": "昏线停住"
+    },
+    {
+      "name": "solved",
+      "seconds": 1.8,
+      "often": "now and then",
+      "what": "The riddle is done.",
+      "zh": "小题做完"
+    },
+    {
+      "name": "flower",
+      "seconds": 0.9,
+      "often": "often",
+      "what": "A flower opens.",
+      "zh": "开花"
+    },
+    {
+      "name": "pour",
+      "seconds": 1.2,
+      "often": "now and then",
+      "what": "Moon water is poured out.",
+      "zh": "倒月水"
+    }
+  ]
+}
