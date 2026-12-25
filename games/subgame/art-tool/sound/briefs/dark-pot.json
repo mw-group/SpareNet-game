@@ -1,0 +1,200 @@
+{
+ "title": "Pot in the Dark",
+ "game": "Everybody secretly drops one thing into a shared pot while the light is out.",
+ "player": "Holds the breath, listens to what falls, grins, and accuses somebody.",
+ "mood": "A room full of people who try not to laugh. When the light goes, the talk goes far away and only the soup, breath and falling things are left, light or heavy. The nearer to the rim, the quieter. When the pot is spoiled the whole table laughs; nothing frightens.",
+ "music": [
+  {
+   "name": "room",
+   "seconds": 60,
+   "what": "A small eating house on a winter night: quiet talk from the next room, soup bubbling, a bowl now and then. Loops without a seam.",
+   "zh": "屋里的热闹"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "every button",
+   "what": "A finger on lacquered wood.",
+   "count": 1,
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "Not now.",
+   "count": 1,
+   "zh": "不行"
+  },
+  {
+   "name": "page",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "Paper is turned.",
+   "count": 1,
+   "zh": "翻页"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Meal tickets are counted.",
+   "count": 1,
+   "zh": "饭票"
+  },
+  {
+   "name": "pick",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A thing is lifted from a dish.",
+   "count": 1,
+   "zh": "拿起来"
+  },
+  {
+   "name": "dark",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "The lamp is put out, the room holds its breath.",
+   "count": 1,
+   "zh": "关灯"
+  },
+  {
+   "name": "light",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "The lamp comes on.",
+   "count": 1,
+   "zh": "开灯"
+  },
+  {
+   "name": "drop",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "Something falls into thick soup and sinks; it is played deeper for heavy things.",
+   "count": 1,
+   "zh": "掉进锅里"
+  },
+  {
+   "name": "bubble",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "Things come up again.",
+   "count": 1,
+   "zh": "浮上来"
+  },
+  {
+   "name": "knock",
+   "seconds": 0.2,
+   "often": "sometimes",
+   "what": "A spoon against a bowl.",
+   "count": 1,
+   "zh": "敲碗"
+  },
+  {
+   "name": "lid",
+   "seconds": 0.5,
+   "often": "once a pot",
+   "what": "A heavy clay lid is put on.",
+   "count": 1,
+   "zh": "盖锅盖"
+  },
+  {
+   "name": "ooh",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "Everybody sees that it is close.",
+   "count": 1,
+   "zh": "快到锅沿"
+  },
+  {
+   "name": "aww",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "A wrong guess, kind.",
+   "count": 1,
+   "zh": "猜错了"
+  },
+  {
+   "name": "right",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "A right guess.",
+   "count": 1,
+   "zh": "猜中了"
+  },
+  {
+   "name": "laugh1",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "One person is caught and laughs.",
+   "count": 1,
+   "zh": "被猜中的笑"
+  },
+  {
+   "name": "laugh2",
+   "seconds": 1.2,
+   "often": "sometimes",
+   "what": "The table laughs.",
+   "count": 1,
+   "zh": "全桌笑"
+  },
+  {
+   "name": "sigh",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "A contented or a hungry sigh.",
+   "count": 1,
+   "zh": "叹气"
+  },
+  {
+   "name": "quack",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "A rubber duck, once, when the lid comes off.",
+   "count": 1,
+   "zh": "橡皮鸭"
+  },
+  {
+   "name": "open",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "Something new opens.",
+   "count": 1,
+   "zh": "新东西"
+  },
+  {
+   "name": "win",
+   "seconds": 1.6,
+   "often": "sometimes",
+   "what": "Dinner is served.",
+   "count": 1,
+   "zh": "开吃"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.2,
+   "often": "sometimes",
+   "what": "The soup gives up, funny.",
+   "count": 1,
+   "zh": "坏锅"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "Something goes into the cupboard.",
+   "count": 1,
+   "zh": "买东西"
+  },
+  {
+   "name": "grand",
+   "seconds": 2.5,
+   "often": "once",
+   "what": "Everybody stays.",
+   "count": 1,
+   "zh": "结局"
+  }
+ ]
+}

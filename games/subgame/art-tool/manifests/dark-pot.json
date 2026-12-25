@@ -1,0 +1,1350 @@
+{
+ "style": "Soft clay pressed by hand, seen from a little above and lit from above: no outlines, a light upper edge, a warm dark lower edge, faint dents of thumbs. Glazed brown and celadon pottery #94603f #7da091, rough woven cloth #3a4c68, dark wood, warm lantern light. In the dark everything is black except a ring of embers #f08a3c. Funny, cosy, a little sly. No text, no letters except a question mark where asked, no brands.",
+ "items": [
+  {
+   "name": "f-tomato",
+   "file": "assets/f-tomato.png",
+   "size": [
+    232,
+    212
+   ],
+   "prompt": "One thing to eat, alone, seen a little from above, soft shadow below: tomato.",
+   "transparent": true
+  },
+  {
+   "name": "f-plum",
+   "file": "assets/f-plum.png",
+   "size": [
+    232,
+    212
+   ],
+   "prompt": "One thing to eat, alone, seen a little from above, soft shadow below: three pickled red plums.",
+   "transparent": true,
+   "ref": "f-tomato",
+   "refUse": "same"
+  },
+  {
+   "name": "f-lemon",
+   "file": "assets/f-lemon.png",
+   "size": [
+    232,
+    212
+   ],
+   "prompt": "One thing to eat, alone, seen a little from above, soft shadow below: whole lemon.",
+   "transparent": true,
+   "ref": "f-tomato",
+   "refUse": "same"
+  },
+  {
+   "name": "f-leek",
+   "file": "assets/f-leek.png",
+   "size": [
+    232,
+    212
+   ],
+   "prompt": "One thing to eat, alone, seen a little from above, soft shadow below: bundle of leeks.",
+   "transparent": true,
+   "ref": "f-tomato",
+   "refUse": "same"
+  },
+  {
+   "name": "f-ginger",
+   "file": "assets/f-ginger.png",
+   "size": [
+    232,
+    212
+   ],
+   "prompt": "One thing to eat, alone, seen a little from above, soft shadow below: ginger root.",
+   "transparent": true,
+   "ref": "f-tomato",
+   "refUse": "same"
+  },
+  {
+   "name": "f-chili",
+   "file": "assets/f-chili.png",
+   "size": [
+    232,
+    212
+   ],
+   "prompt": "One thing to eat, alone, seen a little from above, soft shadow below: three red chillies.",
+   "transparent": true,
+   "ref": "f-tomato",
+   "refUse": "same"
+  },
+  {
+   "name": "f-corn",
+   "file": "assets/f-corn.png",
+   "size": [
+    232,
+    212
+   ],
+   "prompt": "One thing to eat, alone, seen a little from above, soft shadow below: corn cob.",
+   "transparent": true,
+   "ref": "f-tomato",
+   "refUse": "same"
+  },
+  {
+   "name": "f-yam",
+   "file": "assets/f-yam.png",
+   "size": [
+    232,
+    212
+   ],
+   "prompt": "One thing to eat, alone, seen a little from above, soft shadow below: purple sweet potato, one end cut orange.",
+   "transparent": true,
+   "ref": "f-tomato",
+   "refUse": "same"
+  },
+  {
+   "name": "f-honey",
+   "file": "assets/f-honey.png",
+   "size": [
+    232,
+    212
+   ],
+   "prompt": "One thing to eat, alone, seen a little from above, soft shadow below: honey jar with a dipper.",
+   "transparent": true,
+   "ref": "f-tomato",
+   "refUse": "same"
+  },
+  {
+   "name": "f-kelp",
+   "file": "assets/f-kelp.png",
+   "size": [
+    232,
+    212
+   ],
+   "prompt": "One thing to eat, alone, seen a little from above, soft shadow below: three strips of kelp.",
+   "transparent": true,
+   "ref": "f-tomato",
+   "refUse": "same"
+  },
+  {
+   "name": "f-radish",
+   "file": "assets/f-radish.png",
+   "size": [
+    232,
+    212
+   ],
+   "prompt": "One thing to eat, alone, seen a little from above, soft shadow below: yellow pickled radish, sliced.",
+   "transparent": true,
+   "ref": "f-tomato",
+   "refUse": "same"
+  },
+  {
+   "name": "f-fish",
+   "file": "assets/f-fish.png",
+   "size": [
+    232,
+    212
+   ],
+   "prompt": "One thing to eat, alone, seen a little from above, soft shadow below: small salted blue fish.",
+   "transparent": true,
+   "ref": "f-tomato",
+   "refUse": "same"
+  },
+  {
+   "name": "f-choco",
+   "file": "assets/f-choco.png",
+   "size": [
+    232,
+    212
+   ],
+   "prompt": "One thing to eat, alone, seen a little from above, soft shadow below: half unwrapped bar of chocolate.",
+   "transparent": true,
+   "ref": "f-tomato",
+   "refUse": "same"
+  },
+  {
+   "name": "f-kimchi",
+   "file": "assets/f-kimchi.png",
+   "size": [
+    232,
+    212
+   ],
+   "prompt": "One thing to eat, alone, seen a little from above, soft shadow below: spicy pickled cabbage.",
+   "transparent": true,
+   "ref": "f-tomato",
+   "refUse": "same"
+  },
+  {
+   "name": "f-tofu",
+   "file": "assets/f-tofu.png",
+   "size": [
+    232,
+    212
+   ],
+   "prompt": "One thing to eat, alone, seen a little from above, soft shadow below: white block of tofu.",
+   "transparent": true,
+   "ref": "f-tomato",
+   "refUse": "same"
+  },
+  {
+   "name": "f-rice",
+   "file": "assets/f-rice.png",
+   "size": [
+    232,
+    212
+   ],
+   "prompt": "One thing to eat, alone, seen a little from above, soft shadow below: bowl of white rice.",
+   "transparent": true,
+   "ref": "f-tomato",
+   "refUse": "same"
+  },
+  {
+   "name": "f-soda",
+   "file": "assets/f-soda.png",
+   "size": [
+    232,
+    212
+   ],
+   "prompt": "One thing to eat, alone, seen a little from above, soft shadow below: green glass bottle of fizzy drink.",
+   "transparent": true,
+   "ref": "f-tomato",
+   "refUse": "same"
+  },
+  {
+   "name": "f-ice",
+   "file": "assets/f-ice.png",
+   "size": [
+    232,
+    212
+   ],
+   "prompt": "One thing to eat, alone, seen a little from above, soft shadow below: three ice cubes.",
+   "transparent": true,
+   "ref": "f-tomato",
+   "refUse": "same"
+  },
+  {
+   "name": "f-shroom",
+   "file": "assets/f-shroom.png",
+   "size": [
+    232,
+    212
+   ],
+   "prompt": "One thing to eat, alone, seen a little from above, soft shadow below: brown mushroom with pale dots.",
+   "transparent": true,
+   "ref": "f-tomato",
+   "refUse": "same"
+  },
+  {
+   "name": "f-duck",
+   "file": "assets/f-duck.png",
+   "size": [
+    232,
+    212
+   ],
+   "prompt": "One thing to eat, alone, seen a little from above, soft shadow below: yellow rubber duck.",
+   "transparent": true,
+   "ref": "f-tomato",
+   "refUse": "same"
+  },
+  {
+   "name": "f-tea",
+   "file": "assets/f-tea.png",
+   "size": [
+    232,
+    212
+   ],
+   "prompt": "One thing to eat, alone, seen a little from above, soft shadow below: tea bag.",
+   "transparent": true,
+   "ref": "f-tomato",
+   "refUse": "same"
+  },
+  {
+   "name": "f-jelly",
+   "file": "assets/f-jelly.png",
+   "size": [
+    232,
+    212
+   ],
+   "prompt": "One thing to eat, alone, seen a little from above, soft shadow below: grey speckled slice of konjac.",
+   "transparent": true,
+   "ref": "f-tomato",
+   "refUse": "same"
+  },
+  {
+   "name": "f-pudding",
+   "file": "assets/f-pudding.png",
+   "size": [
+    232,
+    212
+   ],
+   "prompt": "One thing to eat, alone, seen a little from above, soft shadow below: custard pudding with a cherry.",
+   "transparent": true,
+   "ref": "f-tomato",
+   "refUse": "same"
+  },
+  {
+   "name": "f-jar",
+   "file": "assets/f-jar.png",
+   "size": [
+    232,
+    212
+   ],
+   "prompt": "One thing to eat, alone, seen a little from above, soft shadow below: old stoneware jar with a red cloth and a question mark.",
+   "transparent": true,
+   "ref": "f-tomato",
+   "refUse": "same"
+  },
+  {
+   "name": "f-hidden",
+   "file": "assets/f-hidden.png",
+   "size": [
+    232,
+    212
+   ],
+   "prompt": "One thing to eat, alone, seen a little from above, soft shadow below: covered dish with a question mark.",
+   "transparent": true,
+   "ref": "f-tomato",
+   "refUse": "same"
+  },
+  {
+   "name": "f-knock",
+   "file": "assets/f-knock.png",
+   "size": [
+    232,
+    212
+   ],
+   "prompt": "One thing to eat, alone, seen a little from above, soft shadow below: small bowl being tapped with a spoon.",
+   "transparent": true,
+   "ref": "f-tomato",
+   "refUse": "same"
+  },
+  {
+   "name": "g-you-0",
+   "file": "assets/g-you-0.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a young person with short dark hair, red pullover; waits quietly.",
+   "transparent": true,
+   "ref": "g-cat-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-you-1",
+   "file": "assets/g-you-1.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a young person with short dark hair, red pullover; laughs, eyes closed.",
+   "transparent": true,
+   "ref": "g-you-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-you-2",
+   "file": "assets/g-you-2.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a young person with short dark hair, red pullover; shocked, round eyes, open mouth.",
+   "transparent": true,
+   "ref": "g-you-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-you-3",
+   "file": "assets/g-you-3.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a young person with short dark hair, red pullover; knows something: narrow eyes, one brow up, half a smile.",
+   "transparent": true,
+   "ref": "g-you-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-cat-0",
+   "file": "assets/g-cat-0.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a fat ginger cat with stripes and whiskers, green pullover; waits quietly.",
+   "transparent": true
+  },
+  {
+   "name": "g-cat-1",
+   "file": "assets/g-cat-1.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a fat ginger cat with stripes and whiskers, green pullover; laughs, eyes closed.",
+   "transparent": true,
+   "ref": "g-cat-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-cat-2",
+   "file": "assets/g-cat-2.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a fat ginger cat with stripes and whiskers, green pullover; shocked, round eyes, open mouth.",
+   "transparent": true,
+   "ref": "g-cat-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-cat-3",
+   "file": "assets/g-cat-3.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a fat ginger cat with stripes and whiskers, green pullover; knows something: narrow eyes, one brow up, half a smile.",
+   "transparent": true,
+   "ref": "g-cat-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-owl-0",
+   "file": "assets/g-owl-0.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a brown owl with strong brows, dark blue pullover; waits quietly.",
+   "transparent": true,
+   "ref": "g-cat-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-owl-1",
+   "file": "assets/g-owl-1.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a brown owl with strong brows, dark blue pullover; laughs, eyes closed.",
+   "transparent": true,
+   "ref": "g-owl-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-owl-2",
+   "file": "assets/g-owl-2.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a brown owl with strong brows, dark blue pullover; shocked, round eyes, open mouth.",
+   "transparent": true,
+   "ref": "g-owl-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-owl-3",
+   "file": "assets/g-owl-3.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a brown owl with strong brows, dark blue pullover; knows something: narrow eyes, one brow up, half a smile.",
+   "transparent": true,
+   "ref": "g-owl-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-rabbit-0",
+   "file": "assets/g-rabbit-0.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a white rabbit with long ears, pink pullover; waits quietly.",
+   "transparent": true,
+   "ref": "g-cat-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-rabbit-1",
+   "file": "assets/g-rabbit-1.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a white rabbit with long ears, pink pullover; laughs, eyes closed.",
+   "transparent": true,
+   "ref": "g-rabbit-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-rabbit-2",
+   "file": "assets/g-rabbit-2.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a white rabbit with long ears, pink pullover; shocked, round eyes, open mouth.",
+   "transparent": true,
+   "ref": "g-rabbit-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-rabbit-3",
+   "file": "assets/g-rabbit-3.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a white rabbit with long ears, pink pullover; knows something: narrow eyes, one brow up, half a smile.",
+   "transparent": true,
+   "ref": "g-rabbit-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-bear-0",
+   "file": "assets/g-bear-0.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a brown bear, yellow pullover; waits quietly.",
+   "transparent": true,
+   "ref": "g-cat-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-bear-1",
+   "file": "assets/g-bear-1.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a brown bear, yellow pullover; laughs, eyes closed.",
+   "transparent": true,
+   "ref": "g-bear-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-bear-2",
+   "file": "assets/g-bear-2.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a brown bear, yellow pullover; shocked, round eyes, open mouth.",
+   "transparent": true,
+   "ref": "g-bear-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-bear-3",
+   "file": "assets/g-bear-3.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a brown bear, yellow pullover; knows something: narrow eyes, one brow up, half a smile.",
+   "transparent": true,
+   "ref": "g-bear-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-magpie-0",
+   "file": "assets/g-magpie-0.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a black and white magpie with one curled feather, blue pullover; waits quietly.",
+   "transparent": true,
+   "ref": "g-cat-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-magpie-1",
+   "file": "assets/g-magpie-1.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a black and white magpie with one curled feather, blue pullover; laughs, eyes closed.",
+   "transparent": true,
+   "ref": "g-magpie-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-magpie-2",
+   "file": "assets/g-magpie-2.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a black and white magpie with one curled feather, blue pullover; shocked, round eyes, open mouth.",
+   "transparent": true,
+   "ref": "g-magpie-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-magpie-3",
+   "file": "assets/g-magpie-3.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a black and white magpie with one curled feather, blue pullover; knows something: narrow eyes, one brow up, half a smile.",
+   "transparent": true,
+   "ref": "g-magpie-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-pie-0",
+   "file": "assets/g-pie-0.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: the same kind of magpie, red pullover; waits quietly.",
+   "transparent": true,
+   "ref": "g-cat-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-pie-1",
+   "file": "assets/g-pie-1.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: the same kind of magpie, red pullover; laughs, eyes closed.",
+   "transparent": true,
+   "ref": "g-pie-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-pie-2",
+   "file": "assets/g-pie-2.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: the same kind of magpie, red pullover; shocked, round eyes, open mouth.",
+   "transparent": true,
+   "ref": "g-pie-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-pie-3",
+   "file": "assets/g-pie-3.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: the same kind of magpie, red pullover; knows something: narrow eyes, one brow up, half a smile.",
+   "transparent": true,
+   "ref": "g-pie-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-turtle-0",
+   "file": "assets/g-turtle-0.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a green old turtle with its shell behind the shoulders, brown pullover; waits quietly.",
+   "transparent": true,
+   "ref": "g-cat-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-turtle-1",
+   "file": "assets/g-turtle-1.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a green old turtle with its shell behind the shoulders, brown pullover; laughs, eyes closed.",
+   "transparent": true,
+   "ref": "g-turtle-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-turtle-2",
+   "file": "assets/g-turtle-2.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a green old turtle with its shell behind the shoulders, brown pullover; shocked, round eyes, open mouth.",
+   "transparent": true,
+   "ref": "g-turtle-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-turtle-3",
+   "file": "assets/g-turtle-3.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a green old turtle with its shell behind the shoulders, brown pullover; knows something: narrow eyes, one brow up, half a smile.",
+   "transparent": true,
+   "ref": "g-turtle-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-fox-0",
+   "file": "assets/g-fox-0.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a red fox with a white muzzle, violet pullover; waits quietly.",
+   "transparent": true,
+   "ref": "g-cat-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-fox-1",
+   "file": "assets/g-fox-1.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a red fox with a white muzzle, violet pullover; laughs, eyes closed.",
+   "transparent": true,
+   "ref": "g-fox-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-fox-2",
+   "file": "assets/g-fox-2.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a red fox with a white muzzle, violet pullover; shocked, round eyes, open mouth.",
+   "transparent": true,
+   "ref": "g-fox-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-fox-3",
+   "file": "assets/g-fox-3.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: a red fox with a white muzzle, violet pullover; knows something: narrow eyes, one brow up, half a smile.",
+   "transparent": true,
+   "ref": "g-fox-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-granny-0",
+   "file": "assets/g-granny-0.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: an old grey mouse lady with round golden glasses and a white bun with a needle, plum pullover; waits quietly.",
+   "transparent": true,
+   "ref": "g-cat-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-granny-1",
+   "file": "assets/g-granny-1.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: an old grey mouse lady with round golden glasses and a white bun with a needle, plum pullover; laughs, eyes closed.",
+   "transparent": true,
+   "ref": "g-granny-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-granny-2",
+   "file": "assets/g-granny-2.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: an old grey mouse lady with round golden glasses and a white bun with a needle, plum pullover; shocked, round eyes, open mouth.",
+   "transparent": true,
+   "ref": "g-granny-0",
+   "refUse": "same"
+  },
+  {
+   "name": "g-granny-3",
+   "file": "assets/g-granny-3.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Head and chest from the front: an old grey mouse lady with round golden glasses and a white bun with a needle, plum pullover; knows something: narrow eyes, one brow up, half a smile.",
+   "transparent": true,
+   "ref": "g-granny-0",
+   "refUse": "same"
+  },
+  {
+   "name": "eyes",
+   "file": "assets/eyes.png",
+   "size": [
+    200,
+    80
+   ],
+   "prompt": "Two glowing eyes in the dark, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "room-0",
+   "file": "assets/room-0.png",
+   "size": [
+    1700,
+    1000
+   ],
+   "prompt": "Small old eating house in the evening: dark wooden wall, red curtain with white dots in the middle, two paper lanterns, shelves with bowls left and right; in front a big round table with a blue checked cloth, a soft shadow in its middle. Nobody there.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "room-1",
+   "file": "assets/room-1.png",
+   "size": [
+    1700,
+    1000
+   ],
+   "prompt": "Small old eating house in the evening: dark wooden wall, red curtain with white dots in the middle, two paper lanterns, shelves with bowls left and right; in front a big round table with a red checked cloth, a soft shadow in its middle. Nobody there.",
+   "transparent": false,
+   "plain": true,
+   "ref": "room-0",
+   "refUse": "same"
+  },
+  {
+   "name": "room-2",
+   "file": "assets/room-2.png",
+   "size": [
+    1700,
+    1000
+   ],
+   "prompt": "Small old eating house in the evening: dark wooden wall, red curtain with white dots in the middle, two paper lanterns, shelves with bowls left and right; in front a big round table with a green checked cloth, a soft shadow in its middle. Nobody there.",
+   "transparent": false,
+   "plain": true,
+   "ref": "room-0",
+   "refUse": "same"
+  },
+  {
+   "name": "room-3",
+   "file": "assets/room-3.png",
+   "size": [
+    1700,
+    1000
+   ],
+   "prompt": "Small old eating house in the evening: dark wooden wall, red curtain with white dots in the middle, two paper lanterns, shelves with bowls left and right; in front a big round table with a golden checked cloth, a soft shadow in its middle. Nobody there.",
+   "transparent": false,
+   "plain": true,
+   "ref": "room-0",
+   "refUse": "same"
+  },
+  {
+   "name": "pot",
+   "file": "assets/pot.png",
+   "size": [
+    1520,
+    840
+   ],
+   "prompt": "Wide brown clay pot with celadon glaze running down, two handles, empty and dark inside, on a low stove with glowing embers.",
+   "transparent": true
+  },
+  {
+   "name": "soup-0",
+   "file": "assets/soup-0.png",
+   "size": [
+    1240,
+    300
+   ],
+   "prompt": "Surface of a soup as a flat ellipse, small bubbles: plain broth.",
+   "transparent": true
+  },
+  {
+   "name": "soup-1",
+   "file": "assets/soup-1.png",
+   "size": [
+    1240,
+    300
+   ],
+   "prompt": "Surface of a soup as a flat ellipse, small bubbles: sour yellow broth.",
+   "transparent": true,
+   "ref": "soup-0",
+   "refUse": "same"
+  },
+  {
+   "name": "soup-2",
+   "file": "assets/soup-2.png",
+   "size": [
+    1240,
+    300
+   ],
+   "prompt": "Surface of a soup as a flat ellipse, small bubbles: hot red broth.",
+   "transparent": true,
+   "ref": "soup-0",
+   "refUse": "same"
+  },
+  {
+   "name": "soup-3",
+   "file": "assets/soup-3.png",
+   "size": [
+    1240,
+    300
+   ],
+   "prompt": "Surface of a soup as a flat ellipse, small bubbles: sweet amber broth.",
+   "transparent": true,
+   "ref": "soup-0",
+   "refUse": "same"
+  },
+  {
+   "name": "soup-4",
+   "file": "assets/soup-4.png",
+   "size": [
+    1240,
+    300
+   ],
+   "prompt": "Surface of a soup as a flat ellipse, small bubbles: salty blue-green broth.",
+   "transparent": true,
+   "ref": "soup-0",
+   "refUse": "same"
+  },
+  {
+   "name": "split",
+   "file": "assets/split.png",
+   "size": [
+    120,
+    300
+   ],
+   "prompt": "Curved wall of clay that divides a pot in two halves, seen from above.",
+   "transparent": true
+  },
+  {
+   "name": "lid",
+   "file": "assets/lid.png",
+   "size": [
+    1400,
+    480
+   ],
+   "prompt": "Clay lid with a knob, celadon glaze on top.",
+   "transparent": true,
+   "ref": "pot",
+   "refUse": "same"
+  },
+  {
+   "name": "night",
+   "file": "assets/night.png",
+   "size": [
+    3400,
+    2000
+   ],
+   "prompt": "Darkness with a soft hole of ember light a little below the middle.",
+   "transparent": true
+  },
+  {
+   "name": "ember",
+   "file": "assets/ember.png",
+   "size": [
+    1040,
+    180
+   ],
+   "prompt": "Lying ring of glowing embers.",
+   "transparent": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    260,
+    520
+   ],
+   "prompt": "Black silhouette of an arm from above, open hand, thin glowing edge.",
+   "transparent": true
+  },
+  {
+   "name": "lump",
+   "file": "assets/lump.png",
+   "size": [
+    140,
+    120
+   ],
+   "prompt": "Black lump with a thin glowing edge.",
+   "transparent": true
+  },
+  {
+   "name": "ring",
+   "file": "assets/ring.png",
+   "size": [
+    400,
+    120
+   ],
+   "prompt": "Rings on water.",
+   "transparent": true
+  },
+  {
+   "name": "steam",
+   "file": "assets/steam.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Soft steam.",
+   "transparent": true
+  },
+  {
+   "name": "puff",
+   "file": "assets/puff.png",
+   "size": [
+    1240,
+    920
+   ],
+   "prompt": "Big funny grey cloud of clay with crossed eyes and a wavy mouth.",
+   "transparent": true
+  },
+  {
+   "name": "bowl",
+   "file": "assets/bowl.png",
+   "size": [
+    300,
+    220
+   ],
+   "prompt": "Celadon bowl, empty.",
+   "transparent": true
+  },
+  {
+   "name": "fill-0",
+   "file": "assets/fill-0.png",
+   "size": [
+    260,
+    80
+   ],
+   "prompt": "Small flat ellipse of soup for a bowl: plain broth.",
+   "transparent": true,
+   "ref": "soup-0",
+   "refUse": "same"
+  },
+  {
+   "name": "fill-1",
+   "file": "assets/fill-1.png",
+   "size": [
+    260,
+    80
+   ],
+   "prompt": "Small flat ellipse of soup for a bowl: sour yellow broth.",
+   "transparent": true,
+   "ref": "soup-1",
+   "refUse": "same"
+  },
+  {
+   "name": "fill-2",
+   "file": "assets/fill-2.png",
+   "size": [
+    260,
+    80
+   ],
+   "prompt": "Small flat ellipse of soup for a bowl: hot red broth.",
+   "transparent": true,
+   "ref": "soup-2",
+   "refUse": "same"
+  },
+  {
+   "name": "fill-3",
+   "file": "assets/fill-3.png",
+   "size": [
+    260,
+    80
+   ],
+   "prompt": "Small flat ellipse of soup for a bowl: sweet amber broth.",
+   "transparent": true,
+   "ref": "soup-3",
+   "refUse": "same"
+  },
+  {
+   "name": "fill-4",
+   "file": "assets/fill-4.png",
+   "size": [
+    260,
+    80
+   ],
+   "prompt": "Small flat ellipse of soup for a bowl: salty blue-green broth.",
+   "transparent": true,
+   "ref": "soup-4",
+   "refUse": "same"
+  },
+  {
+   "name": "dish",
+   "file": "assets/dish.png",
+   "size": [
+    300,
+    180
+   ],
+   "prompt": "Flat cream dish.",
+   "transparent": true
+  },
+  {
+   "name": "spoon",
+   "file": "assets/spoon.png",
+   "size": [
+    180,
+    340
+   ],
+   "prompt": "Wooden spoon.",
+   "transparent": true
+  },
+  {
+   "name": "t-0",
+   "file": "assets/t-0.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Sign with a cream edge, yellow round dot: sour.",
+   "transparent": true
+  },
+  {
+   "name": "t-1",
+   "file": "assets/t-1.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Sign with a cream edge, red triangle: hot.",
+   "transparent": true
+  },
+  {
+   "name": "t-2",
+   "file": "assets/t-2.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Sign with a cream edge, pink square: sweet.",
+   "transparent": true
+  },
+  {
+   "name": "t-3",
+   "file": "assets/t-3.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Sign with a cream edge, blue lying bar: salty.",
+   "transparent": true
+  },
+  {
+   "name": "t-4",
+   "file": "assets/t-4.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Sign with a cream edge, all four small signs together: not too strong.",
+   "transparent": true
+  },
+  {
+   "name": "ticket",
+   "file": "assets/ticket.png",
+   "size": [
+    152,
+    120
+   ],
+   "prompt": "Golden meal ticket with a red dot.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "Green disc with a cream tick.",
+   "transparent": true
+  },
+  {
+   "name": "cross",
+   "file": "assets/cross.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "Red disc with a cream cross.",
+   "transparent": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/finger.png",
+   "size": [
+    152,
+    180
+   ],
+   "prompt": "Pointing clay hand, one finger up.",
+   "transparent": true
+  },
+  {
+   "name": "select",
+   "file": "assets/select.png",
+   "size": [
+    312,
+    312
+   ],
+   "prompt": "Thin golden ring.",
+   "transparent": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    120,
+    140
+   ],
+   "prompt": "Clay padlock.",
+   "transparent": true
+  },
+  {
+   "name": "ladle",
+   "file": "assets/ladle.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "Long ladle full of red soup.",
+   "transparent": true
+  },
+  {
+   "name": "memo",
+   "file": "assets/memo.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "Note paper with lines.",
+   "transparent": true
+  },
+  {
+   "name": "cup",
+   "file": "assets/cup.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "Small cupboard with bowls.",
+   "transparent": true
+  },
+  {
+   "name": "mat",
+   "file": "assets/mat.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "Round woven mat.",
+   "transparent": true
+  },
+  {
+   "name": "cloth-0",
+   "file": "assets/cloth-0.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "Folded blue checked cloth.",
+   "transparent": true
+  },
+  {
+   "name": "cloth-1",
+   "file": "assets/cloth-1.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "Folded red checked cloth.",
+   "transparent": true,
+   "ref": "cloth-0",
+   "refUse": "same"
+  },
+  {
+   "name": "cloth-2",
+   "file": "assets/cloth-2.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "Folded green checked cloth.",
+   "transparent": true,
+   "ref": "cloth-0",
+   "refUse": "same"
+  },
+  {
+   "name": "cloth-3",
+   "file": "assets/cloth-3.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "Folded golden checked cloth.",
+   "transparent": true,
+   "ref": "cloth-0",
+   "refUse": "same"
+  },
+  {
+   "name": "i-pause",
+   "file": "assets/i-pause.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "Two cream bars: pause.",
+   "transparent": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "Cream triangle pointing left.",
+   "transparent": true
+  },
+  {
+   "name": "i-next",
+   "file": "assets/i-next.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "Cream triangle pointing right.",
+   "transparent": true
+  },
+  {
+   "name": "spark",
+   "file": "assets/spark.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "Tiny golden spark.",
+   "transparent": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A clay pot of red soup steams in the middle of a round table with a blue checked cloth; a lemon, corn, chocolate, a rubber duck and a fish float in it. Behind it sit a bear, an owl, a fat ginger cat in the middle, a rabbit and a fox. The cat and the owl look very innocent on purpose, the rabbit is shocked."
+  }
+ ]
+}

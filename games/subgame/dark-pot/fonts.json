@@ -1,0 +1,7 @@
+{
+  "sign": { "from": "delagothic", "to": "sign.ttf" },
+  "sign-ja": { "from": "delagothic", "to": "sign-ja.ttf" },
+  "sign-zh": { "from": "zcoolkuaile", "to": "sign-zh.ttf" },
+  "body": { "from": "notosansjp", "to": "body.ttf", "weight": 600 },
+  "body-zh": { "from": "notosanssc", "to": "body-zh.ttf", "weight": 600 }
+}
