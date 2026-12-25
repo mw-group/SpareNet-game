@@ -316,7 +316,7 @@ const areas: Area[] = [
       {"id":"gate-crane-1","kind":"leadback","at":[31,16,-140],"yaw":200},
       {"id":"gate-under-1","kind":"tethered","at":[38.4,9,-158],"yaw":190},
       {"id":"gate-steps-1","kind":"tethered","at":[28,24,-116],"yaw":180},
-      {"id":"gate-swallower","kind":"swallower","at":[-4,24,-90],"yaw":180,"room":"gate-yard"},
+      {"id":"gate-swallower","kind":"swallower","at":[-4,24,-90],"yaw":180,"room":"gate-yard","carry":[4,24,-95]},
     ],
     items: [
       {"id":"gate-hook","item":"hook","at":[3.6,-10,-108]},

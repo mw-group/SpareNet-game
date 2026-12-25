@@ -166,7 +166,7 @@ wall(-24, -66, 16, -66, 24, 14, { t: 1.2, gaps: [[17, 23, 6]] }); wall(-24, -98,
 wall(16, -98, 16, -66, 24, 8, { t: 1, gaps: [[4, 8, 5]] });
 low(-24, -98, -7, -98, 24); low(-1, -98, 16, -98, 24); for (const x of [-7, -3]) wall(x, -98, x + 2, -98, 24, 0.4, { t: 0.3, look: 'low' });
 t.door('pitrail', -5, -98, -3, -98, 24, 0.4, [-4, 24, -96.4], { key: 'bare-weight' });
-foe('swallower', 'swallower', -4, 24, -90, 180, { room: 'gate-yard' });
+foe('swallower', 'swallower', -4, 24, -90, 180, { room: 'gate-yard', carry: [4, 24, -95] });
 t.room('yard', 'swallower', [[-24, -98], [16, -98], [16, -66], [-24, -66]], 23, 40, [{ a: [16, -94], b: [16, -90], y0: 24, y1: 29 }], { gives: 'bare-weight' });
 block(-23.4, -72, -19, -67, 24, 3, 'crate'); block(11, -72, 15.4, -67, 24, 2.2, 'crate');
 sign('look-stool', -1.6, 24, -96.6, 180);
