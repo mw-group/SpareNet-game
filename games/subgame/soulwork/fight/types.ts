@@ -130,6 +130,8 @@ export interface Sort {
   big?: boolean;
   /** Seconds it stays open. */
   open?: number;
+  /** Seconds without a blow until its balance comes back; without it `calm` of everybody. */
+  calm?: number;
   moves: Record<string, Move>;
 }
 

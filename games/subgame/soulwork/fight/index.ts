@@ -312,7 +312,7 @@ export function foeStep(f: Field, b: Body, o: Order, dt: number): void {
   const heal = (o as Order & { heal?: number }).heal; if (heal && b.stance !== 'dead') b.hp = Math.min(b.hpMax, b.hp + heal);
   if (b.stop > 0) { b.stop -= dt; return; }
   const step = b.stance === 'act' ? dt * b.pace : dt; m.calm += dt; b.target = f.hero;
-  if (m.calm > C.calm && b.stance !== 'open') { b.poise = Math.min(b.poiseMax, b.poise + b.poiseMax * C.whole * dt); m.row = 0; }
+  if (m.calm > (s.calm ?? C.calm) && b.stance !== 'open') { b.poise = Math.min(b.poiseMax, b.poise + b.poiseMax * C.whole * dt); m.row = 0; }
   const mv = m.mv, was = b.t;
   if (b.stance === 'idle') {
     b.t += dt; if (o.begin && begin(f, b, o.begin)) return;

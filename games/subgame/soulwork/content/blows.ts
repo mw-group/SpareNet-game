@@ -12,8 +12,8 @@ const common: Common = {
     roll: { time: 0.62 }, caught: { time: 1.2 }, 'hard-landing': { time: 0.7, roll: 0.55 },
   },
   grades: {
-    light: { metres: 4.2, time: 0.55, safe: 0.42, run: 1.1, back: 1.1, push: 0.85, firm: 0 }, even: { metres: 3.6, time: 0.62, safe: 0.36, run: 1, back: 1, push: 1, firm: 0 },
-    heavy: { metres: 2.6, time: 0.78, safe: 0.27, run: 0.85, back: 0.85, push: 1.3, firm: 1 }, pressed: { metres: 1.2, time: 0.6, safe: 0, run: 0, back: 0.65, push: 1.5, firm: 2 },
+    light: { metres: 4.2, time: 0.55, safe: 0.38, run: 1.1, back: 1.1, push: 0.85, firm: 0 }, even: { metres: 3.6, time: 0.62, safe: 0.32, run: 1, back: 1, push: 1, firm: 0 },
+    heavy: { metres: 2.6, time: 0.78, safe: 0.22, run: 0.85, back: 0.85, push: 1.3, firm: 1 }, pressed: { metres: 1.2, time: 0.6, safe: 0, run: 0, back: 0.65, push: 1.5, firm: 2 },
   },
   speed: { walk: 1.6, jog: 4.4, run: 6.6, guard: 2.2, drink: 1.3 },
   cost: { roll: 22, backstep: 12, run: 13, parry: 6 }, backstep: { metres: 1.7, safe: 0.16 },
