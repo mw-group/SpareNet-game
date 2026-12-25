@@ -1,0 +1,116 @@
+{
+ "en": {
+  "goal": "Walk twenty-five roofs with one umbrella that is also a bucket, and find out why the rain does not stop.",
+  "steps": [
+   "Hold Rain to turn the umbrella over and catch water, up to six. Under a gutter it fills three times as fast.",
+   "Every bit of water makes the blow harder, but you walk slower and jump lower. A blow uses one, a throw uses all of it.",
+   "An empty umbrella opens in the air: hold Jump to float over wide gaps.",
+   "Eaves with a lamp give all hearts back; if you go down, you start again from the last one. The copper buttons stay yours.",
+   "In the umbrella shop the buttons mend ribs, cloth, shoes, flask and hearts. After the last boss the same roofs wait in the sun."
+  ],
+  "controls": [
+   {
+    "input": "Left and right, or the stick",
+    "does": "walk"
+   },
+   {
+    "input": "Space, gamepad A, Jump",
+    "does": "jump, keep holding to float"
+   },
+   {
+    "input": "J, left mouse button, gamepad X, Hit",
+    "does": "strike; with up or down also upward or down from the air"
+   },
+   {
+    "input": "K, right mouse button, gamepad B, Rain",
+    "does": "hold to catch water, tap to throw it out"
+   },
+   {
+    "input": "Esc",
+    "does": "pause"
+   }
+  ],
+  "tips": [
+   "Throwing takes no hearts from most foes, but it pushes them away and makes you light at once.",
+   "Foes swell up before they strike. That is the moment to step back.",
+   "Tin buckets need five of water. Lanterns need only a splash.",
+   "Each road hides one lost thing. Some need a certain weight."
+  ]
+ },
+ "ja": {
+  "goal": "バケツにもなる一本の傘で、二十五の屋根を歩き、雨がやまないわけをたしかめる。",
+  "steps": [
+   "「雨」を長押しすると、傘をさかさにして水をためる。六つまで。軒の水の下なら三倍の速さ。",
+   "水が多いほど一撃は重い。そのかわり、足はおそく、跳べる高さも低い。打つとひとつ、かけるとぜんぶ使う。",
+   "からの傘は、空中で開く。跳ぶを押したままで、広いすき間を飛んで渡れる。",
+   "灯りのある軒下で、心がぜんぶもどる。倒れたら、いちばん近い軒下から。銅ボタンはのこる。",
+   "傘の店で、銅ボタンを使って、骨、布、靴、水筒、心を直せる。最後の親玉のあとは、晴れた日の屋根が待っている。"
+  ],
+  "controls": [
+   {
+    "input": "左右キー、スティック",
+    "does": "歩く"
+   },
+   {
+    "input": "スペース、ゲームパッドA、「跳ぶ」",
+    "does": "跳ぶ。押したままで、ふわりと飛ぶ"
+   },
+   {
+    "input": "J、左クリック、ゲームパッドX、「打つ」",
+    "does": "打つ。上や下といっしょに押すと、打ち上げ、打ち下ろし"
+   },
+   {
+    "input": "K、右クリック、ゲームパッドB、「雨」",
+    "does": "長押しで水をためる。軽く押すと、ざばっとかける"
+   },
+   {
+    "input": "Esc",
+    "does": "一時停止"
+   }
+  ],
+  "tips": [
+   "水をかけても、ほとんどの相手は傷つかない。でも押しのけて、自分はすぐ軽くなる。",
+   "相手は、打つ前にちぢんでふくらむ。そこで一歩さがる。",
+   "ブリキのバケツには水が五つ。ちょうちんには、ひとかけで十分。",
+   "どの屋根にも、落としものがひとつ。重さがきまっているものもある。"
+  ]
+ },
+ "zh": {
+  "goal": "拿一把能当水桶的伞，走过二十五段屋顶，去看看雨为什么不停。",
+  "steps": [
+   "按住“接”，伞就倒过来接水，最多六格。站在檐水底下，接得快三倍。",
+   "水越多，打得越重，可是走得慢、跳得矮。打一下用一格，泼一下全用掉。",
+   "空伞能在半空撑开：按住“跳”不放，就能飘过宽沟。",
+   "有灯的屋檐能把心补满。倒下了，就从最近的屋檐再走，铜扣不会少。",
+   "铜扣拿到伞铺，可以修伞骨、伞面、鞋、水囊和心。打完最后一个头目，还有晴天的屋顶可以走。"
+  ],
+  "controls": [
+   {
+    "input": "左右键，或者摇杆",
+    "does": "走"
+   },
+   {
+    "input": "空格、手柄 A、“跳”",
+    "does": "跳，按住不放就飘"
+   },
+   {
+    "input": "J、鼠标左键、手柄 X、“打”",
+    "does": "打；同时按上是挑，空中按下是砸"
+   },
+   {
+    "input": "K、鼠标右键、手柄 B、“接”",
+    "does": "按住接水，点一下泼出去"
+   },
+   {
+    "input": "Esc",
+    "does": "暂停"
+   }
+  ],
+  "tips": [
+   "泼水多半不伤人，但能把它们推开，自己也马上变轻。",
+   "敌人动手以前会先缩一下，那时候退一步。",
+   "铁皮桶要五格水才打得透，纸灯怪泼一下就没了。",
+   "每段屋顶都落着一样东西，有的要够沉才拿得到。"
+  ]
+ }
+}

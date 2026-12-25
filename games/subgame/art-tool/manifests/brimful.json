@@ -1,0 +1,1992 @@
+{
+ "style": "A flat printed poster: large plain colour blocks without any outline, each with one darker side, a fine paper grain. Slate green, dark pine green, grey mist, cream, one warm accent; pure red is only ever the umbrella. Water is pale aqua. No text, no numbers, no logo, no border.",
+ "items": [
+  {
+   "name": "girl-stand",
+   "file": "assets/girl-stand.png",
+   "size": [
+    260,
+    300
+   ],
+   "prompt": "An apprentice umbrella maker, a girl with a large head, dark green bob, cream raincoat, teal scarf, dark green boots, seen from the side, looking right: standing, one hand holding a handle at her hip. No umbrella in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "girl-walka",
+   "file": "assets/girl-walka.png",
+   "size": [
+    260,
+    300
+   ],
+   "prompt": "An apprentice umbrella maker, a girl with a large head, dark green bob, cream raincoat, teal scarf, dark green boots, seen from the side, looking right: walking, long step. No umbrella in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "girl-walkb",
+   "file": "assets/girl-walkb.png",
+   "size": [
+    260,
+    300
+   ],
+   "prompt": "An apprentice umbrella maker, a girl with a large head, dark green bob, cream raincoat, teal scarf, dark green boots, seen from the side, looking right: walking, one foot passing the other. No umbrella in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "girl-jump",
+   "file": "assets/girl-jump.png",
+   "size": [
+    260,
+    300
+   ],
+   "prompt": "An apprentice umbrella maker, a girl with a large head, dark green bob, cream raincoat, teal scarf, dark green boots, seen from the side, looking right: jumping, knees pulled up, hand raised. No umbrella in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "girl-float",
+   "file": "assets/girl-float.png",
+   "size": [
+    260,
+    300
+   ],
+   "prompt": "An apprentice umbrella maker, a girl with a large head, dark green bob, cream raincoat, teal scarf, dark green boots, seen from the side, looking right: hanging in the air by one raised hand, legs loose. No umbrella in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "girl-raise",
+   "file": "assets/girl-raise.png",
+   "size": [
+    260,
+    300
+   ],
+   "prompt": "An apprentice umbrella maker, a girl with a large head, dark green bob, cream raincoat, teal scarf, dark green boots, seen from the side, looking right: standing firm, both hands raised beside her head as if holding a pole. No umbrella in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "girl-heavy",
+   "file": "assets/girl-heavy.png",
+   "size": [
+    260,
+    300
+   ],
+   "prompt": "An apprentice umbrella maker, a girl with a large head, dark green bob, cream raincoat, teal scarf, dark green boots, seen from the side, looking right: knees bent under a weight, both hands low. No umbrella in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "girl-swing",
+   "file": "assets/girl-swing.png",
+   "size": [
+    260,
+    300
+   ],
+   "prompt": "An apprentice umbrella maker, a girl with a large head, dark green bob, cream raincoat, teal scarf, dark green boots, seen from the side, looking right: a wide step forward, striking with both hands, mouth open. No umbrella in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "girl-up",
+   "file": "assets/girl-up.png",
+   "size": [
+    260,
+    300
+   ],
+   "prompt": "An apprentice umbrella maker, a girl with a large head, dark green bob, cream raincoat, teal scarf, dark green boots, seen from the side, looking right: striking upward. No umbrella in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "girl-down",
+   "file": "assets/girl-down.png",
+   "size": [
+    260,
+    300
+   ],
+   "prompt": "An apprentice umbrella maker, a girl with a large head, dark green bob, cream raincoat, teal scarf, dark green boots, seen from the side, looking right: falling with both hands pointing straight down. No umbrella in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "girl-kick",
+   "file": "assets/girl-kick.png",
+   "size": [
+    260,
+    300
+   ],
+   "prompt": "An apprentice umbrella maker, a girl with a large head, dark green bob, cream raincoat, teal scarf, dark green boots, seen from the side, looking right: pushing off a wall. No umbrella in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "girl-ouch",
+   "file": "assets/girl-ouch.png",
+   "size": [
+    260,
+    300
+   ],
+   "prompt": "An apprentice umbrella maker, a girl with a large head, dark green bob, cream raincoat, teal scarf, dark green boots, seen from the side, looking right: thrown back, eyes shut. No umbrella in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "girl-rest",
+   "file": "assets/girl-rest.png",
+   "size": [
+    260,
+    300
+   ],
+   "prompt": "An apprentice umbrella maker, a girl with a large head, dark green bob, cream raincoat, teal scarf, dark green boots, seen from the side, looking right: sitting tired on the ground, eyes shut. No umbrella in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "shut0",
+   "file": "assets/shut0.png",
+   "size": [
+    440,
+    180
+   ],
+   "prompt": "A closed pure red umbrella lying to the right, brown crook handle on the left; slim and empty. Only this object, no people, no scenery."
+  },
+  {
+   "name": "shut1",
+   "file": "assets/shut1.png",
+   "size": [
+    440,
+    180
+   ],
+   "prompt": "A closed pure red umbrella lying to the right, brown crook handle on the left; its cloth is swollen, 1 of six segments are full of pale water. Only this object, no people, no scenery."
+  },
+  {
+   "name": "shut2",
+   "file": "assets/shut2.png",
+   "size": [
+    440,
+    180
+   ],
+   "prompt": "A closed pure red umbrella lying to the right, brown crook handle on the left; its cloth is swollen, 2 of six segments are full of pale water. Only this object, no people, no scenery."
+  },
+  {
+   "name": "shut3",
+   "file": "assets/shut3.png",
+   "size": [
+    440,
+    180
+   ],
+   "prompt": "A closed pure red umbrella lying to the right, brown crook handle on the left; its cloth is swollen, 3 of six segments are full of pale water. Only this object, no people, no scenery."
+  },
+  {
+   "name": "shut4",
+   "file": "assets/shut4.png",
+   "size": [
+    440,
+    180
+   ],
+   "prompt": "A closed pure red umbrella lying to the right, brown crook handle on the left; its cloth is swollen, 4 of six segments are full of pale water. Only this object, no people, no scenery."
+  },
+  {
+   "name": "shut5",
+   "file": "assets/shut5.png",
+   "size": [
+    440,
+    180
+   ],
+   "prompt": "A closed pure red umbrella lying to the right, brown crook handle on the left; its cloth is swollen, 5 of six segments are full of pale water. Only this object, no people, no scenery."
+  },
+  {
+   "name": "shut6",
+   "file": "assets/shut6.png",
+   "size": [
+    440,
+    180
+   ],
+   "prompt": "A closed pure red umbrella lying to the right, brown crook handle on the left; its cloth is swollen, 6 of six segments are full of pale water. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dome",
+   "file": "assets/dome.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "An open pure red umbrella from the side, short brown handle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cup0",
+   "file": "assets/cup0.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "A pure red umbrella turned upside down like a bowl on its handle, empty, seen from the side. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cup1",
+   "file": "assets/cup1.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "A pure red umbrella turned upside down like a bowl on its handle, filled 1 sixths with pale water, seen from the side. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cup2",
+   "file": "assets/cup2.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "A pure red umbrella turned upside down like a bowl on its handle, filled 2 sixths with pale water, seen from the side. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cup3",
+   "file": "assets/cup3.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "A pure red umbrella turned upside down like a bowl on its handle, filled 3 sixths with pale water, seen from the side. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cup4",
+   "file": "assets/cup4.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "A pure red umbrella turned upside down like a bowl on its handle, filled 4 sixths with pale water, seen from the side. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cup5",
+   "file": "assets/cup5.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "A pure red umbrella turned upside down like a bowl on its handle, filled 5 sixths with pale water, seen from the side. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cup6",
+   "file": "assets/cup6.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "A pure red umbrella turned upside down like a bowl on its handle, filled 6 sixths with pale water, seen from the side. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dome-0",
+   "file": "assets/dome-0.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "The open red umbrella with pattern number 1 of 25 on the cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dome-1",
+   "file": "assets/dome-1.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "The open red umbrella with pattern number 2 of 25 on the cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dome-2",
+   "file": "assets/dome-2.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "The open red umbrella with pattern number 3 of 25 on the cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dome-3",
+   "file": "assets/dome-3.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "The open red umbrella with pattern number 4 of 25 on the cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dome-4",
+   "file": "assets/dome-4.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "The open red umbrella with pattern number 5 of 25 on the cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dome-5",
+   "file": "assets/dome-5.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "The open red umbrella with pattern number 6 of 25 on the cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dome-6",
+   "file": "assets/dome-6.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "The open red umbrella with pattern number 7 of 25 on the cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dome-7",
+   "file": "assets/dome-7.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "The open red umbrella with pattern number 8 of 25 on the cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dome-8",
+   "file": "assets/dome-8.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "The open red umbrella with pattern number 9 of 25 on the cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dome-9",
+   "file": "assets/dome-9.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "The open red umbrella with pattern number 10 of 25 on the cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dome-10",
+   "file": "assets/dome-10.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "The open red umbrella with pattern number 11 of 25 on the cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dome-11",
+   "file": "assets/dome-11.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "The open red umbrella with pattern number 12 of 25 on the cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dome-12",
+   "file": "assets/dome-12.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "The open red umbrella with pattern number 13 of 25 on the cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dome-13",
+   "file": "assets/dome-13.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "The open red umbrella with pattern number 14 of 25 on the cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dome-14",
+   "file": "assets/dome-14.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "The open red umbrella with pattern number 15 of 25 on the cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dome-15",
+   "file": "assets/dome-15.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "The open red umbrella with pattern number 16 of 25 on the cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dome-16",
+   "file": "assets/dome-16.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "The open red umbrella with pattern number 17 of 25 on the cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dome-17",
+   "file": "assets/dome-17.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "The open red umbrella with pattern number 18 of 25 on the cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dome-18",
+   "file": "assets/dome-18.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "The open red umbrella with pattern number 19 of 25 on the cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dome-19",
+   "file": "assets/dome-19.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "The open red umbrella with pattern number 20 of 25 on the cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dome-20",
+   "file": "assets/dome-20.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "The open red umbrella with pattern number 21 of 25 on the cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dome-21",
+   "file": "assets/dome-21.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "The open red umbrella with pattern number 22 of 25 on the cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dome-22",
+   "file": "assets/dome-22.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "The open red umbrella with pattern number 23 of 25 on the cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dome-23",
+   "file": "assets/dome-23.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "The open red umbrella with pattern number 24 of 25 on the cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dome-24",
+   "file": "assets/dome-24.png",
+   "size": [
+    380,
+    260
+   ],
+   "prompt": "The open red umbrella with pattern number 25 of 25 on the cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "throw",
+   "file": "assets/throw.png",
+   "size": [
+    600,
+    340
+   ],
+   "prompt": "A broad fan of water thrown to the right. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe0",
+   "file": "assets/foe0.png",
+   "size": [
+    180,
+    220
+   ],
+   "prompt": "A round orange paper lantern with a face, looking left, waiting. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe0-x",
+   "file": "assets/foe0-x.png",
+   "size": [
+    180,
+    220
+   ],
+   "prompt": "A round orange paper lantern with a face, looking left, about to strike, eyes wide. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe1",
+   "file": "assets/foe1.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A green rubber boot with eyes, its toe is the mouth, looking left, waiting. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe1-x",
+   "file": "assets/foe1-x.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A green rubber boot with eyes, its toe is the mouth, looking left, about to strike, eyes wide. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe2",
+   "file": "assets/foe2.png",
+   "size": [
+    260,
+    160
+   ],
+   "prompt": "A small grey-blue bat of oilcloth, looking left, waiting. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe2-x",
+   "file": "assets/foe2-x.png",
+   "size": [
+    260,
+    160
+   ],
+   "prompt": "A small grey-blue bat of oilcloth, looking left, about to strike, eyes wide. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe3",
+   "file": "assets/foe3.png",
+   "size": [
+    240,
+    220
+   ],
+   "prompt": "A crouching grey stone gutter animal that spits water, looking left, waiting. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe3-x",
+   "file": "assets/foe3-x.png",
+   "size": [
+    240,
+    220
+   ],
+   "prompt": "A crouching grey stone gutter animal that spits water, looking left, about to strike, eyes wide. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe4",
+   "file": "assets/foe4.png",
+   "size": [
+    220,
+    260
+   ],
+   "prompt": "A white ghost made of a wet bed sheet, hanging on two clothes pegs, looking left, waiting. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe4-x",
+   "file": "assets/foe4-x.png",
+   "size": [
+    220,
+    260
+   ],
+   "prompt": "A white ghost made of a wet bed sheet, hanging on two clothes pegs, looking left, about to strike, eyes wide. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe5",
+   "file": "assets/foe5.png",
+   "size": [
+    220,
+    240
+   ],
+   "prompt": "A tin bucket on two short legs, full of water, looking left, waiting. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe5-x",
+   "file": "assets/foe5-x.png",
+   "size": [
+    220,
+    240
+   ],
+   "prompt": "A tin bucket on two short legs, full of water, looking left, about to strike, eyes wide. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe6",
+   "file": "assets/foe6.png",
+   "size": [
+    220,
+    280
+   ],
+   "prompt": "A faceless figure in a blue hooded raincoat, holding out a cup, looking left, waiting. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe6-x",
+   "file": "assets/foe6-x.png",
+   "size": [
+    220,
+    280
+   ],
+   "prompt": "A faceless figure in a blue hooded raincoat, holding out a cup, looking left, about to strike, eyes wide. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe7",
+   "file": "assets/foe7.png",
+   "size": [
+    240,
+    280
+   ],
+   "prompt": "A brick chimney with eyes and a puff of smoke, looking left, waiting. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe7-x",
+   "file": "assets/foe7-x.png",
+   "size": [
+    240,
+    280
+   ],
+   "prompt": "A brick chimney with eyes and a puff of smoke, looking left, about to strike, eyes wide. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe8",
+   "file": "assets/foe8.png",
+   "size": [
+    180,
+    300
+   ],
+   "prompt": "A brass lightning rod with a round face and two small arms, looking left, waiting. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe8-x",
+   "file": "assets/foe8-x.png",
+   "size": [
+    180,
+    300
+   ],
+   "prompt": "A brass lightning rod with a round face and two small arms, looking left, about to strike, eyes wide. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe9",
+   "file": "assets/foe9.png",
+   "size": [
+    240,
+    280
+   ],
+   "prompt": "A gentleman of pale fog with a top hat, round glasses and a moustache, looking left, waiting. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe9-x",
+   "file": "assets/foe9-x.png",
+   "size": [
+    240,
+    280
+   ],
+   "prompt": "A gentleman of pale fog with a top hat, round glasses and a moustache, looking left, about to strike, eyes wide. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe10",
+   "file": "assets/foe10.png",
+   "size": [
+    240,
+    260
+   ],
+   "prompt": "A big wooden hand sticking out of a sign post, looking left, waiting. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe10-x",
+   "file": "assets/foe10-x.png",
+   "size": [
+    640,
+    260
+   ],
+   "prompt": "A big wooden hand sticking out of a sign post, looking left, about to strike, eyes wide. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe11",
+   "file": "assets/foe11.png",
+   "size": [
+    340,
+    220
+   ],
+   "prompt": "A small dark rain cloud with a face, looking left, waiting. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foe11-x",
+   "file": "assets/foe11-x.png",
+   "size": [
+    340,
+    220
+   ],
+   "prompt": "A small dark rain cloud with a face, looking left, about to strike, eyes wide. Only this object, no people, no scenery."
+  },
+  {
+   "name": "flame",
+   "file": "assets/flame.png",
+   "size": [
+    80,
+    96
+   ],
+   "prompt": "A little orange flame. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spit",
+   "file": "assets/spit.png",
+   "size": [
+    100,
+    68
+   ],
+   "prompt": "A ball of water flying left. Only this object, no people, no scenery."
+  },
+  {
+   "name": "wave",
+   "file": "assets/wave.png",
+   "size": [
+    180,
+    120
+   ],
+   "prompt": "A low curling wave. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cloth",
+   "file": "assets/cloth.png",
+   "size": [
+    160,
+    180
+   ],
+   "prompt": "A wet sheet flying through the air. Only this object, no people, no scenery."
+  },
+  {
+   "name": "big",
+   "file": "assets/big.png",
+   "size": [
+    140,
+    180
+   ],
+   "prompt": "One very large rain drop. Only this object, no people, no scenery."
+  },
+  {
+   "name": "puddle",
+   "file": "assets/puddle.png",
+   "size": [
+    200,
+    52
+   ],
+   "prompt": "A small puddle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "boss0-0",
+   "file": "assets/boss0-0.png",
+   "size": [
+    560,
+    600
+   ],
+   "prompt": "A leaking brass tap as a king, tall as a house door, blue handle with a small crown, looking left, calm. Only this object, no people, no scenery."
+  },
+  {
+   "name": "boss0-1",
+   "file": "assets/boss0-1.png",
+   "size": [
+    560,
+    600
+   ],
+   "prompt": "A leaking brass tap as a king, tall as a house door, blue handle with a small crown, looking left, about to strike. Only this object, no people, no scenery."
+  },
+  {
+   "name": "boss0-2",
+   "file": "assets/boss0-2.png",
+   "size": [
+    560,
+    600
+   ],
+   "prompt": "A leaking brass tap as a king, tall as a house door, blue handle with a small crown, looking left, tired and open to a blow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "boss1-0",
+   "file": "assets/boss1-0.png",
+   "size": [
+    600,
+    520
+   ],
+   "prompt": "A washing line between two poles with four big sheets, a face across the middle two, looking left, calm. Only this object, no people, no scenery."
+  },
+  {
+   "name": "boss1-1",
+   "file": "assets/boss1-1.png",
+   "size": [
+    600,
+    520
+   ],
+   "prompt": "A washing line between two poles with four big sheets, a face across the middle two, looking left, about to strike. Only this object, no people, no scenery."
+  },
+  {
+   "name": "boss1-2",
+   "file": "assets/boss1-2.png",
+   "size": [
+    600,
+    520
+   ],
+   "prompt": "A washing line between two poles with four big sheets, a face across the middle two, looking left, tired and open to a blow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "boss2-0",
+   "file": "assets/boss2-0.png",
+   "size": [
+    640,
+    520
+   ],
+   "prompt": "A long green-grey stone gutter dragon that grows out of a yellow clock tower, looking left, calm. Only this object, no people, no scenery."
+  },
+  {
+   "name": "boss2-1",
+   "file": "assets/boss2-1.png",
+   "size": [
+    640,
+    520
+   ],
+   "prompt": "A long green-grey stone gutter dragon that grows out of a yellow clock tower, looking left, about to strike. Only this object, no people, no scenery."
+  },
+  {
+   "name": "boss2-2",
+   "file": "assets/boss2-2.png",
+   "size": [
+    640,
+    520
+   ],
+   "prompt": "A long green-grey stone gutter dragon that grows out of a yellow clock tower, looking left, tired and open to a blow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "boss3-0",
+   "file": "assets/boss3-0.png",
+   "size": [
+    640,
+    620
+   ],
+   "prompt": "A huge old neon advertising sign with a face of light tubes, a lamp socket at its lower left, looking left, calm. Only this object, no people, no scenery."
+  },
+  {
+   "name": "boss3-1",
+   "file": "assets/boss3-1.png",
+   "size": [
+    640,
+    620
+   ],
+   "prompt": "A huge old neon advertising sign with a face of light tubes, a lamp socket at its lower left, looking left, about to strike. Only this object, no people, no scenery."
+  },
+  {
+   "name": "boss3-2",
+   "file": "assets/boss3-2.png",
+   "size": [
+    640,
+    620
+   ],
+   "prompt": "A huge old neon advertising sign with a face of light tubes, a lamp socket at its lower left, looking left, tired and open to a blow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "boss4-0",
+   "file": "assets/boss4-0.png",
+   "size": [
+    760,
+    460
+   ],
+   "prompt": "A giant sad rain cloud, a loose thread with a knot hanging below, looking left, calm. Only this object, no people, no scenery."
+  },
+  {
+   "name": "boss4-1",
+   "file": "assets/boss4-1.png",
+   "size": [
+    760,
+    460
+   ],
+   "prompt": "A giant sad rain cloud, a loose thread with a knot hanging below, looking left, about to strike. Only this object, no people, no scenery."
+  },
+  {
+   "name": "boss4-2",
+   "file": "assets/boss4-2.png",
+   "size": [
+    760,
+    460
+   ],
+   "prompt": "A giant sad rain cloud, a loose thread with a knot hanging below, looking left, tired and open to a blow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "jet",
+   "file": "assets/jet.png",
+   "size": [
+    1120,
+    180
+   ],
+   "prompt": "A thick horizontal jet of water. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sky0",
+   "transparent": false,
+   "file": "assets/sky0.png",
+   "size": [
+    1840,
+    760
+   ],
+   "prompt": "A rainy evening sky with low flat clouds over a tailors' quarter with hipped roofs, warm orange. No houses. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "sky1",
+   "transparent": false,
+   "file": "assets/sky1.png",
+   "size": [
+    1840,
+    760
+   ],
+   "prompt": "A rainy evening sky with low flat clouds over a white washing yard. No houses. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "sky2",
+   "transparent": false,
+   "file": "assets/sky2.png",
+   "size": [
+    1840,
+    760
+   ],
+   "prompt": "A rainy evening sky with low flat clouds over a clock quarter, yellow. No houses. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "sky3",
+   "transparent": false,
+   "file": "assets/sky3.png",
+   "size": [
+    1840,
+    760
+   ],
+   "prompt": "A rainy evening sky with low flat clouds over boiler street, red brown, chimneys. No houses. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "sky4",
+   "transparent": false,
+   "file": "assets/sky4.png",
+   "size": [
+    1840,
+    760
+   ],
+   "prompt": "A rainy evening sky with low flat clouds over a violet quarter with ladders leaning to the clouds. No houses. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "sky5",
+   "transparent": false,
+   "file": "assets/sky5.png",
+   "size": [
+    1840,
+    760
+   ],
+   "prompt": "A clear sky at noon with a pale sun and light clouds. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "row0-0",
+   "file": "assets/row0-0.png",
+   "size": [
+    1024,
+    420
+   ],
+   "prompt": "A long row of houses of a tailors' quarter with hipped roofs, warm orange, far away and pale; left and right end fit together. Above the roofs empty. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "row1-0",
+   "file": "assets/row1-0.png",
+   "size": [
+    1024,
+    420
+   ],
+   "prompt": "A long row of houses of a tailors' quarter with hipped roofs, warm orange, nearer and darker; left and right end fit together. Above the roofs empty. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "row0-1",
+   "file": "assets/row0-1.png",
+   "size": [
+    1024,
+    420
+   ],
+   "prompt": "A long row of houses of a white washing yard, far away and pale; left and right end fit together. Above the roofs empty. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "row1-1",
+   "file": "assets/row1-1.png",
+   "size": [
+    1024,
+    420
+   ],
+   "prompt": "A long row of houses of a white washing yard, nearer and darker; left and right end fit together. Above the roofs empty. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "row0-2",
+   "file": "assets/row0-2.png",
+   "size": [
+    1024,
+    420
+   ],
+   "prompt": "A long row of houses of a clock quarter, yellow, far away and pale; left and right end fit together. Above the roofs empty. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "row1-2",
+   "file": "assets/row1-2.png",
+   "size": [
+    1024,
+    420
+   ],
+   "prompt": "A long row of houses of a clock quarter, yellow, nearer and darker; left and right end fit together. Above the roofs empty. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "row0-3",
+   "file": "assets/row0-3.png",
+   "size": [
+    1024,
+    420
+   ],
+   "prompt": "A long row of houses of boiler street, red brown, chimneys, far away and pale; left and right end fit together. Above the roofs empty. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "row1-3",
+   "file": "assets/row1-3.png",
+   "size": [
+    1024,
+    420
+   ],
+   "prompt": "A long row of houses of boiler street, red brown, chimneys, nearer and darker; left and right end fit together. Above the roofs empty. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "row0-4",
+   "file": "assets/row0-4.png",
+   "size": [
+    1024,
+    420
+   ],
+   "prompt": "A long row of houses of a violet quarter with ladders leaning to the clouds, far away and pale; left and right end fit together. Above the roofs empty. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "row1-4",
+   "file": "assets/row1-4.png",
+   "size": [
+    1024,
+    420
+   ],
+   "prompt": "A long row of houses of a violet quarter with ladders leaning to the clouds, nearer and darker; left and right end fit together. Above the roofs empty. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "edge0",
+   "file": "assets/edge0.png",
+   "size": [
+    232,
+    68
+   ],
+   "prompt": "The edge of a roof seen from the front, a flat strip, a tailors' quarter with hipped roofs, warm orange; left and right end fit together. Only this object, no people, no scenery."
+  },
+  {
+   "name": "win0-0",
+   "file": "assets/win0-0.png",
+   "size": [
+    220,
+    260
+   ],
+   "prompt": "One window of a tailors' quarter with hipped roofs, warm orange, lit. Only this object, no people, no scenery."
+  },
+  {
+   "name": "win0-1",
+   "file": "assets/win0-1.png",
+   "size": [
+    220,
+    260
+   ],
+   "prompt": "One window of a tailors' quarter with hipped roofs, warm orange, dark. Only this object, no people, no scenery."
+  },
+  {
+   "name": "win0-2",
+   "file": "assets/win0-2.png",
+   "size": [
+    220,
+    260
+   ],
+   "prompt": "One window of a tailors' quarter with hipped roofs, warm orange, with closed shutters. Only this object, no people, no scenery."
+  },
+  {
+   "name": "edge1",
+   "file": "assets/edge1.png",
+   "size": [
+    232,
+    68
+   ],
+   "prompt": "The edge of a roof seen from the front, a flat strip, a white washing yard; left and right end fit together. Only this object, no people, no scenery."
+  },
+  {
+   "name": "win1-0",
+   "file": "assets/win1-0.png",
+   "size": [
+    220,
+    260
+   ],
+   "prompt": "One window of a white washing yard, lit. Only this object, no people, no scenery."
+  },
+  {
+   "name": "win1-1",
+   "file": "assets/win1-1.png",
+   "size": [
+    220,
+    260
+   ],
+   "prompt": "One window of a white washing yard, dark. Only this object, no people, no scenery."
+  },
+  {
+   "name": "win1-2",
+   "file": "assets/win1-2.png",
+   "size": [
+    220,
+    260
+   ],
+   "prompt": "One window of a white washing yard, with closed shutters. Only this object, no people, no scenery."
+  },
+  {
+   "name": "edge2",
+   "file": "assets/edge2.png",
+   "size": [
+    232,
+    68
+   ],
+   "prompt": "The edge of a roof seen from the front, a flat strip, a clock quarter, yellow; left and right end fit together. Only this object, no people, no scenery."
+  },
+  {
+   "name": "win2-0",
+   "file": "assets/win2-0.png",
+   "size": [
+    220,
+    260
+   ],
+   "prompt": "One window of a clock quarter, yellow, lit. Only this object, no people, no scenery."
+  },
+  {
+   "name": "win2-1",
+   "file": "assets/win2-1.png",
+   "size": [
+    220,
+    260
+   ],
+   "prompt": "One window of a clock quarter, yellow, dark. Only this object, no people, no scenery."
+  },
+  {
+   "name": "win2-2",
+   "file": "assets/win2-2.png",
+   "size": [
+    220,
+    260
+   ],
+   "prompt": "One window of a clock quarter, yellow, with closed shutters. Only this object, no people, no scenery."
+  },
+  {
+   "name": "edge3",
+   "file": "assets/edge3.png",
+   "size": [
+    232,
+    68
+   ],
+   "prompt": "The edge of a roof seen from the front, a flat strip, boiler street, red brown, chimneys; left and right end fit together. Only this object, no people, no scenery."
+  },
+  {
+   "name": "win3-0",
+   "file": "assets/win3-0.png",
+   "size": [
+    220,
+    260
+   ],
+   "prompt": "One window of boiler street, red brown, chimneys, lit. Only this object, no people, no scenery."
+  },
+  {
+   "name": "win3-1",
+   "file": "assets/win3-1.png",
+   "size": [
+    220,
+    260
+   ],
+   "prompt": "One window of boiler street, red brown, chimneys, dark. Only this object, no people, no scenery."
+  },
+  {
+   "name": "win3-2",
+   "file": "assets/win3-2.png",
+   "size": [
+    220,
+    260
+   ],
+   "prompt": "One window of boiler street, red brown, chimneys, with closed shutters. Only this object, no people, no scenery."
+  },
+  {
+   "name": "edge4",
+   "file": "assets/edge4.png",
+   "size": [
+    232,
+    68
+   ],
+   "prompt": "The edge of a roof seen from the front, a flat strip, a violet quarter with ladders leaning to the clouds; left and right end fit together. Only this object, no people, no scenery."
+  },
+  {
+   "name": "win4-0",
+   "file": "assets/win4-0.png",
+   "size": [
+    220,
+    260
+   ],
+   "prompt": "One window of a violet quarter with ladders leaning to the clouds, lit. Only this object, no people, no scenery."
+  },
+  {
+   "name": "win4-1",
+   "file": "assets/win4-1.png",
+   "size": [
+    220,
+    260
+   ],
+   "prompt": "One window of a violet quarter with ladders leaning to the clouds, dark. Only this object, no people, no scenery."
+  },
+  {
+   "name": "win4-2",
+   "file": "assets/win4-2.png",
+   "size": [
+    220,
+    260
+   ],
+   "prompt": "One window of a violet quarter with ladders leaning to the clouds, with closed shutters. Only this object, no people, no scenery."
+  },
+  {
+   "name": "fall0",
+   "file": "assets/fall0.png",
+   "size": [
+    140,
+    800
+   ],
+   "prompt": "A straight falling band of water, top and bottom cut off flat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "fall1",
+   "file": "assets/fall1.png",
+   "size": [
+    140,
+    800
+   ],
+   "prompt": "A straight falling band of water, top and bottom cut off flat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spout",
+   "file": "assets/spout.png",
+   "size": [
+    240,
+    120
+   ],
+   "prompt": "An iron gutter spout. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dry",
+   "file": "assets/dry.png",
+   "size": [
+    240,
+    120
+   ],
+   "prompt": "A rusty dry gutter spout. Only this object, no people, no scenery."
+  },
+  {
+   "name": "eaves",
+   "file": "assets/eaves.png",
+   "size": [
+    600,
+    420
+   ],
+   "prompt": "A small striped awning on two posts with a warm lamp and a little bench, open below. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tub",
+   "file": "assets/tub.png",
+   "size": [
+    260,
+    660
+   ],
+   "prompt": "Four big tin tubs stacked into a tower. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sheet",
+   "file": "assets/sheet.png",
+   "size": [
+    340,
+    660
+   ],
+   "prompt": "A tall white bed sheet hanging on a line, down to the ground. Only this object, no people, no scenery."
+  },
+  {
+   "name": "steam",
+   "file": "assets/steam.png",
+   "size": [
+    240,
+    440
+   ],
+   "prompt": "A soft column of steam. Only this object, no people, no scenery."
+  },
+  {
+   "name": "pipe",
+   "file": "assets/pipe.png",
+   "size": [
+    180,
+    80
+   ],
+   "prompt": "A short piece of rusty pipe with three holes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "neon0",
+   "file": "assets/neon0.png",
+   "size": [
+    300,
+    660
+   ],
+   "prompt": "A tall narrow neon sign with simple shapes, switched off. Only this object, no people, no scenery."
+  },
+  {
+   "name": "neon1",
+   "file": "assets/neon1.png",
+   "size": [
+    300,
+    660
+   ],
+   "prompt": "A tall narrow neon sign with simple shapes, glowing pink. Only this object, no people, no scenery."
+  },
+  {
+   "name": "ring",
+   "file": "assets/ring.png",
+   "size": [
+    340,
+    80
+   ],
+   "prompt": "A flat glowing ring on the ground. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bolt",
+   "file": "assets/bolt.png",
+   "size": [
+    200,
+    1240
+   ],
+   "prompt": "One straight bolt of lightning, tall and narrow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cask6",
+   "file": "assets/cask6.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A wooden barrel full of water. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cask2",
+   "file": "assets/cask2.png",
+   "size": [
+    160,
+    140
+   ],
+   "prompt": "A flower pot with water. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cask12",
+   "file": "assets/cask12.png",
+   "size": [
+    320,
+    180
+   ],
+   "prompt": "A white bath tub on brass feet, full of water. Only this object, no people, no scenery."
+  },
+  {
+   "name": "shelf",
+   "file": "assets/shelf.png",
+   "size": [
+    380,
+    80
+   ],
+   "prompt": "A wooden wall shelf seen from the side. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sink",
+   "file": "assets/sink.png",
+   "size": [
+    480,
+    100
+   ],
+   "prompt": "A brass platform with rivets seen from the side. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hang",
+   "file": "assets/hang.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "A dark wall panel with six shutters, seen from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "crate",
+   "file": "assets/crate.png",
+   "size": [
+    200,
+    160
+   ],
+   "prompt": "A wooden crate. Only this object, no people, no scenery."
+  },
+  {
+   "name": "plate",
+   "file": "assets/plate.png",
+   "size": [
+    260,
+    68
+   ],
+   "prompt": "An iron manhole cover, seen flat from the side. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hammer",
+   "file": "assets/hammer.png",
+   "size": [
+    260,
+    840
+   ],
+   "prompt": "A big yellow bell hammer on a long wooden handle, head down. Only this object, no people, no scenery."
+  },
+  {
+   "name": "door",
+   "file": "assets/door.png",
+   "size": [
+    360,
+    420
+   ],
+   "prompt": "The door of the umbrella shop at night: warm light behind the panes, a small red umbrella above. Only this object, no people, no scenery."
+  },
+  {
+   "name": "shop",
+   "file": "assets/shop.png",
+   "size": [
+    600,
+    520
+   ],
+   "prompt": "Sue, the old owner of the umbrella shop: grey bun, round glasses, violet dress, a grey-green umbrella over her arm. Only this object, no people, no scenery."
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    68,
+    68
+   ],
+   "prompt": "A copper button with four holes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "heart",
+   "file": "assets/heart.png",
+   "size": [
+    76,
+    76
+   ],
+   "prompt": "A pale apricot heart. Only this object, no people, no scenery."
+  },
+  {
+   "name": "heart-o",
+   "file": "assets/heart-o.png",
+   "size": [
+    76,
+    76
+   ],
+   "prompt": "The same shape as a dark empty hollow, a heart. Only this object, no people, no scenery."
+  },
+  {
+   "name": "finger",
+   "file": "assets/finger.png",
+   "size": [
+    180,
+    220
+   ],
+   "prompt": "A cream hand pointing up. Only this object, no people, no scenery."
+  },
+  {
+   "name": "m-ribs",
+   "file": "assets/m-ribs.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Five bare umbrella ribs spread like a fan. Only this object, no people, no scenery."
+  },
+  {
+   "name": "m-cloth",
+   "file": "assets/m-cloth.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A folded piece of pure red cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "m-shoes",
+   "file": "assets/m-shoes.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A pair of teal boots. Only this object, no people, no scenery."
+  },
+  {
+   "name": "m-flask",
+   "file": "assets/m-flask.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A round flask half full of water. Only this object, no people, no scenery."
+  },
+  {
+   "name": "m-hearts",
+   "file": "assets/m-hearts.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A large apricot heart. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lost0",
+   "file": "assets/lost0.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A red knitted glove. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lost1",
+   "file": "assets/lost1.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A copper thimble. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lost2",
+   "file": "assets/lost2.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A torn half of an account book. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lost3",
+   "file": "assets/lost3.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A wooden ruler. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lost4",
+   "file": "assets/lost4.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A copper tap. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lost5",
+   "file": "assets/lost5.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A bamboo flying toy. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lost6",
+   "file": "assets/lost6.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A blue bowl. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lost7",
+   "file": "assets/lost7.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A wooden clothes peg. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lost8",
+   "file": "assets/lost8.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A white pillowcase with dots. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lost9",
+   "file": "assets/lost9.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "One grey-blue sock. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lost10",
+   "file": "assets/lost10.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small yellow gear. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lost11",
+   "file": "assets/lost11.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "An old pocket watch. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lost12",
+   "file": "assets/lost12.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A brass plate with the numeral four. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lost13",
+   "file": "assets/lost13.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A violet cap with a yellow band. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lost14",
+   "file": "assets/lost14.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A broken stone tooth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lost15",
+   "file": "assets/lost15.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "An iron spanner. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lost16",
+   "file": "assets/lost16.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A little roof for a chimney. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lost17",
+   "file": "assets/lost17.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A coal shovel. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lost18",
+   "file": "assets/lost18.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "One glowing pink letter A. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lost19",
+   "file": "assets/lost19.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small hanging shop sign with a yellow umbrella. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lost20",
+   "file": "assets/lost20.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A violet weather vane. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lost21",
+   "file": "assets/lost21.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A long copper needle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lost22",
+   "file": "assets/lost22.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A blue plate with a bridge on it. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lost23",
+   "file": "assets/lost23.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "An apprentice card with an umbrella stamp. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lost24",
+   "file": "assets/lost24.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small sun. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owner0",
+   "file": "assets/owner0.png",
+   "size": [
+    140,
+    220
+   ],
+   "prompt": "One neighbour from the wet town, standing, small, number 1 of 25, each a different person and coat colour. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owner1",
+   "file": "assets/owner1.png",
+   "size": [
+    140,
+    220
+   ],
+   "prompt": "One neighbour from the wet town, standing, small, number 2 of 25, each a different person and coat colour. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owner2",
+   "file": "assets/owner2.png",
+   "size": [
+    140,
+    220
+   ],
+   "prompt": "One neighbour from the wet town, standing, small, number 3 of 25, each a different person and coat colour. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owner3",
+   "file": "assets/owner3.png",
+   "size": [
+    140,
+    220
+   ],
+   "prompt": "One neighbour from the wet town, standing, small, number 4 of 25, each a different person and coat colour. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owner4",
+   "file": "assets/owner4.png",
+   "size": [
+    140,
+    220
+   ],
+   "prompt": "One neighbour from the wet town, standing, small, number 5 of 25, each a different person and coat colour. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owner5",
+   "file": "assets/owner5.png",
+   "size": [
+    140,
+    220
+   ],
+   "prompt": "One neighbour from the wet town, standing, small, number 6 of 25, each a different person and coat colour. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owner6",
+   "file": "assets/owner6.png",
+   "size": [
+    140,
+    220
+   ],
+   "prompt": "One neighbour from the wet town, standing, small, number 7 of 25, each a different person and coat colour. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owner7",
+   "file": "assets/owner7.png",
+   "size": [
+    140,
+    220
+   ],
+   "prompt": "One neighbour from the wet town, standing, small, number 8 of 25, each a different person and coat colour. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owner8",
+   "file": "assets/owner8.png",
+   "size": [
+    140,
+    220
+   ],
+   "prompt": "One neighbour from the wet town, standing, small, number 9 of 25, each a different person and coat colour. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owner9",
+   "file": "assets/owner9.png",
+   "size": [
+    140,
+    220
+   ],
+   "prompt": "One neighbour from the wet town, standing, small, number 10 of 25, each a different person and coat colour. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owner10",
+   "file": "assets/owner10.png",
+   "size": [
+    140,
+    220
+   ],
+   "prompt": "One neighbour from the wet town, standing, small, number 11 of 25, each a different person and coat colour. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owner11",
+   "file": "assets/owner11.png",
+   "size": [
+    140,
+    220
+   ],
+   "prompt": "One neighbour from the wet town, standing, small, number 12 of 25, each a different person and coat colour. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owner12",
+   "file": "assets/owner12.png",
+   "size": [
+    140,
+    220
+   ],
+   "prompt": "One neighbour from the wet town, standing, small, number 13 of 25, each a different person and coat colour. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owner13",
+   "file": "assets/owner13.png",
+   "size": [
+    140,
+    220
+   ],
+   "prompt": "One neighbour from the wet town, standing, small, number 14 of 25, each a different person and coat colour. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owner14",
+   "file": "assets/owner14.png",
+   "size": [
+    140,
+    220
+   ],
+   "prompt": "One neighbour from the wet town, standing, small, number 15 of 25, each a different person and coat colour. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owner15",
+   "file": "assets/owner15.png",
+   "size": [
+    140,
+    220
+   ],
+   "prompt": "One neighbour from the wet town, standing, small, number 16 of 25, each a different person and coat colour. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owner16",
+   "file": "assets/owner16.png",
+   "size": [
+    140,
+    220
+   ],
+   "prompt": "One neighbour from the wet town, standing, small, number 17 of 25, each a different person and coat colour. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owner17",
+   "file": "assets/owner17.png",
+   "size": [
+    140,
+    220
+   ],
+   "prompt": "One neighbour from the wet town, standing, small, number 18 of 25, each a different person and coat colour. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owner18",
+   "file": "assets/owner18.png",
+   "size": [
+    140,
+    220
+   ],
+   "prompt": "One neighbour from the wet town, standing, small, number 19 of 25, each a different person and coat colour. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owner19",
+   "file": "assets/owner19.png",
+   "size": [
+    140,
+    220
+   ],
+   "prompt": "One neighbour from the wet town, standing, small, number 20 of 25, each a different person and coat colour. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owner20",
+   "file": "assets/owner20.png",
+   "size": [
+    140,
+    220
+   ],
+   "prompt": "One neighbour from the wet town, standing, small, number 21 of 25, each a different person and coat colour. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owner21",
+   "file": "assets/owner21.png",
+   "size": [
+    140,
+    220
+   ],
+   "prompt": "One neighbour from the wet town, standing, small, number 22 of 25, each a different person and coat colour. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owner22",
+   "file": "assets/owner22.png",
+   "size": [
+    140,
+    220
+   ],
+   "prompt": "One neighbour from the wet town, standing, small, number 23 of 25, each a different person and coat colour. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owner23",
+   "file": "assets/owner23.png",
+   "size": [
+    140,
+    220
+   ],
+   "prompt": "One neighbour from the wet town, standing, small, number 24 of 25, each a different person and coat colour. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owner24",
+   "file": "assets/owner24.png",
+   "size": [
+    140,
+    220
+   ],
+   "prompt": "One neighbour from the wet town, standing, small, number 25 of 25, each a different person and coat colour. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cover",
+   "transparent": false,
+   "file": "cover.png",
+   "size": [
+    1200,
+    900
+   ],
+   "prompt": "On a roof ridge in a rainy slate green town a girl in a cream raincoat stands with both arms raised under a huge pure red umbrella turned upside down; a gutter pours pale water into it and it is almost full; a green rubber boot with eyes and a round paper lantern with a face stare at it from both sides"
+  }
+ ]
+}

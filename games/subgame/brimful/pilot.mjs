@@ -1,0 +1,56 @@
+// A walker for check.mjs: presses the same keys a player has. `skill` 0 to 1 is how often it sees a blow coming.
+export function makePilot(M) {
+  const { KINDS, jumpTall } = M;
+  return function pilot(w, skill, rnd, want = false) {
+    const q = { x: 0, y: 0, jump: false, hit: false, hold: false }; let dodge = 0, jumpHold = 0, fill = false, tap = 0, was = true, seek = null; const seen = new Set(), tapHit = () => { q.hit = Math.floor(w.t * 60) % 4 < 2 && w.swing <= 0; };
+    const look = () => {
+      for (let d = 0; d < 9; d++) {
+        const x = Math.floor(w.x) + d, t = w.things.find((t) => !t.gone && (t.k === 'tub' || t.k === 'curtain' && !t.m || t.k === 'neon' && t.open <= 1) && Math.floor(t.x - t.w / 2) === x && t.x > w.x); if (t) return { k: t.k, x: t.x - t.w / 2, n: t.n };
+        if (w.h[x] < -50 && (w.h[x - 1] > -50 || d === 0)) { let e = x; while (w.h[e] < -50) e++; return { k: 'gap', x: x, n: e - x, led: w.ledges.find((l) => l.x > w.x + 1 && l.x < e && l.sink), dh: w.h[e] - w.h[x - 1] }; } if (d > 0 && w.h[x] > w.h[x - 1] && w.h[x - 1] > -50) return { k: 'up', x: x, n: w.h[x] - w.h[x - 1] };
+      } return null;
+    };
+    const out = () => { if (!tap) tap = 1; }, source = (a, b) => w.things.filter((s) => (s.k === 'stream' || s.k === 'cask' && s.n > 0) && s.x > a && s.x < b).sort((s, c) => (w.runs(c) - w.runs(s)) || c.x - s.x)[0];
+    const goFill = (src) => { const go = src.x - w.x; if (Math.abs(go) > 0.6) { q.x = Math.sign(go); if (w.ground && w.blocked(w.x + q.x * 0.9, w.y)) jumpHold = 12; } else if (w.flow() > 0) q.hold = true; };
+    return () => {
+      q.x = 0; q.y = 0; q.hit = false; q.hold = false; q.jump = false; if (w.ground && !was) jumpHold = 0; was = w.ground; if (jumpHold > 0) { jumpHold--; q.jump = true; } if (tap > 0) { tap++; q.hold = tap < 5; if (tap > 9) tap = 0; return q; }
+      const fight = w.fights.find((f) => f.on), level = Math.floor(w.water + 1e-6), foes = w.foes; dodge = Math.max(0, dodge - 1);
+      if (fight) {
+        for (const f of foes) if (f.st === 'wind' && Math.abs(f.x - w.x) < KINDS[f.k].near + 0.6) { const key = f.id + ':' + Math.round((w.t + f.left) * 5); if (!seen.has(key)) { seen.add(key); if (rnd() < skill) dodge = 34; } }
+        if (w.boss && w.boss.hp > 0 && fight === w.last) return chief(w.boss, fight, level); for (const s of w.shots) if (!s.seen && Math.abs(s.x - w.x) < 2.2 && Math.sign(s.vx) === Math.sign(w.x - s.x)) { s.seen = true; if (w.ground && rnd() < skill) jumpHold = 9; }
+        for (const b of w.bolts) if (b.left > 0 && b.left < 0.35 && Math.abs(b.x - w.x) < 1.4) { b.see ??= rnd() < 0.4 + skill * 0.6; if (b.see) return q; }
+        const danger = foes.filter((f) => f.st === 'wind' && f.k !== 10 && Math.abs(f.x - w.x) < KINDS[f.k].near + 0.6), off = (f) => Math.abs(f.x - w.x) + (f.k === 10 && f.st !== 'act' && f.st !== 'stun' ? 50 : 0), t = foes.slice().sort((a, c) => off(a) - off(c))[0];
+        if (dodge > 0 && danger.length) { const f = danger[0], side = Math.sign(w.x - f.x) || 1; let away = side; if (w.x < fight.x + 1.6) away = 1; if (w.x > fight.to - 1.6) away = -1; q.x = away; if (away !== side && w.ground) jumpHold = 14; return q; }
+        const need = foes.some((f) => f.k === 5) ? 6 : 4; if (level < 1) fill = true; if (level >= need) fill = false; if (fill && (!t || Math.abs(t.x - w.x) > 1.2 || t.st !== 'wind')) { if (w.flow() > 0) { q.hold = true; return q; } const s = source(fight.x, fight.to); if (s && w.runs(s) | (s.k === 'cask')) { goFill(s); return q; } }
+        if (!t) { if (w.flow() > 0 && level < 6) q.hold = true; else if (Math.abs((fight.x + fight.to) / 2 - w.x) > 2) q.x = Math.sign((fight.x + fight.to) / 2 - w.x); return q; } if (t.k === 0 && level >= 2 && Math.abs(t.x - w.x) < 4 && foes.length > 2) { q.x = Math.sign(t.x - w.x); if (w.face === q.x) out(); return q; }
+        if (t.k === 10 && t.st !== 'act' && t.st !== 'stun') { const keep = t.st === 'wind' ? 5.2 : 4.4; if (Math.abs(t.x - w.x) < keep) q.x = w.x < t.x ? -1 : 1; else if (Math.abs(t.x - w.x) > keep + 0.3) q.x = Math.sign(t.x - w.x); return q; } if (t.k === 10 && Math.abs(t.x - w.x) < 4.6 && w.face === Math.sign(t.x - w.x)) { tapHit(); return q; } const high = t.y - w.y > 2.2, reach = 1.5 + KINDS[t.k].wide / 2, dx = t.x - w.x; if (Math.abs(dx) > (high ? 0.8 : reach) || w.face !== Math.sign(dx) && Math.abs(dx) > 0.3) { q.x = Math.sign(dx); return q; }  if (high) { q.y = 1; if (w.ground && t.y - w.y > 4.2) { jumpHold = 10; return q; } } tapHit(); return q;
+      }
+      // On the road: what must the umbrella weigh for the next thing?
+      if (seek) { if (level < seek.need && !(seek.s.k === 'cask' && seek.s.n <= 0)) { goFill(seek.s); return q; } seek = null; }
+      if (want && !w.item) { const r = lost(level); if (r) return q; }
+      const n = look(), next = w.fights.find((f) => !f.done && f.x > w.x); if (n?.k === 'up' && next && next.x - w.x < 16 && w.flow() > 0 && level < 5 && w.ground) { q.hold = true; return q; } if (n) {
+        const d = n.x - w.x; if (n.k === 'tub' || n.k === 'curtain' || n.k === 'neon') { const need = n.k === 'tub' ? n.n : 1; if (level < need) { if (w.flow() > 0) { q.hold = true; return q; } let a = Math.floor(w.x); while (a > 0 && w.h[a - 1] > -50 && w.h[a - 1] - w.h[a] <= 2) a--; const s = source(a, n.x); if (s) { seek = { s, need }; goFill(s); return q; } if (n.k === 'curtain' || w.sunny) { if (d > 1) q.x = 1; else tapHit(); return q; } if (w.pack >= 1) { q.hold = true; return q; } } if (d > (n.k === 'tub' ? 1 : 3)) q.x = 1; else if (n.k === 'tub') tapHit(); else out(); return q; }
+        if (n.k === 'gap') { const on = w.ground && w.hAt(w.x) < -50, led = on && w.ledges.find((l) => Math.abs(l.x - w.x) < l.w / 2 + 0.4), edge = led ? led.x + led.w / 2 - w.x : d; if (level > (n.led || on ? 2 : n.n > 2.4 || n.dh > 1 ? 0 : 5) && edge < 3 && w.ground) { out(); return q; } q.x = 1; const aim = n.led ?? w.ledges.find((l) => l.sink && Math.abs(l.x - w.x) < 1.8); if (!w.ground && aim) { q.x = Math.abs(aim.x - w.x) < 0.5 ? 0 : Math.sign(aim.x - w.x); if (w.water < 0.5) jumpHold = Math.max(jumpHold, 2); return q; } if (w.ground && edge < 0.4) jumpHold = 300; else if (!w.ground) jumpHold = Math.max(jumpHold, 2); return q; }
+        if (jumpTall(level) < n.n + 0.05 && d < 2 && w.ground) { out(); return q; } q.x = 1; if (d < 1.1 && w.ground) jumpHold = 22; return q;
+      }
+      if (!w.ground) { q.x = 1; if (w.hAt(w.x) < -50) jumpHold = Math.max(jumpHold, 2); return q; } if (next && next.x - w.x < 14 && w.flow() > 0 && level < 6 || w.windAt(w.x) < 0 && level < 3 && w.flow() > 0) { q.hold = true; return q; } q.x = 1; return q;
+    };
+    /** Goes for the lost thing of the road. */
+    function lost(level) {
+      const t = w.things.find((t) => !t.gone && (t.k === 'item' || t.k === 'crate' || t.k === 'plate') && t.x - w.x < 9 && t.x - w.x > -4); if (!t) return false; const dx = t.x - w.x, over = w.h[Math.floor(t.x)] < -50, need = t.n, here = w.hAt(w.x); if (!over && here > -50) for (let i = Math.floor(w.x); i < t.x; i++) if (w.h[i] !== here) return false; if (t.every && w.things.some((c) => c.m && c.k === 'curtain' && !c.gone)) { if (level < 1) { if (dx > 2.6) q.x = 1; else tapHit(); return true; } if (dx < 4.4) { q.x = w.face > 0 ? 0 : 1; if (!q.x) out(); } else q.x = 1; return true; }
+      if (over && need && level >= need) { let e = Math.floor(w.x); if (here > -50) { while (w.h[e] > -50) e++; q.x = 1; if (w.ground && e - w.x < 0.4) jumpHold = 22; return true; } q.x = Math.abs(dx) < 0.3 ? 0 : Math.sign(dx); return true; }
+      if (level < need) { if (w.flow() > 0) { q.hold = true; return true; } let a = Math.floor(w.x); while (a > 0 && w.h[a - 1] > -50 && w.h[a - 1] - w.h[a] <= 2) a--; const s = source(a, t.x + 6); if (!s) return false; seek = { s, need: Math.min(6, need + 1) }; goFill(s); return true; } if (t.k === 'item' && level > t.m) { out(); return true; }
+      if (t.k === 'crate') { if (dx > 1) q.x = 1; else tapHit(); return true; } if (t.k === 'plate') { q.x = Math.abs(dx) < 0.4 ? 0 : Math.sign(dx); return true; }
+      const wall = w.things.find((c) => c.k === 'wall' && Math.abs(c.x - t.x) < 1); if (wall) { if (!w.kit.shoes) return false; if (w.ground) { const go = wall.x - 1.1 - w.x; if (w.y < t.y - 1 && Math.abs(go) > 0.15) q.x = Math.sign(go) * (Math.abs(go) < 0.4 ? 0.3 : 1); else if (w.y < t.y - 1) jumpHold = 12; else q.x = Math.sign(dx); } else if (w.y < t.y - 2.1 || w.vy < -1 && w.y < t.y) { q.x = 1; if (w.y > t.y - 2.9 && w.vy < 3 && jumpHold === 0) { q.jump = Math.floor(w.t * 60) % 3 === 0; } } else { q.x = w.y > t.y - 0.6 ? 1 : 0; q.jump = true; } return true; }
+      if (!over && t.y - w.y > 1.2) { if (w.ground) { if (Math.abs(dx) > 0.4) q.x = Math.sign(dx); else jumpHold = 20; } return true; } if (over || !w.ground && Math.abs(dx) < 3) { if (w.ground && w.hAt(w.x) > -50) { if (level > 0) { out(); return true; } let e = Math.floor(w.x); while (w.h[e] > -50) e++; q.x = 1; if (e - w.x < 0.4) jumpHold = 300; return true; } q.x = Math.abs(dx) < 0.3 ? 0 : Math.sign(dx); if (!w.ground) q.jump = w.y > t.y - 1 && Math.abs(dx) > 0.6; return true; } return false;
+    }
+    function chief(b, f, level) {
+      const near = (x, d) => { if (Math.abs(x - w.x) > d) { q.x = Math.sign(x - w.x); return false; } return true; }; for (const s of w.shots) if (!s.seen && Math.abs(s.x - w.x) < 2.2 && Math.sign(s.vx) === Math.sign(w.x - s.x)) { s.seen = true; if (w.ground && rnd() < 0.3 + skill * 0.7) jumpHold = 22; }
+      const hitIt = (r) => { if (Math.abs(b.x - w.x) > r || w.face !== Math.sign(b.x - w.x) && Math.abs(b.x - w.x) > 0.3) q.x = Math.sign(b.x - w.x); else tapHit(); return q; }, aimed = b.st === 'aim' && Math.abs(b.aim - w.x) < 2; if (aimed && (dodge > 0 || rnd() < skill * 0.06)) { dodge = 20; q.x = w.x < b.aim && w.x > f.x + 2 || w.x > f.to - 2 ? -1 : 1; return q; }
+      if (b.k === 0) { if (b.st === 'gush' && b.left < 0.7 && (dodge > 0 || rnd() < skill * 0.1)) { dodge = 30; q.x = -1; return q; } if (level < 1) fill = true; if (level > 4) fill = false; if (fill) { if (near(b.x - 2.4, 0.5)) q.hold = true; return q; } return hitIt(2.6); }
+      if (b.k === 1) { if (level < 2) fill = true; if (level > 5) fill = false; if (fill) { if (near(f.x + 11, 0.8)) q.hold = true; return q; } return hitIt(2.4); }
+      if (b.k === 2) { if (b.st === 'open' || b.st === 'jet') { if (w.face < 0) q.x = 1; else { if (b.st === 'open') b.see = rnd() < 0.35 + skill * 0.65; q.hold = true; } return q; } if (b.st === 'low' && b.left > 0.5) return hitIt(2.7); if (near(b.x - 5.5, 0.5) && w.face < 0) q.x = 1; return q; }
+      if (b.k === 3) { if (b.off > 0.4) return hitIt(2.9); if (level < 3) fill = true; if (level > 5) fill = false; if (fill) { const s = source(f.x, f.to); if (s && near(s.x, 0.7)) q.hold = w.flow() > 0; return q; } if (Math.abs(b.x - 1.4 - w.x) > 4.6) { q.x = 1; return q; } if (w.face < 0) { q.x = 1; return q; } if (w.pack >= 1 || level) out(); return q; }
+      if (b.phase < 2) { if (b.st === 'low') return hitIt(2.8); if (w.flow() > 0 && level < 6 && b.st !== 'aim') q.hold = true; return q; } if (level > 0) { out(); return q; } if (b.st === 'lift') { if (Math.abs(b.x - w.x) > 1.2) q.x = Math.sign(b.x - w.x); if (w.ground) jumpHold = 330; else jumpHold = Math.max(jumpHold, 3); } return q;
+    }
+  };
+}

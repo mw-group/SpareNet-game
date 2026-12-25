@@ -1,0 +1,327 @@
+{
+ "title": "Brimful",
+ "game": "A girl walks over the roofs of a town where it has rained for a hundred days. Her only tool is an umbrella: turned over it catches rain, full it hits hard and makes her heavy, empty it lets her float.",
+ "player": "Always thinks about how much water to carry; wants to feel weight and lightness with closed eyes.",
+ "mood": "Rain is always there and never boring; heavy blows feel solid, floating feels free. Where no rain falls it is quiet in a way that makes one careful. At the end birds are heard for the first time.",
+ "music": [
+  {
+   "id": "rain",
+   "file": "rain.wav",
+   "seconds": 8,
+   "often": "always",
+   "what": "LOOP. Steady rain on roofs all around, single drops near by.",
+   "zh": "雨声",
+   "loop": true
+  },
+  {
+   "id": "rain2",
+   "file": "rain2.wav",
+   "seconds": 8,
+   "often": "often",
+   "what": "LOOP. The same rain heard from under a roof or from inside a shop, dull and warm.",
+   "zh": "檐下的雨",
+   "loop": true
+  },
+  {
+   "id": "calm",
+   "file": "calm.wav",
+   "seconds": 8,
+   "often": "often",
+   "what": "LOOP. A place without rain: a little wind, now and then one drop.",
+   "zh": "没有雨的地方",
+   "loop": true
+  },
+  {
+   "id": "gale",
+   "file": "gale.wav",
+   "seconds": 8,
+   "often": "sometimes",
+   "what": "LOOP. Strong wind high above the roofs.",
+   "zh": "大风",
+   "loop": true
+  },
+  {
+   "id": "birds",
+   "file": "birds.wav",
+   "seconds": 8,
+   "often": "sometimes",
+   "what": "LOOP. The first dry morning: a few birds, light air.",
+   "zh": "晴天鸟叫",
+   "loop": true
+  }
+ ],
+ "effects": [
+  {
+   "id": "drip",
+   "file": "drip.wav",
+   "seconds": 0.2,
+   "often": "very often",
+   "what": "One more bit of water falls into the umbrella. It is played higher the fuller the umbrella is.",
+   "zh": "接水"
+  },
+  {
+   "id": "jump",
+   "file": "jump.wav",
+   "seconds": 0.16,
+   "often": "very often",
+   "what": "A light jump off a wet roof.",
+   "zh": "跳"
+  },
+  {
+   "id": "land",
+   "file": "land.wav",
+   "seconds": 0.14,
+   "often": "very often",
+   "what": "Boots land on wet tiles; played lower when heavy.",
+   "zh": "落地"
+  },
+  {
+   "id": "open",
+   "file": "open.wav",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "An umbrella opens with a soft thump of cloth.",
+   "zh": "开伞"
+  },
+  {
+   "id": "swing",
+   "file": "swing.wav",
+   "seconds": 0.17,
+   "often": "very often",
+   "what": "A closed umbrella swings through the air.",
+   "zh": "挥伞"
+  },
+  {
+   "id": "hit",
+   "file": "hit.wav",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "A light umbrella hits something.",
+   "zh": "轻打"
+  },
+  {
+   "id": "hit2",
+   "file": "hit2.wav",
+   "seconds": 0.55,
+   "often": "very often",
+   "what": "A heavy umbrella full of water hits: solid, deep, water bursts out.",
+   "zh": "重打"
+  },
+  {
+   "id": "clang",
+   "file": "clang.wav",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A blow on tin or stone that does nothing.",
+   "zh": "打不动"
+  },
+  {
+   "id": "splash",
+   "file": "splash.wav",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "A whole umbrella of water is thrown out.",
+   "zh": "泼水"
+  },
+  {
+   "id": "nothing",
+   "file": "nothing.wav",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "An empty umbrella is shaken: one drop.",
+   "zh": "没有水"
+  },
+  {
+   "id": "dead",
+   "file": "dead.wav",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "A foe falls apart into a puddle, a little funny.",
+   "zh": "敌人散开"
+  },
+  {
+   "id": "ouch",
+   "file": "ouch.wav",
+   "seconds": 0.35,
+   "often": "often",
+   "what": "The girl is hit, short, no pain.",
+   "zh": "挨打"
+  },
+  {
+   "id": "down",
+   "file": "down.wav",
+   "seconds": 1.3,
+   "often": "sometimes",
+   "what": "She has to sit down; an umbrella closes slowly.",
+   "zh": "倒下"
+  },
+  {
+   "id": "shelter",
+   "file": "shelter.wav",
+   "seconds": 0.9,
+   "often": "sometimes",
+   "what": "Dry and safe under a small roof with a lamp.",
+   "zh": "躲进屋檐"
+  },
+  {
+   "id": "coin",
+   "file": "coin.wav",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A copper button is picked up.",
+   "zh": "铜扣"
+  },
+  {
+   "id": "item",
+   "file": "item.wav",
+   "seconds": 1.2,
+   "often": "rare",
+   "what": "A lost thing is found.",
+   "zh": "找到失物"
+  },
+  {
+   "id": "press",
+   "file": "press.wav",
+   "seconds": 0.6,
+   "often": "rare",
+   "what": "A heavy iron cover goes down.",
+   "zh": "井盖沉下"
+  },
+  {
+   "id": "broke",
+   "file": "broke.wav",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "A tower of tin tubs falls apart after a heavy blow.",
+   "zh": "铁盆散开"
+  },
+  {
+   "id": "curtain",
+   "file": "curtain.wav",
+   "seconds": 0.45,
+   "often": "sometimes",
+   "what": "A big wet sheet flaps away.",
+   "zh": "床单"
+  },
+  {
+   "id": "hiss",
+   "file": "hiss.wav",
+   "seconds": 0.9,
+   "often": "sometimes",
+   "what": "Water on hot pipes.",
+   "zh": "热气灭了"
+  },
+  {
+   "id": "off",
+   "file": "off.wav",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "Water puts out an electric lamp, harmless.",
+   "zh": "灯灭"
+  },
+  {
+   "id": "on",
+   "file": "on.wav",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "An old neon lamp comes on again.",
+   "zh": "灯亮"
+  },
+  {
+   "id": "ring",
+   "file": "ring.wav",
+   "seconds": 0.9,
+   "often": "sometimes",
+   "what": "A warning before lightning, rising.",
+   "zh": "雷前"
+  },
+  {
+   "id": "bolt",
+   "file": "bolt.wav",
+   "seconds": 1.6,
+   "often": "sometimes",
+   "what": "Lightning strikes near by; not frightening loud.",
+   "zh": "落雷"
+  },
+  {
+   "id": "wind",
+   "file": "wind.wav",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "A foe gathers itself: now step back.",
+   "zh": "要出手"
+  },
+  {
+   "id": "act",
+   "file": "act.wav",
+   "seconds": 0.22,
+   "often": "very often",
+   "what": "A foe strikes into the air.",
+   "zh": "出手"
+  },
+  {
+   "id": "breath",
+   "file": "breath.wav",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "Something very big takes a breath.",
+   "zh": "憋气"
+  },
+  {
+   "id": "gush",
+   "file": "gush.wav",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "Something very big lets go of a lot of water.",
+   "zh": "喷水"
+  },
+  {
+   "id": "kick",
+   "file": "kick.wav",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "Boots push off a wall.",
+   "zh": "蹬墙"
+  },
+  {
+   "id": "won",
+   "file": "won.wav",
+   "seconds": 1.6,
+   "often": "sometimes",
+   "what": "A road is done, the light of the shop is near.",
+   "zh": "走完一段"
+  },
+  {
+   "id": "buy",
+   "file": "buy.wav",
+   "seconds": 0.7,
+   "often": "sometimes",
+   "what": "Something is mended and paid for.",
+   "zh": "修好"
+  },
+  {
+   "id": "tap",
+   "file": "tap.wav",
+   "seconds": 0.09,
+   "often": "often",
+   "what": "A button is pressed.",
+   "zh": "按钮"
+  },
+  {
+   "id": "move",
+   "file": "move.wav",
+   "seconds": 0.05,
+   "often": "often",
+   "what": "The choice moves on.",
+   "zh": "换选项"
+  },
+  {
+   "id": "nope",
+   "file": "nope.wav",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "That is not possible now.",
+   "zh": "不行"
+  }
+ ]
+}
