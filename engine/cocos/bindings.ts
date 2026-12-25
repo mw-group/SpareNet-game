@@ -1,6 +1,6 @@
-// Which keys and gamepad buttons drive which action, and the master volume.
+// Which keys and gamepad buttons drive which action, and how loud the player wants music and sound effects.
 // A game declares its actions with default keys; the player may change them in the page's settings.
-// The choices are kept on the device, per game. Gamepads are read through the browser, so a controller
+// Keys are kept on the device per game; loudness and vibration are one choice for all games. Gamepads are read through the browser, so a controller
 // plugged in or paired over Bluetooth works without anything in the game's own code.
 
 import { sys } from 'cc';
@@ -8,6 +8,10 @@ import type { ActionDef, GameDef, Vec2 } from '../api/core';
 import { GAME_ID } from './gameid';
 
 const STORE = `mw.input.${GAME_ID}`;
+/** Loudness and vibration: one choice for every game on this device. */
+const PREFS = 'mw.prefs';
+interface Prefs { music?: number; sound?: number; vibrate?: boolean }
+const unit = (v: number) => Math.max(0, Math.min(1, v));
 /** Buttons handed to the game's button actions, in the order the game declares them: A, X, B, Y, RB, LB, RT, LT. */
 const PAD_ORDER = [0, 2, 1, 3, 5, 4, 7, 6];
 const DEAD = 0.25;
@@ -30,6 +34,7 @@ export interface ActionInfo {
 
 export class Bindings {
   private saved: Saved = {};
+  private prefs: Prefs = {};
   /** Button and stick actions per player (index 0 to 3), in the order the game declares them. */
   private buttons: string[][];
   private sticks: string[][];
@@ -43,6 +48,8 @@ export class Bindings {
 
   constructor(private def: GameDef) {
     try { this.saved = JSON.parse(sys.localStorage.getItem(STORE) ?? '{}') as Saved; } catch { this.saved = {}; }
+    try { this.prefs = JSON.parse(sys.localStorage.getItem(PREFS) ?? '{}') as Prefs; } catch { this.prefs = {}; }
+    if (!this.prefs || typeof this.prefs !== 'object') this.prefs = {};
     const names = Object.keys(def.actions);
     const of = (kind: string, player: number) => names.filter((n) => def.actions[n].kind === kind && (def.actions[n].player ?? 1) === player);
     this.buttons = [1, 2, 3, 4].map((p) => of('button', p));
@@ -53,8 +60,18 @@ export class Bindings {
 
   private keep() { sys.localStorage.setItem(STORE, JSON.stringify(this.saved)); }
 
-  get volume(): number { return Math.max(0, Math.min(1, this.saved.volume ?? 1)); }
-  setVolume(v: number) { this.saved.volume = Math.max(0, Math.min(1, v)); this.keep(); }
+  /** How loud music is, 0 to 1. A volume chosen for this game before the two were split counts until the player sets them. */
+  get music(): number { return unit(typeof this.prefs.music === 'number' ? this.prefs.music : this.saved.volume ?? 1); }
+  /** How loud sound effects are, 0 to 1. */
+  get sound(): number { return unit(typeof this.prefs.sound === 'number' ? this.prefs.sound : this.saved.volume ?? 1); }
+  /** Whether the player wants the device to shake. */
+  get vibrate(): boolean { return this.prefs.vibrate !== false; }
+  setPrefs(p: { music?: number; sound?: number; vibrate?: boolean }) {
+    if (typeof p.music === 'number' && Number.isFinite(p.music)) this.prefs.music = unit(p.music);
+    if (typeof p.sound === 'number' && Number.isFinite(p.sound)) this.prefs.sound = unit(p.sound);
+    if (typeof p.vibrate === 'boolean') this.prefs.vibrate = p.vibrate;
+    try { sys.localStorage.setItem(PREFS, JSON.stringify(this.prefs)); } catch { /* no room: the choice lasts until the page closes */ }
+  }
 
   /** Keyboard keys of a button action: the player's own if set, else the game's. */
   keys(name: string): string[] {
@@ -145,10 +162,10 @@ export class Bindings {
     return -1;
   }
 
-  describe(): { actions: ActionInfo[]; volume: number; pad: string | null } {
+  describe(): { actions: ActionInfo[]; music: number; sound: number; vibrate: boolean; pad: string | null } {
     const actions = Object.entries(this.def.actions).map(([name, d]): ActionInfo => d.kind === 'button'
       ? { name, label: d.label, kind: 'button', keys: this.keys(name), pad: this.padButton(name), changed: !!this.saved.keys?.[name] || typeof this.saved.pad?.[name] === 'number' }
       : { name, label: d.label, kind: 'stick', keys: d.keys ?? 'both', pad: this.sticks[this.side(name)].indexOf(name), changed: false });
-    return { actions, volume: this.volume, pad: this.padName };
+    return { actions, music: this.music, sound: this.sound, vibrate: this.vibrate, pad: this.padName };
   }
 }

@@ -258,7 +258,17 @@ export type ActionDef =
  */
 export type Key = string;
 
+/** How strong a shake of the device is. */
+export type Strength = 'light' | 'medium' | 'heavy';
+
 export interface Input {
+  /**
+   * A short shake in the player's hand, for a hit, a landing, a wrong move: `ctx.input.vibrate('medium')`.
+   * Felt in the app, in a phone's browser that can do it, and on a gamepad with motors; nothing happens elsewhere
+   * or when the player has switched it off in the settings, so call it without asking. 'light' when left out.
+   * Keep it rare: shakes closer than 0.04 s together are dropped.
+   */
+  vibrate(strength?: Strength): void;
   /** Whether the button is held now. */
   down(action: string): boolean;
   /** Whether the button went down in this frame. */
@@ -350,7 +360,8 @@ export interface Audio {
    * and ends with the scene. Read `time` every frame instead of adding up frame times: frames can be long, the song is not.
    */
   track(name: string, opts?: { volume?: number; from?: number; trim?: boolean }): Track;
-  // Master volume and mute belong to the platform's settings screen, not to the game.
+  // How loud music and sound effects are belongs to the platform's settings screen, not to the game: `music` and
+  // `track` follow the player's music setting, `play` and `loop` the one for sound effects.
 }
 
 /** A running sound from `audio.loop`. */

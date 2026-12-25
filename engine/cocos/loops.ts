@@ -174,10 +174,13 @@ const SILENT: Loop = { playing: false, volume: 0, rate: 1, stop() {} };
 
 export class Loops {
   private ac: AudioContext | null = null;
+  /** Where repeating sounds go, and where songs go: the player sets the two apart. */
   private out: GainNode | null = null;
+  private songOut: GainNode | null = null;
   private buffers = new Map<string, Promise<AudioBuffer | null>>();
   private live = new Set<Voice>();
   private level = 1;
+  private songLevel = 1;
   private held = false;
 
   /**
@@ -199,10 +202,10 @@ export class Loops {
   song(url: string | null | Promise<string | null>, opts?: { volume?: number; from?: number; trim?: boolean }): Track {
     if (!url) return NO_SONG;
     const ac = this.context();
-    if (!ac || !this.out) return NO_SONG;
+    if (!ac || !this.songOut) return NO_SONG;
     const s = new Song(this, opts?.volume ?? 1, opts?.from ?? 0, !!opts?.trim);
     this.songs.add(s);
-    const out = this.out;
+    const out = this.songOut;
     void Promise.resolve(url).then((u) => (u ? this.buffer(ac, u) : null)).then((b) => { if (b) s.begin(ac, out, b); else s.stop(); });
     return s;
   }
@@ -215,10 +218,12 @@ export class Loops {
 
   stopAll() { for (const v of [...this.live]) v.stop(0.05); for (const s of [...this.songs]) s.stop(0.05); }
 
-  /** The player's volume setting, 0 to 1. */
-  master(v: number) {
-    this.level = clamp(v, 0, 1);
+  /** The player's settings, 0 to 1 each: `sound` for repeating sounds, `music` for songs. */
+  levels(sound: number, music: number) {
+    this.level = clamp(sound, 0, 1);
+    this.songLevel = clamp(music, 0, 1);
     if (this.out) this.out.gain.setTargetAtTime(this.level, this.out.context.currentTime, GLIDE);
+    if (this.songOut) this.songOut.gain.setTargetAtTime(this.songLevel, this.songOut.context.currentTime, GLIDE);
   }
 
   /** While held (the game is paused), every voice stands still where it is and goes on from there afterwards. */
@@ -239,6 +244,9 @@ export class Loops {
     this.out = ac.createGain();
     this.out.gain.value = this.level;
     this.out.connect(ac.destination);
+    this.songOut = ac.createGain();
+    this.songOut.gain.value = this.songLevel;
+    this.songOut.connect(ac.destination);
     // Browsers keep sound shut until the player has touched the page once.
     const wake = () => { if (!this.held && ac.state === 'suspended') void ac.resume(); };
     for (const type of ['pointerdown', 'keydown', 'touchend']) window.addEventListener(type, wake, true);

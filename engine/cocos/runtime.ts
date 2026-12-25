@@ -14,6 +14,7 @@ import { Bindings } from './bindings';
 import { parseGlb, type GlbModel } from './glb';
 import { Controls } from './controls';
 import { Loops } from './loops';
+import { canVibrate, vibrate } from './vibrate';
 import { createPlatform } from './platform';
 import { Analytics } from './analytics';
 import { Gate } from './gate';
@@ -914,7 +915,16 @@ export class Runtime {
       }
       else if (type === 'pad_listen') this.padListen = !!(e.data as { on?: unknown }).on;
       else if (type === 'keys_reset') { this.bindings.reset(); this.tellSettings(); }
-      else if (type === 'volume_set') { const v = Number((e.data as { value?: unknown }).value); if (Number.isFinite(v)) { this.bindings.setVolume(v); this.tuneMusic(); this.loops.master(this.bindings.volume); } }
+      else if (type === 'volume_set') { const v = Number((e.data as { value?: unknown }).value); if (Number.isFinite(v)) { this.bindings.setPrefs({ music: v, sound: v }); this.tuneMusic(); this.loops.levels(this.bindings.sound, this.bindings.music); } }
+      // Music and sound effects apart, and whether the device may shake. One pulse answers the switch, so the player feels what it does.
+      else if (type === 'sound_set') {
+        const d = e.data as { music?: unknown; sound?: unknown; vibrate?: unknown };
+        const was = this.bindings.vibrate;
+        this.bindings.setPrefs({ music: typeof d.music === 'number' ? d.music : undefined, sound: typeof d.sound === 'number' ? d.sound : undefined, vibrate: typeof d.vibrate === 'boolean' ? d.vibrate : undefined });
+        this.tuneMusic(); this.loops.levels(this.bindings.sound, this.bindings.music);
+        if (!was && this.bindings.vibrate) vibrate('medium');
+        this.tellSettings();
+      }
     });
   }
 
@@ -1052,7 +1062,7 @@ export class Runtime {
     try { (window as { NendoryShell?: { postMessage(text: string): void } }).NendoryShell?.postMessage(JSON.stringify(message)); } catch { /* not in the app */ }
   }
   private tellSettings() {
-    try { if (window.parent !== window) window.parent.postMessage({ mw: 'settings', data: this.bindings.describe() }, '*'); } catch { /* not embedded */ }
+    try { if (window.parent !== window) window.parent.postMessage({ mw: 'settings', data: { ...this.bindings.describe(), canVibrate: canVibrate() } }, '*'); } catch { /* not embedded */ }
   }
 
   private keyCodes(def: ActionDef): number[] {
@@ -1159,9 +1169,10 @@ export class Runtime {
         capture: (on) => rt.setCapture(on),
         get captured() { return rt.captured; },
         get look() { return rt.lookNow; },
+        vibrate: (strength) => { if (rt.bindings.vibrate) vibrate(strength ?? 'light'); },
       },
       audio: {
-        play: (name, opts) => rt.clip('sounds', name, (c) => rt.audio.playOneShot(c, (opts?.volume ?? 1) * rt.bindings.volume)),
+        play: (name, opts) => rt.clip('sounds', name, (c) => rt.audio.playOneShot(c, (opts?.volume ?? 1) * rt.bindings.sound)),
         music: (name, opts) => {
           rt.music.stop();
           rt.musicWanted = name;
@@ -1173,13 +1184,13 @@ export class Runtime {
           });
         },
         loop: (name, opts) => {
-          rt.loops.master(rt.bindings.volume);
+          rt.loops.levels(rt.bindings.sound, rt.bindings.music);
           const key = 'sounds:' + name;
           if (!rt.loaders.has(key)) return rt.loops.start(null, opts);
           return rt.loops.start(new Promise<string | null>((ready) => rt.fetch(key, () => ready(rt.clips[key]?.nativeUrl || null))), opts);
         },
         track: (name, opts) => {
-          rt.loops.master(rt.bindings.volume);
+          rt.loops.levels(rt.bindings.sound, rt.bindings.music);
           const key = rt.loaders.has('music:' + name) ? 'music:' + name : 'sounds:' + name;
           if (!rt.loaders.has(key)) { console.error(`[mw] audio.track: the game lists no music or sound named "${name}"`); return rt.loops.song(null); }
           return rt.loops.song(new Promise<string | null>((ready) => rt.fetch(key, () => ready(rt.clips[key]?.nativeUrl || null))), opts);
@@ -1247,7 +1258,7 @@ export class Runtime {
     return () => { t.dead = true; };
   }
 
-  private tuneMusic() { this.music.volume = this.musicVolume * this.bindings.volume * this.musicShare; }
+  private tuneMusic() { this.music.volume = this.musicVolume * this.bindings.music * this.musicShare; }
 
   private clip(kind: 'sounds' | 'music', name: string, use: (c: AudioClip) => void) {
     const c = this.clips[kind + ':' + name];
