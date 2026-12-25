@@ -131,7 +131,8 @@ slope(25, -198, 30, -182, 8, 16, 'n', 'steps', THICK); wall(25, -198, 25, -182, 
 pad(22, -182, 34, -168, 16, 'rock', THICK); wall(22, -182, 22, -168, 16, 7, ROCK); low(22, -182, 25, -182, 16); low(30, -182, 34, -182, 16); low(34, -178, 34, -168, 16); cliff(33.2, -182, 33.2, -168, -60, 16);
 foe('cliff-2', 'tethered', 25, 16, -171, 160); foe('cliff-3', 'tethered', 32, 16, -170, 200); 
 item('rivet-2', 'rivet', 23.2, 16, -180.8);
-// The narrow ledge: three metres, wind on one side, a hook at the far end.
+// The narrow ledge: three metres. A low wall where one has to roll aside from the laden one; behind him it is broken off, and one sees why.
+low(31, -168, 31, -157, 16);
 pad(28, -168, 31, -154, 16, 'rock', THICK); wall(28, -168, 28, -154, 16, 7, ROCK); cliff(30.2, -168, 30.2, -154, -60, 16);
 wall(22, -168, 28, -168, 16, 7, ROCK); low(31, -168, 34, -168, 16);
 // One laden body with its back to the comer; the hook waits round the corner behind it.
