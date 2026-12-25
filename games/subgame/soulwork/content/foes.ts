@@ -21,7 +21,11 @@ const tethered: Sort = {
   ]),
   // Hacked at in the air it swings away and takes the stone round with it.
   answer: { after: 2, do: 'ropewhirl' },
-  choices: [{ do: 'stonefall', gap: [1.2, 4.6], weight: 1, cool: 2.2, thirst: 3 }],
+  choices: [
+    { do: 'stonefall', gap: [1.2, 4.6], weight: 1, cool: 2.2, thirst: 3 },
+    // With its back to a wall it cannot drift away from one who stands close.
+    { do: 'ropewhirl', gap: [0, 1.2], side: [0, 180], weight: 1, cool: 4.5 },
+  ],
   links: [
     { after: 'stonefall', at: 1.35, when: 'greedy', struck: 2, do: 'ropewhirl', chance: 1 },
     { after: 'stonefall', at: 2.2, when: 'near', do: 'ropewhirl', chance: 0.5 },
@@ -45,8 +49,8 @@ const leadback: Sort = {
   ]),
   answer: { after: 2, do: 'shove' },
   choices: [
-    { do: 'haul', gap: [0.3, 2.4], weight: 3, cool: 1.2, thirst: 2 },
-    { do: 'heave', gap: [0.3, 2.4], weight: 1.4, cool: 4 },
+    { do: 'haul', gap: [0, 2.4], side: [0, 110], weight: 3, cool: 1.2, thirst: 2 },
+    { do: 'heave', gap: [0, 2.4], weight: 1.4, cool: 4 },
     { do: 'shove', gap: [0, 0.6], weight: 1.2, cool: 3 },
     { do: 'backfall', gap: [0, 1.2], side: [110, 180], weight: 5, cool: 2.5 },
   ],

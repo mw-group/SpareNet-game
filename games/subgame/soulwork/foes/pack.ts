@@ -197,8 +197,10 @@ export class Pack {
     }
     const gap = Math.hypot(hero.x - f.x, hero.z - f.z) - s.radius - 0.35, side = Math.abs(angle(bearing(f, hero) - f.face));
     const list = s.choices.filter((c) => (c.phase ?? m.phase) === m.phase && (m.cool.get(c.do) ?? 0) <= 0 && gap >= c.gap[0] && gap <= c.gap[1]
-      && side >= (c.side?.[0] ?? 0) && side <= (c.side?.[1] ?? 35) && !(m.last === c.do && m.again >= 1 && s.choices.length > 2));
-    const open = s.boss ? list : list.filter((c) => this.clear(f, up, s.moves[c.do].hit));
+      && side >= (c.side?.[0] ?? 0) && side <= (c.side?.[1] ?? 35));
+    // Not the same three times running, unless there is nothing else to do from here.
+    const other = list.filter((c) => m.last !== c.do || m.again < 1 || s.choices.length <= 2), may = other.length ? other : list;
+    const open = s.boss ? may : may.filter((c) => this.clear(f, up, s.moves[c.do].hit));
     const w = (c: Choice): number => c.weight * (hero.busy === 'drink' ? c.thirst ?? 1 : 1);
     let r = this.rnd() * open.reduce((n, c) => n + w(c), 0);
     for (const c of open) { r -= w(c); if (r <= 0) return c; }
