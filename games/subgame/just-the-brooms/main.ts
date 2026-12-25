@@ -1,0 +1,95 @@
+// Just the Brooms: the start page, ten matches, the broom handle, hats, two sweepers, the stone of the day, results.
+import { defineGame, type Actor, type Ctx } from '../../../engine/api/core';
+import { PICTURES, need } from './art';
+import { C, LAYER, W, ahead, cuts, hats, load, store, type Dear, type Season, type Store } from './look';
+import { Play, type End, type Mode } from './play';
+import { Sheet, dress, write } from './sheet';
+import { DT, RIVALS, TEE, speed, tick, type Stone } from './stone';
+import { CALL, LINE, LOST, OLD, RIVAL, T, WON, langOf, quote, say } from './words';
+
+let sheet: Sheet | null = null, play: Play | null = null, s: Store, two = false;
+/** The day on this device's own calendar. */
+const today = (): number => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+const open = (ctx: Ctx): Sheet => { sheet?.kill(); return (sheet = new Sheet(ctx)); };
+const enter = (ctx: Ctx): void => { s = load(ctx); dress(ctx); play = null; sheet?.kill(); sheet = null; };
+const pic = (ctx: Ctx, image: string): Actor => { need(ctx, [image]); const f = ctx.screen.full, k = Math.max(1, (f.width + 10) / 1280, (f.height + 10) / 620); return ctx.world.spawn({ x: 0, y: 0, image, size: { width: 1280 * k, height: 620 * k }, layer: LAYER.back }); };
+const season = (): Season => (two ? s.two : s.solo);
+const top = (p: Sheet, t: string, back: () => void): void => { p.key(-420, 214, 64, 64, back, p.image(-420, 214, 'b-back', 60)); p.back = back; p.text(0, 214, t, 34, C.ink, { room: 560 }); };
+const begin = (ctx: Ctx, i: number): void => { const z = season(), seed = Math.floor(Math.random() * 1e6); z.game = { i, two, seed, ends: [], last: (seed & 1) as 0 | 1, k: 0, l: [], hold: 0, dear: null }; store(ctx, s); ctx.goto('play', { kind: 'match', g: z.game }); };
+
+// ───────── The start page ─────────
+function title(ctx: Ctx): void {
+  enter(ctx); ctx.platform.mayLeave(true); two = false; const l = langOf(ctx); pic(ctx, 'title'); need(ctx, ['name-' + l]); const n = ctx.world.spawn({ x: 0, y: l === 'zh' ? 184 : 170, image: 'name-' + l, layer: LAYER.hud }); const k = Math.min(430 / n.width, (l === 'zh' ? 96 : 150) / n.height); n.scaleX = n.scaleY = k; n.x = -446 + (n.width * k) / 2; ctx.audio.music('hall', { volume: 0.3 }); menu(ctx);
+}
+function menu(ctx: Ctx): void {
+  const p = open(ctx), l = langOf(ctx), again = (): void => menu(ctx), g = s.solo.game ?? s.two.game; const u = p.text(-250, 68, say(T.under, l), 20, C.white, { width: 370 }); p.panel(-250, 68, 410, u.height + 20, 'strip');
+  p.button(-250, -26, 330, 84, say(g ? T.go : T.begin, l), () => { if (!s.lesson) ctx.goto('play', { kind: 'lesson' }); else if (g) { two = g.two; ctx.goto('play', { kind: 'match', g }); } else { two = false; ctx.goto('match', { i: ahead(s.solo) }); } }, 'main', 34); p.first();
+  const b: [string, () => void][] = [[say(T.help, l), () => help(ctx, again)]]; if (s.lesson) { b.unshift([say(T.matches, l), () => { two = false; ctx.goto('matches'); }], [say(T.duo, l), () => { two = true; ctx.goto('matches'); }]); if (cuts(s.solo) + cuts(s.two)) b.push([say(T.handle, l), () => ctx.goto('handle')]); if (hats(s) > 1) b.push([say(T.hats, l), () => wear(ctx, again)]); if (s.solo.won[9] || s.two.won[9]) b.push([say(T.one, l), () => { const d = today(); ctx.goto('play', { kind: 'one', day: d, again: s.daily?.day === d }); }]); }
+  b.forEach(([t, fn], i) => { const cols = b.length > 1 ? 2 : 1; p.button(-250 + ((i % cols) - (cols - 1) / 2) * 202, -114 - Math.floor(i / cols) * 58, 192, 50, t, fn, 'side', 21); }); p.first(0);
+}
+function help(ctx: Ctx, close: () => void): void {
+  const p = open(ctx), l = langOf(ctx), d = ctx.input.device, sweep = d === 'touch' ? T.l2t : d === 'pad' ? T.l2p : T.l2k; p.shade(); p.panel(0, 0, 880, 516); p.text(0, 220, say(T.help, l), 32, C.berry); p.image(-372, 134, 'man-r1', 84, 100); p.image(-372, 20, 'stone-r1', 62, 61); p.image(-372, -86, 'house', 86, 87); p.text(56, 138, say(T.help1, l), 20, C.ink, { width: 690 }); p.text(56, 24, say(T.help2, l), 20, C.ink, { width: 690 }); p.text(56, -88, say(T.help3, l), 20, C.ink, { width: 690 });
+  p.text(-416, -170, say(s.rub && d === 'touch' ? T.how : sweep, l) + (s.rub && d === 'touch' ? ' ' + say(T.rub, l) : ''), 20, C.deep, { align: 'left', room: 400 }); p.button(-300, -218, 260, 52, `${say(T.how, l)}${l === 'en' ? ' ' : '：'}${say(s.rub ? T.rub : T.hold, l)}`, () => { s.rub = !s.rub; store(ctx, s); help(ctx, close); }, 'quiet', 20); p.button(260, -212, 220, 62, say(T.close, l), close, 'main', 26); p.first(); p.back = close;
+}
+function wear(ctx: Ctx, close: () => void): void {
+  const p = open(ctx), l = langOf(ctx), n = hats(s); p.shade(); p.panel(0, 0, 800, 480); p.text(0, 196, say(T.hats, l), 32, C.berry); for (let i = 0; i < 11; i++) { const x = -320 + (i % 6) * 128, y = 90 - Math.floor(i / 6) * 138, has = i < n, a = p.panel(x, y, 118, 126, s.hat === i ? 'picked' : has ? 'row' : 'closed'); if (has) { p.image(x, y, 'hat-' + i, 96, 84); p.key(x, y, 118, 126, () => { s.hat = i; store(ctx, s); wear(ctx, close); }, a); if (s.hat === i) p.first(); } else p.image(x, y, 'lock', 45, 43); } p.button(0, -190, 220, 60, say(T.close, l), close, 'main', 26); p.back = close;
+}
+
+// ───────── Ten matches, the handle ─────────
+function matches(ctx: Ctx): void {
+  enter(ctx); ctx.platform.mayLeave(true); const l = langOf(ctx), p = open(ctx), z = season(), now = ahead(z); pic(ctx, 'place-' + RIVALS[now].place); ctx.audio.music('hall', { volume: 0.28 }); p.panel(0, 0, 930, 526); top(p, say(two ? T.duo : T.matches, l), () => ctx.goto('title')); p.text(440, 214, say(T.rows, l, cuts(z)), 20, C.deep, { align: 'right', room: 220 });
+  for (let i = 0; i < 10; i++) { const x = -360 + (i % 5) * 180, y = (two ? 74 : 84) - Math.floor(i / 5) * (two ? 170 : 206), h = two ? 162 : 196, can = i <= now, a = p.panel(x, y, 172, h, i === now ? 'picked' : can ? 'row' : 'closed'); if (can) { p.image(x, y + (two ? 22 : 30), `f${i}-${z.won[i] ? 1 : 0}`, two ? 96 : 118, two ? 99 : 122); p.key(x, y, 172, h, () => ctx.goto('match', { i }), a); if (i === now) p.first(); } else p.image(x, y + 26, 'lock', 58, 56); p.text(x, y - h / 2 + 26, can ? say(RIVAL[i].name, l) : String(i + 1), 19, i === now ? C.white : can ? C.ink : C.soft, { room: 158 }); if (z.won[i]) p.image(x + 64, y + h / 2 - 24, 'tick', 42, 40); if (z.cut[i]) p.image(x - 62, y + h / 2 - 26, 'cut-' + i, 40, 40); }
+  if (two) { const d = ctx.input.device; p.text(0, -198, say(T.duoWhat, l), 19, C.ink, { width: 880 }); p.text(0, -240, say(d === 'touch' ? T.duoTouch : ctx.input.pads > 1 ? T.duoPad : T.duoKeys, l), 19, C.berry, { room: 860 }); }
+}
+function match(ctx: Ctx, i: number): void {
+  enter(ctx); ctx.platform.mayLeave(true); const l = langOf(ctx), p = open(ctx), z = season(), q = RIVAL[i]; pic(ctx, 'place-' + RIVALS[i].place); ctx.audio.music(i === 9 ? 'final' : 'hall', { volume: 0.3 }); p.panel(0, 0, 860, 516); top(p, say(q.name, l), () => ctx.goto('matches')); p.text(0, 172, say(q.at, l), 21, C.soft); p.image(-286, 50, `f${i}-${z.won[i] ? 1 : 0}`, 200, 207);
+  p.panel(126, 92, 530, 104, 'quiet'); p.text(126, 126, say(T.way, l), 19, C.soft); p.text(126, 82, say(q.way, l), 21, C.ink, { width: 500 }); p.panel(126, -14, 530, 88, 'row'); p.image(-96, -14, z.cut[i] ? 'cut-' + i : 'cut-x', 54, 54); p.text(150, 8, say(T.carve, l), 19, C.soft); p.text(150, -24, say(LINE[i], l), 21, C.berry, { room: 420 });
+  const next = [5, 10, 16].findIndex((n) => z.trust < n); p.image(-94, -88, 'ball', 38, 36); p.text(-66, -88, say(T.trust, l, z.trust) + (next >= 0 ? (l === 'en' ? '. ' : '　') + say(T.trustTo, l, say(T.calls[next], l), [5, 10, 16][next]) : ''), 19, C.deep, { align: 'left', room: 456 }); const g = z.game, mine = g && g.i === i; if (i < 6 && i !== 9) p.text(0, -238, say(T.any, l), 19, C.soft, { room: 800 });
+  p.button(mine ? 130 : 0, -174, 320, 84, say(mine ? T.go : T.begin, l), () => { if (mine) ctx.goto('play', { kind: 'match', g }); else begin(ctx, i); }, 'main', 32); p.first(); if (mine) p.button(-190, -174, 250, 62, say(T.again, l), () => begin(ctx, i), 'side', 20);
+}
+function handle(ctx: Ctx): void {
+  enter(ctx); ctx.platform.mayLeave(true); const l = langOf(ctx), p = open(ctx), z = cuts(s.two) > cuts(s.solo) ? s.two : s.solo, n = cuts(z); pic(ctx, 'place-1'); p.panel(0, 0, 930, 526); top(p, `${say(T.handle, l)}  ${n}/10`, () => ctx.goto('title')); p.image(0, 142, 'handle', 860, 67); for (let i = 0; i < 10; i++) if (z.cut[i]) p.image(-330 + i * 76, 142, 'cut-' + i, 46, 46, 1);
+  for (let i = 0; i < 10; i++) { const x = i < 5 ? -226 : 226, y = 74 - (i % 5) * 50; p.panel(x, y, 440, 45, z.cut[i] ? 'row' : 'closed'); p.image(x - 194, y, z.cut[i] ? 'cut-' + i : 'cut-x', 36, 36); p.text(x - 166, y, say(LINE[i], l), 19, z.cut[i] ? C.ink : C.soft, { align: 'left', room: 376 }); }
+  if (n === 10) { p.image(-330, -206, 'f10-2', 96, 99); p.panel(50, -204, 620, 74, 'strip'); p.text(50, -204, OLD.map((o) => quote(o, l)).slice(0, l === 'en' ? 2 : 3).join(' '), 19, C.white, { width: 590 }); } else p.text(0, -212, say(T.any, l), 20, C.deep, { room: 800 });
+}
+
+// ───────── On the ice ─────────
+const shut = (ctx: Ctx): void => { sheet?.kill(); sheet = null; ctx.platform.mayLeave(false); };
+function pause(ctx: Ctx): void {
+  if (sheet) return; const m = play!.mode, l = langOf(ctx), p = open(ctx); ctx.platform.mayLeave(true); p.shade(0.5); p.panel(0, 0, 480, 450); p.text(0, 178, say(T.paused, l), 32, C.berry); p.button(0, 104, 330, 76, say(T.resume, l), () => shut(ctx), 'main', 28); p.first(); p.button(0, 22, 330, 58, say(T.help, l), () => help(ctx, () => { sheet?.kill(); sheet = null; pause(ctx); }), 'side'); let y = -48; if (m.kind === 'lesson') { p.button(0, y, 330, 58, say(T.skip, l), () => lessonDone(ctx), 'side', 21); y -= 70; } if (m.kind === 'match') { p.button(0, y, 330, 58, say(T.leaveIt, l), () => { season().game = null; store(ctx, s); ctx.goto('match', { i: m.g.i }); }, 'side', 21); y -= 70; } p.button(0, y, 330, 58, say(T.title, l), () => ctx.goto('title'), 'quiet'); if (m.kind === 'match') p.text(0, y - 50, say(T.saved, l), 19, C.soft, { room: 440 }); p.back = () => shut(ctx);
+}
+function lessonDone(ctx: Ctx): void { s.lesson = true; store(ctx, s); ctx.platform.event('tutorial_end', {}); two = false; ctx.goto('match', { i: ahead(s.solo) }); }
+interface Kept { m: Mode; e: End; ok: boolean; line: number[]; call: number; hat: boolean; first: boolean; text: number }
+let kept: Kept | null = null;
+function ended(ctx: Ctx, e: End): void {
+  const m = play!.mode; if (m.kind === 'lesson') { lessonDone(ctx); return; } if (m.kind === 'one') { if (!m.again && s.daily?.day !== m.day) { s.daily = { day: m.day, got: e.got, best: e.best }; if (e.got >= e.best) s.days++; store(ctx, s); ctx.platform.event('daily', { got: e.got, best: e.best }); } kept = { m, e, ok: e.got >= e.best, line: [], call: -1, hat: false, first: false, text: 0 }; result(ctx, true); return; }
+  const z = season(), i = m.g.i, ok = e.me > e.he, first = ok && !z.won[i], v = e.ends, sum = v.slice(0, -1).reduce((a, b) => a + b, 0), three = v.some((_, k) => k > 1 && v[k] > 0 && v[k - 1] > 0 && v[k - 2] > 0), had = hats(s), met = [v.some((x) => x >= 2), three, !v.some((x) => x <= -2), v.some((x) => x >= 3), e.he === 0, e.steal, v.length === 4 && sum < 0, v.length > 4, v.some((x) => x >= 3), three], line = ok ? met.map((x, k) => (x && !z.cut[k] && (k === i || k === 6 || k === 7) ? k : -1)).filter((k) => k >= 0) : [];
+  for (const k of line) z.cut[k] = 1; const before = z.trust; z.trust += ok ? 2 : 1; const call = [5, 10, 16].findIndex((n) => before < n && z.trust >= n); if (ok) z.won[i] = (z.won[i] ?? 0) + 1; else z.lost[i] = (z.lost[i] ?? 0) + 1; z.game = null; const hat = hats(s) > had; if (hat) s.hat = hats(s) - 1; store(ctx, s); ctx.platform.event(ok ? 'level_pass' : 'level_fail', { match: i + 1, us: e.me, them: e.he, ends: v.length, two: two ? 1 : 0 }); kept = { m, e, ok, line, call, hat, first, text: (z.lost[i] ?? 0) % 3 }; result(ctx, true);
+}
+/** The dearest stone from above: the way it went, red where it was swept, and where it could have stopped. */
+function map(ctx: Ctx, p: Sheet, y: number, d: Dear): void {
+  const w = 836, u = w / 31.4, v = 25, X = (x: number): number => -w / 2 + (x + 0.7) * u, Y = (q: number): number => y + q * v, dot = (x: number, q: number, a: number, b: number, color: string, up: number, round = false): Actor => p.keep(ctx.world.spawn({ x: X(x), y: Y(q), shape: round ? { kind: 'circle', radius: a / 2, color } : { kind: 'rect', width: a, height: b, color }, layer: LAYER.text + up }));
+  p.panel(0, y, w + 16, 122, 'small'); need(ctx, ['house']); const h = p.image(X(TEE), y, 'house', 3.83 * u, 3.87 * v); h.layer = LAYER.text; const go = (best: boolean): Stone => { const l = d.l.map((o) => ({ ...o })), r: Stone = { x: 0, y: 0, vx: d.v * Math.cos(d.a), vy: d.v * Math.sin(d.a), team: 0, spin: d.spin, off: false, hit: false }; l.push(r); let t = 0, b = 9, at = -1; for (;;) { const seg = d.swept.find((q) => r.x >= q[0] && r.x <= q[1] + 0.05), pow = best ? (b > 0 && r.x >= d.best[0] && r.x <= d.best[1] ? 1 : 0) : seg ? seg[2] : 0; if (best && pow) b -= DT; if (!tick(l, r, pow) || t > 60) break; t += DT; if (!best && r.x - at > 0.42) { at = r.x; dot(r.x, r.y, pow ? 9 : 6, pow ? 9 : 4, pow ? C.berry : C.soft, 2); } } return r; };
+  for (const o of d.l) dot(o.x, o.y, 13, 0, o.team ? C.ink : C.rose, 3, true); const a = go(false), b = go(true); if (!a.off) { dot(a.x, a.y, 18, 0, C.white, 4, true); dot(a.x, a.y, 14, 0, C.berry, 5, true); } if (!b.off && d.loss > 0.25) { dot(b.x, b.y, 26, 0, C.deep, 3.4, true); dot(b.x, b.y, 18, 0, C.white, 3.6, true); } void speed;
+}
+function result(ctx: Ctx, loud: boolean): void {
+  const { m, e, ok, line, call, hat, first, text } = kept!, l = langOf(ctx), p = open(ctx); ctx.platform.mayLeave(true); p.shade(0.45);
+  if (m.kind === 'one') { p.panel(0, 0, 660, 400); p.text(0, 150, say(T.one, l), 32, C.berry); p.image(-236, 40, ok ? 'f11-2' : 'f11-0', 130, 134); p.text(70, 60, say(T.oneGot, l, e.got, e.best), 24, C.ink, { width: 420 }); p.text(70, 4, ok ? say(T.oneBest, l) : say(T.tomorrow, l), 22, C.deep, { width: 420 }); p.text(0, -58, say(T.oneCount, l, s.days), 20, C.soft); p.button(-150, -130, 270, 72, say(T.oneTry, l), () => ctx.goto('play', { ...m, again: true }), 'side', 21); p.button(150, -130, 270, 72, say(T.title, l), () => ctx.goto('title'), 'main', 25); p.first(); p.back = () => ctx.goto('title'); if (loud) ctx.audio.play(ok ? 'won' : 'lost', { volume: 0.5 }); return; }
+  if (m.kind !== 'match') return; const i = m.g.i; p.panel(0, 0, 920, 528); p.text(0, 226, say(ok ? WON[i] : LOST[text], l), 29, ok ? C.berry : C.deep, { room: 700 }); p.image(-386, 160, ok ? 'f13-2' : 'f13-1', 108, 112); p.image(386, 160, `f${i}-${ok ? 1 : 2}`, 108, 112); p.panel(-236, 164, 130, 62, 'us'); p.text(-236, 165, String(e.me), 42, C.white); p.panel(236, 164, 130, 62, 'them'); p.text(236, 165, String(e.he), 42, C.white); const n = e.ends.length, w = Math.min(58, 300 / n); e.ends.forEach((v, k) => { const x = (k - (n - 1) / 2) * w; p.panel(x, 164, w - 5, 50, v > 0 ? 'us' : v < 0 ? 'them' : 'quiet'); p.text(x, 165, String(Math.abs(v)), 24, v ? C.white : C.soft); }); p.text(0, 112, quote(ok ? RIVAL[i].lost : RIVAL[i].won, l), 21, C.ink, { width: 640 });
+  const d = e.dear; if (d) { const right = d.loss <= 0.25; p.text(-420, 72, `${say(T.key, l)}${l === 'en' ? ': ' : '：'}${say(CALL[d.call][0], l)}`, 20, C.berry, { align: 'left', room: 500 }); p.text(420, 72, say(T.you, l), 19, C.soft, { align: 'right', room: 300 }); map(ctx, p, 0, d); p.text(0, -80, right ? say(T.bestKey, l) : d.best[1] ? say(T.early, l, Math.round(d.best[0]), Math.min(28, Math.round(d.best[1]))) : say(T.leave, l), 20, C.ink, { room: 860 }); }
+  const news: [string, string][] = []; for (const k of line) news.push(['cut-' + k, `${say(T.carved, l)}${l === 'en' ? ': ' : '：'}${say(LINE[k], l)}`]); if (call >= 0) news.push(['ball', say(T.newCall, l, say(T.calls[call], l))]); if (first && i === 9) news.push(['cut-9', say(T.all, l)]); if (hat && news.length < 2) news.push(['hat-' + s.hat, say(T.hat, l)]); if (!news.length) news.push(['ball', say(T.trust, l, season().trust)]); news.slice(0, 2).forEach(([img, t], k, a) => { const x = a.length > 1 ? (k ? 224 : -224) : 0, wide = a.length > 1 ? 436 : 560; p.panel(x, -128, wide, 50, 'picked'); p.image(x - wide / 2 + 32, -128, img, 40, 38); p.text(x - wide / 2 + 60, -128, t, 20, C.white, { align: 'left', room: wide - 76 }); });
+  p.button(0, -208, 330, 78, say(ok ? (i === 9 ? T.title : T.next) : T.again, l), () => { if (ok) void ctx.platform.ads.break().then(() => (i === 9 ? ctx.goto('title') : ctx.goto('match', { i: Math.min(9, first ? i + 1 : ahead(season())) }))); else begin(ctx, i); }, 'main', 29); p.first(); p.button(-312, -208, 220, 56, say(T.matches, l), () => ctx.goto('matches'), 'side', 21); p.button(312, -208, 220, 56, say(ok ? T.again : T.title, l), () => (ok ? begin(ctx, i) : ctx.goto('title')), 'side', 20); p.back = () => ctx.goto('matches'); if (loud) ctx.audio.play(ok ? 'won' : 'lost', { volume: 0.5 });
+}
+
+const SFX = ['tap', 'letgo', 'glide', 'brush', 'line', 'clack', 'good', 'puff', 'cheer', 'ohh', 'soft', 'won', 'lost'], quiet = { controls: 'none' as const, update(_c: Ctx, dt: number): void { sheet?.update(dt); } };
+void W; void write;
+export default defineGame({
+  screen: { width: 960, height: 540, orientation: 'landscape', fill: true },
+  assets: { images: PICTURES, sounds: Object.fromEntries(SFX.map((n) => [n, `sfx/${n}.wav`])), music: { hall: 'sfx/hall.wav', final: 'sfx/final.wav', crowd: 'sfx/crowd.wav' }, fonts: { text: { ja: 'fonts/text.ttf', en: 'fonts/text.ttf', zh: 'fonts/text-zh.ttf' } } },
+  actions: { move: { kind: 'stick', label: 'Move', keys: 'both' }, sweep: { kind: 'button', label: 'Sweep', keys: ['Space'] }, one: { kind: 'button', label: 'Player 1', keys: ['KeyA'] }, two: { kind: 'button', label: 'Player 2', keys: ['KeyL'], player: 2 }, ok: { kind: 'button', label: 'OK', keys: ['Enter', 'Space', 'NumpadEnter'] }, undo: { kind: 'button', label: 'Back', keys: ['Backspace'] }, pause: { kind: 'button', label: 'II', keys: ['Escape', 'KeyP'] } },
+  start: 'title',
+  scenes: {
+    title: { ...quiet, enter(ctx) { title(ctx); } }, matches: { ...quiet, enter(ctx) { matches(ctx); } }, handle: { ...quiet, enter(ctx) { handle(ctx); } }, match: { ...quiet, enter(ctx, d) { match(ctx, (d as { i: number } | undefined)?.i ?? 0); } },
+    play: { controls: 'none', enter(ctx, d) { enter(ctx); ctx.platform.mayLeave(false); let m = (d ?? { kind: 'lesson' }) as Mode; if (m.kind === 'match') { two = m.g.two; const g = season().game ?? m.g; season().game = g; m = { kind: 'match', g }; } ctx.platform.event('level_start', { kind: m.kind, match: m.kind === 'match' ? m.g.i + 1 : 0 }); ctx.audio.music('crowd', { volume: 0.22 }); play = new Play(ctx, s, m, { pause: () => pause(ctx), end: (e) => ended(ctx, e) }); }, update(_c, dt) { dt = Math.min(dt, 0.1); const was = !sheet; if (sheet) sheet.update(dt); play?.update(dt, was); } },
+  },
+});

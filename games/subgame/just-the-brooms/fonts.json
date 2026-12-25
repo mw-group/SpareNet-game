@@ -1,0 +1,4 @@
+{
+ "text": { "from": "rocknroll", "to": "fonts/text.ttf", "extra": "×+-−/–.0123456789" },
+ "text-zh": { "from": "notosanssc", "to": "fonts/text-zh.ttf", "weight": 700, "extra": "×+-−/–.0123456789" }
+}
