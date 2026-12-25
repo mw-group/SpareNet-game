@@ -1,0 +1,14 @@
+{
+ "en": { "goal": "Mr Rivers starts running whenever he is on stage and cannot stop. You stand behind the scenery and push painted flats out so that there is always a way through. Earn enough claps and the play runs another night.",
+  "steps": ["The script on top shows the next three troubles: gap, wall, rain, chase, dark, lost lines.", "Push a flat that helps before he gets there. Cards that fit and are in time stand higher. Light ones go at a tap, heavy ones have to be held.", "The same kind of picture twice in a row makes louder claps. So does a picture this act wants to see.", "A used flat comes back to the end of the rack two troubles later. The next three are always visible.", "If nothing helps he makes something up and one bow tie is gone. When all are gone the curtain falls.", "Coins buy new flats and, later, tools for the wings."],
+  "controls": [ { "input": "Tap or hold a card, keys 1 to 6, stick and gamepad A", "does": "Push it on stage" }, { "input": "Drag a card down, X, right mouse button, gamepad X", "does": "Swap it for the next one" }, { "input": "Esc, gamepad B", "does": "Pause" } ],
+  "tips": ["Look two troubles ahead: do not spend your only umbrella on a chase.", "Leave at home what a play does not need.", "With time to spare, stack a second flat of the same kind at the same place."] },
+ "ja": { "goal": "柳風先生は、舞台に出ると走りだして止まれない。あなたは書き割りのうしろから絵を押し出し、いつも道があるようにする。拍手が足りれば、芝居は次の晩へつづく。",
+  "steps": ["上の台本に、つぎの三つの困りごとが出ている。穴、壁、雨、追っ手、暗転、セリフ忘れ。", "先生が着く前に、役に立つ絵を押し出す。使えて間に合うカードは高く上がる。軽い絵はタップ、重い絵は押しつづける。", "同じ種類の絵がつづくと拍手が大きくなる。その幕が見たい絵なら、さらに増える。", "使った絵は、二か所すぎると棚のうしろへもどる。つぎの三枚はいつも見えている。", "使える絵がないとアドリブになり、蝶ネクタイがひとつ減る。なくなると幕がおりる。", "かせいだお金で新しい絵や、舞台そでの道具が買える。"],
+  "controls": [ { "input": "カードをタップか長押し、数字キー 1〜6、スティックとゲームパッド A", "does": "舞台へ押し出す" }, { "input": "カードを下に引く、X、右クリック、ゲームパッド X", "does": "つぎの一枚と取りかえる" }, { "input": "Esc、ゲームパッド B", "does": "一時停止" } ],
+  "tips": ["二つ先まで見よう。一本しかない傘を、追っ手に使わないこと。", "その芝居に出てこない困りごとの絵は、置いていこう。", "時間があまったら、同じ種類の絵をもう一枚重ねられる。"] },
+ "zh": { "goal": "柳风先生一上台就跑，停不下来。你躲在布景后面，把画好的布景推上台，让他总有路可走。掌声够数，这出戏就能接着演。",
+  "steps": ["上面的剧本写着接下来的三处麻烦：沟、墙、雨、追兵、天黑、冷场。", "赶在他跑到之前，推一张用得上的布景。用得上又来得及的牌会抬高。轻的点一下就行，重的要按住。", "接着推同一类画面，掌声更响；对上这一幕想看的画面，掌声也更多。", "用过的布景过两处就回到架子最后。接下来的三张一直看得见。", "没有能用的，他就现编一段，少一个领结。领结没了，幕就落了。", "赚到的钱可以画新布景，后来还能添后台的大家当。"],
+  "controls": [ { "input": "点或按住牌，数字键 1 到 6，摇杆加手柄 A", "does": "推上台" }, { "input": "把牌往下拖，X，鼠标右键，手柄 X", "does": "换成下一张" }, { "input": "Esc，手柄 B", "does": "暂停" } ],
+  "tips": ["多看两处：只有一把伞的时候，别拿它去挡追兵。", "这出戏里没有的麻烦，对付它的布景就别带。", "时间有余，可以在同一处再叠一张同类的布景。"] }
+}

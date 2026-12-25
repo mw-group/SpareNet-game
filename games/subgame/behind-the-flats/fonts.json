@@ -1,0 +1,32 @@
+{
+ "sign": {
+  "from": "ofl/caveatbrush/CaveatBrush-Regular.ttf",
+  "to": "sign.ttf",
+  "extra": "×+−/·"
+ },
+ "sign-ja": {
+  "from": "ofl/yuseimagic/YuseiMagic-Regular.ttf",
+  "to": "sign-ja.ttf",
+  "extra": "×+−/·"
+ },
+ "sign-zh": {
+  "from": "mashanzheng",
+  "to": "sign-zh.ttf",
+  "extra": "×+−/·"
+ },
+ "body": {
+  "from": "lxgwwenkai",
+  "to": "body.ttf",
+  "extra": "×+−/·"
+ },
+ "body-ja": {
+  "from": "ofl/kleeone/KleeOne-SemiBold.ttf",
+  "to": "body-ja.ttf",
+  "extra": "×+−/·"
+ },
+ "body-en": {
+  "from": "ofl/patrickhand/PatrickHand-Regular.ttf",
+  "to": "body-en.ttf",
+  "extra": "×+−/·"
+ }
+}
