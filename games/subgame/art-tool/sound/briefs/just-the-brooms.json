@@ -1,0 +1,120 @@
+{
+ "title": "Just the Brooms",
+ "zh": "只管扫的人",
+ "game": "Curling from the sweeper’s side: stones are already thrown, and the player only decides when to sweep.",
+ "player": "Someone who enjoys reading how fast a stone is slowing down, alone or beside one friend.",
+ "mood": "A cold hall in winter, quiet attention while a stone runs, warm and friendly people around it. Nothing loud, nothing hurried; the last stone of a match should feel like holding one’s breath.",
+ "music": [
+  {
+   "name": "hall",
+   "seconds": 14.4,
+   "what": "On the start page, the list of matches and before a match: a cheerful village dance tune in swinging three, with soft stamping. Closes without a seam.",
+   "zh": "冰场大厅"
+  },
+  {
+   "name": "final",
+   "seconds": 14.08,
+   "what": "Before the final only: quicker and more serious, still friendly, as before going out in front of many people. Closes without a seam.",
+   "zh": "决赛前"
+  },
+  {
+   "name": "crowd",
+   "seconds": 16,
+   "what": "While stones are on the ice, instead of music: the murmur of a cold hall, far voices, now and then the lid of a tea can. Closes without a seam.",
+   "zh": "场内的低声"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "on every button",
+   "what": "A short dull knock on wood.",
+   "zh": "按钮"
+  },
+  {
+   "name": "letgo",
+   "seconds": 0.6,
+   "often": "a stone leaves the hand, once every few seconds",
+   "what": "A soft slide over ice beginning with a small knock.",
+   "zh": "离手"
+  },
+  {
+   "name": "glide",
+   "seconds": 0.7,
+   "often": "again and again while a stone runs, played lower and softer as it slows down",
+   "what": "A heavy stone rumbling over fine rough ice; must overlap itself without a gap.",
+   "zh": "壶在冰上"
+  },
+  {
+   "name": "brush",
+   "seconds": 0.15,
+   "often": "seven times a second while someone sweeps, deeper when breath runs out",
+   "what": "One quick stroke of a broom on ice.",
+   "zh": "刷子"
+  },
+  {
+   "name": "line",
+   "seconds": 0.22,
+   "often": "the stone crosses a line on the ice, eight times a stone",
+   "what": "A small clear tick, easy to count.",
+   "zh": "过线"
+  },
+  {
+   "name": "clack",
+   "seconds": 0.32,
+   "often": "stones touch, louder when harder",
+   "what": "Granite against granite, short and clear, not exaggerated.",
+   "zh": "壶碰壶"
+  },
+  {
+   "name": "good",
+   "seconds": 0.7,
+   "often": "a stone stops where it was wanted",
+   "what": "Two small friendly bells, rising.",
+   "zh": "停得好"
+  },
+  {
+   "name": "puff",
+   "seconds": 0.6,
+   "often": "the sweeper is out of breath",
+   "what": "Two short tired breaths.",
+   "zh": "没气了"
+  },
+  {
+   "name": "cheer",
+   "seconds": 2,
+   "often": "we score in an end",
+   "what": "A few dozen people in gloves clapping and murmuring.",
+   "zh": "得分"
+  },
+  {
+   "name": "ohh",
+   "seconds": 1.3,
+   "often": "they score in an end",
+   "what": "A small crowd sinking into a soft “ohh”.",
+   "zh": "丢分"
+  },
+  {
+   "name": "soft",
+   "seconds": 0.3,
+   "often": "nobody scores",
+   "what": "Two low soft knocks.",
+   "zh": "没人得分"
+  },
+  {
+   "name": "won",
+   "seconds": 2,
+   "often": "a match is won",
+   "what": "Four warm steps upwards.",
+   "zh": "赢"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.5,
+   "often": "a match is lost",
+   "what": "Three gentle steps downwards, not sad.",
+   "zh": "输"
+  }
+ ]
+}

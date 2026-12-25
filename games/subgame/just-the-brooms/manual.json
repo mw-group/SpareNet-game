@@ -1,0 +1,134 @@
+{
+ "en": {
+  "goal": "Curling, but the stone has already been thrown. You are the one running ahead of it with the broom: sweep, or leave it alone.",
+  "steps": [
+   "The captain calls where he wants the stone; the cross shows the place.",
+   "Sweeping makes a stone run farther and bend less. Stop, and it slows down its own way. You can never hold it back.",
+   "You have breath for nine seconds a stone. The nine stitches near the sweeper are what is left.",
+   "Red mark: where it stops if you hold still. Blue mark: where it stops if you sweep all the way. Both are guesses and get better at every line.",
+   "Four stones a side, four ends. The side closest to the middle scores one point for each stone closer than the other side’s best."
+  ],
+  "controls": [
+   {
+    "input": "Press and hold anywhere",
+    "does": "Sweep; let go to stop"
+   },
+   {
+    "input": "Space, or the left mouse button",
+    "does": "Sweep"
+   },
+   {
+    "input": "Gamepad A or right trigger",
+    "does": "Sweep"
+   },
+   {
+    "input": "Two players",
+    "does": "Left and right half of the screen, keys A and L, or two gamepads"
+   },
+   {
+    "input": "Hold during their stones",
+    "does": "Hurry them along"
+   },
+   {
+    "input": "Esc or P",
+    "does": "Pause; the match is kept from the start of this stone"
+   }
+  ],
+  "tips": [
+   "A light stone wants sweeping early. In the last three metres there is only half a metre left to win.",
+   "A heavy stone wants nothing. Hands off.",
+   "To get around a guard, let it bend first and sweep after.",
+   "Fast stones that take another one out hardly run farther; sweeping keeps them straight.",
+   "Win or lose, the captain trusts you more, and dares new calls: guard, around, soft tap.",
+   "After a match, the dearest stone shows from where to where it should have been swept."
+  ]
+ },
+ "ja": {
+  "goal": "カーリング。ただし石は、もう投げられています。あなたは、その前をほうきで走る人。掃くか、放っておくか、それだけです。",
+  "steps": [
+   "キャプテンが、どこに止めたいかを言います。十字がその場所。",
+   "掃くと、石は遠くまでのびて、曲がりが小さくなります。やめれば、石のくせのまま。止めることはできません。",
+   "息は一投につき九秒。掃く人のそばの九つの目が、のこりです。",
+   "赤い印は、掃かないときに止まる所。青い印は、ずっと掃いたときに止まる所。どちらも見当で、線をこえるたびに正しくなります。",
+   "一回に四投ずつ、四回。まんなかに近いほうだけが得点。相手のいちばん近い石より内側の石が、一つ一点。"
+  ],
+  "controls": [
+   {
+    "input": "画面をおさえつづける",
+    "does": "掃く。はなすとやめる"
+   },
+   {
+    "input": "スペース、またはマウスの左ボタン",
+    "does": "掃く"
+   },
+   {
+    "input": "ゲームパッドのＡ、または右トリガー",
+    "does": "掃く"
+   },
+   {
+    "input": "ふたりのとき",
+    "does": "画面の左半分と右半分、キーのＡとＬ、またはパッド二つ"
+   },
+   {
+    "input": "相手の石のとき、おさえる",
+    "does": "早送り"
+   },
+   {
+    "input": "Esc／P",
+    "does": "休む。この石の投げはじめから、とってあります"
+   }
+  ],
+  "tips": [
+   "弱い石は、早めに掃く。さいごの三メートルでは、五十センチしかのびません。",
+   "強すぎる石には、さわらない。",
+   "門番をよけたいときは、先に曲げて、すぎてから掃く。",
+   "相手をはじく速い石は、掃いてもあまりのびません。まっすぐになるだけ。",
+   "勝っても負けても信頼がたまり、キャプテンの指示がふえます。門番、回りこみ、軽く当てる。",
+   "試合のあと、いちばん高くついた石を、どこからどこまで掃けばよかったかが見られます。"
+  ]
+ },
+ "zh": {
+  "goal": "冰壶比赛，可是壶已经离手了。你是跑在它前面拿刷子的那个人：扫，还是不扫。",
+  "steps": [
+   "队长喊要停在哪儿，十字就是那个地方。",
+   "扫，壶走得更远，弯得更少；停手，它照自己的脾气慢下来。想让它停，没有办法。",
+   "一只壶你只有九秒的气，扫的人旁边九格就是还剩多少。",
+   "红印是停手会到的地方，蓝印是一直扫会到的地方。两个都是估的，每过一条线就准一些。",
+   "每局两边各四只，打四局。离圆心最近的一边得分，比对手最近那只还近的，一只一分。"
+  ],
+  "controls": [
+   {
+    "input": "按住屏幕任何地方",
+    "does": "扫，松手就停"
+   },
+   {
+    "input": "空格，或鼠标左键",
+    "does": "扫"
+   },
+   {
+    "input": "手柄 A 或右扳机",
+    "does": "扫"
+   },
+   {
+    "input": "两个人",
+    "does": "屏幕左右各半，键盘 A 和 L，或两只手柄"
+   },
+   {
+    "input": "对面投的时候按住",
+    "does": "快放"
+   },
+   {
+    "input": "Esc 或 P",
+    "does": "暂停，从这只壶开始都给你留着"
+   }
+  ],
+  "tips": [
+   "轻的壶要早扫。到最后三米再扫，只多走半米。",
+   "重的壶别碰。",
+   "要绕过守门的，先让它弯，过了再扫。",
+   "打人的壶走得快，扫了也远不了多少，只会更直。",
+   "输赢都会攒信任，队长会多喊几种：守门、绕、轻碰。",
+   "打完一场，可以看最贵的那只壶该从哪儿扫到哪儿。"
+  ]
+ }
+}

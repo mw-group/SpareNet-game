@@ -1,0 +1,1284 @@
+{
+ "style": "Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+ "items": [
+  {
+   "name": "ice",
+   "file": "assets/img/ice.png",
+   "size": [
+    512,
+    440
+   ],
+   "prompt": "Plain, almost white ice with very faint pale blue flecks, all edges continue into each other. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "house",
+   "file": "assets/img/house.png",
+   "size": [
+    368,
+    372
+   ],
+   "prompt": "Curling target rings from straight above: outer ring pale blue, then near white, then dusty rose, cream centre; nothing else. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "line",
+   "file": "assets/img/line.png",
+   "size": [
+    12,
+    440
+   ],
+   "prompt": "One thin upright deep blue line. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hog",
+   "file": "assets/img/hog.png",
+   "size": [
+    24,
+    440
+   ],
+   "prompt": "One thick upright berry red line. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "board",
+   "file": "assets/img/board.png",
+   "size": [
+    1280,
+    62
+   ],
+   "prompt": "A long border strip: charcoal with cream and berry diamonds, a thin berry line above and below; its left and right ends continue into each other. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "crowd",
+   "file": "assets/img/crowd.png",
+   "size": [
+    1280,
+    124
+   ],
+   "prompt": "Two rows of spectators with woollen hats seen from the front, small, many colours of the six yarns; left and right ends continue into each other. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "stone-r0",
+   "file": "assets/img/stone-r0.png",
+   "size": [
+    56,
+    55
+   ],
+   "prompt": "A curling stone from straight above: grey granite ring, berry red top, cream handle turned by 0 times 22.5 degrees clockwise from level. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stone-g0",
+   "file": "assets/img/stone-g0.png",
+   "size": [
+    56,
+    55
+   ],
+   "prompt": "A curling stone from straight above: grey granite ring, charcoal top, cream handle turned by 0 times 22.5 degrees clockwise from level. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stone-r1",
+   "file": "assets/img/stone-r1.png",
+   "size": [
+    56,
+    55
+   ],
+   "prompt": "A curling stone from straight above: grey granite ring, berry red top, cream handle turned by 1 times 22.5 degrees clockwise from level. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stone-g1",
+   "file": "assets/img/stone-g1.png",
+   "size": [
+    56,
+    55
+   ],
+   "prompt": "A curling stone from straight above: grey granite ring, charcoal top, cream handle turned by 1 times 22.5 degrees clockwise from level. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stone-r2",
+   "file": "assets/img/stone-r2.png",
+   "size": [
+    56,
+    55
+   ],
+   "prompt": "A curling stone from straight above: grey granite ring, berry red top, cream handle turned by 2 times 22.5 degrees clockwise from level. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stone-g2",
+   "file": "assets/img/stone-g2.png",
+   "size": [
+    56,
+    55
+   ],
+   "prompt": "A curling stone from straight above: grey granite ring, charcoal top, cream handle turned by 2 times 22.5 degrees clockwise from level. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stone-r3",
+   "file": "assets/img/stone-r3.png",
+   "size": [
+    56,
+    55
+   ],
+   "prompt": "A curling stone from straight above: grey granite ring, berry red top, cream handle turned by 3 times 22.5 degrees clockwise from level. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stone-g3",
+   "file": "assets/img/stone-g3.png",
+   "size": [
+    56,
+    55
+   ],
+   "prompt": "A curling stone from straight above: grey granite ring, charcoal top, cream handle turned by 3 times 22.5 degrees clockwise from level. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stone-r4",
+   "file": "assets/img/stone-r4.png",
+   "size": [
+    56,
+    55
+   ],
+   "prompt": "A curling stone from straight above: grey granite ring, berry red top, cream handle turned by 4 times 22.5 degrees clockwise from level. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stone-g4",
+   "file": "assets/img/stone-g4.png",
+   "size": [
+    56,
+    55
+   ],
+   "prompt": "A curling stone from straight above: grey granite ring, charcoal top, cream handle turned by 4 times 22.5 degrees clockwise from level. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stone-r5",
+   "file": "assets/img/stone-r5.png",
+   "size": [
+    56,
+    55
+   ],
+   "prompt": "A curling stone from straight above: grey granite ring, berry red top, cream handle turned by 5 times 22.5 degrees clockwise from level. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stone-g5",
+   "file": "assets/img/stone-g5.png",
+   "size": [
+    56,
+    55
+   ],
+   "prompt": "A curling stone from straight above: grey granite ring, charcoal top, cream handle turned by 5 times 22.5 degrees clockwise from level. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stone-r6",
+   "file": "assets/img/stone-r6.png",
+   "size": [
+    56,
+    55
+   ],
+   "prompt": "A curling stone from straight above: grey granite ring, berry red top, cream handle turned by 6 times 22.5 degrees clockwise from level. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stone-g6",
+   "file": "assets/img/stone-g6.png",
+   "size": [
+    56,
+    55
+   ],
+   "prompt": "A curling stone from straight above: grey granite ring, charcoal top, cream handle turned by 6 times 22.5 degrees clockwise from level. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stone-r7",
+   "file": "assets/img/stone-r7.png",
+   "size": [
+    56,
+    55
+   ],
+   "prompt": "A curling stone from straight above: grey granite ring, berry red top, cream handle turned by 7 times 22.5 degrees clockwise from level. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stone-g7",
+   "file": "assets/img/stone-g7.png",
+   "size": [
+    56,
+    55
+   ],
+   "prompt": "A curling stone from straight above: grey granite ring, charcoal top, cream handle turned by 7 times 22.5 degrees clockwise from level. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "dot-r",
+   "file": "assets/img/dot-r.png",
+   "size": [
+    28,
+    28
+   ],
+   "prompt": "A small berry red dot with a cream row round it. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "dot-g",
+   "file": "assets/img/dot-g.png",
+   "size": [
+    28,
+    28
+   ],
+   "prompt": "A small charcoal dot with a cream row round it. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "aim",
+   "file": "assets/img/aim.png",
+   "size": [
+    56,
+    55
+   ],
+   "prompt": "A thick cross, berry red with a cream border: the wanted place. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "puff",
+   "file": "assets/img/puff.png",
+   "size": [
+    28,
+    24
+   ],
+   "prompt": "A tiny white puff of frost. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "man-r0",
+   "file": "assets/img/man-r0.png",
+   "size": [
+    104,
+    124
+   ],
+   "prompt": "Our sweeper from the side, berry red sweater with a cream stripe, dark trousers, facing left, standing upright and holding the broom straight up. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "two-0",
+   "file": "assets/img/two-0.png",
+   "size": [
+    104,
+    124
+   ],
+   "prompt": "Our second sweeper with a cream cap, berry red sweater, facing left, standing upright with the broom. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "man-r1",
+   "file": "assets/img/man-r1.png",
+   "size": [
+    104,
+    124
+   ],
+   "prompt": "The same sweeper as \"man-r0\" leaning forward and sweeping at the lower left, the broom head in position 1 of 2. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "man-r0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "two-1",
+   "file": "assets/img/two-1.png",
+   "size": [
+    104,
+    124
+   ],
+   "prompt": "The same sweeper as \"two-0\" sweeping with the broom reaching to the upper left, the broom head in position 1 of 2. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "two-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "man-r2",
+   "file": "assets/img/man-r2.png",
+   "size": [
+    104,
+    124
+   ],
+   "prompt": "The same sweeper as \"man-r0\" leaning forward and sweeping at the lower left, the broom head in position 2 of 2. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "man-r0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "two-2",
+   "file": "assets/img/two-2.png",
+   "size": [
+    104,
+    124
+   ],
+   "prompt": "The same sweeper as \"two-0\" sweeping with the broom reaching to the upper left, the broom head in position 2 of 2. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "two-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "man-g0",
+   "file": "assets/img/man-g0.png",
+   "size": [
+    104,
+    124
+   ],
+   "prompt": "A sweeper of the other team, deep blue sweater, facing left, standing upright and holding the broom straight up. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "man-g1",
+   "file": "assets/img/man-g1.png",
+   "size": [
+    104,
+    124
+   ],
+   "prompt": "The same sweeper as \"man-g0\" leaning forward and sweeping at the lower left, the broom head in position 1 of 2. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "man-g0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "man-g2",
+   "file": "assets/img/man-g2.png",
+   "size": [
+    104,
+    124
+   ],
+   "prompt": "The same sweeper as \"man-g0\" leaning forward and sweeping at the lower left, the broom head in position 2 of 2. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "man-g0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "skip-r",
+   "file": "assets/img/skip-r.png",
+   "size": [
+    72,
+    127
+   ],
+   "prompt": "Our captain from the front, berry red sweater, black cap, broom standing beside. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hand-r",
+   "file": "assets/img/hand-r.png",
+   "size": [
+    104,
+    72
+   ],
+   "prompt": "Our thrower in a long low lunge to the right, berry red sweater, one arm stretched forward. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "skip-g",
+   "file": "assets/img/skip-g.png",
+   "size": [
+    72,
+    127
+   ],
+   "prompt": "The captain of the other team from the front, deep blue sweater, red cap, broom standing beside. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hand-g",
+   "file": "assets/img/hand-g.png",
+   "size": [
+    104,
+    72
+   ],
+   "prompt": "The thrower of the other team in a long low lunge to the right, deep blue sweater, one arm stretched forward. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hat-0",
+   "file": "assets/img/hat-0.png",
+   "size": [
+    48,
+    42
+   ],
+   "prompt": "A woollen hat with a pompom, pattern number 0 of eleven, each clearly different: plain, stripes, upright stripes, slants, checks, waves, blossoms, thin rose lines, dots, sprinkles, two halves. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hat-1",
+   "file": "assets/img/hat-1.png",
+   "size": [
+    48,
+    42
+   ],
+   "prompt": "A woollen hat with a pompom, pattern number 1 of eleven, each clearly different: plain, stripes, upright stripes, slants, checks, waves, blossoms, thin rose lines, dots, sprinkles, two halves. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hat-2",
+   "file": "assets/img/hat-2.png",
+   "size": [
+    48,
+    42
+   ],
+   "prompt": "A woollen hat with a pompom, pattern number 2 of eleven, each clearly different: plain, stripes, upright stripes, slants, checks, waves, blossoms, thin rose lines, dots, sprinkles, two halves. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hat-3",
+   "file": "assets/img/hat-3.png",
+   "size": [
+    48,
+    42
+   ],
+   "prompt": "A woollen hat with a pompom, pattern number 3 of eleven, each clearly different: plain, stripes, upright stripes, slants, checks, waves, blossoms, thin rose lines, dots, sprinkles, two halves. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hat-4",
+   "file": "assets/img/hat-4.png",
+   "size": [
+    48,
+    42
+   ],
+   "prompt": "A woollen hat with a pompom, pattern number 4 of eleven, each clearly different: plain, stripes, upright stripes, slants, checks, waves, blossoms, thin rose lines, dots, sprinkles, two halves. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hat-5",
+   "file": "assets/img/hat-5.png",
+   "size": [
+    48,
+    42
+   ],
+   "prompt": "A woollen hat with a pompom, pattern number 5 of eleven, each clearly different: plain, stripes, upright stripes, slants, checks, waves, blossoms, thin rose lines, dots, sprinkles, two halves. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hat-6",
+   "file": "assets/img/hat-6.png",
+   "size": [
+    48,
+    42
+   ],
+   "prompt": "A woollen hat with a pompom, pattern number 6 of eleven, each clearly different: plain, stripes, upright stripes, slants, checks, waves, blossoms, thin rose lines, dots, sprinkles, two halves. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hat-7",
+   "file": "assets/img/hat-7.png",
+   "size": [
+    48,
+    42
+   ],
+   "prompt": "A woollen hat with a pompom, pattern number 7 of eleven, each clearly different: plain, stripes, upright stripes, slants, checks, waves, blossoms, thin rose lines, dots, sprinkles, two halves. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hat-8",
+   "file": "assets/img/hat-8.png",
+   "size": [
+    48,
+    42
+   ],
+   "prompt": "A woollen hat with a pompom, pattern number 8 of eleven, each clearly different: plain, stripes, upright stripes, slants, checks, waves, blossoms, thin rose lines, dots, sprinkles, two halves. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hat-9",
+   "file": "assets/img/hat-9.png",
+   "size": [
+    48,
+    42
+   ],
+   "prompt": "A woollen hat with a pompom, pattern number 9 of eleven, each clearly different: plain, stripes, upright stripes, slants, checks, waves, blossoms, thin rose lines, dots, sprinkles, two halves. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hat-10",
+   "file": "assets/img/hat-10.png",
+   "size": [
+    48,
+    42
+   ],
+   "prompt": "A woollen hat with a pompom, pattern number 10 of eleven, each clearly different: plain, stripes, upright stripes, slants, checks, waves, blossoms, thin rose lines, dots, sprinkles, two halves. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "f0-0",
+   "file": "assets/img/f0-0.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "Portrait from the front, person number 0: 0 postman with blue cap and black moustache, 1 school teacher with long dark hair and glasses, 2 aunt with a rose hat, 3 baker with cream cap and grey moustache, 4 fireman with red hat and black beard, 5 old man with white hair and beard, 6 student with long red hair, 7 harbour man with black hat and grey beard, 8 grey-haired woman, 9 champion sweeper with pale blue hat and glasses, 10 the former owner of the broom, very old, grey hat, white beard, 11 our captain with black cap and black beard, 12 our thrower with long blue-black hair, 13 the hero, a young sweeper with a dark hat. Calm, looking at you. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "f0-1",
+   "file": "assets/img/f0-1.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f0-0\" with closed eyes and a small wry mouth. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f0-2",
+   "file": "assets/img/f0-2.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f0-0\" laughing. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f1-0",
+   "file": "assets/img/f1-0.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "Portrait from the front, person number 1: 0 postman with blue cap and black moustache, 1 school teacher with long dark hair and glasses, 2 aunt with a rose hat, 3 baker with cream cap and grey moustache, 4 fireman with red hat and black beard, 5 old man with white hair and beard, 6 student with long red hair, 7 harbour man with black hat and grey beard, 8 grey-haired woman, 9 champion sweeper with pale blue hat and glasses, 10 the former owner of the broom, very old, grey hat, white beard, 11 our captain with black cap and black beard, 12 our thrower with long blue-black hair, 13 the hero, a young sweeper with a dark hat. Calm, looking at you. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "f1-1",
+   "file": "assets/img/f1-1.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f1-0\" with closed eyes and a small wry mouth. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f1-2",
+   "file": "assets/img/f1-2.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f1-0\" laughing. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f2-0",
+   "file": "assets/img/f2-0.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "Portrait from the front, person number 2: 0 postman with blue cap and black moustache, 1 school teacher with long dark hair and glasses, 2 aunt with a rose hat, 3 baker with cream cap and grey moustache, 4 fireman with red hat and black beard, 5 old man with white hair and beard, 6 student with long red hair, 7 harbour man with black hat and grey beard, 8 grey-haired woman, 9 champion sweeper with pale blue hat and glasses, 10 the former owner of the broom, very old, grey hat, white beard, 11 our captain with black cap and black beard, 12 our thrower with long blue-black hair, 13 the hero, a young sweeper with a dark hat. Calm, looking at you. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "f2-1",
+   "file": "assets/img/f2-1.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f2-0\" with closed eyes and a small wry mouth. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f2-2",
+   "file": "assets/img/f2-2.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f2-0\" laughing. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f3-0",
+   "file": "assets/img/f3-0.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "Portrait from the front, person number 3: 0 postman with blue cap and black moustache, 1 school teacher with long dark hair and glasses, 2 aunt with a rose hat, 3 baker with cream cap and grey moustache, 4 fireman with red hat and black beard, 5 old man with white hair and beard, 6 student with long red hair, 7 harbour man with black hat and grey beard, 8 grey-haired woman, 9 champion sweeper with pale blue hat and glasses, 10 the former owner of the broom, very old, grey hat, white beard, 11 our captain with black cap and black beard, 12 our thrower with long blue-black hair, 13 the hero, a young sweeper with a dark hat. Calm, looking at you. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "f3-1",
+   "file": "assets/img/f3-1.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f3-0\" with closed eyes and a small wry mouth. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f3-2",
+   "file": "assets/img/f3-2.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f3-0\" laughing. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f4-0",
+   "file": "assets/img/f4-0.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "Portrait from the front, person number 4: 0 postman with blue cap and black moustache, 1 school teacher with long dark hair and glasses, 2 aunt with a rose hat, 3 baker with cream cap and grey moustache, 4 fireman with red hat and black beard, 5 old man with white hair and beard, 6 student with long red hair, 7 harbour man with black hat and grey beard, 8 grey-haired woman, 9 champion sweeper with pale blue hat and glasses, 10 the former owner of the broom, very old, grey hat, white beard, 11 our captain with black cap and black beard, 12 our thrower with long blue-black hair, 13 the hero, a young sweeper with a dark hat. Calm, looking at you. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "f4-1",
+   "file": "assets/img/f4-1.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f4-0\" with closed eyes and a small wry mouth. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f4-2",
+   "file": "assets/img/f4-2.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f4-0\" laughing. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f5-0",
+   "file": "assets/img/f5-0.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "Portrait from the front, person number 5: 0 postman with blue cap and black moustache, 1 school teacher with long dark hair and glasses, 2 aunt with a rose hat, 3 baker with cream cap and grey moustache, 4 fireman with red hat and black beard, 5 old man with white hair and beard, 6 student with long red hair, 7 harbour man with black hat and grey beard, 8 grey-haired woman, 9 champion sweeper with pale blue hat and glasses, 10 the former owner of the broom, very old, grey hat, white beard, 11 our captain with black cap and black beard, 12 our thrower with long blue-black hair, 13 the hero, a young sweeper with a dark hat. Calm, looking at you. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "f5-1",
+   "file": "assets/img/f5-1.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f5-0\" with closed eyes and a small wry mouth. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f5-2",
+   "file": "assets/img/f5-2.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f5-0\" laughing. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f6-0",
+   "file": "assets/img/f6-0.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "Portrait from the front, person number 6: 0 postman with blue cap and black moustache, 1 school teacher with long dark hair and glasses, 2 aunt with a rose hat, 3 baker with cream cap and grey moustache, 4 fireman with red hat and black beard, 5 old man with white hair and beard, 6 student with long red hair, 7 harbour man with black hat and grey beard, 8 grey-haired woman, 9 champion sweeper with pale blue hat and glasses, 10 the former owner of the broom, very old, grey hat, white beard, 11 our captain with black cap and black beard, 12 our thrower with long blue-black hair, 13 the hero, a young sweeper with a dark hat. Calm, looking at you. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "f6-1",
+   "file": "assets/img/f6-1.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f6-0\" with closed eyes and a small wry mouth. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f6-2",
+   "file": "assets/img/f6-2.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f6-0\" laughing. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f7-0",
+   "file": "assets/img/f7-0.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "Portrait from the front, person number 7: 0 postman with blue cap and black moustache, 1 school teacher with long dark hair and glasses, 2 aunt with a rose hat, 3 baker with cream cap and grey moustache, 4 fireman with red hat and black beard, 5 old man with white hair and beard, 6 student with long red hair, 7 harbour man with black hat and grey beard, 8 grey-haired woman, 9 champion sweeper with pale blue hat and glasses, 10 the former owner of the broom, very old, grey hat, white beard, 11 our captain with black cap and black beard, 12 our thrower with long blue-black hair, 13 the hero, a young sweeper with a dark hat. Calm, looking at you. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "f7-1",
+   "file": "assets/img/f7-1.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f7-0\" with closed eyes and a small wry mouth. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f7-2",
+   "file": "assets/img/f7-2.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f7-0\" laughing. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f8-0",
+   "file": "assets/img/f8-0.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "Portrait from the front, person number 8: 0 postman with blue cap and black moustache, 1 school teacher with long dark hair and glasses, 2 aunt with a rose hat, 3 baker with cream cap and grey moustache, 4 fireman with red hat and black beard, 5 old man with white hair and beard, 6 student with long red hair, 7 harbour man with black hat and grey beard, 8 grey-haired woman, 9 champion sweeper with pale blue hat and glasses, 10 the former owner of the broom, very old, grey hat, white beard, 11 our captain with black cap and black beard, 12 our thrower with long blue-black hair, 13 the hero, a young sweeper with a dark hat. Calm, looking at you. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "f8-1",
+   "file": "assets/img/f8-1.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f8-0\" with closed eyes and a small wry mouth. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f8-2",
+   "file": "assets/img/f8-2.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f8-0\" laughing. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f9-0",
+   "file": "assets/img/f9-0.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "Portrait from the front, person number 9: 0 postman with blue cap and black moustache, 1 school teacher with long dark hair and glasses, 2 aunt with a rose hat, 3 baker with cream cap and grey moustache, 4 fireman with red hat and black beard, 5 old man with white hair and beard, 6 student with long red hair, 7 harbour man with black hat and grey beard, 8 grey-haired woman, 9 champion sweeper with pale blue hat and glasses, 10 the former owner of the broom, very old, grey hat, white beard, 11 our captain with black cap and black beard, 12 our thrower with long blue-black hair, 13 the hero, a young sweeper with a dark hat. Calm, looking at you. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "f9-1",
+   "file": "assets/img/f9-1.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f9-0\" with closed eyes and a small wry mouth. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f9-2",
+   "file": "assets/img/f9-2.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f9-0\" laughing. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f10-0",
+   "file": "assets/img/f10-0.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "Portrait from the front, person number 10: 0 postman with blue cap and black moustache, 1 school teacher with long dark hair and glasses, 2 aunt with a rose hat, 3 baker with cream cap and grey moustache, 4 fireman with red hat and black beard, 5 old man with white hair and beard, 6 student with long red hair, 7 harbour man with black hat and grey beard, 8 grey-haired woman, 9 champion sweeper with pale blue hat and glasses, 10 the former owner of the broom, very old, grey hat, white beard, 11 our captain with black cap and black beard, 12 our thrower with long blue-black hair, 13 the hero, a young sweeper with a dark hat. Calm, looking at you. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "f10-1",
+   "file": "assets/img/f10-1.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f10-0\" with closed eyes and a small wry mouth. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f10-2",
+   "file": "assets/img/f10-2.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f10-0\" laughing. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f11-0",
+   "file": "assets/img/f11-0.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "Portrait from the front, person number 11: 0 postman with blue cap and black moustache, 1 school teacher with long dark hair and glasses, 2 aunt with a rose hat, 3 baker with cream cap and grey moustache, 4 fireman with red hat and black beard, 5 old man with white hair and beard, 6 student with long red hair, 7 harbour man with black hat and grey beard, 8 grey-haired woman, 9 champion sweeper with pale blue hat and glasses, 10 the former owner of the broom, very old, grey hat, white beard, 11 our captain with black cap and black beard, 12 our thrower with long blue-black hair, 13 the hero, a young sweeper with a dark hat. Calm, looking at you. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "f11-1",
+   "file": "assets/img/f11-1.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f11-0\" with closed eyes and a small wry mouth. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f11-2",
+   "file": "assets/img/f11-2.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f11-0\" laughing. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f12-0",
+   "file": "assets/img/f12-0.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "Portrait from the front, person number 12: 0 postman with blue cap and black moustache, 1 school teacher with long dark hair and glasses, 2 aunt with a rose hat, 3 baker with cream cap and grey moustache, 4 fireman with red hat and black beard, 5 old man with white hair and beard, 6 student with long red hair, 7 harbour man with black hat and grey beard, 8 grey-haired woman, 9 champion sweeper with pale blue hat and glasses, 10 the former owner of the broom, very old, grey hat, white beard, 11 our captain with black cap and black beard, 12 our thrower with long blue-black hair, 13 the hero, a young sweeper with a dark hat. Calm, looking at you. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "f12-1",
+   "file": "assets/img/f12-1.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f12-0\" with closed eyes and a small wry mouth. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f12-2",
+   "file": "assets/img/f12-2.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f12-0\" laughing. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f13-0",
+   "file": "assets/img/f13-0.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "Portrait from the front, person number 13: 0 postman with blue cap and black moustache, 1 school teacher with long dark hair and glasses, 2 aunt with a rose hat, 3 baker with cream cap and grey moustache, 4 fireman with red hat and black beard, 5 old man with white hair and beard, 6 student with long red hair, 7 harbour man with black hat and grey beard, 8 grey-haired woman, 9 champion sweeper with pale blue hat and glasses, 10 the former owner of the broom, very old, grey hat, white beard, 11 our captain with black cap and black beard, 12 our thrower with long blue-black hair, 13 the hero, a young sweeper with a dark hat. Calm, looking at you. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "f13-1",
+   "file": "assets/img/f13-1.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f13-0\" with closed eyes and a small wry mouth. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "f13-2",
+   "file": "assets/img/f13-2.png",
+   "size": [
+    150,
+    155
+   ],
+   "prompt": "The same person as \"f13-0\" laughing. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "f$1-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "place-0",
+   "file": "assets/img/place-0.png",
+   "size": [
+    1280,
+    620
+   ],
+   "prompt": "A quiet winter view, number 0 of 0 a village with red houses and firs, 1 a lakeside shed under night mountains, 2 a long county ice hall, 3 a big round provincial hall under a berry red sky with flags, 4 the inside of a national arena with spotlights and spectators; a patterned border along the top and bottom. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "place-1",
+   "file": "assets/img/place-1.png",
+   "size": [
+    1280,
+    620
+   ],
+   "prompt": "A quiet winter view, number 1 of 0 a village with red houses and firs, 1 a lakeside shed under night mountains, 2 a long county ice hall, 3 a big round provincial hall under a berry red sky with flags, 4 the inside of a national arena with spotlights and spectators; a patterned border along the top and bottom. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "place-2",
+   "file": "assets/img/place-2.png",
+   "size": [
+    1280,
+    620
+   ],
+   "prompt": "A quiet winter view, number 2 of 0 a village with red houses and firs, 1 a lakeside shed under night mountains, 2 a long county ice hall, 3 a big round provincial hall under a berry red sky with flags, 4 the inside of a national arena with spotlights and spectators; a patterned border along the top and bottom. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "place-3",
+   "file": "assets/img/place-3.png",
+   "size": [
+    1280,
+    620
+   ],
+   "prompt": "A quiet winter view, number 3 of 0 a village with red houses and firs, 1 a lakeside shed under night mountains, 2 a long county ice hall, 3 a big round provincial hall under a berry red sky with flags, 4 the inside of a national arena with spotlights and spectators; a patterned border along the top and bottom. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "place-4",
+   "file": "assets/img/place-4.png",
+   "size": [
+    1280,
+    620
+   ],
+   "prompt": "A quiet winter view, number 4 of 0 a village with red houses and firs, 1 a lakeside shed under night mountains, 2 a long county ice hall, 3 a big round provincial hall under a berry red sky with flags, 4 the inside of a national arena with spotlights and spectators; a patterned border along the top and bottom. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "title",
+   "file": "assets/img/title.png",
+   "size": [
+    1280,
+    620
+   ],
+   "prompt": "The same scene as \"cover\", wider, with the stone, sweeper and rings in the right half; the left half is empty: charcoal sky above for the title, plain pale ice below. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "ref": "cover",
+   "refUse": "same",
+   "fill": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1672,
+    941
+   ],
+   "prompt": "Curling seen from close by: a big granite stone with a berry red top and a cream handle slides from the left into large target rings (deep blue, cream, berry, cream) lying on pale blue ice; a sweeper in a berry red sweater and dark cap leans over a broom right in front of the stone. Charcoal sky with a few cream snowflakes at the top, a patterned border of diamonds at the bottom. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo."
+  },
+  {
+   "name": "name-zh",
+   "file": "assets/img/name-zh.png",
+   "size": [
+    445,
+    100
+   ],
+   "prompt": "Not to be painted: the name of the game in the language zh in knitted letters is drawn by the program. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "name-ja",
+   "file": "assets/img/name-ja.png",
+   "size": [
+    375,
+    175
+   ],
+   "prompt": "Not to be painted: the name of the game in the language ja in knitted letters is drawn by the program. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "name-en",
+   "file": "assets/img/name-en.png",
+   "size": [
+    506,
+    167
+   ],
+   "prompt": "Not to be painted: the name of the game in the language en in knitted letters is drawn by the program. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cut-0",
+   "file": "assets/img/cut-0.png",
+   "size": [
+    65,
+    65
+   ],
+   "prompt": "A small carved sign number 0 of ten: 0 two stones side by side, 1 three upright bars, 2 shield, 3 three stones, 4 zero, 5 arrow to the left, 6 arrow turning back, 7 plus, 8 star, 9 crown. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cut-1",
+   "file": "assets/img/cut-1.png",
+   "size": [
+    65,
+    65
+   ],
+   "prompt": "A small carved sign number 1 of ten: 0 two stones side by side, 1 three upright bars, 2 shield, 3 three stones, 4 zero, 5 arrow to the left, 6 arrow turning back, 7 plus, 8 star, 9 crown. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cut-2",
+   "file": "assets/img/cut-2.png",
+   "size": [
+    65,
+    65
+   ],
+   "prompt": "A small carved sign number 2 of ten: 0 two stones side by side, 1 three upright bars, 2 shield, 3 three stones, 4 zero, 5 arrow to the left, 6 arrow turning back, 7 plus, 8 star, 9 crown. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cut-3",
+   "file": "assets/img/cut-3.png",
+   "size": [
+    65,
+    65
+   ],
+   "prompt": "A small carved sign number 3 of ten: 0 two stones side by side, 1 three upright bars, 2 shield, 3 three stones, 4 zero, 5 arrow to the left, 6 arrow turning back, 7 plus, 8 star, 9 crown. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cut-4",
+   "file": "assets/img/cut-4.png",
+   "size": [
+    65,
+    65
+   ],
+   "prompt": "A small carved sign number 4 of ten: 0 two stones side by side, 1 three upright bars, 2 shield, 3 three stones, 4 zero, 5 arrow to the left, 6 arrow turning back, 7 plus, 8 star, 9 crown. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cut-5",
+   "file": "assets/img/cut-5.png",
+   "size": [
+    65,
+    65
+   ],
+   "prompt": "A small carved sign number 5 of ten: 0 two stones side by side, 1 three upright bars, 2 shield, 3 three stones, 4 zero, 5 arrow to the left, 6 arrow turning back, 7 plus, 8 star, 9 crown. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cut-6",
+   "file": "assets/img/cut-6.png",
+   "size": [
+    65,
+    65
+   ],
+   "prompt": "A small carved sign number 6 of ten: 0 two stones side by side, 1 three upright bars, 2 shield, 3 three stones, 4 zero, 5 arrow to the left, 6 arrow turning back, 7 plus, 8 star, 9 crown. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cut-7",
+   "file": "assets/img/cut-7.png",
+   "size": [
+    65,
+    65
+   ],
+   "prompt": "A small carved sign number 7 of ten: 0 two stones side by side, 1 three upright bars, 2 shield, 3 three stones, 4 zero, 5 arrow to the left, 6 arrow turning back, 7 plus, 8 star, 9 crown. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cut-8",
+   "file": "assets/img/cut-8.png",
+   "size": [
+    65,
+    65
+   ],
+   "prompt": "A small carved sign number 8 of ten: 0 two stones side by side, 1 three upright bars, 2 shield, 3 three stones, 4 zero, 5 arrow to the left, 6 arrow turning back, 7 plus, 8 star, 9 crown. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cut-9",
+   "file": "assets/img/cut-9.png",
+   "size": [
+    65,
+    65
+   ],
+   "prompt": "A small carved sign number 9 of ten: 0 two stones side by side, 1 three upright bars, 2 shield, 3 three stones, 4 zero, 5 arrow to the left, 6 arrow turning back, 7 plus, 8 star, 9 crown. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cut-x",
+   "file": "assets/img/cut-x.png",
+   "size": [
+    65,
+    65
+   ],
+   "prompt": "Three small grey marks: nothing carved yet. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "handle",
+   "file": "assets/img/handle.png",
+   "size": [
+    900,
+    70
+   ],
+   "prompt": "A long broom handle lying flat, dusty rose wood, dark grip at the left end. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ball",
+   "file": "assets/img/ball.png",
+   "size": [
+    45,
+    43
+   ],
+   "prompt": "A ball of berry red yarn. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/img/tick.png",
+   "size": [
+    45,
+    43
+   ],
+   "prompt": "A berry red tick. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/img/lock.png",
+   "size": [
+    45,
+    43
+   ],
+   "prompt": "A small charcoal padlock. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-pause",
+   "file": "assets/img/b-pause.png",
+   "size": [
+    70,
+    69
+   ],
+   "prompt": "A square cream button with a charcoal sign: pause. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-back",
+   "file": "assets/img/b-back.png",
+   "size": [
+    70,
+    69
+   ],
+   "prompt": "A square cream button with a charcoal sign: back. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/img/finger.png",
+   "size": [
+    60,
+    77
+   ],
+   "prompt": "A cream hand with one finger up. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "broom",
+   "file": "assets/img/broom.png",
+   "size": [
+    60,
+    77
+   ],
+   "prompt": "A small broom. Style: a knitted winter sweater. The whole picture is made of V-shaped knitting stitches on a square chart, one flat yarn colour a stitch, six yarns only: charcoal, cream, berry red, pale ice blue, deep blue, dusty rose, and grey for granite. Shapes have stepped edges as on a knitting chart, figures have one row of charcoal round them. No text, no letters, no logo.",
+   "plain": true
+  }
+ ]
+}
