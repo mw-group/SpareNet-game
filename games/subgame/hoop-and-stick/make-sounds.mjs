@@ -1,0 +1,14 @@
+// node make-sounds.mjs : computes every sound of Hoop and Stick into assets/sfx.
+import { TAU, abs, after, bell, chord, exp, hz, low, min, pluck, rnd, sin, sounds, wood } from './synth.mjs';
+const { save, round } = sounds(new URL('./assets/sfx/', import.meta.url));
+save('tap', 0.12, (t) => wood(700, t, 40), 0.26);
+// Iron on stone, one second that closes: a thin even ringing with small grains.
+round('roll', 1, (add) => { for (let i = 0; i < 46; i++) { const f = 1900 + (rnd() + 1) * 900, a = 0.3 + (rnd() + 1) * 0.2; add(i / 46, 0.09, (t) => a * sin(TAU * f * t) * exp(-t * 70)); } const n = low(0.22); add(0, 1, () => 0.35 * n()); for (const k of [820, 1240, 2130]) add(0, 1, (t) => 0.16 * sin(TAU * k * t)); }, 0.42);
+round('hum', 1, (add) => { for (const [k, a] of [[210, 1], [420, 0.4], [634, 0.3]]) add(0, 1, (t) => a * sin(TAU * k * t) * (0.55 + 0.45 * sin(TAU * 4 * t))); }, 0.42);
+save('joint', 0.3, (t) => bell(1150, t, 22) + 0.6 * wood(420, t, 50), 0.4);
+{ const hits = [0, 0.16, 0.3, 0.42, 0.52, 0.6, 0.67, 0.73, 0.78, 0.82, 0.86, 0.89, 0.92, 0.95]; save('fall', 1.5, (t) => hits.reduce((s, a, i) => s + (t < a ? 0 : (1 - i * 0.055) * bell(880 + i * 6, t - a, 11)), 0) + 0.7 * wood(180, t, 24), 0.5); }
+{ let hits = [], a = 0, g = 0.24; while (a < 2.3) { hits.push(a); a += g; g *= 0.93; } save('settle', 2.8, (t) => hits.reduce((s, x, i) => s + (t < x ? 0 : (1 - i / hits.length) * bell(1040 + i * 9, t - x, 14)), 0), 0.46); }
+save('up', 0.6, after([0, (t) => wood(260, t, 26)], [0.14, (t) => bell(980, t, 12)], [0.3, (t) => 0.7 * bell(1240, t, 14)]), 0.4); save('anvil', 1.1, after([0, (t) => bell(1320, t, 6)], [0.34, (t) => bell(1320, t, 5)], [0.5, (t) => 0.6 * bell(1760, t, 6)]), 0.4);
+save('won', 1.7, after([0, chord([0, 4, 7], 0.07, 1.6)], [0.3, chord([5, 9, 12], 0.06, 1.4)], [0.6, chord([7, 11, 14, 19], 0.06, 1.1)]), 0.48); save('lost', 1.2, after([0, chord([7, 3], 0.18, 1.2, 0.35)], [0.45, chord([0, -5], 0.05, 0.75, 0.35)]), 0.38);
+// Out of the door: a light round dance, plucked, 24 seconds.
+round('door', 24, (add) => { const b = 0.375, tune = [12, 16, 19, 16, 17, 14, 12, -9, 14, 17, 21, 17, 19, 16, 12, -9, 12, 16, 19, 24, 23, 19, 17, 14, 16, 12, 14, 11, 12, -9, 7, -9, 9, 12, 16, 12, 14, 11, 7, -9, 9, 12, 17, 16, 14, 12, 11, -9, 12, 16, 19, 16, 21, 17, 14, 17, 16, 12, 14, 11, 12, -9, -9, -9], bass = [0, 5, 7, 0, 0, 7, 7, 0, -3, 7, 5, 7, 0, 5, 7, 0]; tune.forEach((n, i) => { if (n > -9) { const f = pluck(hz(n), 1, 0.6); add(i * b, 1, (t) => 0.5 * f(t) * min(1, (1 - t) / 0.2)); } }); bass.forEach((n, i) => { const f = pluck(hz(n - 12), 1.5, 0.3), c = [0, 4, 7].map((k) => pluck(hz(n + k), 0.7, 0.45)); add(i * b * 4, 1.5, (t) => 0.6 * f(t) * min(1, (1.5 - t) / 0.3)); for (const q of [1, 2, 3]) add((i * 4 + q) * b, 0.7, (t) => 0.15 * c.reduce((s, x) => s + x(t), 0) * min(1, (0.7 - t) / 0.2)); }); void abs; }, 0.42);

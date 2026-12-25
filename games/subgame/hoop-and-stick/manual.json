@@ -1,0 +1,101 @@
+{
+ "en": {
+  "goal": "Run an iron hoop through sixteen streets without letting it fall, and carry a message to the end of each.",
+  "steps": [
+   "A hoop turns to the side it leans to. Lean it into the bend, then pull the other way to catch it.",
+   "Fast hoops stand well, slow ones wobble. Uphill you need light hands.",
+   "A paving joint tips it to the dark, lower side.",
+   "Three falls in a street are fine, the fourth ends the run. The smith sells hooks and other hoops."
+  ],
+  "controls": [
+   {
+    "input": "Drag left or right anywhere",
+    "does": "Pull the hoop to that side"
+   },
+   {
+    "input": "Left, Right (A, D)",
+    "does": "The same, the longer the stronger"
+   },
+   {
+    "input": "Esc or P",
+    "does": "Pause"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick pulls, Start pauses"
+   }
+  ],
+  "tips": [
+   "Listen: the hoop hums before it falls.",
+   "A street without a fall hangs a small ring on the chime at your door.",
+   "The bicycle rim beats the signs, the cart tyre stays up.",
+   "When all streets are done, the long way opens: all sixteen in one go."
+  ]
+ },
+ "ja": {
+  "goal": "鉄の輪をたおさずに十六の通りを走り、通りごとに伝言をとどけます。",
+  "steps": [
+   "輪はかたむいたほうへ曲がります。カーブに入るまえにたおして、出るまえに反対へ引いてささえます。",
+   "速い輪はよく立ち、遅い輪はふらつきます。のぼり坂では手をかるく。",
+   "石の継ぎ目は、暗くて低いほうへ輪をかたむけます。",
+   "たおれていいのは三回まで。鍛冶屋で、かぎ棒と別の輪が買えます。"
+  ],
+  "controls": [
+   {
+    "input": "どこでも左右になぞる",
+    "does": "そちらへ輪を引く"
+   },
+   {
+    "input": "←→（A・D）",
+    "does": "おなじ。長く押すほど強い"
+   },
+   {
+    "input": "Esc／P",
+    "does": "ひと休み"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックで引く、Startでひと休み"
+   }
+  ],
+  "tips": [
+   "耳をすませて。たおれるまえに、輪がうなります。",
+   "一度もたおれずに走ると、家の風鈴に小さな輪がひとつ。",
+   "自転車のリムは立て札に勝てる速さ、荷車の鉄輪はたおれにくさ。",
+   "ぜんぶ走ると「長い道」。十六の通りをひと息に。"
+  ]
+ },
+ "zh": {
+  "goal": "推着铁环跑过十六条街，别让它倒，把话捎到街那头。",
+  "steps": [
+   "环往哪边歪就往哪边拐。进弯前带歪它，出弯前反着带一下，扶住。",
+   "跑得快立得稳，慢了就晃。上坡手要轻。",
+   "石板缝会把环往颜色深、低的那边颠。",
+   "一条街能倒三次，第四次就停。铜板可以在周伯那里换钩子和别的环。"
+  ],
+  "controls": [
+   {
+    "input": "按住哪里都行，左右拖",
+    "does": "把环往那边带"
+   },
+   {
+    "input": "左右键（A、D）",
+    "does": "一样，按得越久带得越重"
+   },
+   {
+    "input": "Esc 或 P",
+    "does": "暂停"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆带环，Start 暂停"
+   }
+  ],
+  "tips": [
+   "听它的声，倒以前会嗡嗡响。",
+   "一条街一次不倒，门口的风铃多一枚小铜环。",
+   "车圈赶得上牌子，大车箍不容易倒。",
+   "十六条街都跑完，就有“长路”：一口气全跑下来。"
+  ]
+ }
+}

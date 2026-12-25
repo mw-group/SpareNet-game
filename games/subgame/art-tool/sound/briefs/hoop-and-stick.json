@@ -1,0 +1,87 @@
+{
+ "title": "Hoop and Stick",
+ "zh": "滚铁环",
+ "game": "A gentle runner for one thumb: a hoop that wants to fall and a child running beside it, streets of half a minute to one minute.",
+ "player": "Someone who likes to feel a thing getting easy in the hand.",
+ "mood": "A bright morning in a painted small town, light feet.",
+ "music": [
+  {
+   "name": "door",
+   "seconds": 24,
+   "what": "Only on the start page and the list of streets, never while running: a light skipping tune for going out of the door. Closes without a seam.",
+   "zh": "出门的小调"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "A wooden button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "roll",
+   "seconds": 1,
+   "often": "a loop during the whole run, its speed follows the hoop",
+   "what": "Iron rolling on stone, thin, even and pleasant: heard for a minute without tiring. Closes without a seam.",
+   "zh": "环在石板上滚"
+  },
+  {
+   "name": "hum",
+   "seconds": 1,
+   "often": "a loop that gets louder and lower the more the hoop leans",
+   "what": "The wobble of a leaning hoop, the warning before a fall. Closes without a seam.",
+   "zh": "歪了，嗡嗡晃"
+  },
+  {
+   "name": "joint",
+   "seconds": 0.3,
+   "often": "every two seconds",
+   "what": "The hoop jumps over a paving joint, a clear small ring.",
+   "zh": "过石缝"
+  },
+  {
+   "name": "fall",
+   "seconds": 1.5,
+   "often": "up to four times a street",
+   "what": "The hoop falls and rattles faster and faster until it lies still. Funny, not sad.",
+   "zh": "倒下"
+  },
+  {
+   "name": "up",
+   "seconds": 0.6,
+   "often": "after a fall and at the start",
+   "what": "The hoop is set upright and touched by the stick.",
+   "zh": "扶起来"
+  },
+  {
+   "name": "settle",
+   "seconds": 2.8,
+   "often": "once a street",
+   "what": "Arrived: the hoop turns round itself and lies down, like a coin.",
+   "zh": "到了，环躺下来"
+  },
+  {
+   "name": "anvil",
+   "seconds": 1.1,
+   "often": "rarely",
+   "what": "The smith strikes twice: something new is yours.",
+   "zh": "周伯敲两下"
+  },
+  {
+   "name": "won",
+   "seconds": 1.7,
+   "often": "once a street",
+   "what": "The message is delivered.",
+   "zh": "话带到了"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.2,
+   "often": "sometimes",
+   "what": "The hoop is dizzy, sit down for a moment.",
+   "zh": "环转晕了"
+  }
+ ]
+}

@@ -1,0 +1,864 @@
+{
+ "style": "Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+ "items": [
+  {
+   "name": "ground-0",
+   "file": "assets/img/ground-0.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Seamless tile from above: green meadow with small red and cream flowers. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "ground-1",
+   "file": "assets/img/ground-1.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Seamless tile from above: golden stubble field. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "ground-2",
+   "file": "assets/img/ground-2.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Seamless tile from above: teal river bank with small flowers. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "ground-3",
+   "file": "assets/img/ground-3.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Seamless tile from above: sand coloured town paving. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "road-0",
+   "file": "assets/img/road-0.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Seamless tile from above: big cream paving stones in rows. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "road-1",
+   "file": "assets/img/road-1.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Seamless tile from above: brown wooden planks lying across the road. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "road-2",
+   "file": "assets/img/road-2.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Seamless tile from above: light grey paving stones in rows. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "road-3",
+   "file": "assets/img/road-3.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Seamless tile from above: pink paving stones in rows. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "far-0",
+   "file": "assets/img/far-0.png",
+   "size": [
+    1100,
+    760
+   ],
+   "prompt": "A tall sky with painted clouds and a sun with a flower in it, below it round green hills with tulips and rosettes, the lowest part plain green. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "dusk-0",
+   "file": "assets/img/dusk-0.png",
+   "size": [
+    1100,
+    760
+   ],
+   "prompt": "The same picture as \"far-0\" at sunset: red to golden sky, the sun low and pale, the hills darker. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "far-1",
+   "file": "assets/img/far-1.png",
+   "size": [
+    1100,
+    760
+   ],
+   "prompt": "The same as \"far-0\" in the colours of ripe corn: yellow sky, ochre hills. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "ref": "far-0",
+   "refUse": "cast",
+   "fill": true
+  },
+  {
+   "name": "dusk-1",
+   "file": "assets/img/dusk-1.png",
+   "size": [
+    1100,
+    760
+   ],
+   "prompt": "The same picture as \"far-1\" at sunset: red to golden sky, the sun low and pale, the hills darker. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "far-2",
+   "file": "assets/img/far-2.png",
+   "size": [
+    1100,
+    760
+   ],
+   "prompt": "The same as \"far-0\" at the river: clear blue sky, teal hills. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "ref": "far-0",
+   "refUse": "cast",
+   "fill": true
+  },
+  {
+   "name": "dusk-2",
+   "file": "assets/img/dusk-2.png",
+   "size": [
+    1100,
+    760
+   ],
+   "prompt": "The same picture as \"far-2\" at sunset: red to golden sky, the sun low and pale, the hills darker. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "far-3",
+   "file": "assets/img/far-3.png",
+   "size": [
+    1100,
+    760
+   ],
+   "prompt": "The same as \"far-0\" before the town: pale sky, sand coloured hills, a row of cream towers with red roofs. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "ref": "far-0",
+   "refUse": "cast",
+   "fill": true
+  },
+  {
+   "name": "dusk-3",
+   "file": "assets/img/dusk-3.png",
+   "size": [
+    1100,
+    760
+   ],
+   "prompt": "The same picture as \"far-3\" at sunset: red to golden sky, the sun low and pale, the hills darker. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "house-0",
+   "file": "assets/img/house-0.png",
+   "size": [
+    310,
+    310
+   ],
+   "prompt": "A red wooden house from the front, dark roof, green door with tulips, flower boxes. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "house-1",
+   "file": "assets/img/house-1.png",
+   "size": [
+    310,
+    310
+   ],
+   "prompt": "A mustard yellow wooden house, red roof, blue door with tulips. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "house-2",
+   "file": "assets/img/house-2.png",
+   "size": [
+    310,
+    310
+   ],
+   "prompt": "A blue wooden house, red-brown roof, yellow door. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "house-3",
+   "file": "assets/img/house-3.png",
+   "size": [
+    310,
+    310
+   ],
+   "prompt": "A green wooden house, dark roof, red door. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tree-0",
+   "file": "assets/img/tree-0.png",
+   "size": [
+    170,
+    310
+   ],
+   "prompt": "An egg-shaped dark green tree with red fruit painted like a pattern. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tree-1",
+   "file": "assets/img/tree-1.png",
+   "size": [
+    170,
+    310
+   ],
+   "prompt": "An egg-shaped light green tree with yellow fruit. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tree-2",
+   "file": "assets/img/tree-2.png",
+   "size": [
+    170,
+    310
+   ],
+   "prompt": "An egg-shaped tree with orange persimmons. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hay",
+   "file": "assets/img/hay.png",
+   "size": [
+    190,
+    170
+   ],
+   "prompt": "A haystack with a red band. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "fence",
+   "file": "assets/img/fence.png",
+   "size": [
+    210,
+    96
+   ],
+   "prompt": "A red and cream picket fence with dots. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cloth",
+   "file": "assets/img/cloth.png",
+   "size": [
+    260,
+    240
+   ],
+   "prompt": "Three dyed cloths with white flowers on a line between two posts. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "lamp",
+   "file": "assets/img/lamp.png",
+   "size": [
+    60,
+    250
+   ],
+   "prompt": "A green street lamp with a small red roof. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stall-0",
+   "file": "assets/img/stall-0.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A market stall with a red and cream awning, oranges. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stall-1",
+   "file": "assets/img/stall-1.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A market stall with a blue and cream awning, green apples. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "well",
+   "file": "assets/img/well.png",
+   "size": [
+    150,
+    190
+   ],
+   "prompt": "A stone well with a red roof and a yellow bucket. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "bush",
+   "file": "assets/img/bush.png",
+   "size": [
+    130,
+    90
+   ],
+   "prompt": "A round bush with red and cream flowers. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "arch",
+   "file": "assets/img/arch.png",
+   "size": [
+    940,
+    620
+   ],
+   "prompt": "A wide sand coloured town gate from the front with a big round opening, battlements, tulips on both sides. The opening is transparent. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tower",
+   "file": "assets/img/tower.png",
+   "size": [
+    260,
+    620
+   ],
+   "prompt": "A tall red clock tower with a white clock and a green pointed roof. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-0",
+   "file": "assets/img/who-0.png",
+   "size": [
+    110,
+    200
+   ],
+   "prompt": "A woman with a red head scarf and a blue coat, from the front. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-1",
+   "file": "assets/img/who-1.png",
+   "size": [
+    110,
+    200
+   ],
+   "prompt": "An old man with a brown hat, white moustache and a green coat. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-2",
+   "file": "assets/img/who-2.png",
+   "size": [
+    110,
+    200
+   ],
+   "prompt": "A girl with two dark buns and a yellow coat. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-3",
+   "file": "assets/img/who-3.png",
+   "size": [
+    110,
+    200
+   ],
+   "prompt": "The smith: brown beard, leather apron, hammer. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-4",
+   "file": "assets/img/who-4.png",
+   "size": [
+    110,
+    200
+   ],
+   "prompt": "A fair cook with a cream hat and a red coat. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "who-5",
+   "file": "assets/img/who-5.png",
+   "size": [
+    110,
+    200
+   ],
+   "prompt": "A teacher with white hair in a bun, glasses and a violet coat. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "board",
+   "file": "assets/img/board.png",
+   "size": [
+    90,
+    130
+   ],
+   "prompt": "An empty wooden sign board with a red frame. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "chalk-l",
+   "file": "assets/img/chalk-l.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Chalk drawing: a hoop with an arrow to the left. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "chalk-r",
+   "file": "assets/img/chalk-r.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Chalk drawing: a hoop with an arrow to the right. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "flag",
+   "file": "assets/img/flag.png",
+   "size": [
+    70,
+    130
+   ],
+   "prompt": "A small red flag with a flower on a stick. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "bucket-0",
+   "file": "assets/img/bucket-0.png",
+   "size": [
+    90,
+    150
+   ],
+   "prompt": "One upright bucket hoop seen from behind, turned a little more to the side with every number: this is step 0 of 0 to 3, 0 almost edge-on. Bucket is grey iron, bike a golden rim with thin spokes, cart a thick dark red-brown tyre. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "bucket-1",
+   "file": "assets/img/bucket-1.png",
+   "size": [
+    90,
+    150
+   ],
+   "prompt": "One upright bucket hoop seen from behind, turned a little more to the side with every number: this is step 1 of 0 to 3, 0 almost edge-on. Bucket is grey iron, bike a golden rim with thin spokes, cart a thick dark red-brown tyre. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "bucket-2",
+   "file": "assets/img/bucket-2.png",
+   "size": [
+    90,
+    150
+   ],
+   "prompt": "One upright bucket hoop seen from behind, turned a little more to the side with every number: this is step 2 of 0 to 3, 0 almost edge-on. Bucket is grey iron, bike a golden rim with thin spokes, cart a thick dark red-brown tyre. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "bucket-3",
+   "file": "assets/img/bucket-3.png",
+   "size": [
+    90,
+    150
+   ],
+   "prompt": "One upright bucket hoop seen from behind, turned a little more to the side with every number: this is step 3 of 0 to 3, 0 almost edge-on. Bucket is grey iron, bike a golden rim with thin spokes, cart a thick dark red-brown tyre. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "bike-0",
+   "file": "assets/img/bike-0.png",
+   "size": [
+    90,
+    150
+   ],
+   "prompt": "One upright bike hoop seen from behind, turned a little more to the side with every number: this is step 0 of 0 to 3, 0 almost edge-on. Bucket is grey iron, bike a golden rim with thin spokes, cart a thick dark red-brown tyre. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "bike-1",
+   "file": "assets/img/bike-1.png",
+   "size": [
+    90,
+    150
+   ],
+   "prompt": "One upright bike hoop seen from behind, turned a little more to the side with every number: this is step 1 of 0 to 3, 0 almost edge-on. Bucket is grey iron, bike a golden rim with thin spokes, cart a thick dark red-brown tyre. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "bike-2",
+   "file": "assets/img/bike-2.png",
+   "size": [
+    90,
+    150
+   ],
+   "prompt": "One upright bike hoop seen from behind, turned a little more to the side with every number: this is step 2 of 0 to 3, 0 almost edge-on. Bucket is grey iron, bike a golden rim with thin spokes, cart a thick dark red-brown tyre. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "bike-3",
+   "file": "assets/img/bike-3.png",
+   "size": [
+    90,
+    150
+   ],
+   "prompt": "One upright bike hoop seen from behind, turned a little more to the side with every number: this is step 3 of 0 to 3, 0 almost edge-on. Bucket is grey iron, bike a golden rim with thin spokes, cart a thick dark red-brown tyre. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cart-0",
+   "file": "assets/img/cart-0.png",
+   "size": [
+    90,
+    150
+   ],
+   "prompt": "One upright cart hoop seen from behind, turned a little more to the side with every number: this is step 0 of 0 to 3, 0 almost edge-on. Bucket is grey iron, bike a golden rim with thin spokes, cart a thick dark red-brown tyre. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cart-1",
+   "file": "assets/img/cart-1.png",
+   "size": [
+    90,
+    150
+   ],
+   "prompt": "One upright cart hoop seen from behind, turned a little more to the side with every number: this is step 1 of 0 to 3, 0 almost edge-on. Bucket is grey iron, bike a golden rim with thin spokes, cart a thick dark red-brown tyre. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cart-2",
+   "file": "assets/img/cart-2.png",
+   "size": [
+    90,
+    150
+   ],
+   "prompt": "One upright cart hoop seen from behind, turned a little more to the side with every number: this is step 2 of 0 to 3, 0 almost edge-on. Bucket is grey iron, bike a golden rim with thin spokes, cart a thick dark red-brown tyre. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cart-3",
+   "file": "assets/img/cart-3.png",
+   "size": [
+    90,
+    150
+   ],
+   "prompt": "One upright cart hoop seen from behind, turned a little more to the side with every number: this is step 3 of 0 to 3, 0 almost edge-on. Bucket is grey iron, bike a golden rim with thin spokes, cart a thick dark red-brown tyre. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ring-bucket",
+   "file": "assets/img/ring-bucket.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "The bucket hoop from the side as a full circle. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ring-bike",
+   "file": "assets/img/ring-bike.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "The bike hoop from the side as a full circle. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ring-cart",
+   "file": "assets/img/ring-cart.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "The cart hoop from the side as a full circle. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "bead",
+   "file": "assets/img/bead.png",
+   "size": [
+    20,
+    20
+   ],
+   "prompt": "A small red ball. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "under",
+   "file": "assets/img/under.png",
+   "size": [
+    150,
+    34
+   ],
+   "prompt": "A soft flat shadow. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "stick",
+   "file": "assets/img/stick.png",
+   "size": [
+    170,
+    24
+   ],
+   "prompt": "A brown stick with a red grip at the left and an iron hook at the right, lying level. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "run-0",
+   "file": "assets/img/run-0.png",
+   "size": [
+    150,
+    240
+   ],
+   "prompt": "The child from behind, running: mustard cap with a red bobble, red waistcoat with tulips, cream sleeves, blue trousers. Left foot on the ground, right knee up. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "run-1",
+   "file": "assets/img/run-1.png",
+   "size": [
+    150,
+    240
+   ],
+   "prompt": "The same child as \"run-0\", step 1 of the run. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "ref": "run-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "run-2",
+   "file": "assets/img/run-2.png",
+   "size": [
+    150,
+    240
+   ],
+   "prompt": "The same child as \"run-0\", step 2 of the run. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "ref": "run-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "run-3",
+   "file": "assets/img/run-3.png",
+   "size": [
+    150,
+    240
+   ],
+   "prompt": "The same child as \"run-0\", step 3 of the run. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "ref": "run-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "bend",
+   "file": "assets/img/bend.png",
+   "size": [
+    150,
+    240
+   ],
+   "prompt": "The same child as \"run-0\" bending down. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "ref": "run-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "sit",
+   "file": "assets/img/sit.png",
+   "size": [
+    150,
+    240
+   ],
+   "prompt": "The same child as \"run-0\" sitting on the ground, the hoop round the neck. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "ref": "run-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "hello",
+   "file": "assets/img/hello.png",
+   "size": [
+    150,
+    240
+   ],
+   "prompt": "The same child from the front, laughing, arms at the sides. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "ref": "run-0",
+   "refUse": "cast",
+   "plain": true
+  },
+  {
+   "name": "copper",
+   "file": "assets/img/copper.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "An old copper coin with a square hole. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "clean",
+   "file": "assets/img/clean.png",
+   "size": [
+    44,
+    50
+   ],
+   "prompt": "A small golden ring on a thread. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "clean-0",
+   "file": "assets/img/clean-0.png",
+   "size": [
+    44,
+    50
+   ],
+   "prompt": "The pale outline of a ring on a thread. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "life",
+   "file": "assets/img/life.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "A small light iron ring. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "life-0",
+   "file": "assets/img/life-0.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "The pale outline of a ring. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "dot",
+   "file": "assets/img/dot.png",
+   "size": [
+    34,
+    34
+   ],
+   "prompt": "A red dot with a cream edge. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/img/finger.png",
+   "size": [
+    76,
+    96
+   ],
+   "prompt": "A pointing hand, finger up. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ends",
+   "file": "assets/img/ends.png",
+   "size": [
+    120,
+    60
+   ],
+   "prompt": "A yellow leaf ornament. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-pause",
+   "file": "assets/img/b-pause.png",
+   "size": [
+    70,
+    70
+   ],
+   "prompt": "A round cream button with a brown edge and a red sign: pause. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-back",
+   "file": "assets/img/b-back.png",
+   "size": [
+    70,
+    70
+   ],
+   "prompt": "A round cream button with a brown edge and a red sign: back. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "t-hook",
+   "file": "assets/img/t-hook.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "A long hooked stick, slanting. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "t-soft",
+   "file": "assets/img/t-soft.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "A stick with a red cloth ball on the end. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "t-bike",
+   "file": "assets/img/t-bike.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "A golden bicycle rim. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "t-cart",
+   "file": "assets/img/t-cart.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "A thick cart tyre. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "title",
+   "file": "assets/img/title.png",
+   "size": [
+    760,
+    1200
+   ],
+   "prompt": "The same village, tall picture: much sky with a painted sun above, houses in the middle, a winding stone road with red edges down to the lower edge. No child, no hoop. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo.",
+   "ref": "cover",
+   "refUse": "same",
+   "fill": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1672,
+    941
+   ],
+   "prompt": "A sunny painted village: a red and a yellow wooden house with flower patterns, two egg-shaped trees, green hills with tulips. In front, seen from behind, a child with a mustard cap and a red waistcoat runs along a stone road and leads a tall leaning iron hoop with a hooked stick. Style: northern folk art painted on wood. Flat barn red, mustard yellow, spruce green, cream, soft blue; tulips, leaves, rosettes and rows of dots on everything; dark brown outlines only on the child and the hoop. No shading except one flat shadow on the ground. No text, no letters, no logo."
+  }
+ ]
+}
