@@ -15,7 +15,7 @@ function note(s: Stage, t: string, y = -250): void { for (const a of noted) if (
 const rect = (s: Stage, x: number, y: number, w: number, h: number, color: Color, layer: number): Actor => s.keep(s.ctx.world.spawn({ x, y, layer: layer + s.scope.base, shape: { kind: 'rect', width: w, height: h, color } }));
 
 export function title(s: Stage): void {
-  const { ctx } = s, saved = load(ctx), fresh = !saved.races && !saved.go; music(ctx, 'title', 0.42); s.pic('dawn', 0, 0, -30); const ground = s.pic('road', 0, -210, -20); ground.scaleX = 0.835; s.face('sheet', 0, 178, 1010, 236, 40);
+  const { ctx } = s, saved = load(ctx), fresh = !saved.races && !saved.go; music(ctx, 'title', 0.42); s.pic('dawn', 0, 0, -30); const ground = s.pic('road', 0, -210, -20); void ground; s.face('sheet', 0, 178, 1010, 236, 40);
   s.sign(s.say('title'), 0, 214, s.lang === 0 ? 116 : s.lang === 1 ? 112 : 124, { color: RED, layer: 45, fit: 940 }); s.text(s.say('sub'), 0, 118, 31, { layer: 44, fit: 940 }); s.text(s.say('stamp'), 0, 319, 25, { layer: 44, color: SOFT });
   // The five of them, one behind the other, on a road that never ends.
   const five = saved.team.map((w, k) => ({ id: w.id, a: s.pic(w.id + '-0', 330 - k * 165, -100, 10 + k), sh: s.pic('shade', 330 - k * 165, -182, 8), ph: k * 1.7 })), marks = Array.from({ length: 10 }, (_, k) => s.pic('dash', k * 150, -230, -10)); let where = 0; s.each((dt) => { where += dt * 210; five.forEach((f) => { f.ph += dt * 8.4; f.a.setImage(look(ctx, `${f.id}-${Math.floor(f.ph / (Math.PI * 2) * FRAMES) % FRAMES}`)); }); marks.forEach((m, k) => { m.x = 700 - ((where + k * 150) % 1500); }); }); five.forEach((f) => { f.a.scaleX = f.a.scaleY = 1.06; });

@@ -7,7 +7,7 @@ import type { Id } from './rules';
 export const C = { red: '#cf3a24', green: '#1d4a3a', cream: '#f3e4c1', black: '#1d1a17', gold: '#dda23c', leaf: '#7fa583', paper: '#e6d2a2', skin: '#f0c795', pale: '#f0a48c' };
 /** Files that take the place of a painted picture: name → path under assets/. */
 export const IMAGES: Record<string, string> = {};
-export interface Art { w: number; h: number; k?: number; draw: (s: Pic) => void }
+export interface Art { w: number; h: number; k?: number; draw: (s: Pic) => void; /** How much the picture is carried on beyond its size: at each side, above, below. */ grow?: [number, number, number] }
 
 export const STYLE = {
   ink: C.black, dim: '#12211ab8', ring: '#cf3a24', digits: false, least: 25, broad: 1.32,
@@ -155,8 +155,9 @@ put('finger', 70, 90, (s) => { const h = join([line([[-10, -34], [-8, 8]], 6.6),
 // ───────── Label paper ─────────
 const frame = (s: Pic, w: number, h: number, c: string, m = 14): void => { key(s, box(0, 0, w - m * 2, h - m * 2, 3), 2.4, c); key(s, box(0, 0, w - m * 2 - 16, h - m * 2 - 16, 1), 0.9, c); for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const x = a * (w / 2 - m - 4), y = b * (h / 2 - m - 4); s.fill(circle(x, y, 11), c); s.fill(star(x, y, 9), C.cream); } };
 const paper = (s: Pic, c: string, w = 1284, h = 724): void => { const p = rgb(c); s.fill(box(0, 0, w, h), (x, y) => { const n = (noise(x * 1.2, y * 1.2) - 0.5) * 12 + (noise(x * 0.04, y * 0.04) - 0.5) * 12 - 26 * cl(noise(x * 0.3 + 40, y * 0.3) * 6 - 5.1); return [p[0] + n, p[1] + n, p[2] + n]; }); };
-put('desk', 1280, 720, (s) => { paper(s, C.cream); frame(s, 1280, 720, C.green); }, 1); put('green', 1280, 720, (s) => { rays(s, 0, 60, '#1d4a3a', '#24563f', 30); frame(s, 1280, 720, C.gold); }, 1);
-put('dawn', 1280, 720, (s) => { rays(s, 0, 40, C.cream, '#eebf62', 28); hills(s, (x) => 150 - per(x, 1.5, 1) * 26, C.leaf); hills(s, (x) => 210 - per(x, 2) * 14, C.green); frame(s, 1280, 720, C.green); }, 1);
+// The three grounds of pages are wider and taller than the design: the frame stands inside them
+put('desk', 1720, 960, (s) => { paper(s, C.cream, 1724, 964); frame(s, 1280, 720, C.green); }, 1); put('green', 1720, 960, (s) => { rays(s, 0, 60, '#1d4a3a', '#24563f', 30); frame(s, 1280, 720, C.gold); }, 1);
+put('dawn', 1720, 960, (s) => { rays(s, 0, 40, C.cream, '#eebf62', 28); hills(s, (x) => 150 - per(x, 1.5, 1) * 26, C.leaf, 1730); hills(s, (x) => 210 - per(x, 2) * 14, C.green, 1730); frame(s, 1280, 720, C.green); }, 1);
 put('cover', 1024, 1024, (s) => { rays(s, 0, 60, C.cream, '#eebf62', 28); hills(s, (x) => 250 - per(x, 1.5, 1) * 40, C.leaf, 1030); hills(s, (x) => 330, C.green, 1030); for (const [x, k] of [[-400, 2.2], [400, 2.6]]) pine(s, x, 340, k, C.leaf); s.fill(box(0, 400, 1030, 120), '#ead7ab'); s.fill(box(0, 342, 1030, 4), C.black); at(s, 'rival-0-4', 230, 220, 2); at(s, 'hatsu-0', -120, 210, 3); frame(s, 1024, 1024, C.red, 22); }, 1);
 function at(s: Pic, name: string, x: number, y: number, k: number): void { const a = ART[name], t = new Pic(a.w, a.h, k * s.k); a.draw(t); const x0 = Math.round((x + s.w / 2) * s.k - t.width / 2), y0 = Math.round((y + s.h / 2) * s.k - t.height / 2); for (let j = 0; j < t.height; j++) for (let i = 0; i < t.width; i++) { const u = x0 + i, v = y0 + j, m = (j * t.width + i) * 4, al = t.px[m + 3]; if (al > 0 && u >= 0 && v >= 0 && u < s.width && v < s.height) s.put((v * s.width + u) * 4, t.px[m] / al, t.px[m + 1] / al, t.px[m + 2] / al, al); } }
 
@@ -179,3 +180,6 @@ export function plate(kind: string, w: number, h: number): Art {
     key(s, f, 1.7); if (kind !== 'tag' && w > 60 && h > 44) key(s, box(0, 0, w - 16, h - 16, Math.max(1, r - 4)), 1, dark ? C.cream : kind === 'sheet' ? C.green : '#a8935c');
   } };
 }
+// A screen wider or taller than the design sees more: the edge of these goes on as its own mirror image
+for (const n in ART) { if (n.startsWith('sky-')) ART[n].grow = [220, 120, 0]; }
+ART['road'].grow = [130, 0, 0];

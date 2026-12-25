@@ -1065,100 +1065,100 @@
    "name": "sky-0",
    "file": "assets/sky-0.png",
    "size": [
-    1280,
-    440
+    1720,
+    560
    ],
-   "prompt": "Only the sky of a matchbox label: cream and light mustard rays, sun on the right; a few flat clouds with a thin green line. Fills the picture.",
+   "prompt": "Only the sky of a matchbox label: cream and light mustard rays, sun on the right; a few flat clouds with a thin green line. Fills the picture. The middle 1280 is the main part; the sides and the 120 on top are only sky going on.",
    "transparent": false
   },
   {
    "name": "sky-1",
    "file": "assets/sky-1.png",
    "size": [
-    1280,
-    440
+    1720,
+    560
    ],
-   "prompt": "Only the sky of a matchbox label: warm mustard rays, sun on the left; a few flat clouds with a thin green line. Fills the picture.",
+   "prompt": "Only the sky of a matchbox label: warm mustard rays, sun on the left; a few flat clouds with a thin green line. Fills the picture. The middle 1280 is the main part; the sides and the 120 on top are only sky going on.",
    "transparent": false
   },
   {
    "name": "sky-2",
    "file": "assets/sky-2.png",
    "size": [
-    1280,
-    440
+    1720,
+    560
    ],
-   "prompt": "Only the sky of a matchbox label: cream and pale green rays; a few flat clouds with a thin green line. Fills the picture.",
+   "prompt": "Only the sky of a matchbox label: cream and pale green rays; a few flat clouds with a thin green line. Fills the picture. The middle 1280 is the main part; the sides and the 120 on top are only sky going on.",
    "transparent": false
   },
   {
    "name": "sky-3",
    "file": "assets/sky-3.png",
    "size": [
-    1280,
-    440
+    1720,
+    560
    ],
-   "prompt": "Only the sky of a matchbox label: sand coloured rays, late light; a few flat clouds with a thin green line. Fills the picture.",
+   "prompt": "Only the sky of a matchbox label: sand coloured rays, late light; a few flat clouds with a thin green line. Fills the picture. The middle 1280 is the main part; the sides and the 120 on top are only sky going on.",
    "transparent": false
   },
   {
    "name": "sky-4",
    "file": "assets/sky-4.png",
    "size": [
-    1280,
-    440
+    1720,
+    560
    ],
-   "prompt": "Only the sky of a matchbox label: cream and fresh pale green rays, morning; a few flat clouds with a thin green line. Fills the picture.",
+   "prompt": "Only the sky of a matchbox label: cream and fresh pale green rays, morning; a few flat clouds with a thin green line. Fills the picture. The middle 1280 is the main part; the sides and the 120 on top are only sky going on.",
    "transparent": false
   },
   {
    "name": "sky-5",
    "file": "assets/sky-5.png",
    "size": [
-    1280,
-    440
+    1720,
+    560
    ],
-   "prompt": "Only the sky of a matchbox label: grey green rays, three heavy grey clouds, no sun; a few flat clouds with a thin green line. Fills the picture.",
+   "prompt": "Only the sky of a matchbox label: grey green rays, three heavy grey clouds, no sun; a few flat clouds with a thin green line. Fills the picture. The middle 1280 is the main part; the sides and the 120 on top are only sky going on.",
    "transparent": false
   },
   {
    "name": "sky-6",
    "file": "assets/sky-6.png",
    "size": [
-    1280,
-    440
+    1720,
+    560
    ],
-   "prompt": "Only the sky of a matchbox label: cream and sea green rays; a few flat clouds with a thin green line. Fills the picture.",
+   "prompt": "Only the sky of a matchbox label: cream and sea green rays; a few flat clouds with a thin green line. Fills the picture. The middle 1280 is the main part; the sides and the 120 on top are only sky going on.",
    "transparent": false
   },
   {
    "name": "sky-7",
    "file": "assets/sky-7.png",
    "size": [
-    1280,
-    440
+    1720,
+    560
    ],
-   "prompt": "Only the sky of a matchbox label: very pale cold rays, white winter sun; a few flat clouds with a thin green line. Fills the picture.",
+   "prompt": "Only the sky of a matchbox label: very pale cold rays, white winter sun; a few flat clouds with a thin green line. Fills the picture. The middle 1280 is the main part; the sides and the 120 on top are only sky going on.",
    "transparent": false
   },
   {
    "name": "sky-8",
    "file": "assets/sky-8.png",
    "size": [
-    1280,
-    440
+    1720,
+    560
    ],
-   "prompt": "Only the sky of a matchbox label: strong mustard rays; a few flat clouds with a thin green line. Fills the picture.",
+   "prompt": "Only the sky of a matchbox label: strong mustard rays; a few flat clouds with a thin green line. Fills the picture. The middle 1280 is the main part; the sides and the 120 on top are only sky going on.",
    "transparent": false
   },
   {
    "name": "sky-9",
    "file": "assets/sky-9.png",
    "size": [
-    1280,
-    440
+    1720,
+    560
    ],
-   "prompt": "Only the sky of a matchbox label: orange cream rays of a winter evening; a few flat clouds with a thin green line. Fills the picture.",
+   "prompt": "Only the sky of a matchbox label: orange cream rays of a winter evening; a few flat clouds with a thin green line. Fills the picture. The middle 1280 is the main part; the sides and the 120 on top are only sky going on.",
    "transparent": false
   },
   {
@@ -1265,10 +1265,10 @@
    "name": "road",
    "file": "assets/road.png",
    "size": [
-    1500,
+    1760,
     240
    ],
-   "prompt": "A straight sand coloured road from the side: a thin pale green strip and a black line above, the wide empty road, a black line, a pale green strip below. The left and right edge fit together. Fills the picture.",
+   "prompt": "A straight sand coloured road from the side: a thin pale green strip and a black line above, the wide empty road, a black line, a pale green strip below. The left and right edge fit together. Fills the picture. The road goes on evenly over the whole width.",
    "transparent": false
   },
   {
@@ -2053,30 +2053,30 @@
    "name": "desk",
    "file": "assets/desk.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "Empty cream paper of a label with a thin double dark green frame, small stars in the corners, a few worn spots. Fills the picture.",
+   "prompt": "Empty cream paper of a label with a thin double dark green frame, small stars in the corners, a few worn spots. Fills the picture. A thin frame of 1280 x 720 stands in the middle; the ground goes on beyond it, for wider or taller screens.",
    "transparent": false
   },
   {
    "name": "green",
    "file": "assets/green.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "A matchbox label in dark green: two close greens as rays, a thin mustard frame. Fills the picture.",
+   "prompt": "A matchbox label in dark green: two close greens as rays, a thin mustard frame. Fills the picture. A thin frame of 1280 x 720 stands in the middle; the ground goes on beyond it, for wider or taller screens.",
    "transparent": false
   },
   {
    "name": "dawn",
    "file": "assets/dawn.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "A matchbox label with cream and mustard rays from a low sun, pale green and dark green hills in the lower third, a dark green frame. Fills the picture.",
+   "prompt": "A matchbox label with cream and mustard rays from a low sun, pale green and dark green hills in the lower third, a dark green frame. Fills the picture. A thin frame of 1280 x 720 stands in the middle; the ground goes on beyond it, for wider or taller screens.",
    "transparent": false
   },
   {
