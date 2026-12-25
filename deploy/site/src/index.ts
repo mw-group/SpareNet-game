@@ -23,7 +23,10 @@ interface Env extends GateEnv {
 
 export default {
   async fetch(req, env, ctx) {
-    const refused = await gate(req, env);
+    // Notices of the payment service come from its servers, which know no password. This one address is let past
+    // the site's password; the server believes a notice only with the service's signature (server/app.ts).
+    const notice = req.method === 'POST' && new URL(req.url).pathname === '/api/pay/notice';
+    const refused = notice ? null : await gate(req, env);
     if (refused) return refused;
     if (!new URL(req.url).pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
     const { STRIPE_KEY: payKey, STRIPE_NOTICE_SECRET: noticeSecret } = env;
