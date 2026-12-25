@@ -1,0 +1,703 @@
+{
+ "style": "Everything is folded from stiff coloured paper: flat triangular faces, each a little lighter or darker by the light from the upper left, no outlines, soft small shadow to the lower right. Terracotta #c8683f, ochre #e3a94f, sea green #2f7f7b, cream #f8edd3, dark wood #5b3a2e, deep red #cf3f2c, ink #2b2433. Quiet, a little funny, never a catastrophe. No text, no brands.",
+ "items": [
+  {
+   "name": "desk",
+   "file": "assets/desk.png",
+   "size": [
+    1920,
+    1020
+   ],
+   "prompt": "Dark wooden desk from straight above, warm lamp light at the upper left.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "window",
+   "file": "assets/window.png",
+   "size": [
+    1920,
+    1020
+   ],
+   "prompt": "View through an office window at night: stars, three ranges of folded mountains, small lit windows below, a wooden sill along the lower edge.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "land-0",
+   "file": "assets/land-0.png",
+   "size": [
+    1744,
+    1232
+   ],
+   "prompt": "Relief map as a rectangular block from straight above, wider than high: land of folded triangles, sage in the low places, ochre in the middle, terracotta on the heights, a narrow sea green rim, below it the cut side in three brown layers. Empty: no houses, no signs. Landscape 1 of 6, its mountains elsewhere.",
+   "transparent": true
+  },
+  {
+   "name": "land-1",
+   "file": "assets/land-1.png",
+   "size": [
+    1744,
+    1232
+   ],
+   "prompt": "Relief map as a rectangular block from straight above, wider than high: land of folded triangles, sage in the low places, ochre in the middle, terracotta on the heights, a narrow sea green rim, below it the cut side in three brown layers. Empty: no houses, no signs. Landscape 2 of 6, its mountains elsewhere.",
+   "transparent": true,
+   "ref": "land-0",
+   "refUse": "same"
+  },
+  {
+   "name": "land-2",
+   "file": "assets/land-2.png",
+   "size": [
+    1744,
+    1232
+   ],
+   "prompt": "Relief map as a rectangular block from straight above, wider than high: land of folded triangles, sage in the low places, ochre in the middle, terracotta on the heights, a narrow sea green rim, below it the cut side in three brown layers. Empty: no houses, no signs. Landscape 3 of 6, its mountains elsewhere.",
+   "transparent": true,
+   "ref": "land-0",
+   "refUse": "same"
+  },
+  {
+   "name": "land-3",
+   "file": "assets/land-3.png",
+   "size": [
+    1744,
+    1232
+   ],
+   "prompt": "Relief map as a rectangular block from straight above, wider than high: land of folded triangles, sage in the low places, ochre in the middle, terracotta on the heights, a narrow sea green rim, below it the cut side in three brown layers. Empty: no houses, no signs. Landscape 4 of 6, its mountains elsewhere.",
+   "transparent": true,
+   "ref": "land-0",
+   "refUse": "same"
+  },
+  {
+   "name": "land-4",
+   "file": "assets/land-4.png",
+   "size": [
+    1744,
+    1232
+   ],
+   "prompt": "Relief map as a rectangular block from straight above, wider than high: land of folded triangles, sage in the low places, ochre in the middle, terracotta on the heights, a narrow sea green rim, below it the cut side in three brown layers. Empty: no houses, no signs. Landscape 5 of 6, its mountains elsewhere.",
+   "transparent": true,
+   "ref": "land-0",
+   "refUse": "same"
+  },
+  {
+   "name": "land-5",
+   "file": "assets/land-5.png",
+   "size": [
+    1744,
+    1232
+   ],
+   "prompt": "Relief map as a rectangular block from straight above, wider than high: land of folded triangles, sage in the low places, ochre in the middle, terracotta on the heights, a narrow sea green rim, below it the cut side in three brown layers. Empty: no houses, no signs. Landscape 6 of 6, its mountains elsewhere.",
+   "transparent": true,
+   "ref": "land-0",
+   "refUse": "same"
+  },
+  {
+   "name": "peak",
+   "file": "assets/peak.png",
+   "size": [
+    168,
+    156
+   ],
+   "prompt": "One folded mountain with a cream top.",
+   "transparent": true
+  },
+  {
+   "name": "puff",
+   "file": "assets/puff.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "Small puff of smoke, folded.",
+   "transparent": true
+  },
+  {
+   "name": "ware-0",
+   "file": "assets/ware-0.png",
+   "size": [
+    152,
+    144
+   ],
+   "prompt": "Folded paper figure: teal tea bowl with a pale rim.",
+   "transparent": true
+  },
+  {
+   "name": "ware-1",
+   "file": "assets/ware-1.png",
+   "size": [
+    152,
+    144
+   ],
+   "prompt": "Folded paper figure: red brown teapot.",
+   "transparent": true,
+   "ref": "ware-0",
+   "refUse": "same"
+  },
+  {
+   "name": "ware-2",
+   "file": "assets/ware-2.png",
+   "size": [
+    152,
+    144
+   ],
+   "prompt": "Folded paper figure: six slate blue roof tiles.",
+   "transparent": true,
+   "ref": "ware-0",
+   "refUse": "same"
+  },
+  {
+   "name": "ware-3",
+   "file": "assets/ware-3.png",
+   "size": [
+    152,
+    144
+   ],
+   "prompt": "Folded paper figure: ochre door bell with a ring on top.",
+   "transparent": true,
+   "ref": "ware-0",
+   "refUse": "same"
+  },
+  {
+   "name": "ware-4",
+   "file": "assets/ware-4.png",
+   "size": [
+    152,
+    144
+   ],
+   "prompt": "Folded paper figure: terracotta flower pot with a green plant.",
+   "transparent": true,
+   "ref": "ware-0",
+   "refUse": "same"
+  },
+  {
+   "name": "ware-5",
+   "file": "assets/ware-5.png",
+   "size": [
+    152,
+    144
+   ],
+   "prompt": "Folded paper figure: white plate with blue ring and three dumplings.",
+   "transparent": true,
+   "ref": "ware-0",
+   "refUse": "same"
+  },
+  {
+   "name": "ware-6",
+   "file": "assets/ware-6.png",
+   "size": [
+    152,
+    144
+   ],
+   "prompt": "Folded paper figure: small white kitten figure, one ochre ear.",
+   "transparent": true,
+   "ref": "ware-0",
+   "refUse": "same"
+  },
+  {
+   "name": "ware-7",
+   "file": "assets/ware-7.png",
+   "size": [
+    152,
+    144
+   ],
+   "prompt": "Folded paper figure: dark red chimney pipe with two collars.",
+   "transparent": true,
+   "ref": "ware-0",
+   "refUse": "same"
+  },
+  {
+   "name": "ware-8",
+   "file": "assets/ware-8.png",
+   "size": [
+    152,
+    144
+   ],
+   "prompt": "Folded paper figure: dark blue ink bottle with a cream label.",
+   "transparent": true,
+   "ref": "ware-0",
+   "refUse": "same"
+  },
+  {
+   "name": "ware-9",
+   "file": "assets/ware-9.png",
+   "size": [
+    152,
+    144
+   ],
+   "prompt": "Folded paper figure: sea green fish: a rest for chopsticks.",
+   "transparent": true,
+   "ref": "ware-0",
+   "refUse": "same"
+  },
+  {
+   "name": "ware-10",
+   "file": "assets/ware-10.png",
+   "size": [
+    152,
+    144
+   ],
+   "prompt": "Folded paper figure: lamp with a warm yellow shade on a wooden foot.",
+   "transparent": true,
+   "ref": "ware-0",
+   "refUse": "same"
+  },
+  {
+   "name": "ware-11",
+   "file": "assets/ware-11.png",
+   "size": [
+    152,
+    144
+   ],
+   "prompt": "Folded paper figure: very big dark brown jar with an ochre belt.",
+   "transparent": true,
+   "ref": "ware-0",
+   "refUse": "same"
+  },
+  {
+   "name": "town-0",
+   "file": "assets/town-0.png",
+   "size": [
+    160,
+    148
+   ],
+   "prompt": "The same house, dark and grey.",
+   "transparent": true,
+   "ref": "town-1",
+   "refUse": "same"
+  },
+  {
+   "name": "town-1",
+   "file": "assets/town-1.png",
+   "size": [
+    160,
+    148
+   ],
+   "prompt": "Small house with a terracotta roof and two lit windows.",
+   "transparent": true
+  },
+  {
+   "name": "post-0",
+   "file": "assets/post-0.png",
+   "size": [
+    128,
+    160
+   ],
+   "prompt": "Small station sign on three wooden legs, red with a cream triangle.",
+   "transparent": true
+  },
+  {
+   "name": "mark-0",
+   "file": "assets/mark-0.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "Only the sign: red triangle, flat.",
+   "transparent": true
+  },
+  {
+   "name": "post-1",
+   "file": "assets/post-1.png",
+   "size": [
+    128,
+    160
+   ],
+   "prompt": "Small station sign on three wooden legs, blue with a cream square.",
+   "transparent": true,
+   "ref": "post-0",
+   "refUse": "same"
+  },
+  {
+   "name": "mark-1",
+   "file": "assets/mark-1.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "Only the sign: blue square, flat.",
+   "transparent": true,
+   "ref": "mark-0",
+   "refUse": "same"
+  },
+  {
+   "name": "post-2",
+   "file": "assets/post-2.png",
+   "size": [
+    128,
+    160
+   ],
+   "prompt": "Small station sign on three wooden legs, purple with a cream circle.",
+   "transparent": true,
+   "ref": "post-0",
+   "refUse": "same"
+  },
+  {
+   "name": "mark-2",
+   "file": "assets/mark-2.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "Only the sign: purple circle, flat.",
+   "transparent": true,
+   "ref": "mark-0",
+   "refUse": "same"
+  },
+  {
+   "name": "post-3",
+   "file": "assets/post-3.png",
+   "size": [
+    128,
+    160
+   ],
+   "prompt": "Small station sign on three wooden legs, dark ochre with a cream diamond.",
+   "transparent": true,
+   "ref": "post-0",
+   "refUse": "same"
+  },
+  {
+   "name": "mark-3",
+   "file": "assets/mark-3.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "Only the sign: dark ochre diamond, flat.",
+   "transparent": true,
+   "ref": "mark-0",
+   "refUse": "same"
+  },
+  {
+   "name": "pin",
+   "file": "assets/pin.png",
+   "size": [
+    120,
+    184
+   ],
+   "prompt": "Red map pin seen from the side, its point downwards in the middle of the lower edge.",
+   "transparent": true
+  },
+  {
+   "name": "true",
+   "file": "assets/true.png",
+   "size": [
+    152,
+    152
+   ],
+   "prompt": "Star with sixteen points, ochre with a dark rim and a red middle: the place itself.",
+   "transparent": true
+  },
+  {
+   "name": "shards",
+   "file": "assets/shards.png",
+   "size": [
+    152,
+    120
+   ],
+   "prompt": "Three teal shards of a bowl.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "Cream tick on a green round.",
+   "transparent": true
+  },
+  {
+   "name": "bell",
+   "file": "assets/bell.png",
+   "size": [
+    160,
+    168
+   ],
+   "prompt": "Ochre bell.",
+   "transparent": true
+  },
+  {
+   "name": "phone",
+   "file": "assets/phone.png",
+   "size": [
+    224,
+    184
+   ],
+   "prompt": "Old telephone with a round dial, dark, cream dial.",
+   "transparent": true
+  },
+  {
+   "name": "bowl",
+   "file": "assets/bowl.png",
+   "size": [
+    400,
+    300
+   ],
+   "prompt": "Large teal tea bowl with a cream wavy line.",
+   "transparent": true
+  },
+  {
+   "name": "earth",
+   "file": "assets/earth.png",
+   "size": [
+    970,
+    156
+   ],
+   "prompt": "Cut through the ground, wide: five layers from light clay above to dark rock below.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "needle",
+   "file": "assets/needle.png",
+   "size": [
+    260,
+    120
+   ],
+   "prompt": "Thin black pen arm, its red tip at the left edge, grey weight at the right.",
+   "transparent": true
+  },
+  {
+   "name": "line-0",
+   "file": "assets/line-0.png",
+   "size": [
+    88,
+    416
+   ],
+   "prompt": "Thin upright blue line with a small blue flag on top, one stroke on it.",
+   "transparent": true
+  },
+  {
+   "name": "line-1",
+   "file": "assets/line-1.png",
+   "size": [
+    88,
+    416
+   ],
+   "prompt": "Thin upright red line with a small red flag on top, two strokes on it.",
+   "transparent": true,
+   "ref": "line-0",
+   "refUse": "same"
+  },
+  {
+   "name": "finger",
+   "file": "assets/finger.png",
+   "size": [
+    180,
+    208
+   ],
+   "prompt": "Pointing hand, one finger up.",
+   "transparent": true
+  },
+  {
+   "name": "p-0",
+   "file": "assets/p-0.png",
+   "size": [
+    320,
+    328
+   ],
+   "prompt": "Head and shoulders: telephone clerk of 28, short dark hair, headset, dark blue jacket, calm smile.",
+   "transparent": true
+  },
+  {
+   "name": "p-1",
+   "file": "assets/p-1.png",
+   "size": [
+    320,
+    328
+   ],
+   "prompt": "Head and shoulders: old potter woman, grey hair in a bun, brown coat, grumpy mouth.",
+   "transparent": true,
+   "ref": "p-0",
+   "refUse": "same"
+  },
+  {
+   "name": "p-2",
+   "file": "assets/p-2.png",
+   "size": [
+    320,
+    328
+   ],
+   "prompt": "Head and shoulders: girl of twelve, dark hair, two red bows, terracotta pullover, mouth open with a question.",
+   "transparent": true,
+   "ref": "p-0",
+   "refUse": "same"
+  },
+  {
+   "name": "t-pen",
+   "file": "assets/t-pen.png",
+   "size": [
+    176,
+    176
+   ],
+   "prompt": "Thin blue pen.",
+   "transparent": true
+  },
+  {
+   "name": "t-compass",
+   "file": "assets/t-compass.png",
+   "size": [
+    176,
+    176
+   ],
+   "prompt": "Pair of compasses drawing a red arc.",
+   "transparent": true
+  },
+  {
+   "name": "t-phone",
+   "file": "assets/t-phone.png",
+   "size": [
+    176,
+    176
+   ],
+   "prompt": "Nine push buttons, the middle one red.",
+   "transparent": true
+  },
+  {
+   "name": "t-ear",
+   "file": "assets/t-ear.png",
+   "size": [
+    176,
+    176
+   ],
+   "prompt": "An ear.",
+   "transparent": true
+  },
+  {
+   "name": "cloth",
+   "file": "assets/cloth.png",
+   "size": [
+    132,
+    124
+   ],
+   "prompt": "White shirt on a line.",
+   "transparent": true
+  },
+  {
+   "name": "wetcloth",
+   "file": "assets/wetcloth.png",
+   "size": [
+    132,
+    124
+   ],
+   "prompt": "The same shirt, blue grey and dripping.",
+   "transparent": true,
+   "ref": "cloth",
+   "refUse": "same"
+  },
+  {
+   "name": "cloud",
+   "file": "assets/cloud.png",
+   "size": [
+    480,
+    340
+   ],
+   "prompt": "Dark grey folded rain cloud with its shadow.",
+   "transparent": true
+  },
+  {
+   "name": "flash",
+   "file": "assets/flash.png",
+   "size": [
+    120,
+    180
+   ],
+   "prompt": "Yellow lightning with a dark edge.",
+   "transparent": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "Eight-sided ochre coin.",
+   "transparent": true
+  },
+  {
+   "name": "bit",
+   "file": "assets/bit.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "Tiny white triangle.",
+   "transparent": true
+  },
+  {
+   "name": "i-pause",
+   "file": "assets/i-pause.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "Two cream bars: pause.",
+   "transparent": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "Cream triangle pointing left.",
+   "transparent": true
+  },
+  {
+   "name": "i-depth",
+   "file": "assets/i-depth.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "Cream arrow pointing down from a line.",
+   "transparent": true
+  },
+  {
+   "name": "i-no",
+   "file": "assets/i-no.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "Cream cross.",
+   "transparent": true
+  },
+  {
+   "name": "i-up",
+   "file": "assets/i-up.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "Cream triangle pointing up.",
+   "transparent": true
+  },
+  {
+   "name": "i-play",
+   "file": "assets/i-play.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "Cream triangle pointing right.",
+   "transparent": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "Folded paper mountains from above, two thin rings that meet at a star, a thick red wave spreading from it; in front a strip of paper with a small and a big shake, a telephone and a teal bowl that is just tipping."
+  }
+ ]
+}

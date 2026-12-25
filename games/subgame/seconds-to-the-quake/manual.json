@@ -1,0 +1,116 @@
+{
+ "en": {
+  "goal": "Find where the quake comes from, then warn enough towns before the second shake. Twenty-four nights.",
+  "steps": [
+   "Every paper shows a small shake and a big one. Drag the blue line to where the first begins, the red line to where the second begins.",
+   "Seconds between times eight is kilometres: the station gets a ring. Put the pin where the rings meet.",
+   "Tap the towns in the order you will ring them. The red mark shows when the second shake arrives. A pale bar is too late.",
+   "Press Ready. When the bell rings, tap one town after the other. You can choose the next one while you talk.",
+   "Whoever heard you before the second shake loses no bowl. Coins buy better tools."
+  ],
+  "controls": [
+   {
+    "input": "Touch",
+    "does": "Drag the lines on the paper, tap the map for the pin, tap towns, drag a line of the list to change the order."
+   },
+   {
+    "input": "Mouse",
+    "does": "The same with clicks and dragging."
+   },
+   {
+    "input": "Keyboard",
+    "does": "Arrows move the line or the pin, Space or Enter goes on, X goes back a step. In the list up and down choose, Space adds or removes, left and right change the order. E takes the next paper. At night Space rings the next town."
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick and A do the same, X goes back a step, B takes the next paper."
+   },
+   {
+    "input": "Leaving a paper out",
+    "does": "With four stations: tap the chosen sign once more."
+   }
+  ],
+  "tips": [
+   "The nearest town is often too close. Leave it out.",
+   "A long call that just works can cost you two others.",
+   "If three rings leave a small triangle, the source may lie deep down.",
+   "This is a game. In a real earthquake protect yourself first and listen to the official news."
+  ]
+ },
+ "ja": {
+  "goal": "地震のもとを見つけて、二つめのゆれより先に、必要な数の町へ電話。ぜんぶで二十四夜。",
+  "steps": [
+   "紙には、小さなゆれと大きなゆれ。青い線を一つめのはじまりへ、赤い線を二つめのはじまりへ。",
+   "あいだの秒かける八がキロ。観測所のまわりに円がかかる。円の集まるところに針を。",
+   "電話する順に町をタップ。赤い印は、二つめがとどく時刻。色のうすい棒は、まにあわない。",
+   "「よし」をおす。ベルが鳴ったら、つぎつぎに町をタップ。話しながら、つぎを選んでおける。",
+   "二つめより先に話せた町は、お茶わんが割れない。もらったお金で道具をよくする。"
+  ],
+  "controls": [
+   {
+    "input": "タッチ",
+    "does": "紙の線をひっぱる、地図をタップして針、町をタップ、行をひっぱって順番を変える。"
+   },
+   {
+    "input": "マウス",
+    "does": "クリックとドラッグで同じように。"
+   },
+   {
+    "input": "キーボード",
+    "does": "矢印で線や針を動かし、スペースかEnterで先へ、Xで一つもどる。電話の表では上下でえらび、スペースで入れる・はずす、左右で順番。Eでつぎの紙。夜はスペースでつぎの町へ電話。"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックとAで同じように。Xで一つもどる、Bでつぎの紙。"
+   },
+   {
+    "input": "紙を一枚はずす",
+    "does": "観測所が四つの夜は、えらんだ印をもう一度タップ。"
+   }
+  ],
+  "tips": [
+   "いちばん近い町は、たいていまにあわない。はずそう。",
+   "ぎりぎりまにあう長い電話が、ほかの二つをだめにすることも。",
+   "三つの円が小さな三角になったら、もとは地下深くかも。",
+   "これは遊びです。ほんとうの地震では、まず身を守り、公式の情報を聞いてください。"
+  ]
+ },
+ "zh": {
+  "goal": "找出地震从哪儿来，再赶在第二下之前，给够数的镇打完电话。一共二十四夜。",
+  "steps": [
+   "每张纸上有一小抖、一大抖。蓝线拖到第一下的开头，红线拖到第二下的开头。",
+   "隔几秒，乘八，就是几公里，那个站会画出一个圈。圈碰到一起的地方，插针。",
+   "按打电话的先后点镇。红色记号是第二下到的时刻，颜色发淡的那条来不及。",
+   "按“好了，来吧”。铃一响，就一个接一个点镇；说着话就可以先点好下一个。",
+   "赶在第二下前打完的镇，一只碗也不碎。挣到的钱可以换好一点的工具。"
+  ],
+  "controls": [
+   {
+    "input": "手指",
+    "does": "拖纸上的线；点地图插针；点镇排先后；上下拖一行换次序。"
+   },
+   {
+    "input": "鼠标",
+    "does": "点击和拖动，做法一样。"
+   },
+   {
+    "input": "键盘",
+    "does": "方向键挪线、挪针，空格或回车往下走，X 退一步。单子里上下挑、空格加进或拿掉、左右换先后。E 换下一张纸。夜里按空格打下一通。"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆和 A 键同上，X 退一步，B 换下一张纸。"
+   },
+   {
+    "input": "不信某张纸",
+    "does": "有四个站的夜里，把已经选中的标牌再点一下。"
+   }
+  ],
+  "tips": [
+   "最近的镇常常来不及，放下它。",
+   "一通刚好赶得上的长电话，可能误掉后面两个。",
+   "三个圈交不拢、剩一块小三角，多半是它在很深的地下。",
+   "这只是游戏。真的地震来了，先保护自己，再听正式的消息。"
+  ]
+ }
+}

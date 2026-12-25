@@ -1,0 +1,182 @@
+{
+ "title": "Count to the Second Wave",
+ "game": "The gap between two shakes tells how far a quake is; then the telephone races the second one.",
+ "player": "Reads papers, puts a pin, plans calls, rings one town after another while the waves run.",
+ "mood": "A small telephone office at night in the mountains, warm lamp, tea. The first shake is one light touch of china, then a silence in which one can hear oneself count, then the clatter. Nobody is hurt, only bowls break, one at a time. Never a siren.",
+ "music": [
+  {
+   "name": "day",
+   "seconds": 60,
+   "what": "Afternoon in the office, thoughtful, friendly, much air. Loops without a seam.",
+   "zh": "白天"
+  },
+  {
+   "name": "night",
+   "seconds": 60,
+   "what": "Waiting at night, very quiet, wind far away, nearly nothing. Loops without a seam.",
+   "zh": "夜里"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "every button",
+   "what": "A finger on stiff card.",
+   "count": 1,
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "Not possible, short and kind.",
+   "count": 1,
+   "zh": "不行"
+  },
+  {
+   "name": "page",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "Paper is turned.",
+   "count": 1,
+   "zh": "翻纸"
+  },
+  {
+   "name": "tick",
+   "seconds": 0.05,
+   "often": "very often",
+   "what": "One tooth of a small brass wheel.",
+   "count": 1,
+   "zh": "拖线"
+  },
+  {
+   "name": "ding",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "The first shake: a spoon touches a bowl, once.",
+   "count": 1,
+   "zh": "第一下"
+  },
+  {
+   "name": "clunk",
+   "seconds": 1.2,
+   "often": "often",
+   "what": "The second shake: shelves of china rattle, then settle.",
+   "count": 1,
+   "zh": "第二下"
+  },
+  {
+   "name": "drum",
+   "seconds": 0.8,
+   "often": "often",
+   "what": "The same moment for people who do not want the clatter: one soft drum.",
+   "count": 1,
+   "zh": "第二下（鼓）"
+  },
+  {
+   "name": "pin",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A pin goes into cork.",
+   "count": 1,
+   "zh": "插针"
+  },
+  {
+   "name": "bell",
+   "seconds": 1.2,
+   "often": "once a night",
+   "what": "The alarm bell of the office, small, clear, not a siren.",
+   "count": 1,
+   "zh": "铃"
+  },
+  {
+   "name": "dial",
+   "seconds": 0.4,
+   "often": "very often",
+   "what": "A number is dialled, short.",
+   "count": 1,
+   "zh": "拨号"
+  },
+  {
+   "name": "pick",
+   "seconds": 0.2,
+   "often": "very often",
+   "what": "The receiver is lifted at the other end.",
+   "count": 1,
+   "zh": "接起"
+  },
+  {
+   "name": "safe",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A bowl is put down safely on a wooden floor.",
+   "count": 2,
+   "zh": "放下碗"
+  },
+  {
+   "name": "break",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "Exactly one bowl breaks.",
+   "count": 2,
+   "zh": "碎一只"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.3,
+   "often": "after a night",
+   "what": "Coins into a tin.",
+   "count": 1,
+   "zh": "钱"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.6,
+   "often": "rare",
+   "what": "A new tool is unpacked.",
+   "count": 1,
+   "zh": "买到"
+  },
+  {
+   "name": "rain",
+   "seconds": 4,
+   "often": "after the end",
+   "what": "Rain begins on roofs.",
+   "count": 1,
+   "zh": "下雨"
+  },
+  {
+   "name": "thunder",
+   "seconds": 3,
+   "often": "after the end",
+   "what": "Thunder that rolls away behind the mountains.",
+   "count": 1,
+   "zh": "雷"
+  },
+  {
+   "name": "win",
+   "seconds": 1.8,
+   "often": "after a night",
+   "what": "Enough warned: relief, somebody pours tea.",
+   "count": 1,
+   "zh": "过了"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.6,
+   "often": "after a night",
+   "what": "Not enough: a broom sweeps shards, a shrug.",
+   "count": 1,
+   "zh": "没过"
+  },
+  {
+   "name": "grand",
+   "seconds": 4,
+   "often": "once",
+   "what": "Morning after the last night.",
+   "count": 1,
+   "zh": "天亮"
+  }
+ ]
+}
