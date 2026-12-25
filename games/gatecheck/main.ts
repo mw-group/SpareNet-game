@@ -27,6 +27,13 @@ async function content(ctx: Ctx): Promise<void> {
   say('too high', await c.result('levels', at, { won: true, score: 101 }));
   say('won', await c.result('levels', at, { won: true, score: 40 + at, rank: 40 + at }));
   say('now', { reached: c.reached('levels'), done: c.done('levels'), best: c.best('levels', at) });
+  // Songs open by groups of two: the harder level of the song that is open is played and won.
+  const top = c.reached('songs');
+  say('songs', { count: c.count('songs'), reached: top, done: c.done('songs') });
+  say('song', await c.get('songs', top));
+  if (top + 1 < c.count('songs')) await c.get('songs', top + 1).then(() => say('next song', 'HANDED OUT'), (e: Error) => say('next song locked', e.message.includes('locked')));
+  await c.result('songs', top, { won: true, score: 1 });
+  say('songs now', { reached: c.reached('songs'), done: c.done('songs') });
 }
 
 export default defineGame({

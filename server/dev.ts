@@ -25,7 +25,7 @@ export function localContent(dir: string): ContentSource {
     try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return null; }
   };
   return {
-    sets: async (game) => Object.fromEntries(Object.entries(pack(game)?.sets ?? {}).map(([name, s]) => [name, { kind: s.kind, count: s.count, batch: s.batch, line: s.line, index: s.index, limits: s.limits }])),
+    sets: async (game) => Object.fromEntries(Object.entries(pack(game)?.sets ?? {}).map(([name, s]) => [name, { kind: s.kind, count: s.count, batch: s.batch, line: s.line, group: !!s.group, index: s.index, limits: s.limits }])),
     part: async (game, _version, set, part) => { const p = pack(game)?.sets[set]?.parts[part]; return p === undefined ? null : JSON.stringify(p); },
   };
 }

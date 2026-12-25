@@ -303,3 +303,25 @@ test("rank 'sum': the ranking is the sum of the accepted bests, not what the gam
   clock.at += 11_000;
   assert.equal((await ask('/result', { token: t, set: 'levels', i: 1, won: true, score: 30 })).body.ranked, 100);
 });
+
+test("open 'groups': a batch opens together, winning any entry of it opens the next batch", async () => {
+  const { db, ask, clock } = await world();
+  const put = (part: number, data: unknown) => db.run(`insert into game_content(game_id, version, name, part, data) values ('meteor', 'songs', 'charts', ?, ?)`, part, JSON.stringify(data));
+  await put(-1, { kind: 'list', count: 9, batch: 3, line: true, group: true, index: null, limits: null });
+  for (let p = 0; p < 3; p++) await put(p, [0, 1, 2].map((d) => ({ song: p, level: d })));
+  const s = (await ask('/start', { game: 'meteor', version: 'songs', device: 'abcdefgh12345678' })).body;
+  assert.equal(s.content.charts.group, true);
+  const t = s.token;
+  assert.equal((await ask('/content', { token: t, set: 'charts', part: 1 })).body.error, 'locked');
+  assert.equal((await ask('/result', { token: t, set: 'charts', i: 3, won: true, score: 1 })).body.error, 'locked');
+  // Losing the first song opens nothing; all three of its levels may be played.
+  assert.equal((await ask('/result', { token: t, set: 'charts', i: 2, won: false, score: 5 })).body.reached, 0);
+  assert.equal((await ask('/result', { token: t, set: 'charts', i: 1, won: true, score: 7 })).body.reached, 3);
+  assert.equal((await ask('/content', { token: t, set: 'charts', part: 1 })).body.items[2].level, 2);
+  assert.equal((await ask('/content', { token: t, set: 'charts', part: 2 })).body.error, 'locked');
+  // Winning another level of a song that is already cleared changes nothing.
+  assert.equal((await ask('/result', { token: t, set: 'charts', i: 0, won: true, score: 9 })).body.reached, 3);
+  assert.equal((await ask('/result', { token: t, set: 'charts', i: 5, won: true, score: 9 })).body.reached, 6);
+  assert.equal((await ask('/result', { token: t, set: 'charts', i: 8, won: true, score: 9 })).body.reached, 9);
+  void clock;
+});

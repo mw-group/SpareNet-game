@@ -23,7 +23,8 @@ export interface GateDeps {
 }
 
 /** What a set of content is, without its entries: the part of it a game may know from the start. */
-export interface SetInfo { kind: 'list' | 'one'; count: number; batch: number; line: boolean; index: unknown[] | null; limits: unknown }
+/** `line`: entries open as the player gets on. `group`: the entries of one batch open together, and winning any of them opens the next batch. */
+export interface SetInfo { kind: 'list' | 'one'; count: number; batch: number; line: boolean; group?: boolean; index: unknown[] | null; limits: unknown }
 /** Content that is kept for games (tools/content.mjs makes it from a game's content/ folder). */
 export interface ContentSource {
   sets(game: string, version: string): Promise<Record<string, SetInfo>>;
@@ -349,7 +350,7 @@ export async function gate(req: Request, deps: GateDeps, path = new URL(req.url)
       const token = await fresh({ g: game, v: version, p: run, u: user, d: device, o: origin, l: level });
       // What the game may know of its content from the start: how much there is and what menus show. Never the limits.
       const sets = await source.sets(game, version);
-      const content = Object.fromEntries(Object.entries(sets).map(([name, s]) => [name, { kind: s.kind, count: s.count, batch: s.batch, line: s.line, index: s.index }]));
+      const content = Object.fromEntries(Object.entries(sets).map(([name, s]) => [name, { kind: s.kind, count: s.count, batch: s.batch, line: s.line, group: !!s.group, index: s.index }]));
       const progress = await progressOf(db, game, user || (device ? 'g:' + device : ''));
       return json(200, { level, token, minutes, user: user || null, saves, content, progress, now: nowMs }, cors);
     }
@@ -395,7 +396,9 @@ export async function gate(req: Request, deps: GateDeps, path = new URL(req.url)
       // A result. The platform decides what it counts for; the game only reports what happened.
       const i = Number(b.i);
       if (info.kind !== 'list' || !Number.isInteger(i) || i < 0 || i >= info.count) throw new Refuse(400, 'bad_entry');
-      if (info.line && i > reached) throw new Refuse(403, 'locked');
+      // In groups, every entry of the batch that has been reached may be played.
+      const first = info.group ? i - (i % info.batch) : i;
+      if (info.line && first > reached) throw new Refuse(403, 'locked');
       const limits = limitsOf(info, i);
       const score = Math.floor(Number(b.score ?? 0)), won = b.won === true;
       if (!Number.isFinite(score) || score < 0 || score > SCORE_MAX) throw new Refuse(400, 'bad_score');
@@ -406,7 +409,8 @@ export async function gate(req: Request, deps: GateDeps, path = new URL(req.url)
       if (typeof limits.score === 'number' && score > limits.score) return no('over');
       if (typeof limits.seconds === 'number' && nowMs - Number(run.last_at) < limits.seconds * 1000) return no('fast');
       (progress.b[name] ??= {})[String(i)] = Math.max(best(), score);
-      if (won && i + 1 > reached) progress.r[name] = i + 1;
+      const next = info.group ? first + info.batch : i + 1;
+      if (won && next > reached) progress.r[name] = next;
       if (who) await db.run(`insert into game_progress(game_id, who, data, updated_at) values (?, ?, ?, ?) on conflict(game_id, who) do update set data = excluded.data, updated_at = excluded.updated_at`, claims.g, who, JSON.stringify(progress), now.toISOString());
       await db.run(`update game_runs set last_at = ? where id = ?`, nowMs, claims.p);
       // The ranking takes only what passed here, and only from players who are signed in.

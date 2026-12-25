@@ -21,7 +21,7 @@ import { playConfig } from './config';
 
 interface Entry { v: string; at: number }
 /** What a set of content is, as the platform tells it at the start. */
-interface SetInfo { kind: 'list' | 'one'; count: number; batch: number; line: boolean; index: unknown[] | null }
+interface SetInfo { kind: 'list' | 'one'; count: number; batch: number; line: boolean; group?: boolean; index: unknown[] | null }
 interface Progress { r: Record<string, number>; b: Record<string, Record<string, number>> }
 /** How a level ended, as the game reports it (engine/api/core.ts, Outcome). */
 export interface GateOutcome { won: boolean; score?: number; rank?: number; board?: string }
@@ -197,7 +197,7 @@ export class Gate {
   /** What menus may show of entry `i` before it is open. */
   info(set: string, i: number): unknown { return this.sets[set]?.index?.[i] ?? null; }
   /** How many entries of a set are open: the entries 0 to reached are playable. */
-  reached(set: string): number { const s = this.sets[set]; return !s ? 0 : s.line ? Math.min(this.progress.r[set] ?? 0, s.count - 1) : s.count - 1; }
+  reached(set: string): number { const s = this.sets[set]; return !s ? 0 : s.line ? Math.min((this.progress.r[set] ?? 0) + (s.group ? s.batch - 1 : 0), s.count - 1) : s.count - 1; }
   /** How many entries of a set have been won. */
   done(set: string): number { return Math.min(this.progress.r[set] ?? 0, this.count(set)); }
   best(set: string, i: number): number { return this.progress.b[set]?.[String(i)] ?? 0; }
@@ -227,7 +227,7 @@ export class Gate {
     const score = Math.max(0, Math.floor(Number(outcome.score ?? 0)) || 0);
     if (this.own) {
       (this.progress.b[set] ??= {})[String(i)] = Math.max(this.best(set, i), score);
-      if (outcome.won) this.progress.r[set] = Math.max(this.progress.r[set] ?? 0, i + 1);
+      if (outcome.won) this.progress.r[set] = Math.max(this.progress.r[set] ?? 0, info.group ? i - (i % info.batch) + info.batch : i + 1);
       put(LOCAL_PROGRESS, JSON.stringify(this.progress));
       return { ok: true, reached: this.reached(set), best: this.best(set, i) };
     }

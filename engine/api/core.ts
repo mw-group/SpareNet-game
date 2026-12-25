@@ -482,7 +482,7 @@ export interface Content {
   info<T = unknown>(set: string, i: number): T | null;
   /** The last entry that is open: entries 0 to reached(set) may be played. In a set with `open = 'all'` that is the last one. */
   reached(set: string): number;
-  /** How many entries of the set the player has won. */
+  /** How many entries of the set the player has got past. With `open = 'groups'` whole groups count: done / batch groups are cleared. */
   done(set: string): number;
   /** The best score the platform holds for entry `i`, 0 when there is none. */
   best(set: string, i: number): number;
