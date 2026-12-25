@@ -4,7 +4,7 @@ import type { Ctx, SceneDef, UIInput } from '../../../engine/api/core';
 import { net } from '../../../engine/api/net';
 import { sketch, type Sketch } from '../../../engine/api/sketch';
 import { CATS } from './cast';
-import { said, type Mix } from './deck';
+import { MIX, said, type Mix } from './deck';
 import { doodles, type Doodle } from './doodles';
 import { COLORS, has } from './look';
 import type { Seat, Setup } from './match';
@@ -51,7 +51,7 @@ export const title: SceneDef = {
 };
 
 export interface Rules { tongue: Tongue; mix: Mix; laps: number; seconds: number }
-export const rulesOf = (ctx: Ctx): Rules => ctx.save.get<Rules>('mol.rules', { tongue: langOf(ctx), mix: 0, laps: 1, seconds: 80 });
+export const rulesOf = (ctx: Ctx): Rules => ({ ...ctx.save.get<Rules>('mol.rules', { tongue: langOf(ctx), mix: MIX, laps: 1, seconds: 80 }), mix: MIX });
 /** The rows of keys for the rules; without `set` they can only be read. */
 export function knobs(p: Page, y: number, step: number, r: Rules, l: Lang, set: ((r: Rules) => void) | null): void {
   const row = <T,>(i: number, name: string, list: [T, string][], now: T, change: (v: T) => Partial<Rules>): void => {
@@ -59,9 +59,8 @@ export function knobs(p: Page, y: number, step: number, r: Rules, l: Lang, set: 
     if (set) p.keys(66, at, 108, list, now, (v) => set({ ...r, ...change(v) }), 44); else { p.plate(66, at, 336, 40, 'rowOn', 3); p.text(66, at, list.find(([v]) => v === now)![1], 19, { font: 'device' }); }
   };
   row(0, TEXT.tongue[l], TONGUES, r.tongue, (tongue) => ({ tongue }));
-  row(1, TEXT.mix[l], [[0, TEXT.easy[l]], [1, TEXT.middle[l]], [2, TEXT.hard[l]]] as [Mix, string][], r.mix, (mix) => ({ mix }));
-  row(2, TEXT.laps[l], [[1, '1'], [2, '2'], [3, '3']], r.laps, (laps) => ({ laps }));
-  row(3, TEXT.time[l], [[60, '60'], [80, '80'], [120, '120']], r.seconds, (seconds) => ({ seconds }));
+  row(1, TEXT.laps[l], [[1, '1'], [2, '2'], [3, '3']], r.laps, (laps) => ({ laps }));
+  row(2, TEXT.time[l], [[60, '60'], [80, '80'], [120, '120']], r.seconds, (seconds) => ({ seconds }));
 }
 
 /** One device for all: how many, and the rules. */
@@ -95,7 +94,7 @@ export const setup: SceneDef = {
       p.text(0, 336, TEXT.people[l], 22); p.keys(0, 290, 62, [3, 4, 5, 6, 7, 8].map((q) => [q, String(q)]), n, (q) => { n = q; ctx.save.set('mol.people', q); draw(); }, 48);
       for (let i = 0; i < n; i++) { const row = Math.floor(i / 4), inRow = Math.min(4, n - row * 4), x = ((i % 4) - (inRow - 1) / 2) * 112, y = (n > 4 ? 206 : 160) - row * 110; const q = name(crew[i]); p.button(x, y - 8, 106, 106, '', () => edit(i), 'bare'); p.cat(x, y, crew[i].cat, 82, 8); p.text(x, y - 50, q.text, 16, { font: q.font, width: 108 }); }
       p.text(0, n > 4 ? 28 : 78, TEXT.rename[l], 14, { font: 'text', color: COLORS.pale });
-      knobs(p, -24, 58, rules, l, (r) => { rules = r; ctx.save.set('mol.rules', r); draw(); });
+      knobs(p, -40, 74, rules, l, (r) => { rules = r; ctx.save.set('mol.rules', r); draw(); });
       const go = p.items.length;
       p.button(84, -358, 320, 72, TEXT.start[l], () => ctx.goto('play', { ...rules, way: 'table', seed: 1 + Math.floor(ctx.random.next() * 1e6), seats: crew.slice(0, n) } satisfies Setup), 'primary');
       p.button(-172, -358, 140, 60, TEXT.back[l], () => ctx.goto('title'), 'small');
@@ -113,7 +112,7 @@ export const alone: SceneDef = {
   enter(ctx) {
     const seen = ctx.save.get<number[]>('mol.seen', []), all = ctx.random.shuffle(doodles(10).map((d) => d.word)), words = [...all.filter((w) => !seen.includes(w)), ...all.filter((w) => seen.includes(w))].slice(0, 8);
     ctx.save.set('mol.seen', [...words, ...seen].slice(0, 36));
-    ctx.goto('play', { way: 'solo', tongue: langOf(ctx), mix: 0, laps: 1, seconds: 45, seed: 1 + Math.floor(ctx.random.next() * 1e6), seats: [{ seat: 0, cat: 0 }], words } satisfies Setup);
+    ctx.goto('play', { way: 'solo', tongue: langOf(ctx), mix: MIX, laps: 1, seconds: 45, seed: 1 + Math.floor(ctx.random.next() * 1e6), seats: [{ seat: 0, cat: 0 }], words } satisfies Setup);
   },
 };
 

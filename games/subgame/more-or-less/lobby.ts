@@ -77,7 +77,7 @@ function inside(ctx: Ctx, room: Room): void {
     CATS.forEach((_, i) => { const x = -217 + i * 62, gone = taken().includes(i); p.button(x, 2, 58, 58, '', () => { if (gone) return; picks[me] = { ...mine(), cat: i }; ctx.save.set('mol.cat', i); tell(); draw(s.state); }, i === mine().cat ? 'keyOn' : 'bare'); const a = p.cat(x, 4, i, 50, 8); if (gone) a.alpha = 0.25; });
     p.plate(0, -188, 516, 272);
     if (!host) p.text(0, -74, TEXT.hostPicks[l], 16, { font: 'text', color: COLORS.pale });
-    knobs(p, host ? -94 : -118, host ? 62 : 54, rules, l, host ? change : null);
+    knobs(p, host ? -108 : -128, host ? 80 : 70, rules, l, host ? change : null);
     const at = p.items.length, others = room.peers.filter((q) => !q.me), all = others.length > 0 && others.every((q) => q.ready && q.here);
     if (host) { if (others.length) p.button(0, -386, 380, 74, all ? TEXT.start[l] : TEXT.notAll[l], () => { if (all) room.start(first(room)); }, all ? 'primary' : undefined); else p.text(0, -386, TEXT.waiting[l], 24, { ...LIGHT, color: '#ffe08a' }); } else p.button(0, -386, 380, 74, TEXT[room.me.ready ? 'unready' : 'ready'][l], () => room.ready(!room.me.ready), room.me.ready ? undefined : 'primary');
     p.focus.start(keep?.used ? Math.min(keep.at, p.items.length - 1) : Math.min(at, p.items.length - 1), keep?.used);
