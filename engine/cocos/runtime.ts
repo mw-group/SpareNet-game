@@ -3,7 +3,7 @@
 
 import {
   AudioClip, AudioSource, BufferAsset, Color, Component, Graphics, HorizontalTextAlignment, Input, JsonAsset, KeyCode, Label, Node,
-  Rect as CcRect, ResolutionPolicy, Size, screen, settings, ImageAsset, Sprite, SpriteFrame, TTFFont, Texture2D, UIOpacity, UITransform, Vec2 as CcVec2, game, input, resources, sys, view,
+  Rect as CcRect, ResolutionPolicy, Size, screen, settings, ImageAsset, Sprite, SpriteFrame, TTFFont, Texture2D, UIOpacity, UITransform, Vec2 as CcVec2, game, input, resources, view,
   type EventKeyboard, type EventTouch, EffectAsset, director, Director, isValid,
 } from 'cc';
 import type {
@@ -14,9 +14,9 @@ import { Bindings } from './bindings';
 import { parseGlb, type GlbModel } from './glb';
 import { Controls } from './controls';
 import { Loops } from './loops';
-import { GAME_ID } from './gameid';
 import { createPlatform } from './platform';
 import { Analytics } from './analytics';
+import { Gate } from './gate';
 
 /** A type module instance living for one scene. */
 export interface ModuleInstance {
@@ -605,6 +605,8 @@ export class Runtime {
   private shownFrames = 0;
   /** Statistics of play; see analytics.ts. */
   readonly analytics = new Analytics();
+  /** What the platform decides and keeps while the game runs: who plays, and a signed-in player's saves; see gate.ts. */
+  readonly gate = new Gate();
   private pointer = { x: 0, y: 0, down: false, pressed: false, raw: null as Vec2 | null, justDown: false };
   /** Every finger that is on the screen and not on a control, by its id; `fingers` is what the game reads in this frame. */
   private touches = new Map<number, { raw: Vec2; down: boolean; fresh: boolean }>();
@@ -637,7 +639,8 @@ export class Runtime {
     this.bindInput();
     this.bindHost();
     this.ctx = this.makeCtx();
-    this.loadAssets(() => { this.pending = { name: def.start }; });
+    // The first scene waits for the files and for the platform's answer, so that saves are there when it reads them.
+    this.loadAssets(() => { void this.gate.ready.then(() => { this.pending = { name: def.start }; }); });
   }
 
   /** Fetch one asset unless it is there or on its way already; `then` runs when it is there (or has failed). */
@@ -1106,11 +1109,11 @@ export class Runtime {
     const platform = createPlatform(this);
     const save = {
       get<T>(key: string, fallback: T): T {
-        const raw = sys.localStorage.getItem(saveKey(key));
+        const raw = rt.gate.raw(key);
         if (raw == null) return fallback;
         try { return JSON.parse(raw) as T; } catch { return fallback; }
       },
-      set(key: string, value: unknown) { sys.localStorage.setItem(saveKey(key), JSON.stringify(value)); },
+      set(key: string, value: unknown) { rt.gate.write(key, JSON.stringify(value)); },
     };
     const camera: Camera = {
       get x() { return rt.cam.x; }, set x(v) { rt.cam.x = v; },
@@ -1648,11 +1651,6 @@ export class Runtime {
       rule.live = now;
     }
   }
-}
-
-/** Saves of every game share one browser storage, so each key carries the game's name. */
-function saveKey(key: string): string {
-  return `mw.save.${GAME_ID}.${key}`;
 }
 
 function toKeyCode(code: string): number {

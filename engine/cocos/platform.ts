@@ -22,6 +22,7 @@ export function createPlatform(rt: Runtime): Platform {
     get actors() { return rt.actors.filter((a) => a.alive).map((a) => ({ tags: a.tags, x: Math.round(a.x), y: Math.round(a.y), width: a.width, height: a.height })); },
     controls: rt.controls,
     get loaded() { return rt.loaded; },
+    get gate() { return rt.gate.state; },
   };
   const ads = createAds((on) => rt.holdForAd(on));
   return {

@@ -555,6 +555,15 @@ function Player({ game, onScore, onGate, actions }: { game: Game; onScore: () =>
         api('/track', { ...e.data.data, game: game.id }).catch(() => {});
         return;
       }
+      // The game cannot see who is signed in. It asks for a ticket at the start of a play and shows it to the
+      // platform's gate once (engine/cocos/gate.ts). Nobody signed in, or no ticket to be had: it plays as a guest.
+      if (e.data.mw === 'ticket_ask') {
+        const to = new URL(src, location.href).origin;
+        const answer = (ticket: string | null) => frame.current?.contentWindow?.postMessage({ mw: 'ticket', ticket }, to);
+        if (!me) answer(null);
+        else api<{ ticket: string }>(`/games/${game.id}/ticket`, {}).then((r) => answer(r.ticket), () => answer(null));
+        return;
+      }
       // Messages look like { mw: 'rank_submit', data: { score, board } }. See engine/cocos/platform.ts.
       if (e.data.mw !== 'rank_submit') return;
       const score = Number(e.data.data?.score);

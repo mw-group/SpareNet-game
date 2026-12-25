@@ -6,6 +6,8 @@ export interface PlayConfig {
   ads?: { provider?: string; client?: string; test?: boolean; frequency?: string; host?: string };
   /** Where a game that runs on its own (no page and no app around it) sends its statistics. */
   analytics?: { url?: string };
+  /** Where a running game asks the platform (engine/cocos/gate.ts). Without it games ask nobody. */
+  gate?: { url?: string };
 }
 
 let asked: Promise<PlayConfig> | null = null;
