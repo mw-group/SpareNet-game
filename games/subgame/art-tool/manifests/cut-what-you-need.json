@@ -1,0 +1,849 @@
+{
+ "style": "A Japanese folding screen on gold leaf: squares of gold leaf laid edge to edge, flat ultramarine water with even fine wave lines, malachite green reeds repeated like a stencil, warm white and black ink outlines, a little vermilion. Flat colours, no gradients, no cast light, no text.",
+ "items": [
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "prompt": "Cover picture. In the middle a reed cutter with a wide pointed reed hat, white checked jacket and blue trousers swings a long scythe; left and right tall malachite reeds with cream plumes, ultramarine water with fine waves below, a black crow in the gold leaf sky at the upper right. The top quarter stays plain gold for a title.",
+   "transparent": false
+  },
+  {
+   "name": "sky",
+   "file": "assets/sky.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "An empty pond seen from above: gold leaf squares all round, a large rectangle of ultramarine water with even fine waves filling almost everything, gold clouds with scalloped edges cutting into its corners. No reeds. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "village",
+   "file": "assets/village.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A wide landscape: gold leaf sky, a dark green mountain chain across the upper third, a lighter green hill below it, gold clouds lying over them, a plain gold middle, a band of ultramarine water along the lower sixth with a gold bank. No houses. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "inside",
+   "file": "assets/inside.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The inside of a farmhouse at night: dark plank walls, a very wide window with three black posts looking onto a deep blue night with a dark green hill and water, green thatch tips hanging down along the top edge, a golden straw mat floor along the lower fifth, a small black fire bowl with a red flame right of the middle. Nobody. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "reed-0",
+   "file": "assets/reed-0.png",
+   "size": [
+    96,
+    150
+   ],
+   "prompt": "One clump of tall reeds growing from one point at the bottom middle: six long blades and two cream plumes. Malachite green in three shades. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "reed-1",
+   "file": "assets/reed-1.png",
+   "size": [
+    96,
+    150
+   ],
+   "prompt": "One clump of tall reeds growing from one point at the bottom middle: six blades leaning a little right and three plumes. Malachite green in three shades. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "reed-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "reed-2",
+   "file": "assets/reed-2.png",
+   "size": [
+    96,
+    150
+   ],
+   "prompt": "One clump of tall reeds growing from one point at the bottom middle: six blades and two plumes, the left one higher. Malachite green in three shades. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "reed-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "reed-3",
+   "file": "assets/reed-3.png",
+   "size": [
+    96,
+    150
+   ],
+   "prompt": "One clump of tall reeds growing from one point at the bottom middle: six narrow blades and three plumes. Malachite green in three shades. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "reed-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "stub-0",
+   "file": "assets/stub-0.png",
+   "size": [
+    80,
+    46
+   ],
+   "prompt": "What is left of a cut clump of reeds: seven short green stubs of different height with cream cut ends, a faint light oval of water below. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "stub-1",
+   "file": "assets/stub-1.png",
+   "size": [
+    80,
+    46
+   ],
+   "prompt": "The same with the stubs in another order. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "stub-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "lying",
+   "file": "assets/lying.png",
+   "size": [
+    110,
+    40
+   ],
+   "prompt": "A small flat bundle of six cut reeds lying on its side, cream plumes to the right. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "mark",
+   "file": "assets/mark.png",
+   "size": [
+    80,
+    52
+   ],
+   "prompt": "A flat vermilion oval ring, inside filled with very thin vermilion. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "spot",
+   "file": "assets/spot.png",
+   "size": [
+    64,
+    40
+   ],
+   "prompt": "A flat half transparent white oval. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "round",
+   "file": "assets/round.png",
+   "size": [
+    440,
+    296
+   ],
+   "prompt": "A wide flat oval drawn as a dashed white line, inside filled with a breath of white. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "rustle",
+   "file": "assets/rustle.png",
+   "size": [
+    90,
+    50
+   ],
+   "prompt": "Two white brackets left and two right that open outward like something shaking, black outlined. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "arc",
+   "file": "assets/arc.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "A thin white crescent at the right edge of an invisible circle. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sweep",
+   "file": "assets/sweep.png",
+   "size": [
+    240,
+    170
+   ],
+   "prompt": "A white crescent sweep of a blade, open to the left, fading toward its middle. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "clod",
+   "file": "assets/clod.png",
+   "size": [
+    30,
+    26
+   ],
+   "prompt": "A lump of brown earth with an ink outline. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "shade",
+   "file": "assets/shade.png",
+   "size": [
+    80,
+    30
+   ],
+   "prompt": "A flat dark blue half transparent oval shadow. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "heart",
+   "file": "assets/heart.png",
+   "size": [
+    48,
+    44
+   ],
+   "prompt": "A vermilion heart with an ink outline. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "heart-off",
+   "file": "assets/heart-off.png",
+   "size": [
+    48,
+    44
+   ],
+   "prompt": "Only the thin grey outline of the same heart. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "heart",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "me-f-0",
+   "file": "assets/me-f-0.png",
+   "size": [
+    130,
+    116
+   ],
+   "prompt": "A small reed cutter with a wide pointed reed hat, white jacket with a fine red check, black sash, blue trousers, seen from the front, right foot lifted, holding an upright long scythe at the right side, its blade pointing left above the hat. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "me-f-1",
+   "file": "assets/me-f-1.png",
+   "size": [
+    130,
+    116
+   ],
+   "prompt": "The same reed cutter, from the front, left foot lifted, scythe upright. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "me-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "me-f-x",
+   "file": "assets/me-f-x.png",
+   "size": [
+    130,
+    116
+   ],
+   "prompt": "The same reed cutter, from the front, both hands low, the scythe swung out to the right, blade up. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "me-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "me-b-0",
+   "file": "assets/me-b-0.png",
+   "size": [
+    130,
+    116
+   ],
+   "prompt": "The same reed cutter, from behind, black hair under the hat, right foot lifted, scythe upright. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "me-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "me-b-1",
+   "file": "assets/me-b-1.png",
+   "size": [
+    130,
+    116
+   ],
+   "prompt": "The same reed cutter, from behind, left foot lifted. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "me-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "me-b-x",
+   "file": "assets/me-b-x.png",
+   "size": [
+    130,
+    116
+   ],
+   "prompt": "The same reed cutter, from behind, the scythe swung out to the right. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "me-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "me-s-0",
+   "file": "assets/me-s-0.png",
+   "size": [
+    130,
+    116
+   ],
+   "prompt": "The same reed cutter, from the side facing right, a long step, scythe over the shoulder. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "me-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "me-s-1",
+   "file": "assets/me-s-1.png",
+   "size": [
+    130,
+    116
+   ],
+   "prompt": "The same reed cutter, from the side facing right, the other step. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "me-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "me-s-x",
+   "file": "assets/me-s-x.png",
+   "size": [
+    130,
+    116
+   ],
+   "prompt": "The same reed cutter, from the side facing right, both arms forward, the scythe swung out to the right, blade up. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "me-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "me-down",
+   "file": "assets/me-down.png",
+   "size": [
+    130,
+    80
+   ],
+   "prompt": "The same reed cutter lying on the back, fallen asleep, the hat over the face. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "me-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "me-sit",
+   "file": "assets/me-sit.png",
+   "size": [
+    130,
+    120
+   ],
+   "prompt": "The same reed cutter sitting on the floor, seen from behind, hat on, no scythe. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "me-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "badger-0",
+   "file": "assets/badger-0.png",
+   "size": [
+    116,
+    74
+   ],
+   "prompt": "A stout grey badger with a white face, black eye stripe and black legs, from the side facing right. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "badger-1",
+   "file": "assets/badger-1.png",
+   "size": [
+    116,
+    74
+   ],
+   "prompt": "The same badger, the other phase of its movement. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "badger-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "badger-2",
+   "file": "assets/badger-2.png",
+   "size": [
+    116,
+    74
+   ],
+   "prompt": "The same badger, rearing its head, small white teeth. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "badger-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "dog-0",
+   "file": "assets/dog-0.png",
+   "size": [
+    128,
+    92
+   ],
+   "prompt": "A lean brown wild dog with pointed black ears and a curled black tail, from the side facing right. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "dog-1",
+   "file": "assets/dog-1.png",
+   "size": [
+    128,
+    92
+   ],
+   "prompt": "The same dog, the other phase of its movement. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "dog-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "dog-2",
+   "file": "assets/dog-2.png",
+   "size": [
+    128,
+    92
+   ],
+   "prompt": "The same dog, head low and forward, mouth open, about to jump. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "dog-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "boar-0",
+   "file": "assets/boar-0.png",
+   "size": [
+    140,
+    96
+   ],
+   "prompt": "A massive dark brown wild boar with a black bristle mane, small gold strokes on its flank and white tusks, from the side facing right. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "boar-1",
+   "file": "assets/boar-1.png",
+   "size": [
+    140,
+    96
+   ],
+   "prompt": "The same boar, the other phase of its movement. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "boar-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "boar-2",
+   "file": "assets/boar-2.png",
+   "size": [
+    140,
+    96
+   ],
+   "prompt": "The same boar, head lowered, ready to charge. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "boar-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "snake-0",
+   "file": "assets/snake-0.png",
+   "size": [
+    120,
+    72
+   ],
+   "prompt": "A white snake with red and green spots, winding along the ground to the right. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "snake-1",
+   "file": "assets/snake-1.png",
+   "size": [
+    120,
+    72
+   ],
+   "prompt": "The same snake, the other phase of its movement. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "snake-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "snake-2",
+   "file": "assets/snake-2.png",
+   "size": [
+    120,
+    72
+   ],
+   "prompt": "The same snake, raised in front like an S, ready to strike. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "snake-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "thief-0",
+   "file": "assets/thief-0.png",
+   "size": [
+    84,
+    104
+   ],
+   "prompt": "A sly reed thief in a yellow striped coat with a black head cloth, a red scarf over the mouth and a bundle of stolen reeds on the back. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "thief-1",
+   "file": "assets/thief-1.png",
+   "size": [
+    84,
+    104
+   ],
+   "prompt": "The same thief, the other phase of its movement. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "thief-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "thief-2",
+   "file": "assets/thief-2.png",
+   "size": [
+    84,
+    104
+   ],
+   "prompt": "The same thief, one arm high with a clod of earth in the hand. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "thief-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "crow-0",
+   "file": "assets/crow-0.png",
+   "size": [
+    104,
+    84
+   ],
+   "prompt": "A black crow in flight, wings up, golden beak, facing right. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "crow-1",
+   "file": "assets/crow-1.png",
+   "size": [
+    104,
+    84
+   ],
+   "prompt": "The same crow, wings down. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "crow-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "crow-2",
+   "file": "assets/crow-2.png",
+   "size": [
+    104,
+    84
+   ],
+   "prompt": "The same crow, the same wing position, beak open and red, diving. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "crow-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "house-0",
+   "file": "assets/house-0.png",
+   "size": [
+    190,
+    140
+   ],
+   "prompt": "A small white farmhouse with brown posts, two golden windows and a dark blue doorway; its roof is only a bare brown lattice of rafters. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "house-1",
+   "file": "assets/house-1.png",
+   "size": [
+    190,
+    140
+   ],
+   "prompt": "The same house, the left third of the roof covered with green reed thatch. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "house-0",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "house-2",
+   "file": "assets/house-2.png",
+   "size": [
+    190,
+    140
+   ],
+   "prompt": "The same house, two thirds of the roof covered with green reed thatch. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "house-0",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "house-3",
+   "file": "assets/house-3.png",
+   "size": [
+    190,
+    140
+   ],
+   "prompt": "The same house, the whole roof covered with green reed thatch in even rows, a dark rounded ridge on top. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "house-0",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "t-whet",
+   "file": "assets/t-whet.png",
+   "size": [
+    86,
+    70
+   ],
+   "prompt": "A grey whetstone above a little water, ink outline. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "t-guard",
+   "file": "assets/t-guard.png",
+   "size": [
+    86,
+    70
+   ],
+   "prompt": "A pair of dark blue leggings with white cords, ink outline. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "t-haft",
+   "file": "assets/t-haft.png",
+   "size": [
+    86,
+    70
+   ],
+   "prompt": "A brown wooden scythe handle with three red bindings, slanted, ink outline. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "t-narrow",
+   "file": "assets/t-narrow.png",
+   "size": [
+    86,
+    70
+   ],
+   "prompt": "A very narrow curved scythe blade, ink outline. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "A sign: a round gold coin with a square hole. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "bundle",
+   "file": "assets/bundle.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: an upright sheaf of green reeds tied with a red band, cream plumes on top. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sun",
+   "file": "assets/sun.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a gold sun disc with twelve short rays. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a black arrow to the left. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-map",
+   "file": "assets/i-map.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a small green field seen from above with a gold cut-out shape. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-next",
+   "file": "assets/k-next.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a black angle pointing right. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a green tick. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "drop",
+   "file": "assets/drop.png",
+   "size": [
+    14,
+    56
+   ],
+   "prompt": "A sign: one slanted thin white rain stroke. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "stick",
+   "file": "assets/stick.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "A sign: a thin white ring, inside a breath of white. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "knob",
+   "file": "assets/knob.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a half transparent white disc. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-main",
+   "file": "assets/plate-main.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "An empty wide button like a small folding screen of two leaves: vermilion, a slightly darker right leaf, black frame, gold corner fittings. Stretches: corners 30 px. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-quiet",
+   "file": "assets/plate-quiet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in warm white. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-off",
+   "file": "assets/plate-off.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same shape in dull sand without fittings: not possible. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-round",
+   "file": "assets/plate-round.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A warm white plate with a black frame and round corners. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-card",
+   "file": "assets/plate-card.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat warm white card with a thin dark gold frame. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-on",
+   "file": "assets/plate-on.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat light gold card with a vermilion double frame. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-sheet",
+   "file": "assets/plate-sheet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A large warm white panel with a broad border of gold leaf between two thin black lines. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-tag",
+   "file": "assets/plate-tag.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat black label. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-say",
+   "file": "assets/plate-say.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat warm white speech card with round corners and a black frame. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-band",
+   "file": "assets/plate-band.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A long flat warm white strip with a thin black frame. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  }
+ ]
+}

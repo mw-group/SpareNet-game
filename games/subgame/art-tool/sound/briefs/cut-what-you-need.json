@@ -1,0 +1,182 @@
+{
+ "title": "Cut Only What You Need",
+ "game": "A field of reeds taller than a person. Whatever creeps through it is heard before it is seen. A long scythe cuts some of the reeds away, never all of them.",
+ "player": "Stands still, listens, counts; strikes once; in quiet moments cuts a round and stops in time.",
+ "mood": "Wide, windy and watchful, with dry humour; in the evening calm and warm; at the very end rain on a roof that holds.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 60,
+   "what": "Evening over a pond of reeds: a village sits together after work, unhurried, a little proud. Closes without a seam.",
+   "zh": "曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "wind",
+   "seconds": 12,
+   "often": "loop",
+   "what": "Wind goes over a large field of dry reeds, from far to near and away again. Closes without a seam.",
+   "zh": "苇塘里"
+  },
+  {
+   "name": "rain",
+   "seconds": 12,
+   "often": "loop",
+   "what": "Steady rain on a thick thatched roof, heard from inside, not a drop falls in. Closes without a seam.",
+   "zh": "结尾"
+  },
+  {
+   "name": "cut",
+   "seconds": 0.18,
+   "often": "all the time",
+   "what": "One clump of reeds is cut through, crisp and dry, pleasant to hear a hundred times.",
+   "zh": "割倒一丛"
+  },
+  {
+   "name": "swing",
+   "seconds": 0.3,
+   "often": "all the time",
+   "what": "A long scythe goes through the air.",
+   "count": 3,
+   "zh": "挥镰"
+  },
+  {
+   "name": "hit",
+   "seconds": 0.25,
+   "often": "often",
+   "what": "The flat of a blade meets a thick fur coat; nobody is harmed.",
+   "count": 2,
+   "zh": "打中"
+  },
+  {
+   "name": "hurt",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Somebody is bumped hard and says so without words.",
+   "count": 2,
+   "zh": "挨一下"
+  },
+  {
+   "name": "dodge",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A quick jump aside through wet reeds.",
+   "count": 2,
+   "zh": "躲开"
+  },
+  {
+   "name": "bark",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A wild dog barks once, short.",
+   "count": 2,
+   "zh": "野狗、野猪（放慢）"
+  },
+  {
+   "name": "grunt",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "A badger grumbles to itself while walking.",
+   "zh": "獾"
+  },
+  {
+   "name": "caw",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "A crow calls from above.",
+   "zh": "乌鸦"
+  },
+  {
+   "name": "hiss",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "Something thin slides over dry ground, quiet, close.",
+   "zh": "蛇"
+  },
+  {
+   "name": "stone",
+   "seconds": 0.25,
+   "often": "often",
+   "what": "A clod of earth lands and falls apart.",
+   "zh": "土块、石子"
+  },
+  {
+   "name": "fall",
+   "seconds": 0.6,
+   "often": "rare",
+   "what": "Somebody sits down in the mud for good.",
+   "zh": "倒下"
+  },
+  {
+   "name": "calm",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "A small bird dares to sing again.",
+   "zh": "一拨过去了"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "A few coins are counted into a hand.",
+   "zh": "工钱"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "Something is paid for and wrapped.",
+   "zh": "买家什"
+  },
+  {
+   "name": "whet",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "A blade is drawn once along a wet stone.",
+   "zh": "磨刀"
+  },
+  {
+   "name": "page",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "A page is turned.",
+   "zh": "翻页"
+  },
+  {
+   "name": "won",
+   "seconds": 1.6,
+   "often": "sometimes",
+   "what": "Work is done and the field still stands: relief, a smile.",
+   "zh": "守住了"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.4,
+   "often": "sometimes",
+   "what": "Not today. Tomorrow, though. Not sad.",
+   "zh": "没守住"
+  },
+  {
+   "name": "fire",
+   "seconds": 1,
+   "often": "rare",
+   "what": "A small fire crackles in a bowl.",
+   "zh": "进屋坐下"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A light touch on wood.",
+   "zh": "点"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "sometimes",
+   "what": "A dull small no.",
+   "zh": "不行"
+  }
+ ]
+}
