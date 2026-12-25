@@ -1,0 +1,101 @@
+{
+ "en": {
+  "goal": "Mend an old quilt of twenty-four patches: walk a loop of thread round its torn creatures and pull it tight.",
+  "steps": [
+   "Your thread stays wherever the spool walks, fourteen steps of it. Step over your own thread and the loop is closed, if something is inside.",
+   "Hold Pull until the loop is tight. Every creature inside gets one stitch, and one more for each of them: one alone two, three together four each.",
+   "The number beside a creature says how many stitches it still needs. When it is full, the creature lies down in the cloth as a pattern.",
+   "Bumping into one takes a round of thread off the spool. After six rounds the patch starts again; the thread ends stay yours.",
+   "In the needle box, thread ends buy ten kinds of needle work. After the last hem, lay out quilts of your own from the patterns."
+  ],
+  "controls": [
+   {
+    "input": "Stick, arrows or WASD",
+    "does": "walk"
+   },
+   {
+    "input": "Space or J, gamepad A, Pull",
+    "does": "hold: pull the loop tight; without a loop, set a pin once you have some"
+   },
+   {
+    "input": "K, gamepad B, Roll",
+    "does": "roll through creatures without harm"
+   },
+   {
+    "input": "Esc, gamepad Y",
+    "does": "pause; there the loop can be set to pull by itself"
+   }
+  ],
+  "tips": [
+   "A snipped thread is not lost. Walk over both ends and it is whole again, worth one stitch more.",
+   "Creatures slow down beside your thread. A loop half drawn already holds them.",
+   "Crabs snip whatever they step on, and they only go sideways."
+  ]
+ },
+ "ja": {
+  "goal": "24枚の古いキルトを直す。やぶれた子たちのまわりを糸で囲んで、きゅっと引きしめよう。",
+  "steps": [
+   "糸巻きの歩いたあとに、十四歩ぶんの糸が残る。中にだれかいるとき、自分の糸を踏めば輪が閉じる。",
+   "「引く」を押したままで、輪がしまる。中の子は、一ぴきなら二針、三びきいっしょなら四針ずつ縫える。",
+   "そばの数字は、あと何針いるか。たりたら、布の柄にもどって横になる。",
+   "ぶつかると、糸がひと巻きゆるむ。六巻きぜんぶなくなると、その布の最初から。糸くずは残る。",
+   "針箱では、糸くずで十の針しごとがもらえる。最後の縁を縫ったら、集めた柄で自分のキルトをつくろう。"
+  ],
+  "controls": [
+   {
+    "input": "スティック、矢印キー、WASD",
+    "does": "歩く"
+   },
+   {
+    "input": "スペースか J、ゲームパッド A、「引く」",
+    "does": "長押しで輪を引きしめる。待ち針があれば、輪のないときに刺す"
+   },
+   {
+    "input": "K、ゲームパッド B、「転」",
+    "does": "転がって、ぶつからずにすりぬける"
+   },
+   {
+    "input": "Esc、ゲームパッド Y",
+    "does": "ひと休み。輪を自動で引く設定もここ"
+   }
+  ],
+  "tips": [
+   "切れた糸も使える。両方の端を踏めばつながって、ひと針おまけ。",
+   "糸のそばでは、みんな足が遅くなる。半分囲むだけでも、つかまえやすい。",
+   "カニは踏んだ糸を切る。でも横にしか歩けない。"
+  ]
+ },
+ "zh": {
+  "goal": "补好一床二十四块的旧被子：拖着线绕破了的布怪走一圈，再一拉。",
+  "steps": [
+   "线轴走到哪里，线就留到哪里，一共十四步长。里面圈着布怪时，踩到自己的线，圈就合上。",
+   "按住“拉”，把圈收紧。圈里只有一只，得两针；三只一起，每只得四针。",
+   "旁边的数字是它还差几针。补够了，它就躺回布上，变成一块图案。",
+   "碰到布怪会松一圈线，六圈松完，这一块从头来，捡到的线头照样归你。",
+   "针线盒里能用线头换十样针线活。缝完最后一道边，还能用收来的图案拼自己的被子。"
+  ],
+  "controls": [
+   {
+    "input": "摇杆、方向键或 WASD",
+    "does": "走"
+   },
+   {
+    "input": "空格或 J，手柄 A，“拉”",
+    "does": "按住，把圈拉紧；有图钉时，没合圈就在脚下钉一枚"
+   },
+   {
+    "input": "K，手柄 B，“滚”",
+    "does": "滚过去，碰不着"
+   },
+   {
+    "input": "Esc，手柄 Y",
+    "does": "暂停；这里可以改成自动拉"
+   }
+  ],
+  "tips": [
+   "断了的线还能用：两个断头都踩一下就接上，还多得一针。",
+   "布怪走到线旁边会变慢，画了一半的圈已经能拦住它们。",
+   "螃蟹踩到线就剪，可它只会横着走。"
+  ]
+ }
+}

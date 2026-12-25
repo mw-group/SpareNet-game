@@ -1,0 +1,951 @@
+{
+ "style": "A photographed-looking quilt of real cloth: checked cotton, corduroy, knitted wool, every shape stuffed and soft with its weave visible and running stitches along the edge. Butter yellow, sage, denim blue, dusty rose and cream; the thread is the only pure vermilion thing. Small round embroidered faces. Soft light from the upper left. No text, no numbers, no logo, no border.",
+ "items": [
+  {
+   "name": "cloth0",
+   "transparent": false,
+   "file": "assets/cloth0.png",
+   "size": [
+    600,
+    700
+   ],
+   "prompt": "A cloth patch seen from straight above, filling the picture: butter yellow and cream gingham. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cloth1",
+   "transparent": false,
+   "file": "assets/cloth1.png",
+   "size": [
+    600,
+    700
+   ],
+   "prompt": "A cloth patch seen from straight above, filling the picture: light blue ticking with thin white stripes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cloth2",
+   "transparent": false,
+   "file": "assets/cloth2.png",
+   "size": [
+    600,
+    700
+   ],
+   "prompt": "A cloth patch seen from straight above, filling the picture: cream winter wool with small green lozenges. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cloth3",
+   "transparent": false,
+   "file": "assets/cloth3.png",
+   "size": [
+    600,
+    700
+   ],
+   "prompt": "A cloth patch seen from straight above, filling the picture: corduroy patches in dusty rose, sage and brown. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cloth4",
+   "transparent": false,
+   "file": "assets/cloth4.png",
+   "size": [
+    600,
+    700
+   ],
+   "prompt": "A cloth patch seen from straight above, filling the picture: deep blue with small white stitched waves. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bed0",
+   "transparent": false,
+   "file": "assets/bed0.png",
+   "size": [
+    600,
+    600
+   ],
+   "prompt": "A quilted bed cover from above with diamond stitching, plain sage green, repeats seamlessly. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bed1",
+   "transparent": false,
+   "file": "assets/bed1.png",
+   "size": [
+    600,
+    600
+   ],
+   "prompt": "A quilted bed cover from above with diamond stitching, plain sand, repeats seamlessly. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bed2",
+   "transparent": false,
+   "file": "assets/bed2.png",
+   "size": [
+    600,
+    600
+   ],
+   "prompt": "A quilted bed cover from above with diamond stitching, plain dusty blue, repeats seamlessly. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bed3",
+   "transparent": false,
+   "file": "assets/bed3.png",
+   "size": [
+    600,
+    600
+   ],
+   "prompt": "A quilted bed cover from above with diamond stitching, plain plum brown, repeats seamlessly. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hem",
+   "file": "assets/hem.png",
+   "size": [
+    600,
+    52
+   ],
+   "prompt": "A straight strip of cream cord with running stitches. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hot",
+   "file": "assets/hot.png",
+   "size": [
+    600,
+    220
+   ],
+   "prompt": "A soft band of warm scorched cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dust",
+   "file": "assets/dust.png",
+   "size": [
+    520,
+    420
+   ],
+   "prompt": "A patch of grey fluff seen from above. Only this object, no people, no scenery."
+  },
+  {
+   "name": "pin",
+   "file": "assets/pin.png",
+   "size": [
+    80,
+    104
+   ],
+   "prompt": "A pin with a red head stuck into cloth, from above. Only this object, no people, no scenery."
+  },
+  {
+   "name": "mypin",
+   "file": "assets/mypin.png",
+   "size": [
+    80,
+    104
+   ],
+   "prompt": "A pin with a blue head stuck into cloth, from above. Only this object, no people, no scenery."
+  },
+  {
+   "name": "knob",
+   "file": "assets/knob.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A teal coat button with four holes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "myknob",
+   "file": "assets/myknob.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A yellow coat button with four holes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hole",
+   "file": "assets/hole.png",
+   "size": [
+    176,
+    148
+   ],
+   "prompt": "A frayed hole in cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "gap",
+   "file": "assets/gap.png",
+   "size": [
+    152,
+    700
+   ],
+   "prompt": "An open seam, dark inside, frayed edges, tall. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sewn",
+   "file": "assets/sewn.png",
+   "size": [
+    152,
+    700
+   ],
+   "prompt": "The same seam closed with red cross stitches, tall. Only this object, no people, no scenery."
+  },
+  {
+   "name": "ball",
+   "file": "assets/ball.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A white stuffed ball. Only this object, no people, no scenery."
+  },
+  {
+   "name": "reel",
+   "file": "assets/reel.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "A ball of vermilion yarn. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bit",
+   "file": "assets/bit.png",
+   "size": [
+    80,
+    64
+   ],
+   "prompt": "A short curl of vermilion thread. Only this object, no people, no scenery."
+  },
+  {
+   "name": "zopen",
+   "file": "assets/zopen.png",
+   "size": [
+    52,
+    100
+   ],
+   "prompt": "Two open teeth of a zip fastener. Only this object, no people, no scenery."
+  },
+  {
+   "name": "zshut",
+   "file": "assets/zshut.png",
+   "size": [
+    52,
+    100
+   ],
+   "prompt": "Two closed teeth of a zip fastener. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bind0",
+   "file": "assets/bind0.png",
+   "size": [
+    192,
+    60
+   ],
+   "prompt": "A short piece of quilt border, open and frayed. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bind1",
+   "file": "assets/bind1.png",
+   "size": [
+    192,
+    60
+   ],
+   "prompt": "A short piece of quilt border, sewn once. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bind2",
+   "file": "assets/bind2.png",
+   "size": [
+    192,
+    60
+   ],
+   "prompt": "A short piece of quilt border, sewn twice. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spool0",
+   "file": "assets/spool0.png",
+   "size": [
+    172,
+    184
+   ],
+   "prompt": "A wooden thread spool with a round friendly face, 0 of 6 rounds of vermilion thread on it. No feet. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spool0-p",
+   "file": "assets/spool0-p.png",
+   "size": [
+    172,
+    184
+   ],
+   "prompt": "A wooden thread spool with a round friendly face, 0 of 6 rounds of vermilion thread on it, pulling hard with eyes shut. No feet. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spool0-o",
+   "file": "assets/spool0-o.png",
+   "size": [
+    172,
+    184
+   ],
+   "prompt": "A wooden thread spool with a round friendly face, 0 of 6 rounds of vermilion thread on it, mouth open, startled. No feet. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spool1",
+   "file": "assets/spool1.png",
+   "size": [
+    172,
+    184
+   ],
+   "prompt": "A wooden thread spool with a round friendly face, 1 of 6 rounds of vermilion thread on it. No feet. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spool1-p",
+   "file": "assets/spool1-p.png",
+   "size": [
+    172,
+    184
+   ],
+   "prompt": "A wooden thread spool with a round friendly face, 1 of 6 rounds of vermilion thread on it, pulling hard with eyes shut. No feet. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spool1-o",
+   "file": "assets/spool1-o.png",
+   "size": [
+    172,
+    184
+   ],
+   "prompt": "A wooden thread spool with a round friendly face, 1 of 6 rounds of vermilion thread on it, mouth open, startled. No feet. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spool2",
+   "file": "assets/spool2.png",
+   "size": [
+    172,
+    184
+   ],
+   "prompt": "A wooden thread spool with a round friendly face, 2 of 6 rounds of vermilion thread on it. No feet. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spool2-p",
+   "file": "assets/spool2-p.png",
+   "size": [
+    172,
+    184
+   ],
+   "prompt": "A wooden thread spool with a round friendly face, 2 of 6 rounds of vermilion thread on it, pulling hard with eyes shut. No feet. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spool2-o",
+   "file": "assets/spool2-o.png",
+   "size": [
+    172,
+    184
+   ],
+   "prompt": "A wooden thread spool with a round friendly face, 2 of 6 rounds of vermilion thread on it, mouth open, startled. No feet. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spool3",
+   "file": "assets/spool3.png",
+   "size": [
+    172,
+    184
+   ],
+   "prompt": "A wooden thread spool with a round friendly face, 3 of 6 rounds of vermilion thread on it. No feet. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spool3-p",
+   "file": "assets/spool3-p.png",
+   "size": [
+    172,
+    184
+   ],
+   "prompt": "A wooden thread spool with a round friendly face, 3 of 6 rounds of vermilion thread on it, pulling hard with eyes shut. No feet. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spool3-o",
+   "file": "assets/spool3-o.png",
+   "size": [
+    172,
+    184
+   ],
+   "prompt": "A wooden thread spool with a round friendly face, 3 of 6 rounds of vermilion thread on it, mouth open, startled. No feet. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spool4",
+   "file": "assets/spool4.png",
+   "size": [
+    172,
+    184
+   ],
+   "prompt": "A wooden thread spool with a round friendly face, 4 of 6 rounds of vermilion thread on it. No feet. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spool4-p",
+   "file": "assets/spool4-p.png",
+   "size": [
+    172,
+    184
+   ],
+   "prompt": "A wooden thread spool with a round friendly face, 4 of 6 rounds of vermilion thread on it, pulling hard with eyes shut. No feet. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spool4-o",
+   "file": "assets/spool4-o.png",
+   "size": [
+    172,
+    184
+   ],
+   "prompt": "A wooden thread spool with a round friendly face, 4 of 6 rounds of vermilion thread on it, mouth open, startled. No feet. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spool5",
+   "file": "assets/spool5.png",
+   "size": [
+    172,
+    184
+   ],
+   "prompt": "A wooden thread spool with a round friendly face, 5 of 6 rounds of vermilion thread on it. No feet. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spool5-p",
+   "file": "assets/spool5-p.png",
+   "size": [
+    172,
+    184
+   ],
+   "prompt": "A wooden thread spool with a round friendly face, 5 of 6 rounds of vermilion thread on it, pulling hard with eyes shut. No feet. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spool5-o",
+   "file": "assets/spool5-o.png",
+   "size": [
+    172,
+    184
+   ],
+   "prompt": "A wooden thread spool with a round friendly face, 5 of 6 rounds of vermilion thread on it, mouth open, startled. No feet. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spool6",
+   "file": "assets/spool6.png",
+   "size": [
+    172,
+    184
+   ],
+   "prompt": "A wooden thread spool with a round friendly face, 6 of 6 rounds of vermilion thread on it. No feet. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spool6-p",
+   "file": "assets/spool6-p.png",
+   "size": [
+    172,
+    184
+   ],
+   "prompt": "A wooden thread spool with a round friendly face, 6 of 6 rounds of vermilion thread on it, pulling hard with eyes shut. No feet. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spool6-o",
+   "file": "assets/spool6-o.png",
+   "size": [
+    172,
+    184
+   ],
+   "prompt": "A wooden thread spool with a round friendly face, 6 of 6 rounds of vermilion thread on it, mouth open, startled. No feet. Only this object, no people, no scenery."
+  },
+  {
+   "name": "foot",
+   "file": "assets/foot.png",
+   "size": [
+    56,
+    36
+   ],
+   "prompt": "One small dark blue cloth foot. Only this object, no people, no scenery."
+  },
+  {
+   "name": "steam",
+   "file": "assets/steam.png",
+   "size": [
+    440,
+    440
+   ],
+   "prompt": "A soft white cloud of steam. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b0",
+   "file": "assets/b0.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A small knitted rabbit with one torn ear, worn and torn, some white filling showing, worried face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b0-ok",
+   "file": "assets/b0-ok.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A small knitted rabbit with one torn ear, mended, fresh colours, happy face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b1",
+   "file": "assets/b1.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A green sock standing upright, hopping, worn and torn, some white filling showing, worried face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b1-ok",
+   "file": "assets/b1-ok.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A green sock standing upright, hopping, mended, fresh colours, happy face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b2",
+   "file": "assets/b2.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A crab of brown felt with two pairs of scissors as claws, worn and torn, some white filling showing, worried face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b2-ok",
+   "file": "assets/b2-ok.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A crab of brown felt with two pairs of scissors as claws, mended, fresh colours, happy face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b3",
+   "file": "assets/b3.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A violet corduroy cat, worn and torn, some white filling showing, worried face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b3-ok",
+   "file": "assets/b3-ok.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A violet corduroy cat, mended, fresh colours, happy face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b4",
+   "file": "assets/b4.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A moth of pale brown velvet, worn and torn, some white filling showing, worried face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b4-ok",
+   "file": "assets/b4-ok.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A moth of pale brown velvet, mended, fresh colours, happy face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b5",
+   "file": "assets/b5.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A round teal tea cosy with a spout and a pompom, worn and torn, some white filling showing, worried face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b5-ok",
+   "file": "assets/b5-ok.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A round teal tea cosy with a spout and a pompom, mended, fresh colours, happy face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b6",
+   "file": "assets/b6.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A hedgehog pin cushion with coloured pin heads, worn and torn, some white filling showing, worried face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b6-ok",
+   "file": "assets/b6-ok.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A hedgehog pin cushion with coloured pin heads, mended, fresh colours, happy face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b7",
+   "file": "assets/b7.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A mouse made of a ball of blue yarn, worn and torn, some white filling showing, worried face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b7-ok",
+   "file": "assets/b7-ok.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A mouse made of a ball of blue yarn, mended, fresh colours, happy face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b8",
+   "file": "assets/b8.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A pink button face on a wire spring, worn and torn, some white filling showing, worried face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b8-ok",
+   "file": "assets/b8-ok.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A pink button face on a wire spring, mended, fresh colours, happy face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b9",
+   "file": "assets/b9.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A brown woollen teddy bear, worn and torn, some white filling showing, worried face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b9-ok",
+   "file": "assets/b9-ok.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A brown woollen teddy bear, mended, fresh colours, happy face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b10",
+   "file": "assets/b10.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "An old flat iron with a dotted cloth body, worn and torn, some white filling showing, worried face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b10-ok",
+   "file": "assets/b10-ok.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "An old flat iron with a dotted cloth body, mended, fresh colours, happy face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b11",
+   "file": "assets/b11.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A zip fastener with two eyes, worn and torn, some white filling showing, worried face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b11-ok",
+   "file": "assets/b11-ok.png",
+   "size": [
+    184,
+    184
+   ],
+   "prompt": "A zip fastener with two eyes, mended, fresh colours, happy face. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b6-pin",
+   "file": "assets/b6-pin.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "The hedgehog pin cushion curled into a ball, pins out. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b9-z",
+   "file": "assets/b9-z.png",
+   "size": [
+    200,
+    140
+   ],
+   "prompt": "The teddy bear asleep, lying. Only this object, no people, no scenery."
+  },
+  {
+   "name": "whale",
+   "file": "assets/whale.png",
+   "size": [
+    560,
+    320
+   ],
+   "prompt": "A big whale of denim with a torn hole on its back, sad. Only this object, no people, no scenery."
+  },
+  {
+   "name": "whale-ok",
+   "file": "assets/whale-ok.png",
+   "size": [
+    560,
+    320
+   ],
+   "prompt": "The same whale mended and happy. Only this object, no people, no scenery."
+  },
+  {
+   "name": "whale-u",
+   "file": "assets/whale-u.png",
+   "size": [
+    520,
+    320
+   ],
+   "prompt": "Only the soft dark shadow of a whale under water. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dhead",
+   "file": "assets/dhead.png",
+   "size": [
+    280,
+    240
+   ],
+   "prompt": "The head of a green cloth dragon with zip teeth, from above, sad. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dhead-ok",
+   "file": "assets/dhead-ok.png",
+   "size": [
+    280,
+    240
+   ],
+   "prompt": "The same dragon head mended, happy. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dtail",
+   "file": "assets/dtail.png",
+   "size": [
+    260,
+    180
+   ],
+   "prompt": "The tail fin of the green cloth dragon with a brass zip slider. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dtail-ok",
+   "file": "assets/dtail-ok.png",
+   "size": [
+    260,
+    180
+   ],
+   "prompt": "The same dragon tail mended. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dbody",
+   "file": "assets/dbody.png",
+   "size": [
+    120,
+    132
+   ],
+   "prompt": "One segment of the green dragon with a piece of zip along its back. Only this object, no people, no scenery."
+  },
+  {
+   "name": "glove0",
+   "file": "assets/glove0.png",
+   "size": [
+    224,
+    224
+   ],
+   "prompt": "One big knitted glove with a face, red, a finger unravelled, cross. Only this object, no people, no scenery."
+  },
+  {
+   "name": "glove0-ok",
+   "file": "assets/glove0-ok.png",
+   "size": [
+    224,
+    224
+   ],
+   "prompt": "One big knitted glove with a face, red, mended and happy. Only this object, no people, no scenery."
+  },
+  {
+   "name": "glove1",
+   "file": "assets/glove1.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "One big knitted glove with a face, blue, a finger unravelled, cross. Only this object, no people, no scenery."
+  },
+  {
+   "name": "glove1-ok",
+   "file": "assets/glove1-ok.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "One big knitted glove with a face, blue, mended and happy. Only this object, no people, no scenery."
+  },
+  {
+   "name": "fold",
+   "file": "assets/fold.png",
+   "size": [
+    180,
+    720
+   ],
+   "prompt": "A tall soft fold of thick cloth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-long",
+   "file": "assets/t-long.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small tool picture: a longer loop of red thread. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-long2",
+   "file": "assets/t-long2.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small tool picture: a triple loop of red thread. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-wax",
+   "file": "assets/t-wax.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small tool picture: a block of yellow wax with red thread drawn over it. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-quick",
+   "file": "assets/t-quick.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small tool picture: a hand pulling quickly. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-thimble",
+   "file": "assets/t-thimble.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small tool picture: a silver thimble. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-pins",
+   "file": "assets/t-pins.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small tool picture: three pins with coloured heads. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-knob",
+   "file": "assets/t-knob.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small tool picture: a large yellow button. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-back",
+   "file": "assets/t-back.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small tool picture: two rows of red back stitch. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-double",
+   "file": "assets/t-double.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small tool picture: two twisted red threads. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-gold",
+   "file": "assets/t-gold.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small tool picture: a golden needle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "granny",
+   "file": "assets/granny.png",
+   "size": [
+    440,
+    500
+   ],
+   "prompt": "An old lady who is a silver thimble with round glasses and a golden cap, violet corduroy shawl, holding a needle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    88,
+    100
+   ],
+   "prompt": "A small cloth padlock. Only this object, no people, no scenery."
+  },
+  {
+   "name": "silver",
+   "file": "assets/silver.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A tiny silver thimble. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    152,
+    180
+   ],
+   "prompt": "A cloth hand pointing. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cover",
+   "transparent": false,
+   "file": "cover.png",
+   "size": [
+    1200,
+    900
+   ],
+   "prompt": "On a yellow and cream gingham quilt a small wooden thread spool with a round face has walked almost a whole circle; its vermilion thread lies round a torn knitted rabbit, a violet corduroy cat and a teal tea cosy; a felt crab with scissors and a woollen bear look on from the edge"
+  }
+ ]
+}

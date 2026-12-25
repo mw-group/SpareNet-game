@@ -1,0 +1,423 @@
+{
+ "title": "One Long Thread",
+ "game": "A wooden spool walks over an old quilt and leaves its thread behind. Whoever is torn gets walked round, the loop is pulled tight and the creature is mended.",
+ "player": "Draws one large loop under light pressure and waits for the pull; the more creatures inside, the richer the reward should feel.",
+ "mood": "Cosy, busy, a bit cheeky. Everything is cloth, thread, wood and small metal; nothing ever hurts anyone.",
+ "music": [
+  {
+   "id": "bed1",
+   "file": "bed1.wav",
+   "seconds": 7.2,
+   "often": "always",
+   "what": "LOOP. First piece of the quilt, a bright morning: light, in three, a sewing machine treads far away.",
+   "zh": "早晨的格子布",
+   "loop": true
+  },
+  {
+   "id": "bed2",
+   "file": "bed2.wav",
+   "seconds": 8,
+   "often": "always",
+   "what": "LOOP. Striped cloth on a washing line, breezy, a little sly.",
+   "zh": "条纹布",
+   "loop": true
+  },
+  {
+   "id": "bed3",
+   "file": "bed3.wav",
+   "seconds": 9.6,
+   "often": "always",
+   "what": "LOOP. Winter wool, slow and warm, everyone is a little sleepy.",
+   "zh": "冬天的羊毛",
+   "loop": true
+  },
+  {
+   "id": "bed4",
+   "file": "bed4.wav",
+   "seconds": 8.4,
+   "often": "always",
+   "what": "LOOP. Old corduroy from the bottom of the chest, quick, a lot going on.",
+   "zh": "压在箱底的旧布",
+   "loop": true
+  },
+  {
+   "id": "big",
+   "file": "big.wav",
+   "seconds": 6,
+   "often": "often",
+   "what": "LOOP. A big one has come: heavier tread, exciting, still friendly.",
+   "zh": "大家伙",
+   "loop": true
+  }
+ ],
+ "effects": [
+  {
+   "id": "close",
+   "file": "close.wav",
+   "seconds": 0.4,
+   "often": "very often",
+   "what": "The spool steps on its own thread, the loop is shut: a small clear snap.",
+   "zh": "圈合上"
+  },
+  {
+   "id": "pull",
+   "file": "pull.wav",
+   "seconds": 0.5,
+   "often": "very often",
+   "what": "The loop is drawn tight, tension rises.",
+   "zh": "拉紧"
+  },
+  {
+   "id": "sew1",
+   "file": "sew1.wav",
+   "seconds": 1.1,
+   "often": "very often",
+   "what": "1 creature sewn at once: 1 quick stitches, each a step higher; the most satisfying sound of the game.",
+   "zh": "一圈缝1只"
+  },
+  {
+   "id": "sew2",
+   "file": "sew2.wav",
+   "seconds": 1.1,
+   "often": "very often",
+   "what": "2 creatures sewn at once: 2 quick stitches, each a step higher; the most satisfying sound of the game.",
+   "zh": "一圈缝2只"
+  },
+  {
+   "id": "sew3",
+   "file": "sew3.wav",
+   "seconds": 1.1,
+   "often": "very often",
+   "what": "3 creatures sewn at once: 3 quick stitches, each a step higher; the most satisfying sound of the game.",
+   "zh": "一圈缝3只"
+  },
+  {
+   "id": "sew4",
+   "file": "sew4.wav",
+   "seconds": 1.1,
+   "often": "very often",
+   "what": "4 creatures sewn at once: 4 quick stitches, each a step higher; the most satisfying sound of the game.",
+   "zh": "一圈缝4只"
+  },
+  {
+   "id": "sew5",
+   "file": "sew5.wav",
+   "seconds": 1.1,
+   "often": "very often",
+   "what": "5 creatures sewn at once: 5 quick stitches, each a step higher; the most satisfying sound of the game.",
+   "zh": "一圈缝5只"
+  },
+  {
+   "id": "good",
+   "file": "good.wav",
+   "seconds": 1.3,
+   "often": "often",
+   "what": "A creature is whole and lies down in the cloth, content.",
+   "zh": "补好了"
+  },
+  {
+   "id": "more",
+   "file": "more.wav",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "Not enough stitches yet.",
+   "zh": "还差几针"
+  },
+  {
+   "id": "cut",
+   "file": "cut.wav",
+   "seconds": 0.45,
+   "often": "often",
+   "what": "Scissors snip the thread, it springs apart.",
+   "zh": "线断了"
+  },
+  {
+   "id": "wax",
+   "file": "wax.wav",
+   "seconds": 0.35,
+   "often": "sometimes",
+   "what": "Scissors slip off waxed thread.",
+   "zh": "蜡线"
+  },
+  {
+   "id": "join",
+   "file": "join.wav",
+   "seconds": 0.7,
+   "often": "often",
+   "what": "Two ends are tied together again.",
+   "zh": "接上"
+  },
+  {
+   "id": "roll",
+   "file": "roll.wav",
+   "seconds": 0.42,
+   "often": "often",
+   "what": "The spool rolls over cloth.",
+   "zh": "滚"
+  },
+  {
+   "id": "ouch",
+   "file": "ouch.wav",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "Someone bumps into the spool, a round of thread falls off. Not harsh.",
+   "zh": "碰到"
+  },
+  {
+   "id": "bump",
+   "file": "bump.wav",
+   "seconds": 0.2,
+   "often": "sometimes",
+   "what": "Two creatures in the loop bump softly.",
+   "zh": "撞一下"
+  },
+  {
+   "id": "slack",
+   "file": "slack.wav",
+   "seconds": 0.8,
+   "often": "often",
+   "what": "The loop was too wide, it goes slack.",
+   "zh": "圈太大"
+  },
+  {
+   "id": "thimble",
+   "file": "thimble.wav",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "The thimble takes the bump.",
+   "zh": "顶针挡住"
+  },
+  {
+   "id": "come",
+   "file": "come.wav",
+   "seconds": 0.45,
+   "often": "often",
+   "what": "A creature climbs out of the cloth.",
+   "zh": "出来一只"
+  },
+  {
+   "id": "wave",
+   "file": "wave.wav",
+   "seconds": 1.5,
+   "often": "sometimes",
+   "what": "The next group is coming.",
+   "zh": "下一批"
+  },
+  {
+   "id": "waved",
+   "file": "waved.wav",
+   "seconds": 1.3,
+   "often": "sometimes",
+   "what": "A group is done.",
+   "zh": "这批好了"
+  },
+  {
+   "id": "coin",
+   "file": "coin.wav",
+   "seconds": 0.25,
+   "often": "very often",
+   "what": "A thread end is picked up.",
+   "zh": "捡线头"
+  },
+  {
+   "id": "bounce",
+   "file": "bounce.wav",
+   "seconds": 0.32,
+   "often": "sometimes",
+   "what": "Bounced off a big button.",
+   "zh": "扣子弹开"
+  },
+  {
+   "id": "tooth",
+   "file": "tooth.wav",
+   "seconds": 0.16,
+   "often": "often",
+   "what": "One zip tooth closes.",
+   "zh": "拉链一齿"
+  },
+  {
+   "id": "steam",
+   "file": "steam.wav",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "The iron lets off steam.",
+   "zh": "熨斗喷气"
+  },
+  {
+   "id": "boil",
+   "file": "boil.wav",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "The tea cosy is about to spit steam: a warning.",
+   "zh": "茶壶要喷"
+  },
+  {
+   "id": "wake",
+   "file": "wake.wav",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "The bear wakes.",
+   "zh": "熊醒了"
+  },
+  {
+   "id": "steal",
+   "file": "steal.wav",
+   "seconds": 0.22,
+   "often": "sometimes",
+   "what": "The mouse has taken the thread end.",
+   "zh": "老鼠偷线"
+  },
+  {
+   "id": "shoo",
+   "file": "shoo.wav",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Chased away.",
+   "zh": "赶走"
+  },
+  {
+   "id": "nibble",
+   "file": "nibble.wav",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A moth nibbles at the thread.",
+   "zh": "飞蛾吃线"
+  },
+  {
+   "id": "puff",
+   "file": "puff.wav",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "A cloud of fluff.",
+   "zh": "毛絮"
+  },
+  {
+   "id": "rise",
+   "file": "rise.wav",
+   "seconds": 1.6,
+   "often": "sometimes",
+   "what": "The whale comes up from the cloth.",
+   "zh": "大鲸浮上来"
+  },
+  {
+   "id": "dive",
+   "file": "dive.wav",
+   "seconds": 1.2,
+   "often": "sometimes",
+   "what": "The whale goes down.",
+   "zh": "大鲸沉下去"
+  },
+  {
+   "id": "half",
+   "file": "half.wav",
+   "seconds": 1.4,
+   "often": "sometimes",
+   "what": "One end of the dragon is sewn, the other end is next.",
+   "zh": "缝好一头"
+  },
+  {
+   "id": "late",
+   "file": "late.wav",
+   "seconds": 1.2,
+   "often": "sometimes",
+   "what": "Too late, that seam opens again.",
+   "zh": "晚了"
+  },
+  {
+   "id": "hemmed",
+   "file": "hemmed.wav",
+   "seconds": 0.5,
+   "often": "very often",
+   "what": "One piece of border is sewn.",
+   "zh": "缝好一段边"
+  },
+  {
+   "id": "ring",
+   "file": "ring.wav",
+   "seconds": 1.4,
+   "often": "rare",
+   "what": "Once round the whole quilt.",
+   "zh": "一整圈"
+  },
+  {
+   "id": "otherway",
+   "file": "otherway.wav",
+   "seconds": 0.8,
+   "often": "rare",
+   "what": "Now the other way round.",
+   "zh": "反过来走"
+  },
+  {
+   "id": "fold",
+   "file": "fold.wav",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "A big fold runs over the quilt.",
+   "zh": "被子折过来"
+  },
+  {
+   "id": "won",
+   "file": "won.wav",
+   "seconds": 2.8,
+   "often": "sometimes",
+   "what": "This patch is mended.",
+   "zh": "缝好一块"
+  },
+  {
+   "id": "lost",
+   "file": "lost.wav",
+   "seconds": 1.9,
+   "often": "sometimes",
+   "what": "Out of thread, wind it back up. Encouraging.",
+   "zh": "线松完了"
+  },
+  {
+   "id": "buy",
+   "file": "buy.wav",
+   "seconds": 1,
+   "often": "sometimes",
+   "what": "New needle work from the box.",
+   "zh": "买针线活"
+  },
+  {
+   "id": "tap",
+   "file": "tap.wav",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A cloth button.",
+   "zh": "按钮"
+  },
+  {
+   "id": "move",
+   "file": "move.wav",
+   "seconds": 0.05,
+   "often": "often",
+   "what": "Choice moves.",
+   "zh": "移动"
+  },
+  {
+   "id": "nope",
+   "file": "nope.wav",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "That does not work.",
+   "zh": "不行"
+  },
+  {
+   "id": "reel",
+   "file": "reel.wav",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "A ball of yarn is unwound.",
+   "zh": "线团"
+  },
+  {
+   "id": "seam",
+   "file": "seam.wav",
+   "seconds": 1,
+   "often": "rare",
+   "what": "A long seam closes.",
+   "zh": "缝上大口子"
+  }
+ ]
+}
