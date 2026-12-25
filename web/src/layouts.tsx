@@ -168,6 +168,7 @@ function SiteFooter() {
         <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-line pt-6 text-[13px] text-mute">
           <span>© {new Date().getFullYear()} {SITE_NAME}</span>
           <span>{t('layouts.gamesHereAreMade')}</span>
+          <span className="flex gap-x-5"><Link to="/terms" className="hover:text-ink">{t('legal.terms')}</Link><Link to="/privacy" className="hover:text-ink">{t('legal.privacy')}</Link></span>
           {me?.role === 'admin' && <Link to="/admin" className="hover:text-ink">{t('common.companyConsole')}</Link>}
         </div>
       </div>

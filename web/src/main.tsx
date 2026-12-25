@@ -16,6 +16,7 @@ import { AssetsPage, CreatePage, EarningsPage, MyGamesPage } from './pages/studi
 import { StatsPage } from './pages/stats';
 import { BoardPage } from './pages/board';
 import { PlayerPage, ProfilePage } from './pages/profile';
+import { LegalPage } from './pages/legal';
 import { Link, Router, match, navigate, useLocationKey, usePath } from './router';
 import { useSession } from './store/session';
 import { Empty, ToastHost } from './ui';
@@ -33,7 +34,8 @@ function Routes() {
   const key = useLocationKey();
   // A company account looks after the site from the admin. It has no player pages and no studio of its own.
   const { me } = useSession();
-  const staffElsewhere = me?.role === 'admin' && !path.startsWith('/admin');
+  const legal = path === '/terms' ? 'terms' : path === '/privacy' ? 'privacy' : null;
+  const staffElsewhere = me?.role === 'admin' && !path.startsWith('/admin') && !legal;
   useEffect(() => { if (staffElsewhere) navigate('/admin'); }, [staffElsewhere]);
   if (staffElsewhere) return null;
   if (path.startsWith('/studio')) {
@@ -48,7 +50,7 @@ function Routes() {
   }
   const game = match('/g/:id', path);
   const person = match('/u/:id', path);
-  const page = path === '/' ? <HomePage /> : path === '/browse' ? <SearchPage key={key} /> : path === '/rank' ? <RankPage /> : path === '/favorites' ? <FavoritesPage /> : path === '/history' ? <HistoryPage /> : path === '/friends' ? <FriendsPage /> : path === '/profile' ? <ProfilePage /> : person ? <PlayerPage id={person.id} /> : game ? <GamePage id={game.id} /> : <NotFound />;
+  const page = legal ? <LegalPage doc={legal} /> : path === '/' ? <HomePage /> : path === '/browse' ? <SearchPage key={key} /> : path === '/rank' ? <RankPage /> : path === '/favorites' ? <FavoritesPage /> : path === '/history' ? <HistoryPage /> : path === '/friends' ? <FriendsPage /> : path === '/profile' ? <ProfilePage /> : person ? <PlayerPage id={person.id} /> : game ? <GamePage id={game.id} /> : <NotFound />;
   return <PlayerShell>{page}</PlayerShell>;
 }
 

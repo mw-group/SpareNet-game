@@ -8,10 +8,29 @@ import { useEffect, useRef, useState } from 'react';
 import { api, errorText, refreshAll } from './api';
 import { useT } from './i18n';
 import { navigate } from './router';
-import { Button, Field, Modal, cx, inputClass, toast } from './ui';
+import { Button, Field, Modal, Switch, cx, inputClass, toast } from './ui';
 import { useSession, useSessionStore, type Site } from './store/session';
+import { useAgree } from './store/agree';
+import { usePath } from './router';
+import { LegalLinks } from './pages/legal';
+import { ApiError } from './api';
 
 export { useSession, type Me } from './store/session';
+
+/**
+ * Hands the token of the account system to the site. A tick made on the sign-up form goes with it, once.
+ * An account the site does not know yet is not let in without agreement: its token then waits for the agreement window.
+ */
+async function enter(token: string) {
+  const { ticked, setTicked, setWaiting } = useAgree.getState();
+  setTicked(null);
+  try {
+    await api('/auth/session', { token, agreed: ticked ?? undefined });
+  } catch (e) {
+    if (!(e instanceof ApiError) || e.code !== 'agree_first') throw e;
+    setWaiting(token);
+  }
+}
 
 /** Asks the server once who the visitor is, takes the token when they come back from Google or LINE, and shows the sign-in dialog. */
 export function SessionHost() {
@@ -30,15 +49,63 @@ export function SessionHost() {
     if (problem) toast(problem, true);
     (async () => {
       if (token) {
-        try { await api('/auth/session', { token }); } catch (e) { toast(errorText(e, t), true); }
+        try { await enter(token); } catch (e) { toast(errorText(e, t), true); }
       }
       await reload();
       if (token) refreshAll();
     })();
   }, []);
 
-  if (!asking || !site) return null;
-  return <SignInModal site={site} onClose={close} onDone={async () => { close(); await reload(); refreshAll(); }} />;
+  if (!site) return null;
+  return <>
+    {asking && <SignInModal site={site} onClose={close} onDone={async () => { close(); await reload(); refreshAll(); }} />}
+    <AgreeGate site={site} />
+  </>;
+}
+
+/**
+ * The agreement window: for a new account that came in without the tick of the sign-up form, and for an account
+ * from before the current terms. Until the person agrees the account changes nothing; the other way out is to sign out.
+ */
+function AgreeGate({ site }: { site: Site }) {
+  const t = useT();
+  const path = usePath();
+  const waiting = useAgree((s) => s.waiting);
+  const setWaiting = useAgree((s) => s.setWaiting);
+  const reload = useSessionStore((s) => s.reload);
+  const signOut = useSessionStore((s) => s.signOut);
+  const [on, setOn] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const owed = !!site.user && !site.user.agreed;
+  // The two documents themselves stay readable.
+  if ((!waiting && !owed) || path === '/terms' || path === '/privacy') return null;
+  const leave = async () => { setWaiting(null); if (owed) await signOut(); };
+  const agree = async () => {
+    if (!on || busy) return;
+    setBusy(true);
+    try {
+      if (waiting) await api('/auth/session', { token: waiting, agreed: site.terms });
+      else await api('/agree', { version: site.terms });
+      setWaiting(null);
+      await reload();
+      refreshAll();
+    } catch (e) {
+      // A token that waited too long is of no use any more: the person signs in again.
+      if (waiting) setWaiting(null);
+      toast(errorText(e, t), true);
+      await reload();
+    } finally { setBusy(false); }
+  };
+  return (
+    <Modal title={t('legal.agreeTitle')} onClose={leave} onSubmit={agree}
+      footer={<><Button onClick={leave} disabled={busy}>{owed ? t('account.signOut') : t('common.cancel')}</Button><Button kind="primary" type="submit" disabled={!on || busy} data-action="agree">{t('legal.agreeAndGoOn')}</Button></>}>
+      <div data-agree-window>
+        <p className="text-dim">{owed ? t('legal.agreeAgain') : t('legal.agreeNew')}</p>
+        <LegalLinks className="mt-4" />
+        <div className="mt-5 rounded-xl border border-line p-3"><Switch on={on} onChange={setOn} label={t('legal.iAgree')} /></div>
+      </div>
+    </Modal>
+  );
 }
 
 function SignInModal({ site, onClose, onDone }: { site: Site; onClose: () => void; onDone: () => void }) {
@@ -49,6 +116,8 @@ function SignInModal({ site, onClose, onDone }: { site: Site; onClose: () => voi
   // 'in' signs in, 'up' makes a new account, 'sent' says that a confirmation mail is on its way.
   const [mode, setMode] = useState<'in' | 'up' | 'sent'>('in');
   const [name, setName] = useState('');
+  // Making an account needs the tick. Signing in does not: an account the site does not know yet is asked afterwards.
+  const [agreed, setAgreed] = useState(false);
   const accounts = site.accounts;
 
   const finish = async (work: () => Promise<unknown>) => {
@@ -65,7 +134,7 @@ function SignInModal({ site, onClose, onDone }: { site: Site; onClose: () => voi
     if (!res) throw new Error(t('account.theAccountServiceCannot'));
     if (!res.ok) throw new Error(t('account.theEmailOrPassword'));
     const { access_token } = (await res.json()) as { access_token: string };
-    await api('/auth/session', { token: access_token });
+    await enter(access_token);
   });
 
   const signUp = async () => {
@@ -73,6 +142,9 @@ function SignInModal({ site, onClose, onDone }: { site: Site; onClose: () => voi
     const say = (text: string) => toast(text, true);
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) return say(t('account.thatIsNotAn'));
     if (password.length < 8) return say(t('account.useAPasswordOf'));
+    if (!agreed) return say(t('legal.tickFirst'));
+    // Kept until the token comes back, which may be after a trip to the mailbox.
+    useAgree.getState().setTicked(site.terms);
     setBusy(true);
     try {
       const res = await fetch(`${accounts.url}/auth/v1/signup?redirect_to=${encodeURIComponent(location.origin + location.pathname)}`, {
@@ -90,13 +162,14 @@ function SignInModal({ site, onClose, onDone }: { site: Site; onClose: () => voi
       }
       // With a token the account is ready at once; without one a confirmation mail was sent.
       if (data.access_token) {
-        try { await api('/auth/session', { token: data.access_token }); onDone(); } catch (e) { say(errorText(e, t)); }
+        try { await enter(data.access_token); onDone(); } catch (e) { say(errorText(e, t)); }
       } else setMode('sent');
     } finally { setBusy(false); }
   };
 
   const withProvider = (provider: string) => {
     if (!accounts) return;
+    useAgree.getState().setTicked(mode === 'up' && agreed ? site.terms : null);
     // The account system sends the browser back to this same page when it is done.
     location.href = `${accounts.url}/auth/v1/authorize?provider=${encodeURIComponent(provider)}&redirect_to=${encodeURIComponent(location.origin + location.pathname)}`;
   };
@@ -107,7 +180,7 @@ function SignInModal({ site, onClose, onDone }: { site: Site; onClose: () => voi
     <Modal title={mode === 'sent' ? t('account.checkYourMailbox') : up ? t('account.createAnAccount') : t('common.signIn')}
       onClose={onClose} onSubmit={mode === 'sent' ? onClose : up ? signUp : withPassword}
       footer={!accounts ? undefined : mode === 'sent' ? <Button kind="primary" type="submit">{t('account.ok')}</Button>
-        : <><Button onClick={onClose}>{t('common.cancel')}</Button><Button kind="primary" type="submit" disabled={busy}>{up ? <UserPlus size={17} /> : <LogIn size={17} />}{up ? t('account.createAccount') : t('common.signIn')}</Button></>}>
+        : <><Button onClick={onClose}>{t('common.cancel')}</Button><Button kind="primary" type="submit" disabled={busy || (up && !agreed)} data-action={up ? 'sign-up' : 'sign-in'}>{up ? <UserPlus size={17} /> : <LogIn size={17} />}{up ? t('account.createAccount') : t('common.signIn')}</Button></>}>
       {accounts && mode === 'sent' ? (
         <p className="text-dim" data-signup-sent>{t('account.weSentAMail', { email: email.trim() })}</p>
       ) : accounts ? (
@@ -116,9 +189,15 @@ function SignInModal({ site, onClose, onDone }: { site: Site; onClose: () => voi
           {up && <Field label={t('account.nameShownToOthers')}><input value={name} onChange={(e) => setName(e.target.value)} maxLength={24} autoComplete="nickname" className={inputClass} /></Field>}
           <Field label={t('account.email')}><input value={email} onChange={(e) => setEmail(e.target.value)} type="email" autoComplete="username" autoFocus className={inputClass} /></Field>
           <Field label={t('account.password')} hint={up ? t('account.atLeast8Characters') : undefined}><input value={password} onChange={(e) => setPassword(e.target.value)} type="password" autoComplete={up ? 'new-password' : 'current-password'} className={inputClass} /></Field>
+          {up && (
+            <div className="mt-4 rounded-xl border border-line p-3" data-agree-box>
+              <Switch on={agreed} onChange={setAgreed} label={t('legal.iAgree')} />
+              <LegalLinks className="mt-2.5" />
+            </div>
+          )}
           <div className="mt-4 grid gap-2 sm:grid-cols-2">
-            <Button onClick={() => withProvider('google')} disabled={busy}>{t('account.continueWithGoogle')}</Button>
-            <Button onClick={() => withProvider('custom:line')} disabled={busy}>{t('account.continueWithLine')}</Button>
+            <Button onClick={() => withProvider('google')} disabled={busy || (up && !agreed)}>{t('account.continueWithGoogle')}</Button>
+            <Button onClick={() => withProvider('custom:line')} disabled={busy || (up && !agreed)}>{t('account.continueWithLine')}</Button>
           </div>
           <p className="mt-4 text-center text-[14px] text-dim">
             {up ? t('account.alreadyHaveAnAccount') : t('account.noAccountYet')}{' '}

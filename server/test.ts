@@ -3,14 +3,16 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { handle, INVITE_CREDIT_MICRO, logPrompt, type Deps } from './app.ts';
 import { supabaseAccounts } from './accounts.ts';
+import { TERMS_VERSION } from './config.ts';
 import { openLocal } from './local.ts';
 import { seed } from './seed.ts';
 import { fakePay, noticeSignature, stripePay } from './stripe.ts';
 
 async function world(extra: Partial<Deps> = {}) {
-  const db = openLocal(':memory:');
-  await seed(db, { demo: true });
-  const deps: Deps = { db, devLogin: true, ...extra };
+  // A test that looks at the same site again later hands in the database of the first look.
+  const db = extra.db ?? openLocal(':memory:');
+  if (!extra.db) await seed(db, { demo: true });
+  const deps: Deps = { devLogin: true, ...extra, db };
   const call = async (method: string, path: string, body?: unknown, cookie?: string, headers: Record<string, string> = {}) => {
     const res = await handle(new Request('http://site.test' + path, {
       method, body: body === undefined ? undefined : JSON.stringify(body),
@@ -303,7 +305,7 @@ test('account system sign-in: good token, bad token, suspended profile', async (
   }) as typeof fetch;
   const { call } = await world({ devLogin: false, verifyAccount: supabaseAccounts('https://x.test', 'k', fake(false)) });
   assert.equal((await call('POST', '/api/auth/session', { token: 'bad' })).status, 401);
-  const ok = await call('POST', '/api/auth/session', { token: 'good' });
+  const ok = await call('POST', '/api/auth/session', { token: 'good', agreed: TERMS_VERSION });
   assert.equal(ok.status, 200);
   assert.equal((await call('GET', '/api/me', undefined, ok.cookie)).body.user.name, 'Aki');
   const { call: call2 } = await world({ devLogin: false, verifyAccount: supabaseAccounts('https://x.test', 'k', fake(true)) });
@@ -857,4 +859,53 @@ test('every table and index carries the prefix, and a database from before is re
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('terms of use: no account without agreement, and an account from before is asked once per version', async () => {
+  const verifyAccount = async (token: string) => (token === 'good' ? { id: 'u-9', email: 'new@b.co', name: 'Aki' } : null);
+  const { db, call } = await world({ devLogin: false, verifyAccount, termsVersion: 'v1' });
+  const count = async (sql: string) => Number((await db.get(sql))!.n);
+  // Without the tick, or with the tick of another version, no account is made.
+  const no = await call('POST', '/api/auth/session', { token: 'good' });
+  assert.equal(no.status, 403);
+  assert.equal(no.body.error, 'agree_first');
+  assert.equal((await call('POST', '/api/auth/session', { token: 'good', agreed: 'v0' })).status, 403);
+  assert.equal(await count(`select count(*) as n from game_users where id = 'u-9'`), 0);
+  assert.equal((await call('GET', '/api/me')).body.terms, 'v1');
+  const yes = await call('POST', '/api/auth/session', { token: 'good', agreed: 'v1' });
+  assert.equal(yes.status, 200);
+  assert.equal((await call('GET', '/api/me', undefined, yes.cookie)).body.user.agreed, true);
+  assert.equal((await call('POST', '/api/games/meteor/play', {}, yes.cookie)).status, 200);
+  assert.equal(await count(`select count(*) as n from game_audit where action = 'terms_agreed' and target = 'u-9' and detail = 'v1'`), 1);
+
+  // A new version: the account can sign in, look and read, and changes nothing until it has agreed again.
+  const { call: later } = await world({ db, devLogin: false, verifyAccount, termsVersion: 'v2' });
+  const back = await later('POST', '/api/auth/session', { token: 'good' });
+  assert.equal(back.status, 200);
+  assert.equal((await later('GET', '/api/me', undefined, back.cookie)).body.user.agreed, false);
+  assert.equal((await later('GET', '/api/games', undefined, back.cookie)).status, 200);
+  const stopped = await later('POST', '/api/games/meteor/play', {}, back.cookie);
+  assert.equal(stopped.status, 403);
+  assert.equal(stopped.body.error, 'agree_first');
+  assert.equal((await later('POST', '/api/agree', { version: 'v1' }, back.cookie)).status, 409);
+  assert.equal((await later('POST', '/api/agree', { version: 'v2' }, back.cookie)).status, 200);
+  assert.equal((await later('POST', '/api/agree', { version: 'v2' }, back.cookie)).status, 200);
+  assert.equal(await count(`select count(*) as n from game_agreed where user_id = 'u-9'`), 2);
+  assert.equal((await later('POST', '/api/games/meteor/play', {}, back.cookie)).status, 200);
+  assert.equal((await later('POST', '/api/agree', { version: 'v2' })).status, 401);
+  // Signing out is never held back.
+  assert.equal((await later('POST', '/api/auth/logout', {}, back.cookie)).status, 200);
+});
+
+test('terms of use: trial accounts count as agreed unless told otherwise, and company accounts are not asked', async () => {
+  const { call, login } = await world();
+  const c = await login('player@dev.local');
+  assert.equal((await call('GET', '/api/me', undefined, c)).body.user.agreed, true);
+  const { call: call2 } = await world();
+  const open = (await call2('POST', '/api/auth/dev-login', { email: 'player@dev.local', agreed: false })).cookie;
+  assert.equal((await call2('GET', '/api/me', undefined, open)).body.user.agreed, false);
+  assert.equal((await call2('POST', '/api/me', { name: 'Someone' }, open)).status, 403);
+  assert.equal((await call2('POST', '/api/auth/dev-login', { email: 'fresh@dev.local', agreed: false })).status, 403);
+  const boss = (await call2('POST', '/api/auth/dev-login', { email: 'admin@dev.local', agreed: false })).cookie;
+  assert.equal((await call2('GET', '/api/me', undefined, boss)).body.user.agreed, true);
 });

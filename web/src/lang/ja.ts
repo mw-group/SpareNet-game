@@ -1184,4 +1184,16 @@ export const ja: Texts = {
   'staff.chartPlays': 'プレイ',
   'staff.chartRuns': '生成',
   'staff.chartMoney': 'お金',
+  // legal
+  'legal.terms': '利用規約',
+  'legal.privacy': 'プライバシーポリシー',
+  'legal.documents': '規約とポリシー',
+  'legal.iAgree': '利用規約とプライバシーポリシーを読み、同意します。未成年の場合は、保護者の同意を得ています。',
+  'legal.tickFirst': '先に利用規約とプライバシーポリシーへの同意が必要です。',
+  'legal.agreeFirst': '先に利用規約とプライバシーポリシーへの同意が必要です。',
+  'legal.changed': '規約が変わりました。ページを読み込み直して、もう一度お読みください。',
+  'legal.agreeTitle': '続ける前に',
+  'legal.agreeNew': 'アカウントを作るには、利用規約とプライバシーポリシーへの同意が必要です。同意しない場合、アカウントは作られません。',
+  'legal.agreeAgain': '利用規約とプライバシーポリシーをお読みのうえ、同意してください。同意するまでは見るだけで、変更はできません。',
+  'legal.agreeAndGoOn': '同意して続ける',
 };

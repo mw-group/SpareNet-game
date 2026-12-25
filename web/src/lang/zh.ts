@@ -1184,4 +1184,16 @@ export const zh: Texts = {
   'staff.chartPlays': '游玩',
   'staff.chartRuns': '生成',
   'staff.chartMoney': '资金',
+  // legal
+  'legal.terms': '使用条款',
+  'legal.privacy': '隐私政策',
+  'legal.documents': '条款与政策',
+  'legal.iAgree': '我已阅读并同意使用条款和隐私政策。如果我是未成年人，我的监护人也已同意。',
+  'legal.tickFirst': '请先同意使用条款和隐私政策。',
+  'legal.agreeFirst': '请先同意使用条款和隐私政策。',
+  'legal.changed': '条款有更新，请刷新页面后重新阅读。',
+  'legal.agreeTitle': '继续之前',
+  'legal.agreeNew': '创建账号需要你同意使用条款和隐私政策。不同意的话不会创建账号。',
+  'legal.agreeAgain': '请阅读使用条款和隐私政策，同意后才能继续使用账号。在此之前只能浏览，不能做任何修改。',
+  'legal.agreeAndGoOn': '同意并继续',
 };

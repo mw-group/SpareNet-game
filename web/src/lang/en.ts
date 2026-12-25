@@ -1183,6 +1183,18 @@ export const en = {
   'staff.chartPlays': 'Plays',
   'staff.chartRuns': 'Generation',
   'staff.chartMoney': 'Money',
+  // legal
+  'legal.terms': 'Terms of Use',
+  'legal.privacy': 'Privacy Policy',
+  'legal.documents': 'Terms and policies',
+  'legal.iAgree': 'I have read and agree to the Terms of Use and the Privacy Policy. If I am a minor, my parent or guardian agrees too.',
+  'legal.tickFirst': 'Please agree to the Terms of Use and the Privacy Policy first.',
+  'legal.agreeFirst': 'Please agree to the Terms of Use and the Privacy Policy first.',
+  'legal.changed': 'The terms have changed. Please reload the page and read them again.',
+  'legal.agreeTitle': 'Before you go on',
+  'legal.agreeNew': 'An account needs your agreement to the Terms of Use and the Privacy Policy. Without it no account is made.',
+  'legal.agreeAgain': 'Please read the Terms of Use and the Privacy Policy and agree to go on using your account. Until then you can look around, and nothing can be changed.',
+  'legal.agreeAndGoOn': 'Agree and continue',
 };
 
 export type Key = keyof typeof en;

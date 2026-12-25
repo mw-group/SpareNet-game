@@ -4,7 +4,7 @@
 import type { Db, Row, Value } from './db.ts';
 import { CATEGORIES, cleanTags, packTags, unpackTags, type Category } from './taxonomy.ts';
 import { cleanTexts, type GameTexts } from './texts.ts';
-import { SUPER_ADMINS } from './config.ts';
+import { SUPER_ADMINS, TERMS_VERSION } from './config.ts';
 
 export interface Deps {
   db: Db;
@@ -14,6 +14,8 @@ export interface Deps {
   accounts?: { url: string; key: string };
   /** E-mail addresses that are super admins from their first sign-in on. Defaults to the list in config.ts. */
   superAdmins?: string[];
+  /** The version of the terms an account must have agreed to. Tests set their own; otherwise TERMS_VERSION. */
+  termsVersion?: string;
   /**
    * Called after a request that may have left a job for the generation worker. Online the worker sleeps while
    * there is nothing to do; this wakes it. It must return quickly and may be called when there is no job.
@@ -95,6 +97,8 @@ export async function settleTopup(db: Db, pay: Pay, session: string, at: string)
 export const INVITE_CREDIT_MICRO = 50_000_000;
 /** Countries where sign-up is closed. Playing stays open everywhere. */
 export const SIGNUP_BLOCKED = new Set(['CN']);
+/** What an account may still send before it has agreed to the terms: agreeing, signing in and out, play statistics, and the payment provider's notices. */
+const AGREE_FREE = /^\/api\/(agree|auth\/[a-z-]+|track|pay\/notice)$/;
 const SESSION_DAYS = 30;
 const MAX_FRIENDS = 200;
 /** Ids of the accepted friends of one user. Takes that user's id three times. */
@@ -418,6 +422,18 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     return u;
   };
   const level: AdminLevel | null = user?.role === 'admin' ? levelOf(user) : null;
+  const terms = deps.termsVersion ?? TERMS_VERSION;
+  /** Company accounts work under their contract; players and creators agree to the terms of use once per version. */
+  const hasAgreed = async (u: { id: string; role: string }) =>
+    u.role === 'admin' || !!(await db.get(`select 1 as ok from game_agreed where user_id = ? and version = ?`, u.id, terms));
+  const agree = async (userId: string) => {
+    const added = await db.run(`insert into game_agreed(user_id, version, at) values (?, ?, ?) on conflict(user_id, version) do nothing`, userId, terms, now);
+    if (added) await record('terms_agreed', userId, terms, userId);
+  };
+  // Until then the account may look around and play, and change nothing.
+  if (user && method !== 'GET' && method !== 'HEAD' && !AGREE_FREE.test(path)) {
+    need(await hasAgreed(user), 403, 'agree_first', 'Please agree to the Terms of Use and the Privacy Policy first.');
+  }
   /** The caller must be a company account whose level may use this part of the admin. `only` narrows one route further. */
   const admin = (only?: AdminLevel): User => {
     const u = signedIn();
@@ -438,7 +454,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     return { 'set-cookie': `mw_session=${t}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_DAYS * 86_400}${secure}` };
   };
   /** Find the local user for an account, creating it on first sign-in. */
-  const enter = async (account: { id: string; email: string; name: string }) => {
+  const enter = async (account: { id: string; email: string; name: string }, agreed = false) => {
     let known = await db.get<User>(`select id, email, name, role, admin_level, banned_at from game_users where id = ?`, account.id);
     // A listed address is a super admin. A creator keeps its games and credit, so it is left as it is.
     const listed = (deps.superAdmins ?? SUPER_ADMINS).includes(account.email.toLowerCase());
@@ -450,12 +466,16 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     if (known) {
       need(!known.banned_at, 403, 'banned', 'This account has been suspended.');
       need(known.role !== 'admin' || await adminIpOk(), 403, 'admin_ip', 'Company accounts can only sign in from the company network.');
+      if (agreed && known.role !== 'admin') await agree(known.id);
       return known;
     }
     const country = deps.country?.(req) ?? null;
     need(!country || !SIGNUP_BLOCKED.has(country), 403, 'region', 'Sign-up is not available in your region yet. You can still play every game.');
+    // No account without agreement. A listed company address is the exception.
+    need(agreed || listed, 403, 'agree_first', 'Please agree to the Terms of Use and the Privacy Policy first.');
     await db.run(`insert into game_users(id, email, name, role, country, created_at) values (?, ?, ?, 'player', ?, ?)`, account.id, account.email, account.name || account.email.split('@')[0], country, now);
     await record('sign_up', account.id, country ?? '', account.id);
+    if (!listed) await agree(account.id);
     if (listed) {
       need(await adminIpOk(), 403, 'admin_ip', 'Company accounts can only sign in from the company network.');
       await db.run(`update game_users set role = 'admin', admin_level = null where id = ?`, account.id);
@@ -557,26 +577,36 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   }
 
   if (is('GET', '/api/me')) {
-    const site = { devLogin: !!deps.devLogin, accounts: deps.verifyAccount && deps.accounts ? deps.accounts : null };
+    const site = { devLogin: !!deps.devLogin, accounts: deps.verifyAccount && deps.accounts ? deps.accounts : null, terms };
     if (!user) return json({ user: null, ...site });
-    return json({ user: { id: user.id, email: user.email, name: user.name, role: user.role, level, parts: level ? adminParts(level) : [], bio: user.bio ?? '', birth: user.birth, age: ageOf(user.birth, now), avatar: await avatarOf(user.id), creditMicro: user.role === 'creator' ? await balance(user.id) : 0,
+    return json({ user: { id: user.id, email: user.email, name: user.name, role: user.role, level, parts: level ? adminParts(level) : [], bio: user.bio ?? '', birth: user.birth, age: ageOf(user.birth, now), avatar: await avatarOf(user.id), agreed: await hasAgreed(user), creditMicro: user.role === 'creator' ? await balance(user.id) : 0,
       rights: { upload: user.role === 'creator' && Number(user.can_upload) > 0, sell: user.role === 'creator' && Number(user.can_sell) > 0 } }, ...site });
   }
   if (is('POST', '/api/auth/session')) {
     need(deps.verifyAccount, 501, 'no_accounts', 'Account sign-in is not set up on this server.');
     await limit('sign_in', 10, 60, ip);
-    const account = await deps.verifyAccount(str((await body(req)).token, 4096));
+    const b = await body(req);
+    const account = await deps.verifyAccount(str(b.token, 4096));
     need(account, 401, 'bad_token', 'The sign-in has expired. Please sign in again.');
-    const u = await enter(account);
+    // `agreed` carries the version the person ticked on the sign-up form or in the agreement window.
+    const u = await enter(account, b.agreed === terms);
     return json({ ok: true, role: u.role }, 200, await startSession(u.id));
   }
   if (is('POST', '/api/auth/dev-login')) {
     need(deps.devLogin, 404, 'not_found', 'Not found.');
-    const email = str((await body(req)).email, 200).toLowerCase();
+    const b = await body(req);
+    const email = str(b.email, 200).toLowerCase();
     need(/^[^@\s]+@[^@\s]+$/.test(email), 400, 'bad_email', 'That is not an e-mail address.');
     const known = await db.get<Row>(`select id from game_users where email = ?`, email);
-    const u = await enter({ id: known ? String(known.id) : 'dev-' + slug(email), email, name: email.split('@')[0] });
+    // Trial accounts count as agreed, so that development is not stopped by the window; `agreed: false` tries it out.
+    const u = await enter({ id: known ? String(known.id) : 'dev-' + slug(email), email, name: email.split('@')[0] }, b.agreed !== false);
     return json({ ok: true, role: u.role }, 200, await startSession(u.id));
+  }
+  if (is('POST', '/api/agree')) {
+    const u = signedIn();
+    need((await body(req)).version === terms, 409, 'terms_changed', 'The terms have changed. Please read them again.');
+    if (u.role !== 'admin') await agree(u.id);
+    return json({ ok: true });
   }
   if (is('POST', '/api/auth/logout')) {
     if (sessionToken) await db.run(`delete from game_sessions where token = ?`, sessionToken);

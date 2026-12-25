@@ -57,6 +57,8 @@ export function errorText(e: unknown, t: T): string {
     case 'bad_token': return t('api.theSignInHas');
     case 'bad_comment': return t('api.aCommentHas1');
     case 'slow_down': return t('api.tooManyRequestsPlease');
+    case 'agree_first': return t('legal.agreeFirst');
+    case 'terms_changed': return t('legal.changed');
     case 'no_friend_code': return t('api.nobodyHasThisFriend');
     case 'own_code': return t('api.thisIsYourOwn');
     case 'friends_full': return t('api.yourFriendsListIs');

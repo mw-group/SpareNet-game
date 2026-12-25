@@ -31,6 +31,14 @@ create table if not exists game_avatars (
   updated_at  text not null
 );
 
+-- Which version of the terms of use and the privacy policy an account agreed to, and when.
+create table if not exists game_agreed (
+  user_id     text not null references game_users(id),
+  version     text not null,
+  at          text not null,
+  primary key (user_id, version)
+);
+
 create table if not exists game_sessions (
   token       text primary key,
   user_id     text not null references game_users(id),
