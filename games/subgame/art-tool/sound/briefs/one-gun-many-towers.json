@@ -1,0 +1,196 @@
+{
+ "title": "One Gun, Many Towers",
+ "game": "A tower defence with one gun. The shot flies past towers that bend it, make it heavy, cold or hot, split it or send it back.",
+ "player": "Thinks in peace, then watches one shot after another run its way, every 1.1 seconds.",
+ "mood": "Cheerful, handmade, a little clattering, like a box of old toys.",
+ "music": [
+  {
+   "name": "home",
+   "seconds": 60,
+   "what": "Friendly and a little pompous, a village proud of its one cannon. Loops without a seam.",
+   "zh": "标题和地图：和气，有点神气，全村只有一门炮。首尾相接。"
+  },
+  {
+   "name": "field",
+   "seconds": 90,
+   "what": "Light and even, with a steady pulse of 1.1 seconds, leaves room for the sounds of the towers. Loops without a seam.",
+   "zh": "守图时：轻，匀，跟着 1.1 秒一炮的拍子，给塔的声音留地方。首尾相接。"
+  },
+  {
+   "name": "end",
+   "seconds": 40,
+   "what": "Evening, wide and content; something small flies a long way and comes home.",
+   "zh": "结尾：傍晚，宽阔，满足，一颗弹飞了很远回到家。"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A small dry click of tin.",
+   "zh": "按下"
+  },
+  {
+   "name": "move",
+   "seconds": 0.08,
+   "often": "often",
+   "what": "A very short soft tick.",
+   "zh": "移动"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "sometimes",
+   "what": "A dull closed tap: not here.",
+   "zh": "不行"
+  },
+  {
+   "name": "talk",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "A short murmur of a tin person.",
+   "zh": "说话"
+  },
+  {
+   "name": "put",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A tin foot is set down on a plate.",
+   "zh": "盖塔"
+  },
+  {
+   "name": "take",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "The same foot is lifted off.",
+   "zh": "拆塔"
+  },
+  {
+   "name": "turn",
+   "seconds": 0.15,
+   "often": "often",
+   "what": "One notch of a ratchet.",
+   "zh": "换方向"
+  },
+  {
+   "name": "go",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "A spring is wound up and let go.",
+   "zh": "放虫"
+  },
+  {
+   "name": "shot",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "A small toy cannon pops, soft, never tiring.",
+   "zh": "开炮"
+  },
+  {
+   "name": "t-bend",
+   "seconds": 0.2,
+   "often": "very often",
+   "what": "The ball glances off a mirror: short, bright, wooden.",
+   "zh": "弯塔"
+  },
+  {
+   "name": "t-heavy",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "The ball grows heavy: low and round.",
+   "zh": "重塔"
+  },
+  {
+   "name": "t-frost",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "The ball freezes: thin, clear.",
+   "zh": "冰塔"
+  },
+  {
+   "name": "t-fork",
+   "seconds": 0.25,
+   "often": "often",
+   "what": "One ball becomes two: two tones at once.",
+   "zh": "叉塔"
+  },
+  {
+   "name": "t-fire",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "The ball catches fire like a match.",
+   "zh": "火塔"
+  },
+  {
+   "name": "t-back",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "The ball swings round, as if played backwards.",
+   "zh": "回塔"
+  },
+  {
+   "name": "hit",
+   "seconds": 0.12,
+   "often": "very often",
+   "what": "A small knock on tin.",
+   "zh": "打中"
+  },
+  {
+   "name": "seed",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A beetle folds up into a seed, a soft pop.",
+   "zh": "变成种子"
+  },
+  {
+   "name": "through",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "A biscuit is bitten.",
+   "zh": "漏过去"
+  },
+  {
+   "name": "rock",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "The ball hits stone and is gone.",
+   "zh": "打到石头"
+  },
+  {
+   "name": "fine",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "A short nod: nobody got through.",
+   "zh": "一只没漏"
+  },
+  {
+   "name": "huh",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "A short surprised hum.",
+   "zh": "漏了"
+  },
+  {
+   "name": "mend",
+   "seconds": 0.6,
+   "often": "seldom",
+   "what": "Something fits into place in the gun.",
+   "zh": "修好"
+  },
+  {
+   "name": "won",
+   "seconds": 2,
+   "often": "seldom",
+   "what": "The field is held: short and proud.",
+   "zh": "守住"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.6,
+   "often": "seldom",
+   "what": "They are in the pantry: a smiling sigh.",
+   "zh": "没守住"
+  }
+ ]
+}

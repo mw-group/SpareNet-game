@@ -1,0 +1,176 @@
+{
+ "en": {
+  "goal": "One old gun shoots by itself, always the same way. Build towers that bend and change the shot, so that nobody walks through to the pantry.",
+  "steps": [
+   "The dashed line shows where every shot goes. Squares of road under it light up.",
+   "Pick a tower on the right, tap an empty square. Tap a bend again to lean it the other way.",
+   "Let them come. The gun shoots, the towers do the rest.",
+   "Between waves you get every coin back for what you take down.",
+   "Ten lives for a field. A big one costs three."
+  ],
+  "controls": [
+   {
+    "input": "Tap a square",
+    "does": "Build the chosen tower"
+   },
+   {
+    "input": "Tap a bend",
+    "does": "Lean it the other way"
+   },
+   {
+    "input": "Drag a tower",
+    "does": "Move it; off the field takes it away"
+   },
+   {
+    "input": "Hold a tower",
+    "does": "Take it away"
+   },
+   {
+    "input": "Arrow keys and Enter",
+    "does": "Choose a square, build"
+   },
+   {
+    "input": "1 to 6, or Tab",
+    "does": "Choose a tower"
+   },
+   {
+    "input": "X",
+    "does": "Take it away"
+   },
+   {
+    "input": "T",
+    "does": "Test shot"
+   },
+   {
+    "input": "Space",
+    "does": "Let them come; faster"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick and A build, X takes away, Y next tower, LB test, RB start"
+   }
+  ],
+  "tips": [
+   "Let the shot fly along the road, not across it.",
+   "What is left of the force after a hit flies on.",
+   "The second heavy tower helps half as much.",
+   "A bend works again when the shot comes from another side."
+  ]
+ },
+ "ja": {
+  "goal": "古い大砲は一門だけ、いつも同じ向きに、ひとりでに撃つ。塔で弾を曲げたり変えたりして、台所まで通さないようにする。",
+  "steps": [
+   "点線が、弾の通り道。下になった道のますが光る。",
+   "右で塔をえらんで、空いたますをタップ。曲がり塔はもう一度タップで逆向き。",
+   "「来い」で始まる。撃つのは大砲、あとは塔の仕事。",
+   "波のあいだは、外した塔のお金がぜんぶ戻る。",
+   "一枚の地図で命は十。大きいのは三つ減る。"
+  ],
+  "controls": [
+   {
+    "input": "ますをタップ",
+    "does": "えらんだ塔を建てる"
+   },
+   {
+    "input": "曲がり塔をタップ",
+    "does": "逆向きにする"
+   },
+   {
+    "input": "塔をドラッグ",
+    "does": "動かす。外へ出すと、しまう"
+   },
+   {
+    "input": "塔を長おし",
+    "does": "外す"
+   },
+   {
+    "input": "矢印キーと Enter",
+    "does": "ますをえらぶ、建てる"
+   },
+   {
+    "input": "1〜6 か Tab",
+    "does": "塔をえらぶ"
+   },
+   {
+    "input": "X",
+    "does": "外す"
+   },
+   {
+    "input": "T",
+    "does": "ためし撃ち"
+   },
+   {
+    "input": "スペース",
+    "does": "始める、速くする"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックと A で建てる、X 外す、Y つぎの塔、LB ためし、RB 開始"
+   }
+  ],
+  "tips": [
+   "道をよこぎるより、道にそって飛ばす。",
+   "当たってあまった力は、そのまま先へ飛ぶ。",
+   "重い塔は、二つめから半分しか効かない。",
+   "曲がり塔は、別の向きから来た弾をまた曲げる。"
+  ]
+ },
+ "zh": {
+  "goal": "一门老炮自己打，永远朝一个方向。盖塔让炮弹拐弯、变样，别让一只虫子走进厨房。",
+  "steps": [
+   "虚线是炮弹飞的路，压在底下的路会亮起来。",
+   "在右边选一种塔，点空格子盖上。弯塔再点一下换方向。",
+   "点“放他们来”。开炮的是炮，剩下的归塔。",
+   "两波之间，拆掉的塔一分不少全退。",
+   "一张图十条命，大个的漏一只少三条。"
+  ],
+  "controls": [
+   {
+    "input": "点一格",
+    "does": "盖选好的塔"
+   },
+   {
+    "input": "点弯塔",
+    "does": "换方向"
+   },
+   {
+    "input": "拖一座塔",
+    "does": "挪地方，拖到外面就是拆"
+   },
+   {
+    "input": "长按一座塔",
+    "does": "拆掉"
+   },
+   {
+    "input": "方向键加回车",
+    "does": "选格子、盖"
+   },
+   {
+    "input": "1 到 6，或 Tab",
+    "does": "选塔"
+   },
+   {
+    "input": "X",
+    "does": "拆"
+   },
+   {
+    "input": "T",
+    "does": "试一炮"
+   },
+   {
+    "input": "空格",
+    "does": "放虫，再按加速"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆加 A 盖，X 拆，Y 换塔，LB 试炮，RB 放虫"
+   }
+  ],
+  "tips": [
+   "让炮弹顺着路飞，不要横着穿过去。",
+   "打中以后剩下的力气，还会接着飞。",
+   "第二座重塔只顶半座。",
+   "炮弹从另一个方向来，弯塔会再拐它一次。"
+  ]
+ }
+}

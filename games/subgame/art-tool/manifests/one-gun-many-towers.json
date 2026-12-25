@@ -1,0 +1,862 @@
+{
+ "game": "one-gun-many-towers",
+ "style": "Old wind-up tin toys: printed enamel in mint, cream, tomato red, mustard and teal on pressed plates, seams, small rivets, a white gloss along upper edges, paint chipped off to grey metal here and there. Soft light from above. No writing.",
+ "items": [
+  {
+   "name": "gun",
+   "file": "assets/gun.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "An old brass toy cannon seen straight from above, red tin wheels, teal carriage, mouth to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "gun-c1",
+   "file": "assets/gun-c1.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "The same cannon as gun with a strawberry-pink barrel and cream seeds. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "gun",
+   "refUse": "same"
+  },
+  {
+   "name": "gun-c2",
+   "file": "assets/gun-c2.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "The same cannon as gun with a night-blue barrel and yellow stars. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "gun",
+   "refUse": "same"
+  },
+  {
+   "name": "gun-c3",
+   "file": "assets/gun-c3.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "The same cannon as gun with a yellow barrel and dark bee stripes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "gun",
+   "refUse": "same"
+  },
+  {
+   "name": "gun-c4",
+   "file": "assets/gun-c4.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "The same cannon as gun with a cream barrel and red and teal diamonds. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "gun",
+   "refUse": "same"
+  },
+  {
+   "name": "bend-1",
+   "file": "assets/bend-1.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "Seen from above: a round tin foot with a slanting mirror on it, leaning like a slash. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bend-2",
+   "file": "assets/bend-2.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "Seen from above: the same tin foot as bend-1 with the mirror leaning the other way. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "bend-1",
+   "refUse": "same"
+  },
+  {
+   "name": "heavy",
+   "file": "assets/heavy.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "Seen from above: a round rust-red tin foot with an iron weight and a plus sign. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "frost",
+   "file": "assets/frost.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "Seen from above: a round blue tin foot with a printed snowflake. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "fork",
+   "file": "assets/fork.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "Seen from above: a round green tin foot with an arrow that splits to the left and the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "fire",
+   "file": "assets/fire.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "Seen from above: a round red tin foot with a printed flame. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "back",
+   "file": "assets/back.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "Seen from above: a round plum tin foot with an arrow that turns back. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "w-1",
+   "file": "assets/w-1.png",
+   "size": [
+    152,
+    124
+   ],
+   "prompt": "Seen from above, walking to the right: a red wind-up tin beetle with four black dots, legs in one position. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "w-2",
+   "file": "assets/w-2.png",
+   "size": [
+    152,
+    124
+   ],
+   "prompt": "Seen from above, walking to the right: a red wind-up tin beetle with four black dots, the other step of the legs of w-1. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "w-1",
+   "refUse": "same"
+  },
+  {
+   "name": "f-1",
+   "file": "assets/f-1.png",
+   "size": [
+    152,
+    124
+   ],
+   "prompt": "Seen from above, walking to the right: a slim yellow wind-up tin beetle with black stripes, legs in one position. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-2",
+   "file": "assets/f-2.png",
+   "size": [
+    152,
+    124
+   ],
+   "prompt": "Seen from above, walking to the right: a slim yellow wind-up tin beetle with black stripes, the other step of the legs of f-1. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "f-1",
+   "refUse": "same"
+  },
+  {
+   "name": "s-1",
+   "file": "assets/s-1.png",
+   "size": [
+    152,
+    124
+   ],
+   "prompt": "Seen from above, walking to the right: a grey-blue wind-up tin beetle in ribbed armour, legs in one position. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "s-2",
+   "file": "assets/s-2.png",
+   "size": [
+    152,
+    124
+   ],
+   "prompt": "Seen from above, walking to the right: a grey-blue wind-up tin beetle in ribbed armour, the other step of the legs of s-1. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "s-1",
+   "refUse": "same"
+  },
+  {
+   "name": "b-1",
+   "file": "assets/b-1.png",
+   "size": [
+    220,
+    180
+   ],
+   "prompt": "Seen from above, walking to the right: a big plum wind-up tin beetle with mustard bands, legs in one position. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "b-2",
+   "file": "assets/b-2.png",
+   "size": [
+    220,
+    180
+   ],
+   "prompt": "Seen from above, walking to the right: a big plum wind-up tin beetle with mustard bands, the other step of the legs of b-1. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "b-1",
+   "refUse": "same"
+  },
+  {
+   "name": "l-1",
+   "file": "assets/l-1.png",
+   "size": [
+    220,
+    180
+   ],
+   "prompt": "Seen from above, walking to the right: the leader: a very big black tin beetle with gold stripes and a gold crown, legs in one position. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "l-2",
+   "file": "assets/l-2.png",
+   "size": [
+    220,
+    180
+   ],
+   "prompt": "Seen from above, walking to the right: the leader: a very big black tin beetle with gold stripes and a gold crown, the other step of the legs of l-1. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "l-1",
+   "refUse": "same"
+  },
+  {
+   "name": "key",
+   "file": "assets/key.png",
+   "size": [
+    68,
+    68
+   ],
+   "prompt": "A small tin wind-up key. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "seed",
+   "file": "assets/seed.png",
+   "size": [
+    68,
+    68
+   ],
+   "prompt": "A brown seed. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sprout",
+   "file": "assets/sprout.png",
+   "size": [
+    108,
+    108
+   ],
+   "prompt": "A small green sprout with two leaves. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "shot",
+   "file": "assets/shot.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A dark iron ball. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "shot-i",
+   "file": "assets/shot-i.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "The same iron ball as shot in pale blue frost with ice needles. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "shot",
+   "refUse": "part"
+  },
+  {
+   "name": "shot-f",
+   "file": "assets/shot-f.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "The same iron ball as shot, red, with an orange tail of flame to the left. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "shot",
+   "refUse": "part"
+  },
+  {
+   "name": "shot-b",
+   "file": "assets/shot-b.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "The same iron ball as shot, violet, with ice needles and a tail of flame. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "shot",
+   "refUse": "part"
+  },
+  {
+   "name": "puff",
+   "file": "assets/puff.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A small puff of cream smoke. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "spark",
+   "file": "assets/spark.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "A yellow star-shaped spark. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "dash",
+   "file": "assets/dash.png",
+   "size": [
+    156,
+    40
+   ],
+   "prompt": "Two short cream dashes in a row with a brown rim. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "dash-i",
+   "file": "assets/dash-i.png",
+   "size": [
+    156,
+    40
+   ],
+   "prompt": "Two short pale blue dashes in a row with a dark blue rim. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "dash",
+   "refUse": "part"
+  },
+  {
+   "name": "dash-f",
+   "file": "assets/dash-f.png",
+   "size": [
+    156,
+    40
+   ],
+   "prompt": "Two short orange dashes in a row with a dark red rim. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "dash",
+   "refUse": "part"
+  },
+  {
+   "name": "dash-b",
+   "file": "assets/dash-b.png",
+   "size": [
+    156,
+    40
+   ],
+   "prompt": "Two short violet dashes in a row with a dark violet rim. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "dash",
+   "refUse": "part"
+  },
+  {
+   "name": "lit",
+   "file": "assets/lit.png",
+   "size": [
+    156,
+    156
+   ],
+   "prompt": "A soft orange square with round corners, half transparent. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "here",
+   "file": "assets/here.png",
+   "size": [
+    172,
+    172
+   ],
+   "prompt": "A square frame with round corners, yellow with a dark rim. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bars",
+   "file": "assets/bars.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Pause sign: two cream bars. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "left",
+   "file": "assets/left.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A cream arrow head to the left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A mustard padlock. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A mustard tin coin with a star. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "life",
+   "file": "assets/life.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A jar of biscuits with a brown lid. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "screw",
+   "file": "assets/screw.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A steel screw. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "badge",
+   "file": "assets/badge.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A mustard rosette with a teal tick. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "nobadge",
+   "file": "assets/nobadge.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "The empty grey shape of badge. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "badge",
+   "refUse": "part"
+  },
+  {
+   "name": "fast",
+   "file": "assets/fast.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Two cream triangles to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "test",
+   "file": "assets/test.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A dark ball with a cream line that turns twice and ends in an arrow head. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "go",
+   "file": "assets/go.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A cream triangle to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "broom",
+   "file": "assets/broom.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A small broom. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "away",
+   "file": "assets/away.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A cream cross. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A teal tick. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wrench",
+   "file": "assets/wrench.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A steel spanner. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A cream hand with a pointing finger, upward. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "road",
+   "file": "assets/road.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A piece of cream road with two turns. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cannon",
+   "file": "assets/cannon.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A small toy cannon from the side. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hob",
+   "file": "assets/hob.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Tin figure from the waist up: an old man with a white moustache, red cap and teal jacket. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mina",
+   "file": "assets/mina.png",
+   "size": [
+    440,
+    520
+   ],
+   "prompt": "Tin figure from the waist up: a girl with two brown buns, teal hair band, mustard shirt and red braces. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "field-1",
+   "file": "assets/field-1.png",
+   "size": [
+    936,
+    624
+   ],
+   "prompt": "A printed tin plate from above, twelve squares by eight, enamel colour of group 1 (mint, sky blue, terracotta, lilac), seams and rivets, chipped rim, a cream road exactly as in the drawing of field 1 in rules.ts.",
+   "transparent": false
+  },
+  {
+   "name": "field-2",
+   "file": "assets/field-2.png",
+   "size": [
+    936,
+    624
+   ],
+   "prompt": "A printed tin plate from above, twelve squares by eight, enamel colour of group 1 (mint, sky blue, terracotta, lilac), seams and rivets, chipped rim, a cream road exactly as in the drawing of field 2 in rules.ts.",
+   "transparent": false
+  },
+  {
+   "name": "field-3",
+   "file": "assets/field-3.png",
+   "size": [
+    936,
+    624
+   ],
+   "prompt": "A printed tin plate from above, twelve squares by eight, enamel colour of group 1 (mint, sky blue, terracotta, lilac), seams and rivets, chipped rim, a cream road exactly as in the drawing of field 3 in rules.ts.",
+   "transparent": false
+  },
+  {
+   "name": "field-4",
+   "file": "assets/field-4.png",
+   "size": [
+    936,
+    624
+   ],
+   "prompt": "A printed tin plate from above, twelve squares by eight, enamel colour of group 1 (mint, sky blue, terracotta, lilac), seams and rivets, chipped rim, a cream road exactly as in the drawing of field 4 in rules.ts.",
+   "transparent": false
+  },
+  {
+   "name": "field-5",
+   "file": "assets/field-5.png",
+   "size": [
+    936,
+    624
+   ],
+   "prompt": "A printed tin plate from above, twelve squares by eight, enamel colour of group 1 (mint, sky blue, terracotta, lilac), seams and rivets, chipped rim, a cream road exactly as in the drawing of field 5 in rules.ts.",
+   "transparent": false
+  },
+  {
+   "name": "field-6",
+   "file": "assets/field-6.png",
+   "size": [
+    936,
+    624
+   ],
+   "prompt": "A printed tin plate from above, twelve squares by eight, enamel colour of group 2 (mint, sky blue, terracotta, lilac), seams and rivets, chipped rim, a cream road exactly as in the drawing of field 6 in rules.ts.",
+   "transparent": false
+  },
+  {
+   "name": "field-7",
+   "file": "assets/field-7.png",
+   "size": [
+    936,
+    624
+   ],
+   "prompt": "A printed tin plate from above, twelve squares by eight, enamel colour of group 2 (mint, sky blue, terracotta, lilac), seams and rivets, chipped rim, a cream road exactly as in the drawing of field 7 in rules.ts.",
+   "transparent": false
+  },
+  {
+   "name": "field-8",
+   "file": "assets/field-8.png",
+   "size": [
+    936,
+    624
+   ],
+   "prompt": "A printed tin plate from above, twelve squares by eight, enamel colour of group 2 (mint, sky blue, terracotta, lilac), seams and rivets, chipped rim, a cream road exactly as in the drawing of field 8 in rules.ts.",
+   "transparent": false
+  },
+  {
+   "name": "field-9",
+   "file": "assets/field-9.png",
+   "size": [
+    936,
+    624
+   ],
+   "prompt": "A printed tin plate from above, twelve squares by eight, enamel colour of group 2 (mint, sky blue, terracotta, lilac), seams and rivets, chipped rim, a cream road exactly as in the drawing of field 9 in rules.ts.",
+   "transparent": false
+  },
+  {
+   "name": "field-10",
+   "file": "assets/field-10.png",
+   "size": [
+    936,
+    624
+   ],
+   "prompt": "A printed tin plate from above, twelve squares by eight, enamel colour of group 2 (mint, sky blue, terracotta, lilac), seams and rivets, chipped rim, a cream road exactly as in the drawing of field 10 in rules.ts.",
+   "transparent": false
+  },
+  {
+   "name": "field-11",
+   "file": "assets/field-11.png",
+   "size": [
+    936,
+    624
+   ],
+   "prompt": "A printed tin plate from above, twelve squares by eight, enamel colour of group 3 (mint, sky blue, terracotta, lilac), seams and rivets, chipped rim, a cream road exactly as in the drawing of field 11 in rules.ts.",
+   "transparent": false
+  },
+  {
+   "name": "field-12",
+   "file": "assets/field-12.png",
+   "size": [
+    936,
+    624
+   ],
+   "prompt": "A printed tin plate from above, twelve squares by eight, enamel colour of group 3 (mint, sky blue, terracotta, lilac), seams and rivets, chipped rim, a cream road exactly as in the drawing of field 12 in rules.ts.",
+   "transparent": false
+  },
+  {
+   "name": "field-13",
+   "file": "assets/field-13.png",
+   "size": [
+    936,
+    624
+   ],
+   "prompt": "A printed tin plate from above, twelve squares by eight, enamel colour of group 3 (mint, sky blue, terracotta, lilac), seams and rivets, chipped rim, a cream road exactly as in the drawing of field 13 in rules.ts.",
+   "transparent": false
+  },
+  {
+   "name": "field-14",
+   "file": "assets/field-14.png",
+   "size": [
+    936,
+    624
+   ],
+   "prompt": "A printed tin plate from above, twelve squares by eight, enamel colour of group 3 (mint, sky blue, terracotta, lilac), seams and rivets, chipped rim, a cream road exactly as in the drawing of field 14 in rules.ts.",
+   "transparent": false
+  },
+  {
+   "name": "field-15",
+   "file": "assets/field-15.png",
+   "size": [
+    936,
+    624
+   ],
+   "prompt": "A printed tin plate from above, twelve squares by eight, enamel colour of group 3 (mint, sky blue, terracotta, lilac), seams and rivets, chipped rim, a cream road exactly as in the drawing of field 15 in rules.ts.",
+   "transparent": false
+  },
+  {
+   "name": "field-16",
+   "file": "assets/field-16.png",
+   "size": [
+    936,
+    624
+   ],
+   "prompt": "A printed tin plate from above, twelve squares by eight, enamel colour of group 4 (mint, sky blue, terracotta, lilac), seams and rivets, chipped rim, a cream road exactly as in the drawing of field 16 in rules.ts.",
+   "transparent": false
+  },
+  {
+   "name": "field-17",
+   "file": "assets/field-17.png",
+   "size": [
+    936,
+    624
+   ],
+   "prompt": "A printed tin plate from above, twelve squares by eight, enamel colour of group 4 (mint, sky blue, terracotta, lilac), seams and rivets, chipped rim, a cream road exactly as in the drawing of field 17 in rules.ts.",
+   "transparent": false
+  },
+  {
+   "name": "field-18",
+   "file": "assets/field-18.png",
+   "size": [
+    936,
+    624
+   ],
+   "prompt": "A printed tin plate from above, twelve squares by eight, enamel colour of group 4 (mint, sky blue, terracotta, lilac), seams and rivets, chipped rim, a cream road exactly as in the drawing of field 18 in rules.ts.",
+   "transparent": false
+  },
+  {
+   "name": "field-19",
+   "file": "assets/field-19.png",
+   "size": [
+    936,
+    624
+   ],
+   "prompt": "A printed tin plate from above, twelve squares by eight, enamel colour of group 4 (mint, sky blue, terracotta, lilac), seams and rivets, chipped rim, a cream road exactly as in the drawing of field 19 in rules.ts.",
+   "transparent": false
+  },
+  {
+   "name": "field-20",
+   "file": "assets/field-20.png",
+   "size": [
+    936,
+    624
+   ],
+   "prompt": "A printed tin plate from above, twelve squares by eight, enamel colour of group 4 (mint, sky blue, terracotta, lilac), seams and rivets, chipped rim, a cream road exactly as in the drawing of field 20 in rules.ts.",
+   "transparent": false
+  },
+  {
+   "name": "wall",
+   "file": "assets/wall.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "Sheet of teal tin with broad stripes, a darker rim with mustard rivets above and below.",
+   "transparent": false
+  },
+  {
+   "name": "shop",
+   "file": "assets/shop.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "The same sheet of tin as wall in rust red.",
+   "transparent": false,
+   "ref": "wall",
+   "refUse": "part"
+  },
+  {
+   "name": "front",
+   "file": "assets/front.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "Tin landscape at sunrise: a brass toy cannon with a red wheel on a road, mint hills, four tin houses, four mirrors on red posts, the dotted line of one shot running round over the village and back. Free room at the upper left.",
+   "transparent": false
+  },
+  {
+   "name": "ring",
+   "file": "assets/ring.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "Tin landscape at dusk with stars: nine tin houses in a row with lit windows on a hill, a wide mint meadow in front.",
+   "transparent": false
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "Tin landscape at sunrise: a brass toy cannon with a red wheel, mint hills, tin houses, mirrors on red posts and the dotted line of one shot running all over the village. No writing."
+  }
+ ]
+}
