@@ -1,0 +1,104 @@
+{
+ "title": "The Coat That Stayed",
+ "zh": "一件外套八十年",
+ "game": "One garment is altered for eight owners over eighty years; every cut stays.",
+ "player": "Someone who likes quiet thinking and family stories.",
+ "mood": "A room where one works with the hands: cloth, chalk, old wood, the seasons outside. Near and warm, a little wistful, never sad.",
+ "music": [
+  {
+   "name": "work",
+   "seconds": 90,
+   "what": "While working and thinking, for hours: steady hands, afternoon light, nobody in a hurry.",
+   "zh": "做活"
+  },
+  {
+   "name": "album",
+   "seconds": 80,
+   "what": "Turning the pages of a family album: tender, looking back, at the end lighter than at the start.",
+   "zh": "翻相册"
+  }
+ ],
+ "loops": [],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "often",
+   "what": "A finger on thick paper.",
+   "count": 2,
+   "zh": "点"
+  },
+  {
+   "name": "cut",
+   "seconds": 0.5,
+   "often": "very often",
+   "what": "Large scissors go through heavy cloth, one slow bite: this cannot be taken back.",
+   "count": 4,
+   "zh": "裁布"
+  },
+  {
+   "name": "sew",
+   "seconds": 0.7,
+   "often": "very often",
+   "what": "A few stitches of an old sewing machine, calming.",
+   "count": 4,
+   "zh": "缝"
+  },
+  {
+   "name": "dye",
+   "seconds": 0.8,
+   "often": "now and then",
+   "what": "Heavy cloth sinks into a tub of dye.",
+   "count": 2,
+   "zh": "染"
+  },
+  {
+   "name": "rip",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "A seam is opened, thread by thread.",
+   "count": 3,
+   "zh": "拆"
+  },
+  {
+   "name": "snip",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "Small scissors cut one thread, clear and final.",
+   "count": 2,
+   "zh": "剪线头"
+  },
+  {
+   "name": "page",
+   "seconds": 0.35,
+   "often": "very often",
+   "what": "A thick album page turns.",
+   "count": 4,
+   "zh": "翻页"
+  },
+  {
+   "name": "spool",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A wooden spool is put on the table.",
+   "count": 3,
+   "zh": "线轴"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "now and then",
+   "what": "A short dull no, not unkind.",
+   "count": 2,
+   "zh": "不行"
+  },
+  {
+   "name": "done",
+   "seconds": 0.9,
+   "often": "seldom",
+   "what": "The album is closed, satisfied.",
+   "count": 1,
+   "zh": "合上"
+  }
+ ]
+}

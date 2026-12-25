@@ -1,0 +1,164 @@
+{
+  "en": {
+    "goal": "One garment is handed on through eight owners and eighty years. For each of them you may do three pieces of work. What you cut off stays in your box, and sewing it back on costs more than you got.",
+    "steps": [
+      "Read the card on the right: the green marks are what this owner wishes for.",
+      "Tap a tool, or pull the hem or a cuff. Three pieces of work for each owner, and all of them can be undone until the thread is cut.",
+      "Look at the cards below: they show what the next two owners will need.",
+      "Snip the thread. The photograph shows the garment exactly as you made it.",
+      "In the album you can go back to any year. The later work is done again by itself until somebody is no longer content."
+    ],
+    "controls": [
+      {
+        "input": "Tap a tool",
+        "does": "Do this work"
+      },
+      {
+        "input": "Pull the hem or a cuff",
+        "does": "Cut or lengthen"
+      },
+      {
+        "input": "Tap a photograph",
+        "does": "See it large, go back to that year"
+      },
+      {
+        "input": "Arrow keys, Space",
+        "does": "Choose, do it"
+      },
+      {
+        "input": "Z",
+        "does": "Undo"
+      },
+      {
+        "input": "Enter",
+        "does": "Snip the thread"
+      },
+      {
+        "input": "B or Tab",
+        "does": "Album"
+      },
+      {
+        "input": "Escape",
+        "does": "Menu"
+      },
+      {
+        "input": "Gamepad: stick, A, Start",
+        "does": "Choose, do it, menu"
+      }
+    ],
+    "tips": [
+      "Dye only ever gets darker. If somebody later wants it pale, wait.",
+      "A hem costs three pieces of cloth, a cuff or a lining two.",
+      "If it does not fit, the photograph is taken all the same.",
+      "If all eight fit in one go, there is a letter in the seam."
+    ]
+  },
+  "ja": {
+    "goal": "一着の服を、八人が八十年着ついでいきます。一人につき、手を入れられるのは三回まで。切った布は箱に残りますが、ぬいもどすには、切った時より多くの布がいります。",
+    "steps": [
+      "右の札を見ます。緑のしるしが、この人の望みです。",
+      "道具にふれるか、すそやそで口を引っぱります。一人三回まで。糸を切るまでは、何度でももどせます。",
+      "下の札には、つぎの二人の望みが出ています。",
+      "糸を切ると、写真がとられます。服は、直したとおりに写ります。",
+      "アルバムから、どの年にももどれます。その後の仕事は自動でやり直され、合わない人のところで止まります。"
+    ],
+    "controls": [
+      {
+        "input": "道具にふれる",
+        "does": "その仕事をする"
+      },
+      {
+        "input": "すそ、そで口を引っぱる",
+        "does": "切る、つぐ"
+      },
+      {
+        "input": "写真にふれる",
+        "does": "大きく見る、その年にもどる"
+      },
+      {
+        "input": "矢印キーとスペース",
+        "does": "えらぶ、仕事をする"
+      },
+      {
+        "input": "Z",
+        "does": "もどす"
+      },
+      {
+        "input": "Enter",
+        "does": "糸を切る"
+      },
+      {
+        "input": "B か Tab",
+        "does": "アルバム"
+      },
+      {
+        "input": "Escape",
+        "does": "メニュー"
+      },
+      {
+        "input": "ゲームパッド：スティック、A、Start",
+        "does": "えらぶ、仕事をする、メニュー"
+      }
+    ],
+    "tips": [
+      "染めると、こくなるだけ。うすい色の人が後にいるなら、がまん。",
+      "すそをつぐには布が三枚、そで口と裏地は二枚。",
+      "合わなくても、写真はちゃんととれます。",
+      "一度に八人ともぴったりなら、ぬい目から手紙が出てきます。"
+    ]
+  },
+  "zh": {
+    "goal": "一件衣服传给八个人，前后八十年。每个人最多动三次手。剪下来的布会留在盒子里，可是缝回去要的布，比剪下来的多。",
+    "steps": [
+      "看右边的卡片，绿色的格子就是这位主人想要的。",
+      "点一样工具，或者直接拉下摆、拉袖口。每人三次，剪断线头以前都能拆掉重来。",
+      "下面两张卡写着后面两位要什么。",
+      "剪断线头就拍照。照片里的衣服，就是你改成的样子。",
+      "在相册里可以回到任何一年。后面的活会照原样自动接着做，做到有人不合身就停下。"
+    ],
+    "controls": [
+      {
+        "input": "点一样工具",
+        "does": "动手"
+      },
+      {
+        "input": "拉下摆或袖口",
+        "does": "裁短、接长"
+      },
+      {
+        "input": "点一张照片",
+        "does": "放大，回到那一年"
+      },
+      {
+        "input": "方向键和空格",
+        "does": "选，动手"
+      },
+      {
+        "input": "Z",
+        "does": "拆掉重来"
+      },
+      {
+        "input": "Enter",
+        "does": "剪断线头"
+      },
+      {
+        "input": "B 或 Tab",
+        "does": "相册"
+      },
+      {
+        "input": "Escape",
+        "does": "菜单"
+      },
+      {
+        "input": "手柄：摇杆、A、Start",
+        "does": "选、动手、菜单"
+      }
+    ],
+    "tips": [
+      "颜色只会越染越深。后面有人要浅色，就先忍住。",
+      "接下摆要三块布，接袖口和拼里子各要两块。",
+      "不合身也照样拍照。",
+      "一口气八个人都合身，缝里会掉出一封信。"
+    ]
+  }
+}

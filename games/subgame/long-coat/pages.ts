@@ -1,0 +1,78 @@
+// All pages around the workshop: title, the rail with the garments, the album, the haberdashery, a family of one's own.
+import type { Ctx, UIInput } from '../../../engine/api/core';
+import { BUTTONS, clear, coat, CREAM, INK, MOTIFS, RED, SW, THREADS } from './art';
+import { Sheet, Stage } from './kit';
+import { caption, photo } from './play';
+import { fresh as newCloth, regret } from './rules';
+import { hear } from './sounds';
+import { coatAt, dressed, finished, fresh, HOME, keep, kept, offAt, owners, purse, who, type Kept, type Run } from './store';
+import { GARMENT, LETTER, REGRET, say, W } from './words';
+
+const maker = (ctx: Ctx, track = 'album'): { s: Stage; L: number; k: Kept; t: (key: string, ...v: (string | number)[]) => string } => { const s = new Stage(ctx), L = s.lang; ctx.platform.mayLeave(true); ctx.audio.music(track, { volume: 0.45, fade: 1 }); return { s: s, L: L, k: kept(ctx), t: (key, ...v) => say(W[key], L, ...v) }; };
+const head = (s: Stage, k: Kept, title: string, back: () => void, coins = true): void => { s.button(-312, 588, 76, 76, '', 5, 'back', back, { icon: 'back', back: true }); s.plate('chip', coins ? -20 : 20, 588, coins ? 420 : 500, 66, 4); s.print(coins ? -20 : 20, 588, title, 40, INK, 5, coins ? 400 : 480); if (coins) { s.plate('chip', 276, 588, 146, 66, 4); s.pic('spool', 236, 588, 5, 0.78); s.print(298, 588, String(purse(k)), 36, INK, 5, 74); } };
+
+export function titleScene(ctx: Ctx): void {
+  const { s, L, k, t } = maker(ctx); clear(ctx, 'title'); s.pic('title', 0, 0, 0); t('title').split('\n').forEach((x, i) => s.print(0, 510 - i * [112, 124, 130][L], x, [92, 104, 118][L], INK, 6, 690, CREAM)); s.plate('chip', 0, 282, 600, 56, 5); s.text(0, 282, t('intro'), 28, INK, 6, { width: 580, max: 1 });
+  // The coat on the stand grows older while one looks at it.
+  const run: Run = { ways: [[7], [5, 5], [0, 5], [5, 1], [0], [2], [2, 3], [3]], trims: Array.from({ length: 8 }, (_v, i) => [[-1, -1, -1], [0, -1, -1], [-1, -1, -1], [3, -1, -1], [-1, 1, -1], [8, -1, 1], [-1, -1, -1], [1, -1, -1]][i] as [number, number, number]) };
+  let at = 0, c = 0, a = s.pic(coatAt(k, 0, run, 0), 0, -70, 3, 1.5); s.plate('chip', 0, -388, 150, 52, 5); let text = s.text(0, -388, '1931', 32, INK, 6).actor;
+  ctx.world.spawn({ x: 0, y: 0, update: (_q, dt) => { c += dt; const n = Math.floor(c / 2.2) % 8; if (n === at) return; at = n; const b = s.pic(coatAt(k, 0, run, n), 0, -70, 3, 1.5), old = a; a = b; b.alpha = 0; void s.run(0.5, (q) => { if (b.alive) b.alpha = q; if (old.alive) old.alpha = 1 - q; if (q === 1) old.kill(); }); text.kill(); text = s.text(0, -388, String(owners(k, 0)[n].year), 32, INK, 6).actor; } });
+  s.button(0, -528, 480, 112, t('start'), 6, 'start', () => (Object.keys(k.books).length ? ctx.goto('shelf') : ctx.goto('desk')), { look: 'primary', size: 44, first: true });
+}
+
+/** Six garments on a rail, each as it looks now. */
+export function shelfScene(ctx: Ctx): void {
+  const { s, L, k, t } = maker(ctx); clear(ctx, 'desk'); s.pic('desk', 0, 0, 0); head(s, k, t('shelf'), () => ctx.goto('title')); const open = (g: number): boolean => g === 0 || finished(k, g - 1), target = [0, 1, 2, 3, 4, 5].find((g) => open(g) && !finished(k, g)), all = finished(k, 5);
+  let said = s.text(0, -396, t('safe'), 27, INK, 6, { width: 680, max: 1 }).actor; const speak = (x: string): void => { said.kill(); said = s.text(0, -396, x, 27, INK, 6, { width: 680, max: 1 }).actor; }; s.plate('chip', 0, -396, 706, 54, 5);
+  let g = 0; const one = (): void => {
+    if (g > 5) return; const i = g++, x = ((i % 3) - 1) * 238, y = 330 - Math.floor(i / 3) * 424, can = open(i), b = k.books[i], here = k.now?.g === i, f = s.plate(here || (i === target && !k.now) ? 'now' : can ? 'card' : 'off', x, y, 228, 412, 4); s.pic('hanger', x, y + 172, 5, 0.8);
+    const a = s.pic(b ? coatAt(k, i, b, 7) : here ? coatAt(k, i, k.now!, k.now!.gen) : coat(i, newCloth()), x, y - 2, 5.2, 0.72); if (!can) { a.alpha = 0.25; s.pic('lock', x, y + 20, 6, 1.2); } s.print(x, y - 150, GARMENT[i][L], 29, INK, 6, 212); if (b) { s.print(x + 14, y - 184, `${b.got.filter((v) => v === 4).length} / 8`, 26, RED, 6, 100); s.pic(b.full ? 'letter' : 'spool', x - 44, y - 183, 6, 0.46); }
+    s.press([f], 228, 412, (can ? 'coat-' : 'shut-') + i, () => { if (!can) { hear(ctx, 'nope', { volume: 0.4 }); speak(t('locked', GARMENT[i - 1][L])); return; } if (here) ctx.goto('desk'); else if (b) ctx.goto('album', { g: i }); else { k.now = fresh(i); keep(ctx, k); ctx.platform.event('level_start', { level: i + 1 }); ctx.goto('desk'); } }, { first: here || i === target });
+  };
+  one(); one(); ctx.world.spawn({ x: 0, y: 0, update: () => one() });
+  const list: [string, string, () => void][] = [['shop', 'shop', () => ctx.goto('shop')], ...(k.now ? [['on', 'needle', () => ctx.goto('desk')]] as [string, string, () => void][] : []), ...(all ? [['own', 'house', () => (k.now?.g === HOME ? ctx.goto('desk') : ctx.goto('home'))]] as [string, string, () => void][] : [])], w = list.length > 2 ? 232 : 340; list.forEach(([key, icon, go], i) => s.button((i - (list.length - 1) / 2) * (w + 6), -516, w, 104, t(key), 5, key, go, { icon: icon, size: 30, look: key === 'on' ? 'primary' : key === 'shop' ? 'gold' : undefined }));
+}
+
+/** Eight photographs. At the end of a garment they turn one after another first. */
+export function albumScene(ctx: Ctx, data?: unknown): void {
+  const { s, L, k, t } = maker(ctx), { g, end, run } = (data as { g: number; end?: boolean; run?: Run } | undefined) ?? { g: 0 }, open = k.now?.g === g ? k.now : null, book = k.books[g], r: Run | null = run ?? open ?? book ?? null, many = run ? 8 : open ? open.done : book ? 8 : 0; clear(ctx, 'desk'); s.pic('desk', 0, 0, 0);
+  const name = g < HOME ? GARMENT[g][L] : t('own'), fits = r ? Array.from({ length: many }, (_v, i) => i).filter((i) => !offAt(k, g, r, i).length).length : 0;
+  const grid = (): void => {
+    head(s, k, name, () => ctx.goto(open && !run ? 'desk' : 'shelf')); s.plate('chip', 0, 500, 560, 60, 4); s.print(0, 500, fits === 8 ? t('all') : t('fits', fits), 36, fits === 8 ? RED : INK, 5, 540);
+    let n = 0; const one = (): void => { if (n > 7) return; const i = n++, x = ((i % 4) - 1.5) * 176, y = 330 - Math.floor(i / 4) * 280, f = s.plate(i < many ? 'photo' : 'off', x, y, 170, 270, 4); if (!r || i >= many) { s.print(x, y, String(owners(k, g)[i].year), 30, '#a0947c', 5, 140); return; } photo(s, k, g, r, i, x, y + 34, 158 / SW, 5); const w = who(k, g, i, L); s.print(x, y - 52, String(w.year), 28, INK, 6, 140); s.print(x, y - 84, w.name, 26, INK, 6, 158); const off = offAt(k, g, r, i).length; for (let q = 0; q < 4; q++) s.pic(q < (off ? (off > 1 ? 1 : 2) : 4) ? 'spool' : 'spoolOff', x + (q - 1.5) * 26, y - 115, 6, 0.36); s.press([f], 170, 270, 'photo-' + i, () => large(i), { first: !i && !end }); };
+    one(); ctx.world.spawn({ x: 0, y: 0, update: () => one() });
+    const full = book?.full && many === 8, wrong = many === 8 && r && fits < 8 && (book?.runs ?? 0) >= 3 ? regret(owners(k, g), r.ways) : -1; s.plate('chip', 0, -170, 706, 84, 4); s.text(0, -170, wrong >= 0 ? say(REGRET, L, owners(k, g)[wrong].year, who(k, g, wrong, L).name) : many === 8 ? t(fits === 8 ? 'end' : 'again') : t('safe'), 29, INK, 5, { width: 680, max: 2 });
+    if (many === 8) { const go = g < 5 && !finished(k, g + 1); s.button(0, -290, 460, 104, go ? t('onward') : t('shelf'), 5, 'onward', () => { if (!go) { ctx.goto('shelf'); return; } k.now = fresh(g + 1); keep(ctx, k); ctx.platform.event('level_start', { level: g + 2 }); ctx.goto('desk'); }, { look: 'primary', size: 40, first: !!end }); }
+    const row: [string, string, () => void][] = [...(full && g < HOME ? [['letter', 'letter', letter]] as [string, string, () => void][] : []), ...(many === 8 ? [['keep', 'keep', () => { hear(ctx, 'page', { volume: 0.5 }); void ctx.platform.photo({ rect: { x: -358, y: 44, width: 716, height: 492 }, name: 'long-coat-' + g }).catch(() => false); }]] as [string, string, () => void][] : []), ['shop', 'shop', () => ctx.goto('shop')]], w = row.length > 2 ? 232 : 340; row.forEach(([key, icon, go], i) => s.button((i - (row.length - 1) / 2) * (w + 6), -420, w, 96, t(key), 5, key, go, { icon: icon, size: 29, look: key === 'letter' ? 'gold' : undefined }));
+  };
+  const letter = (): void => { s.open((close) => { const L0 = 40; s.plate('veil', 0, 0, 980, 1700, L0); s.plate('card', 0, 60, 640, 620, L0 + 1); s.pic('letter', 0, 300, L0 + 2, 1.5); s.text(0, 40, LETTER[g][L], 36, INK, L0 + 2, { width: 560, max: 10 }); hear(ctx, 'page', { volume: 0.6 }); s.button(0, -340, 340, 96, t('close'), L0 + 2, 'close', close, { look: 'primary', first: true, back: true, size: 38 }); }); };
+  const large = (i: number): void => { if (!r) return; s.open((close) => { const L0 = 40, w = who(k, g, i, L); s.plate('veil', 0, 0, 980, 1700, L0); s.plate('photo', 0, 162, 676, 740, L0 + 1); photo(s, k, g, r, i, 0, 300, 640 / SW, L0 + 2); s.print(0, 34, t('year', w.year, w.name), 44, INK, L0 + 3, 600); s.text(0, -46, caption(k, g, r, i, L), 30, INK, L0 + 3, { width: 600, max: 2 }); s.text(0, -128, w.hi, 26, '#7d7163', L0 + 3, { width: 620, max: 2 }); hear(ctx, 'page', { volume: 0.6 });
+    s.button(0, -300, 460, 104, t('back'), L0 + 3, 'rewind', () => { k.now = { g: g, gen: i, done: many, ways: r.ways.map((q) => q.slice()), trims: r.trims.map((q) => q.slice() as [number, number, number]) }; keep(ctx, k); ctx.goto('desk'); }, { look: 'primary', size: 38, icon: 'undo' }); s.button(0, -420, 300, 88, t('close'), L0 + 3, 'close', close, { back: true, first: true, size: 34 }); }); };
+  if (!end || !r) { grid(); return; }
+  // All eight, one after another: the same garment gets shorter, darker, and more and more its own.
+  let part = new Sheet(), i = -1; const outer = s.sheet; s.plate('chip', 0, 588, 520, 66, 4); s.print(0, 588, name, 40, INK, 5, 500); const base = outer.actors.slice(-2), next = (): void => { part.kill(); if (++i > 7) { base.forEach((a) => a.kill()); s.sheet = outer; grid(); hear(ctx, 'done', { volume: 0.7 }); return; } part = new Sheet(); s.sheet = part; const w = who(k, g, i, L); s.plate('photo', 0, 60, 700, 860, 4); s.print(0, 420, String(w.year), 60, INK, 6, 400); dressed(s, k, g, r, i, 0, 60, 1.45, 5, w.year, 0); s.print(0, -326, w.name, 40, INK, 6, 500); hear(ctx, 'page', { volume: 0.55, rate: 0.94 + i * 0.02 }); void s.run(1.15, () => { /* open */ }).then(() => { if (!part.gone) next(); }); }; next();
+}
+
+/** Tools and trimmings for spools. */
+export function shopScene(ctx: Ctx): void {
+  const { s, L, k, t } = maker(ctx); clear(ctx, 'desk'); s.pic('desk', 0, 0, 0); head(s, k, t('shop'), () => ctx.goto('shelf')); type Ware = { kind: 'paper' | 'folder' | 'motifs' | 'buttons' | 'threads'; id: number; price: number }; const has = (w: Ware): boolean => (w.kind === 'paper' ? k.paper : w.kind === 'folder' ? k.folder : k[w.kind].includes(w.id)), sign = (w: Ware): string => (w.kind === 'paper' || w.kind === 'folder' ? w.kind : w.kind.slice(0, -1) + w.id);
+  let at: Ware = k.paper ? { kind: 'folder', id: 0, price: 20 } : { kind: 'paper', id: 0, price: 14 }, part = new Sheet(); const outer = s.sheet; void L;
+  const show = (): void => {
+    const f0 = s.where(); part.kill(); part = new Sheet(); s.sheet = part; const cell = (w: Ware, x: number, y: number, cw: number, ch: number): void => { const own = has(w), sel = w.kind === at.kind && w.id === at.id, f = s.plate(sel ? 'now' : own ? 'good' : 'card', x, y, cw - 6, ch - 6, 5); s.pic(sign(w), x, y, 6, 0.92); if (own) s.pic('tick', x + cw / 2 - 18, y - ch / 2 + 18, 7, 0.4); s.press([f], cw - 6, ch - 6, sign(w), () => { at = w; hear(ctx, 'tap', { volume: 0.4 }); show(); }, { quiet: true, first: sel }); };
+    s.plate('chip', 0, 508, 706, 50, 4); s.text(0, 508, t('stays'), 26, INK, 5, { width: 680, max: 1 }); cell({ kind: 'paper', id: 0, price: 14 }, -88, 424, 172, 100); cell({ kind: 'folder', id: 0, price: 20 }, 88, 424, 172, 100);
+    for (let i = 0; i < MOTIFS; i++) cell({ kind: 'motifs', id: i, price: 6 }, ((i % 8) - 3.5) * 88, 320 - Math.floor(i / 8) * 88, 88, 88); BUTTONS.forEach((_b, i) => cell({ kind: 'buttons', id: i, price: 4 }, ((i % 5) - 2) * 88, 46 - Math.floor(i / 5) * 88, 88, 88)); THREADS.forEach((_b, i) => cell({ kind: 'threads', id: i, price: 3 }, (i - 3.5) * 88, -140, 88, 88));
+    const own = has(at), lack = at.price - purse(k); s.plate('card', 0, -300, 706, 200, 5); s.pic(sign(at), -272, -290, 6, 1.5); s.print(60, -238, t(at.kind), 38, INK, 6, 480); s.text(60, -290, at.kind === 'paper' ? t('paperText') : at.kind === 'folder' ? t('folderText') : t('trims'), 27, '#6d6154', 6, { width: 500, max: 1 });
+    if (own) s.pic('tick', 60, -350, 6, 0.9); else { s.button(60, -352, 320, 76, '', 6, 'buy', () => { if (lack > 0) { hear(ctx, 'nope', { volume: 0.5 }); return; } k.spent += at.price; if (at.kind === 'paper') k.paper = true; else if (at.kind === 'folder') k.folder = true; else k[at.kind].push(at.id); keep(ctx, k); hear(ctx, 'spool', { volume: 0.8 }); ctx.platform.event('buy', { id: sign(at) }); ctx.goto('shop'); }, { look: lack > 0 ? 'dull' : 'primary' }); s.pic('spool', -48, -349, 8, 0.66); s.print(-6, -349, String(at.price), 34, lack > 0 ? INK : CREAM, 8, 60); s.print(110, -349, lack > 0 ? t('poor', lack) : t('buy'), 30, lack > 0 ? INK : CREAM, 8, 160); }
+    s.sheet = outer; if (f0) s.focus(f0);
+  };
+  show(); if (k.now) s.button(0, -500, 380, 96, t('on'), 5, 'on', () => ctx.goto('desk'), { icon: 'needle', size: 34 });
+}
+
+const NAMES: string[][] = [['Rosa', 'Anton', 'Mei', 'Jonas', 'Ida', 'Tomo', 'Lena', 'Kai'], ['ハナ', 'ゲン', 'ユキ', 'タロウ', 'ミヨ', 'ケン', 'アオイ', 'ソラ'], ['阿花', '建国', '小雪', '大勇', '美英', '志远', '小葵', '晴天']];
+/** Eight names, a first year and a garment; the wishes are made so that there is always a way for all of them. */
+export function homeScene(ctx: Ctx): void {
+  const { s, L, k, t } = maker(ctx); clear(ctx, 'desk'); s.pic('desk', 0, 0, 0); head(s, k, t('own'), () => ctx.goto('shelf'), false); let kind = k.home?.kind ?? 0, from = k.home?.from ?? 1948, part = new Sheet(); const outer = s.sheet, names = (k.home?.names ?? NAMES[L]).slice(), fields: UIInput[] = []; s.plate('chip', 0, 510, 680, 54, 4); s.text(0, 510, t('ownText'), 28, INK, 5, { width: 660, max: 1 });
+  for (let i = 0; i < 8; i++) { const x = i % 2 ? 180 : -180, y = 420 - Math.floor(i / 2) * 84; fields.push(ctx.ui.input({ anchor: 'center', dx: x, dy: y, width: 336, height: 66, size: 30, max: 12, value: names[i], color: INK, background: '#fffaec' })); }
+  const show = (): void => { const f0 = s.where(); part.kill(); part = new Sheet(); s.sheet = part; for (let i = 0; i < 6; i++) { const x = (i - 2.5) * 118, f = s.plate(i === kind ? 'now' : 'card', x, -30, 112, 190, 4); s.pic(coat(i, newCloth()), x, -34, 5, 0.38); s.press([f], 112, 190, 'kind-' + i, () => { kind = i; show(); }, {}); } s.plate('card', 0, -200, 460, 92, 4); s.print(0, -200, `${t('from')}  ${from}`, 36, INK, 5, 300); s.button(-280, -200, 96, 88, '', 5, 'less', () => { from = Math.max(1850, from - 1); show(); }, { icon: 'back' }); const a = s.button(280, -200, 96, 88, '', 5, 'more', () => { from = Math.min(2020, from + 1); show(); }, { icon: 'back' }); a[1].scaleX *= -1; s.sheet = outer; if (f0) s.focus(f0); };
+  show(); s.button(0, -360, 460, 112, t('begin'), 5, 'begin', () => { k.home = { seed: 1 + Math.floor(ctx.random.next() * 1e8), kind: kind, from: from, names: fields.map((f, i) => f.value.trim().slice(0, 12) || NAMES[L][i]) }; delete k.books[HOME]; k.now = fresh(HOME); keep(ctx, k); ctx.goto('desk'); }, { look: 'primary', size: 44, first: true }); if (k.books[HOME]) s.button(0, -490, 380, 92, t('book'), 5, 'book', () => ctx.goto('album', { g: HOME }), { icon: 'book', size: 34 });
+}

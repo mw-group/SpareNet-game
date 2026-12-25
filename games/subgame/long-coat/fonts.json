@@ -1,0 +1,20 @@
+{
+  "sign-ja": {
+    "from": "lxgwwenkai",
+    "to": "sign-ja.ttf"
+  },
+  "sign-zh": {
+    "from": "lxgwwenkai",
+    "to": "sign-zh.ttf"
+  },
+  "body-ja": {
+    "from": "notosansjp",
+    "to": "body-ja.ttf",
+    "weight": 500
+  },
+  "body-zh": {
+    "from": "notosanssc",
+    "to": "body-zh.ttf",
+    "weight": 500
+  }
+}
