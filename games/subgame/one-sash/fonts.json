@@ -1,0 +1,33 @@
+{
+ "sign": {
+  "from": "ofl/bowlbyone/BowlbyOne-Regular.ttf",
+  "to": "sign.ttf",
+  "extra": "×+−/·・★"
+ },
+ "sign-ja": {
+  "from": "delagothic",
+  "to": "sign-ja.ttf",
+  "extra": "×+−/·・★"
+ },
+ "sign-zh": {
+  "from": "zcoolhuangyou",
+  "to": "sign-zh.ttf",
+  "extra": "×+−/·・★"
+ },
+ "body": {
+  "from": "notosanssc",
+  "to": "body.ttf",
+  "extra": "×+−/·・★",
+  "weight": 650
+ },
+ "body-ja": {
+  "from": "ofl/zenkakugothicnew/ZenKakuGothicNew-Bold.ttf",
+  "to": "body-ja.ttf",
+  "extra": "×+−/·・★"
+ },
+ "body-en": {
+  "from": "ofl/zillaslab/ZillaSlab-SemiBold.ttf",
+  "to": "body-en.ttf",
+  "extra": "×+−/·・★"
+ }
+}

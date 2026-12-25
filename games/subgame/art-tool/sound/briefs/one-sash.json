@@ -1,0 +1,149 @@
+{
+ "title": "One Sash",
+ "game": "Long distance relay in the mountains, from autumn to winter. Five school runners carry one strip of cloth. The player decides when to push, when to ease off and behind whom to run. The hard part is holding back.",
+ "player": "Attentive and calm, breath and steps in the ear; at the hand-over the heart jumps once.",
+ "mood": "Clear air, an old country road, steps, breath, wind, a few people at the roadside. Patient, warm, never heroic.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 60,
+   "what": "An evening with a map of next week's road. Friendly, unhurried, with a little walk in it. Closes without a seam.",
+   "zh": "曲子"
+  },
+  {
+   "name": "last",
+   "seconds": 50,
+   "what": "The last kilometre: it makes you straighten your back. Steady, light on its feet, not tragic. Closes without a seam.",
+   "zh": "曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "step",
+   "seconds": 0.15,
+   "often": "all the time",
+   "what": "One light running shoe on a firm sand road.",
+   "count": 3,
+   "zh": "脚步"
+  },
+  {
+   "name": "wind",
+   "seconds": 10,
+   "often": "loop",
+   "what": "Open wind along a road. Closes without a seam.",
+   "zh": "风"
+  },
+  {
+   "name": "rain",
+   "seconds": 10,
+   "often": "loop",
+   "what": "Steady rain on a road and on umbrellas. Closes without a seam.",
+   "zh": "雨"
+  },
+  {
+   "name": "hush",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "The air grows quiet: somebody in front now takes the wind.",
+   "zh": "进了风影"
+  },
+  {
+   "name": "dry",
+   "seconds": 0.9,
+   "often": "sometimes",
+   "what": "The breath is gone: one long empty breath out.",
+   "zh": "没气了"
+  },
+  {
+   "name": "lane",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "Two quick side steps.",
+   "zh": "换线"
+  },
+  {
+   "name": "dash",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Shoes dig in, a sharp breath: everything now.",
+   "zh": "冲刺"
+  },
+  {
+   "name": "start",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "A small start whistle outdoors.",
+   "zh": "起跑"
+  },
+  {
+   "name": "hand",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "Cloth pulled from one hand to the other, one hand on a shoulder.",
+   "zh": "交接带子"
+  },
+  {
+   "name": "knot",
+   "seconds": 0.7,
+   "often": "sometimes",
+   "what": "A small knot is pulled tight in cloth, something bright with it.",
+   "zh": "一点没剩"
+  },
+  {
+   "name": "cheer",
+   "seconds": 1.6,
+   "often": "sometimes",
+   "what": "A few dozen people at a finish line call out and clap, no words.",
+   "zh": "冲线"
+  },
+  {
+   "name": "won",
+   "seconds": 1.6,
+   "often": "sometimes",
+   "what": "It went well. Everybody lets out a breath.",
+   "zh": "前三"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.4,
+   "often": "sometimes",
+   "what": "Not this week. Mild, no blame.",
+   "zh": "没进"
+  },
+  {
+   "name": "work",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A pencil makes a short stroke on a training plan.",
+   "zh": "练了一格"
+  },
+  {
+   "name": "swap",
+   "seconds": 0.25,
+   "often": "often",
+   "what": "Two cardboard name plates change places.",
+   "zh": "换次序"
+  },
+  {
+   "name": "page",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A page of thin paper is turned.",
+   "zh": "下一句"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "often",
+   "what": "A small matchbox is tapped with a finger.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "sometimes",
+   "what": "A dull soft knock: not now.",
+   "zh": "不行"
+  }
+ ]
+}

@@ -1,0 +1,2213 @@
+{
+ "style": "An old matchbox label, printed in four flat inks on cream paper: vermilion, dark green, cream, black, with a little mustard yellow and pale green. Firm black outlines, the colours lie a hair beside the lines, small worn spots where the paper shows through, rays, plain shapes, no gradients. Seen from the side. Of all people only the runners of our own team wear red: one vermilion sash from the shoulder to the hip.",
+ "items": [
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "prompt": "Cover picture as a matchbox label. A girl with short spiky black hair, cream shirt, dark green shorts and a vermilion sash runs to the right on a sand coloured road; some way ahead a rival in dark green. Behind them cream and mustard rays from a low sun, pale green hills, two fir trees. A thin double red frame with small stars in the corners. Title space at the top empty.",
+   "transparent": false
+  },
+  {
+   "name": "hatsu-0",
+   "file": "assets/hatsu-0.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a small girl with short spiky black hair, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: one foot under the body, the other leg folded behind. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "hatsu-1",
+   "file": "assets/hatsu-1.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a small girl with short spiky black hair, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: the front leg swings forward, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "hatsu-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "hatsu-2",
+   "file": "assets/hatsu-2.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a small girl with short spiky black hair, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: widest stride: one leg far ahead, one far behind. Only this one thing, transparent background, nothing else.",
+   "ref": "hatsu-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "hatsu-3",
+   "file": "assets/hatsu-3.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a small girl with short spiky black hair, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: the other foot under the body, the leg folded behind. Only this one thing, transparent background, nothing else.",
+   "ref": "hatsu-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "hatsu-4",
+   "file": "assets/hatsu-4.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a small girl with short spiky black hair, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: the other leg swings forward, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "hatsu-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "hatsu-5",
+   "file": "assets/hatsu-5.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a small girl with short spiky black hair, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: widest stride with the legs exchanged. Only this one thing, transparent background, nothing else.",
+   "ref": "hatsu-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-hatsu",
+   "file": "assets/face-hatsu.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A round picture with a dark green edge: a small girl with short spiky black hair, cream shirt, vermilion sash over the shoulder, from the front, down to the chest, small smile. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "umi-0",
+   "file": "assets/umi-0.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a tall broad girl with a black pony tail that flies behind her, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: one foot under the body, the other leg folded behind. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "umi-1",
+   "file": "assets/umi-1.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a tall broad girl with a black pony tail that flies behind her, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: the front leg swings forward, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "umi-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "umi-2",
+   "file": "assets/umi-2.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a tall broad girl with a black pony tail that flies behind her, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: widest stride: one leg far ahead, one far behind. Only this one thing, transparent background, nothing else.",
+   "ref": "umi-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "umi-3",
+   "file": "assets/umi-3.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a tall broad girl with a black pony tail that flies behind her, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: the other foot under the body, the leg folded behind. Only this one thing, transparent background, nothing else.",
+   "ref": "umi-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "umi-4",
+   "file": "assets/umi-4.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a tall broad girl with a black pony tail that flies behind her, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: the other leg swings forward, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "umi-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "umi-5",
+   "file": "assets/umi-5.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a tall broad girl with a black pony tail that flies behind her, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: widest stride with the legs exchanged. Only this one thing, transparent background, nothing else.",
+   "ref": "umi-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-umi",
+   "file": "assets/face-umi.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A round picture with a dark green edge: a tall broad girl with a black pony tail that flies behind her, cream shirt, vermilion sash over the shoulder, from the front, down to the chest, small smile. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "gaku-0",
+   "file": "assets/gaku-0.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a boy with a dark green cap, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: one foot under the body, the other leg folded behind. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "gaku-1",
+   "file": "assets/gaku-1.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a boy with a dark green cap, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: the front leg swings forward, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "gaku-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "gaku-2",
+   "file": "assets/gaku-2.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a boy with a dark green cap, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: widest stride: one leg far ahead, one far behind. Only this one thing, transparent background, nothing else.",
+   "ref": "gaku-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "gaku-3",
+   "file": "assets/gaku-3.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a boy with a dark green cap, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: the other foot under the body, the leg folded behind. Only this one thing, transparent background, nothing else.",
+   "ref": "gaku-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "gaku-4",
+   "file": "assets/gaku-4.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a boy with a dark green cap, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: the other leg swings forward, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "gaku-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "gaku-5",
+   "file": "assets/gaku-5.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a boy with a dark green cap, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: widest stride with the legs exchanged. Only this one thing, transparent background, nothing else.",
+   "ref": "gaku-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-gaku",
+   "file": "assets/face-gaku.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A round picture with a dark green edge: a boy with a dark green cap, cream shirt, vermilion sash over the shoulder, from the front, down to the chest, small smile. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "suzu-0",
+   "file": "assets/suzu-0.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a girl with one black hair bun and a yellow bead in it, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: one foot under the body, the other leg folded behind. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "suzu-1",
+   "file": "assets/suzu-1.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a girl with one black hair bun and a yellow bead in it, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: the front leg swings forward, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "suzu-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "suzu-2",
+   "file": "assets/suzu-2.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a girl with one black hair bun and a yellow bead in it, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: widest stride: one leg far ahead, one far behind. Only this one thing, transparent background, nothing else.",
+   "ref": "suzu-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "suzu-3",
+   "file": "assets/suzu-3.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a girl with one black hair bun and a yellow bead in it, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: the other foot under the body, the leg folded behind. Only this one thing, transparent background, nothing else.",
+   "ref": "suzu-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "suzu-4",
+   "file": "assets/suzu-4.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a girl with one black hair bun and a yellow bead in it, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: the other leg swings forward, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "suzu-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "suzu-5",
+   "file": "assets/suzu-5.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a girl with one black hair bun and a yellow bead in it, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: widest stride with the legs exchanged. Only this one thing, transparent background, nothing else.",
+   "ref": "suzu-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-suzu",
+   "file": "assets/face-suzu.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A round picture with a dark green edge: a girl with one black hair bun and a yellow bead in it, cream shirt, vermilion sash over the shoulder, from the front, down to the chest, small smile. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "mei-0",
+   "file": "assets/mei-0.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a slim girl with long loose black hair and a yellow hair band, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: one foot under the body, the other leg folded behind. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "mei-1",
+   "file": "assets/mei-1.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a slim girl with long loose black hair and a yellow hair band, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: the front leg swings forward, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "mei-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "mei-2",
+   "file": "assets/mei-2.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a slim girl with long loose black hair and a yellow hair band, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: widest stride: one leg far ahead, one far behind. Only this one thing, transparent background, nothing else.",
+   "ref": "mei-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "mei-3",
+   "file": "assets/mei-3.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a slim girl with long loose black hair and a yellow hair band, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: the other foot under the body, the leg folded behind. Only this one thing, transparent background, nothing else.",
+   "ref": "mei-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "mei-4",
+   "file": "assets/mei-4.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a slim girl with long loose black hair and a yellow hair band, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: the other leg swings forward, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "mei-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "mei-5",
+   "file": "assets/mei-5.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a slim girl with long loose black hair and a yellow hair band, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: widest stride with the legs exchanged. Only this one thing, transparent background, nothing else.",
+   "ref": "mei-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-mei",
+   "file": "assets/face-mei.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A round picture with a dark green edge: a slim girl with long loose black hair and a yellow hair band, cream shirt, vermilion sash over the shoulder, from the front, down to the chest, small smile. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sora-0",
+   "file": "assets/sora-0.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a boy with curly mustard yellow hair, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: one foot under the body, the other leg folded behind. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sora-1",
+   "file": "assets/sora-1.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a boy with curly mustard yellow hair, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: the front leg swings forward, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "sora-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "sora-2",
+   "file": "assets/sora-2.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a boy with curly mustard yellow hair, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: widest stride: one leg far ahead, one far behind. Only this one thing, transparent background, nothing else.",
+   "ref": "sora-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "sora-3",
+   "file": "assets/sora-3.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a boy with curly mustard yellow hair, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: the other foot under the body, the leg folded behind. Only this one thing, transparent background, nothing else.",
+   "ref": "sora-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "sora-4",
+   "file": "assets/sora-4.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a boy with curly mustard yellow hair, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: the other leg swings forward, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "sora-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "sora-5",
+   "file": "assets/sora-5.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a boy with curly mustard yellow hair, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: widest stride with the legs exchanged. Only this one thing, transparent background, nothing else.",
+   "ref": "sora-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-sora",
+   "file": "assets/face-sora.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A round picture with a dark green edge: a boy with curly mustard yellow hair, cream shirt, vermilion sash over the shoulder, from the front, down to the chest, small smile. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "kei-0",
+   "file": "assets/kei-0.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a boy with short black hair and round glasses, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: one foot under the body, the other leg folded behind. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "kei-1",
+   "file": "assets/kei-1.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a boy with short black hair and round glasses, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: the front leg swings forward, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "kei-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "kei-2",
+   "file": "assets/kei-2.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a boy with short black hair and round glasses, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: widest stride: one leg far ahead, one far behind. Only this one thing, transparent background, nothing else.",
+   "ref": "kei-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "kei-3",
+   "file": "assets/kei-3.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a boy with short black hair and round glasses, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: the other foot under the body, the leg folded behind. Only this one thing, transparent background, nothing else.",
+   "ref": "kei-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "kei-4",
+   "file": "assets/kei-4.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a boy with short black hair and round glasses, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: the other leg swings forward, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "kei-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "kei-5",
+   "file": "assets/kei-5.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a boy with short black hair and round glasses, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: widest stride with the legs exchanged. Only this one thing, transparent background, nothing else.",
+   "ref": "kei-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-kei",
+   "file": "assets/face-kei.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A round picture with a dark green edge: a boy with short black hair and round glasses, cream shirt, vermilion sash over the shoulder, from the front, down to the chest, small smile. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "nana-0",
+   "file": "assets/nana-0.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a girl with a red brown plait, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: one foot under the body, the other leg folded behind. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "nana-1",
+   "file": "assets/nana-1.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a girl with a red brown plait, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: the front leg swings forward, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "nana-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "nana-2",
+   "file": "assets/nana-2.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a girl with a red brown plait, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: widest stride: one leg far ahead, one far behind. Only this one thing, transparent background, nothing else.",
+   "ref": "nana-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "nana-3",
+   "file": "assets/nana-3.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a girl with a red brown plait, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: the other foot under the body, the leg folded behind. Only this one thing, transparent background, nothing else.",
+   "ref": "nana-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "nana-4",
+   "file": "assets/nana-4.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a girl with a red brown plait, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: the other leg swings forward, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "nana-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "nana-5",
+   "file": "assets/nana-5.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A long distance runner, a girl with a red brown plait, cream shirt, dark green shorts, black shoes, a vermilion sash from the shoulder to the hip with a loose end behind. Runs to the right, arms bent: widest stride with the legs exchanged. Only this one thing, transparent background, nothing else.",
+   "ref": "nana-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-nana",
+   "file": "assets/face-nana.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A round picture with a dark green edge: a girl with a red brown plait, cream shirt, vermilion sash over the shoulder, from the front, down to the chest, small smile. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "rival-0-0",
+   "file": "assets/rival-0-0.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A runner of another school: dark green shirt, black shorts, short black hair, no sash. Runs to the right, arms bent: one foot under the body, the other leg folded behind. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "rival-0-1",
+   "file": "assets/rival-0-1.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A runner of another school: dark green shirt, black shorts, short black hair, no sash. Runs to the right, arms bent: the front leg swings forward, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "rival-0-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "rival-0-2",
+   "file": "assets/rival-0-2.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A runner of another school: dark green shirt, black shorts, short black hair, no sash. Runs to the right, arms bent: widest stride: one leg far ahead, one far behind. Only this one thing, transparent background, nothing else.",
+   "ref": "rival-0-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "rival-0-3",
+   "file": "assets/rival-0-3.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A runner of another school: dark green shirt, black shorts, short black hair, no sash. Runs to the right, arms bent: the other foot under the body, the leg folded behind. Only this one thing, transparent background, nothing else.",
+   "ref": "rival-0-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "rival-0-4",
+   "file": "assets/rival-0-4.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A runner of another school: dark green shirt, black shorts, short black hair, no sash. Runs to the right, arms bent: the other leg swings forward, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "rival-0-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "rival-0-5",
+   "file": "assets/rival-0-5.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A runner of another school: dark green shirt, black shorts, short black hair, no sash. Runs to the right, arms bent: widest stride with the legs exchanged. Only this one thing, transparent background, nothing else.",
+   "ref": "rival-0-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "rival-1-0",
+   "file": "assets/rival-1-0.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A runner of another school: mustard yellow shirt, dark green shorts, black pony tail, no sash. Runs to the right, arms bent: one foot under the body, the other leg folded behind. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "rival-1-1",
+   "file": "assets/rival-1-1.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A runner of another school: mustard yellow shirt, dark green shorts, black pony tail, no sash. Runs to the right, arms bent: the front leg swings forward, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "rival-1-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "rival-1-2",
+   "file": "assets/rival-1-2.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A runner of another school: mustard yellow shirt, dark green shorts, black pony tail, no sash. Runs to the right, arms bent: widest stride: one leg far ahead, one far behind. Only this one thing, transparent background, nothing else.",
+   "ref": "rival-1-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "rival-1-3",
+   "file": "assets/rival-1-3.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A runner of another school: mustard yellow shirt, dark green shorts, black pony tail, no sash. Runs to the right, arms bent: the other foot under the body, the leg folded behind. Only this one thing, transparent background, nothing else.",
+   "ref": "rival-1-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "rival-1-4",
+   "file": "assets/rival-1-4.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A runner of another school: mustard yellow shirt, dark green shorts, black pony tail, no sash. Runs to the right, arms bent: the other leg swings forward, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "rival-1-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "rival-1-5",
+   "file": "assets/rival-1-5.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A runner of another school: mustard yellow shirt, dark green shorts, black pony tail, no sash. Runs to the right, arms bent: widest stride with the legs exchanged. Only this one thing, transparent background, nothing else.",
+   "ref": "rival-1-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "rival-2-0",
+   "file": "assets/rival-2-0.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A runner of another school: black shirt, mustard yellow shorts, short brown hair, no sash. Runs to the right, arms bent: one foot under the body, the other leg folded behind. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "rival-2-1",
+   "file": "assets/rival-2-1.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A runner of another school: black shirt, mustard yellow shorts, short brown hair, no sash. Runs to the right, arms bent: the front leg swings forward, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "rival-2-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "rival-2-2",
+   "file": "assets/rival-2-2.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A runner of another school: black shirt, mustard yellow shorts, short brown hair, no sash. Runs to the right, arms bent: widest stride: one leg far ahead, one far behind. Only this one thing, transparent background, nothing else.",
+   "ref": "rival-2-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "rival-2-3",
+   "file": "assets/rival-2-3.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A runner of another school: black shirt, mustard yellow shorts, short brown hair, no sash. Runs to the right, arms bent: the other foot under the body, the leg folded behind. Only this one thing, transparent background, nothing else.",
+   "ref": "rival-2-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "rival-2-4",
+   "file": "assets/rival-2-4.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A runner of another school: black shirt, mustard yellow shorts, short brown hair, no sash. Runs to the right, arms bent: the other leg swings forward, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "rival-2-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "rival-2-5",
+   "file": "assets/rival-2-5.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A runner of another school: black shirt, mustard yellow shorts, short brown hair, no sash. Runs to the right, arms bent: widest stride with the legs exchanged. Only this one thing, transparent background, nothing else.",
+   "ref": "rival-2-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "road-0",
+   "file": "assets/road-0.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A runner of the public race: white shirt with a plain pale number cloth, grey shorts, short grey hair, no sash. Runs to the right, arms bent: one foot under the body, the other leg folded behind. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "road-1",
+   "file": "assets/road-1.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A runner of the public race: white shirt with a plain pale number cloth, grey shorts, short grey hair, no sash. Runs to the right, arms bent: the front leg swings forward, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "road-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "road-2",
+   "file": "assets/road-2.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A runner of the public race: white shirt with a plain pale number cloth, grey shorts, short grey hair, no sash. Runs to the right, arms bent: widest stride: one leg far ahead, one far behind. Only this one thing, transparent background, nothing else.",
+   "ref": "road-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "road-3",
+   "file": "assets/road-3.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A runner of the public race: white shirt with a plain pale number cloth, grey shorts, short grey hair, no sash. Runs to the right, arms bent: the other foot under the body, the leg folded behind. Only this one thing, transparent background, nothing else.",
+   "ref": "road-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "road-4",
+   "file": "assets/road-4.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A runner of the public race: white shirt with a plain pale number cloth, grey shorts, short grey hair, no sash. Runs to the right, arms bent: the other leg swings forward, bent. Only this one thing, transparent background, nothing else.",
+   "ref": "road-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "road-5",
+   "file": "assets/road-5.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A runner of the public race: white shirt with a plain pale number cloth, grey shorts, short grey hair, no sash. Runs to the right, arms bent: widest stride with the legs exchanged. Only this one thing, transparent background, nothing else.",
+   "ref": "road-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "face-shima",
+   "file": "assets/face-shima.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A round picture with a dark green edge: a teacher of about fifty, thin grey hair at the sides, square glasses, black jacket, from the front, down to the chest. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "face-granny",
+   "file": "assets/face-granny.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A round picture with a dark green edge: an old woman with a white bun, pink cheeks, eyes shut in a smile, pale green jacket, two knitting needles and a red ball of wool, from the front, down to the chest. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "face-mashiro",
+   "file": "assets/face-mashiro.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A round picture with a dark green edge: a girl of another school with straight white hair to the chin, dark green jacket, from the front, down to the chest. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "emb-0",
+   "file": "assets/emb-0.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Emblem of a matchbox: Tall reeds beside two water lines, dark green and mustard. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "emb-1",
+   "file": "assets/emb-1.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Emblem of a matchbox: Three bunches of ripe rice. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "emb-2",
+   "file": "assets/emb-2.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Emblem of a matchbox: A black anchor. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "emb-3",
+   "file": "assets/emb-3.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Emblem of a matchbox: Two green mountains, a snow cap on one, a small sun. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "emb-4",
+   "file": "assets/emb-4.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Emblem of a matchbox: Three round tea bushes with three leaves above. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "emb-5",
+   "file": "assets/emb-5.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Emblem of a matchbox: A green umbrella, rain drops below. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "emb-6",
+   "file": "assets/emb-6.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Emblem of a matchbox: A big green wave with a cream line in it. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "emb-7",
+   "file": "assets/emb-7.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Emblem of a matchbox: A green snow crystal. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "emb-8",
+   "file": "assets/emb-8.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Emblem of a matchbox: A mustard sun with rays behind two green peaks. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "emb-9",
+   "file": "assets/emb-9.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Emblem of a matchbox: A vermilion sash that curls into a loop. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sky-0",
+   "file": "assets/sky-0.png",
+   "size": [
+    1280,
+    440
+   ],
+   "prompt": "Only the sky of a matchbox label: cream and light mustard rays, sun on the right; a few flat clouds with a thin green line. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "sky-1",
+   "file": "assets/sky-1.png",
+   "size": [
+    1280,
+    440
+   ],
+   "prompt": "Only the sky of a matchbox label: warm mustard rays, sun on the left; a few flat clouds with a thin green line. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "sky-2",
+   "file": "assets/sky-2.png",
+   "size": [
+    1280,
+    440
+   ],
+   "prompt": "Only the sky of a matchbox label: cream and pale green rays; a few flat clouds with a thin green line. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "sky-3",
+   "file": "assets/sky-3.png",
+   "size": [
+    1280,
+    440
+   ],
+   "prompt": "Only the sky of a matchbox label: sand coloured rays, late light; a few flat clouds with a thin green line. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "sky-4",
+   "file": "assets/sky-4.png",
+   "size": [
+    1280,
+    440
+   ],
+   "prompt": "Only the sky of a matchbox label: cream and fresh pale green rays, morning; a few flat clouds with a thin green line. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "sky-5",
+   "file": "assets/sky-5.png",
+   "size": [
+    1280,
+    440
+   ],
+   "prompt": "Only the sky of a matchbox label: grey green rays, three heavy grey clouds, no sun; a few flat clouds with a thin green line. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "sky-6",
+   "file": "assets/sky-6.png",
+   "size": [
+    1280,
+    440
+   ],
+   "prompt": "Only the sky of a matchbox label: cream and sea green rays; a few flat clouds with a thin green line. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "sky-7",
+   "file": "assets/sky-7.png",
+   "size": [
+    1280,
+    440
+   ],
+   "prompt": "Only the sky of a matchbox label: very pale cold rays, white winter sun; a few flat clouds with a thin green line. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "sky-8",
+   "file": "assets/sky-8.png",
+   "size": [
+    1280,
+    440
+   ],
+   "prompt": "Only the sky of a matchbox label: strong mustard rays; a few flat clouds with a thin green line. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "sky-9",
+   "file": "assets/sky-9.png",
+   "size": [
+    1280,
+    440
+   ],
+   "prompt": "Only the sky of a matchbox label: orange cream rays of a winter evening; a few flat clouds with a thin green line. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "land-0",
+   "file": "assets/land-0.png",
+   "size": [
+    1280,
+    210
+   ],
+   "prompt": "A long low strip of land seen from the side, the left and right edge fit together: A flat river bank with reeds, low hills behind. Above it transparent background.",
+   "transparent": true
+  },
+  {
+   "name": "land-1",
+   "file": "assets/land-1.png",
+   "size": [
+    1280,
+    210
+   ],
+   "prompt": "A long low strip of land seen from the side, the left and right edge fit together: Ripe rice fields, two farm houses, low hills. Above it transparent background.",
+   "transparent": true
+  },
+  {
+   "name": "land-2",
+   "file": "assets/land-2.png",
+   "size": [
+    1280,
+    210
+   ],
+   "prompt": "A long low strip of land seen from the side, the left and right edge fit together: A harbour: quiet water, three black cranes, three small boats. Above it transparent background.",
+   "transparent": true
+  },
+  {
+   "name": "land-3",
+   "file": "assets/land-3.png",
+   "size": [
+    1280,
+    210
+   ],
+   "prompt": "A long low strip of land seen from the side, the left and right edge fit together: Two rows of hills with four small houses. Above it transparent background.",
+   "transparent": true
+  },
+  {
+   "name": "land-4",
+   "file": "assets/land-4.png",
+   "size": [
+    1280,
+    210
+   ],
+   "prompt": "A long low strip of land seen from the side, the left and right edge fit together: Tea hills with long wavy rows of bushes. Above it transparent background.",
+   "transparent": true
+  },
+  {
+   "name": "land-5",
+   "file": "assets/land-5.png",
+   "size": [
+    1280,
+    210
+   ],
+   "prompt": "A long low strip of land seen from the side, the left and right edge fit together: Grey green hills in the rain with five dark houses. Above it transparent background.",
+   "transparent": true
+  },
+  {
+   "name": "land-6",
+   "file": "assets/land-6.png",
+   "size": [
+    1280,
+    210
+   ],
+   "prompt": "A long low strip of land seen from the side, the left and right edge fit together: Dark green sea with cream wave lines, three sails, a small lighthouse, a strip of sand below. Above it transparent background.",
+   "transparent": true
+  },
+  {
+   "name": "land-7",
+   "file": "assets/land-7.png",
+   "size": [
+    1280,
+    210
+   ],
+   "prompt": "A long low strip of land seen from the side, the left and right edge fit together: Snow slopes with many small snowy firs. Above it transparent background.",
+   "transparent": true
+  },
+  {
+   "name": "land-8",
+   "file": "assets/land-8.png",
+   "size": [
+    1280,
+    210
+   ],
+   "prompt": "A long low strip of land seen from the side, the left and right edge fit together: High mountains with firs and two houses. Above it transparent background.",
+   "transparent": true
+  },
+  {
+   "name": "land-9",
+   "file": "assets/land-9.png",
+   "size": [
+    1280,
+    210
+   ],
+   "prompt": "A long low strip of land seen from the side, the left and right edge fit together: A small town of cream and yellow houses under winter hills. Above it transparent background.",
+   "transparent": true
+  },
+  {
+   "name": "road",
+   "file": "assets/road.png",
+   "size": [
+    1500,
+    240
+   ],
+   "prompt": "A straight sand coloured road from the side: a thin pale green strip and a black line above, the wide empty road, a black line, a pale green strip below. The left and right edge fit together. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "dash",
+   "file": "assets/dash.png",
+   "size": [
+    70,
+    8
+   ],
+   "prompt": "One short white road mark. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "tuft",
+   "file": "assets/tuft.png",
+   "size": [
+    40,
+    30
+   ],
+   "prompt": "A small dark green tuft of grass. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-reed",
+   "file": "assets/p-reed.png",
+   "size": [
+    80,
+    130
+   ],
+   "prompt": "Four tall reeds. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-tree",
+   "file": "assets/p-tree.png",
+   "size": [
+    120,
+    150
+   ],
+   "prompt": "A round pale green tree. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-pine",
+   "file": "assets/p-pine.png",
+   "size": [
+    90,
+    130
+   ],
+   "prompt": "A dark green fir. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-snowpine",
+   "file": "assets/p-snowpine.png",
+   "size": [
+    90,
+    130
+   ],
+   "prompt": "A dark green fir with snow on it. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-house",
+   "file": "assets/p-house.png",
+   "size": [
+    110,
+    100
+   ],
+   "prompt": "A small cream house with a green roof. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-rack",
+   "file": "assets/p-rack.png",
+   "size": [
+    130,
+    90
+   ],
+   "prompt": "A wooden rack with sheaves of rice hung up to dry. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-crates",
+   "file": "assets/p-crates.png",
+   "size": [
+    100,
+    80
+   ],
+   "prompt": "Three mustard yellow wooden boxes, piled up. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-tea",
+   "file": "assets/p-tea.png",
+   "size": [
+    150,
+    70
+   ],
+   "prompt": "A long row of clipped tea bushes. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-lamp",
+   "file": "assets/p-lamp.png",
+   "size": [
+    50,
+    170
+   ],
+   "prompt": "A street lamp with a square mustard light. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-drift",
+   "file": "assets/p-drift.png",
+   "size": [
+    130,
+    60
+   ],
+   "prompt": "A small heap of snow. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-flag",
+   "file": "assets/p-flag.png",
+   "size": [
+    60,
+    150
+   ],
+   "prompt": "A green banner with a cream circle on a pole. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-fans",
+   "file": "assets/p-fans.png",
+   "size": [
+    130,
+    120
+   ],
+   "prompt": "Three people in dark green, mustard and black coats stand together and watch, one lifts an arm. From the front. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-umbrella",
+   "file": "assets/p-umbrella.png",
+   "size": [
+    100,
+    130
+   ],
+   "prompt": "Somebody in a black coat under a mustard yellow umbrella. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-granny",
+   "file": "assets/p-granny.png",
+   "size": [
+    100,
+    120
+   ],
+   "prompt": "An old woman with a white bun sits on a folding chair and knits, a red ball of wool in her lap. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-km",
+   "file": "assets/p-km.png",
+   "size": [
+    60,
+    90
+   ],
+   "prompt": "An empty cream board on a post. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-table",
+   "file": "assets/p-table.png",
+   "size": [
+    150,
+    90
+   ],
+   "prompt": "A table with seven paper cups. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-rail",
+   "file": "assets/p-rail.png",
+   "size": [
+    260,
+    60
+   ],
+   "prompt": "A black bridge railing. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-line",
+   "file": "assets/p-line.png",
+   "size": [
+    110,
+    210
+   ],
+   "prompt": "Two posts with a green and cream chequered board on top: the hand-over line. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "ours",
+   "file": "assets/ours.png",
+   "size": [
+    40,
+    34
+   ],
+   "prompt": "A small vermilion triangle that points down, black outline. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "lee",
+   "file": "assets/lee.png",
+   "size": [
+    90,
+    110
+   ],
+   "prompt": "Three thin curved green lines, one behind the other, open to the right, fainter to the left: the calm place behind a runner. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "gust",
+   "file": "assets/gust.png",
+   "size": [
+    220,
+    16
+   ],
+   "prompt": "One long thin wavy green line: wind. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "drop",
+   "file": "assets/drop.png",
+   "size": [
+    14,
+    40
+   ],
+   "prompt": "One slanted green rain stroke. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "flake",
+   "file": "assets/flake.png",
+   "size": [
+    24,
+    24
+   ],
+   "prompt": "One round white snow flake. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "shade",
+   "file": "assets/shade.png",
+   "size": [
+    100,
+    18
+   ],
+   "prompt": "A soft flat black oval shadow. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "steam",
+   "file": "assets/steam.png",
+   "size": [
+    26,
+    22
+   ],
+   "prompt": "A small white puff of breath with a thin green line. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sash",
+   "file": "assets/sash.png",
+   "size": [
+    600,
+    52
+   ],
+   "prompt": "A long flat strip of woven vermilion cloth, coarse weave, a cream line along both edges. Fills the width. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sash-pale",
+   "file": "assets/sash-pale.png",
+   "size": [
+    600,
+    52
+   ],
+   "prompt": "The same strip, faded to pale pink. Only this one thing, transparent background, nothing else.",
+   "ref": "sash",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "fringe",
+   "file": "assets/fringe.png",
+   "size": [
+    40,
+    52
+   ],
+   "prompt": "The loose vermilion threads at the end of that strip, to the right. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    4,
+    60
+   ],
+   "prompt": "One thin black upright line. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "knot",
+   "file": "assets/knot.png",
+   "size": [
+    54,
+    54
+   ],
+   "prompt": "A small bow knotted from vermilion cloth. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "chair",
+   "file": "assets/chair.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "An empty folding chair with a pale green seat, from the side. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "medal-1",
+   "file": "assets/medal-1.png",
+   "size": [
+    70,
+    80
+   ],
+   "prompt": "A mustard gold medal with one stroke on it, green and red ribbon. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "medal-2",
+   "file": "assets/medal-2.png",
+   "size": [
+    70,
+    80
+   ],
+   "prompt": "The same medal in silver grey, two strokes. Only this one thing, transparent background, nothing else.",
+   "ref": "medal-1",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "medal-3",
+   "file": "assets/medal-3.png",
+   "size": [
+    70,
+    80
+   ],
+   "prompt": "The same medal in bronze, three strokes. Only this one thing, transparent background, nothing else.",
+   "ref": "medal-1",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "ring",
+   "file": "assets/ring.png",
+   "size": [
+    70,
+    70
+   ],
+   "prompt": "A thin empty brown circle. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "star",
+   "file": "assets/star.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "A small mustard star. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A black padlock. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/finger.png",
+   "size": [
+    70,
+    90
+   ],
+   "prompt": "A pointing hand, index finger up, shows where to press. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sun",
+   "file": "assets/sun.png",
+   "size": [
+    460,
+    460
+   ],
+   "prompt": "Twenty-eight mustard rays around an empty middle. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "knot-off",
+   "file": "assets/knot-off.png",
+   "size": [
+    54,
+    54
+   ],
+   "prompt": "A thin small empty brown circle. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign in cream: an angle that points left. Thick, simple. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-back",
+   "file": "assets/k-back.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same sign in black. Only this one thing, transparent background, nothing else.",
+   "ref": "i-back",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "i-next",
+   "file": "assets/i-next.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign in cream: an angle that points right. Thick, simple. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-next",
+   "file": "assets/k-next.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same sign in black. Only this one thing, transparent background, nothing else.",
+   "ref": "i-next",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "i-pause",
+   "file": "assets/i-pause.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign in cream: two upright bars. Thick, simple. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-pause",
+   "file": "assets/k-pause.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same sign in black. Only this one thing, transparent background, nothing else.",
+   "ref": "i-pause",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "i-push",
+   "file": "assets/i-push.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign in cream: two angles that point right, one behind the other. Thick, simple. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-push",
+   "file": "assets/k-push.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same sign in black. Only this one thing, transparent background, nothing else.",
+   "ref": "i-push",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "i-ease",
+   "file": "assets/i-ease.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign in cream: two wavy lines. Thick, simple. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-ease",
+   "file": "assets/k-ease.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same sign in black. Only this one thing, transparent background, nothing else.",
+   "ref": "i-ease",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "i-lane",
+   "file": "assets/i-lane.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign in cream: an arrow up and down. Thick, simple. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-lane",
+   "file": "assets/k-lane.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same sign in black. Only this one thing, transparent background, nothing else.",
+   "ref": "i-lane",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "i-speed",
+   "file": "assets/i-speed.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign in cream: a dial with a hand. Thick, simple. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-speed",
+   "file": "assets/k-speed.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same sign in black. Only this one thing, transparent background, nothing else.",
+   "ref": "i-speed",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "i-gas",
+   "file": "assets/i-gas.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign in cream: three circles, a puff of breath. Thick, simple. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-gas",
+   "file": "assets/k-gas.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same sign in black. Only this one thing, transparent background, nothing else.",
+   "ref": "i-gas",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "i-up",
+   "file": "assets/i-up.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign in cream: a line that rises to the right on a ground line. Thick, simple. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-up",
+   "file": "assets/k-up.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same sign in black. Only this one thing, transparent background, nothing else.",
+   "ref": "i-up",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "i-down",
+   "file": "assets/i-down.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign in cream: a line that falls to the right on a ground line. Thick, simple. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-down",
+   "file": "assets/k-down.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same sign in black. Only this one thing, transparent background, nothing else.",
+   "ref": "i-down",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "i-pair",
+   "file": "assets/i-pair.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign in cream: two small runners side by side. Thick, simple. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-pair",
+   "file": "assets/k-pair.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same sign in black. Only this one thing, transparent background, nothing else.",
+   "ref": "i-pair",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "i-wind",
+   "file": "assets/i-wind.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign in cream: two curling wind lines. Thick, simple. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-wind",
+   "file": "assets/k-wind.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same sign in black. Only this one thing, transparent background, nothing else.",
+   "ref": "i-wind",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "i-rest",
+   "file": "assets/i-rest.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign in cream: a crescent moon. Thick, simple. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-rest",
+   "file": "assets/k-rest.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same sign in black. Only this one thing, transparent background, nothing else.",
+   "ref": "i-rest",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "i-tired",
+   "file": "assets/i-tired.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign in cream: two letters like z. Thick, simple. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-tired",
+   "file": "assets/k-tired.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same sign in black. Only this one thing, transparent background, nothing else.",
+   "ref": "i-tired",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "i-flat",
+   "file": "assets/i-flat.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign in cream: a level line. Thick, simple. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-flat",
+   "file": "assets/k-flat.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same sign in black. Only this one thing, transparent background, nothing else.",
+   "ref": "i-flat",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "i-hill",
+   "file": "assets/i-hill.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sign in cream: two peaks. Thick, simple. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-hill",
+   "file": "assets/k-hill.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same sign in black. Only this one thing, transparent background, nothing else.",
+   "ref": "i-hill",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "desk",
+   "file": "assets/desk.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Empty cream paper of a label with a thin double dark green frame, small stars in the corners, a few worn spots. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "green",
+   "file": "assets/green.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The same label in dark green: two close greens as rays, a thin mustard frame. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "dawn",
+   "file": "assets/dawn.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The same label with cream and mustard rays from a low sun, pale green and dark green hills in the lower third, a dark green frame. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "plate-main",
+   "file": "assets/plate-main.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "An empty wide button: flat vermilion, black outline, a thin cream line inside, small shadow. Stretches: corners 30 px. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-quiet",
+   "file": "assets/plate-quiet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in dark green. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-gold",
+   "file": "assets/plate-gold.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in mustard yellow with a dark line. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-round",
+   "file": "assets/plate-round.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in dark green with rounder corners. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-pad",
+   "file": "assets/plate-pad.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in dark green with rounder corners, a little larger. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-card",
+   "file": "assets/plate-card.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same piece as cream paper with a black outline and a thin brown line. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-on",
+   "file": "assets/plate-on.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same piece in mustard yellow: chosen. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-off",
+   "file": "assets/plate-off.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same piece in dull brown paper: not yet open. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-sheet",
+   "file": "assets/plate-sheet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same piece as a large sheet of cream paper with a thin green line. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-say",
+   "file": "assets/plate-say.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same piece in almost white paper. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-tag",
+   "file": "assets/plate-tag.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A dark green strip with a black outline, no inner line. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  }
+ ]
+}

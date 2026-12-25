@@ -1,0 +1,116 @@
+{
+ "en": {
+  "goal": "Five school runners carry one sash along ten roads, from an autumn river bank to the Winter Sash. You run every leg yourself and decide when to push, when to ease off and whom to follow. Finish in the top three to go on.",
+  "steps": [
+   "Hold the right side to push: breath is spent and the red sash at the bottom grows shorter. Let go for a steady pace.",
+   "Hold the left side to ease off: breath comes back, fastest downhill and behind somebody.",
+   "One step behind another runner in the same lane the same effort carries you faster. Curved lines show the place.",
+   "Uphill is where breath buys the most time. In the last 400 metres, sprint.",
+   "From the fourth race on you decide who runs which leg.",
+   "After each race, give out the week's training. A race that went badly brings training too."
+  ],
+  "controls": [
+   {
+    "input": "Right side of the screen, right arrow or Space, gamepad A",
+    "does": "Push on while held"
+   },
+   {
+    "input": "Left side of the screen, left arrow, gamepad B",
+    "does": "Ease off while held"
+   },
+   {
+    "input": "Swipe up or down, arrow keys, stick",
+    "does": "Change lanes"
+   },
+   {
+    "input": "The Sprint button, Enter, gamepad X",
+    "does": "Sprint in the last 400 metres"
+   },
+   {
+    "input": "Esc, gamepad Y",
+    "does": "Pause; hold can be changed to tap"
+   }
+  ],
+  "tips": [
+   "If the runner in front is too slow, look for the next one.",
+   "Cross the line just as the breath runs out and Granny ties a knot for that leg.",
+   "Look at the red curves after the race: they show where breath was spent too early or carried home."
+  ]
+ },
+ "ja": {
+  "goal": "山の学校の五人が、一本の襷を、秋の川べりから「冬の襷」まで十の大会でつなぐ。どの区間も走るのはあなた。上げるか、ゆるめるか、だれのうしろにつくかを決める。三位までに入ると次の大会へ。",
+  "steps": [
+   "右がわを押すとペースが上がり、息がへって、下の赤い襷が短くなる。はなせばいつもの速さ。",
+   "左がわを押すと力をぬく。息がもどる。くだりと、人のうしろでは早くもどる。",
+   "同じ列で人の一歩うしろにつくと、同じ力で速く走れる。曲がった線がその場所のしるし。",
+   "のぼりで使う息が、いちばん時間をちぢめる。最後の四百メートルはスパート。",
+   "四つめの大会から、だれがどの区間を走るかを決める。",
+   "大会のあとは一週間の練習をふりわける。負けても練習はできる。"
+  ],
+  "controls": [
+   {
+    "input": "画面の右がわ、→ かスペース、ゲームパッド A",
+    "does": "押しているあいだペースを上げる"
+   },
+   {
+    "input": "画面の左がわ、←、ゲームパッド B",
+    "does": "押しているあいだ力をぬく"
+   },
+   {
+    "input": "上下にはらう、↑ ↓、スティック",
+    "does": "列をうつる"
+   },
+   {
+    "input": "スパートのボタン、Enter、ゲームパッド X",
+    "does": "最後の四百メートルでスパート"
+   },
+   {
+    "input": "Esc、ゲームパッド Y",
+    "does": "一時停止。タップ切りかえにもできる"
+   }
+  ],
+  "tips": [
+   "前の人がおそければ、次の人をさがす。",
+   "線を越えるときにちょうど息を使いきると、その区間に結び目がひとつ。",
+   "大会のあとの赤い線を見る。早く使いすぎたか、残したかがわかる。"
+  ]
+ },
+ "zh": {
+  "goal": "山里学校的五个人，把一条接力带从秋天的河堤传到冬天的大赛，一共十场。每一段都由你来跑：什么时候赶，什么时候松，跟在谁后面。跑进前三，就去下一场。",
+  "steps": [
+   "按住右边是赶：气会用掉，下面的红带子变短。松手就回到稳的速度。",
+   "按住左边是松：气会回来，下坡和跟在别人身后时回得更快。",
+   "在同一条线上，跟在别人身后一步，同样的力气跑得更快。弯弯的线标着那个位置。",
+   "上坡时用气最划算。最后四百米可以冲。",
+   "从第四场起，由你决定谁跑哪一段。",
+   "每场以后排一周的训练。没跑好也有训练。"
+  ],
+  "controls": [
+   {
+    "input": "屏幕右半边、→ 或空格、手柄 A",
+    "does": "按住时赶"
+   },
+   {
+    "input": "屏幕左半边、←、手柄 B",
+    "does": "按住时松"
+   },
+   {
+    "input": "上下滑、↑ ↓、摇杆",
+    "does": "换线"
+   },
+   {
+    "input": "“冲”按钮、回车、手柄 X",
+    "does": "最后四百米冲刺"
+   },
+   {
+    "input": "Esc、手柄 Y",
+    "does": "暂停，也可以改成点一下切换"
+   }
+  ],
+  "tips": [
+   "前面的人太慢，就去找下一个。",
+   "跨过线时气刚好用完，奶奶会在那一段系一个小结。",
+   "赛后看红色的线，就知道气是用早了，还是剩下了。"
+  ]
+ }
+}
