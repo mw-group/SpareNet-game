@@ -17,7 +17,6 @@ export const TEXT = {
   choose1: w('1P がえらぶ', 'Player 1 chooses', '1P 选木偶'),
   choose2: w('2P がえらぶ', 'Player 2 chooses', '2P 选木偶'),
   chooseFoe: w('あいてをえらぶ', 'Choose the other one', '选对手'),
-  level: w('つよさ', 'Level', '难度'),
   back: w('もどる', 'Back', '返回'),
   start: w('はじめ', 'Start', '开始'),
   round: w('番目', 'Round', '回合'),
@@ -77,7 +76,6 @@ export const TEXT = {
   keys: w('キーボードかコントローラーで', 'With a keyboard or gamepads', '需要键盘或手柄'),
 };
 
-export const LEVELS: Words[] = [w('入門', 'Beginner', '入门'), w('やさしい', 'Easy', '简单'), w('ふつう', 'Normal', '普通'), w('むずかしい', 'Hard', '困难'), w('達人', 'Master', '大师')];
 
 /** Labels of the touch buttons and of the move list. */
 export const BUTTONS = { light: w('打', 'Hit', '打'), kick: w('蹴', 'Kick', '踢'), heavy: w('強', 'Heavy', '重'), special: w('技', 'Art', '技') };

@@ -15,7 +15,7 @@ import { ORDER, type FighterId, type MoveId } from './fighters';
 import { Figure } from './figure';
 import { COLORS, IMAGES, LACQUER, stageOf, TINT, type StageId } from './look';
 import { Fight, FULL_HP, FULL_METER, KEY, type Fig, type Happening, type Shot } from './rules';
-import { BUTTONS, HOW, LEVELS, ROLES, TEXT, THEATRE, type Words } from './words';
+import { BUTTONS, HOW, ROLES, TEXT, THEATRE, type Words } from './words';
 import { hear, MUSIC, SOUNDS } from './sounds';
 import { choice, CLOSE, FLOOR, Focus, H, type Item, langOf, type Lang, PLAYERS, rect, scenery, SIDE, stand, STEP, W, write } from './kit';
 import { codeScene, invitation, pairScene, roomScene, tally, noteWin } from './friends';
@@ -292,7 +292,6 @@ const select = {
   enter(ctx: Ctx, data?: unknown) {
     const { mode = 'ladder', first } = (data ?? {}) as { mode?: Mode; first?: FighterId };
     const lang = langOf(ctx), s = skin(ctx, LACQUER), items: Item[] = [];
-    let level = ctx.save.get<number>('karakuri.level', 1);
     ctx.camera.x = 0;
     scenery(ctx, 'theatre');
     rect(ctx, 0, 0, 1500, 900, '#12081a', 0).alpha = 0.55;
@@ -301,7 +300,7 @@ const select = {
     ORDER.forEach((id, i) => {
       const x = (i - 1.5) * 222, act = (): void => {
         hear(ctx, 'clap', { volume: 0.5 });
-        if (mode === 'ladder') { ctx.save.set('karakuri.level', level); ctx.goto('board', newRun(id, level)); }
+        if (mode === 'ladder') ctx.goto('board', newRun(id));
         else if (!first) ctx.goto('select', { mode, first: id });
         else ctx.goto('play', { mode, a: first, b: id, level: 0, stage: mode === 'train' ? 'theatre' : id } satisfies PlayData);
       };
@@ -312,15 +311,8 @@ const select = {
       card.onTap(act);
       items.push({ x, y: 10, w: 206, h: 356, act });
     });
-    if (mode === 'ladder') {
-      write(ctx, -330, -212, TEXT.level[lang], 22);
-      const name = write(ctx, 20, -212, LEVELS[level][lang], 26, { color: COLORS.gold });
-      const turn = (d: number) => (): void => { level = Math.max(0, Math.min(LEVELS.length - 1, level + d)); name.setText(LEVELS[level][lang]); };
-      choice(ctx, items, -130, -212, 56, 50, '‹', turn(-1));
-      choice(ctx, items, 170, -212, 56, 50, '›', turn(1));
-    }
     if (mode === 'duo') write(ctx, -120, -212, TEXT.keys[lang], 20);
-    choice(ctx, items, 372, -224, 170, 48, TEXT.back[lang], () => (first ? ctx.goto('select', { mode }) : ctx.goto(mode === 'duo' ? 'pair' : 'title')));
+    choice(ctx, items, mode === 'ladder' ? 0 : 372, mode === 'ladder' ? -214 : -224, 170, 48, TEXT.back[lang], () => (first ? ctx.goto('select', { mode }) : ctx.goto(mode === 'duo' ? 'pair' : 'title')));
     focus = new Focus(ctx, items);
   },
   update() { focus?.update(); },
@@ -332,10 +324,13 @@ const select = {
 interface Run { me: FighterId; level: number; foes: FighterId[]; at: number; score: number }
 interface PlayData { mode: Mode; a: FighterId; b: FighterId; level: number; stage: StageId; run?: Run; /** Online: this page was loaded again in the middle of the fight and asks for it; then the fight it was given. */ back?: boolean; duel?: Duel }
 
-function newRun(me: FighterId, level: number): Run {
+/** How strong the computer is, of the five of ai.ts: the fourth, for everybody. */
+const STRENGTH = 3;
+
+function newRun(me: FighterId): Run {
   const others = ORDER.filter((id) => id !== me);
   // The other three, then one's own shadow on the theatre stage.
-  return { me, level, foes: [...others, me], at: 0, score: 0 };
+  return { me, level: STRENGTH, foes: [...others, me], at: 0, score: 0 };
 }
 
 const board = {
@@ -503,7 +498,7 @@ const play = {
     const link = d.mode === 'net' ? new Link(ctx, d) : null;
     if (link) { enterNet(ctx, d, link, lang); return; }
     const fight = new Fight(d.a, d.b, { practice: d.mode === 'train' });
-    const level = d.mode === 'ladder' ? Math.min(4, d.level + (d.run && d.run.at >= 2 ? 1 : 0)) : 2;
+    const level = d.mode === 'ladder' ? Math.min(4, d.level + (d.run && d.run.at >= 2 ? 1 : 0)) : STRENGTH;
     const show = new Show(ctx, fight, d.stage), hud = new Hud(ctx, fight, d, lang);
     live = { data: d, fight, show, hud, hands: new Hands(ctx), brain: d.mode === 'duo' ? null : new Brain(level, ctx.random.int(1, 1e9)), acc: 0, done: 0, slow: 0, partner: 'stand', tick: 0, asked: false, view: new View(), link: null, menu: null };
     ctx.platform.event('level_start', { mode: d.mode, a: d.a, b: d.b, level: d.level + 1 });

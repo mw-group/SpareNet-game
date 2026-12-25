@@ -4,7 +4,7 @@
     "steps": [
       "Choose one of four puppets: Sao reaches far with a pole, Tsubame is the fastest, Iwao grabs, Hibana throws balls of sparks.",
       "Empty the health bar of the other puppet, or have more health left when the 60 seconds are over.",
-      "Climb the board alone: three opponents, then your own shadow, on five levels. Or play with two players, or practise.",
+      "Climb the board alone: three opponents, then your own shadow. Or play with two players, or practise.",
       "Hits and blocks fill your gauge. When it is full you can do the finale.",
       "Two players online: open a room and send the 5-character code or the link to a friend. Both choose a puppet and press Ready. The number under the clock shows how long the line takes; up to about 150 ms it plays well."
     ],
@@ -57,7 +57,7 @@
     "steps": [
       "4体の人形から選びます。竿は遠くまで届き、燕はいちばん速く、岩はつかみ、火花は火の玉を投げます。",
       "相手の体力をなくすか、60秒たったときに体力が多く残っていれば勝ちです。",
-      "「ひとりで番付」では3体と、最後に自分の影と戦います。強さは5段階です。ふたりでの対戦と、けいこもあります。",
+      "「ひとりで番付」では3体と、最後に自分の影と戦います。ふたりでの対戦と、けいこもあります。",
       "当てたり、ふせいだりするとゲージがたまります。いっぱいになると奥義が出せます。",
       "はなれた友だちとも戦えます。部屋をつくり、5文字の番号かリンクを送ってください。ふたりとも人形をえらんで「準備よし」を押すと始まります。時計の下の数字は回線のおくれで、150ミリ秒くらいまでなら気持ちよく戦えます。"
     ],
@@ -110,7 +110,7 @@
     "steps": [
       "从四个木偶里选一个：竿用长竿打得远，燕最快，岩会抓人，火花放火球。",
       "把对方的体力打光，或者 60 秒结束时剩的体力更多，就赢这一回合。",
-      "“一个人闯榜”要打三个对手，最后打自己的影子，难度有五级。也可以两个人对打，或者练习。",
+      "“一个人闯榜”要打三个对手，最后打自己的影子。也可以两个人对打，或者练习。",
       "打中和防住都会涨气，气满后可以放绝招。",
       "也可以和远处的朋友联机对打：开房间，把 5 位房间号或链接发给朋友，两人各选一个木偶，都按「准备好了」就开始。时钟下面的数字是网络延迟，150 毫秒以内打起来都顺手。"
     ],
