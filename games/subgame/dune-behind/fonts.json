@@ -1,0 +1,29 @@
+{
+ "title-en": {
+  "from": "kaiseitokumin",
+  "to": "fonts/title-en.ttf"
+ },
+ "title-ja": {
+  "from": "kaiseitokumin",
+  "to": "fonts/title-ja.ttf"
+ },
+ "title-zh": {
+  "from": "notoserifsc",
+  "weight": 900,
+  "to": "fonts/title-zh.ttf"
+ },
+ "text-en": {
+  "from": "notoserifsc",
+  "weight": 700,
+  "to": "fonts/text-en.ttf"
+ },
+ "text-ja": {
+  "from": "kaiseitokumin",
+  "to": "fonts/text-ja.ttf"
+ },
+ "text-zh": {
+  "from": "notoserifsc",
+  "weight": 700,
+  "to": "fonts/text-zh.ttf"
+ }
+}

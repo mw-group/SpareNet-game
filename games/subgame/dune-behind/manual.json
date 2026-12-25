@@ -1,0 +1,92 @@
+{
+ "en": {
+  "goal": "Earn the toll within the given days. The town has only four columns, and a dune comes from the west: what stands on the last column pays double and is swallowed next. Take it down in time and build again in the east.",
+  "steps": [
+   "Drag a house from the cards to lit ground. It costs bricks and hands.",
+   "Tap the sun to end the day: every finished house pays.",
+   "The number above a column says how many days it still has.",
+   "Drag a house to the brick pile, or tap it and press Take down. Most of its bricks come back.",
+   "A sand flag means the dune may take an extra step tonight.",
+   "Coins from every place, passed or not, buy gear for the whole road."
+  ],
+  "controls": [
+   {
+    "input": "Touch / mouse",
+    "does": "Drag houses to the ground and back to the pile, tap a house to see what it can still earn"
+   },
+   {
+    "input": "Keyboard",
+    "does": "Arrows pick ground, 1 to 6 pick a house, Space builds, Backspace takes down, Enter ends the day, Z takes back, Esc rests"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick picks ground, shoulders pick a house, A builds, X takes down, Y ends the day, B takes back"
+   }
+  ],
+  "tips": [
+   "A house on the edge pays double. One more day there is often worth it, two rarely.",
+   "Count your hands: three houses due and two hands means starting a day early.",
+   "Date groves belong in the far east. They need four days to grow."
+  ]
+ },
+ "ja": {
+  "goal": "決められた日数で路銀をかせごう。町の土地は四列だけで、西から砂丘が来る。いちばん後ろの列はかせぎが二倍だが、つぎにのまれる。間に合ううちにこわして、東に建て直そう。",
+  "steps": [
+   "札から光った土地へ家を引っぱる。レンガと人手を使う。",
+   "太陽を押すと一日が終わり、できあがった家がかせぐ。",
+   "列の上の数字は、あと何日もつか。",
+   "家をレンガの山へ引っぱるか、家をタップして「こわす」。レンガは大部分戻る。",
+   "砂の旗が立った夜は、一歩多く来るかもしれない。",
+   "足りても足りなくても硬貨がもらえ、荷じたくに使える。"
+  ],
+  "controls": [
+   {
+    "input": "タッチ／マウス",
+    "does": "家を土地へ、こわす時は山へ引っぱる。家をタップするとあといくらかせぐか分かる"
+   },
+   {
+    "input": "キーボード",
+    "does": "矢印で土地、1〜6で家、スペースで建てる、Backspaceでこわす、Enterで一日終わり、Zで戻す、Escでひと休み"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックで土地、肩ボタンで家、Aで建てる、Xでこわす、Yで一日終わり、Bで戻す"
+   }
+  ],
+  "tips": [
+   "砂ぎわは二倍。あと一日は得なことが多く、あと二日はめったに得しない。",
+   "三軒が期限で人手が二人なら、一日早く始めよう。",
+   "ナツメ林はいちばん東へ。実るまで四日かかる。"
+  ]
+ },
+ "zh": {
+  "goal": "在规定的天数里赚够路费。镇子只有四列地，沙丘从西边来：最后一列赚两倍，也最先被吞。趁还来得及把它拆了，到东边重新盖。",
+  "steps": [
+   "把房子从牌子上拖到亮起来的空地，要用砖和人手。",
+   "点太阳过一天，盖好的房子都会赚钱。",
+   "每列上面的数字是还能站几天。",
+   "把房子拖到砖堆，或者点它再点“拆”，大半的砖会回来。",
+   "竖起沙旗的晚上，沙可能多走一步。",
+   "够不够路费都有钱币，拿去买行装，到哪里都带着。"
+  ],
+  "controls": [
+   {
+    "input": "触屏／鼠标",
+    "does": "把房子拖到空地，拆的时候拖到砖堆；点房子看它还能赚多少"
+   },
+   {
+    "input": "键盘",
+    "does": "方向键选格，1 到 6 选房子，空格盖，退格拆，回车过一天，Z 退一步，Esc 歇一歇"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆选格，肩键选房子，A 盖，X 拆，Y 过一天，B 退一步"
+   }
+  ],
+  "tips": [
+   "沙边赚两倍，多站一天常常值得，多站两天很少值得。",
+   "三栋到期、只有两份人手，就得提前一天动手。",
+   "枣林要种在最东边，它长四天才结果。"
+  ]
+ }
+}
