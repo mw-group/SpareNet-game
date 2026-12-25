@@ -1,13 +1,11 @@
 // The Red Pencil, the night itself: rooms, talks, the notebook and the last sentence.
 import type { Actor, Ctx } from '../../../engine/api/core';
-import { CASES } from './cases';
 import { AMBER, CREAM, GREY, H, INK, L, RED, Sheet, Stage, W } from './kit';
 import { HAVE, LATER, PERSON, SIZES, SPOTS } from './look';
-import { IDLE } from './idle';
 import { choice, filled, Night, type Saved } from './rules';
 import { hear, MUSIC } from './sounds';
 import { lesson, stroke } from './stroke';
-import type { Card, Case, Person, Say, Topic } from './types';
+import type { Card, Case, Idle, Person, Room, Say, Topic } from './types';
 import { LESSON, ME, PEOPLE, ROOMS } from './words';
 
 /** Middle and size of the room picture. */
@@ -38,11 +36,11 @@ export function showHelp(s: Stage, done: () => void): void {
 export function nightScene(ctx: Ctx, data?: unknown): void {
   const s = new Stage(ctx);
   s.pic('desk', 0, 0, L.back);
-  void ctx.load(LATER).then(() => night(ctx, s, data));
+  const index = data as number;
+  void Promise.all([ctx.content.get<Case>('cases', index), ctx.content.get<Record<Room, Idle[]>>('idle'), ctx.load(LATER)]).then(([c, idle]) => night(ctx, s, index, c, idle));
 }
 
-function night(ctx: Ctx, s: Stage, data?: unknown): void {
-  const index = data as number, c = CASES[index];
+function night(ctx: Ctx, s: Stage, index: number, c: Case, idle: Record<Room, Idle[]>): void {
   const n = new Night(c, ctx.save.get<Saved | null>('night-' + c.id, null));
   const keep = (): void => ctx.save.set('night-' + c.id, n.save());
   if (MUSIC.inn) ctx.audio.music('inn', { volume: 0.5, fade: 1 });
@@ -177,7 +175,7 @@ function night(ctx: Ctx, s: Stage, data?: unknown): void {
     s.button(292, 654, 110, 56, '?', L.desk + 1, 'help', () => showHelp(s, () => undefined), { size: 30 });
 
     // Under everything else: things that are no clue, but have a word to say.
-    for (const q of IDLE[room]) s.press([s.box(q.x, PIC.y + q.y, q.w, q.h, '#00000001', L.room + 1)], q.w, q.h, 'idle-' + q.id, () => read([['', ...q.text]], () => undefined));
+    for (const q of idle[room]) s.press([s.box(q.x, PIC.y + q.y, q.w, q.h, '#00000001', L.room + 1)], q.w, q.h, 'idle-' + q.id, () => read([['', ...q.text]], () => undefined));
     for (const [r, name, x, y, size] of c.props ?? []) if (r === room) s.pic(name, x, PIC.y + y, L.thing - 1, size / SIZES[name][0]);
     for (const card of n.things(room)) {
       const seen = n.has(card.id), icon = card.icon ?? card.id, [w, h] = SIZES[icon] ?? [130, 130], k = (card.size ?? w) / w;

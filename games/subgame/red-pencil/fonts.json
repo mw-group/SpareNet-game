@@ -1,5 +1,5 @@
 {
-  "print-ja": { "from": "kaiseitokumin", "to": "print-ja.ttf" },
-  "print-zh": { "from": "notoserifsc", "to": "print-zh.ttf", "weight": 800 },
-  "body": { "from": "lxgwwenkai", "to": "body.ttf" }
+  "print-ja": { "from": "kaiseitokumin", "files": ["kit.ts", "night.ts", "words.ts", "content/cases.ts", "content/idle.ts"], "to": "print-ja.ttf" },
+  "print-zh": { "from": "notoserifsc", "files": ["kit.ts", "night.ts", "words.ts", "content/cases.ts", "content/idle.ts"], "to": "print-zh.ttf", "weight": 800 },
+  "body": { "from": "lxgwwenkai", "files": ["kit.ts", "night.ts", "words.ts", "content/cases.ts", "content/idle.ts"], "to": "body.ttf" }
 }

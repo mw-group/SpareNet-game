@@ -15,7 +15,7 @@
 import { registerHooks } from 'node:module';
 
 registerHooks({ resolve: (name, context, next) => next(/^\.\.?\/(.*\/)?[\w-]+$/.test(name) ? name + '.ts' : name, context) });
-const { CASES } = await import('./cases.ts');
+const { default: CASES } = await import('./content/cases.ts');
 const { Night } = await import('./rules.ts');
 const { PERSON, SIZES, SPOTS } = await import('./look.ts');
 const { WORLDS } = await import('./check-worlds.mjs');

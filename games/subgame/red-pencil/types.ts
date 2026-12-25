@@ -6,6 +6,11 @@ export type T = [en: string, ja: string, zh: string];
 export type Person = 'tomi' | 'genji' | 'nao' | 'ishimori' | 'minase' | 'dobashi' | 'taichi';
 export type Room = 'hall' | 'hearth' | 'kitchen' | 'library' | 'upstairs' | 'yard' | 'store';
 
+/** A thing in a room that is no clue, and what is said about it. */
+export interface Idle { id: string; x: number; y: number; w: number; h: number; text: T }
+/** What the title shows of a case, known before it is open. */
+export interface Cover { id: string; title: T; teaser: T }
+
 /**
  * One thing said: speaker, then the words. '' is the narrator, 'me' the player.
  * A star after a person ('genji*') shows the face of someone caught out or moved.

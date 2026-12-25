@@ -1,10 +1,8 @@
 // The Red Pencil, things in the rooms that are no clue: a word about each, so that a curious finger is never ignored.
 // They must be true in every case. Places are pixels from the middle of the room picture.
-import type { Room, T } from './types';
+import type { Idle, Room } from '../types';
 
-export interface Idle { id: string; x: number; y: number; w: number; h: number; text: T }
-
-export const IDLE: Record<Room, Idle[]> = {
+const idle: Record<Room, Idle[]> = {
   hall: [
     { id: 'clock', x: 38, y: 60, w: 84, h: 230, text: ['The clock is wound by hand and does not care about power cuts. It agrees with your watch to the minute.', '手で巻く柱時計。停電などおかまいなしだ。あなたの腕時計と、一分もちがわない。', '手上发条的座钟，停不停电都照走。和你的手表对过，一分不差。'] },
     { id: 'lamp', x: -255, y: 140, w: 110, h: 110, text: ['The flame stands quite still. No draught, then: the front door is shut tight.', '炎はまっすぐ立っている。すきま風はない。玄関はぴったり閉まっている。', '火苗直直地立着，没有一丝风，大门关得很严。'] },
@@ -41,3 +39,4 @@ export const IDLE: Record<Room, Idle[]> = {
     { id: 'window', x: 30, y: 165, w: 170, h: 100, text: ['Barred, and no wider than a book. Only the snow gets a look inside.', '格子のはまった、本ほどの小窓。のぞけるのは雪だけだ。', '装着栅栏的小窗，只有雪能往里张望。'] },
   ],
 };
+export default idle;
