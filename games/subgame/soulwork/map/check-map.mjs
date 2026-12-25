@@ -1,0 +1,158 @@
+// Walks all of content/areas.ts without a picture: node map/check-map.mjs [draw]
+// From the start it floods every place a body can walk, climb, ride or safely drop to, by the same ground the game uses,
+// opens each door and sets going each ladder and lift from the side it is reached, and repeats until nothing new opens.
+// Then: everything placed must have been reached and stand well; from every place there must be a way to a lamp that asks
+// for no weight; what is said to be seen must be seen. With "draw" it writes docs/map-gate.svg.
+import { registerHooks } from 'node:module';
+import { writeFileSync } from 'node:fs';
+registerHooks({ resolve: (name, from, next) => next(/^\.\.?\/(.*\/)?[\w-]+$/.test(name) ? name + '.ts' : name, from) });
+const { Land } = await import('./ground.ts');
+const { default: AREAS } = await import('../content/areas.ts');
+const { default: ITEMS } = await import('../content/items.ts').catch(() => ({ default: null }));
+const { default: PLACES } = await import('../content/places.ts').catch(() => ({ default: null }));
+
+const R = 0.35, G = 0.5, SAFE = 4, BOSS_KEY = 'bare-weight';
+let bad = 0;
+const fault = (s) => { bad++; console.log('BAD ', s); };
+const all = (key) => AREAS.flatMap((a) => a[key] ?? []);
+const land = new Land(AREAS), start = [-4, -10, -112];
+const key = (i, j, y) => `${i},${j},${Math.round(y * 2)}`;
+
+/** Everything reachable from the given points with the doors as they stand. Keeps from where each place can be left. */
+function flood(from, ways) {
+  const seen = new Map(), queue = [];
+  const push = (i, j, y, by) => {
+    const k = key(i, j, y), old = seen.get(k);
+    if (old) { if (by) old.back.push(by); return; }
+    seen.set(k, { i, j, y, back: by ? [by] : [], far: by ? seen.get(by).far + G : 0 }); queue.push(k);
+  };
+  const near = ([x, y, z]) => {
+    // The free crossing of the grid nearest to a point that need not lie on it.
+    let best = null, d = 9;
+    for (let u = -2; u <= 2; u++) for (let v = -2; v <= 2; v++) {
+      const i = Math.round(x / G) + u, j = Math.round(z / G) + v, g = land.floorAt(i * G, j * G, y + 0.2), q = Math.hypot(i * G - x, j * G - z);
+      if (g !== null && Math.abs(g - y) < 0.7 && q < d && !land.blocked(i * G, j * G, g, R)) { d = q; best = [i, j, g]; }
+    }
+    return best;
+  };
+  for (const p of from) { const n = near(p); if (n) push(...n, null); }
+  const jumps = new Map();
+  for (const [a, b] of ways) { const p = near(a), q = near(b); if (p && q) { const k = key(...p); jumps.set(k, [...(jumps.get(k) ?? []), q]); } }
+  for (let n = 0; n < queue.length; n++) {
+    const k = queue[n], { i, j, y } = seen.get(k);
+    for (const q of jumps.get(k) ?? []) push(...q, k);
+    for (const [u, v] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+      const x = (i + u) * G, z = (j + v) * G;
+      const to = land.move(i * G, j * G, y, u * G, v * G, R);
+      if (Math.hypot(to.x - x, to.z - z) > 0.02) continue;
+      const g = land.floorAt(x, z, y);
+      if (g === null || y - g > SAFE || land.blocked(x, z, g, R)) continue;
+      push(i + u, j + v, g, k);
+    }
+  }
+  return { seen, near };
+}
+const at = (f, [x, y, z], far = 1.2) => {
+  let best = null;
+  const n = Math.ceil(far / G);
+  for (let u = -n; u <= n; u++) for (let v = -n; v <= n; v++) for (const d of [0, -0.5, 0.5]) { const s = f.seen.get(key(Math.round(x / G) + u, Math.round(z / G) + v, y + d)); if (s && (best === null || s.far < best)) best = s.far; }
+  return best;
+};
+
+const links = all('links'), doors = all('doors'), opened = new Set(), going = new Set(), log = [];
+/** The ways that are not walked. `laden`: whether one weighs enough for the hoists that ask for it. */
+const ways = (laden) => links.filter((l) => going.has(l.id)).flatMap((l) => [[l.low, l.high], ...(l.needs && !laden ? [] : [[l.high, l.low]])]);
+let f = flood([start], ways(true));
+const first = f;
+for (let round = 0; round < 40; round++) {
+  let more = false;
+  const boss = all('foes').find((q) => q.kind === 'swallower'), beaten = at(f, boss.at, 2) !== null;
+  for (const d of doors) {
+    if (opened.has(d.id) || (d.key === BOSS_KEY && !beaten)) continue;
+    if (d.side ? at(f, d.side) !== null : at(f, d.at, 2) !== null) { opened.add(d.id); land.open(d.id); log.push('door ' + d.id); more = true; }
+  }
+  for (const l of links) {
+    if (going.has(l.id)) continue;
+    const a = at(f, l.low) !== null, b = at(f, l.high) !== null;
+    if (l.first ? (l.first === 'low' ? a : b) : a || b) { going.add(l.id); log.push(l.kind + ' ' + l.id); more = true; }
+  }
+  if (!more) break;
+  f = flood([start], ways(true));
+}
+console.log('order in which the ways open:', log.join(', '));
+
+const need = (what, p, far) => { if (at(f, p, far) === null) fault(`not reached: ${what} at ${p}`); };
+for (const [what, far] of [['rests', 1.8], ['foes', 1], ['items', 1.2], ['people', 2], ['signs', 1.8]]) for (const o of all(what)) {
+  need(`${what} ${o.id}`, o.at, far);
+  const g = land.floorAt(o.at[0], o.at[2], o.at[1] + 0.2);
+  if (g === null || Math.abs(g - o.at[1]) > 0.05) fault(`${o.id} does not stand on the ground (${g} there, ${o.at[1]} said)`);
+  if (what !== 'signs' && what !== 'rests' && land.blocked(o.at[0], o.at[2], o.at[1], what === 'foes' ? 0.4 : 0.15)) fault(`${o.id} stands in something`);
+}
+for (const p of all('foes').flatMap((o) => (o.patrol ?? []).map((q) => [o.id, q]))) need('round of ' + p[0], p[1]);
+for (const l of links) if (!going.has(l.id)) fault('never set going: ' + l.id); else for (const p of [l.low, l.high]) need(l.id, p);
+for (const d of doors) if (!opened.has(d.id) && d.id !== 'gate-pitdoor') fault('never opened: ' + d.id);
+const ids = AREAS.flatMap((a) => ['rests', 'foes', 'items', 'people', 'doors', 'links', 'rooms'].flatMap((k) => a[k].map((o) => o.id)));
+for (const id of ids) if (ids.indexOf(id) !== ids.lastIndexOf(id)) fault('used twice: ' + id);
+if (ITEMS) for (const i of all('items')) if (!(i.item in ITEMS)) fault('no text for the thing ' + i.item);
+if (PLACES) for (const s of all('signs')) if (!(s.id in PLACES)) fault('no text for ' + s.id);
+
+// Slopes: nothing steeper than 40 degrees, every corner in one plane.
+for (const q of all('floors')) {
+  const [p0, p1, p2] = q.p, ux = p1[0] - p0[0], uz = p1[1] - p0[1], uy = p1[2] - p0[2], vx = p2[0] - p0[0], vz = p2[1] - p0[1], vy = p2[2] - p0[2];
+  const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, steep = Math.atan2(Math.hypot(nx, nz), Math.abs(ny)) * 57.3;
+  if (steep > 40) fault(`too steep: ${steep.toFixed(0)} degrees at ${p0}`);
+  for (const p of q.p) if (Math.abs((p[0] - p0[0]) * nx + (p[2] - p0[2]) * ny + (p[1] - p0[1]) * nz) / Math.hypot(nx, ny, nz) > 0.01) fault('bent floor at ' + p0);
+}
+
+// Nobody is ever shut in: with the doors as they were first found and with all open, light, from every place back to a lamp.
+for (const [name, g] of [['at first', first], ['with everything open', f]]) {
+  const light = ways(false), home = new Set(), queue = [];
+  const jumps = new Map();
+  for (const [a, b] of light) { const p = g.near(a), q = g.near(b); if (p && q) { const k = key(...q); jumps.set(k, [...(jumps.get(k) ?? []), key(...p)]); } }
+  const heavy = new Set(links.filter((l) => l.needs).map((l) => { const p = g.near(l.high), q = g.near(l.low); return p && q ? key(...p) + '>' + key(...q) : ''; }));
+  for (const r of all('rests')) { const n = g.near([r.at[0], r.at[1], r.at[2] + 0.8]) ?? g.near(r.at); if (n && g.seen.has(key(...n))) { home.add(key(...n)); queue.push(key(...n)); } }
+  while (queue.length) { const k = queue.pop(); for (const b of g.seen.get(k)?.back ?? []) if (!home.has(b) && !heavy.has(b + '>' + k)) { home.add(b); queue.push(b); } }
+  const lost = [...g.seen.entries()].filter(([k]) => !home.has(k));
+  console.log(`${name}: ${g.seen.size} places, ${lost.length} without a way to a lamp`);
+  if (name !== 'at first' && lost.length) fault('shut in at ' + lost.slice(0, 4).map(([, s]) => [s.i * G, s.y.toFixed(1), s.j * G]).join('  '));
+}
+
+// What is said to be seen.
+for (const s of all('sights')) {
+  const k = land.ray({ x: s.from[0], y: s.from[1], z: s.from[2] }, { x: s.to[0], y: s.to[1], z: s.to[2] });
+  if (k < 0.97) fault(`not seen (${(k * 100).toFixed(0)} % of the way): ${s.what}`);
+}
+
+// How long the way is, on foot and without a fight; how far the last lamp lies behind the great one.
+const metres = (g, p) => Math.round(at(g, p, 2) ?? -1), boss = all('foes').find((q) => q.kind === 'swallower');
+console.log('from the pit, metres:', ['gate-lamp', 'gate-lamp2'].map((id) => `${id} ${metres(f, all('rests').find((r) => r.id === id).at)}`).join(', '));
+const long = (() => { const l = new Set(going); going.delete('gate-basket'); going.delete('gate-footholes'); const g = flood([start], ways(true)); for (const x of l) going.add(x); return metres(g, boss.at); })();
+const lamp = all('rests')[0].at, back = flood([[lamp[0], lamp[1], lamp[2] + 1]], ways(true));
+console.log(`to the swallower ${long} m the long way; from the first lamp by the basket ${metres(back, boss.at)} m (climbing and riding not counted)`);
+const kinds = {}; for (const q of all('foes')) kinds[q.kind] = (kinds[q.kind] ?? 0) + 1;
+console.log('foes', JSON.stringify(kinds), ' weight lying about', all('items').filter((i) => i.item === 'crumb').reduce((n, i) => n + (i.count ?? 1), 0));
+
+if (process.argv[2] === 'draw') draw();
+console.log(bad ? `BAD  ${bad} faults` : 'ok   everything can be reached, nobody is shut in');
+process.exit(bad ? 1 : 0);
+
+function draw() {
+  const k = 6.4, x0 = -68, z1 = -40, w = Math.round(118 * k), h = Math.round(192 * k), X = (x) => ((x - x0) * k).toFixed(1), Y = (z) => ((z1 - z) * k).toFixed(1);
+  const shade = (y) => { const t = Math.max(0, Math.min(1, (y + 12) / 38)); return `hsl(202 ${(9 + 5 * (1 - t)).toFixed(0)}% ${(17 + t * 45).toFixed(0)}%)`; };
+  const out = [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="Hiragino Sans, PingFang SC, Noto Sans CJK SC, sans-serif"><rect width="${w}" height="${h}" fill="#101315"/>`];
+  for (const q of all('floors').filter((o) => o.look !== 'roof').sort((a, b) => a.p[0][2] - b.p[0][2])) out.push(`<polygon points="${q.p.map((p) => X(p[0]) + ',' + Y(p[1])).join(' ')}" fill="${shade(q.p.reduce((n, p) => n + p[2], 0) / q.p.length)}" ${q.look === 'steps' ? 'stroke="#0008" stroke-dasharray="2 3"' : q.look === 'planks' ? 'stroke="#c9a26a"' : ''}/>`);
+  for (const q of all('walls')) out.push(`<line x1="${X(q.a[0])}" y1="${Y(q.a[1])}" x2="${X(q.b[0])}" y2="${Y(q.b[1])}" stroke="${q.door ? '#c9a26a' : q.look === 'low' || q.look === 'rail' ? '#8fa0a8' : '#07090a'}" stroke-width="${Math.max(1.5, q.t * k).toFixed(1)}" ${q.look === 'cliff' && q.y0 < -40 ? 'opacity="0"' : ''}/>`);
+  const dot = (p, r, fill, label, c = '#e8ecee') => out.push(`<circle cx="${X(p[0])}" cy="${Y(p[2])}" r="${r}" fill="${fill}" stroke="#0a0c0d"/>`, label ? `<text x="${Number(X(p[0])) + r + 2}" y="${Number(Y(p[2])) + 4}" font-size="10" fill="${c}" paint-order="stroke" stroke="#0a0c0d" stroke-width="3">${label}</text>` : '');
+  const FOE = { tethered: '#9fb6c2', leadback: '#5c6a86', hookarm: '#a77f9c', swallower: '#d0564a' };
+  for (const l of links) for (const p of [l.low, l.high]) dot(p, 4, '#69b0a0', p === l.high ? l.id.replace('gate-', '') : '', '#8fd0c0');
+  for (const s of all('signs')) dot(s.at, 2.5, '#d8d3c4', s.id, '#bdb8a8');
+  for (const i of all('items')) dot(i.at, 3.5, '#d9c65a', i.item, '#e6d98a');
+  for (const p of all('people')) dot(p.at, 5, '#7fc07f', p.who, '#a8dca8');
+  for (const q of all('foes')) dot(q.at, q.kind === 'swallower' ? 11 : 5, FOE[q.kind]);
+  for (const r of all('rests')) dot(r.at, 7, '#e0a458', '秤灯', '#f0c080');
+  const say = (x, z, s) => out.push(`<text x="${X(x)}" y="${Y(z)}" font-size="15" fill="#fff" text-anchor="middle" paint-order="stroke" stroke="#0a0c0d" stroke-width="4">${s}</text>`);
+  for (const [x, z, s] of [[-4, -118, '一 弃物坑 -10'], [-10, -99.5, '坑沿 0'], [2, -130, '二 第一盏灯 0'], [-9, -178, '三 关前空场 2'], [-46, -178.6, '岔路甲 地窖 -4'], [-4, -200.6, '四 称重厅 2'], [6, -189, '五 二层 8'], [25, -205, '六 悬崖 8'], [28, -176, '16'], [26, -149.6, '吊货架 16'], [38, -160.6, '岔路乙 9'], [26, -108, '七 门前 24'], [-6, -80, '八 吞砝码的 24'], [-4, -56, '九 进城 24'], [-58, -186, '-12']]) say(x, z, s);
+  for (const [i, [c, s]] of [['#9fb6c2', '拴脚的'], ['#5c6a86', '背铅的'], ['#a77f9c', '钩秤的'], ['#d9c65a', '东西'], ['#d8d3c4', '牌子和能看的'], ['#7fc07f', '人'], ['#69b0a0', '梯子、升降台'], ['#c9a26a', '门、吊桥']].entries()) out.push(`<circle cx="20" cy="${24 + i * 20}" r="5" fill="${c}"/><text x="32" y="${28 + i * 20}" font-size="12" fill="#c8d0d4">${s}</text>`);
+  out.push('</svg>\n');
+  writeFileSync(new URL('../docs/map-gate.svg', import.meta.url), out.join('\n'));
+}

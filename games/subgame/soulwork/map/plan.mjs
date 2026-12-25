@@ -12,7 +12,7 @@ export const lowPan = (stage) => PIVOT - CHAIN - LEAN[stage];
 
 /** box: x0, x1, y0, y1, z0, z1. `hangs`: its heights are measured from that pan. */
 export const PLACES = {
-  gate:    { zh: '验重口', box: [-60, 60, -14, 34, -330, -50], lamps: 2, must: true },
+  gate:    { zh: '验重口', box: [-62, 42, -12, 32, -228, -46], lamps: 2, must: true },
   field:   { zh: '坠物原', box: [-390, -75, -6, 16, -140, 100], lamps: 2 },
   pillar:  { zh: '秤柱中段', box: [-35, 35, 0, 120, -35, 35], lamps: 1, must: true },
   deep:    { zh: '秤柱下段', box: [-35, 35, -205, 0, -35, 35], lamps: 1, must: true },
@@ -65,11 +65,11 @@ export const WAYS = [
 
 /** What somebody standing at `from` sees at `to`. With `pan` the height of `to` is measured from that pan (`own`: of `from`). */
 export const SIGHTS = [
-  { from: [-10, -4, -318], to: [-300, -4, 0], pan: 'high', stage: 0, say: '刚爬出弃物坑：一座城的底，悬在西边天上' },
-  { from: [50, 18, -120], to: [300, 20, 0], pan: 'low', stage: 0, say: '吊货悬崖：脚下很深的地方有一片灯' },
-  { from: [50, 18, -120], to: [135, -20, 40], stage: 0, say: '吊货悬崖：对面崖壁上有座坊，断码头伸向空处' },
-  { from: [50, 18, -120], to: [250, 112, 0], stage: 0, say: '吊货悬崖：大梁从头顶一直斜到东边' },
-  { from: [0, 28, -90], to: [60, 100, -68], stage: 0, say: '城门前：柱子上绕着一条街，一层层都是窗' },
+  { from: [-17, 1.7, -108], to: [-300, -4, 0], pan: 'high', stage: 0, say: '刚爬出弃物坑，走到坑沿拐角：一座城的底，悬在西边天上' },
+  { from: [35, 9.7, -205], to: [300, 20, 0], pan: 'low', stage: 0, say: '吊货悬崖：脚下很深的地方有一片灯' },
+  { from: [33, 17.7, -146], to: [135, -20, 40], stage: 0, say: '吊货悬崖：对面崖壁上有座坊，断码头伸向空处' },
+  { from: [30, 9.7, -205], to: [250, 112, 0], stage: 0, say: '吊货悬崖：大梁从头顶一直斜到东边' },
+  { from: [30, 25.7, -100], to: [60, 100, -68], stage: 0, say: '城门前：柱子上绕着一条街，一层层都是窗' },
   { from: [70, 100, 50], to: [300, 0, 0], pan: 'low', stage: 1, say: '早秤街高处：低盘的全貌，第一次看清它在下沉的那头' },
   { from: [-70, 100, -50], to: [-150, 4, -60], stage: 1, say: '早秤街西窗：荒地上全是掉下来的家具，没有一座坟' },
   { from: [200, -35, 60], to: [240, 20, 40], pan: 'low', stage: 1, say: '断码头：低盘就在脚下，差这么一截' },
@@ -79,6 +79,6 @@ export const SIGHTS = [
 /** Things that stand in the way of a look. */
 export const SOLIDS = [
   [-35, 35, -205, 250, -35, 35],          // the pillar
-  [-400, 60, -200, -8, -400, 400],        // the western plain and the ground under the gate; east of it the land breaks off
+  [-400, 30, -200, -14, -400, 400],       // the western plain and the ground under the gate; east of it the land breaks off
   [80, 190, -200, -62, 45, 125],          // the rock the foundry clings to
 ];

@@ -59,8 +59,8 @@ function balance(X, Y, stage, k, full) {
   }
   out.push(`<rect x="${X(-300)}" y="${Y(4)}" width="${600 * k}" height="${8 * k}" fill="#97a4ab" opacity="0.75"/>`);
   const at = (x, z, s, size = 20, c = INK) => text(X(x), Y(z), s, size, c);
-  out.push(at(-300, 40, '高盘'), at(300, 40, '低盘'), at(0, -4, '秤柱'), at(0, 50, '早秤街', 15), at(136, 92, '冷铸坊'), at(-150, -110, '坠物原'), at(0, -190, '验重口'), at(-115, -260, '泥床（正下方 200 米）', 14, DIM),
-    at(0, -322, '弃物坑，起点', 13, WARM), at(0, -72, '城门', 13, WARM), at(34, -140, '吊货悬崖', 13, WARM), at(150, 12, '大梁', 14));
+  out.push(at(-300, 40, '高盘'), at(300, 40, '低盘'), at(0, -4, '秤柱'), at(0, 50, '早秤街', 15), at(136, 92, '冷铸坊'), at(-150, -110, '坠物原'), at(-8, -170, '验重口'), at(-115, -270, '泥床（正下方 200 米）', 14, DIM),
+    at(-6, -114, '弃物坑，起点', 13, WARM), at(-4, -84, '城门', 13, WARM), at(26, -136, '悬崖', 13, WARM), at(-4, -208, '称重厅', 13, WARM), at(150, 12, '大梁', 14));
   out.push(text(28, 40, '从上面看，北在上', 18, DIM, 'start'));
   writeFileSync(new URL('../docs/map-top.svg', import.meta.url), page(w, h, out.join('')));
 }
