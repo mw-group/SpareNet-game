@@ -1,0 +1,252 @@
+{
+  "title": "Tall Enough to Ride",
+  "zh": "够一米五",
+  "game": "A walking comedy: three children in one coat pretend to be a man and walk past rulers, ticket windows and guards.",
+  "player": "One or two people on a phone or computer, laughing.",
+  "mood": "The last evening of a small old amusement park: warm, a bit out of tune, sneaky and silly, tender at the very end. Never scary.",
+  "music": [
+    {
+      "name": "park",
+      "seconds": 21,
+      "what": "The park from far away: a merry, slightly wheezy turn in three. No seam.",
+      "zh": "标题和园区图"
+    },
+    {
+      "name": "walk",
+      "seconds": 25,
+      "what": "The same tune as a careful tiptoe that limps a little. No seam.",
+      "zh": "路上"
+    },
+    {
+      "name": "rush",
+      "seconds": 16,
+      "what": "The same tune in a hurry, a clock ticks along: the last ride is about to leave. No seam.",
+      "zh": "末班快开了"
+    },
+    {
+      "name": "wheel",
+      "seconds": 34,
+      "what": "High up: the tune almost gone, wind and a few clear drops. No seam.",
+      "zh": "摩天轮"
+    }
+  ],
+  "effects": [
+    {
+      "name": "tap",
+      "seconds": 0.2,
+      "often": "on every button",
+      "what": "A small knock.",
+      "zh": "按钮"
+    },
+    {
+      "name": "move",
+      "seconds": 0.1,
+      "often": "often",
+      "what": "The mark moves on.",
+      "zh": "移动选框"
+    },
+    {
+      "name": "no",
+      "seconds": 0.3,
+      "often": "now and then",
+      "what": "Not possible. Kind.",
+      "zh": "不行"
+    },
+    {
+      "name": "climb",
+      "seconds": 1.1,
+      "often": "very often",
+      "what": "Cloth, a small effort, one more on top.",
+      "zh": "叠上"
+    },
+    {
+      "name": "apart",
+      "seconds": 0.5,
+      "often": "very often",
+      "what": "Down again, two small landings.",
+      "zh": "拆下"
+    },
+    {
+      "name": "step",
+      "seconds": 0.2,
+      "often": "all the time, very soft",
+      "what": "A big shoe.",
+      "zh": "三个人的脚步"
+    },
+    {
+      "name": "patter",
+      "seconds": 0.2,
+      "often": "all the time, very soft",
+      "what": "Small quick feet.",
+      "zh": "小孩跑"
+    },
+    {
+      "name": "sill",
+      "seconds": 0.5,
+      "often": "often",
+      "what": "A foot catches on a bump.",
+      "zh": "过坎"
+    },
+    {
+      "name": "creak",
+      "seconds": 0.6,
+      "often": "often, soft",
+      "what": "The coat is about to give.",
+      "zh": "快散了"
+    },
+    {
+      "name": "button",
+      "seconds": 0.7,
+      "often": "now and then",
+      "what": "A button flies off and rolls.",
+      "zh": "扣子绷开"
+    },
+    {
+      "name": "fall",
+      "seconds": 1.5,
+      "often": "now and then",
+      "what": "Three children tumble out, comical, nobody is hurt.",
+      "zh": "散架"
+    },
+    {
+      "name": "risen",
+      "seconds": 0.6,
+      "often": "now and then",
+      "what": "Up again.",
+      "zh": "爬起来"
+    },
+    {
+      "name": "measured",
+      "seconds": 1.1,
+      "often": "often",
+      "what": "Exactly tall enough.",
+      "zh": "量过了"
+    },
+    {
+      "name": "reach",
+      "seconds": 0.5,
+      "often": "often",
+      "what": "A long arm reaches out.",
+      "zh": "伸手"
+    },
+    {
+      "name": "ticket",
+      "seconds": 0.9,
+      "often": "often",
+      "what": "The ticket is punched.",
+      "zh": "检票"
+    },
+    {
+      "name": "ahem",
+      "seconds": 0.75,
+      "often": "very often, the most important sound",
+      "what": "A man clears his throat: he is about to turn round.",
+      "zh": "看守清嗓子"
+    },
+    {
+      "name": "look",
+      "seconds": 0.6,
+      "often": "very often",
+      "what": "He looks.",
+      "zh": "看过来"
+    },
+    {
+      "name": "away",
+      "seconds": 0.6,
+      "often": "very often, soft",
+      "what": "He looks away.",
+      "zh": "看别处"
+    },
+    {
+      "name": "doubt",
+      "seconds": 0.3,
+      "often": "often",
+      "what": "He wonders.",
+      "zh": "起疑"
+    },
+    {
+      "name": "mutter",
+      "seconds": 0.8,
+      "often": "often",
+      "what": "A child whispers inside a coat, no words.",
+      "zh": "风衣里说话"
+    },
+    {
+      "name": "whoosh",
+      "seconds": 1.1,
+      "often": "often",
+      "what": "A gust.",
+      "zh": "一阵风"
+    },
+    {
+      "name": "blocked",
+      "seconds": 0.3,
+      "often": "now and then",
+      "what": "Up against something.",
+      "zh": "挡住"
+    },
+    {
+      "name": "coin",
+      "seconds": 0.6,
+      "often": "often",
+      "what": "Tickets.",
+      "zh": "得券"
+    },
+    {
+      "name": "buy",
+      "seconds": 1,
+      "often": "now and then",
+      "what": "Something new for the coat.",
+      "zh": "换到东西"
+    },
+    {
+      "name": "page",
+      "seconds": 0.3,
+      "often": "often",
+      "what": "A page.",
+      "zh": "翻页"
+    },
+    {
+      "name": "pocket",
+      "seconds": 1.9,
+      "often": "five times in all",
+      "what": "Something of Dad's is found.",
+      "zh": "口袋里的东西"
+    },
+    {
+      "name": "seal",
+      "seconds": 0.9,
+      "often": "now and then",
+      "what": "A seal is stamped.",
+      "zh": "盖章"
+    },
+    {
+      "name": "done",
+      "seconds": 2.4,
+      "often": "now and then",
+      "what": "They made it, the ride begins.",
+      "zh": "过关"
+    },
+    {
+      "name": "fail",
+      "seconds": 1.9,
+      "often": "now and then",
+      "what": "Shown to the exit. Funny, not sad.",
+      "zh": "请出去"
+    },
+    {
+      "name": "nine",
+      "seconds": 5.6,
+      "often": "once",
+      "what": "A tower far away strikes nine.",
+      "zh": "九点"
+    },
+    {
+      "name": "final",
+      "seconds": 7.6,
+      "often": "once",
+      "what": "A small light waves back.",
+      "zh": "结局"
+    }
+  ]
+}

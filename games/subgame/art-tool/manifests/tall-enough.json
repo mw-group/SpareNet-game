@@ -1,0 +1,1301 @@
+{
+  "style": "Coloured chalk on a dark green blackboard for everything far away and for the rides: dry broken lines, colour rubbed on with the side of the chalk. People and things of the path are cut out of coloured paper with a white rim and a small shadow. Colours: board green #1f4a3f, chalk white #f8f3e4, yellow #ffd45e, cherry #e94b5f, pink #ff9fb0, pale blue #9fd3df, khaki #e8bd7c. No text, no letters. No text, no letters, no numbers, no logo, no signature.",
+  "items": [
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "An amusement park drawn in coloured chalk on a dark green blackboard, strings of lights above. In front, cut out of paper with white rims: a stout man in a khaki trench coat, black hat, brown moustache, red tie, and out of the open coat at belly height looks a small child's face. To his right a tall yellow measuring ruler with a red pointer and a pink ticket window with a red striped awning. A big chalk wheel on the left."
+    },
+    {
+      "name": "opening",
+      "file": "assets/img/opening.png",
+      "size": [
+        1560,
+        880
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "cover",
+      "refUse": "same",
+      "prompt": "The cover once more, a little wider on all sides."
+    },
+    {
+      "name": "board",
+      "file": "assets/img/board.png",
+      "size": [
+        1560,
+        880
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "cover",
+      "refUse": "part",
+      "prompt": "Only an empty dark green blackboard, clouds of wiped chalk."
+    },
+    {
+      "name": "bridge",
+      "file": "assets/img/bridge.png",
+      "size": [
+        1560,
+        880
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "board",
+      "refUse": "cast",
+      "prompt": "The same blackboard at night: a long bridge with three towers in chalk over blue rubbed water, small stars. Nobody on it."
+    },
+    {
+      "name": "skyline",
+      "file": "assets/img/skyline.png",
+      "size": [
+        1340,
+        300
+      ],
+      "transparent": true,
+      "ref": "cover",
+      "refUse": "part",
+      "prompt": "A row of small chalk tents and wheels, faint, far away."
+    },
+    {
+      "name": "ground",
+      "file": "assets/img/ground.png",
+      "size": [
+        660,
+        240
+      ],
+      "transparent": true,
+      "ref": "cover",
+      "refUse": "part",
+      "prompt": "A piece of path seen from the side: a chalk line on top, dark green below. Left and right edge join."
+    },
+    {
+      "name": "cabin",
+      "file": "assets/img/cabin.png",
+      "size": [
+        400,
+        340
+      ],
+      "transparent": true,
+      "prompt": "A red cabin of a big wheel with yellow posts, three children sit in it: brown hair and red shirt, black hair with two buns and blue dress, ginger tuft and yellow shirt."
+    },
+    {
+      "name": "bean-stand",
+      "file": "assets/img/bean-stand.png",
+      "size": [
+        110,
+        140
+      ],
+      "transparent": true,
+      "prompt": "A child of eight, brown hair, red shirt, black trousers, red shoes, standing, turned a little to the right. Paper cut-out with a white rim."
+    },
+    {
+      "name": "bean-run1",
+      "file": "assets/img/bean-run1.png",
+      "size": [
+        110,
+        140
+      ],
+      "transparent": true,
+      "ref": "bean-stand",
+      "refUse": "same",
+      "prompt": "A child of eight, brown hair, red shirt, black trousers, red shoes, running to the right, left foot in front. Paper cut-out with a white rim."
+    },
+    {
+      "name": "bean-run2",
+      "file": "assets/img/bean-run2.png",
+      "size": [
+        110,
+        140
+      ],
+      "transparent": true,
+      "ref": "bean-stand",
+      "refUse": "same",
+      "prompt": "A child of eight, brown hair, red shirt, black trousers, red shoes, running to the right, right foot in front. Paper cut-out with a white rim."
+    },
+    {
+      "name": "bean-sit",
+      "file": "assets/img/bean-sit.png",
+      "size": [
+        110,
+        140
+      ],
+      "transparent": true,
+      "ref": "bean-stand",
+      "refUse": "same",
+      "prompt": "A child of eight, brown hair, red shirt, black trousers, red shoes, sitting on the ground, dizzy, crosses for eyes, a yellow ring above the head. Paper cut-out with a white rim."
+    },
+    {
+      "name": "bean-sneak",
+      "file": "assets/img/bean-sneak.png",
+      "size": [
+        110,
+        140
+      ],
+      "transparent": true,
+      "ref": "bean-stand",
+      "refUse": "same",
+      "prompt": "A child of eight, brown hair, red shirt, black trousers, red shoes, crouching a little, mouth open in surprise. Paper cut-out with a white rim."
+    },
+    {
+      "name": "top-bean",
+      "file": "assets/img/top-bean.png",
+      "size": [
+        110,
+        100
+      ],
+      "transparent": true,
+      "ref": "bean-stand",
+      "refUse": "same",
+      "prompt": "The face of this child with a big black hat with a red band and a glued-on moustache."
+    },
+    {
+      "name": "top-bean-oh",
+      "file": "assets/img/top-bean-oh.png",
+      "size": [
+        110,
+        100
+      ],
+      "transparent": true,
+      "ref": "top-bean",
+      "refUse": "same",
+      "prompt": "The same with the mouth open, alarmed."
+    },
+    {
+      "name": "mid-bean",
+      "file": "assets/img/mid-bean.png",
+      "size": [
+        100,
+        90
+      ],
+      "transparent": true,
+      "ref": "bean-stand",
+      "refUse": "part",
+      "prompt": "Only the smiling head of this child."
+    },
+    {
+      "name": "minnie-stand",
+      "file": "assets/img/minnie-stand.png",
+      "size": [
+        110,
+        140
+      ],
+      "transparent": true,
+      "ref": "bean-stand",
+      "refUse": "cast",
+      "prompt": "A child of eight, black hair with two buns, pale blue dress with white dots, black trousers, red shoes, standing, turned a little to the right. Paper cut-out with a white rim."
+    },
+    {
+      "name": "minnie-run1",
+      "file": "assets/img/minnie-run1.png",
+      "size": [
+        110,
+        140
+      ],
+      "transparent": true,
+      "ref": "minnie-stand",
+      "refUse": "same",
+      "prompt": "A child of eight, black hair with two buns, pale blue dress with white dots, black trousers, red shoes, running to the right, left foot in front. Paper cut-out with a white rim."
+    },
+    {
+      "name": "minnie-run2",
+      "file": "assets/img/minnie-run2.png",
+      "size": [
+        110,
+        140
+      ],
+      "transparent": true,
+      "ref": "minnie-stand",
+      "refUse": "same",
+      "prompt": "A child of eight, black hair with two buns, pale blue dress with white dots, black trousers, red shoes, running to the right, right foot in front. Paper cut-out with a white rim."
+    },
+    {
+      "name": "minnie-sit",
+      "file": "assets/img/minnie-sit.png",
+      "size": [
+        110,
+        140
+      ],
+      "transparent": true,
+      "ref": "minnie-stand",
+      "refUse": "same",
+      "prompt": "A child of eight, black hair with two buns, pale blue dress with white dots, black trousers, red shoes, sitting on the ground, dizzy, crosses for eyes, a yellow ring above the head. Paper cut-out with a white rim."
+    },
+    {
+      "name": "minnie-sneak",
+      "file": "assets/img/minnie-sneak.png",
+      "size": [
+        110,
+        140
+      ],
+      "transparent": true,
+      "ref": "minnie-stand",
+      "refUse": "same",
+      "prompt": "A child of eight, black hair with two buns, pale blue dress with white dots, black trousers, red shoes, crouching a little, mouth open in surprise. Paper cut-out with a white rim."
+    },
+    {
+      "name": "top-minnie",
+      "file": "assets/img/top-minnie.png",
+      "size": [
+        110,
+        100
+      ],
+      "transparent": true,
+      "ref": "minnie-stand",
+      "refUse": "same",
+      "prompt": "The face of this child with a big black hat with a red band and a glued-on moustache."
+    },
+    {
+      "name": "top-minnie-oh",
+      "file": "assets/img/top-minnie-oh.png",
+      "size": [
+        110,
+        100
+      ],
+      "transparent": true,
+      "ref": "top-minnie",
+      "refUse": "same",
+      "prompt": "The same with the mouth open, alarmed."
+    },
+    {
+      "name": "mid-minnie",
+      "file": "assets/img/mid-minnie.png",
+      "size": [
+        100,
+        90
+      ],
+      "transparent": true,
+      "ref": "minnie-stand",
+      "refUse": "part",
+      "prompt": "Only the smiling head of this child."
+    },
+    {
+      "name": "bo-stand",
+      "file": "assets/img/bo-stand.png",
+      "size": [
+        110,
+        140
+      ],
+      "transparent": true,
+      "ref": "bean-stand",
+      "refUse": "cast",
+      "prompt": "A child of eight, ginger hair with one tuft standing up, yellow shirt with a red stripe, black trousers, red shoes, standing, turned a little to the right. Paper cut-out with a white rim."
+    },
+    {
+      "name": "bo-run1",
+      "file": "assets/img/bo-run1.png",
+      "size": [
+        110,
+        140
+      ],
+      "transparent": true,
+      "ref": "bo-stand",
+      "refUse": "same",
+      "prompt": "A child of eight, ginger hair with one tuft standing up, yellow shirt with a red stripe, black trousers, red shoes, running to the right, left foot in front. Paper cut-out with a white rim."
+    },
+    {
+      "name": "bo-run2",
+      "file": "assets/img/bo-run2.png",
+      "size": [
+        110,
+        140
+      ],
+      "transparent": true,
+      "ref": "bo-stand",
+      "refUse": "same",
+      "prompt": "A child of eight, ginger hair with one tuft standing up, yellow shirt with a red stripe, black trousers, red shoes, running to the right, right foot in front. Paper cut-out with a white rim."
+    },
+    {
+      "name": "bo-sit",
+      "file": "assets/img/bo-sit.png",
+      "size": [
+        110,
+        140
+      ],
+      "transparent": true,
+      "ref": "bo-stand",
+      "refUse": "same",
+      "prompt": "A child of eight, ginger hair with one tuft standing up, yellow shirt with a red stripe, black trousers, red shoes, sitting on the ground, dizzy, crosses for eyes, a yellow ring above the head. Paper cut-out with a white rim."
+    },
+    {
+      "name": "bo-sneak",
+      "file": "assets/img/bo-sneak.png",
+      "size": [
+        110,
+        140
+      ],
+      "transparent": true,
+      "ref": "bo-stand",
+      "refUse": "same",
+      "prompt": "A child of eight, ginger hair with one tuft standing up, yellow shirt with a red stripe, black trousers, red shoes, crouching a little, mouth open in surprise. Paper cut-out with a white rim."
+    },
+    {
+      "name": "top-bo",
+      "file": "assets/img/top-bo.png",
+      "size": [
+        110,
+        100
+      ],
+      "transparent": true,
+      "ref": "bo-stand",
+      "refUse": "same",
+      "prompt": "The face of this child with a big black hat with a red band and a glued-on moustache."
+    },
+    {
+      "name": "top-bo-oh",
+      "file": "assets/img/top-bo-oh.png",
+      "size": [
+        110,
+        100
+      ],
+      "transparent": true,
+      "ref": "top-bo",
+      "refUse": "same",
+      "prompt": "The same with the mouth open, alarmed."
+    },
+    {
+      "name": "mid-bo",
+      "file": "assets/img/mid-bo.png",
+      "size": [
+        100,
+        90
+      ],
+      "transparent": true,
+      "ref": "bo-stand",
+      "refUse": "part",
+      "prompt": "Only the smiling head of this child."
+    },
+    {
+      "name": "legs-0",
+      "file": "assets/img/legs-0.png",
+      "size": [
+        90,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Two short black trouser legs with big brown men's shoes, standing side by side. Nothing above the knee."
+    },
+    {
+      "name": "legs-1",
+      "file": "assets/img/legs-1.png",
+      "size": [
+        90,
+        60
+      ],
+      "transparent": true,
+      "ref": "legs-0",
+      "refUse": "same",
+      "prompt": "Two short black trouser legs with big brown men's shoes, one far in front of the other. Nothing above the knee."
+    },
+    {
+      "name": "legs-2",
+      "file": "assets/img/legs-2.png",
+      "size": [
+        90,
+        60
+      ],
+      "transparent": true,
+      "ref": "legs-0",
+      "refUse": "same",
+      "prompt": "Two short black trouser legs with big brown men's shoes, close together, crossing. Nothing above the knee."
+    },
+    {
+      "name": "skirt",
+      "file": "assets/img/skirt.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "prompt": "The lower half of a khaki trench coat with three dark buttons and two pockets."
+    },
+    {
+      "name": "skirt-open",
+      "file": "assets/img/skirt-open.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "ref": "skirt",
+      "refUse": "same",
+      "prompt": "The lower half of the khaki coat, one button gone; a child's face looks out of the gap."
+    },
+    {
+      "name": "chest",
+      "file": "assets/img/chest.png",
+      "size": [
+        130,
+        100
+      ],
+      "transparent": true,
+      "prompt": "The upper half of the khaki coat with both sleeves, white shirt and red tie, no head."
+    },
+    {
+      "name": "chest-arm",
+      "file": "assets/img/chest-arm.png",
+      "size": [
+        130,
+        100
+      ],
+      "transparent": true,
+      "ref": "chest",
+      "refUse": "same",
+      "prompt": "The upper half of the khaki coat without the front sleeve."
+    },
+    {
+      "name": "arm",
+      "file": "assets/img/arm.png",
+      "size": [
+        90,
+        40
+      ],
+      "transparent": true,
+      "prompt": "A khaki sleeve stretched to the right, a small hand holds a yellow ticket."
+    },
+    {
+      "name": "bundle-0",
+      "file": "assets/img/bundle-0.png",
+      "size": [
+        150,
+        140
+      ],
+      "transparent": true,
+      "prompt": "A khaki coat in a heap with several pairs of eyes looking out, a black hat on top."
+    },
+    {
+      "name": "bundle-1",
+      "file": "assets/img/bundle-1.png",
+      "size": [
+        150,
+        140
+      ],
+      "transparent": true,
+      "ref": "bundle-0",
+      "refUse": "same",
+      "prompt": "The same heap, bulging elsewhere."
+    },
+    {
+      "name": "guard-away",
+      "file": "assets/img/guard-away.png",
+      "size": [
+        200,
+        240
+      ],
+      "transparent": true,
+      "prompt": "A park guard in blue seen from behind, a yellow whistle beside his head."
+    },
+    {
+      "name": "guard-turn",
+      "file": "assets/img/guard-turn.png",
+      "size": [
+        200,
+        240
+      ],
+      "transparent": true,
+      "ref": "guard-away",
+      "refUse": "same",
+      "prompt": "The guard turned halfway, dark moustache, eyes to the right."
+    },
+    {
+      "name": "guard-look",
+      "file": "assets/img/guard-look.png",
+      "size": [
+        200,
+        240
+      ],
+      "transparent": true,
+      "ref": "guard-away",
+      "refUse": "same",
+      "prompt": "The guard looks at us, frowns and holds out a torch to the right."
+    },
+    {
+      "name": "ruler",
+      "file": "assets/img/ruler.png",
+      "size": [
+        150,
+        300
+      ],
+      "transparent": true,
+      "prompt": "A tall yellow measuring ruler, a smiling round face at the top, a red pointer across it."
+    },
+    {
+      "name": "ruler-ok",
+      "file": "assets/img/ruler-ok.png",
+      "size": [
+        150,
+        300
+      ],
+      "transparent": true,
+      "ref": "ruler",
+      "refUse": "same",
+      "prompt": "The ruler with a big green tick."
+    },
+    {
+      "name": "window",
+      "file": "assets/img/window.png",
+      "size": [
+        230,
+        320
+      ],
+      "transparent": true,
+      "prompt": "A pink ticket window with a red awning, an old lady with violet hair inside."
+    },
+    {
+      "name": "bar",
+      "file": "assets/img/bar.png",
+      "size": [
+        190,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A red and white barrier bar, pivot on the left."
+    },
+    {
+      "name": "sill",
+      "file": "assets/img/sill.png",
+      "size": [
+        100,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A low red bump with yellow stripes."
+    },
+    {
+      "name": "spin",
+      "file": "assets/img/spin.png",
+      "size": [
+        812,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A wide flat turning disc, pale blue, seen from the side."
+    },
+    {
+      "name": "spin-dash",
+      "file": "assets/img/spin-dash.png",
+      "size": [
+        80,
+        30
+      ],
+      "transparent": true,
+      "prompt": "A red arrow to the right."
+    },
+    {
+      "name": "fan",
+      "file": "assets/img/fan.png",
+      "size": [
+        190,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A big blue fan on two legs."
+    },
+    {
+      "name": "gust",
+      "file": "assets/img/gust.png",
+      "size": [
+        220,
+        70
+      ],
+      "transparent": true,
+      "prompt": "Two chalk lines of wind."
+    },
+    {
+      "name": "fence",
+      "file": "assets/img/fence.png",
+      "size": [
+        210,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Four low fence boards, white and pale blue."
+    },
+    {
+      "name": "cave-back",
+      "file": "assets/img/cave-back.png",
+      "size": [
+        344,
+        280
+      ],
+      "transparent": true,
+      "prompt": "A violet mound with a black opening."
+    },
+    {
+      "name": "cave-front",
+      "file": "assets/img/cave-front.png",
+      "size": [
+        344,
+        280
+      ],
+      "transparent": true,
+      "ref": "cave-back",
+      "refUse": "part",
+      "prompt": "Only the yellow board above that opening, an arrow on it."
+    },
+    {
+      "name": "beam",
+      "file": "assets/img/beam.png",
+      "size": [
+        230,
+        300
+      ],
+      "transparent": true,
+      "prompt": "A low yellow and black beam on two wooden posts."
+    },
+    {
+      "name": "glow",
+      "file": "assets/img/glow.png",
+      "size": [
+        512,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A sheet of warm yellow light, stronger at the bottom."
+    },
+    {
+      "name": "edge",
+      "file": "assets/img/edge.png",
+      "size": [
+        24,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A dashed yellow chalk line, upright."
+    },
+    {
+      "name": "ray",
+      "file": "assets/img/ray.png",
+      "size": [
+        300,
+        200
+      ],
+      "transparent": true,
+      "prompt": "The beam of a torch, widening to the right."
+    },
+    {
+      "name": "lamp",
+      "file": "assets/img/lamp.png",
+      "size": [
+        90,
+        330
+      ],
+      "transparent": true,
+      "prompt": "A street lamp in chalk."
+    },
+    {
+      "name": "bulbs",
+      "file": "assets/img/bulbs.png",
+      "size": [
+        660,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A string of coloured bulbs in chalk, hanging."
+    },
+    {
+      "name": "star",
+      "file": "assets/img/star.png",
+      "size": [
+        40,
+        40
+      ],
+      "transparent": true,
+      "prompt": "A small chalk cross."
+    },
+    {
+      "name": "shadow",
+      "file": "assets/img/shadow.png",
+      "size": [
+        150,
+        26
+      ],
+      "transparent": true,
+      "prompt": "Only a flat shadow."
+    },
+    {
+      "name": "dust",
+      "file": "assets/img/dust.png",
+      "size": [
+        60,
+        40
+      ],
+      "transparent": true,
+      "prompt": "A small chalk cloud."
+    },
+    {
+      "name": "button",
+      "file": "assets/img/button.png",
+      "size": [
+        40,
+        40
+      ],
+      "transparent": true,
+      "prompt": "A black coat button."
+    },
+    {
+      "name": "warn",
+      "file": "assets/img/warn.png",
+      "size": [
+        60,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A red exclamation mark with white rim."
+    },
+    {
+      "name": "shush",
+      "file": "assets/img/shush.png",
+      "size": [
+        80,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Three slanted yellow chalk strokes."
+    },
+    {
+      "name": "halo",
+      "file": "assets/img/halo.png",
+      "size": [
+        160,
+        160
+      ],
+      "transparent": true,
+      "prompt": "A soft round yellow light."
+    },
+    {
+      "name": "ride-0",
+      "file": "assets/img/ride-0.png",
+      "size": [
+        430,
+        340
+      ],
+      "transparent": true,
+      "prompt": "Chalk drawing, thin lines and rubbed colour, no paper: a small ticket house."
+    },
+    {
+      "name": "ride-1",
+      "file": "assets/img/ride-1.png",
+      "size": [
+        430,
+        340
+      ],
+      "transparent": true,
+      "ref": "ride-0",
+      "refUse": "cast",
+      "prompt": "Chalk drawing, thin lines and rubbed colour, no paper: three turning teacups under a parasol."
+    },
+    {
+      "name": "ride-2",
+      "file": "assets/img/ride-2.png",
+      "size": [
+        430,
+        340
+      ],
+      "transparent": true,
+      "ref": "ride-0",
+      "refUse": "cast",
+      "prompt": "Chalk drawing, thin lines and rubbed colour, no paper: a little steam train."
+    },
+    {
+      "name": "ride-3",
+      "file": "assets/img/ride-3.png",
+      "size": [
+        430,
+        340
+      ],
+      "transparent": true,
+      "ref": "ride-0",
+      "refUse": "cast",
+      "prompt": "Chalk drawing, thin lines and rubbed colour, no paper: three big clouds of candy floss on sticks."
+    },
+    {
+      "name": "ride-4",
+      "file": "assets/img/ride-4.png",
+      "size": [
+        430,
+        340
+      ],
+      "transparent": true,
+      "ref": "ride-0",
+      "refUse": "cast",
+      "prompt": "Chalk drawing, thin lines and rubbed colour, no paper: two bumper boats with flags."
+    },
+    {
+      "name": "ride-5",
+      "file": "assets/img/ride-5.png",
+      "size": [
+        430,
+        340
+      ],
+      "transparent": true,
+      "ref": "ride-0",
+      "refUse": "cast",
+      "prompt": "Chalk drawing, thin lines and rubbed colour, no paper: three tall oval mirrors."
+    },
+    {
+      "name": "ride-6",
+      "file": "assets/img/ride-6.png",
+      "size": [
+        430,
+        340
+      ],
+      "transparent": true,
+      "ref": "ride-0",
+      "refUse": "cast",
+      "prompt": "Chalk drawing, thin lines and rubbed colour, no paper: a hanging bridge in the wind."
+    },
+    {
+      "name": "ride-7",
+      "file": "assets/img/ride-7.png",
+      "size": [
+        430,
+        340
+      ],
+      "transparent": true,
+      "ref": "ride-0",
+      "refUse": "cast",
+      "prompt": "Chalk drawing, thin lines and rubbed colour, no paper: a stove and a steaming pot."
+    },
+    {
+      "name": "ride-8",
+      "file": "assets/img/ride-8.png",
+      "size": [
+        430,
+        340
+      ],
+      "transparent": true,
+      "ref": "ride-0",
+      "refUse": "cast",
+      "prompt": "Chalk drawing, thin lines and rubbed colour, no paper: a carousel with three horses."
+    },
+    {
+      "name": "ride-9",
+      "file": "assets/img/ride-9.png",
+      "size": [
+        430,
+        340
+      ],
+      "transparent": true,
+      "ref": "ride-0",
+      "refUse": "cast",
+      "prompt": "Chalk drawing, thin lines and rubbed colour, no paper: a long table with steaming bowls."
+    },
+    {
+      "name": "ride-10",
+      "file": "assets/img/ride-10.png",
+      "size": [
+        430,
+        340
+      ],
+      "transparent": true,
+      "ref": "ride-0",
+      "refUse": "cast",
+      "prompt": "Chalk drawing, thin lines and rubbed colour, no paper: a roller coaster with two cars."
+    },
+    {
+      "name": "ride-11",
+      "file": "assets/img/ride-11.png",
+      "size": [
+        430,
+        340
+      ],
+      "transparent": true,
+      "ref": "ride-0",
+      "refUse": "cast",
+      "prompt": "Chalk drawing, thin lines and rubbed colour, no paper: a water slide with a ladder."
+    },
+    {
+      "name": "ride-12",
+      "file": "assets/img/ride-12.png",
+      "size": [
+        430,
+        340
+      ],
+      "transparent": true,
+      "ref": "ride-0",
+      "refUse": "cast",
+      "prompt": "Chalk drawing, thin lines and rubbed colour, no paper: a parade float shaped like a swan."
+    },
+    {
+      "name": "ride-13",
+      "file": "assets/img/ride-13.png",
+      "size": [
+        430,
+        340
+      ],
+      "transparent": true,
+      "ref": "ride-0",
+      "refUse": "cast",
+      "prompt": "Chalk drawing, thin lines and rubbed colour, no paper: a corridor in depth with two framed portraits."
+    },
+    {
+      "name": "ride-14",
+      "file": "assets/img/ride-14.png",
+      "size": [
+        430,
+        340
+      ],
+      "transparent": true,
+      "ref": "ride-0",
+      "refUse": "cast",
+      "prompt": "Chalk drawing, thin lines and rubbed colour, no paper: a big wheel with coloured cabins."
+    },
+    {
+      "name": "up",
+      "file": "assets/img/up.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "prompt": "Three heads on top of each other and a red arrow up."
+    },
+    {
+      "name": "down",
+      "file": "assets/img/down.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "prompt": "Three heads side by side and a red arrow down."
+    },
+    {
+      "name": "buttons",
+      "file": "assets/img/buttons.png",
+      "size": [
+        150,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Three coloured buttons."
+    },
+    {
+      "name": "soles",
+      "file": "assets/img/soles.png",
+      "size": [
+        150,
+        130
+      ],
+      "transparent": true,
+      "prompt": "Two insoles."
+    },
+    {
+      "name": "hat",
+      "file": "assets/img/hat.png",
+      "size": [
+        150,
+        130
+      ],
+      "transparent": true,
+      "prompt": "A black hat with a red band."
+    },
+    {
+      "name": "ticket",
+      "file": "assets/img/ticket.png",
+      "size": [
+        80,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A yellow ticket."
+    },
+    {
+      "name": "eye",
+      "file": "assets/img/eye.png",
+      "size": [
+        80,
+        60
+      ],
+      "transparent": true,
+      "prompt": "An open eye."
+    },
+    {
+      "name": "sway",
+      "file": "assets/img/sway.png",
+      "size": [
+        70,
+        70
+      ],
+      "transparent": true,
+      "prompt": "A pendulum."
+    },
+    {
+      "name": "clock",
+      "file": "assets/img/clock.png",
+      "size": [
+        70,
+        70
+      ],
+      "transparent": true,
+      "prompt": "A white clock."
+    },
+    {
+      "name": "bell",
+      "file": "assets/img/bell.png",
+      "size": [
+        70,
+        70
+      ],
+      "transparent": true,
+      "prompt": "A yellow bell."
+    },
+    {
+      "name": "seal",
+      "file": "assets/img/seal.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A red round seal with a moustache face."
+    },
+    {
+      "name": "back",
+      "file": "assets/img/back.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "An arrowhead to the left."
+    },
+    {
+      "name": "pause",
+      "file": "assets/img/pause.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Two upright strokes."
+    },
+    {
+      "name": "lock",
+      "file": "assets/img/lock.png",
+      "size": [
+        60,
+        70
+      ],
+      "transparent": true,
+      "prompt": "A padlock."
+    },
+    {
+      "name": "tick",
+      "file": "assets/img/tick.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A green tick."
+    },
+    {
+      "name": "arrow",
+      "file": "assets/img/arrow.png",
+      "size": [
+        90,
+        70
+      ],
+      "transparent": true,
+      "prompt": "A yellow arrow to the right."
+    },
+    {
+      "name": "finger",
+      "file": "assets/img/finger.png",
+      "size": [
+        90,
+        110
+      ],
+      "transparent": true,
+      "prompt": "A white pointing hand."
+    },
+    {
+      "name": "knob",
+      "file": "assets/img/knob.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "prompt": "A round knob with two arrowheads."
+    },
+    {
+      "name": "knob-plain",
+      "file": "assets/img/knob-plain.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "An empty white disc."
+    },
+    {
+      "name": "dish",
+      "file": "assets/img/dish.png",
+      "size": [
+        240,
+        130
+      ],
+      "transparent": true,
+      "prompt": "A long see-through dish for a thumb."
+    },
+    {
+      "name": "m-ruler",
+      "file": "assets/img/m-ruler.png",
+      "size": [
+        50,
+        50
+      ],
+      "transparent": true,
+      "prompt": "A tiny ruler."
+    },
+    {
+      "name": "m-ticket",
+      "file": "assets/img/m-ticket.png",
+      "size": [
+        50,
+        50
+      ],
+      "transparent": true,
+      "prompt": "A tiny pink ticket."
+    },
+    {
+      "name": "m-sill",
+      "file": "assets/img/m-sill.png",
+      "size": [
+        50,
+        50
+      ],
+      "transparent": true,
+      "prompt": "A tiny red bump."
+    },
+    {
+      "name": "m-spin",
+      "file": "assets/img/m-spin.png",
+      "size": [
+        50,
+        50
+      ],
+      "transparent": true,
+      "prompt": "A tiny turning arrow."
+    },
+    {
+      "name": "m-wind",
+      "file": "assets/img/m-wind.png",
+      "size": [
+        50,
+        50
+      ],
+      "transparent": true,
+      "prompt": "A tiny wind."
+    },
+    {
+      "name": "m-guard",
+      "file": "assets/img/m-guard.png",
+      "size": [
+        50,
+        50
+      ],
+      "transparent": true,
+      "prompt": "The head of a guard."
+    },
+    {
+      "name": "m-low",
+      "file": "assets/img/m-low.png",
+      "size": [
+        50,
+        50
+      ],
+      "transparent": true,
+      "prompt": "A tiny violet tunnel."
+    },
+    {
+      "name": "m-beam",
+      "file": "assets/img/m-beam.png",
+      "size": [
+        50,
+        50
+      ],
+      "transparent": true,
+      "prompt": "A tiny beam on two posts."
+    },
+    {
+      "name": "m-goal",
+      "file": "assets/img/m-goal.png",
+      "size": [
+        50,
+        50
+      ],
+      "transparent": true,
+      "prompt": "A red flag."
+    },
+    {
+      "name": "m-us",
+      "file": "assets/img/m-us.png",
+      "size": [
+        50,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A tiny man in a coat with a white hat."
+    },
+    {
+      "name": "pocket-0",
+      "file": "assets/img/pocket-0.png",
+      "size": [
+        170,
+        130
+      ],
+      "transparent": true,
+      "prompt": "An old ticket stub."
+    },
+    {
+      "name": "pocket-1",
+      "file": "assets/img/pocket-1.png",
+      "size": [
+        170,
+        130
+      ],
+      "transparent": true,
+      "prompt": "A wrapped candy."
+    },
+    {
+      "name": "pocket-2",
+      "file": "assets/img/pocket-2.png",
+      "size": [
+        170,
+        130
+      ],
+      "transparent": true,
+      "prompt": "A postcard with a bridge."
+    },
+    {
+      "name": "pocket-3",
+      "file": "assets/img/pocket-3.png",
+      "size": [
+        170,
+        130
+      ],
+      "transparent": true,
+      "prompt": "A wristwatch."
+    },
+    {
+      "name": "pocket-4",
+      "file": "assets/img/pocket-4.png",
+      "size": [
+        170,
+        130
+      ],
+      "transparent": true,
+      "prompt": "A photo of three children and a coat on a hook."
+    }
+  ]
+}

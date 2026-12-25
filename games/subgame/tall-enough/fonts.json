@@ -1,0 +1,8 @@
+{
+  "title-ja": { "from": "pottaone", "to": "fonts/title-ja.ttf" },
+  "title-zh": { "from": "zcoolkuaile", "to": "fonts/title-zh.ttf" },
+  "title-en": { "from": "pottaone", "to": "fonts/title-en.ttf" },
+  "text-ja": { "from": "notosansjp", "to": "fonts/text-ja.ttf", "weight": 700, "extra": "+×>/:0123456789" },
+  "text": { "from": "notosanssc", "to": "fonts/text.ttf", "weight": 700, "extra": "+×>/:0123456789" },
+  "text-en": { "from": "notosansjp", "to": "fonts/text-en.ttf", "weight": 700, "extra": "+×>/:0123456789" }
+}

@@ -1,0 +1,143 @@
+{
+  "en": {
+    "goal": "It is the last evening of the park and every ride wants one metre fifty. Bean, Minnie and Bo are ninety centimetres each. On each other's shoulders, in Dad's coat, they make one tall gentleman.",
+    "steps": [
+      "Walk to the flag at the end of each place before the last ride leaves.",
+      "Three in the coat pass the ruler and the ticket window. Stand still there until it is done.",
+      "One child fits through the low tunnel, two fit under the beam. Climb down in front, climb up behind.",
+      "Walking makes the coat sway. Stand still and it calms down. At the very top it falls apart.",
+      "Guards look for two and a half seconds, then away for two. Be tall and calm when they look, or be hidden behind the low fence, or be busy climbing."
+    ],
+    "controls": [
+      {
+        "input": "Drag on the left, arrow keys or stick",
+        "does": "Walk; half a push, or the down key as well, walks slowly"
+      },
+      {
+        "input": "Let go",
+        "does": "Stand still"
+      },
+      {
+        "input": "Big round button, Z, space, or A",
+        "does": "Climb up"
+      },
+      {
+        "input": "Small round button, X, or B",
+        "does": "Climb down"
+      },
+      {
+        "input": "Two players: A and D, G and F",
+        "does": "The legs: walk, climb up, climb down"
+      },
+      {
+        "input": "Two players: arrow keys, second gamepad, or a drag in the upper right",
+        "does": "Lean against the sway"
+      },
+      {
+        "input": "Esc or P; Start",
+        "does": "A breather"
+      }
+    ],
+    "tips": [
+      "He clears his throat just before he turns.",
+      "While you climb he thinks somebody ties a shoe.",
+      "A bump costs one child nothing and three children a lot.",
+      "Stuck twice at one place? The next one opens as well.",
+      "After the wheel you may choose who is the legs."
+    ]
+  },
+  "ja": {
+    "goal": "遊園地、さいごの夜。乗り物はどれも百五十センチから。マメ、みつる、ボウは九十センチずつ。肩にのって、お父さんのコートを着れば、背の高い紳士がひとり。",
+    "steps": [
+      "最終の乗り物が出る前に、旗のところまで歩こう。",
+      "三人なら、ものさしと改札を通れる。すむまでじっと立つ。",
+      "低い穴はひとりずつ、梁の下は二人まで。手前でおりて、むこうでのる。",
+      "歩くとコートがゆれ、止まるとおさまる。限界まで行くと、ばらばら。",
+      "見張りは二秒半見て、二秒よそ見。見られる時は三人でまっすぐ立つか、低いさくにかくれるか、のりおりの最中に。"
+    ],
+    "controls": [
+      {
+        "input": "左側をなぞる、矢印キー、スティック",
+        "does": "歩く。半分だけたおすか、下キーも押すとゆっくり"
+      },
+      {
+        "input": "はなす",
+        "does": "止まる"
+      },
+      {
+        "input": "大きい丸ボタン、Z、スペース、A",
+        "does": "のる"
+      },
+      {
+        "input": "小さい丸ボタン、X、B",
+        "does": "おりる"
+      },
+      {
+        "input": "ふたりで：A と D、G と F",
+        "does": "足の役。歩く、のる、おりる"
+      },
+      {
+        "input": "ふたりで：矢印キー、二台目のゲームパッド、右上をなぞる",
+        "does": "かたむきと反対へ体をたおす"
+      },
+      {
+        "input": "Esc、P、Start",
+        "does": "ひと休み"
+      }
+    ],
+    "tips": [
+      "ふり向く直前に、せきばらいをする。",
+      "のりおりの最中は、くつひもと思われる。",
+      "段差は、ひとりなら平気、三人だと大ゆれ。",
+      "同じ所で二回つまずいたら、その次の場所も開く。",
+      "観覧車のあとは、足の役を選べる。"
+    ]
+  },
+  "zh": {
+    "goal": "游乐园最后一晚，每样好玩的都要一米五。豆子、小满、阿宝每人九十公分，一个骑一个，穿上爸爸的风衣，就是一位高个子先生。",
+    "steps": [
+      "在末班开走之前，走到每个地方尽头的小旗。",
+      "三个人叠好才过得了木尺和检票口，站稳等它量完。",
+      "矮洞一次钻一个人，中梁底下最多两个人高。到跟前拆开，过去再叠上。",
+      "走路风衣会晃，站住就慢慢消。晃到顶就散了。",
+      "看守看两秒半，歇两秒。他看的时候，要么三个人稳稳站好，要么一个人蹲在矮墙后面，要么正忙着叠。"
+    ],
+    "controls": [
+      {
+        "input": "左边拖动、方向键或摇杆",
+        "does": "走路；只推一半，或者同时按下键，就是慢慢走"
+      },
+      {
+        "input": "松手",
+        "does": "站稳"
+      },
+      {
+        "input": "大圆按钮、Z、空格或 A",
+        "does": "叠上一个"
+      },
+      {
+        "input": "小圆按钮、X 或 B",
+        "does": "拆下一个"
+      },
+      {
+        "input": "两个人玩：A、D 和 G、F",
+        "does": "管腿的：走路、叠上、拆下"
+      },
+      {
+        "input": "两个人玩：方向键、第二个手柄，或在右上方拖动",
+        "does": "往歪的反方向扳"
+      },
+      {
+        "input": "Esc 或 P；手柄 Start",
+        "does": "歇一下"
+      }
+    ],
+    "tips": [
+      "他转头之前会清嗓子。",
+      "正在叠、正在拆的时候，他以为有人系鞋带。",
+      "过坎，一个人没事，三个人晃得厉害。",
+      "一个地方两次没过，再下一个也会开。",
+      "坐过摩天轮以后，可以换人在底下。"
+    ]
+  }
+}
