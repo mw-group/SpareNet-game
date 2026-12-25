@@ -7,7 +7,7 @@ import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { handle, type Deps } from '../server/app.ts';
 import { openLocal } from '../server/local.ts';
-import { seed } from '../server/seed.ts';
+import { seed } from '../server/first.ts';
 import { fakeModels, type FakeOptions } from './fake.ts';
 import { imageSize } from './models.ts';
 import { textCeilingMicro, textCostMicro } from './prices.ts';
