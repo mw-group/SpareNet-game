@@ -91,7 +91,7 @@ class Road {
   private pick(mile: number): void {
     if (this.over || this.w.taken.includes(mile)) return; const f = this.road[mile].find; if (!take(this.w, mile)) { hear(this.ctx, 'nope', { volume: 0.4 }); this.line(this.t('full'), 3); return; } hear(this.ctx, 'pick', { volume: 0.7 }); const o = this.near.get('find' + mile), { s } = this; this.near.delete('find' + mile);
     if (o) { const [a, ...rest] = o.a; rest.forEach((q) => q.kill()); const x = a.x, y = a.y; void s.run(0.4, (q) => { a.x = x + (-456 - x) * q; a.y = y + (-300 - y) * q + Math.sin(q * 3.14) * 60; if (q >= 1) { a.kill(); this.bag(); } }); } else this.bag();
-    if (f === WET) this.hint('wet', 5); else if (!this.k.shown.includes('feed')) this.hint('feed', 6); this.save();
+    this.tipLeft = Math.min(this.tipLeft, 0.3); if (f === WET) this.hint('wet', 5); else if (!this.k.shown.includes('feed')) this.hint('feed', 6); this.save();
   }
   private pause(): void {
     const { s, k, ctx } = this; if (this.over || s.depth) return; this.set(false); s.open((close) => {
@@ -158,7 +158,7 @@ class Road {
   /** Words for something met the first time, and warnings. */
   private advise(): void {
     const { w, k } = this, i = Math.floor(w.pos), next = this.road[i + 1] ? mileAt(w, i + 1) : null, part = w.pos - i; if (w.st === 0 && w.pos > 0.18 && w.pos < 0.9 && !k.shown.includes('lid') && !this.point) { this.hint('first', 99); this.point = this.s.pic('point', 500, -80, 40); }
-    if (next && part > 0.55 && w.st < 5) { if (next.rain && !mileAt(w, i).rain && w.lid > 0) this.hint('rain'); if (next.wind && !mileAt(w, i).wind) this.hint('wind', 5); } if (w.heat < 26) this.hint('cold', 3); if (w.fire < 15) this.hint('low', 3); if (onIce(w)) this.hint('ice', 4); if (!k.shown.includes('find') && [...this.near.entries()].some(([key, o]) => key.startsWith('find') && o.a[0].x < 480)) { this.hint('find', 6); this.learned('find'); }
+    if (next && part > 0.55 && w.st < 5) { if (next.rain && !mileAt(w, i).rain && w.lid > 0) this.hint('rain'); if (next.wind && !mileAt(w, i).wind) this.hint('wind', 5); } if (w.heat < 26) this.hint('cold', 3); if (w.fire < 15) this.hint('low', 3); if (onIce(w)) this.hint('ice', 4); if (!k.shown.includes('find') && [...this.near.entries()].some(([key, o]) => key.startsWith('find') && o.a[0].x < 150)) { this.set(false); this.hint('find', 99); this.learned('find'); }
   }
 
   // ───────── The end of the road ─────────
@@ -197,7 +197,7 @@ export function villageScene(ctx: Ctx): void {
     busy = true; const from = me.x, to = HX[i] - 40, span = Math.min(1.1, 0.25 + Math.abs(to - from) / 700); me.facing = to < from ? -1 : 1; let last = 0;
     void s.run(span, (q) => { me.x = from + (to - from) * q; me.walk(Math.abs(to - from) * (q - last)); last = q; }).then(() => { me.stand(); me.facing = 1; w.fire -= STOVE; k.lit[st][i] = true; w.order.push(i); keep(ctx, k); hear(ctx, 'feed', { volume: 0.7 }); const p = v.at(i), sx = me.x + 30, sy = me.y + 20;
       for (let q = 0; q < 9; q++) { const c = s.pic('spark', sx, sy, 7, 1.3); c.alpha = 0; void s.run(0.7, (z) => { c.alpha = z > 0 && z < 1 ? 1 : 0; c.x = sx + (p.x - sx) * z; c.y = sy + (p.y - sy) * z + Math.sin(z * Math.PI) * 60; if (z >= 1) c.kill(); }, q * 0.06); }
-      return s.run(1.05, () => undefined); }).then(() => { v.shine(i, 0); strum(ctx, w.order.length - 1); for (const a of outer.actors) if (a.alive && a.state.home === i) { void s.run(0.7, (q) => { a.alpha = 1 - q; }); } busy = false; words(`folk${(st * 5 + i) % 12}`, HOUSE[st][i][L]); if (k.lit[st].every(Boolean)) { const lamp = s.pic('rooflamp', HX[2] + 100, 96, 3.4, 1.2); void s.fade([lamp], 1.2, 0.5); } });
+      return s.run(1.05, () => undefined); }).then(() => { v.shine(i, 0); strum(ctx, w.order.length - 1); for (const a of outer.actors) if (a.alive && a.state.home === i) { void s.run(0.7, (q) => { a.alpha = 1 - q; }); } busy = false; words(`folk${(st * 5 + i) % 12}`, HOUSE[st][i][L]); const dark = [0, 1, 2, 3, 4, 5].filter((q) => !k.lit[st][q]).sort((a, b) => Math.abs(a - i) - Math.abs(b - i)); s.focus(ends() ? { x: 440, y: -302 } : { x: HX[dark[0]], y: HF[dark[0]] + 90 }); if (k.lit[st].every(Boolean)) { const lamp = s.pic('rooflamp', HX[2] + 100, 96, 3.4, 1.2); void s.fade([lamp], 1.2, 0.5); } });
   };
   for (let i = 0; i < 6; i++) { const hit = s.box(HX[i], HF[i] + 90, 190, 210, '#ffffff', 2.9); hit.alpha = 0.01; s.press([hit], 180, 200, 'house' + i, () => pour(i), { quiet: true, first: i === 2 }); }
   const night = (): void => {
@@ -205,5 +205,5 @@ export function villageScene(ctx: Ctx): void {
     s.open(() => { s.box(0, 0, 1720, 1000, '#16202a', 50).alpha = 0.66; s.plate('card', 0, 20, 960, 560, 51); s.pic(`folk${(st * 5 + Math.max(0, host)) % 12}`, -350, 130, 52, 1.15); s.text(100, 160, NIGHT[st][L], 32, INK, 52, { width: 640, max: 5 }); for (let i = 0; i < 6; i++) { const q = s.pic('i-house', -110 + i * 76, 30, 52, 1); q.alpha = k.lit[st][i] ? 1 : 0.22; }
       s.text(0, -50, t(all ? 'all' : 'rest'), 28, '#4f626e', 52, { width: 860, max: 2 }); s.pic('i-gift', -190, -98, 52, 0.8); s.print(-20, -98, t('thanks', gifts(k)), 30, INK, 52, 280); if (near) s.text(0, -140, t('early'), 25, '#4f626e', 52, { width: 880, max: 1 }); s.button(0, -210, 440, 80, t('leave'), 52, 'leave', () => ctx.goto(before < 12 && k.far >= 12 ? 'down' : 'map'), { look: 'primary', first: true }); });
   };
-  words(null, t(litIn(k, st) ? 'pour' : 'arrive')); if (!litIn(k, st)) void s.run(3.4, () => undefined).then(() => { if (!busy && !w.order.length) words(null, t('pour')); });
+  words(null, (litIn(k, st) ? '' : t('arrive') + (L === 0 ? ' ' : '')) + t('pour'));
 }
