@@ -1,6 +1,6 @@
 {
- "title": "soulwork (working name)",
- "zh": "魂系新作",
+ "title": "Lighter Than the Dead",
+ "zh": "比死者更轻 战斗",
  "game": "A dark, slow, hard third-person action game. One lonely figure with a weapon and a shield walks through a ruined world and fights a few dangerous monsters, one or two at a time. Every blow is a decision: once begun it cannot be taken back, and it costs strength. The player watches the enemy, waits, blocks, turns a blow aside or rolls, and strikes in the gap. He dies often and always wants to know why. This order holds only the sounds of fighting and moving; they decide how the game feels in the hand.",
  "player": "A grown-up player who wants to be taken seriously and to earn every victory. With headphones or on a phone speaker. He learns the fight by ear as much as by eye: did I hit, how well, was it armour, was it blocked, do I have strength left.",
  "mood": "Stone, rusty iron, old cloth, bone, cold wind. Dry, close and physical, with real weight and age in every object. Restrained: no fantasy sparkle, no arcade sweetness, no science fiction. Fear comes from emptiness, so the space around the sounds is large and quiet. Never gory: no wet or splattering sounds.",
@@ -25,7 +25,7 @@
   },
   {
    "name": "hit",
-   "seconds": 0.25,
+   "seconds": 0.35,
    "often": "every few seconds in a fight",
    "what": "The blade bites into the body of a monster: old leather, dry hide, something firm beneath. Short, clean and satisfying; the hand feels resistance. Never wet.",
    "zh": "砍中肉",
@@ -88,7 +88,7 @@
   },
   {
    "name": "parry",
-   "seconds": 0.9,
+   "seconds": 1.4,
    "often": "rarely, the finest moment of the game",
    "what": "THE BEST SOUND OF THE WHOLE GAME. At the last instant the player turns the enemy's blow aside with a flick and the enemy stumbles, helpless. A bright, hard, perfect contact without delay, then a clear ring that opens up and leaves room for what comes next. The player's hair stands on end and he wants to hear it again a hundred times. It cuts through everything else on any speaker. Different from every block and every iron hit. Noble, not magical, not a bell on a door.",
    "zh": "弹开",
@@ -216,17 +216,9 @@
    "name": "foe-down",
    "seconds": 0.9,
    "often": "every half minute",
-   "what": "A monster dies: it loses its hold, falls together and becomes still. Heavy body on the ground, then nothing. Relief without triumph.",
+   "what": "A monster of ordinary weight dies: it loses its hold, the knees first, then the body on the ground, then nothing. Relief without triumph.",
    "zh": "敌人倒下",
    "count": 3
-  },
-  {
-   "name": "souls",
-   "seconds": 1.2,
-   "often": "every half minute, just after a monster falls",
-   "what": "What the monster had carried comes over to the player: a soft warm breath drawing nearer and settling in. The only gentle sound of a fight, a small reward one starts to long for. Quiet.",
-   "zh": "收到魂",
-   "count": 2
   },
   {
    "name": "death",
