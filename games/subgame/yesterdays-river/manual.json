@@ -1,0 +1,92 @@
+{
+ "en": {
+  "goal": "A flood walks down the river from village to village. Get sandbags up in enough villages before the water arrives. You only see old news, and your orders travel on horseback.",
+  "steps": [
+   "Drag a rider to a village. Work starts when he gets there.",
+   "A tag at a village says how old its news is. The dotted line is only your guess where the water is now.",
+   "A duck is word sent ahead: early, or late.",
+   "A lamp means the bags are up. When the rider is back, send him again.",
+   "Tap a village to compare when the water is due with how long the bags take.",
+   "At dawn the real water walks over the map. Wages buy riders, horses, pigeons and better bags."
+  ],
+  "controls": [
+   {
+    "input": "Touch / mouse",
+    "does": "Drag a rider to a village, or tap a village and choose the order. Press the empty map to stop time"
+   },
+   {
+    "input": "Keyboard",
+    "does": "1 to 4 pick a rider, left and right pick a village, Enter opens the order, Space stops time, F runs faster, Esc rests"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick picks a village, A orders, X stops time, Y runs faster, B goes back"
+   }
+  ],
+  "tips": [
+   "Let the villages go that you cannot reach. Two others will thank you.",
+   "A sluice drowns one field and gives everybody below an hour and a half.",
+   "Do not wait for news before you send. The horse needs the time."
+  ]
+ },
+ "ja": {
+  "goal": "洪水が川上から村へ順にくだってくる。水より先に土のうを積み、決められた数の村を守ろう。見えるのは古い知らせだけ、命令も馬で届く。",
+  "steps": [
+   "騎手を村へ引っぱる。着いてから村が動きだす。",
+   "村の札は、知らせが何時間前のものか。点線は今の水の見当。",
+   "鴨のしるしは早い便り。早いか、遅いか。",
+   "灯がつけば積み終わり。騎手が戻ったらまた出す。",
+   "村を押すと、水が来るまでと積み終わるまでが分かる。",
+   "夜明けに本当の水が地図を通る。手当で騎手、馬、鳩、土のうを買える。"
+  ],
+  "controls": [
+   {
+    "input": "タッチ／マウス",
+    "does": "騎手を村へ引っぱる。村を押して命令を選んでもよい。空いた所を押すと時間が止まる"
+   },
+   {
+    "input": "キーボード",
+    "does": "1〜4で騎手、左右で村、Enterで命令、スペースで止める、Fで早送り、Escでひと休み"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックで村、Aで命令、Xで止める、Yで早送り、Bで戻る"
+   }
+  ],
+  "tips": [
+   "間に合わない村はあきらめよう。そのぶん二つ守れる。",
+   "水門をあけると畑は沈むが、川下に一時間半ができる。",
+   "知らせを待ってから出すと遅い。馬にも時間がいる。"
+  ]
+ },
+ "zh": {
+  "goal": "洪水从上游一村一村往下走。水到以前在够多的村里堆好沙包。你看到的都是旧消息，命令也要骑马送过去。",
+  "steps": [
+   "把骑手拖到村子，他跑到了村里才开工。",
+   "村旁的标签写着消息是几小时前的，虚线只是推算。",
+   "小鸭是捎来的早话：水要早到，还是晚到。",
+   "灯亮了就是堆好了。骑手回来以后再派出去。",
+   "点一下村子，比一比水几小时后到、堆好要几小时。",
+   "天亮时真的水会在地图上走一遍。工钱用来买骑手、快马、信鸽和好沙包。"
+  ],
+  "controls": [
+   {
+    "input": "触屏／鼠标",
+    "does": "把骑手拖到村子，或者点村子选命令；按住空地，时间停住"
+   },
+   {
+    "input": "键盘",
+    "does": "1 到 4 选骑手，左右选村，回车下命令，空格停住时间，F 加快，Esc 歇一歇"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆选村，A 下命令，X 停住时间，Y 加快，B 返回"
+   }
+  ],
+  "tips": [
+   "赶不上的村早点放手，能多救两个。",
+   "开闸淹一片田，下游每个村都多一个半小时。",
+   "别等消息来了再派人，马也要跑一会儿。"
+  ]
+ }
+}
