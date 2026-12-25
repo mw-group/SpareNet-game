@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三种画面方向</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding:28px clamp(14px,3vw,48px) 60px;background:#15171a;color:#dcdad4;font:16px/1.65 "Hiragino Sans","PingFang SC","Noto Sans SC",sans-serif}
+h1{font-size:22px;margin:0 0 4px}
+p{margin:0;color:#a5a49e}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:26px;margin-top:22px}
+h2{font-size:19px;margin:12px 0 2px}
+button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+button:focus-visible{outline:3px solid #d9a441;outline-offset:3px}
+img{display:block;width:100%;height:auto}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+dialog{padding:0;border:0;max-width:none;max-height:none;width:100vw;height:100vh;background:#0c0d0f}
+dialog button{height:100%;cursor:zoom-out}
+dialog img{width:100%;height:100%;object-fit:contain}
+</style>
+<h1>《比死者更轻》第一片“验重口”：三种画面方向</h1>
+<p>同一个场景、同一个构图。大图是推荐的一张，下面两张是同方向的其他天气。点图放大，放大后按左右键换图，Esc 关掉。</p>
+<main id="list"></main>
+<dialog id="big" aria-label="放大的图"><button type="button"><img alt=""></button></dialog>
+<script>
+const SETS = [
+  ['1　灰冷的石城', '高墙、楼梯、石板屋顶，压得人抬不起头。路窄，拐角多。', 'grey', ['c', 'a', 'b']],
+  ['2　枯黄的荒原', '开阔、荒凉，远处看得最清楚。路宽，敌人从远处就看得见。', 'dry', ['a', 'b', 'c']],
+  ['3　墨色的水墨', '像用毛笔画在旧纸上，几乎没有颜色，只有灯是暖的。最少见。', 'ink', ['a', 'b', 'c']],
+];
+const big = document.getElementById('big'), shown = big.querySelector('img'), all = [];
+const picture = (file, name) => {
+  const b = document.createElement('button'), i = document.createElement('img'), n = all.length;
+  b.type = 'button'; i.src = file; i.alt = name; i.width = 1920; i.height = 1080; b.append(i); all.push([file, name]);
+  b.onclick = () => { show(n); big.showModal(); };
+  return b;
+};
+let now = 0;
+const show = (n) => { now = (n + all.length) % all.length; [shown.src, shown.alt] = all[now]; };
+for (const [name, text, id, order] of SETS) {
+  const s = document.createElement('section'), h = document.createElement('h2'), p = document.createElement('p'), more = document.createElement('div');
+  h.textContent = name; p.textContent = text; more.className = 'more';
+  s.append(picture(`${id}-${order[0]}.jpg`, name), h, p, more);
+  more.append(...order.slice(1).map((o) => picture(`${id}-${o}.jpg`, name + '，另一种天气')));
+  document.getElementById('list').append(s);
+}
+big.onclick = () => big.close();
+addEventListener('keydown', (e) => { if (big.open && e.key === 'ArrowRight') show(now + 1); if (big.open && e.key === 'ArrowLeft') show(now - 1); });
+</script>
+</html>
