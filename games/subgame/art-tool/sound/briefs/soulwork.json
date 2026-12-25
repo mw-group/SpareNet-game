@@ -1,0 +1,239 @@
+{
+ "title": "soulwork (working name)",
+ "zh": "魂系新作",
+ "game": "A dark, slow, hard third-person action game. One lonely figure with a weapon and a shield walks through a ruined world and fights a few dangerous monsters, one or two at a time. Every blow is a decision: once begun it cannot be taken back, and it costs strength. The player watches the enemy, waits, blocks, turns a blow aside or rolls, and strikes in the gap. He dies often and always wants to know why. This order holds only the sounds of fighting and moving; they decide how the game feels in the hand.",
+ "player": "A grown-up player who wants to be taken seriously and to earn every victory. With headphones or on a phone speaker. He learns the fight by ear as much as by eye: did I hit, how well, was it armour, was it blocked, do I have strength left.",
+ "mood": "Stone, rusty iron, old cloth, bone, cold wind. Dry, close and physical, with real weight and age in every object. Restrained: no fantasy sparkle, no arcade sweetness, no science fiction. Fear comes from emptiness, so the space around the sounds is large and quiet. Never gory: no wet or splattering sounds.",
+ "music": [],
+ "note": "There is NO music in this order. The game has almost none: fights are heard against near silence, so nothing hides behind a tune, and a poor sound is noticed at once. Leave out everything below about pieces, loops and tempo; music.json is an empty object. A place gives its own echo later in the game, so keep the sounds dry, with only the ring that the object itself has. What matters most is WEIGHT: a blow has a moment of contact that is felt at once, a body behind it, and a short end that tells the material. Weight must still be there on a phone speaker, which plays nothing deep: it may not depend on deep notes alone. An order of size must be heard clearly: light swing < heavy swing; light hit < heavy hit < finishing blow; blocked light < blocked heavy < guard broken. Three to five of these can sound within one second (steps, swing, hit, enemy), and each must still be recognised.",
+ "effects": [
+  {
+   "name": "swing",
+   "seconds": 0.3,
+   "often": "every few seconds in a fight",
+   "what": "A one-handed iron blade is swung quickly and meets nothing. Air and a little effort of cloth; the listener feels length and speed. The loudest moment lies early, within the first tenth of a second.",
+   "zh": "轻击挥空",
+   "count": 4
+  },
+  {
+   "name": "swing-heavy",
+   "seconds": 0.5,
+   "often": "every few seconds in a fight",
+   "what": "The same fighter throws the whole body into one great blow and meets nothing. Slower, wider, with a pull that makes one fear the time until the next move. The loudest moment lies at about 0.15 s.",
+   "zh": "重击挥空",
+   "count": 3
+  },
+  {
+   "name": "hit",
+   "seconds": 0.25,
+   "often": "every few seconds in a fight",
+   "what": "The blade bites into the body of a monster: old leather, dry hide, something firm beneath. Short, clean and satisfying; the hand feels resistance. Never wet.",
+   "zh": "砍中肉",
+   "count": 5
+  },
+  {
+   "name": "hit-heavy",
+   "seconds": 0.45,
+   "often": "every few seconds in a fight",
+   "what": "The great blow lands on a monster. The weight of a whole body arrives at one point; for an instant everything stands still. Twice as big as the light hit.",
+   "zh": "重击砍中肉",
+   "count": 3
+  },
+  {
+   "name": "hit-bone",
+   "seconds": 0.25,
+   "often": "often, with skeletons and horned beasts",
+   "what": "The blade strikes bare old bone. Dry, hard, brittle; it gives a little.",
+   "zh": "砍中骨头",
+   "count": 3
+  },
+  {
+   "name": "hit-stone",
+   "seconds": 0.35,
+   "often": "now and then",
+   "what": "The blade strikes a wall or a stone body and is thrown back. The hand hurts; the player understands: this was a mistake.",
+   "zh": "砍中石头",
+   "count": 3
+  },
+  {
+   "name": "hit-iron",
+   "seconds": 0.4,
+   "often": "now and then",
+   "what": "The blade strikes iron armour. It does little harm; a short, rough, ugly answer of old iron, clearly different from a blocked blow and from a turned one.",
+   "zh": "砍中铁",
+   "count": 3
+  },
+  {
+   "name": "block",
+   "seconds": 0.35,
+   "often": "every few seconds in a fight",
+   "what": "The player's shield of wood and iron stops an ordinary blow. Safe, but it costs strength: the arm is pushed back.",
+   "zh": "盾挡住",
+   "count": 4
+  },
+  {
+   "name": "block-heavy",
+   "seconds": 0.55,
+   "often": "now and then in a fight",
+   "what": "The shield only just holds against a huge blow. Feet slide on the ground. One knows: the next one will break me.",
+   "zh": "盾挡住重击",
+   "count": 2
+  },
+  {
+   "name": "guard-break",
+   "seconds": 0.8,
+   "often": "rarely",
+   "what": "The guard breaks: the shield is torn aside and the player stands open. A fright; the sound must say danger at once and leave a small hole of silence after the blow.",
+   "zh": "破防"
+  },
+  {
+   "name": "parry",
+   "seconds": 0.9,
+   "often": "rarely, the finest moment of the game",
+   "what": "THE BEST SOUND OF THE WHOLE GAME. At the last instant the player turns the enemy's blow aside with a flick and the enemy stumbles, helpless. A bright, hard, perfect contact without delay, then a clear ring that opens up and leaves room for what comes next. The player's hair stands on end and he wants to hear it again a hundred times. It cuts through everything else on any speaker. Different from every block and every iron hit. Noble, not magical, not a bell on a door.",
+   "zh": "弹开",
+   "count": 3
+  },
+  {
+   "name": "riposte",
+   "seconds": 1.3,
+   "often": "rarely, after a turned blow or from behind",
+   "what": "The finishing blow into a helpless enemy. First the thrust goes home, deep and final; exactly 0.6 s after the start the weapon is pulled free and the weight falls away. Grim, heavy, a debt is paid. No gore.",
+   "zh": "处决",
+   "count": 2
+  },
+  {
+   "name": "roll",
+   "seconds": 0.5,
+   "often": "every few seconds in a fight",
+   "what": "The fighter in light clothing dives aside and rolls over the ground, up again at the end. Cloth, leather, one shoulder on the ground. Quick and relieved.",
+   "zh": "翻滚",
+   "count": 3
+  },
+  {
+   "name": "roll-heavy",
+   "seconds": 0.8,
+   "often": "every few seconds in a fight",
+   "what": "The same roll in heavy iron: a labouring body falls, plates knock, and it takes too long to stand up again. The player hears that he carries too much.",
+   "zh": "重甲翻滚",
+   "count": 3
+  },
+  {
+   "name": "step-stone",
+   "seconds": 0.18,
+   "often": "twice a second while walking, for hours",
+   "what": "One boot step on old stone slabs. Lonely, small, close. Never tiring.",
+   "zh": "石地脚步",
+   "count": 5
+  },
+  {
+   "name": "step-earth",
+   "seconds": 0.18,
+   "often": "twice a second while walking, for hours",
+   "what": "One boot step on bare earth and dry grass.",
+   "zh": "泥地脚步",
+   "count": 5
+  },
+  {
+   "name": "step-wood",
+   "seconds": 0.2,
+   "often": "twice a second on bridges and floors",
+   "what": "One boot step on old boards that have something hollow beneath.",
+   "zh": "木板脚步",
+   "count": 4
+  },
+  {
+   "name": "step-water",
+   "seconds": 0.28,
+   "often": "twice a second in flooded places",
+   "what": "One boot step through ankle-deep still water.",
+   "zh": "水里脚步",
+   "count": 4
+  },
+  {
+   "name": "step-iron",
+   "seconds": 0.22,
+   "often": "twice a second on gratings and ladders",
+   "what": "One boot step on a rusty iron grating above a depth.",
+   "zh": "铁格脚步",
+   "count": 4
+  },
+  {
+   "name": "gear",
+   "seconds": 0.18,
+   "often": "with every second step in heavy armour",
+   "what": "The armour of the fighter shifts while walking: a small sound of plates and straps, laid softly over the step.",
+   "zh": "盔甲晃动",
+   "count": 4
+  },
+  {
+   "name": "land",
+   "seconds": 0.35,
+   "often": "now and then",
+   "what": "The fighter lands on both feet after a jump down.",
+   "zh": "落地",
+   "count": 2
+  },
+  {
+   "name": "spent",
+   "seconds": 0.7,
+   "often": "now and then in a fight",
+   "what": "Strength is used up: the arms will not rise again. One worn breath through a helmet and gear sinking down. No word, no voice one could give a sex or an age. The player understands at once: do not attack, get away.",
+   "zh": "体力用光",
+   "count": 2
+  },
+  {
+   "name": "hurt",
+   "seconds": 0.4,
+   "often": "now and then in a fight",
+   "what": "The player is struck. It is felt in one's own body: a dull blow through cloth and mail, breath knocked out. Clearly different from hitting an enemy: closer, darker, a loss.",
+   "zh": "受伤",
+   "count": 4
+  },
+  {
+   "name": "drink",
+   "seconds": 1.1,
+   "often": "now and then",
+   "what": "A healing draught in the middle of danger: the stopper comes off, exactly at 0.45 s one swallow, then warmth spreads through the chest at the end. The first half is anxious, because one stands still; the end is a relief.",
+   "zh": "喝药",
+   "count": 2
+  },
+  {
+   "name": "empty",
+   "seconds": 0.4,
+   "often": "rarely",
+   "what": "The flask is empty: a dry little knock and nothing in it. A sinking heart.",
+   "zh": "药空了"
+  },
+  {
+   "name": "lock",
+   "seconds": 0.12,
+   "often": "often",
+   "what": "The eyes fasten on one enemy. A tiny, dry, certain sign, hardly more than a thought.",
+   "zh": "锁定"
+  },
+  {
+   "name": "foe-down",
+   "seconds": 0.9,
+   "often": "every half minute",
+   "what": "A monster dies: it loses its hold, falls together and becomes still. Heavy body on the ground, then nothing. Relief without triumph.",
+   "zh": "敌人倒下",
+   "count": 3
+  },
+  {
+   "name": "souls",
+   "seconds": 1.2,
+   "often": "every half minute, just after a monster falls",
+   "what": "What the monster had carried comes over to the player: a soft warm breath drawing nearer and settling in. The only gentle sound of a fight, a small reward one starts to long for. Quiet.",
+   "zh": "收到魂",
+   "count": 2
+  },
+  {
+   "name": "death",
+   "seconds": 3.5,
+   "often": "often, but never lightly",
+   "what": "The player dies. The blow, the knees, the weapon leaving the hand and lying still; then the world goes far away and quiet. Heavy, final, dignified; not mocking, not a loser's tune. It makes one sit still for a moment, and then want to try again.",
+   "zh": "死亡"
+  }
+ ]
+}
