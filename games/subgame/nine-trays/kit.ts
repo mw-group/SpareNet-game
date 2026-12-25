@@ -61,7 +61,7 @@ export class Stage {
     ctx.world.spawn({ x: 0, y: 0, update: (_s, dt) => this.tick(dt) });
   }
 
-  say(key: string, value: string | number = ''): string { return this.pick(WORDS[key]).replace('#', String(value)); }
+  say(key: string, value: string | number = ''): string { return this.pick(WORDS[key]).replace('#', String(value)).replace(/^1 trays$/, '1 tray'); }
   pick(line: Line): string { return pick(line, this.lang); }
   each(fn: (dt: number) => void): void { this.tickers.push(fn); }
   /** Calls fn with 0 to 1 over `span` seconds. */
