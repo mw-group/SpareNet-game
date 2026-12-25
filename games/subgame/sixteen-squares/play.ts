@@ -56,7 +56,7 @@ export function playScene(ctx: Ctx, data?: Go): void {
 
   // ── Hints from what stands ahead ──
   const guide = (): void => {
-    const keys = ctx.input.device !== 'touch'; if (k === 0 && !little) { tell(w.steps ? s.say('gone') : !w.ground && w.x > 11 ? s.say('first') : w.x > 12 ? s.say('firstJump') : s.say(keys ? 'firstWalkKeys' : 'firstWalk'), !w.steps && !w.ground && w.x > 11 ? RED : INK); return; }
+    const keys = ctx.input.device !== 'touch'; if (k === 0 && !little) { tell(w.steps ? s.say('gone') : !w.ground && w.x > 9 ? s.say('first') : w.x > 11 ? s.say('firstJump') : s.say(keys ? 'firstWalkKeys' : 'firstWalk'), !w.steps && !w.ground && w.x > 9 ? RED : INK); return; }
     for (const g of v.signs) if (w.x > g.p.x0 - 11 && w.x < g.p.x0 + 1) { if (w.n < g.need) { tell(s.say('wind', g.need), RED); return; } if (w.n > g.max) { tell(`${s.say('hole', g.max)}\n${s.say(keys ? 'dropKeys' : 'drop')}`, RED); return; } }
     if (w.n === 2 && w.ground && course.places.some((q) => (q.item[0] === 'gap' || q.item[0] === 'wall' && q.item[1] > 4) && q.x0 > w.x && q.x0 < w.x + 9)) { tell(s.say('none'), RED); return; } tell('');
   };
