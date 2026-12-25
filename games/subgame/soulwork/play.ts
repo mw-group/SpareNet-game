@@ -2,10 +2,10 @@
 
 import { skin } from '../../../engine/api/skin';
 import type { Ctx, SceneDef } from '../../../engine/api/core';
-import { aim, Eye } from './camera';
+import { aim, closest, Eye } from './camera';
 import * as gear from './gear/gear';
 import { Hud } from './hud';
-import { GOLD, H, L, PALE, RED, Screen, W } from './kit';
+import { AMBER, H, L, INK, PAPER, RED, Screen, W } from './kit';
 import * as menu from './menu';
 import { parts, type Tables } from './parts';
 import type { Cut } from './puppet';
@@ -25,7 +25,7 @@ const cutOf = (b: Body): Cut | null => (b.stance === 'act' ? ((b.fight as { mv: 
 
 /** The words on the round buttons of a touch screen; the hints in words.ts (t-…) call them by the same names. */
 const FLAT = { edge: 0, gloss: 0, highlight: 0 };
-const TOUCH = { controls: { alpha: 0.62, button: { color: '#1d222a', color2: '#1d222a', ...FLAT, text: { color: PALE } }, stick: { base: { color: '#1d222a', color2: '#1d222a', ...FLAT }, knob: { color: '#8d8f8e', color2: '#8d8f8e', ...FLAT } }, buttons: { light: { label: { en: 'Strike', ja: '攻撃', zh: '攻击' } }, heavy: { label: { en: 'Heavy', ja: '強攻撃', zh: '重击' } }, guard: { label: { en: 'Guard', ja: '防御', zh: '防御' } }, roll: { label: { en: 'Roll', ja: '転がる', zh: '翻滚' } }, lock: { label: { en: 'Lock', ja: '注視', zh: '盯住' } }, drink: { label: { en: 'Drink', ja: '薬', zh: '喝药' } }, use: { label: { en: 'Use', ja: '調べる', zh: '使用' } } } } };
+const TOUCH = { controls: { alpha: 0.7, button: { color: '#e9e4d9', color2: '#e9e4d9', ...FLAT, text: { color: INK } }, stick: { base: { color: '#e9e4d9', color2: '#e9e4d9', ...FLAT }, knob: { color: '#4a4640', color2: '#4a4640', ...FLAT } }, buttons: { light: { label: { en: 'Strike', ja: '攻撃', zh: '攻击' } }, heavy: { label: { en: 'Heavy', ja: '強攻撃', zh: '重击' } }, guard: { label: { en: 'Guard', ja: '防御', zh: '防御' } }, roll: { label: { en: 'Roll', ja: '転がる', zh: '翻滚' } }, lock: { label: { en: 'Lock', ja: '注視', zh: '盯住' } }, drink: { label: { en: 'Drink', ja: '薬', zh: '喝药' } }, use: { label: { en: 'Use', ja: '調べる', zh: '使用' } } } } };
 
 export class Play {
   world: World; scene: Scene; eye = new Eye(); s: Screen; hud: Hud; ready = false;
@@ -39,13 +39,13 @@ export class Play {
     skin(ctx, TOUCH);
     this.ctx = ctx; this.world = world; this.t = t; this.known = known; this.s = new Screen(ctx); this.scene = new Scene(ctx, world, cutOf);
     this.hud = new Hud(this.s, world, gear.tables().tiers.map((q) => q.upTo).filter((q) => q < 10), ctx.save.get<string[]>('learned', []), () => this.pause());
-    this.lid = this.s.box(0, 0, W * 2, H * 2, '#08090b', L.big - 2); this.eye.behind(world.hero);
+    this.lid = this.s.box(0, 0, W * 2, H * 2, PAPER, L.big - 2); this.eye.behind(world.hero);
   }
   start(): void { this.ready = true; this.ctx.input.capture(true); this.hud.teach('try-move'); this.hud.teach('try-look'); }
   save(): void { this.ctx.save.set('deeds', this.world.keep()); }
 
   // ───────── Sheets ─────────
-  private halt(): void { this.open = true; this.ctx.input.controls('none'); this.ctx.input.capture(false); this.caught = false; }
+  private halt(): void { this.open = true; this.hud.quiet(); this.ctx.input.controls('none'); this.ctx.input.capture(false); this.caught = false; }
   private go = (): void => { this.open = false; this.ctx.platform.mayLeave(false); this.ctx.input.controls(BUTTONS); this.ctx.input.capture(true); this.wish = still(); this.rollFor = 0; this.world.free(); this.save(); };
   private changed = (): void => { hear(this.ctx, 'gear'); this.hud.weighed(); for (const n of this.world.take()) this.tell(n); };
   private doings(): menu.Doings { return { resume: this.go, changed: this.changed, leave: () => { this.save(); this.ctx.platform.mayLeave(false); this.ctx.goto('title'); } }; }
@@ -69,12 +69,13 @@ export class Play {
   }
   private lock(): void {
     if (this.target) { this.target = null; return; }
-    this.target = aim(this.world.hero, this.world.foes, this.world.ground, this.eye.yaw);
+    const w = this.world, h = w.hero, up = w.foes.filter((f) => w.parts.awake(f));
+    this.target = aim(h, w.foes, w.ground, this.eye.yaw) ?? closest(h, up, w.ground);
     if (this.target) { hear(this.ctx, 'lock'); this.hud.learned('try-lock'); }
   }
   private keepLock(dt: number): void {
     const w = this.world, h = w.hero, o = this.target; if (!o) return;
-    if (o.stance === 'dead') { if (o.t > 0.5) this.target = aim(h, w.foes.filter((f) => w.parts.awake(f)), w.ground, this.eye.yaw); return; }
+    if (o.stance === 'dead') { if (o.t > 0.5) { const up = w.foes.filter((f) => w.parts.awake(f)); this.target = aim(h, up, w.ground, this.eye.yaw) ?? closest(h, up, w.ground); } return; }
     const seen = w.ground.ray({ x: h.x, y: h.y + 1.5, z: h.z }, { x: o.x, y: o.y + o.tall * 0.7, z: o.z }) >= 1; this.blind = seen ? 0 : this.blind + dt;
     if (this.blind > 2.5 || Math.hypot(o.x - h.x, o.z - h.z) > 22 || !w.foes.includes(o)) { this.target = null; this.blind = 0; return; }
     // A quick push to the side goes over to the next one.
@@ -94,9 +95,10 @@ export class Play {
       if (!this.fetching && w.wanted().length) void this.fetch(w.wanted()[0]);
     }
     const held = this.target && this.target.stance !== 'dead' ? this.target : null, { input } = this.ctx;
-    this.eye.update(dt, h, w.ground, held, this.open ? { x: 0, y: 0 } : input.look, input.device === 'touch');
+    this.eye.update(dt, h, w.ground, held, this.open ? { x: 0, y: 0 } : input.look, input.device === 'touch', held ? this.scene.high(held) : 0);
     this.scene.update(this.open ? 0 : dt, this.eye.look, this.eye.room, held, w.deeds.worn);
-    this.hud.burden = gear.burden(w.deeds);
+    this.hud.burden = gear.burden(w.deeds); const grade = menu.gradeOf(w.deeds);
+    if (this.hud.graded(grade) && grade >= 2) this.hud.teach('try-lay');
     this.hud.update(dt, w.boss && w.boss.stance !== 'dead' ? { body: w.boss, name: menu.placed(this.s, this.t, 'foe-' + w.boss.sort) } : null, !this.open && !w.dead);
     this.s.update(dt); const a = this.lid.alpha, d = this.lidTo - a; this.lid.alpha = a + Math.sign(d) * Math.min(Math.abs(d), dt * 1.4);
   }
@@ -157,9 +159,9 @@ export class Play {
       case 'weight': u.weighed(); this.sound('souls'); s.burst('lead', chest(h), 4, 0.8, 0.5, 0.6); break;
       case 'dropped': u.weighed(); break;
       case 'lost-weight': u.tell(say('lost', n.count), 3.2); break;
-      case 'picked-up': u.weighed(); this.sound('souls'); u.say(say('regained'), GOLD, 2.4); s.burst('lead', chest(h), 12, 1.8, 0.8); this.save(); break;
-      case 'laid-down': u.weighed(); this.sound('land'); u.tell(say('laid', n.count)); this.save(); break;
-      case 'lit': u.say(say('lit'), GOLD, 2.6); this.save(); break;
+      case 'picked-up': u.weighed(); this.sound('souls'); u.say(say('regained'), AMBER, 2.4); s.burst('lead', chest(h), 12, 1.8, 0.8); this.save(); break;
+      case 'laid-down': u.weighed(); u.learned('try-lay'); this.sound('land'); u.tell(say('laid', n.count)); this.save(); break;
+      case 'lit': u.say(say('lit'), AMBER, 2.6); this.save(); break;
       case 'rested': this.target = null; this.halt(); this.save(); menu.rest(this.s, w, this.t, this.doings()); break;
       case 'opened': this.sound('land'); this.save(); break;
       case 'locked': { const key = w.areas.flatMap((a) => a.doors).find((d) => d.id === n.id)?.key; u.tell(key ? `${say('locked')}  ${say('key', name(key))}` : say('locked')); break; }
@@ -176,7 +178,7 @@ export class Play {
       // Nobody has anything to say yet.
       case 'talk': w.free(); break;
       case 'room': this.target ??= n.boss; break;
-      case 'won': u.say(say('won'), PALE, 4); this.target = null; this.save(); break;
+      case 'won': u.say(say('won'), INK, 4); this.target = null; this.save(); break;
       case 'area': { const place = menu.placed(this.s, this.t, 'area-' + n.id); if (place) u.enter(place); break; }
       default: break;
     }

@@ -7,7 +7,7 @@ export const pick = (l: Line, lang: Lang): string => l[lang === 'en' ? 0 : lang 
 
 export const WORDS: Record<string, Line> = {
   // Title
-  begin: ['New journey', 'はじめから', '重新开始'], goOn: ['Continue', 'つづきから', '继续'], how: ['Controls', '操作', '操作说明'],
+  begin: ['Begin', 'はじめる', '开始'], anew: ['Begin anew', 'はじめから', '重新开始'], goOn: ['Continue', 'つづきから', '继续'], how: ['Controls', '操作', '操作说明'],
   sure: ['Begin anew? The old journey will be lost.', '最初から始めますか。今までの旅は消えます。', '重新开始？原来的进度会消失。'], yes: ['Yes', 'はい', '是'], no: ['No', 'いいえ', '否'],
   // Pause
   pause: ['Pause', '一時停止', '暂停'], resume: ['Go on', '戻る', '继续'], worn: ['Equipment', '装備', '装备'], bag: ['Belongings', '持ち物', '物品'], put: ['Set weight down', '重みを下ろす', '放下重量'], toTitle: ['Leave to the title', 'タイトルへ', '回到标题'], back: ['Back', '戻る', '返回'],
@@ -28,7 +28,8 @@ export const WORDS: Record<string, Line> = {
   key: ['Needs: #', '必要なもの：#', '需要：#'],
   died: ['Back to nought', '零に戻る', '归零'], won: ['The scale moves', '秤が動く', '大秤动了'], lost: ['# lost for good', '重み # は消えた', '# 斤重量消失了'], regained: ['Weight regained', '重みを取り戻した', '重量捡回来了'], laid: ['# set down', '重み # を下ろした', '放下了 # 斤'], got: ['Taken: #', '# を手に入れた', '得到：#'],
   // Learning
-  'try-move': ['# to walk', '# で歩く', '# 走动'], 'try-look': ['# to look round', '# で見まわす', '# 看四周'], 'try-light': ['# to strike', '# で攻撃', '# 攻击'], 'try-heavy': ['# to strike hard', '# で強攻撃', '# 重击'], 'try-guard': ['# to guard, pressed at the last moment it throws the blow back', '# で防御。当たる瞬間に押せば弾き返す', '# 防御，挨打的一瞬间按下可以弹开'], 'try-roll': ['Tap # to roll, hold it to run', '# を短く押して転がる、押し続けて走る', '轻按 # 翻滚，按住奔跑'], 'try-lock': ['# to fix your eyes on one', '# で狙いを定める', '# 盯住一个敌人'], 'try-drink': ['# to drink', '# で薬を飲む', '# 喝药'],
+  'try-lay': ['Laden like this you roll short and tire soon. # lays weight down', '重いと転がりが短く、息も切れる。# で重みを置ける', '身上太沉，滚不远，也容易累。# 可以放下重量'],
+  'try-move': ['# to walk', '# で歩く', '# 走动'], 'try-look': ['# to look round', '# で見まわす', '# 看四周'], 'try-light': ['# to strike', '# で攻撃', '# 攻击'], 'try-heavy': ['# to strike hard', '# で強攻撃', '# 重击'], 'try-guard': ['# to guard, pressed at the last moment it throws the blow back', '# で防御。当たる瞬間に押せば弾き返す', '# 防御，挨打的一瞬间按下可以弹开'], 'try-roll': ['Tap # to roll, hold it to run', '# を短く押して転がる、押し続けて走る', '轻按 # 躲开，按住就是跑'], 'try-lock': ['# to fix your eyes on one', '# で狙いを定める', '# 盯住一个敌人'], 'try-drink': ['# to drink', '# で薬を飲む', '# 喝药'],
   click: ['Click to go on', 'クリックで続ける', '点一下继续'],
   // Names of keys
   wasd: ['W A S D', 'W A S D', 'W A S D'], mouse: ['Move the mouse', 'マウス', '移动鼠标'], mouseL: ['Left button', '左クリック', '鼠标左键'], mouseR: ['Right button', '右クリック', '鼠标右键'], mouseM: ['Middle button', '中クリック', '鼠标中键'], shiftL: ['Shift + left button', 'Shift＋左クリック', 'Shift + 鼠标左键'], space: ['Space', 'スペース', '空格'], esc: ['Esc', 'Esc', 'Esc'],

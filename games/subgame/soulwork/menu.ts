@@ -2,7 +2,7 @@
 // They change the save through gear/ only and never touch a body; the world fits the hero afterwards.
 
 import * as gear from './gear/gear';
-import { DIM, GOLD, L, PALE, Sheet, type Row, type Screen } from './kit';
+import { FAINT, AMBER, L, INK, Sheet, type Row, type Screen } from './kit';
 import type { Deeds } from './types';
 import type { World } from './world';
 
@@ -22,7 +22,7 @@ class Side {
   private s: Screen; private name; private use; private text; private foot;
   constructor(s: Screen, sheet: Sheet, x = 330) {
     this.s = s; const width = 480, of = (y: number, size: number, color: string) => s.text(x, y, '', size, color, L.sheet, { align: 'left', width });
-    this.name = s.title(x, 206, '', 32, PALE, L.sheet, { align: 'left', width }); this.use = of(128, 21, GOLD); this.text = of(0, 21, PALE); this.foot = of(-190, 21, DIM);
+    this.name = s.title(x, 206, '', 32, INK, L.sheet, { align: 'left', width }); this.use = of(128, 21, AMBER); this.text = of(0, 21, INK); this.foot = of(-190, 21, FAINT);
     sheet.add(this.name, this.use, this.text, this.foot);
   }
   show(name: string, use = '', text = '', foot = ''): void { const s = this.s; s.set(this.name, name); s.set(this.use, use); s.set(this.text, text); s.set(this.foot, foot); }
@@ -39,18 +39,18 @@ function pair(s: Screen, heading: string, rows: Row[], show: (side: Side, i: num
 export function title(s: Screen, name: string, has: boolean, go: (fresh: boolean) => void): void {
   const rows: Row[] = [];
   if (has) rows.push({ label: s.say('goOn'), fn: () => go(false) });
-  rows.push({ label: s.say('begin'), fn: () => { if (!has) go(true); else ask(s, s.say('sure'), () => go(true)); } }, { label: s.say('how'), fn: () => controls(s) });
+  rows.push({ label: s.say(has ? 'anew' : 'begin'), fn: () => { if (!has) go(true); else ask(s, s.say('sure'), () => go(true)); } }, { label: s.say('how'), fn: () => controls(s) });
   const sheet = new Sheet(s, '', rows, () => { /* nothing lies behind it */ }, { y: -90, w: 380, shade: 1 });
-  sheet.add(s.title(0, 130, name, 82, PALE, L.sheet), s.box(0, 58, 300, 2, GOLD, L.sheet));
+  sheet.add(s.title(0, 130, name, 82, INK, L.sheet), s.box(0, 58, 300, 2, AMBER, L.sheet));
 }
 export function ask(s: Screen, text: string, yes: () => void): void {
   const sheet: Sheet = new Sheet(s, '', [{ label: s.say('no'), fn: () => sheet.close() }, { label: s.say('yes'), fn: () => { sheet.close(); yes(); } }], () => sheet.close(), { y: -40, w: 380, shade: 0.9 });
-  sheet.add(s.text(0, 70, text, 27, PALE, L.sheet, { width: 860 }));
+  sheet.add(s.text(0, 70, text, 27, INK, L.sheet, { width: 860 }));
 }
 export function controls(s: Screen): void {
   const sheet: Sheet = new Sheet(s, '', [{ label: s.say('back'), fn: () => sheet.close() }], () => sheet.close(), { y: -300, w: 300, shade: 0.94 });
-  sheet.add(s.title(0, 306, s.say('how'), 36, PALE, L.sheet));
-  ['move', 'look', 'light', 'heavy', 'guard', 'roll', 'lock', 'drink', 'use', 'lay', 'menu'].forEach((k, i) => { const y = 248 - i * 46; if (s.key(k)) sheet.add(s.left(-430, y, s.key(k), 23, GOLD, L.sheet, 320), s.left(-90, y, s.say('h-' + k), 23, PALE, L.sheet, 560)); });
+  sheet.add(s.title(0, 306, s.say('how'), 36, INK, L.sheet));
+  ['move', 'look', 'light', 'heavy', 'guard', 'roll', 'lock', 'drink', 'use', 'lay', 'menu'].forEach((k, i) => { const y = 248 - i * 46; if (s.key(k)) sheet.add(s.left(-430, y, s.key(k), 23, AMBER, L.sheet, 320), s.left(-90, y, s.say('h-' + k), 23, INK, L.sheet, 560)); });
 }
 
 export interface Doings { resume(): void; leave(): void; /** Something was worn, bought, laid down. */ changed(): void }
@@ -62,7 +62,7 @@ export function pause(s: Screen, w: World, t: Texts, on: Doings): void {
     { label: s.say('put'), dead: !w.deeds.weight || w.hero.way !== 'ground', fn: () => lay(s, w, (done) => { if (done) { sheet.close(); on.changed(); on.resume(); } }) },
     { label: s.say('how'), fn: () => controls(s) }, { label: s.say('toTitle'), fn: () => { s.shutAll(); on.leave(); } },
   ], back);
-  sheet.add(s.text(0, -300, s.say('saved'), 20, DIM, L.sheet));
+  sheet.add(s.text(0, -300, s.say('saved'), 20, FAINT, L.sheet));
 }
 
 /** All or half of what one carries, with what would be lost by it. */
@@ -70,7 +70,7 @@ export function lay(s: Screen, w: World, end: (done: boolean) => void): void {
   const n = w.deeds.weight, close = (): void => { sheet.close(); end(false); }, put = (k: number) => () => { sheet.close(); w.layDown(k); end(true); };
   const rows: Row[] = n ? [{ label: s.say('putAll', n), fn: put(1) }, { label: s.say('putHalf', Math.round(n / 2)), dead: n < 2, fn: put(0.5) }, { label: s.say('back'), fn: close }] : [{ label: s.say('nothing'), fn: close }];
   const sheet: Sheet = new Sheet(s, s.say('put'), rows, close);
-  const lost = gear.leave(w.deeds, n, [0, 0, 0]).lost; if (n && lost) sheet.add(s.text(0, -120, s.say('loses', lost), 23, GOLD, L.sheet, { width: 760 }));
+  const lost = gear.leave(w.deeds, n, [0, 0, 0]).lost; if (n && lost) sheet.add(s.text(0, -120, s.say('loses', lost), 23, AMBER, L.sheet, { width: 760 }));
 }
 
 export function equipment(s: Screen, w: World, t: Texts, on: Pick<Doings, 'changed'>): void {
@@ -118,5 +118,5 @@ function smith(s: Screen, w: World, t: Texts, on: Pick<Doings, 'changed'>): void
 /** Words on a board, or what one sees. */
 export function reading(s: Screen, text: string, done: () => void): void {
   const back = (): void => { sheet.close(); done(); }, sheet: Sheet = new Sheet(s, '', [{ label: s.say('back'), fn: back }], back, { y: -230, w: 260, shade: 0.55 });
-  sheet.add(s.box(0, -90, 940, 190, '#0d0f12d8', L.sheet - 1, 6), s.text(0, -90, text, 26, PALE, L.sheet, { width: 860 }));
+  sheet.add(s.box(0, -90, 940, 190, '#e9e4d9ee', L.sheet - 1, 6), s.text(0, -90, text, 26, INK, L.sheet, { width: 860 }));
 }

@@ -8,7 +8,7 @@ import type { Body } from './types';
 import { DEG } from './types';
 
 type V = [number, number, number];
-const COLORS: Record<string, string> = { skin: '#b9b1a0', cloth: '#77705f', lead: '#5a6272', stone: '#63666a', iron: '#aab0b6', face: '#dcd3bf' };
+const COLORS: Record<string, string> = { skin: '#a59f94', cloth: '#57524c', lead: '#3f3d3c', stone: '#6d6963', iron: '#85827c', face: '#d8d2c5' };
 /** What of its state only the pack knows. */
 export interface Mood { phase: number; awake: boolean; pose?: string; shed: number }
 
@@ -39,11 +39,13 @@ export class BoxFoe {
       if (!p.size) continue;
       const name = `b-${sort}-${p.id}`; stage.model(name, [{ kind: 'box', size: p.size, color: COLORS[p.look], bevel: Math.min(0.05, Math.min(...p.size) * 0.2) }]); this.block[p.id] = stage.add(name, { parent: t });
     }
-    stage.model('b-rope', [{ kind: 'box', size: [1, 1, 1], color: '#8a7a58' }]); for (const _ of f.ropes ?? []) this.ropes.push(stage.add('b-rope', { parent: this.root }));
-    stage.model('shadow', [{ kind: 'cylinder', radius: 1, height: 0.01, sides: 20, color: '#00000066', bright: true }], 'clear'); this.shadow = stage.add('shadow');
+    stage.model('b-rope', [{ kind: 'box', size: [1, 1, 1], color: '#8c8474' }]); for (const _ of f.ropes ?? []) this.ropes.push(stage.add('b-rope', { parent: this.root }));
+    stage.model('shadow', [{ kind: 'cylinder', radius: 1, height: 0.01, sides: 20, color: '#24211e58', bright: true }], 'clear'); this.shadow = stage.add('shadow');
   }
   set visible(v: boolean) { if (this.root.visible !== v) { this.root.visible = v; this.shadow.visible = v; } }
   wear(b: Body): void { this.body = b; this.pose = ''; this.clock = b.id * 0.7; this.now = {}; this.face = b.face; this.y = b.y; this.lift = b.lift; this.sink = 0; }
+  /** How high the pose of the moment lifts it. */
+  get high(): number { return this.now.all?.m[1] ?? 0; }
   private nod = 0; private nodTo = 0;
   /** Struck without being stopped: leans away from the blow for a moment. `to`: which way it is pushed. */
   nudge(to: number, by: number): void { this.nod = by; this.nodTo = to; }

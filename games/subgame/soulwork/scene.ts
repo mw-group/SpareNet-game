@@ -5,6 +5,7 @@ import type { Ctx } from '../../../engine/api/core';
 import { stage3d, type Lamp, type Part, type Stage3D, type Thing } from '../../../engine/api/stage3d';
 import type { Look } from './camera';
 import { BoxFoe } from './boxfoe';
+import { Far } from './far';
 import { Swish } from './fight/swish';
 import { BOXES } from './foes/boxes';
 import { Puppet, type Cut } from './puppet';
@@ -12,10 +13,11 @@ import type { Area, Body, Floor, Spot, Wall } from './types';
 import { DEG } from './types';
 import type { World } from './world';
 
-/** Grey and cold; warm is only what gives rest or is worth something. */
-const FLOORS: Record<string, string> = { stone: '#6f747b', mud: '#5a554c', planks: '#75695a', steps: '#777c83', tiles: '#6d7480', crate: '#77654f', pan: '#7c8087', rock: '#5d6064', wood: '#6a6055', earth: '#625e57', lead: '#565c68', iron: '#5a5e63', water: '#3d4a54', roof: '#4d5158' };
-const WALLS: Record<string, string> = { wall: '#5c6169', low: '#646970', cliff: '#4b4e54', counter: '#6a5b4a', crate: '#77654f', pillar: '#6a6f77', roof: '#4d5158', rock: '#51545a', rail: '#666a70', wood: '#5b5147', lead: '#4a505c', iron: '#4c5055', door: '#6e5a44' };
-export const WARM = '#ffb566', SKY = { top: '#39424f', horizon: '#79838f', bottom: '#4a515b' }, FOG = { color: '#79838f', near: 26, far: 150 };
+/** Light ground and dark walls, as if washed in with ink; warm is only what gives rest or is worth something. */
+const FLOORS: Record<string, string> = { stone: '#a8a39a', mud: '#837e77', planks: '#79736a', steps: '#afaaa1', tiles: '#9f9b92', crate: '#777065', pan: '#908b83', rock: '#928e85', wood: '#767069', earth: '#8c867d', lead: '#66645f', iron: '#6c6965', water: '#7b7a77', roof: '#5f5c58' };
+const WALLS: Record<string, string> = { wall: '#7d7972', low: '#8d8981', cliff: '#5b5852', counter: '#6b655c', crate: '#77705f', pillar: '#8a867e', roof: '#5f5b56', rock: '#5f5c56', rail: '#4f4b46', wood: '#57524b', lead: '#4c4a48', iron: '#4a4846', door: '#4f473d' };
+/** The sky is the paper itself, and what is far away fades into it. */
+export const WARM = '#f0a040', SKY = { top: '#e6e1d6', horizon: '#ebe7dd', bottom: '#dcd7cc' }, FOG = { color: '#e8e4da', near: 10, far: 330 };
 const CELL = 20;
 
 const hue = (table: Record<string, string>, look: string, other: string): string => table[look] ?? table[look.split('-')[0]] ?? other;
@@ -32,9 +34,9 @@ export function slab(f: Floor): Part {
   // u lies level, v runs against the slope: together with the normal they are a turn.
   const h = Math.hypot(up[0], up[2]), u: V = h < 1e-6 ? [1, 0, 0] : [up[2] / h, 0, -up[0] / h], v = cross(up, u), thick = (f.thick ?? 0.4) * up[1];
   const points = f.p.map(([x, z, y]): [number, number] => { const d: V = [x - mid[0], y - mid[1], z - mid[2]]; return [d[0] * u[0] + d[1] * u[1] + d[2] * u[2], d[0] * v[0] + d[1] * v[1] + d[2] * v[2]]; });
-  return { kind: 'plate', points, depth: thick, at: [mid[0] - up[0] * thick / 2, mid[1] - up[1] * thick / 2, mid[2] - up[2] * thick / 2], turn: [Math.atan2(-up[1], v[1]) * DEG, Math.atan2(-u[2], u[0]) * DEG, 0], color: hue(FLOORS, f.look, '#6a6e74') };
+  return { kind: 'plate', points, depth: thick, at: [mid[0] - up[0] * thick / 2, mid[1] - up[1] * thick / 2, mid[2] - up[2] * thick / 2], turn: [Math.atan2(-up[1], v[1]) * DEG, Math.atan2(-u[2], u[0]) * DEG, 0], color: hue(FLOORS, f.look, '#a5a097') };
 }
-export function upright(w: Wall, color = hue(WALLS, w.look, '#5c6169')): Part {
+export function upright(w: Wall, color = hue(WALLS, w.look, '#7d7972')): Part {
   const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1];
   return { kind: 'box', size: [Math.hypot(dx, dz), w.y1 - w.y0, w.t], at: [(w.a[0] + w.b[0]) / 2, (w.y0 + w.y1) / 2, (w.a[1] + w.b[1]) / 2], turn: [0, Math.atan2(-dz, dx) * DEG, 0], color };
 }
@@ -46,27 +48,27 @@ export class Scene {
   readonly stage: Stage3D; private world: World; private built = new Set<string>();
   private boards: { it: Thing; floor: Floor }[] = []; private doors: Shown[] = []; private items: Shown[] = []; private lamps: Shown[] = []; private mists: Shown[] = []; private lifts: Shown[] = [];
   private bodies = new Map<number, Puppet | BoxFoe>(); private spare: (Puppet | BoxFoe)[] = []; private hero: Puppet; private heap: Thing; private lock: Thing; private sparks: Spark[] = []; private pool: Record<string, Spark[]> = {}; private marks = new Map<number, Thing>();
-  private time = 0; private swish: Swish; private cut: (b: Body) => Cut | null;
+  private time = 0; private swish: Swish; private far: Far; private cut: (b: Body) => Cut | null;
 
   constructor(ctx: Ctx, world: World, cut: (b: Body) => Cut | null) {
     this.world = world; this.cut = cut;
-    const s = this.stage = stage3d(ctx, { sky: SKY, fog: FOG, light: { dir: [0.45, -1, 0.35], sun: 0.55, ambient: 0.62 } });
+    const s = this.stage = stage3d(ctx, { sky: SKY, fog: FOG, light: { dir: [0.4, -1, 0.3], sun: 0.62, ambient: 0.44 } });
     s.model('lamp', [{ kind: 'cylinder', radius: 0.06, height: 1.7, at: [0, 0.85, 0], color: '#3a3632' }, { kind: 'cylinder', radius: 0.4, top: 0.3, height: 0.12, at: [0, 0.06, 0], color: '#3f3c3a' }, { kind: 'cylinder', radius: 0.05, top: 0.3, height: 0.16, at: [0, 1.74, 0], color: '#4a443c' }]);
-    s.model('flame', [{ kind: 'sphere', radius: 0.17, scale: [1, 1.5, 1], at: [0, 1.98, 0], color: '#ffd89a', bright: true }], 'shine');
-    s.model('glow', [{ kind: 'sphere', radius: 0.34, detail: 10, color: '#40280f' }, { kind: 'sphere', radius: 0.52, detail: 10, color: '#22150a' }, { kind: 'sphere', radius: 0.75, detail: 12, color: '#150d06' }, { kind: 'sphere', radius: 1.05, detail: 12, color: '#0d0804' }], 'glow');
-    s.model('mist', [{ kind: 'box', size: [1, 1, 0.25], at: [0, 0.5, 0], color: '#c4ccd6b8', bright: true }], 'clear');
-    s.model('heap', [{ kind: 'box', size: [0.34, 0.2, 0.28], at: [0, 0.1, 0], color: '#5b6170', bevel: 0.05 }, { kind: 'box', size: [0.24, 0.18, 0.22], at: [0.05, 0.29, 0.02], turn: [0, 30, 0], color: '#697082', bevel: 0.05 }, { kind: 'sphere', radius: 0.1, at: [0.02, 0.5, 0], color: WARM, bright: true }], 'shine');
-    s.model('item', [{ kind: 'box', size: [0.2, 0.2, 0.2], at: [0, 0.3, 0], turn: [35, 45, 0], color: '#ffe2b0', bright: true }], 'shine');
-    s.model('chest', [{ kind: 'box', size: [0.95, 0.5, 0.6], at: [0, 0.25, 0], color: '#6e5a44', bevel: 0.05 }, { kind: 'box', size: [1, 0.08, 0.64], at: [0, 0.52, 0], color: '#4f4a46' }]);
+    s.model('flame', [{ kind: 'sphere', radius: 0.17, scale: [1, 1.5, 1], at: [0, 1.98, 0], color: '#ffc05a', bright: true }], 'shine');
+    s.model('glow', [{ kind: 'sphere', radius: 0.34, detail: 10, color: '#f0a04040', bright: true }, { kind: 'sphere', radius: 0.6, detail: 12, color: '#f0a04022', bright: true }, { kind: 'sphere', radius: 0.95, detail: 12, color: '#f0a04014', bright: true }], 'clear');
+    s.model('mist', [{ kind: 'box', size: [1, 1, 0.25], at: [0, 0.5, 0], color: '#f4f1eacc', bright: true }], 'clear');
+    s.model('heap', [{ kind: 'box', size: [0.34, 0.2, 0.28], at: [0, 0.1, 0], color: '#3f3c39', bevel: 0.05 }, { kind: 'box', size: [0.24, 0.18, 0.22], at: [0.05, 0.29, 0.02], turn: [0, 30, 0], color: '#55514c', bevel: 0.05 }, { kind: 'sphere', radius: 0.1, at: [0.02, 0.5, 0], color: WARM, bright: true }], 'shine');
+    s.model('item', [{ kind: 'box', size: [0.2, 0.2, 0.2], at: [0, 0.3, 0], turn: [35, 45, 0], color: '#f0a040', bright: true }], 'shine');
+    s.model('chest', [{ kind: 'box', size: [0.95, 0.5, 0.6], at: [0, 0.25, 0], color: '#6b6257', bevel: 0.05 }, { kind: 'box', size: [1, 0.08, 0.64], at: [0, 0.52, 0], color: '#4f4a46' }]);
     s.model('sign', [{ kind: 'box', size: [0.08, 1.1, 0.08], at: [0, 0.55, -0.03], color: '#5a4c3c' }, { kind: 'box', size: [0.7, 0.45, 0.05], at: [0, 1.05, 0.04], color: '#a8987c' }]);
     s.model('person', [{ kind: 'cylinder', radius: 0.32, top: 0.2, height: 1.35, at: [0, 0.68, 0], color: '#7e7468' }, { kind: 'sphere', radius: 0.15, at: [0, 1.56, 0], color: '#c9ab90' }]);
     s.model('plate', [{ kind: 'box', size: [2.4, 0.16, 2.4], at: [0, -0.08, 0], color: '#737a84', bevel: 0.03 }, { kind: 'box', size: [0.1, 1.1, 0.1], at: [-1.1, 0.55, 1.1], color: '#50555c' }, { kind: 'box', size: [0.1, 1.1, 0.1], at: [1.1, 0.55, 1.1], color: '#50555c' }]);
-    s.model('mark', [{ kind: 'sphere', radius: 0.07, color: '#fff3dc', bright: true }], 'shine');
-    s.model('spark', [{ kind: 'sphere', radius: 0.1, detail: 4, color: '#ffd9a0' }], 'glow'); s.model('chip', [{ kind: 'box', size: [0.09, 0.09, 0.09], color: '#8d939c' }]);
-    s.model('flash', [{ kind: 'sphere', radius: 0.3, detail: 6, color: '#fff0cc' }], 'glow'); s.model('dust', [{ kind: 'sphere', radius: 0.13, detail: 5, color: '#a4a9b02c' }], 'clear'); s.model('lead', [{ kind: 'sphere', radius: 0.09, detail: 5, color: WARM, bright: true }], 'shine');
+    s.model('mark', [{ kind: 'sphere', radius: 0.07, color: '#b03a26', bright: true }], 'shine');
+    s.model('spark', [{ kind: 'sphere', radius: 0.08, detail: 4, color: '#f0a040', bright: true }], 'shine'); s.model('chip', [{ kind: 'box', size: [0.09, 0.09, 0.09], color: '#3a3733' }]);
+    s.model('flash', [{ kind: 'sphere', radius: 0.26, detail: 8, color: '#24211e50', bright: true }], 'clear'); s.model('dust', [{ kind: 'sphere', radius: 0.13, detail: 5, color: '#5d585038' }], 'clear'); s.model('lead', [{ kind: 'sphere', radius: 0.09, detail: 5, color: WARM, bright: true }], 'shine');
     this.heap = s.add('heap', { visible: false }); this.lock = s.add('mark', { visible: false, face: 'viewer' });
     this.hero = new Puppet(s, 'hero', world.hero.tall); this.hero.wear(world.hero);
-    this.swish = new Swish(s);
+    this.swish = new Swish(s); this.far = new Far(s, world.deeds.bag['bare-weight'] ? 1 : 0);
     this.build();
   }
 
@@ -82,8 +84,8 @@ export class Scene {
     for (const q of a.walls) if (!q.door) put((q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2, upright(q));
     for (const l of a.links) if (l.kind === 'ladder') {
       const high = l.high[1] - l.low[1], c = Math.cos(l.yaw / DEG), n = Math.sin(l.yaw / DEG), at = (u: number, y: number): V => [l.low[0] + c * u + n * 0.34, l.low[1] + y, l.low[2] - n * u + c * 0.34];
-      for (const u of [-0.28, 0.28]) put(l.low[0], l.low[2], { kind: 'box', size: [0.07, high + 0.9, 0.07], at: at(u, (high + 0.9) / 2), turn: [0, l.yaw, 0], color: '#8a7a60' });
-      for (let y = 0.3; y < high + 0.6; y += 0.36) put(l.low[0], l.low[2], { kind: 'box', size: [0.52, 0.05, 0.05], at: at(0, y), turn: [0, l.yaw, 0], color: '#9a8a6c' });
+      for (const u of [-0.28, 0.28]) put(l.low[0], l.low[2], { kind: 'box', size: [0.07, high + 0.9, 0.07], at: at(u, (high + 0.9) / 2), turn: [0, l.yaw, 0], color: '#5a5148' });
+      for (let y = 0.3; y < high + 0.6; y += 0.36) put(l.low[0], l.low[2], { kind: 'box', size: [0.52, 0.05, 0.05], at: at(0, y), turn: [0, l.yaw, 0], color: '#6a6055' });
     }
     for (const [k, parts] of cells) { const name = `a-${a.id}-${k}`; s.model(name, parts, { cut: 3, lamps }); s.add(name); }
     for (const r of a.rests) { s.add('lamp', { x: r.at[0], y: r.at[1], z: r.at[2] }); const it = s.add('flame', { x: r.at[0], y: r.at[1], z: r.at[2] }); this.lamps.push({ it, id: r.id }); s.add('glow', { x: 0, y: 1.98, z: 0, scale: 0.9, parent: it }); }
@@ -108,6 +110,8 @@ export class Scene {
   burst(model: 'spark' | 'chip' | 'dust' | 'lead', at: Spot, count: number, speed: number, long: number, size = 1): void {
     for (let i = 0; i < count && this.sparks.length < 70; i++) { const s = this.one(model, at.x, at.y, at.z, long * (0.6 + Math.random() * 0.5), size * (0.6 + Math.random() * 0.6)), a = Math.random() * 6.283, v = speed * (0.4 + Math.random() * 0.8); s.vx = Math.sin(a) * v; s.vz = Math.cos(a) * v; s.vy = model === 'dust' ? 0.5 : speed * (0.3 + Math.random() * 0.9); if (model === 'dust') s.grow = 1.4; }
   }
+  /** How high a jump has carried the body as it is drawn. */
+  high(b: Body): number { const p = this.bodies.get(b.id); return b.lift + (p instanceof BoxFoe ? p.high : 0); }
   nudge(b: Body, to: number, by: number): void { (b === this.world.hero ? this.hero : this.bodies.get(b.id))?.nudge(to, by); }
   flash(at: Spot, size: number): void { this.one('flash', at.x, at.y, at.z, 0.16, size); }
 
@@ -119,7 +123,7 @@ export class Scene {
   }
   update(dt: number, look: Look, room: number, target: Body | null, show: Record<string, string>): void {
     const w = this.world, s = this.stage; this.time += dt;
-    s.view.fov = look.fov; s.view.look(look.eye, look.at);
+    s.view.fov = look.fov; s.view.look(look.eye, look.at); this.far.update(look.eye);
     const on = (it: Thing, v: boolean): void => { if (it.visible !== v) it.visible = v; };
     for (const b of this.boards) on(b.it, !w.gone.has(b.floor));
     for (const d of this.doors) on(d.it, !w.did(d.id));
@@ -135,11 +139,13 @@ export class Scene {
       const p = this.puppet(f), d = Math.hypot(f.x - look.eye.x, f.z - look.eye.z);
       // Behind the eye nobody is posed.
       if (d > 5 && (f.x - look.eye.x) * (look.at.x - look.eye.x) + (f.z - look.eye.z) * (look.at.z - look.eye.z) < 0) { p.visible = false; continue; }
+      // Whoever stands in front of the eye itself is left out, and comes back a little further off.
+      const near = f !== target || d < f.r + 0.5 ? f.r + (p.visible ? 0.55 : 0.85) : 0; if (d < near && look.eye.y < f.y + f.lift + f.tall + 0.3) { p.visible = false; continue; }
       if (!(f.stance === 'dead' && f.t > 4)) p.visible = true;
       if (p instanceof BoxFoe) p.update(dt, this.cut(f), { phase: w.parts.phase(f), awake: w.parts.awake(f), pose: w.place(f)?.pose, shed: w.parts.shed(f) }); else p.update(dt, this.cut(f), f.stance === 'act' ? 'swing' : '');
     }
     this.swish.update(dt, [w.hero, ...w.foes], this.cut);
-    on(this.lock, !!target); if (target) { this.lock.x = target.x; this.lock.y = target.y + target.lift + target.tall * 0.62; this.lock.z = target.z; }
+    on(this.lock, !!target); if (target) { this.lock.x = target.x; this.lock.y = target.y + this.high(target) + target.tall * 0.62; this.lock.z = target.z; }
     this.sparks = this.sparks.filter((q) => {
       q.t += dt; const k = q.t / q.long; if (k >= 1) { q.it.visible = false; this.pool[(q as Spark & { model: string }).model].push(q); return false; }
       q.x += q.vx * dt; q.y += q.vy * dt; q.z += q.vz * dt; if (!q.grow) q.vy -= 9 * dt; q.it.x = q.x; q.it.y = q.y; q.it.z = q.z; q.it.scale(Math.max(0.01, q.size * (q.grow ? 1 + q.grow * k : 1 - k * k))); return true;

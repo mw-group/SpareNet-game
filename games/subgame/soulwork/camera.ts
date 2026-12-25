@@ -25,7 +25,8 @@ export class Eye {
   /** At once behind the hero. */
   behind(h: Body): void { this.yaw = h.face; this.pitch = 12; this.x = h.x; this.y = h.y + HEAD; this.z = h.z; this.room = this.far = FAR; this.locked = 0; this.mx = this.my = this.mz = 0; }
 
-  update(dt: number, h: Body, ground: Ground, foe: Body | null, look: { x: number; y: number }, touch: boolean): void {
+  /** `high`: how far up a jump has carried the foe; the eye looks up with it. */
+  update(dt: number, h: Body, ground: Ground, foe: Body | null, look: { x: number; y: number }, touch: boolean, high = 0): void {
     if (look.x || look.y) this.idle = 0; else this.idle += dt;
     // The point it hangs on follows at once sideways and softly in height, so that steps and ledges stay calm.
     const up = h.y + HEAD * (h.way === 'still' ? 0.8 : 1);
@@ -39,8 +40,8 @@ export class Eye {
       this.yaw += turn(this.yaw, want) * (1 - Math.exp(-7.5 * haste * dt));
       // Looks down on both, the more the nearer they are, so that the hero does not hide the foe; up again for what is as high as a house.
       const rise = Math.atan2(foe.y - h.y, Math.max(3, d)) * DEG;
-      this.pitch = soft(this.pitch, Math.max(-14, Math.min(38, 17 + 11 * Math.max(0, 1 - Math.max(0, d - 2) / 5) - rise * 0.75 - big * 3.4)), 4, dt);
-      far = FAR + Math.min(1.1, big * 0.55) + Math.min(1.2, Math.max(0, d - 4) * 0.12);
+      this.pitch = soft(this.pitch, Math.max(-14, Math.min(38, 17 + 11 * Math.max(0, 1 - Math.max(0, d - 2) / 5) - rise * 0.75 - big * 3.4 - Math.min(3, high) * 6)), high > 0.4 ? 7 : 3.5, dt);
+      far = FAR + Math.min(1.1, big * 0.55) + Math.min(1.2, Math.max(0, d - 4) * 0.12) + Math.min(3, high) * 0.4;
       const reach = Math.min(0.34, 1.7 / Math.max(1, d)); mx = dx * reach; mz = dz * reach; my = (foe.y - h.y) * reach + big * 0.24;
     } else {
       this.yaw += look.x; this.pitch = Math.max(LOWEST, Math.min(HIGHEST, this.pitch - look.y));
@@ -71,6 +72,15 @@ export class Eye {
   }
 }
 
+/** The nearest within reach of a blow or two, wherever he stands: for the one that comes from behind. */
+export function closest(h: Body, foes: readonly Body[], ground: Ground, reach = 6): Body | null {
+  let best: Body | null = null, least = reach;
+  for (const f of foes) {
+    const d = Math.hypot(f.x - h.x, f.z - h.z) - f.r; if (f.stance === 'dead' || d > least || Math.abs(f.y - h.y) > 3) continue;
+    if (ground.ray({ x: h.x, y: h.y + 1.5, z: h.z }, { x: f.x, y: f.y + f.tall * 0.7, z: f.z }) >= 1) { least = d; best = f; }
+  }
+  return best;
+}
 /** Whom to lock on: ahead, near, in sight. `side`: the next one to the left (-1) or right (1) of the one held now. */
 export function aim(h: Body, foes: readonly Body[], ground: Ground, yaw: number, held: Body | null = null, side = 0): Body | null {
   let best: Body | null = null, least = 1e9;

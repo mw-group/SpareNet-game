@@ -3,6 +3,7 @@
 
 import type { Part, Stage3D, Thing } from '../../../engine/api/stage3d';
 import type { Body } from './types';
+import { wash } from './tone';
 import { DEG } from './types';
 
 /** What the picture has to know of a blow: the times and the shape of its edge. */
@@ -26,8 +27,10 @@ export const TOOLS: Record<string, Part[]> = {
   door: [box([0.8, 1.35, 0.08], [0, 0, 0.12], '#62666c')],
   none: [],
 };
+/** The colours above tell things apart while one works on them; on the stage they are ink. */
+const inked = (parts: Part[]): Part[] => parts.map((p) => ({ ...p, color: wash(p.color ?? '#888888', 0.3) }) as Part);
 export const BUILDS: Record<string, Build> = {
-  hero: { cloth: '#77808c', dark: '#4a515c', skin: '#cfae92', wide: 1 },
+  hero: { cloth: '#4b4a49', dark: '#33312f', skin: '#d2bda6', wide: 1 },
   tethered: { cloth: '#9a9a92', dark: '#6f706b', skin: '#c4c2b4', wide: 0.78, hang: [{ kind: 'sphere', radius: 0.2, at: [0, 0.2, 0.05], color: '#5a5e62' }, box([0.02, 0.7, 0.02], [0, 0.6, 0.05], '#8a7a58', 0)] },
   leadback: { cloth: '#6a5a4a', dark: '#4a4038', skin: '#a08a74', wide: 1.45, belly: 1.1, back: [box([0.95, 0.85, 0.22], [0, 0.32, -0.3], '#565c66', 0.06), box([0.7, 0.4, 0.18], [0, 0.62, -0.34], '#666c76', 0.06)] },
   hookarm: { cloth: '#7a6a42', dark: '#4e4630', skin: '#b8a68a', wide: 0.85, arm: 1.55, tool: [box([0.05, 0.05, 0.5], [0, 0, 0.2], '#7a7f84'), box([0.05, 0.3, 0.06], [0, 0.12, 0.46], '#c3c8cc', 0.01)] },
@@ -49,7 +52,7 @@ export class Puppet {
 
   constructor(stage: Stage3D, sort: string, tall: number) {
     this.stage = stage; this.sort = sort;
-    const b = BUILDS[sort] ?? OTHER, w = b.wide, m = (name: string, parts: Part[]): string => { stage.model(`p-${sort}-${name}`, parts); return `p-${sort}-${name}`; };
+    const b = BUILDS[sort] ?? OTHER, w = b.wide, m = (name: string, parts: Part[]): string => { stage.model(`p-${sort}-${name}`, inked(parts)); return `p-${sort}-${name}`; };
     this.size = tall / 1.8;
     this.root = stage.add(null); this.root.scale(this.size);
     const j = (name: string, parent: Thing, x: number, y: number, z: number, model: string | null): Thing => { const t = stage.add(model, { parent, x, y, z }); this.j[name] = t; return t; };
@@ -64,13 +67,13 @@ export class Puppet {
     for (const [s, k] of [['R', 1], ['L', -1]] as const) { const a = j('leg' + s, mid, 0.1 * w * k, -0.06, 0, thigh); j('shin' + s, a, 0, -0.43, 0, shin); }
     if (b.tool) stage.add(m('tool', b.tool), { parent: this.j.handR });
     if (b.hang) stage.add(m('hang', b.hang), { parent: this.root, z: 0.35 });
-    stage.model('shadow', [{ kind: 'cylinder', radius: 1, height: 0.01, sides: 20, color: '#00000066', bright: true }], 'clear');
+    stage.model('shadow', [{ kind: 'cylinder', radius: 1, height: 0.01, sides: 20, color: '#24211e58', bright: true }], 'clear');
     this.shadow = stage.add('shadow');
   }
 
   /** What it holds, by item id. */
   hold(right: string, left: string): void {
-    const put = (name: string, joint: string): Thing | null => { const p = TOOLS[name] ?? []; if (!p.length) return null; this.stage.model('tool-' + name, p); return this.stage.add('tool-' + name, { parent: this.j[joint] }); };
+    const put = (name: string, joint: string): Thing | null => { const p = TOOLS[name] ?? []; if (!p.length) return null; this.stage.model('tool-' + name, inked(p)); return this.stage.add('tool-' + name, { parent: this.j[joint] }); };
     if (right !== this.toolName) { this.tool?.remove(); this.tool = put(right, 'handR'); this.toolName = right; }
     if (left !== this.leftName) { this.left?.remove(); this.left = put(left, 'handL'); this.leftName = left; }
   }
