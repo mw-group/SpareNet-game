@@ -1,0 +1,38 @@
+// A program that plays with the same stick and keys a person has. skill 0..1: how long it thinks, how often it forgets the door.
+export function makePilot(M) {
+  const { route, RW } = M, L = 0, R = 1, U = 2, D = 3;
+  return function pilot(w, skill, rnd) {
+    let wait = 0, seen = '', keep = false, leave = 0, wander = 0, hold = 0, calm = 0;
+    const slow = () => 0.05 + (1 - skill) * (0.15 + 0.6 * rnd());
+    const danger = (r) => w.men.some((m) => m.r === r && (m.st === 'run' || m.st === 'rattle' || m.st === 'blow')) || w.dolls.some((q) => q.r === r && q.go);
+    return function () {
+      const k = { x: 0, y: 0, jump: false, door: false, push: false, hold: false, keep: false }, h = w.hero, dt = 1 / 60; wait -= dt; wander -= dt; hold -= dt; if (h.st !== 'free') return k;
+      const near = w.men.filter((m) => m.r === h.r && m.st === 'run').sort((a, b) => Math.abs(a.x - h.x) - Math.abs(b.x - h.x))[0], doll = w.dolls.find((q) => q.r === h.r && q.go), ball = w.balls.find((b) => b.r === h.r && !b.mine && (h.x - b.x) * b.vx > 0 && Math.abs(b.x - h.x) < 1.5);
+      if (w.thief) { const f = w.thief, way = f.r === h.r ? null : step(f.r.pos, true); if (f.r === h.r) { k.x = Math.sign(f.x - h.x); return k; } if (way) { k.x = way[0] === L ? -1 : way[0] === R ? 1 : 0; if (way[0] === D) k.x = Math.sign(3.5 - h.x) * (Math.abs(3.5 - h.x) > 0.3 ? 1 : 0); } if (near && Math.abs(near.x - h.x) < 1.3 && (near.x - h.x) * k.x > 0 && h.ground) k.jump = true; return k; }
+      if (w.script) { if (w.at === undefined) w.at = 0; const q = w.script[w.at], g = w.goalNow(); if (w.was !== undefined && w.was !== h.r.pos) { w.at++; w.was = h.r.pos; return k; } w.was = h.r.pos; if (g && g[0] !== 'tub' && h.r === w.roomOf(g[1]) && !(g[0] === 'hotvalve' && h.r.cool <= 0)) { k.x = Math.abs(g[2] - h.x) > 0.3 ? Math.sign(g[2] - h.x) : 0; if (h.r.p.t === 'hot' && w.hot(h.r)) hop(); return k; } if (!q) return k; const l = w.links(h.r).find((n) => n.door); if (q[2] && w.putAt !== w.at) { if (w.door) { if (w.door.age < 0) return k; if (l && Math.abs(l.x - h.x) < 2) k.door = true; else k.keep = true; if (l && !k.door) { k.x = Math.sign(l.x - h.x); k.keep = false; } } else { const n = w.puts; void n; place(q[1]); if (k.door && !w.aim(k)?.why && w.aim(k)) w.putAt = w.at; } } else if (l && l.side === q[1]) go(q[1], l.x); else place(q[1]); if (l && l.side === D && q[1] !== D && Math.abs(l.x - h.x) < 1.1 && h.ground && k.x * (l.x - h.x) > 0) k.jump = true; return k; }
+      // On the far side: pull the door out behind oneself.
+      if (w.door && w.door.age >= 0) { const l = w.links(h.r).find((q) => q.door); if (!l) { k.keep = true; return k; } const back = l.to === w.pilotFrom; if (back || keep) { if (w.old && w.old.st !== 'on' && w.old.r !== h.r && w.goalNow()?.[0] !== 'old') { const m = near; if (!m) return k; } if (Math.abs(l.x - h.x) < 2.2 && wait <= 0) { k.door = true; keep = false; return k; } if (Math.abs(l.x - h.x) >= 2.2) k.x = Math.sign(l.x - h.x); if (l.side === D && Math.abs(l.x - h.x) < 1) k.x = h.x < l.x ? -0.9 : 0.9; return k; } go(l.side, l.x); return k; }
+      if (ball) { k.push = true; return k; } const dn = w.dolls.find((q) => q.r === h.r && Math.abs(q.x - h.x) < 1.3 && q.t <= 0); if (dn && h.cd <= 0 && rnd() < 0.03 + 0.15 * skill) { if ((dn.x - h.x) * h.face < 0) k.x = Math.sign(dn.x - h.x); else k.push = true; return k; } if (near && Math.abs(near.x - h.x) < 1.35 && h.cd <= 0 && rnd() < 0.05 + 0.25 * skill) { if ((near.x - h.x) * h.face < 0) k.x = Math.sign(near.x - h.x); else k.push = true; return k; } if (near && Math.abs(near.x - h.x) < 1.4 && (near.x - h.x) * h.face > 0) { k.hold = true; }
+      if (w.old && w.old.st === 'sit' && w.old.r === h.r && w.old !== null) { if (Math.abs(w.old.x - h.x) < 1) { k.push = true; return k; } if (!near) { k.x = Math.sign(w.old.x - h.x); return k; } }
+      const g = w.goalNow(); if (!g) return k; let r = w.roomOf(g[1]), tx = g[2]; const key = h.r.id + '|' + w.goal; if (key !== seen) { seen = key; wait = slow(); if (rnd() < (1 - skill) * 0.12) wander = 1; } if (wait > 0) return k; if (wander > 0) return k;
+      if (w.old && w.old.st !== 'on' && w.old.r !== h.r) r = w.old.r;
+      if (g[0] === 'tub') { const up = w.beside(r, U); if (h.r === r && !w.door) { if (w.water(h.r) > 0.2 || !w.why(r, U)) { const c = r.p.c; if (c && up?.w > 0.35) { climbTo(c, U); return k; } } } if (h.r === up) { if (up.w < 0.35 && !up.p.t) return k; place(D); return k; } r = up; }
+      if (g[0] === 'hotvalve' && r.cool <= 0) { const cold = w.rooms.filter((q) => q && q.p.t === 'cold'), hot = w.rooms.filter((q) => q && q.p.t === 'hot'); void hot; let next = null; for (const c of cold) for (const s of [L, R, U, D]) if (w.beside(c, s) === r && !w.why(c, s)) next = [c, s]; if (h.r.p.t === 'cold') for (const s of [L, R, D, U]) if (w.beside(h.r, s) === r && !w.why(h.r, s)) { place(s); return k; } if (next && h.r !== next[0]) r = next[0]; else if (!next) r = w.roomOf(g[1]); }
+      if (h.r === r) { const dx = tx - h.x; if (Math.abs(dx) > 0.3) k.x = Math.sign(dx); if (w.hot(h.r) || w.steamOn(h.r)) hop(); if (h.r.p.t === 'hot' && w.hot(h.r) && g[0] === 'hotvalve') { k.x = 0; } return k; }
+      const way = step(r.pos); if (!way) { k.x = Math.sin(w.t * 0.7) > 0 ? 1 : -1; return k; } place(way[0]); return k;
+      function step(goal) { const bad = (p, s) => { const q = w.rooms[p]; return q && w.why(q, s) === 'thick' ? 6 : 0; }; return route(w.s, w.plans, h.r.pos, goal, bad); }
+      function hop() { if (Math.abs(h.x - RW / 2) < 1.7 && h.ground && (RW / 2 - h.x) * k.x > 0) { if (w.steamOn(h.r)) k.x = 0; else k.jump = true; } }
+      function go(s, x) { if (s === L || s === R) { k.x = s ? 1 : -1; hopHole(); if (w.hot(h.r) || w.steamOn(h.r)) hop(); } else if (s === D) k.x = Math.abs(x - h.x) > 0.3 ? Math.sign(x - h.x) : 0; else { if (h.r.p.c || h.r.p.t === 'horse' || h.r.w > 0.4) { k.x = Math.abs(x - h.x) > 0.3 ? Math.sign(x - h.x) : 0; if (h.y > 1) k.jump = Math.abs(x - h.x) < 0.8; else if (Math.abs(x - h.x) < 1 && h.ground) k.jump = true; } } w.pilotFrom = h.r; if ((s === L || s === R) && !w.door) return; }
+      function hopHole() { if (h.r.p.t === 'hole' && h.ground && Math.abs(h.x - RW / 2) < 2.15 && Math.abs(h.x - RW / 2) > 1.68 && (RW / 2 - h.x) * k.x > 0) k.jump = true; }
+      function climbTo(c, s) { void s; if (h.y > 1.2 && Math.abs(c - h.x) < 0.7) { k.y = 1; k.door = true; w.pilotFrom = h.r; return; } k.x = Math.abs(c - h.x) > 0.25 ? Math.sign(c - h.x) : 0; if (Math.abs(c - h.x) < 0.6 && h.ground) k.jump = true; }
+      function place(s) {
+        if (w.turnT > 0) return; const lord = w.men.find((m) => m.st === 'edge' && m.r === h.r); if (lord && rnd() < skill * 0.05 && lord.side < 2 && Math.abs(h.x - (lord.side ? RW : 0)) < 2.4) { k.x = lord.side ? 1 : -1; k.door = true; return; }
+        const free = ((h.r.p.f ?? 0) & (1 << s)) || (w.beside(h.r, s) && ((w.beside(h.r, s).p.f ?? 0) & (1 << (s ^ 1)))); if (s < 2 && (free || h.r.fell & (1 << s))) { k.x = s ? 1 : -1; hopHole(); w.pilotFrom = h.r; return; }
+        if (s === D && h.r.p.t === 'hole') { k.x = Math.abs(h.x - RW / 2) > 0.4 ? Math.sign(RW / 2 - h.x) : 0; return; }
+        if (s < 2) { const x = s ? RW : 0; k.x = s ? 1 : -1; if (Math.abs(x - h.x) < 1.9) { k.door = true; w.pilotFrom = h.r; } else { hopHole(); if (w.hot(h.r) || w.steamOn(h.r)) hop(); } return; }
+        if (s === D) { if (h.r.w > 0.2 || h.y < 0.2) { if (h.r.p.c && Math.abs(h.x - h.r.p.c) < 1 && h.y > 0.3) { k.x = 1; return; } k.y = -1; k.door = true; w.pilotFrom = h.r; } else k.x = h.x < 3.5 ? 1 : -1; return; }
+        const c = h.r.p.t === 'horse' ? RW / 2 : h.r.p.c || h.x; if (h.r.w > 0.45) { k.y = 1; k.door = true; w.pilotFrom = h.r; return; } climbTo(c, U);
+      }
+    };
+  };
+}

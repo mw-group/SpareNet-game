@@ -1,0 +1,113 @@
+{
+ "en": {
+  "goal": "Every doorway in four houses has been walled up. Carry the last door on your back, set it on any plain wall and reach the neighbours behind.",
+  "steps": [
+   "Set the door on a wall and walk through to the room next door. Held down, it goes on the floor and leads downstairs; from something to stand on, it fits the ceiling.",
+   "Pull the door out behind you. Collectors who run after you meet the wall. Leave it standing, and they come along.",
+   "The lamp shows where to go next. Walls with slanting lines, mirrors and fresh bricks take no door.",
+   "Water, wind and cold come through an open door too. Use them on whoever is chasing you.",
+   "Hinges buy ten fittings for the door. Everyone you reach paints a stroke on it."
+  ],
+  "controls": [
+   {
+    "input": "Stick, arrows or WASD",
+    "does": "walk; up and down choose ceiling or floor"
+   },
+   {
+    "input": "Space, gamepad A, Jump",
+    "does": "jump"
+   },
+   {
+    "input": "J, gamepad X, Door",
+    "does": "set the door, or pull it out again; held far from it, the cat fetches it"
+   },
+   {
+    "input": "K, gamepad B, Push",
+    "does": "tap to shove, hold as a shield"
+   },
+   {
+    "input": "Esc, gamepad Y",
+    "does": "pause"
+   }
+  ],
+  "tips": [
+   "You only need to be near the door to pull it out. Do it as soon as you are through.",
+   "A stout collector takes a second in the doorway. Pull then, and he makes a good step.",
+   "A pale frame shows where the door would go. A cross in it means it cannot."
+  ]
+ },
+ "ja": {
+  "goal": "四つの建物の出入口が、ぜんぶふさがれた。最後のドアをしょって、ふつうの壁に立て、むこうのご近所さんに会いに行こう。",
+  "steps": [
+   "壁にドアを立てて、そのまま歩けばとなりの部屋。下を入れて置けば下の階へ、台の上なら天井にもつく。",
+   "通ったらドアをぬく。追ってきた集金係は壁にぶつかる。ぬき忘れると、ついてくる。",
+   "明かりが、つぎに行く場所。ななめ線の壁、鏡、積みたてのれんがには、ドアがつかない。",
+   "水も風も冷気も、あいたドアから流れこむ。追っ手にむけて使おう。",
+   "金具をためて、ドアの部品を十こまで。会えた人は、ドアにひと筆かいてくれる。"
+  ],
+  "controls": [
+   {
+    "input": "スティック、矢印キー、WASD",
+    "does": "歩く。上と下で天井か床をえらぶ"
+   },
+   {
+    "input": "スペース、ゲームパッド A、「とぶ」",
+    "does": "ジャンプ"
+   },
+   {
+    "input": "J、ゲームパッド X、「ドア」",
+    "does": "ドアを立てる、ぬく。遠くで長押しすると猫が取ってくる"
+   },
+   {
+    "input": "K、ゲームパッド B、「押す」",
+    "does": "ポンと押すと突きとばす。長押しで盾"
+   },
+   {
+    "input": "Esc、ゲームパッド Y",
+    "does": "ひと休み"
+   }
+  ],
+  "tips": [
+   "ドアは、近くにいるだけでぬける。通ったら、すぐ。",
+   "太めの集金係は、くぐるのに一秒かかる。その間にぬけば、いい踏み台になる。",
+   "白い枠が、ドアのつく場所。×なら、つかない。"
+  ]
+ },
+ "zh": {
+  "goal": "四栋楼的门洞全给砌死了。背上最后一扇门，往平整的墙上一立，去找墙后面的邻居。",
+  "steps": [
+   "把门立到墙上，走过去就是隔壁。按住下再放，门铺在地上通到楼下；踩高了，还能贴上天花板。",
+   "过去以后把门拔走，追来的收租人就撞在墙上。忘了拔，他们会跟过来。",
+   "亮着灯的地方是下一个要去的。画斜线的墙、镜子和刚砌的砖墙开不了门。",
+   "水、风、冷气也会从开着的门过来，正好拿来对付追兵。",
+   "攒下的合页能给门换十样改装。接到的每一位邻居都会在门上画一笔。"
+  ],
+  "controls": [
+   {
+    "input": "摇杆、方向键或 WASD",
+    "does": "走；上和下决定贴天花板还是铺地上"
+   },
+   {
+    "input": "空格，手柄 A，“跳”",
+    "does": "跳"
+   },
+   {
+    "input": "J，手柄 X，“门”",
+    "does": "放门、拔门；离得远时按住，猫会去叼回来"
+   },
+   {
+    "input": "K，手柄 B，“推”",
+    "does": "点一下猛推，按住是盾"
+   },
+   {
+    "input": "Esc，手柄 Y",
+    "does": "暂停"
+   }
+  ],
+  "tips": [
+   "离门近就能拔，不用走到跟前。一过去就拔。",
+   "胖收租人过门要挤一秒，趁那时拔门，他就成了踏脚的。",
+   "淡淡的门框是门要落的地方，框里有叉就放不了。"
+  ]
+ }
+}

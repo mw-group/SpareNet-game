@@ -1,0 +1,439 @@
+{
+ "title": "Bring Your Own Door",
+ "game": "All doorways of four houses are walled up. A girl carries the last door, sets it on any wall, runs through, and pulls it out behind her; the rent collectors chasing her meet the wall.",
+ "player": "Decides every two or three seconds where to go through, and enjoys the moment when the door comes out just in time.",
+ "mood": "Cartoon chase, warm and cheeky, cut paper people. Bumps are funny and never painful.",
+ "music": [
+  {
+   "id": "calm",
+   "file": "calm.wav",
+   "seconds": 9.6,
+   "often": "always",
+   "what": "LOOP. Nobody is chasing: soft life behind the walls, somebody practises, somebody bumps a chair, all muffled.",
+   "zh": "没人追的时候",
+   "loop": true
+  },
+  {
+   "id": "run1",
+   "file": "run1.wav",
+   "seconds": 8.6,
+   "often": "often",
+   "what": "LOOP. The chase through the old flats: a quick dance with clapping hands.",
+   "zh": "旧公寓追赶",
+   "loop": true
+  },
+  {
+   "id": "run2",
+   "file": "run2.wav",
+   "seconds": 9.3,
+   "often": "often",
+   "what": "LOOP. The chase through the bath inn: quick, round and splashing.",
+   "zh": "温泉旅馆追赶",
+   "loop": true
+  },
+  {
+   "id": "run3",
+   "file": "run3.wav",
+   "seconds": 8,
+   "often": "often",
+   "what": "LOOP. The chase through the store: the fastest, dressed up and silly.",
+   "zh": "百货店追赶",
+   "loop": true
+  },
+  {
+   "id": "run4",
+   "file": "run4.wav",
+   "seconds": 8.3,
+   "often": "often",
+   "what": "LOOP. The chase through the clock tower: serious but still a dance, everything ticks.",
+   "zh": "钟塔追赶",
+   "loop": true
+  }
+ ],
+ "effects": [
+  {
+   "id": "put",
+   "file": "put.wav",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "The door is set on the wall.",
+   "zh": "放门"
+  },
+  {
+   "id": "open",
+   "file": "open.wav",
+   "seconds": 0.5,
+   "often": "very often",
+   "what": "It becomes a doorway, the sound of the next room comes in.",
+   "zh": "门通了"
+  },
+  {
+   "id": "pass",
+   "file": "pass.wav",
+   "seconds": 0.24,
+   "often": "very often",
+   "what": "Slipping through.",
+   "zh": "穿过去"
+  },
+  {
+   "id": "clack",
+   "file": "clack.wav",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "The door is pulled out: short, crisp, the beat of the whole game.",
+   "zh": "拔门"
+  },
+  {
+   "id": "slam",
+   "file": "slam.wav",
+   "seconds": 0.6,
+   "often": "very often",
+   "what": "Right after it somebody runs flat into the wall. The most satisfying sound.",
+   "zh": "撞墙"
+  },
+  {
+   "id": "jump",
+   "file": "jump.wav",
+   "seconds": 0.18,
+   "often": "often",
+   "what": "Jump.",
+   "zh": "跳"
+  },
+  {
+   "id": "land",
+   "file": "land.wav",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "Feet on the floor.",
+   "zh": "落地"
+  },
+  {
+   "id": "step",
+   "file": "step.wav",
+   "seconds": 0.08,
+   "often": "sometimes",
+   "what": "A dummy takes a step.",
+   "zh": "模特一步"
+  },
+  {
+   "id": "shove",
+   "file": "shove.wav",
+   "seconds": 0.34,
+   "often": "often",
+   "what": "The door is pushed forward hard.",
+   "zh": "推"
+  },
+  {
+   "id": "hit",
+   "file": "hit.wav",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "Somebody is thrown back and flies.",
+   "zh": "弹出去"
+  },
+  {
+   "id": "block",
+   "file": "block.wav",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "He bumps into the shield.",
+   "zh": "盾挡住"
+  },
+  {
+   "id": "caught",
+   "file": "caught.wav",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "Caught, politely shown out.",
+   "zh": "被请出来"
+  },
+  {
+   "id": "again",
+   "file": "again.wav",
+   "seconds": 0.9,
+   "often": "sometimes",
+   "what": "Up again from the last neighbour.",
+   "zh": "重来"
+  },
+  {
+   "id": "rattle",
+   "file": "rattle.wav",
+   "seconds": 0.62,
+   "often": "often",
+   "what": "A metal flap rattles: somebody is coming out.",
+   "zh": "小门响"
+  },
+  {
+   "id": "out",
+   "file": "out.wav",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A collector is out.",
+   "zh": "收租人出来"
+  },
+  {
+   "id": "whistle",
+   "file": "whistle.wav",
+   "seconds": 0.7,
+   "often": "sometimes",
+   "what": "A whistle calls the others.",
+   "zh": "吹哨"
+  },
+  {
+   "id": "stuck",
+   "file": "stuck.wav",
+   "seconds": 0.7,
+   "often": "sometimes",
+   "what": "The stout one is stuck in the wall.",
+   "zh": "卡住"
+  },
+  {
+   "id": "gone",
+   "file": "gone.wav",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "He climbs back into the flap.",
+   "zh": "回去"
+  },
+  {
+   "id": "brick",
+   "file": "brick.wav",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "Laying bricks.",
+   "zh": "砌砖"
+  },
+  {
+   "id": "bricked",
+   "file": "bricked.wav",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "The wall is thick now.",
+   "zh": "墙砌厚"
+  },
+  {
+   "id": "edge",
+   "file": "edge.wav",
+   "seconds": 1.4,
+   "often": "sometimes",
+   "what": "Gold runs round a wall: the owner is about to open his own door. A warning.",
+   "zh": "金边"
+  },
+  {
+   "id": "lord",
+   "file": "lord.wav",
+   "seconds": 1,
+   "often": "sometimes",
+   "what": "The owner steps in, heavy.",
+   "zh": "楼主来"
+  },
+  {
+   "id": "home",
+   "file": "home.wav",
+   "seconds": 0.9,
+   "often": "sometimes",
+   "what": "Two doors meet, he steps back into his own room.",
+   "zh": "他回自己屋"
+  },
+  {
+   "id": "wash",
+   "file": "wash.wav",
+   "seconds": 1.5,
+   "often": "sometimes",
+   "what": "Water rushes through a room and carries them off.",
+   "zh": "水冲"
+  },
+  {
+   "id": "cool",
+   "file": "cool.wav",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "Cold air reaches a hot pipe.",
+   "zh": "变凉"
+  },
+  {
+   "id": "steam",
+   "file": "steam.wav",
+   "seconds": 0.7,
+   "often": "sometimes",
+   "what": "Steam puffs in the way.",
+   "zh": "蒸汽"
+  },
+  {
+   "id": "burn",
+   "file": "burn.wav",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "Too hot to touch.",
+   "zh": "烫"
+  },
+  {
+   "id": "throw",
+   "file": "throw.wav",
+   "seconds": 0.25,
+   "often": "sometimes",
+   "what": "A ball is thrown.",
+   "zh": "扔球"
+  },
+  {
+   "id": "ball",
+   "file": "ball.wav",
+   "seconds": 0.12,
+   "often": "sometimes",
+   "what": "The ball meets a wall.",
+   "zh": "球落地"
+  },
+  {
+   "id": "bat",
+   "file": "bat.wav",
+   "seconds": 0.35,
+   "often": "sometimes",
+   "what": "The shield sends the ball back.",
+   "zh": "打回去"
+  },
+  {
+   "id": "bonk",
+   "file": "bonk.wav",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "The ball meets a head.",
+   "zh": "被球打到"
+  },
+  {
+   "id": "goal",
+   "file": "goal.wav",
+   "seconds": 1,
+   "often": "often",
+   "what": "Something is found or rung, the next aim lights up.",
+   "zh": "找到"
+  },
+  {
+   "id": "friend",
+   "file": "friend.wav",
+   "seconds": 1.7,
+   "often": "sometimes",
+   "what": "A neighbour is reached.",
+   "zh": "接到人"
+  },
+  {
+   "id": "cat",
+   "file": "cat.wav",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "The cat.",
+   "zh": "猫叫"
+  },
+  {
+   "id": "quiet",
+   "file": "quiet.wav",
+   "seconds": 1.5,
+   "often": "sometimes",
+   "what": "A quiet neighbour is found. Tender.",
+   "zh": "不出声的邻居"
+  },
+  {
+   "id": "stamp",
+   "file": "stamp.wav",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "A stamp.",
+   "zh": "盖章"
+  },
+  {
+   "id": "turn",
+   "file": "turn.wav",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "The rooms turn by one.",
+   "zh": "房间转"
+  },
+  {
+   "id": "dark",
+   "file": "dark.wav",
+   "seconds": 0.9,
+   "often": "sometimes",
+   "what": "A floor goes dark.",
+   "zh": "灯灭"
+  },
+  {
+   "id": "fake",
+   "file": "fake.wav",
+   "seconds": 0.7,
+   "often": "sometimes",
+   "what": "A wall of boards falls over.",
+   "zh": "假墙倒"
+  },
+  {
+   "id": "stolen",
+   "file": "stolen.wav",
+   "seconds": 1.3,
+   "often": "rare",
+   "what": "The door is stolen.",
+   "zh": "门被偷"
+  },
+  {
+   "id": "trip",
+   "file": "trip.wav",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "The thief trips.",
+   "zh": "贼绊倒"
+  },
+  {
+   "id": "back",
+   "file": "back.wav",
+   "seconds": 1.3,
+   "often": "rare",
+   "what": "The door is hers again.",
+   "zh": "门抢回来"
+  },
+  {
+   "id": "won",
+   "file": "won.wav",
+   "seconds": 2.8,
+   "often": "sometimes",
+   "what": "The stretch is done.",
+   "zh": "过一段"
+  },
+  {
+   "id": "lost",
+   "file": "lost.wav",
+   "seconds": 1.9,
+   "often": "rare",
+   "what": "Not this time.",
+   "zh": "没成"
+  },
+  {
+   "id": "nope",
+   "file": "nope.wav",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "No door goes there.",
+   "zh": "不能放"
+  },
+  {
+   "id": "buy",
+   "file": "buy.wav",
+   "seconds": 1,
+   "often": "sometimes",
+   "what": "A new fitting.",
+   "zh": "装上"
+  },
+  {
+   "id": "tap",
+   "file": "tap.wav",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A paper button.",
+   "zh": "按钮"
+  },
+  {
+   "id": "move",
+   "file": "move.wav",
+   "seconds": 0.05,
+   "often": "often",
+   "what": "Choice moves.",
+   "zh": "移动"
+  }
+ ]
+}

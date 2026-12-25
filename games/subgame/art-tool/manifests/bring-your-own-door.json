@@ -1,0 +1,2020 @@
+{
+ "style": "Collage of cut paper: wallpaper with bold household patterns (fish, clocks, checks, leaves), furniture and people cut with scissors, each piece with a thin cream edge and a small soft shadow, fibres of the paper visible. Warm dusty rose, sage, cream and brown; collectors only in greys; the door is the only pure bright yellow thing. Simple round heads, dot eyes. No text, no numbers, no logo, no border.",
+ "items": [
+  {
+   "name": "room0-0",
+   "transparent": false,
+   "file": "assets/room0-0.png",
+   "size": [
+    784,
+    460
+   ],
+   "prompt": "The wall of a room in an old block of flats, warm rose and cream: wallpaper pattern 0 of six, skirting board below, nothing else. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room0-1",
+   "transparent": false,
+   "file": "assets/room0-1.png",
+   "size": [
+    784,
+    460
+   ],
+   "prompt": "The wall of a room in an old block of flats, warm rose and cream: wallpaper pattern 1 of six, skirting board below, nothing else. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room0-2",
+   "transparent": false,
+   "file": "assets/room0-2.png",
+   "size": [
+    784,
+    460
+   ],
+   "prompt": "The wall of a room in an old block of flats, warm rose and cream: wallpaper pattern 2 of six, skirting board below, nothing else. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room0-3",
+   "transparent": false,
+   "file": "assets/room0-3.png",
+   "size": [
+    784,
+    460
+   ],
+   "prompt": "The wall of a room in an old block of flats, warm rose and cream: wallpaper pattern 3 of six, skirting board below, nothing else. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room0-4",
+   "transparent": false,
+   "file": "assets/room0-4.png",
+   "size": [
+    784,
+    460
+   ],
+   "prompt": "The wall of a room in an old block of flats, warm rose and cream: wallpaper pattern 4 of six, skirting board below, nothing else. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room0-5",
+   "transparent": false,
+   "file": "assets/room0-5.png",
+   "size": [
+    784,
+    460
+   ],
+   "prompt": "The wall of a room in an old block of flats, warm rose and cream: wallpaper pattern 5 of six, skirting board below, nothing else. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room1-0",
+   "transparent": false,
+   "file": "assets/room1-0.png",
+   "size": [
+    784,
+    460
+   ],
+   "prompt": "The wall of a room in a bath inn, sea green and pale grey: wallpaper pattern 0 of six, skirting board below, nothing else. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room1-1",
+   "transparent": false,
+   "file": "assets/room1-1.png",
+   "size": [
+    784,
+    460
+   ],
+   "prompt": "The wall of a room in a bath inn, sea green and pale grey: wallpaper pattern 1 of six, skirting board below, nothing else. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room1-2",
+   "transparent": false,
+   "file": "assets/room1-2.png",
+   "size": [
+    784,
+    460
+   ],
+   "prompt": "The wall of a room in a bath inn, sea green and pale grey: wallpaper pattern 2 of six, skirting board below, nothing else. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room1-3",
+   "transparent": false,
+   "file": "assets/room1-3.png",
+   "size": [
+    784,
+    460
+   ],
+   "prompt": "The wall of a room in a bath inn, sea green and pale grey: wallpaper pattern 3 of six, skirting board below, nothing else. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room1-4",
+   "transparent": false,
+   "file": "assets/room1-4.png",
+   "size": [
+    784,
+    460
+   ],
+   "prompt": "The wall of a room in a bath inn, sea green and pale grey: wallpaper pattern 4 of six, skirting board below, nothing else. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room1-5",
+   "transparent": false,
+   "file": "assets/room1-5.png",
+   "size": [
+    784,
+    460
+   ],
+   "prompt": "The wall of a room in a bath inn, sea green and pale grey: wallpaper pattern 5 of six, skirting board below, nothing else. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room2-0",
+   "transparent": false,
+   "file": "assets/room2-0.png",
+   "size": [
+    784,
+    460
+   ],
+   "prompt": "The wall of a room in a department store, pink and lilac: wallpaper pattern 0 of six, skirting board below, nothing else. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room2-1",
+   "transparent": false,
+   "file": "assets/room2-1.png",
+   "size": [
+    784,
+    460
+   ],
+   "prompt": "The wall of a room in a department store, pink and lilac: wallpaper pattern 1 of six, skirting board below, nothing else. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room2-2",
+   "transparent": false,
+   "file": "assets/room2-2.png",
+   "size": [
+    784,
+    460
+   ],
+   "prompt": "The wall of a room in a department store, pink and lilac: wallpaper pattern 2 of six, skirting board below, nothing else. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room2-3",
+   "transparent": false,
+   "file": "assets/room2-3.png",
+   "size": [
+    784,
+    460
+   ],
+   "prompt": "The wall of a room in a department store, pink and lilac: wallpaper pattern 3 of six, skirting board below, nothing else. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room2-4",
+   "transparent": false,
+   "file": "assets/room2-4.png",
+   "size": [
+    784,
+    460
+   ],
+   "prompt": "The wall of a room in a department store, pink and lilac: wallpaper pattern 4 of six, skirting board below, nothing else. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room2-5",
+   "transparent": false,
+   "file": "assets/room2-5.png",
+   "size": [
+    784,
+    460
+   ],
+   "prompt": "The wall of a room in a department store, pink and lilac: wallpaper pattern 5 of six, skirting board below, nothing else. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room3-0",
+   "transparent": false,
+   "file": "assets/room3-0.png",
+   "size": [
+    784,
+    460
+   ],
+   "prompt": "The wall of a room in a clock tower, slate violet: wallpaper pattern 0 of six, skirting board below, nothing else. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room3-1",
+   "transparent": false,
+   "file": "assets/room3-1.png",
+   "size": [
+    784,
+    460
+   ],
+   "prompt": "The wall of a room in a clock tower, slate violet: wallpaper pattern 1 of six, skirting board below, nothing else. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room3-2",
+   "transparent": false,
+   "file": "assets/room3-2.png",
+   "size": [
+    784,
+    460
+   ],
+   "prompt": "The wall of a room in a clock tower, slate violet: wallpaper pattern 2 of six, skirting board below, nothing else. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room3-3",
+   "transparent": false,
+   "file": "assets/room3-3.png",
+   "size": [
+    784,
+    460
+   ],
+   "prompt": "The wall of a room in a clock tower, slate violet: wallpaper pattern 3 of six, skirting board below, nothing else. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room3-4",
+   "transparent": false,
+   "file": "assets/room3-4.png",
+   "size": [
+    784,
+    460
+   ],
+   "prompt": "The wall of a room in a clock tower, slate violet: wallpaper pattern 4 of six, skirting board below, nothing else. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room3-5",
+   "transparent": false,
+   "file": "assets/room3-5.png",
+   "size": [
+    784,
+    460
+   ],
+   "prompt": "The wall of a room in a clock tower, slate violet: wallpaper pattern 5 of six, skirting board below, nothing else. Only this object, no people, no scenery."
+  },
+  {
+   "name": "slab0",
+   "file": "assets/slab0.png",
+   "size": [
+    784,
+    48
+   ],
+   "prompt": "A floor beam seen from the side, an old block of flats, warm rose and cream. Only this object, no people, no scenery."
+  },
+  {
+   "name": "wall0",
+   "file": "assets/wall0.png",
+   "size": [
+    36,
+    464
+   ],
+   "prompt": "A plain thin wall in section, an old block of flats, warm rose and cream. Only this object, no people, no scenery."
+  },
+  {
+   "name": "slab1",
+   "file": "assets/slab1.png",
+   "size": [
+    784,
+    48
+   ],
+   "prompt": "A floor beam seen from the side, a bath inn, sea green and pale grey. Only this object, no people, no scenery."
+  },
+  {
+   "name": "wall1",
+   "file": "assets/wall1.png",
+   "size": [
+    36,
+    464
+   ],
+   "prompt": "A plain thin wall in section, a bath inn, sea green and pale grey. Only this object, no people, no scenery."
+  },
+  {
+   "name": "slab2",
+   "file": "assets/slab2.png",
+   "size": [
+    784,
+    48
+   ],
+   "prompt": "A floor beam seen from the side, a department store, pink and lilac. Only this object, no people, no scenery."
+  },
+  {
+   "name": "wall2",
+   "file": "assets/wall2.png",
+   "size": [
+    36,
+    464
+   ],
+   "prompt": "A plain thin wall in section, a department store, pink and lilac. Only this object, no people, no scenery."
+  },
+  {
+   "name": "slab3",
+   "file": "assets/slab3.png",
+   "size": [
+    784,
+    48
+   ],
+   "prompt": "A floor beam seen from the side, a clock tower, slate violet. Only this object, no people, no scenery."
+  },
+  {
+   "name": "wall3",
+   "file": "assets/wall3.png",
+   "size": [
+    36,
+    464
+   ],
+   "prompt": "A plain thin wall in section, a clock tower, slate violet. Only this object, no people, no scenery."
+  },
+  {
+   "name": "slabx",
+   "file": "assets/slabx.png",
+   "size": [
+    784,
+    48
+   ],
+   "prompt": "A floor beam with thick slanting dark lines: nothing goes through here. Only this object, no people, no scenery."
+  },
+  {
+   "name": "wallx",
+   "file": "assets/wallx.png",
+   "size": [
+    48,
+    464
+   ],
+   "prompt": "A wall in section with thick slanting dark lines: load-bearing. Only this object, no people, no scenery."
+  },
+  {
+   "name": "wallm",
+   "file": "assets/wallm.png",
+   "size": [
+    48,
+    464
+   ],
+   "prompt": "A tall narrow mirror in a gold frame, seen from the side. Only this object, no people, no scenery."
+  },
+  {
+   "name": "wallf",
+   "file": "assets/wallf.png",
+   "size": [
+    40,
+    464
+   ],
+   "prompt": "A thin wall of nailed boards. Only this object, no people, no scenery."
+  },
+  {
+   "name": "wallb",
+   "file": "assets/wallb.png",
+   "size": [
+    64,
+    464
+   ],
+   "prompt": "A thick wall of fresh red bricks. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bulge",
+   "file": "assets/bulge.png",
+   "size": [
+    80,
+    192
+   ],
+   "prompt": "The shape of a person bulging out of a wall. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sky",
+   "transparent": false,
+   "file": "assets/sky.png",
+   "size": [
+    640,
+    720
+   ],
+   "prompt": "A pale evening sky, light blue above, peach below. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "town",
+   "file": "assets/town.png",
+   "size": [
+    1280,
+    600
+   ],
+   "prompt": "A row of quiet house fronts in pale browns. Only this object, no people, no scenery."
+  },
+  {
+   "name": "roof",
+   "file": "assets/roof.png",
+   "size": [
+    784,
+    180
+   ],
+   "prompt": "A piece of red tiled roof. Only this object, no people, no scenery."
+  },
+  {
+   "name": "ground",
+   "file": "assets/ground.png",
+   "size": [
+    1280,
+    320
+   ],
+   "prompt": "A strip of pavement. Only this object, no people, no scenery."
+  },
+  {
+   "name": "climb0",
+   "file": "assets/climb0.png",
+   "size": [
+    224,
+    208
+   ],
+   "prompt": "Something one can climb on: a pale green kitchen cupboard, flat top. Only this object, no people, no scenery."
+  },
+  {
+   "name": "climb1",
+   "file": "assets/climb1.png",
+   "size": [
+    224,
+    208
+   ],
+   "prompt": "Something one can climb on: a chest of drawers, flat top. Only this object, no people, no scenery."
+  },
+  {
+   "name": "climb2",
+   "file": "assets/climb2.png",
+   "size": [
+    224,
+    208
+   ],
+   "prompt": "Something one can climb on: a pink shop counter with goods, flat top. Only this object, no people, no scenery."
+  },
+  {
+   "name": "climb3",
+   "file": "assets/climb3.png",
+   "size": [
+    224,
+    208
+   ],
+   "prompt": "Something one can climb on: a violet cabinet with a clock face, flat top. Only this object, no people, no scenery."
+  },
+  {
+   "name": "horse",
+   "file": "assets/horse.png",
+   "size": [
+    260,
+    192
+   ],
+   "prompt": "A white merry-go-round horse on a small platform. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cog",
+   "file": "assets/cog.png",
+   "size": [
+    260,
+    120
+   ],
+   "prompt": "A platform carried by two gears. Only this object, no people, no scenery."
+  },
+  {
+   "name": "d-window",
+   "file": "assets/d-window.png",
+   "size": [
+    180,
+    200
+   ],
+   "prompt": "Furniture: a window with red curtains. Only this object, no people, no scenery."
+  },
+  {
+   "name": "d-frame",
+   "file": "assets/d-frame.png",
+   "size": [
+    140,
+    160
+   ],
+   "prompt": "Furniture: a framed portrait. Only this object, no people, no scenery."
+  },
+  {
+   "name": "d-stove",
+   "file": "assets/d-stove.png",
+   "size": [
+    192,
+    184
+   ],
+   "prompt": "Furniture: a kitchen stove with a pan. Only this object, no people, no scenery."
+  },
+  {
+   "name": "d-sofa",
+   "file": "assets/d-sofa.png",
+   "size": [
+    260,
+    148
+   ],
+   "prompt": "Furniture: a grey blue sofa. Only this object, no people, no scenery."
+  },
+  {
+   "name": "d-plant",
+   "file": "assets/d-plant.png",
+   "size": [
+    224,
+    232
+   ],
+   "prompt": "Furniture: a potted plant. Only this object, no people, no scenery."
+  },
+  {
+   "name": "d-bed",
+   "file": "assets/d-bed.png",
+   "size": [
+    280,
+    140
+   ],
+   "prompt": "Furniture: a bed with a violet blanket. Only this object, no people, no scenery."
+  },
+  {
+   "name": "d-piano",
+   "file": "assets/d-piano.png",
+   "size": [
+    248,
+    200
+   ],
+   "prompt": "Furniture: an upright piano. Only this object, no people, no scenery."
+  },
+  {
+   "name": "d-lampshade",
+   "file": "assets/d-lampshade.png",
+   "size": [
+    120,
+    220
+   ],
+   "prompt": "Furniture: a hanging lamp. Only this object, no people, no scenery."
+  },
+  {
+   "name": "d-shelf",
+   "file": "assets/d-shelf.png",
+   "size": [
+    220,
+    168
+   ],
+   "prompt": "Furniture: two bookshelves. Only this object, no people, no scenery."
+  },
+  {
+   "name": "d-bath",
+   "file": "assets/d-bath.png",
+   "size": [
+    260,
+    160
+   ],
+   "prompt": "Furniture: a bath tub with foam. Only this object, no people, no scenery."
+  },
+  {
+   "name": "d-clock",
+   "file": "assets/d-clock.png",
+   "size": [
+    120,
+    240
+   ],
+   "prompt": "Furniture: a grandfather clock. Only this object, no people, no scenery."
+  },
+  {
+   "name": "d-rack",
+   "file": "assets/d-rack.png",
+   "size": [
+    200,
+    220
+   ],
+   "prompt": "Furniture: clothes on a rail. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hatch",
+   "file": "assets/hatch.png",
+   "size": [
+    120,
+    132
+   ],
+   "prompt": "A grey metal flap with a slot. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hatch-o",
+   "file": "assets/hatch-o.png",
+   "size": [
+    120,
+    132
+   ],
+   "prompt": "The same grey flap open, dark inside. Only this object, no people, no scenery."
+  },
+  {
+   "name": "taps",
+   "file": "assets/taps.png",
+   "size": [
+    180,
+    168
+   ],
+   "prompt": "A bent water pipe with a tap. Only this object, no people, no scenery."
+  },
+  {
+   "name": "icebox",
+   "file": "assets/icebox.png",
+   "size": [
+    200,
+    300
+   ],
+   "prompt": "A tall ice box with icicles. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hot",
+   "file": "assets/hot.png",
+   "size": [
+    180,
+    464
+   ],
+   "prompt": "A boiler pipe with a glowing red drum. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cool",
+   "file": "assets/cool.png",
+   "size": [
+    180,
+    464
+   ],
+   "prompt": "The same boiler pipe, cold and blue. Only this object, no people, no scenery."
+  },
+  {
+   "name": "vent",
+   "file": "assets/vent.png",
+   "size": [
+    160,
+    52
+   ],
+   "prompt": "A floor grille. Only this object, no people, no scenery."
+  },
+  {
+   "name": "gust",
+   "file": "assets/gust.png",
+   "size": [
+    260,
+    300
+   ],
+   "prompt": "An open window, the curtain blown aside. Only this object, no people, no scenery."
+  },
+  {
+   "name": "ball",
+   "file": "assets/ball.png",
+   "size": [
+    52,
+    52
+   ],
+   "prompt": "A red ball. Only this object, no people, no scenery."
+  },
+  {
+   "name": "star",
+   "file": "assets/star.png",
+   "size": [
+    52,
+    52
+   ],
+   "prompt": "A small white star. Only this object, no people, no scenery."
+  },
+  {
+   "name": "puff",
+   "file": "assets/puff.png",
+   "size": [
+    120,
+    80
+   ],
+   "prompt": "A small cloud of dust. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-bell",
+   "file": "assets/g-bell.png",
+   "size": [
+    152,
+    168
+   ],
+   "prompt": "A brass bell. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-valve",
+   "file": "assets/g-valve.png",
+   "size": [
+    152,
+    168
+   ],
+   "prompt": "A teal valve wheel. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-tub",
+   "file": "assets/g-tub.png",
+   "size": [
+    152,
+    168
+   ],
+   "prompt": "A wooden tub with a drop of water. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-key",
+   "file": "assets/g-key.png",
+   "size": [
+    152,
+    168
+   ],
+   "prompt": "A large brass key. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-lamp",
+   "file": "assets/g-lamp.png",
+   "size": [
+    152,
+    168
+   ],
+   "prompt": "A table lamp. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-gear",
+   "file": "assets/g-gear.png",
+   "size": [
+    152,
+    168
+   ],
+   "prompt": "A brass gear. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-chair",
+   "file": "assets/g-chair.png",
+   "size": [
+    152,
+    168
+   ],
+   "prompt": "A wooden chair. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-exit",
+   "file": "assets/g-exit.png",
+   "size": [
+    152,
+    168
+   ],
+   "prompt": "A green sign with an arrow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-arrow",
+   "file": "assets/g-arrow.png",
+   "size": [
+    152,
+    168
+   ],
+   "prompt": "A red triangle pointing down. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-hotvalve",
+   "file": "assets/g-hotvalve.png",
+   "size": [
+    152,
+    168
+   ],
+   "prompt": "A teal valve wheel. Only this object, no people, no scenery."
+  },
+  {
+   "name": "door",
+   "file": "assets/door.png",
+   "size": [
+    144,
+    208
+   ],
+   "prompt": "A bright yellow door with two panels and a brown knob, front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "door-big",
+   "file": "assets/door-big.png",
+   "size": [
+    520,
+    800
+   ],
+   "prompt": "A bright yellow door, tall, one plain panel, front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "door-w",
+   "file": "assets/door-w.png",
+   "size": [
+    180,
+    232
+   ],
+   "prompt": "The yellow door standing open in its frame, light behind. Only this object, no people, no scenery."
+  },
+  {
+   "name": "door-f",
+   "file": "assets/door-f.png",
+   "size": [
+    220,
+    192
+   ],
+   "prompt": "The yellow door as an open hatch in the floor. Only this object, no people, no scenery."
+  },
+  {
+   "name": "girl-stand",
+   "file": "assets/girl-stand.png",
+   "size": [
+    152,
+    184
+   ],
+   "prompt": "A girl with black hair in a bob, red hair band, teal jumper with stripes, blue trousers, standing. Only this object, no people, no scenery."
+  },
+  {
+   "name": "girl-runa",
+   "file": "assets/girl-runa.png",
+   "size": [
+    152,
+    184
+   ],
+   "prompt": "A girl with black hair in a bob, red hair band, teal jumper with stripes, blue trousers, running, legs wide. Only this object, no people, no scenery."
+  },
+  {
+   "name": "girl-runb",
+   "file": "assets/girl-runb.png",
+   "size": [
+    152,
+    184
+   ],
+   "prompt": "A girl with black hair in a bob, red hair band, teal jumper with stripes, blue trousers, running, legs together. Only this object, no people, no scenery."
+  },
+  {
+   "name": "girl-jump",
+   "file": "assets/girl-jump.png",
+   "size": [
+    152,
+    184
+   ],
+   "prompt": "A girl with black hair in a bob, red hair band, teal jumper with stripes, blue trousers, jumping, arms up. Only this object, no people, no scenery."
+  },
+  {
+   "name": "girl-place",
+   "file": "assets/girl-place.png",
+   "size": [
+    152,
+    184
+   ],
+   "prompt": "A girl with black hair in a bob, red hair band, teal jumper with stripes, blue trousers, holding both hands against something. Only this object, no people, no scenery."
+  },
+  {
+   "name": "girl-push",
+   "file": "assets/girl-push.png",
+   "size": [
+    152,
+    184
+   ],
+   "prompt": "A girl with black hair in a bob, red hair band, teal jumper with stripes, blue trousers, pushing forward. Only this object, no people, no scenery."
+  },
+  {
+   "name": "girl-held",
+   "file": "assets/girl-held.png",
+   "size": [
+    152,
+    184
+   ],
+   "prompt": "A girl with black hair in a bob, red hair band, teal jumper with stripes, blue trousers, lifted by the collar, arms up. Only this object, no people, no scenery."
+  },
+  {
+   "name": "girl-stun",
+   "file": "assets/girl-stun.png",
+   "size": [
+    152,
+    184
+   ],
+   "prompt": "A girl with black hair in a bob, red hair band, teal jumper with stripes, blue trousers, sitting on the floor, dizzy. Only this object, no people, no scenery."
+  },
+  {
+   "name": "girl-sit",
+   "file": "assets/girl-sit.png",
+   "size": [
+    152,
+    184
+   ],
+   "prompt": "A girl with black hair in a bob, red hair band, teal jumper with stripes, blue trousers, sitting on the floor, calm. Only this object, no people, no scenery."
+  },
+  {
+   "name": "girl-flat",
+   "file": "assets/girl-flat.png",
+   "size": [
+    152,
+    184
+   ],
+   "prompt": "A girl with black hair in a bob, red hair band, teal jumper with stripes, blue trousers, pressed flat like paper, arms spread. Only this object, no people, no scenery."
+  },
+  {
+   "name": "man-runa",
+   "file": "assets/man-runa.png",
+   "size": [
+    184,
+    200
+   ],
+   "prompt": "A rent collector in a grey suit and bowler hat with a brown case, running, legs wide. Only this object, no people, no scenery."
+  },
+  {
+   "name": "man-runb",
+   "file": "assets/man-runb.png",
+   "size": [
+    184,
+    200
+   ],
+   "prompt": "A rent collector in a grey suit and bowler hat with a brown case, running, legs together. Only this object, no people, no scenery."
+  },
+  {
+   "name": "man-stun",
+   "file": "assets/man-stun.png",
+   "size": [
+    184,
+    200
+   ],
+   "prompt": "A rent collector in a grey suit and bowler hat with a brown case, sitting on the floor, dizzy. Only this object, no people, no scenery."
+  },
+  {
+   "name": "man-flat",
+   "file": "assets/man-flat.png",
+   "size": [
+    184,
+    200
+   ],
+   "prompt": "A rent collector in a grey suit and bowler hat with a brown case, pressed flat like paper, arms spread. Only this object, no people, no scenery."
+  },
+  {
+   "name": "man-push",
+   "file": "assets/man-push.png",
+   "size": [
+    184,
+    200
+   ],
+   "prompt": "A rent collector in a grey suit and bowler hat with a brown case, pushing forward. Only this object, no people, no scenery."
+  },
+  {
+   "name": "fat-runa",
+   "file": "assets/fat-runa.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A stout rent collector in a grey suit with a red tie, running, legs wide. Only this object, no people, no scenery."
+  },
+  {
+   "name": "fat-runb",
+   "file": "assets/fat-runb.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A stout rent collector in a grey suit with a red tie, running, legs together. Only this object, no people, no scenery."
+  },
+  {
+   "name": "fat-stun",
+   "file": "assets/fat-stun.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A stout rent collector in a grey suit with a red tie, sitting on the floor, dizzy. Only this object, no people, no scenery."
+  },
+  {
+   "name": "fat-flat",
+   "file": "assets/fat-flat.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A stout rent collector in a grey suit with a red tie, pressed flat like paper, arms spread. Only this object, no people, no scenery."
+  },
+  {
+   "name": "fat-push",
+   "file": "assets/fat-push.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A stout rent collector in a grey suit with a red tie, pushing forward. Only this object, no people, no scenery."
+  },
+  {
+   "name": "ladder-runa",
+   "file": "assets/ladder-runa.png",
+   "size": [
+    184,
+    200
+   ],
+   "prompt": "A rent collector in grey carrying a ladder, running, legs wide. Only this object, no people, no scenery."
+  },
+  {
+   "name": "ladder-runb",
+   "file": "assets/ladder-runb.png",
+   "size": [
+    184,
+    200
+   ],
+   "prompt": "A rent collector in grey carrying a ladder, running, legs together. Only this object, no people, no scenery."
+  },
+  {
+   "name": "ladder-stun",
+   "file": "assets/ladder-stun.png",
+   "size": [
+    184,
+    200
+   ],
+   "prompt": "A rent collector in grey carrying a ladder, sitting on the floor, dizzy. Only this object, no people, no scenery."
+  },
+  {
+   "name": "ladder-flat",
+   "file": "assets/ladder-flat.png",
+   "size": [
+    184,
+    200
+   ],
+   "prompt": "A rent collector in grey carrying a ladder, pressed flat like paper, arms spread. Only this object, no people, no scenery."
+  },
+  {
+   "name": "ladder-push",
+   "file": "assets/ladder-push.png",
+   "size": [
+    184,
+    200
+   ],
+   "prompt": "A rent collector in grey carrying a ladder, pushing forward. Only this object, no people, no scenery."
+  },
+  {
+   "name": "whistle-runa",
+   "file": "assets/whistle-runa.png",
+   "size": [
+    184,
+    200
+   ],
+   "prompt": "A rent collector in a grey cap with a brass whistle, running, legs wide. Only this object, no people, no scenery."
+  },
+  {
+   "name": "whistle-runb",
+   "file": "assets/whistle-runb.png",
+   "size": [
+    184,
+    200
+   ],
+   "prompt": "A rent collector in a grey cap with a brass whistle, running, legs together. Only this object, no people, no scenery."
+  },
+  {
+   "name": "whistle-stun",
+   "file": "assets/whistle-stun.png",
+   "size": [
+    184,
+    200
+   ],
+   "prompt": "A rent collector in a grey cap with a brass whistle, sitting on the floor, dizzy. Only this object, no people, no scenery."
+  },
+  {
+   "name": "whistle-flat",
+   "file": "assets/whistle-flat.png",
+   "size": [
+    184,
+    200
+   ],
+   "prompt": "A rent collector in a grey cap with a brass whistle, pressed flat like paper, arms spread. Only this object, no people, no scenery."
+  },
+  {
+   "name": "whistle-push",
+   "file": "assets/whistle-push.png",
+   "size": [
+    184,
+    200
+   ],
+   "prompt": "A rent collector in a grey cap with a brass whistle, pushing forward. Only this object, no people, no scenery."
+  },
+  {
+   "name": "small-runa",
+   "file": "assets/small-runa.png",
+   "size": [
+    184,
+    200
+   ],
+   "prompt": "A small quick rent collector in grey, running, legs wide. Only this object, no people, no scenery."
+  },
+  {
+   "name": "small-runb",
+   "file": "assets/small-runb.png",
+   "size": [
+    184,
+    200
+   ],
+   "prompt": "A small quick rent collector in grey, running, legs together. Only this object, no people, no scenery."
+  },
+  {
+   "name": "small-stun",
+   "file": "assets/small-stun.png",
+   "size": [
+    184,
+    200
+   ],
+   "prompt": "A small quick rent collector in grey, sitting on the floor, dizzy. Only this object, no people, no scenery."
+  },
+  {
+   "name": "small-flat",
+   "file": "assets/small-flat.png",
+   "size": [
+    184,
+    200
+   ],
+   "prompt": "A small quick rent collector in grey, pressed flat like paper, arms spread. Only this object, no people, no scenery."
+  },
+  {
+   "name": "small-push",
+   "file": "assets/small-push.png",
+   "size": [
+    184,
+    200
+   ],
+   "prompt": "A small quick rent collector in grey, pushing forward. Only this object, no people, no scenery."
+  },
+  {
+   "name": "mason-runa",
+   "file": "assets/mason-runa.png",
+   "size": [
+    184,
+    200
+   ],
+   "prompt": "A bricklayer in pale work clothes with a trowel, running, legs wide. Only this object, no people, no scenery."
+  },
+  {
+   "name": "mason-runb",
+   "file": "assets/mason-runb.png",
+   "size": [
+    184,
+    200
+   ],
+   "prompt": "A bricklayer in pale work clothes with a trowel, running, legs together. Only this object, no people, no scenery."
+  },
+  {
+   "name": "mason-stun",
+   "file": "assets/mason-stun.png",
+   "size": [
+    184,
+    200
+   ],
+   "prompt": "A bricklayer in pale work clothes with a trowel, sitting on the floor, dizzy. Only this object, no people, no scenery."
+  },
+  {
+   "name": "mason-flat",
+   "file": "assets/mason-flat.png",
+   "size": [
+    184,
+    200
+   ],
+   "prompt": "A bricklayer in pale work clothes with a trowel, pressed flat like paper, arms spread. Only this object, no people, no scenery."
+  },
+  {
+   "name": "mason-push",
+   "file": "assets/mason-push.png",
+   "size": [
+    184,
+    200
+   ],
+   "prompt": "A bricklayer in pale work clothes with a trowel, pushing forward. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lord-runa",
+   "file": "assets/lord-runa.png",
+   "size": [
+    184,
+    232
+   ],
+   "prompt": "The owner of the house: tall, black top hat, dark coat, white moustache, running, legs wide. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lord-runb",
+   "file": "assets/lord-runb.png",
+   "size": [
+    184,
+    232
+   ],
+   "prompt": "The owner of the house: tall, black top hat, dark coat, white moustache, running, legs together. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lord-stun",
+   "file": "assets/lord-stun.png",
+   "size": [
+    184,
+    232
+   ],
+   "prompt": "The owner of the house: tall, black top hat, dark coat, white moustache, sitting on the floor, dizzy. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lord-flat",
+   "file": "assets/lord-flat.png",
+   "size": [
+    184,
+    232
+   ],
+   "prompt": "The owner of the house: tall, black top hat, dark coat, white moustache, pressed flat like paper, arms spread. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lord-push",
+   "file": "assets/lord-push.png",
+   "size": [
+    184,
+    232
+   ],
+   "prompt": "The owner of the house: tall, black top hat, dark coat, white moustache, pushing forward. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lord-sit",
+   "file": "assets/lord-sit.png",
+   "size": [
+    184,
+    232
+   ],
+   "prompt": "The owner of the house: tall, black top hat, dark coat, white moustache, sitting on the floor, calm. Only this object, no people, no scenery."
+  },
+  {
+   "name": "doll",
+   "file": "assets/doll.png",
+   "size": [
+    160,
+    200
+   ],
+   "prompt": "A shop dummy in a rose dress, hands raised. Only this object, no people, no scenery."
+  },
+  {
+   "name": "doll-go",
+   "file": "assets/doll-go.png",
+   "size": [
+    160,
+    200
+   ],
+   "prompt": "The shop dummy walking, arms out. Only this object, no people, no scenery."
+  },
+  {
+   "name": "doll-out",
+   "file": "assets/doll-out.png",
+   "size": [
+    160,
+    200
+   ],
+   "prompt": "The shop dummy sitting on the floor. Only this object, no people, no scenery."
+  },
+  {
+   "name": "guard",
+   "file": "assets/guard.png",
+   "size": [
+    176,
+    200
+   ],
+   "prompt": "A shop guard in blue uniform. Only this object, no people, no scenery."
+  },
+  {
+   "name": "guard-throw",
+   "file": "assets/guard-throw.png",
+   "size": [
+    176,
+    200
+   ],
+   "prompt": "The shop guard throwing. Only this object, no people, no scenery."
+  },
+  {
+   "name": "guard-out",
+   "file": "assets/guard-out.png",
+   "size": [
+    176,
+    200
+   ],
+   "prompt": "The shop guard sitting, dizzy. Only this object, no people, no scenery."
+  },
+  {
+   "name": "old",
+   "file": "assets/old.png",
+   "size": [
+    160,
+    176
+   ],
+   "prompt": "An old man with a white beard, standing. Only this object, no people, no scenery."
+  },
+  {
+   "name": "old-walk",
+   "file": "assets/old-walk.png",
+   "size": [
+    160,
+    176
+   ],
+   "prompt": "The old man walking slowly. Only this object, no people, no scenery."
+  },
+  {
+   "name": "old-sit",
+   "file": "assets/old-sit.png",
+   "size": [
+    160,
+    176
+   ],
+   "prompt": "The old man sitting, content. Only this object, no people, no scenery."
+  },
+  {
+   "name": "thief-runa",
+   "file": "assets/thief-runa.png",
+   "size": [
+    232,
+    232
+   ],
+   "prompt": "A thief with a mask and a violet cap carrying the yellow door, running, legs wide. Only this object, no people, no scenery."
+  },
+  {
+   "name": "thief-runb",
+   "file": "assets/thief-runb.png",
+   "size": [
+    232,
+    232
+   ],
+   "prompt": "A thief with a mask and a violet cap carrying the yellow door, running, legs together. Only this object, no people, no scenery."
+  },
+  {
+   "name": "thief-stun",
+   "file": "assets/thief-stun.png",
+   "size": [
+    232,
+    232
+   ],
+   "prompt": "A thief with a mask and a violet cap carrying the yellow door, sitting on the floor, dizzy. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cat",
+   "file": "assets/cat.png",
+   "size": [
+    160,
+    144
+   ],
+   "prompt": "A ginger cat sitting. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cat-run",
+   "file": "assets/cat-run.png",
+   "size": [
+    160,
+    144
+   ],
+   "prompt": "A ginger cat running. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-cat",
+   "file": "assets/g-cat.png",
+   "size": [
+    160,
+    144
+   ],
+   "prompt": "The ginger cat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n0",
+   "file": "assets/n0.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 1 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n1",
+   "file": "assets/n1.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 2 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n2",
+   "file": "assets/n2.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 3 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n3",
+   "file": "assets/n3.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 4 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n4",
+   "file": "assets/n4.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 5 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n5",
+   "file": "assets/n5.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 6 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n6",
+   "file": "assets/n6.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 7 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n7",
+   "file": "assets/n7.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 8 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n8",
+   "file": "assets/n8.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 9 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n9",
+   "file": "assets/n9.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 10 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n10",
+   "file": "assets/n10.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 11 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n11",
+   "file": "assets/n11.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 12 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n12",
+   "file": "assets/n12.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 13 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n13",
+   "file": "assets/n13.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 14 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n14",
+   "file": "assets/n14.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 15 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n15",
+   "file": "assets/n15.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 16 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n16",
+   "file": "assets/n16.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 17 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n17",
+   "file": "assets/n17.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 18 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n18",
+   "file": "assets/n18.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 19 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n19",
+   "file": "assets/n19.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 20 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n20",
+   "file": "assets/n20.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 21 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n21",
+   "file": "assets/n21.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 22 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n22",
+   "file": "assets/n22.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 23 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n23",
+   "file": "assets/n23.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 24 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n24",
+   "file": "assets/n24.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 25 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n25",
+   "file": "assets/n25.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 26 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n26",
+   "file": "assets/n26.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 27 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n27",
+   "file": "assets/n27.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 28 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n28",
+   "file": "assets/n28.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 29 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n29",
+   "file": "assets/n29.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 30 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n30",
+   "file": "assets/n30.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 31 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n31",
+   "file": "assets/n31.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 32 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n32",
+   "file": "assets/n32.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 33 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n33",
+   "file": "assets/n33.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 34 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n34",
+   "file": "assets/n34.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 35 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n35",
+   "file": "assets/n35.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 36 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n36",
+   "file": "assets/n36.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 37 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n37",
+   "file": "assets/n37.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 38 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n38",
+   "file": "assets/n38.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 39 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n39",
+   "file": "assets/n39.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 40 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n40",
+   "file": "assets/n40.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 41 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n41",
+   "file": "assets/n41.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 42 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n42",
+   "file": "assets/n42.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 43 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n43",
+   "file": "assets/n43.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 44 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n44",
+   "file": "assets/n44.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 45 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n45",
+   "file": "assets/n45.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 46 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n46",
+   "file": "assets/n46.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 47 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n47",
+   "file": "assets/n47.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 48 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n48",
+   "file": "assets/n48.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 49 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n49",
+   "file": "assets/n49.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 50 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n50",
+   "file": "assets/n50.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 51 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n51",
+   "file": "assets/n51.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 52 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n52",
+   "file": "assets/n52.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 53 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n53",
+   "file": "assets/n53.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 54 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n54",
+   "file": "assets/n54.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 55 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "n55",
+   "file": "assets/n55.png",
+   "size": [
+    144,
+    184
+   ],
+   "prompt": "Neighbour 56 of 56 of a big house, friendly, each different in hair, hat and clothes, standing or waving. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-pulley",
+   "file": "assets/t-pulley.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A door fitting: a pulley with a rope. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-pad",
+   "file": "assets/t-pad.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A door fitting: two soft cushions. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-spring",
+   "file": "assets/t-spring.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A door fitting: a steel spring. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-handle",
+   "file": "assets/t-handle.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A door fitting: a long door handle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-oil",
+   "file": "assets/t-oil.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A door fitting: a teal oil can. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-flap",
+   "file": "assets/t-flap.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A door fitting: a cat flap with the cat looking out. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-tin",
+   "file": "assets/t-tin.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A door fitting: a riveted tin plate. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-bolt",
+   "file": "assets/t-bolt.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A door fitting: a sliding bolt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-bell",
+   "file": "assets/t-bell.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A door fitting: a ringing door bell. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t-double",
+   "file": "assets/t-double.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A door fitting: a double door. Only this object, no people, no scenery."
+  },
+  {
+   "name": "ear",
+   "file": "assets/ear.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "An ear. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hinge",
+   "file": "assets/hinge.png",
+   "size": [
+    68,
+    60
+   ],
+   "prompt": "A brass hinge. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    88,
+    100
+   ],
+   "prompt": "A padlock. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stamp0",
+   "file": "assets/stamp0.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "An empty square for a stamp. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stamp1",
+   "file": "assets/stamp1.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "A stamp with a small person. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stamp2",
+   "file": "assets/stamp2.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "A stamp with a clock. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stamp3",
+   "file": "assets/stamp3.png",
+   "size": [
+    100,
+    100
+   ],
+   "prompt": "A stamp with a closed door. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    152,
+    180
+   ],
+   "prompt": "A paper hand pointing. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cover",
+   "transparent": false,
+   "file": "cover.png",
+   "size": [
+    1200,
+    900
+   ],
+   "prompt": "Two rooms in section with a thin wall between them, fish wallpaper left, checked wallpaper right. A girl in a teal striped jumper runs to the right with a bright yellow door on her back, a ginger cat on top of it; on the other side of the wall a collector in grey is pressed flat like paper and his shape bulges through, a stout colleague comes running behind him"
+  }
+ ]
+}
