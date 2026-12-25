@@ -7,11 +7,8 @@ export type Level = 0 | 1 | 2;
 /** Every computer rider in a race is this strong: there is nothing to choose. The lower ones stay for the checks. */
 export const STRENGTH: Level = 2;
 /** How much of the possible speed they dare in bends, how wide they miss the good line, how strongly they use slides. */
-const SKILL: { pace: number; gas: number; stray: number; slide: number; wait: number }[] = [
-  { pace: 0.8, gas: 0.86, stray: 1.5, slide: 0, wait: 0.35 },
-  { pace: 0.9, gas: 0.95, stray: 0.8, slide: 0.45, wait: 0.18 },
-  { pace: 0.985, gas: 1, stray: 0.3, slide: 1, wait: 0.06 },
-];
+export interface Skill { pace: number; gas: number; stray: number; slide: number; wait: number }
+export const SKILL: Skill[] = [];
 const clamp = (v: number, a: number, b: number): number => Math.max(a, Math.min(b, v));
 
 export class Rival {

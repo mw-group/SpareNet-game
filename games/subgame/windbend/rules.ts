@@ -37,12 +37,8 @@ export interface Bike {
   /** How quickly a slide builds up its burst. */
   flair: number;
 }
-export const BIKES: Record<BikeId, Bike> = {
-  swift: { id: 'swift', top: 58.5, push: 17.5, hold: 1.05, tilt: 215, weight: 0.8, flair: 1 },
-  heron: { id: 'heron', top: 60, push: 16, hold: 1, tilt: 185, weight: 1, flair: 1 },
-  boar: { id: 'boar', top: 62.5, push: 14, hold: 0.95, tilt: 150, weight: 1.35, flair: 0.9 },
-  marten: { id: 'marten', top: 59, push: 15.5, hold: 0.97, tilt: 195, weight: 0.95, flair: 1.35 },
-};
+/** Filled by tracks.ts with what the platform keeps (content/numbers.ts). */
+export const BIKES = {} as Record<BikeId, Bike>;
 
 export type News =
   | { what: 'jump' | 'slide' | 'grip' | 'off' | 'back' | 'crash' | 'up' | 'stunt' | 'draft' | 'lap' | 'done' | 'stall'; rider: number }

@@ -1,8 +1,7 @@
 // How hard is a race for a person? A stand-in with plain keys (left, nothing, right), slow eyes and shaky aim rides
 // against the riders of the computer, with the riding aid. No picture:
 //   node --experimental-strip-types check-people.mjs
-import { registerHooks } from 'node:module';
-registerHooks({ resolve: (name, ctx, next) => next(/^\.\/[a-z]+$/.test(name) ? name + '.ts' : name, ctx) });
+import './check-content.mjs';
 const { Race } = await import('./rules.ts');
 const { Rival } = await import('./rival.ts');
 const { markAt, numberAt } = await import('./track.ts');

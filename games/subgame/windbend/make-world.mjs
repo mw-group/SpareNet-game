@@ -1,8 +1,7 @@
-// Writes blender/world.json: the marks of all tracks, for blender/world.py. Run it after every change of tracks.ts:
+// Writes blender/world.json: the marks of all tracks, for blender/world.py. Run it after every change of content/tracks.ts:
 //   node --experimental-strip-types make-world.mjs
 import { writeFileSync } from 'node:fs';
-import { registerHooks } from 'node:module';
-registerHooks({ resolve: (name, ctx, next) => next(/^\.\/[a-z]+$/.test(name) ? name + '.ts' : name, ctx) });
+import './check-content.mjs';
 const { ORDER, track } = await import('./tracks.ts');
 const { VERGE } = await import('./rules.ts');
 const r = (v) => Math.round(v * 1000) / 1000;

@@ -1,7 +1,6 @@
 // Whole races without pictures: node --experimental-strip-types check-races.mjs [track ...]
 // Rides six computer riders of three strengths on every track and says how long the rounds take, who wins and what goes wrong.
-import { registerHooks } from 'node:module';
-registerHooks({ resolve: (name, ctx, next) => next(/^\.\/[a-z]+$/.test(name) ? name + '.ts' : name, ctx) });
+import './check-content.mjs';
 const { ORDER, track } = await import('./tracks.ts');
 const { Race, TICK } = await import('./rules.ts');
 const { Rival } = await import('./rival.ts');

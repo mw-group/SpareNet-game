@@ -1,6 +1,6 @@
 # Windbend: how pictures, models and sounds are made
 
-- **Roads and land**: `tracks.ts` holds six plans, `track.ts` turns them into a line of marks. `node make-world.mjs` writes
+- **Roads and land**: `content/tracks.ts` holds six plans (kept by the platform, not in the built game), `track.ts` turns them into a line of marks. `node make-world.mjs` writes
   `blender/world.json`, then `python3 blender/land.py` makes `assets/land-*.glb` and `set-*.json` (what
   stands beside the road, and where). After any change to a plan run both, then `python3 make-maps.py` (the small maps).
 - **Scenery, bikes, riders**: `blender/props.py` and `blender/bikes.py`, with the shared helpers in `art-tool/blender`.

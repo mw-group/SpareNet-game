@@ -13,7 +13,7 @@ import { COLORS, has, METAL } from './look';
 import { hear } from './sounds';
 import { Rival, STRENGTH, type Level } from './rival';
 import { Race, TICK, type Hands, type News } from './rules';
-import { ORDER, track, type TrackId } from './tracks';
+import { fetchTrack, ORDER, track, trackHere, type TrackId } from './tracks';
 import { called, clock, langOf, LIGHT, nth, Page, rect, write, type Lang } from './ui';
 import { fetchLand, landHere, View } from './view';
 import { TEXT, TRACKS } from './words';
@@ -104,21 +104,21 @@ function tell(ctx: Ctx, g: Game, e: News): void {
   }
 }
 
-/** The results of a race are kept: best time and best round of every road, best place at every strength. */
-export interface Kept { best: Record<string, number>; lap: Record<string, number>; place: Record<string, number> }
-export const kept = (ctx: Ctx): Kept => ctx.save.get<Kept>('wind.kept', { best: {}, lap: {}, place: {} });
+/** The results of a race are kept: best time and best round of every road, the places are kept by the platform. */
+export interface Kept { best: Record<string, number>; lap: Record<string, number> }
+export const kept = (ctx: Ctx): Kept => ctx.save.get<Kept>('wind.kept', { best: {}, lap: {} });
 function keep(ctx: Ctx, g: Game): boolean {
-  const k = kept(ctx), id = g.setup.track, order = g.race.order;
+  const k = kept(ctx), id = g.setup.track;
   let fresh = false;
   for (const i of g.setup.mine) {
     const r = g.race.riders[i]; if (r.laps.length < g.race.track.plan.laps) continue;
     const lap = Math.min(...r.laps.map((t, n) => t - (r.laps[n - 1] ?? 0)));
     if (r.time < (k.best[id] ?? 1e9)) { fresh = k.best[id] !== undefined; k.best = { ...k.best, [id]: r.time }; }
     if (lap < (k.lap[id] ?? 1e9)) k.lap = { ...k.lap, [id]: lap };
-    if (g.setup.mode === 'one') { const key = `${id}${g.setup.level}`, p = order.indexOf(i) + 1; if (p < (k.place[key] ?? 99)) k.place = { ...k.place, [key]: p }; }
   }
   ctx.save.set('wind.kept', k);
-  if (g.setup.mode === 'one') ctx.platform.rank.submit(Object.entries(k.place).reduce((a, [key, p]) => a + (POINTS[p - 1] ?? 0) * (Number(key.slice(-1)) + 1) * 10, 0));
+  // Alone against the computer the place counts. The platform keeps the best of every road, and the ranking is their sum.
+  if (g.setup.mode === 'one') { const place = g.race.order.indexOf(g.setup.mine[0]); void ctx.content.result('tracks', ORDER.indexOf(id), { won: place === 0, score: (POINTS[place] ?? 0) * (g.setup.level + 1) * 10 }); }
   return fresh;
 }
 
@@ -192,10 +192,10 @@ export const race: SceneDef = {
   controls: ['rideA', 'slideA', 'brakeA'],
   async enter(ctx, data) {
     const visit = ++visits, id = data ? (data as Setup).track : (net(ctx).room!.round!.data as Start).track;
-    if (!landHere(id)) {
-      // Usually it is there already: the menus fetch the road as soon as it is chosen.
+    if (!landHere(id) || !trackHere(id)) {
+      // The land is usually there already, the menus fetch it as soon as it is chosen; the road itself comes from the platform now.
       const l = langOf(ctx), wait = [rect(ctx, 0, 0, 1500, 900, '#1d5563', 60), write(ctx, 0, 26, TRACKS[id][l], 34, { ...LIGHT, layer: 91 }), write(ctx, 0, -22, TEXT.loading[l], 18, { ...LIGHT, font: 'text', layer: 91 })];
-      await fetchLand(ctx, id);
+      await Promise.all([fetchLand(ctx, id), fetchTrack(ctx, id)]);
       if (visit !== visits) return;
       for (const a of wait) a.kill();
     }
