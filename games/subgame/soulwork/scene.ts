@@ -68,22 +68,24 @@ export class Scene {
     s.model('flame', [{ kind: 'sphere', radius: 0.17, scale: [1, 1.5, 1], at: [0, 1.98, 0], color: '#ffc05a', bright: true }], 'shine');
     s.model('glow', [{ kind: 'sphere', radius: 0.34, detail: 10, color: '#f0a04040', bright: true }, { kind: 'sphere', radius: 0.6, detail: 12, color: '#f0a04022', bright: true }, { kind: 'sphere', radius: 0.95, detail: 12, color: '#f0a04014', bright: true }], 'clear');
     s.model('mist', [{ kind: 'box', size: [1, 1, 0.25], at: [0, 0.5, 0], color: '#f4f1eacc', bright: true }], 'clear');
-    s.model('heap', [{ kind: 'box', size: [0.34, 0.2, 0.28], at: [0, 0.1, 0], color: '#3f3c39', bevel: 0.05 }, { kind: 'box', size: [0.24, 0.18, 0.22], at: [0.05, 0.29, 0.02], turn: [0, 30, 0], color: '#55514c', bevel: 0.05 }, { kind: 'sphere', radius: 0.1, at: [0.02, 0.5, 0], color: WARM, bright: true }], 'shine');
+    if (!this.painted('heap', 'burden')) s.model('heap', [{ kind: 'box', size: [0.34, 0.2, 0.28], at: [0, 0.1, 0], color: '#3f3c39', bevel: 0.05 }, { kind: 'box', size: [0.24, 0.18, 0.22], at: [0.05, 0.29, 0.02], turn: [0, 30, 0], color: '#55514c', bevel: 0.05 }, { kind: 'sphere', radius: 0.1, at: [0.02, 0.5, 0], color: WARM, bright: true }], 'shine');
     s.model('item', [{ kind: 'box', size: [0.2, 0.2, 0.2], at: [0, 0.3, 0], turn: [35, 45, 0], color: '#f0a040', bright: true }], 'shine');
-    s.model('chest', [{ kind: 'box', size: [0.95, 0.5, 0.6], at: [0, 0.25, 0], color: '#6b6257', bevel: 0.05 }, { kind: 'box', size: [1, 0.08, 0.64], at: [0, 0.52, 0], color: '#4f4a46' }]);
-    s.model('sign', [{ kind: 'box', size: [0.08, 1.1, 0.08], at: [0, 0.55, -0.03], color: '#5a4c3c' }, { kind: 'box', size: [0.7, 0.45, 0.05], at: [0, 1.05, 0.04], color: '#a8987c' }]);
+    if (!this.painted('chest')) s.model('chest', [{ kind: 'box', size: [0.95, 0.5, 0.6], at: [0, 0.25, 0], color: '#6b6257', bevel: 0.05 }, { kind: 'box', size: [1, 0.08, 0.64], at: [0, 0.52, 0], color: '#4f4a46' }]);
+    if (!this.painted('sign')) s.model('sign', [{ kind: 'box', size: [0.08, 1.1, 0.08], at: [0, 0.55, -0.03], color: '#5a4c3c' }, { kind: 'box', size: [0.7, 0.45, 0.05], at: [0, 1.05, 0.04], color: '#a8987c' }]);
     s.model('person', [{ kind: 'cylinder', radius: 0.32, top: 0.2, height: 1.35, at: [0, 0.68, 0], color: '#7e7468' }, { kind: 'sphere', radius: 0.15, at: [0, 1.56, 0], color: '#c9ab90' }]);
-    s.model('plate', [{ kind: 'box', size: [2.4, 0.16, 2.4], at: [0, -0.08, 0], color: '#737a84', bevel: 0.03 }, { kind: 'box', size: [0.1, 1.1, 0.1], at: [-1.1, 0.55, 1.1], color: '#50555c' }, { kind: 'box', size: [0.1, 1.1, 0.1], at: [1.1, 0.55, 1.1], color: '#50555c' }]);
+    if (!this.painted('plate', 'basket')) s.model('plate', [{ kind: 'box', size: [2.4, 0.16, 2.4], at: [0, -0.08, 0], color: '#737a84', bevel: 0.03 }, { kind: 'box', size: [0.1, 1.1, 0.1], at: [-1.1, 0.55, 1.1], color: '#50555c' }, { kind: 'box', size: [0.1, 1.1, 0.1], at: [1.1, 0.55, 1.1], color: '#50555c' }]);
     s.model('mark', [{ kind: 'sphere', radius: 0.07, color: '#b03a26', bright: true }], 'shine');
     s.model('spark', [{ kind: 'sphere', radius: 0.08, detail: 4, color: '#f0a040', bright: true }], 'shine'); s.model('chip', [{ kind: 'box', size: [0.09, 0.09, 0.09], color: '#3a3733' }]);
     s.model('flash', [{ kind: 'sphere', radius: 0.26, detail: 8, color: '#24211e50', bright: true }], 'clear'); s.model('dust', [{ kind: 'sphere', radius: 0.13, detail: 5, color: '#5d585038' }], 'clear'); s.model('drop', [{ kind: 'sphere', radius: 0.05, detail: 5, scale: [0.8, 1.7, 0.8], color: '#5f5a52' }]); s.model('lead', [{ kind: 'sphere', radius: 0.09, detail: 5, color: WARM, bright: true }], 'shine');
     s.card('halo', { image: 'halo', height: 1, width: 1, origin: 'middle', paint: 'clear' });
-    this.heap = s.add('heap', { visible: false }); this.lock = s.add('mark', { visible: false, face: 'viewer' });
+    this.heap = s.add('heap', { visible: false }); s.add('glow', { parent: this.heap, y: 0.36, scale: 0.42 }); s.model('rope', [{ kind: 'cylinder', radius: 0.035, height: 1, at: [0, 0.5, 0], color: '#4b453d' }]); this.lock = s.add('mark', { visible: false, face: 'viewer' });
     this.hero = this.make('hero', world.hero.tall) as Puppet | Figure; this.hero.wear(world.hero);
     this.swish = new Swish(s); this.far = new Far(s, world.deeds.bag['bare-weight'] ? 1 : 0);
     this.build();
   }
 
+  /** A thing that stands alone, from the painted parts; false if there is none. */
+  private painted(name: string, part = name): boolean { if (!MODELS['p-' + part]) return false; this.stage.model(name, [{ kind: 'glb', name: 'p-' + part }], { image: 'parts', fit: 'file' }); return true; }
   /** Builds the areas that have come since. */
   build(): void { for (const a of this.world.areas) if (!this.built.has(a.id)) { this.built.add(a.id); this.raise(a); } }
 
@@ -95,24 +97,33 @@ export class Scene {
       const pic = kit ? GROUND[look] ?? GROUND[look.split('-')[0]] ?? '' : '', wide = pic ? CELL * 2 : CELL, k = `${pic}:${Math.floor(x / wide)},${Math.floor(z / wide)}`; if (pic) p.color = SHADE[look] ?? '#ffffff';
       let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(p);
     };
-    for (const f of a.floors) if (f.bears !== undefined) { const name = `f-${a.id}-${this.boards.length}`; const pic = kit ? GROUND[f.look] : undefined; s.model(name, [pic ? { ...slab(f), color: '#ffffff' } : slab(f)], pic ? { image: pic, tile: TILE } : {}); this.boards.push({ it: s.add(name), floor: f }); }
-    for (const f0 of a.floors) if (f0.bears === undefined) {
+    for (const f of a.floors) if (f.bears !== undefined) {
+      const name = `f-${a.id}-${this.boards.length}`, xs = f.p.map((p) => p[0]), zs = f.p.map((p) => p[1]), long = Math.max(...zs) - Math.min(...zs), wide = Math.max(...xs) - Math.min(...xs);
+      // A narrow bridge of boards on ropes, laid from pieces of two metres.
+      if (kit && MODELS['p-bridge'] && f.look === 'planks' && Math.abs(wide - 1.8) < 0.3 && f.p.every((p) => p[2] === f.p[0][2])) {
+        const n = Math.max(1, Math.round(long / 2)); s.model(name, Array.from({ length: n }, (_, i): Part => ({ kind: 'glb', name: 'p-bridge', at: [(Math.max(...xs) + Math.min(...xs)) / 2, f.p[0][2], Math.min(...zs) + (i + 1) * long / n], scale: [wide / 1.8, 1, long / n / 2] })), { image: 'parts', fit: 'file' }); this.boards.push({ it: s.add(name), floor: f }); continue;
+      }
+      const pic = kit ? GROUND[f.look] : undefined; s.model(name, [pic ? { ...slab(f), color: '#ffffff' } : slab(f)], pic ? { image: pic, tile: TILE } : {}); this.boards.push({ it: s.add(name), floor: f }); }
+    for (const f0 of a.floors) if (f0.bears === undefined && !low?.gone.has(f0)) {
       const f: Floor = low?.lower.has(f0) ? { ...f0, p: f0.p.map(([x, z, y]): [number, number, number] => [x, z, y - low.lower.get(f0)!]) } : f0, thick = f.thick ?? 0.4, bed = kit && f.look === 'wood' && thick >= 0.3;
       const lay = (q: Floor): void => { const p = slab(q) as Part & { at: V }; put(p.at[0], p.at[2], p, q.look); };
       // Boards lie on a bed of stone: one dark block of wood would be heavier in the picture than the people on it.
       if (bed) { lay({ ...f, thick: BOARD }); lay({ ...f, look: 'rock', thick: thick - BOARD, p: f.p.map(([x, z, y]): [number, number, number] => [x, z, y - BOARD]) }); } else lay(f);
     }
     for (const q of a.walls) if (!q.door && q.look !== 'unseen' && !low?.gone.has(q)) put((q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2, upright(q), q.look);
-    for (const l of a.links) if (l.kind === 'ladder') {
+    if (!kit?.ladder) for (const l of a.links) if (l.kind === 'ladder') {
       const high = l.high[1] - l.low[1], c = Math.cos(l.yaw / DEG), n = Math.sin(l.yaw / DEG), at = (u: number, y: number): V => [l.low[0] + c * u + n * 0.2, l.low[1] + y, l.low[2] - n * u + c * 0.2];
       for (const u of [-0.28, 0.28]) put(l.low[0], l.low[2], { kind: 'box', size: [0.07, high + 0.9, 0.07], at: at(u, (high + 0.9) / 2), turn: [0, l.yaw, 0], color: '#5a5148' });
       for (let y = 0.3; y < high + 0.6; y += 0.36) put(l.low[0], l.low[2], { kind: 'box', size: [0.52, 0.05, 0.05], at: at(0, y), turn: [0, l.yaw, 0], color: '#6a6055' });
     }
     if (low) {
-      const drawn = new Map<string, Part[]>(), lay = (x: number, z: number, p: Part): void => { const k = `${sheetOf(a.id, (p as { name: string }).name.replace('-far', ''))}:${Math.floor(x / WIDE)},${Math.floor(z / WIDE)}`; let c = drawn.get(k); if (!c) drawn.set(k, c = []); c.push(p); };
+      const drawn = new Map<string, Part[]>(), lay = (x: number, z: number, p: Part): void => { const k = `${sheetOf(a.id, (p as { name: string }).name.replace('-far', ''))}:${Math.floor(x / WIDE)},${Math.floor(z / WIDE)}`.replace(/^parts:.*/, `parts:${Math.floor(x / WIDE / 2)},${Math.floor(z / WIDE / 2)}`); let c = drawn.get(k); if (!c) drawn.set(k, c = []); c.push(p); };
       for (const p of low.parts) lay(p.x, p.z, p.part);
+      if (MODELS['p-sign']) for (const q of a.signs ?? []) lay(q.at[0], q.at[2], { kind: 'glb', name: 'p-sign', at: [...q.at] as V, turn: [0, q.yaw ?? 0, 0] });
       for (const [k, parts] of drawn) {
         // Near by the full parts, farther off their simple forms: a whole cell changes at once, where the mist already hides it.
+        // The small things of the sheet `parts` are light enough to stay as they are, in wider cells.
+        if (k.startsWith('parts:')) { s.model(`k-${a.id}-${k}`, parts, { image: 'parts', fit: 'file' }); s.add(`k-${a.id}-${k}`); continue; }
         const name = `k-${a.id}-${k}`, plain = parts.map((p) => (p.kind === 'glb' && MODELS[p.name + '-far'] ? { ...p, name: p.name + '-far' } : p)), [pic, cell] = k.split(':'), [cx, cz] = cell.split(',').map((q) => (Number(q) + 0.5) * WIDE), look = { image: pic, fit: 'file' as const };
         s.model(name, parts, look); s.model(name + '-far', plain, look); this.swaps.push({ x: cx, z: cz, near: s.add(name), far: s.add(name + '-far', { visible: false }) });
       }
@@ -127,12 +138,14 @@ export class Scene {
       const name = `d-${q.door}-${this.doors.length}`; const wide = Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1]), high = q.y1 - q.y0, turn = Math.atan2(q.a[1] - q.b[1], q.b[0] - q.a[0]) * DEG;
       // Two leaves, one hung at each side.
       const leaf = (at: [number, number], ry: number): Part => ({ kind: 'glb', name: 'p-door', at: [at[0], q.y0, at[1]], turn: [0, ry, 0], scale: [wide / 2, high / 3, 1], bright: true });
-      if (kit && MODELS['p-door'] && wide < 3.1 && high > 2) s.model(name, [leaf(q.a, turn + 180), leaf(q.b, turn)], { image: sheetOf(a.id, 'p-door'), fit: 'file' }); else s.model(name, [upright(q)]); this.doors.push({ it: s.add(name), id: q.door });
+      const half = (at: [number, number], ry: number, which: string): Part => ({ kind: 'glb', name: which, at: [at[0], q.y0, at[1]], turn: [0, ry, 0], scale: [wide / 6, (high + 0.35) / 6, 1] });
+      if (kit && MODELS['p-gateleaf'] && wide > 4 && high > 4) s.model(name, [half(q.a, turn + 180, 'p-gateleaf'), half(q.b, turn + 180, 'p-gateleaf-b')], { image: 'parts', fit: 'file' });
+      else if (kit && MODELS['p-door'] && wide < 3.1 && high > 2) s.model(name, [leaf(q.a, turn + 180), leaf(q.b, turn)], { image: sheetOf(a.id, 'p-door'), fit: 'file' }); else s.model(name, [upright(q)]); this.doors.push({ it: s.add(name), id: q.door });
     }
     for (const i of a.items) this.items.push({ it: s.add(i.chest ? 'chest' : 'item', { x: i.at[0], y: i.at[1], z: i.at[2], ry: i.yaw ?? 0 }), id: i.id });
     for (const p of a.people) this.people.push({ it: s.add('person', { x: p.at[0], y: p.at[1], z: p.at[2], ry: p.yaw ?? 0 }), place: p });
-    for (const q of a.signs ?? []) s.add('sign', { x: q.at[0], y: q.at[1], z: q.at[2], ry: q.yaw ?? 0 });
-    for (const l of a.links) if (l.kind === 'lift') this.lifts.push({ it: s.add('plate'), id: l.id });
+    if (!kit || !MODELS['p-sign']) for (const q of a.signs ?? []) s.add('sign', { x: q.at[0], y: q.at[1], z: q.at[2], ry: q.yaw ?? 0 });
+    for (const l of a.links) if (l.kind === 'lift') { const it = s.add('plate', { ry: l.yaw }); this.lifts.push({ it, id: l.id }); if (MODELS['p-basket']) this.ropes.push(s.add('rope', { parent: it, y: 4 })); }
     for (const r of a.rooms) for (const m of r.mist) {
       const dx = m.b[0] - m.a[0], dz = m.b[1] - m.a[1], it = s.add('mist', { x: (m.a[0] + m.b[0]) / 2, y: m.y0, z: (m.a[1] + m.b[1]) / 2, ry: Math.atan2(-dz, dx) * DEG, visible: false }); it.scale(Math.hypot(dx, dz), m.y1 - m.y0, 1); this.mists.push({ it, id: r.id });
     }
@@ -177,10 +190,12 @@ export class Scene {
       const hides = seen.some((o) => o !== q && o.d > d && o.d < d + 14 && Math.abs(Math.sin((o.a - q.a) / 2)) * 2 < (b.r + 0.6) / d + (o.b.r + 0.3) / o.d);
       let h = this.halos.get(p); if (!h) this.halos.set(p, h = { it: this.stage.add('halo', { face: 'viewer' }), k: 0 }); h.k += ((hides ? 0 : 1) - h.k) * (1 - Math.exp(-6 * dt));
       const it = h.it, back = b.r + 0.35, k = b.tall * 1.5 * h.k, v = h.k > 0.05; if (it.visible !== v) it.visible = v; if (!v) continue;
-      it.x = b.x + Math.sin(q.a) * back; it.z = b.z + Math.cos(q.a) * back; it.y = b.y + b.lift + b.tall * 0.62; it.scale(k * (b.r > 0.5 ? 1.15 : 0.85), k, 1);
+      it.x = b.x + Math.sin(q.a) * back; it.z = b.z + Math.cos(q.a) * back; it.y = b.y + b.lift + b.tall * 0.62; it.scale(k * (b.r > 0.5 ? 0.95 : 0.6), k, 1);
     }
     for (const [p, h] of this.halos) if (!done.has(p)) { h.k = 0; if (h.it.visible) h.it.visible = false; }
   }
+  /** The rope of each lift, from its ring up to where the wheel is. */
+  private ropes: Thing[] = [];
   private people: { it: Thing; place: PersonPlace }[] = [];
   /** What was thrown flies as a small dark lump. */
   private thrown: Thing[] = []; private pools: { it: Thing; x: number; z: number }[] = []; private swaps: { x: number; z: number; near: Thing; far: Thing }[] = [];
@@ -218,7 +233,7 @@ export class Scene {
     for (const p of this.people) on(p.it, w.there(p.place));
     for (const l of this.lamps) on(l.it, w.deeds.lit.includes(l.id));
     for (const m of this.mists) on(m.it, w.room?.id === m.id);
-    for (const l of this.lifts) { const k = w.lifts.get(l.id) ?? 0; for (const a of w.areas) for (const q of a.links) if (q.id === l.id) { l.it.x = q.low[0] + (q.high[0] - q.low[0]) * k; l.it.y = q.low[1] + (q.high[1] - q.low[1]) * k + 0.02; l.it.z = q.low[2] + (q.high[2] - q.low[2]) * k; } }
+    this.lifts.forEach((l, i) => { const k = w.lifts.get(l.id) ?? 0; for (const a of w.areas) for (const q of a.links) if (q.id === l.id) { l.it.x = q.low[0] + (q.high[0] - q.low[0]) * k; l.it.y = q.low[1] + (q.high[1] - q.low[1]) * k + 0.02; l.it.z = q.low[2] + (q.high[2] - q.low[2]) * k; const rope = this.ropes[i]; if (rope) rope.scale(1, Math.max(0.05, q.high[1] + 4.6 - l.it.y - 4), 1); } });
     const h = w.deeds.drop; on(this.heap, !!h); if (h) { this.heap.x = h.at[0]; this.heap.y = h.at[1]; this.heap.z = h.at[2]; this.heap.scale(0.8 + Math.min(1, h.weight / 60)); }
     this.hero.hold(show.right ?? '', show.left ?? ''); on(this.hero.root, room > 0.7); this.hero.update(w.hero.way === 'still' ? real : dt, this.cut(w.hero), w.hero.busy);
     const here = new Set(w.foes.map((f) => f.id));

@@ -8,7 +8,7 @@ import { DEG, type Area, type Floor, type Wall } from './types';
 
 export interface Kit {
   /** Names in assets.models. A part that is not made yet is left out, and its blocks stay. */
-  road?: string; steps?: string; pier?: string; pillar?: string;
+  road?: string; steps?: string; pier?: string; pillar?: string; rail?: string; counter?: string; pan?: string; ladder?: string;
   /** Looks of floors that the road stands for. */
   roads: string[];
   /** The walls by their look: storeys of 4 m that take turns, the uppermost with its cap, `high` metres; `front`: it has no back, and its face lies so far before its middle line, its hollows `back` behind that; `deep` else its thickness. `tall`: may be stretched so far upwards. */
@@ -56,7 +56,7 @@ export function dress(a: Area, kit: Kit): Dressed {
   const out: Dressed = { parts: [], gone: new Set(), lower: new Map() }, o = kit.only, inside = (x: number, z: number): boolean => !o || (x >= o[0] && x <= o[2] && z >= o[1] && z <= o[3]);
   /** Under a roof or an upper floor it is dark. */
   const under = (x: number, y: number, z: number): boolean => a.floors.some((f) => { const h = f.p.reduce((n, c) => n + c[2], 0) / f.p.length; return h > y + 2.5 && h < y + 14 && over(f, x, z); });
-  const put = (name: string, x: number, y: number, z: number, turn: number, scale: [number, number, number], shade?: string): void => { out.parts.push({ x, z, part: { kind: 'glb', name, at: [x, y, z], turn: [0, turn, 0], scale, ...(shade ? { bright: true, color: shade } : under(x, y, z) ? { color: UNDER } : {}) } }); };
+  const put = (name: string, x: number, y: number, z: number, turn: number, scale: [number, number, number], shade?: string, lean = 0): void => { out.parts.push({ x, z, part: { kind: 'glb', name, at: [x, y, z], turn: [0, turn, lean], scale, ...(shade ? { bright: true, color: shade } : under(x, y, z) ? { color: UNDER } : {}) } }); };
 
   for (const f of a.floors) {
     const b = f.bears === undefined ? box(f) : null; if (!b || !inside((b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2)) continue;
@@ -76,6 +76,22 @@ export function dress(a: Area, kit: Kit): Dressed {
       }
       out.lower.set(f, 0.3);
     }
+  }
+
+  if (made(kit.pan)) for (const f of a.floors) { const b = f.look === 'pan' ? box(f) : null; if (b) { put(kit.pan, (b.x0 + b.x1) / 2, f.p[0][2], (b.z0 + b.z1) / 2, 0, [(b.x1 - b.x0) / 8, 1, (b.z1 - b.z0) / 8]); out.gone.add(f); } }
+  // Ladders go on a little above the edge.
+  if (made(kit.ladder)) for (const l of a.links) if (l.kind === 'ladder') {
+    const high = l.high[1] - l.low[1] + 0.9, n = Math.max(1, Math.round(high / 1.8)), y = l.yaw / DEG;
+    for (let i = 0; i < n; i++) put(kit.ladder, l.low[0] + Math.sin(y) * 0.2, l.low[1] + i * high / n, l.low[2] + Math.cos(y) * 0.2, l.yaw, [1, high / n / 1.8, 1]);
+  }
+  for (const w of a.walls) {
+    const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], long = Math.hypot(dx, dz), turn = Math.atan2(-dz, dx) * DEG, x = (w.a[0] + w.b[0]) / 2, z = (w.a[1] + w.b[1]) / 2;
+    if (w.look === 'counter' && made(kit.counter)) { put(kit.counter, x, w.y0, z, turn, [long / 4.2, (w.y1 - w.y0) / 1.1, w.t]); out.gone.add(w); }
+    if (w.look !== 'rail' || !made(kit.rail)) continue;
+    // It stands on the floor, 0.2 above the foot of the wall. Beside stairs the wall is as high as its lower end and its upper end together (from a up to b): there the rail leans.
+    const n = Math.max(1, Math.round(long / 4)), foot = w.y0 + 0.2, up = Math.max(0, w.y1 - 1 - foot), rise = up > 0.3 ? up : 0, lean = Math.atan2(rise, long) * DEG, l = Math.hypot(long, rise) / n;
+    for (let i = 0; i < n; i++) { const u = (i + 0.5) / n; put(kit.rail, w.a[0] + dx * u, foot + rise * u, w.a[1] + dz * u, turn, [l / 4, 1.02, 1], undefined, lean); }
+    out.gone.add(w);
   }
 
   // Where a wall ends there is a pier, one for all walls that meet there.
