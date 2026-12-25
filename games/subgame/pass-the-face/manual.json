@@ -1,0 +1,173 @@
+{
+ "en": {
+  "goal": "Alone: find out what the owner of a lost umbrella really looks like. Together: keep one face alive through everybody's memory.",
+  "steps": [
+   "Return the umbrella: villagers each show you the face they remember. Every one of them has old habits that never change.",
+   "Build your own answer and hand it in. The owner comes, and you see who was wrong and where.",
+   "Write the habits down with your own pencil on the villager's sheet. Next time you can see through them.",
+   "Pass it round, 2 to 8 people: hold the paper to look for five seconds, build the face from memory, pass the phone on.",
+   "At the end all faces are turned over, one after the other."
+  ],
+  "tips": [
+   "One part nobody made up on purpose: they did not look. Trust somebody else there.",
+   "Umbrella money buys a frame that circles the differences, more notebook pages and hot tea.",
+   "Fail three times and the baker comes to help."
+  ],
+  "controls": [
+   {
+    "input": "Swipe on the face",
+    "does": "Change the part under the finger"
+   },
+   {
+    "input": "Tap a part or its picture",
+    "does": "Pick it, take that kind"
+   },
+   {
+    "input": "Tap a villager's card",
+    "does": "See it large, with old faces and your notes"
+   },
+   {
+    "input": "Hold the paper (together)",
+    "does": "Look at the face; let go and it is covered"
+   },
+   {
+    "input": "Mouse",
+    "does": "The same with the button held"
+   },
+   {
+    "input": "Arrow keys",
+    "does": "Up and down pick a part, left and right change it"
+   },
+   {
+    "input": "Enter or Space",
+    "does": "Hand the face in; hold to look"
+   },
+   {
+    "input": "Tab, E",
+    "does": "Open the cards one after the other; change between two faces"
+   },
+   {
+    "input": "Gamepad stick, A",
+    "does": "Pick and change parts, hand in"
+   },
+   {
+    "input": "Esc or P",
+    "does": "Pause"
+   }
+  ]
+ },
+ "ja": {
+  "goal": "ひとりなら、忘れ傘の持ち主のほんとうの顔をつきとめる。みんなでなら、ひとつの顔を記憶だけで伝えていく。",
+  "steps": [
+   "傘を返す：村人が、覚えている顔をそれぞれ見せる。だれにでも変わらないくせがある。",
+   "自分の答えを作って出すと、持ち主が来る。だれがどこをまちがえたかわかる。",
+   "村人の紙に、自分の鉛筆でくせをメモしよう。つぎは見やぶれる。",
+   "みんなで回す（2〜8人）：紙をおさえて五秒見て、思い出して作り、となりへわたす。",
+   "さいごに、顔を一枚ずつめくる。"
+  ],
+  "tips": [
+   "見ていなかった所は、てきとうに言っている。そこは別の人を信じよう。",
+   "傘代で、ちがいに丸がつく額ぶち、手帳のページ、あついお茶と交換できる。",
+   "三回だめなら、パン屋さんが手伝いに来る。"
+  ],
+  "controls": [
+   {
+    "input": "顔を横にはらう",
+    "does": "指の下の部分が変わる"
+   },
+   {
+    "input": "部分や絵をタップ",
+    "does": "その部分をえらぶ、その形にする"
+   },
+   {
+    "input": "村人のカードをタップ",
+    "does": "大きく見る。昔の顔と自分のメモもある"
+   },
+   {
+    "input": "紙をおさえる（みんなで）",
+    "does": "おさえている間だけ顔が見える"
+   },
+   {
+    "input": "マウス",
+    "does": "ボタンをおしたまま同じ操作"
+   },
+   {
+    "input": "矢印キー",
+    "does": "上下で部分、左右で形"
+   },
+   {
+    "input": "Enter・スペース",
+    "does": "答えを出す。おさえると顔を見る"
+   },
+   {
+    "input": "Tab、E",
+    "does": "カードを順に開く、ふたつの顔を切りかえる"
+   },
+   {
+    "input": "ゲームパッドのスティック、A",
+    "does": "部分と形をえらぶ、答えを出す"
+   },
+   {
+    "input": "Esc・P",
+    "does": "ひと休み"
+   }
+  ]
+ },
+ "zh": {
+  "goal": "一个人玩：找出丢伞的人到底长什么样。大家玩：一张脸，只靠记性一个个传下去。",
+  "steps": [
+   "还伞：几位村民各摆出自己记得的脸。每个人都有改不掉的老毛病。",
+   "拼出你的答案交上去，主人就来了，你会看见谁说错了哪儿。",
+   "用自己的铅笔把老毛病记在村民那张纸上，下次就能看穿他。",
+   "大家传（2 到 8 人）：按住纸看五秒，凭记性拼出来，把手机传给下一位。",
+   "最后，一张一张揭开。"
+  ],
+  "tips": [
+   "有一处他根本没看，是乱说的，那里要信别人。",
+   "伞钱能换会圈出差别的镜框、小本子的新页和热茶。",
+   "三次都不像，面包师会来帮忙。"
+  ],
+  "controls": [
+   {
+    "input": "在脸上左右滑",
+    "does": "换掉手指下面那一样"
+   },
+   {
+    "input": "点一样，或点它的图",
+    "does": "选中它，换成那一种"
+   },
+   {
+    "input": "点村民的卡片",
+    "does": "放大看，还有旧脸和自己的记号"
+   },
+   {
+    "input": "按住纸（大家玩）",
+    "does": "按住才看得见脸，松开就盖上"
+   },
+   {
+    "input": "鼠标",
+    "does": "按住左键，操作一样"
+   },
+   {
+    "input": "方向键",
+    "does": "上下选哪一样，左右换样子"
+   },
+   {
+    "input": "回车或空格",
+    "does": "交上去；传脸时按住是看"
+   },
+   {
+    "input": "Tab、E",
+    "does": "依次打开卡片；在两张脸之间换"
+   },
+   {
+    "input": "手柄摇杆、A",
+    "does": "选和换，交上去"
+   },
+   {
+    "input": "Esc 或 P",
+    "does": "暂停"
+   }
+  ]
+ }
+}
