@@ -9,8 +9,13 @@ import { CALLS, NO, T } from './words';
 export interface Setup { course: Course; field: number; race: boolean; level: number; pair: [number, number]; name: Line; lesson: 0 | 1 | 2 }
 const LX = -574, LY0 = -290, LY1 = 10, WALK: [number, number] = [500, -118], DOWN: [number, number][] = [[398, -264], [558, -264]];
 /** The small fields are looked at from nearer: on a phone a sheep must stay as big as a fingertip. */
-let zoom = 1;
-const TALL = 1.04, at = (x: number, y: number): [number, number] => { const [a, b] = seen(x, y); return [a * zoom, b * TALL - 4]; }, deep = (y: number): number => depth(y) * zoom;
+let zoom = 1, slide = 0;
+const TALL = 0.95, DROP = -20, at = (x: number, y: number): [number, number] => { const [a, b] = seen(x, y > 43 ? 43 + (y - 43) * 0.3 : y); return [a * zoom + slide, b * TALL + DROP]; }, deep = (y: number): number => depth(y) * zoom;
+/** As near as possible with every gate and the fold clear of the lever at the left and the buttons at the right. */
+function frame(c: Course, near: number): void {
+  const spots: [x: number, left: number, right: number][] = c.gates.flatMap((g) => [-3.5, 3.5].map((d): [number, number, number] => { const [x, y] = seen(g.x + d, g.y); return [x, y > 110 ? -620 : y > -70 ? -425 : -505, y < -30 ? 354 : 620]; })); for (const d of [-4.4, 4.4]) spots.push([seen(c.pen.x + d, c.pen.y)[0], -505, 332]);
+  for (zoom = near; zoom > 0.8; zoom -= 0.02) { const lo = Math.max(...spots.map(([x, l]) => l - x * zoom)), hi = Math.min(...spots.map(([x, , r]) => r - x * zoom)); if (lo <= hi) { slide = Math.max(lo, Math.min(hi, 0)); return; } } slide = 0;
+}
 /** Where the flock went last time, field by field. */
 const ghosts: Record<string, [number, number][]> = {};
 interface Body { a: Actor; shade: Actor; look: number; pose: string; step: number }
@@ -18,7 +23,7 @@ interface Body { a: Actor; shade: Actor; look: number; pose: string; step: numbe
 export class Run {
   readonly t: Trial; private lang: Lang; private sheep: Body[] = []; private dogs: Body[] = []; private tufts: { a: Actor; x: number; y: number }[] = []; private posts: Actor[][] = []; private mark: Actor; private tip: Actor; private knob: Actor; private btn: Actor[] = []; private face: Actor[] = []; private walkBtn: Actor[] = []; private time: Actor; private bar: Actor; private count: Actor; private grab = -1; private age = 0; private note: { kill(): void }[] = []; private noteEnd = 0; private bleat = 2; private hand: Actor | null = null; private hint = ''; private hints: { kill(): void }[] = []; private wait = 0; private wool: Loop; private told = -9; private winds: Actor[] = []; private words: { a: Actor; b: Actor; end: number }[] = []; private touched = false; private lit = '';
   constructor(private ctx: Ctx, private s: Setup, private done: (t: Trial) => void) {
-    this.lang = langOf(ctx); this.t = new Trial(s.course, s.race, s.level, s.pair, () => ctx.random.next()); forget(ctx, String(s.field)); const far = Math.max(...s.course.gates.map((g) => Math.abs(seen(g.x, g.y)[0])), 0); zoom = s.field >= 0 && s.field < 5 ? 1.3 : far > 480 ? 1.06 : 1.16; const hill = hillside(ctx, s.field); hill.scaleX = zoom; hill.scaleY = TALL; hill.y = -4; const c = s.course;
+    this.lang = langOf(ctx); this.t = new Trial(s.course, s.race, s.level, s.pair, () => ctx.random.next()); forget(ctx, String(s.field)); frame(s.course, s.field >= 0 && s.field < 5 ? 1.3 : 1.16); const hill = hillside(ctx, s.field); hill.scaleX = Math.max(zoom, (ctx.screen.full.width / 2 + Math.abs(slide)) / 850); hill.scaleY = TALL; hill.x = slide; hill.y = DROP; const c = s.course;
     for (const [x, y] of ghosts[c.id] ?? []) { const [sx, sy] = at(x, y), a = ctx.world.spawn({ x: sx, y: sy, image: pic(ctx, 'dot'), layer: 1 }); a.alpha = 0.5; a.scaleX = a.scaleY = 0.8 * deep(y); }
     if (c.pool) { const [x, y] = at(POOL.x, POOL.y), a = ctx.world.spawn({ x, y, image: pic(ctx, 'pool'), layer: 1.5 }); a.scaleX = (POOL.w * 60 * deep(POOL.y)) / 372; a.scaleY = 0.62; } if (c.sheet) for (const [x, y] of SHEETS) this.put('sheet', x, y, 0.95, 40);
     for (let i = 0; i < 74; i++) { const x = -24 + ((i * 17.3) % 48), y = 3 + ((i * 11.9) % 40), a = this.put('tuft', x, y, 1, 8, -8); this.tufts.push({ a, x, y }); }
@@ -32,7 +37,7 @@ export class Run {
     s.pair.forEach((k, i) => { const [x, y] = DOWN[i], b = ctx.world.spawn({ x, y, image: pic(ctx, `btn.${i}.0`), layer: 60 }); b.scaleX = b.scaleY = 0.86; this.btn.push(b); const d = ctx.world.spawn({ x: x + 4, y: y + 12, image: pic(ctx, `dog.${k}.2.${i}`), layer: 62 }); d.scaleX = d.scaleY = 0.82; this.face.push(d); }); this.face.forEach((_, i) => { const w = write(ctx, DOWN[i][0], DOWN[i][1] - 38, '', 23, PAL.cream, 62, { room: 104 }); this.btn.push(w); });
     this.walkUi(false);
     // Time, gates, whistles.
-    sk.panel({ x: -60, y: 320, width: 1040, height: 62, style: 'card', layer: 60 }); write(ctx, -560, 321, say(s.name, this.lang), 26, INK, 62, { font: 'title', align: 'left', room: 270 }); if (s.race) { const r = ctx.world.spawn({ x: -262, y: 321, image: pic(ctx, 'star'), layer: 62 }); r.scaleX = r.scaleY = 0.62; } sk.panel({ x: -60, y: 320, width: 330, height: 24, style: 'slot', layer: 61 }); this.bar = ctx.world.spawn({ x: -60, y: 320, layer: 62, shape: { kind: 'rect', width: 324, height: 16, color: '#3fae68' } }); this.time = write(ctx, 154, 321, '', 26, INK, 62); const w = ctx.world.spawn({ x: 268, y: 319, image: pic(ctx, 'whistle'), layer: 62 }); w.scaleX = w.scaleY = 0.42; this.count = write(ctx, 326, 321, '0', 28, INK, 62);
+    sk.panel({ x: -60, y: 324, width: 1040, height: 54, style: 'card', layer: 60 }); write(ctx, -560, 325, say(s.name, this.lang), 26, INK, 62, { font: 'title', align: 'left', room: 270 }); if (s.race) { const r = ctx.world.spawn({ x: -262, y: 325, image: pic(ctx, 'star'), layer: 62 }); r.scaleX = r.scaleY = 0.62; } sk.panel({ x: -60, y: 324, width: 330, height: 24, style: 'slot', layer: 61 }); this.bar = ctx.world.spawn({ x: -60, y: 324, layer: 62, shape: { kind: 'rect', width: 324, height: 16, color: '#3fae68' } }); this.time = write(ctx, 154, 325, '', 26, INK, 62); const w = ctx.world.spawn({ x: 268, y: 323, image: pic(ctx, 'whistle'), layer: 62 }); w.scaleX = w.scaleY = 0.42; this.count = write(ctx, 326, 325, '0', 28, INK, 62);
     if (c.wind) for (let i = 0; i < 5; i++) { const a = ctx.world.spawn({ x: -700 + i * 300, y: 130 - ((i * 97) % 300), image: pic(ctx, 'wind'), layer: 24 }); a.alpha = 0.55; this.winds.push(a); }
     this.wool = ctx.audio.loop('meadow', { volume: 0.35 }); if (!s.lesson) this.say(CALLS[0], 'caller.0', 4, c.sheep); ctx.audio.play('send', { volume: 0.6 }); this.place(0);
   }
