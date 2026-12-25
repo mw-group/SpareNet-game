@@ -1,0 +1,182 @@
+{
+ "title": "Night of the Turning Doors",
+ "game": "An old hotel in the mountains, lights out, one pudding left. One runs with it, one runs after, both in slippers; doors turn round their posts and shut behind whoever pushes them.",
+ "player": "Looks, thinks without hurry, walks one or two rooms, pushes a door and hears it shut in somebody’s face; four minutes a night.",
+ "mood": "Everybody is asleep and one has to keep from laughing. Sly, soft, never frightening. No drums when somebody comes close.",
+ "music": [
+  {
+   "name": "home",
+   "seconds": 60,
+   "what": "A hotel late at night, warm and a little mischievous. Loops without a seam.",
+   "zh": "标题、旅馆、拖鞋：深夜的旅馆，暖和，有点想使坏。首尾相接。"
+  },
+  {
+   "name": "play",
+   "seconds": 120,
+   "what": "Tiptoeing: very quiet, much air, so that every door and every slipper is heard. Loops without a seam.",
+   "zh": "关卡里：踮着脚走，很轻，留出空来听门和拖鞋。首尾相接。"
+  },
+  {
+   "name": "end",
+   "seconds": 40,
+   "what": "First light, two people on the stairs with one pudding. Loops without a seam.",
+   "zh": "最后：天刚亮，两个人坐在楼梯上分布丁。首尾相接。"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A short soft click.",
+   "zh": "按下"
+  },
+  {
+   "name": "move",
+   "seconds": 0.08,
+   "often": "often",
+   "what": "A very short soft tick: another room is chosen.",
+   "zh": "换一间看"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "sometimes",
+   "what": "A dull tap: not possible.",
+   "zh": "去不了"
+  },
+  {
+   "name": "step-plain",
+   "seconds": 0.12,
+   "often": "very often",
+   "what": "One soft step in a felt slipper on wood.",
+   "zh": "旅馆拖鞋的一步"
+  },
+  {
+   "name": "step-rabbit",
+   "seconds": 0.12,
+   "often": "very often",
+   "what": "One step like a small puff of fur.",
+   "zh": "兔子拖鞋的一步"
+  },
+  {
+   "name": "step-clog",
+   "seconds": 0.12,
+   "often": "very often",
+   "what": "One dry step of a wooden clog.",
+   "zh": "木屐的一步"
+  },
+  {
+   "name": "step-odd",
+   "seconds": 0.12,
+   "often": "very often",
+   "what": "One flapping step of a slipper that is too large.",
+   "zh": "大拖鞋的一步"
+  },
+  {
+   "name": "step-duck",
+   "seconds": 0.12,
+   "often": "very often",
+   "what": "One short squeak of a rubber duck.",
+   "zh": "会叫的拖鞋的一步"
+  },
+  {
+   "name": "step-felt",
+   "seconds": 0.12,
+   "often": "very often",
+   "what": "One step that is hardly heard.",
+   "zh": "毛毡拖鞋的一步"
+  },
+  {
+   "name": "step-boss",
+   "seconds": 0.12,
+   "often": "very often",
+   "what": "One firm step with a small creak of old wood.",
+   "zh": "老板拖鞋的一步"
+  },
+  {
+   "name": "door",
+   "seconds": 0.5,
+   "often": "very often",
+   "what": "A door turns a quarter round its post, one long breath of the hinge.",
+   "zh": "一扇门转九十度"
+  },
+  {
+   "name": "doors",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "Two doors turn at once, one hinge long, one short.",
+   "zh": "两扇门一起转"
+  },
+  {
+   "name": "shut",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "The door comes to rest: low, clean and satisfying. The best sound of the game.",
+   "zh": "门合上那一声，低而干净，最好听"
+  },
+  {
+   "name": "lamp",
+   "seconds": 0.25,
+   "often": "often",
+   "what": "One small lamp goes on: a round is over.",
+   "zh": "过了一轮，亮一盏灯"
+  },
+  {
+   "name": "talk",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Somebody half asleep says something short, no real words.",
+   "zh": "住客迷迷糊糊说一句"
+  },
+  {
+   "name": "caught",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "Two people sit down on the floor, a pudding wobbles.",
+   "zh": "抓到，两人坐到地上"
+  },
+  {
+   "name": "caught2",
+   "seconds": 0.7,
+   "often": "often",
+   "what": "A friendly “aww”: now change over.",
+   "zh": "被抓到，换过来"
+  },
+  {
+   "name": "dawn",
+   "seconds": 1.5,
+   "often": "seldom",
+   "what": "Morning: one bird, one far bell.",
+   "zh": "天亮，一只鸟"
+  },
+  {
+   "name": "spoon",
+   "seconds": 0.9,
+   "often": "seldom",
+   "what": "A silver spoon rings against a glass.",
+   "zh": "拿到银勺"
+  },
+  {
+   "name": "cookie",
+   "seconds": 0.5,
+   "often": "seldom",
+   "what": "Biscuits are paid, slippers come over the counter.",
+   "zh": "换拖鞋"
+  },
+  {
+   "name": "won",
+   "seconds": 2,
+   "often": "sometimes",
+   "what": "The night is won, whispered joy.",
+   "zh": "赢了，压着声音高兴"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.5,
+   "often": "sometimes",
+   "what": "Too slow; a yawn and a smile.",
+   "zh": "慢了，打个呵欠"
+  }
+ ]
+}

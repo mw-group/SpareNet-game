@@ -1,0 +1,2194 @@
+{
+ "game": "turning-doors",
+ "style": "Art deco travel poster of the nineteen-twenties: flat colour with clear dark green outlines, stepped corners, shells, sunbursts and zigzags. Deep green night, cream and jade inlay, everything that turns or matters is gold; coral only for the one who plays. People are three heads tall with big slippers. No writing.",
+ "items": [
+  {
+   "name": "leaf-0",
+   "file": "assets/leaf-0.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 0 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "leaf-1",
+   "file": "assets/leaf-1.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 11.25 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-2",
+   "file": "assets/leaf-2.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 22.5 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-3",
+   "file": "assets/leaf-3.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 33.75 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-4",
+   "file": "assets/leaf-4.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 45 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-5",
+   "file": "assets/leaf-5.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 56.25 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-6",
+   "file": "assets/leaf-6.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 67.5 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-7",
+   "file": "assets/leaf-7.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 78.75 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-8",
+   "file": "assets/leaf-8.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 90 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-9",
+   "file": "assets/leaf-9.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 101.25 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-10",
+   "file": "assets/leaf-10.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 112.5 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-11",
+   "file": "assets/leaf-11.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 123.75 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-12",
+   "file": "assets/leaf-12.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 135 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-13",
+   "file": "assets/leaf-13.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 146.25 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-14",
+   "file": "assets/leaf-14.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 157.5 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-15",
+   "file": "assets/leaf-15.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 168.75 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-16",
+   "file": "assets/leaf-16.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 180 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-17",
+   "file": "assets/leaf-17.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 191.25 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-18",
+   "file": "assets/leaf-18.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 202.5 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-19",
+   "file": "assets/leaf-19.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 213.75 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-20",
+   "file": "assets/leaf-20.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 225 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-21",
+   "file": "assets/leaf-21.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 236.25 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-22",
+   "file": "assets/leaf-22.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 247.5 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-23",
+   "file": "assets/leaf-23.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 258.75 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-24",
+   "file": "assets/leaf-24.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 270 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-25",
+   "file": "assets/leaf-25.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 281.25 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-26",
+   "file": "assets/leaf-26.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 292.5 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-27",
+   "file": "assets/leaf-27.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 303.75 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-28",
+   "file": "assets/leaf-28.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 315 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-29",
+   "file": "assets/leaf-29.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 326.25 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-30",
+   "file": "assets/leaf-30.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 337.5 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "leaf-31",
+   "file": "assets/leaf-31.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "One door leaf of frosted pale gold glass with a brass frame and a sunburst in it, standing upright on its hinge edge, turned 348.75 degrees clockwise from pointing straight away from us; seen slanting from above, the hinge edge exactly in the middle of the picture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "same"
+  },
+  {
+   "name": "stuck-0",
+   "file": "assets/stuck-0.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "The same door leaf as leaf-0, but dark wine red, with a brass chain crossed over it: it points straight up the picture, away from us. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-0",
+   "refUse": "part"
+  },
+  {
+   "name": "stuck-8",
+   "file": "assets/stuck-8.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "The same door leaf as leaf-8, but dark wine red, with a brass chain crossed over it: it points to the right, seen flat from the front. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-8",
+   "refUse": "part"
+  },
+  {
+   "name": "stuck-16",
+   "file": "assets/stuck-16.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "The same door leaf as leaf-16, but dark wine red, with a brass chain crossed over it: it points straight down, towards us. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-16",
+   "refUse": "part"
+  },
+  {
+   "name": "stuck-24",
+   "file": "assets/stuck-24.png",
+   "size": [
+    788,
+    660
+   ],
+   "prompt": "The same door leaf as leaf-24, but dark wine red, with a brass chain crossed over it: it points to the left, seen flat from the front. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "leaf-24",
+   "refUse": "part"
+  },
+  {
+   "name": "wall-x",
+   "file": "assets/wall-x.png",
+   "size": [
+    408,
+    200
+   ],
+   "prompt": "A piece of low dark green panelled wall with a gold top edge, seen flat from the front. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wall-y",
+   "file": "assets/wall-y.png",
+   "size": [
+    160,
+    440
+   ],
+   "prompt": "A piece of low dark green wall with a gold top edge, running away from us, seen slanting from above, leaning to the left at the bottom. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "post",
+   "file": "assets/post.png",
+   "size": [
+    88,
+    240
+   ],
+   "prompt": "A short brass post with a ball on top. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tile-go",
+   "file": "assets/tile-go.png",
+   "size": [
+    472,
+    260
+   ],
+   "prompt": "A slanting room-sized floor tile of soft golden light with a thin golden rim, half transparent. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tile-aim",
+   "file": "assets/tile-aim.png",
+   "size": [
+    472,
+    260
+   ],
+   "prompt": "The same tile as tile-go, brighter, with a white rim. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "tile-go",
+   "refUse": "same"
+  },
+  {
+   "name": "tile-his",
+   "file": "assets/tile-his.png",
+   "size": [
+    472,
+    260
+   ],
+   "prompt": "The same tile as tile-go in coral with slanting stripes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "tile-go",
+   "refUse": "same"
+  },
+  {
+   "name": "tile-bad",
+   "file": "assets/tile-bad.png",
+   "size": [
+    472,
+    260
+   ],
+   "prompt": "The same tile as tile-go in strong coral with wine red stripes and rim. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "tile-go",
+   "refUse": "same"
+  },
+  {
+   "name": "me",
+   "file": "assets/me.png",
+   "size": [
+    300,
+    148
+   ],
+   "prompt": "A soft white oval of light on the floor with a coral rim. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "him",
+   "file": "assets/him.png",
+   "size": [
+    300,
+    148
+   ],
+   "prompt": "A soft dark oval shadow on the floor. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g0-0",
+   "file": "assets/g0-0.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Dot, a girl of five with two brown bunches and yellow dotted pyjamas, stands, seen from the front, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g0-1",
+   "file": "assets/g0-1.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Dot, a girl of five with two brown bunches and yellow dotted pyjamas, takes a step, one foot lifted, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g0-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g0-2",
+   "file": "assets/g0-2.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Dot, a girl of five with two brown bunches and yellow dotted pyjamas, has sat down on the floor, legs out, soles towards us, a little cross. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g0-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g1-0",
+   "file": "assets/g1-0.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Dash, a boy of seven with a straight brown fringe and blue pyjamas, stands, seen from the front, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g1-1",
+   "file": "assets/g1-1.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Dash, a boy of seven with a straight brown fringe and blue pyjamas, takes a step, one foot lifted, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g1-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g1-2",
+   "file": "assets/g1-2.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Dash, a boy of seven with a straight brown fringe and blue pyjamas, has sat down on the floor, legs out, soles towards us, a little cross. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g1-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g2-0",
+   "file": "assets/g2-0.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Mr. Comb, a broad old man with a long pale beard, a straw hat and an amber dressing gown, stands, seen from the front, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g2-1",
+   "file": "assets/g2-1.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Mr. Comb, a broad old man with a long pale beard, a straw hat and an amber dressing gown, takes a step, one foot lifted, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g2-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g2-2",
+   "file": "assets/g2-2.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Mr. Comb, a broad old man with a long pale beard, a straw hat and an amber dressing gown, has sat down on the floor, legs out, soles towards us, a little cross. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g2-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g3-0",
+   "file": "assets/g3-0.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Mr. Rumble, a round man with closed eyes, a violet sleeping mask pushed up and a violet dressing gown, stands, seen from the front, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g3-1",
+   "file": "assets/g3-1.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Mr. Rumble, a round man with closed eyes, a violet sleeping mask pushed up and a violet dressing gown, takes a step, one foot lifted, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g3-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g3-2",
+   "file": "assets/g3-2.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Mr. Rumble, a round man with closed eyes, a violet sleeping mask pushed up and a violet dressing gown, has sat down on the floor, legs out, soles towards us, a little cross. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g3-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g4-0",
+   "file": "assets/g4-0.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Umber, a red haired young painter with a coral beret and green striped pyjamas, stands, seen from the front, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g4-1",
+   "file": "assets/g4-1.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Umber, a red haired young painter with a coral beret and green striped pyjamas, takes a step, one foot lifted, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g4-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g4-2",
+   "file": "assets/g4-2.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Umber, a red haired young painter with a coral beret and green striped pyjamas, has sat down on the floor, legs out, soles towards us, a little cross. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g4-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g5-0",
+   "file": "assets/g5-0.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Ochre, his twin with a blue beret and blue striped pyjamas, stands, seen from the front, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g5-1",
+   "file": "assets/g5-1.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Ochre, his twin with a blue beret and blue striped pyjamas, takes a step, one foot lifted, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g5-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g5-2",
+   "file": "assets/g5-2.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Ochre, his twin with a blue beret and blue striped pyjamas, has sat down on the floor, legs out, soles towards us, a little cross. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g5-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g6-0",
+   "file": "assets/g6-0.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Hinge, a bald man with a black moustache and a grey dressing gown, a ring of keys at the hand, stands, seen from the front, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g6-1",
+   "file": "assets/g6-1.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Hinge, a bald man with a black moustache and a grey dressing gown, a ring of keys at the hand, takes a step, one foot lifted, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g6-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g6-2",
+   "file": "assets/g6-2.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Hinge, a bald man with a black moustache and a grey dressing gown, a ring of keys at the hand, has sat down on the floor, legs out, soles towards us, a little cross. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g6-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g7-0",
+   "file": "assets/g7-0.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Ridley, a young woman with a black ponytail, a red headband with a lamp and an orange jacket, stands, seen from the front, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g7-1",
+   "file": "assets/g7-1.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Ridley, a young woman with a black ponytail, a red headband with a lamp and an orange jacket, takes a step, one foot lifted, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g7-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g7-2",
+   "file": "assets/g7-2.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Ridley, a young woman with a black ponytail, a red headband with a lamp and an orange jacket, has sat down on the floor, legs out, soles towards us, a little cross. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g7-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g8-0",
+   "file": "assets/g8-0.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Mrs. Ladle, the cook, with a tall white hat, a brown bob, an apron and a golden ladle, stands, seen from the front, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g8-1",
+   "file": "assets/g8-1.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Mrs. Ladle, the cook, with a tall white hat, a brown bob, an apron and a golden ladle, takes a step, one foot lifted, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g8-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g8-2",
+   "file": "assets/g8-2.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Mrs. Ladle, the cook, with a tall white hat, a brown bob, an apron and a golden ladle, has sat down on the floor, legs out, soles towards us, a little cross. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g8-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g9-0",
+   "file": "assets/g9-0.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Mr. Rook, a thin man with grey hair, round glasses, a pointed beard and a chequered waistcoat, stands, seen from the front, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g9-1",
+   "file": "assets/g9-1.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Mr. Rook, a thin man with grey hair, round glasses, a pointed beard and a chequered waistcoat, takes a step, one foot lifted, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g9-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g9-2",
+   "file": "assets/g9-2.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Mr. Rook, a thin man with grey hair, round glasses, a pointed beard and a chequered waistcoat, has sat down on the floor, legs out, soles towards us, a little cross. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g9-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g10-0",
+   "file": "assets/g10-0.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Trunk, a young porter with a red cap, a red coat with golden buttons and a suitcase in each hand, stands, seen from the front, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g10-1",
+   "file": "assets/g10-1.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Trunk, a young porter with a red cap, a red coat with golden buttons and a suitcase in each hand, takes a step, one foot lifted, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g10-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g10-2",
+   "file": "assets/g10-2.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Trunk, a young porter with a red cap, a red coat with golden buttons and a suitcase in each hand, has sat down on the floor, legs out, soles towards us, a little cross. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g10-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g11-0",
+   "file": "assets/g11-0.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Mrs. Purl, an old lady with a white bun, violet glasses and a violet shawl, a small black cat beside her, stands, seen from the front, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g11-1",
+   "file": "assets/g11-1.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Mrs. Purl, an old lady with a white bun, violet glasses and a violet shawl, a small black cat beside her, takes a step, one foot lifted, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g11-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g11-2",
+   "file": "assets/g11-2.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Mrs. Purl, an old lady with a white bun, violet glasses and a violet shawl, a small black cat beside her, has sat down on the floor, legs out, soles towards us, a little cross. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g11-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g12-0",
+   "file": "assets/g12-0.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Mr. Quill, a very tall man with brown hair, a pencil behind the ear and a sheet of notes, stands, seen from the front, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g12-1",
+   "file": "assets/g12-1.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Mr. Quill, a very tall man with brown hair, a pencil behind the ear and a sheet of notes, takes a step, one foot lifted, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g12-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g12-2",
+   "file": "assets/g12-2.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "Mr. Quill, a very tall man with brown hair, a pencil behind the ear and a sheet of notes, has sat down on the floor, legs out, soles towards us, a little cross. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g12-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g13-0",
+   "file": "assets/g13-0.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The landlord, a tall man with black hair, a big moustache and a dark green coat, holding a lantern, stands, seen from the front, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g13-1",
+   "file": "assets/g13-1.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The landlord, a tall man with black hair, a big moustache and a dark green coat, holding a lantern, takes a step, one foot lifted, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g13-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g13-2",
+   "file": "assets/g13-2.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The landlord, a tall man with black hair, a big moustache and a dark green coat, holding a lantern, has sat down on the floor, legs out, soles towards us, a little cross. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g13-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g14-0",
+   "file": "assets/g14-0.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The butler, very upright, with white hair, half closed eyes, a black coat and a wine red bow tie, stands, seen from the front, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g14-1",
+   "file": "assets/g14-1.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The butler, very upright, with white hair, half closed eyes, a black coat and a wine red bow tie, takes a step, one foot lifted, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g14-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "g14-2",
+   "file": "assets/g14-2.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The butler, very upright, with white hair, half closed eyes, a black coat and a wine red bow tie, has sat down on the floor, legs out, soles towards us, a little cross. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g14-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "me-plain-0",
+   "file": "assets/me-plain-0.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The player, a young person in coral pyjamas and a coral nightcap with cream stripes and a bobble, in plain cream slippers, stands, seen from the front, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "me-plain-1",
+   "file": "assets/me-plain-1.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The player, a young person in coral pyjamas and a coral nightcap with cream stripes and a bobble, in plain cream slippers, takes a step, one foot lifted, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "me-plain-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "me-plain-2",
+   "file": "assets/me-plain-2.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The player, a young person in coral pyjamas and a coral nightcap with cream stripes and a bobble, in plain cream slippers, has sat down on the floor, legs out, soles towards us, a little cross. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "me-plain-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "me-rabbit-0",
+   "file": "assets/me-rabbit-0.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The player, a young person in coral pyjamas and a coral nightcap with cream stripes and a bobble, in white slippers with rabbit ears, stands, seen from the front, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "me-plain-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "me-rabbit-1",
+   "file": "assets/me-rabbit-1.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The player, a young person in coral pyjamas and a coral nightcap with cream stripes and a bobble, in white slippers with rabbit ears, takes a step, one foot lifted, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "me-plain-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "me-rabbit-2",
+   "file": "assets/me-rabbit-2.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The player, a young person in coral pyjamas and a coral nightcap with cream stripes and a bobble, in white slippers with rabbit ears, has sat down on the floor, legs out, soles towards us, a little cross. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "me-plain-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "me-clog-0",
+   "file": "assets/me-clog-0.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The player, a young person in coral pyjamas and a coral nightcap with cream stripes and a bobble, in wooden clogs with a coral strap, stands, seen from the front, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "me-plain-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "me-clog-1",
+   "file": "assets/me-clog-1.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The player, a young person in coral pyjamas and a coral nightcap with cream stripes and a bobble, in wooden clogs with a coral strap, takes a step, one foot lifted, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "me-plain-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "me-clog-2",
+   "file": "assets/me-clog-2.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The player, a young person in coral pyjamas and a coral nightcap with cream stripes and a bobble, in wooden clogs with a coral strap, has sat down on the floor, legs out, soles towards us, a little cross. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "me-plain-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "me-odd-0",
+   "file": "assets/me-odd-0.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The player, a young person in coral pyjamas and a coral nightcap with cream stripes and a bobble, in one small blue and one much too large pink slipper, stands, seen from the front, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "me-plain-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "me-odd-1",
+   "file": "assets/me-odd-1.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The player, a young person in coral pyjamas and a coral nightcap with cream stripes and a bobble, in one small blue and one much too large pink slipper, takes a step, one foot lifted, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "me-plain-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "me-odd-2",
+   "file": "assets/me-odd-2.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The player, a young person in coral pyjamas and a coral nightcap with cream stripes and a bobble, in one small blue and one much too large pink slipper, has sat down on the floor, legs out, soles towards us, a little cross. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "me-plain-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "me-duck-0",
+   "file": "assets/me-duck-0.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The player, a young person in coral pyjamas and a coral nightcap with cream stripes and a bobble, in yellow duck slippers, stands, seen from the front, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "me-plain-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "me-duck-1",
+   "file": "assets/me-duck-1.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The player, a young person in coral pyjamas and a coral nightcap with cream stripes and a bobble, in yellow duck slippers, takes a step, one foot lifted, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "me-plain-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "me-duck-2",
+   "file": "assets/me-duck-2.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The player, a young person in coral pyjamas and a coral nightcap with cream stripes and a bobble, in yellow duck slippers, has sat down on the floor, legs out, soles towards us, a little cross. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "me-plain-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "me-felt-0",
+   "file": "assets/me-felt-0.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The player, a young person in coral pyjamas and a coral nightcap with cream stripes and a bobble, in moss green felt slippers with a coral dot, stands, seen from the front, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "me-plain-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "me-felt-1",
+   "file": "assets/me-felt-1.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The player, a young person in coral pyjamas and a coral nightcap with cream stripes and a bobble, in moss green felt slippers with a coral dot, takes a step, one foot lifted, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "me-plain-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "me-felt-2",
+   "file": "assets/me-felt-2.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The player, a young person in coral pyjamas and a coral nightcap with cream stripes and a bobble, in moss green felt slippers with a coral dot, has sat down on the floor, legs out, soles towards us, a little cross. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "me-plain-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "me-boss-0",
+   "file": "assets/me-boss-0.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The player, a young person in coral pyjamas and a coral nightcap with cream stripes and a bobble, in dark green slippers with a golden seam, stands, seen from the front, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "me-plain-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "me-boss-1",
+   "file": "assets/me-boss-1.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The player, a young person in coral pyjamas and a coral nightcap with cream stripes and a bobble, in dark green slippers with a golden seam, takes a step, one foot lifted, whole figure. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "me-plain-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "me-boss-2",
+   "file": "assets/me-boss-2.png",
+   "size": [
+    240,
+    320
+   ],
+   "prompt": "The player, a young person in coral pyjamas and a coral nightcap with cream stripes and a bobble, in dark green slippers with a golden seam, has sat down on the floor, legs out, soles towards us, a little cross. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "me-plain-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "shoe-plain",
+   "file": "assets/shoe-plain.png",
+   "size": [
+    300,
+    220
+   ],
+   "prompt": "A pair of plain cream slippers from the front. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "shoe-rabbit",
+   "file": "assets/shoe-rabbit.png",
+   "size": [
+    300,
+    220
+   ],
+   "prompt": "A pair of white slippers with rabbit ears from the front. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "shoe-clog",
+   "file": "assets/shoe-clog.png",
+   "size": [
+    300,
+    220
+   ],
+   "prompt": "A pair of wooden clogs with a coral strap from the front. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "shoe-odd",
+   "file": "assets/shoe-odd.png",
+   "size": [
+    300,
+    220
+   ],
+   "prompt": "A pair of one small blue and one much too large pink slipper from the front. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "shoe-duck",
+   "file": "assets/shoe-duck.png",
+   "size": [
+    300,
+    220
+   ],
+   "prompt": "A pair of yellow duck slippers from the front. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "shoe-felt",
+   "file": "assets/shoe-felt.png",
+   "size": [
+    300,
+    220
+   ],
+   "prompt": "A pair of moss green felt slippers with a coral dot from the front. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "shoe-boss",
+   "file": "assets/shoe-boss.png",
+   "size": [
+    300,
+    220
+   ],
+   "prompt": "A pair of dark green slippers with a golden seam from the front. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f0-0",
+   "file": "assets/f0-0.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, calm: Dot, a girl of five with two brown bunches and yellow dotted pyjamas. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g0-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f0-1",
+   "file": "assets/f0-1.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, laughing: Dot, a girl of five with two brown bunches and yellow dotted pyjamas. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g0-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f1-0",
+   "file": "assets/f1-0.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, calm: Dash, a boy of seven with a straight brown fringe and blue pyjamas. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g1-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f1-1",
+   "file": "assets/f1-1.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, laughing: Dash, a boy of seven with a straight brown fringe and blue pyjamas. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g1-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f2-0",
+   "file": "assets/f2-0.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, calm: Mr. Comb, a broad old man with a long pale beard, a straw hat and an amber dressing gown. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g2-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f2-1",
+   "file": "assets/f2-1.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, laughing: Mr. Comb, a broad old man with a long pale beard, a straw hat and an amber dressing gown. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g2-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f3-0",
+   "file": "assets/f3-0.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, calm: Mr. Rumble, a round man with closed eyes, a violet sleeping mask pushed up and a violet dressing gown. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g3-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f3-1",
+   "file": "assets/f3-1.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, laughing: Mr. Rumble, a round man with closed eyes, a violet sleeping mask pushed up and a violet dressing gown. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g3-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f4-0",
+   "file": "assets/f4-0.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, calm: Umber, a red haired young painter with a coral beret and green striped pyjamas. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g4-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f4-1",
+   "file": "assets/f4-1.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, laughing: Umber, a red haired young painter with a coral beret and green striped pyjamas. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g4-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f5-0",
+   "file": "assets/f5-0.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, calm: Ochre, his twin with a blue beret and blue striped pyjamas. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g5-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f5-1",
+   "file": "assets/f5-1.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, laughing: Ochre, his twin with a blue beret and blue striped pyjamas. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g5-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f6-0",
+   "file": "assets/f6-0.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, calm: Hinge, a bald man with a black moustache and a grey dressing gown, a ring of keys at the hand. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g6-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f6-1",
+   "file": "assets/f6-1.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, laughing: Hinge, a bald man with a black moustache and a grey dressing gown, a ring of keys at the hand. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g6-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f7-0",
+   "file": "assets/f7-0.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, calm: Ridley, a young woman with a black ponytail, a red headband with a lamp and an orange jacket. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g7-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f7-1",
+   "file": "assets/f7-1.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, laughing: Ridley, a young woman with a black ponytail, a red headband with a lamp and an orange jacket. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g7-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f8-0",
+   "file": "assets/f8-0.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, calm: Mrs. Ladle, the cook, with a tall white hat, a brown bob, an apron and a golden ladle. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g8-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f8-1",
+   "file": "assets/f8-1.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, laughing: Mrs. Ladle, the cook, with a tall white hat, a brown bob, an apron and a golden ladle. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g8-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f9-0",
+   "file": "assets/f9-0.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, calm: Mr. Rook, a thin man with grey hair, round glasses, a pointed beard and a chequered waistcoat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g9-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f9-1",
+   "file": "assets/f9-1.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, laughing: Mr. Rook, a thin man with grey hair, round glasses, a pointed beard and a chequered waistcoat. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g9-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f10-0",
+   "file": "assets/f10-0.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, calm: Trunk, a young porter with a red cap, a red coat with golden buttons and a suitcase in each hand. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g10-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f10-1",
+   "file": "assets/f10-1.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, laughing: Trunk, a young porter with a red cap, a red coat with golden buttons and a suitcase in each hand. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g10-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f11-0",
+   "file": "assets/f11-0.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, calm: Mrs. Purl, an old lady with a white bun, violet glasses and a violet shawl, a small black cat beside her. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g11-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f11-1",
+   "file": "assets/f11-1.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, laughing: Mrs. Purl, an old lady with a white bun, violet glasses and a violet shawl, a small black cat beside her. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g11-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f12-0",
+   "file": "assets/f12-0.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, calm: Mr. Quill, a very tall man with brown hair, a pencil behind the ear and a sheet of notes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g12-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f12-1",
+   "file": "assets/f12-1.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, laughing: Mr. Quill, a very tall man with brown hair, a pencil behind the ear and a sheet of notes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g12-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f13-0",
+   "file": "assets/f13-0.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, calm: the landlord, a tall man with black hair, a big moustache and a dark green coat, holding a lantern. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g13-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f13-1",
+   "file": "assets/f13-1.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, laughing: the landlord, a tall man with black hair, a big moustache and a dark green coat, holding a lantern. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g13-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f14-0",
+   "file": "assets/f14-0.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, calm: the butler, very upright, with white hair, half closed eyes, a black coat and a wine red bow tie. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g14-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f14-1",
+   "file": "assets/f14-1.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, laughing: the butler, very upright, with white hair, half closed eyes, a black coat and a wine red bow tie. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g14-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f15-0",
+   "file": "assets/f15-0.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, calm: the player, a young person in coral pyjamas and a coral nightcap with cream stripes and a bobble. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "me-plain-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f15-1",
+   "file": "assets/f15-1.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a gold rim on a dark green sunburst, head and shoulders from the front, laughing: the player, a young person in coral pyjamas and a coral nightcap with cream stripes and a bobble. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "me-plain-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "f15b-0",
+   "file": "assets/f15b-0.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "Round portrait with a blue rim, head and shoulders, laughing: the second player, a boy with a straight brown fringe and blue pyjamas. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "g1-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "pudding",
+   "file": "assets/pudding.png",
+   "size": [
+    128,
+    120
+   ],
+   "prompt": "A small caramel pudding with a cherry on a white plate. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "spoon",
+   "file": "assets/spoon.png",
+   "size": [
+    88,
+    168
+   ],
+   "prompt": "A silver spoon, upright. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "nospoon",
+   "file": "assets/nospoon.png",
+   "size": [
+    88,
+    168
+   ],
+   "prompt": "The empty outline of spoon in pale green. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "spoon",
+   "refUse": "part"
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    112,
+    120
+   ],
+   "prompt": "A pale green padlock. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "left",
+   "file": "assets/left.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "A cream arrow head to the left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bars",
+   "file": "assets/bars.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "Pause sign: two cream bars. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lamp",
+   "file": "assets/lamp.png",
+   "size": [
+    88,
+    112
+   ],
+   "prompt": "A small lit lamp with a glowing cream globe. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "nolamp",
+   "file": "assets/nolamp.png",
+   "size": [
+    88,
+    112
+   ],
+   "prompt": "The same lamp as lamp, not lit, dark green. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "lamp",
+   "refUse": "same"
+  },
+  {
+   "name": "cookie",
+   "file": "assets/cookie.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "A round biscuit with dark chocolate drops. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "eye",
+   "file": "assets/eye.png",
+   "size": [
+    144,
+    112
+   ],
+   "prompt": "An open eye with a coral iris. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "key",
+   "file": "assets/key.png",
+   "size": [
+    96,
+    168
+   ],
+   "prompt": "An old golden key, upright. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "nokey",
+   "file": "assets/nokey.png",
+   "size": [
+    96,
+    168
+   ],
+   "prompt": "The empty outline of key in pale green. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "key",
+   "refUse": "part"
+  },
+  {
+   "name": "moon",
+   "file": "assets/moon.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A cream crescent moon. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sun",
+   "file": "assets/sun.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small golden sun with straight rays. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    144,
+    168
+   ],
+   "prompt": "A white hand with one finger pointing up. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "two",
+   "file": "assets/two.png",
+   "size": [
+    144,
+    112
+   ],
+   "prompt": "Two small people side by side, one coral, one blue. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "stairs",
+   "file": "assets/stairs.png",
+   "size": [
+    192,
+    180
+   ],
+   "prompt": "A dark round-topped opening with a golden frame and a few cream steps going up. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mini",
+   "file": "assets/mini.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A small half open golden door. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "clap",
+   "file": "assets/clap.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "Eight short golden strokes in a ring. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "night",
+   "file": "assets/night.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A calm dark green wall with a very faint pattern of overlapping shells; the floor of the hotel is laid upon it.",
+   "transparent": false
+  },
+  {
+   "name": "house-1",
+   "file": "assets/house-1.png",
+   "size": [
+    1140,
+    740
+   ],
+   "prompt": "One floor of a hotel at night, cut open and seen slanting from above: 3 x 3 square rooms (columns x rows) with inlaid floors, cream chequers and mint planks, thin brass lines between them; behind it a low dark green wall with round-topped windows and golden shell lamps, on the left a narrow inner wall, in front the cut edge with a gold band and small lit windows of the floor below. Rows lean to the left towards us. No doors, no people, no furniture. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "house-2",
+   "file": "assets/house-2.png",
+   "size": [
+    1140,
+    740
+   ],
+   "prompt": "One floor of a hotel at night, cut open and seen slanting from above: 3 x 3 square rooms (columns x rows) with inlaid floors, framed peach rooms and cream chequers, thin brass lines between them; behind it a low dark green wall with round-topped windows and golden shell lamps, on the left a narrow inner wall, in front the cut edge with a gold band and small lit windows of the floor below. Rows lean to the left towards us. No doors, no people, no furniture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "house-1",
+   "refUse": "part"
+  },
+  {
+   "name": "house-3",
+   "file": "assets/house-3.png",
+   "size": [
+    1140,
+    740
+   ],
+   "prompt": "One floor of a hotel at night, cut open and seen slanting from above: 3 x 3 square rooms (columns x rows) with inlaid floors, cream and mint zigzag, thin brass lines between them; behind it a low dark green wall with round-topped windows and golden shell lamps, on the left a narrow inner wall, in front the cut edge with a gold band and small lit windows of the floor below. Rows lean to the left towards us. No doors, no people, no furniture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "house-1",
+   "refUse": "part"
+  },
+  {
+   "name": "house-4",
+   "file": "assets/house-4.png",
+   "size": [
+    1140,
+    740
+   ],
+   "prompt": "One floor of a hotel at night, cut open and seen slanting from above: 4 x 3 square rooms (columns x rows) with inlaid floors, peach fans and blue-green planks, thin brass lines between them; behind it a low dark green wall with round-topped windows and golden shell lamps, on the left a narrow inner wall, in front the cut edge with a gold band and small lit windows of the floor below. Rows lean to the left towards us. No doors, no people, no furniture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "house-1",
+   "refUse": "part"
+  },
+  {
+   "name": "house-5",
+   "file": "assets/house-5.png",
+   "size": [
+    1140,
+    740
+   ],
+   "prompt": "One floor of a hotel at night, cut open and seen slanting from above: 4 x 3 square rooms (columns x rows) with inlaid floors, cream diamonds and mint chequers, thin brass lines between them; behind it a low dark green wall with round-topped windows and golden shell lamps, on the left a narrow inner wall, in front the cut edge with a gold band and small lit windows of the floor below. Rows lean to the left towards us. No doors, no people, no furniture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "house-1",
+   "refUse": "part"
+  },
+  {
+   "name": "house-6",
+   "file": "assets/house-6.png",
+   "size": [
+    1140,
+    740
+   ],
+   "prompt": "One floor of a hotel at night, cut open and seen slanting from above: 4 x 3 square rooms (columns x rows) with inlaid floors, planks in peach and cream suns, thin brass lines between them; behind it a low dark green wall with round-topped windows and golden shell lamps, on the left a narrow inner wall, in front the cut edge with a gold band and small lit windows of the floor below. Rows lean to the left towards us. No doors, no people, no furniture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "house-1",
+   "refUse": "part"
+  },
+  {
+   "name": "house-7",
+   "file": "assets/house-7.png",
+   "size": [
+    1140,
+    740
+   ],
+   "prompt": "One floor of a hotel at night, cut open and seen slanting from above: 4 x 3 square rooms (columns x rows) with inlaid floors, blue-green chequers and lilac frames, thin brass lines between them; behind it a low dark green wall with round-topped windows and golden shell lamps, on the left a narrow inner wall, in front the cut edge with a gold band and small lit windows of the floor below. Rows lean to the left towards us. No doors, no people, no furniture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "house-1",
+   "refUse": "part"
+  },
+  {
+   "name": "house-8",
+   "file": "assets/house-8.png",
+   "size": [
+    1140,
+    740
+   ],
+   "prompt": "One floor of a hotel at night, cut open and seen slanting from above: 4 x 3 square rooms (columns x rows) with inlaid floors, cream zigzag and mint diamonds, thin brass lines between them; behind it a low dark green wall with round-topped windows and golden shell lamps, on the left a narrow inner wall, in front the cut edge with a gold band and small lit windows of the floor below. Rows lean to the left towards us. No doors, no people, no furniture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "house-1",
+   "refUse": "part"
+  },
+  {
+   "name": "house-9",
+   "file": "assets/house-9.png",
+   "size": [
+    1140,
+    740
+   ],
+   "prompt": "One floor of a hotel at night, cut open and seen slanting from above: 4 x 4 square rooms (columns x rows) with inlaid floors, suns in blue-green and peach planks, thin brass lines between them; behind it a low dark green wall with round-topped windows and golden shell lamps, on the left a narrow inner wall, in front the cut edge with a gold band and small lit windows of the floor below. Rows lean to the left towards us. No doors, no people, no furniture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "house-1",
+   "refUse": "part"
+  },
+  {
+   "name": "house-10",
+   "file": "assets/house-10.png",
+   "size": [
+    1140,
+    740
+   ],
+   "prompt": "One floor of a hotel at night, cut open and seen slanting from above: 4 x 4 square rooms (columns x rows) with inlaid floors, lilac and cream chequers, thin brass lines between them; behind it a low dark green wall with round-topped windows and golden shell lamps, on the left a narrow inner wall, in front the cut edge with a gold band and small lit windows of the floor below. Rows lean to the left towards us. No doors, no people, no furniture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "house-1",
+   "refUse": "part"
+  },
+  {
+   "name": "house-11",
+   "file": "assets/house-11.png",
+   "size": [
+    1140,
+    740
+   ],
+   "prompt": "One floor of a hotel at night, cut open and seen slanting from above: 5 x 3 square rooms (columns x rows) with inlaid floors, mint frames and pale yellow zigzag, thin brass lines between them; behind it a low dark green wall with round-topped windows and golden shell lamps, on the left a narrow inner wall, in front the cut edge with a gold band and small lit windows of the floor below. Rows lean to the left towards us. No doors, no people, no furniture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "house-1",
+   "refUse": "part"
+  },
+  {
+   "name": "house-12",
+   "file": "assets/house-12.png",
+   "size": [
+    1140,
+    740
+   ],
+   "prompt": "One floor of a hotel at night, cut open and seen slanting from above: 5 x 4 square rooms (columns x rows) with inlaid floors, peach fans and cream diamonds, thin brass lines between them; behind it a low dark green wall with round-topped windows and golden shell lamps, on the left a narrow inner wall, in front the cut edge with a gold band and small lit windows of the floor below. Rows lean to the left towards us. No doors, no people, no furniture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "house-1",
+   "refUse": "part"
+  },
+  {
+   "name": "house-13",
+   "file": "assets/house-13.png",
+   "size": [
+    1140,
+    740
+   ],
+   "prompt": "One floor of a hotel at night, cut open and seen slanting from above: 4 x 4 square rooms (columns x rows) with inlaid floors, blue-green diamonds and cream frames, thin brass lines between them; behind it a low dark green wall with round-topped windows and golden shell lamps, on the left a narrow inner wall, in front the cut edge with a gold band and small lit windows of the floor below. Rows lean to the left towards us. No doors, no people, no furniture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "house-1",
+   "refUse": "part"
+  },
+  {
+   "name": "house-14",
+   "file": "assets/house-14.png",
+   "size": [
+    1140,
+    740
+   ],
+   "prompt": "One floor of a hotel at night, cut open and seen slanting from above: 5 x 4 square rooms (columns x rows) with inlaid floors, cream fans with golden lines and mint suns, thin brass lines between them; behind it a low dark green wall with round-topped windows and golden shell lamps, on the left a narrow inner wall, in front the cut edge with a gold band and small lit windows of the floor below. Rows lean to the left towards us. No doors, no people, no furniture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "house-1",
+   "refUse": "part"
+  },
+  {
+   "name": "house-x4",
+   "file": "assets/house-x4.png",
+   "size": [
+    1140,
+    740
+   ],
+   "prompt": "One floor of a hotel at night, cut open and seen slanting from above: 4 x 3 square rooms (columns x rows) with inlaid floors, cream chequers and mint diamonds, thin brass lines between them; behind it a low dark green wall with round-topped windows and golden shell lamps, on the left a narrow inner wall, in front the cut edge with a gold band and small lit windows of the floor below. Rows lean to the left towards us. No doors, no people, no furniture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "house-1",
+   "refUse": "part"
+  },
+  {
+   "name": "house-x5",
+   "file": "assets/house-x5.png",
+   "size": [
+    1140,
+    740
+   ],
+   "prompt": "One floor of a hotel at night, cut open and seen slanting from above: 5 x 3 square rooms (columns x rows) with inlaid floors, lilac diamonds and cream frames, thin brass lines between them; behind it a low dark green wall with round-topped windows and golden shell lamps, on the left a narrow inner wall, in front the cut edge with a gold band and small lit windows of the floor below. Rows lean to the left towards us. No doors, no people, no furniture. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "house-1",
+   "refUse": "part"
+  },
+  {
+   "name": "front",
+   "file": "assets/front.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "Night in the mountains: a huge cream moon with a gold ring and rays, dark green hills on the left, on the right a floor of cream and mint inlay cut open like a stage; a laughing young person in a coral nightcap tiptoes over it with a pudding, behind two golden door leaves round a brass post looks a tall man with a black moustache. The left third is quiet for the title.",
+   "transparent": false
+  },
+  {
+   "name": "hall",
+   "file": "assets/hall.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A dark green wall with faint sun rays from both upper corners and a gold band along the floor. Quiet; plates are laid upon it.",
+   "transparent": false
+  },
+  {
+   "name": "morning",
+   "file": "assets/morning.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "Morning in the mountains: a pale sun with a gold ring and wide rays in a peach sky, green hills in two layers, a dark green ledge with a gold band in front. The middle is empty.",
+   "transparent": false
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "An art deco poster: under a huge cream moon a laughing person in a coral nightcap tiptoes with a pudding over a cut-open hotel floor of cream and mint inlay; a tall man with a moustache looks over two golden door leaves on a brass post. No writing."
+  }
+ ]
+}

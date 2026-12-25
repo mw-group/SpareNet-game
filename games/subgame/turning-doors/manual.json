@@ -1,0 +1,152 @@
+{
+ "en": {
+  "goal": "One runs with the pudding, one runs after. Doors stand between the rooms, two leaves at a right angle round a post; whoever pushes through turns them, and shuts or opens the way for the other. First you run, then you run after. If you lasted at least as long as they did, the night is yours. Still free after twelve rounds: it is morning, and you have won at once.",
+  "steps": [
+   "Lit rooms are the ones you can reach. Two rooms if the way is clear, one if you have to push a door.",
+   "Hold a room, or point at it, to see how the doors will stand. Let go to walk there; slide away to think again.",
+   "Staying put is a move as well.",
+   "Then you change over: the same house, seen from the other side, and you have to catch them in time.",
+   "Catch them in the number of rounds on the plate, and the silver spoon is yours too."
+  ],
+  "controls": [
+   {
+    "input": "Tap",
+    "does": "Go to a room; hold to look first"
+   },
+   {
+    "input": "Mouse",
+    "does": "Point to look, click to go"
+   },
+   {
+    "input": "Arrow keys, W A S D",
+    "does": "Choose a room"
+   },
+   {
+    "input": "Enter",
+    "does": "Go there"
+   },
+   {
+    "input": "Space",
+    "does": "Stay put"
+   },
+   {
+    "input": "R",
+    "does": "Show which rooms the other can reach"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick chooses, A goes, X stays, Y shows their reach, B goes back"
+   },
+   {
+    "input": "Esc, Start",
+    "does": "Pause; everything is kept"
+   }
+  ],
+  "tips": [
+   "Keep a door at hand that shuts behind you.",
+   "When you chase, do not follow. Wait where the door will open.",
+   "Most guests have a habit. Dot looks out of the window, Dash pushes whatever door there is.",
+   "Two people can play on one device: each of you runs once."
+  ]
+ },
+ "ja": {
+  "goal": "ひとりがプリンを持ってにげ、ひとりが追います。部屋のあいだには、柱のまわりを回る二枚の扉。押して通ると扉が回り、相手の道をふさいだり、あけたりします。はじめは、にげる番。つぎは、追う番。相手とおなじか、それより長くにげられれば勝ち。十二回にげきれば朝になり、その場で勝ちです。",
+  "steps": [
+   "明るい部屋へ行けます。あいていれば二部屋、扉を押すなら一部屋。",
+   "部屋を押さえるか、マウスでさすと、扉のとまる向きが見えます。はなすと歩き、ずらせばやめられます。",
+   "じっとしているのも一手です。",
+   "そのあと交代。おなじ間取りを反対側から見て、こんどは時間までにつかまえます。",
+   "札に書かれた回数でつかまえると、銀のさじももらえます。"
+  ],
+  "controls": [
+   {
+    "input": "タップ",
+    "does": "部屋へ行く。押さえると先に見える"
+   },
+   {
+    "input": "マウス",
+    "does": "さして見る、クリックで行く"
+   },
+   {
+    "input": "矢印キー、W A S D",
+    "does": "部屋をえらぶ"
+   },
+   {
+    "input": "Enter",
+    "does": "そこへ行く"
+   },
+   {
+    "input": "スペース",
+    "does": "じっとする"
+   },
+   {
+    "input": "R",
+    "does": "相手の行ける部屋を見る"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックでえらぶ、A で行く、X でじっとする、Y で相手の行ける部屋、B でもどる"
+   },
+   {
+    "input": "Esc、Start",
+    "does": "休む。そのまま残る"
+   }
+  ],
+  "tips": [
+   "うしろで閉まる扉を、いつもひとつ手もとに。",
+   "追うときは、うしろをついて行かない。扉のあく側で待つ。",
+   "お客にはくせがある。まるちゃんは窓の外を見る。かくくんは、扉があれば押す。",
+   "一台でふたり遊べます。ひとり一回ずつ、にげます。"
+  ]
+ },
+ "zh": {
+  "goal": "一个人端着布丁逃，一个人追。房间之间是绕着柱子转的门，两片门板夹成直角，谁推过去门就跟着转，关上一条路，也许又打开一条。先是你逃，再换你追。你撑的轮数不比他少，这一夜就归你。撑过十二轮，天亮了，当场就赢。",
+  "steps": [
+   "亮着的房间都能去。路空着走两间，要推门只过一间。",
+   "按住一间房，或者用鼠标指着，先看门会停在哪边。松手就走，挪开就不走。",
+   "不动也算一步。",
+   "然后换过来：还是这层楼，从另一边看，你得按时抓到他。",
+   "在牌子上写的轮数以内抓到，银勺也是你的。"
+  ],
+  "controls": [
+   {
+    "input": "点一下",
+    "does": "去那间房，按住可以先看"
+   },
+   {
+    "input": "鼠标",
+    "does": "指着看，点一下走"
+   },
+   {
+    "input": "方向键、W A S D",
+    "does": "选房间"
+   },
+   {
+    "input": "回车",
+    "does": "走过去"
+   },
+   {
+    "input": "空格",
+    "does": "不动"
+   },
+   {
+    "input": "R",
+    "does": "看他能到哪些房间"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆选，A 走，X 不动，Y 看他能到哪，B 返回"
+   },
+   {
+    "input": "Esc、Start",
+    "does": "暂停，都替你留着"
+   }
+  ],
+  "tips": [
+   "手边总留一扇推过去会关上的门。",
+   "追的时候别跟在后面，到门会打开的那一边去等。",
+   "住客多半有毛病：圆圆爱看窗外，方方见门就推。",
+   "两个人能用一台机器玩，一人逃一次。"
+  ]
+ }
+}
