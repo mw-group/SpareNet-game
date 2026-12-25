@@ -1,7 +1,7 @@
 // One evening in a belfry: the look at the cards before, the ringing itself, and what is said after it.
 
 import type { Actor, Ctx } from '../../../engine/api/core';
-import { pic, ready } from './art';
+import { pic, PICS, ready } from './art';
 import { clamp, CREAM, easeOut, GREEN, Heap, INK, lengthOf, LIT, PAPER, RED, SOFT, Stage, Z } from './kit';
 import { HEAVY, isHome, LEAD, LIMIT, next, pairs, plan, prizeEnd, prizeRow, Ringing, slotTime, STAGES, weekStage, wholeStage, WINDOW, WINDOW2, type Change, type Order, type Stage as Night } from './rules';
 import { air, hear } from './sounds';
@@ -26,7 +26,7 @@ const letters = (s: Night): Change[] => { const out: Change[] = []; for (const c
 export function prepScene(ctx: Ctx, data: unknown): void {
   const s = new Stage(ctx), g = load(ctx), d = (data ?? {}) as Task, { s: night } = nightOf(d), n = d.n ?? 0, h = new Heap(); ctx.platform.mayLeave(true); wall(ctx, night.tower); const go = (t: Task = {}): void => ctx.goto('play', { ...d, ...t }), back = (): void => ctx.goto(d.whole || d.week !== undefined ? 'more' : 'map'); s.onBack = back;
   s.panel(0, 8, 1160, 636, Z.thing, PAPER); s.button({ x: -510, y: 270, w: 92, h: 76, label: '<', size: 40, layer: Z.hud, tag: 'back', go: back }); const name = d.whole ? s.say('whole') : d.week !== undefined ? s.say('week') : s.line(NIGHTS[n]); s.text(0, 276, name, fit(name, 50, 760), INK, Z.hud, { font: 'title' }); const you = `${s.say('you', night.bell + 1)}　${night.n} × ${night.rows}`; s.text(0, 220, you, fit(you, 28, 800), RED, Z.hud);
-  const cards = letters(night), cw = Math.min(196, 566 / cards.length - 6); s.text(-270, 168, s.say('prev'), 28, SOFT, Z.hud); cards.forEach((c, i) => { const x = -270 + (i - (cards.length - 1) / 2) * (cw + 6); s.panel(x, 52, cw, 172, Z.water, LIT); scheme(s, h, night.n, c, x, 78, cw - 20, 84, -1, Z.water + 2, Math.min(3.4, 1.1 + Math.sqrt(g.used[c[0]] ?? 0) * 0.14)); const w = s.say(c[0]); s.text(x, -4, w, 26, INK, Z.water + 3, { width: cw - 12 }); });
+  const cards = letters(night), cw = Math.min(196, 566 / cards.length - 6); s.text(-270, 168, s.say('prev'), 28, SOFT, Z.hud); cards.forEach((c, i) => { const x = -270 + (i - (cards.length - 1) / 2) * (cw + 6); s.panel(x, 46, cw, 184, Z.water, LIT); scheme(s, h, night.n, c, x, 78, cw - 20, 84, -1, Z.water + 2, Math.min(3.4, 1.1 + Math.sqrt(g.used[c[0]] ?? 0) * 0.14)); const w = s.say(c[0]); s.text(x, -8, w, 24, INK, Z.water + 3, { width: cw - 4 }); });
   // The way of one's own bell through the first rounds.
   const r = new Ringing(night), X = (p: number): number => 330 + (p - (night.n - 1) / 2) * (360 / night.n); let was = r.place(); const lead = plan(night); for (let i = 0; i < 9; i++) { const y = 160 - i * 30, p = r.place(); for (let q = 0; q < night.n; q++) s.dot(X(q), y, 4, '#cbb899', Z.water + 1); s.dot(X(p), y, 9, RED, Z.water + 3); if (i) { const a = pic(ctx, 'line-me', (X(p) + X(was)) / 2, y + 15, Z.water + 2); a.scaleX = Math.hypot(X(p) - X(was), 30) / 100; a.angle = (Math.atan2(-30, X(p) - X(was)) * 180) / Math.PI; } was = p; if (lead.C.includes(r.at)) r.call('C'); r.step(); }
   s.button({ x: 330, y: -240, w: 380, h: 104, label: s.say('start'), size: 40, main: true, layer: Z.hud, tag: 'go', go: () => go() }); const owned = g.goods.length > 0;
@@ -64,7 +64,7 @@ export function playScene(ctx: Ctx, data: unknown): void {
   const pull = (p: Person): void => { pose(p, 2); drop(p); void s.wait(0.34).then(() => pose(p, 0)); };
 
   // The sheet: this round's row, the way behind, the next card.
-  pic(ctx, 'sheet', 0, 14, Z.water); const cell = 440 / N, X = (p: number): number => (p - (N - 1) / 2) * cell, scale = Math.min(1.12, cell / 60), rows: Row[] = [], card = new Heap(), fog: Actor[] = []; const runner = s.dot(-300, ROW + 36, 6, RED, Z.water + 8);
+  const sheet = pic(ctx, 'sheet', 0, 14, Z.water), low = 14 - PICS.sheet.size[1] / 2 + 8, tall = PICS.sheet.size[1] - 16; let grown = 0; const cell = 440 / N, X = (p: number): number => (p - (N - 1) / 2) * cell, scale = Math.min(1.45, cell / 60), rows: Row[] = [], card = new Heap(), fog: Actor[] = []; const runner = s.dot(-300, ROW + 36, 6, RED, Z.water + 8);
   const green = (): number => { const r = ring.at, nod = use('nod') && r < 8 + lesson || (night.follow ?? 0) > r; if (!nod || r < lesson) return -1; const p = ring.place(); return p > 0 ? ring.order[p - 1] : r > 0 ? ring.rows[r - 1]?.[N - 1] ?? -1 : -1; };
   const kind = (b: number): string => (b === ring.bell && marked() ? 's-me' : b === green() ? 's-f' : 's');
   const lay = (): void => {
@@ -75,6 +75,8 @@ export function playScene(ctx: Ctx, data: unknown): void {
     let line: Actor | null = null; const dot = s.dot(X(p), ROW + 2, 8, RED, Z.water + 2); dot.alpha = 0; if (prev) { const w = ring.rows[ring.at - 1].indexOf(ring.bell), dx = X(p) - X(w); line = pic(ctx, 'line-me', (X(p) + X(w)) / 2, ROW + STEP / 2, Z.water + 1); line.scaleX = Math.hypot(dx, STEP) / 100; line.angle = (Math.atan2(-STEP, dx) * 180) / Math.PI; line.alpha = 0; } rows.unshift({ cells: cells, nums: nums, line: line, dot: dot });
     const f = night.fog, foggy = !!f && ring.at >= f[0] && ring.at < f[1]; if (foggy && !fog.length) { for (const x of [-120, 120]) fog.push(pic(ctx, 'fogc', x, ROW + 4, Z.water + 7, 1)); for (const x of [-560, -380, 380, 560]) for (const y of [-70, 40]) fog.push(pic(ctx, 'fogc', x, PEOPLE + y, Z.tree, 1.9)); fog.forEach((a) => { a.alpha = 0; void s.run(1, (k) => { a.alpha = k * 0.96; }); }); } if (!foggy && fog.length) { for (const a of fog.splice(0)) void s.run(1, (k) => { a.alpha = 0.96 * (1 - k); }).then(() => a.kill()); } next1();
   };
+  // The paper is only as tall as what is written on it.
+  s.each((dt) => { const k = clamp((ROW + 58 + (rows.length - 1) * STEP - low) / tall, 0.4, 1); grown = grown ? grown + (k - grown) * Math.min(1, dt * 7) : k; sheet.scaleY = grown; sheet.y = low + (tall * grown) / 2; });
   const next1 = (): void => { card.clear(); if (ring.at >= lastRow) return; const c = ring.coming(), nm = s.say(nameOf(c)), two = use('card') && ring.at + 1 < lastRow ? `${nm}  ›  ${s.say(nameOf(ring.coming(1)))}` : nm; scheme(s, card, N, c, 0, -100, 440, 58, marked() ? ring.place() : -1, Z.water + 2, 1.3); card.add(s.text(0, -164, two, fit(two, 30, 430), c === 'C' ? RED : INK, Z.water + 4)); };
 
   // Above: where we are, and the knots for mistakes. Below: one sentence, and the two calls.
