@@ -43,7 +43,7 @@ dark boards, a pale iron rim and boss, 0.56 m wide.""",
   frame of every motion from four sides and repair what collapses, or where cloth cuts into the body.
 - MOTIONS: take the six motions of the file over unchanged and give the four cloth bones their part: heavy cloth that trails 2 to 4 frames behind and never goes through legs or back.
 - One texture 1024 x 1024: the face, the hood and the back of the mantle get a generous share.""",
-  ', and below it: the figure from behind at the distance of the game on a dark, a middle grey and a pale ground; the face large; six moments of the motions; the four pieces head, body, hands, legs side by side', BODY)
+  ', and below it: the figure from behind at the distance of the game on a dark, a middle grey and a pale ground; the face large; six moments of the motions; the four pieces head, body, hands, legs side by side', BODY + ['art-tool/models/sw-moves/sw-moves.glb'])
 
 brief('sw-leadback', """The lead carrier, the big bent figure in the middle of the picture: one of those who had to carry other people's weight for centuries and has grown together with it.
 A foe, but a sad one, no longer a man: a broad creature bent forward until the trunk lies almost level, highest point of the body 1.6 m, top of the load about 2.1 m, 1.5 m wide at the shoulders. Short bowed thick legs with broad feet. Enormously

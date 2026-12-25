@@ -34,7 +34,7 @@ function thin(times, values, w, path) {
   return { times: keep.map((i) => times[i]), values: keep.flatMap((i) => [...v.subarray(i * w, i * w + w)]) };
 }
 
-const base = open(figure), bones = new Map(base.json.nodes.map((n, i) => [n.name, i])), clips = new Map();
+const base = open(figure), bones = new Map(base.json.skins.flatMap((s) => s.joints).map((i) => [base.json.nodes[i].name, i])), clips = new Map();
 for (const f of [base, open(more[0]), ...more.slice(1).map(open)]) for (const a of f.json.animations ?? []) {
   clips.set(a.name, a.channels.map((c) => {
     const from = f.json.nodes[c.target.node], node = bones.get(from.name), path = c.target.path, s = a.samplers[c.sampler];
