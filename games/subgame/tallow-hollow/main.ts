@@ -56,9 +56,19 @@ function titleScene(ctx: Ctx, from?: unknown): void {
   let y = saved ? 34 : 14;
   const add = (label: string, kind: 'red' | 'gold' | 'blue', tag: string, fn: () => void): void => { s.button(x, y, 360, saved ? 80 : 88, label, kind, tag, L.hud, free(fn)); y -= saved ? 90 : 100; };
   if (saved) add(s.say('resume'), 'red', 'resume', () => ctx.goto('play', { saved: saved.state, tally: saved.tally } satisfies PlayData));
-  add(s.say('start'), saved ? 'gold' : 'red', 'start', () => ctx.goto('play', { area: 'town' } satisfies PlayData));
+  const begin = (): void => ctx.goto('play', { area: 'town' } satisfies PlayData);
+  add(s.say('start'), saved ? 'gold' : 'red', 'start', () => { if (saved) open = afresh(s, begin, () => { open = null; }); else begin(); });
   add(s.say('two'), 'gold', 'two', () => ctx.goto('lobby'));
   add(s.say('settings'), 'blue', 'settings', () => { open = settings(s, () => { open = null; }); });
+}
+
+/** Only somebody with a night of their own is asked: it would be replaced. The way back comes first, so a key pressed in haste does no harm. */
+function afresh(s: Screen, begin: () => void, done: () => void): Panel {
+  const p = new Panel(s, 720, 340, s.say('start'));
+  p.text(0, 24, s.say('replaced'), 27, CREAM, 600);
+  p.button(-160, -92, 290, 82, s.say('back'), 'blue', 'back', () => { p.close(); done(); });
+  p.button(160, -92, 290, 82, s.say('begin'), 'red', 'afresh', begin);
+  return p;
 }
 
 export default defineGame({

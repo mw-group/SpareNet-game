@@ -8,6 +8,7 @@ export const WORDS: Record<string, Line> = {
   title: ['Tallow Hollow', '蝋燭の町', '蜡烛镇'],
   subtitle: ['The last night', '最後の夜', '最后一夜'],
   start: ['New night', 'はじめから', '新的一夜'],
+  replaced: ['The night you saved will be lost.', '前のつづきは消えてしまいます。', '上次的进度会被盖掉。'],
   resume: ['Continue', 'つづきから', '继续上次'],
   back: ['Back', '戻る', '返回'],
   settings: ['Settings', '設定', '设置'],
