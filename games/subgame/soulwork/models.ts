@@ -6,7 +6,7 @@ import { PICTURES } from './far';
 
 /** Files under assets/models. */
 export const MODELS: Record<string, string> = {
-  hero: 'models/hero.glb', leadback: 'models/leadback.glb', swallower: 'models/swallower.glb', 'held-lid': 'models/lid.glb', bowls: 'models/bowls.glb',
+  hero: 'models/hero.glb', leadback: 'models/leadback.glb', swallower: 'models/swallower.glb', 'held-lid': 'models/lid.glb', bowls: 'models/bowls.glb', tethered: 'models/tethered.glb',
   ...Object.fromEntries('sign sign-far chest chest-far burden burden-far ladder rail basket pan counter gateleaf gateleaf-b bridge arch arch-far lamp lamp-far pier pier-far road steps steps-far crates crates-far gallery gallery-far hoist hoist-far scale scale-far scale-small scale-small-far wall-mid-a wall-mid-a-far wall-mid-b wall-mid-b-far wall-top wall-top-far earth earth-far earth-top earth-top-far cliff cliff-far cliff-b cliff-b-far cliff-top cliff-top-far low low-far corner corner-far pillar pillar-far door door-far'.split(' ').map((n) => ['p-' + n, `parts/${n}.glb`])),
 };
 /** The pictures the painted parts share, one for each set (art/parts.mjs). */
@@ -25,6 +25,8 @@ export interface Shape {
     pace: Record<string, number>;
     /** How long it takes to fall for good, if longer than 2.6 seconds. */
     die?: number;
+    /** It hangs in the air by its clips: nothing lifts it besides, and dead it is not drawn into the ground: `rises` is the mesh that goes up and is gone at the end, the rest shrinks away. */
+    rises?: string;
     /** How long it looks up when it notices somebody, if not 0.9 seconds. */
     notice?: number;
     /** From phase to phase another body: which mesh, how its clips begin, what it walks with. `after`: it is seen from that second of that move on. */
@@ -33,6 +35,7 @@ export interface Shape {
 }
 export const FIGURES: Record<string, Shape> = {
   hero: { model: 'hero', tall: 1.8, parts: ['sword'] },
+  tethered: { model: 'tethered', parts: ['body', 'stone'], foe: { pace: { walk: 2.4 }, die: 3, rises: 'body' } },
   leadback: { model: 'leadback', parts: [], foe: { pace: { walk: 1.5 } } },
   swallower: { model: 'swallower', parts: ['heavy', 'light'], foe: { pace: { walk: 1.7, 'light-fly': 4.2 }, die: 5, notice: 2.4, phases: [{ show: 'heavy', prefix: '', walk: 'walk' }, { show: 'light', prefix: 'light-', walk: 'light-fly', idle: 'float', after: ['retch', 2.6] }] } },
 };

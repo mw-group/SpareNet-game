@@ -52,7 +52,7 @@ export class Figure {
   }
   set visible(v: boolean) { if (this.root.visible !== v) { this.root.visible = v; this.shadow.visible = v; } }
   get visible(): boolean { return this.root.visible; }
-  wear(b: Body): void { this.body = b; this.face = b.face; this.y = b.y; this.lift = b.lift; this.sink = 0; this.last = ''; this.once = ''; this.nod = 0; this.phase = -1; this.woke = false; this.shed = -1; }
+  wear(b: Body): void { this.body = b; this.face = b.face; this.y = b.y; this.lift = this.shape.foe?.rises ? 0 : b.lift; this.sink = 0; if (this.shape.foe?.rises) { this.man.show(this.shape.foe.rises, true); this.root.scale(this.size); } this.last = ''; this.once = ''; this.nod = 0; this.phase = -1; this.woke = false; this.shed = -1; }
   nudge(to: number, by: number): void { this.nod = by; this.nodTo = to; }
   /** A clip that is seen through once as long as it does nothing else: coming down from a height, picking something up. */
   show(clip: string): void { if (this.man.clips.includes(clip)) { this.once = clip; this.onceT = 0; } }
@@ -135,7 +135,7 @@ export class Figure {
     if (b.stance === 'idle' && !b.target) this.calm += dt; else this.calm = 0;
     if (go) {
       const face = rolls && v > 0.5 && b.move !== 'backstep' ? Math.atan2(b.vx, b.vz) * DEG : b.face;
-      this.face += way(this.face, face) * (rolls ? 1 : 1 - Math.exp(-22 * dt)); this.lift += ((this.shape.foe && this.lies(b) ? 0 : b.lift) - this.lift) * (1 - Math.exp(-5 * dt));
+      this.face += way(this.face, face) * (rolls ? 1 : 1 - Math.exp(-22 * dt)); this.lift += ((this.shape.foe && (this.shape.foe.rises || this.lies(b)) ? 0 : b.lift) - this.lift) * (1 - Math.exp(-5 * dt));
       const dy = b.y - this.y; this.y += b.way !== 'ground' || Math.abs(dy) > 0.8 ? dy : dy * (1 - Math.exp(-18 * dt));
     }
     if (b.way !== 'still') this.sit = -1; else if (this.sit >= 0) this.sit += dt;
@@ -149,8 +149,8 @@ export class Figure {
     this.man.speed = timed || !go ? 0 : Math.max(0.4, Math.min(1.7, w.speed ?? 1));
     if (this.plate) { const to = BEARING[clip] ?? BENT, k = 1 - Math.exp(-14 * dt); this.bears = this.bears.map((q, i) => q + (to[i] - q) * k); this.bear(); }
     if (timed) this.man.time = w.at as number; this.last = w.name; this.lastT = w.at ?? 0;
-    if (b.stance === 'dead' && b.sort !== 'hero' && b.t > (this.shape.foe?.die ?? 2.6)) this.sink = Math.min(1, this.sink + dt * 0.5);
-    const r = this.root; r.x = b.x; r.z = b.z; r.y = this.y + this.lift - this.sink * 1.2 * this.size; r.ry = this.face;
+    if (b.stance === 'dead' && b.sort !== 'hero' && b.t > (this.shape.foe?.die ?? 2.6)) { const up = this.shape.foe?.rises; if (up && !this.sink) this.man.show(up, false); this.sink = Math.min(1, this.sink + dt * 0.5); if (up) this.root.scale(Math.max(0.01, this.size * (1 - this.sink))); }
+    const r = this.root; r.x = b.x; r.z = b.z; r.y = this.y + this.lift - (this.shape.foe?.rises ? 0 : this.sink * 1.2 * this.size); r.ry = this.face;
     this.nod *= Math.exp(-14 * dt); const push = (this.nodTo - this.face) / DEG; r.rx = this.nod * Math.cos(push); r.rz = -this.nod * Math.sin(push);
     const mv = cut as (Cut & { aloft?: readonly [number, number] }) | null;
     // What comes down from above shows its place on the ground, larger and larger.
