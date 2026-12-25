@@ -1,0 +1,1670 @@
+{
+ "style": "Real pixel art with large dots, no smoothing. Four flat colours to a quarter of the town: a pale sky, one paler tone for far things, one deep tone for the ground, one bright edge to stand on. The hero is a yellow figure #ffd23f of up to 4 x 4 squares, every square 6 x 6 dots with a light upper left edge and a darker lower right one, dark outline #1d1838. Hard edges, no gradients, no text, no brands.",
+ "items": [
+  {
+   "name": "me-2-stand",
+   "file": "assets/me-2-stand.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 2 squares, seen from the side, looking right, standing: 1 wide and 2 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-2-walk0",
+   "file": "assets/me-2-walk0.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 2 squares, seen from the side, looking right, walking, front foot lifted: 1 wide and 2 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-2-walk1",
+   "file": "assets/me-2-walk1.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 2 squares, seen from the side, looking right, walking, back foot lifted: 1 wide and 2 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-2-up",
+   "file": "assets/me-2-up.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 2 squares, seen from the side, looking right, jumping, eyes up, mouth open: 1 wide and 2 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-2-down",
+   "file": "assets/me-2-down.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 2 squares, seen from the side, looking right, falling, mouth wide open: 1 wide and 2 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-2-brace",
+   "file": "assets/me-2-brace.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 2 squares, seen from the side, looking right, leaning against the wind, eyes shut tight: 1 wide and 2 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-3-stand",
+   "file": "assets/me-3-stand.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 3 squares, seen from the side, looking right, standing: 2 wide and 2 high, 1 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-3-walk0",
+   "file": "assets/me-3-walk0.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 3 squares, seen from the side, looking right, walking, front foot lifted: 2 wide and 2 high, 1 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-3-walk1",
+   "file": "assets/me-3-walk1.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 3 squares, seen from the side, looking right, walking, back foot lifted: 2 wide and 2 high, 1 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-3-up",
+   "file": "assets/me-3-up.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 3 squares, seen from the side, looking right, jumping, eyes up, mouth open: 2 wide and 2 high, 1 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-3-down",
+   "file": "assets/me-3-down.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 3 squares, seen from the side, looking right, falling, mouth wide open: 2 wide and 2 high, 1 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-3-brace",
+   "file": "assets/me-3-brace.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 3 squares, seen from the side, looking right, leaning against the wind, eyes shut tight: 2 wide and 2 high, 1 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-4-stand",
+   "file": "assets/me-4-stand.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 4 squares, seen from the side, looking right, standing: 2 wide and 2 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-4-walk0",
+   "file": "assets/me-4-walk0.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 4 squares, seen from the side, looking right, walking, front foot lifted: 2 wide and 2 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-4-walk1",
+   "file": "assets/me-4-walk1.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 4 squares, seen from the side, looking right, walking, back foot lifted: 2 wide and 2 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-4-up",
+   "file": "assets/me-4-up.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 4 squares, seen from the side, looking right, jumping, eyes up, mouth open: 2 wide and 2 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-4-down",
+   "file": "assets/me-4-down.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 4 squares, seen from the side, looking right, falling, mouth wide open: 2 wide and 2 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-4-brace",
+   "file": "assets/me-4-brace.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 4 squares, seen from the side, looking right, leaning against the wind, eyes shut tight: 2 wide and 2 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-5-stand",
+   "file": "assets/me-5-stand.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 5 squares, seen from the side, looking right, standing: 2 wide and 4 high, 3 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-5-walk0",
+   "file": "assets/me-5-walk0.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 5 squares, seen from the side, looking right, walking, front foot lifted: 2 wide and 4 high, 3 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-5-walk1",
+   "file": "assets/me-5-walk1.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 5 squares, seen from the side, looking right, walking, back foot lifted: 2 wide and 4 high, 3 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-5-up",
+   "file": "assets/me-5-up.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 5 squares, seen from the side, looking right, jumping, eyes up, mouth open: 2 wide and 4 high, 3 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-5-down",
+   "file": "assets/me-5-down.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 5 squares, seen from the side, looking right, falling, mouth wide open: 2 wide and 4 high, 3 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-5-brace",
+   "file": "assets/me-5-brace.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 5 squares, seen from the side, looking right, leaning against the wind, eyes shut tight: 2 wide and 4 high, 3 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-6-stand",
+   "file": "assets/me-6-stand.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 6 squares, seen from the side, looking right, standing: 2 wide and 4 high, 2 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-6-walk0",
+   "file": "assets/me-6-walk0.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 6 squares, seen from the side, looking right, walking, front foot lifted: 2 wide and 4 high, 2 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-6-walk1",
+   "file": "assets/me-6-walk1.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 6 squares, seen from the side, looking right, walking, back foot lifted: 2 wide and 4 high, 2 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-6-up",
+   "file": "assets/me-6-up.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 6 squares, seen from the side, looking right, jumping, eyes up, mouth open: 2 wide and 4 high, 2 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-6-down",
+   "file": "assets/me-6-down.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 6 squares, seen from the side, looking right, falling, mouth wide open: 2 wide and 4 high, 2 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-6-brace",
+   "file": "assets/me-6-brace.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 6 squares, seen from the side, looking right, leaning against the wind, eyes shut tight: 2 wide and 4 high, 2 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-7-stand",
+   "file": "assets/me-7-stand.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 7 squares, seen from the side, looking right, standing: 2 wide and 4 high, 1 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-7-walk0",
+   "file": "assets/me-7-walk0.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 7 squares, seen from the side, looking right, walking, front foot lifted: 2 wide and 4 high, 1 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-7-walk1",
+   "file": "assets/me-7-walk1.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 7 squares, seen from the side, looking right, walking, back foot lifted: 2 wide and 4 high, 1 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-7-up",
+   "file": "assets/me-7-up.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 7 squares, seen from the side, looking right, jumping, eyes up, mouth open: 2 wide and 4 high, 1 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-7-down",
+   "file": "assets/me-7-down.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 7 squares, seen from the side, looking right, falling, mouth wide open: 2 wide and 4 high, 1 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-7-brace",
+   "file": "assets/me-7-brace.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 7 squares, seen from the side, looking right, leaning against the wind, eyes shut tight: 2 wide and 4 high, 1 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-8-stand",
+   "file": "assets/me-8-stand.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 8 squares, seen from the side, looking right, standing: 2 wide and 4 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-8-walk0",
+   "file": "assets/me-8-walk0.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 8 squares, seen from the side, looking right, walking, front foot lifted: 2 wide and 4 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-8-walk1",
+   "file": "assets/me-8-walk1.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 8 squares, seen from the side, looking right, walking, back foot lifted: 2 wide and 4 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-8-up",
+   "file": "assets/me-8-up.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 8 squares, seen from the side, looking right, jumping, eyes up, mouth open: 2 wide and 4 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-8-down",
+   "file": "assets/me-8-down.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 8 squares, seen from the side, looking right, falling, mouth wide open: 2 wide and 4 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-8-brace",
+   "file": "assets/me-8-brace.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 8 squares, seen from the side, looking right, leaning against the wind, eyes shut tight: 2 wide and 4 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-9-stand",
+   "file": "assets/me-9-stand.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 9 squares, seen from the side, looking right, standing: 3 wide and 4 high, 3 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-9-walk0",
+   "file": "assets/me-9-walk0.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 9 squares, seen from the side, looking right, walking, front foot lifted: 3 wide and 4 high, 3 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-9-walk1",
+   "file": "assets/me-9-walk1.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 9 squares, seen from the side, looking right, walking, back foot lifted: 3 wide and 4 high, 3 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-9-up",
+   "file": "assets/me-9-up.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 9 squares, seen from the side, looking right, jumping, eyes up, mouth open: 3 wide and 4 high, 3 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-9-down",
+   "file": "assets/me-9-down.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 9 squares, seen from the side, looking right, falling, mouth wide open: 3 wide and 4 high, 3 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-9-brace",
+   "file": "assets/me-9-brace.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 9 squares, seen from the side, looking right, leaning against the wind, eyes shut tight: 3 wide and 4 high, 3 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-10-stand",
+   "file": "assets/me-10-stand.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 10 squares, seen from the side, looking right, standing: 3 wide and 4 high, 2 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-10-walk0",
+   "file": "assets/me-10-walk0.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 10 squares, seen from the side, looking right, walking, front foot lifted: 3 wide and 4 high, 2 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-10-walk1",
+   "file": "assets/me-10-walk1.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 10 squares, seen from the side, looking right, walking, back foot lifted: 3 wide and 4 high, 2 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-10-up",
+   "file": "assets/me-10-up.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 10 squares, seen from the side, looking right, jumping, eyes up, mouth open: 3 wide and 4 high, 2 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-10-down",
+   "file": "assets/me-10-down.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 10 squares, seen from the side, looking right, falling, mouth wide open: 3 wide and 4 high, 2 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-10-brace",
+   "file": "assets/me-10-brace.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 10 squares, seen from the side, looking right, leaning against the wind, eyes shut tight: 3 wide and 4 high, 2 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-11-stand",
+   "file": "assets/me-11-stand.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 11 squares, seen from the side, looking right, standing: 3 wide and 4 high, 1 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-11-walk0",
+   "file": "assets/me-11-walk0.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 11 squares, seen from the side, looking right, walking, front foot lifted: 3 wide and 4 high, 1 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-11-walk1",
+   "file": "assets/me-11-walk1.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 11 squares, seen from the side, looking right, walking, back foot lifted: 3 wide and 4 high, 1 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-11-up",
+   "file": "assets/me-11-up.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 11 squares, seen from the side, looking right, jumping, eyes up, mouth open: 3 wide and 4 high, 1 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-11-down",
+   "file": "assets/me-11-down.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 11 squares, seen from the side, looking right, falling, mouth wide open: 3 wide and 4 high, 1 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-11-brace",
+   "file": "assets/me-11-brace.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 11 squares, seen from the side, looking right, leaning against the wind, eyes shut tight: 3 wide and 4 high, 1 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-12-stand",
+   "file": "assets/me-12-stand.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 12 squares, seen from the side, looking right, standing: 3 wide and 4 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-12-walk0",
+   "file": "assets/me-12-walk0.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 12 squares, seen from the side, looking right, walking, front foot lifted: 3 wide and 4 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-12-walk1",
+   "file": "assets/me-12-walk1.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 12 squares, seen from the side, looking right, walking, back foot lifted: 3 wide and 4 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-12-up",
+   "file": "assets/me-12-up.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 12 squares, seen from the side, looking right, jumping, eyes up, mouth open: 3 wide and 4 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-12-down",
+   "file": "assets/me-12-down.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 12 squares, seen from the side, looking right, falling, mouth wide open: 3 wide and 4 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-12-brace",
+   "file": "assets/me-12-brace.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 12 squares, seen from the side, looking right, leaning against the wind, eyes shut tight: 3 wide and 4 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-13-stand",
+   "file": "assets/me-13-stand.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 13 squares, seen from the side, looking right, standing: 4 wide and 4 high, 3 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-13-walk0",
+   "file": "assets/me-13-walk0.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 13 squares, seen from the side, looking right, walking, front foot lifted: 4 wide and 4 high, 3 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-13-walk1",
+   "file": "assets/me-13-walk1.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 13 squares, seen from the side, looking right, walking, back foot lifted: 4 wide and 4 high, 3 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-13-up",
+   "file": "assets/me-13-up.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 13 squares, seen from the side, looking right, jumping, eyes up, mouth open: 4 wide and 4 high, 3 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-13-down",
+   "file": "assets/me-13-down.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 13 squares, seen from the side, looking right, falling, mouth wide open: 4 wide and 4 high, 3 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-13-brace",
+   "file": "assets/me-13-brace.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 13 squares, seen from the side, looking right, leaning against the wind, eyes shut tight: 4 wide and 4 high, 3 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-14-stand",
+   "file": "assets/me-14-stand.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 14 squares, seen from the side, looking right, standing: 4 wide and 4 high, 2 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-14-walk0",
+   "file": "assets/me-14-walk0.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 14 squares, seen from the side, looking right, walking, front foot lifted: 4 wide and 4 high, 2 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-14-walk1",
+   "file": "assets/me-14-walk1.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 14 squares, seen from the side, looking right, walking, back foot lifted: 4 wide and 4 high, 2 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-14-up",
+   "file": "assets/me-14-up.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 14 squares, seen from the side, looking right, jumping, eyes up, mouth open: 4 wide and 4 high, 2 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-14-down",
+   "file": "assets/me-14-down.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 14 squares, seen from the side, looking right, falling, mouth wide open: 4 wide and 4 high, 2 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-14-brace",
+   "file": "assets/me-14-brace.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 14 squares, seen from the side, looking right, leaning against the wind, eyes shut tight: 4 wide and 4 high, 2 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-15-stand",
+   "file": "assets/me-15-stand.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 15 squares, seen from the side, looking right, standing: 4 wide and 4 high, 1 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-15-walk0",
+   "file": "assets/me-15-walk0.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 15 squares, seen from the side, looking right, walking, front foot lifted: 4 wide and 4 high, 1 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-15-walk1",
+   "file": "assets/me-15-walk1.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 15 squares, seen from the side, looking right, walking, back foot lifted: 4 wide and 4 high, 1 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-15-up",
+   "file": "assets/me-15-up.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 15 squares, seen from the side, looking right, jumping, eyes up, mouth open: 4 wide and 4 high, 1 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-15-down",
+   "file": "assets/me-15-down.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 15 squares, seen from the side, looking right, falling, mouth wide open: 4 wide and 4 high, 1 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-15-brace",
+   "file": "assets/me-15-brace.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 15 squares, seen from the side, looking right, leaning against the wind, eyes shut tight: 4 wide and 4 high, 1 missing from the top of the back column; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-16-stand",
+   "file": "assets/me-16-stand.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 16 squares, seen from the side, looking right, standing: 4 wide and 4 high; face on the front squares, two small dark feet.",
+   "transparent": true
+  },
+  {
+   "name": "me-16-walk0",
+   "file": "assets/me-16-walk0.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 16 squares, seen from the side, looking right, walking, front foot lifted: 4 wide and 4 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-16-walk1",
+   "file": "assets/me-16-walk1.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 16 squares, seen from the side, looking right, walking, back foot lifted: 4 wide and 4 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-16-up",
+   "file": "assets/me-16-up.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 16 squares, seen from the side, looking right, jumping, eyes up, mouth open: 4 wide and 4 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-16-down",
+   "file": "assets/me-16-down.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 16 squares, seen from the side, looking right, falling, mouth wide open: 4 wide and 4 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "me-16-brace",
+   "file": "assets/me-16-brace.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The hero made of exactly 16 squares, seen from the side, looking right, leaning against the wind, eyes shut tight: 4 wide and 4 high; face on the front squares, two small dark feet.",
+   "transparent": true,
+   "ref": "me-16-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "bit",
+   "file": "assets/bit.png",
+   "size": [
+    20,
+    20
+   ],
+   "prompt": "One yellow square with two eyes: a loose square lying about.",
+   "transparent": true
+  },
+  {
+   "name": "stone",
+   "file": "assets/stone.png",
+   "size": [
+    16,
+    16
+   ],
+   "prompt": "One plain yellow square with a dark outline.",
+   "transparent": true
+  },
+  {
+   "name": "crumb",
+   "file": "assets/crumb.png",
+   "size": [
+    4,
+    4
+   ],
+   "prompt": "Two by two yellow dots.",
+   "transparent": true
+  },
+  {
+   "name": "drop",
+   "file": "assets/drop.png",
+   "size": [
+    4,
+    4
+   ],
+   "prompt": "Two by two white dots.",
+   "transparent": true
+  },
+  {
+   "name": "puff",
+   "file": "assets/puff.png",
+   "size": [
+    6,
+    6
+   ],
+   "prompt": "Small white plus of five dots.",
+   "transparent": true
+  },
+  {
+   "name": "p-uncle",
+   "file": "assets/p-uncle.png",
+   "size": [
+    80,
+    96
+   ],
+   "prompt": "Townsman: big blue man of thirty squares, 5 wide and 6 high, white moustache, sailor's cap.",
+   "transparent": true
+  },
+  {
+   "name": "p-girl",
+   "file": "assets/p-girl.png",
+   "size": [
+    32,
+    40
+   ],
+   "prompt": "Townsman: a girl of one single pink square with a big red bow.",
+   "transparent": true,
+   "ref": "p-uncle",
+   "refUse": "same"
+  },
+  {
+   "name": "p-lamp",
+   "file": "assets/p-lamp.png",
+   "size": [
+    68,
+    68
+   ],
+   "prompt": "Townsman: green lamp seller of nine squares, 3 x 3, hat, holding a yellow lantern.",
+   "transparent": true,
+   "ref": "p-uncle",
+   "refUse": "same"
+  },
+  {
+   "name": "p-post",
+   "file": "assets/p-post.png",
+   "size": [
+    68,
+    72
+   ],
+   "prompt": "Townsman: a red post box of sixteen squares, 4 x 4, with a slot and a sleepy face.",
+   "transparent": true,
+   "ref": "p-uncle",
+   "refUse": "same"
+  },
+  {
+   "name": "p-guard",
+   "file": "assets/p-guard.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "Townsman: violet gate keeper of twelve squares, 4 wide and 3 high, dark peaked cap, a staff.",
+   "transparent": true,
+   "ref": "p-uncle",
+   "refUse": "same"
+  },
+  {
+   "name": "flag-0",
+   "file": "assets/flag-0.png",
+   "size": [
+    48,
+    64
+   ],
+   "prompt": "Small red flag on a cream pole, upright.",
+   "transparent": true
+  },
+  {
+   "name": "flag-1",
+   "file": "assets/flag-1.png",
+   "size": [
+    48,
+    64
+   ],
+   "prompt": "The same flag leaning far to the right, tired.",
+   "transparent": true,
+   "ref": "flag-0",
+   "refUse": "same"
+  },
+  {
+   "name": "board",
+   "file": "assets/board.png",
+   "size": [
+    68,
+    68
+   ],
+   "prompt": "Empty cream sign on a brown post; the game writes a number on it.",
+   "transparent": true
+  },
+  {
+   "name": "gauge-12",
+   "file": "assets/gauge-12.png",
+   "size": [
+    68,
+    80
+   ],
+   "prompt": "Cream sign on a post showing the shape of a body of 12 squares, 3 wide, 4 high.",
+   "transparent": true
+  },
+  {
+   "name": "gauge-8",
+   "file": "assets/gauge-8.png",
+   "size": [
+    68,
+    80
+   ],
+   "prompt": "Cream sign on a post showing the shape of a body of 8 squares, 2 wide, 4 high.",
+   "transparent": true,
+   "ref": "gauge-12",
+   "refUse": "same"
+  },
+  {
+   "name": "gauge-4",
+   "file": "assets/gauge-4.png",
+   "size": [
+    68,
+    80
+   ],
+   "prompt": "Cream sign on a post showing the shape of a body of 4 squares, 2 x 2.",
+   "transparent": true,
+   "ref": "gauge-12",
+   "refUse": "same"
+  },
+  {
+   "name": "gate",
+   "file": "assets/gate.png",
+   "size": [
+    96,
+    120
+   ],
+   "prompt": "Piece of a violet wall of squares with a dark doorway; three places are filled with yellow squares.",
+   "transparent": true
+  },
+  {
+   "name": "streak",
+   "file": "assets/streak.png",
+   "size": [
+    52,
+    2
+   ],
+   "prompt": "Thin white line, broken at its front end: wind.",
+   "transparent": true
+  },
+  {
+   "name": "top-0",
+   "file": "assets/top-0.png",
+   "size": [
+    48,
+    60
+   ],
+   "prompt": "Ground tile, repeats sideways, the bright edge to stand on along its top, below it the quiet deep tone; pier: sky #c4ebe4, far #8fcfcd, ground #1e5165, edge #f0a852 of planks.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "mass-0",
+   "file": "assets/mass-0.png",
+   "size": [
+    48,
+    60
+   ],
+   "prompt": "Wall tile, repeats in both directions, bricks a little lighter than the ground; pier: sky #c4ebe4, far #8fcfcd, ground #1e5165, edge #f0a852 of planks.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "sky-0",
+   "file": "assets/sky-0.png",
+   "size": [
+    480,
+    270
+   ],
+   "prompt": "Sky behind everything, landscape, very quiet, few clouds and a pale sun; pier: sky #c4ebe4, far #8fcfcd, ground #1e5165, edge #f0a852 of planks.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "far-0",
+   "file": "assets/far-0.png",
+   "size": [
+    960,
+    220
+   ],
+   "prompt": "Far strip in two or three close tones, left and right edge fit together: water with sailing boats and a lighthouse; pier: sky #c4ebe4, far #8fcfcd, ground #1e5165, edge #f0a852 of planks.",
+   "transparent": true
+  },
+  {
+   "name": "water-0",
+   "file": "assets/water-0.png",
+   "size": [
+    480,
+    16
+   ],
+   "prompt": "Strip of water with small waves, repeats sideways; pier: sky #c4ebe4, far #8fcfcd, ground #1e5165, edge #f0a852 of planks.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "door-0",
+   "file": "assets/door-0.png",
+   "size": [
+    184,
+    220
+   ],
+   "prompt": "Large closed door in a frame, round window above, the lower half empty for the squares of the game; pier: sky #c4ebe4, far #8fcfcd, ground #1e5165, edge #f0a852 of planks.",
+   "transparent": true
+  },
+  {
+   "name": "top-1",
+   "file": "assets/top-1.png",
+   "size": [
+    48,
+    60
+   ],
+   "prompt": "Ground tile, repeats sideways, the bright edge to stand on along its top, below it the quiet deep tone; roofs: sky #ffe3b3, far #f3b98a, ground #74304a, edge #e8613f of tiles.",
+   "transparent": false,
+   "plain": true,
+   "ref": "top-0",
+   "refUse": "same"
+  },
+  {
+   "name": "mass-1",
+   "file": "assets/mass-1.png",
+   "size": [
+    48,
+    60
+   ],
+   "prompt": "Wall tile, repeats in both directions, bricks a little lighter than the ground; roofs: sky #ffe3b3, far #f3b98a, ground #74304a, edge #e8613f of tiles.",
+   "transparent": false,
+   "plain": true,
+   "ref": "mass-0",
+   "refUse": "same"
+  },
+  {
+   "name": "sky-1",
+   "file": "assets/sky-1.png",
+   "size": [
+    480,
+    270
+   ],
+   "prompt": "Sky behind everything, landscape, very quiet, few clouds and a pale sun; roofs: sky #ffe3b3, far #f3b98a, ground #74304a, edge #e8613f of tiles.",
+   "transparent": false,
+   "plain": true,
+   "ref": "sky-0",
+   "refUse": "same"
+  },
+  {
+   "name": "far-1",
+   "file": "assets/far-1.png",
+   "size": [
+    960,
+    220
+   ],
+   "prompt": "Far strip in two or three close tones, left and right edge fit together: row of roofs with chimneys and lit windows; roofs: sky #ffe3b3, far #f3b98a, ground #74304a, edge #e8613f of tiles.",
+   "transparent": true,
+   "ref": "far-0",
+   "refUse": "same"
+  },
+  {
+   "name": "water-1",
+   "file": "assets/water-1.png",
+   "size": [
+    480,
+    16
+   ],
+   "prompt": "Strip of water with small waves, repeats sideways; roofs: sky #ffe3b3, far #f3b98a, ground #74304a, edge #e8613f of tiles.",
+   "transparent": false,
+   "plain": true,
+   "ref": "water-0",
+   "refUse": "same"
+  },
+  {
+   "name": "door-1",
+   "file": "assets/door-1.png",
+   "size": [
+    184,
+    220
+   ],
+   "prompt": "Large closed door in a frame, round window above, the lower half empty for the squares of the game; roofs: sky #ffe3b3, far #f3b98a, ground #74304a, edge #e8613f of tiles.",
+   "transparent": true,
+   "ref": "door-0",
+   "refUse": "same"
+  },
+  {
+   "name": "top-2",
+   "file": "assets/top-2.png",
+   "size": [
+    48,
+    60
+   ],
+   "prompt": "Ground tile, repeats sideways, the bright edge to stand on along its top, below it the quiet deep tone; tunnels: sky #cfcbea, far #a29cd0, ground #322d63, edge #49bfa4.",
+   "transparent": false,
+   "plain": true,
+   "ref": "top-0",
+   "refUse": "same"
+  },
+  {
+   "name": "mass-2",
+   "file": "assets/mass-2.png",
+   "size": [
+    48,
+    60
+   ],
+   "prompt": "Wall tile, repeats in both directions, bricks a little lighter than the ground; tunnels: sky #cfcbea, far #a29cd0, ground #322d63, edge #49bfa4.",
+   "transparent": false,
+   "plain": true,
+   "ref": "mass-0",
+   "refUse": "same"
+  },
+  {
+   "name": "sky-2",
+   "file": "assets/sky-2.png",
+   "size": [
+    480,
+    270
+   ],
+   "prompt": "Sky behind everything, landscape, very quiet, a tunnel wall with pillars and lamps; tunnels: sky #cfcbea, far #a29cd0, ground #322d63, edge #49bfa4.",
+   "transparent": false,
+   "plain": true,
+   "ref": "sky-0",
+   "refUse": "same"
+  },
+  {
+   "name": "far-2",
+   "file": "assets/far-2.png",
+   "size": [
+    960,
+    220
+   ],
+   "prompt": "Far strip in two or three close tones, left and right edge fit together: pipes with round valves; tunnels: sky #cfcbea, far #a29cd0, ground #322d63, edge #49bfa4.",
+   "transparent": true,
+   "ref": "far-0",
+   "refUse": "same"
+  },
+  {
+   "name": "water-2",
+   "file": "assets/water-2.png",
+   "size": [
+    480,
+    16
+   ],
+   "prompt": "Strip of water with small waves, repeats sideways; tunnels: sky #cfcbea, far #a29cd0, ground #322d63, edge #49bfa4.",
+   "transparent": false,
+   "plain": true,
+   "ref": "water-0",
+   "refUse": "same"
+  },
+  {
+   "name": "door-2",
+   "file": "assets/door-2.png",
+   "size": [
+    184,
+    220
+   ],
+   "prompt": "Large closed door in a frame, round window above, the lower half empty for the squares of the game; tunnels: sky #cfcbea, far #a29cd0, ground #322d63, edge #49bfa4.",
+   "transparent": true,
+   "ref": "door-0",
+   "refUse": "same"
+  },
+  {
+   "name": "top-3",
+   "file": "assets/top-3.png",
+   "size": [
+    48,
+    60
+   ],
+   "prompt": "Ground tile, repeats sideways, the bright edge to stand on along its top, below it the quiet deep tone; tower: sky #ffd0d3, far #e39bb4, ground #4a3268, edge #fff0d2 of pale stone.",
+   "transparent": false,
+   "plain": true,
+   "ref": "top-0",
+   "refUse": "same"
+  },
+  {
+   "name": "mass-3",
+   "file": "assets/mass-3.png",
+   "size": [
+    48,
+    60
+   ],
+   "prompt": "Wall tile, repeats in both directions, bricks a little lighter than the ground; tower: sky #ffd0d3, far #e39bb4, ground #4a3268, edge #fff0d2 of pale stone.",
+   "transparent": false,
+   "plain": true,
+   "ref": "mass-0",
+   "refUse": "same"
+  },
+  {
+   "name": "sky-3",
+   "file": "assets/sky-3.png",
+   "size": [
+    480,
+    270
+   ],
+   "prompt": "Sky behind everything, landscape, very quiet, few clouds and a pale sun; tower: sky #ffd0d3, far #e39bb4, ground #4a3268, edge #fff0d2 of pale stone.",
+   "transparent": false,
+   "plain": true,
+   "ref": "sky-0",
+   "refUse": "same"
+  },
+  {
+   "name": "far-3",
+   "file": "assets/far-3.png",
+   "size": [
+    960,
+    220
+   ],
+   "prompt": "Far strip in two or three close tones, left and right edge fit together: hills with four towers; tower: sky #ffd0d3, far #e39bb4, ground #4a3268, edge #fff0d2 of pale stone.",
+   "transparent": true,
+   "ref": "far-0",
+   "refUse": "same"
+  },
+  {
+   "name": "water-3",
+   "file": "assets/water-3.png",
+   "size": [
+    480,
+    16
+   ],
+   "prompt": "Strip of water with small waves, repeats sideways; tower: sky #ffd0d3, far #e39bb4, ground #4a3268, edge #fff0d2 of pale stone.",
+   "transparent": false,
+   "plain": true,
+   "ref": "water-0",
+   "refUse": "same"
+  },
+  {
+   "name": "door-3",
+   "file": "assets/door-3.png",
+   "size": [
+    184,
+    220
+   ],
+   "prompt": "Large closed door in a frame, round window above, the lower half empty for the squares of the game; tower: sky #ffd0d3, far #e39bb4, ground #4a3268, edge #fff0d2 of pale stone.",
+   "transparent": true,
+   "ref": "door-0",
+   "refUse": "same"
+  },
+  {
+   "name": "i-left",
+   "file": "assets/i-left.png",
+   "size": [
+    12,
+    18
+   ],
+   "prompt": "Cream triangle to the left.",
+   "transparent": true
+  },
+  {
+   "name": "i-right",
+   "file": "assets/i-right.png",
+   "size": [
+    12,
+    18
+   ],
+   "prompt": "Cream triangle to the right.",
+   "transparent": true
+  },
+  {
+   "name": "i-jump",
+   "file": "assets/i-jump.png",
+   "size": [
+    20,
+    20
+   ],
+   "prompt": "Cream arrow upward over a yellow bar.",
+   "transparent": true
+  },
+  {
+   "name": "i-drop",
+   "file": "assets/i-drop.png",
+   "size": [
+    20,
+    20
+   ],
+   "prompt": "Cream arrow downward over a yellow square.",
+   "transparent": true
+  },
+  {
+   "name": "i-pause",
+   "file": "assets/i-pause.png",
+   "size": [
+    12,
+    14
+   ],
+   "prompt": "Two cream bars.",
+   "transparent": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    12,
+    14
+   ],
+   "prompt": "Cream angle to the left.",
+   "transparent": true
+  },
+  {
+   "name": "i-look",
+   "file": "assets/i-look.png",
+   "size": [
+    20,
+    12
+   ],
+   "prompt": "Cream eye.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    22,
+    18
+   ],
+   "prompt": "Green tick.",
+   "transparent": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/finger.png",
+   "size": [
+    36,
+    44
+   ],
+   "prompt": "Cream hand pointing up.",
+   "transparent": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "Roofs in the evening. On the left the yellow figure of sixteen squares stands at the edge; it is seen again in the air twice, each time with fewer squares, and under it hang the squares it stepped on. On the right a high roof with a violet gate and a tiny pink girl with a bow."
+  }
+ ]
+}

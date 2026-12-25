@@ -1,0 +1,174 @@
+{
+ "title": "Sixteen Squares of Me",
+ "game": "A figure of sixteen squares walks and jumps; every extra step in the air is one of its own squares.",
+ "player": "Looks ahead, counts, jumps, and saves what can be saved.",
+ "mood": "A little box that plays by itself: every step is one clear note, and the fewer squares are left, the higher it is, so that a thrifty walk sounds short and clean. Dry, small, friendly; falling is a hiccup, not a disaster.",
+ "music": [
+  {
+   "name": "road",
+   "seconds": 60,
+   "what": "A curious walk through town, light and even, leaves room for the notes of the steps. Loops without a seam.",
+   "zh": "走在路上"
+  },
+  {
+   "name": "night",
+   "seconds": 60,
+   "what": "Quiet evening looking at lit windows. Loops without a seam.",
+   "zh": "城墙和夜景"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "every button",
+   "what": "A small click.",
+   "count": 1,
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "Not now.",
+   "count": 1,
+   "zh": "不行"
+  },
+  {
+   "name": "page",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "Something is turned over.",
+   "count": 1,
+   "zh": "翻看"
+  },
+  {
+   "name": "jump",
+   "seconds": 0.2,
+   "often": "all the time",
+   "what": "A light push off the ground.",
+   "count": 1,
+   "zh": "起跳"
+  },
+  {
+   "name": "step",
+   "seconds": 0.5,
+   "often": "all the time",
+   "what": "One clear little note, no attack noise; the game changes its height with the number of squares.",
+   "count": 1,
+   "zh": "踏自己一格"
+  },
+  {
+   "name": "land",
+   "seconds": 0.15,
+   "often": "all the time",
+   "what": "Feet on the ground, soft.",
+   "count": 1,
+   "zh": "落地"
+  },
+  {
+   "name": "drop",
+   "seconds": 0.2,
+   "often": "sometimes",
+   "what": "One square is put down.",
+   "count": 1,
+   "zh": "放下一格"
+  },
+  {
+   "name": "pick",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A square clicks back into its place.",
+   "count": 1,
+   "zh": "捡回一格"
+  },
+  {
+   "name": "flag",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "A small flag goes up.",
+   "count": 1,
+   "zh": "小旗"
+  },
+  {
+   "name": "fall",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "Small splash.",
+   "count": 1,
+   "zh": "掉下去"
+  },
+  {
+   "name": "blown",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "A gust takes somebody away.",
+   "count": 1,
+   "zh": "被吹走"
+  },
+  {
+   "name": "walk0",
+   "seconds": 0.1,
+   "often": "all the time",
+   "what": "One step on planks.",
+   "count": 1,
+   "zh": "木板脚步"
+  },
+  {
+   "name": "walk1",
+   "seconds": 0.1,
+   "often": "all the time",
+   "what": "One step on tiles.",
+   "count": 1,
+   "zh": "瓦片脚步"
+  },
+  {
+   "name": "walk2",
+   "seconds": 0.1,
+   "often": "all the time",
+   "what": "One step on concrete.",
+   "count": 1,
+   "zh": "水泥脚步"
+  },
+  {
+   "name": "walk3",
+   "seconds": 0.1,
+   "often": "all the time",
+   "what": "One step on stone.",
+   "count": 1,
+   "zh": "石头脚步"
+  },
+  {
+   "name": "put",
+   "seconds": 0.12,
+   "often": "often",
+   "what": "A square is set into a wall.",
+   "count": 1,
+   "zh": "嵌进墙里"
+  },
+  {
+   "name": "open",
+   "seconds": 0.8,
+   "often": "four times",
+   "what": "A heavy door swings open.",
+   "count": 1,
+   "zh": "门开了"
+  },
+  {
+   "name": "win",
+   "seconds": 1.4,
+   "often": "once a walk",
+   "what": "Arrived, still in one piece.",
+   "count": 1,
+   "zh": "到了"
+  },
+  {
+   "name": "grand",
+   "seconds": 2.5,
+   "often": "once",
+   "what": "On top of the tower, the town lit below.",
+   "count": 1,
+   "zh": "塔顶"
+  }
+ ]
+}
