@@ -36,7 +36,7 @@ export class Figure {
 
 /** A piece of clothing on a card. */
 export function tile(s: Stage, i: number, x: number, y: number, w: number, h: number, layer: number, style: string, o: { left?: number; cells?: boolean; faint?: boolean } = {}): Actor {
-  const f = s.plate(style, x, y, w - 6, h - 6, layer), high = SIZES['g' + i][1], foot = o.left !== undefined || o.cells ? 22 : 0, a = s.pic('g' + i, x, y + foot / 2, layer + 0.1, Math.min((w - 8) / 146, (h - 20 - foot) / Math.min(high, 200), 1.15)); if (o.faint) a.alpha = 0.3;
+  const f = s.plate(style, x, y, w - 6, h - 6, layer), high = SIZES['g' + i][1], foot = o.left !== undefined || o.cells ? 22 : 0, a = s.pic('g' + i, x, y + foot / 2, layer + 0.1, Math.min((w - 8) / 146, (h - 20 - foot) / high, 1.15)); if (o.faint) a.alpha = 0.3;
   if (o.left !== undefined && PIECES[i].wears < 99) for (let q = 0; q < PIECES[i].wears; q++) s.box(x + (q - (PIECES[i].wears - 1) / 2) * 13, y - h / 2 + 15, 9, 9, q < o.left ? TEAL : '#cbbd9c', layer + 0.2, 5);
   if (o.cells) { const n = PIECES[i].cells, m = Math.ceil(n); for (let q = 0; q < m; q++) s.box(x + (q - (m - 1) / 2) * 16 - (n - q < 1 ? 3 : 0), y - h / 2 + 15, n - q < 1 ? 6 : 12, 12, CORAL, layer + 0.2, 2); }
   return f;
@@ -117,7 +117,7 @@ class Morning {
   private save(): void { this.k.now = this.now; keep(this.ctx, this.k); }
   private hello(): void {
     const T = this.trip, s = this.s, day = T.days[T.day], L = this.L;
-    if (T.place === 0 && T.day === 0 && !home(this.k, 0)) { this.speak(this.t('first')); this.aim(); } else if (T.day === 0) this.speak(this.t('tapWear')); else if (T.day === 2 || T.day === 3) this.speak(MILO[(T.place + T.day) % 3][L]); else if (T.place === 11) this.speak(GRANNY[T.day % 2][L]); else this.speak(this.t('safe'));
+    if (T.place === 0 && T.day === 0 && !home(this.k, 0)) { this.speak(this.t('first')); this.aim(); } else if (T.day === 0) this.speak(this.t('tapWear')); else if (T.day === 2 || T.day === 3) this.speak(MILO[(T.place + T.day) % 3][L]); else if (T.place === 11) this.speak(GRANNY[T.day % 2][L]); else this.speak(this.t('today', day.t, (day.rain ? this.t('wetDay') : '') + PLAN[day.plan][L]));
     if (T.day < 4 || this.now.read === T.day) return;
     // From the fifth day on the morning opens an envelope: which of the two it is, and perhaps an invitation.
     const asked = T.asked === T.day; hear(this.ctx, 'paper', { volume: 0.7 });

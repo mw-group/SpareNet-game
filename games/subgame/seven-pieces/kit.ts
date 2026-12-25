@@ -19,12 +19,27 @@ export const lengthOf = (text: string): number => { let w = 0; for (const c of t
 const NOT_FIRST = '、。，．！？：；）」』”’…ー々ぁぃぅぇぉっゃゅょァィゥェォッャュョ';
 const NOT_LAST = '「『（“‘';
 
+type Cutter = { segment(text: string): Iterable<{ segment: string }> };
+const cutters = new Map<string, Cutter | null>();
+/** Cuts a run of Japanese or Chinese into what should stay on one line; a short ending in kana stays with its word. */
+function words(run: string, most: number): string[] {
+  const kana = /[\u3041-\u30fe]/.test(run), lang = kana ? 'ja' : 'zh';
+  if (!cutters.has(lang)) { const make = (Intl as unknown as { Segmenter?: new (l: string, o: { granularity: 'word' }) => Cutter }).Segmenter; cutters.set(lang, make ? new make(lang, { granularity: 'word' }) : null); }
+  const cutter = cutters.get(lang); if (!cutter) return [...run];
+  const out: string[] = [];
+  for (const { segment } of cutter.segment(run)) {
+    const last = out[out.length - 1] ?? '';
+    if (kana && /^[\u3041-\u3096]{1,2}$/.test(segment) && last && !/[\s\u3000-\u303f\uff01-\uff1f]$/.test(last) && last.length + segment.length <= 7) out[out.length - 1] += segment; else out.push(segment);
+  }
+  return out.flatMap((w) => (w.length > most ? [...w] : [w]));
+}
+
 export function wrap(text: string, size: number, width: number): string[] {
   const max = width / size, lines: string[] = [];
   for (const part of text.split('\n')) {
     let line = '', w = 0;
-    // Words of Latin letters stay whole, every other character may end a line.
-    const bits = part.match(/[\u0021-\u2e7f]+\s*|[^\u0021-\u2e7f]/g) ?? [];
+    // Words of Latin letters stay whole, and so do the words of Japanese and Chinese where the device knows them.
+    const bits = (part.match(/[\u0021-\u2e7f]+\s*|[^\u0021-\u2e7f]+/g) ?? []).flatMap((run) => (/^[\u0021-\u2e7f]/.test(run) ? [run] : words(run, max / 2)));
     for (const bit of bits) {
       const b = lengthOf(bit.trimEnd());
       if (w + b > max && line && !NOT_FIRST.includes(bit[0])) {
