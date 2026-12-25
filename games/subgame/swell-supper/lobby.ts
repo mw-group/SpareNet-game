@@ -2,22 +2,22 @@
 // chooses a cook and says "ready", and the captain, who opened it, chooses the galley and starts.
 import type { Actor, Ctx } from '../../../engine/api/core';
 import { net, type NetError, type Room } from '../../../engine/api/net';
-import { LEVELS } from './levels';
 import { Panel, dress } from './panel';
 import type { Setup } from './play';
+import type { Level } from './rules';
 import { CREW, H, PAL, PRINT, W } from './skin';
 import { hear, MUSIC } from './sounds';
 import { TEXT, langOf } from './text';
 
 /** What a room number is made of. */
 const KEYS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', LENGTH = 5;
-/** What the captain decides for everybody at the start; `animals` in the order of the seats. */
-interface Start { place: number; animals: number[] }
+/** What the captain decides for everybody at the start; `animals` in the order of the seats. The captain brings the kitchen along: the others may not have got so far. */
+interface Start { place: number; kitchen: Level; animals: number[] }
 
 /** The game that the room is in the middle of. */
 export function running(_ctx: Ctx, room: Room): Setup {
   const { players, data } = room.round!, start = data as Start, all = [...players].sort((a, b) => a.seat - b.seat);
-  return { mode: 'online', level: start.place, looks: start.animals, kinds: all.map((p) => (p.id === room.me.id ? 'me' : 'far')) };
+  return { mode: 'online', level: start.place, kitchen: start.kitchen, looks: start.animals, kinds: all.map((p) => (p.id === room.me.id ? 'me' : 'far')) };
 }
 
 export class Lobby {
@@ -126,13 +126,13 @@ export class Lobby {
     const tell = (): void => { room.send('wish', this.mine); if (room.me.host) room.send('place', this.place); };
     const draw = (): void => {
       if (!this.live || room.phase !== 'lobby') return;
-      const spot = this.p?.spot ?? -1, m = this.fresh(0), host = room.me.host, who = this.animals(room);
+      const spot = this.p?.spot ?? -1, m = this.fresh(0), host = room.me.host, who = this.animals(room), open = ctx.content.reached('levels') + 1;
       m.button(-W / 2 + 54, H / 2 - 46, 80, 62, 'side', () => this.home(), '←', 30);
       m.board(0, H / 2 - 46, 420, 66, 'plaque');
       m.text(-190, H / 2 - 46, w.code, 20, PAL.faint, 'left', undefined, PRINT);
       m.text(66, H / 2 - 46, room.code.split('').join(' '), 36, PAL.red, 'center', undefined, { ...PRINT, font: 'number' });
       m.board(0, 144, 520, 62, 'strip'); m.title(0, 144, `${this.place + 1}  ${w.kitchens[this.place]}`, 28);
-      if (host) for (const d of [-1, 1]) m.button(312 * d, 144, 72, 66, 'side', () => { this.tap(); room.send('place', (this.place + d + LEVELS.length) % LEVELS.length); }, d < 0 ? '‹' : '›', 38);
+      if (host) for (const d of [-1, 1]) m.button(312 * d, 144, 72, 66, 'side', () => { this.tap(); room.send('place', (this.place + d + open) % open); }, d < 0 ? '‹' : '›', 38);
       m.board(0, -10, 720, 236);
       m.text(0, 76, w.share, 19, PAL.dim);
       for (let i = 0; i < room.max; i++) {
@@ -158,7 +158,8 @@ export class Lobby {
         const b = m.button(0, -H / 2 + 56, 360, 78, go ? 'main' : 'side', () => {
           if (!go) return;
           this.tap();
-          room.start({ place: this.place, animals: [...room.peers].sort((p, q) => p.seat - q.seat).map((p) => this.animals(room).get(p.id)!) } satisfies Start);
+          const place = this.place;
+          void ctx.content.get<Level>('levels', place).then((kitchen) => { if (this.live && room.me.host && room.phase === 'lobby') room.start({ place, kitchen, animals: [...room.peers].sort((p, q) => p.seat - q.seat).map((p) => this.animals(room).get(p.id)!) } satisfies Start); });
         }, w.start, 32);
         if (!go) for (const a of b.parts) a.alpha = 0.55;
       } else m.button(0, -H / 2 + 56, 360, 78, room.me.ready ? 'side' : 'main', () => { this.tap(); room.ready(!room.me.ready); }, room.me.ready ? w.notReady : w.ready, 30);
@@ -173,8 +174,10 @@ export class Lobby {
       there = room.peers.length;
       draw();
     });
-    room.onHost(draw);
+    // Whoever steers now has perhaps not got as far as the one before.
+    const steer = (): void => { if (room.me.host) this.place = Math.min(this.place, ctx.content.reached('levels')); };
+    room.onHost(() => { steer(); tell(); draw(); });
     room.onLine((s) => { if (s === 'lost') this.door(w.troubles.offline); });
-    draw(); tell();
+    steer(); draw(); tell();
   }
 }

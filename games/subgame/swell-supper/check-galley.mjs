@@ -2,7 +2,7 @@
 // Shows points, dishes and lost guests: 3 stars must be reachable, and no kitchen may get stuck.
 import { registerHooks } from 'node:module';
 registerHooks({ resolve: (s, c, n) => n(s.startsWith('./') && !/\.\w+$/.test(s) ? s + '.ts' : s, c) });
-const { LEVELS } = await import('./levels.ts'), { Galley, DT } = await import('./rules.ts'), { Helper, Rooms } = await import('./helper.ts');
+const { default: LEVELS, limits } = await import('./content/levels.ts'), { Galley, DT } = await import('./rules.ts'), { Helper, Rooms } = await import('./helper.ts');
 const rounds = +(process.argv[2] ?? 4), many = (process.argv[3] ?? '2,3,4').split(',').map(Number), skill = +(process.argv[4] ?? 1), only = process.argv[5]?.split(',').map(Number);
 LEVELS.forEach((l, n) => {
   if (only && !only.includes(n + 1)) return;
@@ -19,5 +19,5 @@ LEVELS.forEach((l, n) => {
     const a = (k) => (sum[k] / rounds).toFixed(1), mean = sum.score.reduce((x, y) => x + y) / rounds;
     return `${m}: ${String(Math.round(mean)).padStart(4)} (${Math.min(...sum.score)}..${Math.max(...sum.score)}) ${g.stars(mean)} stars, ${a('served')} served ${a('missed')} missed ${a('lost')} lost`;
   });
-  console.log(String(n + 1).padStart(2), out.join(' | '));
+  console.log(String(n + 1).padStart(2), out.join(' | '), `limit ${limits[n].score}`);
 });

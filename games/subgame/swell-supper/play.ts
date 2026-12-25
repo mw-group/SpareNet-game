@@ -6,18 +6,26 @@ import type { Room } from '../../../engine/api/net';
 import { Helper, Rooms, type Other } from './helper';
 import { Hud, Thumb, type Wish } from './hud';
 import { Cook, Kitchen } from './kitchen';
-import { LEVELS } from './levels';
 import { Link, pack, type Body } from './link';
 import { Panel, dress } from './panel';
-import { CRATES, DT, Galley, lean, type Event, type Pose, type World, type Lean } from './rules';
+import { CRATES, DT, Galley, lean, type Event, type Level, type Pose, type World, type Lean } from './rules';
 import { CREW, H, PAL, W } from './skin';
 import { hear, MUSIC } from './sounds';
 import { TEXT, langOf, type Words } from './text';
 
 /** `looks`: who cooks at each seat; `kinds`: a player here, the computer, or somebody far away. */
-export interface Setup { mode: 'solo' | 'local' | 'online'; level: number; looks: number[]; kinds: ('me' | 'cpu' | 'far')[] }
-export interface Saved { stars: number[]; best: number[]; last: number }
-export const loadSaved = (ctx: Ctx): Saved => ctx.save.get<Saved>('galley', { stars: [], best: [], last: 0 });
+export interface Setup { mode: 'solo' | 'local' | 'online'; level: number; kitchen: Level; looks: number[]; kinds: ('me' | 'cpu' | 'far')[] }
+/** The stars shown in the list, and the kitchen to go on with. How far the player got and the best points are kept by the platform. */
+export interface Saved { stars: number[]; last: number }
+export const loadSaved = (ctx: Ctx): Saved => ctx.save.get<Saved>('galley', { stars: [], last: 0 });
+
+let coming = false;
+/** Fetches the kitchen from the platform and begins the round. */
+export async function cook(ctx: Ctx, setup: Omit<Setup, 'kitchen'>): Promise<void> {
+  if (coming) return;
+  coming = true;
+  try { const kitchen = await ctx.content.get<Level>('levels', setup.level); ctx.goto('play', { ...setup, kitchen } satisfies Setup); } finally { coming = false; }
+}
 
 /** One pair of feet and hands. */
 class Mate {
@@ -68,7 +76,7 @@ export class Play {
   private ended = 0;
 
   constructor(private ctx: Ctx, readonly setup: Setup, private room: Room | null = null) {
-    const level = LEVELS[setup.level], many = setup.kinds.length;
+    const level = setup.kitchen, many = setup.kinds.length;
     this.words = TEXT[langOf(ctx)];
     this.fire = dress(ctx, 34);
     this.g = new Galley(level, many);
@@ -126,7 +134,7 @@ export class Play {
       if (ctx.input.pressed('pause')) { this.pause(); return; }
       if (ctx.input.pointer.pressed && this.hud.top.press(ctx.input.pointer.x, ctx.input.pointer.y)) return;
     }
-    if (this.link?.cut === 'lost' && !this.over) { this.finish(true); return; }
+    if (this.link?.cut === 'lost' && !this.over) { void this.finish(true); return; }
     this.begin(dt);
     const going = this.wait <= 0 && !this.over;
     if (going) this.hands(dt);
@@ -145,7 +153,7 @@ export class Play {
     if (going) { this.teach(dt); this.names(dt); }
     this.news();
     this.draw(dt);
-    if (this.w.left <= 0 && !this.over && this.wait <= 0 && (this.ended += dt) > 0.6) this.finish(false);
+    if (this.w.left <= 0 && !this.over && this.wait <= 0 && (this.ended += dt) > 0.6) void this.finish(false);
   }
   /** Three, two, one. */
   private begin(dt: number): void {
@@ -346,15 +354,19 @@ export class Play {
     if (!this.link) m.button(0, -70, 330, 66, 'side', () => { this.tap(); ctx.goto('play', this.setup); }, w.again, 25);
     m.button(0, this.link ? -70 : -146, 330, 66, 'side', () => { this.tap(); if (this.link) { this.room!.leave(); ctx.goto('title'); } else ctx.goto('setup', this.setup.mode); }, this.link ? w.home : w.list, 25);
   }
-  private finish(broken: boolean): void {
+  private async finish(broken: boolean): Promise<void> {
     this.over = true;
     this.menu?.close(); this.ctx.platform.mayLeave(false); this.note?.p.close(); this.note = null;
-    const { ctx, words: w, g, setup } = this, { score, served, missed, lost } = this.w, stars = g.stars(score), saved = loadSaved(ctx), n = setup.level, record = !broken && stars > 0 && score > (saved.best[n] ?? 0);
+    const { ctx, words: w, g, setup } = this, { score, served, missed, lost } = this.w, stars = g.stars(score), saved = loadSaved(ctx), n = setup.level, content = ctx.content, before = content.best('levels', n);
+    let record = false;
     if (!broken) {
-      saved.stars[n] = Math.max(saved.stars[n] ?? 0, stars); saved.best[n] = Math.max(saved.best[n] ?? 0, score); saved.last = stars && n < LEVELS.length - 1 ? n + 1 : n;
-      for (let i = 0; i < LEVELS.length; i++) { saved.stars[i] ??= 0; saved.best[i] ??= 0; }
-      ctx.save.set('galley', saved);
-      ctx.platform.rank.submit(saved.best.reduce((a, b) => a + b, 0));
+      // In a friend's ship one may cook where one has not got to alone yet; that round is for the fun of it.
+      if (content.open('levels', n) && (await content.result('levels', n, { won: stars > 0, score })).ok) {
+        record = stars > 0 && score > before;
+        for (let i = 0; i < content.count('levels'); i++) saved.stars[i] ??= 0;
+        saved.stars[n] = Math.max(saved.stars[n], stars); saved.last = Math.min(stars ? n + 1 : n, content.reached('levels'));
+        ctx.save.set('galley', saved);
+      }
       ctx.platform.event('level_end', { level: n + 1, stars, score });
     }
     ctx.audio.music(null, { fade: 0.5 });
@@ -370,17 +382,17 @@ export class Play {
       m.text(x, i === 1 ? 40 : 38, String(g.goal(i)), 18, PAL.dim);
     }
     m.text(0, 0, String(score), 50, PAL.gold, 'center', undefined, { font: 'number' });
-    m.text(0, -42, record ? w.record : `${w.best} ${saved.best[n] ?? 0}`, 20, record ? '#8ff0a0' : PAL.dim);
+    m.text(0, -42, record ? w.record : `${w.best} ${content.best('levels', n)}`, 20, record ? '#8ff0a0' : PAL.dim);
     m.text(0, -80, `${w.served} ${served}     ${w.missed} ${missed}     ${w.lost} ${lost}`, 21, PAL.paper);
     if (!stars) m.text(0, -112, w.need.replace('n', String(g.goal(0) - score)), 19, '#ffb08a');
     if (this.link) {
       m.button(0, -174, 380, 74, 'main', () => { this.tap(); if (broken) ctx.goto('title'); else ctx.goto('online', { over: this.link!.round.seed }); }, broken ? w.home : w.list, 28);
       return;
     }
-    const next = stars > 0 && n < LEVELS.length - 1;
+    const next = stars > 0 && n < content.reached('levels');
     m.button(next ? -190 : -100, -174, 180, 70, 'side', () => { this.tap(); ctx.goto('setup', setup.mode); }, w.list, 22);
     m.button(next ? 0 : 100, -174, 180, 70, next ? 'side' : 'main', () => { this.tap(); ctx.goto('play', setup); }, w.again, 22);
-    if (next) m.button(190, -174, 180, 70, 'main', () => { this.tap(); ctx.goto('play', { ...setup, level: n + 1 }); }, w.next, 22);
+    if (next) m.button(190, -174, 180, 70, 'main', () => { this.tap(); void cook(ctx, { ...setup, level: n + 1 }); }, w.next, 22);
     m.first = next ? 2 : 1;
   }
 }

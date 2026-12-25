@@ -1,27 +1,11 @@
-// Fifteen kitchens. Signs: '#' cupboard, '.' floor, '1'-'4' where the cooks begin, 'o' a barrel on the floor.
+// The fifteen kitchens. The platform keeps them (docs/内容迁移说明.md); they are not in the game's files.
+// Signs: '#' cupboard, '.' floor, '1'-'4' where the cooks begin, 'o' a barrel on the floor.
 // Counters: '=' smooth (things slide when the ship leans), 'm' a mat (nothing slides), 'd' a mat where the helper
 // puts plates together. Stations: B board, O pot, A pan, S sink, R plates, D dirty plates, H hatch, X bin.
 // Crates: f fish, t tomato, p potato, l leek, r rice, e egg, w prawn, n noodles. Row 0 is the far side.
-export interface Level {
-  map: string[];
-  /** Dishes (numbers into DISHES). The first guests order them in this order. */
-  menu: number[];
-  /** Seconds of the round, between two guests (for two cooks), and that a guest waits at least. */
-  time: number; pace: number; patience: number;
-  plates: number; wash?: boolean; burns?: boolean;
-  /** The first dish is taught step by step, and clock and guests wait for it. 'calm': the sea waits too, and so does
-   * the helper; later the helper leaves the serving to the player. 'sea': it moves, because the dish needs it. */
-  lesson?: 'calm' | 'sea';
-  /** Smooth counters have open ends: things fall off, unless somebody stands there with a free hand. */
-  open?: boolean;
-  /** When the ship leans: first time, how often, how long it stays, and along what. */
-  sway: { first: number; every: number; hold: number; axis: 'x' | 'z' | 'both' };
-  /** Points for one, two and three stars with two cooks. */
-  goal: [number, number, number];
-  /** Time of day, for the light. */
-  sky: 'day' | 'gold' | 'night' | 'storm';
-}
-export const LEVELS: Level[] = [
+import type { Level } from '../rules';
+
+const levels: Level[] = [
   // 1 Out of the harbour: small, everything in reach. The first dish is taught step by step, then the sea begins.
   { map: [
     '#ftlX#RR#',
@@ -153,3 +137,14 @@ export const LEVELS: Level[] = [
     'S.....=.....D',
     '#rtf##mX##m##'], menu: [9, 7, 6, 2], time: 240, pace: 29, patience: 120, plates: 4, wash: true, burns: true, sway: { first: 12, every: 14, hold: 5, axis: 'both' }, sky: 'gold', goal: [100, 200, 290] },
 ];
+export default levels;
+
+/** One kitchen at a time: the next one opens when a round has brought at least one star. */
+export const batch = 1;
+
+// What the dishes of rules.ts pay at most, with a guest who has not waited (8) and a long row of dishes (12).
+const PAY = [20, 20, 24, 24, 28, 35, 35, 35, 35, 46].map((n) => n + 20);
+// The clock of a round always runs down to the end, so a result cannot come before it. Well below that time, because who
+// loads the page again in the middle of a round over the network begins a new play. In check-galley.mjs four helpers serve
+// a dish every nine seconds at best; a dish every three is out of reach. The platform adds up the best of every kitchen for the ranking.
+export const limits = levels.map((l) => ({ score: Math.ceil(l.time / 3 + 1) * Math.max(...l.menu.map((d) => PAY[d])), seconds: Math.round(l.time * 0.4), rank: 'sum' }));

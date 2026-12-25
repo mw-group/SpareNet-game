@@ -1,7 +1,27 @@
 // The galley as numbers, without a picture: what stands where, what a press of the button does, what the ship's
 // lean does to it. One page runs `step` (see link.ts), the others show what it says; `act` runs everywhere, so that
 // one's own hands answer at once.
-import type { Level } from './levels';
+
+/** One kitchen. The fifteen of them are in content/levels.ts, with what the signs of the map mean. */
+export interface Level {
+  map: string[];
+  /** Dishes (numbers into DISHES). The first guests order them in this order. */
+  menu: number[];
+  /** Seconds of the round, between two guests (for two cooks), and that a guest waits at least. */
+  time: number; pace: number; patience: number;
+  plates: number; wash?: boolean; burns?: boolean;
+  /** The first dish is taught step by step, and clock and guests wait for it. 'calm': the sea waits too, and so does
+   * the helper; later the helper leaves the serving to the player. 'sea': it moves, because the dish needs it. */
+  lesson?: 'calm' | 'sea';
+  /** Smooth counters have open ends: things fall off, unless somebody stands there with a free hand. */
+  open?: boolean;
+  /** When the ship leans: first time, how often, how long it stays, and along what. */
+  sway: { first: number; every: number; hold: number; axis: 'x' | 'z' | 'both' };
+  /** Points for one, two and three stars with two cooks. */
+  goal: [number, number, number];
+  /** Time of day, for the light. */
+  sky: 'day' | 'gold' | 'night' | 'storm';
+}
 
 export const DT = 0.05;
 export type Food = 'fish' | 'tomato' | 'potato' | 'leek' | 'rice' | 'egg' | 'prawn' | 'noodle';
@@ -49,7 +69,7 @@ export const DISHES: { name: string; has: string[] }[] = [
   { name: 'crispy', has: ['potato.fried', 'prawn.fried', 'tomato.cut'] },
   { name: 'captain', has: ['egg.fried', 'leek.cut', 'noodle.boiled', 'prawn.fried'] },
 ];
-/** Signs of the maps in levels.ts that hold a crate of something. */
+/** Signs of the maps in content/levels.ts that hold a crate of something. */
 export const CRATES: Record<string, Food> = { f: 'fish', t: 'tomato', p: 'potato', l: 'leek', r: 'rice', e: 'egg', w: 'prawn', n: 'noodle' };
 
 /** The ship: -1 to 1 along each axis (x: the right side is low, z: the far side is low), and what comes next. */

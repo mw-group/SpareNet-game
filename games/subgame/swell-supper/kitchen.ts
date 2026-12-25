@@ -2,8 +2,7 @@
 // It decides nothing. One cell is one unit; row 0 of the map is the far side. Everything stands on `ship`.
 import type { Ctx } from '../../../engine/api/core';
 import { stage3d, type Mood, type Part, type Stage3D, type Thing } from '../../../engine/api/stage3d';
-import type { Level } from './levels';
-import { CRATES, type Galley, type Item, type Lean, type World } from './rules';
+import { CRATES, type Galley, type Item, type Lean, type World, type Level } from './rules';
 import { CREW, H, W } from './skin';
 
 /** What becomes of each food; the models are made by blender/galley.py. */
