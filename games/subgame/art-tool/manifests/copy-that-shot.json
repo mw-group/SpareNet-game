@@ -1,0 +1,3284 @@
+{
+ "style": "A street cartoon drawn with a thick brush and flat markers: black brush lines of uneven width, flat colour that does not quite meet its line, hatching in the shade. Evening orange, grey-blue, the white of laundry, brick red. No text, no numbers, no logo, no border.",
+ "items": [
+  {
+   "name": "p0-hold",
+   "file": "assets/p0-hold.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, knees bent, both hands above the head ready to throw, no ball: a bald grandfather with white side hair and moustache, undershirt, a round palm fan. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p0-shoot",
+   "file": "assets/p0-shoot.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, stretched, one arm up after the throw: a bald grandfather with white side hair and moustache, undershirt, a round palm fan. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p0-leg",
+   "file": "assets/p0-leg.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, both hands above the head: a bald grandfather with white side hair and moustache, undershirt, a round palm fan. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p0-leg-s",
+   "file": "assets/p0-leg-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, one arm up after the throw: a bald grandfather with white side hair and moustache, undershirt, a round palm fan. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p0-left",
+   "file": "assets/p0-left.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, only the left hand up: a bald grandfather with white side hair and moustache, undershirt, a round palm fan. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p0-left-s",
+   "file": "assets/p0-left-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, the left arm up after the throw: a bald grandfather with white side hair and moustache, undershirt, a round palm fan. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p0-sit",
+   "file": "assets/p0-sit.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting on the ground with knees apart, hands above the head: a bald grandfather with white side hair and moustache, undershirt, a round palm fan. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p0-sit-s",
+   "file": "assets/p0-sit-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting, one arm up after the throw: a bald grandfather with white side hair and moustache, undershirt, a round palm fan. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p0-watch",
+   "file": "assets/p0-watch.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, standing and watching: a bald grandfather with white side hair and moustache, undershirt, a round palm fan. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p0-sag0",
+   "file": "assets/p0-sag0.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, shoulders and head hanging: a bald grandfather with white side hair and moustache, undershirt, a round palm fan. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p0-sag1",
+   "file": "assets/p0-sag1.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands over the eyes: a bald grandfather with white side hair and moustache, undershirt, a round palm fan. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p0-sag2",
+   "file": "assets/p0-sag2.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, looking away, one hand behind the head: a bald grandfather with white side hair and moustache, undershirt, a round palm fan. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p0-sag3",
+   "file": "assets/p0-sag3.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, knees giving way: a bald grandfather with white side hair and moustache, undershirt, a round palm fan. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p0-glad",
+   "file": "assets/p0-glad.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both arms up, laughing: a bald grandfather with white side hair and moustache, undershirt, a round palm fan. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p0-oh",
+   "file": "assets/p0-oh.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands at the head, mouth open: a bald grandfather with white side hair and moustache, undershirt, a round palm fan. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p1-hold",
+   "file": "assets/p1-hold.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, knees bent, both hands above the head ready to throw, no ball: an ice-pop seller with a red cap and a cream apron over a light blue shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p1-shoot",
+   "file": "assets/p1-shoot.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, stretched, one arm up after the throw: an ice-pop seller with a red cap and a cream apron over a light blue shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p1-leg",
+   "file": "assets/p1-leg.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, both hands above the head: an ice-pop seller with a red cap and a cream apron over a light blue shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p1-leg-s",
+   "file": "assets/p1-leg-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, one arm up after the throw: an ice-pop seller with a red cap and a cream apron over a light blue shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p1-left",
+   "file": "assets/p1-left.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, only the left hand up: an ice-pop seller with a red cap and a cream apron over a light blue shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p1-left-s",
+   "file": "assets/p1-left-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, the left arm up after the throw: an ice-pop seller with a red cap and a cream apron over a light blue shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p1-sit",
+   "file": "assets/p1-sit.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting on the ground with knees apart, hands above the head: an ice-pop seller with a red cap and a cream apron over a light blue shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p1-sit-s",
+   "file": "assets/p1-sit-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting, one arm up after the throw: an ice-pop seller with a red cap and a cream apron over a light blue shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p1-watch",
+   "file": "assets/p1-watch.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, standing and watching: an ice-pop seller with a red cap and a cream apron over a light blue shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p1-sag0",
+   "file": "assets/p1-sag0.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, shoulders and head hanging: an ice-pop seller with a red cap and a cream apron over a light blue shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p1-sag1",
+   "file": "assets/p1-sag1.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands over the eyes: an ice-pop seller with a red cap and a cream apron over a light blue shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p1-sag2",
+   "file": "assets/p1-sag2.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, looking away, one hand behind the head: an ice-pop seller with a red cap and a cream apron over a light blue shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p1-sag3",
+   "file": "assets/p1-sag3.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, knees giving way: an ice-pop seller with a red cap and a cream apron over a light blue shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p1-glad",
+   "file": "assets/p1-glad.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both arms up, laughing: an ice-pop seller with a red cap and a cream apron over a light blue shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p1-oh",
+   "file": "assets/p1-oh.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands at the head, mouth open: an ice-pop seller with a red cap and a cream apron over a light blue shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p2-hold",
+   "file": "assets/p2-hold.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, knees bent, both hands above the head ready to throw, no ball: a girl of twelve with two brown bunches, orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p2-shoot",
+   "file": "assets/p2-shoot.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, stretched, one arm up after the throw: a girl of twelve with two brown bunches, orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p2-leg",
+   "file": "assets/p2-leg.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, both hands above the head: a girl of twelve with two brown bunches, orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p2-leg-s",
+   "file": "assets/p2-leg-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, one arm up after the throw: a girl of twelve with two brown bunches, orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p2-left",
+   "file": "assets/p2-left.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, only the left hand up: a girl of twelve with two brown bunches, orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p2-left-s",
+   "file": "assets/p2-left-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, the left arm up after the throw: a girl of twelve with two brown bunches, orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p2-sit",
+   "file": "assets/p2-sit.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting on the ground with knees apart, hands above the head: a girl of twelve with two brown bunches, orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p2-sit-s",
+   "file": "assets/p2-sit-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting, one arm up after the throw: a girl of twelve with two brown bunches, orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p2-watch",
+   "file": "assets/p2-watch.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, standing and watching: a girl of twelve with two brown bunches, orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p2-sag0",
+   "file": "assets/p2-sag0.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, shoulders and head hanging: a girl of twelve with two brown bunches, orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p2-sag1",
+   "file": "assets/p2-sag1.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands over the eyes: a girl of twelve with two brown bunches, orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p2-sag2",
+   "file": "assets/p2-sag2.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, looking away, one hand behind the head: a girl of twelve with two brown bunches, orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p2-sag3",
+   "file": "assets/p2-sag3.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, knees giving way: a girl of twelve with two brown bunches, orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p2-glad",
+   "file": "assets/p2-glad.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both arms up, laughing: a girl of twelve with two brown bunches, orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p2-oh",
+   "file": "assets/p2-oh.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands at the head, mouth open: a girl of twelve with two brown bunches, orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p3-hold",
+   "file": "assets/p3-hold.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, knees bent, both hands above the head ready to throw, no ball: her twin brother with spiky brown hair, the same orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p3-shoot",
+   "file": "assets/p3-shoot.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, stretched, one arm up after the throw: her twin brother with spiky brown hair, the same orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p3-leg",
+   "file": "assets/p3-leg.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, both hands above the head: her twin brother with spiky brown hair, the same orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p3-leg-s",
+   "file": "assets/p3-leg-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, one arm up after the throw: her twin brother with spiky brown hair, the same orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p3-left",
+   "file": "assets/p3-left.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, only the left hand up: her twin brother with spiky brown hair, the same orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p3-left-s",
+   "file": "assets/p3-left-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, the left arm up after the throw: her twin brother with spiky brown hair, the same orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p3-sit",
+   "file": "assets/p3-sit.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting on the ground with knees apart, hands above the head: her twin brother with spiky brown hair, the same orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p3-sit-s",
+   "file": "assets/p3-sit-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting, one arm up after the throw: her twin brother with spiky brown hair, the same orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p3-watch",
+   "file": "assets/p3-watch.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, standing and watching: her twin brother with spiky brown hair, the same orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p3-sag0",
+   "file": "assets/p3-sag0.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, shoulders and head hanging: her twin brother with spiky brown hair, the same orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p3-sag1",
+   "file": "assets/p3-sag1.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands over the eyes: her twin brother with spiky brown hair, the same orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p3-sag2",
+   "file": "assets/p3-sag2.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, looking away, one hand behind the head: her twin brother with spiky brown hair, the same orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p3-sag3",
+   "file": "assets/p3-sag3.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, knees giving way: her twin brother with spiky brown hair, the same orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p3-glad",
+   "file": "assets/p3-glad.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both arms up, laughing: her twin brother with spiky brown hair, the same orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p3-oh",
+   "file": "assets/p3-oh.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands at the head, mouth open: her twin brother with spiky brown hair, the same orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p4-hold",
+   "file": "assets/p4-hold.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, knees bent, both hands above the head ready to throw, no ball: a watchmaker with grey side hair, round glasses, brown jersey. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p4-shoot",
+   "file": "assets/p4-shoot.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, stretched, one arm up after the throw: a watchmaker with grey side hair, round glasses, brown jersey. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p4-leg",
+   "file": "assets/p4-leg.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, both hands above the head: a watchmaker with grey side hair, round glasses, brown jersey. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p4-leg-s",
+   "file": "assets/p4-leg-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, one arm up after the throw: a watchmaker with grey side hair, round glasses, brown jersey. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p4-left",
+   "file": "assets/p4-left.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, only the left hand up: a watchmaker with grey side hair, round glasses, brown jersey. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p4-left-s",
+   "file": "assets/p4-left-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, the left arm up after the throw: a watchmaker with grey side hair, round glasses, brown jersey. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p4-sit",
+   "file": "assets/p4-sit.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting on the ground with knees apart, hands above the head: a watchmaker with grey side hair, round glasses, brown jersey. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p4-sit-s",
+   "file": "assets/p4-sit-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting, one arm up after the throw: a watchmaker with grey side hair, round glasses, brown jersey. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p4-watch",
+   "file": "assets/p4-watch.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, standing and watching: a watchmaker with grey side hair, round glasses, brown jersey. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p4-sag0",
+   "file": "assets/p4-sag0.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, shoulders and head hanging: a watchmaker with grey side hair, round glasses, brown jersey. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p4-sag1",
+   "file": "assets/p4-sag1.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands over the eyes: a watchmaker with grey side hair, round glasses, brown jersey. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p4-sag2",
+   "file": "assets/p4-sag2.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, looking away, one hand behind the head: a watchmaker with grey side hair, round glasses, brown jersey. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p4-sag3",
+   "file": "assets/p4-sag3.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, knees giving way: a watchmaker with grey side hair, round glasses, brown jersey. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p4-glad",
+   "file": "assets/p4-glad.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both arms up, laughing: a watchmaker with grey side hair, round glasses, brown jersey. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p4-oh",
+   "file": "assets/p4-oh.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands at the head, mouth open: a watchmaker with grey side hair, round glasses, brown jersey. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p5-hold",
+   "file": "assets/p5-hold.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, knees bent, both hands above the head ready to throw, no ball: a dance teacher with a black bun, purple dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p5-shoot",
+   "file": "assets/p5-shoot.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, stretched, one arm up after the throw: a dance teacher with a black bun, purple dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p5-leg",
+   "file": "assets/p5-leg.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, both hands above the head: a dance teacher with a black bun, purple dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p5-leg-s",
+   "file": "assets/p5-leg-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, one arm up after the throw: a dance teacher with a black bun, purple dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p5-left",
+   "file": "assets/p5-left.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, only the left hand up: a dance teacher with a black bun, purple dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p5-left-s",
+   "file": "assets/p5-left-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, the left arm up after the throw: a dance teacher with a black bun, purple dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p5-sit",
+   "file": "assets/p5-sit.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting on the ground with knees apart, hands above the head: a dance teacher with a black bun, purple dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p5-sit-s",
+   "file": "assets/p5-sit-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting, one arm up after the throw: a dance teacher with a black bun, purple dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p5-watch",
+   "file": "assets/p5-watch.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, standing and watching: a dance teacher with a black bun, purple dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p5-sag0",
+   "file": "assets/p5-sag0.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, shoulders and head hanging: a dance teacher with a black bun, purple dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p5-sag1",
+   "file": "assets/p5-sag1.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands over the eyes: a dance teacher with a black bun, purple dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p5-sag2",
+   "file": "assets/p5-sag2.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, looking away, one hand behind the head: a dance teacher with a black bun, purple dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p5-sag3",
+   "file": "assets/p5-sag3.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, knees giving way: a dance teacher with a black bun, purple dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p5-glad",
+   "file": "assets/p5-glad.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both arms up, laughing: a dance teacher with a black bun, purple dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p5-oh",
+   "file": "assets/p5-oh.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands at the head, mouth open: a dance teacher with a black bun, purple dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p6-hold",
+   "file": "assets/p6-hold.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, knees bent, both hands above the head ready to throw, no ball: a milkman with a white cap and white shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p6-shoot",
+   "file": "assets/p6-shoot.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, stretched, one arm up after the throw: a milkman with a white cap and white shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p6-leg",
+   "file": "assets/p6-leg.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, both hands above the head: a milkman with a white cap and white shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p6-leg-s",
+   "file": "assets/p6-leg-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, one arm up after the throw: a milkman with a white cap and white shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p6-left",
+   "file": "assets/p6-left.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, only the left hand up: a milkman with a white cap and white shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p6-left-s",
+   "file": "assets/p6-left-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, the left arm up after the throw: a milkman with a white cap and white shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p6-sit",
+   "file": "assets/p6-sit.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting on the ground with knees apart, hands above the head: a milkman with a white cap and white shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p6-sit-s",
+   "file": "assets/p6-sit-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting, one arm up after the throw: a milkman with a white cap and white shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p6-watch",
+   "file": "assets/p6-watch.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, standing and watching: a milkman with a white cap and white shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p6-sag0",
+   "file": "assets/p6-sag0.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, shoulders and head hanging: a milkman with a white cap and white shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p6-sag1",
+   "file": "assets/p6-sag1.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands over the eyes: a milkman with a white cap and white shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p6-sag2",
+   "file": "assets/p6-sag2.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, looking away, one hand behind the head: a milkman with a white cap and white shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p6-sag3",
+   "file": "assets/p6-sag3.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, knees giving way: a milkman with a white cap and white shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p6-glad",
+   "file": "assets/p6-glad.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both arms up, laughing: a milkman with a white cap and white shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p6-oh",
+   "file": "assets/p6-oh.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands at the head, mouth open: a milkman with a white cap and white shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p7-hold",
+   "file": "assets/p7-hold.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, knees bent, both hands above the head ready to throw, no ball: a barber with a big red quiff, dark blue shirt, a comb. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p7-shoot",
+   "file": "assets/p7-shoot.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, stretched, one arm up after the throw: a barber with a big red quiff, dark blue shirt, a comb. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p7-leg",
+   "file": "assets/p7-leg.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, both hands above the head: a barber with a big red quiff, dark blue shirt, a comb. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p7-leg-s",
+   "file": "assets/p7-leg-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, one arm up after the throw: a barber with a big red quiff, dark blue shirt, a comb. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p7-left",
+   "file": "assets/p7-left.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, only the left hand up: a barber with a big red quiff, dark blue shirt, a comb. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p7-left-s",
+   "file": "assets/p7-left-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, the left arm up after the throw: a barber with a big red quiff, dark blue shirt, a comb. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p7-sit",
+   "file": "assets/p7-sit.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting on the ground with knees apart, hands above the head: a barber with a big red quiff, dark blue shirt, a comb. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p7-sit-s",
+   "file": "assets/p7-sit-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting, one arm up after the throw: a barber with a big red quiff, dark blue shirt, a comb. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p7-watch",
+   "file": "assets/p7-watch.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, standing and watching: a barber with a big red quiff, dark blue shirt, a comb. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p7-sag0",
+   "file": "assets/p7-sag0.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, shoulders and head hanging: a barber with a big red quiff, dark blue shirt, a comb. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p7-sag1",
+   "file": "assets/p7-sag1.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands over the eyes: a barber with a big red quiff, dark blue shirt, a comb. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p7-sag2",
+   "file": "assets/p7-sag2.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, looking away, one hand behind the head: a barber with a big red quiff, dark blue shirt, a comb. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p7-sag3",
+   "file": "assets/p7-sag3.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, knees giving way: a barber with a big red quiff, dark blue shirt, a comb. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p7-glad",
+   "file": "assets/p7-glad.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both arms up, laughing: a barber with a big red quiff, dark blue shirt, a comb. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p7-oh",
+   "file": "assets/p7-oh.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands at the head, mouth open: a barber with a big red quiff, dark blue shirt, a comb. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p8-hold",
+   "file": "assets/p8-hold.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, knees bent, both hands above the head ready to throw, no ball: a librarian with long brown hair, glasses, green dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p8-shoot",
+   "file": "assets/p8-shoot.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, stretched, one arm up after the throw: a librarian with long brown hair, glasses, green dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p8-leg",
+   "file": "assets/p8-leg.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, both hands above the head: a librarian with long brown hair, glasses, green dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p8-leg-s",
+   "file": "assets/p8-leg-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, one arm up after the throw: a librarian with long brown hair, glasses, green dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p8-left",
+   "file": "assets/p8-left.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, only the left hand up: a librarian with long brown hair, glasses, green dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p8-left-s",
+   "file": "assets/p8-left-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, the left arm up after the throw: a librarian with long brown hair, glasses, green dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p8-sit",
+   "file": "assets/p8-sit.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting on the ground with knees apart, hands above the head: a librarian with long brown hair, glasses, green dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p8-sit-s",
+   "file": "assets/p8-sit-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting, one arm up after the throw: a librarian with long brown hair, glasses, green dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p8-watch",
+   "file": "assets/p8-watch.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, standing and watching: a librarian with long brown hair, glasses, green dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p8-sag0",
+   "file": "assets/p8-sag0.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, shoulders and head hanging: a librarian with long brown hair, glasses, green dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p8-sag1",
+   "file": "assets/p8-sag1.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands over the eyes: a librarian with long brown hair, glasses, green dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p8-sag2",
+   "file": "assets/p8-sag2.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, looking away, one hand behind the head: a librarian with long brown hair, glasses, green dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p8-sag3",
+   "file": "assets/p8-sag3.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, knees giving way: a librarian with long brown hair, glasses, green dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p8-glad",
+   "file": "assets/p8-glad.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both arms up, laughing: a librarian with long brown hair, glasses, green dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p8-oh",
+   "file": "assets/p8-oh.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands at the head, mouth open: a librarian with long brown hair, glasses, green dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p9-hold",
+   "file": "assets/p9-hold.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, knees bent, both hands above the head ready to throw, no ball: a truck driver, a strong woman with an orange bandana and a brick red shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p9-shoot",
+   "file": "assets/p9-shoot.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, stretched, one arm up after the throw: a truck driver, a strong woman with an orange bandana and a brick red shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p9-leg",
+   "file": "assets/p9-leg.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, both hands above the head: a truck driver, a strong woman with an orange bandana and a brick red shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p9-leg-s",
+   "file": "assets/p9-leg-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, one arm up after the throw: a truck driver, a strong woman with an orange bandana and a brick red shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p9-left",
+   "file": "assets/p9-left.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, only the left hand up: a truck driver, a strong woman with an orange bandana and a brick red shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p9-left-s",
+   "file": "assets/p9-left-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, the left arm up after the throw: a truck driver, a strong woman with an orange bandana and a brick red shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p9-sit",
+   "file": "assets/p9-sit.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting on the ground with knees apart, hands above the head: a truck driver, a strong woman with an orange bandana and a brick red shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p9-sit-s",
+   "file": "assets/p9-sit-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting, one arm up after the throw: a truck driver, a strong woman with an orange bandana and a brick red shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p9-watch",
+   "file": "assets/p9-watch.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, standing and watching: a truck driver, a strong woman with an orange bandana and a brick red shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p9-sag0",
+   "file": "assets/p9-sag0.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, shoulders and head hanging: a truck driver, a strong woman with an orange bandana and a brick red shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p9-sag1",
+   "file": "assets/p9-sag1.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands over the eyes: a truck driver, a strong woman with an orange bandana and a brick red shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p9-sag2",
+   "file": "assets/p9-sag2.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, looking away, one hand behind the head: a truck driver, a strong woman with an orange bandana and a brick red shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p9-sag3",
+   "file": "assets/p9-sag3.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, knees giving way: a truck driver, a strong woman with an orange bandana and a brick red shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p9-glad",
+   "file": "assets/p9-glad.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both arms up, laughing: a truck driver, a strong woman with an orange bandana and a brick red shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p9-oh",
+   "file": "assets/p9-oh.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands at the head, mouth open: a truck driver, a strong woman with an orange bandana and a brick red shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p10-hold",
+   "file": "assets/p10-hold.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, knees bent, both hands above the head ready to throw, no ball: a schoolboy with a bowl cut, white shirt, red backpack. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p10-shoot",
+   "file": "assets/p10-shoot.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, stretched, one arm up after the throw: a schoolboy with a bowl cut, white shirt, red backpack. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p10-leg",
+   "file": "assets/p10-leg.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, both hands above the head: a schoolboy with a bowl cut, white shirt, red backpack. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p10-leg-s",
+   "file": "assets/p10-leg-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, one arm up after the throw: a schoolboy with a bowl cut, white shirt, red backpack. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p10-left",
+   "file": "assets/p10-left.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, only the left hand up: a schoolboy with a bowl cut, white shirt, red backpack. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p10-left-s",
+   "file": "assets/p10-left-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, the left arm up after the throw: a schoolboy with a bowl cut, white shirt, red backpack. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p10-sit",
+   "file": "assets/p10-sit.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting on the ground with knees apart, hands above the head: a schoolboy with a bowl cut, white shirt, red backpack. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p10-sit-s",
+   "file": "assets/p10-sit-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting, one arm up after the throw: a schoolboy with a bowl cut, white shirt, red backpack. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p10-watch",
+   "file": "assets/p10-watch.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, standing and watching: a schoolboy with a bowl cut, white shirt, red backpack. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p10-sag0",
+   "file": "assets/p10-sag0.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, shoulders and head hanging: a schoolboy with a bowl cut, white shirt, red backpack. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p10-sag1",
+   "file": "assets/p10-sag1.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands over the eyes: a schoolboy with a bowl cut, white shirt, red backpack. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p10-sag2",
+   "file": "assets/p10-sag2.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, looking away, one hand behind the head: a schoolboy with a bowl cut, white shirt, red backpack. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p10-sag3",
+   "file": "assets/p10-sag3.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, knees giving way: a schoolboy with a bowl cut, white shirt, red backpack. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p10-glad",
+   "file": "assets/p10-glad.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both arms up, laughing: a schoolboy with a bowl cut, white shirt, red backpack. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p10-oh",
+   "file": "assets/p10-oh.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands at the head, mouth open: a schoolboy with a bowl cut, white shirt, red backpack. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p11-hold",
+   "file": "assets/p11-hold.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, knees bent, both hands above the head ready to throw, no ball: a cab driver with a flat cap, yellow shirt, brown waistcoat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p11-shoot",
+   "file": "assets/p11-shoot.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, stretched, one arm up after the throw: a cab driver with a flat cap, yellow shirt, brown waistcoat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p11-leg",
+   "file": "assets/p11-leg.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, both hands above the head: a cab driver with a flat cap, yellow shirt, brown waistcoat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p11-leg-s",
+   "file": "assets/p11-leg-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, one arm up after the throw: a cab driver with a flat cap, yellow shirt, brown waistcoat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p11-left",
+   "file": "assets/p11-left.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, only the left hand up: a cab driver with a flat cap, yellow shirt, brown waistcoat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p11-left-s",
+   "file": "assets/p11-left-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, the left arm up after the throw: a cab driver with a flat cap, yellow shirt, brown waistcoat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p11-sit",
+   "file": "assets/p11-sit.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting on the ground with knees apart, hands above the head: a cab driver with a flat cap, yellow shirt, brown waistcoat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p11-sit-s",
+   "file": "assets/p11-sit-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting, one arm up after the throw: a cab driver with a flat cap, yellow shirt, brown waistcoat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p11-watch",
+   "file": "assets/p11-watch.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, standing and watching: a cab driver with a flat cap, yellow shirt, brown waistcoat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p11-sag0",
+   "file": "assets/p11-sag0.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, shoulders and head hanging: a cab driver with a flat cap, yellow shirt, brown waistcoat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p11-sag1",
+   "file": "assets/p11-sag1.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands over the eyes: a cab driver with a flat cap, yellow shirt, brown waistcoat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p11-sag2",
+   "file": "assets/p11-sag2.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, looking away, one hand behind the head: a cab driver with a flat cap, yellow shirt, brown waistcoat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p11-sag3",
+   "file": "assets/p11-sag3.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, knees giving way: a cab driver with a flat cap, yellow shirt, brown waistcoat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p11-glad",
+   "file": "assets/p11-glad.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both arms up, laughing: a cab driver with a flat cap, yellow shirt, brown waistcoat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p11-oh",
+   "file": "assets/p11-oh.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands at the head, mouth open: a cab driver with a flat cap, yellow shirt, brown waistcoat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p12-hold",
+   "file": "assets/p12-hold.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, knees bent, both hands above the head ready to throw, no ball: a retired coach with grey hair, red cap, green track suit, a whistle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p12-shoot",
+   "file": "assets/p12-shoot.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, stretched, one arm up after the throw: a retired coach with grey hair, red cap, green track suit, a whistle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p12-leg",
+   "file": "assets/p12-leg.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, both hands above the head: a retired coach with grey hair, red cap, green track suit, a whistle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p12-leg-s",
+   "file": "assets/p12-leg-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, one arm up after the throw: a retired coach with grey hair, red cap, green track suit, a whistle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p12-left",
+   "file": "assets/p12-left.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, only the left hand up: a retired coach with grey hair, red cap, green track suit, a whistle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p12-left-s",
+   "file": "assets/p12-left-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, the left arm up after the throw: a retired coach with grey hair, red cap, green track suit, a whistle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p12-sit",
+   "file": "assets/p12-sit.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting on the ground with knees apart, hands above the head: a retired coach with grey hair, red cap, green track suit, a whistle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p12-sit-s",
+   "file": "assets/p12-sit-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting, one arm up after the throw: a retired coach with grey hair, red cap, green track suit, a whistle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p12-watch",
+   "file": "assets/p12-watch.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, standing and watching: a retired coach with grey hair, red cap, green track suit, a whistle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p12-sag0",
+   "file": "assets/p12-sag0.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, shoulders and head hanging: a retired coach with grey hair, red cap, green track suit, a whistle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p12-sag1",
+   "file": "assets/p12-sag1.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands over the eyes: a retired coach with grey hair, red cap, green track suit, a whistle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p12-sag2",
+   "file": "assets/p12-sag2.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, looking away, one hand behind the head: a retired coach with grey hair, red cap, green track suit, a whistle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p12-sag3",
+   "file": "assets/p12-sag3.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, knees giving way: a retired coach with grey hair, red cap, green track suit, a whistle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p12-glad",
+   "file": "assets/p12-glad.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both arms up, laughing: a retired coach with grey hair, red cap, green track suit, a whistle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p12-oh",
+   "file": "assets/p12-oh.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands at the head, mouth open: a retired coach with grey hair, red cap, green track suit, a whistle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p13-hold",
+   "file": "assets/p13-hold.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, knees bent, both hands above the head ready to throw, no ball: a young woman with a brown ponytail, green sports shirt with a white stripe. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p13-shoot",
+   "file": "assets/p13-shoot.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, stretched, one arm up after the throw: a young woman with a brown ponytail, green sports shirt with a white stripe. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p13-leg",
+   "file": "assets/p13-leg.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, both hands above the head: a young woman with a brown ponytail, green sports shirt with a white stripe. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p13-leg-s",
+   "file": "assets/p13-leg-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, one arm up after the throw: a young woman with a brown ponytail, green sports shirt with a white stripe. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p13-left",
+   "file": "assets/p13-left.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, only the left hand up: a young woman with a brown ponytail, green sports shirt with a white stripe. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p13-left-s",
+   "file": "assets/p13-left-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, the left arm up after the throw: a young woman with a brown ponytail, green sports shirt with a white stripe. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p13-sit",
+   "file": "assets/p13-sit.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting on the ground with knees apart, hands above the head: a young woman with a brown ponytail, green sports shirt with a white stripe. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p13-sit-s",
+   "file": "assets/p13-sit-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting, one arm up after the throw: a young woman with a brown ponytail, green sports shirt with a white stripe. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p13-watch",
+   "file": "assets/p13-watch.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, standing and watching: a young woman with a brown ponytail, green sports shirt with a white stripe. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p13-sag0",
+   "file": "assets/p13-sag0.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, shoulders and head hanging: a young woman with a brown ponytail, green sports shirt with a white stripe. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p13-sag1",
+   "file": "assets/p13-sag1.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands over the eyes: a young woman with a brown ponytail, green sports shirt with a white stripe. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p13-sag2",
+   "file": "assets/p13-sag2.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, looking away, one hand behind the head: a young woman with a brown ponytail, green sports shirt with a white stripe. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p13-sag3",
+   "file": "assets/p13-sag3.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, knees giving way: a young woman with a brown ponytail, green sports shirt with a white stripe. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p13-glad",
+   "file": "assets/p13-glad.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both arms up, laughing: a young woman with a brown ponytail, green sports shirt with a white stripe. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p13-oh",
+   "file": "assets/p13-oh.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands at the head, mouth open: a young woman with a brown ponytail, green sports shirt with a white stripe. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p14-hold",
+   "file": "assets/p14-hold.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, knees bent, both hands above the head ready to throw, no ball: somebody in a grey hood with red gloves. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p14-shoot",
+   "file": "assets/p14-shoot.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, stretched, one arm up after the throw: somebody in a grey hood with red gloves. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p14-leg",
+   "file": "assets/p14-leg.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, both hands above the head: somebody in a grey hood with red gloves. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p14-leg-s",
+   "file": "assets/p14-leg-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, one arm up after the throw: somebody in a grey hood with red gloves. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p14-left",
+   "file": "assets/p14-left.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, only the left hand up: somebody in a grey hood with red gloves. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p14-left-s",
+   "file": "assets/p14-left-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, the left arm up after the throw: somebody in a grey hood with red gloves. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p14-sit",
+   "file": "assets/p14-sit.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting on the ground with knees apart, hands above the head: somebody in a grey hood with red gloves. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p14-sit-s",
+   "file": "assets/p14-sit-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting, one arm up after the throw: somebody in a grey hood with red gloves. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p14-watch",
+   "file": "assets/p14-watch.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, standing and watching: somebody in a grey hood with red gloves. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p14-sag0",
+   "file": "assets/p14-sag0.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, shoulders and head hanging: somebody in a grey hood with red gloves. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p14-sag1",
+   "file": "assets/p14-sag1.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands over the eyes: somebody in a grey hood with red gloves. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p14-sag2",
+   "file": "assets/p14-sag2.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, looking away, one hand behind the head: somebody in a grey hood with red gloves. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p14-sag3",
+   "file": "assets/p14-sag3.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, knees giving way: somebody in a grey hood with red gloves. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p14-glad",
+   "file": "assets/p14-glad.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both arms up, laughing: somebody in a grey hood with red gloves. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p14-oh",
+   "file": "assets/p14-oh.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands at the head, mouth open: somebody in a grey hood with red gloves. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p15-hold",
+   "file": "assets/p15-hold.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, knees bent, both hands above the head ready to throw, no ball: an old street king with a beard, a dark beanie and a long dark red coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p15-shoot",
+   "file": "assets/p15-shoot.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, stretched, one arm up after the throw: an old street king with a beard, a dark beanie and a long dark red coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p15-leg",
+   "file": "assets/p15-leg.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, both hands above the head: an old street king with a beard, a dark beanie and a long dark red coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p15-leg-s",
+   "file": "assets/p15-leg-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, one arm up after the throw: an old street king with a beard, a dark beanie and a long dark red coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p15-left",
+   "file": "assets/p15-left.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, only the left hand up: an old street king with a beard, a dark beanie and a long dark red coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p15-left-s",
+   "file": "assets/p15-left-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, the left arm up after the throw: an old street king with a beard, a dark beanie and a long dark red coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p15-sit",
+   "file": "assets/p15-sit.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting on the ground with knees apart, hands above the head: an old street king with a beard, a dark beanie and a long dark red coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p15-sit-s",
+   "file": "assets/p15-sit-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting, one arm up after the throw: an old street king with a beard, a dark beanie and a long dark red coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p15-watch",
+   "file": "assets/p15-watch.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, standing and watching: an old street king with a beard, a dark beanie and a long dark red coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p15-sag0",
+   "file": "assets/p15-sag0.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, shoulders and head hanging: an old street king with a beard, a dark beanie and a long dark red coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p15-sag1",
+   "file": "assets/p15-sag1.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands over the eyes: an old street king with a beard, a dark beanie and a long dark red coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p15-sag2",
+   "file": "assets/p15-sag2.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, looking away, one hand behind the head: an old street king with a beard, a dark beanie and a long dark red coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p15-sag3",
+   "file": "assets/p15-sag3.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, knees giving way: an old street king with a beard, a dark beanie and a long dark red coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p15-glad",
+   "file": "assets/p15-glad.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both arms up, laughing: an old street king with a beard, a dark beanie and a long dark red coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p15-oh",
+   "file": "assets/p15-oh.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands at the head, mouth open: an old street king with a beard, a dark beanie and a long dark red coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p16-hold",
+   "file": "assets/p16-hold.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, knees bent, both hands above the head ready to throw, no ball: the player: brown hair, orange headband, white shirt with an orange stripe, orange trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p16-shoot",
+   "file": "assets/p16-shoot.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, stretched, one arm up after the throw: the player: brown hair, orange headband, white shirt with an orange stripe, orange trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p16-leg",
+   "file": "assets/p16-leg.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, both hands above the head: the player: brown hair, orange headband, white shirt with an orange stripe, orange trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p16-leg-s",
+   "file": "assets/p16-leg-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, one arm up after the throw: the player: brown hair, orange headband, white shirt with an orange stripe, orange trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p16-left",
+   "file": "assets/p16-left.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, only the left hand up: the player: brown hair, orange headband, white shirt with an orange stripe, orange trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p16-left-s",
+   "file": "assets/p16-left-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, the left arm up after the throw: the player: brown hair, orange headband, white shirt with an orange stripe, orange trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p16-sit",
+   "file": "assets/p16-sit.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting on the ground with knees apart, hands above the head: the player: brown hair, orange headband, white shirt with an orange stripe, orange trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p16-sit-s",
+   "file": "assets/p16-sit-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting, one arm up after the throw: the player: brown hair, orange headband, white shirt with an orange stripe, orange trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p16-watch",
+   "file": "assets/p16-watch.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, standing and watching: the player: brown hair, orange headband, white shirt with an orange stripe, orange trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p16-sag0",
+   "file": "assets/p16-sag0.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, shoulders and head hanging: the player: brown hair, orange headband, white shirt with an orange stripe, orange trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p16-sag1",
+   "file": "assets/p16-sag1.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands over the eyes: the player: brown hair, orange headband, white shirt with an orange stripe, orange trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p16-sag2",
+   "file": "assets/p16-sag2.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, looking away, one hand behind the head: the player: brown hair, orange headband, white shirt with an orange stripe, orange trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p16-sag3",
+   "file": "assets/p16-sag3.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, knees giving way: the player: brown hair, orange headband, white shirt with an orange stripe, orange trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p16-glad",
+   "file": "assets/p16-glad.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both arms up, laughing: the player: brown hair, orange headband, white shirt with an orange stripe, orange trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p16-oh",
+   "file": "assets/p16-oh.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands at the head, mouth open: the player: brown hair, orange headband, white shirt with an orange stripe, orange trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p17-hold",
+   "file": "assets/p17-hold.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, knees bent, both hands above the head ready to throw, no ball: a friend with a brown ponytail, grey-blue shirt, white trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p17-shoot",
+   "file": "assets/p17-shoot.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, stretched, one arm up after the throw: a friend with a brown ponytail, grey-blue shirt, white trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p17-leg",
+   "file": "assets/p17-leg.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, both hands above the head: a friend with a brown ponytail, grey-blue shirt, white trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p17-leg-s",
+   "file": "assets/p17-leg-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind on one leg, one arm up after the throw: a friend with a brown ponytail, grey-blue shirt, white trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p17-left",
+   "file": "assets/p17-left.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, only the left hand up: a friend with a brown ponytail, grey-blue shirt, white trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p17-left-s",
+   "file": "assets/p17-left-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, the left arm up after the throw: a friend with a brown ponytail, grey-blue shirt, white trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p17-sit",
+   "file": "assets/p17-sit.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting on the ground with knees apart, hands above the head: a friend with a brown ponytail, grey-blue shirt, white trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p17-sit-s",
+   "file": "assets/p17-sit-s.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from behind, sitting, one arm up after the throw: a friend with a brown ponytail, grey-blue shirt, white trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p17-watch",
+   "file": "assets/p17-watch.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, standing and watching: a friend with a brown ponytail, grey-blue shirt, white trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p17-sag0",
+   "file": "assets/p17-sag0.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, shoulders and head hanging: a friend with a brown ponytail, grey-blue shirt, white trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p17-sag1",
+   "file": "assets/p17-sag1.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands over the eyes: a friend with a brown ponytail, grey-blue shirt, white trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p17-sag2",
+   "file": "assets/p17-sag2.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, looking away, one hand behind the head: a friend with a brown ponytail, grey-blue shirt, white trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p17-sag3",
+   "file": "assets/p17-sag3.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, knees giving way: a friend with a brown ponytail, grey-blue shirt, white trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p17-glad",
+   "file": "assets/p17-glad.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both arms up, laughing: a friend with a brown ponytail, grey-blue shirt, white trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p17-oh",
+   "file": "assets/p17-oh.png",
+   "size": [
+    600,
+    800
+   ],
+   "prompt": "Whole figure, large head, from the front, both hands at the head, mouth open: a friend with a brown ponytail, grey-blue shirt, white trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h0-plain",
+   "file": "assets/h0-plain.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, calm smile: a bald grandfather with white side hair and moustache, undershirt, a round palm fan. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h0-glad",
+   "file": "assets/h0-glad.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, laughing: a bald grandfather with white side hair and moustache, undershirt, a round palm fan. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h0-down",
+   "file": "assets/h0-down.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, disappointed: a bald grandfather with white side hair and moustache, undershirt, a round palm fan. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h1-plain",
+   "file": "assets/h1-plain.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, calm smile: an ice-pop seller with a red cap and a cream apron over a light blue shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h1-glad",
+   "file": "assets/h1-glad.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, laughing: an ice-pop seller with a red cap and a cream apron over a light blue shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h1-down",
+   "file": "assets/h1-down.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, disappointed: an ice-pop seller with a red cap and a cream apron over a light blue shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h2-plain",
+   "file": "assets/h2-plain.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, calm smile: a girl of twelve with two brown bunches, orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h2-glad",
+   "file": "assets/h2-glad.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, laughing: a girl of twelve with two brown bunches, orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h2-down",
+   "file": "assets/h2-down.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, disappointed: a girl of twelve with two brown bunches, orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h3-plain",
+   "file": "assets/h3-plain.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, calm smile: her twin brother with spiky brown hair, the same orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h3-glad",
+   "file": "assets/h3-glad.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, laughing: her twin brother with spiky brown hair, the same orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h3-down",
+   "file": "assets/h3-down.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, disappointed: her twin brother with spiky brown hair, the same orange shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h4-plain",
+   "file": "assets/h4-plain.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, calm smile: a watchmaker with grey side hair, round glasses, brown jersey. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h4-glad",
+   "file": "assets/h4-glad.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, laughing: a watchmaker with grey side hair, round glasses, brown jersey. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h4-down",
+   "file": "assets/h4-down.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, disappointed: a watchmaker with grey side hair, round glasses, brown jersey. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h5-plain",
+   "file": "assets/h5-plain.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, calm smile: a dance teacher with a black bun, purple dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h5-glad",
+   "file": "assets/h5-glad.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, laughing: a dance teacher with a black bun, purple dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h5-down",
+   "file": "assets/h5-down.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, disappointed: a dance teacher with a black bun, purple dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h6-plain",
+   "file": "assets/h6-plain.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, calm smile: a milkman with a white cap and white shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h6-glad",
+   "file": "assets/h6-glad.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, laughing: a milkman with a white cap and white shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h6-down",
+   "file": "assets/h6-down.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, disappointed: a milkman with a white cap and white shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h7-plain",
+   "file": "assets/h7-plain.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, calm smile: a barber with a big red quiff, dark blue shirt, a comb. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h7-glad",
+   "file": "assets/h7-glad.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, laughing: a barber with a big red quiff, dark blue shirt, a comb. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h7-down",
+   "file": "assets/h7-down.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, disappointed: a barber with a big red quiff, dark blue shirt, a comb. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h8-plain",
+   "file": "assets/h8-plain.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, calm smile: a librarian with long brown hair, glasses, green dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h8-glad",
+   "file": "assets/h8-glad.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, laughing: a librarian with long brown hair, glasses, green dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h8-down",
+   "file": "assets/h8-down.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, disappointed: a librarian with long brown hair, glasses, green dress. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h9-plain",
+   "file": "assets/h9-plain.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, calm smile: a truck driver, a strong woman with an orange bandana and a brick red shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h9-glad",
+   "file": "assets/h9-glad.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, laughing: a truck driver, a strong woman with an orange bandana and a brick red shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h9-down",
+   "file": "assets/h9-down.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, disappointed: a truck driver, a strong woman with an orange bandana and a brick red shirt. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h10-plain",
+   "file": "assets/h10-plain.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, calm smile: a schoolboy with a bowl cut, white shirt, red backpack. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h10-glad",
+   "file": "assets/h10-glad.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, laughing: a schoolboy with a bowl cut, white shirt, red backpack. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h10-down",
+   "file": "assets/h10-down.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, disappointed: a schoolboy with a bowl cut, white shirt, red backpack. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h11-plain",
+   "file": "assets/h11-plain.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, calm smile: a cab driver with a flat cap, yellow shirt, brown waistcoat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h11-glad",
+   "file": "assets/h11-glad.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, laughing: a cab driver with a flat cap, yellow shirt, brown waistcoat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h11-down",
+   "file": "assets/h11-down.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, disappointed: a cab driver with a flat cap, yellow shirt, brown waistcoat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h12-plain",
+   "file": "assets/h12-plain.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, calm smile: a retired coach with grey hair, red cap, green track suit, a whistle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h12-glad",
+   "file": "assets/h12-glad.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, laughing: a retired coach with grey hair, red cap, green track suit, a whistle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h12-down",
+   "file": "assets/h12-down.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, disappointed: a retired coach with grey hair, red cap, green track suit, a whistle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h13-plain",
+   "file": "assets/h13-plain.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, calm smile: a young woman with a brown ponytail, green sports shirt with a white stripe. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h13-glad",
+   "file": "assets/h13-glad.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, laughing: a young woman with a brown ponytail, green sports shirt with a white stripe. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h13-down",
+   "file": "assets/h13-down.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, disappointed: a young woman with a brown ponytail, green sports shirt with a white stripe. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h14-plain",
+   "file": "assets/h14-plain.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, calm smile: somebody in a grey hood with red gloves. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h14-glad",
+   "file": "assets/h14-glad.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, laughing: somebody in a grey hood with red gloves. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h14-down",
+   "file": "assets/h14-down.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, disappointed: somebody in a grey hood with red gloves. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h15-plain",
+   "file": "assets/h15-plain.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, calm smile: an old street king with a beard, a dark beanie and a long dark red coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h15-glad",
+   "file": "assets/h15-glad.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, laughing: an old street king with a beard, a dark beanie and a long dark red coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h15-down",
+   "file": "assets/h15-down.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, disappointed: an old street king with a beard, a dark beanie and a long dark red coat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h16-plain",
+   "file": "assets/h16-plain.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, calm smile: the player: brown hair, orange headband, white shirt with an orange stripe, orange trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h16-glad",
+   "file": "assets/h16-glad.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, laughing: the player: brown hair, orange headband, white shirt with an orange stripe, orange trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h16-down",
+   "file": "assets/h16-down.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, disappointed: the player: brown hair, orange headband, white shirt with an orange stripe, orange trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h17-plain",
+   "file": "assets/h17-plain.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, calm smile: a friend with a brown ponytail, grey-blue shirt, white trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h17-glad",
+   "file": "assets/h17-glad.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, laughing: a friend with a brown ponytail, grey-blue shirt, white trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "h17-down",
+   "file": "assets/h17-down.png",
+   "size": [
+    280,
+    300
+   ],
+   "prompt": "Only the head from the front, disappointed: a friend with a brown ponytail, grey-blue shirt, white trousers. Only this object, no people, no scenery."
+  },
+  {
+   "name": "court",
+   "transparent": false,
+   "file": "assets/court.png",
+   "size": [
+    760,
+    1660
+   ],
+   "prompt": "An old lane at evening seen from behind the thrower: in the middle a low brick wall with a wire fence, left a grey-blue house, right a brick house, some lit windows, orange sky with pale clouds, below light concrete with cracks and a faint free throw lane. No hoop. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "wide",
+   "transparent": false,
+   "file": "assets/wide.png",
+   "size": [
+    2280,
+    1660
+   ],
+   "prompt": "The same lane, three times as wide, more houses left and right. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "board",
+   "file": "assets/board.png",
+   "size": [
+    520,
+    680
+   ],
+   "prompt": "A basketball board with a red square on a grey-blue pole, without the ring. Only this object, no people, no scenery."
+  },
+  {
+   "name": "rim-b",
+   "file": "assets/rim-b.png",
+   "size": [
+    300,
+    120
+   ],
+   "prompt": "Only the back half of a basketball ring, a flat oval. Only this object, no people, no scenery."
+  },
+  {
+   "name": "rim",
+   "file": "assets/rim.png",
+   "size": [
+    300,
+    260
+   ],
+   "prompt": "Only the front half of the same ring with a white net. Only this object, no people, no scenery."
+  },
+  {
+   "name": "rope",
+   "file": "assets/rope.png",
+   "size": [
+    1520,
+    140
+   ],
+   "prompt": "A thin clothesline hanging a little, with a few yellow pegs. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sheet0",
+   "file": "assets/sheet0.png",
+   "size": [
+    380,
+    420
+   ],
+   "prompt": "A white bed sheet hanging from its upper edge. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sheet1",
+   "file": "assets/sheet1.png",
+   "size": [
+    320,
+    340
+   ],
+   "prompt": "A light blue towel with orange stripes hanging from its upper edge. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sheet2",
+   "file": "assets/sheet2.png",
+   "size": [
+    248,
+    200
+   ],
+   "prompt": "A small white cloth hanging from its upper edge. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lamp",
+   "file": "assets/lamp.png",
+   "size": [
+    260,
+    1280
+   ],
+   "prompt": "A tall old street lamp with a red shade, arm to the right. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lid",
+   "file": "assets/lid.png",
+   "size": [
+    240,
+    112
+   ],
+   "prompt": "A manhole cover seen flat from the side. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spot",
+   "file": "assets/spot.png",
+   "size": [
+    232,
+    112
+   ],
+   "prompt": "A flat oval drawn on the ground with chalk. Only this object, no people, no scenery."
+  },
+  {
+   "name": "spot-on",
+   "file": "assets/spot-on.png",
+   "size": [
+    260,
+    128
+   ],
+   "prompt": "A flat oval drawn on the ground with chalk. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cross",
+   "file": "assets/cross.png",
+   "size": [
+    80,
+    60
+   ],
+   "prompt": "A small cross in white chalk. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stroke",
+   "file": "assets/stroke.png",
+   "size": [
+    68,
+    200
+   ],
+   "prompt": "One upright stroke of white chalk. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stroke-r",
+   "file": "assets/stroke-r.png",
+   "size": [
+    68,
+    200
+   ],
+   "prompt": "One upright stroke of red chalk. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stroke-y",
+   "file": "assets/stroke-y.png",
+   "size": [
+    68,
+    200
+   ],
+   "prompt": "One upright stroke of yellow chalk. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stroke-b",
+   "file": "assets/stroke-b.png",
+   "size": [
+    68,
+    200
+   ],
+   "prompt": "One upright stroke of blue chalk. Only this object, no people, no scenery."
+  },
+  {
+   "name": "ball0",
+   "file": "assets/ball0.png",
+   "size": [
+    152,
+    152
+   ],
+   "prompt": "A basketball, orange. Only this object, no people, no scenery."
+  },
+  {
+   "name": "big0",
+   "file": "assets/big0.png",
+   "size": [
+    340,
+    340
+   ],
+   "prompt": "The same ball, larger: orange. Only this object, no people, no scenery."
+  },
+  {
+   "name": "ball1",
+   "file": "assets/ball1.png",
+   "size": [
+    152,
+    152
+   ],
+   "prompt": "A basketball, lemon yellow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "big1",
+   "file": "assets/big1.png",
+   "size": [
+    340,
+    340
+   ],
+   "prompt": "The same ball, larger: lemon yellow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "ball2",
+   "file": "assets/ball2.png",
+   "size": [
+    152,
+    152
+   ],
+   "prompt": "A basketball, white with orange dots. Only this object, no people, no scenery."
+  },
+  {
+   "name": "big2",
+   "file": "assets/big2.png",
+   "size": [
+    340,
+    340
+   ],
+   "prompt": "The same ball, larger: white with orange dots. Only this object, no people, no scenery."
+  },
+  {
+   "name": "ball3",
+   "file": "assets/ball3.png",
+   "size": [
+    152,
+    152
+   ],
+   "prompt": "A basketball, with blue and white stripes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "big3",
+   "file": "assets/big3.png",
+   "size": [
+    340,
+    340
+   ],
+   "prompt": "The same ball, larger: with blue and white stripes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "ball4",
+   "file": "assets/ball4.png",
+   "size": [
+    152,
+    152
+   ],
+   "prompt": "A basketball, red with a yellow middle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "big4",
+   "file": "assets/big4.png",
+   "size": [
+    340,
+    340
+   ],
+   "prompt": "The same ball, larger: red with a yellow middle. Only this object, no people, no scenery."
+  },
+  {
+   "name": "pointer",
+   "file": "assets/pointer.png",
+   "size": [
+    180,
+    220
+   ],
+   "prompt": "A hand with one finger up, orange cuff. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i0",
+   "file": "assets/i0.png",
+   "size": [
+    168,
+    176
+   ],
+   "prompt": "A simple black sign: a person throwing a ball. The ball is orange. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i1",
+   "file": "assets/i1.png",
+   "size": [
+    168,
+    176
+   ],
+   "prompt": "A simple black sign: a ball going to a board. The ball is orange. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i2",
+   "file": "assets/i2.png",
+   "size": [
+    168,
+    176
+   ],
+   "prompt": "A simple black sign: a person throwing on one leg. The ball is orange. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i3",
+   "file": "assets/i3.png",
+   "size": [
+    168,
+    176
+   ],
+   "prompt": "A simple black sign: a person throwing with the left hand. The ball is orange. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i4",
+   "file": "assets/i4.png",
+   "size": [
+    168,
+    176
+   ],
+   "prompt": "A simple black sign: a ball going over a clothesline. The ball is orange. Only this object, no people, no scenery."
+  },
+  {
+   "name": "i5",
+   "file": "assets/i5.png",
+   "size": [
+    168,
+    176
+   ],
+   "prompt": "A simple black sign: a person throwing while sitting. The ball is orange. Only this object, no people, no scenery."
+  },
+  {
+   "name": "can",
+   "file": "assets/can.png",
+   "size": [
+    120,
+    160
+   ],
+   "prompt": "A red and white drink can. Only this object, no people, no scenery."
+  },
+  {
+   "name": "chalks",
+   "file": "assets/chalks.png",
+   "size": [
+    240,
+    160
+   ],
+   "prompt": "A small wooden box with four coloured chalks. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stool",
+   "file": "assets/stool.png",
+   "size": [
+    220,
+    180
+   ],
+   "prompt": "A small wooden stool. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    88,
+    100
+   ],
+   "prompt": "A small brass padlock. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cover",
+   "transparent": false,
+   "file": "cover.png",
+   "size": [
+    1200,
+    900
+   ],
+   "prompt": "In an orange evening lane a child with an orange headband has just thrown a ball at a hoop between lines of laundry; beside them a bald grandfather in an undershirt holds his head with both hands"
+  }
+ ]
+}

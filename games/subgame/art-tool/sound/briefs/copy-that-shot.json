@@ -1,0 +1,196 @@
+{
+ "title": "Copy That Shot",
+ "game": "A street hoop in an old lane. Whoever makes a shot makes the other one copy it, from the same circle in the same silly way. A miss is a chalk line, five lines buy the sodas.",
+ "player": "Teases, laughs, holds the breath while the ball is in the air.",
+ "mood": "A warm evening among neighbours, lazy and a little cheeky. The ball falling through the net is the sound everybody waits for.",
+ "music": [
+  {
+   "id": "radio",
+   "file": "radio.wav",
+   "seconds": 21.8,
+   "often": "always",
+   "what": "LOOP. Somebody's radio at an open window, a lazy evening tune.",
+   "zh": "收音机",
+   "loop": true
+  },
+  {
+   "id": "drums",
+   "file": "drums.wav",
+   "seconds": 10.9,
+   "often": "often",
+   "what": "LOOP. The same radio with only drums, quiet and tense: somebody has four lines.",
+   "zh": "四道时的鼓",
+   "loop": true
+  }
+ ],
+ "effects": [
+  {
+   "id": "throw",
+   "file": "throw.wav",
+   "seconds": 0.4,
+   "often": "very often",
+   "what": "The ball leaves the hand.",
+   "zh": "出手"
+  },
+  {
+   "id": "swish",
+   "file": "swish.wav",
+   "seconds": 0.7,
+   "often": "very often",
+   "what": "Clean through the net. The best sound of the game; one wants to hear it again.",
+   "zh": "进网"
+  },
+  {
+   "id": "rim",
+   "file": "rim.wav",
+   "seconds": 0.7,
+   "often": "often",
+   "what": "The ring is touched once.",
+   "zh": "碰筐"
+  },
+  {
+   "id": "spin",
+   "file": "spin.wav",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "The ball runs round the ring twice and falls out.",
+   "zh": "转筐"
+  },
+  {
+   "id": "board",
+   "file": "board.wav",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "Against the wooden board.",
+   "zh": "打板"
+  },
+  {
+   "id": "bounce",
+   "file": "bounce.wav",
+   "seconds": 0.35,
+   "often": "very often",
+   "what": "The ball on concrete.",
+   "zh": "落地"
+  },
+  {
+   "id": "lid",
+   "file": "lid.wav",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "The ball on the manhole cover.",
+   "zh": "井盖"
+  },
+  {
+   "id": "sheet",
+   "file": "sheet.wav",
+   "seconds": 0.7,
+   "often": "sometimes",
+   "what": "The ball into a bed sheet.",
+   "zh": "床单"
+  },
+  {
+   "id": "ohno",
+   "file": "ohno.wav",
+   "seconds": 1,
+   "often": "often",
+   "what": "Somebody at an upper window sighs with them.",
+   "zh": "哎呀"
+  },
+  {
+   "id": "stroke",
+   "file": "stroke.wav",
+   "seconds": 0.62,
+   "often": "often",
+   "what": "One line of chalk on concrete.",
+   "zh": "画粉笔"
+  },
+  {
+   "id": "made",
+   "file": "made.wav",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "It is in. Short, pleased.",
+   "zh": "进了"
+  },
+  {
+   "id": "wipe",
+   "file": "wipe.wav",
+   "seconds": 0.9,
+   "often": "sometimes",
+   "what": "Chalk is wiped away.",
+   "zh": "擦掉"
+  },
+  {
+   "id": "won",
+   "file": "won.wav",
+   "seconds": 2.6,
+   "often": "sometimes",
+   "what": "The sodas are on them.",
+   "zh": "赢"
+  },
+  {
+   "id": "lost",
+   "file": "lost.wav",
+   "seconds": 2.4,
+   "often": "sometimes",
+   "what": "You are buying. Funny, not sad.",
+   "zh": "输"
+  },
+  {
+   "id": "coin",
+   "file": "coin.wav",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "Something new for soda money.",
+   "zh": "汽水钱"
+  },
+  {
+   "id": "learn",
+   "file": "learn.wav",
+   "seconds": 1.4,
+   "often": "rarely",
+   "what": "A new way to throw is learned.",
+   "zh": "学会"
+  },
+  {
+   "id": "grid",
+   "file": "grid.wav",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "One more of the 48 shots is coloured.",
+   "zh": "涂一格"
+  },
+  {
+   "id": "dial",
+   "file": "dial.wav",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "The radio changes its station.",
+   "zh": "换台"
+  },
+  {
+   "id": "tap",
+   "file": "tap.wav",
+   "seconds": 0.09,
+   "often": "very often",
+   "what": "A button.",
+   "zh": "按钮"
+  },
+  {
+   "id": "move",
+   "file": "move.wav",
+   "seconds": 0.05,
+   "often": "very often",
+   "what": "The mark moves on.",
+   "zh": "移动"
+  },
+  {
+   "id": "nope",
+   "file": "nope.wav",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "Not possible now. Friendly.",
+   "zh": "不行"
+  }
+ ]
+}
