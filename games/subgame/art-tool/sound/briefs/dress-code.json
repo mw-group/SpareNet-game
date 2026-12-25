@@ -1,0 +1,112 @@
+{
+ "title": "The Doorman Won't Say",
+ "zh": "门童不肯说",
+ "game": "Watch who gets in at a door, find the unspoken rule, and dress three stubborn friends so that they get in.",
+ "player": "Someone who likes quiet riddles and a dry sense of humour.",
+ "mood": "A stone street at dusk, far voices and plates; each opened door lets out a sudden warm noise, as if one really stepped into a party.",
+ "music": [
+  {
+   "name": "evening",
+   "seconds": 80,
+   "what": "Outside at dusk: curious, patient, a little sly. Must not disturb thinking and can be heard for an hour.",
+   "zh": "街上"
+  },
+  {
+   "name": "inside",
+   "seconds": 60,
+   "what": "Inside: warm, many people in a good mood, one has arrived at last.",
+   "zh": "进门以后"
+  }
+ ],
+ "loops": [],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "often",
+   "what": "A finger on thick card.",
+   "count": 2,
+   "zh": "点"
+  },
+  {
+   "name": "cloth",
+   "seconds": 0.25,
+   "often": "very often",
+   "what": "A garment is changed.",
+   "count": 4,
+   "zh": "换衣服"
+  },
+  {
+   "name": "step",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "Two steps on stone.",
+   "count": 4,
+   "zh": "上台阶"
+  },
+  {
+   "name": "knock",
+   "seconds": 0.6,
+   "often": "now and then",
+   "what": "A door knocker, twice, polite.",
+   "count": 2,
+   "zh": "敲门"
+  },
+  {
+   "name": "nod",
+   "seconds": 0.4,
+   "often": "very often",
+   "what": "A low satisfied hum of a man.",
+   "count": 3,
+   "zh": "点头"
+  },
+  {
+   "name": "shake",
+   "seconds": 0.4,
+   "often": "very often",
+   "what": "A polite clearing of the throat.",
+   "count": 3,
+   "zh": "摇头"
+  },
+  {
+   "name": "door",
+   "seconds": 1.5,
+   "often": "once an evening",
+   "what": "A heavy door opens and the warm noise of a party comes out.",
+   "count": 2,
+   "zh": "门开"
+  },
+  {
+   "name": "star",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A small bright yes.",
+   "count": 2,
+   "zh": "星星"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.3,
+   "often": "seldom",
+   "what": "A button falls into a tin.",
+   "count": 2,
+   "zh": "纽扣"
+  },
+  {
+   "name": "paper",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "A page of the rule book.",
+   "count": 2,
+   "zh": "翻卡片"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "now and then",
+   "what": "A short dull no, not unkind.",
+   "count": 2,
+   "zh": "不行"
+  }
+ ]
+}

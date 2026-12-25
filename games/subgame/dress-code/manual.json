@@ -1,0 +1,140 @@
+{
+  "en": {
+    "goal": "Every door has one rule about clothes, and the doorman never says it. Watch who gets in, work the rule out, and dress your three stubborn friends so that all of them get in.",
+    "steps": [
+      "Three guests come up the steps. On the left are those who got in, on the right those who did not.",
+      "Not sure? Watch one more. Up to seven guests cost you nothing.",
+      "Tap a friend, then the place to change: hat, top, trousers, pattern, shoes or hand. Two things on each friend are pinned and stay.",
+      "Knock. First point at the card with tonight’s rule; then all three go to the door.",
+      "Whoever is refused comes back. That is a clue as well."
+    ],
+    "controls": [
+      {
+        "input": "Tap a friend, a place, a thing",
+        "does": "Dress the friend"
+      },
+      {
+        "input": "Tap a guest at the side",
+        "does": "Look closely"
+      },
+      {
+        "input": "Watch one more / Knock",
+        "does": "Next guest / go to the door"
+      },
+      {
+        "input": "Arrow keys, Space",
+        "does": "Choose, put on"
+      },
+      {
+        "input": "N, Enter, Z",
+        "does": "Next guest, knock, one step back"
+      },
+      {
+        "input": "Escape",
+        "does": "Menu"
+      },
+      {
+        "input": "Gamepad: stick, A, X, B, Y, Start",
+        "does": "Choose, put on, next guest, knock, step back, menu"
+      }
+    ],
+    "tips": [
+      "Look for two guests who differ in only one thing.",
+      "Change one thing at a time, and a refusal tells you most.",
+      "Every colour has its own small sign.",
+      "Buttons buy a folder, an errand boy and a spyglass."
+    ]
+  },
+  "ja": {
+    "goal": "どの門にも服の決まりが一つ。でも門番は教えてくれません。だれが入れたかを見て決まりを見ぬき、がんこな友だち三人を着がえさせて、全員を中へ入れます。",
+    "steps": [
+      "はじめに客が三人来ます。左が入れた人、右がことわられた人です。",
+      "まだ分からなければ「もう一人見る」。七人までなら星はへりません。",
+      "友だちにふれて、変える所をえらびます。ぼうし、上着、ズボン、柄、くつ、手。ピンのついた二か所は、本人がゆずりません。",
+      "「ノックする」を押すと、まず今夜の決まりの札を一枚えらびます。それから三人で門へ。",
+      "ことわられた友だちは戻ってきます。それも手がかりです。"
+    ],
+    "controls": [
+      {
+        "input": "友だち、場所、服にふれる",
+        "does": "着がえさせる"
+      },
+      {
+        "input": "わきの客にふれる",
+        "does": "大きく見る"
+      },
+      {
+        "input": "もう一人見る／ノックする",
+        "does": "次の客／門へ行く"
+      },
+      {
+        "input": "矢印キーとスペース",
+        "does": "えらぶ、着せる"
+      },
+      {
+        "input": "N、Enter、Z",
+        "does": "次の客、ノック、一つ戻る"
+      },
+      {
+        "input": "Escape",
+        "does": "メニュー"
+      },
+      {
+        "input": "ゲームパッド：スティック、A、X、B、Y、Start",
+        "does": "えらぶ、着せる、次の客、ノック、戻る、メニュー"
+      }
+    ],
+    "tips": [
+      "ちがいが一か所だけの二人をさがしましょう。",
+      "変えるのは一つずつ。ことわられたとき、理由がよく分かります。",
+      "色には、それぞれ小さなしるしがあります。",
+      "ボタンで、見くらべ帳、おつかいの子、望遠鏡が買えます。"
+    ]
+  },
+  "zh": {
+    "goal": "每扇门都有一条穿衣规矩，门童就是不说。看谁进去了、谁没进去，猜出规矩，再给三位倔朋友换好衣服，让他们都进门。",
+    "steps": [
+      "先来三位客人。进门的站左边，被拦的站右边。",
+      "还猜不出，就“再看一位”。看到第七位都不扣星。",
+      "点一位朋友，再点要换的地方：帽子、上衣、裤子、花纹、鞋、手里。别着图钉的两处，他死也不换。",
+      "按“敲门”，先从三张卡里指出今晚的规矩，然后三位一起上台阶。",
+      "被拦的会退回来，这也是一条线索。"
+    ],
+    "controls": [
+      {
+        "input": "点朋友、点部位、点衣物",
+        "does": "换衣服"
+      },
+      {
+        "input": "点两边的客人",
+        "does": "放大看"
+      },
+      {
+        "input": "再看一位／敲门",
+        "does": "叫下一位／上台阶"
+      },
+      {
+        "input": "方向键和空格",
+        "does": "选，换上"
+      },
+      {
+        "input": "N、Enter、Z",
+        "does": "叫客人、敲门、退一步"
+      },
+      {
+        "input": "Escape",
+        "does": "菜单"
+      },
+      {
+        "input": "手柄：摇杆、A、X、B、Y、Start",
+        "does": "选、换上、叫客人、敲门、退一步、菜单"
+      }
+    ],
+    "tips": [
+      "找一找只差一处的两位客人。",
+      "一次只改一处，被拦时学到最多。",
+      "每种颜色都带着自己的小图案。",
+      "纽扣可以买对照夹、试衣信使和望远镜。"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "sign-en": {
+    "from": "kaiseitokumin",
+    "to": "sign-en.ttf"
+  },
+  "sign-ja": {
+    "from": "kaiseitokumin",
+    "to": "sign-ja.ttf"
+  },
+  "sign-zh": {
+    "from": "notoserifsc",
+    "to": "sign-zh.ttf",
+    "weight": 600
+  },
+  "body-ja": {
+    "from": "notosansjp",
+    "to": "body-ja.ttf",
+    "weight": 600
+  },
+  "body-zh": {
+    "from": "notosanssc",
+    "to": "body-zh.ttf",
+    "weight": 600
+  }
+}
