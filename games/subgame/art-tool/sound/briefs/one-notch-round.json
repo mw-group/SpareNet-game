@@ -1,0 +1,182 @@
+{
+ "title": "One Notch Round",
+ "game": "Eight towers stand on one ring; the only move is to turn all of them by one notch.",
+ "player": "Listens for the side where it gets close, turns, waits, turns back.",
+ "mood": "A kitchen late at night in which somebody nibbles in secret. Soft wool everywhere: nothing is sharp, blows are thumps in a pillow. The wheel is the one heavy, wooden sound and must always be heard above the rest. In the morning doors open and it smells of bread.",
+ "music": [
+  {
+   "name": "night",
+   "seconds": 60,
+   "what": "A sleeping little town, secretive, with light steps in it; pushes gently forward. Loops without a seam.",
+   "zh": "夜里"
+  },
+  {
+   "name": "day",
+   "seconds": 60,
+   "what": "Early morning in the town, warm and slow. Loops without a seam.",
+   "zh": "白天"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "every button",
+   "what": "A finger on thick felt.",
+   "count": 1,
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "Not now.",
+   "count": 1,
+   "zh": "不行"
+  },
+  {
+   "name": "page",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "Something is lifted from the shelf.",
+   "count": 1,
+   "zh": "拿起来"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Logs are put on a pile.",
+   "count": 1,
+   "zh": "木料"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "All towers stand up straighter.",
+   "count": 1,
+   "zh": "加力"
+  },
+  {
+   "name": "turn",
+   "seconds": 0.25,
+   "often": "all the time",
+   "what": "The heavy wooden wheel goes one notch and stops.",
+   "count": 1,
+   "zh": "转一格"
+  },
+  {
+   "name": "bow",
+   "seconds": 0.15,
+   "often": "all the time",
+   "what": "A small string, soft; it is heard very often.",
+   "count": 1,
+   "zh": "小弩"
+  },
+  {
+   "name": "hammer",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A mallet into a pillow.",
+   "count": 1,
+   "zh": "大锤"
+  },
+  {
+   "name": "can",
+   "seconds": 0.15,
+   "often": "all the time",
+   "what": "A splash of drops, very soft.",
+   "count": 1,
+   "zh": "喷水壶"
+  },
+  {
+   "name": "fan",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "One broad breath of wind.",
+   "count": 1,
+   "zh": "大扇子"
+  },
+  {
+   "name": "whistle",
+   "seconds": 0.2,
+   "often": "all the time",
+   "what": "Two small mouths blow at once, very soft.",
+   "count": 1,
+   "zh": "双口哨"
+  },
+  {
+   "name": "magnet",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A little snap of iron.",
+   "count": 1,
+   "zh": "磁石"
+  },
+  {
+   "name": "gone",
+   "seconds": 0.2,
+   "often": "all the time",
+   "what": "A ball of wool pops.",
+   "count": 3,
+   "zh": "赶跑"
+  },
+  {
+   "name": "steal",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "One bite into a cupcake, cheeky.",
+   "count": 1,
+   "zh": "偷走一份"
+  },
+  {
+   "name": "hop",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A light jump.",
+   "count": 1,
+   "zh": "跳"
+  },
+  {
+   "name": "near",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Somebody is close: a small lamp comes on.",
+   "count": 1,
+   "zh": "近了"
+  },
+  {
+   "name": "open",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "Something new stands on the table.",
+   "count": 1,
+   "zh": "新点心"
+  },
+  {
+   "name": "win",
+   "seconds": 1.6,
+   "often": "once a night",
+   "what": "First light, all doors open.",
+   "count": 1,
+   "zh": "天亮"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.2,
+   "often": "sometimes",
+   "what": "Only crumbs, funny.",
+   "count": 1,
+   "zh": "吃光"
+  },
+  {
+   "name": "grand",
+   "seconds": 2.5,
+   "often": "once",
+   "what": "The whole town at one table.",
+   "count": 1,
+   "zh": "结局"
+  }
+ ]
+}

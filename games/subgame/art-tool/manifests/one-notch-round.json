@@ -1,0 +1,878 @@
+{
+ "style": "A town of thick wool felt, cut out with scissors and sewn on: soft edges, a small shadow below each patch, light uneven stitches along the rims, fine wool hairs. Seen from straight above, lit softly from above. Night indigo #2b3768, coral #ee7f6b, mustard #ecb549, sage #8fbf97, plum #9a6bb0, cream #f7ecd4. Friendly and a little sly, never frightening. No text, no brands.",
+ "items": [
+  {
+   "name": "night-0",
+   "file": "assets/night-0.png",
+   "size": [
+    1080,
+    1640
+   ],
+   "prompt": "Town map from straight above, portrait. Eight roads of the same width and length lead from an empty round place a little above the middle to all eight sides; the roads to the left and right bend, all others are straight. Between them small houses and trees of felt; the lowest fifth is empty ground. Night, some windows are lit, small stitched stars; indigo ground, coral and mustard roofs.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "day-0",
+   "file": "assets/day-0.png",
+   "size": [
+    1080,
+    1640
+   ],
+   "prompt": "Town map from straight above, portrait. Eight roads of the same width and length lead from an empty round place a little above the middle to all eight sides; the roads to the left and right bend, all others are straight. Between them small houses and trees of felt; the lowest fifth is empty ground. Morning, everything lighter and greener; indigo ground, coral and mustard roofs.",
+   "transparent": false,
+   "plain": true,
+   "ref": "night-0",
+   "refUse": "same"
+  },
+  {
+   "name": "night-1",
+   "file": "assets/night-1.png",
+   "size": [
+    1080,
+    1640
+   ],
+   "prompt": "Town map from straight above, portrait. Eight roads of the same width and length lead from an empty round place a little above the middle to all eight sides; the roads to the left and right bend, all others are straight. Between them small houses and trees of felt; the lowest fifth is empty ground. Night, some windows are lit, small stitched stars; deep teal ground, sage and coral roofs.",
+   "transparent": false,
+   "plain": true,
+   "ref": "night-0",
+   "refUse": "same"
+  },
+  {
+   "name": "day-1",
+   "file": "assets/day-1.png",
+   "size": [
+    1080,
+    1640
+   ],
+   "prompt": "Town map from straight above, portrait. Eight roads of the same width and length lead from an empty round place a little above the middle to all eight sides; the roads to the left and right bend, all others are straight. Between them small houses and trees of felt; the lowest fifth is empty ground. Morning, everything lighter and greener; deep teal ground, sage and coral roofs.",
+   "transparent": false,
+   "plain": true,
+   "ref": "night-1",
+   "refUse": "same"
+  },
+  {
+   "name": "night-2",
+   "file": "assets/night-2.png",
+   "size": [
+    1080,
+    1640
+   ],
+   "prompt": "Town map from straight above, portrait. Eight roads of the same width and length lead from an empty round place a little above the middle to all eight sides; the roads to the left and right bend, all others are straight. Between them small houses and trees of felt; the lowest fifth is empty ground. Night, some windows are lit, small stitched stars; violet ground, plum and blue roofs.",
+   "transparent": false,
+   "plain": true,
+   "ref": "night-0",
+   "refUse": "same"
+  },
+  {
+   "name": "day-2",
+   "file": "assets/day-2.png",
+   "size": [
+    1080,
+    1640
+   ],
+   "prompt": "Town map from straight above, portrait. Eight roads of the same width and length lead from an empty round place a little above the middle to all eight sides; the roads to the left and right bend, all others are straight. Between them small houses and trees of felt; the lowest fifth is empty ground. Morning, everything lighter and greener; violet ground, plum and blue roofs.",
+   "transparent": false,
+   "plain": true,
+   "ref": "night-2",
+   "refUse": "same"
+  },
+  {
+   "name": "night-3",
+   "file": "assets/night-3.png",
+   "size": [
+    1080,
+    1640
+   ],
+   "prompt": "Town map from straight above, portrait. Eight roads of the same width and length lead from an empty round place a little above the middle to all eight sides; the roads to the left and right bend, all others are straight. Between them small houses and trees of felt; the lowest fifth is empty ground. Night, some windows are lit, small stitched stars; blue ground, sky blue and mustard roofs.",
+   "transparent": false,
+   "plain": true,
+   "ref": "night-0",
+   "refUse": "same"
+  },
+  {
+   "name": "day-3",
+   "file": "assets/day-3.png",
+   "size": [
+    1080,
+    1640
+   ],
+   "prompt": "Town map from straight above, portrait. Eight roads of the same width and length lead from an empty round place a little above the middle to all eight sides; the roads to the left and right bend, all others are straight. Between them small houses and trees of felt; the lowest fifth is empty ground. Morning, everything lighter and greener; blue ground, sky blue and mustard roofs.",
+   "transparent": false,
+   "plain": true,
+   "ref": "night-3",
+   "refUse": "same"
+  },
+  {
+   "name": "night-4",
+   "file": "assets/night-4.png",
+   "size": [
+    1080,
+    1640
+   ],
+   "prompt": "Town map from straight above, portrait. Eight roads of the same width and length lead from an empty round place a little above the middle to all eight sides; the roads to the left and right bend, all others are straight. Between them small houses and trees of felt; the lowest fifth is empty ground. Night, some windows are lit, small stitched stars; plum ground, mustard and coral roofs.",
+   "transparent": false,
+   "plain": true,
+   "ref": "night-0",
+   "refUse": "same"
+  },
+  {
+   "name": "day-4",
+   "file": "assets/day-4.png",
+   "size": [
+    1080,
+    1640
+   ],
+   "prompt": "Town map from straight above, portrait. Eight roads of the same width and length lead from an empty round place a little above the middle to all eight sides; the roads to the left and right bend, all others are straight. Between them small houses and trees of felt; the lowest fifth is empty ground. Morning, everything lighter and greener; plum ground, mustard and coral roofs.",
+   "transparent": false,
+   "plain": true,
+   "ref": "night-4",
+   "refUse": "same"
+  },
+  {
+   "name": "ring",
+   "file": "assets/ring.png",
+   "size": [
+    744,
+    744
+   ],
+   "prompt": "Large round wheel with small teeth on its rim, eight light wooden wedges with stitches and a darker middle, seen from straight above, empty.",
+   "transparent": true
+  },
+  {
+   "name": "seat",
+   "file": "assets/seat.png",
+   "size": [
+    224,
+    224
+   ],
+   "prompt": "Dark round place with a stitched rim and a plus: an empty seat.",
+   "transparent": true
+  },
+  {
+   "name": "plate",
+   "file": "assets/plate.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Round cream plate.",
+   "transparent": true
+  },
+  {
+   "name": "cake",
+   "file": "assets/cake.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "Small cupcake, pink cream, a red berry.",
+   "transparent": true
+  },
+  {
+   "name": "lamp",
+   "file": "assets/lamp.png",
+   "size": [
+    300,
+    160
+   ],
+   "prompt": "Short glowing arc, warm yellow, like a lit edge.",
+   "transparent": true
+  },
+  {
+   "name": "t-bow",
+   "file": "assets/t-bow.png",
+   "size": [
+    224,
+    224
+   ],
+   "prompt": "Tower seen from above, its front to the upper edge of the picture, two button eyes: wooden crossbow with a red bow, a pale tip upward.",
+   "transparent": true
+  },
+  {
+   "name": "t-hammer",
+   "file": "assets/t-hammer.png",
+   "size": [
+    224,
+    224
+   ],
+   "prompt": "Tower seen from above, its front to the upper edge of the picture, two button eyes: large slate blue mallet on a wooden handle.",
+   "transparent": true,
+   "ref": "t-bow",
+   "refUse": "same"
+  },
+  {
+   "name": "t-can",
+   "file": "assets/t-can.png",
+   "size": [
+    224,
+    224
+   ],
+   "prompt": "Tower seen from above, its front to the upper edge of the picture, two button eyes: teal watering can, its rose upward.",
+   "transparent": true,
+   "ref": "t-bow",
+   "refUse": "same"
+  },
+  {
+   "name": "t-fan",
+   "file": "assets/t-fan.png",
+   "size": [
+    224,
+    224
+   ],
+   "prompt": "Tower seen from above, its front to the upper edge of the picture, two button eyes: plum folding fan, open upward, golden button below.",
+   "transparent": true,
+   "ref": "t-bow",
+   "refUse": "same"
+  },
+  {
+   "name": "t-whistle",
+   "file": "assets/t-whistle.png",
+   "size": [
+    224,
+    224
+   ],
+   "prompt": "Tower seen from above, its front to the upper edge of the picture, two button eyes: sage green pipe with two mouths spreading upward.",
+   "transparent": true,
+   "ref": "t-bow",
+   "refUse": "same"
+  },
+  {
+   "name": "t-magnet",
+   "file": "assets/t-magnet.png",
+   "size": [
+    224,
+    224
+   ],
+   "prompt": "Tower seen from above, its front to the upper edge of the picture, two button eyes: red horseshoe magnet, its two pale ends upward.",
+   "transparent": true,
+   "ref": "t-bow",
+   "refUse": "same"
+  },
+  {
+   "name": "m-runner-0",
+   "file": "assets/m-runner-0.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "Thief from the front with a cream rim around the whole figure, a dark strip of cloth over the eyes, left foot forward: coral red little thief with two short ears.",
+   "transparent": true
+  },
+  {
+   "name": "m-runner-1",
+   "file": "assets/m-runner-1.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "Thief from the front with a cream rim around the whole figure, a dark strip of cloth over the eyes, right foot forward: coral red little thief with two short ears.",
+   "transparent": true,
+   "ref": "m-runner-0",
+   "refUse": "same"
+  },
+  {
+   "name": "m-shell-0",
+   "file": "assets/m-shell-0.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "Thief from the front with a cream rim around the whole figure, left foot forward: slow turtle-like thief, blue shell with pale spots, green face.",
+   "transparent": true,
+   "ref": "m-runner-0",
+   "refUse": "same"
+  },
+  {
+   "name": "m-shell-1",
+   "file": "assets/m-shell-1.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "Thief from the front with a cream rim around the whole figure, right foot forward: slow turtle-like thief, blue shell with pale spots, green face.",
+   "transparent": true,
+   "ref": "m-shell-0",
+   "refUse": "same"
+  },
+  {
+   "name": "m-swarm-0",
+   "file": "assets/m-swarm-0.png",
+   "size": [
+    148,
+    148
+   ],
+   "prompt": "Thief from the front with a cream rim around the whole figure, a dark strip of cloth over the eyes, left foot forward: tiny mustard yellow thief with one curled hair.",
+   "transparent": true,
+   "ref": "m-runner-0",
+   "refUse": "same"
+  },
+  {
+   "name": "m-swarm-1",
+   "file": "assets/m-swarm-1.png",
+   "size": [
+    148,
+    148
+   ],
+   "prompt": "Thief from the front with a cream rim around the whole figure, a dark strip of cloth over the eyes, right foot forward: tiny mustard yellow thief with one curled hair.",
+   "transparent": true,
+   "ref": "m-swarm-0",
+   "refUse": "same"
+  },
+  {
+   "name": "m-boss-0",
+   "file": "assets/m-boss-0.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Thief from the front with a cream rim around the whole figure, a dark strip of cloth over the eyes, left foot forward: very large plum thief, broad belly patch, one tooth.",
+   "transparent": true,
+   "ref": "m-runner-0",
+   "refUse": "same"
+  },
+  {
+   "name": "m-boss-1",
+   "file": "assets/m-boss-1.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Thief from the front with a cream rim around the whole figure, a dark strip of cloth over the eyes, right foot forward: very large plum thief, broad belly patch, one tooth.",
+   "transparent": true,
+   "ref": "m-boss-0",
+   "refUse": "same"
+  },
+  {
+   "name": "m-jumper-0",
+   "file": "assets/m-jumper-0.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "Thief from the front with a cream rim around the whole figure, a dark strip of cloth over the eyes, left foot forward: mint green thief with long hare ears and folded legs.",
+   "transparent": true,
+   "ref": "m-runner-0",
+   "refUse": "same"
+  },
+  {
+   "name": "m-jumper-1",
+   "file": "assets/m-jumper-1.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "Thief from the front with a cream rim around the whole figure, a dark strip of cloth over the eyes, right foot forward: mint green thief with long hare ears and folded legs.",
+   "transparent": true,
+   "ref": "m-jumper-0",
+   "refUse": "same"
+  },
+  {
+   "name": "s-bow",
+   "file": "assets/s-bow.png",
+   "size": [
+    40,
+    88
+   ],
+   "prompt": "Small arrow with a golden tip, pointing up.",
+   "transparent": true
+  },
+  {
+   "name": "s-hammer",
+   "file": "assets/s-hammer.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Ring of a heavy blow with short golden rays.",
+   "transparent": true
+  },
+  {
+   "name": "s-can",
+   "file": "assets/s-can.png",
+   "size": [
+    60,
+    72
+   ],
+   "prompt": "Drop of water.",
+   "transparent": true
+  },
+  {
+   "name": "s-fan",
+   "file": "assets/s-fan.png",
+   "size": [
+    220,
+    120
+   ],
+   "prompt": "Three waves of wind.",
+   "transparent": true
+  },
+  {
+   "name": "s-whistle",
+   "file": "assets/s-whistle.png",
+   "size": [
+    80,
+    88
+   ],
+   "prompt": "Small pale note.",
+   "transparent": true
+  },
+  {
+   "name": "s-magnet",
+   "file": "assets/s-magnet.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Small pale zigzag spark.",
+   "transparent": true
+  },
+  {
+   "name": "fluff",
+   "file": "assets/fluff.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "Small white ball of wool with loose hairs.",
+   "transparent": true
+  },
+  {
+   "name": "p-baker",
+   "file": "assets/p-baker.png",
+   "size": [
+    360,
+    360
+   ],
+   "prompt": "Head and shoulders of felt from the front: baker with a tall white hat and a brown moustache.",
+   "transparent": true
+  },
+  {
+   "name": "p-twins",
+   "file": "assets/p-twins.png",
+   "size": [
+    360,
+    360
+   ],
+   "prompt": "Head and shoulders of felt from the front: two children, twins, ginger hair, one glad and one sulking, blue and green pullover.",
+   "transparent": true,
+   "ref": "p-baker",
+   "refUse": "same"
+  },
+  {
+   "name": "p-guard",
+   "file": "assets/p-guard.png",
+   "size": [
+    360,
+    360
+   ],
+   "prompt": "Head and shoulders of felt from the front: old gate guard, blue cap, large white moustache.",
+   "transparent": true,
+   "ref": "p-baker",
+   "refUse": "same"
+  },
+  {
+   "name": "p-flower",
+   "file": "assets/p-flower.png",
+   "size": [
+    360,
+    360
+   ],
+   "prompt": "Head and shoulders of felt from the front: flower seller, dark long hair with three felt flowers.",
+   "transparent": true,
+   "ref": "p-baker",
+   "refUse": "same"
+  },
+  {
+   "name": "p-granny",
+   "file": "assets/p-granny.png",
+   "size": [
+    360,
+    360
+   ],
+   "prompt": "Head and shoulders of felt from the front: old mason woman, grey hair in a bun, round glasses, plum dress.",
+   "transparent": true,
+   "ref": "p-baker",
+   "refUse": "same"
+  },
+  {
+   "name": "w-0",
+   "file": "assets/w-0.png",
+   "size": [
+    232,
+    232
+   ],
+   "prompt": "Sweet of felt, alone: round bread with white icing.",
+   "transparent": true
+  },
+  {
+   "name": "w-1",
+   "file": "assets/w-1.png",
+   "size": [
+    232,
+    232
+   ],
+   "prompt": "Sweet of felt, alone: pink ring with coloured crumbs.",
+   "transparent": true,
+   "ref": "w-0",
+   "refUse": "same"
+  },
+  {
+   "name": "w-2",
+   "file": "assets/w-2.png",
+   "size": [
+    232,
+    232
+   ],
+   "prompt": "Sweet of felt, alone: slice of layer cake with a cherry.",
+   "transparent": true,
+   "ref": "w-0",
+   "refUse": "same"
+  },
+  {
+   "name": "w-3",
+   "file": "assets/w-3.png",
+   "size": [
+    232,
+    232
+   ],
+   "prompt": "Sweet of felt, alone: three dark round sweets piled up.",
+   "transparent": true,
+   "ref": "w-0",
+   "refUse": "same"
+  },
+  {
+   "name": "w-4",
+   "file": "assets/w-4.png",
+   "size": [
+    232,
+    232
+   ],
+   "prompt": "Sweet of felt, alone: green spiral lollipop.",
+   "transparent": true,
+   "ref": "w-0",
+   "refUse": "same"
+  },
+  {
+   "name": "w-5",
+   "file": "assets/w-5.png",
+   "size": [
+    232,
+    232
+   ],
+   "prompt": "Sweet of felt, alone: cake of three layers, brown, pink and cream.",
+   "transparent": true,
+   "ref": "w-0",
+   "refUse": "same"
+  },
+  {
+   "name": "house-0-0",
+   "file": "assets/house-0-0.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "One house of felt from the front, roof as in town 1: indigo ground, coral and mustard roofs; dark, windows blue, everything dimmed.",
+   "transparent": true,
+   "ref": "house-0-1",
+   "refUse": "same"
+  },
+  {
+   "name": "house-0-1",
+   "file": "assets/house-0-1.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "One house of felt from the front, roof as in town 1: indigo ground, coral and mustard roofs; two windows lit.",
+   "transparent": true
+  },
+  {
+   "name": "house-0-2",
+   "file": "assets/house-0-2.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "One house of felt from the front, roof as in town 1: indigo ground, coral and mustard roofs; all five windows lit, a warm glow.",
+   "transparent": true,
+   "ref": "house-0-1",
+   "refUse": "same"
+  },
+  {
+   "name": "house-1-0",
+   "file": "assets/house-1-0.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "One house of felt from the front, roof as in town 2: deep teal ground, sage and coral roofs; dark, windows blue, everything dimmed.",
+   "transparent": true,
+   "ref": "house-0-1",
+   "refUse": "same"
+  },
+  {
+   "name": "house-1-1",
+   "file": "assets/house-1-1.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "One house of felt from the front, roof as in town 2: deep teal ground, sage and coral roofs; two windows lit.",
+   "transparent": true,
+   "ref": "house-0-1",
+   "refUse": "same"
+  },
+  {
+   "name": "house-1-2",
+   "file": "assets/house-1-2.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "One house of felt from the front, roof as in town 2: deep teal ground, sage and coral roofs; all five windows lit, a warm glow.",
+   "transparent": true,
+   "ref": "house-0-1",
+   "refUse": "same"
+  },
+  {
+   "name": "house-2-0",
+   "file": "assets/house-2-0.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "One house of felt from the front, roof as in town 3: violet ground, plum and blue roofs; dark, windows blue, everything dimmed.",
+   "transparent": true,
+   "ref": "house-0-1",
+   "refUse": "same"
+  },
+  {
+   "name": "house-2-1",
+   "file": "assets/house-2-1.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "One house of felt from the front, roof as in town 3: violet ground, plum and blue roofs; two windows lit.",
+   "transparent": true,
+   "ref": "house-0-1",
+   "refUse": "same"
+  },
+  {
+   "name": "house-2-2",
+   "file": "assets/house-2-2.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "One house of felt from the front, roof as in town 3: violet ground, plum and blue roofs; all five windows lit, a warm glow.",
+   "transparent": true,
+   "ref": "house-0-1",
+   "refUse": "same"
+  },
+  {
+   "name": "house-3-0",
+   "file": "assets/house-3-0.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "One house of felt from the front, roof as in town 4: blue ground, sky blue and mustard roofs; dark, windows blue, everything dimmed.",
+   "transparent": true,
+   "ref": "house-0-1",
+   "refUse": "same"
+  },
+  {
+   "name": "house-3-1",
+   "file": "assets/house-3-1.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "One house of felt from the front, roof as in town 4: blue ground, sky blue and mustard roofs; two windows lit.",
+   "transparent": true,
+   "ref": "house-0-1",
+   "refUse": "same"
+  },
+  {
+   "name": "house-3-2",
+   "file": "assets/house-3-2.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "One house of felt from the front, roof as in town 4: blue ground, sky blue and mustard roofs; all five windows lit, a warm glow.",
+   "transparent": true,
+   "ref": "house-0-1",
+   "refUse": "same"
+  },
+  {
+   "name": "house-4-0",
+   "file": "assets/house-4-0.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "One house of felt from the front, roof as in town 5: plum ground, mustard and coral roofs; dark, windows blue, everything dimmed.",
+   "transparent": true,
+   "ref": "house-0-1",
+   "refUse": "same"
+  },
+  {
+   "name": "house-4-1",
+   "file": "assets/house-4-1.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "One house of felt from the front, roof as in town 5: plum ground, mustard and coral roofs; two windows lit.",
+   "transparent": true,
+   "ref": "house-0-1",
+   "refUse": "same"
+  },
+  {
+   "name": "house-4-2",
+   "file": "assets/house-4-2.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "One house of felt from the front, roof as in town 5: plum ground, mustard and coral roofs; all five windows lit, a warm glow.",
+   "transparent": true,
+   "ref": "house-0-1",
+   "refUse": "same"
+  },
+  {
+   "name": "wood",
+   "file": "assets/wood.png",
+   "size": [
+    144,
+    120
+   ],
+   "prompt": "Three logs.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "Round green patch with a cream tick.",
+   "transparent": true
+  },
+  {
+   "name": "select",
+   "file": "assets/select.png",
+   "size": [
+    264,
+    264
+   ],
+   "prompt": "Thin pale yellow ring.",
+   "transparent": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/finger.png",
+   "size": [
+    180,
+    208
+   ],
+   "prompt": "Pointing hand of cream felt, one finger up.",
+   "transparent": true
+  },
+  {
+   "name": "i-left",
+   "file": "assets/i-left.png",
+   "size": [
+    260,
+    220
+   ],
+   "prompt": "Bent cream arrow turning to the left.",
+   "transparent": true
+  },
+  {
+   "name": "i-right",
+   "file": "assets/i-right.png",
+   "size": [
+    260,
+    220
+   ],
+   "prompt": "Bent cream arrow turning to the right.",
+   "transparent": true
+  },
+  {
+   "name": "i-pause",
+   "file": "assets/i-pause.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "Two cream bars: pause.",
+   "transparent": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "Cream triangle pointing left.",
+   "transparent": true
+  },
+  {
+   "name": "i-next",
+   "file": "assets/i-next.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "Cream triangle pointing right.",
+   "transparent": true
+  },
+  {
+   "name": "i-swap",
+   "file": "assets/i-swap.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "Two cream arrows, one to each side.",
+   "transparent": true
+  },
+  {
+   "name": "i-force",
+   "file": "assets/i-force.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "Broad cream arrow pointing up.",
+   "transparent": true
+  },
+  {
+   "name": "spark",
+   "file": "assets/spark.png",
+   "size": [
+    48,
+    48
+   ],
+   "prompt": "Tiny pale spark.",
+   "transparent": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A big round wheel with eight towers of felt, just being turned, a plate of pink cupcakes in its middle. From all sides masked little thieves hurry towards it: a big plum one at the lower left, a red one, a mint one with hare ears, a blue shell, two tiny yellow ones. Night town of felt behind them."
+  }
+ ]
+}
