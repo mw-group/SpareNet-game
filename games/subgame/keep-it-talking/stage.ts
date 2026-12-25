@@ -36,7 +36,7 @@ export class House {
   show(w: Watch, dt: number, now: number, near: number[], chosen: number): void {
     for (const i of w.list) this.thing(w, i, now, near.includes(i));
     w.people.forEach((p, k) => this.person(w, p, k, dt, now, chosen === k));
-    this.listeners(w.steps, w.tension[1], dt, now); this.night.alpha += ((w.dark > 0 ? 0.5 : 0) - this.night.alpha) * Math.min(1, dt * 4);
+    this.listeners(w.steps, w.tension[1], dt, now); this.night.alpha += ((w.dark > 0 ? 0.26 : 0) - this.night.alpha) * Math.min(1, dt * 4);
     const pale = w.over === 'morning' ? 1 : Math.max(0.6 * clamp((w.t - w.night.secs * 0.8) / (w.night.secs * 0.2), 0, 1), w.flashed ? 0.55 : 0); this.day.alpha += (pale - this.day.alpha) * Math.min(1, dt * 1.5);
     const snowing = w.snow > 0; this.snow.forEach((f, i) => { f.visible = snowing && (Math.abs(f.x - this.mid) > (right(this.h) - left(this.h)) / 2 + 6 || f.y > PLANS[this.h].roof - 20); if (!snowing) return; f.y -= dt * (50 + (i % 5) * 14); f.x += Math.sin(now + i) * 0.4; if (f.y < -160) f.y = 366; });
   }
@@ -46,7 +46,7 @@ export class House {
     t.wave.visible = on; if (on) { const k = (now * 1.1 + t.ph) % 1; t.wave.scaleX = t.wave.scaleY = 0.85 + k * 0.3 * (0.6 + v / 40); t.wave.alpha = (1 - k) * Math.min(1, 0.35 + v / 34); }
     t.ring.visible = (on && !g.hold) || soon;
     if (t.ring.visible) { const k = soon ? 1 - w.wait[i] / g.delay : w.left[i] / w.whole[i]; t.ring.setImage(ready(this.s.ctx, (soon ? 'wait' : w.left[i] <= 3 ? 'rung' : 'ring') + Math.max(1, Math.ceil(clamp(k, 0, 1) * 24)))); }
-    t.halo.visible = near; if (t.num) { t.num.setText(String(Math.round(v * (w.snow > 0 ? 0.75 : 1)))); t.num.alpha = on ? 1 : 0.62; } t.a.alpha = g.plug && w.dark > 0 ? 0.5 : 1;
+    t.halo.visible = near; if (t.num) { t.num.setText(String(Math.round(v * (w.snow > 0 ? 0.75 : 1)))); t.num.alpha = on ? 1 : 0.8; } t.a.alpha = g.plug && w.dark > 0 ? 0.6 : 1;
   }
   private person(w: Watch, p: Person, k: number, dt: number, now: number, chosen: boolean): void {
     const q = this.kids[k], z = this.z, y = this.feet(p), x = px(this.h, p.x), at = p.busy; q.ph += p.walking ? dt * w.speed * 3 : 0;
