@@ -1,0 +1,727 @@
+{
+ "game": "one-crab-home",
+ "style": "Modelling clay, photographed from above in soft light: fingerprints and small dents can be seen, edges are round, each thing throws a short warm shadow. Colours: warm sand, sea blue-green, apricot for the crab, cream. Red things are brave, yellow neat, pink friendly, blue-violet dreamy. No text, no figures, no logo. Original design, not resembling any existing character or brand.",
+ "note": "All figures and words are set by the program.",
+ "items": [
+  {
+   "name": "bed",
+   "file": "assets/img/bed.png",
+   "size": [
+    160,
+    80
+   ],
+   "transparent": true,
+   "prompt": "A tiny bed of driftwood with a white pillow and a teal blanket with three dots, seen from above, lying. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "lamp",
+   "file": "assets/img/lamp.png",
+   "size": [
+    80,
+    80
+   ],
+   "transparent": true,
+   "prompt": "A small grey stone lantern with a glowing orange window. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "bead",
+   "file": "assets/img/bead.png",
+   "size": [
+    80,
+    80
+   ],
+   "transparent": true,
+   "prompt": "A blue glass bead. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "nail",
+   "file": "assets/img/nail.png",
+   "size": [
+    80,
+    80
+   ],
+   "transparent": true,
+   "prompt": "An old ship's nail with a red head. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "cork",
+   "file": "assets/img/cork.png",
+   "size": [
+    80,
+    80
+   ],
+   "transparent": true,
+   "prompt": "A piece of cork. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "thimble",
+   "file": "assets/img/thimble.png",
+   "size": [
+    80,
+    80
+   ],
+   "transparent": true,
+   "prompt": "A yellow metal thimble. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "comb",
+   "file": "assets/img/comb.png",
+   "size": [
+    160,
+    80
+   ],
+   "transparent": true,
+   "prompt": "A comb made of a white fish bone. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "cap",
+   "file": "assets/img/cap.png",
+   "size": [
+    160,
+    80
+   ],
+   "transparent": true,
+   "prompt": "A red crown cap with a small shield on it, flattened to twice as wide as high. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "yarn",
+   "file": "assets/img/yarn.png",
+   "size": [
+    160,
+    80
+   ],
+   "transparent": true,
+   "prompt": "A pink ball of yarn with its loose end to the right. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "stamp",
+   "file": "assets/img/stamp.png",
+   "size": [
+    160,
+    80
+   ],
+   "transparent": true,
+   "prompt": "An old stamp with toothed edge, a small picture of sea and sun, nothing written. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "abacus",
+   "file": "assets/img/abacus.png",
+   "size": [
+    160,
+    80
+   ],
+   "transparent": true,
+   "prompt": "A wooden frame with yellow counting beads on two rods. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "conch",
+   "file": "assets/img/conch.png",
+   "size": [
+    160,
+    160
+   ],
+   "transparent": true,
+   "prompt": "A red horn bent at a right angle: it goes one cell right and one cell down. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "crayon",
+   "file": "assets/img/crayon.png",
+   "size": [
+    240,
+    80
+   ],
+   "transparent": true,
+   "prompt": "Half a blue-violet crayon with a paper sleeve without writing. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "peg",
+   "file": "assets/img/peg.png",
+   "size": [
+    240,
+    80
+   ],
+   "transparent": true,
+   "prompt": "A wooden clothes peg, lying. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "sandglass",
+   "file": "assets/img/sandglass.png",
+   "size": [
+    160,
+    160
+   ],
+   "transparent": true,
+   "prompt": "A sandglass leaning in the corner of a wooden L: one cell right, one cell down. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "soldier",
+   "file": "assets/img/soldier.png",
+   "size": [
+    240,
+    80
+   ],
+   "transparent": true,
+   "prompt": "A tin soldier lying on his back, red coat, blue trousers, black hat, friendly. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "bowl",
+   "file": "assets/img/bowl.png",
+   "size": [
+    160,
+    160
+   ],
+   "transparent": true,
+   "prompt": "A pink bowl made of a sea shell, L-shaped: one cell right, one cell down. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "button",
+   "file": "assets/img/button.png",
+   "size": [
+    160,
+    160
+   ],
+   "transparent": true,
+   "prompt": "A big pink button with four holes. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "spoon",
+   "file": "assets/img/spoon.png",
+   "size": [
+    320,
+    80
+   ],
+   "transparent": true,
+   "prompt": "A teaspoon, lying, a pink dot at the end of the handle. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "quill",
+   "file": "assets/img/quill.png",
+   "size": [
+    320,
+    80
+   ],
+   "transparent": true,
+   "prompt": "A blue feather used as a pen, lying. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "scope",
+   "file": "assets/img/scope.png",
+   "size": [
+    160,
+    240
+   ],
+   "transparent": true,
+   "prompt": "A violet kaleidoscope bent like an L: three cells down, one cell right, with coloured rings. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "bell",
+   "file": "assets/img/bell.png",
+   "size": [
+    160,
+    160
+   ],
+   "transparent": true,
+   "prompt": "A round golden bell with two pink bows. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "compass",
+   "file": "assets/img/compass.png",
+   "size": [
+    160,
+    160
+   ],
+   "transparent": true,
+   "prompt": "A brass compass with dots instead of letters. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "starfish",
+   "file": "assets/img/starfish.png",
+   "size": [
+    240,
+    160
+   ],
+   "transparent": true,
+   "prompt": "An orange starfish asleep, in the shape of a T. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "coral",
+   "file": "assets/img/coral.png",
+   "size": [
+    240,
+    160
+   ],
+   "transparent": true,
+   "prompt": "A red coral branch in the shape of a T with five tips. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "bridge",
+   "file": "assets/img/bridge.png",
+   "size": [
+    240,
+    160
+   ],
+   "transparent": true,
+   "prompt": "A carved piece of light wood from a fiddle in the shape of a Z. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "kite",
+   "file": "assets/img/kite.png",
+   "size": [
+    240,
+    160
+   ],
+   "transparent": true,
+   "prompt": "A string of coloured bows from a kite's tail in the shape of a Z. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "lens",
+   "file": "assets/img/lens.png",
+   "size": [
+    160,
+    240
+   ],
+   "transparent": true,
+   "prompt": "A magnifying glass with a brass rim, its handle goes down at the left. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "tower",
+   "file": "assets/img/tower.png",
+   "size": [
+    160,
+    240
+   ],
+   "transparent": true,
+   "prompt": "A small model lighthouse, red and white, with a blue roof, on a grey rock to the right. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "frame",
+   "file": "assets/img/frame.png",
+   "size": [
+    160,
+    240
+   ],
+   "transparent": true,
+   "prompt": "A wooden picture frame with a photograph of two smiling people, its stand goes down at the left. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "anchor",
+   "file": "assets/img/anchor.png",
+   "size": [
+    160,
+    240
+   ],
+   "transparent": true,
+   "prompt": "A brown sign board in the shape of an L with a red anchor. It fills exactly the cells of its outline, 80 units each. Only this, nothing behind it."
+  },
+  {
+   "name": "peek",
+   "file": "assets/img/peek.png",
+   "size": [
+    230,
+    210
+   ],
+   "transparent": true,
+   "prompt": "The hero: a small apricot hermit crab without a shell, eyes on long stalks, big claws, a shy smile. Only this, nothing behind it."
+  },
+  {
+   "name": "scared",
+   "file": "assets/img/scared.png",
+   "size": [
+    230,
+    210
+   ],
+   "transparent": true,
+   "prompt": "The same crab as in \"peek\", ducking, eyes almost on the body, claws in front. Only this, nothing behind it.",
+   "ref": "peek",
+   "refUse": "same"
+  },
+  {
+   "name": "happy",
+   "file": "assets/img/happy.png",
+   "size": [
+    230,
+    210
+   ],
+   "transparent": true,
+   "prompt": "The same crab as in \"peek\", claws up, eyes laughing. Only this, nothing behind it.",
+   "ref": "peek",
+   "refUse": "same"
+  },
+  {
+   "name": "run",
+   "file": "assets/img/run.png",
+   "size": [
+    230,
+    210
+   ],
+   "transparent": true,
+   "prompt": "The same crab as in \"peek\", running to the right, mouth open, its soft bare tail behind it. Only this, nothing behind it.",
+   "ref": "peek",
+   "refUse": "same"
+  },
+  {
+   "name": "run2",
+   "file": "assets/img/run2.png",
+   "size": [
+    230,
+    210
+   ],
+   "transparent": true,
+   "prompt": "The same crab as in \"peek\", running, legs the other way round. Only this, nothing behind it.",
+   "ref": "peek",
+   "refUse": "same"
+  },
+  {
+   "name": "eight",
+   "file": "assets/img/eight.png",
+   "size": [
+    230,
+    210
+   ],
+   "transparent": true,
+   "prompt": "Another young hermit crab, teal, claws up, talking all the time. Only this, nothing behind it."
+  },
+  {
+   "name": "mark0",
+   "file": "assets/img/mark0.png",
+   "size": [
+    44,
+    44
+   ],
+   "transparent": true,
+   "prompt": "A small red mark: three claw scratches. Only this, nothing behind it."
+  },
+  {
+   "name": "mark1",
+   "file": "assets/img/mark1.png",
+   "size": [
+    44,
+    44
+   ],
+   "transparent": true,
+   "prompt": "A small yellow mark: a comb. Only this, nothing behind it."
+  },
+  {
+   "name": "mark2",
+   "file": "assets/img/mark2.png",
+   "size": [
+    44,
+    44
+   ],
+   "transparent": true,
+   "prompt": "A small pink mark: a heart. Only this, nothing behind it."
+  },
+  {
+   "name": "mark3",
+   "file": "assets/img/mark3.png",
+   "size": [
+    44,
+    44
+   ],
+   "transparent": true,
+   "prompt": "A small blue-violet mark: a crescent moon. Only this, nothing behind it."
+  },
+  {
+   "name": "paw0",
+   "file": "assets/img/paw0.png",
+   "size": [
+    44,
+    44
+   ],
+   "transparent": true,
+   "prompt": "A faint print of a claw in sand. Only this, nothing behind it."
+  },
+  {
+   "name": "sand",
+   "file": "assets/img/sand.png",
+   "size": [
+    44,
+    44
+   ],
+   "transparent": true,
+   "prompt": "Three grains of bright golden sand. Only this, nothing behind it."
+  },
+  {
+   "name": "glint",
+   "file": "assets/img/glint.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "prompt": "A wet gleam, soft and pale blue. Only this, nothing behind it."
+  },
+  {
+   "name": "warm",
+   "file": "assets/img/warm.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "prompt": "A soft round warm glow. Only this, nothing behind it."
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    90,
+    110
+   ],
+   "transparent": true,
+   "prompt": "A white clay hand, one finger pointing up. Only this, nothing behind it."
+  },
+  {
+   "name": "drop",
+   "file": "assets/img/drop.png",
+   "size": [
+    30,
+    30
+   ],
+   "transparent": true,
+   "prompt": "A drop of sea water. Only this, nothing behind it."
+  },
+  {
+   "name": "sheen",
+   "file": "assets/img/sheen.png",
+   "size": [
+    200,
+    60
+   ],
+   "transparent": true,
+   "prompt": "A soft streak of light. Only this, nothing behind it."
+  },
+  {
+   "name": "gull",
+   "file": "assets/img/gull.png",
+   "size": [
+    420,
+    150
+   ],
+   "transparent": true,
+   "prompt": "The shadow of a flying gull on sand, one flat dark colour. Only this, nothing behind it."
+  },
+  {
+   "name": "foot",
+   "file": "assets/img/foot.png",
+   "size": [
+    200,
+    260
+   ],
+   "transparent": true,
+   "prompt": "A child's bare foot and the lower leg, from the side, toes to the left; the leg goes up out of the picture. Only this, nothing behind it."
+  },
+  {
+   "name": "beach",
+   "file": "assets/img/beach.png",
+   "size": [
+    720,
+    1280
+   ],
+   "transparent": false,
+   "prompt": "Portrait: a sandy beach from above, a few pebbles, calm everywhere."
+  },
+  {
+   "name": "title",
+   "file": "assets/img/title.png",
+   "size": [
+    720,
+    1280
+   ],
+   "transparent": false,
+   "prompt": "Portrait: the same beach as in \"beach\", with a line of small footprints crossing the middle. The upper third calm for the title, the lowest quarter for buttons.",
+   "ref": "beach",
+   "refUse": "same"
+  },
+  {
+   "name": "wave",
+   "file": "assets/img/wave.png",
+   "size": [
+    760,
+    560
+   ],
+   "transparent": true,
+   "prompt": "The edge of a wave coming from below: white foam on top, blue-green water filling the rest down to the lower edge, transparent above the foam. Only this, nothing behind it."
+  },
+  {
+   "name": "t0",
+   "file": "assets/img/t0.png",
+   "size": [
+    130,
+    130
+   ],
+   "transparent": true,
+   "prompt": "A very small hermit crab, red, with a grey helmet and a spear, stern. Only this, nothing behind it."
+  },
+  {
+   "name": "t1",
+   "file": "assets/img/t1.png",
+   "size": [
+    130,
+    130
+   ],
+   "transparent": true,
+   "prompt": "A very small hermit crab, yellow, with a white headscarf and a broom. Only this, nothing behind it."
+  },
+  {
+   "name": "t2",
+   "file": "assets/img/t2.png",
+   "size": [
+    130,
+    130
+   ],
+   "transparent": true,
+   "prompt": "A very small hermit crab, pink, laughing, with a steaming dish. Only this, nothing behind it."
+  },
+  {
+   "name": "t3",
+   "file": "assets/img/t3.png",
+   "size": [
+    130,
+    130
+   ],
+   "transparent": true,
+   "prompt": "A very small hermit crab, blue-violet, with a pointed night cap, looking at a little moon. Only this, nothing behind it."
+  },
+  {
+   "name": "t4",
+   "file": "assets/img/t4.png",
+   "size": [
+    130,
+    130
+   ],
+   "transparent": true,
+   "prompt": "A very small hermit crab, grey, with nothing at all, cheerful. Only this, nothing behind it."
+  },
+  {
+   "name": "out.0.-1",
+   "file": "assets/img/out-0--1.png",
+   "size": [
+    170,
+    150
+   ],
+   "transparent": true,
+   "prompt": "From outside: a small violet periwinkle, its dark opening to the lower left. The coloured patterns of the painted ones are made by the program. Only this, nothing behind it."
+  },
+  {
+   "name": "out.1.-1",
+   "file": "assets/img/out-1--1.png",
+   "size": [
+    170,
+    150
+   ],
+   "transparent": true,
+   "prompt": "From outside: a slim striped brown whelk, its dark opening to the lower left. The coloured patterns of the painted ones are made by the program. Only this, nothing behind it."
+  },
+  {
+   "name": "out.2.-1",
+   "file": "assets/img/out-2--1.png",
+   "size": [
+    170,
+    150
+   ],
+   "transparent": true,
+   "prompt": "From outside: a round pale moon snail, its dark opening to the lower left. The coloured patterns of the painted ones are made by the program. Only this, nothing behind it."
+  },
+  {
+   "name": "out.3.-1",
+   "file": "assets/img/out-3--1.png",
+   "size": [
+    170,
+    150
+   ],
+   "transparent": true,
+   "prompt": "From outside: a long thin reddish auger shell, its dark opening to the lower left. The coloured patterns of the painted ones are made by the program. Only this, nothing behind it."
+  },
+  {
+   "name": "out.4.-1",
+   "file": "assets/img/out-4--1.png",
+   "size": [
+    170,
+    150
+   ],
+   "transparent": true,
+   "prompt": "From outside: half a coconut, its dark opening to the lower left. The coloured patterns of the painted ones are made by the program. Only this, nothing behind it."
+  },
+  {
+   "name": "out.5.-1",
+   "file": "assets/img/out-5--1.png",
+   "size": [
+    170,
+    150
+   ],
+   "transparent": true,
+   "prompt": "From outside: a green knobbly turban shell, its dark opening to the lower left. The coloured patterns of the painted ones are made by the program. Only this, nothing behind it."
+  },
+  {
+   "name": "out.6.-1",
+   "file": "assets/img/out-6--1.png",
+   "size": [
+    170,
+    150
+   ],
+   "transparent": true,
+   "prompt": "From outside: an old white teacup with blue lines, lying a little askew, its dark opening to the lower left. The coloured patterns of the painted ones are made by the program. Only this, nothing behind it."
+  },
+  {
+   "name": "out.7.-1",
+   "file": "assets/img/out-7--1.png",
+   "size": [
+    170,
+    150
+   ],
+   "transparent": true,
+   "prompt": "From outside: a rosy conch, its dark opening to the lower left. The coloured patterns of the painted ones are made by the program. Only this, nothing behind it."
+  },
+  {
+   "name": "out.8.-1",
+   "file": "assets/img/out-8--1.png",
+   "size": [
+    170,
+    150
+   ],
+   "transparent": true,
+   "prompt": "From outside: a yellow toy horn, its dark opening to the lower left. The coloured patterns of the painted ones are made by the program. Only this, nothing behind it."
+  },
+  {
+   "name": "out.9.-1",
+   "file": "assets/img/out-9--1.png",
+   "size": [
+    170,
+    150
+   ],
+   "transparent": true,
+   "prompt": "From outside: a brown and cream triton shell, its dark opening to the lower left. The coloured patterns of the painted ones are made by the program. Only this, nothing behind it."
+  },
+  {
+   "name": "out.10.-1",
+   "file": "assets/img/out-10--1.png",
+   "size": [
+    170,
+    150
+   ],
+   "transparent": true,
+   "prompt": "From outside: a pale blue glass lampshade, its dark opening to the lower left. The coloured patterns of the painted ones are made by the program. Only this, nothing behind it."
+  },
+  {
+   "name": "out.11.-1",
+   "file": "assets/img/out-11--1.png",
+   "size": [
+    170,
+    150
+   ],
+   "transparent": true,
+   "prompt": "From outside: a giant striped triton shell, its dark opening to the lower left. The coloured patterns of the painted ones are made by the program. Only this, nothing behind it."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "A sunny beach in modelling clay. In the middle a very big striped triton shell; around it lie a bell, a compass, a magnifying glass and a tin soldier. In front an apricot hermit crab without a shell, claws up, laughing. At the left smaller shells with tiny crabs looking out. The sea at the lower edge."
+  }
+ ]
+}

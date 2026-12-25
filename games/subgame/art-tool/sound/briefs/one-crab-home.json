@@ -1,0 +1,211 @@
+{
+ "title": "Room for One Crab",
+ "zh": "寄居蟹又要搬家",
+ "game": "one-crab-home",
+ "mood": "Warm sand, a small shy hero who pretends not to be shy. Everything sounds near and small, as if heard inside a shell; only the sea is big.",
+ "files": [
+  {
+   "name": "tap",
+   "file": "assets/sfx/tap.wav",
+   "seconds": 0.07,
+   "heard": "every button",
+   "prompt": "A finger on dry clay, tiny.",
+   "zh": "按一下"
+  },
+  {
+   "name": "no",
+   "file": "assets/sfx/no.wav",
+   "seconds": 0.16,
+   "heard": "now and then",
+   "prompt": "Something does not go in: short, dull, kind.",
+   "zh": "放不下"
+  },
+  {
+   "name": "page",
+   "file": "assets/sfx/page.wav",
+   "seconds": 0.28,
+   "heard": "often",
+   "prompt": "A card is laid on sand.",
+   "zh": "翻一页"
+  },
+  {
+   "name": "lift",
+   "file": "assets/sfx/lift.wav",
+   "seconds": 0.16,
+   "heard": "very often",
+   "prompt": "A small thing is picked up.",
+   "zh": "拿起"
+  },
+  {
+   "name": "put1",
+   "file": "assets/sfx/put1.wav",
+   "seconds": 0.35,
+   "heard": "very often",
+   "prompt": "Something small, glass or tin, is set down on shell.",
+   "zh": "放下小件"
+  },
+  {
+   "name": "put2",
+   "file": "assets/sfx/put2.wav",
+   "seconds": 0.35,
+   "heard": "very often",
+   "prompt": "Something wooden is set down.",
+   "zh": "放下中件"
+  },
+  {
+   "name": "put3",
+   "file": "assets/sfx/put3.wav",
+   "seconds": 0.5,
+   "heard": "often",
+   "prompt": "Something big and heavy is set down, it rings a little.",
+   "zh": "放下大件"
+  },
+  {
+   "name": "turn",
+   "file": "assets/sfx/turn.wav",
+   "seconds": 0.22,
+   "heard": "often",
+   "prompt": "A thing is turned round on the spot: two small clicks.",
+   "zh": "转一下"
+  },
+  {
+   "name": "claw",
+   "file": "assets/sfx/claw.wav",
+   "seconds": 0.07,
+   "heard": "very often, up to 12 in a row",
+   "prompt": "A claw taps on the shell, once for each point.",
+   "zh": "钳子敲壳，几点敲几下"
+  },
+  {
+   "name": "twice",
+   "file": "assets/sfx/twice.wav",
+   "seconds": 0.7,
+   "heard": "often",
+   "prompt": "It lies beside the bed: two warm notes, up.",
+   "zh": "挨着床，两倍"
+  },
+  {
+   "name": "undo",
+   "file": "assets/sfx/undo.wav",
+   "seconds": 0.2,
+   "heard": "now and then",
+   "prompt": "Back again.",
+   "zh": "撤回"
+  },
+  {
+   "name": "tide",
+   "file": "assets/sfx/tide.wav",
+   "seconds": 1.5,
+   "heard": "often",
+   "prompt": "A small wave runs up the sand and brings something.",
+   "zh": "潮水来"
+  },
+  {
+   "name": "roll",
+   "file": "assets/sfx/roll.wav",
+   "seconds": 0.8,
+   "heard": "often",
+   "prompt": "Three things roll on wet pebbles.",
+   "zh": "东西滚过来"
+  },
+  {
+   "name": "ebb",
+   "file": "assets/sfx/ebb.wav",
+   "seconds": 1.4,
+   "heard": "often",
+   "prompt": "The wave draws back.",
+   "zh": "潮水退"
+  },
+  {
+   "name": "ready",
+   "file": "assets/sfx/ready.wav",
+   "seconds": 1.0,
+   "heard": "once a home",
+   "prompt": "Enough! He dares to go.",
+   "zh": "够了"
+  },
+  {
+   "name": "paint",
+   "file": "assets/sfx/paint.wav",
+   "seconds": 0.9,
+   "heard": "seldom",
+   "prompt": "Three strokes of a wet brush.",
+   "zh": "刷花纹"
+  },
+  {
+   "name": "plop",
+   "file": "assets/sfx/plop.wav",
+   "seconds": 0.3,
+   "heard": "twice a move",
+   "prompt": "A soft body slips out of a shell, or into one.",
+   "zh": "钻进钻出"
+  },
+  {
+   "name": "drum",
+   "file": "assets/sfx/drum.wav",
+   "seconds": 2.0,
+   "heard": "loops during the run",
+   "prompt": "Tiny quick feet on sand, a loop without a gap.",
+   "zh": "光着身子跑，循环"
+  },
+  {
+   "name": "gull",
+   "file": "assets/sfx/gull.wav",
+   "seconds": 1.3,
+   "heard": "seldom",
+   "prompt": "A gull far above.",
+   "zh": "海鸥"
+  },
+  {
+   "name": "step",
+   "file": "assets/sfx/step.wav",
+   "seconds": 0.6,
+   "heard": "seldom",
+   "prompt": "A child's foot comes down on wet sand.",
+   "zh": "小孩的脚"
+  },
+  {
+   "name": "knock",
+   "file": "assets/sfx/knock.wav",
+   "seconds": 0.8,
+   "heard": "once",
+   "prompt": "Somebody small knocks twice.",
+   "zh": "敲门"
+  },
+  {
+   "name": "end",
+   "file": "assets/sfx/end.wav",
+   "seconds": 3.2,
+   "heard": "once",
+   "prompt": "He is not alone. Bright and quiet.",
+   "zh": "结尾"
+  },
+  {
+   "name": "sea",
+   "file": "assets/sfx/sea.wav",
+   "seconds": 8,
+   "heard": "loops all the time",
+   "prompt": "A calm sea some way off, a loop without a gap.",
+   "zh": "海，循环"
+  }
+ ],
+ "music": [
+  {
+   "name": "beach",
+   "file": "assets/bgm/beach.mp3",
+   "seconds": 64,
+   "bpm": 88,
+   "prompt": "A tiny household being arranged: unhurried, curious, a little funny. Comes back to its beginning without a gap.",
+   "zh": "摆东西"
+  },
+  {
+   "name": "street",
+   "file": "assets/bgm/street.mp3",
+   "seconds": 56,
+   "bpm": 96,
+   "prompt": "A whole street of small neighbours in the morning sun. Loops without a gap.",
+   "zh": "贝壳街"
+  }
+ ],
+ "note": "All computed now by sound/make.py."
+}

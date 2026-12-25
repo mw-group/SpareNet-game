@@ -1,0 +1,110 @@
+{
+ "en": {
+  "goal": "Help a hermit crab through twelve homes. In each one, collect enough marks of the kind it asks for.",
+  "steps": [
+   "The tide brings three things. Drag one into the shell, or tap it.",
+   "Things that touch the bed count twice.",
+   "When there are enough marks, move out. Take along what fits into the new shell.",
+   "What you leave behind makes a home for somebody smaller, and decides what they are like."
+  ],
+  "controls": [
+   {
+    "input": "Drag",
+    "does": "Put a thing somewhere; drag it out below to give it back to the sea"
+   },
+   {
+    "input": "Tap a thing, R, right mouse button or X",
+    "does": "Turn it"
+   },
+   {
+    "input": "Arrows and Enter, stick and A",
+    "does": "Pick up and put down"
+   },
+   {
+    "input": "Undo, Backspace or B",
+    "does": "Take back the last step"
+   },
+   {
+    "input": "Esc, P or the II button",
+    "does": "Pause"
+   }
+  ],
+  "tips": [
+   "Another tide takes one thing that does not touch the bed. It shines wet beforehand.",
+   "The yarn passes the bed on: what touches the yarn counts twice, too.",
+   "The bell needs one empty cell beside it."
+  ]
+ },
+ "ja": {
+  "goal": "やどかりと、十二の家をめぐります。家ごとに、ほしがるしるしをあつめます。",
+  "steps": [
+   "潮が三つはこんできます。ひとつを殻の中へドラッグ、またはタップ。",
+   "ベッドにふれているものは、二倍。",
+   "しるしがそろったら、引っこし。新しい殻に入るものだけ、もっていけます。",
+   "おいていったものは、もっと小さなだれかの家になります。どんな子になるかも、それで決まります。"
+  ],
+  "controls": [
+   {
+    "input": "ドラッグ",
+    "does": "置く。下へ出すと、海にかえす"
+   },
+   {
+    "input": "タップ、R、右クリック、X",
+    "does": "まわす"
+   },
+   {
+    "input": "矢印とEnter、スティックとA",
+    "does": "もつ・おく"
+   },
+   {
+    "input": "もどす、Backspace、B",
+    "does": "ひとつ前にもどす"
+   },
+   {
+    "input": "Esc、P、IIボタン",
+    "does": "ひとやすみ"
+   }
+  ],
+  "tips": [
+   "もう一回潮を待つと、ベッドにふれていないものが、ひとつ消えます。ぬれて光っているのが、それです。",
+   "毛糸玉は、ベッドのかわりになります。",
+   "すずは、となりに空きがひとついります。"
+  ]
+ },
+ "zh": {
+  "goal": "陪一只寄居蟹住过十二个家。每个家想要一种脾气的爪印，攒够就能搬。",
+  "steps": [
+   "潮水冲来三样东西，拖一样进壳里，点一下也行。",
+   "挨着床的东西算两倍。",
+   "爪印够了就搬家，新壳装得下的才带得走。",
+   "留下的东西会变成更小的蟹的家，它是什么脾气，看你留了什么。"
+  ],
+  "controls": [
+   {
+    "input": "拖",
+    "does": "摆放；往下拖出壳口就还给海"
+   },
+   {
+    "input": "点一下东西、R、鼠标右键、手柄 X",
+    "does": "转方向"
+   },
+   {
+    "input": "方向键加回车，摇杆加 A",
+    "does": "拿起和放下"
+   },
+   {
+    "input": "撤回、退格、手柄 B",
+    "does": "退回上一步"
+   },
+   {
+    "input": "Esc、P、II 按钮",
+    "does": "歇一会儿"
+   }
+  ],
+  "tips": [
+   "再等一次潮水，会卷走一件没挨着床的，是哪件，它先泛着水光。",
+   "棉线团挨着床时，碰着它的也算挨着床。",
+   "铃铛旁边要空一格才响。"
+  ]
+ }
+}
