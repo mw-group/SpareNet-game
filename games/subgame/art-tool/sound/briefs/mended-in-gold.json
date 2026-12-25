@@ -1,0 +1,245 @@
+{
+ "title": "Mended in Gold",
+ "game": "A small role-playing game about armour. Blows come in fixed patterns, one of ten plates takes each; what cracks a plate becomes its skill once mended with gold. Fights last one to two minutes, an evening in camp between them, the whole road three to four hours.",
+ "player": "Someone who likes to plan and to see a thing of their own grow, in the evening, in pieces of ten minutes.",
+ "mood": "Quiet courage and craft. Night, lacquer, warm lamp light, dry humour. Being hit is learning, so nothing sounds cruel.",
+ "music": [
+  {
+   "name": "camp",
+   "seconds": 90,
+   "what": "Title, road and camp. An evening indoors with work in the hands, warm lamp, somebody missing but not mourned. Slow, close, plenty of air; seamless loop, bears hours.",
+   "zh": "营地"
+  },
+  {
+   "name": "fight",
+   "seconds": 80,
+   "what": "Ordinary fights. Watchful and light on its feet, a steady pulse that lets one count blows without hurrying anybody. Leaves room for the seams. Seamless loop.",
+   "zh": "打斗"
+  },
+  {
+   "name": "great",
+   "seconds": 100,
+   "what": "The great figures, the commissions and the bell. The same pulse, but the mountain has woken up: wide, dark, growing, never cruel. Seamless loop.",
+   "zh": "大人物"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "every button",
+   "what": "A fingertip on lacquered wood, dry and close.",
+   "zh": "按"
+  },
+  {
+   "name": "move",
+   "seconds": 0.05,
+   "often": "keys going from cell to cell",
+   "what": "The faintest tick of glaze.",
+   "zh": "换"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.15,
+   "often": "something that cannot be done now",
+   "what": "A short kind no, wood on cloth.",
+   "zh": "不行"
+  },
+  {
+   "name": "step",
+   "seconds": 0.12,
+   "often": "walking on the road",
+   "what": "A soft sandal on gravel.",
+   "zh": "脚步"
+  },
+  {
+   "name": "talk",
+   "seconds": 0.18,
+   "often": "each line spoken; played slower and faster for different people",
+   "what": "A short friendly voice-like murmur without words.",
+   "zh": "说话"
+  },
+  {
+   "name": "hit-cut",
+   "seconds": 0.3,
+   "often": "a cut arrives",
+   "what": "A quick edge passing and biting into something hard.",
+   "zh": "劈"
+  },
+  {
+   "name": "hit-stab",
+   "seconds": 0.2,
+   "often": "a stab arrives",
+   "what": "One thin hard point, very short.",
+   "zh": "刺"
+  },
+  {
+   "name": "hit-smash",
+   "seconds": 0.45,
+   "often": "a smash arrives",
+   "what": "Something heavy and dull dropped from above, no boom.",
+   "zh": "砸"
+  },
+  {
+   "name": "hit-fire",
+   "seconds": 0.5,
+   "often": "fire arrives",
+   "what": "A gust of flame out of an oven door.",
+   "zh": "火"
+  },
+  {
+   "name": "hit-cold",
+   "seconds": 0.5,
+   "often": "cold arrives",
+   "what": "Air freezing: thin, dry, closing in.",
+   "zh": "冷"
+  },
+  {
+   "name": "hit-ring",
+   "seconds": 0.8,
+   "often": "a ring arrives",
+   "what": "A wave of sound that goes through the whole piece and makes it hum.",
+   "zh": "响"
+  },
+  {
+   "name": "block",
+   "seconds": 0.2,
+   "often": "every blow taken with a cell",
+   "what": "Glazed plate taking a hit and holding. Trust.",
+   "zh": "接住"
+  },
+  {
+   "name": "ouch",
+   "seconds": 0.2,
+   "often": "strength is lost",
+   "what": "A short breath out, not pain.",
+   "zh": "漏过来"
+  },
+  {
+   "name": "crack",
+   "seconds": 0.4,
+   "often": "a cell cracks; the best moment of a fight",
+   "what": "A crack that runs through glaze in little branches. Bright and a little exciting: something was learnt.",
+   "zh": "裂开"
+  },
+  {
+   "name": "loose",
+   "seconds": 0.35,
+   "often": "a cracked cell comes loose",
+   "what": "A plate slipping off its cord and hanging.",
+   "zh": "松掉"
+  },
+  {
+   "name": "strike",
+   "seconds": 0.25,
+   "often": "the answer lands",
+   "what": "A full clay thud, satisfying; louder the stronger.",
+   "zh": "还手"
+  },
+  {
+   "name": "burn",
+   "seconds": 0.3,
+   "often": "embers burn on the other",
+   "what": "A small hiss and crackle.",
+   "zh": "烧"
+  },
+  {
+   "name": "mend",
+   "seconds": 0.7,
+   "often": "a crack is filled with gold; heard over a hundred times",
+   "what": "Something warm and thick flowing along a line and setting. Quiet pride.",
+   "zh": "补上"
+  },
+  {
+   "name": "line",
+   "seconds": 0.6,
+   "often": "a piece is lined",
+   "what": "Strong thread pulled through thick cloth, twice.",
+   "zh": "垫里子"
+  },
+  {
+   "name": "scrape",
+   "seconds": 0.5,
+   "often": "a seam is scraped off",
+   "what": "A knife taking dry gold off glaze.",
+   "zh": "刮掉"
+  },
+  {
+   "name": "give",
+   "seconds": 0.6,
+   "often": "a seam runs into the bell, ten times and more, each a little higher",
+   "what": "Gold sinking into bronze, the bell answering from very far away.",
+   "zh": "给钟"
+  },
+  {
+   "name": "fall",
+   "seconds": 0.7,
+   "often": "the other one falls apart into earth",
+   "what": "Dry clay crumbling into a soft heap.",
+   "zh": "散成土"
+  },
+  {
+   "name": "won",
+   "seconds": 1.6,
+   "often": "a fight is won",
+   "what": "Relief and warmth, a small lift at the end.",
+   "zh": "赢"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.4,
+   "often": "night fell or no strength left",
+   "what": "Tired but not sad, it leans towards tomorrow.",
+   "zh": "输"
+  },
+  {
+   "name": "bell",
+   "seconds": 5,
+   "often": "once, at the very end",
+   "what": "The mended bell rings for the first time in three years: one deep stroke, long, with a grain of roughness in it that makes it more beautiful.",
+   "zh": "钟响"
+  },
+  {
+   "name": "gold-cut",
+   "seconds": 0.4,
+   "often": "the seam speaks up; often two or three at once, so they must sound well together",
+   "what": "Answer: a quick clean gold flick back.",
+   "zh": "回斩"
+  },
+  {
+   "name": "gold-stab",
+   "seconds": 0.4,
+   "often": "the seam speaks up; often two or three at once, so they must sound well together",
+   "what": "Needle: a thin gold point that goes straight through.",
+   "zh": "穿针"
+  },
+  {
+   "name": "gold-smash",
+   "seconds": 0.4,
+   "often": "the seam speaks up; often two or three at once, so they must sound well together",
+   "what": "Set shoulder: weight settling, firm and low.",
+   "zh": "沉肩"
+  },
+  {
+   "name": "gold-fire",
+   "seconds": 0.4,
+   "often": "the seam speaks up; often two or three at once, so they must sound well together",
+   "what": "Embers: a warm spark jumping over.",
+   "zh": "余温"
+  },
+  {
+   "name": "gold-cold",
+   "seconds": 0.4,
+   "often": "the seam speaks up; often two or three at once, so they must sound well together",
+   "what": "Slow frost: a cool shimmer that slows down.",
+   "zh": "慢霜"
+  },
+  {
+   "name": "gold-ring",
+   "seconds": 0.4,
+   "often": "the seam speaks up; often two or three at once, so they must sound well together",
+   "what": "Echo: one tone that wakes a second beside it.",
+   "zh": "应声"
+  }
+ ]
+}

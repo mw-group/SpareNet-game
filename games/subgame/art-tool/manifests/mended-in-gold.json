@@ -1,0 +1,1172 @@
+{
+ "game": "mended-in-gold",
+ "style": "Old lacquer ware and mended pottery: deep black lacquer ground (#141012), wine red and dark clay brown, celadon green glaze (#9fbfa8) with fine crackle, bone white, and raised gold lacquer lines (#e2b04a) that look like mended cracks. Simple strong shapes, light from the upper left, thin gold outline on what matters. Quiet, warm, a little humorous. No blood, no letters, no logo, no border. Original design.",
+ "items": [
+  {
+   "name": "cell-up",
+   "file": "assets/cell-up.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "One upright plate of armour with rounded corners, celadon green glaze with fine crackle, lit from the upper left, raised a little. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cell-flat",
+   "file": "assets/cell-flat.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "The same plate, darker and flat, in shadow. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "cell-up",
+   "refUse": "same"
+  },
+  {
+   "name": "lining",
+   "file": "assets/lining.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "Only an upright frame of dark red cloth stitching, empty in the middle. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "heap",
+   "file": "assets/heap.png",
+   "size": [
+    520,
+    320
+   ],
+   "prompt": "A small heap of brown earth with one green sprout. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "title",
+   "file": "assets/title.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A dark lacquer landscape at dusk, landscape format: black mountains one behind the other, a thin gold path climbing to a bell tower at the top right, calm dark ground on the left. No people.",
+   "transparent": false
+  },
+  {
+   "name": "camp",
+   "file": "assets/camp.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Inside a dark mountain hut at night: black lacquer wood, a small lamp glow in the upper part, a very calm dark middle and lower half. Nobody there.",
+   "transparent": false
+  },
+  {
+   "name": "bell",
+   "file": "assets/bell.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Inside an open bell tower at night: dark beams, round moon behind, dark empty middle, calm lower third. No bell, nobody there.",
+   "transparent": false
+  },
+  {
+   "name": "gold",
+   "file": "assets/gold.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A small open jar with gold dust. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "jar",
+   "file": "assets/jar.png",
+   "size": [
+    360,
+    400
+   ],
+   "prompt": "A bigger old jar full of gold dust. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "stamp",
+   "file": "assets/stamp.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A square red seal print with a simple bowl sign. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "heart",
+   "file": "assets/heart.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A round clay disc with a small warm heart shape. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "loose",
+   "file": "assets/loose.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A plate hanging loose from one cord. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "crack-sign",
+   "file": "assets/crack-sign.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A small jagged crack. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "back",
+   "file": "assets/back.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "An arrow going back. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "shell",
+   "file": "assets/shell.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A small round shield like a shell. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "board",
+   "file": "assets/board.png",
+   "size": [
+    300,
+    240
+   ],
+   "prompt": "A hanging wooden board with two cords, dark, empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tile",
+   "file": "assets/tile.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A small dark wooden tile, empty. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "high",
+   "file": "assets/high.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A small arrow pointing up. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mid",
+   "file": "assets/mid.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A small arrow pointing to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "low",
+   "file": "assets/low.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A small arrow pointing down. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "left",
+   "file": "assets/left.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A simple arrow to the left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bars",
+   "file": "assets/bars.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "Two upright bars, pause. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A small padlock. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A tick. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "book",
+   "file": "assets/book.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A thread-bound old book. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/finger.png",
+   "size": [
+    180,
+    220
+   ],
+   "prompt": "A pointing hand in celadon outline. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "spark",
+   "file": "assets/spark.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A soft gold spark. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "flame",
+   "file": "assets/flame.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A small flame. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "k-cut",
+   "file": "assets/k-cut.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A small sign: a slanting blade, flat, bone and wine red. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g-cut",
+   "file": "assets/g-cut.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "The same sign as one gold line. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "k-cut",
+   "refUse": "same"
+  },
+  {
+   "name": "crack-cut-0",
+   "file": "assets/crack-cut-0.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "Only a dark crack as made by a slanting blade, across the lower half of an upright plate, the plate itself not drawn. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "seam-cut-0",
+   "file": "assets/seam-cut-0.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "The same crack filled with raised gold lacquer. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "crack-cut-0",
+   "refUse": "same"
+  },
+  {
+   "name": "crack-cut-1",
+   "file": "assets/crack-cut-1.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "Only a dark crack as made by a slanting blade, across the upper half of an upright plate, the plate itself not drawn. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "seam-cut-1",
+   "file": "assets/seam-cut-1.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "The same crack filled with raised gold lacquer. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "crack-cut-1",
+   "refUse": "same"
+  },
+  {
+   "name": "k-stab",
+   "file": "assets/k-stab.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A small sign: a long point, flat, bone and wine red. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g-stab",
+   "file": "assets/g-stab.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "The same sign as one gold line. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "k-stab",
+   "refUse": "same"
+  },
+  {
+   "name": "crack-stab-0",
+   "file": "assets/crack-stab-0.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "Only a dark crack as made by a long point, across the lower half of an upright plate, the plate itself not drawn. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "seam-stab-0",
+   "file": "assets/seam-stab-0.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "The same crack filled with raised gold lacquer. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "crack-stab-0",
+   "refUse": "same"
+  },
+  {
+   "name": "crack-stab-1",
+   "file": "assets/crack-stab-1.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "Only a dark crack as made by a long point, across the upper half of an upright plate, the plate itself not drawn. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "seam-stab-1",
+   "file": "assets/seam-stab-1.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "The same crack filled with raised gold lacquer. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "crack-stab-1",
+   "refUse": "same"
+  },
+  {
+   "name": "k-smash",
+   "file": "assets/k-smash.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A small sign: a falling fist of stone, flat, bone and wine red. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g-smash",
+   "file": "assets/g-smash.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "The same sign as one gold line. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "k-smash",
+   "refUse": "same"
+  },
+  {
+   "name": "crack-smash-0",
+   "file": "assets/crack-smash-0.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "Only a dark crack as made by a falling fist of stone, across the lower half of an upright plate, the plate itself not drawn. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "seam-smash-0",
+   "file": "assets/seam-smash-0.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "The same crack filled with raised gold lacquer. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "crack-smash-0",
+   "refUse": "same"
+  },
+  {
+   "name": "crack-smash-1",
+   "file": "assets/crack-smash-1.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "Only a dark crack as made by a falling fist of stone, across the upper half of an upright plate, the plate itself not drawn. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "seam-smash-1",
+   "file": "assets/seam-smash-1.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "The same crack filled with raised gold lacquer. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "crack-smash-1",
+   "refUse": "same"
+  },
+  {
+   "name": "k-fire",
+   "file": "assets/k-fire.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A small sign: a flame, flat, bone and wine red. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g-fire",
+   "file": "assets/g-fire.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "The same sign as one gold line. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "k-fire",
+   "refUse": "same"
+  },
+  {
+   "name": "crack-fire-0",
+   "file": "assets/crack-fire-0.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "Only a dark crack as made by a flame, across the lower half of an upright plate, the plate itself not drawn. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "seam-fire-0",
+   "file": "assets/seam-fire-0.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "The same crack filled with raised gold lacquer. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "crack-fire-0",
+   "refUse": "same"
+  },
+  {
+   "name": "crack-fire-1",
+   "file": "assets/crack-fire-1.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "Only a dark crack as made by a flame, across the upper half of an upright plate, the plate itself not drawn. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "seam-fire-1",
+   "file": "assets/seam-fire-1.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "The same crack filled with raised gold lacquer. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "crack-fire-1",
+   "refUse": "same"
+  },
+  {
+   "name": "k-cold",
+   "file": "assets/k-cold.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A small sign: a frost star, flat, bone and wine red. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g-cold",
+   "file": "assets/g-cold.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "The same sign as one gold line. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "k-cold",
+   "refUse": "same"
+  },
+  {
+   "name": "crack-cold-0",
+   "file": "assets/crack-cold-0.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "Only a dark crack as made by a frost star, across the lower half of an upright plate, the plate itself not drawn. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "seam-cold-0",
+   "file": "assets/seam-cold-0.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "The same crack filled with raised gold lacquer. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "crack-cold-0",
+   "refUse": "same"
+  },
+  {
+   "name": "crack-cold-1",
+   "file": "assets/crack-cold-1.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "Only a dark crack as made by a frost star, across the upper half of an upright plate, the plate itself not drawn. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "seam-cold-1",
+   "file": "assets/seam-cold-1.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "The same crack filled with raised gold lacquer. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "crack-cold-1",
+   "refUse": "same"
+  },
+  {
+   "name": "k-ring",
+   "file": "assets/k-ring.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A small sign: three round waves, flat, bone and wine red. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g-ring",
+   "file": "assets/g-ring.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "The same sign as one gold line. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "k-ring",
+   "refUse": "same"
+  },
+  {
+   "name": "crack-ring-0",
+   "file": "assets/crack-ring-0.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "Only a dark crack as made by three round waves, across the lower half of an upright plate, the plate itself not drawn. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "seam-ring-0",
+   "file": "assets/seam-ring-0.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "The same crack filled with raised gold lacquer. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "crack-ring-0",
+   "refUse": "same"
+  },
+  {
+   "name": "crack-ring-1",
+   "file": "assets/crack-ring-1.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "Only a dark crack as made by three round waves, across the upper half of an upright plate, the plate itself not drawn. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "seam-ring-1",
+   "file": "assets/seam-ring-1.png",
+   "size": [
+    208,
+    308
+   ],
+   "prompt": "The same crack filled with raised gold lacquer. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "crack-ring-1",
+   "refUse": "same"
+  },
+  {
+   "name": "f-doll",
+   "file": "assets/f-doll.png",
+   "size": [
+    600,
+    620
+   ],
+   "prompt": "Full figure from the front, a little turned to the left: a small round clay child with a chipped topknot. A being of earth and pottery, strange but not frightening. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-skewer",
+   "file": "assets/f-skewer.png",
+   "size": [
+    600,
+    620
+   ],
+   "prompt": "Full figure from the front, a little turned to the left: a thin guard made of bamboo skewers with a skewer lance. A being of earth and pottery, strange but not frightening. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-roller",
+   "file": "assets/f-roller.png",
+   "size": [
+    600,
+    620
+   ],
+   "prompt": "Full figure from the front, a little turned to the left: a round stone granny who rolls. A being of earth and pottery, strange but not frightening. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-ember",
+   "file": "assets/f-ember.png",
+   "size": [
+    600,
+    620
+   ],
+   "prompt": "Full figure from the front, a little turned to the left: a hearth sprite, a small flame with a clay pot as a hat. A being of earth and pottery, strange but not frightening. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-cat",
+   "file": "assets/f-cat.png",
+   "size": [
+    600,
+    620
+   ],
+   "prompt": "Full figure from the front, a little turned to the left: a pale blue glazed cat that slept in a cold kiln. A being of earth and pottery, strange but not frightening. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-blades",
+   "file": "assets/f-blades.png",
+   "size": [
+    600,
+    620
+   ],
+   "prompt": "Full figure from the front, a little turned to the left: a tall folded paper figure with two sharp edges. A being of earth and pottery, strange but not frightening. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-bowl",
+   "file": "assets/f-bowl.png",
+   "size": [
+    600,
+    620
+   ],
+   "prompt": "Full figure from the front, a little turned to the left: a figure whose head is a big singing bowl, a mallet in the hand. A being of earth and pottery, strange but not frightening. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-needle",
+   "file": "assets/f-needle.png",
+   "size": [
+    600,
+    620
+   ],
+   "prompt": "Full figure from the front, a little turned to the left: a wooden cart with one very long needle. A being of earth and pottery, strange but not frightening. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-bear",
+   "file": "assets/f-bear.png",
+   "size": [
+    600,
+    620
+   ],
+   "prompt": "Full figure from the front, a little turned to the left: a heavy bear made of charcoal logs, embers inside. A being of earth and pottery, strange but not frightening. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-frost",
+   "file": "assets/f-frost.png",
+   "size": [
+    600,
+    620
+   ],
+   "prompt": "Full figure from the front, a little turned to the left: a hanging curtain of frost with a face. A being of earth and pottery, strange but not frightening. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-monk",
+   "file": "assets/f-monk.png",
+   "size": [
+    600,
+    620
+   ],
+   "prompt": "Full figure from the front, a little turned to the left: a monk who is a big empty jar. A being of earth and pottery, strange but not frightening. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-snake",
+   "file": "assets/f-snake.png",
+   "size": [
+    600,
+    620
+   ],
+   "prompt": "Full figure from the front, a little turned to the left: a long snake of dripping celadon glaze. A being of earth and pottery, strange but not frightening. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-sparrow",
+   "file": "assets/f-sparrow.png",
+   "size": [
+    600,
+    620
+   ],
+   "prompt": "Full figure from the front, a little turned to the left: a sparrow made of blue and white pottery sherds. A being of earth and pottery, strange but not frightening. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-mute",
+   "file": "assets/f-mute.png",
+   "size": [
+    600,
+    620
+   ],
+   "prompt": "Full figure from the front, a little turned to the left: a brass hand bell without a clapper, on two legs. A being of earth and pottery, strange but not frightening. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-lion",
+   "file": "assets/f-lion.png",
+   "size": [
+    680,
+    680
+   ],
+   "prompt": "Full figure from the front, a little turned to the left: a big stone gate lion. A being of earth and pottery, strange but not frightening. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-idol",
+   "file": "assets/f-idol.png",
+   "size": [
+    680,
+    680
+   ],
+   "prompt": "Full figure from the front, a little turned to the left: the old wooden statue of a kiln god, soot-dark, a halo of flames. A being of earth and pottery, strange but not frightening. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-needles",
+   "file": "assets/f-needles.png",
+   "size": [
+    680,
+    680
+   ],
+   "prompt": "Full figure from the front, a little turned to the left: a bent old seamstress with a cape of a thousand needles. A being of earth and pottery, strange but not frightening. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "f-great",
+   "file": "assets/f-great.png",
+   "size": [
+    680,
+    680
+   ],
+   "prompt": "Full figure from the front, a little turned to the left: a huge bronze temple bell with one long crack, light in the crack. A being of earth and pottery, strange but not frightening. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p-shi",
+   "file": "assets/p-shi.png",
+   "size": [
+    520,
+    520
+   ],
+   "prompt": "Head and shoulders on a round dark lacquer disc: a young apprentice with a top knot, patched celadon armour with gold seams, a small gold brush. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "s-shi",
+   "file": "assets/s-shi.png",
+   "size": [
+    300,
+    440
+   ],
+   "prompt": "The same person, full figure, standing, turned a little to the right. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-shi",
+   "refUse": "same"
+  },
+  {
+   "name": "p-he",
+   "file": "assets/p-he.png",
+   "size": [
+    520,
+    520
+   ],
+   "prompt": "Head and shoulders on a round dark lacquer disc: a calm master with a long grey beard, a paper book. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "s-he",
+   "file": "assets/s-he.png",
+   "size": [
+    300,
+    440
+   ],
+   "prompt": "The same person, full figure, standing, turned a little to the right. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-he",
+   "refUse": "same"
+  },
+  {
+   "name": "p-cheng",
+   "file": "assets/p-cheng.png",
+   "size": [
+    520,
+    520
+   ],
+   "prompt": "Head and shoulders on a round dark lacquer disc: an old porter with a carrying pole and a steelyard scale. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "s-cheng",
+   "file": "assets/s-cheng.png",
+   "size": [
+    300,
+    440
+   ],
+   "prompt": "The same person, full figure, standing, turned a little to the right. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-cheng",
+   "refUse": "same"
+  },
+  {
+   "name": "p-mili",
+   "file": "assets/p-mili.png",
+   "size": [
+    520,
+    520
+   ],
+   "prompt": "Head and shoulders on a round dark lacquer disc: a girl of seven with two buns, holding a cup. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "s-mili",
+   "file": "assets/s-mili.png",
+   "size": [
+    300,
+    440
+   ],
+   "prompt": "The same person, full figure, standing, turned a little to the right. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-mili",
+   "refUse": "same"
+  },
+  {
+   "name": "p-dou",
+   "file": "assets/p-dou.png",
+   "size": [
+    520,
+    520
+   ],
+   "prompt": "Head and shoulders on a round dark lacquer disc: a round friendly woman with an apron and a ladle. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "s-dou",
+   "file": "assets/s-dou.png",
+   "size": [
+    300,
+    440
+   ],
+   "prompt": "The same person, full figure, standing, turned a little to the right. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-dou",
+   "refUse": "same"
+  },
+  {
+   "name": "p-ya",
+   "file": "assets/p-ya.png",
+   "size": [
+    520,
+    520
+   ],
+   "prompt": "Head and shoulders on a round dark lacquer disc: a silent temple keeper with a broom. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "s-ya",
+   "file": "assets/s-ya.png",
+   "size": [
+    300,
+    440
+   ],
+   "prompt": "The same person, full figure, standing, turned a little to the right. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-ya",
+   "refUse": "same"
+  },
+  {
+   "name": "shi-0",
+   "file": "assets/shi-0.png",
+   "size": [
+    300,
+    440
+   ],
+   "prompt": "The same apprentice walking to the right, left leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "s-shi",
+   "refUse": "same"
+  },
+  {
+   "name": "shi-1",
+   "file": "assets/shi-1.png",
+   "size": [
+    300,
+    440
+   ],
+   "prompt": "The same apprentice walking to the right, right leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "s-shi",
+   "refUse": "same"
+  },
+  {
+   "name": "land-0",
+   "file": "assets/land-0.png",
+   "size": [
+    1280,
+    460
+   ],
+   "prompt": "A wide band of dark landscape in black lacquer: a village at the foot of a mountain, roofs and stacked bowls. Three depths, thin gold and celadon lines, an open path across the lower edge. No people.",
+   "transparent": false
+  },
+  {
+   "name": "land-1",
+   "file": "assets/land-1.png",
+   "size": [
+    1280,
+    460
+   ],
+   "prompt": "A wide band of dark landscape in black lacquer: a slope of cut bamboo with a mill. Three depths, thin gold and celadon lines, an open path across the lower edge. No people.",
+   "transparent": false,
+   "ref": "land-0",
+   "refUse": "part"
+  },
+  {
+   "name": "land-2",
+   "file": "assets/land-2.png",
+   "size": [
+    1280,
+    460
+   ],
+   "prompt": "A wide band of dark landscape in black lacquer: a narrow gorge like an open lion mouth. Three depths, thin gold and celadon lines, an open path across the lower edge. No people.",
+   "transparent": false,
+   "ref": "land-0",
+   "refUse": "part"
+  },
+  {
+   "name": "land-3",
+   "file": "assets/land-3.png",
+   "size": [
+    1280,
+    460
+   ],
+   "prompt": "A wide band of dark landscape in black lacquer: cold kiln caves in a hill. Three depths, thin gold and celadon lines, an open path across the lower edge. No people.",
+   "transparent": false,
+   "ref": "land-0",
+   "refUse": "part"
+  },
+  {
+   "name": "land-4",
+   "file": "assets/land-4.png",
+   "size": [
+    1280,
+    460
+   ],
+   "prompt": "A wide band of dark landscape in black lacquer: a stone bridge with bowls hung below. Three depths, thin gold and celadon lines, an open path across the lower edge. No people.",
+   "transparent": false,
+   "ref": "land-0",
+   "refUse": "part"
+  },
+  {
+   "name": "land-5",
+   "file": "assets/land-5.png",
+   "size": [
+    1280,
+    460
+   ],
+   "prompt": "A wide band of dark landscape in black lacquer: an old temple roof among firs. Three depths, thin gold and celadon lines, an open path across the lower edge. No people.",
+   "transparent": false,
+   "ref": "land-0",
+   "refUse": "part"
+  },
+  {
+   "name": "land-6",
+   "file": "assets/land-6.png",
+   "size": [
+    1280,
+    460
+   ],
+   "prompt": "A wide band of dark landscape in black lacquer: a ridge with deep cart ruts. Three depths, thin gold and celadon lines, an open path across the lower edge. No people.",
+   "transparent": false,
+   "ref": "land-0",
+   "refUse": "part"
+  },
+  {
+   "name": "land-7",
+   "file": "assets/land-7.png",
+   "size": [
+    1280,
+    460
+   ],
+   "prompt": "A wide band of dark landscape in black lacquer: a temple yard full of empty jars. Three depths, thin gold and celadon lines, an open path across the lower edge. No people.",
+   "transparent": false,
+   "ref": "land-0",
+   "refUse": "part"
+  },
+  {
+   "name": "land-8",
+   "file": "assets/land-8.png",
+   "size": [
+    1280,
+    460
+   ],
+   "prompt": "A wide band of dark landscape in black lacquer: a yard with cloths hung on lines. Three depths, thin gold and celadon lines, an open path across the lower edge. No people.",
+   "transparent": false,
+   "ref": "land-0",
+   "refUse": "part"
+  },
+  {
+   "name": "land-9",
+   "file": "assets/land-9.png",
+   "size": [
+    1280,
+    460
+   ],
+   "prompt": "A wide band of dark landscape in black lacquer: a wide pale green river that looks like glaze. Three depths, thin gold and celadon lines, an open path across the lower edge. No people.",
+   "transparent": false,
+   "ref": "land-0",
+   "refUse": "part"
+  },
+  {
+   "name": "land-10",
+   "file": "assets/land-10.png",
+   "size": [
+    1280,
+    460
+   ],
+   "prompt": "A wide band of dark landscape in black lacquer: a cliff with many bird holes. Three depths, thin gold and celadon lines, an open path across the lower edge. No people.",
+   "transparent": false,
+   "ref": "land-0",
+   "refUse": "part"
+  },
+  {
+   "name": "land-11",
+   "file": "assets/land-11.png",
+   "size": [
+    1280,
+    460
+   ],
+   "prompt": "A wide band of dark landscape in black lacquer: the top of the mountain with an open bell tower. Three depths, thin gold and celadon lines, an open path across the lower edge. No people.",
+   "transparent": false,
+   "ref": "land-0",
+   "refUse": "part"
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "Black lacquer night on a mountain top. On the left a young apprentice in patched celadon armour, gold seams all over it, looking up without fear. On the right a huge bronze bell with one long crack, light in the crack. Along the lower edge a row of celadon plates, each with a gold mended crack, one still open and dark."
+  }
+ ]
+}

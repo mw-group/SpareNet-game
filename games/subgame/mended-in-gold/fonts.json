@@ -1,0 +1,62 @@
+{
+ "body": {
+  "from": "lxgwwenkai",
+  "to": "body.ttf",
+  "files": [
+   "words.ts",
+   "fight.ts",
+   "road.ts",
+   "common.ts"
+  ]
+ },
+ "body-ja": {
+  "from": "kaiseitokumin",
+  "to": "body-ja.ttf",
+  "files": [
+   "words.ts",
+   "fight.ts",
+   "road.ts",
+   "common.ts"
+  ]
+ },
+ "body-zh": {
+  "from": "notoserifsc",
+  "to": "body-zh.ttf",
+  "files": [
+   "words.ts",
+   "fight.ts",
+   "road.ts",
+   "common.ts"
+  ]
+ },
+ "sign": {
+  "from": "yujiboku",
+  "to": "sign.ttf",
+  "files": [
+   "words.ts",
+   "fight.ts",
+   "road.ts",
+   "common.ts"
+  ]
+ },
+ "sign-ja": {
+  "from": "yujiboku",
+  "to": "sign-ja.ttf",
+  "files": [
+   "words.ts",
+   "fight.ts",
+   "road.ts",
+   "common.ts"
+  ]
+ },
+ "sign-zh": {
+  "from": "zhimangxing",
+  "to": "sign-zh.ttf",
+  "files": [
+   "words.ts",
+   "fight.ts",
+   "road.ts",
+   "common.ts"
+  ]
+ }
+}

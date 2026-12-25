@@ -1,0 +1,137 @@
+{
+ "en": {
+  "goal": "Walk up to the cracked bell in the armour that is hit. Whatever cracks a cell teaches it something, once you mend it with gold.",
+  "steps": [
+   "The board shows the next blow: its kind, its strength, and how high it comes. Pick a cell that reaches it. Gold is what you give back, red what gets through.",
+   "A strong blow cracks the cell. A strong blow on a crack knocks it loose for the rest of the fight.",
+   "In camp, press a cracked cell and slide along the crack. The seam keeps the trick of whoever made it. A cell holds two seams.",
+   "Neighbours of an Echo wake with it. After a ring, the piece that took it hums and cannot be used for one round.",
+   "If you lose, the cracks come home with you, and the other one is weaker the next time."
+  ],
+  "controls": [
+   {
+    "input": "Tap a cell",
+    "does": "Take the blow with it"
+   },
+   {
+    "input": "Hold a cell",
+    "does": "Read what would happen"
+   },
+   {
+    "input": "Tap the small boards",
+    "does": "See the whole pattern"
+   },
+   {
+    "input": "Slide along a crack in camp",
+    "does": "Mend it"
+   },
+   {
+    "input": "Arrows and Enter, or gamepad",
+    "does": "Choose and use"
+   },
+   {
+    "input": "Space, or gamepad B / X",
+    "does": "See the whole pattern"
+   },
+   {
+    "input": "Esc, or Start",
+    "does": "Rest"
+   }
+  ],
+  "tips": [
+   "You will be cracked. Choose who does it.",
+   "Put the Echo in the middle of a piece.",
+   "Cold blows make the next one lighter: good for learning a big one."
+  ]
+ },
+ "ja": {
+  "goal": "打たれる甲冑を着て、割れ鐘まで登る。ひびを入れた相手の技は、金で継いだところに残る。",
+  "steps": [
+   "札に、つぎの一手が出る。種類と強さと高さ。とどくます目をえらんで受ける。金の数字は打ち返す力、赤はとおる痛み。",
+   "強い一撃で、ひびが入る。ひびにもう一度強く受けると、その手合わせが終わるまで、ゆるんで使えない。",
+   "宿でひびのあるます目をえらび、ひびにそってなぞる。継ぎ目は、ひびを入れた相手の技を覚える。一つのます目に二本まで。",
+   "「共鳴り」は両どなりの技も起こす。響きを受けた甲は、つぎの一手まで鳴って使えない。",
+   "負けても、ひびは持って帰れる。つぎは相手が少し弱い。"
+  ],
+  "controls": [
+   {
+    "input": "ます目をタップ",
+    "does": "そこで受ける"
+   },
+   {
+    "input": "ます目を長押し",
+    "does": "受ける前に見る"
+   },
+   {
+    "input": "小さな札をタップ",
+    "does": "手を全部見る"
+   },
+   {
+    "input": "宿でひびをなぞる",
+    "does": "継ぐ"
+   },
+   {
+    "input": "矢印と Enter、ゲームパッド",
+    "does": "えらんで使う"
+   },
+   {
+    "input": "スペース、ゲームパッド B / X",
+    "does": "手を全部見る"
+   },
+   {
+    "input": "Esc、Start",
+    "does": "ひとやすみ"
+   }
+  ],
+  "tips": [
+   "どうせ割れる。だれに割ってもらうかをえらぶ。",
+   "「共鳴り」は、甲のまん中に。",
+   "冷えの継ぎ目は、つぎの一手をかるくする。大きな技を覚えるときに。"
+  ]
+ },
+ "zh": {
+  "goal": "穿着会裂的甲，一路走上裂钟那里。谁把一格打裂，你用金子补好，那一格就学会谁的那一手。",
+  "steps": [
+   "木牌上写着下一击：是哪一种、多重、打在多高。点一格够得着的去接。金色是还手几点，红色是漏过来几点。",
+   "重的一击会把那格打裂；裂了再挨重的就松掉，这一仗里不能再用。",
+   "在营地点裂了的格子，顺着裂缝滑一下就补上了。金线记住打裂它的那一手，一格最多两条。",
+   "“应声”会叫醒左右两格。接了“响”的那一件，下一回合还在响，不能用。",
+   "输了裂缝也带得回来，对手下一次会弱一点。"
+  ],
+  "controls": [
+   {
+    "input": "点一格",
+    "does": "用它接这一击"
+   },
+   {
+    "input": "按住一格",
+    "does": "先看会怎样"
+   },
+   {
+    "input": "点小木牌",
+    "does": "看整套谱子"
+   },
+   {
+    "input": "在营地顺着裂缝滑",
+    "does": "补上"
+   },
+   {
+    "input": "方向键加回车，或手柄",
+    "does": "选和用"
+   },
+   {
+    "input": "空格，或手柄 B / X",
+    "does": "看整套谱子"
+   },
+   {
+    "input": "Esc，或 Start",
+    "does": "歇一会儿"
+   }
+  ],
+  "tips": [
+   "总会裂的，挑一挑让谁来打裂。",
+   "“应声”放在一件甲的中间最好。",
+   "“慢霜”让下一击变轻，学大招之前先用它。"
+  ]
+ }
+}
