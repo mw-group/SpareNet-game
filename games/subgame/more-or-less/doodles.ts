@@ -1,67 +1,18 @@
-// What the computer draws, line by line: for the title and for playing alone. One line for each picture: the English word of the deck,
-// then lines, each a colour and a shape: e = oval (x y rx ry, and from which to which angle), l = straight lines, c = a round line through the points.
-// The sheet reaches from -100 to 100 and from -75 to 75. A shaky hand is added when they are read.
+// What the computer draws (content/doodles.ts), read into strokes as a slightly shaky hand would make them.
 
+import type { Ctx } from '../../../engine/api/core';
 import type { Stroke } from '../../../engine/api/sketch';
-import { DECK, dice } from './deck';
+import { dice, read, type Entry } from './deck';
 
 const INK: Record<string, string> = { k: '#2b2b3a', r: '#e8483a', o: '#f58a2c', y: '#f7c531', g: '#3fa85a', b: '#2f6fd0', v: '#8a5cc4', n: '#8a5a34', p: '#f08cae', s: '#6cc4e8', w: '#9aa0ae' };
-const PICTURES = `
-cat: k e 0 5 38 32; k l -34 20 -38 52 -14 35; k l 34 20 38 52 14 35; k e -14 10 3 5; k e 14 10 3 5; p e 0 -2 4 3; k c 0 -5 -5 -12 -12 -9; k c 0 -5 5 -12 12 -9; k l -20 -2 -52 4; k l -20 -7 -52 -10; k l 20 -2 52 4; k l 20 -7 52 -10
-fish: o e -8 0 42 25; o l 32 6 62 26 60 -24 32 -6; k e -34 6 3 3; o c -22 18 -14 0 -22 -18; o c 0 14 10 6 2 0; o c 0 -6 10 -12 2 -18; s e -68 14 4 4; s e -76 30 6 6
-bird: b e 0 0 30 22; b e 28 22 14 13; o l 41 24 58 20 41 16; k e 31 25 2 2; b c -8 6 -14 -10 8 -8 6 4; b l -28 4 -58 16 -54 -4 -28 -6; o l -4 -22 -6 -42 2 -46; o l 8 -22 8 -42 16 -46
-snail: n e 12 6 32 30; n c 12 6 20 12 14 22 0 16 0 0 16 -8 30 4 24 26; g c 42 -16 0 -30 -50 -30 -62 -14 -50 0 -42 -14 -34 -22; g l -58 -2 -66 18; g l -50 0 -48 20; g e -66 21 3 3; g e -48 23 3 3
-butterfly: k e 0 0 4 26; o e -26 18 24 18; o e 26 18 24 18; y e -20 -16 17 14; y e 20 -16 17 14; k c -2 26 -8 42 -18 46; k c 2 26 8 42 18 46; r e -28 18 8 7; r e 28 18 8 7
-elephant: w e 14 2 42 30; w e -38 18 22 21; w e -28 18 13 16; w c -56 12 -68 -8 -64 -34 -56 -36; k e -46 24 2 3; w l -12 -24 -12 -52 2 -52 2 -28; w l 32 -24 32 -52 46 -52 46 -18; w c 56 6 66 -6 64 -18
-turtle: g e 0 0 40 26 0 180; g l -40 0 40 0; g l -20 0 -12 22; g l 20 0 12 22; n e 52 8 13 10; k e 56 11 2 2; n l -30 0 -34 -18 -20 -18 -18 0; n l 18 0 20 -18 34 -18 30 0; n l -40 0 -52 -6
-frog: g e 0 -4 40 26; g e -20 26 11 11; g e 20 26 11 11; k e -20 27 4 5; k e 20 27 4 5; k c -24 -4 0 -16 24 -4; g c -34 -18 -56 -28 -46 -40 -24 -30; g c 34 -18 56 -28 46 -40 24 -30
-whale: b c -60 -6 -50 24 -10 32 34 18 56 -4 40 -24 -10 -30 -50 -24 -60 -6; b l 54 -4 72 22 60 24; b l 72 22 86 14; k e -42 6 3 3; k c -56 -10 -44 -14 -34 -10; s c -14 34 -16 52 -30 54; s c -14 34 -10 54 4 52
-octopus: r e 0 18 28 26; k e -10 18 4 5; k e 10 18 4 5; k c -8 4 0 0 8 4; r c -24 6 -40 -20 -58 -22; r c -16 -4 -28 -40 -42 -46; r c -6 -8 -8 -46 -16 -58; r c 6 -8 8 -46 16 -58; r c 16 -4 28 -40 42 -46; r c 24 6 40 -20 58 -22
-sun: y e 0 0 26 26; o l 0 34 0 56; o l 0 -34 0 -56; o l 34 0 58 0; o l -34 0 -58 0; o l 25 25 40 40; o l -25 25 -40 40; o l 25 -25 40 -40; o l -25 -25 -40 -40; k e -8 5 2 3; k e 8 5 2 3; k c -10 -7 0 -13 10 -7
-rainbow: r e 0 -30 70 70 0 180; o e 0 -30 62 62 0 180; y e 0 -30 54 54 0 180; g e 0 -30 46 46 0 180; b e 0 -30 38 38 0 180; v e 0 -30 30 30 0 180; w e -56 -34 24 10; w e 56 -34 24 10
-snowman: s e 0 -34 32 28; s e 0 8 22 20; s e 0 42 16 15; k l -20 54 20 54; k l -13 54 -13 72 13 72 13 54; k e -6 45 2 2; k e 6 45 2 2; o l 0 41 22 38 0 37; n l -20 12 -50 30; n l 20 12 50 30; k e 0 14 2 2; k e 0 4 2 2
-tree: n l -9 -60 -9 -14; n l 9 -60 9 -14; g c -8 -12 -38 -16 -48 8 -34 24 -30 46 0 56 30 46 36 24 48 8 38 -16 8 -12 -8 -12; r e -20 20 5 5; r e 14 30 5 5; r e 20 4 5 5
-flower: g l 0 0 0 -62; g c 0 -40 22 -26 34 -34 14 -44 0 -42; y e 0 14 10 10; p e 0 38 11 14; p e 0 -10 11 14; p e 24 14 14 11; p e -24 14 14 11; p e 17 31 11 11; p e -17 31 11 11
-mushroom: r e 0 6 46 38 0 180; r l -46 6 46 6; n l -12 6 -16 -46 16 -46 12 6; w e -22 24 7 6; w e 8 30 8 7; w e 28 14 5 4; g l -40 -46 -34 -34 -28 -46; g l 28 -46 34 -34 40 -46
-cactus: g c -14 -40 -14 40 0 54 14 40 14 -40; g c -14 0 -40 0 -40 26 -30 30 -28 12 -14 12; g c 14 -10 42 -10 42 18 32 22 30 4 14 4; o l -26 -40 26 -40 20 -66 -20 -66 -26 -40; k l -4 30 4 34; k l -4 10 4 14; k l -4 -12 4 -8; p e 0 58 7 6
-house: n l -40 -50 -40 10 40 10 40 -50 -40 -50; r l -50 10 0 52 50 10 -50 10; b l -10 -50 -10 -16 10 -16 10 -50; k e 5 -34 2 2; s l -32 -10 -18 -10 -18 4 -32 4 -32 -10; s l 18 -10 32 -10 32 4 18 4 18 -10; w l 22 34 22 52 32 52 32 26; w c 27 56 34 64 26 70
-key: y e -36 0 20 20; y e -36 0 9 9; y l -16 4 52 4; y l -16 -4 52 -4 52 4; y l 30 -4 30 -20 38 -20 38 -4; y l 44 -4 44 -24 52 -24 52 -4
-umbrella: r e 0 6 56 44 0 180; r e -37 6 18 7 180 360; r e 0 6 19 7 180 360; r e 37 6 18 7 180 360; n c 0 0 0 -46 6 -56 16 -52 16 -42; r l 0 50 0 60; r c 0 50 -19 34 -19 6; r c 0 50 19 34 19 6
-glasses: k e -30 0 24 20; k e 30 0 24 20; k c -8 6 0 11 8 6; k l -54 6 -72 16 -70 0; k l 54 6 72 16 70 0; s l -40 4 -30 12; s l 20 4 30 12
-hat: k l -58 -20 58 -20; k l -34 -20 -30 40 30 40 34 -20; r l -33 -6 33 -6; r l -34 -18 34 -18; r l -30 -8 -26 -18; r l 0 -8 4 -18
-clock: r e 0 0 46 46; k e 0 0 2 2; k l 0 0 0 30; k l 0 0 20 -10; k l 0 40 0 45; k l 0 -40 0 -45; k l 40 0 45 0; k l -40 0 -45 0; n l -30 -36 -40 -58; n l 30 -36 40 -58; y e -30 46 12 9; y e 30 46 12 9
-pencil: y l -50 -26 34 34 46 18 -38 -42 -50 -26; n l -50 -26 -62 -52 -38 -42; k l -62 -52 -57 -42 -53 -48 -62 -52; y l -44 -34 40 26; p l 34 34 46 42 58 26 46 18
-scissors: w l -6 0 44 40 52 26 -2 -6; w l -6 0 44 -40 52 -26 -2 6; r e -28 -20 18 13; r e -28 20 18 13; k e 2 0 3 3
-balloon: r e 0 20 30 36; r l -5 -17 5 -17 0 -13 -5 -17; k c 0 -18 8 -34 -8 -48 2 -66; w c -16 34 -12 44 -4 48
-car: r c -62 -16 -60 4 -32 8 -18 30 22 30 38 8 60 2 62 -16; r l -62 -16 62 -16; k e -34 -18 13 13; k e 34 -18 13 13; s l -26 8 -14 24 0 24 0 8 -26 8; s l 6 8 6 24 20 24 30 8 6 8; y e 58 -4 4 4
-bicycle: k e -36 -16 24 24; k e 36 -16 24 24; r l -36 -16 -16 18 24 18 0 -16 -36 -16; r l 0 -16 -20 26; r l 36 -16 22 30; k l 22 30 34 34; k l -28 28 -12 28
-boat: n l -56 -14 -36 -40 36 -40 56 -14 -56 -14; n l 0 -14 0 54; r l 0 54 40 -4 0 -4; y l 0 44 -28 -4 0 -4; b c -76 -44 -60 -38 -44 -48 -28 -42 -12 -50 4 -44 20 -50 36 -44 52 -50 72 -42
-airplane: b c -60 0 -40 12 40 12 64 0 40 -10 -40 -10 -60 0; b l 0 10 -18 48 -6 48 22 10; b l 0 -8 -18 -42 -6 -42 22 -8; b l -48 8 -66 28 -56 28 -36 11; s e 44 4 4 4; s e 28 4 3 3; s e 14 4 3 3; s e 0 4 3 3; s e -14 4 3 3
-rocket: w c 0 64 -20 34 -18 -24 18 -24 20 34 0 64; b e 0 24 9 9; r l -18 -4 -38 -32 -17 -24; r l 18 -4 38 -32 17 -24; o c -12 -26 -14 -46 0 -62 14 -46 12 -26; y c -5 -26 -6 -40 0 -48 6 -40 5 -26; r c -15 44 0 40 15 44
-apple: r c 0 26 -26 34 -40 8 -26 -34 0 -30 26 -34 40 8 26 34 0 26; n c 0 26 2 40 10 48; g c 4 38 22 50 34 44 20 34 4 38; w c -26 12 -24 20 -16 24
-banana: y c -46 26 -30 -12 8 -30 46 -20 50 -10 22 -10 -14 8 -34 32 -46 26; n l -46 26 -50 38 -40 40 -34 32; n l 46 -20 54 -18 50 -10; n c -36 18 -18 -8 16 -20
-strawberry: r c 0 -46 -28 -14 -34 14 -14 26 0 22 14 26 34 14 28 -14 0 -46; g l -22 24 -8 30 0 44 8 30 22 24 0 20 -22 24; y l -14 8 -14 4; y l 4 10 4 6; y l 18 6 18 2; y l -6 -8 -6 -12; y l 10 -12 10 -16; y l -2 -26 -2 -30
-watermelon: g e 0 24 58 58 180 360; g l -58 24 58 24; w e 0 24 52 52 180 360; r e 0 24 46 46 180 360; k l -24 10 -22 4; k l 0 12 0 6; k l 24 10 22 4; k l -12 -6 -10 -12; k l 12 -6 10 -12
-carrot: o c -8 26 -22 10 -4 -34 6 -58 14 -34 24 10 12 26 -8 26; o l -14 6 0 6; o l 18 -4 6 -4; o l -4 -22 6 -22; g c 0 26 -14 42 -22 54; g c 2 26 2 46 2 62; g c 4 26 18 42 26 54
-cake: p l -46 -40 -46 4 46 4 46 -40 -46 -40; w c -46 4 -36 -10 -24 2 -12 -10 0 2 12 -10 24 2 36 -10 46 4; p l -28 4 -28 28 28 28 28 4; b l -12 28 -12 46; b l 12 28 12 46; b l 0 28 0 48; o e -12 51 3 5; o e 12 51 3 5; o e 0 53 3 5; n l -62 -40 62 -40
-ice cream: n l -20 2 0 -62 20 2; n l -14 -16 8 -36; n l 14 -16 -8 -36; p e 0 16 25 20; y e 0 38 18 16; r e 0 57 6 6; n l -24 2 24 2
-pizza: n c -44 34 0 48 44 34; y l -44 34 0 -56 44 34; y c -38 24 0 36 38 24; r e -12 14 8 8; r e 14 10 8 8; r e 1 -16 7 7; g l -2 26 4 22; g l 20 26 24 20; g l -4 -34 2 -32
-eye: k c -56 0 -30 24 0 32 30 24 56 0 30 -22 0 -28 -30 -22 -56 0; b e 0 2 21 21; k e 0 2 10 10; k l -34 26 -42 40; k l -14 34 -18 50; k l 8 34 10 52; k l 30 26 40 40
-heart: r c 0 -46 -44 -4 -44 28 -20 38 0 18; r c 0 -46 44 -4 44 28 20 38 0 18; p c -30 20 -26 28 -18 28
-cup: b l -30 30 -24 -34 24 -34 30 30; b e 0 30 30 7; b c 28 16 48 16 48 -14 26 -14; w c -12 42 -18 52 -8 60; w c 8 42 2 52 12 60; n c -24 26 0 22 24 26
-candle: r l -14 -44 -14 18 14 18 14 -44 -14 -44; k l 0 18 0 28; o c 0 28 -10 38 0 58 10 38 0 28; y c 0 30 -4 38 0 46 4 38 0 30; n e 0 -46 34 8; r c -14 12 -8 2 -4 14
-ghost: w c -30 -50 -30 20 0 48 30 20 30 -50; w c -30 -50 -20 -38 -10 -50 0 -38 10 -50 20 -38 30 -50; k e -10 18 5 7; k e 10 18 5 7; k e 0 0 5 6; w c -30 6 -46 14 -48 2; w c 30 6 46 14 48 2
-penguin: k e 0 -4 28 40; w e 0 -12 18 28; k e 0 34 18 17; k e -6 38 2 2; k e 6 38 2 2; o l -5 32 0 24 5 32 -5 32; k c -26 10 -42 -8 -36 -20; k c 26 10 42 -8 36 -20; o l -18 -46 -6 -46 -10 -40; o l 18 -46 6 -46 10 -40
-hedgehog: n c -50 -14 -20 -20 30 -20 44 -10 44 4; n l 44 4 44 24 30 14 28 38 14 24 6 46 -6 26 -18 42 -22 20 -36 28 -34 8; n c -34 8 -46 0 -62 -8 -50 -14; k e -62 -8 3 3; k e -42 0 2 2; n l -20 -20 -22 -30 -14 -30; n l 20 -20 18 -30 26 -30
-crab: r e 0 -4 34 22; r c -30 8 -50 22 -56 38; r e -58 44 11 9 20 320; r c 30 8 50 22 56 38; r e 58 44 11 9 -140 160; r l -10 16 -12 32; r l 10 16 12 32; k e -12 35 3 4; k e 12 35 3 4; r l -28 -14 -50 -24; r l -22 -20 -40 -38; r l 28 -14 50 -24; r l 22 -20 40 -38; k c -10 -8 0 -14 10 -8
-lighthouse: r l -16 -56 -11 24 11 24 16 -56 -16 -56; r l -15 -32 15 -32; r l -13 -8 13 -8; k l -14 24 14 24; y l -8 24 -8 40 8 40 8 24; r l -12 40 0 54 12 40 -12 40; y l 10 34 60 46; y l 10 30 60 18; b c -70 -58 -50 -52 -30 -60 -16 -54; b c 18 -56 34 -52 50 -60 72 -54
-castle: w l -50 -50 -50 20 -42 20 -42 12 -34 12 -34 20 -26 20 -26 -50; w l 26 -50 26 20 34 20 34 12 42 12 42 20 50 20 50 -50; w l -26 0 -16 0 -16 -6 -6 -6 -6 0 6 0 6 -6 16 -6 16 0 26 0; n l -10 -50 -10 -30 0 -20 10 -30 10 -50; w l -50 -50 50 -50; k l -38 20 -38 48; r l -38 48 -20 40 -38 32
-kite: r l 10 54 -22 14 10 -30 36 14 10 54; y l 10 54 10 -30; y l -22 14 36 14; k c 10 -30 0 -44 -20 -42 -34 -58; b l -8 -50 -2 -40 -12 -36 -8 -50; g l -26 -54 -22 -44 -32 -42 -26 -54
-guitar: n e -22 -26 27 23; n e 2 2 19 18; k e -12 -14 8 8; n l 12 18 50 58; n l 18 12 56 52; n l 50 58 58 66 64 60 56 52; k l -34 -38 54 58; k l -30 -42 58 54
-pumpkin: o e 0 -6 46 34; o e 0 -6 26 34; o e 0 -6 9 34; g l -4 28 -8 44 4 46 4 28; k l -22 4 -10 4 -16 14 -22 4; k l 22 4 10 4 16 14 22 4; k l -24 -14 -12 -22 -4 -14 4 -22 12 -14 24 -20
-`;
-
-export interface Doodle { word: number; strokes: Stroke[] }
+/** An entry of content/doodles.ts: a word as in the word list, and its lines. */
+export interface Picture { word: string; lines: string }
+/** `n` is its place in the content. */
+export interface Drawing { n: number; entry: Entry; lines: string }
+/** The numbers of these words lie beyond those of the word list. */
+const FIRST = 3000;
+export const drawing = (p: Picture, n: number): Drawing => ({ n, entry: read(p.word, FIRST + n), lines: p.lines });
+export const drawings = (ctx: Ctx, which: number[]): Promise<Drawing[]> => Promise.all(which.map(async (n) => drawing(await ctx.content.get<Picture>('doodles', n), n)));
 /** Points a hand would leave, about 5 apart, and a little off. */
 function hand(kind: string, v: number[], shaky: () => number): number[] {
   const pts: [number, number][] = [];
@@ -77,12 +28,8 @@ function hand(kind: string, v: number[], shaky: () => number): number[] {
   let dx = 0, dy = 0;
   return pts.flatMap(([x, y]) => { dx = dx * 0.75 + (shaky() - 0.5) * 0.9; dy = dy * 0.75 + (shaky() - 0.5) * 0.9; return [x + dx, y + dy]; });
 }
-/** All pictures, for a sheet of this width. */
-export function doodles(width: number): Doodle[] {
-  const k = width / 210;
-  return PICTURES.trim().split('\n').map((line, n) => {
-    const at = line.indexOf(':'), name = line.slice(0, at), word = DECK.find((e) => e.en.includes(name)), shaky = dice(n + 7);
-    if (!word) throw new Error(`no such word: ${name}`);
-    return { word: word.id, strokes: line.slice(at + 1).split(';').map((q) => { const [c, kind, ...v] = q.trim().split(' '); return { c: INK[c], w: 6, p: hand(kind, v.map(Number), shaky).map((x) => Math.round(x * k)) }; }) };
-  });
+/** Its strokes, for a sheet of this width. */
+export function strokes(d: Drawing, width: number): Stroke[] {
+  const k = width / 210, shaky = dice(d.n + 7);
+  return d.lines.split(';').map((q) => { const [c, kind, ...v] = q.trim().split(' '); return { c: INK[c], w: 6, p: hand(kind, v.map(Number), shaky).map((x) => Math.round(x * k)) }; });
 }

@@ -3,6 +3,7 @@
 import type { Ctx, SceneDef, UIInput } from '../../../engine/api/core';
 import { net, type NetError, type Room } from '../../../engine/api/net';
 import { CATS } from './cast';
+import { deal, fetched, type Entry } from './deck';
 import { COLORS } from './look';
 import type { Setup } from './match';
 import { door as fridge, knobs, rulesOf, type Rules } from './menu';
@@ -12,7 +13,7 @@ import { TEXT } from './words';
 
 const LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', MOST = 8;
 interface Pick { cat: number; name: string }
-let page: Page | null = null, busy = false, typed = '', word = '', count = 0, field: UIInput | null = null;
+let page: Page | null = null, busy = false, starting = false, typed = '', word = '', count = 0, field: UIInput | null = null;
 /** The room is drawn again a moment after news from the others, never while a finger is on a button: that press would be lost. */
 let again: (() => void) | null = null, calm = 0;
 let picks: Record<number, Pick> = {}, rules: Rules;
@@ -59,6 +60,12 @@ function inside(ctx: Ctx, room: Room): void {
   page?.clear(); field?.remove();
   // The field for the name stays while the rest is drawn anew, or typing would be cut off.
   field = ctx.ui.input({ anchor: 'center', dx: 62, dy: 66, width: 300, height: 44, size: 20, max: 10, value: mine().name, placeholder: CATS[mine().cat].name[l], color: COLORS.ink, background: '#fffdf8', onEnter: () => field?.blur(), onChange: (t) => { picks[me] = { ...mine(), name: t.trim() }; ctx.save.set('mol.name', t.trim()); tell(); again = redraw; } });
+  /** Only the host asks the platform for words; the others get those of this game with its rules. */
+  const begin = async (): Promise<void> => {
+    if (starting) return;
+    starting = true;
+    try { const words = await fetched(ctx, rules.mix); if (net(ctx).room === room && !room.round && room.me.host && room.peers.filter((q) => q.here).length > 1) room.start(first(room, words)); } finally { starting = false; }
+  };
   const draw = (keep?: { at: number; used: boolean }): void => {
     page?.clear(); again = null;
     const p = (page = new Page(ctx)), s = p.focus, host = room.me.host;
@@ -79,7 +86,7 @@ function inside(ctx: Ctx, room: Room): void {
     if (!host) p.text(0, -74, TEXT.hostPicks[l], 16, { font: 'text', color: COLORS.pale });
     knobs(p, host ? -108 : -128, host ? 80 : 70, rules, l, host ? change : null);
     const at = p.items.length, others = room.peers.filter((q) => !q.me), all = others.length > 0 && others.every((q) => q.ready && q.here);
-    if (host) { if (others.length) p.button(0, -386, 380, 74, all ? TEXT.start[l] : TEXT.notAll[l], () => { if (all) room.start(first(room)); }, all ? 'primary' : undefined); else p.text(0, -386, TEXT.waiting[l], 24, { ...LIGHT, color: '#ffe08a' }); } else p.button(0, -386, 380, 74, TEXT[room.me.ready ? 'unready' : 'ready'][l], () => room.ready(!room.me.ready), room.me.ready ? undefined : 'primary');
+    if (host) { if (others.length) p.button(0, -386, 380, 74, all ? TEXT.start[l] : TEXT.notAll[l], () => { if (all) void begin(); }, all ? 'primary' : undefined); else p.text(0, -386, TEXT.waiting[l], 24, { ...LIGHT, color: '#ffe08a' }); } else p.button(0, -386, 380, 74, TEXT[room.me.ready ? 'unready' : 'ready'][l], () => room.ready(!room.me.ready), room.me.ready ? undefined : 'primary');
     p.focus.start(keep?.used ? Math.min(keep.at, p.items.length - 1) : Math.min(at, p.items.length - 1), keep?.used);
   };
   const free = (): void => { if (!taken().includes(mine().cat)) return; picks[me] = { ...mine(), cat: CATS.findIndex((_, i) => !taken().includes(i)) }; tell(); };
@@ -91,10 +98,11 @@ function inside(ctx: Ctx, room: Room): void {
   room.onStart(() => ctx.goto('play'));
   room.ready(room.me.host); count = room.peers.length; tell(); tellRules(); draw();
 }
-/** What the host sends: everybody in the room, by seat, and the rules. */
-function first(room: Room): Setup {
+/** What the host sends: everybody in the room, by seat, the rules and the words. */
+function first(room: Room, words: Entry[][]): Setup {
   const used = new Set<number>(), seats = room.peers.filter((p) => p.here).map((p) => { let cat = picks[p.seat]?.cat ?? p.seat; if (used.has(cat)) cat = CATS.findIndex((_, i) => !used.has(i)); used.add(cat); return { seat: p.seat, cat, name: picks[p.seat]?.name || undefined }; });
-  return { ...rules, way: 'line', seats, seed: 1 + (Math.floor(room.now()) % 1000003) };
+  const seed = 1 + (Math.floor(room.now()) % 1000003);
+  return { ...rules, ...deal(words, seed, seats.length * rules.laps, rules.mix), way: 'line', seats, seed };
 }
 
 export const lobby: SceneDef = {

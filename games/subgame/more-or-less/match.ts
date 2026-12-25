@@ -2,18 +2,20 @@
 // same events in the same order give the same match on every machine; a player who reloads the page simply hears them all again.
 // No picture, no sound, no clock of its own: whoever leads the room (tend) says when a time is over.
 
-import { offers, type Mix } from './deck';
+import { learn, type Deal, type Mix } from './deck';
+import type { Drawing } from './doodles';
 import type { Stroke } from '../../../engine/api/sketch';
 import type { Tongue } from './words';
 
 /** `name` is what the player typed; without one the cat's own name is used. */
 export interface Seat { seat: number; cat: number; name?: string }
-export interface Setup {
+/** The rules of a game and all the words in it: whoever opens it sends this to the others. */
+export interface Setup extends Deal {
   tongue: Tongue; mix: Mix; seats: Seat[]; laps: number; seconds: number; seed: number;
   /** 'line': everybody guesses on the own machine. 'table': one device, the guesses are called out, the first right one ends the turn. 'solo': the computer draws. */
   way: 'line' | 'table' | 'solo';
-  /** For 'solo': the words that are drawn. */
-  words?: number[];
+  /** For 'solo': what is drawn, turn by turn. */
+  pictures?: Drawing[];
 }
 export type Event =
   | { k: 'ready' } // table only: the device has changed hands
@@ -46,9 +48,9 @@ export class Match {
   readonly offers: number[][]; readonly turns: number;
   readonly set: Setup;
   constructor(set: Setup, at: number) {
-    this.set = set;
-    this.turns = set.way === 'solo' ? set.words!.length : set.seats.length * set.laps;
-    this.offers = offers(set.seed, this.turns, set.mix); this.since = at;
+    this.set = set; learn(set.deck);
+    this.turns = set.way === 'solo' ? set.pictures!.length : set.seats.length * set.laps;
+    this.offers = set.offers; this.since = at;
     this.phase = set.way === 'table' ? 'pass' : 'pick';
     set.seats.forEach((s) => this.points.set(s.seat, 0));
   }

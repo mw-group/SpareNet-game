@@ -1,8 +1,8 @@
 {
-  "sign": { "from": "rocknroll", "to": "fonts/sign.ttf" },
-  "sign-zh": { "from": "lxgwwenkai", "to": "fonts/sign-zh.ttf" },
-  "title": { "from": "cherrybomb", "to": "fonts/title.ttf" },
-  "title-zh": { "from": "zcoolkuaile", "to": "fonts/title-zh.ttf" },
-  "text": { "from": "notosansjp", "to": "fonts/text.ttf", "weight": 600 },
-  "text-zh": { "from": "notosanssc", "to": "fonts/text-zh.ttf", "weight": 600 }
+  "sign": { "from": "rocknroll", "to": "fonts/sign.ttf", "files": ["cast.ts", "lobby.ts", "menu.ts", "play.ts", "ui.ts", "wall.ts", "words.ts", "match.ts", "deck.ts", "judge.ts", "main.ts", "look.ts", "doodles.ts", "content/words.ts", "content/doodles.ts"] },
+  "sign-zh": { "from": "lxgwwenkai", "to": "fonts/sign-zh.ttf", "files": ["cast.ts", "lobby.ts", "menu.ts", "play.ts", "ui.ts", "wall.ts", "words.ts", "match.ts", "deck.ts", "judge.ts", "main.ts", "look.ts", "doodles.ts", "content/words.ts", "content/doodles.ts"] },
+  "title": { "from": "cherrybomb", "to": "fonts/title.ttf", "files": ["cast.ts", "lobby.ts", "menu.ts", "play.ts", "ui.ts", "wall.ts", "words.ts", "match.ts", "deck.ts", "judge.ts", "main.ts", "look.ts", "doodles.ts", "content/words.ts", "content/doodles.ts"] },
+  "title-zh": { "from": "zcoolkuaile", "to": "fonts/title-zh.ttf", "files": ["cast.ts", "lobby.ts", "menu.ts", "play.ts", "ui.ts", "wall.ts", "words.ts", "match.ts", "deck.ts", "judge.ts", "main.ts", "look.ts", "doodles.ts", "content/words.ts", "content/doodles.ts"] },
+  "text": { "from": "notosansjp", "to": "fonts/text.ttf", "weight": 600, "files": ["cast.ts", "lobby.ts", "menu.ts", "play.ts", "ui.ts", "wall.ts", "words.ts", "match.ts", "deck.ts", "judge.ts", "main.ts", "look.ts", "doodles.ts", "content/words.ts", "content/doodles.ts"] },
+  "text-zh": { "from": "notosanssc", "to": "fonts/text-zh.ttf", "weight": 600, "files": ["cast.ts", "lobby.ts", "menu.ts", "play.ts", "ui.ts", "wall.ts", "words.ts", "match.ts", "deck.ts", "judge.ts", "main.ts", "look.ts", "doodles.ts", "content/words.ts", "content/doodles.ts"] }
 }

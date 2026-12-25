@@ -6,7 +6,7 @@ import { net, type Room } from '../../../engine/api/net';
 import { sketch, type Sketch, type Stroke } from '../../../engine/api/sketch';
 import { CATS } from './cast';
 import { said, told } from './deck';
-import { doodles } from './doodles';
+import { strokes } from './doodles';
 import { blanks, judge } from './judge';
 import { COLORS, has } from './look';
 import { door } from './menu';
@@ -46,7 +46,7 @@ class Table {
     if (has('mag_fish')) this.fixed('mag_fish', 232, BOARD.y + 198, 56, 44);
     rect(ctx, 0, 330, 512, 10, '#1f4a4544', 40, 5);
     this.bar = rect(ctx, 0, 330, 512, 10, COLORS.red, 41, 5);
-    if (set.way === 'solo') doodles(BOARD.width).forEach((d) => this.drawings.set(d.word, d.strokes));
+    if (set.way === 'solo') set.pictures!.forEach((d) => this.drawings.set(d.entry.id, strokes(d, BOARD.width)));
     this.board.onStroke((s) => { const n = this.strokeAt || this.now(); this.strokeAt = 0; this.wasLive = false; if (this.room) { this.room.share(null); this.room.send('stroke', { s, n }); } else this.match.take({ k: 'stroke', s }); });
     door(ctx);
     if (room) this.listen(room);
@@ -114,7 +114,7 @@ class Table {
     const m = this.match;
     if (this.room && !this.room.me.host) return;
     let e = this.room || !this.menu ? m.tend(now) : null;
-    if (m.set.way === 'solo' && m.phase === 'pick') e = { k: 'pick', word: m.set.words![m.turn], at: now };
+    if (m.set.way === 'solo' && m.phase === 'pick') e = { k: 'pick', word: m.set.pictures![m.turn].entry.id, at: now };
     if (this.room) { const lost = m.set.seats.find((s) => !m.gone.has(s.seat) && !this.room!.peers.some((p) => p.seat === s.seat)); if (lost && now > m.since + 1) e = { k: 'gone', seat: lost.seat, at: now }; }
     if (!e) return;
     const key = `${e.k}${m.turn}${'seat' in e ? e.seat : ''}`;

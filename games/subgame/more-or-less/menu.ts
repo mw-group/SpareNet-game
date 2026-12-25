@@ -2,10 +2,10 @@
 
 import type { Ctx, SceneDef, UIInput } from '../../../engine/api/core';
 import { net } from '../../../engine/api/net';
-import { sketch, type Sketch } from '../../../engine/api/sketch';
+import { sketch, type Sketch, type Stroke } from '../../../engine/api/sketch';
 import { CATS } from './cast';
-import { MIX, said, type Mix } from './deck';
-import { doodles, type Doodle } from './doodles';
+import { deal, fetched, MIX, type Mix } from './deck';
+import { drawings, strokes, type Drawing } from './doodles';
 import { COLORS, has } from './look';
 import type { Seat, Setup } from './match';
 import { langOf, LIGHT, Page, rect, type Lang } from './ui';
@@ -18,7 +18,9 @@ export function door(ctx: Ctx): void {
   else rect(ctx, 0, 0, 540, 960, COLORS.mint, 0);
 }
 
-let demo: { board: Sketch; list: Doodle[]; at: number; n: number; p: number; rest: number; label: ReturnType<Page['text']> | null } | null = null;
+/** One tap opens one game, also while its words are still on their way. */
+let opening = false;
+let demo: { board: Sketch; list: { drawing: Drawing; strokes: Stroke[] }[]; at: number; n: number; p: number; rest: number; label: ReturnType<Page['text']> | null } | null = null;
 export const title: SceneDef = {
   controls: 'none',
   enter(ctx) {
@@ -29,21 +31,25 @@ export const title: SceneDef = {
     p.plate(0, 126, 432, 332, 'paper', -20);
     if (has('mag_fish')) p.picture(0, 290, 'mag_fish', 56, 44, 8);
     CATS.forEach((_, i) => { const a = p.cat(-228 + (i % 2) * 456, 220 - Math.floor(i / 2) * 78, i, 74, 3); a.angle = i % 2 ? -7 : 7; });
-    demo = { board: sketch(ctx, { x: 0, y: 136, width: 360, height: 280, layer: 95 }), list: ctx.random.shuffle(doodles(340)), at: 0, n: 0, p: 0, rest: 0.4, label: null };
-    demo.list.sort((a, b) => Number(b.word === 0) - Number(a.word === 0)); // the cat comes first
     p.button(0, -104, 400, 76, TEXT.online[l], () => ctx.goto('lobby'), 'primary');
     p.button(0, -194, 400, 68, TEXT.table[l], () => ctx.goto('setup'));
     p.button(0, -276, 400, 68, TEXT.solo[l], () => ctx.goto('alone'));
     p.button(0, -354, 260, 56, TEXT.help[l], () => ctx.goto('help'), 'small');
     p.focus.start(0);
-    if (net(ctx).invited && !net(ctx).room) ctx.time.after(0.05, () => ctx.goto('lobby'));
+    if (net(ctx).invited && !net(ctx).room) { ctx.time.after(0.05, () => ctx.goto('lobby')); return; }
+    // A few pictures are drawn as an example: the cat comes first.
+    const some = 4 * Math.floor(ctx.random.next() * Math.floor(ctx.content.count('doodles') / 4)), which = [...new Set([0, 1, 2, 3, some, some + 1, some + 2, some + 3])];
+    void drawings(ctx, which).then((list) => {
+      if (page !== p) return;
+      demo = { board: sketch(ctx, { x: 0, y: 136, width: 360, height: 280, layer: 95 }), list: list.map((d) => ({ drawing: d, strokes: strokes(d, 340) })), at: 0, n: 0, p: 0, rest: 0.4, label: null };
+    });
   },
   update(ctx, dt) {
     page?.focus.update();
     const d = demo; if (!d || !page) return;
     if ((d.rest -= dt) > 0) return;
     const now = d.list[d.at % d.list.length], s = now.strokes[d.n];
-    if (!s) { if (!d.label) { d.label = page.text(0, 0, `${said(now.word, langOf(ctx))}!`, 26, { color: COLORS.red }); d.rest = 1.8; } else { d.label.kill(); d.label = null; d.board.clear(); d.at++; d.n = 0; d.p = 0; d.rest = 0.3; } return; }
+    if (!s) { if (!d.label) { d.label = page.text(0, 0, `${now.drawing.entry[langOf(ctx)][0]}!`, 26, { color: COLORS.red }); d.rest = 1.8; } else { d.label.kill(); d.label = null; d.board.clear(); d.at++; d.n = 0; d.p = 0; d.rest = 0.3; } return; }
     d.p += dt * 42; const k = Math.floor(d.p) * 2;
     if (k >= s.p.length) { d.board.preview('hand', null); d.board.add(s); d.n++; d.p = 0; d.rest = 0.12; } else if (k >= 4) d.board.preview('hand', { ...s, p: s.p.slice(0, k) });
   },
@@ -87,6 +93,14 @@ export const setup: SceneDef = {
       p.button(0, -206, 240, 62, TEXT.done[l], end, 'primary');
       p.focus.start(keep?.at ?? me.cat, keep?.used);
     };
+    const begin = async (): Promise<void> => {
+      if (opening) return;
+      opening = true;
+      try {
+        const seed = 1 + Math.floor(ctx.random.next() * 1e6), words = await fetched(ctx, rules.mix);
+        if (page === p) ctx.goto('play', { ...rules, ...deal(words, seed, n * rules.laps, rules.mix), way: 'table', seed, seats: crew.slice(0, n) } satisfies Setup);
+      } finally { opening = false; }
+    };
     const draw = (): void => {
       const s = p.focus.state; p.clear();
       p.text(0, 424, TEXT.table[l], 32, LIGHT);
@@ -96,7 +110,7 @@ export const setup: SceneDef = {
       p.text(0, n > 4 ? 28 : 78, TEXT.rename[l], 14, { font: 'text', color: COLORS.pale });
       knobs(p, -40, 74, rules, l, (r) => { rules = r; ctx.save.set('mol.rules', r); draw(); });
       const go = p.items.length;
-      p.button(84, -358, 320, 72, TEXT.start[l], () => ctx.goto('play', { ...rules, way: 'table', seed: 1 + Math.floor(ctx.random.next() * 1e6), seats: crew.slice(0, n) } satisfies Setup), 'primary');
+      p.button(84, -358, 320, 72, TEXT.start[l], () => void begin(), 'primary');
       p.button(-172, -358, 140, 60, TEXT.back[l], () => ctx.goto('title'), 'small');
       p.focus.start(s.used ? s.at : go, s.used);
     };
@@ -109,10 +123,11 @@ export const setup: SceneDef = {
 /** Alone: eight pictures of the computer. */
 export const alone: SceneDef = {
   controls: 'none',
-  enter(ctx) {
-    const seen = ctx.save.get<number[]>('mol.seen', []), all = ctx.random.shuffle(doodles(10).map((d) => d.word)), words = [...all.filter((w) => !seen.includes(w)), ...all.filter((w) => seen.includes(w))].slice(0, 8);
-    ctx.save.set('mol.seen', [...words, ...seen].slice(0, 36));
-    ctx.goto('play', { way: 'solo', tongue: langOf(ctx), mix: MIX, laps: 1, seconds: 45, seed: 1 + Math.floor(ctx.random.next() * 1e6), seats: [{ seat: 0, cat: 0 }], words } satisfies Setup);
+  async enter(ctx) {
+    const seen = ctx.save.get<number[]>('mol.drawn', []), all = ctx.random.shuffle(Array.from({ length: ctx.content.count('doodles') }, (_, i) => i)), which = [...all.filter((w) => !seen.includes(w)), ...all.filter((w) => seen.includes(w))].slice(0, 8);
+    const pictures = await drawings(ctx, which), deck = pictures.map((d) => d.entry);
+    ctx.save.set('mol.drawn', [...which, ...seen].slice(0, 36));
+    ctx.goto('play', { way: 'solo', tongue: langOf(ctx), mix: MIX, laps: 1, seconds: 45, seed: 1 + Math.floor(ctx.random.next() * 1e6), seats: [{ seat: 0, cat: 0 }], deck, offers: deck.map((e) => [e.id]), pictures } satisfies Setup);
   },
 };
 

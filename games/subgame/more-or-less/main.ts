@@ -1,8 +1,9 @@
 // More or Less a Cat: one draws, the others type what they see. Online for up to eight, at one device, or alone.
 //
-// deck.ts     the words in three languages; judge.ts whether a guess is right, close or wrong, and the blanks
+// content/    the words in three languages and what the computer draws; the platform keeps them
+// deck.ts     fetching words and dealing them out; judge.ts whether a guess is right, close or wrong, and the blanks
 // match.ts    turns, times and points, changed only by events; check-match.mjs plays it without a picture
-// doodles.ts  what the computer draws, line by line
+// doodles.ts  how the computer draws, line by line
 // play.ts     the table: board, colours, guesses, sent and shown; wall.ts the drawings at the end
 // menu.ts     title, rules at one device, how to play; lobby.ts the room of an online game
 // cast.ts     the eight cats; look.ts pictures and plates; words.ts every word on the screen; ui.ts small helpers
