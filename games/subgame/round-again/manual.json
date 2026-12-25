@@ -1,0 +1,14 @@
+{
+ "en": { "goal": "Nico delivers milk in a village with one circular road. Bring enough bottles to the red roofs within the laps of the day.",
+  "steps": ["Nico runs by herself. Jump over everything orange, slide under everything blue.", "After every lap time stands still and Aunt Per offers a few things. Put one on any empty place of the road. It stays there for the rest of the day.", "Every clean pass adds beads to your scarf, and each bead means a tenth more milk. Tripping costs a button and the beads.", "Reach the number of bottles and the next village opens. Stamps buy better shoes, buttons and drawers."],
+  "controls": [ { "input": "Right half of the screen, Space, gamepad A", "does": "Jump (again in the air for the geese)" }, { "input": "Left half of the screen, down arrow, gamepad B", "does": "Slide" }, { "input": "Tap or drag, arrows and Enter", "does": "Choose a thing and its place" }, { "input": "Esc, gamepad Y", "does": "Pause" } ],
+  "tips": ["Put things to jump before the milk boxes, not after them.", "Two obstacles side by side are fine on lap two and hard on lap nine. Leave gaps.", "A windmill has to be jumped on odd laps and slid under on even ones."] },
+ "ja": { "goal": "道がひとつの輪になった村で、ニコが牛乳を配る。決まった周回のうちに、赤い屋根へ必要な本数を届けよう。",
+  "steps": ["ニコは自分で走る。オレンジのものはジャンプ、青いものはすべってくぐる。", "一周ごとに時が止まり、ペルおばさんがいくつか差し出す。ひとつを道の空いた場所に置く。その日はもう動かせない。", "うまく越えるたびに首の玉が増え、玉ひとつで牛乳が一割増える。つまずくとボタンと玉をなくす。", "必要な本数に届けば、次の村が開く。スタンプで靴やボタン、引き出しが買える。"],
+  "controls": [ { "input": "画面の右半分、スペース、ゲームパッド A", "does": "ジャンプ（ガチョウは空中でもう一度）" }, { "input": "画面の左半分、下矢印、ゲームパッド B", "does": "すべる" }, { "input": "タップかドラッグ、矢印と Enter", "does": "ものと場所を選ぶ" }, { "input": "Esc、ゲームパッド Y", "does": "一時停止" } ],
+  "tips": ["越えるものは牛乳箱の手前に置こう。", "となり合う二つは、二周目なら楽でも九周目にはきつい。すき間を残そう。", "風車は奇数の周はジャンプ、偶数の周はすべる。"] },
+ "zh": { "goal": "村里只有一条圆圆的路，尼可沿着它送牛奶。在规定的圈数里，把够数的奶送到红屋顶。",
+  "steps": ["尼可自己往前跑。橙色的跳过去，蓝色的滑过去。", "每跑完一圈，时间停下，珀姨递来几样东西。选一样放在路上的空位，这一天就不能再动。", "每干净地过一样，围巾就长珠子，每颗珠子让奶多收一成。绊倒会掉一颗纽扣，珠子也没了。", "瓶数够了，下一个村子就开门。小章可以买鞋、纽扣和更大的抽屉。"],
+  "controls": [ { "input": "点右半边、空格、手柄 A", "does": "跳（遇到鹅群在空中再跳一下）" }, { "input": "点左半边、下箭头、手柄 B", "does": "滑" }, { "input": "点或拖，方向键加回车", "does": "选东西、选位置" }, { "input": "Esc、手柄 Y", "does": "暂停" } ],
+  "tips": ["要跳的东西放在奶箱前面，别放后面。", "两样挨着放，第二圈轻松，第九圈就难了，记得留空地。", "风车单数圈要跳，双数圈要滑。"] }
+}

@@ -1,0 +1,8 @@
+{
+ "sign": { "from": "ofl/chango/Chango-Regular.ttf", "to": "sign.ttf", "extra": "×+−/·" },
+ "sign-ja": { "from": "ofl/zenmarugothic/ZenMaruGothic-Black.ttf", "to": "sign-ja.ttf", "extra": "×+−/·" },
+ "sign-zh": { "from": "zcoolkuaile", "to": "sign-zh.ttf", "extra": "×+−/·" },
+ "body": { "from": "notosanssc", "to": "body.ttf", "weight": 700, "extra": "×+−/·" },
+ "body-ja": { "from": "ofl/zenmarugothic/ZenMaruGothic-Bold.ttf", "to": "body-ja.ttf", "extra": "×+−/·" },
+ "body-en": { "from": "fredoka", "to": "body-en.ttf", "weight": 600, "extra": "×+−/·" }
+}

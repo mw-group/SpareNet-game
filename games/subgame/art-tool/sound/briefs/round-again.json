@@ -1,0 +1,171 @@
+{
+ "title": "Round Again",
+ "game": "A milk girl runs round a tiny circular village. After every lap time stands still, an old aunt offers a few things, and one of them is put on the road, where the girl will have to jump it on every lap to come. The same road rings the same row of milk bottles each time, longer and longer.",
+ "player": "Half awake and in a good mood; thinks for a moment, runs, is caught by what they put there themselves, and laughs.",
+ "mood": "A very early morning in a wooden toy village. Clear air, nobody up yet, small friendly things that click against each other.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 60,
+   "what": "The village before anybody is awake: quiet, a bit sleepy, looking forward to the day. Closes without a seam.",
+   "zh": "曲子"
+  },
+  {
+   "name": "day",
+   "seconds": 80,
+   "what": "On the way with the milk. Light feet, forward but never hurried, leaves room for the ringing bottles. Still nice after an hour. Closes without a seam.",
+   "zh": "曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "jump",
+   "seconds": 0.2,
+   "often": "very often",
+   "what": "A light hop in wooden shoes.",
+   "count": 2,
+   "zh": "跳"
+  },
+  {
+   "name": "land",
+   "seconds": 0.15,
+   "often": "very often",
+   "what": "Feet are back on the road.",
+   "count": 2,
+   "zh": "落地"
+  },
+  {
+   "name": "slide",
+   "seconds": 0.35,
+   "often": "often",
+   "what": "A quick slide along smooth wood.",
+   "zh": "滑"
+  },
+  {
+   "name": "bead",
+   "seconds": 0.12,
+   "often": "very often",
+   "what": "One more bead clicks onto the string.",
+   "zh": "多一颗珠子"
+  },
+  {
+   "name": "milk",
+   "seconds": 0.35,
+   "often": "very often",
+   "what": "A full bottle is set on a doorstep. One clear, satisfying ring; the game plays it higher and higher, so it must stay beautiful at every height.",
+   "zh": "放下一瓶奶"
+  },
+  {
+   "name": "trip",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "A dull stumble, bottles roll but none breaks. Never harsh.",
+   "zh": "绊倒"
+  },
+  {
+   "name": "sew",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "A button is sewn on again.",
+   "zh": "补纽扣"
+  },
+  {
+   "name": "spring",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "A lid throws somebody up, funny.",
+   "zh": "井盖弹起"
+  },
+  {
+   "name": "dog",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "A dog wakes up and is glad to run along.",
+   "zh": "狗跟上来"
+  },
+  {
+   "name": "chime",
+   "seconds": 1,
+   "often": "sometimes",
+   "what": "The village clock is pleased with a lap without a stumble.",
+   "zh": "钟响"
+  },
+  {
+   "name": "shut",
+   "seconds": 0.25,
+   "often": "sometimes",
+   "what": "The bakery is still closed today.",
+   "zh": "没开门"
+  },
+  {
+   "name": "rest",
+   "seconds": 0.8,
+   "often": "often",
+   "what": "The lap is over and time stands still.",
+   "zh": "停下来"
+  },
+  {
+   "name": "lift",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A wooden thing is picked up.",
+   "zh": "拿起"
+  },
+  {
+   "name": "put",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "It is held over a place on the road.",
+   "zh": "比一比"
+  },
+  {
+   "name": "set",
+   "seconds": 0.35,
+   "often": "often",
+   "what": "It is set into the road and stays there.",
+   "zh": "放定"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "Something new for the feet.",
+   "zh": "买东西"
+  },
+  {
+   "name": "enough",
+   "seconds": 0.9,
+   "often": "sometimes",
+   "what": "Every doorstep has its milk.",
+   "zh": "够数了"
+  },
+  {
+   "name": "won",
+   "seconds": 2,
+   "often": "sometimes",
+   "what": "The day is done and it went well.",
+   "zh": "过村"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.4,
+   "often": "sometimes",
+   "what": "A few doorsteps stay empty. Tomorrow again.",
+   "zh": "没够"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "very often",
+   "what": "A finger on wood.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "That does not go. Friendly.",
+   "zh": "不行"
+  }
+ ]
+}

@@ -1,0 +1,1031 @@
+{
+ "style": "A turned wooden toy village: painted beech with fine visible grain, rounded edges, a soft streak of lacquer, a small warm shadow underneath, no outlines. Colours: cream, brick red roofs, orange, blue, grass green, dark green, corn yellow. The colours mean something: orange has to be jumped, blue has to be slid under, a red roof takes milk. Everything flat drawn, seen from the front and slightly from above, light from the upper left.",
+ "items": [
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "prompt": "Cover picture. A small round village like a cake on a turned wooden board, a pale road runs round it. In front the milk girl Nico jumps over an orange block wall, a long scarf of yellow wooden beads behind her. Behind her little houses with coloured roofs, an apple tree, a windmill with one blue sail, a red roofed milk box. Morning sky, a wooden sun on a stick. Title space at the top empty.",
+   "transparent": false
+  },
+  {
+   "name": "disc",
+   "file": "assets/disc.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The empty board, a large flat ellipse seen from outside and above: green middle with fine lathe rings, a broad cream road round it, a light brown rim, a dark wooden edge at the front. Lies exactly as in the picture it replaces. Nothing on it. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sky-0",
+   "file": "assets/sky-0.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Background: a wide sky over three rows of low hills, all made of flat wooden slats, before dawn, blue grey and apricot. Calm, the middle low in contrast. No sun, no clouds, no houses.",
+   "transparent": false
+  },
+  {
+   "name": "sky-1",
+   "file": "assets/sky-1.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Background: a wide sky over three rows of low hills, all made of flat wooden slats, morning, light blue and pale yellow. Calm, the middle low in contrast. No sun, no clouds, no houses.",
+   "ref": "sky-0",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "sky-2",
+   "file": "assets/sky-2.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Background: a wide sky over three rows of low hills, all made of flat wooden slats, clear forenoon, blue and light green. Calm, the middle low in contrast. No sun, no clouds, no houses.",
+   "ref": "sky-0",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "sky-3",
+   "file": "assets/sky-3.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Background: a wide sky over three rows of low hills, all made of flat wooden slats, late afternoon, orange and honey. Calm, the middle low in contrast. No sun, no clouds, no houses.",
+   "ref": "sky-0",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "sky-4",
+   "file": "assets/sky-4.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Background: a wide sky over three rows of low hills, all made of flat wooden slats, first evening, violet and blue. Calm, the middle low in contrast. No sun, no clouds, no houses.",
+   "ref": "sky-0",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "table",
+   "file": "assets/table.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A light wooden table top from above, four long planks lying across, calm, nothing on it.",
+   "transparent": false
+  },
+  {
+   "name": "nico-0",
+   "file": "assets/nico-0.png",
+   "size": [
+    150,
+    160
+   ],
+   "prompt": "Nico, fifteen, a turned peg doll: dark green coat like a pear with yellow buttons, round pale head, brown bob, cream cap with a red knob, a small crate with two milk bottles on her back, no scarf. From the side, looks and moves to the right. Running: left foot far behind, right foot in front, touches the ground. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "nico-1",
+   "file": "assets/nico-1.png",
+   "size": [
+    150,
+    160
+   ],
+   "prompt": "Nico, fifteen, a turned peg doll: dark green coat like a pear with yellow buttons, round pale head, brown bob, cream cap with a red knob, a small crate with two milk bottles on her back, no scarf. From the side, looks and moves to the right. Running: both feet close together under the body, one lifted behind. Only this one thing, transparent background, nothing else.",
+   "ref": "nico-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "nico-2",
+   "file": "assets/nico-2.png",
+   "size": [
+    150,
+    160
+   ],
+   "prompt": "Nico, fifteen, a turned peg doll: dark green coat like a pear with yellow buttons, round pale head, brown bob, cream cap with a red knob, a small crate with two milk bottles on her back, no scarf. From the side, looks and moves to the right. Running: right foot far behind, left foot in front. Only this one thing, transparent background, nothing else.",
+   "ref": "nico-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "nico-3",
+   "file": "assets/nico-3.png",
+   "size": [
+    150,
+    160
+   ],
+   "prompt": "Nico, fifteen, a turned peg doll: dark green coat like a pear with yellow buttons, round pale head, brown bob, cream cap with a red knob, a small crate with two milk bottles on her back, no scarf. From the side, looks and moves to the right. Running: feet under the body, the other one lifted. Only this one thing, transparent background, nothing else.",
+   "ref": "nico-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "nico-jump",
+   "file": "assets/nico-jump.png",
+   "size": [
+    150,
+    160
+   ],
+   "prompt": "Nico, fifteen, a turned peg doll: dark green coat like a pear with yellow buttons, round pale head, brown bob, cream cap with a red knob, a small crate with two milk bottles on her back, no scarf. From the side, looks and moves to the right. In a jump: knees drawn up, one arm raised, smiles. Only this one thing, transparent background, nothing else.",
+   "ref": "nico-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "nico-slide",
+   "file": "assets/nico-slide.png",
+   "size": [
+    150,
+    160
+   ],
+   "prompt": "Nico, fifteen, a turned peg doll: dark green coat like a pear with yellow buttons, round pale head, brown bob, cream cap with a red knob, a small crate with two milk bottles on her back, no scarf. From the side, looks and moves to the right. Slides on her back, very low and flat, feet first to the right, head not higher than the crate. Only this one thing, transparent background, nothing else.",
+   "ref": "nico-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "nico-trip",
+   "file": "assets/nico-trip.png",
+   "size": [
+    150,
+    160
+   ],
+   "prompt": "Nico, fifteen, a turned peg doll: dark green coat like a pear with yellow buttons, round pale head, brown bob, cream cap with a red knob, a small crate with two milk bottles on her back, no scarf. From the side, looks and moves to the right. Has stumbled: leans far forward, eyes round, one arm out. Not hurt. Only this one thing, transparent background, nothing else.",
+   "ref": "nico-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "nico-stand",
+   "file": "assets/nico-stand.png",
+   "size": [
+    150,
+    160
+   ],
+   "prompt": "Nico, fifteen, a turned peg doll: dark green coat like a pear with yellow buttons, round pale head, brown bob, cream cap with a red knob, a small crate with two milk bottles on her back, no scarf. From the side, looks and moves to the right. Stands quietly, smiles. Only this one thing, transparent background, nothing else.",
+   "ref": "nico-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "nico-cheer",
+   "file": "assets/nico-cheer.png",
+   "size": [
+    150,
+    160
+   ],
+   "prompt": "Nico, fifteen, a turned peg doll: dark green coat like a pear with yellow buttons, round pale head, brown bob, cream cap with a red knob, a small crate with two milk bottles on her back, no scarf. From the side, looks and moves to the right. Cheers, one arm up, eyes shut. Only this one thing, transparent background, nothing else.",
+   "ref": "nico-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-wall",
+   "file": "assets/p-wall.png",
+   "size": [
+    64,
+    60
+   ],
+   "prompt": "Two orange wooden blocks one on the other: a piece of a low wall. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-puddle",
+   "file": "assets/p-puddle.png",
+   "size": [
+    130,
+    60
+   ],
+   "prompt": "A flat wide puddle with a raised orange wooden rim, pale blue water, seen at an angle. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-dog",
+   "file": "assets/p-dog.png",
+   "size": [
+    110,
+    60
+   ],
+   "prompt": "A brown wooden dog with an orange blanket, asleep on its belly, head to the right. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "dog-0",
+   "file": "assets/dog-0.png",
+   "size": [
+    100,
+    70
+   ],
+   "prompt": "The dog runs to the right, legs stretched out. Only this one thing, transparent background, nothing else.",
+   "ref": "p-dog",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "dog-1",
+   "file": "assets/dog-1.png",
+   "size": [
+    100,
+    70
+   ],
+   "prompt": "The dog runs, legs under the body. Only this one thing, transparent background, nothing else.",
+   "ref": "p-dog",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-goose",
+   "file": "assets/p-goose.png",
+   "size": [
+    84,
+    100
+   ],
+   "prompt": "A white wooden goose with an orange ribbon round the neck, orange beak and feet, from the side, looks to the right. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-pole",
+   "file": "assets/p-pole.png",
+   "size": [
+    30,
+    160
+   ],
+   "prompt": "A tall thin blue pole with a cream knob on top. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "rope",
+   "file": "assets/rope.png",
+   "size": [
+    100,
+    8
+   ],
+   "prompt": "A straight piece of cream cord, fills the width. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-cloth-0",
+   "file": "assets/p-cloth-0.png",
+   "size": [
+    58,
+    74
+   ],
+   "prompt": "A blue striped towel that hangs from two wooden pegs. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-cloth-1",
+   "file": "assets/p-cloth-1.png",
+   "size": [
+    58,
+    74
+   ],
+   "prompt": "A light blue shirt that hangs from two wooden pegs. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sail-jump",
+   "file": "assets/sail-jump.png",
+   "size": [
+    120,
+    34
+   ],
+   "prompt": "A long orange wooden board with cream slanting stripes, lies level: has to be jumped. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sail-slide",
+   "file": "assets/sail-slide.png",
+   "size": [
+    120,
+    40
+   ],
+   "prompt": "The same board in blue, a little thicker. Only this one thing, transparent background, nothing else.",
+   "ref": "sail-jump",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "crate",
+   "file": "assets/crate.png",
+   "size": [
+    100,
+    110
+   ],
+   "prompt": "A little milk stand: pale box with three bottles, red roof. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "tea",
+   "file": "assets/tea.png",
+   "size": [
+    130,
+    140
+   ],
+   "prompt": "A small tea stall, green and cream striped roof, a cream tea pot on a green counter. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "flower",
+   "file": "assets/flower.png",
+   "size": [
+    120,
+    90
+   ],
+   "prompt": "A round flower bed with seven wooden flowers, pink, white and yellow. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "school",
+   "file": "assets/school.png",
+   "size": [
+    150,
+    160
+   ],
+   "prompt": "A little school: cream house, red roof, small tower with a yellow bell, green door, two bottles beside it. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "kennel",
+   "file": "assets/kennel.png",
+   "size": [
+    110,
+    110
+   ],
+   "prompt": "A dog kennel with an orange roof and a round dark entrance, empty. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "mill-jump",
+   "file": "assets/mill-jump.png",
+   "size": [
+    150,
+    200
+   ],
+   "prompt": "A cream windmill with a grey blue cap. One of its three sails hangs straight down and is orange, the other two are pale. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "mill-slide",
+   "file": "assets/mill-slide.png",
+   "size": [
+    150,
+    200
+   ],
+   "prompt": "The same windmill: one sail points straight up and is blue, the other two are pale. Only this one thing, transparent background, nothing else.",
+   "ref": "mill-jump",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "bakery",
+   "file": "assets/bakery.png",
+   "size": [
+    150,
+    160
+   ],
+   "prompt": "A bakery with an open window full of bread, warm light, red and cream awning, red roof, smoke rings from the chimney. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "bakery-shut",
+   "file": "assets/bakery-shut.png",
+   "size": [
+    150,
+    160
+   ],
+   "prompt": "The same bakery, shutter closed, colours a little greyer, no smoke, no light. Only this one thing, transparent background, nothing else.",
+   "ref": "bakery",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "spring",
+   "file": "assets/spring.png",
+   "size": [
+    120,
+    60
+   ],
+   "prompt": "A round violet lid in the road, seen at an angle, with a cream zigzag spring and an arrow up. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "clock",
+   "file": "assets/clock.png",
+   "size": [
+    100,
+    200
+   ],
+   "prompt": "A narrow wooden clock tower, green pointed roof, yellow clock face without digits. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "barn",
+   "file": "assets/barn.png",
+   "size": [
+    180,
+    140
+   ],
+   "prompt": "A broad yellow barn with a red roof, three sheaves of straw in the gate. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "home-0",
+   "file": "assets/home-0.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "A small cream house with a brown roof, blue door. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "home-1",
+   "file": "assets/home-1.png",
+   "size": [
+    140,
+    150
+   ],
+   "prompt": "A narrow apricot house with a grey blue roof. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "home-per",
+   "file": "assets/home-per.png",
+   "size": [
+    150,
+    160
+   ],
+   "prompt": "A pink house with a violet roof. Aunt Per, an old woman with a grey bun, looks out of a big window with flowers. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "tree",
+   "file": "assets/tree.png",
+   "size": [
+    130,
+    170
+   ],
+   "prompt": "A round apple tree with red apples. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "bush",
+   "file": "assets/bush.png",
+   "size": [
+    70,
+    50
+   ],
+   "prompt": "A small round green bush. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "daisy",
+   "file": "assets/daisy.png",
+   "size": [
+    30,
+    44
+   ],
+   "prompt": "One wooden daisy on a thin stalk. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "per",
+   "file": "assets/per.png",
+   "size": [
+    150,
+    160
+   ],
+   "prompt": "Aunt Per as a turned peg doll: grey bun, round glasses, violet dress, cream apron. From the front, down to the waist. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sun",
+   "file": "assets/sun.png",
+   "size": [
+    130,
+    260
+   ],
+   "prompt": "A yellow wooden sun with short orange rays and a small smile, on a long stick. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "cloud",
+   "file": "assets/cloud.png",
+   "size": [
+    180,
+    80
+   ],
+   "prompt": "A white wooden cloud. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "mini",
+   "file": "assets/mini.png",
+   "size": [
+    190,
+    120
+   ],
+   "prompt": "A tiny empty round village board, green middle, cream road, seen at an angle. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "shade",
+   "file": "assets/shade.png",
+   "size": [
+    130,
+    50
+   ],
+   "prompt": "A soft brown oval shadow on the ground, very soft edge. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "seam",
+   "file": "assets/seam.png",
+   "size": [
+    100,
+    6
+   ],
+   "prompt": "A thin light brown line, half transparent, fills the width. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "bottle",
+   "file": "assets/bottle.png",
+   "size": [
+    30,
+    50
+   ],
+   "prompt": "A milk bottle with a red cap. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "bead",
+   "file": "assets/bead.png",
+   "size": [
+    22,
+    22
+   ],
+   "prompt": "A round corn yellow wooden bead. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "bead-red",
+   "file": "assets/bead-red.png",
+   "size": [
+    22,
+    22
+   ],
+   "prompt": "The same bead in orange. Only this one thing, transparent background, nothing else.",
+   "ref": "bead",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "button",
+   "file": "assets/button.png",
+   "size": [
+    54,
+    54
+   ],
+   "prompt": "A red wooden coat button with four holes. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "button-off",
+   "file": "assets/button-off.png",
+   "size": [
+    54,
+    54
+   ],
+   "prompt": "Only the pale round outline where that button was. Only this one thing, transparent background, nothing else.",
+   "ref": "button",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "peg",
+   "file": "assets/peg.png",
+   "size": [
+    84,
+    50
+   ],
+   "prompt": "A white oval ring lying on the road with a small brown hole in the middle: here something can be put. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "peg-on",
+   "file": "assets/peg-on.png",
+   "size": [
+    104,
+    64
+   ],
+   "prompt": "The same ring, larger, filled with yellow light: chosen. Only this one thing, transparent background, nothing else.",
+   "ref": "peg",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "shoe",
+   "file": "assets/shoe.png",
+   "size": [
+    54,
+    40
+   ],
+   "prompt": "A dark little shoe, lies crooked. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "cap",
+   "file": "assets/cap.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A round pale brown spot: no cap won yet. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "cap-done",
+   "file": "assets/cap-done.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A milk bottle cap with a toothed edge, cream white, small ring in the middle. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "cap-silver",
+   "file": "assets/cap-silver.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same cap in silver. Only this one thing, transparent background, nothing else.",
+   "ref": "cap-done",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "cap-gold",
+   "file": "assets/cap-gold.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same cap in gold. Only this one thing, transparent background, nothing else.",
+   "ref": "cap-done",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "i-lap",
+   "file": "assets/i-lap.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A dark brown arrow that runs round in an ellipse. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-jump",
+   "file": "assets/i-jump.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A cream arrow that leaps in an arc over a small block. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-slide",
+   "file": "assets/i-slide.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A cream straight arrow that passes under a small bar. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-pause",
+   "file": "assets/i-pause.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "Two dark brown upright bars. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A dark brown angle that points left. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-next",
+   "file": "assets/i-next.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A dark brown angle that points right. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-help",
+   "file": "assets/i-help.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A dark brown question mark. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-hand",
+   "file": "assets/i-hand.png",
+   "size": [
+    70,
+    80
+   ],
+   "prompt": "A pale wooden hand, one finger up, dark edge: shows where to put the finger. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-mark",
+   "file": "assets/i-mark.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A blue square stamp with a cream ring and a small triangle. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-book",
+   "file": "assets/i-book.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A green album with an oval ring on the cover. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-shop",
+   "file": "assets/i-shop.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "An orange shopping basket with a handle. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "w-shoes",
+   "file": "assets/w-shoes.png",
+   "size": [
+    90,
+    80
+   ],
+   "prompt": "A pair of soft light brown shoes. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "w-spikes",
+   "file": "assets/w-spikes.png",
+   "size": [
+    90,
+    80
+   ],
+   "prompt": "A pair of grey blue shoes with small nails under the sole. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "w-boots",
+   "file": "assets/w-boots.png",
+   "size": [
+    90,
+    80
+   ],
+   "prompt": "A pair of old high brown boots. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "w-button4",
+   "file": "assets/w-button4.png",
+   "size": [
+    90,
+    80
+   ],
+   "prompt": "One large red coat button. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "w-button5",
+   "file": "assets/w-button5.png",
+   "size": [
+    90,
+    80
+   ],
+   "prompt": "One large yellow coat button. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "w-drawer4",
+   "file": "assets/w-drawer4.png",
+   "size": [
+    90,
+    80
+   ],
+   "prompt": "A small chest with two drawers, the lower one yellow. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "w-drawer5",
+   "file": "assets/w-drawer5.png",
+   "size": [
+    90,
+    80
+   ],
+   "prompt": "A small chest with three drawers, the lowest one yellow. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "w-pads",
+   "file": "assets/w-pads.png",
+   "size": [
+    90,
+    80
+   ],
+   "prompt": "Two green knee pads with a yellow middle. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-main",
+   "file": "assets/plate-main.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "An empty wide button of painted wood: brick red, rounded, soft light on the upper edge, darker lower edge. Stretches: corners 30 px. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-quiet",
+   "file": "assets/plate-quiet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in pale unpainted wood. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-gold",
+   "file": "assets/plate-gold.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in corn yellow. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-round",
+   "file": "assets/plate-round.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in pale wood. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-jump",
+   "file": "assets/plate-jump.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in orange. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-slide",
+   "file": "assets/plate-slide.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in blue. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-card",
+   "file": "assets/plate-card.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat pale wooden card, thin. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-on",
+   "file": "assets/plate-on.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same card in yellow: chosen. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-soft",
+   "file": "assets/plate-soft.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same card almost white. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-say",
+   "file": "assets/plate-say.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A cream wooden label with round ends, for one line of words. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-tag",
+   "file": "assets/plate-tag.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat dark brown label with a thin yellow line, for light letters. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-sheet",
+   "file": "assets/plate-sheet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A big pale wooden board with a thin carved line inside the edge. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  }
+ ]
+}
