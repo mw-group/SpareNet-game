@@ -1,0 +1,2784 @@
+{
+ "game": "left-on-the-tram",
+ "style": "Hand drawing on brown kraft paper: a lively dark ink line (#2d2f38) of changing width, thin slate and blue-grey wash (#66788a, #a3b2b8), white chalk for the lights (#fdf8ec), a little pen hatching on the right side. Sand and brown paper colours otherwise. The umbrella is the only red thing (#d8392b) in the whole game, the rubber boots the only yellow. Curious and kind, never sad. No letters, no logo, no border. Original design.",
+ "items": [
+  {
+   "name": "title",
+   "file": "assets/title.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "The inside of an old tram, seen from across the aisle, upright: a long wooden seat, above it a big window with rain running down and a grey town with lit windows, round hanging straps. The seat is empty.",
+   "transparent": false
+  },
+  {
+   "name": "page",
+   "file": "assets/page.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "An open diary page, cream paper with faint ruled lines on brown card, empty.",
+   "transparent": false
+  },
+  {
+   "name": "porch",
+   "file": "assets/porch.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A dark blue-grey front door with a brass handle on the right, a round lit window, two stone steps, pale brick wall, upright, straight from the front.",
+   "transparent": false
+  },
+  {
+   "name": "home",
+   "file": "assets/home.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "The same door wide open: warm light, behind it the sea under a yellow evening sky. Nobody there.",
+   "transparent": false,
+   "ref": "porch",
+   "refUse": "same"
+  },
+  {
+   "name": "grown",
+   "file": "assets/grown.png",
+   "size": [
+    660,
+    840
+   ],
+   "prompt": "A grown man with tousled dark hair, long dark coat, a small satchel and large mustard yellow rubber boots, standing, smiling a little, seen from the front. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "boots3-0",
+   "refUse": "same"
+  },
+  {
+   "name": "town-lane",
+   "file": "assets/town-lane.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A map of one tiny street corner seen from above at a slant: brown paper, one pale street with a side street. No houses on the street ends, no people.",
+   "transparent": false,
+   "ref": "town-0",
+   "refUse": "part"
+  },
+  {
+   "name": "sky-s",
+   "file": "assets/sky-s.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A small sun. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sky-c",
+   "file": "assets/sky-c.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A small white cloud. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sky-r",
+   "file": "assets/sky-r.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A small dark cloud with three lines of rain. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tram",
+   "file": "assets/tram.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A small tram car from the side. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hook",
+   "file": "assets/hook.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A white coat hook. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bell",
+   "file": "assets/bell.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A small brass hand bell. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cord",
+   "file": "assets/cord.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A loop of white and grey cord. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wax",
+   "file": "assets/wax.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A piece of grey waxed cloth with drops running off. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "spool",
+   "file": "assets/spool.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A wooden spool with white thread. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "stamp",
+   "file": "assets/stamp.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A round slate postmark showing only the hands of a clock. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "heart",
+   "file": "assets/heart.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A white heart with a dark outline. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "back",
+   "file": "assets/back.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "An arrow bent back anticlockwise. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "wait",
+   "file": "assets/wait.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Two arrow heads to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "left",
+   "file": "assets/left.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "An arrow head to the left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bars",
+   "file": "assets/bars.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "Two upright bars: pause. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A small padlock. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A slate tick. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/finger.png",
+   "size": [
+    180,
+    220
+   ],
+   "prompt": "A white pointing hand, finger up. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ring",
+   "file": "assets/ring.png",
+   "size": [
+    300,
+    148
+   ],
+   "prompt": "A flat chalk ring lying on the ground. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mark",
+   "file": "assets/mark.png",
+   "size": [
+    340,
+    180
+   ],
+   "prompt": "A flat dashed ring lying on the ground, faint white inside. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "dash",
+   "file": "assets/dash.png",
+   "size": [
+    60,
+    24
+   ],
+   "prompt": "One short white chalk dash with a dark edge. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "drop",
+   "file": "assets/drop.png",
+   "size": [
+    32,
+    120
+   ],
+   "prompt": "One thin slanting line of rain. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "splash",
+   "file": "assets/splash.png",
+   "size": [
+    80,
+    36
+   ],
+   "prompt": "A tiny flat ring where a drop has hit the ground. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "town-0",
+   "file": "assets/town-0.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A map of a tram depot, seen from above at a slant, brown paper: pale winding streets, small houses and trees in between, clear round places where stops will be put, calm upper and lower edge. No people, no writing.",
+   "transparent": false
+  },
+  {
+   "name": "town-1",
+   "file": "assets/town-1.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A map of a street of dyers, seen from above at a slant, brown paper: pale winding streets, small houses and trees in between, clear round places where stops will be put, calm upper and lower edge. No people, no writing.",
+   "transparent": false,
+   "ref": "town-0",
+   "refUse": "part"
+  },
+  {
+   "name": "town-2",
+   "file": "assets/town-2.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A map of the back of a school, seen from above at a slant, brown paper: pale winding streets, small houses and trees in between, clear round places where stops will be put, calm upper and lower edge. No people, no writing.",
+   "transparent": false,
+   "ref": "town-0",
+   "refUse": "part"
+  },
+  {
+   "name": "town-3",
+   "file": "assets/town-3.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A map of a market, seen from above at a slant, brown paper: pale winding streets, small houses and trees in between, clear round places where stops will be put, calm upper and lower edge. No people, no writing.",
+   "transparent": false,
+   "ref": "town-0",
+   "refUse": "part"
+  },
+  {
+   "name": "town-4",
+   "file": "assets/town-4.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A map of a hospital, seen from above at a slant, brown paper: pale winding streets, small houses and trees in between, clear round places where stops will be put, calm upper and lower edge. No people, no writing.",
+   "transparent": false,
+   "ref": "town-0",
+   "refUse": "part"
+  },
+  {
+   "name": "town-5",
+   "file": "assets/town-5.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A map of a river landing, a river across the middle, seen from above at a slant, brown paper: pale winding streets, small houses and trees in between, clear round places where stops will be put, calm upper and lower edge. No people, no writing.",
+   "transparent": false,
+   "ref": "town-0",
+   "refUse": "part"
+  },
+  {
+   "name": "town-6",
+   "file": "assets/town-6.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A map of a second-hand book market, seen from above at a slant, brown paper: pale winding streets, small houses and trees in between, clear round places where stops will be put, calm upper and lower edge. No people, no writing.",
+   "transparent": false,
+   "ref": "town-0",
+   "refUse": "part"
+  },
+  {
+   "name": "town-7",
+   "file": "assets/town-7.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A map of an alley of music teachers, seen from above at a slant, brown paper: pale winding streets, small houses and trees in between, clear round places where stops will be put, calm upper and lower edge. No people, no writing.",
+   "transparent": false,
+   "ref": "town-0",
+   "refUse": "part"
+  },
+  {
+   "name": "town-8",
+   "file": "assets/town-8.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A map of a photographer's quarter, seen from above at a slant, brown paper: pale winding streets, small houses and trees in between, clear round places where stops will be put, calm upper and lower edge. No people, no writing.",
+   "transparent": false,
+   "ref": "town-0",
+   "refUse": "part"
+  },
+  {
+   "name": "town-9",
+   "file": "assets/town-9.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A map of the far side of a bridge, seen from above at a slant, brown paper: pale winding streets, small houses and trees in between, clear round places where stops will be put, calm upper and lower edge. No people, no writing.",
+   "transparent": false,
+   "ref": "town-0",
+   "refUse": "part"
+  },
+  {
+   "name": "town-10",
+   "file": "assets/town-10.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A map of a hill with orchards, seen from above at a slant, brown paper: pale winding streets, small houses and trees in between, clear round places where stops will be put, calm upper and lower edge. No people, no writing.",
+   "transparent": false,
+   "ref": "town-0",
+   "refUse": "part"
+  },
+  {
+   "name": "town-11",
+   "file": "assets/town-11.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "A map of the seaside, sea along the lower edge, seen from above at a slant, brown paper: pale winding streets, small houses and trees in between, clear round places where stops will be put, calm upper and lower edge. No people, no writing.",
+   "transparent": false,
+   "ref": "town-0",
+   "refUse": "part"
+  },
+  {
+   "name": "at-shelter",
+   "file": "assets/at-shelter.png",
+   "size": [
+    344,
+    344
+   ],
+   "prompt": "A stop in a small town seen from above at a slant: a tram shelter with a slate roof and a bench, on an oval patch of pale dry ground with free space in front for people. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "at-shop",
+   "file": "assets/at-shop.png",
+   "size": [
+    344,
+    344
+   ],
+   "prompt": "A stop in a small town seen from above at a slant: a small shop with a striped awning, on an oval patch of pale dry ground with free space in front for people. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "at-hall",
+   "file": "assets/at-hall.png",
+   "size": [
+    344,
+    344
+   ],
+   "prompt": "A stop in a small town seen from above at a slant: a public hall with an arcade of round arches and a clock, on an oval patch of pale dry ground with free space in front for people. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "at-arcade",
+   "file": "assets/at-arcade.png",
+   "size": [
+    344,
+    344
+   ],
+   "prompt": "A stop in a small town seen from above at a slant: a covered arcade on square pillars, on an oval patch of pale dry ground with free space in front for people. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "at-glass",
+   "file": "assets/at-glass.png",
+   "size": [
+    344,
+    344
+   ],
+   "prompt": "A stop in a small town seen from above at a slant: a greenhouse of glass, on an oval patch of pale dry ground with free space in front for people. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "at-lodge",
+   "file": "assets/at-lodge.png",
+   "size": [
+    344,
+    344
+   ],
+   "prompt": "A stop in a small town seen from above at a slant: a small lodge with a tiled roof and a chimney, on an oval patch of pale dry ground with free space in front for people. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "at-bench",
+   "file": "assets/at-bench.png",
+   "size": [
+    344,
+    344
+   ],
+   "prompt": "A stop in a small town seen from above at a slant: a bench under a tree, on an oval patch of dark open ground with free space in front for people. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "at-well",
+   "file": "assets/at-well.png",
+   "size": [
+    344,
+    344
+   ],
+   "prompt": "A stop in a small town seen from above at a slant: a stone well, on an oval patch of dark open ground with free space in front for people. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "at-fountain",
+   "file": "assets/at-fountain.png",
+   "size": [
+    344,
+    344
+   ],
+   "prompt": "A stop in a small town seen from above at a slant: a round fountain, on an oval patch of dark open ground with free space in front for people. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "at-stand",
+   "file": "assets/at-stand.png",
+   "size": [
+    344,
+    344
+   ],
+   "prompt": "A stop in a small town seen from above at a slant: an open market table with jars, on an oval patch of dark open ground with free space in front for people. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "at-steps",
+   "file": "assets/at-steps.png",
+   "size": [
+    344,
+    344
+   ],
+   "prompt": "A stop in a small town seen from above at a slant: wide stone steps with railings, on an oval patch of dark open ground with free space in front for people. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "at-lamp",
+   "file": "assets/at-lamp.png",
+   "size": [
+    344,
+    344
+   ],
+   "prompt": "A stop in a small town seen from above at a slant: a street lamp beside a crate, on an oval patch of dark open ground with free space in front for people. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "at-phone",
+   "file": "assets/at-phone.png",
+   "size": [
+    344,
+    344
+   ],
+   "prompt": "A stop in a small town seen from above at a slant: a telephone box beside a tree, on an oval patch of dark open ground with free space in front for people. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "at-swing",
+   "file": "assets/at-swing.png",
+   "size": [
+    344,
+    344
+   ],
+   "prompt": "A stop in a small town seen from above at a slant: two swings on a frame, on an oval patch of dark open ground with free space in front for people. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "at-bridge",
+   "file": "assets/at-bridge.png",
+   "size": [
+    344,
+    344
+   ],
+   "prompt": "A stop in a small town seen from above at a slant: a small arched bridge, on an oval patch of dark open ground with free space in front for people. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "at-boat",
+   "file": "assets/at-boat.png",
+   "size": [
+    344,
+    344
+   ],
+   "prompt": "A stop in a small town seen from above at a slant: a small sailing boat drawn up, on an oval patch of dark open ground with free space in front for people. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "at-fence",
+   "file": "assets/at-fence.png",
+   "size": [
+    344,
+    344
+   ],
+   "prompt": "A stop in a small town seen from above at a slant: a white picket fence with a tree behind, on an oval patch of dark open ground with free space in front for people. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "at-field",
+   "file": "assets/at-field.png",
+   "size": [
+    344,
+    344
+   ],
+   "prompt": "A stop in a small town seen from above at a slant: three small trees in a row, on an oval patch of dark open ground with free space in front for people. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "at-door",
+   "file": "assets/at-door.png",
+   "size": [
+    344,
+    344
+   ],
+   "prompt": "A stop in a small town seen from above at a slant: a white house with a slate roof, a dark arched front door with a lit round window, on an oval patch of dark open ground with free space in front for people. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "at-door-dry",
+   "file": "assets/at-door-dry.png",
+   "size": [
+    344,
+    344
+   ],
+   "prompt": "A stop in a small town seen from above at a slant: the same house, with a small striped awning over the door, on an oval patch of pale dry ground with free space in front for people. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "at-door",
+   "refUse": "same"
+  },
+  {
+   "name": "paper-0",
+   "file": "assets/paper-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a newspaper man with a cap, slate jacket, a bundle of papers under the arm. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "paper-1",
+   "file": "assets/paper-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "paper-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-paper",
+   "file": "assets/big-paper.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "paper-0",
+   "refUse": "same"
+  },
+  {
+   "name": "apprentice-0",
+   "file": "assets/apprentice-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a young apprentice with tousled hair, a wooden tool box. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "apprentice-1",
+   "file": "assets/apprentice-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "apprentice-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-apprentice",
+   "file": "assets/big-apprentice.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "apprentice-0",
+   "refUse": "same"
+  },
+  {
+   "name": "dyer-0",
+   "file": "assets/dyer-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a dyer with her hair in a bun, white dress and apron, a dark cloth over the arm. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "dyer-1",
+   "file": "assets/dyer-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "dyer-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-dyer",
+   "file": "assets/big-dyer.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "dyer-0",
+   "refUse": "same"
+  },
+  {
+   "name": "granny-0",
+   "file": "assets/granny-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a small bent old lady with a white bun and a walking stick. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "granny-1",
+   "file": "assets/granny-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "granny-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-granny",
+   "file": "assets/big-granny.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "granny-0",
+   "refUse": "same"
+  },
+  {
+   "name": "shade-0",
+   "file": "assets/shade-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a young woman with a wide white sun hat, long hair, white dress, a paper fan. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "shade-1",
+   "file": "assets/shade-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "shade-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-shade",
+   "file": "assets/big-shade.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "shade-0",
+   "refUse": "same"
+  },
+  {
+   "name": "boots-0",
+   "file": "assets/boots-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a small child with tousled dark hair and bright mustard yellow rubber boots, a little satchel. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "boots-1",
+   "file": "assets/boots-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "boots-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-boots",
+   "file": "assets/big-boots.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "boots-0",
+   "refUse": "same"
+  },
+  {
+   "name": "boots2-0",
+   "file": "assets/boots2-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: the same child as a lanky teenager, slate jacket, the same yellow rubber boots. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "boots-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "boots2-1",
+   "file": "assets/boots2-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "boots2-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-boots2",
+   "file": "assets/big-boots2.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "boots2-0",
+   "refUse": "same"
+  },
+  {
+   "name": "boots3-0",
+   "file": "assets/boots3-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: the same child as a grown man in a long dark coat, large yellow rubber boots. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "boots-0",
+   "refUse": "cast"
+  },
+  {
+   "name": "boots3-1",
+   "file": "assets/boots3-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "boots3-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-boots3",
+   "file": "assets/big-boots3.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "boots3-0",
+   "refUse": "same"
+  },
+  {
+   "name": "father-0",
+   "file": "assets/father-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a father in a long dark coat with glasses, carrying a small school bag. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "father-1",
+   "file": "assets/father-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "father-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-father",
+   "file": "assets/big-father.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "father-0",
+   "refUse": "same"
+  },
+  {
+   "name": "teacher-0",
+   "file": "assets/teacher-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a teacher with glasses and bobbed hair, a pile of books. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "teacher-1",
+   "file": "assets/teacher-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "teacher-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-teacher",
+   "file": "assets/big-teacher.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "teacher-0",
+   "refUse": "same"
+  },
+  {
+   "name": "fish-0",
+   "file": "assets/fish-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a fishmonger with a headband and an apron, a crate with one fish. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "fish-1",
+   "file": "assets/fish-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "fish-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-fish",
+   "file": "assets/big-fish.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "fish-0",
+   "refUse": "same"
+  },
+  {
+   "name": "greens-0",
+   "file": "assets/greens-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: an old man with a flat cap and a grey beard, a basket of greens. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "greens-1",
+   "file": "assets/greens-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "greens-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-greens",
+   "file": "assets/big-greens.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "greens-0",
+   "refUse": "same"
+  },
+  {
+   "name": "pills-0",
+   "file": "assets/pills-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a woman in a long coat with a white paper bag from the dispensary. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "pills-1",
+   "file": "assets/pills-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "pills-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-pills",
+   "file": "assets/big-pills.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "pills-0",
+   "refUse": "same"
+  },
+  {
+   "name": "patient-0",
+   "file": "assets/patient-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a thin old patient in striped pyjamas. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "patient-1",
+   "file": "assets/patient-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "patient-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-patient",
+   "file": "assets/big-patient.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "patient-0",
+   "refUse": "same"
+  },
+  {
+   "name": "nurse-0",
+   "file": "assets/nurse-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a nurse with a white cap. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "nurse-1",
+   "file": "assets/nurse-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "nurse-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-nurse",
+   "file": "assets/big-nurse.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "nurse-0",
+   "refUse": "same"
+  },
+  {
+   "name": "porter-0",
+   "file": "assets/porter-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a bearded porter with a cap and a ring of keys. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "porter-1",
+   "file": "assets/porter-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "porter-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-porter",
+   "file": "assets/big-porter.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "porter-0",
+   "refUse": "same"
+  },
+  {
+   "name": "boatman-0",
+   "file": "assets/boatman-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a boatman in a striped shirt with a long oar. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "boatman-1",
+   "file": "assets/boatman-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "boatman-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-boatman",
+   "file": "assets/big-boatman.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "boatman-0",
+   "refUse": "same"
+  },
+  {
+   "name": "angler-0",
+   "file": "assets/angler-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: an angler with a wide hat and a fishing rod. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "angler-1",
+   "file": "assets/angler-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "angler-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-angler",
+   "file": "assets/big-angler.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "angler-0",
+   "refUse": "same"
+  },
+  {
+   "name": "lastone-0",
+   "file": "assets/lastone-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a man in a long dark coat with a small case, in a hurry. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lastone-1",
+   "file": "assets/lastone-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "lastone-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-lastone",
+   "file": "assets/big-lastone.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "lastone-0",
+   "refUse": "same"
+  },
+  {
+   "name": "ropes-0",
+   "file": "assets/ropes-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a bent old man with a coil of rope. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ropes-1",
+   "file": "assets/ropes-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "ropes-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-ropes",
+   "file": "assets/big-ropes.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "ropes-0",
+   "refUse": "same"
+  },
+  {
+   "name": "books-0",
+   "file": "assets/books-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a woman with glasses and long dark hair, arms full of books. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "books-1",
+   "file": "assets/books-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "books-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-books",
+   "file": "assets/big-books.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "books-0",
+   "refUse": "same"
+  },
+  {
+   "name": "reader-0",
+   "file": "assets/reader-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: an old gentleman with a flat cap, glasses and an open book. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "reader-1",
+   "file": "assets/reader-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "reader-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-reader",
+   "file": "assets/big-reader.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "reader-0",
+   "refUse": "same"
+  },
+  {
+   "name": "cobbler-0",
+   "file": "assets/cobbler-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a bald cobbler with a grey beard and an apron, one boot in his hand. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cobbler-1",
+   "file": "assets/cobbler-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "cobbler-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-cobbler",
+   "file": "assets/big-cobbler.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "cobbler-0",
+   "refUse": "same"
+  },
+  {
+   "name": "stall-0",
+   "file": "assets/stall-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: an elderly stallkeeper with a wide hat and a basket. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "stall-1",
+   "file": "assets/stall-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "stall-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-stall",
+   "file": "assets/big-stall.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "stall-0",
+   "refUse": "same"
+  },
+  {
+   "name": "case-0",
+   "file": "assets/case-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a musician with a beret and a very large instrument case on the back. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "case-1",
+   "file": "assets/case-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "case-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-case",
+   "file": "assets/big-case.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "case-0",
+   "refUse": "same"
+  },
+  {
+   "name": "singer-0",
+   "file": "assets/singer-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a young singer with long dark hair, a sheet of paper in the hand. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "singer-1",
+   "file": "assets/singer-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "singer-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-singer",
+   "file": "assets/big-singer.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "singer-0",
+   "refUse": "same"
+  },
+  {
+   "name": "meals-0",
+   "file": "assets/meals-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a delivery boy with a cap and a white food box. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "meals-1",
+   "file": "assets/meals-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "meals-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-meals",
+   "file": "assets/big-meals.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "meals-0",
+   "refUse": "same"
+  },
+  {
+   "name": "bowls-0",
+   "file": "assets/bowls-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a kitchen hand with a headband, a tall stack of bowls. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bowls-1",
+   "file": "assets/bowls-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "bowls-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-bowls",
+   "file": "assets/big-bowls.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "bowls-0",
+   "refUse": "same"
+  },
+  {
+   "name": "dozer-0",
+   "file": "assets/dozer-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a stooped old man with a flat cap, eyes nearly closed. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "dozer-1",
+   "file": "assets/dozer-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "dozer-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-dozer",
+   "file": "assets/big-dozer.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "dozer-0",
+   "refUse": "same"
+  },
+  {
+   "name": "photo-0",
+   "file": "assets/photo-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: an old photographer with a beret and a camera. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "photo-1",
+   "file": "assets/photo-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "photo-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-photo",
+   "file": "assets/big-photo.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "photo-0",
+   "refUse": "same"
+  },
+  {
+   "name": "couple-0",
+   "file": "assets/couple-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a small old couple walking arm in arm. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "couple-1",
+   "file": "assets/couple-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "couple-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-couple",
+   "file": "assets/big-couple.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "couple-0",
+   "refUse": "same"
+  },
+  {
+   "name": "groom-0",
+   "file": "assets/groom-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a young man in a long dark wedding coat with a white flower. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "groom-1",
+   "file": "assets/groom-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "groom-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-groom",
+   "file": "assets/big-groom.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "groom-0",
+   "refUse": "same"
+  },
+  {
+   "name": "powder-0",
+   "file": "assets/powder-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a lady in white with bobbed hair, looking into a hand mirror. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "powder-1",
+   "file": "assets/powder-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "powder-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-powder",
+   "file": "assets/big-powder.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "powder-0",
+   "refUse": "same"
+  },
+  {
+   "name": "flowers-0",
+   "file": "assets/flowers-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a courier with an apron and an armful of white flowers. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "flowers-1",
+   "file": "assets/flowers-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "flowers-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-flowers",
+   "file": "assets/big-flowers.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "flowers-0",
+   "refUse": "same"
+  },
+  {
+   "name": "cat-0",
+   "file": "assets/cat-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a woman holding a poster with the shape of a cat. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cat-1",
+   "file": "assets/cat-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "cat-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-cat",
+   "file": "assets/big-cat.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "cat-0",
+   "refUse": "same"
+  },
+  {
+   "name": "uncle-0",
+   "file": "assets/uncle-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: an old man with a flat cap and a cane. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "uncle-1",
+   "file": "assets/uncle-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "uncle-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-uncle",
+   "file": "assets/big-uncle.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "uncle-0",
+   "refUse": "same"
+  },
+  {
+   "name": "ices-0",
+   "file": "assets/ices-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: an ice seller with a white hat, striped shirt and a cold box. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ices-1",
+   "file": "assets/ices-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "ices-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-ices",
+   "file": "assets/big-ices.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "ices-0",
+   "refUse": "same"
+  },
+  {
+   "name": "runner-0",
+   "file": "assets/runner-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a runner in a striped shirt. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "runner-1",
+   "file": "assets/runner-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "runner-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-runner",
+   "file": "assets/big-runner.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "runner-0",
+   "refUse": "same"
+  },
+  {
+   "name": "hurry-0",
+   "file": "assets/hurry-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a woman with a bun, a long coat and a case, hurrying. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hurry-1",
+   "file": "assets/hurry-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "hurry-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-hurry",
+   "file": "assets/big-hurry.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "hurry-0",
+   "refUse": "same"
+  },
+  {
+   "name": "mover-0",
+   "file": "assets/mover-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a mover with a headband and a big wooden crate. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "mover-1",
+   "file": "assets/mover-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "mover-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-mover",
+   "file": "assets/big-mover.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "mover-0",
+   "refUse": "same"
+  },
+  {
+   "name": "fruit-0",
+   "file": "assets/fruit-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a fruit picker with a headband and a basket of fruit. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "fruit-1",
+   "file": "assets/fruit-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "fruit-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-fruit",
+   "file": "assets/big-fruit.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "fruit-0",
+   "refUse": "same"
+  },
+  {
+   "name": "straw-0",
+   "file": "assets/straw-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a woman with a straw hat and long brown hair. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "straw-1",
+   "file": "assets/straw-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "straw-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-straw",
+   "file": "assets/big-straw.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "straw-0",
+   "refUse": "same"
+  },
+  {
+   "name": "barrow-0",
+   "file": "assets/barrow-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a bent old man with a small wheelbarrow. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "barrow-1",
+   "file": "assets/barrow-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "barrow-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-barrow",
+   "file": "assets/big-barrow.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "barrow-0",
+   "refUse": "same"
+  },
+  {
+   "name": "sketch-0",
+   "file": "assets/sketch-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a painter with a beret and a sketching easel. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sketch-1",
+   "file": "assets/sketch-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "sketch-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-sketch",
+   "file": "assets/big-sketch.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "sketch-0",
+   "refUse": "same"
+  },
+  {
+   "name": "fair-0",
+   "file": "assets/fair-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a man with a hen in a basket. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "fair-1",
+   "file": "assets/fair-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "fair-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-fair",
+   "file": "assets/big-fair.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "fair-0",
+   "refUse": "same"
+  },
+  {
+   "name": "camera-0",
+   "file": "assets/camera-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a woman with a cap and a film camera. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "camera-1",
+   "file": "assets/camera-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "camera-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-camera",
+   "file": "assets/big-camera.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "camera-0",
+   "refUse": "same"
+  },
+  {
+   "name": "shells-0",
+   "file": "assets/shells-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a girl with a straw hat and a little basket of shells. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "shells-1",
+   "file": "assets/shells-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "shells-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-shells",
+   "file": "assets/big-shells.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "shells-0",
+   "refUse": "same"
+  },
+  {
+   "name": "post-0",
+   "file": "assets/post-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a postwoman with a cap and a bag of letters. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "post-1",
+   "file": "assets/post-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "post-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-post",
+   "file": "assets/big-post.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "post-0",
+   "refUse": "same"
+  },
+  {
+   "name": "beacon-0",
+   "file": "assets/beacon-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a bald old man with a grey beard and a cane. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "beacon-1",
+   "file": "assets/beacon-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "beacon-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-beacon",
+   "file": "assets/big-beacon.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "beacon-0",
+   "refUse": "same"
+  },
+  {
+   "name": "ferry-0",
+   "file": "assets/ferry-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a young man in white with a case, running. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ferry-1",
+   "file": "assets/ferry-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "ferry-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-ferry",
+   "file": "assets/big-ferry.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "ferry-0",
+   "refUse": "same"
+  },
+  {
+   "name": "strings-0",
+   "file": "assets/strings-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: a seller with a wide hat, strings of shells hanging from her hand. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "strings-1",
+   "file": "assets/strings-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "strings-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-strings",
+   "file": "assets/big-strings.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "strings-0",
+   "refUse": "same"
+  },
+  {
+   "name": "parasol-0",
+   "file": "assets/parasol-0.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "Full figure, standing, from the front: an elderly lady in white with a fan. Large round head, small body, friendly. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "parasol-1",
+   "file": "assets/parasol-1.png",
+   "size": [
+    208,
+    256
+   ],
+   "prompt": "The same figure, walking, one leg forward. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "parasol-0",
+   "refUse": "same"
+  },
+  {
+   "name": "big-parasol",
+   "file": "assets/big-parasol.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Head and shoulders of the same person on a round sand-coloured disc. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "parasol-0",
+   "refUse": "same"
+  },
+  {
+   "name": "umb",
+   "file": "assets/umb.png",
+   "size": [
+    120,
+    256
+   ],
+   "prompt": "A closed bright red umbrella standing on its tip, long wooden crook handle, two small round eyes. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "open",
+   "file": "assets/open.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "The same umbrella open, seen from slightly above, a red canopy with eight ribs. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "umb",
+   "refUse": "same"
+  },
+  {
+   "name": "big-umb",
+   "file": "assets/big-umb.png",
+   "size": [
+    340,
+    860
+   ],
+   "prompt": "The closed red umbrella, large, wooden crook handle, two round eyes, a strap with a button. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "umb",
+   "refUse": "same"
+  },
+  {
+   "name": "umb0",
+   "file": "assets/umb0.png",
+   "size": [
+    120,
+    256
+   ],
+   "prompt": "A closed bright red umbrella standing on its tip, long wooden crook handle, two small round eyes. One patch sewn on: blue and white stripes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "umb",
+   "refUse": "same"
+  },
+  {
+   "name": "open0",
+   "file": "assets/open0.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "The same umbrella open, seen from slightly above, a red canopy with eight ribs. One patch sewn on: blue and white stripes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "umb",
+   "refUse": "same"
+  },
+  {
+   "name": "big-umb0",
+   "file": "assets/big-umb0.png",
+   "size": [
+    340,
+    860
+   ],
+   "prompt": "The closed red umbrella, large, wooden crook handle, two round eyes, a strap with a button. One patch sewn on: blue and white stripes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "umb",
+   "refUse": "same"
+  },
+  {
+   "name": "umb1",
+   "file": "assets/umb1.png",
+   "size": [
+    120,
+    256
+   ],
+   "prompt": "A closed bright red umbrella standing on its tip, long wooden crook handle, two small round eyes. One patch sewn on: slate with white dots. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "umb",
+   "refUse": "same"
+  },
+  {
+   "name": "open1",
+   "file": "assets/open1.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "The same umbrella open, seen from slightly above, a red canopy with eight ribs. One patch sewn on: slate with white dots. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "umb",
+   "refUse": "same"
+  },
+  {
+   "name": "big-umb1",
+   "file": "assets/big-umb1.png",
+   "size": [
+    340,
+    860
+   ],
+   "prompt": "The closed red umbrella, large, wooden crook handle, two round eyes, a strap with a button. One patch sewn on: slate with white dots. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "umb",
+   "refUse": "same"
+  },
+  {
+   "name": "umb2",
+   "file": "assets/umb2.png",
+   "size": [
+    120,
+    256
+   ],
+   "prompt": "A closed bright red umbrella standing on its tip, long wooden crook handle, two small round eyes. One patch sewn on: yellow with dark red diagonal stripes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "umb",
+   "refUse": "same"
+  },
+  {
+   "name": "open2",
+   "file": "assets/open2.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "The same umbrella open, seen from slightly above, a red canopy with eight ribs. One patch sewn on: yellow with dark red diagonal stripes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "umb",
+   "refUse": "same"
+  },
+  {
+   "name": "big-umb2",
+   "file": "assets/big-umb2.png",
+   "size": [
+    340,
+    860
+   ],
+   "prompt": "The closed red umbrella, large, wooden crook handle, two round eyes, a strap with a button. One patch sewn on: yellow with dark red diagonal stripes. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "umb",
+   "refUse": "same"
+  },
+  {
+   "name": "umb3",
+   "file": "assets/umb3.png",
+   "size": [
+    120,
+    256
+   ],
+   "prompt": "A closed bright red umbrella standing on its tip, long wooden crook handle, two small round eyes. One patch sewn on: pale blue with thin dark lines. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "umb",
+   "refUse": "same"
+  },
+  {
+   "name": "open3",
+   "file": "assets/open3.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "The same umbrella open, seen from slightly above, a red canopy with eight ribs. One patch sewn on: pale blue with thin dark lines. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "umb",
+   "refUse": "same"
+  },
+  {
+   "name": "big-umb3",
+   "file": "assets/big-umb3.png",
+   "size": [
+    340,
+    860
+   ],
+   "prompt": "The closed red umbrella, large, wooden crook handle, two round eyes, a strap with a button. One patch sewn on: pale blue with thin dark lines. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "umb",
+   "refUse": "same"
+  },
+  {
+   "name": "umb4",
+   "file": "assets/umb4.png",
+   "size": [
+    120,
+    256
+   ],
+   "prompt": "A closed bright red umbrella standing on its tip, long wooden crook handle, two small round eyes. One patch sewn on: white with a dark check. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "umb",
+   "refUse": "same"
+  },
+  {
+   "name": "open4",
+   "file": "assets/open4.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "The same umbrella open, seen from slightly above, a red canopy with eight ribs. One patch sewn on: white with a dark check. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "umb",
+   "refUse": "same"
+  },
+  {
+   "name": "big-umb4",
+   "file": "assets/big-umb4.png",
+   "size": [
+    340,
+    860
+   ],
+   "prompt": "The closed red umbrella, large, wooden crook handle, two round eyes, a strap with a button. One patch sewn on: white with a dark check. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "umb",
+   "refUse": "same"
+  },
+  {
+   "name": "umb5",
+   "file": "assets/umb5.png",
+   "size": [
+    120,
+    256
+   ],
+   "prompt": "A closed bright red umbrella standing on its tip, long wooden crook handle, two small round eyes. One patch sewn on: sand with a white crescent moon. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "umb",
+   "refUse": "same"
+  },
+  {
+   "name": "open5",
+   "file": "assets/open5.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "The same umbrella open, seen from slightly above, a red canopy with eight ribs. One patch sewn on: sand with a white crescent moon. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "umb",
+   "refUse": "same"
+  },
+  {
+   "name": "big-umb5",
+   "file": "assets/big-umb5.png",
+   "size": [
+    340,
+    860
+   ],
+   "prompt": "The closed red umbrella, large, wooden crook handle, two round eyes, a strap with a button. One patch sewn on: sand with a white crescent moon. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "umb",
+   "refUse": "same"
+  },
+  {
+   "name": "umb6",
+   "file": "assets/umb6.png",
+   "size": [
+    120,
+    256
+   ],
+   "prompt": "A closed bright red umbrella standing on its tip, long wooden crook handle, two small round eyes. One patch sewn on: black with white stars. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "umb",
+   "refUse": "same"
+  },
+  {
+   "name": "open6",
+   "file": "assets/open6.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "The same umbrella open, seen from slightly above, a red canopy with eight ribs. One patch sewn on: black with white stars. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "umb",
+   "refUse": "same"
+  },
+  {
+   "name": "big-umb6",
+   "file": "assets/big-umb6.png",
+   "size": [
+    340,
+    860
+   ],
+   "prompt": "The closed red umbrella, large, wooden crook handle, two round eyes, a strap with a button. One patch sewn on: black with white stars. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "umb",
+   "refUse": "same"
+  },
+  {
+   "name": "patch-0",
+   "file": "assets/patch-0.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A round piece of red cloth with a square patch sewn on: blue and white stripes. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "patch-1",
+   "file": "assets/patch-1.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A round piece of red cloth with a square patch sewn on: slate with white dots. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "patch-2",
+   "file": "assets/patch-2.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A round piece of red cloth with a square patch sewn on: yellow with dark red diagonal stripes. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "patch-3",
+   "file": "assets/patch-3.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A round piece of red cloth with a square patch sewn on: pale blue with thin dark lines. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "patch-4",
+   "file": "assets/patch-4.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A round piece of red cloth with a square patch sewn on: white with a dark check. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "patch-5",
+   "file": "assets/patch-5.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A round piece of red cloth with a square patch sewn on: sand with a white crescent moon. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "patch-6",
+   "file": "assets/patch-6.png",
+   "size": [
+    200,
+    200
+   ],
+   "prompt": "A round piece of red cloth with a square patch sewn on: black with white stars. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "Pen and wash on brown kraft paper with white chalk: a street in the rain, all slate, blue-grey and sand. In the middle a small child in yellow rubber boots walks under a big bright red umbrella, the only red in the picture. Around it an old lady with a stick, a fishmonger, a postwoman and a musician with a big instrument case, each looking at the umbrella. Small shops behind."
+  }
+ ]
+}

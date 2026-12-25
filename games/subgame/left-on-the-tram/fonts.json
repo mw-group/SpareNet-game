@@ -1,0 +1,56 @@
+{
+ "body": {
+  "from": "lxgwwenkai",
+  "to": "body.ttf",
+  "files": [
+   "words.ts",
+   "play.ts",
+   "menus.ts"
+  ]
+ },
+ "body-ja": {
+  "from": "kaiseitokumin",
+  "to": "body-ja.ttf",
+  "files": [
+   "words.ts",
+   "play.ts",
+   "menus.ts"
+  ]
+ },
+ "body-zh": {
+  "from": "lxgwwenkai",
+  "to": "body-zh.ttf",
+  "files": [
+   "words.ts",
+   "play.ts",
+   "menus.ts"
+  ]
+ },
+ "sign": {
+  "from": "yujiboku",
+  "to": "sign.ttf",
+  "files": [
+   "words.ts",
+   "play.ts",
+   "menus.ts"
+  ]
+ },
+ "sign-ja": {
+  "from": "yujiboku",
+  "to": "sign-ja.ttf",
+  "files": [
+   "words.ts",
+   "play.ts",
+   "menus.ts"
+  ]
+ },
+ "sign-zh": {
+  "from": "mashanzheng",
+  "to": "sign-zh.ttf",
+  "files": [
+   "words.ts",
+   "play.ts",
+   "menus.ts"
+  ]
+ }
+}

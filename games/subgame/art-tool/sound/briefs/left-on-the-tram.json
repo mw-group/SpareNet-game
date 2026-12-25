@@ -1,0 +1,127 @@
+{
+ "title": "Left on the Tram",
+ "game": "A quiet puzzle on a small town map. A forgotten umbrella cannot walk; it is picked up by one person and put down by another until it hangs on the right door. A day takes three to fifteen minutes, mostly looking and thinking.",
+ "player": "Someone on a sofa or in a train who likes to turn a small plan over and over, and does not want to be hurried.",
+ "mood": "Curious, light, a little old-fashioned. A town going about its day without knowing it helps. Never sorry for the umbrella: being forgotten is a relief, not a loss.",
+ "music": [
+  {
+   "name": "walk",
+   "seconds": 90,
+   "what": "On the map. Calm but not lonely: a town at walking pace, far off a tram now and then, much air between things so that thinking is easy. Must bear an hour, and must leave room for the rain that comes over it.",
+   "zh": "走一天"
+  },
+  {
+   "name": "seat",
+   "seconds": 60,
+   "what": "Title, diary, shop. Sitting by the window of a tram with nothing to do: warmer and closer than the street, a small smile in it.",
+   "zh": "电车座位上"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "every button",
+   "what": "A fingertip on thick paper.",
+   "zh": "按"
+  },
+  {
+   "name": "move",
+   "seconds": 0.05,
+   "often": "keys going from one thing to the next",
+   "what": "The faintest tick.",
+   "zh": "换"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.15,
+   "often": "something that cannot be done now",
+   "what": "A short kind no, somebody looking the other way.",
+   "zh": "不行"
+  },
+  {
+   "name": "step",
+   "seconds": 0.1,
+   "often": "every half hour that passes, often six in a row",
+   "what": "One soft footstep on a dry street, light enough to be heard a hundred times.",
+   "zh": "过半小时"
+  },
+  {
+   "name": "pick",
+   "seconds": 0.25,
+   "often": "picked up",
+   "what": "Lifted from the ground in one go, a little surprise, cloth and wood.",
+   "zh": "被拿起来"
+  },
+  {
+   "name": "slip",
+   "seconds": 0.3,
+   "often": "put down or slipped off",
+   "what": "Sliding down and leaning against something. A breath let go, not a fall.",
+   "zh": "滑下去"
+  },
+  {
+   "name": "undo",
+   "seconds": 0.25,
+   "often": "half an hour back",
+   "what": "A page of the day turned back.",
+   "zh": "倒回"
+  },
+  {
+   "name": "bell",
+   "seconds": 0.6,
+   "often": "the bell, once a day",
+   "what": "One small clear ring that makes a head turn.",
+   "zh": "摇铃"
+  },
+  {
+   "name": "cord",
+   "seconds": 0.25,
+   "often": "the cord or the wax cloth, once a day",
+   "what": "A loop pulled through quickly.",
+   "zh": "手绳"
+  },
+  {
+   "name": "sew",
+   "seconds": 0.4,
+   "often": "something bought from the clerk",
+   "what": "Three quick stitches through cloth and a thread bitten off.",
+   "zh": "缝好"
+  },
+  {
+   "name": "stamp",
+   "seconds": 0.2,
+   "often": "the earliest arrival there is",
+   "what": "A postmark pressed firmly on paper.",
+   "zh": "邮戳"
+  },
+  {
+   "name": "hook",
+   "seconds": 0.4,
+   "often": "arriving, once a day",
+   "what": "A wooden handle hung over a door handle, swinging out.",
+   "zh": "挂上门把手"
+  },
+  {
+   "name": "home",
+   "seconds": 2.5,
+   "often": "the page after arriving",
+   "what": "A small warm answer: here, for tonight.",
+   "zh": "到了"
+  },
+  {
+   "name": "door",
+   "seconds": 1.0,
+   "often": "once, in the last chapter, after two silent seconds",
+   "what": "A heavy front door opened from inside.",
+   "zh": "开门"
+  },
+  {
+   "name": "rain",
+   "seconds": 8,
+   "often": "loops while it rains, up to three hours of the day at a time",
+   "what": "Steady rain on a street and on cloth, close and comfortable; the whole street gets busy under it. Must loop without a seam.",
+   "zh": "下雨（循环）"
+  }
+ ]
+}

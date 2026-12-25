@@ -1,0 +1,149 @@
+{
+ "en": {
+  "goal": "You are a forgotten umbrella. Get to the marked door before the last tram: be picked up by the right person, and slip off in the right place.",
+  "steps": [
+   "Every half hour everybody walks one stop. The strip at the top shows the day's weather; slide along it to see where everybody will be.",
+   "At a stop, keep out of sight or lean closer to somebody who takes you. In a hand, stay, or slip off where there is a little hook.",
+   "In the rain anyone takes you, and out in the open somebody always will. Nobody lets go of you out in the rain.",
+   "Tap people to see their road and times. Tap a stop to see who comes by.",
+   "You can go back any half hour, as often as you like."
+  ],
+  "controls": [
+   {
+    "input": "Tap a person or a stop",
+    "does": "See roads and times"
+   },
+   {
+    "input": "Buttons at the bottom",
+    "does": "Hide, lean closer, stay, slip off, wait, go back"
+   },
+   {
+    "input": "Slide along the sky",
+    "does": "Look ahead, or go back"
+   },
+   {
+    "input": "Arrows / stick, Enter / A",
+    "does": "Choose, do it"
+   },
+   {
+    "input": "R / B",
+    "does": "Wait until something happens"
+   },
+   {
+    "input": "Backspace / X",
+    "does": "Half an hour back"
+   },
+   {
+    "input": "Q, E / LB, RB",
+    "does": "Look earlier, later"
+   },
+   {
+    "input": "Esc / Start",
+    "does": "Pause"
+   }
+  ],
+  "tips": [
+   "Start at the door: who puts things down there, and where do they come from?",
+   "Sometimes you have to let yourself be carried past the door.",
+   "Tools make a day shorter, but a day with tools earns no stamp and no favour."
+  ]
+ },
+ "ja": {
+  "goal": "あなたは、電車に忘れられた傘。終電までに、しるしのドアへ。ちょうどいい人に拾われて、ちょうどいい場所ですべり落ちよう。",
+  "steps": [
+   "三十分ごとに、みんながひと駅ずつ歩く。上の帯は今日の天気。なぞると、先のようすが見える。",
+   "置かれているときは、かくれるか、拾ってくれる人のそばへ寄る。手の中では、ついていくか、小さなかぎのある場所ですべり落ちる。",
+   "雨の日は、だれでも拾う。屋根のない場所では、かならずつかまれる。雨の外では、だれもはなしてくれない。",
+   "人をさわると道と時間が、場所をさわると来る人が見える。",
+   "どの三十分へも、何度でももどれる。"
+  ],
+  "controls": [
+   {
+    "input": "人や場所をタップ",
+    "does": "道と時間を見る"
+   },
+   {
+    "input": "下のボタン",
+    "does": "かくれる、そばへ寄る、ついていく、すべり落ちる、待つ、もどる"
+   },
+   {
+    "input": "空の帯をなぞる",
+    "does": "先を見る、過去へもどる"
+   },
+   {
+    "input": "矢印／スティック、Enter／A",
+    "does": "えらぶ、決める"
+   },
+   {
+    "input": "R／B",
+    "does": "何か起きるまで待つ"
+   },
+   {
+    "input": "Backspace／X",
+    "does": "三十分もどる"
+   },
+   {
+    "input": "Q、E／LB、RB",
+    "does": "前や先のようすを見る"
+   },
+   {
+    "input": "Esc／Start",
+    "does": "ひとやすみ"
+   }
+  ],
+  "tips": [
+   "ドアから考えよう。そこで荷物をおろすのは、だれ？",
+   "一度ドアを通りすぎるほうが、いいこともある。",
+   "道具を使えば早い。でもその日は、消印も恩がえしもなし。"
+  ]
+ },
+ "zh": {
+  "goal": "你是一把被忘在电车上的伞。末班车以前，到画着记号的门口去：让对的人拿起你，在对的地方滑下来。",
+  "steps": [
+   "每半小时，所有人走一站。最上面一条是今天的天气，在上面滑动，可以预先看每个人在哪里。",
+   "在站里：藏着，或者靠近肯拿你的人。在手里：跟着走，或者在有小钩子的站滑下去。",
+   "下雨时谁都拿伞，在露天的站一定会被人抓走；露天下着雨，也没有人会松手。",
+   "点人，看他的路和时间；点站，看谁会来。",
+   "随时可以倒回任何半小时，次数不限。"
+  ],
+  "controls": [
+   {
+    "input": "点人或站",
+    "does": "看路线和时间"
+   },
+   {
+    "input": "下方的按钮",
+    "does": "藏着、靠近、跟着走、滑下去、等、倒回"
+   },
+   {
+    "input": "在天空条上滑动",
+    "does": "预先看，或者倒回去"
+   },
+   {
+    "input": "方向键／摇杆，回车／A",
+    "does": "选，决定"
+   },
+   {
+    "input": "R／B",
+    "does": "等到下一件事"
+   },
+   {
+    "input": "退格／X",
+    "does": "倒回半小时"
+   },
+   {
+    "input": "Q、E／LB、RB",
+    "does": "看早一点、晚一点"
+   },
+   {
+    "input": "Esc／Start",
+    "does": "歇一会儿"
+   }
+  ],
+  "tips": [
+   "从门口往回想：谁会在那里放下东西，他从哪里来？",
+   "有时候要先被带过门口。",
+   "小东西能省时间，但用了的那天没有邮戳，也不算还人情。"
+  ]
+ }
+}
