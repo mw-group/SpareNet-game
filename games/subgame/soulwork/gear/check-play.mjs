@@ -42,7 +42,7 @@ export function deeds(weapon, { shield = 'lid', weight = 0, clothes = 'rags', st
 
 /** One who plays: is asked every step what he does now. `up`: the foes he has to do with. */
 export function fighter(who, style, r) {
-  const p = WHO[who], plans = new Map(); let side = 1;
+  const p = WHO[who], plans = new Map(); let side = 1, round = 0;
   return ({ field, h, up, build, lumps }) => {
     const mv = (b) => (b.stance === 'act' ? SORTS[b.sort].moves[b.move] : null);
     const dist = (b) => Math.hypot(b.x - h.x, b.z - h.z) - b.r - h.r;
@@ -97,7 +97,8 @@ export function fighter(who, style, r) {
         else if (gap > (open ? reach : reach + 0.6)) go(to, open ? 1 : 0.8);
         else if (gap < near && !soft(t)) go(to + Math.PI, 0.8);
         else if (open && !plate && breath) { if (rest > build.moves.heavy.free + 0.3 && h.stamina > (build.moves.heavy.cost ?? 30) + 10 && t.stance !== 'open') w.heavy = true; else w.light = true; }
-        else if (plate) go(to + 1.7);
+        // Whoever stands there and has noticed nothing, or cannot be walked round, is struck on the lead: it wakes him.
+        else if (plate) { if (++round % 260 > 200) w.light = true; else go(to + 1.7); }
         else if (left < 9 && left > 0.2 && danger?.plan.greed && breath) w.light = true;
         else { if (r() < 0.004) side = -side; go(to + 1.6 * side, 0.4); }
       }
