@@ -130,9 +130,11 @@ if (checked) {
   }
 }
 // What the game keeps on the platform is put together now, so that a fault in it stops the build like any other.
+let contentSets = [];
 if (isMain) {
   try {
     const made = await buildContent(gameDir, name);
+    if (made) contentSets = Object.keys(made.sets);
     if (made) console.log(`build: content kept on the platform: ${Object.entries(made.sets).map(([n, c]) => `${n} (${c})`).join(', ')}`);
   } catch (e) { fail(e.message + '. The old build, if there is one, was left as it is.'); }
 }
@@ -230,7 +232,7 @@ const stale = (dir, rel) => {
 stale(target, '');
 
 // The engine learns the game's name here, so saves and control layouts of different games never mix.
-writeFileSync(join(assets, 'engine', 'cocos', 'gameid.ts'), `export const GAME_ID = ${JSON.stringify(name)};\n`);
+writeFileSync(join(assets, 'engine', 'cocos', 'gameid.ts'), `export const GAME_ID = ${JSON.stringify(name)};\nexport const CONTENT_SETS: string[] = ${JSON.stringify(contentSets)};\n`);
 
 // Asset files (images, sounds) go where the engine loads them from.
 const gameAssets = assetsArg ? resolve(assetsArg) : join(dirname(gameFile), isMain ? 'assets' : name + '.assets');

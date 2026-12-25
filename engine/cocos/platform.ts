@@ -36,7 +36,8 @@ export function createPlatform(rt: Runtime): Platform {
       owns: () => false,
     },
     rank: {
-      submit: (score, board) => emit('rank_submit', { score, board }),
+      // A game whose results the platform decides hands its score in with the result (ctx.content.result, `rank`).
+      submit: (score, board) => { if (rt.gate.level === 'medium' || rt.gate.level === 'strong') console.warn('[mw] rank.submit does nothing in this game: pass `rank` to ctx.content.result instead'); else emit('rank_submit', { score, board }); },
       show: (board) => emit('rank_show', { board }),
     },
     event: (name, data) => { emit('event', { name, ...data }); rt.analytics.event(name, data); },

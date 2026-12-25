@@ -6,13 +6,26 @@
 // Without that line nothing here asks anyone: saves stay on the device, exactly as before the gate existed.
 // The same holds when the gate cannot be reached: the game starts anyway, with what the device has.
 //
+// Content a game keeps on the platform (its content/ folder, see tools/content.mjs) is asked for here too, a few
+// entries at a time, and what a level ended with is handed in here: the platform decides what opens next.
+// While an answer is on its way for longer than a moment, a plain waiting screen of the platform covers the game;
+// when it cannot be had, the same screen says so and offers to try again. The game never sees a failure.
+// A build that carries its content with it (content.json beside the game: exported projects, examples) asks
+// nobody: everything is open and results are kept on the device.
+//
 // Who is signed in, only the site's page knows. Inside that page the game asks it for a ticket
 // ({ mw: 'ticket_ask' } up, { mw: 'ticket', ticket } down) and shows the ticket at the gate once.
 
-import { GAME_ID } from './gameid';
+import { CONTENT_SETS, GAME_ID } from './gameid';
 import { playConfig } from './config';
 
 interface Entry { v: string; at: number }
+/** What a set of content is, as the platform tells it at the start. */
+interface SetInfo { kind: 'list' | 'one'; count: number; batch: number; line: boolean; index: unknown[] | null }
+interface Progress { r: Record<string, number>; b: Record<string, Record<string, number>> }
+/** How a level ended, as the game reports it (engine/api/core.ts, Outcome). */
+export interface GateOutcome { won: boolean; score?: number; rank?: number; board?: string }
+export interface GateVerdict { ok: boolean; reached: number; best: number }
 type SaveRow = [key: string, value: string, at: number];
 
 /** Saves of a guest sit where they always sat, so nobody loses one by this change. */
@@ -28,12 +41,68 @@ const START_WAIT = 3500;
 const READY_WAIT = 6000;
 const SEND_AFTER = 5000;
 const SEND_AGAIN = 30_000;
+/** How long an answer may take before the waiting screen shows. */
+const WAIT_SHOWN_AFTER = 500;
+const ASK_WAIT = 10_000;
+const DEVICE = 'mw.device';
+const LOCAL_PROGRESS = `mw.progress.${GAME_ID}`;
+
+const WORDS: Record<'wait' | 'fail' | 'again' | 'closed', [en: string, ja: string, zh: string]> = {
+  wait: ['Loading…', '読み込み中…', '正在读取…'],
+  fail: ['Cannot connect. Please check your network.', '接続できません。通信環境を確認してください。', '连接不上，请检查网络。'],
+  again: ['Try again', 'もう一度', '再试一次'],
+  closed: ['This game cannot be played from this address.', 'このアドレスではこのゲームを遊べません。', '这个地址不能玩这款游戏。'],
+};
+function word(key: keyof typeof WORDS): string {
+  const lang = typeof navigator === 'undefined' ? 'en' : navigator.language.slice(0, 2);
+  return WORDS[key][lang === 'ja' ? 1 : lang === 'zh' ? 2 : 0];
+}
+
+/** The platform's own waiting screen over the game. One for the whole page. */
+class Cover {
+  private box: HTMLElement | null = null;
+  private text: HTMLElement | null = null;
+  private button: HTMLButtonElement | null = null;
+  private make(): void {
+    if (this.box || typeof document === 'undefined') return;
+    const box = document.createElement('div');
+    box.id = 'mw-wait';
+    box.style.cssText = 'position:fixed;inset:0;z-index:2147482000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:rgba(11,12,16,.82);color:#fff;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px';
+    const text = document.createElement('div');
+    const button = document.createElement('button');
+    button.style.cssText = 'display:none;min-height:44px;padding:0 24px;border:0;border-radius:22px;background:#8b6cff;color:#fff;font:inherit;cursor:pointer';
+    box.append(text, button);
+    document.body.appendChild(box);
+    this.box = box; this.text = text; this.button = button;
+  }
+  /** Shows a line; with `again`, a button that calls it once. */
+  show(line: string, again?: () => void): void {
+    this.make();
+    if (!this.box || !this.text || !this.button) return;
+    this.text.textContent = line;
+    this.button.style.display = again ? 'block' : 'none';
+    this.button.textContent = word('again');
+    this.button.onclick = again ? () => { this.button!.onclick = null; again(); } : null;
+    this.box.style.display = 'flex';
+  }
+  hide(): void { if (this.box) this.box.style.display = 'none'; }
+}
 
 function store(): Storage | null {
   try { return typeof localStorage === 'undefined' ? null : localStorage; } catch { return null; }
 }
 function readTimes(name: string): Record<string, number> | null {
   try { const t = store()?.getItem(name); return t ? (JSON.parse(t) as Record<string, number>) : null; } catch { return null; }
+}
+/** A name for this device, made once: by it the platform knows a guest again. It says nothing about the person. */
+function deviceId(): string {
+  let id = '';
+  try { id = store()?.getItem(DEVICE) ?? ''; } catch { /* no storage */ }
+  if (!/^[a-z0-9]{16,40}$/.test(id)) {
+    id = Array.from(crypto.getRandomValues(new Uint8Array(20)), (b) => (b % 36).toString(36)).join('');
+    put(DEVICE, id);
+  }
+  return id;
 }
 function put(name: string, text: string): void {
   try { store()?.setItem(name, text); } catch { /* a full or closed storage must not stop the game */ }
@@ -54,11 +123,22 @@ export class Gate {
   private token = '';
   private timer: ReturnType<typeof setTimeout> | null = null;
   private sending = false;
+  /** Set by the runtime: stops and starts the game's clock while the waiting screen is up. */
+  hold: (on: boolean) => void = () => {};
+  private sets: Record<string, SetInfo> = {};
+  private progress: Progress = { r: {}, b: {} };
+  /** Parts of content that have arrived, by set and number; a part on its way is here as its promise. */
+  private parts = new Map<string, Promise<unknown>>();
+  /** Content that came with the build itself (content.json): everything is open, nothing is asked. */
+  private own: Record<string, SetInfo & { parts: unknown[] }> | null = null;
+  private cover = new Cover();
+  private asking = 0;
 
   constructor() {
     this.times = readTimes(GUEST_TIMES) ?? {};
     const asked = this.start().catch((e) => { console.warn('[mw] the platform could not be asked, the game runs with what this device has', e); });
-    this.ready = Promise.race([asked, new Promise<void>((done) => setTimeout(done, READY_WAIT))]);
+    // A game that keeps content on the platform cannot begin without it; any other begins after a short wait at the latest.
+    this.ready = CONTENT_SETS.length ? asked : Promise.race([asked, new Promise<void>((done) => setTimeout(done, READY_WAIT))]);
     if (typeof window !== 'undefined') {
       const leaving = () => this.sendLast();
       window.addEventListener('pagehide', leaving);
@@ -89,9 +169,9 @@ export class Gate {
   private async start(): Promise<void> {
     if (typeof window === 'undefined' || typeof fetch === 'undefined') return;
     const said = (await playConfig()).gate?.url;
-    if (typeof said !== 'string' || !said) return;
+    if (typeof said !== 'string' || !said) { await this.ownContent(); return; }
     this.url = new URL(said, location.href).href.replace(/\/+$/, '');
-    await this.open();
+    if (!(await this.open()) && CONTENT_SETS.length) await this.ask('', {});
   }
 
   /** One start of a play: ticket, token, saves. Also used when a token was refused in the middle of a play. */
@@ -99,13 +179,111 @@ export class Gate {
     const ticket = await this.ticket();
     // Online the address is /<game>/<version>/; the version tells the platform which build is asking.
     const version = new RegExp(`/${GAME_ID}/([a-z0-9][a-z0-9-]*)/(?:index\\.html)?$`).exec(location.pathname)?.[1] ?? '';
-    const r = await this.post('/start', { game: GAME_ID, version, ticket }, START_WAIT);
+    const r = await this.post('/start', { game: GAME_ID, version, ticket, device: deviceId() }, START_WAIT);
     if (!r || r.status !== 200) return false;
-    const b = r.body as { level?: Gate['level']; token?: string; user?: string | null; saves?: SaveRow[] };
+    const b = r.body as { level?: Gate['level']; token?: string; user?: string | null; saves?: SaveRow[]; content?: Record<string, SetInfo>; progress?: Progress };
     this.level = b.level ?? 'none';
     this.token = b.token ?? '';
+    if (b.content && typeof b.content === 'object') this.sets = b.content;
+    if (b.progress && b.progress.r && b.progress.b) this.progress = b.progress;
     if (b.user && this.token) this.take(b.user, Array.isArray(b.saves) ? b.saves : []);
     return !!this.token;
+  }
+
+  // ───── content ─────
+
+  /** How many entries a set has; 0 for a set that is not there. */
+  count(set: string): number { return this.sets[set]?.count ?? 0; }
+  /** What menus may show of entry `i` before it is open. */
+  info(set: string, i: number): unknown { return this.sets[set]?.index?.[i] ?? null; }
+  /** How many entries of a set are open: the entries 0 to reached are playable. */
+  reached(set: string): number { const s = this.sets[set]; return !s ? 0 : s.line ? Math.min(this.progress.r[set] ?? 0, s.count - 1) : s.count - 1; }
+  /** How many entries of a set have been won. */
+  done(set: string): number { return Math.min(this.progress.r[set] ?? 0, this.count(set)); }
+  best(set: string, i: number): number { return this.progress.b[set]?.[String(i)] ?? 0; }
+
+  /** One entry of a list, or a whole piece. Settles when it is there; while that takes, the waiting screen shows. */
+  async get(set: string, i = 0): Promise<unknown> {
+    await this.ready;
+    const info = this.sets[set];
+    if (!info) throw new Error(`[mw] content "${set}" does not exist (is there a content/${set}.ts, and was the game built again?)`);
+    if (!Number.isInteger(i) || i < 0 || i >= info.count) throw new Error(`[mw] content "${set}" has no entry ${i} (it has ${info.count})`);
+    const part = info.kind === 'one' ? 0 : Math.floor(i / info.batch), id = set + '/' + part;
+    let coming = this.parts.get(id);
+    if (!coming) {
+      coming = this.own ? Promise.resolve(this.own[set].parts[part]) : this.ask('/content', { set, part }).then((b) => b.items);
+      this.parts.set(id, coming);
+      coming.catch(() => this.parts.delete(id));
+    }
+    const items = await coming;
+    return info.kind === 'one' ? items : (items as unknown[])[i - part * info.batch];
+  }
+
+  /** Hands in how entry `i` ended. The answer is what the platform makes of it. */
+  async result(set: string, i: number, outcome: GateOutcome): Promise<GateVerdict> {
+    await this.ready;
+    const info = this.sets[set];
+    if (!info || info.kind !== 'list') throw new Error(`[mw] content "${set}" is not a list of entries`);
+    const score = Math.max(0, Math.floor(Number(outcome.score ?? 0)) || 0);
+    if (this.own) {
+      (this.progress.b[set] ??= {})[String(i)] = Math.max(this.best(set, i), score);
+      if (outcome.won) this.progress.r[set] = Math.max(this.progress.r[set] ?? 0, i + 1);
+      put(LOCAL_PROGRESS, JSON.stringify(this.progress));
+      return { ok: true, reached: this.reached(set), best: this.best(set, i) };
+    }
+    const b = await this.ask('/result', { set, i, won: !!outcome.won, score, rank: outcome.rank, board: outcome.board });
+    if (b.ok === true) {
+      (this.progress.b[set] ??= {})[String(i)] = Number(b.best) || 0;
+      this.progress.r[set] = Number(b.reached) || 0;
+    }
+    return { ok: b.ok === true, reached: this.reached(set), best: this.best(set, i) };
+  }
+
+  /** A build that brings its content along: read it once, and what was reached from this device. */
+  private async ownContent(): Promise<void> {
+    try {
+      const res = await fetch(new URL('content.json', location.href).href);
+      if (!res.ok) return;
+      const pack = (await res.json()) as { sets?: Record<string, SetInfo & { parts: unknown[] }> };
+      if (!pack.sets) return;
+      this.own = pack.sets;
+      this.sets = pack.sets;
+      try { const p = JSON.parse(store()?.getItem(LOCAL_PROGRESS) ?? 'null') as Progress | null; if (p && p.r && p.b) this.progress = p; } catch { /* starts new */ }
+    } catch { /* no content with this build */ }
+  }
+
+  /**
+   * One question that must be answered before the game can go on. It is asked until it is: the waiting screen
+   * shows when it takes long, and offers to try again when it cannot be had. Only a mistake of the game itself
+   * (asking for what does not exist, or is not open yet) comes back as an error.
+   */
+  private async ask(path: string, body: Record<string, unknown>): Promise<Record<string, unknown>> {
+    if (!this.url) throw new Error('[mw] this game keeps content on the platform, but the place it is served from names no gate');
+    let shown = false;
+    const up = (line: string, again?: () => void) => {
+      if (!shown) { shown = true; if (this.asking++ === 0) this.hold(true); }
+      this.cover.show(line, again);
+    };
+    const tap = (line: string) => new Promise<void>((go) => up(line, go)).then(() => up(word('wait')));
+    const late = setTimeout(() => { if (!shown) up(word('wait')); }, WAIT_SHOWN_AFTER);
+    try {
+      for (let reopened = false; ;) {
+        if (!this.token) await this.open();
+        // An empty path asks for nothing but the start itself.
+        if (!path && this.token) return {};
+        const r = this.token && path ? await this.post(path, { ...body, token: this.token }, ASK_WAIT) : null;
+        if (r && r.status === 200) { if (typeof r.body.token === 'string' && r.body.token) this.token = r.body.token; return r.body; }
+        // The token ran out or its key was taken out of use: begin at the gate again, once, without a word.
+        if (r && r.status === 401 && !reopened) { reopened = true; this.token = ''; continue; }
+        if (r && (r.status === 400 || r.status === 404 || (r.status === 403 && r.body.error === 'locked'))) throw new Error(`[mw] the platform refused ${path} ${JSON.stringify(body)}: ${String(r.body.error)}`);
+        if (r && r.status === 401) this.token = '';
+        await tap(word(r && r.status === 403 ? 'closed' : 'fail'));
+        reopened = false;
+      }
+    } finally {
+      clearTimeout(late);
+      if (shown && --this.asking === 0) { this.hold(false); this.cover.hide(); }
+    }
   }
 
   /** The signed-in player's saves: what the platform has, and what this device has that is newer. */

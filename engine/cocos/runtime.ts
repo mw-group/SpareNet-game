@@ -7,7 +7,7 @@ import {
   type EventKeyboard, type EventTouch, EffectAsset, director, Director, isValid,
 } from 'cc';
 import type {
-  ActionDef, Actor, ActorDef, Anchor, Camera, Ctx, Ease, Finger, GameDef, HitShape, InputDef, Off, Rect, SceneDef, TextDef,
+  ActionDef, Actor, ActorDef, Anchor, Camera, Content, Ctx, Ease, Finger, GameDef, HitShape, InputDef, Off, Rect, SceneDef, TextDef,
   UIBar, UIInput, UIItem, UIText, Vec2,
 } from '../api/core';
 import { Bindings } from './bindings';
@@ -1115,6 +1115,16 @@ export class Runtime {
       },
       set(key: string, value: unknown) { rt.gate.write(key, JSON.stringify(value)); },
     };
+    this.gate.hold = (on) => rt.holdForAd(on);
+    const content: Content = {
+      count: (set) => rt.gate.count(set),
+      info: <T,>(set: string, i: number) => rt.gate.info(set, i) as T | null,
+      reached: (set) => rt.gate.reached(set),
+      done: (set) => rt.gate.done(set),
+      best: (set, i) => rt.gate.best(set, i),
+      get: <T,>(set: string, i?: number) => rt.gate.get(set, i) as Promise<T>,
+      result: (set, i, outcome) => rt.gate.result(set, i, outcome),
+    };
     const camera: Camera = {
       get x() { return rt.cam.x; }, set x(v) { rt.cam.x = v; },
       get y() { return rt.cam.y; }, set y(v) { rt.cam.y = v; },
@@ -1181,6 +1191,7 @@ export class Runtime {
         dialog: (d) => rt.dialog(d),
       },
       save,
+      content,
       platform,
       camera,
       time: {

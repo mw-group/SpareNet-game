@@ -109,6 +109,7 @@ export interface Ctx {
   readonly audio: Audio;
   readonly ui: UI;
   readonly save: Save;
+  readonly content: Content;
   readonly platform: Platform;
   readonly camera: Camera;
   readonly time: Time;
@@ -459,6 +460,36 @@ export interface Random {
 export interface Save {
   get<T>(key: string, fallback: T): T;
   set(key: string, value: unknown): void;
+}
+
+// ───────── Content ─────────
+// Levels, maps, questions, chapters and tables that the platform keeps for the game instead of the game's own
+// files: put them into the game's folder under content/, one file per set, as plain data
+// (`export default [ ... ]`; see tools/content.mjs for `index`, `limits`, `batch`, `open`).
+// The game asks for an entry when it needs it and hands in how it ended; the platform decides what opens next.
+// While an answer is on its way the platform shows its own waiting screen, and tries again by itself when the
+// connection fails: a promise from here settles only when the answer is there, so write no error handling.
+
+/** How an entry ended. `rank` is what goes to the ranking (leave it out when this result is not ranked). */
+export interface Outcome { won: boolean; score?: number; rank?: number; board?: string }
+/** What the platform made of a result: whether it counts, and where the player stands now. */
+export interface Verdict { ok: boolean; reached: number; best: number }
+
+export interface Content {
+  /** How many entries the set has. Known from the start, for menus. */
+  count(set: string): number;
+  /** What the set's `index` says about entry `i` (a name, a picture key...), or null. Known from the start. */
+  info<T = unknown>(set: string, i: number): T | null;
+  /** The last entry that is open: entries 0 to reached(set) may be played. In a set with `open = 'all'` that is the last one. */
+  reached(set: string): number;
+  /** How many entries of the set the player has won. */
+  done(set: string): number;
+  /** The best score the platform holds for entry `i`, 0 when there is none. */
+  best(set: string, i: number): number;
+  /** Entry `i` of a list (`await ctx.content.get<Level>('levels', 3)`), or a whole piece (`get<Prices>('prices')`). */
+  get<T = unknown>(set: string, i?: number): Promise<T>;
+  /** Hand in how entry `i` ended. After it, reached(), done() and best() tell the new state. */
+  result(set: string, i: number, outcome: Outcome): Promise<Verdict>;
 }
 
 // ───────── Platform ─────────
