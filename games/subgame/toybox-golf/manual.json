@@ -8,7 +8,7 @@
       "Buttons open doors, pipes lead behind walls, and trains move only while the ball rolls. Mind the pits.",
       "With friends on one device, 2 to 4 players take turns on the same board. The peg above a ball shows whose it is. Balls never touch each other, and opened doors stay open for everybody.",
       "Online, 2 to 4 friends play the same hole at the same time, each on their own board; the others' balls look pale. Open a room and tell your friends the code, or send them the link. Once somebody is in, the others have 45 seconds left.",
-      "A round has 3, 6 or 9 holes. Whoever needs the fewest strokes in all wins."
+      "A round has 3, 6 or 9 holes, taken from those you have opened alone (online: those the host has opened). Whoever needs the fewest strokes in all wins."
     ],
     "controls": [
       {
@@ -29,7 +29,7 @@
       }
     ],
     "tips": [
-      "Fewer strokes than par give three stars, par gives two.",
+      "There are 18 holes; finishing one opens the next. Fewer strokes than par give three stars, par gives two.",
       "Use the walls to go round corners."
     ]
   },
@@ -42,7 +42,7 @@
       "ボタンでとびらが開き、土管は壁の向こうへ続きます。列車はボールが転がる間だけ動きます。穴に注意しましょう。",
       "「みんなで遊ぶ」では、1台で2～4人が同じコースを順番に打ちます。ボールの上のピンの色で、だれのボールか分かります。ボールどうしはぶつからず、開いたとびらはみんなに開いたままです。",
       "オンラインでは2～4人が同じホールを同時に打ちます。コースは一人ずつ別で、ほかの人のボールはうすく見えます。部屋を作って、コードかリンクを友だちに送りましょう。だれかがカップインすると、ほかの人の残り時間は45秒です。",
-      "1ラウンドは3、6、9ホール。合計の打数がいちばん少ない人の勝ちです。"
+      "1ラウンドは3、6、9ホール。出るのは、ひとりで開いたホールです（オンラインでは部屋を作った人が開いたホール）。合計の打数がいちばん少ない人の勝ちです。"
     ],
     "controls": [
       {
@@ -63,7 +63,7 @@
       }
     ],
     "tips": [
-      "パーより少ないと星3つ、パーなら星2つです。",
+      "全部で18ホール。ひとつ終えると次が開きます。パーより少ないと星3つ、パーなら星2つです。",
       "壁ではね返して角を曲がりましょう。"
     ]
   },
@@ -76,7 +76,7 @@
       "按钮能开门，管子通到墙后，火车只在球滚动时才动。小心别掉进坑里。",
       "“和朋友玩”里，一台设备上 2 到 4 人轮流打同一个场地。球上方的小钉颜色表示是谁的球。球与球不会相撞，打开的门对所有人都一直开着。",
       "联机时 2 到 4 人同时打同一洞，各打各的场地，别人的球显示得淡一些。开一个房间，把房间号或链接发给朋友。有人进洞后，其他人还有 45 秒。",
-      "一轮可选 3、6、9 洞，总杆数最少的人获胜。"
+      "一轮可选 3、6、9 洞，从你单人已经打开的球洞里抽（联机时看房主打开了哪些）。总杆数最少的人获胜。"
     ],
     "controls": [
       {
@@ -97,7 +97,7 @@
       }
     ],
     "tips": [
-      "低于标准杆得三星，等于标准杆得两星。",
+      "一共 18 洞，打完一洞开下一洞。低于标准杆得三星，等于标准杆得两星。",
       "利用墙壁反弹绕过拐角。"
     ]
   }

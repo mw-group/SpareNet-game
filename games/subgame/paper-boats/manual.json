@@ -7,7 +7,7 @@
       "Go round stones and lily pads, and take the lane with the arrows down small falls.",
       "First place gives three stars, second two, third one. You need at least third place to open the next of the eight streams.",
       "Two at one device: the screen has two halves. Face to face, each drags on one side; side by side, no. 1 uses A D and no. 2 the arrows, or each a gamepad.",
-      "2 to 4 online: one opens a room, the others type in the room code or open the link. Boats without a player are rowed by the computer, also when somebody leaves."
+      "2 to 4 online: one opens a room, the others type in the room code or open the link. Boats without a player are rowed by the computer, also when somebody leaves. Together you can choose among the streams you have opened alone (online: those the host has opened)."
     ],
     "controls": [
       {
@@ -40,7 +40,7 @@
       "石とはすの葉をよけ、小さな滝では矢印の水路を通ります。",
       "1位は星3つ、2位は2つ、3位は1つ。3位までに入ると次の小川へ進めます（全部で8つ）。",
       "1台で2人：画面が上下に分かれます。向かい合うときは自分の側をドラッグ。となり同士なら1番は A D、2番は ← →、またはパッドを1人1台。",
-      "ネットで2〜4人：1人がルームをひらき、ほかの人は番号を入力するかリンクを開きます。空いたふねと、抜けた人のふねはコンピューターがこぎます。"
+      "ネットで2〜4人：1人がルームをひらき、ほかの人は番号を入力するかリンクを開きます。空いたふねと、抜けた人のふねはコンピューターがこぎます。みんなで選べるのは、ひとりで開いた小川です（ネットではルームをひらいた人が開いた小川）。"
     ],
     "controls": [
       {
@@ -73,7 +73,7 @@
       "绕开石头和荷叶，小瀑布要走有箭头的水道。",
       "第一名三颗星，第二名两颗，第三名一颗。一共八条小溪，进前三名才能去下一条。",
       "同一台设备 2 人：屏幕分成上下两半。面对面时各拖自己的半边；并排坐时 1 号按 A D，2 号按 ← →，也可以每人一个手柄。",
-      "网上 2 到 4 人：一个人开房间，其他人输入房间号或打开链接。空着的船和中途离开的人的船，由电脑划。"
+      "网上 2 到 4 人：一个人开房间，其他人输入房间号或打开链接。空着的船和中途离开的人的船，由电脑划。一起玩时，只能选单人已经打开的小溪（联机时看房主打开了哪些）。"
     ],
     "controls": [
       {
