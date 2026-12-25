@@ -6,7 +6,7 @@
       "Tap a tool on the roof to upgrade it or to sell it.",
       "What already stands on the roof helps too. Tap it; afterwards it rests for a while. The cat bats the first drop back, the chimney dries the water nearby with hot smoke, the flower pot drinks with its vine, and in the light of an open roof window the tools around work twice as fast for 7 seconds.",
       "From the third roof on there are gates that send the water another way. Water that runs over a wheel pays extra coins, but comes out faster.",
-      "Water that reaches the house makes the town wetter. When it is soaked you have lost; when the last shower is over you have won. The drier the town, the more stars."
+      "Water that reaches the house makes the town wetter. When it is soaked you have lost; when the last shower is over you have won. The drier the town, the more stars. Save a roof and the next one opens."
     ],
     "controls": [
       {
@@ -59,7 +59,7 @@
       "屋根の道具をタップすると、強化したり売ったりできます。",
       "屋根にあるものもタップすると助けてくれます。使ったあとは少し休みます。猫は先頭の水をはじき返し、えんとつは熱いけむりで近くの水をかわかし、植木ばちはつるで水を飲み、天窓が開くとまわりの道具が7秒のあいだ2倍速く働きます。",
       "3つ目の屋根からは、水の道を変える門があります。水車を通った水はコインを多くくれますが、流れが速くなります。",
-      "水が家に着くと町がぬれます。びしょぬれになると負け、最後の雨を乗りきると勝ちです。町がかわいているほど星がふえます。"
+      "水が家に着くと町がぬれます。びしょぬれになると負け、最後の雨を乗りきると勝ちです。町がかわいているほど星がふえます。守りきると、次の屋根が開きます。"
     ],
     "controls": [
       {
@@ -112,7 +112,7 @@
       "点一下屋顶上的工具，可以升级或卖掉。",
       "屋顶上原来的东西也能帮忙，点一下就行，用过要歇一会儿：猫把最前面的水拍回去；烟囱喷热烟，烤干附近的水；花盆伸出藤蔓喝水；天窗打开后，周围的工具在7秒内快一倍。",
       "从第三个屋顶起有闸门，可以让水换一条路。水冲过水车会多给金币，但是水会流得更快。",
-      "水流到房子，小镇就会变湿。湿透了就输，撑过最后一场雨就赢。小镇越干，星星越多。"
+      "水流到房子，小镇就会变湿。湿透了就输，撑过最后一场雨就赢。小镇越干，星星越多。守住一个屋顶，下一个就会打开。"
     ],
     "controls": [
       {

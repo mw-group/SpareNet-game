@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Klondike",
+    "ja": "クロンダイク",
+    "zh": "纸牌接龙"
+  },
+  "blurb": {
+    "en": "The classic game of patience: turn one card or three, undo without end, and play deals that can be won.",
+    "ja": "むかしながらのソリティア。何手でも戻せて、必ず解ける配りだけでも遊べます。",
+    "zh": "经典的一人纸牌。撤销不限次数，还可以只玩保证能赢的牌局。"
+  },
+  "about": {
+    "en": "Shuffle, deal, and sit down for a quiet game. Build the four suits from ace to king, turn up what lies hidden, and see whether this one comes out. Turn one card from the stock at a time, or three.\n\nWhat sets this table apart is that it knows the answer. All 3,000 of its deals were gone through beforehand: 2,515 are known to be winnable when you turn one, 2,262 when you turn three. You can ask for only those, or take any deal as it comes. In the middle of a game, ask \"Can I still win?\", and the hint shows a way that wins if one is found.\n\nUndo goes back to the very first move. Drag cards or just tap them; mouse, touch, keyboard and gamepad all work. An unfinished game waits for you, and your wins, streaks, best times and fewest moves are kept. Choose the card back, the table and two or four suit colours. For one player.",
+    "ja": "札を配って、ひと息つきながら遊ぶソリティアです。4つのマークをAからKまで積み上げます。山札は1枚めくりと3枚めくりから選べます。\n\nこのテーブルは、配りの答えを知っています。3000通りの配りをあらかじめ調べてあり、解けると分かっているのは1枚めくりで2515通り、3枚めくりで2262通りです。必ず解ける配りだけで遊ぶことも、おまかせにすることもできます。途中で「まだ勝てる？」とたずねることもでき、勝てる道が見つかれば、ヒントがその一手を教えます。\n\n一手戻すのは最初の一手まで何度でも。札は引いても、軽く触れるだけでも動きます。マウス、タッチ、キーボード、ゲームパッドで遊べます。途中のゲームは次に開いたときに続けられ、勝率や連勝、最短タイム、最少手数も残ります。札の裏、テーブル、マークの色も選べます。ひとり用です。",
+    "zh": "洗牌，发牌，安安静静玩一局。把四种花色从 A 到 K 收齐，一张张翻开盖着的牌。牌堆可以一次翻一张，也可以一次翻三张。\n\n这张牌桌知道答案。3000 副牌局事先都算过：已知能赢的，一次翻一张有 2515 局，一次翻三张有 2262 局。可以只玩保证能赢的，也可以完全随机。玩到一半，随时可以问一句“现在还能赢吗？”；只要找得到赢法，提示就会指给你看。\n\n撤销可以一直退回第一步。拖着牌走，或者轻点一下都行，鼠标、触屏、键盘、手柄都能用。没玩完的一局会留着，胜率、连胜、最短用时、最少步数都有记录。牌背、桌面、两色或四色花色可以自己选。一个人玩。"
+  }
+}

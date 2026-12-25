@@ -21,7 +21,11 @@
         "does": "Walk"
       },
       {
-        "input": "Tap, Space, or A on a gamepad",
+        "input": "Tap a thing, tap the floor",
+        "does": "Walk to it and use it; dodge"
+      },
+      {
+        "input": "Space, or A on a gamepad",
         "does": "Use what is glowing beside you, otherwise dodge"
       },
       {
@@ -59,7 +63,11 @@
         "does": "歩く"
       },
       {
-        "input": "タップ、スペースキー、ゲームパッドのA",
+        "input": "ものをタップ、床をタップ",
+        "does": "そこまで歩いて使う、よける"
+      },
+      {
+        "input": "スペースキー、ゲームパッドのA",
         "does": "光るもののそばでは使う。それ以外ではよける"
       },
       {
@@ -97,7 +105,11 @@
         "does": "走动"
       },
       {
-        "input": "点一下屏幕、空格键，或手柄 A 键",
+        "input": "点一下东西；点一下地面",
+        "does": "走过去使用；闪避"
+      },
+      {
+        "input": "空格键，或手柄 A 键",
         "does": "旁边有发光的东西就使用，没有就闪避"
       },
       {

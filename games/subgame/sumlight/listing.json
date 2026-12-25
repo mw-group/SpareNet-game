@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Sumlight",
+    "ja": "数あかり",
+    "zh": "算灯"
+  },
+  "blurb": {
+    "en": "Climb a dark tower where every lock, bridge and spell is a formula, at the school year you choose, from first grade to the end of high school.",
+    "ja": "灯の消えた塔を、答えをともしながらのぼります。問題は小学1年から高校3年まで。",
+    "zh": "灯灭了的高塔里，每道锁、每座桥都是一道算式。题目从小学一年级到高中三年级，自己选。"
+  },
+  "about": {
+    "en": "Last night the lamp on the hill went out. It burned on right answers, and ink has crept up the tower and swallowed the numbers. Your master is away, so you, the apprentice, take the small lantern and start to climb.\n\nSums are not a test between the fights here; they are what you do with your hands. Light the stone with the right answer, cross the water on the planks that are worth the right number, put the lamps in order, load the scale. While a formula is open, stand still and time almost stops, so nobody hurries you. A wrong answer shows how it is done, and the same kind of question comes back a little later.\n\nYour tool strikes by itself while you steer and dodge. There are eight tools in all, from a pointer to a pair of great compasses, and five charms.\n\nFive floors, each with its own ink master, and 82 kinds of questions over twelve school years. For one player. Your climb is kept after every room, and each school year has its own ranking.",
+    "ja": "丘の上には、正しい答えで燃える灯がありました。ゆうべその灯が消え、墨が塔をはいのぼって数をのみこんでしまいました。師匠は留守。弟子のあなたが、小さなランタンを手に塔をのぼります。\n\nこの塔では、計算がそのまま冒険の動きになります。答えの石に灯をともす、正しい板をふんで水をわたる、小さい順に灯をならべる、おもりを合わせる。式が出ているあいだは、立ちどまれば時間もほとんど止まるので、あわてることはありません。まちがえると解き方が出て、同じ種類の問題が少しあとでもう一度出てきます。\n\n戦いでは道具が自然に動くので、あなたは歩いてよけるだけです。指し棒や三角定規、大コンパスなど道具は8つ、お守りは5つあります。\n\n塔は5階、各階に墨の主が待っています。問題は小学1年から高校3年までの12学年、あわせて82種類です。ひとり用で、部屋をぬけるたびに記録が残ります。ランキングは学年ごとに分かれています。",
+    "zh": "山丘上有一盏靠正确答案燃烧的灯。昨夜灯灭了，墨水爬上高塔，把数字都吞了下去。师父不在家，你这个徒弟提起小灯笼，一层一层往上爬。\n\n在这里，算题不是打斗之间的考试，而是你要亲手做的事：点亮写着答案的石碑，踩对木板过水，把灯从小到大点亮，用砝码凑出一个数。算式出现时站着不动，时间几乎停住，没有人催你。答错了会看到解法，同类的题过一会儿会再来。\n\n打墨怪时，手里的工具会自己出手，你只管走位和闪避。从教鞭、三角板到大圆规，一共有八件工具、五个护符。\n\n全塔五层，每层都有一个墨怪头目。题目分十二个年级，共 82 种。一个人玩，每过一个房间都会保存，每个年级各有自己的排行榜。"
+  }
+}

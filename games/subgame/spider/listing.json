@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Spider",
+    "ja": "スパイダー",
+    "zh": "蜘蛛纸牌"
+  },
+  "blurb": {
+    "en": "Classic spider solitaire with one, two or four suits, endless undo and hints that look for a way to win.",
+    "ja": "2組のトランプで遊ぶソリティア。1色、2色、4色から選べて、何手でも戻せます。",
+    "zh": "两副牌的经典纸牌。一种、两种、四种花色都能玩，撤销不限，提示会帮你找赢法。"
+  },
+  "about": {
+    "en": "Two packs, ten columns, eight suits to bring home. Build a whole suit from king down to ace in one column and it leaves the table; clear all eight and you have won.\n\nPlay with one, two or four suits: the more colours lie on the table, the longer you will think. For each of the 2,000 deals the table knows whether a way to win has been found: for all of them with one suit, 1,965 with two and 1,402 with four. You can keep to those, or take whatever comes. The hint knows the hidden cards too and looks for a way that wins, and \"Can I still win?\" tells you when it is time to take a few moves back.\n\nUndo has no limit. Drag cards or just tap them; mouse, touch, keyboard and gamepad all work. An unfinished game waits for you, and wins, streaks and best times are kept. For one player.",
+    "ja": "2組のトランプを10の列に並べて遊ぶソリティアです。1つの列に同じマークをKからAまでそろえると、その13枚が片付きます。8組すべて片付ければ完成です。\n\nマークの数は1色、2色、4色から選べます。色がふえるほど、じっくり考えることになります。用意した2000通りの配りのうち、解き方が見つかっているのは1色ですべて、2色で1965通り、4色で1402通り。その配りだけで遊ぶことも、おまかせにすることもできます。ヒントは裏向きの札も知っていて、勝てる道をさがします。行きづまったら「まだ勝てる？」とたずねてみてください。\n\n一手戻すのは何度でも。札は引いても、軽く触れるだけでも動きます。マウス、タッチ、キーボード、ゲームパッドで遊べます。途中のゲームは次に開いたときに続けられ、勝率や連勝、最短タイムも残ります。ひとり用です。",
+    "zh": "两副牌，十列，八组花色等你收齐。在一列里把同一花色从 K 到 A 接好，这十三张就会离开桌面；八组全收走，就赢了。\n\n可以用一种、两种或四种花色来玩，花色越多，越要多想几步。2000 副牌局里，已经找到赢法的，一种花色是全部，两种花色有 1965 局，四种花色有 1402 局。可以只玩这些，也可以完全随机。提示连盖着的牌也知道，会替你找能赢的走法；觉得走不下去时，问一句“现在还能赢吗？”，就知道该不该退几步。\n\n撤销不限次数。拖着牌走，或者轻点一下都行，鼠标、触屏、键盘、手柄都能用。没玩完的一局会留着，胜率、连胜、最短用时都有记录。一个人玩。"
+  }
+}
