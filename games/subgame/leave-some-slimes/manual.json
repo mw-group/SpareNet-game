@@ -1,0 +1,122 @@
+{
+  "en": {
+    "goal": "You are the new field keeper. The village pins up an order, and the animals of the field could fill it in one afternoon. But whoever is left tonight eats, multiplies or goes hungry, and the hungry come to the fence.",
+    "steps": [
+      "By day you have a few points of strength. Each tap on an animal costs one; a slime takes two, a wolf six. Nothing is carried over to tomorrow.",
+      "Hold the moon and it is night. The big ones eat first. Each that finds nothing costs boards of the fence, and so does each that finds no room.",
+      "Whoever has eaten has young: two slimes make one more, four wolves one more. The card of each kind tells you; tap its line on the right.",
+      "The list on the right shows what tonight will bring if you stop now. It changes with every catch.",
+      "The order counts when the numbers are there and next morning every kind that lived here is still here.",
+      "Wages buy strength, a spyglass that sees further nights, and a better stick."
+    ],
+    "controls": [
+      {
+        "input": "Tap or click the ground; arrow keys or stick",
+        "does": "Walk"
+      },
+      {
+        "input": "Tap or click an animal; Space, Enter or Z; A",
+        "does": "Hit once"
+      },
+      {
+        "input": "Tap a line on the right; C; X",
+        "does": "The card of a kind"
+      },
+      {
+        "input": "Hold the moon; hold M; hold Y",
+        "does": "Night"
+      },
+      {
+        "input": "Esc or P; Start",
+        "does": "A breather"
+      }
+    ],
+    "tips": [
+      "Hold a finger down during the night and it passes faster.",
+      "A full field is not a good field: at two thirds it grows best.",
+      "A kind that is gone comes back a day later, two at a time.",
+      "Fields you have kept can be taken again for a third of the wage.",
+      "An unfinished field waits for you on the morning you left it."
+    ]
+  },
+  "ja": {
+    "goal": "きみは新しい野原の番人。村の注文は、その気になれば半日で片づく。でも夜になると、残った生きものが食べて、ふえて、食べそこねたものは柵のほうへ来る。",
+    "steps": [
+      "昼は、力の数だけたたける。スライムは二回、狼は六回。余った力は、あしたへ持ちこせない。",
+      "月を長押しすると夜。大きいものから食べる。食べそこねたぶんと、野原に入りきらないぶんだけ、柵がへる。",
+      "まんぷくのものは子をふやす。スライムは二ひきで一ぴき、狼は四ひきで一ぴき。右の表の行をタップすると、くわしく見られる。",
+      "右の表は、今やめたら今夜どうなるか。一ぴきとるたびに変わる。",
+      "数がそろって、次の朝にどの種類もまだいれば、注文はできあがり。",
+      "お金で、力、もっと先の夜が見える望遠鏡、いい棒を手に入れよう。"
+    ],
+    "controls": [
+      {
+        "input": "地面をタップ・クリック、矢印キー、スティック",
+        "does": "歩く"
+      },
+      {
+        "input": "どうぶつをタップ・クリック、スペース、Enter、Z、A",
+        "does": "一回たたく"
+      },
+      {
+        "input": "右の表の行をタップ、C、X",
+        "does": "その種類のカード"
+      },
+      {
+        "input": "月を長押し、M長押し、Y長押し",
+        "does": "夜にする"
+      },
+      {
+        "input": "Esc、P、Start",
+        "does": "ひと休み"
+      }
+    ],
+    "tips": [
+      "夜のあいだに画面を押していると、早く進む。",
+      "野原は、三分の二くらい入っている時がいちばんふえる。",
+      "いなくなった種類は、一日おいて山のむこうから来る。",
+      "守った野原はもう一度受けられる。お金は三分の一。",
+      "途中の野原は、出た日の朝からつづけられる。"
+    ]
+  },
+  "zh": {
+    "goal": "你是新来的护林员。村里贴的告示，真要动手，半天就能打够。可是天一黑，剩下的会自己吃、自己生，没吃上的就到篱笆边来了。",
+    "steps": [
+      "白天有几份力气，点一下打一下，一下用一份。史莱姆两下，狼六下。力气留不到明天。",
+      "按住月亮就天黑。大的先吃；没吃上的、住不下的，都会让篱笆少几格。篱笆一共六格。",
+      "吃饱的添小的：两只史莱姆添一只，四只狼添一只。点右边表里的一行，能看到那一种的全部规矩。",
+      "右边的表写着：现在就天黑的话，今晚会怎样。每打掉一只它就变。",
+      "数够了，而且第二天早上原来的每一种都还在，就交货。",
+      "工钱能换力气、看得更远的望远镜和好棍子。"
+    ],
+    "controls": [
+      {
+        "input": "点地面；方向键或摇杆",
+        "does": "走"
+      },
+      {
+        "input": "点动物；空格、回车或 Z；手柄 A",
+        "does": "打一下"
+      },
+      {
+        "input": "点右边表里的一行；C；X",
+        "does": "看那一种的卡片"
+      },
+      {
+        "input": "按住月亮；按住 M；按住 Y",
+        "does": "天黑"
+      },
+      {
+        "input": "Esc 或 P；手柄 Start",
+        "does": "歇一下"
+      }
+    ],
+    "tips": [
+      "天黑以后按住屏幕，过得快些。",
+      "野地不是越满越好，住到三分之二时添得最快。",
+      "哪一种打光了，隔一天山那边会过来一两只。",
+      "守过的地可以再守，工钱给三分之一。",
+      "守到一半离开，下次从那天早上接着来。"
+    ]
+  }
+}

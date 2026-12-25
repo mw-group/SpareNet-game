@@ -1,0 +1,280 @@
+{
+  "title": "Leave Some Slimes",
+  "zh": "别把史莱姆打光",
+  "game": "A field keeper takes animals from a field for the village, and every night the ones left behind eat, multiply or go hungry. The art is knowing when to stop.",
+  "player": "Alone on a phone or computer, thinking quietly, sometimes laughing.",
+  "mood": "A soft toy world of jelly: round, wobbling, friendly. Days are light, nights are quiet, and quiet means that all are fed.",
+  "music": [
+    {
+      "name": "map",
+      "seconds": 25,
+      "what": "A small friendly tune for walking out in the morning. No seam.",
+      "zh": "标题、地图、小铺、图鉴"
+    },
+    {
+      "name": "day",
+      "seconds": 28,
+      "what": "The same tune, thinner, with pauses, leaving room to think and for the voices of the animals. No seam.",
+      "zh": "白天"
+    },
+    {
+      "name": "night",
+      "seconds": 20,
+      "what": "Almost nothing: a still night, one clear drop now and then. No seam.",
+      "zh": "天黑、没守住"
+    },
+    {
+      "name": "valley",
+      "seconds": 17,
+      "what": "The same tune slow and wide, dusk, two people who have found each other. No seam.",
+      "zh": "结尾"
+    }
+  ],
+  "effects": [
+    {
+      "name": "tap",
+      "seconds": 0.15,
+      "often": "on every button",
+      "what": "A soft bubble.",
+      "zh": "按钮"
+    },
+    {
+      "name": "move",
+      "seconds": 0.1,
+      "often": "often",
+      "what": "The mark moves on.",
+      "zh": "移动选框"
+    },
+    {
+      "name": "no",
+      "seconds": 0.3,
+      "often": "now and then",
+      "what": "Not possible. Kind.",
+      "zh": "不行"
+    },
+    {
+      "name": "step",
+      "seconds": 0.2,
+      "often": "all the time, very soft",
+      "what": "A shoe in grass.",
+      "zh": "脚步"
+    },
+    {
+      "name": "boing",
+      "seconds": 0.6,
+      "often": "very often",
+      "what": "A tap on jelly, it wobbles; never painful.",
+      "zh": "打中"
+    },
+    {
+      "name": "pop",
+      "seconds": 0.5,
+      "often": "very often",
+      "what": "It has jumped off and is gone, funny.",
+      "zh": "到手"
+    },
+    {
+      "name": "jar",
+      "seconds": 0.6,
+      "often": "often",
+      "what": "Something drops into the collecting jar.",
+      "zh": "进了罐子"
+    },
+    {
+      "name": "dusk",
+      "seconds": 2,
+      "often": "often",
+      "what": "Evening falls.",
+      "zh": "天黑"
+    },
+    {
+      "name": "gulp",
+      "seconds": 0.35,
+      "often": "very often",
+      "what": "Swallowed in one go, cosy.",
+      "zh": "吃掉"
+    },
+    {
+      "name": "howl",
+      "seconds": 1.3,
+      "often": "now and then",
+      "what": "Far away somebody is hungry. Lonely, not frightening.",
+      "zh": "饿了"
+    },
+    {
+      "name": "bump",
+      "seconds": 0.9,
+      "often": "now and then",
+      "what": "Somebody runs into a wooden fence, a board falls.",
+      "zh": "撞篱笆"
+    },
+    {
+      "name": "born",
+      "seconds": 0.7,
+      "often": "very often",
+      "what": "A small one is there.",
+      "zh": "添小的"
+    },
+    {
+      "name": "come",
+      "seconds": 1,
+      "often": "now and then",
+      "what": "Somebody comes wandering over the hill.",
+      "zh": "从山那边来"
+    },
+    {
+      "name": "over",
+      "seconds": 0.9,
+      "often": "now and then",
+      "what": "Over the fence into the vegetables.",
+      "zh": "翻过篱笆"
+    },
+    {
+      "name": "dawn",
+      "seconds": 2,
+      "often": "often",
+      "what": "A cock and a bucket: morning.",
+      "zh": "天亮"
+    },
+    {
+      "name": "full",
+      "seconds": 2.4,
+      "often": "often",
+      "what": "Nobody is hungry. Only wind.",
+      "zh": "安静的晚上"
+    },
+    {
+      "name": "coin",
+      "seconds": 0.6,
+      "often": "often",
+      "what": "Wages.",
+      "zh": "工钱"
+    },
+    {
+      "name": "buy",
+      "seconds": 1.1,
+      "often": "now and then",
+      "what": "A better tool.",
+      "zh": "换了东西"
+    },
+    {
+      "name": "page",
+      "seconds": 0.3,
+      "often": "often",
+      "what": "A page of the guide.",
+      "zh": "翻开"
+    },
+    {
+      "name": "seal",
+      "seconds": 1.2,
+      "often": "fourteen times in all",
+      "what": "A seal is pressed on.",
+      "zh": "盖章"
+    },
+    {
+      "name": "done",
+      "seconds": 2.8,
+      "often": "now and then",
+      "what": "The order is handed over and all are still there.",
+      "zh": "交货"
+    },
+    {
+      "name": "fail",
+      "seconds": 2.2,
+      "often": "now and then",
+      "what": "The fence is down. A small sigh.",
+      "zh": "没守住"
+    },
+    {
+      "name": "word",
+      "seconds": 0.6,
+      "often": "often",
+      "what": "Somebody says a few words, no language.",
+      "zh": "说话"
+    },
+    {
+      "name": "final",
+      "seconds": 8,
+      "often": "once",
+      "what": "The quiet end in the valley.",
+      "zh": "结局"
+    },
+    {
+      "name": "c-flower",
+      "seconds": 0.5,
+      "often": "all the time, very soft",
+      "what": "The short voice of a flower. Told apart from the others with closed eyes.",
+      "zh": "花"
+    },
+    {
+      "name": "c-slime",
+      "seconds": 0.5,
+      "often": "all the time, very soft",
+      "what": "The short voice of a slime. Told apart from the others with closed eyes.",
+      "zh": "史莱姆"
+    },
+    {
+      "name": "c-bug",
+      "seconds": 0.5,
+      "often": "all the time, very soft",
+      "what": "The short voice of a bug. Told apart from the others with closed eyes.",
+      "zh": "虫"
+    },
+    {
+      "name": "c-bee",
+      "seconds": 0.5,
+      "often": "all the time, very soft",
+      "what": "The short voice of a bee. Told apart from the others with closed eyes.",
+      "zh": "蜂"
+    },
+    {
+      "name": "c-rabbit",
+      "seconds": 0.5,
+      "often": "all the time, very soft",
+      "what": "The short voice of a rabbit. Told apart from the others with closed eyes.",
+      "zh": "兔子"
+    },
+    {
+      "name": "c-mole",
+      "seconds": 0.5,
+      "often": "all the time, very soft",
+      "what": "The short voice of a mole. Told apart from the others with closed eyes.",
+      "zh": "鼹鼠"
+    },
+    {
+      "name": "c-wolf",
+      "seconds": 0.5,
+      "often": "all the time, very soft",
+      "what": "The short voice of a wolf, friendly. Told apart from the others with closed eyes.",
+      "zh": "狼"
+    },
+    {
+      "name": "c-fox",
+      "seconds": 0.5,
+      "often": "all the time, very soft",
+      "what": "The short voice of a fox. Told apart from the others with closed eyes.",
+      "zh": "狐狸"
+    },
+    {
+      "name": "c-owl",
+      "seconds": 0.5,
+      "often": "all the time, very soft",
+      "what": "The short voice of an owl. Told apart from the others with closed eyes.",
+      "zh": "猫头鹰"
+    },
+    {
+      "name": "c-bear",
+      "seconds": 0.5,
+      "often": "all the time, very soft",
+      "what": "The short voice of a bear, drowsy. Told apart from the others with closed eyes.",
+      "zh": "熊"
+    },
+    {
+      "name": "c-dragon",
+      "seconds": 0.5,
+      "often": "all the time, very soft",
+      "what": "The short voice of a small dragon, drowsy. Told apart from the others with closed eyes.",
+      "zh": "小龙"
+    }
+  ]
+}

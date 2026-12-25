@@ -1,0 +1,967 @@
+{
+  "style": "Everything is made of clear coloured jelly: light falls through, darker at the thick lower edge, a thin bright rim inside, one wet white highlight at the upper left, a coloured glow on the ground below. Soft round shapes, no black outlines, tiny dark eyes. Pale custard-cream ground. Colours: cream #fff6e2, custard #fbe9c4, lemon #f7d84a, lime #b9dc4e, mint #7fdcc0, grape #9b7fd1, rose #f59bb5, ink #4a3a5c. No text. No text, no letters, no numbers, no logo, no signature.",
+  "items": [
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A meadow of pale custard cream with light green patches. In the middle a young field keeper with a big green hat and green coat, holding a brown stick with a pink ball on top. Around are clear jelly animals: lime-green dome-shaped slimes, some smiling with closed eyes, a milky rabbit and a pink flower with a face at the lower left. On the right behind a low amber fence sits a blue wolf with an embarrassed look and drooping ears. Round pink and green jelly trees far behind, soft hills, pale sky. Calm sky in the upper middle."
+    },
+    {
+      "name": "opening",
+      "file": "assets/img/opening.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "cover",
+      "refUse": "same",
+      "prompt": "The cover once more, a little wider on all sides."
+    },
+    {
+      "name": "land-0",
+      "file": "assets/img/land-0.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "cover",
+      "refUse": "cast",
+      "prompt": "Only an empty field seen slanted from above, spring, custard cream ground with light green patches, mint hills. Ground fills the lower three quarters, two rows of hills, pale sky. Nobody, no trees."
+    },
+    {
+      "name": "land-1",
+      "file": "assets/img/land-1.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "land-0",
+      "refUse": "cast",
+      "prompt": "Only an empty field seen slanted from above, summer, warm cream ground with fresh green patches, green hills. Ground fills the lower three quarters, two rows of hills, pale sky. Nobody, no trees."
+    },
+    {
+      "name": "land-2",
+      "file": "assets/img/land-2.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "land-0",
+      "refUse": "cast",
+      "prompt": "Only an empty field seen slanted from above, autumn, apricot ground with amber patches, orange hills. Ground fills the lower three quarters, two rows of hills, pale sky. Nobody, no trees."
+    },
+    {
+      "name": "land-3",
+      "file": "assets/img/land-3.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "land-0",
+      "refUse": "cast",
+      "prompt": "Only an empty field seen slanted from above, winter, milk-white ground with pale blue patches and small snow dots, blue hills. Ground fills the lower three quarters, two rows of hills, pale sky. Nobody, no trees."
+    },
+    {
+      "name": "land-4",
+      "file": "assets/img/land-4.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "land-0",
+      "refUse": "cast",
+      "prompt": "Only an empty field seen slanted from above, a quiet valley at dusk, pale lilac ground with mint patches, violet hills. Ground fills the lower three quarters, two rows of hills, pale sky. Nobody, no trees."
+    },
+    {
+      "name": "map",
+      "file": "assets/img/map.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "land-0",
+      "refUse": "cast",
+      "prompt": "A hand-made map: on pale cream lie six flat see-through jelly patches one after another, light green, green, green, apricot, icy white, and lilac at the lower left."
+    },
+    {
+      "name": "tree-0",
+      "file": "assets/img/tree-0.png",
+      "size": [
+        150,
+        200
+      ],
+      "transparent": true,
+      "prompt": "One round-topped tree of clear pink jelly on a brown stem."
+    },
+    {
+      "name": "tree-1",
+      "file": "assets/img/tree-1.png",
+      "size": [
+        150,
+        200
+      ],
+      "transparent": true,
+      "ref": "tree-0",
+      "refUse": "same",
+      "prompt": "One round-topped tree of clear green jelly on a brown stem."
+    },
+    {
+      "name": "tree-2",
+      "file": "assets/img/tree-2.png",
+      "size": [
+        150,
+        200
+      ],
+      "transparent": true,
+      "ref": "tree-0",
+      "refUse": "same",
+      "prompt": "One round-topped tree of clear amber jelly on a brown stem."
+    },
+    {
+      "name": "tree-3",
+      "file": "assets/img/tree-3.png",
+      "size": [
+        150,
+        200
+      ],
+      "transparent": true,
+      "ref": "tree-0",
+      "refUse": "same",
+      "prompt": "One round-topped tree of clear pale blue jelly on a brown stem."
+    },
+    {
+      "name": "tree-4",
+      "file": "assets/img/tree-4.png",
+      "size": [
+        150,
+        200
+      ],
+      "transparent": true,
+      "ref": "tree-0",
+      "refUse": "same",
+      "prompt": "One round-topped tree of clear violet jelly on a brown stem."
+    },
+    {
+      "name": "flower",
+      "file": "assets/img/flower.png",
+      "size": [
+        74,
+        84
+      ],
+      "transparent": true,
+      "prompt": "A pink jelly flower with a yellow face, green stem and one leaf of clear jelly, seen from the front, calm small smile."
+    },
+    {
+      "name": "flower-fed",
+      "file": "assets/img/flower-fed.png",
+      "size": [
+        74,
+        84
+      ],
+      "transparent": true,
+      "ref": "flower",
+      "refUse": "same",
+      "prompt": "The same animal, full and happy: eyes closed in two arcs, rosy cheeks, open smile."
+    },
+    {
+      "name": "flower-hungry",
+      "file": "assets/img/flower-hungry.png",
+      "size": [
+        74,
+        84
+      ],
+      "transparent": true,
+      "ref": "flower",
+      "refUse": "same",
+      "prompt": "The same animal, hungry: slanting worried brows, small mouth turned down."
+    },
+    {
+      "name": "slime",
+      "file": "assets/img/slime.png",
+      "size": [
+        92,
+        80
+      ],
+      "transparent": true,
+      "ref": "flower",
+      "refUse": "cast",
+      "prompt": "A dome-shaped lime-green slime of clear jelly, seen from the front, calm small smile."
+    },
+    {
+      "name": "slime-fed",
+      "file": "assets/img/slime-fed.png",
+      "size": [
+        92,
+        80
+      ],
+      "transparent": true,
+      "ref": "slime",
+      "refUse": "same",
+      "prompt": "The same animal, full and happy: eyes closed in two arcs, rosy cheeks, open smile."
+    },
+    {
+      "name": "slime-hungry",
+      "file": "assets/img/slime-hungry.png",
+      "size": [
+        92,
+        80
+      ],
+      "transparent": true,
+      "ref": "slime",
+      "refUse": "same",
+      "prompt": "The same animal, hungry: slanting worried brows, small mouth turned down."
+    },
+    {
+      "name": "bug",
+      "file": "assets/img/bug.png",
+      "size": [
+        66,
+        60
+      ],
+      "transparent": true,
+      "ref": "flower",
+      "refUse": "cast",
+      "prompt": "A small mint-green beetle, round, with two feelers of clear jelly, seen from the front, calm small smile."
+    },
+    {
+      "name": "bug-fed",
+      "file": "assets/img/bug-fed.png",
+      "size": [
+        66,
+        60
+      ],
+      "transparent": true,
+      "ref": "bug",
+      "refUse": "same",
+      "prompt": "The same animal, full and happy: eyes closed in two arcs, rosy cheeks, open smile."
+    },
+    {
+      "name": "bug-hungry",
+      "file": "assets/img/bug-hungry.png",
+      "size": [
+        66,
+        60
+      ],
+      "transparent": true,
+      "ref": "bug",
+      "refUse": "same",
+      "prompt": "The same animal, hungry: slanting worried brows, small mouth turned down."
+    },
+    {
+      "name": "bee",
+      "file": "assets/img/bee.png",
+      "size": [
+        86,
+        80
+      ],
+      "transparent": true,
+      "ref": "flower",
+      "refUse": "cast",
+      "prompt": "A round lemon-yellow bee with two dark stripes and pale wings of clear jelly, seen from the front, calm small smile."
+    },
+    {
+      "name": "bee-fed",
+      "file": "assets/img/bee-fed.png",
+      "size": [
+        86,
+        80
+      ],
+      "transparent": true,
+      "ref": "bee",
+      "refUse": "same",
+      "prompt": "The same animal, full and happy: eyes closed in two arcs, rosy cheeks, open smile."
+    },
+    {
+      "name": "bee-hungry",
+      "file": "assets/img/bee-hungry.png",
+      "size": [
+        86,
+        80
+      ],
+      "transparent": true,
+      "ref": "bee",
+      "refUse": "same",
+      "prompt": "The same animal, hungry: slanting worried brows, small mouth turned down."
+    },
+    {
+      "name": "rabbit",
+      "file": "assets/img/rabbit.png",
+      "size": [
+        90,
+        108
+      ],
+      "transparent": true,
+      "ref": "flower",
+      "refUse": "cast",
+      "prompt": "A milk-white rabbit with pink inner ears and a round tail of clear jelly, seen from the front, calm small smile."
+    },
+    {
+      "name": "rabbit-fed",
+      "file": "assets/img/rabbit-fed.png",
+      "size": [
+        90,
+        108
+      ],
+      "transparent": true,
+      "ref": "rabbit",
+      "refUse": "same",
+      "prompt": "The same animal, full and happy: eyes closed in two arcs, rosy cheeks, open smile."
+    },
+    {
+      "name": "rabbit-hungry",
+      "file": "assets/img/rabbit-hungry.png",
+      "size": [
+        90,
+        108
+      ],
+      "transparent": true,
+      "ref": "rabbit",
+      "refUse": "same",
+      "prompt": "The same animal, hungry: slanting worried brows, small mouth turned down, ears hanging."
+    },
+    {
+      "name": "mole",
+      "file": "assets/img/mole.png",
+      "size": [
+        92,
+        86
+      ],
+      "transparent": true,
+      "ref": "flower",
+      "refUse": "cast",
+      "prompt": "A grape-violet mole with a pink nose and big pink paws of clear jelly, seen from the front, calm small smile."
+    },
+    {
+      "name": "mole-fed",
+      "file": "assets/img/mole-fed.png",
+      "size": [
+        92,
+        86
+      ],
+      "transparent": true,
+      "ref": "mole",
+      "refUse": "same",
+      "prompt": "The same animal, full and happy: eyes closed in two arcs, rosy cheeks, open smile."
+    },
+    {
+      "name": "mole-hungry",
+      "file": "assets/img/mole-hungry.png",
+      "size": [
+        92,
+        86
+      ],
+      "transparent": true,
+      "ref": "mole",
+      "refUse": "same",
+      "prompt": "The same animal, hungry: slanting worried brows, small mouth turned down."
+    },
+    {
+      "name": "wolf",
+      "file": "assets/img/wolf.png",
+      "size": [
+        136,
+        122
+      ],
+      "transparent": true,
+      "ref": "flower",
+      "refUse": "cast",
+      "prompt": "A berry-blue wolf sitting upright, pointed ears, pale belly, thick tail of clear jelly, seen from the front, calm small smile."
+    },
+    {
+      "name": "wolf-fed",
+      "file": "assets/img/wolf-fed.png",
+      "size": [
+        136,
+        122
+      ],
+      "transparent": true,
+      "ref": "wolf",
+      "refUse": "same",
+      "prompt": "The same animal, full and happy: eyes closed in two arcs, rosy cheeks, open smile."
+    },
+    {
+      "name": "wolf-hungry",
+      "file": "assets/img/wolf-hungry.png",
+      "size": [
+        136,
+        122
+      ],
+      "transparent": true,
+      "ref": "wolf",
+      "refUse": "same",
+      "prompt": "The same animal, hungry: slanting worried brows, small mouth turned down, ears hanging."
+    },
+    {
+      "name": "fox",
+      "file": "assets/img/fox.png",
+      "size": [
+        132,
+        112
+      ],
+      "transparent": true,
+      "ref": "flower",
+      "refUse": "cast",
+      "prompt": "An amber fox sitting upright, cream chest and tail tip of clear jelly, seen from the front, calm small smile."
+    },
+    {
+      "name": "fox-fed",
+      "file": "assets/img/fox-fed.png",
+      "size": [
+        132,
+        112
+      ],
+      "transparent": true,
+      "ref": "fox",
+      "refUse": "same",
+      "prompt": "The same animal, full and happy: eyes closed in two arcs, rosy cheeks, open smile."
+    },
+    {
+      "name": "fox-hungry",
+      "file": "assets/img/fox-hungry.png",
+      "size": [
+        132,
+        112
+      ],
+      "transparent": true,
+      "ref": "fox",
+      "refUse": "same",
+      "prompt": "The same animal, hungry: slanting worried brows, small mouth turned down, ears hanging."
+    },
+    {
+      "name": "owl",
+      "file": "assets/img/owl.png",
+      "size": [
+        116,
+        118
+      ],
+      "transparent": true,
+      "ref": "flower",
+      "refUse": "cast",
+      "prompt": "A lilac owl with big cream eyes and small ear tufts of clear jelly, seen from the front, calm small smile."
+    },
+    {
+      "name": "owl-fed",
+      "file": "assets/img/owl-fed.png",
+      "size": [
+        116,
+        118
+      ],
+      "transparent": true,
+      "ref": "owl",
+      "refUse": "same",
+      "prompt": "The same animal, full and happy: eyes closed in two arcs, rosy cheeks, open smile."
+    },
+    {
+      "name": "owl-hungry",
+      "file": "assets/img/owl-hungry.png",
+      "size": [
+        116,
+        118
+      ],
+      "transparent": true,
+      "ref": "owl",
+      "refUse": "same",
+      "prompt": "The same animal, hungry: slanting worried brows, small mouth turned down."
+    },
+    {
+      "name": "bear",
+      "file": "assets/img/bear.png",
+      "size": [
+        204,
+        184
+      ],
+      "transparent": true,
+      "ref": "flower",
+      "refUse": "cast",
+      "prompt": "A big cola-brown bear, sitting, custard belly of clear jelly, seen from the front, calm small smile."
+    },
+    {
+      "name": "bear-fed",
+      "file": "assets/img/bear-fed.png",
+      "size": [
+        204,
+        184
+      ],
+      "transparent": true,
+      "ref": "bear",
+      "refUse": "same",
+      "prompt": "The same animal, full and happy: eyes closed in two arcs, rosy cheeks, open smile."
+    },
+    {
+      "name": "bear-hungry",
+      "file": "assets/img/bear-hungry.png",
+      "size": [
+        204,
+        184
+      ],
+      "transparent": true,
+      "ref": "bear",
+      "refUse": "same",
+      "prompt": "The same animal, hungry: slanting worried brows, small mouth turned down."
+    },
+    {
+      "name": "dragon",
+      "file": "assets/img/dragon.png",
+      "size": [
+        260,
+        210
+      ],
+      "transparent": true,
+      "ref": "flower",
+      "refUse": "cast",
+      "prompt": "A big plump green dragon, sitting, lemon belly and horns, small mint wings of clear jelly, seen from the front, calm small smile."
+    },
+    {
+      "name": "dragon-fed",
+      "file": "assets/img/dragon-fed.png",
+      "size": [
+        260,
+        210
+      ],
+      "transparent": true,
+      "ref": "dragon",
+      "refUse": "same",
+      "prompt": "The same animal, full and happy: eyes closed in two arcs, rosy cheeks, open smile."
+    },
+    {
+      "name": "dragon-hungry",
+      "file": "assets/img/dragon-hungry.png",
+      "size": [
+        260,
+        210
+      ],
+      "transparent": true,
+      "ref": "dragon",
+      "refUse": "same",
+      "prompt": "The same animal, hungry: slanting worried brows, small mouth turned down."
+    },
+    {
+      "name": "keeper-stand",
+      "file": "assets/img/keeper-stand.png",
+      "size": [
+        170,
+        160
+      ],
+      "transparent": true,
+      "ref": "flower",
+      "refUse": "cast",
+      "prompt": "A young field keeper with a round head, brown hair, big green hat with a cream band, green coat, brown boots, a stick with a pink ball, standing, stick upright in the hand."
+    },
+    {
+      "name": "keeper-walk0",
+      "file": "assets/img/keeper-walk0.png",
+      "size": [
+        170,
+        160
+      ],
+      "transparent": true,
+      "ref": "keeper-stand",
+      "refUse": "same",
+      "prompt": "A young field keeper with a round head, brown hair, big green hat with a cream band, green coat, brown boots, a stick with a pink ball, walking, left foot in front."
+    },
+    {
+      "name": "keeper-walk1",
+      "file": "assets/img/keeper-walk1.png",
+      "size": [
+        170,
+        160
+      ],
+      "transparent": true,
+      "ref": "keeper-stand",
+      "refUse": "same",
+      "prompt": "A young field keeper with a round head, brown hair, big green hat with a cream band, green coat, brown boots, a stick with a pink ball, walking, right foot in front."
+    },
+    {
+      "name": "keeper-hit",
+      "file": "assets/img/keeper-hit.png",
+      "size": [
+        170,
+        160
+      ],
+      "transparent": true,
+      "ref": "keeper-stand",
+      "refUse": "same",
+      "prompt": "A young field keeper with a round head, brown hair, big green hat with a cream band, green coat, brown boots, a stick with a pink ball, tapping something in front with the stick, stick stretched to the lower right."
+    },
+    {
+      "name": "keeper-tired",
+      "file": "assets/img/keeper-tired.png",
+      "size": [
+        170,
+        160
+      ],
+      "transparent": true,
+      "ref": "keeper-stand",
+      "refUse": "same",
+      "prompt": "A young field keeper with a round head, brown hair, big green hat with a cream band, green coat, brown boots, a stick with a pink ball, tired, shoulders low, leaning on the stick."
+    },
+    {
+      "name": "mayor-stand",
+      "file": "assets/img/mayor-stand.png",
+      "size": [
+        170,
+        160
+      ],
+      "transparent": true,
+      "ref": "keeper-stand",
+      "refUse": "cast",
+      "prompt": "An elderly mayor with a round head, white beard and brows, grape-violet coat, standing."
+    },
+    {
+      "name": "minnow-stand",
+      "file": "assets/img/minnow-stand.png",
+      "size": [
+        170,
+        160
+      ],
+      "transparent": true,
+      "ref": "keeper-stand",
+      "refUse": "cast",
+      "prompt": "A small girl with dark hair, two red hair balls and a lemon-yellow coat, standing."
+    },
+    {
+      "name": "sheaf-stand",
+      "file": "assets/img/sheaf-stand.png",
+      "size": [
+        170,
+        160
+      ],
+      "transparent": true,
+      "ref": "keeper-stand",
+      "refUse": "cast",
+      "prompt": "A woman with long wheat-blond hair, yellow straw hat and amber coat, standing."
+    },
+    {
+      "name": "board",
+      "file": "assets/img/board.png",
+      "size": [
+        160,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A short piece of low fence: three amber jelly boards with pointed tops on one rail."
+    },
+    {
+      "name": "board-down",
+      "file": "assets/img/board-down.png",
+      "size": [
+        160,
+        90
+      ],
+      "transparent": true,
+      "ref": "board",
+      "refUse": "same",
+      "prompt": "The same piece of fence lying flat on the ground."
+    },
+    {
+      "name": "force",
+      "file": "assets/img/force.png",
+      "size": [
+        150,
+        140
+      ],
+      "transparent": true,
+      "prompt": "A bent red arm showing its strength."
+    },
+    {
+      "name": "glass",
+      "file": "assets/img/glass.png",
+      "size": [
+        150,
+        140
+      ],
+      "transparent": true,
+      "prompt": "A magnifying glass with a violet rim."
+    },
+    {
+      "name": "stick",
+      "file": "assets/img/stick.png",
+      "size": [
+        150,
+        140
+      ],
+      "transparent": true,
+      "prompt": "A brown stick with a pink ball."
+    },
+    {
+      "name": "moon",
+      "file": "assets/img/moon.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "prompt": "A lemon-yellow crescent moon with two small stars."
+    },
+    {
+      "name": "sun",
+      "file": "assets/img/sun.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A small yellow sun with eight rays."
+    },
+    {
+      "name": "coin",
+      "file": "assets/img/coin.png",
+      "size": [
+        76,
+        76
+      ],
+      "transparent": true,
+      "prompt": "A round yellow coin with one upright stroke."
+    },
+    {
+      "name": "pip",
+      "file": "assets/img/pip.png",
+      "size": [
+        40,
+        40
+      ],
+      "transparent": true,
+      "prompt": "One small red ball of jelly."
+    },
+    {
+      "name": "pip-off",
+      "file": "assets/img/pip-off.png",
+      "size": [
+        40,
+        40
+      ],
+      "transparent": true,
+      "prompt": "An empty pale round hollow."
+    },
+    {
+      "name": "fence",
+      "file": "assets/img/fence.png",
+      "size": [
+        80,
+        70
+      ],
+      "transparent": true,
+      "prompt": "Three amber fence boards on a rail."
+    },
+    {
+      "name": "seal",
+      "file": "assets/img/seal.png",
+      "size": [
+        100,
+        100
+      ],
+      "transparent": true,
+      "prompt": "A red round seal with a jagged rim and a clock face without numbers."
+    },
+    {
+      "name": "arrow",
+      "file": "assets/img/arrow.png",
+      "size": [
+        60,
+        44
+      ],
+      "transparent": true,
+      "prompt": "A dark arrow to the right."
+    },
+    {
+      "name": "arrow-sm",
+      "file": "assets/img/arrow-sm.png",
+      "size": [
+        30,
+        30
+      ],
+      "transparent": true,
+      "prompt": "A small dark arrowhead to the right."
+    },
+    {
+      "name": "eat",
+      "file": "assets/img/eat.png",
+      "size": [
+        60,
+        50
+      ],
+      "transparent": true,
+      "prompt": "A red arrow to the right."
+    },
+    {
+      "name": "back",
+      "file": "assets/img/back.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A dark arrowhead to the left."
+    },
+    {
+      "name": "pause",
+      "file": "assets/img/pause.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Two dark upright strokes."
+    },
+    {
+      "name": "lock",
+      "file": "assets/img/lock.png",
+      "size": [
+        60,
+        70
+      ],
+      "transparent": true,
+      "prompt": "A violet padlock."
+    },
+    {
+      "name": "tick",
+      "file": "assets/img/tick.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A green tick."
+    },
+    {
+      "name": "finger",
+      "file": "assets/img/finger.png",
+      "size": [
+        90,
+        110
+      ],
+      "transparent": true,
+      "prompt": "A white pointing hand."
+    },
+    {
+      "name": "book",
+      "file": "assets/img/book.png",
+      "size": [
+        90,
+        80
+      ],
+      "transparent": true,
+      "prompt": "An open book, one page pink, one mint."
+    },
+    {
+      "name": "heart",
+      "file": "assets/img/heart.png",
+      "size": [
+        50,
+        50
+      ],
+      "transparent": true,
+      "prompt": "A red heart."
+    },
+    {
+      "name": "drool",
+      "file": "assets/img/drool.png",
+      "size": [
+        56,
+        56
+      ],
+      "transparent": true,
+      "prompt": "A cream round plate with a red cross."
+    },
+    {
+      "name": "z",
+      "file": "assets/img/z.png",
+      "size": [
+        50,
+        50
+      ],
+      "transparent": true,
+      "prompt": "One cream letter z."
+    },
+    {
+      "name": "drop",
+      "file": "assets/img/drop.png",
+      "size": [
+        26,
+        30
+      ],
+      "transparent": true,
+      "prompt": "A lime-green drop."
+    },
+    {
+      "name": "puff",
+      "file": "assets/img/puff.png",
+      "size": [
+        90,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A white small cloud of three balls."
+    },
+    {
+      "name": "here",
+      "file": "assets/img/here.png",
+      "size": [
+        60,
+        50
+      ],
+      "transparent": true,
+      "prompt": "A red arrowhead down."
+    },
+    {
+      "name": "ring",
+      "file": "assets/img/ring.png",
+      "size": [
+        130,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A flat red oval ring, open inside."
+    },
+    {
+      "name": "rock",
+      "file": "assets/img/rock.png",
+      "size": [
+        120,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A pale violet round rock."
+    },
+    {
+      "name": "grave",
+      "file": "assets/img/grave.png",
+      "size": [
+        150,
+        170
+      ],
+      "transparent": true,
+      "prompt": "A brown tree stem with a pale patch where the bark is cut away, empty."
+    },
+    {
+      "name": "jar",
+      "file": "assets/img/jar.png",
+      "size": [
+        80,
+        96
+      ],
+      "transparent": true,
+      "prompt": "A glass jar with a brown lid, filled with lime-green jelly."
+    }
+  ]
+}
