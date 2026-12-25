@@ -212,10 +212,10 @@ test('the hours between keys can be changed by staff without tokens going bad; w
 });
 
 /** Thirteen levels, five at a time, one after the other; a table of prices as one piece. */
-async function withContent(db: any, version = 'v1') {
+async function withContent(db: any, version = 'v1', rank: number | 'sum' = 13000) {
   const put = (name: string, part: number, data: unknown) => db.run(`insert into game_content(game_id, version, name, part, data) values ('meteor', ?, ?, ?, ?)`, version, name, part, JSON.stringify(data));
   const levels = Array.from({ length: 13 }, (_, i) => ({ rows: 'level ' + i }));
-  await put('levels', -1, { kind: 'list', count: 13, batch: 5, line: true, index: levels.map((_, i) => ({ name: 'L' + i })), limits: { score: 1000, seconds: 10, rank: 13000 } });
+  await put('levels', -1, { kind: 'list', count: 13, batch: 5, line: true, index: levels.map((_, i) => ({ name: 'L' + i })), limits: { score: 1000, seconds: 10, rank } });
   for (let p = 0; p < 3; p++) await put('levels', p, levels.slice(p * 5, p * 5 + 5));
   await put('prices', -1, { kind: 'one', count: 1, batch: 1, line: false, index: null, limits: null });
   await put('prices', 0, { sword: 30 });
@@ -293,10 +293,10 @@ test('progress stays: a guest by the device, a signed-in player by the account; 
 
 test("rank 'sum': the ranking is the sum of the accepted bests, not what the game says", async () => {
   const { db, site, ask, login, clock } = await world();
-  await withContent(db);
-  await db.run(`update game_content set data = replace(data, '"rank":13000', '"rank":"sum"') where part = -1`);
+  // Its own version: what a version holds never changes, and the gate remembers it.
+  await withContent(db, 'sums', 'sum');
   const cookie = await login('player@dev.local');
-  const t = (await ask('/start', { game: 'meteor', version: 'v1', ticket: (await site('POST', '/api/games/meteor/ticket', {}, cookie)).body.ticket })).body.token;
+  const t = (await ask('/start', { game: 'meteor', version: 'sums', ticket: (await site('POST', '/api/games/meteor/ticket', {}, cookie)).body.ticket })).body.token;
   await ask('/content', { token: t, set: 'levels', part: 0 });
   clock.at += 11_000;
   assert.equal((await ask('/result', { token: t, set: 'levels', i: 0, won: true, score: 70, rank: 999999 })).body.ranked, 70);
