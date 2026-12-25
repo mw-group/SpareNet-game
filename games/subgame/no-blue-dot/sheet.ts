@@ -58,13 +58,11 @@ export function edge(m: Sheet, e: Edge): void {
   }
 }
 export function stamp(m: Sheet, kind: string, x: number, y: number): void { const q = sign(kind, 1), [cx, cy] = at(m, [x, y]), ox = Math.round(cx - q.w / 2), oy = Math.round(cy - q.w / 2); for (let j = 0; j < q.w; j++) for (let i = 0; i < q.w; i++) { const X = ox + i, Y = oy + j; if (X < 0 || Y < 0 || X >= m.w || Y >= m.h) continue; const k = (j * q.w + i) * 4; ink(m, (Y * m.w + X) * 4, [q.d[k], q.d[k + 1], q.d[k + 2]], q.d[k + 3] / 255); } }
-/** Circles round the flags of this race, joined by lines, with their numbers. */
+/** Circles round the flags of this race, joined by lines. Their numbers are written over the map, upright and always big enough. */
 export function course(m: Sheet, flags: P[]): Sheet {
   const out = { ...m, d: m.d.slice() }, V: V3 = [138, 44, 150], R = 9; let a: P = [0, 0];
-  flags.forEach((f, i) => { const l = dist(a, f), u: P = [(f[0] - a[0]) / l, (f[1] - a[1]) / l]; rule(out, [[a[0] + u[0] * R, a[1] + u[1] * R], [f[0] - u[0] * R, f[1] - u[1] * R]], 0.9, V, 0.55); const ring: P[] = Array.from({ length: 33 }, (_, q) => [f[0] + Math.cos((q * Math.PI) / 16) * R, f[1] + Math.sin((q * Math.PI) / 16) * R]); rule(out, ring, 1.5, V); if (i === flags.length - 1) rule(out, ring.map((p) => [f[0] + (p[0] - f[0]) * 0.76, f[1] + (p[1] - f[1]) * 0.76]), 1.2, V); digit(out, i + 1, f[0] + 13, f[1] + 11, V); a = f; }); return out;
+  flags.forEach((f, i) => { const l = dist(a, f), u: P = [(f[0] - a[0]) / l, (f[1] - a[1]) / l]; rule(out, [[a[0] + u[0] * R, a[1] + u[1] * R], [f[0] - u[0] * R, f[1] - u[1] * R]], 0.9, V, 0.55); const ring: P[] = Array.from({ length: 33 }, (_, q) => [f[0] + Math.cos((q * Math.PI) / 16) * R, f[1] + Math.sin((q * Math.PI) / 16) * R]); rule(out, ring, 1.5, V); if (i === flags.length - 1) rule(out, ring.map((p) => [f[0] + (p[0] - f[0]) * 0.76, f[1] + (p[1] - f[1]) * 0.76]), 1.2, V); a = f; }); return out;
 }
-/** Numbers made of seven strokes, so that no font is needed inside the map's pixels. */
-function digit(m: Sheet, n: number, x: number, y: number, c: V3): void { const S: [V, V][] = [[[-1, 2], [1, 2]], [[1, 2], [1, 0]], [[1, 0], [1, -2]], [[-1, -2], [1, -2]], [[-1, 0], [-1, -2]], [[-1, 2], [-1, 0]], [[-1, 0], [1, 0]]], on = ['012345', '12', '01643', '01623', '5612', '05623', '056432', '012', '0123456', '012356'][n]; for (const pass of [0, 1]) for (const q of on) { const [a, b] = S[+q]; rule(m, [[x + a[0] * 2.2, y + a[1] * 2.2], [x + b[0] * 2.2, y + b[1] * 2.2]], pass ? 1.5 : 3.2, pass ? c : [255, 254, 248]); } }
 
 // ───────── Shown in the hand ─────────
 export interface Hold { /** Middle of the window on the hill, metres. */ x: number; y: number; /** Design pixels a metre. */ zoom: number; /** Turn, radians: 0 has north up. */ turn: number }

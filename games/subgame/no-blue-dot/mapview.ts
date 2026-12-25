@@ -4,12 +4,12 @@ import type { Actor, Ctx } from '../../../engine/api/core';
 import { pixels, type Pixels } from '../../../engine/api/pixels';
 import { pic } from './art';
 import { onHill, onSheet, show, type Hold, type Sheet } from './sheet';
-import { sk } from './ui';
+import { sk, write } from './ui';
 import type { P } from './world';
 
 export interface Mark { image: string; at: P; size?: number; /** Turns with the hill instead of standing upright. */ alpha?: number }
 export class MapView {
-  v: Hold; private px: Pixels; private frame: Actor; private gold: Actor; private marks: { a: Actor; m: Mark }[] = []; private dirty = 2; private open = true; private aim: Actor; aiming = false;
+  v: Hold; private px: Pixels; private frame: Actor; private gold: Actor; private marks: { a: Actor; m: Mark }[] = []; private nums: { a: Actor; at: P }[] = []; private dirty = 2; private open = true; private aim: Actor; aiming = false;
   private f = new Map<number, { x: number; y: number; sx: number; sy: number; t: number; moved: boolean; done: boolean }>(); private pair: { d: number; a: number; zoom: number; turn: number } | null = null; private scale: number; private slow = 0; lo = 0.8; hi = 7;
   /** A tap or a click; a finger held still for 0.3 s; a finger that draws. */
   onTap: ((p: P) => void) | null = null; onHold: ((p: P) => void) | null = null; onDraw: ((p: P, first: boolean) => void) | null = null;
@@ -24,7 +24,9 @@ export class MapView {
   set visible(on: boolean) { this.open = on; this.px.visible = on; this.frame.visible = on; if (!on) { this.gold.visible = false; this.aim.visible = false; this.f.clear(); this.pair = null; } else this.touch(); this.place(); }
   set fits(on: boolean) { this.gold.visible = on && this.open; }
   setMarks(list: Mark[]): void { for (const m of this.marks) m.a.kill(); this.marks = list.map((m) => { const a = this.ctx.world.spawn({ x: 0, y: 0, image: pic(this.ctx, m.image), layer: this.layer + 2 }); a.scaleX = a.scaleY = m.size ?? 1; a.alpha = m.alpha ?? 1; return { a, m }; }); this.place(); }
-  private place(): void { for (const { a, m } of this.marks) { const q = onSheet(this.v, m.at); a.x = this.x + q[0]; a.y = this.y + q[1]; a.visible = this.open && Math.abs(q[0]) < this.w / 2 - 14 && Math.abs(q[1]) < this.h / 2 - 14; } }
+  /** The numbers of the flags: always upright and of one size, however the map is turned or enlarged. */
+  setFlags(list: P[]): void { for (const n of this.nums) n.a.kill(); this.nums = list.map((at, i) => ({ at, a: write(this.ctx, 0, 0, String(i + 1), 28, '#8a2c96', this.layer + 1, { outline: { color: '#fffef8', width: 7 } }) })); this.place(); }
+  private place(): void { for (const { a, at } of this.nums) { const q = onSheet(this.v, at), d = 6.4 * this.v.zoom + 13; const dx = q[0] + d > this.w / 2 - 16 ? -d : d, dy = q[1] + d > this.h / 2 - 16 ? -d : d; a.x = this.x + q[0] + dx; a.y = this.y + q[1] + dy; a.visible = this.open && Math.abs(q[0] + dx) < this.w / 2 - 16 && Math.abs(q[1] + dy) < this.h / 2 - 16; } for (const { a, m } of this.marks) { const q = onSheet(this.v, m.at); a.x = this.x + q[0]; a.y = this.y + q[1]; a.visible = this.open && Math.abs(q[0]) < this.w / 2 - 14 && Math.abs(q[1]) < this.h / 2 - 14; } }
   has(x: number, y: number): boolean { return this.open && Math.abs(x - this.x) < this.w / 2 && Math.abs(y - this.y) < this.h / 2; }
   zoomBy(k: number): void { this.v.zoom = Math.max(this.lo, Math.min(this.hi, this.v.zoom * k)); this.touch(); }
   turnBy(r: number): void { this.v.turn += r; this.touch(); }
@@ -47,5 +49,5 @@ export class MapView {
     if (this.aim.visible !== this.aiming) this.aim.visible = this.aiming;
     if (this.dirty) { const t = performance.now(), fine = this.dirty === 1; if (fine || this.slow <= 0) { show(this.sheet, this.v, this.px.data, this.px.cols, this.px.rows, this.scale, fine); this.px.paint(); const ms = performance.now() - t; this.slow = fine ? 0 : ms > 24 ? 1 : 0; this.dirty--; } else { this.slow--; } }
   }
-  kill(): void { for (const m of this.marks) m.a.kill(); this.marks = []; this.px.visible = false; this.frame.kill(); this.gold.kill(); this.aim.kill(); this.open = false; }
+  kill(): void { for (const m of this.marks) m.a.kill(); this.marks = []; for (const n of this.nums) n.a.kill(); this.nums = []; this.px.visible = false; this.frame.kill(); this.gold.kill(); this.aim.kill(); this.open = false; }
 }
