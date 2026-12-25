@@ -4,6 +4,8 @@ import { sharpest, type Hands, type Race } from './rules';
 import { gap, GRIP, groundAt, lineBend, markAt, numberAt, STEP, wrap } from './track';
 
 export type Level = 0 | 1 | 2;
+/** Every computer rider in a race is this strong: there is nothing to choose. The lower ones stay for the checks. */
+export const STRENGTH: Level = 2;
 /** How much of the possible speed they dare in bends, how wide they miss the good line, how strongly they use slides. */
 const SKILL: { pace: number; gas: number; stray: number; slide: number; wait: number }[] = [
   { pace: 0.8, gas: 0.86, stray: 1.5, slide: 0, wait: 0.35 },

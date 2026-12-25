@@ -11,7 +11,7 @@ import { Chart, Hud, Lights } from './hud';
 import { Link, type Start } from './link';
 import { COLORS, has, METAL } from './look';
 import { hear } from './sounds';
-import { Rival, type Level } from './rival';
+import { Rival, STRENGTH, type Level } from './rival';
 import { Race, TICK, type Hands, type News } from './rules';
 import { ORDER, track, type TrackId } from './tracks';
 import { called, clock, langOf, LIGHT, nth, Page, rect, write, type Lang } from './ui';
@@ -50,7 +50,7 @@ function begin(ctx: Ctx, data: unknown): Game {
   if (online) {
     link = new Link(ctx, () => race);
     const s = link.start;
-    setup = { mode: 'net', track: s.track, riders: s.riders.map((r) => r.rider), mine: [link.mine], level: s.level, aid: s.riders[link.mine]?.aid ?? true };
+    setup = { mode: 'net', track: s.track, riders: s.riders.map((r) => r.rider), mine: [link.mine], level: STRENGTH, aid: s.riders[link.mine]?.aid ?? true };
   } else setup = data as Setup;
   const { riders, mine, level, aid } = setup, bike = (id: RiderId) => CAST.find((c) => c.id === id)!.bike;
   race = new Race(track(setup.track), riders.map(bike), riders.map((_, i) => (mine.includes(i) && aid ? 1 : 0)));
@@ -230,7 +230,7 @@ export const race: SceneDef = {
         const n = setup.mine.indexOf(i);
         // Over the line the bike is taken home by itself.
         if (n >= 0 && !q.time && !helper.ride) return mine[n];
-        return (g.rivals[i] ??= new Rival(r, i, helper.ride && n >= 0 ? 2 : 1, i)).hands();
+        return (g.rivals[i] ??= new Rival(r, i, STRENGTH, i)).hands();
       });
       for (const e of r.step(hands)) tell(ctx, g, e);
       view.after();

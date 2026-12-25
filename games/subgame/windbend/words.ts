@@ -17,8 +17,6 @@ export const TEXT = all({
   tour: ['Tour', 'ツアー', '巡回赛'],
   tourNote: ['All six roads, points for every place', '六つの道をつづけて走り、順位ごとに点', '连跑六条路，按名次积分'],
   single: ['One race', '一戦', '单场'],
-  rivals: ['Rivals', '相手', '对手'],
-  easy: ['Easy', 'やさしい', '轻松'], middle: ['Good', 'ふつう', '一般'], hard: ['Fast', 'はやい', '高手'],
   aid: ['Riding aid', '運転アシスト', '骑行辅助'],
   on: ['On', 'あり', '开'], off: ['Off', 'なし', '关'],
   aidNote: ['The bike keeps the throttle open and helps in bends.', 'アクセルは自動、カーブで少し助けてくれます。', '自动给油，转弯时帮一点忙。'],

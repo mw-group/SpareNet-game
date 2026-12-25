@@ -6,7 +6,7 @@ import { stage3d } from '../../../engine/api/stage3d';
 import { CAST, type RiderId } from './cast';
 import { AIR, COLORS, has } from './look';
 import { kept, type Setup } from './play';
-import { Rival, type Level } from './rival';
+import { Rival, STRENGTH } from './rival';
 import { BIKES, Race, TICK } from './rules';
 import { ORDER, track, type TrackId } from './tracks';
 import { clock, langOf, LIGHT, Page, rect, write } from './ui';
@@ -78,8 +78,8 @@ export class Yard {
 }
 
 let yard: Yard | null = null;
-interface Choice { track: TrackId; level: Level; tour: boolean; riders: [RiderId, RiderId] }
-export const choiceOf = (ctx: Ctx): Choice => ctx.save.get<Choice>('wind.choice', { track: 'cape', level: 0, tour: false, riders: ['nagi', 'haru'] });
+interface Choice { track: TrackId; tour: boolean; riders: [RiderId, RiderId] }
+export const choiceOf = (ctx: Ctx): Choice => ctx.save.get<Choice>('wind.choice', { track: 'cape', tour: false, riders: ['nagi', 'haru'] });
 
 /** The six roads as cards; also used in the online room. */
 export function cards(ctx: Ctx, p: Page, x0: number, y0: number, w: number, now: TrackId | null, pick: ((t: TrackId) => void) | null): void {
@@ -122,12 +122,11 @@ export const setup: SceneDef = {
       p.text(-468, 236, TEXT[two ? 'two' : 'alone'][l], 28, { ...LIGHT, align: 'left' });
       p.keys(-85, 236, 104, [[false, TEXT.single[l]], [true, TEXT.tour[l]]], c.tour, (tour) => set({ tour }), 36);
       if (c.tour) {
-        ORDER.forEach((id, i) => { const y = 162 - i * 44; p.plate(-222, y, 480, 38, 'row', 2); p.text(-440, y, String(i + 1), 20, { color: COLORS.orange }); p.text(-410, y, TRACKS[id][l], 18, { align: 'left' }); p.picture(-20, y, `map-${id}`, 36, 36, 12); });
-        p.text(-222, -248, TEXT.tourNote[l], 14, { ...LIGHT, font: 'text' });
-      } else cards(ctx, p, -388, 136, 158, c.track, (t) => set({ track: t }));
-      p.text(-468, -116, TEXT.rivals[l], 16, { ...LIGHT, align: 'left' }); p.keys(-206, -116, 100, [[0, TEXT.easy[l]], [1, TEXT.middle[l]], [2, TEXT.hard[l]]], c.level, (level) => set({ level: level as Level }));
-      p.text(-468, -164, TEXT.aid[l], 16, { ...LIGHT, align: 'left' }); p.keys(-259, -164, 100, [[true, TEXT.on[l]], [false, TEXT.off[l]]], aid, (on) => { ctx.save.set('wind.aid', on); set({}); });
-      p.text(-222, -206, TEXT.aidNote[l], 12, { ...LIGHT, font: 'text' });
+        ORDER.forEach((id, i) => { const y = 162 - i * 48; p.plate(-222, y, 480, 42, 'row', 2); p.text(-440, y, String(i + 1), 20, { color: COLORS.orange }); p.text(-410, y, TRACKS[id][l], 18, { align: 'left' }); p.picture(-20, y, `map-${id}`, 36, 36, 12); });
+        p.text(-222, -226, TEXT.tourNote[l], 14, { ...LIGHT, font: 'text' });
+      } else cards(ctx, p, -394, 128, 164, c.track, (t) => set({ track: t }));
+      p.text(-468, -140, TEXT.aid[l], 16, { ...LIGHT, align: 'left' }); p.keys(-259, -140, 100, [[true, TEXT.on[l]], [false, TEXT.off[l]]], aid, (on) => { ctx.save.set('wind.aid', on); set({}); });
+      p.text(-222, -184, TEXT.aidNote[l], 12, { ...LIGHT, font: 'text' });
       if (two) { rider(ctx, p, 162, -84, 200, c.riders[0], (id) => set({ riders: [id, c.riders[1]] }), [c.riders[1]]); rider(ctx, p, 372, -84, 200, c.riders[1], (id) => set({ riders: [c.riders[0], id] }), [c.riders[0]]); p.text(162, 178, `${TEXT.p1[l]}  A D · Space`, 15, { ...LIGHT, font: 'text' }); p.text(372, 178, `${TEXT.p2[l]}  ← → · Enter`, 15, { ...LIGHT, font: 'text' }); }
       else rider(ctx, p, 264, -96, 380, c.riders[0], (id) => set({ riders: [id, c.riders[1] === id ? c.riders[0] : c.riders[1]] }));
       p.button(408, 236, 110, 42, TEXT.back[l], () => ctx.goto('title'), 'small');
@@ -144,7 +143,7 @@ function first(ctx: Ctx, mode: 'one' | 'two'): Setup {
   const c = choiceOf(ctx), aid = ctx.save.get<boolean>('wind.aid', true), people = mode === 'two' ? c.riders : [c.riders[0]], all = mode === 'two' ? 4 : 6;
   const others = ctx.random.shuffle(CAST.map((q) => q.id).filter((q) => !people.includes(q))).slice(0, all - people.length), riders = [...others, ...people];
   // People begin at the back: there is something to overtake.
-  return { mode, track: c.tour ? ORDER[0] : c.track, riders, mine: people.map((_, i) => others.length + i), level: c.level, aid, ...(c.tour ? { tour: { points: riders.map(() => 0) } } : {}) };
+  return { mode, track: c.tour ? ORDER[0] : c.track, riders, mine: people.map((_, i) => others.length + i), level: STRENGTH, aid, ...(c.tour ? { tour: { points: riders.map(() => 0) } } : {}) };
 }
 
 export const help: SceneDef = {
