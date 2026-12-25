@@ -1,0 +1,193 @@
+{
+ "title": "Home Is a Piece of Ice",
+ "zh": "家是一块冰",
+ "game": "A family lives on a floe that melts every day. In the morning the hours are shared out, in the evening water is poured on the ice, at night it freezes.",
+ "player": "Sits still, moves pebbles and water, watches small felt people work.",
+ "mood": "By day wide, with birds and water. After the water of the evening it becomes quiet, and then comes the sound of freezing: the most satisfying sound of the whole game. The day before a storm the birds stop. The more people live here, the livelier the supper.",
+ "music": [
+  {
+   "name": "calm",
+   "seconds": 16,
+   "often": "",
+   "what": "Very calm and warm, a few single notes with long pauses. Loops without a seam.",
+   "zh": "平静的音乐"
+  },
+  {
+   "name": "sea",
+   "seconds": 10,
+   "often": "",
+   "what": "Small waves against ice. Loops without a seam.",
+   "zh": "海"
+  },
+  {
+   "name": "gulls",
+   "seconds": 9,
+   "often": "",
+   "what": "A few gulls, far away, long pauses. Loops without a seam.",
+   "zh": "海鸟"
+  },
+  {
+   "name": "gale",
+   "seconds": 8,
+   "often": "",
+   "what": "Strong wind over the sea, not frightening. Loops without a seam.",
+   "zh": "大风"
+  },
+  {
+   "name": "fire",
+   "seconds": 7,
+   "often": "",
+   "what": "A small camp fire close by. Loops without a seam.",
+   "zh": "火塘"
+  },
+  {
+   "name": "table",
+   "seconds": 8,
+   "often": "",
+   "what": "Several people talk and eat, no word to be understood, now and then a spoon. Loops without a seam.",
+   "zh": "饭桌"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "very often",
+   "what": "A finger on thick felt",
+   "zh": "点一下"
+  },
+  {
+   "name": "no",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Two dull knocks: not possible",
+   "zh": "不行"
+  },
+  {
+   "name": "stone",
+   "seconds": 0.2,
+   "often": "very often",
+   "what": "A pebble is put down on cloth",
+   "zh": "放石子"
+  },
+  {
+   "name": "splash",
+   "seconds": 0.6,
+   "often": "very often",
+   "what": "A bucket of water poured on ice",
+   "zh": "泼水"
+  },
+  {
+   "name": "freeze",
+   "seconds": 0.6,
+   "often": "very often",
+   "what": "Ice grows tight with one clear crack and a glassy ring, very satisfying; it is heard ten times in a row",
+   "zh": "冻紧"
+  },
+  {
+   "name": "sink",
+   "seconds": 1.6,
+   "often": "often",
+   "what": "A piece of ice goes under, like a soft sigh with bubbles",
+   "zh": "沉下去"
+  },
+  {
+   "name": "move",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "Something soft and heavy is put down",
+   "zh": "放家具"
+  },
+  {
+   "name": "build",
+   "seconds": 1.2,
+   "often": "sometimes",
+   "what": "Three blows of a hammer, then two bright notes",
+   "zh": "做好工具"
+  },
+  {
+   "name": "find",
+   "seconds": 1.0,
+   "often": "sometimes",
+   "what": "Something is pulled out of the water, three glad notes",
+   "zh": "捞到东西"
+  },
+  {
+   "name": "fish",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A fish lands",
+   "zh": "钓到鱼"
+  },
+  {
+   "name": "wood",
+   "seconds": 0.35,
+   "often": "often",
+   "what": "A log lands",
+   "zh": "捞到木头"
+  },
+  {
+   "name": "storm",
+   "seconds": 2.6,
+   "often": "sometimes",
+   "what": "A long gust",
+   "zh": "风暴来"
+  },
+  {
+   "name": "night",
+   "seconds": 1.8,
+   "often": "once a round",
+   "what": "Three falling notes, the light goes out",
+   "zh": "熄灯"
+  },
+  {
+   "name": "dawn",
+   "seconds": 1.8,
+   "often": "once a round",
+   "what": "Four rising notes, morning",
+   "zh": "天亮"
+  },
+  {
+   "name": "pot",
+   "seconds": 1.8,
+   "often": "sometimes",
+   "what": "Somebody beats a pot far off in the fog",
+   "zh": "敲锅"
+  },
+  {
+   "name": "seal",
+   "seconds": 1.2,
+   "often": "sometimes",
+   "what": "A seal barks three times",
+   "zh": "海豹"
+  },
+  {
+   "name": "bird",
+   "seconds": 1.0,
+   "often": "sometimes",
+   "what": "Two last calls of a gull",
+   "zh": "鸟叫"
+  },
+  {
+   "name": "won",
+   "seconds": 2.8,
+   "often": "once a round",
+   "what": "Another sea is behind us, warm",
+   "zh": "过一片海"
+  },
+  {
+   "name": "late",
+   "seconds": 2.4,
+   "often": "sometimes",
+   "what": "Back to the beginning, nobody is cross",
+   "zh": "重来"
+  },
+  {
+   "name": "home",
+   "seconds": 4.2,
+   "often": "sometimes",
+   "what": "The ice touches land: a soft bump, rising notes, gulls",
+   "zh": "靠岸"
+  }
+ ]
+}

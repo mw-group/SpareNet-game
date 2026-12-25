@@ -1,0 +1,1413 @@
+{
+ "style": "Needle felt: every thing is a soft form of wool with visible fibres and a short fluff along the edge, features sewn on with thread; soft light from the upper left, a small soft shadow. Cream white, pale blue, mustard yellow, brick red. Seen from above at a slant. No letters.",
+ "items": [
+  {
+   "name": "poster",
+   "file": "assets/img/poster.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "wide picture for the title: a small floe of white six-sided cells in a pale blue sea, on it a red hut with a snowy roof, a camp fire, a flag, a bed, four neighbours and a dog; icebergs at the horizon; the upper quarter calm"
+  },
+  {
+   "name": "page",
+   "file": "assets/img/page.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "the same calm sea without the floe, very pale"
+  },
+  {
+   "name": "quay",
+   "file": "assets/img/quay.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a harbour meadow: sand and grass in front, a low quay wall, green water, hills and a red and white lighthouse behind"
+  },
+  {
+   "name": "sea-still",
+   "file": "assets/img/sea-still.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "wide view over the sea from a little above, the horizon in the upper quarter, nothing in the water: a very calm pale sea, small icebergs at the horizon"
+  },
+  {
+   "name": "sea-cod",
+   "file": "assets/img/sea-cod.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same view: a clear blue sea, a few icebergs"
+  },
+  {
+   "name": "sea-wind",
+   "file": "assets/img/sea-wind.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same view: grey green water, warm windy sky"
+  },
+  {
+   "name": "sea-fog",
+   "file": "assets/img/sea-fog.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same view: pale grey sea and sky, shapes hardly to be seen"
+  },
+  {
+   "name": "sea-seal",
+   "file": "assets/img/sea-seal.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same view: turquoise sea, a low rocky island with seals"
+  },
+  {
+   "name": "sea-cape",
+   "file": "assets/img/sea-cape.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same view: dark blue sea, a steep dark cape, heavy sky"
+  },
+  {
+   "name": "sea-green",
+   "file": "assets/img/sea-green.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same view: warm green water, golden sky"
+  },
+  {
+   "name": "sea-shore",
+   "file": "assets/img/sea-shore.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same view: green water, a green coast with small houses and a lighthouse"
+  },
+  {
+   "name": "sea-lights",
+   "file": "assets/img/sea-lights.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same view: night sea under soft curtains of northern light"
+  },
+  {
+   "name": "sea-dark",
+   "file": "assets/img/sea-dark.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same view: violet night sea with stars"
+  },
+  {
+   "name": "sea-bergs",
+   "file": "assets/img/sea-bergs.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same view: cold blue sea between tall icebergs"
+  },
+  {
+   "name": "ice0",
+   "file": "assets/img/ice0.png",
+   "size": [
+    248,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one six-sided cell of ice as a thick slab of white felt, seen from above at a slant, a flat top and two visible sides with rows of thread, fluff along the edges: dark blue and hardly thicker than a finger, a very low side"
+  },
+  {
+   "name": "ice1",
+   "file": "assets/img/ice1.png",
+   "size": [
+    248,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same cell of ice: blue, a low side"
+  },
+  {
+   "name": "ice2",
+   "file": "assets/img/ice2.png",
+   "size": [
+    248,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same cell of ice: light blue"
+  },
+  {
+   "name": "ice3",
+   "file": "assets/img/ice3.png",
+   "size": [
+    248,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same cell of ice: pale blue"
+  },
+  {
+   "name": "ice4",
+   "file": "assets/img/ice4.png",
+   "size": [
+    248,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same cell of ice: very pale blue"
+  },
+  {
+   "name": "ice5",
+   "file": "assets/img/ice5.png",
+   "size": [
+    248,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same cell of ice: nearly white, a side as high as a third of its width"
+  },
+  {
+   "name": "ice6",
+   "file": "assets/img/ice6.png",
+   "size": [
+    248,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same cell of ice: white"
+  },
+  {
+   "name": "ice7",
+   "file": "assets/img/ice7.png",
+   "size": [
+    248,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same cell of ice: brilliant white, a very high side with light seams"
+  },
+  {
+   "name": "grass0",
+   "file": "assets/img/grass0.png",
+   "size": [
+    248,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same six-sided cell, but of green grass felt with a sand coloured side"
+  },
+  {
+   "name": "grass1",
+   "file": "assets/img/grass1.png",
+   "size": [
+    248,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same grass cell in a darker green"
+  },
+  {
+   "name": "foam",
+   "file": "assets/img/foam.png",
+   "size": [
+    280,
+    224
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a soft white ring of foam in the shape of a six-sided cell, empty in the middle"
+  },
+  {
+   "name": "wet",
+   "file": "assets/img/wet.png",
+   "size": [
+    248,
+    176
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a flat puddle with two highlights in the shape of a six-sided cell"
+  },
+  {
+   "name": "slush",
+   "file": "assets/img/slush.png",
+   "size": [
+    248,
+    176
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "loose slush in the shape of a six-sided cell, a dotted white seam around it"
+  },
+  {
+   "name": "ringgold",
+   "file": "assets/img/ringgold.png",
+   "size": [
+    248,
+    176
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a six-sided dotted ring of golden thread"
+  },
+  {
+   "name": "ringpale",
+   "file": "assets/img/ringpale.png",
+   "size": [
+    248,
+    176
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same ring of white thread"
+  },
+  {
+   "name": "warn",
+   "file": "assets/img/warn.png",
+   "size": [
+    96,
+    96
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a round white felt button with a wave and an arrow downward sewn on in blue"
+  },
+  {
+   "name": "f0-stand",
+   "file": "assets/img/f0-stand.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small needle felt doll, a person in a mustard coat with a red cap with a white bobble and a blue scarf, seen from the front: stands"
+  },
+  {
+   "name": "f0-walk0",
+   "file": "assets/img/f0-walk0.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same doll: walks, first step"
+  },
+  {
+   "name": "f0-walk1",
+   "file": "assets/img/f0-walk1.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same doll: walks, second step"
+  },
+  {
+   "name": "f0-fish",
+   "file": "assets/img/f0-fish.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same doll: sits on a box and fishes to the right, rod and line"
+  },
+  {
+   "name": "f0-hook",
+   "file": "assets/img/f0-hook.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same doll: holds a long boathook down to the right"
+  },
+  {
+   "name": "f0-pour",
+   "file": "assets/img/f0-pour.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same doll: pours a wooden bucket out to the right"
+  },
+  {
+   "name": "f0-sit",
+   "file": "assets/img/f0-sit.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same doll: sits on a box with a cup"
+  },
+  {
+   "name": "face0",
+   "file": "assets/img/face0.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "round portrait on a felt disc: a person in a mustard coat with a red cap with a white bobble and a blue scarf"
+  },
+  {
+   "name": "f1-stand",
+   "file": "assets/img/f1-stand.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small needle felt doll, a bearded person in a blue coat with a dark blue brimmed hat, dark skin, seen from the front: stands"
+  },
+  {
+   "name": "f1-walk0",
+   "file": "assets/img/f1-walk0.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same doll: walks, first step"
+  },
+  {
+   "name": "f1-walk1",
+   "file": "assets/img/f1-walk1.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same doll: walks, second step"
+  },
+  {
+   "name": "f1-fish",
+   "file": "assets/img/f1-fish.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same doll: sits on a box and fishes to the right, rod and line"
+  },
+  {
+   "name": "f1-hook",
+   "file": "assets/img/f1-hook.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same doll: holds a long boathook down to the right"
+  },
+  {
+   "name": "f1-pour",
+   "file": "assets/img/f1-pour.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same doll: pours a wooden bucket out to the right"
+  },
+  {
+   "name": "f1-sit",
+   "file": "assets/img/f1-sit.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same doll: sits on a box with a cup"
+  },
+  {
+   "name": "face1",
+   "file": "assets/img/face1.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "round portrait on a felt disc: a bearded person in a blue coat with a dark blue brimmed hat, dark skin"
+  },
+  {
+   "name": "f2-stand",
+   "file": "assets/img/f2-stand.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small needle felt doll, a child in a red coat with a white knitted hat and two red-brown braids, seen from the front: stands"
+  },
+  {
+   "name": "f2-walk0",
+   "file": "assets/img/f2-walk0.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same doll: walks, first step"
+  },
+  {
+   "name": "f2-walk1",
+   "file": "assets/img/f2-walk1.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same doll: walks, second step"
+  },
+  {
+   "name": "f2-fish",
+   "file": "assets/img/f2-fish.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same doll: sits on a box and fishes to the right, rod and line"
+  },
+  {
+   "name": "f2-hook",
+   "file": "assets/img/f2-hook.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same doll: holds a long boathook down to the right"
+  },
+  {
+   "name": "f2-pour",
+   "file": "assets/img/f2-pour.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same doll: pours a wooden bucket out to the right"
+  },
+  {
+   "name": "f2-sit",
+   "file": "assets/img/f2-sit.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same doll: sits on a box with a cup"
+  },
+  {
+   "name": "face2",
+   "file": "assets/img/face2.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "round portrait on a felt disc: a child in a red coat with a white knitted hat and two red-brown braids"
+  },
+  {
+   "name": "f3-stand",
+   "file": "assets/img/f3-stand.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "small needle felt doll, an old person in a moss green coat with a brown fur hood and a white beard, seen from the front: stands"
+  },
+  {
+   "name": "f3-walk0",
+   "file": "assets/img/f3-walk0.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same doll: walks, first step"
+  },
+  {
+   "name": "f3-walk1",
+   "file": "assets/img/f3-walk1.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same doll: walks, second step"
+  },
+  {
+   "name": "f3-fish",
+   "file": "assets/img/f3-fish.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same doll: sits on a box and fishes to the right, rod and line"
+  },
+  {
+   "name": "f3-hook",
+   "file": "assets/img/f3-hook.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same doll: holds a long boathook down to the right"
+  },
+  {
+   "name": "f3-pour",
+   "file": "assets/img/f3-pour.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same doll: pours a wooden bucket out to the right"
+  },
+  {
+   "name": "f3-sit",
+   "file": "assets/img/f3-sit.png",
+   "size": [
+    264,
+    256
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same doll: sits on a box with a cup"
+  },
+  {
+   "name": "face3",
+   "file": "assets/img/face3.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "round portrait on a felt disc: an old person in a moss green coat with a brown fur hood and a white beard"
+  },
+  {
+   "name": "dog0",
+   "file": "assets/img/dog0.png",
+   "size": [
+    184,
+    140
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small sand coloured felt dog with a red collar, stands, seen from the side facing right"
+  },
+  {
+   "name": "dog1",
+   "file": "assets/img/dog1.png",
+   "size": [
+    184,
+    140
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog asleep"
+  },
+  {
+   "name": "seal",
+   "file": "assets/img/seal.png",
+   "size": [
+    232,
+    148
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a grey felt seal lying on its belly, head up, facing right"
+  },
+  {
+   "name": "stove0",
+   "file": "assets/img/stove0.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a camp fire of felt flames on two logs in a ring of stones"
+  },
+  {
+   "name": "stove1",
+   "file": "assets/img/stove1.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same fire, the flames lean the other way"
+  },
+  {
+   "name": "hut",
+   "file": "assets/img/hut.png",
+   "size": [
+    336,
+    352
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a red felt hut with a thick snowy roof, two lit windows, a round door and a chimney"
+  },
+  {
+   "name": "bed0",
+   "file": "assets/img/bed0.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small wooden bed with a mustard quilt and a pillow, seen from the side, empty"
+  },
+  {
+   "name": "nap0",
+   "file": "assets/img/nap0.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same bed, a person in a mustard coat with a red cap with a white bobble and a blue scarf asleep in it"
+  },
+  {
+   "name": "bed1",
+   "file": "assets/img/bed1.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same bed with a blue quilt"
+  },
+  {
+   "name": "nap1",
+   "file": "assets/img/nap1.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same bed, a bearded person in a blue coat with a dark blue brimmed hat, dark skin asleep in it"
+  },
+  {
+   "name": "bed2",
+   "file": "assets/img/bed2.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same bed with a red quilt"
+  },
+  {
+   "name": "nap2",
+   "file": "assets/img/nap2.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same bed, a child in a red coat with a white knitted hat and two red-brown braids asleep in it"
+  },
+  {
+   "name": "bed3",
+   "file": "assets/img/bed3.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same bed with a moss green quilt"
+  },
+  {
+   "name": "nap3",
+   "file": "assets/img/nap3.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same bed, an old person in a moss green coat with a brown fur hood and a white beard asleep in it"
+  },
+  {
+   "name": "table",
+   "file": "assets/img/table.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a round wooden table with three plates and a jug, needle felt"
+  },
+  {
+   "name": "duck",
+   "file": "assets/img/duck.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a yellow toy duck, needle felt"
+  },
+  {
+   "name": "lamp",
+   "file": "assets/img/lamp.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a street lamp, lit, needle felt"
+  },
+  {
+   "name": "boot",
+   "file": "assets/img/boot.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "one yellow rubber boot, needle felt"
+  },
+  {
+   "name": "leek",
+   "file": "assets/img/leek.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "leeks in a clay pot, needle felt"
+  },
+  {
+   "name": "bottle",
+   "file": "assets/img/bottle.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a green bottle with a letter in it, lying, needle felt"
+  },
+  {
+   "name": "rack",
+   "file": "assets/img/rack.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a wooden rack with four hanging fish, needle felt"
+  },
+  {
+   "name": "globe",
+   "file": "assets/img/globe.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a globe on a foot, needle felt"
+  },
+  {
+   "name": "kennel",
+   "file": "assets/img/kennel.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a dog house with a red roof, needle felt"
+  },
+  {
+   "name": "clock",
+   "file": "assets/img/clock.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a red alarm clock with two bells, needle felt"
+  },
+  {
+   "name": "chair",
+   "file": "assets/img/chair.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a rocking chair with a blue quilted seat, needle felt"
+  },
+  {
+   "name": "brolly",
+   "file": "assets/img/brolly.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a big red umbrella, standing open, needle felt"
+  },
+  {
+   "name": "teapot",
+   "file": "assets/img/teapot.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a dark blue teapot with white dots, needle felt"
+  },
+  {
+   "name": "flag",
+   "file": "assets/img/flag.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a mustard flag with a house on it, in a heap of snow, needle felt"
+  },
+  {
+   "name": "gnome",
+   "file": "assets/img/gnome.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a garden gnome, needle felt"
+  },
+  {
+   "name": "horn",
+   "file": "assets/img/horn.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a gramophone with a golden horn, needle felt"
+  },
+  {
+   "name": "trunk",
+   "file": "assets/img/trunk.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an old brown suitcase with two straps, needle felt"
+  },
+  {
+   "name": "accordion",
+   "file": "assets/img/accordion.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a red accordion, needle felt"
+  },
+  {
+   "name": "cage",
+   "file": "assets/img/cage.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a golden bird cage with a blue bird, needle felt"
+  },
+  {
+   "name": "drum",
+   "file": "assets/img/drum.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a red drum with one stick, needle felt"
+  },
+  {
+   "name": "mirror",
+   "file": "assets/img/mirror.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an oval standing mirror, needle felt"
+  },
+  {
+   "name": "sign",
+   "file": "assets/img/sign.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a white signpost with an arrow, needle felt"
+  },
+  {
+   "name": "kite",
+   "file": "assets/img/kite.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a kite of four colours, needle felt"
+  },
+  {
+   "name": "bath",
+   "file": "assets/img/bath.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a white bathtub with foam on golden feet, needle felt"
+  },
+  {
+   "name": "piano",
+   "file": "assets/img/piano.png",
+   "size": [
+    224,
+    248
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small brown piano, needle felt"
+  },
+  {
+   "name": "swell",
+   "file": "assets/img/swell.png",
+   "size": [
+    280,
+    72
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "two dotted white waves of thread"
+  },
+  {
+   "name": "fish",
+   "file": "assets/img/fish.png",
+   "size": [
+    128,
+    96
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a blue fish, seen from the side"
+  },
+  {
+   "name": "log",
+   "file": "assets/img/log.png",
+   "size": [
+    128,
+    96
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a short log"
+  },
+  {
+   "name": "pail",
+   "file": "assets/img/pail.png",
+   "size": [
+    112,
+    112
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a wooden bucket full of water"
+  },
+  {
+   "name": "heart",
+   "file": "assets/img/heart.png",
+   "size": [
+    112,
+    104
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a red felt heart with a seam"
+  },
+  {
+   "name": "flame",
+   "file": "assets/img/flame.png",
+   "size": [
+    96,
+    112
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a felt flame"
+  },
+  {
+   "name": "hex",
+   "file": "assets/img/hex.png",
+   "size": [
+    112,
+    100
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small six-sided piece of white felt"
+  },
+  {
+   "name": "stone",
+   "file": "assets/img/stone.png",
+   "size": [
+    88,
+    80
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a round grey pebble"
+  },
+  {
+   "name": "hook",
+   "file": "assets/img/hook.png",
+   "size": [
+    180,
+    180
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a boathook"
+  },
+  {
+   "name": "pump",
+   "file": "assets/img/pump.png",
+   "size": [
+    180,
+    180
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a blue hand pump, a drop at its spout"
+  },
+  {
+   "name": "net",
+   "file": "assets/img/net.png",
+   "size": [
+    180,
+    180
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a landing net with a golden ring"
+  },
+  {
+   "name": "grate",
+   "file": "assets/img/grate.png",
+   "size": [
+    180,
+    180
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an iron rack with a flame on it"
+  },
+  {
+   "name": "apron",
+   "file": "assets/img/apron.png",
+   "size": [
+    180,
+    180
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a brown mat with four seams above a wave"
+  },
+  {
+   "name": "bird",
+   "file": "assets/img/bird.png",
+   "size": [
+    120,
+    72
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a white gull from the front, wings up"
+  },
+  {
+   "name": "sun",
+   "file": "assets/img/sun.png",
+   "size": [
+    144,
+    144
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a sun with rays"
+  },
+  {
+   "name": "gust",
+   "file": "assets/img/gust.png",
+   "size": [
+    144,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "three curling lines of wind"
+  },
+  {
+   "name": "moon",
+   "file": "assets/img/moon.png",
+   "size": [
+    112,
+    112
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a crescent moon"
+  },
+  {
+   "name": "bars",
+   "file": "assets/img/bars.png",
+   "size": [
+    96,
+    96
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "two upright bars"
+  },
+  {
+   "name": "fast",
+   "file": "assets/img/fast.png",
+   "size": [
+    104,
+    96
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "two arrows to the right"
+  },
+  {
+   "name": "ruler",
+   "file": "assets/img/ruler.png",
+   "size": [
+    120,
+    96
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a short yellow ruler"
+  },
+  {
+   "name": "hammer",
+   "file": "assets/img/hammer.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a hammer"
+  },
+  {
+   "name": "shelf",
+   "file": "assets/img/shelf.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a toy duck on a shelf"
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    156,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a hand with the pointing finger up"
+  },
+  {
+   "name": "tick",
+   "file": "assets/img/tick.png",
+   "size": [
+    96,
+    88
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a green tick"
+  },
+  {
+   "name": "chip",
+   "file": "assets/img/chip.png",
+   "size": [
+    56,
+    48
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a crumb of ice"
+  },
+  {
+   "name": "halo",
+   "file": "assets/img/halo.png",
+   "size": [
+    840,
+    600
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a soft warm glow, oval"
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    1280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a small floe of white six-sided felt cells in a pale blue sea with a red hut, a camp fire, a flag, a bed, four felt neighbours and a dog"
+  }
+ ]
+}
