@@ -1,0 +1,125 @@
+{
+ "en": {
+  "goal": "Two armies of small stones, both on hire. After three steps each, you and the other one change seats and lead the opposite army. Only the coins stay with you: have more of them after 21 rounds.",
+  "steps": [
+   "Tap a piece with a gold rim, then a cell. Take a piece and you get its price.",
+   "A mine pays when the second round of three is done: one coin to whoever leads the army on it.",
+   "On your third step think of the change: what you leave will be theirs, what they leave will be yours.",
+   "After six changes there are no more. Now look after your own."
+  ],
+  "controls": [
+   {
+    "input": "Tap a piece and a cell, or drag it",
+    "does": "Make a step"
+   },
+   {
+    "input": "Tap one of theirs",
+    "does": "See where it can go"
+   },
+   {
+    "input": "Arrows and Space, stick and gamepad A",
+    "does": "Choose and go"
+   },
+   {
+    "input": "Tab or C, gamepad Y",
+    "does": "Next piece that can move"
+   },
+   {
+    "input": "Button at the bottom, X",
+    "does": "Use the thing you brought"
+   },
+   {
+    "input": "Esc, gamepad B",
+    "does": "Put back, or a pause"
+   }
+  ],
+  "tips": [
+   "The second round is for mines, the third for gifts.",
+   "A horse jumps over stones and crowds.",
+   "The clown is worth nothing, so it may stand anywhere.",
+   "When the last spell begins, nobody trades any more."
+  ]
+ },
+ "ja": {
+  "goal": "小石でできた二つの軍は、どちらも借り物。三手ずつ指したら席をかわり、相手の軍を率いる。ずっと自分のものは、お金だけ。二十一巡で、多いほうの勝ち。",
+  "steps": [
+   "金のふちの駒を選び、行き先を選ぶ。駒を取ると、値段の分だけもらえる。",
+   "鉱が払うのは、三巡のうち二巡目の終わり。上に立つ軍を率いる人へ一枚。",
+   "三手目は、交代のあとを考える。のこしたものは相手のもの、相手がのこしたものは自分のもの。",
+   "六回かわると、もう交代はない。自分の軍を守ろう。"
+  ],
+  "controls": [
+   {
+    "input": "駒と行き先をタップ、またはドラッグ",
+    "does": "一手すすめる"
+   },
+   {
+    "input": "相手の駒をタップ",
+    "does": "動ける所を見る"
+   },
+   {
+    "input": "矢印とスペース、スティックと A",
+    "does": "選ぶ、決める"
+   },
+   {
+    "input": "Tab か C、パッドの Y",
+    "does": "次の動ける駒"
+   },
+   {
+    "input": "下のボタン、X",
+    "does": "持ってきた小物を使う"
+   },
+   {
+    "input": "Esc、パッドの B",
+    "does": "もどす、休憩"
+   }
+  ],
+  "tips": [
+   "二巡目は鉱、三巡目は置きみやげ。",
+   "馬は、石も人ごみも跳びこす。",
+   "道化は０枚。だから、どこに立っても平気。",
+   "最後の三巡は交代なし。"
+  ]
+ },
+ "zh": {
+  "goal": "两支小石子拼成的军队，都是雇来的。每人走满三步，就换座位，去带对方的军队。一直归自己的只有金币，二十一轮走完，多的人赢。",
+  "steps": [
+   "点一个金边的棋子，再点格子。吃掉一个，就拿它的价钱。",
+   "三轮里的第二轮走完，矿付钱：站在上面的军队归谁带，谁拿一枚。",
+   "第三步要想着换边：你留下的归对方，对方留下的归你。",
+   "换过六次就不再换了，好好护着自己的军队。"
+  ],
+  "controls": [
+   {
+    "input": "点棋子再点格子，或者拖过去",
+    "does": "走一步"
+   },
+   {
+    "input": "点对方的棋子",
+    "does": "看它能走到哪里"
+   },
+   {
+    "input": "方向键加空格、摇杆加 A",
+    "does": "选和放"
+   },
+   {
+    "input": "Tab 或 C、手柄 Y",
+    "does": "下一个能走的棋子"
+   },
+   {
+    "input": "最下面的按钮、X",
+    "does": "用带来的小玩意儿"
+   },
+   {
+    "input": "Esc、手柄 B",
+    "does": "放回去，或者歇一下"
+   }
+  ],
+  "tips": [
+   "第二轮抢矿，第三轮送礼。",
+   "骑跳得过石头，也跳得过人堆。",
+   "丑一枚也不值，所以敢站在任何地方。",
+   "最后三轮不再换边。"
+  ]
+ }
+}

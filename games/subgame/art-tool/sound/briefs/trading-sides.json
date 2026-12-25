@@ -1,0 +1,161 @@
+{
+ "title": "Trading Sides",
+ "game": "Two people sit at a board of small stones and lead two armies on hire. After three steps each they get up, walk round the table and lead the army of the other; only the coins stay their own.",
+ "player": "Thinks, puts a stone piece down, takes another one, and leaves something dear where it will soon be taken.",
+ "mood": "Dry, sunny and sly: a hot afternoon in the shade of a market hall, two people who like each other try to cheat each other honestly.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 60,
+   "what": "A market hall in the afternoon, somebody hums while sweeping the stone floor. Sunny, a little sly. Closes without a seam.",
+   "zh": "曲子"
+  },
+  {
+   "name": "table",
+   "seconds": 90,
+   "what": "Two people think over a board; far away the market goes on. Sparse, warm, room to think. Closes without a seam.",
+   "zh": "曲子"
+  },
+  {
+   "name": "last",
+   "seconds": 60,
+   "what": "The last three rounds: nobody trades any more, suddenly everybody is careful. The same place, but the ears are up. Closes without a seam.",
+   "zh": "曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "pick",
+   "seconds": 0.15,
+   "often": "all the time",
+   "what": "A stone piece is lifted off a stone board.",
+   "zh": "拿起棋子"
+  },
+  {
+   "name": "set",
+   "seconds": 0.25,
+   "often": "all the time",
+   "what": "A stone piece is put down on wood and stone, low and dry.",
+   "zh": "放下棋子"
+  },
+  {
+   "name": "take",
+   "seconds": 0.35,
+   "often": "often",
+   "what": "One stone piece knocks another off its cell.",
+   "zh": "吃掉"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.2,
+   "often": "all the time",
+   "what": "One coin drops into a cloth purse.",
+   "zh": "一枚金币"
+  },
+  {
+   "name": "pay",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "Deep in a mine something glints and is brought up.",
+   "zh": "矿付钱"
+  },
+  {
+   "name": "chair",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "Two chairs are pushed back over a stone floor.",
+   "zh": "起身"
+  },
+  {
+   "name": "walk",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A step of a sandal on stone.",
+   "zh": "绕桌子走"
+  },
+  {
+   "name": "knock",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A knuckle knocks once on the table: here I am.",
+   "zh": "坐下敲桌子"
+  },
+  {
+   "name": "talk",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "Somebody clears the throat, friendly.",
+   "zh": "对手开口"
+  },
+  {
+   "name": "step",
+   "seconds": 0.08,
+   "often": "often",
+   "what": "A finger moves on to the next cell.",
+   "zh": "光标"
+  },
+  {
+   "name": "dig",
+   "seconds": 0.7,
+   "often": "sometimes",
+   "what": "A spade goes into gravel, something heavy is dragged.",
+   "zh": "铲子"
+  },
+  {
+   "name": "gilt",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "Thin gold leaf is laid on and rubbed smooth.",
+   "zh": "金箔"
+  },
+  {
+   "name": "stamp",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "A rubber stamp hits a slip of paper.",
+   "zh": "加班条"
+  },
+  {
+   "name": "page",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A thick page is turned.",
+   "zh": "翻页"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A light touch on stone.",
+   "zh": "点"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A dull small no.",
+   "zh": "不行"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "Coins are counted out on a counter.",
+   "zh": "买"
+  },
+  {
+   "name": "won",
+   "seconds": 1.8,
+   "often": "sometimes",
+   "what": "Paid in full: a whole purse is emptied on the table.",
+   "zh": "赢"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.4,
+   "often": "sometimes",
+   "what": "Work is work: somebody sighs, smiles and gets up.",
+   "zh": "输"
+  }
+ ]
+}

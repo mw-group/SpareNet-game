@@ -1,0 +1,35 @@
+{
+ "sign": {
+  "from": "ofl/cinzel/Cinzel[wght].ttf",
+  "to": "sign.ttf",
+  "extra": "×+−/·・★—–…，。、？?！：“”「」‘’0123456789",
+  "weight": 800
+ },
+ "sign-ja": {
+  "from": "ofl/shipporimincho/ShipporiMincho-ExtraBold.ttf",
+  "to": "sign-ja.ttf",
+  "extra": "×+−/·・★—–…，。、？?！：“”「」‘’0123456789"
+ },
+ "sign-zh": {
+  "from": "notoserifsc",
+  "to": "sign-zh.ttf",
+  "extra": "×+−/·・★—–…，。、？?！：“”「」‘’0123456789",
+  "weight": 900
+ },
+ "body": {
+  "from": "notosanssc",
+  "to": "body.ttf",
+  "extra": "×+−/·・★—–…，。、？?！：“”「」‘’0123456789",
+  "weight": 680
+ },
+ "body-ja": {
+  "from": "ofl/zenoldmincho/ZenOldMincho-Black.ttf",
+  "to": "body-ja.ttf",
+  "extra": "×+−/·・★—–…，。、？?！：“”「」‘’0123456789"
+ },
+ "body-en": {
+  "from": "ofl/gentiumbookplus/GentiumBookPlus-Bold.ttf",
+  "to": "body-en.ttf",
+  "extra": "×+−/·・★—–…，。、？?！：“”「」‘’0123456789"
+ }
+}

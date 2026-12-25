@@ -1,0 +1,1081 @@
+{
+ "style": "An old floor mosaic of small hand cut stones laid almost in rows, the pale joints between them always in sight: lime white, terracotta, olive green, sea blue and a little ochre; dark stones as outlines; every stone a slightly different shade; no gradients, no gloss, no text.",
+ "items": [
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "prompt": "Cover picture. A sea blue mosaic floor with a terracotta border. In the middle a round table board seen from straight above, lime and pale olive stones in a wide ochre ring; on it a red square medallion with a tower, one with a cow head and one with a soldier, a blue round medallion with a horse head and one with a soldier. At the lower left the round portrait of a cheerful young general with an ochre helmet and an olive plume, at the upper right the round portrait of a cross old clerk with white hair, round glasses and a quill behind the ear. The top fifth only calm blue stones, room for a title. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "front",
+   "file": "assets/front.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "Upright opening picture: a sea blue mosaic floor with a border of white and blue points above and below. In the middle a round board seen from above, lime and pale olive stones in a wide ochre ring, with three red square and two blue round medallions on it; a cheerful general with an ochre helmet and olive plume in a round portrait at its lower left, a cross old clerk with glasses and quill at its upper right, and two curved ochre lines round the table that show how the two change places. The top quarter and the bottom quarter only calm blue stones. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "hall",
+   "file": "assets/hall.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "An even upright floor of dark olive stones, a few a little lighter. Nothing else, very calm. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "page",
+   "file": "assets/page.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "An upright floor of lime white stones with a few pale ochre patches, a border of white and blue points above and below and a thin terracotta edge. Nothing else. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "road",
+   "file": "assets/road.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "An upright map as a floor mosaic: olive green ground, one lime white road with a dark edge winds from the lower left at 45 percent of the height up in three bends to the upper right; six small dark cypress trees beside it. The lower half only calm green stones. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "end",
+   "file": "assets/end.png",
+   "size": [
+    720,
+    1280
+   ],
+   "prompt": "Upright picture: a pale blue white mosaic floor with a border of points; in the middle a long wooden table, behind it the round portraits of a cheerful general with ochre helmet and olive plume and of an old clerk with white hair and round glasses, both laughing, two steaming blue tea cups on the table. Above and below calm stones. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "board-0",
+   "file": "assets/board-0.png",
+   "size": [
+    708,
+    708
+   ],
+   "prompt": "A square board of six by six cells seen from straight above, thin dark lines between the cells, round it a narrow border of alternating blocks: lime white and pale olive cells, an olive border pattern. No pieces. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "board-1",
+   "file": "assets/board-1.png",
+   "size": [
+    708,
+    708
+   ],
+   "prompt": "The same board of six by six cells with other stones: lime white and pale terracotta cells, a terracotta border pattern. No pieces. Fills the picture.",
+   "ref": "board-0",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "board-2",
+   "file": "assets/board-2.png",
+   "size": [
+    708,
+    708
+   ],
+   "prompt": "The same board of six by six cells with other stones: lime white and pale sea blue cells, a blue border pattern. No pieces. Fills the picture.",
+   "ref": "board-0",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "board-3",
+   "file": "assets/board-3.png",
+   "size": [
+    708,
+    708
+   ],
+   "prompt": "The same board of six by six cells with other stones: lime white and pale ochre cells, a brown ochre border pattern. No pieces. Fills the picture.",
+   "ref": "board-0",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "board-4",
+   "file": "assets/board-4.png",
+   "size": [
+    708,
+    708
+   ],
+   "prompt": "The same board of six by six cells with other stones: lime white and pale grey cells, a dark border pattern. No pieces. Fills the picture.",
+   "ref": "board-0",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "p-b-1",
+   "file": "assets/p-b-1.png",
+   "size": [
+    106,
+    106
+   ],
+   "prompt": "A round mosaic medallion with a sea blue rim and a pale field, on it in sea blue stones with dark outline a soldier with a round helmet and round shoulders from the front. In a row at the lower rim: one small ochre dot. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-r-1",
+   "file": "assets/p-r-1.png",
+   "size": [
+    106,
+    106
+   ],
+   "prompt": "The same figure on a square medallion with a terracotta rim, the blue stones now terracotta. At the lower rim: one small ochre dot. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "p-b-1",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-b-2",
+   "file": "assets/p-b-2.png",
+   "size": [
+    106,
+    106
+   ],
+   "prompt": "A round mosaic medallion with a sea blue rim and a pale field, on it in sea blue stones with dark outline a horse head and neck facing left with an ochre mane. In a row at the lower rim: three small ochre dots. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-r-2",
+   "file": "assets/p-r-2.png",
+   "size": [
+    106,
+    106
+   ],
+   "prompt": "The same figure on a square medallion with a terracotta rim, the blue stones now terracotta. At the lower rim: three small ochre dots. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "p-b-2",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-b-3",
+   "file": "assets/p-b-3.png",
+   "size": [
+    106,
+    106
+   ],
+   "prompt": "A round mosaic medallion with a sea blue rim and a pale field, on it in sea blue stones with dark outline an elephant head from the front with two great ears, short tusks and a bent trunk. In a row at the lower rim: three small ochre dots. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-r-3",
+   "file": "assets/p-r-3.png",
+   "size": [
+    106,
+    106
+   ],
+   "prompt": "The same figure on a square medallion with a terracotta rim, the blue stones now terracotta. At the lower rim: three small ochre dots. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "p-b-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-b-4",
+   "file": "assets/p-b-4.png",
+   "size": [
+    106,
+    106
+   ],
+   "prompt": "A round mosaic medallion with a sea blue rim and a pale field, on it in sea blue stones with dark outline a tower with battlements and a dark gate. In a row at the lower rim: four small ochre dots. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-r-4",
+   "file": "assets/p-r-4.png",
+   "size": [
+    106,
+    106
+   ],
+   "prompt": "The same figure on a square medallion with a terracotta rim, the blue stones now terracotta. At the lower rim: four small ochre dots. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "p-b-4",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-b-5",
+   "file": "assets/p-b-5.png",
+   "size": [
+    106,
+    106
+   ],
+   "prompt": "A round mosaic medallion with a sea blue rim and a pale field, on it in sea blue stones with dark outline a cow head from the front with wide white horns and a pale muzzle. In a row at the lower rim: five small ochre dots. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-r-5",
+   "file": "assets/p-r-5.png",
+   "size": [
+    106,
+    106
+   ],
+   "prompt": "The same figure on a square medallion with a terracotta rim, the blue stones now terracotta. At the lower rim: five small ochre dots. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "p-b-5",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-b-6",
+   "file": "assets/p-b-6.png",
+   "size": [
+    106,
+    106
+   ],
+   "prompt": "A round mosaic medallion with a sea blue rim and a pale field, on it in sea blue stones with dark outline a laughing clown with a high pointed patched hat with a white ball. In a row at the lower rim: no dots. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-r-6",
+   "file": "assets/p-r-6.png",
+   "size": [
+    106,
+    106
+   ],
+   "prompt": "The same figure on a square medallion with a terracotta rim, the blue stones now terracotta. At the lower rim: no dots. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "p-b-6",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "halo-b",
+   "file": "assets/halo-b.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "A round disc of bright gold stones with a thin dark edge and a soft golden glow, it lies under a round medallion. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "halo-r",
+   "file": "assets/halo-r.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "A square plate of bright gold stones with a thin dark edge and a soft golden glow, it lies under a square medallion. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "gilt",
+   "file": "assets/gilt.png",
+   "size": [
+    106,
+    106
+   ],
+   "prompt": "Three small gold sparkles in the corners and, at the lower left, a small gold coin with a dark cross on it. The middle stays empty. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "mine",
+   "file": "assets/mine.png",
+   "size": [
+    108,
+    108
+   ],
+   "prompt": "One square cell of ochre stones with a round dark shaft in the middle, three gold nuggets in it, seen from above. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "mine-on",
+   "file": "assets/mine-on.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "A square frame of bright gold stones with a soft golden glow. Empty inside. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "rock",
+   "file": "assets/rock.png",
+   "size": [
+    108,
+    108
+   ],
+   "prompt": "One big grey boulder of large stones, lighter on top, seen at a slant from above. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "dot",
+   "file": "assets/dot.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A small green round spot of stones with dark edge. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "take",
+   "file": "assets/take.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "Four red corner pieces that frame a square. Empty inside. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "threat",
+   "file": "assets/threat.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A small terracotta round spot with a white bar. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "cursor",
+   "file": "assets/cursor.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "A square frame, white with dark edges. Empty inside. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "dash",
+   "file": "assets/dash.png",
+   "size": [
+    22,
+    14
+   ],
+   "prompt": "One short white dash with dark edge, lying level. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "dash-good",
+   "file": "assets/dash-good.png",
+   "size": [
+    22,
+    14
+   ],
+   "prompt": "The same dash in light green. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "dash",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "head",
+   "file": "assets/head.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "A white arrow head pointing right with dark edge. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "head-good",
+   "file": "assets/head-good.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "The same arrow head in light green. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "head",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-0-n",
+   "file": "assets/f-0-n.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "A round mosaic portrait in a dark ring, head and shoulders from the front: a cheerful young general, ochre helmet with nose guard, olive plume, olive cloak, pale ochre ground. Calm, a small smile. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-0-y",
+   "file": "assets/f-0-y.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "The same person laughing, eyes like two arcs, open mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "f-0-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "f-0-x",
+   "file": "assets/f-0-x.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "The same person cross: brows knitted, eyes to the side, corners of the mouth down. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "f-0-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "f-1-n",
+   "file": "assets/f-1-n.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "A round mosaic portrait in a dark ring, head and shoulders from the front: a candy seller with reddish hair and a white cap, ochre coat, a big red and white lollipop beside the head, pale blue ground. Calm, a small smile. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-1-y",
+   "file": "assets/f-1-y.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "The same person laughing, eyes like two arcs, open mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "f-1-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "f-1-x",
+   "file": "assets/f-1-x.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "The same person cross: brows knitted, eyes to the side, corners of the mouth down. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "f-1-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "f-2-n",
+   "file": "assets/f-2-n.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "A round mosaic portrait in a dark ring, head and shoulders from the front: a ferryman with a dark beard and a wide pointed straw hat, blue shirt, pale olive ground. Calm, a small smile. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-2-y",
+   "file": "assets/f-2-y.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "The same person laughing, eyes like two arcs, open mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "f-2-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "f-2-x",
+   "file": "assets/f-2-x.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "The same person cross: brows knitted, eyes to the side, corners of the mouth down. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "f-2-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "f-3-n",
+   "file": "assets/f-3-n.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "A round mosaic portrait in a dark ring, head and shoulders from the front: a well digger with an olive cap and a small lamp on it, strong brows, brown coat, grey ground. Calm, a small smile. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-3-y",
+   "file": "assets/f-3-y.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "The same person laughing, eyes like two arcs, open mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "f-3-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "f-3-x",
+   "file": "assets/f-3-x.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "The same person cross: brows knitted, eyes to the side, corners of the mouth down. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "f-3-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "f-4-n",
+   "file": "assets/f-4-n.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "A round mosaic portrait in a dark ring, head and shoulders from the front: a stone cutter with long grey hair and a terracotta head cloth, grey coat, green ground. Calm, a small smile. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-4-y",
+   "file": "assets/f-4-y.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "The same person laughing, eyes like two arcs, open mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "f-4-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "f-4-x",
+   "file": "assets/f-4-x.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "The same person cross: brows knitted, eyes to the side, corners of the mouth down. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "f-4-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "f-5-n",
+   "file": "assets/f-5-n.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "A round mosaic portrait in a dark ring, head and shoulders from the front: an elephant keeper with a brown face, black beard and a white turban with a red stone, terracotta coat, ochre ground. Calm, a small smile. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-5-y",
+   "file": "assets/f-5-y.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "The same person laughing, eyes like two arcs, open mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "f-5-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "f-5-x",
+   "file": "assets/f-5-x.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "The same person cross: brows knitted, eyes to the side, corners of the mouth down. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "f-5-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "f-6-n",
+   "file": "assets/f-6-n.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "A round mosaic portrait in a dark ring, head and shoulders from the front: a girl with long black hair and a wreath of red and ochre flowers, white dress, blue ground. Calm, a small smile. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-6-y",
+   "file": "assets/f-6-y.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "The same person laughing, eyes like two arcs, open mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "f-6-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "f-6-x",
+   "file": "assets/f-6-x.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "The same person cross: brows knitted, eyes to the side, corners of the mouth down. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "f-6-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "f-7-n",
+   "file": "assets/f-7-n.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "A round mosaic portrait in a dark ring, head and shoulders from the front: an old goatherd with a white beard and a soft straw coloured hat, brown coat, pale blue ground. Calm, a small smile. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-7-y",
+   "file": "assets/f-7-y.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "The same person laughing, eyes like two arcs, open mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "f-7-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "f-7-x",
+   "file": "assets/f-7-x.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "The same person cross: brows knitted, eyes to the side, corners of the mouth down. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "f-7-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "f-8-n",
+   "file": "assets/f-8-n.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "A round mosaic portrait in a dark ring, head and shoulders from the front: an old clerk with white hair, round black glasses and a white quill behind the ear, black coat, pale terracotta ground. Calm, a small smile. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-8-y",
+   "file": "assets/f-8-y.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "The same person laughing, eyes like two arcs, open mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "f-8-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "f-8-x",
+   "file": "assets/f-8-x.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "The same person cross: brows knitted, eyes to the side, corners of the mouth down. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "f-8-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "f-9-n",
+   "file": "assets/f-9-n.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "A round mosaic portrait in a dark ring, head and shoulders from the front: a second young general, ochre helmet with nose guard, white plume, terracotta cloak, pale olive ground. Calm, a small smile. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-9-y",
+   "file": "assets/f-9-y.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "The same person laughing, eyes like two arcs, open mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "f-9-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "f-9-x",
+   "file": "assets/f-9-x.png",
+   "size": [
+    136,
+    136
+   ],
+   "prompt": "The same person cross: brows knitted, eyes to the side, corners of the mouth down. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "f-9-n",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a black arrow to the left. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-next",
+   "file": "assets/k-next.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a black angle pointing right. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-prev",
+   "file": "assets/k-prev.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a black angle pointing left. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a green tick with dark edge. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: an ochre coin with a ring. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "purse",
+   "file": "assets/purse.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a terracotta purse with an ochre cord. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "foot",
+   "file": "assets/foot.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a pair of bright gold footprints. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "spade",
+   "file": "assets/spade.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a short spade with an ochre handle. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "gilt-i",
+   "file": "assets/gilt-i.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a square leaf of gold with a white sparkle. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "extra",
+   "file": "assets/extra.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a white slip of paper with two lines and a red seal with a cross. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "none",
+   "file": "assets/none.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a grey ring with a slash. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-duo",
+   "file": "assets/i-duo.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: two small figures side by side, one blue, one red. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-shop",
+   "file": "assets/i-shop.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a small stall with a red and white awning. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-week",
+   "file": "assets/i-week.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a calendar leaf with an ochre star. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: an ochre padlock. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "iou",
+   "file": "assets/iou.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a white slip with a wavy lower edge and a red seal. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "star",
+   "file": "assets/star.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: an ochre five pointed star. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "swap",
+   "file": "assets/swap.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: two curved black arrows chasing each other in a circle. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "tea",
+   "file": "assets/tea.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a blue cup with steam. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "foot-off",
+   "file": "assets/foot-off.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "The same pair of footprints in grey. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "foot",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-main",
+   "file": "assets/plate-main.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "An empty wide slab of terracotta stones with faint joints, a row of ochre stones round it between two dark lines. Stretches: corners 30 px. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-blue",
+   "file": "assets/plate-blue.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same slab in sea blue. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-quiet",
+   "file": "assets/plate-quiet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same slab in lime white. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-off",
+   "file": "assets/plate-off.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same slab in dull grey: not possible. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-seat-b",
+   "file": "assets/plate-seat-b.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same slab in sea blue, wider. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-seat-r",
+   "file": "assets/plate-seat-r.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same slab in terracotta, wider. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-round",
+   "file": "assets/plate-round.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A lime white disc with a ring of dark stones. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-card",
+   "file": "assets/plate-card.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat lime white slab with a dark edge. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-on",
+   "file": "assets/plate-on.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat pale ochre slab with a dark edge. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-sheet",
+   "file": "assets/plate-sheet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A large lime white panel, round it a border of blue stones with white and terracotta blocks. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-tag",
+   "file": "assets/plate-tag.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat dark label, half transparent. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-say",
+   "file": "assets/plate-say.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A lime white slab with round corners and a dark edge. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-band",
+   "file": "assets/plate-band.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A long flat pale ochre strip with a dark edge. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  }
+ ]
+}
