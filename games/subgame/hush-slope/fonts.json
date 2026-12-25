@@ -1,0 +1,32 @@
+{
+ "title-zh": {
+  "from": "notosanssc",
+  "weight": 300,
+  "to": "fonts/title-zh.ttf"
+ },
+ "title-ja": {
+  "from": "notosansjp",
+  "weight": 300,
+  "to": "fonts/title-ja.ttf"
+ },
+ "title-en": {
+  "from": "notosansjp",
+  "weight": 300,
+  "to": "fonts/title-en.ttf"
+ },
+ "text-zh": {
+  "from": "notosanssc",
+  "weight": 600,
+  "to": "fonts/text-zh.ttf"
+ },
+ "text-ja": {
+  "from": "notosansjp",
+  "weight": 600,
+  "to": "fonts/text-ja.ttf"
+ },
+ "text-en": {
+  "from": "notosansjp",
+  "weight": 600,
+  "to": "fonts/text-en.ttf"
+ }
+}

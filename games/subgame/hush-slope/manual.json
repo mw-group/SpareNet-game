@@ -1,0 +1,92 @@
+{
+ "en": {
+  "goal": "People are stuck in the snow of a hill. Bring enough of them down to the fire before the steps of the day run out. The snow remembers every step.",
+  "steps": [
+   "Tap a helper, then a square. The way shows what each square will bear afterwards. Tap again to walk.",
+   "A step takes 2 from a square, 3 with someone on your back. At zero the strip slides down to the foot.",
+   "Where snow has slid there is rock, and rock always holds.",
+   "A whistle takes 3 from far away. Bring an empty strip down first, then walk the way it leaves.",
+   "A prop adds 5 to a square beside a helper.",
+   "Thanks buy whistles, props, wide boards and two more helpers."
+  ],
+  "controls": [
+   {
+    "input": "Touch / mouse",
+    "does": "Tap a helper, tap a square, tap it again. Or drag from the helper to draw a way"
+   },
+   {
+    "input": "Keyboard",
+    "does": "Arrows move the hand, Enter chooses, 1 whistle, 2 prop, Z takes back, Q next helper, Space sets somebody down, Esc rests"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick moves the hand, A chooses, X whistle, Y prop, B takes back, LB next helper, RB sets somebody down"
+   }
+  ],
+  "tips": [
+   "Yellow breaks when you carry someone. Apricot breaks under anyone.",
+   "No whistle at a strip where someone lies. Fetch them first.",
+   "Going up one way and down another saves the snow."
+  ]
+ },
+ "ja": {
+  "goal": "雪の斜面に取り残された人を、日が暮れるまでにふもとの火へ連れて帰ろう。雪は、ふまれた一歩一歩を覚えている。",
+  "steps": [
+   "隊員を押し、行き先を押す。歩いたあとの数字が出る。もう一度押すと歩く。",
+   "一歩で2、人を背負うと3減る。0になると、そこからふもとまで一筋がすべる。",
+   "すべったあとは岩。何度ふんでも平気。",
+   "笛は遠くから3減らす。だれもいない筋を先に落として、その道を歩こう。",
+   "支え棒は、隊員のとなりの一ますに5足す。",
+   "お礼で笛、支え棒、幅広の板、あとふたりの隊員がそろう。"
+  ],
+  "controls": [
+   {
+    "input": "タッチ／マウス",
+    "does": "隊員、行き先、もう一度行き先。隊員から引っぱって道を描いてもよい"
+   },
+   {
+    "input": "キーボード",
+    "does": "矢印で動かし Enter で決める。1で笛、2で支え棒、Zで戻す、Qで隊員を替える、スペースで人を下ろす、Escでひと息"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックで動かしAで決める。Xで笛、Yで支え棒、Bで戻す、LBで隊員、RBで人を下ろす"
+   }
+  ],
+  "tips": [
+   "うす黄は背負うと落ち、あんず色はだれでも落ちる。",
+   "人のいる筋に笛は吹けない。先に連れ帰ろう。",
+   "行きと帰りで別の道を通ると、雪が長く持つ。"
+  ]
+ },
+ "zh": {
+  "goal": "有人困在一面积雪的山坡上。天黑以前把够数的人背到山脚的火边。你走的每一步，雪都记着。",
+  "steps": [
+   "点队员，再点要去的格，路上写着走完以后还剩几。再点一次才走。",
+   "走一格减 2，背着人减 3。减到零，从那格到山脚的一整条雪会滑下来。",
+   "滑过的地方是硬地，怎么踩都不会塌。",
+   "哨子从远处减 3。先让一条没人的雪滑下来，再走它留下的路。",
+   "撑杆给队员身边的一格加 5。",
+   "谢礼用来换哨子、撑杆、宽雪板和两位新队员。"
+  ],
+  "controls": [
+   {
+    "input": "触屏／鼠标",
+    "does": "点队员，点一格，再点一次。也可以从队员身上拖出一条路"
+   },
+   {
+    "input": "键盘",
+    "does": "方向键移动，回车确定，1 哨子，2 撑杆，Z 收回，Q 换队员，空格把人放下，Esc 歇口气"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆移动，A 确定，X 哨子，Y 撑杆，B 收回，LB 换队员，RB 把人放下"
+   }
+  ],
+  "tips": [
+   "淡黄的格背着人会塌，杏色的谁踩都塌。",
+   "有人的那一列不能吹哨，先把人背走。",
+   "上山走一条，下山走另一条，雪撑得更久。"
+  ]
+ }
+}
