@@ -1,34 +1,41 @@
 // The Last Night of Tallow Hollow, the game scene for two over the net. The picture, the buttons and the sounds are those
 // of the game for one (play.ts); what differs is that nothing stops the night, that together.ts keeps both machines
 // agreed, and that somebody who falls can be helped up. Every area is a round of the room.
+//
+// The host fetches the plan of an area from the platform and sends it to the friend as the first message of the round,
+// so only the host needs to have come that far. A result counts for whoever the area is open to.
 
 import type { Ctx } from '../../../engine/api/core';
-import { net, type Room } from '../../../engine/api/net';
+import { net, type Peer, type Room } from '../../../engine/api/net';
 import { Company } from './company';
 import * as E from './effects';
 import { Hands } from './hands';
 import { Hud } from './hud';
 import { L, Panel, prefsOf, Screen } from './kit';
 import { CREAM, INK, PALE, W } from './look';
-import { AREAS, areaOf } from './maps';
+import { lay, numbers, PLACES } from './maps';
 import { settings } from './menu';
 import type { Tally } from './play';
-import { alive, LEVEL, settled, still, World, type Event, type Player } from './rules';
+import { alive, LEVEL, settled, still, World, type Event, type Plan, type Player } from './rules';
 import { View } from './scene';
 import { Ears } from './sounds';
 import { begin, crowd, Together, type Kept } from './together';
-import { NOTES } from './words';
 
 /** What the host starts a round with. */
 export interface Night { area: string; tally: Tally }
 const STEP = 1 / 60;
 
-export function pairScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx: Ctx, dt: number): void } {
+export function pairScene(): { enter(ctx: Ctx, data?: unknown): Promise<void>; leave(): void; update(ctx: Ctx, dt: number): void } {
   let world: World, two: Together, ears: Ears, view: View, hud: Hud, company: Company, hands: Hands, s: Screen, night: Night;
   let room: Room | null = null;
   let mode: 'wait' | 'run' | 'note' | 'panel' | 'over' = 'wait', panel: Panel | null = null, hidden: Panel | null = null;
   let sign: ReturnType<Screen['sign']> | null = null;
   let wasCaught = false, pressedAt = -1, rest = 0, tired = 0, bossOn = false, begins = 0, saving = 0, shots = 0, walked = 0, there = false;
+  let entered = 0, ready = false;
+  /** Settled when the platform has heard that the way out was reached. */
+  let told: Promise<void> = Promise.resolve();
+  /** The dark at the way out. */
+  let veil: ReturnType<Screen['box']> | null = null;
 
   const store = (ctx: Ctx): void => ctx.save.set('pair', two.keep());
   const total = (): Tally => ({ time: night.tally.time + world.s.time, kills: night.tally.kills + two.rested, deaths: night.tally.deaths + two.falls });
@@ -48,7 +55,7 @@ export function pairScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
     else if (e.t === 'note') {
       mode = 'note';
       panel = new Panel(s, 620, 460, '', 'paper');
-      panel.text(0, 24, s.pick(NOTES[e.id]), 27, INK, 480);
+      panel.text(0, 24, s.pick(world.area.notes[e.id]), 27, INK, 480);
       panel.text(0, -178, s.say('close') + s.key(), 26, INK);
       tired = 0.35;
     }
@@ -75,25 +82,39 @@ export function pairScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
     hidden.sign(0, 0, s.say('click'), 30, CREAM);
   };
 
+  const tell = async (ctx: Ctx, place: number): Promise<void> => { if (ctx.content.open('areas', place)) await ctx.content.result('areas', place, { won: true }); };
+  /** The friend had opened this place and is gone, and it is not open to this player. */
+  const stop = (ctx: Ctx): void => {
+    mode = 'over'; ctx.input.capture(false); ctx.input.controls('none');
+    close(); veil?.kill(); veil = null;
+    const p = (panel = new Panel(s, 760, 360, ''));
+    p.text(0, 50, s.say('notYours'), 25, CREAM, 620);
+    p.button(0, -90, 340, 86, s.say('leave'), 'gold', 'leave', () => leave(ctx));
+  };
+  /** On to the next place: the one who leads the room fetches it, so it has to be open to him. */
+  const onward = (ctx: Ctx, place: number, tally: Tally): void => {
+    const next: Night = { area: PLACES[place + 1], tally: tally };
+    if (!ctx.content.open('areas', place + 1)) stop(ctx);
+    else if (!two.line || !room) ctx.goto('pair', next);
+    else room.finish(next);
+  };
+
   const finish = (ctx: Ctx): void => {
     mode = 'over';
     close(); hidden?.close(); hidden = null;
     ctx.input.capture(false);
-    const won = world.s.over === 'won', t = total(), i = AREAS.findIndex((a) => a.id === world.area.id);
+    const won = world.s.over === 'won', t = total(), i = PLACES.indexOf(world.area.id);
     ctx.platform.event('level_end', { won: won, area: world.area.id, level: world.s.level, players: 2, time: Math.round(t.time) });
     ctx.save.set('pair', null);
+    told = tell(ctx, i);
     if (!won) {
-      const next: Night = { area: AREAS[i + 1].id, tally: t };
       // What one carries stays with this machine; the health of somebody who lay is made good by `begin`.
       ctx.save.set('pairKit', world.s.player);
       ctx.save.set('pairArea', Math.max(ctx.save.get('pairArea', 0), i + 1));
-      const shade = s.box(0, 0, W, 720, '#07050d', L.panel + 5);
+      const shade = (veil = s.box(0, 0, W, 720, '#07050d', L.panel + 5));
       shade.alpha = 0;
       ctx.audio.play('goal', { volume: 0.6 });
-      void s.run(0.9, (k) => { shade.alpha = k; }).then(() => {
-        if (!two.line) ctx.goto('pair', next);
-        else if (two.lead) room!.finish(next);
-      });
+      void Promise.all([s.run(0.9, (k) => { shade.alpha = k; }), told]).then(() => { if (!two.line || two.lead) onward(ctx, i, t); });
       return;
     }
     hud.hush();
@@ -111,16 +132,51 @@ export function pairScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
   };
 
   return {
-    enter(ctx, data) {
+    async enter(ctx, data) {
       room = net(ctx).room;
       const round = room?.round ?? null;
       if (!round && !data) { ctx.goto('lobby'); return; }
       night = (round?.data ?? data) as Night;
-      const area = crowd(areaOf(night.area)), was = ctx.save.get<Kept | null>('pair', null), kept = round && was?.at === round.at ? was : null;
+      const turn = ++entered, place = PLACES.indexOf(night.area), was = ctx.save.get<Kept | null>('pair', null), kept = round && was?.at === round.at ? was : null;
+      ready = false; panel = null; hidden = null; veil = null;
       if (kept) { settled(kept.state); settled(kept.mark); }
       s = new Screen(ctx);
+      const wait = s.text(0, 0, s.say('connecting'), 28, PALE, L.hud);
+      // Whatever the room tells while the plan is on its way must not get lost.
+      const early: [deed: unknown, seat: number][] = [];
+      let lost = false, asked = false, arrive: (plan: Plan | null) => void = () => undefined;
+      const coming = new Promise<Plan | null>((done) => { arrive = done; });
+      /** Fetches the plan and gives it to both. */
+      const fetch = (): void => {
+        if (asked) return;
+        asked = true;
+        if (!ctx.content.open('areas', place)) { arrive(null); return; }
+        void ctx.content.get<Plan>('areas', place).then((plan) => { if (turn !== entered) return; if (room && round && !lost) room.send('area', plan); arrive(plan); });
+      };
+      let off = (): void => undefined;
+      if (room && round) {
+        room.on('area', (d) => arrive(d as Plan));
+        off = room.on('d', (d, from: Peer) => { early.push([d, from.seat]); });
+        room.onFinish((d) => { const n = d as Night; if (n?.area && room!.me.host) room!.start(n); });
+        room.onStart(() => ctx.goto('pair'));
+        room.onHost(() => {
+          if (!ready) { if (room!.me.host) fetch(); return; }
+          // The one who should have gone on is out: this one leads now.
+          if (mode === 'over' && !world.s.over && room!.me.host && room!.phase === 'playing') { const t = total(); void told.then(() => { if (turn === entered) onward(ctx, place, t); }); }
+        });
+        room.onGone(() => { if (!ready) return; company.left = true; hud.tell(s.say('friendLeft'), 4); });
+        room.onLine((l) => { if (l === 'lost') lost = true; if (!ready) { if (lost) fetch(); } else if (l !== 'back') hud.tell(s.say(l === 'lost' ? 'lineLost' : 'lineDown'), 4); });
+        // After the page was opened again the plan comes once more with all that was said in the round.
+        if (room.me.host && !kept) fetch();
+      } else fetch();
+      const [plan] = await Promise.all([coming, numbers(ctx)]);
+      if (turn !== entered) return;
+      wait.kill();
+      if (!plan) { stop(ctx); return; }
+      const area = crowd(lay(plan));
       world = new World(area, kept?.state ?? begin(area, LEVEL, room?.me.seat ?? 0, night.area === 'town' ? undefined : ctx.save.get<Player | null>('pairKit', null) ?? undefined), () => ctx.random.next());
-      two = new Together(world, round ? room : null, round?.at ?? 0, kept);
+      off();
+      two = new Together(world, round && !lost ? room : null, round?.at ?? 0, kept);
       hands = new Hands(ctx, world, prefsOf(ctx));
       ears = new Ears(ctx, world);
       view = new View(ctx, s, area, world);
@@ -129,26 +185,22 @@ export function pairScene(): { enter(ctx: Ctx, data?: unknown): void; update(ctx
       company = new Company(s, world, two, view);
       two.again = () => { view.renew(); hud.hush(); company.night(); hud.tell(s.say('again'), 3); if (mode === 'note') { close(); mode = 'run'; } store(ctx); };
       begins = kept || !round ? 0 : round.at;
-      if (room && round) {
-        room.onFinish((d) => { const n = d as Night; if (n?.area && room!.me.host) room!.start(n); });
-        room.onStart(() => ctx.goto('pair'));
-        room.onHost(() => { if (mode === 'over' && !world.s.over && room!.me.host && room!.phase === 'playing') room!.finish({ area: AREAS[AREAS.findIndex((a) => a.id === night.area) + 1].id, tally: total() } satisfies Night); });
-        room.onGone(() => { company.left = true; hud.tell(s.say('friendLeft'), 4); });
-        room.onLine((l) => { if (l !== 'back') hud.tell(s.say(l === 'lost' ? 'lineLost' : 'lineDown'), 4); });
-        store(ctx);
-      }
+      if (room && round) store(ctx);
       ctx.audio.music(area.id, { volume: 0.38, fade: 1.5 });
       s.fx.emitter(E.motes, { x: 0, y: 0, rate: 3 });
       const title = (sign = s.sign(0, 185, s.say(area.id), 60, CREAM, L.hud + 3));
       void s.run(1, (k) => { title.alpha = 1 - k; }, 2.6).then(() => { if (title.alive) title.kill(); });
       ctx.input.capture(true);
       if (!kept) ctx.platform.event('level_start', { area: area.id, level: LEVEL, players: 2 });
-      rest = 0; saving = 0; bossOn = false; wasCaught = false; panel = null; hidden = null; shots = 0; walked = 0; there = false;
+      rest = 0; saving = 0; bossOn = false; wasCaught = false; shots = 0; walked = 0; there = false;
+      ready = true;
       start();
+      for (const [deed, seat] of early) two.hears(deed, seat);
       view.update(0, false, false);
     },
+    leave() { entered++; ready = false; },
     update(ctx, dt) {
-      if (!world || !two) return;
+      if (!ready) return;
       const input = ctx.input;
       hands.touch = input.device === 'touch';
       if (input.captured && !wasCaught) hands.latch = true;

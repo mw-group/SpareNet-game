@@ -3,7 +3,9 @@
 // (slow to turn, aims a little off, does not dodge cleverly) play every level of difficulty.
 import { registerHooks } from 'node:module';
 registerHooks({ resolve: (name, from, next) => next(/^\.\.?\/(.*\/)?\w+$/.test(name) ? name + '.ts' : name, from) });
-const { AREAS } = await import('./maps.ts');
+const { lay } = await import('./maps.ts');
+const AREAS = (await import('./content/areas.ts')).default.map(lay);
+(await import('./rules.ts')).arm((await import('./content/numbers.ts')).default);
 const { World, fresh } = await import('./rules.ts');
 const { player, SKILL } = await import('./check-bot.mjs');
 

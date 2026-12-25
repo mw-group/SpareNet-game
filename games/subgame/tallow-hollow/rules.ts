@@ -8,6 +8,8 @@
 //
 // Metres; x is right (east), z is forward (north). A yaw of 0 looks north and grows to the right, a pitch grows upwards.
 
+import type { Line } from './words';
+
 export const CELL = 2;
 export const EYE = 1.6;
 export const WALL = 3.4;
@@ -32,26 +34,28 @@ export interface Area {
   /** Where each goal is, for the pointer on the screen. Several places: the nearest that is still open. */
   goals: Record<string, [number, number][]>;
   first: string;
+  /** What Ada says on the radio, what there is to do by the name of the goal, and the papers that lie about. */
+  radio: Record<string, Line[]>; tasks: Record<string, Line>; notes: Record<string, Line>;
+  /**
+   * What two together have to face. Weighed with check-together.mjs: two players of ordinary skill go down two or three
+   * times in a level of normal darkness and help each other up. `more` is how many of the dead come to each of the plan,
+   * `drips` how many of those are quick ones, `tough` their health, `sting` their blows, `haste` their steps.
+   */
+  pair: { more: number; drips: number; tough: number; sting: number; haste: number };
 }
+/** An area as it comes from the platform: a letter of `floors` for every cell, blank for rock, in rows from south to north. */
+export interface Plan extends Omit<Area, 'cells'> { floors: Record<string, string>; rows: string[] }
 
 export interface GunDef { damage: number; pellets: number; spread: number; clip: number; wait: number; reload: number; range: number; most: number }
-export const GUNS: Record<Gun, GunDef> = {
-  pistol: { damage: 24, pellets: 1, spread: 0.004, clip: 10, wait: 0.26, reload: 1.15, range: 60, most: 80 },
-  coach: { damage: 12, pellets: 9, spread: 0.055, clip: 4, wait: 0.75, reload: 1.7, range: 22, most: 32 },
-  // The arc lamp has no clip: it drinks from one tank, `damage` per second.
-  arc: { damage: 85, pellets: 1, spread: 0, clip: 0, wait: 0, reload: 0, range: 10, most: 200 },
-};
+/** Empty until the numbers have come from the platform: content/numbers.ts. */
+export const GUNS = {} as Record<Gun, GunDef>;
 export const ORDER: Gun[] = ['pistol', 'coach', 'arc'];
 const DRINK = 12;
 
 export interface FoeKind { hp: number; speed: number; hurt: number; reach: number; radius: number; height: number; wind: number; rest: number; wax: number }
-export const FOES: Record<Kind, FoeKind> = {
-  walker: { hp: 62, speed: 1.35, hurt: 12, reach: 1.25, radius: 0.36, height: 1.8, wind: 0.5, rest: 0.9, wax: 0 },
-  drip: { hp: 40, speed: 3.5, hurt: 8, reach: 1.2, radius: 0.32, height: 1.6, wind: 0.32, rest: 0.8, wax: 0 },
-  wick: { hp: 46, speed: 2, hurt: 34, reach: 1.9, radius: 0.36, height: 1.8, wind: 0.95, rest: 1, wax: 0 },
-  crust: { hp: 120, speed: 1.05, hurt: 22, reach: 1.45, radius: 0.5, height: 2, wind: 0.65, rest: 1.1, wax: 90 },
-  chandler: { hp: 1150, speed: 1.6, hurt: 28, reach: 2.4, radius: 0.95, height: 3.6, wind: 0.8, rest: 1.2, wax: 260 },
-};
+export const FOES = {} as Record<Kind, FoeKind>;
+export interface Numbers { guns: Record<Gun, GunDef>; foes: Record<Kind, FoeKind> }
+export function arm(n: Numbers): void { Object.assign(GUNS, n.guns); Object.assign(FOES, n.foes); }
 export const BURST = 3.2;
 
 /** What breaks, and how much it takes. A barrel is full of tallow and bursts; a crate falls apart and leaves the way free. */

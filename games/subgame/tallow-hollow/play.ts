@@ -7,12 +7,11 @@ import { Hud } from './hud';
 import { L, Panel, prefsOf, Screen } from './kit';
 import { CREAM, INK, PALE, W } from './look';
 import { LATER } from './models';
-import { AREAS, areaOf } from './maps';
+import { lay, numbers, PLACES } from './maps';
 import { settings } from './menu';
-import { alive, fresh, LEVEL, settled, World, type Event, type State } from './rules';
+import { alive, fresh, LEVEL, settled, World, type Event, type Plan, type State } from './rules';
 import { View } from './scene';
 import { Ears } from './sounds';
-import { NOTES } from './words';
 
 export interface PlayData { area?: string; from?: State['player']; saved?: State; tally?: Tally }
 /** What is counted over all areas. */
@@ -45,7 +44,7 @@ export function playScene(): SceneDef {
     else if (e.t === 'note') {
       mode = 'note';
       panel = new Panel(s, 620, 460, '', 'paper');
-      panel.text(0, 24, s.pick(NOTES[e.id]), 27, INK, 480);
+      panel.text(0, 24, s.pick(world.area.notes[e.id]), 27, INK, 480);
       panel.text(0, -178, s.say('close') + s.key(), 26, INK);
       tired = 0.35;
     }
@@ -82,13 +81,13 @@ export function playScene(): SceneDef {
   const finish = (ctx: Ctx): void => {
     mode = 'over';
     ctx.input.capture(false);
-    const t = total(), over = world.s.over;
+    const t = total(), over = world.s.over, place = PLACES.indexOf(world.area.id);
     if (over === 'exit') {
-      const next = AREAS[AREAS.findIndex((a) => a.id === world.area.id) + 1];
-      const shade = s.box(0, 0, W, 720, '#07050d', L.panel + 5);
+      // The platform hears that the way out is reached, and opens the next place.
+      const told = ctx.content.result('areas', place, { won: true }), shade = s.box(0, 0, W, 720, '#07050d', L.panel + 5);
       shade.alpha = 0;
       ctx.audio.play('goal', { volume: 0.6 });
-      void s.run(0.9, (k) => { shade.alpha = k; }).then(async () => { await ctx.platform.ads.break(); ctx.goto('play', { area: next.id, from: world.s.player, tally: t } satisfies PlayData); });
+      void s.run(0.9, (k) => { shade.alpha = k; }).then(async () => { await told; if (ctx.content.reached('areas') <= place) { ctx.goto('title', 'home'); return; } await ctx.platform.ads.break(); ctx.goto('play', { area: PLACES[place + 1], from: world.s.player, tally: t } satisfies PlayData); });
       return;
     }
     const won = over === 'won';
@@ -96,7 +95,7 @@ export function playScene(): SceneDef {
     ctx.audio.music(null, { fade: 1.2 });
     ctx.audio.play(won ? 'win' : 'lose', { volume: won ? 0.8 : 0.65 });
     ctx.platform.event('level_end', { won: won, area: world.area.id, level: world.s.level, time: Math.round(t.time) });
-    if (won) { ctx.save.set('candle', null); ctx.save.set('won', Math.max(ctx.save.get('won', -1), world.s.level)); }
+    if (won) { void ctx.content.result('areas', place, { won: true }); ctx.save.set('candle', null); ctx.save.set('won', Math.max(ctx.save.get('won', -1), world.s.level)); }
     ctx.time.after(won ? 2.6 : 1.2, () => {
       const p = (panel = new Panel(s, 760, won ? 440 : 400, s.say(won ? 'won' : 'dead')));
       p.text(0, 52, s.say(won ? 'wonText' : 'deadText'), 25, CREAM, 620);
@@ -113,13 +112,14 @@ export function playScene(): SceneDef {
 
   return {
     async enter(ctx, data) {
-      // Mostly everything is here already: the title fetches it.
+      // Mostly the pictures are here already: the title fetches them.
       const turn = ++entered;
       ready = false;
-      await ctx.load(LATER);
+      const d = (data ?? {}) as PlayData;
+      const [plan] = await Promise.all([ctx.content.get<Plan>('areas', PLACES.indexOf(d.saved?.area ?? d.area ?? 'town')), numbers(ctx), ctx.load(LATER)]);
       if (turn !== entered) return;
       ready = true;
-      const d = (data ?? {}) as PlayData, area = areaOf(d.saved?.area ?? d.area ?? 'town');
+      const area = lay(plan);
       s = new Screen(ctx);
       const state = d.saved ? settled(d.saved) : fresh(area, LEVEL, d.from);
       tally = d.tally ?? { time: 0, kills: 0, deaths: 0 };

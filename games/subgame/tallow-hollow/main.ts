@@ -5,8 +5,10 @@
 // wax works and the crypt to light it again.
 //
 // rules.ts   walking, shooting, the dead, doors and keys, without any drawing; check-areas.mjs plays it
-// maps.ts    the three areas
-// words.ts   every word in English, Japanese and Chinese
+// content/   what is kept on the platform and not in the game's files: areas.ts the three places with everything in
+//            them, numbers.ts guns and the dead
+// maps.ts    makes an area out of its plan
+// words.ts   buttons, hints and names in English, Japanese and Chinese
 // look.ts    every picture with its size, the style of buttons and panels
 // models.ts  the list of models made in Blender (scripts in blender/) and a few plain shapes
 // place.ts   builds an area out of its plan, with the light of its lamps
@@ -31,6 +33,7 @@ import * as E from './effects';
 import { L, Panel, Screen } from './kit';
 import { CREAM, GOLD, H, IMAGES, W } from './look';
 import { lobbyScene } from './lobby';
+import { PLACES } from './maps';
 import { settings } from './menu';
 import { FILES, LATER } from './models';
 import { pairScene } from './pair';
@@ -47,7 +50,9 @@ function titleScene(ctx: Ctx, from?: unknown): void {
   s.menus = true;
   void ctx.load(LATER);
   s.fx.emitter(E.motes, { x: 0, y: 0, rate: 5 });
-  const saved = ctx.save.get<Saved | null>('candle', null);
+  const kept = ctx.save.get<Saved | null>('candle', null);
+  // A night can only go on in a place that the platform has opened.
+  const saved = kept && PLACES.indexOf(kept.state.area) <= ctx.content.reached('areas') ? kept : null;
   const x = -330;
   s.sign(x, 214, s.say('title'), s.lang === 'en' ? 76 : 104, CREAM, L.hud);
   s.sign(x, 126, s.say('subtitle'), 38, GOLD, L.hud);

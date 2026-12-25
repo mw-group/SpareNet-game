@@ -1,5 +1,5 @@
 {
-  "sign": { "from": "kaiseitokumin", "to": "sign.ttf" },
-  "sign-zh": { "from": "zcoolhuangyou", "to": "sign-zh.ttf" },
-  "body": { "from": "lxgwwenkai", "to": "body.ttf" }
+  "sign": {"from": "kaiseitokumin", "to": "sign.ttf", "files": ["company.ts", "effects.ts", "figures.ts", "hands.ts", "hud.ts", "kit.ts", "lobby.ts", "look.ts", "main.ts", "maps.ts", "menu.ts", "models.ts", "pair.ts", "place.ts", "play.ts", "rules.ts", "scene.ts", "sight.ts", "sounds.ts", "together.ts", "words.ts", "content/areas.ts", "content/numbers.ts"]},
+  "sign-zh": {"from": "zcoolhuangyou", "to": "sign-zh.ttf", "files": ["company.ts", "effects.ts", "figures.ts", "hands.ts", "hud.ts", "kit.ts", "lobby.ts", "look.ts", "main.ts", "maps.ts", "menu.ts", "models.ts", "pair.ts", "place.ts", "play.ts", "rules.ts", "scene.ts", "sight.ts", "sounds.ts", "together.ts", "words.ts", "content/areas.ts", "content/numbers.ts"]},
+  "body": {"from": "lxgwwenkai", "to": "body.ttf", "files": ["company.ts", "effects.ts", "figures.ts", "hands.ts", "hud.ts", "kit.ts", "lobby.ts", "look.ts", "main.ts", "maps.ts", "menu.ts", "models.ts", "pair.ts", "place.ts", "play.ts", "rules.ts", "scene.ts", "sight.ts", "sounds.ts", "together.ts", "words.ts", "content/areas.ts", "content/numbers.ts"]}
 }

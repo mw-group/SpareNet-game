@@ -6,7 +6,6 @@ import { L, type Screen } from './kit';
 import { CREAM, GOLD, H, PALE, RED, SIZES, W } from './look';
 import { FOES, GUNS, LEVELS, mid, ORDER, type Gun, type World } from './rules';
 import type { View } from './scene';
-import { GOALS, RADIO } from './words';
 
 const LEFT = -W / 2, TOP = H / 2;
 
@@ -94,7 +93,7 @@ export class Hud {
     this.sync(0, false);
   }
 
-  say(line: string): void { for (const l of RADIO[line] ?? []) this.queue.push(this.s.pick(l)); }
+  say(line: string): void { for (const l of this.world.area.radio[line] ?? []) this.queue.push(this.s.pick(l)); }
   /** Words that answer what the player just did; not again while they are heard. */
   sayNow(line: string): void { if (this.talk <= 0) this.say(line); }
   /** Saved words are not said again after going back to a candle. */
@@ -112,7 +111,7 @@ export class Hud {
     const hp = Math.ceil(p.hp);
     this.life.value = p.hp / 100;
     s.set(this.lifeText, String(hp));
-    s.set(this.goal, s.pick(GOALS[world.s.goal]));
+    s.set(this.goal, s.pick(world.area.tasks[world.s.goal]));
     this.keys.visible = this.keyText.visible = p.keys.length > 0;
     if (p.keys.length) s.set(this.keyText, p.keys.map((k) => s.say(k)).join('   '));
     const g = p.gun, has = p.guns.length > 0;

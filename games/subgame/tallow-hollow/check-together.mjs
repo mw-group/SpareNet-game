@@ -5,7 +5,9 @@
 // far the dead ever jump on the follower's screen.
 import { registerHooks } from 'node:module';
 registerHooks({ resolve: (name, from, next) => next(/^\.\.?\/(.*\/)?\w+$/.test(name) ? name + '.ts' : name, from) });
-const { AREAS } = await import('./maps.ts');
+const { lay } = await import('./maps.ts');
+const AREAS = (await import('./content/areas.ts')).default.map(lay);
+(await import('./rules.ts')).arm((await import('./content/numbers.ts')).default);
 const { World, FOES } = await import('./rules.ts');
 const { Together, crowd, begin } = await import('./together.ts');
 const { player, ORDINARY } = await import('./check-bot.mjs');

@@ -1,4 +1,4 @@
-// The Last Night of Tallow Hollow, building the place itself out of the plan in maps.ts: floors, walls, ceilings,
+// The Last Night of Tallow Hollow, building the place itself out of its plan: floors, walls, ceilings,
 // house fronts, furniture and the light of all lamps, which is worked out once when the area begins.
 // The plan is cut into squares; everything in one square with the same picture is one model.
 

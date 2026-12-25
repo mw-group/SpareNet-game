@@ -27,16 +27,6 @@ const STATES: Foe['state'][] = ['puddle', 'rise', 'idle', 'chase', 'wind', 'rest
 const clamp = (v: number, a: number, b: number): number => Math.max(a, Math.min(b, v));
 const swing = (a: number, b: number, k: number): number => a + (((b - a + 540) % 360 + 360) % 360 - 180) * k;
 
-/**
- * What two together have to face, by area. Weighed with check-together.mjs: two players of ordinary skill go down two or
- * three times in a level of normal darkness and help each other up. `more` is how many of the dead come to each of the
- * plan, `drips` how many of those are quick ones, `tough` their health, `sting` their blows, `haste` their steps.
- */
-const NIGHT: Record<string, { more: number; drips: number; tough: number; sting: number; haste: number }> = {
-  town: { more: 1.4, drips: 0.4, tough: 1.5, sting: 2.2, haste: 1.5 },
-  works: { more: 1.15, drips: 0.5, tough: 1.3, sting: 2.3, haste: 1.5 },
-  tower: { more: 1, drips: 0.3, tough: 1.2, sting: 1.5, haste: 1.3 },
-};
 /** The darkest night strikes harder already in the game for one. */
 const DARK = 0.65;
 /** Of the honey each finds a glass of his own, so there is less in it. */
@@ -46,7 +36,7 @@ const HONEY = 0.5;
 export function crowd(area: Area): Area {
   const used = new Set([...area.foes, ...area.items, ...area.doors, area.start].map((o) => cellOf(o.x * CELL) + ',' + cellOf(o.z * CELL)));
   const free = (x: number, z: number): boolean => { const c = area.cells[z * area.w + x]; return !!c && x >= 0 && x < area.w && !!c.floor && !c.high && !used.has(x + ',' + z); };
-  const { more, drips } = NIGHT[area.id], round: [number, number][] = [], extra: Area['foes'] = [];
+  const { more, drips } = area.pair, round: [number, number][] = [], extra: Area['foes'] = [];
   for (let x = -2; x <= 2; x++) for (let z = -2; z <= 2; z++) if (x || z) round.push([x, z]);
   round.sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
   area.foes.forEach((f, i) => {
@@ -73,7 +63,7 @@ export function kit(area: Area): Player | undefined {
 export function begin(area: Area, level: Level, seat: number, from?: Player): State {
   const s = fresh(area, level, from ?? kit(area)), free = (x: number): boolean => { const c = area.cells[area.start.z * area.w + x]; return !!c.floor && !c.high; };
   if (seat) s.player.x = mid(area.start.x + (free(area.start.x + 1) ? 1 : -1));
-  s.foes.forEach((f) => { if (f.kind === 'chandler') { f.hp *= BIG; f.wax *= 1.3; } else f.hp *= NIGHT[area.id].tough; });
+  s.foes.forEach((f) => { if (f.kind === 'chandler') { f.hp *= BIG; f.wax *= 1.3; } else f.hp *= area.pair.tough; });
   return s;
 }
 const BIG = 1.7;
@@ -140,6 +130,7 @@ export class Together implements Pact {
   /** The newest act of the friend that was done here. */
   private got = 0;
   private count = 0;
+  private read = 0;
   private mine: Act[] = [];
   private sent = 0;
   private mark: State;
@@ -161,9 +152,8 @@ export class Together implements Pact {
     this.mark = kept?.mark ?? world.copy();
     if (kept) { this.seen = kept.seen; this.epoch = kept.epoch; this.got = kept.got; this.falls = kept.falls; }
     if (!line) return;
-    let read = 0;
     // After the page was opened again all deeds come once more; those that are in what was kept are skipped.
-    line.on('d', (d, from) => { if (++read <= this.seen) return; this.seen = read; this.done(d as Any, from.seat); });
+    line.on('d', (d, from) => this.hears(d, from.seat));
     line.onShare((r, from, at) => { if (from.seat !== this.seat) this.hear(r as Report, at); });
     line.onHost(() => { if (line.me.host) this.take(); else this.lead = false; });
     line.onLine((l) => { if (l === 'lost') { this.line = null; this.take(); } });
@@ -173,6 +163,8 @@ export class Together implements Pact {
   get rested(): number { return this.world.s.foes.filter((f) => f.state === 'dead').length; }
 
   // ── deeds ──
+  /** A deed comes; also those that came while the plan of the area was still on its way. */
+  hears(d: unknown, seat: number): void { if (++this.read <= this.seen) return; this.seen = this.read; this.done(d as Any, seat); }
   ask(d: Deed | { k: 'up'; s: number } | { k: 'again' } | { k: 'exit' }): void {
     const all = { ...d, e: this.epoch } as Any;
     if (this.line) this.line.send('d', all); else this.done(all, this.seat);
@@ -321,7 +313,7 @@ export class Together implements Pact {
     if (peer) mate.name = peer.name;
     world.mate = mate.here ? body : null;
     // Who is left alone cannot be helped up, so for him the dead are as they are in the game for one.
-    const { sting, haste } = NIGHT[world.area.id], pair = !!peer?.here;
+    const { sting, haste } = world.area.pair, pair = !!peer?.here;
     world.sting = pair ? sting * (world.s.level === 2 ? DARK : 1) : 1; world.haste = pair ? haste : 1;
     const at = this.poses.step(now, dt, () => undefined);
     if (at) {

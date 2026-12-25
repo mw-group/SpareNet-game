@@ -6,7 +6,7 @@ import { net, type NetError, type Room } from '../../../engine/api/net';
 import { Panel, Screen } from './kit';
 import { CREAM, GOLD, PALE, RED } from './look';
 import { LATER } from './models';
-import { AREAS } from './maps';
+import { PLACES } from './maps';
 import type { Night } from './pair';
 
 /** What a code is made of. */
@@ -64,8 +64,8 @@ export function lobbyScene(): SceneDef {
 
       /** Both sit down; the host begins the night. */
       const wait = (room: Room): void => {
-        let there = room.peers.length, from = Math.min(AREAS.length - 1, ctx.save.get('pairArea', 0)), begun = false;
-        const go = (): void => { if (begun) return; begun = true; room.start({ area: AREAS[from].id, tally: { time: 0, kills: 0, deaths: 0 } } satisfies Night); };
+        let there = room.peers.length, from = Math.min(ctx.content.reached('areas'), ctx.save.get('pairArea', 0)), begun = false;
+        const go = (): void => { if (begun) return; begun = true; room.start({ area: PLACES[from], tally: { time: 0, kills: 0, deaths: 0 } } satisfies Night); };
         const draw = (): void => {
           const both = room.peers.length > 1, host = room.me.host, q = plate(860, 580, s.say('code') + '  ' + room.code);
           [0, 1].forEach((i) => {
@@ -76,8 +76,9 @@ export function lobbyScene(): SceneDef {
           q.text(0, 60, s.say(both ? (host ? 'bothHere' : 'hostStarts') : 'share'), 25, both ? CREAM : GOLD, 700);
           if (both && host) {
             q.button(0, -30, 400, 88, s.say('begin'), 'red', 'begin', go);
-            const reached = Math.min(AREAS.length - 1, ctx.save.get('pairArea', 0));
-            if (reached > 0) q.button(0, -128, 520, 72, s.say('startAt', s.say(AREAS[from].id)), 'blue', 'area', () => { from = (from + 1) % (reached + 1); due = draw; });
+            // The host fetches the place for both, so only what is open to the host can be chosen.
+            const reached = ctx.content.reached('areas');
+            if (reached > 0) q.button(0, -128, 520, 72, s.say('startAt', s.say(PLACES[from])), 'blue', 'area', () => { from = (from + 1) % (reached + 1); due = draw; });
           }
           q.button(0, -218, 260, 72, s.say('back'), 'blue', 'back', home);
         };
