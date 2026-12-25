@@ -6,6 +6,7 @@ import {
 import { useEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 import { useSession } from '../account';
 import { AdSlot } from '../ads';
+import { CallPanel, InviteButton, useCall, usePlusReturn } from '../call';
 import { api, errorText, useApi, type ApiError } from '../api';
 import { CATEGORIES, categoryName, inLang, ratingName, type Category, type Game } from '../data';
 import { compact, useLang, useT } from '../i18n';
@@ -503,7 +504,7 @@ const BAR_PHONE = 'max-sm:[&_button[aria-label]]:h-9 max-sm:[&_button[aria-label
 const BAR_SMALL = 'disabled:opacity-40';
 const BAR_BUTTON = 'inline-flex h-11 items-center justify-center rounded-full text-dim transition hover:bg-soft hover:text-ink disabled:opacity-40';
 
-function Player({ game, onScore, onGate, actions }: { game: Game; onScore: () => void; onGate: () => void; actions?: ReactNode }) {
+function Player({ game, onScore, onGate, onRoom, actions }: { game: Game; onScore: () => void; onGate: () => void; onRoom?: (code: string | null) => void; actions?: ReactNode }) {
   const t = useT();
   const { me, signIn, reload: reloadMe } = useSession();
   const frame = useRef<HTMLIFrameElement>(null);
@@ -528,6 +529,8 @@ function Player({ game, onScore, onGate, actions }: { game: Game; onScore: () =>
     return () => window.removeEventListener('message', on);
   }, []);
   useEffect(() => { setRoom(null); }, [round, started, game.id]);
+  // The page around the player puts the room into the invitation to a call with friends.
+  useEffect(() => { onRoom?.(room?.code ?? null); }, [room?.code]);
 
   useEffect(() => {
     setStarted(false);
@@ -895,6 +898,10 @@ export function GamePage({ id }: { id: string }) {
   const others = useApi<GameList>('/games?sort=popular&limit=24');
   // What the buttons show changes at once; the answer from the server then confirms or corrects it.
   const [mine, setMine] = useState<{ liked: boolean; favorite: boolean; likes: number } | null>(null);
+  // A call with friends beside the game, and the room the game itself is in, for the invitation link.
+  const call = useCall();
+  const [gameRoom, setGameRoom] = useState<string | null>(null);
+  usePlusReturn();
   useEffect(() => { if (page.data) setMine({ liked: !!page.data.game.liked, favorite: !!page.data.game.favorite, likes: page.data.game.likes }); }, [page.data]);
 
   if (!page.data) return page.error ? <Empty>{page.error.status === 404 ? t('player.thisGameWasNot') : errorText(page.error, t)}</Empty> : <div className="py-16 text-center text-dim">{t('common.loading')}</div>;
@@ -925,6 +932,7 @@ export function GamePage({ id }: { id: string }) {
       <IconButton label={state.favorite ? t('player.saved2') : t('player.save')} disabled={!listed} aria-pressed={state.favorite} onClick={() => toggle('favorite')} data-action="save"
         className={cx(BAR_SMALL, state.favorite && 'text-pri hover:text-pri')}><Bookmark size={19} fill={state.favorite ? 'currentColor' : 'none'} /></IconButton>
       <IconButton label={t('player.share2')} onClick={() => copyText(location.origin + '/g/' + game.id, t('common.linkCopied'))} data-action="share" className={BAR_SMALL}><Share2 size={19} /></IconButton>
+      {listed && <InviteButton call={call} gameId={game.id} gameRoom={gameRoom} className={BAR_SMALL} />}
       {FORK_BUTTON && <IconButton label="Fork" onClick={() => toast(t('player.forkingOpensInA'))} data-action="fork" className={BAR_SMALL}><GitFork size={19} /></IconButton>}
     </>
   );
@@ -932,7 +940,7 @@ export function GamePage({ id }: { id: string }) {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="min-w-0">
         {!listed && <div className="mb-3 rounded-2xl border border-warn/40 bg-warn/10 px-4 py-3 text-[14px] text-warn">{t('player.onlyYouAndThe')}</div>}
-        <Player game={game} onScore={() => setScored((n) => n + 1)} onGate={page.reload} actions={actions} />
+        <Player game={game} onScore={() => setScored((n) => n + 1)} onGate={page.reload} onRoom={setGameRoom} actions={actions} />
         <div className="mt-3 hidden sm:block"><AdSlot place="game-below" size="728x90" /></div>
         <div className="mt-3 sm:hidden"><AdSlot place="game-below" size="320x50" /></div>
         <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
@@ -960,9 +968,11 @@ export function GamePage({ id }: { id: string }) {
         <Comments gameId={game.id} open={listed} />
       </div>
       <aside className="min-w-0 space-y-6">
-        <AdSlot place="game-aside" size="300x250" />
-        <RankCard gameId={game.id} turn={scored} />
-        {!!more.length && (
+        {/* In a call, or invited to one, this side belongs to the friends: their pictures stand where the board and other games were. */}
+        {(call.status !== 'off' || call.invited) && <CallPanel call={call} gameId={game.id} gameRoom={gameRoom} />}
+        {call.status === 'off' && !call.invited && <AdSlot place="game-aside" size="300x250" />}
+        {call.status === 'off' && !call.invited && <RankCard gameId={game.id} turn={scored} />}
+        {call.status === 'off' && !call.invited && !!more.length && (
           <div>
             <h2 className="mb-3 font-semibold">{t('player.moreGames')}</h2>
             <div className="grid grid-cols-2 gap-3">{more.map((x) => <GameCard key={x.id} game={x} />)}</div>

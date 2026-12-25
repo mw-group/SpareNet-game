@@ -1,0 +1,272 @@
+// A call with friends beside the game: voice for everyone who is signed in, a camera picture for subscribers.
+// Sound and pictures go through the call server; this page gets its pass from our own server, which decides who
+// may enter and who may show a camera. The call library is fetched only when a call begins.
+
+import { Link2, Mic, MicOff, PhoneOff, Sparkles, UserPlus, Video, VideoOff } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { Participant, Room, Track } from 'livekit-client';
+import { useSession } from './account';
+import { ApiError, api, errorText, useApi } from './api';
+import { useLang, useT } from './i18n';
+import { Button, IconButton, Modal, copyText, cx, toast } from './ui';
+
+/** A call's code as it stands in an invitation link: capital letters and digits. */
+const cleanCode = (text: string | null) => (text ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+/** Letters that are not mistaken for one another when read aloud or typed. */
+function newCode(): string {
+  const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  return [...crypto.getRandomValues(new Uint8Array(8))].map((b) => letters[b % letters.length]).join('');
+}
+
+export interface Call {
+  /** 'off': not in a call. 'joining': the pass is asked for or the connection is being made. 'on': in the call. */
+  status: 'off' | 'joining' | 'on';
+  code: string;
+  /** The code of an invitation in the page's address that was not taken up yet. */
+  invited: string;
+  room: Room | null;
+  /** Whether this member may show a camera (the subscription). */
+  camera: boolean;
+  /** The most people one call holds. */
+  max: number;
+  /** Why the last try to enter failed, in the reader's language. */
+  problem: string;
+  join(code?: string): Promise<boolean>;
+  leave(): void;
+}
+
+/**
+ * One call for the page it is used on. It ends when the page is left. `tick` in the result changes whenever
+ * someone enters or leaves, speaks, or switches a microphone or camera, so that the page draws again.
+ */
+export function useCall(): Call & { tick: number } {
+  const t = useT();
+  const { me, signIn } = useSession();
+  const [status, setStatus] = useState<Call['status']>('off');
+  const [code, setCode] = useState('');
+  const [camera, setCamera] = useState(false);
+  const [max, setMax] = useState(4);
+  const [problem, setProblem] = useState('');
+  const [tick, setTick] = useState(0);
+  const [invited, setInvited] = useState(() => { const c = cleanCode(new URLSearchParams(location.search).get('call')); return c.length >= 6 ? c : ''; });
+  const room = useRef<Room | null>(null);
+  // Where the sound of the others is played: elements outside the page's own tree, removed with the call.
+  const sounds = useRef<HTMLDivElement | null>(null);
+
+  const end = useCallback(() => {
+    const r = room.current;
+    room.current = null;
+    if (r) { r.removeAllListeners(); void r.disconnect(); }
+    sounds.current?.remove();
+    sounds.current = null;
+    setStatus('off'); setCode('');
+  }, []);
+  useEffect(() => end, [end]);
+
+  const join = useCallback(async (wanted?: string): Promise<boolean> => {
+    if (!me) { signIn(); return false; }
+    if (room.current || status !== 'off') return false;
+    const c = cleanCode(wanted ?? '') || newCode();
+    setStatus('joining'); setProblem('');
+    try {
+      const pass = await api<{ url: string; token: string; camera: boolean; people: number }>('/call/join', { code: c });
+      const { Room, RoomEvent, Track } = await import('livekit-client');
+      const r = new Room({ adaptiveStream: true, dynacast: true });
+      const box = document.createElement('div');
+      box.hidden = true;
+      document.body.appendChild(box);
+      sounds.current = box;
+      const again = () => setTick((n) => n + 1);
+      for (const e of [RoomEvent.ParticipantConnected, RoomEvent.ParticipantDisconnected, RoomEvent.TrackMuted, RoomEvent.TrackUnmuted, RoomEvent.LocalTrackPublished, RoomEvent.LocalTrackUnpublished, RoomEvent.ActiveSpeakersChanged, RoomEvent.TrackUnpublished]) r.on(e, again);
+      r.on(RoomEvent.TrackSubscribed, (track) => { if (track.kind === Track.Kind.Audio) box.appendChild(track.attach()); again(); });
+      r.on(RoomEvent.TrackUnsubscribed, (track) => { for (const el of track.detach()) el.remove(); again(); });
+      // The connection ended from the other side: the call server closed it, or this member entered again elsewhere.
+      r.on(RoomEvent.Disconnected, () => { if (room.current === r) { end(); toast(t('call.ended')); } });
+      room.current = r;
+      // On a developer's own machine the call can be looked at from the browser's console.
+      if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) (window as { mwCall?: Room }).mwCall = r;
+      await r.connect(pass.url, pass.token);
+      setCamera(pass.camera); setMax(pass.people); setCode(c); setInvited(''); setStatus('on');
+      // Everyone begins with the microphone on and no picture. A refused microphone leaves the member listening.
+      try { await r.localParticipant.setMicrophoneEnabled(true); } catch { toast(t('call.noMicrophone'), true); }
+      again();
+      return true;
+    } catch (e) {
+      end();
+      const text = e instanceof ApiError ? errorText(e, t) : t('call.couldNotConnect');
+      setProblem(text); toast(text, true);
+      return false;
+    }
+  }, [me, signIn, status, end, t]);
+
+  return { status, code, invited, room: room.current, camera, max, problem, join, leave: end, tick };
+}
+
+/** The link that brings a friend to this game and into this call (and into the game's room when there is one). */
+export function inviteLink(gameId: string, code: string, gameRoom?: string | null): string {
+  return `${location.origin}/g/${gameId}?call=${code}${gameRoom ? '&room=' + gameRoom : ''}`;
+}
+
+/** The button in the game's bar: begins a call and copies the invitation; in a call it copies the invitation again. */
+export function InviteButton({ call, gameId, gameRoom, className }: { call: Call; gameId: string; gameRoom?: string | null; className?: string }) {
+  const t = useT();
+  const open = useApi<{ open: boolean }>('/call');
+  if (!open.data?.open) return null;
+  const press = async () => {
+    if (call.status === 'on') { copyText(inviteLink(gameId, call.code, gameRoom), t('call.linkCopied')); return; }
+    if (call.status === 'joining') return;
+    // An invitation that is still waiting is taken up instead of beginning a second call.
+    if (await call.join(call.invited || undefined)) toast(t('call.begun'));
+  };
+  return (
+    <IconButton label={t('call.invite')} onClick={press} data-action="invite" className={cx(className, call.status === 'on' && 'text-pri hover:text-pri')}><UserPlus size={19} /></IconButton>
+  );
+}
+
+/** One person in the call: the camera picture when there is one, otherwise the first letter of the name. */
+function Tile({ person, own }: { person: Participant; own: boolean }) {
+  const t = useT();
+  const video = useRef<HTMLVideoElement | null>(null);
+  const pub = [...person.videoTrackPublications.values()].find((p) => p.source === 'camera');
+  const track: Track | undefined = pub && !pub.isMuted ? pub.track : undefined;
+  useEffect(() => {
+    const el = video.current;
+    if (!el || !track) return;
+    track.attach(el);
+    return () => { track.detach(el); };
+  }, [track]);
+  const name = person.name || person.identity;
+  return (
+    <div data-tile={person.identity} data-video={track ? 'on' : 'off'}
+      className={cx('relative aspect-video overflow-hidden rounded-2xl border bg-soft transition-colors', person.isSpeaking ? 'border-pri' : 'border-line')}>
+      {track
+        ? <video ref={video} autoPlay playsInline muted className={cx('h-full w-full object-cover', own && '-scale-x-100')} />
+        : <div className="flex h-full w-full items-center justify-center"><span className="flex h-12 w-12 items-center justify-center rounded-full bg-pri/20 text-xl font-semibold text-pri">{name.slice(0, 1).toUpperCase()}</span></div>}
+      <span className="absolute inset-x-1.5 bottom-1.5 flex items-center gap-1 text-[12px] text-white">
+        <span className="flex min-w-0 items-center gap-1 rounded-full bg-black/60 px-2 py-0.5">
+          {!person.isMicrophoneEnabled && <MicOff size={12} className="shrink-0" />}
+          <span className="truncate">{own ? t('call.you', { name }) : name}</span>
+        </span>
+      </span>
+    </div>
+  );
+}
+
+/**
+ * The call beside the game, in place of what stands there otherwise: everyone's tile like in a video meeting, and
+ * the member's own switches. Before the call it shows an invitation that waits to be taken up.
+ */
+export function CallPanel({ call, gameId, gameRoom }: { call: Call; gameId: string; gameRoom?: string | null }) {
+  const t = useT();
+  const [plus, setPlus] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const room = call.room;
+  if (call.status !== 'on' || !room) {
+    return (
+      <div className="rounded-3xl border border-line bg-panel p-4" data-call="invited">
+        <h2 className="font-semibold">{t('call.invitedTitle')}</h2>
+        <p className="mt-1 text-[14px] text-dim">{t('call.invitedText')}</p>
+        {call.problem && <p className="mt-2 text-[14px] text-err" data-call-problem>{call.problem}</p>}
+        <Button kind="primary" className="mt-3" disabled={call.status === 'joining'} onClick={() => void call.join(call.invited)}><Mic size={16} />{call.status === 'joining' ? t('call.joining') : t('call.join')}</Button>
+      </div>
+    );
+  }
+  const me = room.localParticipant;
+  const people: Participant[] = [me, ...room.remoteParticipants.values()];
+  const micOn = me.isMicrophoneEnabled, camOn = me.isCameraEnabled;
+  const mic = async () => { try { await me.setMicrophoneEnabled(!micOn); } catch { toast(t('call.noMicrophone'), true); } };
+  const cam = async () => {
+    if (!call.camera) { setPlus(true); return; }
+    setBusy(true);
+    try {
+      // A small picture on purpose: the call server is shared, and beside a game nobody needs more.
+      if (camOn) await me.setCameraEnabled(false);
+      else await me.setCameraEnabled(true, { resolution: { width: 320, height: 180, frameRate: 15 } }, { simulcast: false, videoEncoding: { maxBitrate: 150_000, maxFramerate: 15 } });
+    } catch { toast(t('call.noCamera'), true); }
+    setBusy(false);
+  };
+  return (
+    <div className="rounded-3xl border border-line bg-panel p-3" data-call="on" data-code={call.code} data-people={people.length}>
+      <div className="mb-2 flex items-center justify-between gap-2 px-1">
+        <h2 className="font-semibold">{t('call.title')}</h2>
+        <span className="num text-[13px] text-dim">{t('call.count', { count: people.length, max: call.max })}</span>
+      </div>
+      <div className={cx('grid gap-2', people.length > 1 ? 'grid-cols-2 lg:grid-cols-1 xl:grid-cols-2' : 'grid-cols-1')}>
+        {people.map((p) => <Tile key={p.identity} person={p} own={p === me} />)}
+      </div>
+      {people.length === 1 && <p className="mt-2 px-1 text-[13px] text-dim">{t('call.waiting')}</p>}
+      <div className="mt-3 flex items-center justify-center gap-1">
+        <IconButton label={micOn ? t('call.micOff') : t('call.micOn')} onClick={mic} data-call-mic={micOn ? 'on' : 'off'} className={cx(!micOn && 'text-err hover:text-err')}>{micOn ? <Mic size={19} /> : <MicOff size={19} />}</IconButton>
+        <IconButton label={camOn ? t('call.camOff') : t('call.camOn')} onClick={cam} disabled={busy} data-call-cam={camOn ? 'on' : 'off'}>{camOn ? <Video size={19} /> : <VideoOff size={19} />}</IconButton>
+        <IconButton label={t('call.copyLink')} onClick={() => copyText(inviteLink(gameId, call.code, gameRoom), t('call.linkCopied'))}><Link2 size={19} /></IconButton>
+        <IconButton label={t('call.leave')} onClick={call.leave} data-call-leave className="text-err hover:text-err"><PhoneOff size={19} /></IconButton>
+      </div>
+      {!call.camera && <button type="button" onClick={() => setPlus(true)} className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] text-dim transition hover:bg-soft hover:text-ink"><Sparkles size={14} />{t('call.cameraNeedsPlus')}</button>}
+      {plus && <PlusDialog onClose={() => setPlus(false)} />}
+    </div>
+  );
+}
+
+interface PlusState { open: boolean; priceUsd: number; plus: { until: string; ending: boolean } | null }
+
+/** The subscription: what it gives and costs, the way to the payment page, and for a subscriber the way to stop it. */
+export function PlusDialog({ onClose }: { onClose: () => void }) {
+  const t = useT();
+  const { lang } = useLang();
+  const { me, signIn } = useSession();
+  const state = useApi<PlusState>('/plus');
+  const [busy, setBusy] = useState(false);
+  const mine = state.data?.plus;
+  const subscribe = async () => {
+    if (!me) { signIn(); return; }
+    setBusy(true);
+    try { location.href = (await api<{ url: string }>('/plus/subscribe', { from: location.pathname + location.search })).url; }
+    catch (e) { toast(errorText(e, t), true); setBusy(false); }
+  };
+  const change = async (what: 'stop' | 'resume') => {
+    setBusy(true);
+    try { await api('/plus/' + what, {}); state.reload(); toast(what === 'stop' ? t('plus.stopped') : t('plus.resumed')); }
+    catch (e) { toast(errorText(e, t), true); }
+    setBusy(false);
+  };
+  const day = (iso: string) => new Date(iso).toLocaleDateString(lang, { year: 'numeric', month: 'long', day: 'numeric' });
+  return (
+    <Modal title="Nendory Plus" onClose={onClose}
+      footer={!state.data ? undefined : mine
+        ? (mine.ending
+          ? <Button kind="primary" disabled={busy} onClick={() => void change('resume')}>{t('plus.resume')}</Button>
+          : <Button disabled={busy} onClick={() => void change('stop')}>{t('plus.stop')}</Button>)
+        : <Button kind="primary" disabled={busy || !state.data.open} onClick={() => void subscribe()} data-plus-subscribe>{t('plus.subscribe', { price: state.data.priceUsd })}</Button>}>
+      {!state.data ? <div className="py-6 text-center text-dim">{t('common.loading')}</div> : (
+        <div className="space-y-3 text-[15px]" data-plus={mine ? 'yes' : 'no'}>
+          <p>{t('plus.what')}</p>
+          <p className="text-dim">{t('plus.voiceIsFree')}</p>
+          {mine
+            ? <p className="rounded-2xl border border-line px-3 py-2 text-[14px]">{mine.ending ? t('plus.endsOn', { day: day(mine.until) }) : t('plus.renewsOn', { day: day(mine.until) })}</p>
+            : <p className="text-[14px] text-dim">{state.data.open ? t('plus.terms', { price: state.data.priceUsd }) : t('plus.notOpen')}</p>}
+        </div>
+      )}
+    </Modal>
+  );
+}
+
+/**
+ * A subscriber coming back from the payment page carries `plus=<page id>` in the address: the server is asked
+ * what came of it, the member is told, and the address is tidied so that a reload does not ask again.
+ */
+export function usePlusReturn(done?: () => void) {
+  const t = useT();
+  const { me } = useSession();
+  const asked = useRef(false);
+  useEffect(() => {
+    const at = new URL(location.href);
+    const session = at.searchParams.get('plus');
+    if (!session || !me || asked.current) return;
+    asked.current = true;
+    at.searchParams.delete('plus');
+    history.replaceState(history.state, '', at.pathname + at.search + at.hash);
+    api<{ ok: boolean }>('/plus/confirm', { session })
+      .then((r) => { toast(r.ok ? t('plus.thanks') : t('plus.notPaid'), !r.ok); if (r.ok) done?.(); })
+      .catch((e) => toast(errorText(e, t), true));
+  }, [me]);
+}
