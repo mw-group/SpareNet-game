@@ -3,19 +3,9 @@ gl=loadfile('out/sw-moves-more.glb')
 import validate as val
 refgl=loadfile()
 origin=refgl.pose('ready',0)
-def inspect():
- for n,(ts,d) in gl.clips.items():
-    fs=[gl.pose(n,t) for t in ts]
-    dev=max((max(norm(f.pos(j)-pose0.pos(j)) for j in pose0.d),t) for f,t in zip(fs,ts) for pose0 in [pose(n,t)])
-    print(n, 'mm',np.round(dev,5),'z',round(min(points(gl.meshes[0],f)[:,2].min() for f in fs),4))
-    ii=np.searchsorted(ts,np.arange(0,ts[-1]+.0001))
-    turns=max((*val.maxturn(fs[i],fs[j]),ts[i]) for i,j in zip(ii,ii[1:]))
-    print(' turns',turns,'cloth',[(k,int(max(angle((a.rot(bones[k][0]).T@a.rot(k)).T@b.rot(bones[k][0]).T@b.rot(k)) for a,b in zip(fs,fs[1:]))))for k in cloth])
-if __name__=='__main__':inspect()
-
 def markers(name):
     # first and last frame of full support, foot-space pivot or rung contact
-    flat=O;front=v(0,.19,-.08);back=v(0,-.061,-.08);rung=v(0,.145,-.08)
+    front=v(0,.19,-.08);back=v(0,-.061,-.08);rung=v(0,.145,-.08)
     end=lengths[name]
     def foot(k,a=0,b=end,loc=O):return ('foot'+k,a,b,loc)
     return {
@@ -76,7 +66,8 @@ def report(hits,clothhits):
             h=.0001;a,b=fs[0],fs[-1];c=gl.pose(n,h);e=gl.pose(n,ts[-1]-h)
             vel=max(norm((c.pos(k)-a.pos(k))-(b.pos(k)-e.pos(k)))*30/h for k in bones)
             mm,deg=endpoints(a,b)
-            details.append(f'{n} closes within {mm*1000:.4f} mm and {deg:.4f}°. Peak joint velocity mismatch is {vel:.5f} m/s.')
+            assert mm<1e-5 and deg<.01 and vel<.002
+            details.append(f'{n.capitalize()} closes within {mm*1000:.4f} mm and {deg:.4f}°. Peak joint velocity mismatch is {vel:.5f} m/s.')
         else:
             checks=([fs[0]] if n in ('toss','dragged','take','push','sit-down') else [])+([fs[-1]] if n!='sit-down' else [])
             for f in checks:errs.extend([endpoints(f,origin),endpoints(f,endref)])
@@ -125,11 +116,11 @@ At 0.30 s the toss grip is {release[1]:.3f} m forward and {release[2]:.3f} m hig
 
 ## Art review
 
-Three rounds of 12 poses from the side, front and rear three-quarter views. I revised the wake roll and knee support first, then the rung grips, heel catches, wrist angles and sword arcs. The tightest compromise is the kneeling grip. The right fist stays on the fixed handle just below the pommel, with the left closed over it. The fingers cannot open for the door or pickup on this mesh.
+Reviewed 12 poses per action from the side, front and rear three-quarter views in three passes, then checked close views in Blender. I revised the wake roll and knee support first, then the rung grips, heel catches, wrist angles and sword arcs. The tightest compromise is the kneeling grip. The right fist stays on the fixed handle just below the pommel, with the left closed over it. The pickup and door press use the original closed fists. A little shoulder compression is still visible in the wake roll.
 
 ## Rebuild
 
-Run `node blender.mjs make.py` for the Blender rig, actions, GLB and checks. Run `python3 sheet.py` for the unlit contact sheet. The three-angle strips can be regenerated with `python3 review.py review out/sw-moves-more.glb`.
+Run `python3 make.py` to invoke `node blender.mjs make.py` for the rig, actions, GLB and checks, followed by `python3 sheet.py` for the unlit contact sheet. The three-angle strips can be regenerated with `python3 review.py review out/sw-moves-more.glb`.
 """
     open('out/notes.md','w').write(file)
 if __name__=='__main__' and 'slip' in sys.argv:

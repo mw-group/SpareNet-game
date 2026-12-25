@@ -20,7 +20,9 @@ def drape(name,ts,body):
     trunk=np.array([k.startswith(('chest','spine','hips','leg','shin','neck')) for k in tags])
     def get(t):
         t=round(tshift(t,name),6)
-        if t not in lookup:lookup[t]=pose(name,t)
+        if t not in lookup:
+            lookup[t]=pose(name,t)
+            pronation(name,t,lookup[t])
         return lookup[t]
     fs=[get(t) for t in ts]
     for f in fs:
@@ -94,3 +96,23 @@ def drape(name,ts,body):
             r=f.rot(axis)@pitch(-sign*val)@lean(-side)@pitch(-base)
             f.attached(j,r)
     return fs
+
+# Distribute pronation into the lower arm, about the ulna axis only.
+# This leaves the IK solution and the world-space sword and grip unchanged.
+def pronation(name,t,f):
+    keys={
+        'toss':[(0,0),(2,36),(5,48),(7,37),(9,49),(12,72),(15,63),(19,18),(21.6,0)],
+        'climb':[(0,15),(3,17),(5,49),(7.8,88),(10,90),(14,61),(18,36),(23,21),(27,15)],
+        'climb-off':[(0,15),(2,30),(4,59),(6,87),(8.4,89),(11,75),(14,53),(16,39),(21,6),(24,0)],
+        'clang':[(0,93),(1.75,83),(4,49),(6,30),(9,38),(12,39),(16,0),(17.4,0)],
+        'caught':[(0,15),(5,21),(10,25),(15,18),(21,12),(28,20),(33,16),(36,15)],
+        'dragged':[(0,0),(3,0),(4.5,23),(6.7,73),(9,56),(13,47),(16,52),(20,28),(23,0),(24,0)],
+        'take':[(0,0),(3,18),(6,34),(9,49),(12,69),(16,73),(19,52),(23,22),(27,0)],
+        'push':[(0,0),(3,16),(7,9),(11,0),(18,10),(25,0),(46,0),(50,9),(54,0)],
+        'sit-down':[(0,0),(6,0),(10,-34),(14,-26),(18,-8),(22,-13),(26,-19),(32,-14),(42,-15)],
+        'wake':[(0,106),(12,92),(19,83),(26,90),(35,99),(38,94),(40,52),(42,18),(44,3),(47,11),(49,31),(52,36),(55,19),(62,27),(68,13),(73,0),(78,0)]
+    }
+    twist=curve(t,keys[name],lengths[name] if name in ('climb','caught') else 0)[0]
+    n='foreR'
+    basis=rest[n][1]
+    f.d[n]=(f.pos(n),f.rot(n)@basis@pitch(-twist)@basis.T)

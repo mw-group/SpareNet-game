@@ -1,7 +1,18 @@
-"""Blender entry point. Run through node blender.mjs make.py."""
+"""Rebuild with python3 make.py, or run node blender.mjs make.py followed by python3 sheet.py.
+Optional Blender arguments --check (existing GLB), --probe (raw poses), --viewport (Workbench).
+"""
 import os,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 os.chdir(sys.path[0])
+os.makedirs('out',exist_ok=True)
+os.makedirs('tmp',exist_ok=True)
+if __name__=='__main__' and 'bpy' not in sys.modules:
+    import importlib.util
+    if importlib.util.find_spec('bpy') is None:
+        import subprocess
+        subprocess.run(['node','blender.mjs','make.py'],check=True)
+        subprocess.run([sys.executable,'sheet.py'],check=True)
+        sys.exit(0)
 if __name__=='__main__' and '--viewport' in sys.argv:
     import viewport
     viewport.render()
@@ -44,7 +55,7 @@ def probe():
     import model
     bpy.ops.wm.read_factory_settings(use_empty=True)
     for i,(b,n) in enumerate([(model.build,'body'),(model.steel,'sword')]):
-        ob=model.mesh(b(),n);p=model.info(ob)[0] if False else np.array([a.co[:] for a in ob.data.vertices])*[-1,-1,1]
+        ob=model.mesh(b(),n);p=np.array([a.co[:] for a in ob.data.vertices])*[-1,-1,1]
         print(n,len(p),'rest delta',max(min(norms) for norms in np.linalg.norm(p[:,None,:]-gl.meshes[i]['P'],axis=2)))
     check(gl,((n,np.arange(0,m+.1,.5),[pose(n,t) for t in np.arange(0,m+.1,.5)]) for n,m in lengths.items()))
 if __name__=='__main__' and '--probe' in sys.argv:probe()
@@ -217,8 +228,6 @@ def bake():
     bpy.context.preferences.filepaths.file_preview_type='NONE'
     bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('tmp/motion.blend'))
     pack(g,buf,OUT)
-if __name__=='__main__' and '--probe' not in sys.argv:
-    if '--check' not in sys.argv:bake()
 def audit():
     import verify
     g=verify.gl
@@ -258,5 +267,7 @@ def audit():
     arm=bpy.data.objects['sw-human']
     print('reimport',[(a.name,a.frame_range[:]) for a in bpy.data.actions],len(arm.data.bones))
     assert len(bpy.data.actions)==10 and len(arm.data.bones)==32
-    if hasattr(verify,'report'):verify.report(hits,clothhits)
-if __name__=='__main__' and '--probe' not in sys.argv:audit()
+    verify.report(hits,clothhits)
+if __name__=='__main__' and '--probe' not in sys.argv:
+    if '--check' not in sys.argv:bake()
+    audit()
