@@ -1,4 +1,4 @@
 {
-  "sign": { "from": "mochiypop", "to": "fonts/sign.ttf" },
-  "sign-zh": { "from": "zcoolkuaile", "to": "fonts/sign-zh.ttf" }
+  "sign": { "from": "mochiypop", "to": "fonts/sign.ttf", "files": ["main.ts", "content/levels.ts"] },
+  "sign-zh": { "from": "zcoolkuaile", "to": "fonts/sign-zh.ttf", "files": ["main.ts", "content/levels.ts"] }
 }

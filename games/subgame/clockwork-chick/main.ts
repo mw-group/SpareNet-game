@@ -55,8 +55,8 @@ const THEMES: Theme[] = [
 
 // ───────── Text ─────────
 
-type Lang = 'ja' | 'en' | 'zh';
-type Words = Record<Lang, string>;
+export type Lang = 'ja' | 'en' | 'zh';
+export type Words = Record<Lang, string>;
 
 const TEXT = {
   title: { ja: 'ぜんまいピヨ', en: 'Clockwork Chick', zh: '发条小鸡' },
@@ -99,22 +99,14 @@ const HINTS: Words[] = [
   { ja: '紙ひこうきも足場になる', en: 'Paper planes are stepping stones', zh: '纸飞机也能踩着走' },
 ];
 
-const LEVEL_NAMES: Words[] = [
-  { ja: 'おもちゃの棚', en: 'Toy Shelf', zh: '玩具架' },
-  { ja: '木箱の街', en: 'Crate Town', zh: '木箱街' },
-  { ja: 'びっくり箱', en: 'Jack-in-the-Box', zh: '惊吓盒' },
-  { ja: 'ベルトの道', en: 'Conveyor Road', zh: '传送带路' },
-  { ja: '紙ひこうき便', en: 'Paper Plane Post', zh: '纸飞机航线' },
-  { ja: 'おそうじの時間', en: 'Cleaning Time', zh: '大扫除' },
-  { ja: 'オルゴールの塔', en: 'Music Box Tower', zh: '八音盒之塔' },
-];
-
 function langOf(ctx: Ctx): Lang {
   const l = ctx.platform.lang.slice(0, 2);
   return l === 'ja' || l === 'zh' ? l : 'en';
 }
 
 // ───────── Levels ─────────
+//
+// The levels themselves are in content/levels.ts. The platform keeps them and hands one out when it is open.
 //
 // A level is a list of segments from left to right: [width, ground height, things], in tiles.
 // Ground height 0 is a pit. A thing is "<kind><column>,<height>,<extra>,<extra2>"; the column counts
@@ -127,149 +119,18 @@ function langOf(ctx: Ctx): Lang {
 //   j jack-in-the-box   t drawing pins, extra is the length   V the sweeper starts here   E and stops here
 //   l lamp   d toy blocks (decoration)
 
-type Segment = [number, number, string];
-interface Level { theme: number; par: number; segments: Segment[] }
+export type Segment = [number, number, string];
+export interface Level { theme: number; par: number; segments: Segment[] }
 
-const LEVELS: Level[] = [
-  {
-    theme: 0, par: 45,
-    segments: [
-      [13, 3, '@2 h6,3.6,0 g8,0.6,4 d4 l11'],
-      [7, 4, 'g1,0.6,4 d5'],
-      [13, 3, 'h4,3.8,1 m8 g3,0.6,3 l1'],
-      [3, 0, 'g0,1.6,3,0.8'],
-      [13, 3, 'b4,0,1,1 b7,0,2,2 g7,2.6,2 m11 k7.5,4.2'],
-      [8, 5, 'h5,3.4,2 g1,0.6,4 d2'],
-      [4, 0, 'g0,1.6,4,1.2'],
-      [12, 5, 'C3 m10 =4,2.4,4 g4,3,4 l11'],
-      [4, 3, 'k1.5,0.8'],
-      [10, 5, 't4,0,2 g3.4,2.2,3,0.5 m8 d1'],
-      [4, 0, 'g0,1.6,4,1.2 k1.5,4'],
-      [12, 4, 'm5 m8 g3,0.6,5 l10'],
-      [12, 3, 'G7 d3 l10'],
-    ],
-  },
-  {
-    theme: 0, par: 60,
-    segments: [
-      [11, 3, '@2 d5 g5,0.6,4 l8'],
-      [10, 5, 'h3,3.6,3 b6,0,2,1 g5.5,1.8,3'],
-      // The way on leads down: through the crates in the shaft and along the tunnel.
-      [2, 1, 'b0,0,2,4'],
-      [10, 1, 'B0,2.6,8,5.4 g1,0.6,7 l4'],
-      [9, 3, 'C2 m5 g3,0.6,4'],
-      [9, 5, 'h4,3.6,4 s6 g2,0.6,2'],
-      [3, 0, 'g0,1.6,3,0.8'],
-      [14, 5, 'B3,0,1,1 b4,0,1,2 b5,0,1,3 k5,3.8 s9 s11 g8,2.8,4 l1'],
-      [2, 1, 'b0,0,2,4 k0.5,0.8'],
-      [9, 1, 'B0,2.6,7,5.4 m5 g1,0.6,5'],
-      [8, 3, 'b3,0,2,2 k3.5,4.4 H6,0.7'],
-      [4, 0, 'g0,1.6,4,1'],
-      [13, 4, 'm3 s6 m9 b11,0,1,1 l5'],
-      [12, 3, 'G7 d3 l10'],
-    ],
-  },
-  {
-    theme: 0, par: 60,
-    segments: [
-      [13, 3, '@2 h6,3.6,5 j10 g10,2,3,0 l4'],
-      [10, 7, 'g1,0.6,4 m6 d3'],
-      [6, 3, 'j1.5 g2,4.5,4,0.6'],
-      [9, 7, 'm4 l7 g2,0.6,3'],
-      [4, 0, 'g0,1.6,4,1'],
-      [10, 5, 'C2 h5,3.6,6 j7 k7,7.4 g3.5,0.6,2'],
-      [9, 9, 'm4 g2,0.6,5 d7'],
-      [7, 4, 't1,0,2 j5.5 g5,2,1'],
-      [10, 8, 's4 s7 H9,0.7 l2'],
-      [3, 0, ''],
-      [8, 5, 'b1,0,2,2 k1.5,3.4 j6'],
-      [8, 9, 'm3 m5 g1,0.6,6'],
-      [5, 0, 'g0,1.6,5,1.2'],
-      [8, 7, 'j5 k5,8 g1,0.6,3'],
-      [12, 4, 'G7 d3 l10'],
-    ],
-  },
-  {
-    theme: 1, par: 65,
-    segments: [
-      [10, 3, '@2 g5,0.6,4 l7'],
-      [12, 4, 'v2,0,8,1 g3,0.6,5 m10'],
-      [4, 0, 'g0,1.6,4,1'],
-      [14, 4, 'v2,0,9,-1 t6,0,1 g4,0.6,2 g8,0.6,3 l12'],
-      [12, 3, 'o11,3.2,2.4 b4,0,1,1 g6,0.6,4'],
-      [6, 0, 'x2.5,0,1.6 g0,2,6,0.8'],
-      [9, 4, 'C2 =5,2.4,3 k6,3.2 m6'],
-      [14, 6, 'v1,0,11,-1 o13,3.4,2.2 g2,0.6,4 =5,2.4,3 k6,4.8'],
-      [6, 0, 'y1.6,-1,1.6 y4.2,0.4,1.6 g0,2.6,6,0.4'],
-      [13, 6, 'v1,0,10,1 t5,0,1 t9,0,1 g6,0.6,2 s11'],
-      [5, 0, 'g0,1.6,5,1.2'],
-      [11, 5, 'b3,0,2,2 m7 m9 H4,2.8 l1'],
-      [2, 1, 'b0,0,2,4 k0.5,0.8'],
-      [8, 1, 'B0,2.6,6,5.4 v0,0,6,1 g1,0.6,4'],
-      [12, 3, 'G7 d3 l10'],
-    ],
-  },
-  {
-    theme: 1, par: 60,
-    segments: [
-      [11, 4, '@2 h7,3.6,7 g4,0.6,3 l5'],
-      [8, 0, 'p2,0.6,0 p5,1,0 g0,2,8,1'],
-      [9, 5, 'm5 g2,0.6,4 d7'],
-      [9, 0, 'p1.6,0.8,0.8 p4.4,1.4,0.8 p7.2,0.8,0.8 g0,2.6,9,0.6'],
-      [10, 5, 'C2 s6 o9,3.4,2.8 g3,0.6,3'],
-      [6, 0, 'p2.6,0.6,1.4 k2.6,3.8'],
-      [8, 4, 'j5 g5,2,3,0'],
-      [7, 8, 'm3 g1,0.6,5'],
-      [10, 0, 'p2,0,1 x5,-1.5,1.4 p8,-0.6,1 g0,1,10,0.6 k8,3'],
-      [11, 5, 'b2,0,2,2 s6 H3,2.8 m9 l5'],
-      [9, 0, 'p2,1.2,0 p4.6,2.2,0 p7,1.4,0 k4.6,5.2 g0,3,9,1.2'],
-      [13, 5, 'G8 d3 l11'],
-    ],
-  },
-  {
-    theme: 0, par: 45,
-    segments: [
-      [12, 3, '@3 l5 g7,0.6,4'],
-      [12, 3, 'V1 b6,0,1,1 g3,0.6,3 g8,0.6,3'],
-      [6, 4, 'g1,0.6,4'],
-      [3, 0, 'g0,1.6,3,0.8'],
-      [14, 4, 'm4 b8,0,1,2 k8,3.6 g10,0.6,3 l2'],
-      [8, 3, 'g1,0.6,5'],
-      [4, 0, 'g0,1.6,4,1'],
-      [14, 4, 'C2 t6,0,1 m10 g5,2.2,3,0.6'],
-      [8, 6, 'g1,0.6,5 =3,2.4,3 k4,3.2'],
-      [5, 0, 'g0,1.6,5,1.2'],
-      [14, 5, 'b4,0,1,1 m7 b10,0,1,2 g11,0.6,2 l1'],
-      [3, 0, ''],
-      [12, 4, 'j9 g2,0.6,4 g9,2.4,2'],
-      [9, 8, 'g1,0.6,6 k7,2.6'],
-      [4, 0, 'g0,1.6,4,1'],
-      [10, 7, 'm5 E8 l7'],
-      [13, 4, 'G8 d4 l11 H2,0.7'],
-    ],
-  },
-  {
-    theme: 2, par: 85,
-    segments: [
-      [11, 3, '@2 g5,0.6,4 l8'],
-      [8, 5, 'm4 b6,0,1,1 g1,0.6,3'],
-      [6, 0, 'x2.6,0.6,1.5 g0,2.4,6,0.8'],
-      [10, 6, 's5 s7 g3,2.4,4,0.4 j9'],
-      [9, 10, 'm3 v4,0,4,-1 g1,0.6,5'],
-      [8, 0, 'p2,0.4,0.6 p5.4,0.8,0.6 k5.4,3.6 g0,2,8,1'],
-      [12, 9, 'C2 o11,3.4,2.4 b5,0,1,2 g6,0.6,3'],
-      [2, 3, 'b0,0,2,6'],
-      [9, 3, 'B0,2.6,8,3.4 v1,0,7,-1 g1,0.6,6 k7,1.6'],
-      [8, 5, 'm3 H5,0.7 j6.4 h2,3.8,6'],
-      [9, 11, 's4 g1,0.6,6'],
-      [6, 0, 'y1.6,-1,1.8 y4.4,0.4,1.8 g0,2.4,6,0.4'],
-      [12, 10, 'C2 t5,0,2 t8.5,0,2 p7,3.2,1.5 g5,2.6,4 l10'],
-      [9, 0, 'p1.6,0.8,0.8 p4.4,1.6,0.8 p7.2,1,0.8 k4.4,4.6 g0,2.4,9,1.2'],
-      [10, 11, 'm3 s6 m8 g2,0.6,5'],
-      [15, 9, 'G9 d3 l12'],
-    ],
-  },
-];
+/** What the menu shows of a level before it is open. */
+export interface LevelInfo { name: Words }
+
+const levelName = (ctx: Ctx, i: number, lang: Lang): string => ctx.content.info<LevelInfo>('levels', i)?.name[lang] ?? '';
+
+/** Fetch a level and play it. Only for levels that are open. */
+function play(ctx: Ctx, data: Omit<PlayData, 'map'>): void {
+  void ctx.content.get<Level>('levels', data.level).then((map) => ctx.goto('play', { ...data, map } satisfies PlayData));
+}
 
 interface Thing { kind: string; x: number; y: number; extra: number; more: number }
 interface Block { x: number; w: number; top: number }
@@ -454,13 +315,12 @@ function warmSounds(ctx: Ctx): void {
   for (const name of Object.keys(SOUNDS)) ctx.audio.play(name, { volume: 0 });
 }
 
-const SAVE = 'progress';
-interface Progress { cleared: number; best: number[]; keys: boolean[][] }
+const SAVE = 'keys';
 
-function loadProgress(ctx: Ctx): Progress {
-  const p = ctx.save.get<Progress | null>(SAVE, null);
-  if (p && Array.isArray(p.best) && Array.isArray(p.keys)) return p;
-  return { cleared: 0, best: LEVELS.map(() => 0), keys: LEVELS.map(() => [false, false, false]) };
+/** The winding keys found so far, by level. What is open and the best scores are kept by the platform. */
+function loadKeys(ctx: Ctx): boolean[][] {
+  const kept = ctx.save.get<boolean[][] | null>(SAVE, null);
+  return Array.from({ length: ctx.content.count('levels') }, (_, i) => [0, 1, 2].map((k) => Array.isArray(kept) && kept[i]?.[k] === true));
 }
 
 // ───────── Effects ─────────
@@ -721,8 +581,8 @@ class Menu {
 
 // ───────── Scene data ─────────
 
-interface PlayData { level: number; from?: number; score?: number; gears?: number; time?: number; keys?: boolean[] }
-interface ResultData { won: boolean; level: number; score: number; gears: number; total: number; time: number; hearts: number; keys: boolean[]; from?: number; /** Gears taken before the checkpoint; the others come back on a continue. */ kept: number }
+interface PlayData { level: number; map: Level; from?: number; score?: number; gears?: number; time?: number; keys?: boolean[] }
+interface ResultData { won: boolean; level: number; theme: number; score: number; /** The score with the bonuses for hearts and time. */ sum: number; newBest: boolean; gears: number; total: number; time: number; hearts: number; keys: boolean[]; from?: number; /** Gears taken before the checkpoint; the others come back on a continue. */ kept: number }
 
 /** A winding key, lit or as an empty slot. */
 function keyIcon(ctx: Ctx, x: number, y: number, layer: number, on: boolean, size = 1): Actor[] {
@@ -740,7 +600,7 @@ function follow(ctx: Ctx, line: Actor, texts: Record<'keys' | 'pad' | 'touch', R
 }
 
 function enterTitle(ctx: Ctx, raw?: unknown): void {
-  const lang = langOf(ctx), progress = loadProgress(ctx), wall = backdrop(ctx, 0), chick = new Chick(ctx);
+  const lang = langOf(ctx), found = loadKeys(ctx), wall = backdrop(ctx, 0), chick = new Chick(ctx);
   warmSounds(ctx);
   ctx.audio.music('shelf', { volume: 0.48 });
   groundFloor(ctx, 0);
@@ -752,17 +612,18 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
   label(ctx, 0, 110, TEXT.tagline[lang], 22, PAL.text);
   follow(ctx, label(ctx, 0, -246, TEXT.keys[lang], 18, PAL.text), { keys: TEXT.keys, pad: TEXT.pad, touch: TEXT.touch }, lang);
 
-  const asked = (raw as { level?: number } | undefined)?.level, x = (i: number): number => (i - (LEVELS.length - 1) / 2) * 130;
-  const menu = new Menu(ctx, LEVELS.map((_, i) => ({
-    x: x(i), y: 14, w: 114, h: 112, text: '', enabled: i <= progress.cleared,
-    onPick: () => ctx.goto('play', { level: i } satisfies PlayData),
-  })), clamp(asked ?? progress.cleared, 0, LEVELS.length - 1));
-  LEVELS.forEach((_, i) => {
-    const open = i <= progress.cleared;
+  const levels = ctx.content, count = levels.count('levels'), reached = levels.reached('levels');
+  const asked = (raw as { level?: number } | undefined)?.level, x = (i: number): number => (i - (count - 1) / 2) * 130;
+  const menu = new Menu(ctx, Array.from({ length: count }, (_, i) => ({
+    x: x(i), y: 14, w: 114, h: 112, text: '', enabled: i <= reached,
+    onPick: () => play(ctx, { level: i }),
+  })), clamp(asked ?? reached, 0, count - 1));
+  for (let i = 0; i < count; i++) {
+    const open = i <= reached;
     label(ctx, x(i), 34, String(i + 1), 42, open ? PAL.text : PAL.dim);
     tin(ctx, 'inset', x(i), -18, 98, 30, 52);
-    [0, 1, 2].forEach((k) => keyIcon(ctx, x(i) + (k - 1) * 30, -18, 53, progress.keys[i][k], 0.78));
-  });
+    [0, 1, 2].forEach((k) => keyIcon(ctx, x(i) + (k - 1) * 30, -18, 53, found[i][k], 0.78));
+  }
   const name = label(ctx, 0, -74, '', 26, PAL.gold);
 
   // The chick patrols the shelf below the menu.
@@ -788,7 +649,7 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
       title.y = 180 + Math.sin(t * 1.5) * 4;
       if (menu.current !== shown) {
         shown = menu.current;
-        name.setText(`${LEVEL_NAMES[shown][lang]}    ${TEXT.best[lang]} ${progress.best[shown]}`);
+        name.setText(`${levelName(ctx, shown, lang)}    ${TEXT.best[lang]} ${levels.best('levels', shown)}`);
       }
       wall(dt);
       menu.step(dt);
@@ -800,19 +661,8 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
 // ───────── Result ─────────
 
 function enterResult(ctx: Ctx, raw?: unknown): void {
-  const r = raw as ResultData, lang = langOf(ctx), theme = LEVELS[r.level].theme, wall = backdrop(ctx, theme), sparks = fx(ctx, { layer: 24 }), chick = new Chick(ctx);
-  const last = r.level === LEVELS.length - 1, progress = loadProgress(ctx);
-  const bonus = r.won ? r.hearts * 200 + Math.max(0, Math.round((LEVELS[r.level].par - r.time) * 20)) : 0;
-  const total = r.score + bonus, newBest = r.won && total > progress.best[r.level];
-  if (r.won) {
-    progress.cleared = Math.max(progress.cleared, r.level + 1);
-    progress.best[r.level] = Math.max(progress.best[r.level], total);
-    progress.keys[r.level] = progress.keys[r.level].map((had, i) => had || r.keys[i]);
-    ctx.save.set(SAVE, progress);
-  }
-  ctx.platform.event(r.won ? 'level_end' : 'game_over', { level: r.level + 1, score: total, time: Math.round(r.time) });
-  // The ranking counts the sum of the best result of every level.
-  ctx.platform.rank.submit(Math.max(progress.best.reduce((a, b) => a + b, 0), total));
+  const r = raw as ResultData, lang = langOf(ctx), theme = r.theme, wall = backdrop(ctx, theme), sparks = fx(ctx, { layer: 24 }), chick = new Chick(ctx);
+  const last = r.level === ctx.content.count('levels') - 1, total = r.sum, newBest = r.newBest;
   if (r.won) ctx.audio.music(THEMES[theme].song, { volume: 0.42 });
 
   const th = THEMES[theme];
@@ -832,23 +682,23 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
 
   let leaving = false;
   /** Leave through the platform's ad break: this is the natural pause of the game. */
-  const leave = (scene: string, data: unknown): void => {
+  const leave = (go: () => void): void => {
     if (leaving) return;
     leaving = true;
-    void ctx.platform.ads.break().then(() => ctx.goto(scene, data));
+    void ctx.platform.ads.break().then(go);
   };
-  const back: PlayData = { level: r.level, from: r.from, gears: r.kept, time: r.time, score: Math.floor(r.score / 2), keys: r.keys };
+  const back: Omit<PlayData, 'map'> = { level: r.level, from: r.from, gears: r.kept, time: r.time, score: Math.floor(r.score / 2), keys: r.keys };
   const saved = !r.won && r.from !== undefined;
   const items: Pick<MenuItem, 'text' | 'primary' | 'onPick'>[] = [];
-  if (r.won && !last) items.push({ text: TEXT.next[lang], primary: true, onPick: () => leave('play', { level: r.level + 1 }) });
-  if (saved) items.push({ text: TEXT.goOn[lang], primary: true, onPick: () => leave('play', back) });
-  items.push({ text: r.won ? TEXT.again[lang] : TEXT.restart[lang], primary: items.length === 0, onPick: () => leave('play', { level: r.level }) });
+  if (r.won && ctx.content.reached('levels') > r.level) items.push({ text: TEXT.next[lang], primary: true, onPick: () => leave(() => play(ctx, { level: r.level + 1 })) });
+  if (saved) items.push({ text: TEXT.goOn[lang], primary: true, onPick: () => leave(() => play(ctx, back)) });
+  items.push({ text: r.won ? TEXT.again[lang] : TEXT.restart[lang], primary: items.length === 0, onPick: () => leave(() => play(ctx, { level: r.level })) });
   if (saved && ctx.platform.ads.rewardReady) items.push({
     text: TEXT.revive[lang],
-    onPick: () => { void ctx.platform.ads.reward().then((seen) => { if (seen) ctx.goto('play', { ...back, score: r.score }); else menu.again(); }); },
+    onPick: () => { void ctx.platform.ads.reward().then((seen) => { if (seen) play(ctx, { ...back, score: r.score }); else menu.again(); }); },
   });
   else items.push({ text: TEXT.rank[lang], onPick: () => { ctx.platform.rank.show(); menu.again(); } });
-  items.push({ text: TEXT.toTitle[lang], onPick: () => leave('title', { level: r.level }) });
+  items.push({ text: TEXT.toTitle[lang], onPick: () => leave(() => ctx.goto('title', { level: r.level })) });
   const menu: Menu = new Menu(ctx, items.map((it, i) => ({ ...it, x: (i - (items.length - 1) / 2) * 186, y: -50, w: 170, h: 62 })));
 
   const p: ChickPose = { x: 0, foot: -212, face: 1, vx: 0, vy: 0, grounded: true, glide: false, pound: false, hurt: false, asleep: !r.won };
@@ -925,8 +775,8 @@ const LAMP = [25, 112];
 const TOYS = ['#e0584f', '#4f9de8', '#ffd23f', '#5fb870', '#9a6bd0'];
 
 function enterPlay(ctx: Ctx, raw?: unknown): void {
-  const data = (raw as PlayData | undefined) ?? { level: 0 };
-  const level = LEVELS[data.level], th = THEMES[level.theme], lang = langOf(ctx), map = layout(level), r = ctx.random;
+  const data = raw as PlayData;
+  const level = data.map, th = THEMES[level.theme], lang = langOf(ctx), map = layout(level), r = ctx.random;
   const pf = platformer(ctx, { gravity: { x: 0, y: -GRAVITY } });
   const wall = backdrop(ctx, level.theme), sparks = fx(ctx, { layer: 24 });
   const startX = data.from ?? map.things.find((k) => k.kind === '@')!.x;
@@ -1207,13 +1057,13 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   pin(W / 2 - 37, TOP, 42, rect(6, 20, PAL.text, 2));
   const pause = (): void => {
     if (mode !== 'play') return;
-    void ctx.ui.dialog({ title: TEXT.paused[lang], text: LEVEL_NAMES[data.level][lang], buttons: [TEXT.resume[lang], TEXT.restart[lang], TEXT.toTitle[lang]], back: 0 }).then((i) => {
-      if (i === 1) ctx.goto('play', { level: data.level } satisfies PlayData);
+    void ctx.ui.dialog({ title: TEXT.paused[lang], text: levelName(ctx, data.level, lang), buttons: [TEXT.resume[lang], TEXT.restart[lang], TEXT.toTitle[lang]], back: 0 }).then((i) => {
+      if (i === 1) play(ctx, { level: data.level });
       if (i === 2) ctx.goto('title', { level: data.level });
     });
   };
   pauseButton.onTap(pause);
-  const banner = ctx.ui.text({ anchor: 'center', dy: 120, text: LEVEL_NAMES[data.level][lang], size: 54, gradient: ['#fff7c2', '#ffb42e'], ...inked(54) });
+  const banner = ctx.ui.text({ anchor: 'center', dy: 120, text: levelName(ctx, data.level, lang), size: 54, gradient: ['#fff7c2', '#ffb42e'], ...inked(54) });
   let bannerRun = 0;
   const announce = (text: string): void => {
     const run = ++bannerRun;
@@ -1221,7 +1071,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     banner.visible = true;
     ctx.time.after(1.7, () => { if (run === bannerRun) banner.visible = false; });
   };
-  announce(LEVEL_NAMES[data.level][lang]);
+  announce(levelName(ctx, data.level, lang));
 
   // ── Small actions ──
   const say = (x: number, y: number, text: string, color: string, size = 22): void => {
@@ -1654,7 +1504,19 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   const finish = (won: boolean): void => {
     if (finished) return;
     finished = true;
-    ctx.goto('result', { won, level: data.level, score, gears: taken, total: gears.length, time: elapsed, hearts, keys: [...keys], from, kept } satisfies ResultData);
+    const c = ctx.content, i = data.level, before = c.best('levels', i);
+    const sum = score + (won ? hearts * 200 + Math.max(0, Math.round((level.par - elapsed) * 20)) : 0);
+    if (won) {
+      const found = loadKeys(ctx);
+      found[i] = found[i].map((had, k) => had || keys[k]);
+      ctx.save.set(SAVE, found);
+    }
+    ctx.platform.event(won ? 'level_end' : 'game_over', { level: i + 1, score: sum, time: Math.round(elapsed) });
+    // The best of a level is that of a clear, so a lost try hands in no score for it. The ranking counts the sum of the
+    // best of every level, which the platform adds up itself (`limits` in content/levels.ts).
+    void c.result('levels', i, { won, score: won ? sum : 0 }).then((v) => ctx.goto('result', {
+      won, level: i, theme: level.theme, score, sum, newBest: won && v.ok && sum > before, gears: taken, total: gears.length, time: elapsed, hearts, keys: [...keys], from, kept,
+    } satisfies ResultData));
   };
 
   let homeX = 0, homeY = 0;
