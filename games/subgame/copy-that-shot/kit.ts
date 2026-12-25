@@ -116,7 +116,7 @@ export class Stage {
     if (this.at && !(this.at.alive() && this.at.deep === this.deep)) this.at = null;
     const p = input.pointer;
     if (p.pressed) { this.at = null; const hit = this.under(p.x, p.y); if (hit) { if (!young(hit) && !hit.grab) hit.go(); } else this.onGround?.(p.x, p.y); }
-    else if (!walking && (input.pressed('hold') || input.pressed('ok'))) { const v = this.at ?? this.open()[0]; if (v && !young(v)) { this.at = v; v.go(); } }
+    else if (!walking && (input.pressed('hold') || input.pressed('ok'))) { const v = this.at ?? this.open().filter((q) => q.tag !== 'back')[0]; if (v && !young(v)) { this.at = v; v.go(); } }
     else if (input.pressed('menu')) this.onBack?.();
     else if (fresh && !walking) this.move(st.x, st.y);
     const v = input.device === 'touch' ? null : this.at;
@@ -125,7 +125,7 @@ export class Stage {
   private move(dx: number, dy: number): void {
     const open = this.open();
     if (!open.length) return;
-    let best = this.at ? null : open[0], far = 1e9;
+    let best = this.at ? null : (open.filter((v) => v.tag !== 'back')[0] ?? open[0]), far = 1e9;
     if (this.at) for (const v of open) { const x = v.x - this.at.x, y = v.y - this.at.y, along = x * dx + y * dy, side = Math.abs(x * dy - y * dx); if (v !== this.at && along > 12 && along + side * 2.2 < far) { far = along + side * 2.2; best = v; } }
     if (best) { this.at = best; hear(this.ctx, 'move', { volume: 0.4 }); }
   }
