@@ -26,4 +26,4 @@
 ## 检查
 
 - `node check-match.mjs`：电脑对电脑，三档强度、进球数、存取比赛状态
-- `node check-people.mjs`：三种水平的人对三档电脑。改了 `rules.ts` 就跑一遍
+- `node check-people.mjs`：三种水平的人对三档电脑（游戏里只用最强一档，`rules.ts` 的 `STRENGTH`）。改了 `rules.ts` 就跑一遍

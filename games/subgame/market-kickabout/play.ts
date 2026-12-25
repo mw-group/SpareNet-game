@@ -208,8 +208,8 @@ class Play {
       const { room } = this.link;
       if (room.me.host) p.button(160, -204, 270, 82, s.say('again'), 'red', 'again', () => { this.link!.close(); room.start({ ...setup, seed: seed }); });
       else p.text(160, -204, s.say('hostPicks', s.say('player', room.host.seat + 1)), 18, DUST, 270);
-    } else if (cup && won && night < 2) p.button(160, -204, 270, 82, s.say('next'), 'red', 'next', () => ctx.goto('play', make('cup', setup.stalls[0], setup.foes![night + 1], night + 1, seed, { night: night + 1, foes: setup.foes })));
-    else p.button(160, -204, 270, 82, s.say('again'), 'red', 'again', () => ctx.goto('play', last ? make('cup', setup.stalls[0], setup.foes![0], 0, seed, { night: 0, foes: setup.foes }) : { ...setup, seed: seed }));
+    } else if (cup && won && night < 2) p.button(160, -204, 270, 82, s.say('next'), 'red', 'next', () => ctx.goto('play', make('cup', setup.stalls[0], setup.foes![night + 1], seed, { night: night + 1, foes: setup.foes })));
+    else p.button(160, -204, 270, 82, s.say('again'), 'red', 'again', () => ctx.goto('play', last ? make('cup', setup.stalls[0], setup.foes![0], seed, { night: 0, foes: setup.foes }) : { ...setup, seed: seed }));
     p.button(-160, -204, 270, 78, s.say('title2'), 'wood', 'leave', () => this.leave());
     if (first && ctx.platform.ads && !this.link) void ctx.platform.ads.break();
   }

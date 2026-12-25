@@ -6,14 +6,14 @@ import { Attract } from './attract';
 import { Panel, Screen } from './kit';
 import type { Setup } from './link';
 import { DUST, INK, LATER, RED } from './look';
-import { choiceOf, make, stalls, strength, type Choice } from './menu';
+import { choiceOf, make, stalls, type Choice } from './menu';
 import type { Team } from './rules';
 import { hear } from './sounds';
 
 /** What a code is made of. */
 const KEYS = ['ABCDEFGHJK', 'MNPQRSTUVW', 'XYZ2345678', '9'];
 const LENGTH = 5;
-/** What the host has chosen: the stalls, the strength of the computer, the side of every seat. */
+/** What the host has chosen: the stalls and the side of every seat. */
 interface Plan extends Choice { sides: number[] }
 
 export function lobbyScene(): SceneDef {
@@ -66,29 +66,27 @@ export function lobbyScene(): SceneDef {
         const tell = (): void => { if (room.me.host) room.send('plan', plan); };
         const side = (seat: number): number => plan.sides[seat] ?? seat % 2;
         const draw = (): void => {
-          const host = room.me.host, q = plate(1120, 690, s.say('code') + '  ' + room.code, home);
+          const host = room.me.host, q = plate(1120, 590, s.say('code') + '  ' + room.code, home);
           const set = (key: 'mine' | 'theirs') => (v: Plan['mine']): void => { if (!host) return; const o = key === 'mine' ? 'theirs' : 'mine'; if (plan[o] === v) plan[o] = plan[key]; plan[key] = v; tell(); draw(); };
-          stalls(s, q, -250, 116, 'left', 'mine-', () => plan.mine, set('mine'));
-          stalls(s, q, 250, 116, 'right', 'theirs-', () => plan.theirs, set('theirs'));
+          stalls(s, q, -250, 66, 'left', 'mine-', () => plan.mine, set('mine'));
+          stalls(s, q, 250, 66, 'right', 'theirs-', () => plan.theirs, set('theirs'));
           for (const t of [0, 1]) {
             const x = t ? 250 : -250, here = room.peers.filter((v) => side(v.seat) === t);
             here.forEach((v, i) => {
               const name = s.say('player', v.seat + 1) + (v.me ? ' (' + s.say('you') + ')' : '');
               const swap = (): void => { if (host) { plan.sides[v.seat] = 1 - t; tell(); draw(); } };
-              q.button(here.length > 2 ? x - 116 + (i % 2) * 232 : x, 0 - (here.length > 2 ? Math.floor(i / 2) : i) * 58, here.length > 2 ? 224 : 300, 52, name, v.me ? 'red' : 'blue', 'peer' + v.seat, swap);
+              q.button(here.length > 2 ? x - 116 + (i % 2) * 232 : x, -50 - (here.length > 2 ? Math.floor(i / 2) : i) * 58, here.length > 2 ? 224 : 300, 52, name, v.me ? 'red' : 'blue', 'peer' + v.seat, swap);
               if (!v.here) q.parts[q.parts.length - 1].alpha = 0.5;
             });
-            if (!here.length) q.text(x, 0, s.say('computer'), 22, DUST);
+            if (!here.length) q.text(x, -50, s.say('computer'), 22, DUST);
           }
-          if (host) strength(s, q, 0, -166, () => plan.skill, (v) => { plan.skill = v; tell(); draw(); });
-          else q.text(0, -160, s.say('hostPicks', s.say('player', room.host.seat + 1)), 22, INK, 760);
-          q.text(0, -222, room.peers.length < 2 ? s.say('share') : host ? s.say('tapSwap') : '', 17, DUST, 860);
-          q.button(-150, -276, 220, 66, s.say('back'), 'wood', 'back', home);
-          if (host) q.button(150, -276, 240, 72, s.say('start'), 'red', 'start', () => {
-            ctx.save.set('choice', { mine: plan.mine, theirs: plan.theirs, skill: plan.skill } satisfies Choice);
-            const people = room.peers.map((v) => side(v.seat) as Team), strong = Math.max(1, plan.skill);
-            const alone = [0, 1].map((t) => !people.includes(t as Team));
-            room.start({ ...make('net', plan.mine, plan.theirs, plan.skill, ctx.random.int(1, 2e9)), people: people, skill: [alone[0] ? plan.skill : strong, alone[1] ? plan.skill : strong] } satisfies Setup);
+          if (!host) q.text(0, -168, s.say('hostPicks', s.say('player', room.host.seat + 1)), 22, INK, 760);
+          else q.text(0, -168, s.say(room.peers.length < 2 ? 'share' : 'tapSwap'), 17, DUST, 860);
+          q.button(-150, -226, 220, 66, s.say('back'), 'wood', 'back', home);
+          if (host) q.button(150, -226, 240, 72, s.say('start'), 'red', 'start', () => {
+            ctx.save.set('choice', { mine: plan.mine, theirs: plan.theirs } satisfies Choice);
+            const people = room.peers.map((v) => side(v.seat) as Team);
+            room.start({ ...make('net', plan.mine, plan.theirs, ctx.random.int(1, 2e9)), people: people } satisfies Setup);
           });
         };
         room.on('plan', (d, from) => { if (from.host && !from.me) { plan = d as Plan; due = draw; } });
