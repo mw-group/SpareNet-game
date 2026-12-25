@@ -1,0 +1,128 @@
+{
+ "title": "One Actor, Nine Roles",
+ "zh": "一人九役",
+ "game": "One actor wears all costumes at once and peels from one role to the next in front of the house.",
+ "player": "Someone who likes to think backwards and loves small theatres.",
+ "mood": "Backstage before the show: dust, wood, cloth, a held breath; then the warm noise of a small full house.",
+ "music": [
+  {
+   "name": "quiet",
+   "seconds": 80,
+   "what": "Rehearsal: an empty theatre in the afternoon. Must not disturb thinking, can be heard for an hour, a little curious.",
+   "zh": "排练"
+  },
+  {
+   "name": "show",
+   "seconds": 80,
+   "what": "The performance: something is about to be revealed, each step a little nearer, never hurried.",
+   "zh": "演出"
+  }
+ ],
+ "loops": [],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "often",
+   "what": "A finger on thick card.",
+   "count": 2,
+   "zh": "点"
+  },
+  {
+   "name": "on",
+   "seconds": 0.25,
+   "often": "very often",
+   "what": "A small piece of cloth is pulled on.",
+   "count": 4,
+   "zh": "穿小件"
+  },
+  {
+   "name": "heavy",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A heavy gown falls over the shoulders.",
+   "count": 3,
+   "zh": "穿长袍"
+  },
+  {
+   "name": "off",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "Cloth is whisked away.",
+   "count": 4,
+   "zh": "脱"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "now and then",
+   "what": "It is stuck: a short dull tug.",
+   "count": 2,
+   "zh": "脱不下"
+  },
+  {
+   "name": "beat",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "The drum in the pit, soft, once.",
+   "count": 2,
+   "zh": "鼓点"
+  },
+  {
+   "name": "clap",
+   "seconds": 0.8,
+   "often": "often",
+   "what": "A few hands clap; grows with each scene.",
+   "count": 4,
+   "zh": "掌声"
+  },
+  {
+   "name": "cheer",
+   "seconds": 2.5,
+   "often": "once a play",
+   "what": "The whole small house, warm, somebody whistles.",
+   "count": 2,
+   "zh": "谢幕"
+  },
+  {
+   "name": "cough",
+   "seconds": 0.5,
+   "often": "seldom",
+   "what": "One embarrassed cough in the silence.",
+   "count": 2,
+   "zh": "露错"
+  },
+  {
+   "name": "curtain",
+   "seconds": 0.9,
+   "often": "twice a play",
+   "what": "The heavy curtain runs.",
+   "count": 2,
+   "zh": "幕布"
+  },
+  {
+   "name": "star",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A role is ready: a small bright yes.",
+   "count": 2,
+   "zh": "星星"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.3,
+   "often": "seldom",
+   "what": "Something is bought in the wardrobe.",
+   "count": 2,
+   "zh": "买"
+  },
+  {
+   "name": "paper",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "A page of the programme.",
+   "count": 2,
+   "zh": "翻页"
+  }
+ ]
+}

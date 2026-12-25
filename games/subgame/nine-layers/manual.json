@@ -1,0 +1,140 @@
+{
+  "en": {
+    "goal": "One actor plays the whole cast. Put every costume on in rehearsal, one over the other; in the performance you may only take off, and each time the next role must look out.",
+    "steps": [
+      "Read the playbill at the top. A card shows only the colours a role insists on; pale parts may wear anything.",
+      "Dress for the last scene first. Whatever is put on later lies on top.",
+      "Between two scenes only two or three pieces may come off: the hands at the bottom count them.",
+      "Press Curtain up. Take pieces off until the next role shows. On the beat of the drum the house claps louder.",
+      "If the wrong person looks out, you are back in rehearsal with everything still on."
+    ],
+    "controls": [
+      {
+        "input": "Tap or drag a costume",
+        "does": "Put it on"
+      },
+      {
+        "input": "Tap or drag a piece on the actor",
+        "does": "Take it off"
+      },
+      {
+        "input": "Tap a card",
+        "does": "See the role closely"
+      },
+      {
+        "input": "Arrow keys, Space",
+        "does": "Choose, put on or take off"
+      },
+      {
+        "input": "Z, Tab, Enter",
+        "does": "One step back, next scene, curtain up"
+      },
+      {
+        "input": "Escape",
+        "does": "Menu"
+      },
+      {
+        "input": "Gamepad: stick, A, X, B, Start",
+        "does": "Choose, on or off, step back, next scene, curtain up"
+      }
+    ],
+    "tips": [
+      "A gown for one role is often the coat of the next.",
+      "A piece under another one cannot come off.",
+      "Stars buy a mirror, notes and a prompter.",
+      "Pieces that look right are not always needed."
+    ]
+  },
+  "ja": {
+    "goal": "役者はひとり。けいこで衣装をぜんぶ重ね着して、本番では脱ぐだけ。脱ぐたびに、次の役が出てくるようにします。",
+    "steps": [
+      "上の演目を見ます。色のついたところだけが、その役に必要な色。白っぽいところは何でもかまいません。",
+      "最後の幕の役から着ます。あとから着たものが、上になります。",
+      "場面転換で脱げるのは、二枚か三枚まで。下の手のしるしが数えてくれます。",
+      "「開演」のあと、次の役が見えるまで脱ぎます。太鼓に合うと、拍手が大きくなります。",
+      "ちがう役が出てしまったら、着たままけいこに戻ります。"
+    ],
+    "controls": [
+      {
+        "input": "衣装にふれる、引っぱる",
+        "does": "着る"
+      },
+      {
+        "input": "役者の衣装にふれる、引っぱる",
+        "does": "脱ぐ"
+      },
+      {
+        "input": "役のカードにふれる",
+        "does": "くわしく見る"
+      },
+      {
+        "input": "矢印キーとスペース",
+        "does": "えらぶ、着る・脱ぐ"
+      },
+      {
+        "input": "Z、Tab、Enter",
+        "does": "一つ戻る、次の幕、開演"
+      },
+      {
+        "input": "Escape",
+        "does": "メニュー"
+      },
+      {
+        "input": "ゲームパッド：スティック、A、X、B、Start",
+        "does": "えらぶ、着る・脱ぐ、戻る、次の幕、開演"
+      }
+    ],
+    "tips": [
+      "ある役のドレスが、次の役の上着になることも。",
+      "下になっている衣装は脱げません。",
+      "星で、かがみ、ふせん、プロンプターが手に入ります。",
+      "似た色でも、使わない衣装があります。"
+    ]
+  },
+  "zh": {
+    "goal": "一位演员演完所有角色。排练时把衣服一层层全穿上，演出时只能脱，每脱一次都要正好露出下一个角色。",
+    "steps": [
+      "看上面的节目单。卡片上有颜色的地方才是这个角色要的，浅色的地方穿什么都行。",
+      "从最后一幕的角色开始穿，后穿的盖在外面。",
+      "换一场最多脱两件或三件，下面的手会替你数着。",
+      "按“开演”，一件件脱到露出下一个角色。踩着鼓点脱，掌声更响。",
+      "露错了就回到排练，衣服都还穿着。"
+    ],
+    "controls": [
+      {
+        "input": "点一件衣服，或拖到演员身上",
+        "does": "穿上"
+      },
+      {
+        "input": "点演员身上的衣服，或往外拖",
+        "does": "脱下"
+      },
+      {
+        "input": "点角色卡片",
+        "does": "放大看"
+      },
+      {
+        "input": "方向键和空格",
+        "does": "选，穿或脱"
+      },
+      {
+        "input": "Z、Tab、Enter",
+        "does": "退一步、看下一幕、开演"
+      },
+      {
+        "input": "Escape",
+        "does": "菜单"
+      },
+      {
+        "input": "手柄：摇杆、A、X、B、Start",
+        "does": "选、穿脱、退一步、看下一幕、开演"
+      }
+    ],
+    "tips": [
+      "这个角色的长裙，常常就是下个角色的外衣。",
+      "被压在里面的衣服脱不下来。",
+      "星星可以换镜子、便签和提词员。",
+      "颜色对的衣服，不一定用得上。"
+    ]
+  }
+}
