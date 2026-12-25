@@ -1,0 +1,137 @@
+{
+ "en": {
+  "goal": "Find every part in the dark hotel and get back to the hall before dawn. Something cold walks to whatever is warmest. Make sure that is not you.",
+  "steps": [
+   "You move one step, then it moves. Take as long as you like.",
+   "Light a stove or a candle far away from where you want to go. It will sit there until the warmth is gone.",
+   "Searching a cupboard takes three steps in the same room.",
+   "With all parts, walk back to the hall on the ground floor, far left.",
+   "Coal buys coats, candles, wood and a cosy for the kettle."
+  ],
+  "controls": [
+   {
+    "input": "Tap a room / arrow keys / stick",
+    "does": "walk"
+   },
+   {
+    "input": "Search / Space / A",
+    "does": "search the cupboard"
+   },
+   {
+    "input": "Log / F / X",
+    "does": "put wood in the stove"
+   },
+   {
+    "input": "Candle / C / B",
+    "does": "light a candle here"
+   },
+   {
+    "input": "Lift / V / Y",
+    "does": "take or put down the kettle"
+   },
+   {
+    "input": "Wait / X key / RB",
+    "does": "wait one step"
+   },
+   {
+    "input": "Its way / Tab / LB",
+    "does": "show where it is going"
+   }
+  ],
+  "tips": [
+   "A kettle beside a burning stove boils, then stays warmer than you for about sixteen steps.",
+   "Where it sits, things burn three times as fast.",
+   "Below fifty you feel cold to it, too."
+  ]
+ },
+ "ja": {
+  "goal": "暗いホテルで部品をぜんぶ見つけて、夜明け前に玄関ホールへもどります。冷たい何かが、いちばん温かいもののところへ歩いてきます。それが自分にならないように。",
+  "steps": [
+   "あなたが一歩、むこうが一歩。いくら考えてもかまいません。",
+   "行きたい場所から遠いところに火をともします。冷めるまで、むこうはそこにすわっています。",
+   "戸だなをさがすには、同じ部屋で三歩かかります。",
+   "部品がそろったら、一階のいちばん左、玄関ホールへ。",
+   "石炭で、コート、ろうそく、まき、やかんカバーを手に入れます。"
+  ],
+  "controls": [
+   {
+    "input": "部屋をタップ／矢印／スティック",
+    "does": "歩く"
+   },
+   {
+    "input": "さがす／スペース／A",
+    "does": "戸だなをさがす"
+   },
+   {
+    "input": "まき／F／X",
+    "does": "ストーブにまきを入れる"
+   },
+   {
+    "input": "ろうそく／C／B",
+    "does": "ここにろうそくをともす"
+   },
+   {
+    "input": "もつ／V／Y",
+    "does": "やかんを持つ、おく"
+   },
+   {
+    "input": "待つ／Xキー／RB",
+    "does": "一歩ぶん待つ"
+   },
+   {
+    "input": "むかう先／Tab／LB",
+    "does": "むこうの行き先を見る"
+   }
+  ],
+  "tips": [
+   "火のついたストーブの部屋に置くと、やかんがわきます。そのあと十六歩ほど、あなたより温かいままです。",
+   "すわられたものは、三倍はやく燃えつきます。",
+   "体温が五十を切ると、むこうにも冷たく見えます。"
+  ]
+ },
+ "zh": {
+  "goal": "在黑漆漆的旅馆里找齐零件，天亮前回到大厅。有个冰冷的东西总往最暖的地方走，别让那个是你。",
+  "steps": [
+   "你走一步，它走一步，想多久都行。",
+   "在离目的地远的地方点炉子或蜡烛，它会一直坐到那儿凉透。",
+   "翻一个柜子要在那间屋里花三步。",
+   "零件齐了，回到一楼最左边的大厅。",
+   "用煤换大衣、蜡烛、柴和水壶套。"
+  ],
+  "controls": [
+   {
+    "input": "点房间／方向键／摇杆",
+    "does": "走"
+   },
+   {
+    "input": "翻找／空格／A",
+    "does": "翻柜子"
+   },
+   {
+    "input": "添柴／F／X",
+    "does": "往炉子里添柴"
+   },
+   {
+    "input": "蜡烛／C／B",
+    "does": "在这间点蜡烛"
+   },
+   {
+    "input": "抱起／V／Y",
+    "does": "抱起或放下水壶"
+   },
+   {
+    "input": "等一步／X 键／RB",
+    "does": "原地等"
+   },
+   {
+    "input": "它去哪／Tab／LB",
+    "does": "看它往哪儿走"
+   }
+  ],
+  "tips": [
+   "水壶放在点着的炉子那间就会烧开，之后大约十六步都比你暖。",
+   "它坐在哪儿，哪儿就烧得快两倍。",
+   "体温低于五十，在它眼里你也凉了。"
+  ]
+ }
+}

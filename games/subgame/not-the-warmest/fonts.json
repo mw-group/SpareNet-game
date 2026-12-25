@@ -1,0 +1,6 @@
+{
+ "title": {"from": "yujiboku", "to": "fonts/title.ttf", "files": ["words.ts"]},
+ "title-zh": {"from": "zhimangxing", "to": "fonts/title-zh.ttf", "files": ["words.ts"]},
+ "text": {"from": "notosansjp", "weight": 500, "to": "fonts/text.ttf"},
+ "text-zh": {"from": "notosanssc", "weight": 500, "to": "fonts/text-zh.ttf"}
+}

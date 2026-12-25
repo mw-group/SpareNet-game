@@ -1,0 +1,171 @@
+{
+ "title": "Not the Warmest Thing",
+ "zh": "别做最暖的那个",
+ "game": "not-the-warmest",
+ "mood": "Cold, close and quiet. Wood that shrinks, snow against a window, somebody walking as if on sugar. Fire is the only warm sound, so its end must be heard.",
+ "files": [
+  {
+   "name": "tap",
+   "file": "assets/sfx/tap.wav",
+   "seconds": 0.1,
+   "heard": "any button",
+   "prompt": "A small dry wooden click.",
+   "zh": "按钮"
+  },
+  {
+   "name": "no",
+   "file": "assets/sfx/no.wav",
+   "seconds": 0.2,
+   "heard": "not possible",
+   "prompt": "A short dull knock on wood.",
+   "zh": "不行"
+  },
+  {
+   "name": "page",
+   "file": "assets/sfx/page.wav",
+   "seconds": 0.3,
+   "heard": "a page opens",
+   "prompt": "One sheet of old paper is turned.",
+   "zh": "翻页"
+  },
+  {
+   "name": "step",
+   "file": "assets/sfx/step.wav",
+   "seconds": 0.24,
+   "heard": "you walk",
+   "prompt": "One careful boot step on old floorboards.",
+   "zh": "脚步"
+  },
+  {
+   "name": "frost",
+   "file": "assets/sfx/frost.wav",
+   "seconds": 0.6,
+   "heard": "it walks",
+   "prompt": "Two slow steps on brittle frozen sugar, close and dry.",
+   "zh": "它走路，像踩在糖上"
+  },
+  {
+   "name": "search",
+   "file": "assets/sfx/search.wav",
+   "seconds": 0.55,
+   "heard": "searching",
+   "prompt": "A cupboard door, hands moving metal things in a drawer.",
+   "zh": "翻柜子"
+  },
+  {
+   "name": "took",
+   "file": "assets/sfx/took.wav",
+   "seconds": 0.9,
+   "heard": "a part is found",
+   "prompt": "A small metal part is taken from wood, one soft bright ping.",
+   "zh": "找到零件"
+  },
+  {
+   "name": "light",
+   "file": "assets/sfx/light.wav",
+   "seconds": 1.4,
+   "heard": "a stove takes wood",
+   "prompt": "A log drops into an iron stove, the fire takes with a soft rush and crackle.",
+   "zh": "添柴"
+  },
+  {
+   "name": "match",
+   "file": "assets/sfx/match.wav",
+   "seconds": 0.7,
+   "heard": "a candle",
+   "prompt": "A match is struck, a small flame settles.",
+   "zh": "点蜡烛"
+  },
+  {
+   "name": "kettle",
+   "file": "assets/sfx/kettle.wav",
+   "seconds": 0.5,
+   "heard": "kettle lifted or put down",
+   "prompt": "An iron kettle is set on a wooden floor.",
+   "zh": "水壶放下"
+  },
+  {
+   "name": "boil",
+   "file": "assets/sfx/boil.wav",
+   "seconds": 1.6,
+   "heard": "the kettle boils",
+   "prompt": "An old kettle begins to whistle, softly, then stops.",
+   "zh": "水壶响"
+  },
+  {
+   "name": "out",
+   "file": "assets/sfx/out.wav",
+   "seconds": 1.5,
+   "heard": "a fire goes out",
+   "prompt": "A flame dies: a short hiss, the last crackle, cold iron ticks once.",
+   "zh": "火灭"
+  },
+  {
+   "name": "creak",
+   "file": "assets/sfx/creak.wav",
+   "seconds": 0.8,
+   "heard": "waiting, or it sits down",
+   "prompt": "Old wood creaks once under weight.",
+   "zh": "木头吱呀"
+  },
+  {
+   "name": "turn",
+   "file": "assets/sfx/turn.wav",
+   "seconds": 1.7,
+   "heard": "now you are the warmest",
+   "prompt": "A low cold swell, ice tightening, nothing sudden.",
+   "zh": "它转向你"
+  },
+  {
+   "name": "hug",
+   "file": "assets/sfx/hug.wav",
+   "seconds": 1.9,
+   "heard": "it holds you",
+   "prompt": "Everything goes far away: muffled wind, ice growing over cloth.",
+   "zh": "被抱住"
+  },
+  {
+   "name": "shiver",
+   "file": "assets/sfx/shiver.wav",
+   "seconds": 0.9,
+   "heard": "body under fifty",
+   "prompt": "Teeth chatter quietly.",
+   "zh": "牙齿打战"
+  },
+  {
+   "name": "buy",
+   "file": "assets/sfx/buy.wav",
+   "seconds": 0.8,
+   "heard": "coal is paid",
+   "prompt": "A few lumps of coal roll into a bucket.",
+   "zh": "付煤"
+  },
+  {
+   "name": "end",
+   "file": "assets/sfx/end.wav",
+   "seconds": 4.2,
+   "heard": "the end",
+   "prompt": "A few slow warm bell tones over a quiet fire, the last one left hanging.",
+   "zh": "结尾"
+  }
+ ],
+ "music": [
+  {
+   "name": "wind",
+   "file": "assets/bgm/wind.mp3",
+   "seconds": 60,
+   "bpm": 0,
+   "prompt": "Not music: a snowstorm outside a thick-walled wooden house, far and soft, seamless loop.",
+   "zh": "屋外风雪，可循环"
+  },
+  {
+   "name": "fire",
+   "file": "assets/bgm/fire.mp3",
+   "seconds": 40,
+   "bpm": 0,
+   "prompt": "Not music: a small stove fire heard close, low rush and fine crackle, seamless loop.",
+   "zh": "炉火，可循环"
+  }
+ ],
+ "note": "All computed now by sound/make.py."
+}

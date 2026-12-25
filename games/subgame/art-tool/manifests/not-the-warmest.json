@@ -1,0 +1,941 @@
+{
+ "game": "not-the-warmest",
+ "style": "Mezzotint engraving: velvet black ground with fine rocker grain, forms scraped out as soft light, no outlines. Everything cold is blue-grey, only warm things carry yellow and orange. Calm, sad, a little funny, never gory. No text, no figures, no logo. Original design, not resembling any existing character or brand.",
+ "note": "All figures and words are set by the program.",
+ "items": [
+  {
+   "name": "room.guest",
+   "file": "assets/img/room-guest.png",
+   "size": [
+    200,
+    170
+   ],
+   "transparent": false,
+   "prompt": "One room of a cut-open house, seen flat from the side, floor along the lower edge: a hotel guest room: one narrow bed, a small framed mountain, a snowed-up window, a low chest. Unlit, no people."
+  },
+  {
+   "name": "room.double",
+   "file": "assets/img/room-double.png",
+   "size": [
+    200,
+    170
+   ],
+   "transparent": false,
+   "prompt": "One room of a cut-open house, seen flat from the side, floor along the lower edge: a hotel room with two narrow beds and one window. Unlit, no people."
+  },
+  {
+   "name": "room.bath",
+   "file": "assets/img/room-bath.png",
+   "size": [
+    200,
+    170
+   ],
+   "transparent": false,
+   "prompt": "One room of a cut-open house, seen flat from the side, floor along the lower edge: a tiled bathroom: a white tub on feet, an oval mirror over a basin. Unlit, no people."
+  },
+  {
+   "name": "room.linen",
+   "file": "assets/img/room-linen.png",
+   "size": [
+    200,
+    170
+   ],
+   "transparent": false,
+   "prompt": "One room of a cut-open house, seen flat from the side, floor along the lower edge: a laundry: shelves of folded towels, two washing machines, one towel on a line. Unlit, no people."
+  },
+  {
+   "name": "room.corridor",
+   "file": "assets/img/room-corridor.png",
+   "size": [
+    200,
+    170
+   ],
+   "transparent": false,
+   "prompt": "One room of a cut-open house, seen flat from the side, floor along the lower edge: a corridor with two panelled doors and a wall lamp that is out. Unlit, no people."
+  },
+  {
+   "name": "room.office",
+   "file": "assets/img/room-office.png",
+   "size": [
+    200,
+    170
+   ],
+   "transparent": false,
+   "prompt": "One room of a cut-open house, seen flat from the side, floor along the lower edge: a small office: desk with folders, a board with paper notes, a window. Unlit, no people."
+  },
+  {
+   "name": "room.hall",
+   "file": "assets/img/room-hall.png",
+   "size": [
+    200,
+    170
+   ],
+   "transparent": false,
+   "prompt": "One room of a cut-open house, seen flat from the side, floor along the lower edge: the entrance hall: reception desk with a bell, a key rack on the wall. Unlit, no people."
+  },
+  {
+   "name": "room.kitchen",
+   "file": "assets/img/room-kitchen.png",
+   "size": [
+    200,
+    170
+   ],
+   "transparent": false,
+   "prompt": "One room of a cut-open house, seen flat from the side, floor along the lower edge: a hotel kitchen: counter, hanging pans; the right third is empty for a stove. Unlit, no people."
+  },
+  {
+   "name": "room.boiler",
+   "file": "assets/img/room-boiler.png",
+   "size": [
+    200,
+    170
+   ],
+   "transparent": false,
+   "prompt": "One room of a cut-open house, seen flat from the side, floor along the lower edge: a boiler room: thick pipes under the ceiling, a round pressure gauge, a heap of coal; the right third is empty. Unlit, no people."
+  },
+  {
+   "name": "room.landing",
+   "file": "assets/img/room-landing.png",
+   "size": [
+    200,
+    170
+   ],
+   "transparent": false,
+   "prompt": "One room of a cut-open house, seen flat from the side, floor along the lower edge: an empty landing, dark wall over low wooden panels, room for a staircase. Unlit, no people."
+  },
+  {
+   "name": "man.0.0",
+   "file": "assets/img/man-0-0.png",
+   "size": [
+    100,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The repairman of a mountain hotel from the side, looking right: dark cap with a small button, scarf, warm-toned face, a work jacket; standing. Only this, nothing behind it."
+  },
+  {
+   "name": "man.0.1",
+   "file": "assets/img/man-0-1.png",
+   "size": [
+    100,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same man in the same clothes, walking, first step. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "man.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "man.0.2",
+   "file": "assets/img/man-0-2.png",
+   "size": [
+    100,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same man in the same clothes, walking, second step. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "man.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "man.0.3",
+   "file": "assets/img/man-0-3.png",
+   "size": [
+    100,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same man in the same clothes, bending forward and searching with both hands. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "man.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "man.0.4",
+   "file": "assets/img/man-0-4.png",
+   "size": [
+    100,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same man in the same clothes, cold: arms wrapped round the body, shoulders up. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "man.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "man.0.5",
+   "file": "assets/img/man-0-5.png",
+   "size": [
+    100,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same man in the same clothes, asleep on the floor against a wall, chin on the chest. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "man.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "man.1.0",
+   "file": "assets/img/man-1-0.png",
+   "size": [
+    100,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The repairman of a mountain hotel from the side, looking right: dark cap with a small button, scarf, warm-toned face, a thick coat over the jacket; standing. Only this, nothing behind it."
+  },
+  {
+   "name": "man.1.1",
+   "file": "assets/img/man-1-1.png",
+   "size": [
+    100,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same man in the same clothes, walking, first step. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "man.1.0",
+   "refUse": "same"
+  },
+  {
+   "name": "man.1.2",
+   "file": "assets/img/man-1-2.png",
+   "size": [
+    100,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same man in the same clothes, walking, second step. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "man.1.0",
+   "refUse": "same"
+  },
+  {
+   "name": "man.1.3",
+   "file": "assets/img/man-1-3.png",
+   "size": [
+    100,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same man in the same clothes, bending forward and searching with both hands. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "man.1.0",
+   "refUse": "same"
+  },
+  {
+   "name": "man.1.4",
+   "file": "assets/img/man-1-4.png",
+   "size": [
+    100,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same man in the same clothes, cold: arms wrapped round the body, shoulders up. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "man.1.0",
+   "refUse": "same"
+  },
+  {
+   "name": "man.1.5",
+   "file": "assets/img/man-1-5.png",
+   "size": [
+    100,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same man in the same clothes, asleep on the floor against a wall, chin on the chest. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "man.1.0",
+   "refUse": "same"
+  },
+  {
+   "name": "man.2.0",
+   "file": "assets/img/man-2-0.png",
+   "size": [
+    100,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The repairman of a mountain hotel from the side, looking right: dark cap with a small button, scarf, warm-toned face, two coats, visibly round; standing. Only this, nothing behind it."
+  },
+  {
+   "name": "man.2.1",
+   "file": "assets/img/man-2-1.png",
+   "size": [
+    100,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same man in the same clothes, walking, first step. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "man.2.0",
+   "refUse": "same"
+  },
+  {
+   "name": "man.2.2",
+   "file": "assets/img/man-2-2.png",
+   "size": [
+    100,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same man in the same clothes, walking, second step. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "man.2.0",
+   "refUse": "same"
+  },
+  {
+   "name": "man.2.3",
+   "file": "assets/img/man-2-3.png",
+   "size": [
+    100,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same man in the same clothes, bending forward and searching with both hands. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "man.2.0",
+   "refUse": "same"
+  },
+  {
+   "name": "man.2.4",
+   "file": "assets/img/man-2-4.png",
+   "size": [
+    100,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same man in the same clothes, cold: arms wrapped round the body, shoulders up. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "man.2.0",
+   "refUse": "same"
+  },
+  {
+   "name": "man.2.5",
+   "file": "assets/img/man-2-5.png",
+   "size": [
+    100,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same man in the same clothes, asleep on the floor against a wall, chin on the chest. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "man.2.0",
+   "refUse": "same"
+  },
+  {
+   "name": "man.3.0",
+   "file": "assets/img/man-3-0.png",
+   "size": [
+    100,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The repairman of a mountain hotel from the side, looking right: dark cap with a small button, scarf, warm-toned face, three coats, very round, belts round them; standing. Only this, nothing behind it."
+  },
+  {
+   "name": "man.3.1",
+   "file": "assets/img/man-3-1.png",
+   "size": [
+    100,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same man in the same clothes, walking, first step. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "man.3.0",
+   "refUse": "same"
+  },
+  {
+   "name": "man.3.2",
+   "file": "assets/img/man-3-2.png",
+   "size": [
+    100,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same man in the same clothes, walking, second step. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "man.3.0",
+   "refUse": "same"
+  },
+  {
+   "name": "man.3.3",
+   "file": "assets/img/man-3-3.png",
+   "size": [
+    100,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same man in the same clothes, bending forward and searching with both hands. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "man.3.0",
+   "refUse": "same"
+  },
+  {
+   "name": "man.3.4",
+   "file": "assets/img/man-3-4.png",
+   "size": [
+    100,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same man in the same clothes, cold: arms wrapped round the body, shoulders up. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "man.3.0",
+   "refUse": "same"
+  },
+  {
+   "name": "man.3.5",
+   "file": "assets/img/man-3-5.png",
+   "size": [
+    100,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same man in the same clothes, asleep on the floor against a wall, chin on the chest. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "man.3.0",
+   "refUse": "same"
+  },
+  {
+   "name": "frost.0",
+   "file": "assets/img/frost-0.png",
+   "size": [
+    120,
+    140
+   ],
+   "transparent": true,
+   "prompt": "A human figure made of white frost, no face, no clothes, fur of ice needles, feet dissolving into mist, faint cold glow; standing. From the side, looking right. Only this, nothing behind it."
+  },
+  {
+   "name": "frost.1",
+   "file": "assets/img/frost-1.png",
+   "size": [
+    120,
+    140
+   ],
+   "transparent": true,
+   "prompt": "The same figure, walking, first step. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "frost.0",
+   "refUse": "same"
+  },
+  {
+   "name": "frost.2",
+   "file": "assets/img/frost-2.png",
+   "size": [
+    120,
+    140
+   ],
+   "transparent": true,
+   "prompt": "The same figure, walking, second step. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "frost.0",
+   "refUse": "same"
+  },
+  {
+   "name": "frost.3",
+   "file": "assets/img/frost-3.png",
+   "size": [
+    120,
+    140
+   ],
+   "transparent": true,
+   "prompt": "The same figure, sitting on the ground, bent forward, very tired. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "frost.0",
+   "refUse": "same"
+  },
+  {
+   "name": "frost.4",
+   "file": "assets/img/frost-4.png",
+   "size": [
+    120,
+    140
+   ],
+   "transparent": true,
+   "prompt": "The same figure, both arms held out to embrace. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "frost.0",
+   "refUse": "same"
+  },
+  {
+   "name": "frost.5",
+   "file": "assets/img/frost-5.png",
+   "size": [
+    120,
+    140
+   ],
+   "transparent": true,
+   "prompt": "The same figure, standing with the head lifted, listening. Same size and place in the picture. Only this, nothing behind it.",
+   "ref": "frost.0",
+   "refUse": "same"
+  },
+  {
+   "name": "maid.0",
+   "file": "assets/img/maid-0.png",
+   "size": [
+    200,
+    210
+   ],
+   "transparent": true,
+   "prompt": "Portrait to the chest of Xiaoman, nineteen, hotel maid: straight dark hair to the chin, white cap and apron, holding a walkie-talkie; whispering, looking aside. Only this, nothing behind it."
+  },
+  {
+   "name": "maid.1",
+   "file": "assets/img/maid-1.png",
+   "size": [
+    200,
+    210
+   ],
+   "transparent": true,
+   "prompt": "The same portrait, now frightened, wide eyes, mouth open. Only this, nothing behind it.",
+   "ref": "maid.0",
+   "refUse": "same"
+  },
+  {
+   "name": "maid.2",
+   "file": "assets/img/maid-2.png",
+   "size": [
+    200,
+    210
+   ],
+   "transparent": true,
+   "prompt": "The same portrait, now relieved, laughing with shut eyes. Only this, nothing behind it.",
+   "ref": "maid.0",
+   "refUse": "same"
+  },
+  {
+   "name": "part.0",
+   "file": "assets/img/part-0.png",
+   "size": [
+    60,
+    60
+   ],
+   "transparent": true,
+   "prompt": "One fuse with brass ends, as a small clear icon. Only this, nothing behind it."
+  },
+  {
+   "name": "part.1",
+   "file": "assets/img/part-1.png",
+   "size": [
+    60,
+    60
+   ],
+   "transparent": true,
+   "prompt": "One spanner, as a small clear icon. Only this, nothing behind it."
+  },
+  {
+   "name": "part.2",
+   "file": "assets/img/part-2.png",
+   "size": [
+    60,
+    60
+   ],
+   "transparent": true,
+   "prompt": "One small oil can, as a small clear icon. Only this, nothing behind it."
+  },
+  {
+   "name": "part.3",
+   "file": "assets/img/part-3.png",
+   "size": [
+    60,
+    60
+   ],
+   "transparent": true,
+   "prompt": "One round metal gasket with bolts, as a small clear icon. Only this, nothing behind it."
+  },
+  {
+   "name": "part.4",
+   "file": "assets/img/part-4.png",
+   "size": [
+    60,
+    60
+   ],
+   "transparent": true,
+   "prompt": "One pressure gauge, as a small clear icon. Only this, nothing behind it."
+  },
+  {
+   "name": "part.5",
+   "file": "assets/img/part-5.png",
+   "size": [
+    60,
+    60
+   ],
+   "transparent": true,
+   "prompt": "One short chain, as a small clear icon. Only this, nothing behind it."
+  },
+  {
+   "name": "part.6",
+   "file": "assets/img/part-6.png",
+   "size": [
+    60,
+    60
+   ],
+   "transparent": true,
+   "prompt": "One thick bolt, as a small clear icon. Only this, nothing behind it."
+  },
+  {
+   "name": "part.7",
+   "file": "assets/img/part-7.png",
+   "size": [
+    60,
+    60
+   ],
+   "transparent": true,
+   "prompt": "One bent copper pipe, as a small clear icon. Only this, nothing behind it."
+  },
+  {
+   "name": "part.8",
+   "file": "assets/img/part-8.png",
+   "size": [
+    60,
+    60
+   ],
+   "transparent": true,
+   "prompt": "One copper valve wheel, as a small clear icon. Only this, nothing behind it."
+  },
+  {
+   "name": "stairs",
+   "file": "assets/img/stairs.png",
+   "size": [
+    200,
+    170
+   ],
+   "transparent": true,
+   "prompt": "A wooden staircase going up to the right through a whole room, thin banister. Only this, nothing behind it."
+  },
+  {
+   "name": "window",
+   "file": "assets/img/window.png",
+   "size": [
+    200,
+    170
+   ],
+   "transparent": true,
+   "prompt": "A broken window, black night in it, snow blown over the sill and in a heap on the floor. Only this, nothing behind it."
+  },
+  {
+   "name": "stove.0",
+   "file": "assets/img/stove-0.png",
+   "size": [
+    90,
+    170
+   ],
+   "transparent": true,
+   "prompt": "A small iron stove with its long pipe, fire out. Only this, nothing behind it."
+  },
+  {
+   "name": "stove.1",
+   "file": "assets/img/stove-1.png",
+   "size": [
+    90,
+    170
+   ],
+   "transparent": true,
+   "prompt": "The same stove with a bright yellow fire behind the bars. Only this, nothing behind it.",
+   "ref": "stove.0",
+   "refUse": "same"
+  },
+  {
+   "name": "candle",
+   "file": "assets/img/candle.png",
+   "size": [
+    40,
+    70
+   ],
+   "transparent": true,
+   "prompt": "A short burning candle on a saucer. Only this, nothing behind it."
+  },
+  {
+   "name": "kettle.0",
+   "file": "assets/img/kettle-0.png",
+   "size": [
+    66,
+    62
+   ],
+   "transparent": true,
+   "prompt": "An iron kettle, cold. Only this, nothing behind it."
+  },
+  {
+   "name": "kettle.1",
+   "file": "assets/img/kettle-1.png",
+   "size": [
+    66,
+    62
+   ],
+   "transparent": true,
+   "prompt": "The same kettle, boiling hot and glowing amber. Only this, nothing behind it.",
+   "ref": "kettle.0",
+   "refUse": "same"
+  },
+  {
+   "name": "cabinet.0",
+   "file": "assets/img/cabinet-0.png",
+   "size": [
+    70,
+    80
+   ],
+   "transparent": true,
+   "prompt": "A shut wooden cupboard with a faint warm light on its doors. Only this, nothing behind it."
+  },
+  {
+   "name": "cabinet.1",
+   "file": "assets/img/cabinet-1.png",
+   "size": [
+    70,
+    80
+   ],
+   "transparent": true,
+   "prompt": "The same cupboard, open and empty, cold. Only this, nothing behind it.",
+   "ref": "cabinet.0",
+   "refUse": "same"
+  },
+  {
+   "name": "hotel",
+   "file": "assets/img/hotel.png",
+   "size": [
+    620,
+    400
+   ],
+   "transparent": true,
+   "prompt": "An old three-storey mountain hotel from in front at night, snow on the roof, dark windows. Only this, nothing behind it."
+  },
+  {
+   "name": "boiler.0",
+   "file": "assets/img/boiler-0.png",
+   "size": [
+    520,
+    560
+   ],
+   "transparent": true,
+   "prompt": "A huge riveted old boiler from in front, fire door dark, its upper half plain for lamps. Only this, nothing behind it."
+  },
+  {
+   "name": "boiler.1",
+   "file": "assets/img/boiler-1.png",
+   "size": [
+    520,
+    560
+   ],
+   "transparent": true,
+   "prompt": "The same boiler with a big fire behind the bars. Only this, nothing behind it.",
+   "ref": "boiler.0",
+   "refUse": "same"
+  },
+  {
+   "name": "glow",
+   "file": "assets/img/glow.png",
+   "size": [
+    420,
+    340
+   ],
+   "transparent": true,
+   "prompt": "A soft round amber glow fading to nothing. Only this, nothing behind it."
+  },
+  {
+   "name": "chill",
+   "file": "assets/img/chill.png",
+   "size": [
+    260,
+    220
+   ],
+   "transparent": true,
+   "prompt": "A soft round pale blue glow fading to nothing. Only this, nothing behind it."
+  },
+  {
+   "name": "shade",
+   "file": "assets/img/shade.png",
+   "size": [
+    90,
+    18
+   ],
+   "transparent": true,
+   "prompt": "A flat soft dark shadow. Only this, nothing behind it."
+  },
+  {
+   "name": "breath",
+   "file": "assets/img/breath.png",
+   "size": [
+    34,
+    26
+   ],
+   "transparent": true,
+   "prompt": "A small puff of breath in cold air. Only this, nothing behind it."
+  },
+  {
+   "name": "dark",
+   "file": "assets/img/dark.png",
+   "size": [
+    1500,
+    900
+   ],
+   "transparent": true,
+   "prompt": "A large soft oval darkness fading to nothing. Only this, nothing behind it."
+  },
+  {
+   "name": "dot",
+   "file": "assets/img/dot.png",
+   "size": [
+    14,
+    14
+   ],
+   "transparent": true,
+   "prompt": "A small pale round dot. Only this, nothing behind it."
+  },
+  {
+   "name": "flake",
+   "file": "assets/img/flake.png",
+   "size": [
+    14,
+    14
+   ],
+   "transparent": true,
+   "prompt": "One soft snowflake as a blurred dot. Only this, nothing behind it."
+  },
+  {
+   "name": "ice",
+   "file": "assets/img/ice.png",
+   "size": [
+    170,
+    40
+   ],
+   "transparent": true,
+   "prompt": "A thin sheet of ice on a floor with small needles standing up. Only this, nothing behind it."
+  },
+  {
+   "name": "log",
+   "file": "assets/img/log.png",
+   "size": [
+    64,
+    44
+   ],
+   "transparent": true,
+   "prompt": "Two logs of firewood. Only this, nothing behind it."
+  },
+  {
+   "name": "coal",
+   "file": "assets/img/coal.png",
+   "size": [
+    54,
+    46
+   ],
+   "transparent": true,
+   "prompt": "Three lumps of coal. Only this, nothing behind it."
+  },
+  {
+   "name": "sleeve",
+   "file": "assets/img/sleeve.png",
+   "size": [
+    70,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A kettle wearing a striped knitted cosy. Only this, nothing behind it."
+  },
+  {
+   "name": "wait",
+   "file": "assets/img/wait.png",
+   "size": [
+    56,
+    60
+   ],
+   "transparent": true,
+   "prompt": "An hourglass. Only this, nothing behind it."
+  },
+  {
+   "name": "eye",
+   "file": "assets/img/eye.png",
+   "size": [
+    60,
+    44
+   ],
+   "transparent": true,
+   "prompt": "One open eye. Only this, nothing behind it."
+  },
+  {
+   "name": "searchIcon",
+   "file": "assets/img/searchIcon.png",
+   "size": [
+    58,
+    58
+   ],
+   "transparent": true,
+   "prompt": "A magnifying glass. Only this, nothing behind it."
+  },
+  {
+   "name": "lock",
+   "file": "assets/img/lock.png",
+   "size": [
+    50,
+    56
+   ],
+   "transparent": true,
+   "prompt": "A small padlock. Only this, nothing behind it."
+  },
+  {
+   "name": "lamp.0",
+   "file": "assets/img/lamp-0.png",
+   "size": [
+    44,
+    44
+   ],
+   "transparent": true,
+   "prompt": "A small round signal lamp, dark. Only this, nothing behind it."
+  },
+  {
+   "name": "lamp.1",
+   "file": "assets/img/lamp-1.png",
+   "size": [
+    44,
+    44
+   ],
+   "transparent": true,
+   "prompt": "The same lamp, lit amber. Only this, nothing behind it.",
+   "ref": "lamp.0",
+   "refUse": "same"
+  },
+  {
+   "name": "chair",
+   "file": "assets/img/chair.png",
+   "size": [
+    130,
+    170
+   ],
+   "transparent": true,
+   "prompt": "An empty old wooden chair with a cushion, warm light on it. Only this, nothing behind it."
+  },
+  {
+   "name": "star",
+   "file": "assets/img/star.png",
+   "size": [
+    48,
+    48
+   ],
+   "transparent": true,
+   "prompt": "One small flame. Only this, nothing behind it."
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    64,
+    84
+   ],
+   "transparent": true,
+   "prompt": "A pale pointing hand, finger up. Only this, nothing behind it."
+  },
+  {
+   "name": "outside",
+   "file": "assets/img/outside.png",
+   "size": [
+    1700,
+    960
+   ],
+   "transparent": false,
+   "prompt": "Background: snowy mountains at night, a small full moon at the right, a white slope along the bottom, no house, no people."
+  },
+  {
+   "name": "cellar",
+   "file": "assets/img/cellar.png",
+   "size": [
+    1700,
+    960
+   ],
+   "transparent": false,
+   "prompt": "Background: a dark brick cellar with thick pipes under the ceiling and at both sides, empty floor."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "Wide cover: an old hotel cut open from the side in deep blue-grey night, snow outside. In one room a white frost figure without a face sits bent before a burning stove, the only yellow light; in the next room a repairman in a cap holds his breath behind the wall. Mezzotint. Calm dark upper third."
+  }
+ ]
+}
