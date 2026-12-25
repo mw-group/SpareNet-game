@@ -26,7 +26,7 @@ export function card(s: Stage, who: number[], title: string, name: string, text:
 
 export function islandScene(ctx: Ctx, d: { back?: boolean } = {}): void {
   const s = new Stage(ctx), g: Saved = load(ctx), i = g.now, news = pass(g); ctx.platform.mayLeave(true); const early = seat(i); save(ctx);
-  const v = new View(s, i.stacks, floorOf(i.no)), sea = ctx.audio.loop('sea', { volume: 0.35 }), tune = ctx.audio.loop(v.dark ? 'night' : 'day', { volume: 0.3 }); v.people(i.homes); v.rest(i.air);
+  const v = new View(s, i.stacks, floorOf(i.no), { top: 256 }), sea = ctx.audio.loop('sea', { volume: 0.35 }), tune = ctx.audio.loop(v.dark ? 'night' : 'day', { volume: 0.3 }); v.people(i.homes); v.rest(i.air);
   let busy = true, dig = false, talkT = 0, digAt: { q: Side; i: number } = { q: 1, i: 2 }, drag: { q: Side; i: number } | null = null, pushed = false, museN = i.let; const top = new Heap(), marks = new Heap(), digHeap = new Heap(), jobs = new Heap();
   const leave = (to: string, data?: unknown): void => { save(ctx); sea.stop(0.4); tune.stop(0.4); v.end(); ctx.goto(to, data); };
   const waiting = (): number[] => [...(i.next >= 0 ? [i.next] : []), ...i.who.filter((q) => i.homes[q] < 0)];
