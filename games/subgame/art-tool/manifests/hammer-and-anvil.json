@@ -1,0 +1,1227 @@
+{
+ "style": "A printed black and white comic page with only two spot colours, red and cyan: fat even black ink outlines, white paper, grey made only of round screen dots, speed lines, no gradients, no other colours, no text, no panel frames.",
+ "items": [
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "prompt": "Cover picture. From the left a small runner in a red coat and a red round cap with two short white horns charges head first, speed lines behind; in the middle an angry round kettle in a big red and white star of impact, a lid, a hoop and a cog flying off; on the right a stout figure in a dotted coat and cyan cap braces behind a tall cyan iron shield. Black speed lines run from the middle to all edges. The top quarter stays quiet for a title.",
+   "transparent": false
+  },
+  {
+   "name": "front",
+   "file": "assets/front.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Wide opening picture: left of the middle a small runner in a red coat and a red round cap with two short white horns charges head first to the right; right of the middle an angry round kettle in a white star of impact against the tall cyan iron shield of a stout figure in a dotted coat and cyan cap. Black speed lines to all edges, the lower quarter a floor of dense screen dots. The top quarter only speed lines. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "page",
+   "file": "assets/page.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "An empty sheet of white comic paper with an even field of small black screen dots, sparse in the middle, denser toward the corners. Nothing else. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "st-0",
+   "file": "assets/st-0.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A small stone yard at night, seen from above at a slant. Along the upper fifth, in layers: black sky of dense screen dots with a white moon, black roof silhouettes, a row of low old houses with tiled roofs, a string of four white paper lanterns with a red middle; between the houses a pyramid of three wooden barrels. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "st-1",
+   "file": "assets/st-1.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The same yard at night on another street, houses in another order; between them a low well with a roof; on the stones flat cyan sheets of ice. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture.",
+   "ref": "st-0",
+   "refUse": "cast",
+   "transparent": false
+  },
+  {
+   "name": "st-2",
+   "file": "assets/st-2.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The same yard at night on another street, houses in another order; between them a tall cupboard standing in a gap between the houses. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture.",
+   "ref": "st-0",
+   "refUse": "cast",
+   "transparent": false
+  },
+  {
+   "name": "st-3",
+   "file": "assets/st-3.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The same yard at night on another street, houses in another order; between them a slim bell tower with a small white bell. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture.",
+   "ref": "st-0",
+   "refUse": "cast",
+   "transparent": false
+  },
+  {
+   "name": "st-4",
+   "file": "assets/st-4.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The same yard at night on another street, houses in another order; between them a row of white pillars with a dark beam; the yard is lower and wider than usual. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture.",
+   "ref": "st-0",
+   "refUse": "cast",
+   "transparent": false
+  },
+  {
+   "name": "st-5",
+   "file": "assets/st-5.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The same yard at night on another street, houses in another order; between them a tall dotted chimney with three round puffs of smoke. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture.",
+   "ref": "st-0",
+   "refUse": "cast",
+   "transparent": false
+  },
+  {
+   "name": "st-6",
+   "file": "assets/st-6.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The same yard at night on another street, houses in another order; between them a washing line with iron hooks. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture.",
+   "ref": "st-0",
+   "refUse": "cast",
+   "transparent": false
+  },
+  {
+   "name": "st-7",
+   "file": "assets/st-7.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The same yard at night on another street, houses in another order; between them an open cyan umbrella; on the stones flat cyan puddles with rings. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture.",
+   "ref": "st-0",
+   "refUse": "cast",
+   "transparent": false
+  },
+  {
+   "name": "st-8",
+   "file": "assets/st-8.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The same yard at night on another street, houses in another order; between them two slim bell towers side by side. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture.",
+   "ref": "st-0",
+   "refUse": "cast",
+   "transparent": false
+  },
+  {
+   "name": "st-9",
+   "file": "assets/st-9.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The same yard at night on another street, houses in another order; between them a huge black iron stove with a glowing red door. The yard is one large rectangle of white paper with a few thin slab lines, bright in the middle, screen dots toward its walls; a low black wall edge along the bottom. Nobody. Fills the picture.",
+   "ref": "st-0",
+   "refUse": "cast",
+   "transparent": false
+  },
+  {
+   "name": "h-f-0",
+   "file": "assets/h-f-0.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "A small runner in a red coat with a black belt and a red round cap with two short white horns, whole figure from the front, running, left foot lifted. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "h-f-1",
+   "file": "assets/h-f-1.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "The same runner from the front, right foot lifted. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "h-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "h-f-bend",
+   "file": "assets/h-f-bend.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "The same runner from the front, crouching to jump forward. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "h-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "h-f-go",
+   "file": "assets/h-f-go.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "The same runner from the front, charging head first. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "h-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "h-b-0",
+   "file": "assets/h-b-0.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "The same runner from behind, left foot lifted. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "h-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "h-b-1",
+   "file": "assets/h-b-1.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "The same runner from behind, right foot lifted. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "h-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "h-b-bend",
+   "file": "assets/h-b-bend.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "The same runner from behind, crouching. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "h-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "h-b-go",
+   "file": "assets/h-b-go.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "The same runner from behind, charging head first. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "h-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "h-s-0",
+   "file": "assets/h-s-0.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "The same runner from the side facing right, running. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "h-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "h-s-1",
+   "file": "assets/h-s-1.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "The same runner from the side facing right, the other step. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "h-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "h-s-bend",
+   "file": "assets/h-s-bend.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "The same runner from the side facing right, crouching to charge. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "h-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "h-s-go",
+   "file": "assets/h-s-go.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "The same runner from the side facing right, charging head first, body level, arms stretched back. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "h-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "h-sit",
+   "file": "assets/h-sit.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "The same runner sitting on the ground, dizzy, cap askew, three little stars above. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "h-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "a-f-0",
+   "file": "assets/a-f-0.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "A small stout figure in a black dotted white coat with a cyan belt and a round cyan cap, carrying a cyan iron shield in the shape of an anvil that is wider than the person, whole figure from the front, the shield held before the body, only cap and eyes above it, walking. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "a-f-1",
+   "file": "assets/a-f-1.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "The same stout figure from the front, the other step. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "a-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "a-f-hold",
+   "file": "assets/a-f-hold.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "The same stout figure from the front, feet wide apart, braced low behind the shield. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "a-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "a-b-0",
+   "file": "assets/a-b-0.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "The same stout figure from behind, the ends of the shield stand out left and right. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "a-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "a-b-1",
+   "file": "assets/a-b-1.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "The same stout figure from behind, the other step. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "a-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "a-b-hold",
+   "file": "assets/a-b-hold.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "The same stout figure from behind, braced, feet wide apart. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "a-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "a-s-0",
+   "file": "assets/a-s-0.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "The same stout figure from the side facing right, the shield seen from its narrow side before the body. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "a-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "a-s-1",
+   "file": "assets/a-s-1.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "The same stout figure from the side facing right, the other step. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "a-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "a-s-hold",
+   "file": "assets/a-s-hold.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "The same stout figure from the side facing right, braced low behind the shield. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "a-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "a-sit",
+   "file": "assets/a-sit.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "The same stout figure without shield sitting on the ground, dizzy, cap askew, three little stars above. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "a-f-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "kettle-0",
+   "file": "assets/kettle-0.png",
+   "size": [
+    112,
+    96
+   ],
+   "prompt": "A round water kettle on two tiny feet, handle on top, spout to the right, red knob on the lid, two eyes and a straight mouth. Hopping, left foot up. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "kettle-1",
+   "file": "assets/kettle-1.png",
+   "size": [
+    112,
+    96
+   ],
+   "prompt": "The same kettle, right foot up. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "kettle-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "kettle-2",
+   "file": "assets/kettle-2.png",
+   "size": [
+    112,
+    96
+   ],
+   "prompt": "The same kettle with angry brows, the lid lifted by red steam lines. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "kettle-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "pot-0",
+   "file": "assets/pot-0.png",
+   "size": [
+    80,
+    104
+   ],
+   "prompt": "A tall clay jar on two tiny feet, dark opening on top, a red wavy line round the belly, two eyes and a small smile. Hopping, left foot up. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "pot-1",
+   "file": "assets/pot-1.png",
+   "size": [
+    80,
+    104
+   ],
+   "prompt": "The same pot, right foot up. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "pot-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "pot-2",
+   "file": "assets/pot-2.png",
+   "size": [
+    80,
+    104
+   ],
+   "prompt": "The same pot with angry brows and a turned down mouth, leaning up. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "pot-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "cupboard-0",
+   "file": "assets/cupboard-0.png",
+   "size": [
+    108,
+    124
+   ],
+   "prompt": "A two door wardrobe on two tiny feet, black cornice, an eye on each door. Hopping, left foot up. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "cupboard-1",
+   "file": "assets/cupboard-1.png",
+   "size": [
+    108,
+    124
+   ],
+   "prompt": "The same cupboard, right foot up. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "cupboard-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "cupboard-2",
+   "file": "assets/cupboard-2.png",
+   "size": [
+    108,
+    124
+   ],
+   "prompt": "The same cupboard with both doors thrown open, black inside with two angry eyes and a round red mouth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "cupboard-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "bell-0",
+   "file": "assets/bell-0.png",
+   "size": [
+    104,
+    118
+   ],
+   "prompt": "A big temple bell hovering a hand above the ground, a red clapper below, two eyes and a small smile. Hopping, left foot up. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "bell-1",
+   "file": "assets/bell-1.png",
+   "size": [
+    104,
+    118
+   ],
+   "prompt": "The same bell, right foot up. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "bell-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "bell-2",
+   "file": "assets/bell-2.png",
+   "size": [
+    104,
+    118
+   ],
+   "prompt": "The same bell with angry brows, tilted to ring. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "bell-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "rack-0",
+   "file": "assets/rack-0.png",
+   "size": [
+    124,
+    144
+   ],
+   "prompt": "A thin black coat stand on three legs with four hooks, a black bowler hat on top, two eyes under the brim. Hopping, left foot up. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "rack-1",
+   "file": "assets/rack-1.png",
+   "size": [
+    124,
+    144
+   ],
+   "prompt": "The same rack, right foot up. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "rack-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "rack-2",
+   "file": "assets/rack-2.png",
+   "size": [
+    124,
+    144
+   ],
+   "prompt": "The same rack stretching one long hook arm with a red tip to the right. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "rack-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "stove-0",
+   "file": "assets/stove-0.png",
+   "size": [
+    116,
+    184
+   ],
+   "prompt": "A heavy black iron stove on two tiny feet, pipe on top, a red grate as mouth, two big angry eyes. Hopping, left foot up. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "stove-1",
+   "file": "assets/stove-1.png",
+   "size": [
+    116,
+    184
+   ],
+   "prompt": "The same stove, right foot up. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "stove-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "stove-2",
+   "file": "assets/stove-2.png",
+   "size": [
+    116,
+    184
+   ],
+   "prompt": "The same stove with the grate wide open, red fire and white teeth. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "stove-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "bit-0",
+   "file": "assets/bit-0.png",
+   "size": [
+    40,
+    34
+   ],
+   "prompt": "A small round lid with a red knob. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "bit-1",
+   "file": "assets/bit-1.png",
+   "size": [
+    40,
+    34
+   ],
+   "prompt": "A short broken spout. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "bit-2",
+   "file": "assets/bit-2.png",
+   "size": [
+    40,
+    34
+   ],
+   "prompt": "A black iron hoop. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "bit-3",
+   "file": "assets/bit-3.png",
+   "size": [
+    40,
+    34
+   ],
+   "prompt": "A short plank with a nail hole. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "bit-4",
+   "file": "assets/bit-4.png",
+   "size": [
+    40,
+    34
+   ],
+   "prompt": "A jumping coil spring. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "bit-5",
+   "file": "assets/bit-5.png",
+   "size": [
+    40,
+    34
+   ],
+   "prompt": "A small cog wheel. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "barrel",
+   "file": "assets/barrel.png",
+   "size": [
+    80,
+    92
+   ],
+   "prompt": "A closed wooden barrel with two black hoops, seen from above at a slant. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "boom",
+   "file": "assets/boom.png",
+   "size": [
+    260,
+    210
+   ],
+   "prompt": "An empty white star of impact with thirteen uneven points and a fat black outline. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "boom-red",
+   "file": "assets/boom-red.png",
+   "size": [
+    260,
+    210
+   ],
+   "prompt": "An empty star of impact with fourteen uneven points: red outside, a white star inside, fat black outline. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "dash",
+   "file": "assets/dash.png",
+   "size": [
+    300,
+    60
+   ],
+   "prompt": "Seven long thin black speed lines, pointed at the left, thick at the right. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "skid",
+   "file": "assets/skid.png",
+   "size": [
+    300,
+    40
+   ],
+   "prompt": "Three broken black skid lines side by side, lying level. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "angry",
+   "file": "assets/angry.png",
+   "size": [
+    60,
+    56
+   ],
+   "prompt": "The comic sign for anger: four short bent red strokes round an empty middle. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "bang",
+   "file": "assets/bang.png",
+   "size": [
+    40,
+    76
+   ],
+   "prompt": "A fat red exclamation mark with black outline and white rim. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "shade",
+   "file": "assets/shade.png",
+   "size": [
+    100,
+    34
+   ],
+   "prompt": "A flat half transparent black oval. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "spot-h",
+   "file": "assets/spot-h.png",
+   "size": [
+    100,
+    44
+   ],
+   "prompt": "A thin flat red oval ring. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "spot-a",
+   "file": "assets/spot-a.png",
+   "size": [
+    100,
+    44
+   ],
+   "prompt": "A thin flat cyan oval ring. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "here",
+   "file": "assets/here.png",
+   "size": [
+    130,
+    66
+   ],
+   "prompt": "Two flat black oval rings, one inside the other. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "cross",
+   "file": "assets/cross.png",
+   "size": [
+    70,
+    60
+   ],
+   "prompt": "A flat black cross of two strokes lying on the ground. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "tip",
+   "file": "assets/tip.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A white arrow head pointing right, black outline. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "tip-on",
+   "file": "assets/tip-on.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "The same arrow head in cyan. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "tip",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "help",
+   "file": "assets/help.png",
+   "size": [
+    70,
+    70
+   ],
+   "prompt": "A white disc with a black outline, in it an open hand reaching up. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "mason",
+   "file": "assets/mason.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "Head and shoulders of an old mason from the front: cyan cap, strong brows, full black beard, dotted coat, behind the head a round field of screen dots. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "heart",
+   "file": "assets/heart.png",
+   "size": [
+    48,
+    44
+   ],
+   "prompt": "A sign: a red heart with a white glint and a black outline. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "heart-b",
+   "file": "assets/heart-b.png",
+   "size": [
+    48,
+    44
+   ],
+   "prompt": "A sign: a cyan heart with a white glint and a black outline. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "heart-off",
+   "file": "assets/heart-off.png",
+   "size": [
+    48,
+    44
+   ],
+   "prompt": "A sign: an empty white heart with a thin grey outline. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "nut",
+   "file": "assets/nut.png",
+   "size": [
+    52,
+    52
+   ],
+   "prompt": "A sign: a six sided iron nut with screen dots. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "watch",
+   "file": "assets/watch.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a pocket watch with a black and a red hand, no digits. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "nail-h",
+   "file": "assets/nail-h.png",
+   "size": [
+    44,
+    60
+   ],
+   "prompt": "A sign: a nail with a big round red head. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "nail-a",
+   "file": "assets/nail-a.png",
+   "size": [
+    44,
+    60
+   ],
+   "prompt": "A sign: a nail with a big round cyan head. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "nail-off",
+   "file": "assets/nail-off.png",
+   "size": [
+    44,
+    60
+   ],
+   "prompt": "A sign: a small white disc with a black hole. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a black arrow to the left. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-next",
+   "file": "assets/k-next.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a black angle pointing right. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-prev",
+   "file": "assets/k-prev.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a black angle pointing left. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a cyan tick. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-shop",
+   "file": "assets/i-shop.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a small shop with a red awning. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "hat-h",
+   "file": "assets/hat-h.png",
+   "size": [
+    84,
+    72
+   ],
+   "prompt": "A sign: a red round cap with two short white horns. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "hat-a",
+   "file": "assets/hat-a.png",
+   "size": [
+    108,
+    84
+   ],
+   "prompt": "A sign: a cyan iron shield in the shape of an anvil. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "stick",
+   "file": "assets/stick.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "A sign: a thin black ring, inside a breath of black. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "knob",
+   "file": "assets/knob.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a white disc with a black outline. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "act-h",
+   "file": "assets/act-h.png",
+   "size": [
+    146,
+    146
+   ],
+   "prompt": "A sign: a big round red button with a white inner ring, on it a white cap with two horns. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "act-a",
+   "file": "assets/act-a.png",
+   "size": [
+    146,
+    146
+   ],
+   "prompt": "A sign: a big round cyan button with a white inner ring, on it a white anvil. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "t-feet",
+   "file": "assets/t-feet.png",
+   "size": [
+    108,
+    80
+   ],
+   "prompt": "A sign: a pair of white boots with two red speed lines. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "t-wide",
+   "file": "assets/t-wide.png",
+   "size": [
+    108,
+    80
+   ],
+   "prompt": "A sign: a very wide cyan anvil shield. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "t-cap",
+   "file": "assets/t-cap.png",
+   "size": [
+    108,
+    80
+   ],
+   "prompt": "A sign: a thick padded cap with a red heart. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "t-heavy",
+   "file": "assets/t-heavy.png",
+   "size": [
+    108,
+    80
+   ],
+   "prompt": "A sign: a big red sledge hammer with a white handle, slanted. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "bench",
+   "file": "assets/bench.png",
+   "size": [
+    460,
+    430
+   ],
+   "prompt": "The inside of a small repair shop seen from the front: a dark wall of dense screen dots, two white shelves one above the other, a white work bench along the bottom, two round paper lanterns with a red middle hanging from the top. Shelves empty. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "door",
+   "file": "assets/door.png",
+   "size": [
+    420,
+    430
+   ],
+   "prompt": "A wooden shop door from the front in a black frame: six dotted planks, a white rail at the top and the bottom, a black knob on the right. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "plate-main",
+   "file": "assets/plate-main.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "An empty wide button like a slanted comic panel leaning to the right: red, a darker lower third, black outline, a solid black block as shadow below right. Stretches: corners 30 px. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-blue",
+   "file": "assets/plate-blue.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in cyan. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-quiet",
+   "file": "assets/plate-quiet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in white. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-off",
+   "file": "assets/plate-off.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same shape in light grey: not possible. Only this one thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-round",
+   "file": "assets/plate-round.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A white disc with a black outline. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-card",
+   "file": "assets/plate-card.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat white card with a black outline. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-on",
+   "file": "assets/plate-on.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat card of fine cyan screen dots on white with a black outline. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-sheet",
+   "file": "assets/plate-sheet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A large white panel with a black outline and a thin second line inside. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-tag",
+   "file": "assets/plate-tag.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A flat black slanted label. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-say",
+   "file": "assets/plate-say.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A white speech bubble with round corners and a black outline, no tail. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-band",
+   "file": "assets/plate-band.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A long flat white strip with a black outline. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-panel",
+   "file": "assets/plate-panel.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A large white comic panel with a black outline. Only this one thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  }
+ ]
+}

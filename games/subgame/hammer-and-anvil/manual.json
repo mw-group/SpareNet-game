@@ -1,0 +1,116 @@
+{
+ "en": {
+  "goal": "Clear ten streets of runaway kettles, cupboards and bells. The hammer can only butt, the anvil can only stand firm, and a thing breaks only when it is caught between the two.",
+  "steps": [
+   "The hammer gets behind a thing, the anvil stands where the line on the ground ends.",
+   "The line turns blue when the thing would meet the shield. Butt now.",
+   "Kettles that walk one behind the other all go in one blow.",
+   "After a yard, swap hats if you like.",
+   "Buy gear with the parts. Each street walked with either hat is a nail in the door."
+  ],
+  "controls": [
+   {
+    "input": "Left thumb, WASD or arrows, left stick",
+    "does": "Run"
+   },
+   {
+    "input": "Button, Space, gamepad A",
+    "does": "Butt; as the anvil hold to stand firm"
+   },
+   {
+    "input": "Tap or click the ground or a thing",
+    "does": "Tell the mason"
+   },
+   {
+    "input": "Two at one machine",
+    "does": "WASD + Space and arrows + Enter, two gamepads, or one half of the touch screen each"
+   },
+   {
+    "input": "Esc, gamepad B",
+    "does": "Pause"
+   }
+  ],
+  "tips": [
+   "When it raises itself, step away or hold the shield toward it.",
+   "Things left alone for long lose their temper.",
+   "A friend without hearts gets up when you touch them.",
+   "A lost yard starts again alone, not the whole street."
+  ]
+ },
+ "ja": {
+  "goal": "逃げだしたやかんや、たんすや、鐘。十本の通りを片づける。槌は突っこむだけ、金床はふんばるだけ。二人のあいだにはさまれて、はじめて壊れる。",
+  "steps": [
+   "槌は道具の後ろへ回り、金床は地面の線の先に立つ。",
+   "盾に当たる向きになると、線が青くなる。そこで突っこむ。",
+   "一列に並んだやかんは、まとめて飛ぶ。",
+   "庭が片づいたら、帽子をかわってもいい。",
+   "部品で道具を買う。どちらの帽子で歩きとおしても、戸に釘が一本ふえる。"
+  ],
+  "controls": [
+   {
+    "input": "左の指、WASD か矢印、左スティック",
+    "does": "走る"
+   },
+   {
+    "input": "ボタン、スペース、パッドの A",
+    "does": "突っこむ。金床は押しつづけて、ふんばる"
+   },
+   {
+    "input": "地面や道具をタップ、クリック",
+    "does": "石工に伝える"
+   },
+   {
+    "input": "一台でふたり",
+    "does": "WASD＋スペースと矢印＋Enter、パッド二つ、または画面を半分ずつ"
+   },
+   {
+    "input": "Esc、パッドの B",
+    "does": "一服"
+   }
+  ],
+  "tips": [
+   "ふりかぶったら、はなれるか、盾を向ける。",
+   "長くほうっておくと怒りだす。",
+   "心のなくなった相棒は、さわると起きる。",
+   "負けても、やりなおすのはその庭だけ。"
+  ]
+ },
+ "zh": {
+  "goal": "把十条街上跑出来的水壶、柜子、大钟都收拾好。锤只会撞，砧只会站定，家什夹在两个人中间才会碎。",
+  "steps": [
+   "锤绕到家什背后，砧站到地上那条线的另一头。",
+   "正好撞上盾的时候，线会变蓝。这时候撞。",
+   "水壶排成一条线，一下全走。",
+   "收完一处院子，可以换帽子。",
+   "用零件买装备。每条街两顶帽子各走通一次，门上就多一颗钉。"
+  ],
+  "controls": [
+   {
+    "input": "左手拖、WASD 或方向键、左摇杆",
+    "does": "跑"
+   },
+   {
+    "input": "按钮、空格、手柄 A",
+    "does": "撞；当砧时按住，站定"
+   },
+   {
+    "input": "点地面或点家什",
+    "does": "叫石匠"
+   },
+   {
+    "input": "一台机器两个人",
+    "does": "WASD 加空格、方向键加回车；两只手柄；触屏左右各一半"
+   },
+   {
+    "input": "Esc、手柄 B",
+    "does": "歇一下"
+   }
+  ],
+  "tips": [
+   "它抬起来要打人，就走开，或者把盾对着它。",
+   "放久了它会急。",
+   "朋友坐下了，碰一下就起来。",
+   "输了只重来这一处院子。"
+  ]
+ }
+}

@@ -1,0 +1,214 @@
+{
+ "title": "Hammer and Anvil",
+ "game": "At night the kettles, cupboards and bells of an old quarter run about the yards. One friend butts them, the other holds a shield; only what is caught between the two breaks, and its parts are taken home and repaired.",
+ "player": "Runs round behind something, waits for the friend to stand right, then hits once; or stands firm and trusts the other.",
+ "mood": "Fast, bold and funny like a night chase in a comic, never cruel; in the shop warm and proud.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 60,
+   "what": "The shop at night after work: repaired things potter about, two friends rest. Cheerful, a bit cheeky. Closes without a seam.",
+   "zh": "曲子"
+  },
+  {
+   "name": "street",
+   "seconds": 75,
+   "what": "A chase through narrow yards: things hop, two people shout to each other, everything drives forward but there is time to aim. Closes without a seam.",
+   "zh": "曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "butt",
+   "seconds": 0.3,
+   "often": "all the time",
+   "what": "Somebody charges forward head first.",
+   "zh": "锤撞出去"
+  },
+  {
+   "name": "slide",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "Something heavy slides over stone slabs.",
+   "zh": "家什滑出去"
+  },
+  {
+   "name": "firm",
+   "seconds": 0.25,
+   "often": "often",
+   "what": "Two feet are planted on stone; nothing will move them.",
+   "zh": "砧站定"
+  },
+  {
+   "name": "kettle",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "A tin kettle strikes an iron shield: bright and funny.",
+   "zh": "水壶撞盾"
+  },
+  {
+   "name": "pot",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "A clay jar strikes an iron shield and cracks.",
+   "zh": "陶罐撞盾"
+  },
+  {
+   "name": "cupboard",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "A wardrobe full of things slams into iron.",
+   "zh": "衣柜撞盾"
+  },
+  {
+   "name": "bell",
+   "seconds": 1.6,
+   "often": "sometimes",
+   "what": "A great bell is driven against iron and rings over the roofs; far away a dog answers.",
+   "zh": "大钟撞盾"
+  },
+  {
+   "name": "rack",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "A thin stand snaps against iron.",
+   "zh": "衣帽架撞盾"
+  },
+  {
+   "name": "stove",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "A cast iron stove hits the shield; the ground feels it.",
+   "zh": "炉子撞盾"
+  },
+  {
+   "name": "break",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "After half a beat of silence everything falls apart into many small parts.",
+   "count": 2,
+   "zh": "碎开"
+  },
+  {
+   "name": "row",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "Three at once: pure delight.",
+   "zh": "一串三只"
+  },
+  {
+   "name": "miss",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A blow into nothing, feet slip.",
+   "zh": "撞空"
+  },
+  {
+   "name": "hurt",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Somebody is bumped hard and says so without words.",
+   "count": 2,
+   "zh": "挨一下"
+  },
+  {
+   "name": "block",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A blow is caught by the shield.",
+   "zh": "挡住"
+  },
+  {
+   "name": "down",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "Somebody sits down, dizzy.",
+   "zh": "坐倒"
+  },
+  {
+   "name": "up",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "A friend pulls you to your feet.",
+   "zh": "拉起来"
+  },
+  {
+   "name": "raise",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "Something winds itself up to strike.",
+   "zh": "抬手"
+  },
+  {
+   "name": "land",
+   "seconds": 0.25,
+   "often": "often",
+   "what": "A household thing jumps over the wall and lands.",
+   "count": 2,
+   "zh": "跳进院子"
+  },
+  {
+   "name": "call",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A short friendly call to the other one.",
+   "zh": "喊一声"
+  },
+  {
+   "name": "clear",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "The yard is quiet all at once.",
+   "zh": "一处院子收完"
+  },
+  {
+   "name": "won",
+   "seconds": 1.8,
+   "often": "sometimes",
+   "what": "A whole street is cleared: two friends slap hands.",
+   "zh": "一条街收完"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.4,
+   "often": "sometimes",
+   "what": "Not yet. Once more. Not sad.",
+   "zh": "没打过"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "A handful of iron parts drops into a tin.",
+   "zh": "零件"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "New gear is taken from the hook.",
+   "zh": "买装备"
+  },
+  {
+   "name": "page",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "A comic page is turned.",
+   "zh": "翻页"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A light touch on paper.",
+   "zh": "点"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "sometimes",
+   "what": "A dull small no.",
+   "zh": "不行"
+  }
+ ]
+}

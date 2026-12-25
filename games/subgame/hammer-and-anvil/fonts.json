@@ -1,0 +1,33 @@
+{
+ "sign": {
+  "from": "bangers",
+  "to": "sign.ttf",
+  "extra": "×+−/·・★—–，。、？?！：“”「」"
+ },
+ "sign-ja": {
+  "from": "ofl/reggaeone/ReggaeOne-Regular.ttf",
+  "to": "sign-ja.ttf",
+  "extra": "×+−/·・★—–，。、？?！：“”「」"
+ },
+ "sign-zh": {
+  "from": "zcoolhuangyou",
+  "to": "sign-zh.ttf",
+  "extra": "×+−/·・★—–，。、？?！：“”「」"
+ },
+ "body": {
+  "from": "notosanssc",
+  "to": "body.ttf",
+  "extra": "×+−/·・★—–，。、？?！：“”「」",
+  "weight": 750
+ },
+ "body-ja": {
+  "from": "ofl/zenmarugothic/ZenMaruGothic-Black.ttf",
+  "to": "body-ja.ttf",
+  "extra": "×+−/·・★—–，。、？?！：“”「」"
+ },
+ "body-en": {
+  "from": "ofl/comicneue/ComicNeue-Bold.ttf",
+  "to": "body-en.ttf",
+  "extra": "×+−/·・★—–，。、？?！：“”「」"
+ }
+}
