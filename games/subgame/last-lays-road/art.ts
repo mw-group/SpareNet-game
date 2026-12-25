@@ -63,7 +63,7 @@ function car(b: Brush, make: number, c: string): void {
   b.fill(ell(-10, 0, 25, 21), dim(c, 0.45));
 }
 for (let m = 0; m < 4; m++) PAINT.forEach((c, i) => add(`car-${m}-${i}`, 120, 100, (b) => car(b, m, c || OWNED[m]), 2));
-add('car-shade', 130, 80, (b) => b.fill(ell(0, 0, 48, 24), INK, { alpha: 0.4, blur: 8 }), 1); for (const [n, c] of [['me', '#ffffff'], ['p1', '#ffffff'], ['p2', '#2f7fc4'], ['p3', '#ee6f8e'], ['p4', '#8660bd']]) add('ring-' + n, 150, 150, (b) => { b.line(ell(0, 0, 62)[0], 10, INK, {}, true); b.line(ell(0, 0, 62)[0], 6, c, {}, true); }, 1.4);
+add('car-shade', 130, 80, (b) => b.fill(ell(0, 0, 48, 24), INK, { alpha: 0.4, blur: 8 }), 1); for (const [n, c] of [['me', '#ffffff'], ['p1', '#ffffff'], ['p2', '#2f7fc4'], ['p3', '#ee6f8e'], ['p4', '#8660bd']]) add('ring-' + n, 150, 150, (b) => { b.fill(ell(0, 0, 62), c, { alpha: 0.45 }); b.line(ell(0, 0, 62)[0], 11, INK, {}, true); b.line(ell(0, 0, 62)[0], 7, c, {}, true); }, 1.4);
 
 // ── Faces ──
 interface Beast { c: string; draw: (b: Brush, glad: boolean) => void; behind?: (b: Brush) => void }
