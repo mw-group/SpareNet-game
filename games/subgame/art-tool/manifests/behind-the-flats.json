@@ -1,0 +1,1121 @@
+{
+ "style": "A paper theatre in charcoal and chalk: rough grey paper, broken charcoal lines, side-of-the-stick rubbing where the paper shows through. The stage is the only warm place, lit in soft yellow. Painted flats are cut-out boards, dark slate with bright coloured chalk on it, pale cardboard edge, small shadow. Backstage is dark blue grey. Colours: coal, paper grey, warm yellow, slate, chalk white, brick red; green means hills, blue water, orange town, violet sky. Seen from the side, flat, no perspective.",
+ "items": [
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "prompt": "Cover picture. A small theatre stage in warm yellow light between two red curtains. A thin man in tailcoat and top hat runs to the right over a chalk painted bridge flat, behind him a painted city gate and a big painted moon on a stick. At the bottom, in the dark below the boards, two hands push the flats up. Title space at the top empty.",
+   "transparent": false
+  },
+  {
+   "name": "drop-hill",
+   "file": "assets/drop-hill.png",
+   "size": [
+    1280,
+    400
+   ],
+   "prompt": "Painted backdrop of a stage, pale grey paper, very soft and low in contrast, two rows of hills rubbed in dull green; a large soft spot of warm yellow light in the middle.",
+   "transparent": false
+  },
+  {
+   "name": "drop-water",
+   "file": "assets/drop-water.png",
+   "size": [
+    1280,
+    400
+   ],
+   "prompt": "Painted backdrop of a stage, pale grey paper, very soft and low in contrast, rows of quiet blue waves; a large soft spot of warm yellow light in the middle.",
+   "ref": "drop-hill",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "drop-town",
+   "file": "assets/drop-town.png",
+   "size": [
+    1280,
+    400
+   ],
+   "prompt": "Painted backdrop of a stage, pale grey paper, very soft and low in contrast, a row of narrow old houses in brown chalk; a large soft spot of warm yellow light in the middle.",
+   "ref": "drop-hill",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "drop-sky",
+   "file": "assets/drop-sky.png",
+   "size": [
+    1280,
+    400
+   ],
+   "prompt": "Painted backdrop of a stage, pale grey paper, very soft and low in contrast, large white clouds and a few stars; a large soft spot of warm yellow light in the middle.",
+   "ref": "drop-hill",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "floor",
+   "file": "assets/floor.png",
+   "size": [
+    1280,
+    110
+   ],
+   "prompt": "The front of a wooden stage floor from the side: four long light brown boards, darker towards the bottom. Fills the picture."
+  },
+  {
+   "name": "behind",
+   "file": "assets/behind.png",
+   "size": [
+    1280,
+    270
+   ],
+   "prompt": "The dark space below and behind a stage: blue grey paper, a dark beam along the upper edge, thin ropes hanging down. Very calm. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "curtain",
+   "file": "assets/curtain.png",
+   "size": [
+    420,
+    480
+   ],
+   "prompt": "A heavy red stage curtain, closed, regular vertical folds, a yellow fringe along the lower edge. Fills the picture to all edges."
+  },
+  {
+   "name": "board",
+   "file": "assets/board.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Rough grey paper with a faint warm light in the middle and a few loose charcoal strokes. Calm background.",
+   "transparent": false
+  },
+  {
+   "name": "f-bridge",
+   "file": "assets/f-bridge.png",
+   "size": [
+    280,
+    230
+   ],
+   "prompt": "A cut-out stage flat, coloured chalk on dark slate board with a pale cardboard edge: a low blue footbridge with white railings, an open arch below. Stands on the lower edge of the picture. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-ladder",
+   "file": "assets/f-ladder.png",
+   "size": [
+    280,
+    230
+   ],
+   "prompt": "A cut-out stage flat, coloured chalk on dark slate board with a pale cardboard edge: a tall narrow board with a ladder, orange rungs. Stands on the lower edge of the picture. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-umbrella",
+   "file": "assets/f-umbrella.png",
+   "size": [
+    280,
+    230
+   ],
+   "prompt": "A cut-out stage flat, coloured chalk on dark slate board with a pale cardboard edge: a huge open violet umbrella that stands on its handle. Stands on the lower edge of the picture. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-bushes",
+   "file": "assets/f-bushes.png",
+   "size": [
+    280,
+    230
+   ],
+   "prompt": "A cut-out stage flat, coloured chalk on dark slate board with a pale cardboard edge: a round green bush. Stands on the lower edge of the picture. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-moon",
+   "file": "assets/f-moon.png",
+   "size": [
+    280,
+    230
+   ],
+   "prompt": "A cut-out stage flat, coloured chalk on dark slate board with a pale cardboard edge: a big round yellow moon on a stick. Stands on the lower edge of the picture. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-birds",
+   "file": "assets/f-birds.png",
+   "size": [
+    280,
+    230
+   ],
+   "prompt": "A cut-out stage flat, coloured chalk on dark slate board with a pale cardboard edge: three white birds with spread wings on three thin sticks. Stands on the lower edge of the picture. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-log",
+   "file": "assets/f-log.png",
+   "size": [
+    280,
+    230
+   ],
+   "prompt": "A cut-out stage flat, coloured chalk on dark slate board with a pale cardboard edge: a brown tree trunk that leans up to the right like a ramp, moss on it. Stands on the lower edge of the picture. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-lotus",
+   "file": "assets/f-lotus.png",
+   "size": [
+    280,
+    230
+   ],
+   "prompt": "A cut-out stage flat, coloured chalk on dark slate board with a pale cardboard edge: a big blue lotus leaf on a stalk like a roof, a small leaf with a pink flower beside it. Stands on the lower edge of the picture. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-eaves",
+   "file": "assets/f-eaves.png",
+   "size": [
+    280,
+    230
+   ],
+   "prompt": "A cut-out stage flat, coloured chalk on dark slate board with a pale cardboard edge: a house front with a broad orange roof and two lit windows. Stands on the lower edge of the picture. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-campfire",
+   "file": "assets/f-campfire.png",
+   "size": [
+    280,
+    230
+   ],
+   "prompt": "A cut-out stage flat, coloured chalk on dark slate board with a pale cardboard edge: a campfire, orange and yellow flames on two logs. Stands on the lower edge of the picture. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-ferry",
+   "file": "assets/f-ferry.png",
+   "size": [
+    280,
+    230
+   ],
+   "prompt": "A cut-out stage flat, coloured chalk on dark slate board with a pale cardboard edge: a blue ferry boat with a small cabin and an orange roof. Stands on the lower edge of the picture. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-slope",
+   "file": "assets/f-slope.png",
+   "size": [
+    280,
+    230
+   ],
+   "prompt": "A cut-out stage flat, coloured chalk on dark slate board with a pale cardboard edge: a steep green hill with a white path up to the top. Stands on the lower edge of the picture. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-mist",
+   "file": "assets/f-mist.png",
+   "size": [
+    280,
+    230
+   ],
+   "prompt": "A cut-out stage flat, coloured chalk on dark slate board with a pale cardboard edge: three layers of violet and white mist. Stands on the lower edge of the picture. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-alley",
+   "file": "assets/f-alley.png",
+   "size": [
+    280,
+    230
+   ],
+   "prompt": "A cut-out stage flat, coloured chalk on dark slate board with a pale cardboard edge: two orange town houses with a narrow passage between, washing across it. Stands on the lower edge of the picture. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-lamps",
+   "file": "assets/f-lamps.png",
+   "size": [
+    280,
+    230
+   ],
+   "prompt": "A cut-out stage flat, coloured chalk on dark slate board with a pale cardboard edge: a flat blue boat that carries a frame with three round yellow lanterns. Stands on the lower edge of the picture. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-balloon",
+   "file": "assets/f-balloon.png",
+   "size": [
+    280,
+    230
+   ],
+   "prompt": "A cut-out stage flat, coloured chalk on dark slate board with a pale cardboard edge: a hot air balloon, red and violet stripes, with a basket. Stands on the lower edge of the picture. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-drums",
+   "file": "assets/f-drums.png",
+   "size": [
+    280,
+    230
+   ],
+   "prompt": "A cut-out stage flat, coloured chalk on dark slate board with a pale cardboard edge: a low red cart with two big drums. Stands on the lower edge of the picture. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-meteor",
+   "file": "assets/f-meteor.png",
+   "size": [
+    280,
+    230
+   ],
+   "prompt": "A cut-out stage flat, coloured chalk on dark slate board with a pale cardboard edge: a smiling yellow shooting star with a striped tail to the upper right. Stands on the lower edge of the picture. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-arch",
+   "file": "assets/f-arch.png",
+   "size": [
+    280,
+    230
+   ],
+   "prompt": "A cut-out stage flat, coloured chalk on dark slate board with a pale cardboard edge: a broad orange stone bridge with an open arch, two lamps on it. Stands on the lower edge of the picture. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-cave",
+   "file": "assets/f-cave.png",
+   "size": [
+    280,
+    230
+   ],
+   "prompt": "A cut-out stage flat, coloured chalk on dark slate board with a pale cardboard edge: a green rock with a large open cave entrance, open right through. Stands on the lower edge of the picture. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-gate",
+   "file": "assets/f-gate.png",
+   "size": [
+    280,
+    230
+   ],
+   "prompt": "A cut-out stage flat, coloured chalk on dark slate board with a pale cardboard edge: an orange city gate with two towers, open doorway, red shield. Stands on the lower edge of the picture. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-falls",
+   "file": "assets/f-falls.png",
+   "size": [
+    280,
+    230
+   ],
+   "prompt": "A cut-out stage flat, coloured chalk on dark slate board with a pale cardboard edge: a green rock with a broad blue waterfall, white foam. Stands on the lower edge of the picture. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-tower",
+   "file": "assets/f-tower.png",
+   "size": [
+    280,
+    230
+   ],
+   "prompt": "A cut-out stage flat, coloured chalk on dark slate board with a pale cardboard edge: a striped lighthouse with a yellow beam to the right. Stands on the lower edge of the picture. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-whale",
+   "file": "assets/f-whale.png",
+   "size": [
+    280,
+    230
+   ],
+   "prompt": "A cut-out stage flat, coloured chalk on dark slate board with a pale cardboard edge: a friendly blue whale that looks to the left, tail up, a small fountain. Stands on the lower edge of the picture. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "t-pit",
+   "file": "assets/t-pit.png",
+   "size": [
+    240,
+    64
+   ],
+   "prompt": "A wide hole broken into wooden boards, seen from slightly above, black inside, splintered edge. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "t-wall",
+   "file": "assets/t-wall.png",
+   "size": [
+    150,
+    214
+   ],
+   "prompt": "A tall grey brick wall in charcoal, iron points on top. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "t-rain",
+   "file": "assets/t-rain.png",
+   "size": [
+    290,
+    260
+   ],
+   "prompt": "A heavy dark cloud, long streaks of rain below it. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "t-chase",
+   "file": "assets/t-chase.png",
+   "size": [
+    190,
+    214
+   ],
+   "prompt": "A round little constable with a dark helmet, moustache and a lantern held up, runs to the left. Funny, not threatening. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "t-dark",
+   "file": "assets/t-dark.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "A big soft patch of darkness with ragged edge, two pairs of small white eyes in it. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "t-blank",
+   "file": "assets/t-blank.png",
+   "size": [
+    230,
+    170
+   ],
+   "prompt": "An empty speech bubble with only three dots in it. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "s-pit",
+   "file": "assets/s-pit.png",
+   "size": [
+    76,
+    66
+   ],
+   "prompt": "A sign in thick white chalk: a ground line that breaks off and goes on after a gap. Simple, readable at 20 pixels. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "d-pit",
+   "file": "assets/d-pit.png",
+   "size": [
+    76,
+    66
+   ],
+   "prompt": "The same sign in charcoal black. Only this one thing, transparent background, nothing else.",
+   "ref": "s-pit",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "s-wall",
+   "file": "assets/s-wall.png",
+   "size": [
+    76,
+    66
+   ],
+   "prompt": "A sign in thick white chalk: six bricks in two columns. Simple, readable at 20 pixels. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "d-wall",
+   "file": "assets/d-wall.png",
+   "size": [
+    76,
+    66
+   ],
+   "prompt": "The same sign in charcoal black. Only this one thing, transparent background, nothing else.",
+   "ref": "s-wall",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "s-rain",
+   "file": "assets/s-rain.png",
+   "size": [
+    76,
+    66
+   ],
+   "prompt": "A sign in thick white chalk: a cloud with three drops. Simple, readable at 20 pixels. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "d-rain",
+   "file": "assets/d-rain.png",
+   "size": [
+    76,
+    66
+   ],
+   "prompt": "The same sign in charcoal black. Only this one thing, transparent background, nothing else.",
+   "ref": "s-rain",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "s-chase",
+   "file": "assets/s-chase.png",
+   "size": [
+    76,
+    66
+   ],
+   "prompt": "A sign in thick white chalk: a running figure. Simple, readable at 20 pixels. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "d-chase",
+   "file": "assets/d-chase.png",
+   "size": [
+    76,
+    66
+   ],
+   "prompt": "The same sign in charcoal black. Only this one thing, transparent background, nothing else.",
+   "ref": "s-chase",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "s-dark",
+   "file": "assets/s-dark.png",
+   "size": [
+    76,
+    66
+   ],
+   "prompt": "A sign in thick white chalk: an eye that is crossed out. Simple, readable at 20 pixels. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "d-dark",
+   "file": "assets/d-dark.png",
+   "size": [
+    76,
+    66
+   ],
+   "prompt": "The same sign in charcoal black. Only this one thing, transparent background, nothing else.",
+   "ref": "s-dark",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "s-blank",
+   "file": "assets/s-blank.png",
+   "size": [
+    76,
+    66
+   ],
+   "prompt": "A sign in thick white chalk: a speech bubble with three dots. Simple, readable at 20 pixels. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "d-blank",
+   "file": "assets/d-blank.png",
+   "size": [
+    76,
+    66
+   ],
+   "prompt": "The same sign in charcoal black. Only this one thing, transparent background, nothing else.",
+   "ref": "s-blank",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "v-hill",
+   "file": "assets/v-hill.png",
+   "size": [
+    72,
+    60
+   ],
+   "prompt": "A small chalk symbol: two green hill tops. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "v-water",
+   "file": "assets/v-water.png",
+   "size": [
+    72,
+    60
+   ],
+   "prompt": "A small chalk symbol: three blue waves. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "v-town",
+   "file": "assets/v-town.png",
+   "size": [
+    72,
+    60
+   ],
+   "prompt": "A small chalk symbol: two orange houses. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "v-sky",
+   "file": "assets/v-sky.png",
+   "size": [
+    72,
+    60
+   ],
+   "prompt": "A small chalk symbol: a violet crescent moon with a star. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "star-0",
+   "file": "assets/star-0.png",
+   "size": [
+    236,
+    250
+   ],
+   "prompt": "Mr Rivers, the star: a tall thin man in a black tailcoat with a white shirt front, red bow tie, small moustache, black top hat with a red band. Charcoal figure, from the side, looks to the right. Runs: left foot far behind, right foot in front. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "star-1",
+   "file": "assets/star-1.png",
+   "size": [
+    236,
+    250
+   ],
+   "prompt": "Mr Rivers, the star: a tall thin man in a black tailcoat with a white shirt front, red bow tie, small moustache, black top hat with a red band. Charcoal figure, from the side, looks to the right. Runs: feet under the body, one lifted. Only this one thing, transparent background, nothing else.",
+   "ref": "star-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "star-2",
+   "file": "assets/star-2.png",
+   "size": [
+    236,
+    250
+   ],
+   "prompt": "Mr Rivers, the star: a tall thin man in a black tailcoat with a white shirt front, red bow tie, small moustache, black top hat with a red band. Charcoal figure, from the side, looks to the right. Runs: right foot far behind, left foot in front. Only this one thing, transparent background, nothing else.",
+   "ref": "star-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "star-3",
+   "file": "assets/star-3.png",
+   "size": [
+    236,
+    250
+   ],
+   "prompt": "Mr Rivers, the star: a tall thin man in a black tailcoat with a white shirt front, red bow tie, small moustache, black top hat with a red band. Charcoal figure, from the side, looks to the right. Runs: feet under the body, the other one lifted. Only this one thing, transparent background, nothing else.",
+   "ref": "star-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "star-climb",
+   "file": "assets/star-climb.png",
+   "size": [
+    236,
+    250
+   ],
+   "prompt": "Mr Rivers, the star: a tall thin man in a black tailcoat with a white shirt front, red bow tie, small moustache, black top hat with a red band. Charcoal figure, from the side, looks to the right. Climbs up, both hands reach high, one knee drawn up. Only this one thing, transparent background, nothing else.",
+   "ref": "star-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "star-oops",
+   "file": "assets/star-oops.png",
+   "size": [
+    236,
+    250
+   ],
+   "prompt": "Mr Rivers, the star: a tall thin man in a black tailcoat with a white shirt front, red bow tie, small moustache, black top hat with a red band. Charcoal figure, from the side, looks to the right. In the middle of a clumsy hop: eyes wide, arms out, hat off his head by a hand, tie crooked. Only this one thing, transparent background, nothing else.",
+   "ref": "star-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "star-bow",
+   "file": "assets/star-bow.png",
+   "size": [
+    236,
+    250
+   ],
+   "prompt": "Mr Rivers, the star: a tall thin man in a black tailcoat with a white shirt front, red bow tie, small moustache, black top hat with a red band. Charcoal figure, from the side, looks to the right. Bows very low, one arm behind, eyes shut. Only this one thing, transparent background, nothing else.",
+   "ref": "star-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "star-stand",
+   "file": "assets/star-stand.png",
+   "size": [
+    236,
+    250
+   ],
+   "prompt": "Mr Rivers, the star: a tall thin man in a black tailcoat with a white shirt front, red bow tie, small moustache, black top hat with a red band. Charcoal figure, from the side, looks to the right. Stands upright and pleased. Only this one thing, transparent background, nothing else.",
+   "ref": "star-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "star-point",
+   "file": "assets/star-point.png",
+   "size": [
+    236,
+    250
+   ],
+   "prompt": "Mr Rivers, the star: a tall thin man in a black tailcoat with a white shirt front, red bow tie, small moustache, black top hat with a red band. Charcoal figure, from the side, looks to the right. Stands, one arm points behind him. Only this one thing, transparent background, nothing else.",
+   "ref": "star-0",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "lamp-girl",
+   "file": "assets/lamp-girl.png",
+   "size": [
+    150,
+    180
+   ],
+   "prompt": "The girl who looks after the stage lights: brown hair, one plait, blue work shirt, small smile. From the front, down to the chest. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "boss",
+   "file": "assets/boss.png",
+   "size": [
+    150,
+    180
+   ],
+   "prompt": "The manager of a small theatre: old man, full grey beard, brown cap, dark red coat. From the front, down to the chest. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "me-0",
+   "file": "assets/me-0.png",
+   "size": [
+    150,
+    180
+   ],
+   "prompt": "A stage hand who has just stepped into the light: brown hair with a plait, green shirt, friendly, a little shy. From the front, down to the chest. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "me-1",
+   "file": "assets/me-1.png",
+   "size": [
+    150,
+    180
+   ],
+   "prompt": "A stage hand who has just stepped into the light: black hair, grey blue cap, plum shirt, friendly, a little shy. From the front, down to the chest. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "me-2",
+   "file": "assets/me-2.png",
+   "size": [
+    150,
+    180
+   ],
+   "prompt": "A stage hand who has just stepped into the light: sandy hair, blue shirt, friendly, a little shy. From the front, down to the chest. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "me-3",
+   "file": "assets/me-3.png",
+   "size": [
+    150,
+    180
+   ],
+   "prompt": "A stage hand who has just stepped into the light: grey beard, grey cap, orange brown shirt, friendly, a little shy. From the front, down to the chest. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "me-4",
+   "file": "assets/me-4.png",
+   "size": [
+    150,
+    180
+   ],
+   "prompt": "A stage hand who has just stepped into the light: auburn hair, grey shirt, friendly, a little shy. From the front, down to the chest. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "me-5",
+   "file": "assets/me-5.png",
+   "size": [
+    150,
+    180
+   ],
+   "prompt": "A stage hand who has just stepped into the light: blue grey hair, cap, red shirt, friendly, a little shy. From the front, down to the chest. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "tie",
+   "file": "assets/tie.png",
+   "size": [
+    60,
+    44
+   ],
+   "prompt": "A red bow tie. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "tie-off",
+   "file": "assets/tie-off.png",
+   "size": [
+    60,
+    44
+   ],
+   "prompt": "Only the thin white outline of that bow tie. Only this one thing, transparent background, nothing else.",
+   "ref": "tie",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "clap",
+   "file": "assets/clap.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "Two clapping hands, small yellow strokes around. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    50,
+    50
+   ],
+   "prompt": "A yellow coin with a ring in it. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "weight",
+   "file": "assets/weight.png",
+   "size": [
+    26,
+    30
+   ],
+   "prompt": "A small white iron weight with a knob. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "brush",
+   "file": "assets/brush.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A broad paint brush with red paint on it. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "brush-off",
+   "file": "assets/brush-off.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "Only the thin charcoal outline of that brush. Only this one thing, transparent background, nothing else.",
+   "ref": "brush",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    90,
+    150
+   ],
+   "prompt": "A raised hand with a blue sleeve and a white cuff, open, pushes something up. Comes from the lower edge. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/finger.png",
+   "size": [
+    70,
+    80
+   ],
+   "prompt": "A pointing hand, index finger up, dark edge, shows where to press. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "pulley",
+   "file": "assets/pulley.png",
+   "size": [
+    100,
+    90
+   ],
+   "prompt": "A wooden rope wheel with a yellow rope and a small counterweight. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "tea",
+   "file": "assets/tea.png",
+   "size": [
+    100,
+    90
+   ],
+   "prompt": "A white cup of black tea, steam. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "wing",
+   "file": "assets/wing.png",
+   "size": [
+    100,
+    90
+   ],
+   "prompt": "A pack of narrow white stage flats side by side, the last one yellow. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plank",
+   "file": "assets/plank.png",
+   "size": [
+    90,
+    16
+   ],
+   "prompt": "One short dark line of wood grain. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "nail",
+   "file": "assets/nail.png",
+   "size": [
+    14,
+    14
+   ],
+   "prompt": "A small dark nail head. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A white chalk angle that points left. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-next",
+   "file": "assets/i-next.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A white chalk angle that points right. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-pause",
+   "file": "assets/i-pause.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "Two white upright chalk strokes. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-swap",
+   "file": "assets/i-swap.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A white arrow down beside a yellow arrow up. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "full",
+   "file": "assets/full.png",
+   "size": [
+    70,
+    70
+   ],
+   "prompt": "A yellow star with a brown edge. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "done",
+   "file": "assets/done.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A green tick. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "dotted",
+   "file": "assets/dotted.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A thin empty charcoal circle. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "star-ico",
+   "file": "assets/star-ico.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A white chalk cloud with a yellow star. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "glow",
+   "file": "assets/glow.png",
+   "size": [
+    200,
+    60
+   ],
+   "prompt": "A flat soft oval of warm yellow light. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-main",
+   "file": "assets/plate-main.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "An empty wide button: warm yellow paper, slightly wavy edge, broken charcoal line inside the edge, small shadow. Stretches: corners 30 px. Only this one thing, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-quiet",
+   "file": "assets/plate-quiet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in blue grey with a white chalk line. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-gold",
+   "file": "assets/plate-gold.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in stronger yellow. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-round",
+   "file": "assets/plate-round.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same button in blue grey. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-card",
+   "file": "assets/plate-card.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same piece as dark slate with a white chalk line. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-frame",
+   "file": "assets/plate-frame.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same dark slate with a thick yellow chalk line: chosen. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-off",
+   "file": "assets/plate-off.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same slate, pale and dull: not yet open. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-sheet",
+   "file": "assets/plate-sheet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same piece in light grey paper. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-say",
+   "file": "assets/plate-say.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same piece in almost white paper. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-poster",
+   "file": "assets/plate-poster.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same piece in cream poster paper. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-tag",
+   "file": "assets/plate-tag.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A dark charcoal strip without a line. Only this one thing, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  }
+ ]
+}

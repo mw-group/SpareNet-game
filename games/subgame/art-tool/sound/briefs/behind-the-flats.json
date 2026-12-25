@@ -1,0 +1,150 @@
+{
+ "title": "Behind the Flats",
+ "game": "A little theatre where the star runs and never stops. The player stands behind the scenery and pushes painted flats on stage at the last moment, so that there is always a bridge over the gap or a roof in the rain. The audience believes all of it was rehearsed and claps louder the better the pictures follow each other.",
+ "player": "Hurried, hands full, delighted when a mess behind the scenes looks like art in front.",
+ "mood": "An old small theatre, wood, rope and dust, friendly people in the dark. Comic, warm, never loud.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 60,
+   "what": "The house before the show: people sit down, somebody hums. Cosy, expectant. Closes without a seam.",
+   "zh": "曲子"
+  },
+  {
+   "name": "show",
+   "seconds": 80,
+   "what": "A comic chase on a tiny stage that never gets breathless. Keeps going, leaves room for clapping and voices. Closes without a seam.",
+   "zh": "曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "light",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "A light painted board slides quickly up on small wooden wheels.",
+   "zh": "推轻布景"
+  },
+  {
+   "name": "heavy",
+   "seconds": 1.2,
+   "often": "often",
+   "what": "A heavy board is pushed: wheels rumble, rope pulls.",
+   "zh": "推重布景"
+  },
+  {
+   "name": "stand",
+   "seconds": 0.25,
+   "often": "very often",
+   "what": "The board drops into its groove and stands. Firm, satisfying.",
+   "zh": "布景到位"
+  },
+  {
+   "name": "clap",
+   "seconds": 0.4,
+   "often": "very often",
+   "what": "A few single hands clap.",
+   "count": 2,
+   "zh": "几下拍手"
+  },
+  {
+   "name": "house",
+   "seconds": 1.6,
+   "often": "often",
+   "what": "The whole small house claps, warm, rises and falls away.",
+   "zh": "全场掌声"
+  },
+  {
+   "name": "cheer",
+   "seconds": 1.6,
+   "often": "sometimes",
+   "what": "The house is on its feet, claps and calls, no words.",
+   "zh": "满场喝彩"
+  },
+  {
+   "name": "laugh",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "Kind laughter of a few people in the dark.",
+   "count": 2,
+   "zh": "善意的笑"
+  },
+  {
+   "name": "oops",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "A small clumsy stumble on boards, not painful.",
+   "zh": "硬演"
+  },
+  {
+   "name": "curtain",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "A heavy curtain runs along its rail.",
+   "zh": "拉幕"
+  },
+  {
+   "name": "swap",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A board is pulled back and slid away.",
+   "zh": "换一张"
+  },
+  {
+   "name": "card",
+   "seconds": 0.15,
+   "often": "often",
+   "what": "The next board leans into place.",
+   "zh": "补一张"
+  },
+  {
+   "name": "act",
+   "seconds": 1.0,
+   "often": "sometimes",
+   "what": "One soft stroke on the stage bell: a new act.",
+   "zh": "换幕"
+  },
+  {
+   "name": "won",
+   "seconds": 1.8,
+   "often": "sometimes",
+   "what": "The company breathes out: it went well.",
+   "zh": "演成了"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.4,
+   "often": "sometimes",
+   "what": "Not enough today. Mild, no blame.",
+   "zh": "没演成"
+  },
+  {
+   "name": "full",
+   "seconds": 1.2,
+   "often": "rarely",
+   "what": "Something bright and rare: the house is full.",
+   "zh": "满座"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "Fresh paint on a new board, coins on the table.",
+   "zh": "买布景"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "often",
+   "what": "A small wooden click.",
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "sometimes",
+   "what": "A dull soft knock: not now.",
+   "zh": "不行"
+  }
+ ]
+}
