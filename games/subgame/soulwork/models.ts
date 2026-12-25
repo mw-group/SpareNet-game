@@ -9,7 +9,7 @@ export const MODELS: Record<string, string> = {
   ...Object.fromEntries('arch arch-far lamp lamp-far pier pier-far road steps steps-far wall wall-far'.split(' ').map((n) => ['p-' + n, `parts/${n}.glb`])),
 };
 /** The pictures the painted parts share, one for each set (art/parts.mjs). */
-export const IMAGES: Record<string, string> = { gate: 'sheets/gate.jpg', lit: 'sheets/lit.png', halo: 'sheets/halo.png' };
+export const IMAGES: Record<string, string> = { gate: 'sheets/gate.jpg', lit: 'sheets/lit.png', halo: 'sheets/halo.png', stone: 'sheets/stone.jpg', earth: 'sheets/earth.jpg', rock: 'sheets/rock.jpg', planks: 'sheets/planks.jpg' };
 export const LATER = [...Object.keys(MODELS), ...Object.keys(IMAGES)];
 export interface Shape {
   model: string;
@@ -32,5 +32,9 @@ export const FIGURES: Record<string, Shape> = {
 };
 
 /** Painted parts of the land by area (dress.ts), and the picture they are painted on. An area without them stays blocks. */
-export const KITS: Record<string, Kit> = { gate: { road: 'p-road', steps: 'p-steps', wall: 'p-wall', pier: 'p-pier', mid: ['p-wall-mid-a', 'p-wall-mid-b'], top: 'p-wall-top', corner: 'p-corner', roads: ['stone', 'tiles'], walls: ['wall', 'cliff', 'earth'], other: { earth: { mid: ['p-earth'], top: 'p-earth-top' }, cliff: { mid: ['p-cliff'], top: 'p-cliff-top' } } } };
+export const KITS: Record<string, Kit> = { gate: { steps: 'p-steps', wall: 'p-wall', pier: 'p-pier', mid: ['p-wall-mid-a', 'p-wall-mid-b'], top: 'p-wall-top', corner: 'p-corner', roads: [], walls: ['wall', 'cliff', 'earth'], other: { earth: { mid: ['p-earth'], top: 'p-earth-top' }, cliff: { mid: ['p-cliff'], top: 'p-cliff-top' } } } };
 export const SHEETS: Record<string, string> = { gate: 'gate' };
+
+/** What floors and plain blocks are painted with, by their look: a picture that goes on without a seam, TILE metres wide. */
+export const GROUND: Record<string, string> = { stone: 'stone', tiles: 'stone', steps: 'stone', pan: 'stone', earth: 'earth', mud: 'earth', rock: 'rock', cliff: 'rock', wall: 'rock', low: 'rock', pillar: 'rock', planks: 'planks', wood: 'planks', crate: 'planks', roof: 'planks', counter: 'planks', rail: 'planks', door: 'planks' };
+export const TILE = 4;

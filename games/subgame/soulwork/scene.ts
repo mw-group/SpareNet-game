@@ -10,7 +10,7 @@ import { Swish } from './fight/swish';
 import { BOXES } from './foes/boxes';
 import { Figure } from './figure';
 import { dress } from './dress';
-import { FIGURES, KITS, MODELS, SHEETS } from './models';
+import { FIGURES, GROUND, KITS, MODELS, SHEETS, TILE } from './models';
 import { Puppet, type Cut } from './puppet';
 import type { Area, Body, Floor, Spot, Wall } from './types';
 import { DEG } from './types';
@@ -22,6 +22,8 @@ const WALLS: Record<string, string> = { wall: '#7d7972', low: '#8d8981', cliff: 
 /** The sky is the paper itself, and what is far away fades into it. */
 export const WARM = '#f0a040', SKY = { top: '#d8d3c8', horizon: '#e2ddd3', bottom: '#e2ddd3' }, FOG = { color: '#e2ddd3', near: 5, far: 190 };
 const CELL = 20;
+/** Painted blocks that are darker than their picture. */
+const SHADE: Record<string, string> = { roof: '#8a867f', crate: '#c9c4ba', low: '#d8d4cb', counter: '#b5afa4', rail: '#a09a90' };
 /** From here on a cell of the land shows its simple forms. */
 const PLAIN = 32;
 
@@ -82,13 +84,16 @@ export class Scene {
   build(): void { for (const a of this.world.areas) if (!this.built.has(a.id)) { this.built.add(a.id); this.raise(a); } }
 
   private raise(a: Area): void {
-    const s = this.stage, w = this.world, cells = new Map<string, Part[]>();
+    const s = this.stage, w = this.world, cells = new Map<string, Part[]>(), kit = KITS[a.id], low = kit ? dress(a, kit) : null;
     const lamps: Lamp[] = [...a.rests.map((r): Lamp => ({ at: [r.at[0], r.at[1] + 2, r.at[2]], color: WARM, radius: 9, power: 0.9 })), ...a.lamps.map((l): Lamp => ({ at: l.at, color: l.color ?? WARM, radius: l.radius, power: 0.75 }))];
-    const put = (x: number, z: number, p: Part): void => { const k = `${Math.floor(x / CELL)},${Math.floor(z / CELL)}`; let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(p); };
-    const kit = KITS[a.id], low = kit ? dress(a, kit) : null;
-    for (const f of a.floors) if (f.bears !== undefined) { const name = `f-${a.id}-${this.boards.length}`; s.model(name, [slab(f)]); this.boards.push({ it: s.add(name), floor: f }); }
-    for (const f of a.floors) if (f.bears === undefined) { const p = slab(low?.lower.has(f) ? { ...f, p: f.p.map(([x, z, y]): [number, number, number] => [x, z, y - low.lower.get(f)!]) } : f) as Part & { at: V }; put(p.at[0], p.at[2], p); }
-    for (const q of a.walls) if (!q.door && q.look !== 'unseen' && !low?.gone.has(q)) put((q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2, upright(q));
+    const put = (x: number, z: number, p: Part, look = ''): void => {
+      // Painted blocks lie in wider cells, one for each picture; dark ones keep a little of their own shade.
+      const pic = kit ? GROUND[look] ?? GROUND[look.split('-')[0]] ?? '' : '', wide = pic ? CELL * 2 : CELL, k = `${pic}:${Math.floor(x / wide)},${Math.floor(z / wide)}`; if (pic) p.color = SHADE[look] ?? '#ffffff';
+      let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(p);
+    };
+    for (const f of a.floors) if (f.bears !== undefined) { const name = `f-${a.id}-${this.boards.length}`; const pic = kit ? GROUND[f.look] : undefined; s.model(name, [pic ? { ...slab(f), color: '#ffffff' } : slab(f)], pic ? { image: pic, tile: TILE } : {}); this.boards.push({ it: s.add(name), floor: f }); }
+    for (const f of a.floors) if (f.bears === undefined) { const p = slab(low?.lower.has(f) ? { ...f, p: f.p.map(([x, z, y]): [number, number, number] => [x, z, y - low.lower.get(f)!]) } : f) as Part & { at: V }; put(p.at[0], p.at[2], p, f.look); }
+    for (const q of a.walls) if (!q.door && q.look !== 'unseen' && !low?.gone.has(q)) put((q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2, upright(q), q.look);
     for (const l of a.links) if (l.kind === 'ladder') {
       const high = l.high[1] - l.low[1], c = Math.cos(l.yaw / DEG), n = Math.sin(l.yaw / DEG), at = (u: number, y: number): V => [l.low[0] + c * u + n * 0.34, l.low[1] + y, l.low[2] - n * u + c * 0.34];
       for (const u of [-0.28, 0.28]) put(l.low[0], l.low[2], { kind: 'box', size: [0.07, high + 0.9, 0.07], at: at(u, (high + 0.9) / 2), turn: [0, l.yaw, 0], color: '#5a5148' });
@@ -103,7 +108,7 @@ export class Scene {
         s.model(name, parts, look); s.model(name + '-far', plain, look); this.swaps.push({ x: cx, z: cz, near: s.add(name), far: s.add(name + '-far', { visible: false }) });
       }
     }
-    for (const [k, parts] of cells) { const name = `a-${a.id}-${k}`; s.model(name, parts, { cut: 3, lamps }); s.add(name); }
+    for (const [k, parts] of cells) { const name = `a-${a.id}-${k}`; const pic = k.split(':')[0]; s.model(name, parts, { cut: 3, lamps, ...(pic ? { image: pic, tile: TILE } : {}) }); s.add(name); }
     if (kit) for (const r of a.rests) {
       // The painted scale lamp: its glass hangs at one end of the beam (files come in with left and right changed over). What it throws on the ground is a soft warm picture.
       s.model('scale-lamp', [{ kind: 'glb', name: 'p-lamp', bright: true }], { image: SHEETS[a.id], fit: 'file' }); s.card('lit', { image: 'lit', height: 7, width: 7, origin: 'middle', paint: 'glow' });
