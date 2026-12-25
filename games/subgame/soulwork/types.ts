@@ -10,7 +10,7 @@ export interface Spot { x: number; y: number; z: number }
 
 /** A convex, flat slab: its corners in order, each [x, z, y]. Slanted is allowed, bent is not (use two). `thick` is measured downwards. */
 export interface Floor { p: [number, number, number][]; look: string; thick?: number;
-  /** A bridge or board: gives way under more weight than this. */
+  /** A bridge or board: gives way under a hero more laden than this (0 to 3). */
   bears?: number }
 /** An upright slab from a to b, t thick, between the heights y0 and y1. With `door` it is gone once that door is open. */
 export interface Wall { a: [number, number]; b: [number, number]; y0: number; y1: number; t: number; look: string; door?: string }
@@ -31,7 +31,7 @@ export interface PersonPlace extends Placed { who: string; /** Stands here only 
 export interface Door { id: string; at: [number, number, number]; yaw: number; wide: number; side?: [number, number, number]; key?: string }
 /** A ladder or a lift between two places. `first`: the end at which it must be set going once ('low' or 'high'); without it, it works at once. */
 export interface Link { id: string; kind: 'ladder' | 'lift'; low: [number, number, number]; high: [number, number, number]; yaw: number; first?: 'low' | 'high';
-  /** A lift that goes down only under this much weight. */
+  /** A lift that goes down only under a hero at least this laden (0 to 3), or with a heap left on it that is. */
   needs?: number }
 /** Where a boss waits: the ground it keeps to, and the mist that closes behind the hero. */
 export interface Room { id: string; boss: string; p: [number, number][]; y0: number; y1: number; mist: { a: [number, number]; b: [number, number]; y0: number; y1: number }[] }
@@ -95,8 +95,8 @@ export interface Body {
   hp: number; hpMax: number;
   /** Balance left before it staggers. */
   poise: number; poiseMax: number;
-  /** 'light', 'mid' or 'heavy': how it rolls and falls. */
-  load: 'light' | 'mid' | 'heavy';
+  /** How laden it is, by the four marks of the beam (docs/NUMBERS.md): 0 lightest to 3. Rolls, falls, lifts and bridges go by it. */
+  load: 0 | 1 | 2 | 3;
   running: boolean; guard: boolean;
   /** Whom it keeps in view. */
   target: Body | null;
