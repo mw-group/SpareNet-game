@@ -1,6 +1,8 @@
-// The twelve jobs of the flying club, and the rules of a trip: rings, landings, parcels, stars. No pictures here.
+// What a job of the flying club is, and the rules of a trip: rings, landings, parcels, stars. No pictures here.
+// The twelve jobs themselves are kept by the platform: content/jobs.ts.
 
 import { Plane, type End, type Hands, type PlaneId, type V3, type Wind } from './flight';
+import type { Words } from './words';
 import { field, ground, type FieldId } from './world';
 
 export type Sky = 'noon' | 'morning' | 'evening' | 'dusk' | 'night' | 'rain' | 'storm';
@@ -18,39 +20,15 @@ export type Step =
   | { kind: 'weather'; to: Weather; seconds: number };
 export interface MissionDef {
   id: string; plane: PlaneId; weather: Weather;
+  /** What the job is about. */
+  note?: Words;
   start: { field: FieldId; end?: 0 | 1 } | { at: V3; heading: number; speed: number };
   steps: Step[];
   /** Seconds for the star of the quick. */
   par: number;
 }
-const wind = (from: number, speed: number, rough: number): Wind => ({ from, speed, rough });
-
-export const MISSIONS: MissionDef[] = [
-  { id: 'first', plane: 'clover', weather: { sky: 'noon', wind: wind(90, 1, 0) }, start: { field: 'anchor' }, par: 100,
-    steps: [{ kind: 'rise', above: 30, tip: 'takeoff' }, { kind: 'rings', r: 50, at: [[1000, 90, 0], [1650, 130, 180], [2050, 160, 700], [1900, 160, 1350]], tip: 'rings' }] },
-  { id: 'light', plane: 'clover', weather: { sky: 'morning', wind: wind(60, 2, 0.1) }, start: { field: 'anchor' }, par: 200,
-    steps: [{ kind: 'rise', above: 30, tip: 'takeoff2' }, { kind: 'rings', r: 45, at: [[950, 90, 60], [1430, 95, -260], [1080, 95, -640], [640, 95, -380]], tip: 'round' }, { kind: 'land', field: 'anchor', tip: 'home' }] },
-  { id: 'soft', plane: 'clover', weather: { sky: 'noon', wind: wind(90, 2, 0) }, start: { at: [-2100, 150, 0], heading: 90, speed: 34 }, par: 85,
-    steps: [{ kind: 'land', field: 'anchor', tip: 'approach' }] },
-  { id: 'mail', plane: 'clover', weather: { sky: 'morning', wind: wind(40, 3, 0.15) }, start: { field: 'anchor' }, par: 165,
-    steps: [{ kind: 'rise', above: 30, tip: 'mail' }, { kind: 'land', field: 'sands', tip: 'sands' }] },
-  { id: 'meadow', plane: 'clover', weather: { sky: 'noon', wind: wind(300, 3, 0.2) }, start: { at: [-1500, 380, 1300], heading: 335, speed: 42 }, par: 185,
-    steps: [{ kind: 'drop', x: -2380, z: 3300, r: 70, tip: 'drop' }, { kind: 'land', field: 'meadow', tip: 'plateau' }] },
-  { id: 'needles', plane: 'pepper', weather: { sky: 'evening', wind: wind(200, 2, 0.1) }, start: { at: [1560, 130, -1500], heading: 195, speed: 58 }, par: 110,
-    steps: [{ kind: 'rings', r: 34, at: [[1330, 90, -2650], [1200, 80, -3170], [1220, 80, -3610], [1420, 100, -4150], [1900, 110, -4250], [2060, 95, -3820], [1900, 80, -3500], [1740, 85, -3120], [1640, 110, -2650]], tip: 'needles' }] },
-  { id: 'combs', plane: 'clover', weather: { sky: 'noon', wind: wind(20, 3, 0.25) }, start: { at: [420, 190, 1700], heading: 20, speed: 40 }, par: 105,
-    steps: [{ kind: 'land', field: 'combs', tip: 'valley' }] },
-  { id: 'cargo', plane: 'walnut', weather: { sky: 'evening', wind: wind(350, 4, 0.2) }, start: { field: 'cinder' }, par: 220,
-    steps: [{ kind: 'rise', above: 30, tip: 'cargo' }, { kind: 'land', field: 'meadow', tip: 'high' }] },
-  { id: 'quiet', plane: 'clover', weather: { sky: 'noon', wind: wind(120, 3, 0.1) }, start: { at: [-2400, 470, -1300], heading: 60, speed: 42 }, par: 190,
-    steps: [{ kind: 'quit' }, { kind: 'land', field: 'anchor', tip: 'quiet' }] },
-  { id: 'rain', plane: 'clover', weather: { sky: 'rain', wind: wind(10, 7, 0.6) }, start: { at: [-2600, 220, -500], heading: 80, speed: 42 }, par: 100,
-    steps: [{ kind: 'land', field: 'anchor', tip: 'cross' }] },
-  { id: 'night', plane: 'walnut', weather: { sky: 'night', wind: wind(70, 3, 0.15) }, start: { at: [2300, 300, 2600], heading: 60, speed: 55 }, par: 120,
-    steps: [{ kind: 'land', field: 'lantern', tip: 'lights' }] },
-  { id: 'storm', plane: 'pepper', weather: { sky: 'dusk', wind: wind(230, 5, 0.3) }, start: { field: 'anchor', end: 1 }, par: 330,
-    steps: [{ kind: 'rise', above: 30, tip: 'medicine' }, { kind: 'land', field: 'cinder', tip: 'cinder' }, { kind: 'weather', to: { sky: 'storm', wind: wind(260, 8, 0.8) }, seconds: 12 }, { kind: 'rise', above: 30, tip: 'back' }, { kind: 'land', field: 'anchor', tip: 'before' }] },
-];
+/** What is known of every job from the start. */
+export interface JobInfo { id: string; name: Words; plane: PlaneId; sky: Sky; par: number }
 
 export interface Parcel { p: V3; v: V3; open: number; /** Where it came down, and how far from the middle of the circle. */ down: boolean; miss: number }
 export type News =

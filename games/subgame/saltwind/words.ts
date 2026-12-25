@@ -90,21 +90,6 @@ export const SKY: Record<Sky, Words> = {
   noon: w('晴れ', 'Fair', '晴天'), morning: w('朝', 'Morning', '清晨'), evening: w('夕方', 'Evening', '傍晚'), dusk: w('日暮れ', 'Dusk', '黄昏'), night: w('夜', 'Night', '夜晚'), rain: w('雨', 'Rain', '下雨'), storm: w('あらし', 'Storm', '暴风雨'),
 };
 
-export const JOBS: Record<string, { name: Words; note: Words }> = {
-  first: { name: w('はじめての空', 'First sky', '第一次上天'), note: w('離陸して、四つの輪をくぐる。着陸はまだいい。', 'Take off and fly through four rings. Landing comes later.', '起飞，穿过四个圆环。先不用降落。') },
-  light: { name: w('灯台ひとまわり', 'Round the light', '绕灯塔一圈'), note: w('灯台をまわって、いかり島へもどって着陸。', 'Round the lighthouse and land at home again.', '绕过灯塔，再回锚岛降落。') },
-  soft: { name: w('やさしく着陸', 'Soft landing', '轻轻落地'), note: w('滑走路は目の前。ゆっくり、まっすぐ、やさしく。', 'The runway lies ahead. Slow, straight and gentle.', '跑道就在前面。慢一点、直一点、轻一点。') },
-  mail: { name: w('島への手紙', 'Island mail', '送信到海岛'), note: w('郵便袋をのせて、すなはま島へ。', 'Take the mail bag to Long Sands.', '带上邮包，飞到长滩岛。') },
-  meadow: { name: w('空からの贈りもの', 'From above', '从天而降'), note: w('牧場に荷物を落とし、高原におりる。', 'Let a parcel fall at the farm, then land on the plateau.', '把包裹投到牧场，再降落在高原上。') },
-  needles: { name: w('針の岩', 'The needles', '针岩'), note: w('高い岩のあいだの輪を、はやい機で。', 'Rings between tall rocks, with the quick one.', '开快飞机，穿过高高岩石之间的圆环。') },
-  combs: { name: w('くしの谷', 'The combs', '梳子谷'), note: w('二つの尾根のあいだの、短い草の滑走路へ。', 'A short grass strip between two ridges.', '降落在两道山脊之间的短草地跑道。') },
-  cargo: { name: w('重い荷物', 'Heavy load', '重货'), note: w('双発機で、海辺から高い牧場まで。', 'With the freighter from the shore up to the plateau.', '开双发货机，从海边一直飞上高原。') },
-  quiet: { name: w('しずかな空', 'Quiet air', '安静的天空'), note: w('エンジンが止まった。滑空して帰ろう。', 'The engine has stopped. Glide home.', '发动机停了，滑翔回家。') },
-  rain: { name: w('雨と横風', 'Crosswind', '雨和侧风'), note: w('横からの風の中で着陸する。', 'Land in the rain while the wind blows from the side.', '下着雨，在侧风里降落。') },
-  night: { name: w('夜の灯り', 'Night lights', '夜里的灯光'), note: w('滑走路の灯りだけをたよりに。', 'Only the lights of the runway show the way.', '只靠跑道的灯光降落。') },
-  storm: { name: w('嵐がくる前に', 'Before the storm', '赶在暴风雨前'), note: w('けむり山へ薬を届け、嵐の前に帰る。', 'Take medicine to Cinder Peak and be back before the storm.', '把药送到烟山，赶在暴风雨前回来。') },
-};
-
 /**
  * The words with the names of what the player has in the hands: {up} and {down} for climbing and diving, and the keys
  * for power, flaps and parcel. `flip`: pull back to climb.

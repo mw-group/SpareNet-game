@@ -25,12 +25,6 @@ const FIT: Record<PlaneId, { prop: string; props: V3[]; disc: number; eye: V3; b
 export const PLANE_FILES = { clover: 'clover.glb', walnut: 'walnut.glb', pepper: 'pepper.glb', prop2: 'prop2.glb', prop3: 'prop3.glb', prop4: 'prop4.glb', 'in-clover': 'in-clover.glb', 'in-walnut': 'in-walnut.glb', 'in-pepper': 'in-pepper.glb' };
 export const ISLE_FILES = Object.fromEntries(ISLES.flatMap((i) => [[`isle-${i.id}`, `isle-${i.id}.glb`], ...(FIELDS.some((f) => f.id === i.id) ? [[`lamps-${i.id}`, `lamps-${i.id}.glb`]] : [])]));
 
-/** Gold balloons of the free flight: near something worth seeing. */
-export const BALLOONS: V3[] = [
-  [1050, 85, -250], [-520, 190, 740], [640, 60, -560], [-900, 40, -300], [60, 160, 880], [3700, 45, 1080], [4300, 60, 600], [3300, 35, 1500], [-3220, 430, 3310], [-2330, 300, 3440], [-2040, 330, 2840], [-2600, 180, 2150],
-  [1400, 130, 3700], [1000, 470, 4450], [1840, 400, 4170], [5480, 100, 4120], [5900, 60, 4750], [-4980, 850, -700], [-3700, 90, -2300], [-5900, 160, -300], [1500, 60, -3480], [1230, 200, -3300], [1900, 90, 2100], [-1900, 130, -1300],
-];
-
 const at = (t: Thing, p: V3): void => { t.x = p[0] * S; t.y = p[1] * S; t.z = p[2] * S; };
 /** Turn a thing so that its own axes lie along these. */
 function lay(t: Thing, r: V3, u: V3, f: V3): void {
@@ -72,7 +66,7 @@ export class View {
   /** After a crash: the explosion, and where the viewer stands and looks while it burns. */
   private boom: Boom | null = null; private seat: { eye: V3; mark: V3; toEye: V3; toMark: V3 } | null = null;
 
-  constructor(private ctx: Ctx, readonly trip: Trip, private easy: boolean, taken: Set<number> | null = null) {
+  constructor(private ctx: Ctx, readonly trip: Trip, private easy: boolean, taken: Set<number> | null = null, private spots: V3[] = []) {
     this.sky = trip.weather.sky;
     const s = (this.stage = stage3d(ctx, { ...HOURS[this.sky].mood, light: { dir: [0.55, -0.62, 0.42], sun: 0.32, ambient: 0.76 } }));
     this.water();
@@ -90,7 +84,7 @@ export class View {
       this.props.push({ blades: s.add(fit.prop, { parent: hub }), disc: s.add('disc', { parent: hub, scale: fit.disc, z: 0.05 }) });
     }
     this.beam = s.add('beam', { visible: false }); this.parcel = s.add('parcel', { visible: false }); this.chute = s.add('chute', { parent: this.parcel });
-    if (taken) BALLOONS.forEach((b, n) => { const t = s.add('balloon', { x: b[0] * S, y: b[1] * S, z: b[2] * S, visible: !taken.has(n) }); this.balloons.push(t); });
+    if (taken) spots.forEach((b, n) => { const t = s.add('balloon', { x: b[0] * S, y: b[1] * S, z: b[2] * S, visible: !taken.has(n) }); this.balloons.push(t); });
     this.was = this.now = this.pose();
     this.lights();
   }
@@ -295,7 +289,7 @@ export class View {
     const c = t.parcels[t.parcels.length - 1];
     this.parcel.visible = Boolean(c);
     if (c) { at(this.parcel, [c.p[0], c.p[1] + 1, c.p[2]]); this.chute.visible = c.open > 0.25 && !c.down; const k = clamp((c.open - 0.25) / 0.5, 0.1, 1); this.chute.scale(k, 0.5 + k * 0.5, k); }
-    this.balloons.forEach((o, i) => { o.y = (BALLOONS[i][1] + Math.sin(t.seconds * 0.8 + i) * 1.5) * S; });
+    this.balloons.forEach((o, i) => { o.y = (this.spots[i][1] + Math.sin(t.seconds * 0.8 + i) * 1.5) * S; });
   }
 
   /** The way to land that the green rings show. */

@@ -1,6 +1,6 @@
 {
-  "sign": { "from": "mochiypop", "to": "fonts/sign.ttf" },
-  "sign-zh": { "from": "zcoolkuaile", "to": "fonts/sign-zh.ttf" },
-  "text": { "from": "lxgwwenkai", "to": "fonts/text.ttf" },
-  "title": { "from": "pottaone", "to": "fonts/title.ttf" }
+  "sign": { "from": "mochiypop", "to": "fonts/sign.ttf", "files": ["words.ts", "menu.ts", "main.ts", "panel.ts", "content/jobs.ts"] },
+  "sign-zh": { "from": "zcoolkuaile", "to": "fonts/sign-zh.ttf", "files": ["words.ts", "menu.ts", "main.ts", "panel.ts", "content/jobs.ts"] },
+  "text": { "from": "lxgwwenkai", "to": "fonts/text.ttf", "files": ["words.ts", "menu.ts", "main.ts", "panel.ts", "content/jobs.ts"] },
+  "title": { "from": "pottaone", "to": "fonts/title.ttf", "files": ["words.ts", "menu.ts", "main.ts", "panel.ts", "content/jobs.ts"] }
 }

@@ -6,7 +6,8 @@
 import { registerHooks } from 'node:module';
 
 registerHooks({ resolve: (name, context, next) => next(/^\.\/\w+$/.test(name) ? name + '.ts' : name, context) });
-const { MISSIONS, Trip } = await import('./missions.ts');
+const { Trip } = await import('./missions.ts');
+const { default: MISSIONS, limits } = await import('./content/jobs.ts');
 const { Pilot } = await import('./pilot.ts');
 
 const only = process.argv.slice(2).find((a) => !a.startsWith('-')), log = process.argv.includes('--log');
@@ -25,6 +26,9 @@ for (const m of MISSIONS) {
   }
   const r = t.result;
   if (!r) bad++;
+  // What the platform believes at most must leave room for a very good flight.
+  const most = limits[MISSIONS.indexOf(m)];
+  if (r && (r.score > most.score || r.seconds < most.seconds * 1.8)) { bad++; console.log('the limits are too tight', m.id); }
   console.log(m.id.padEnd(8), r ? `done in ${r.seconds.toFixed(0)} s of ${m.par}, ${r.stars} stars, sink ${r.sink?.toFixed(2) ?? '-'}, miss ${r.miss?.toFixed(0) ?? '-'}, score ${r.score}` : `NOT DONE: ${p.end ?? 'too long'} at ${p.p.map((v) => v.toFixed(0))} step ${t.at}.${t.ring}`, slow ? `stalled ${slow} steps` : '');
 }
 process.exit(bad ? 1 : 0);

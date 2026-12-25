@@ -3,7 +3,8 @@
 // world.ts     where the islands lie and how high the ground is
 // flight.ts    how the aeroplanes fly, in steps of 1/60 second, and the helping hand of the easy handling
 // bump.ts      what can be flown into; solids.ts, written by blender/isles.py, says where it stands
-// missions.ts  the twelve jobs and their rules; pilot.ts flies them by itself (check-missions.mjs)
+// missions.ts  the rules of a job; pilot.ts flies them by itself (check-missions.mjs)
+// content/     the twelve jobs and the balloons, kept by the platform and not in the game's files
 // view.ts      the picture of the world; panel.ts the instruments, chart, marker and radio; boom.ts a crash
 // menu.ts      title, jobs, free flight, help; look.ts colours and plates; words.ts every word in three languages
 // blender/     makes the islands and aeroplanes; make-world.mjs, make-pictures.py the rest; sound/make.py the sounds
@@ -14,12 +15,12 @@ import { skin } from '../../../engine/api/skin';
 import { BIT_FILES } from './boom';
 import { clamp, FREE, Helper, type Hands, type V3 } from './flight';
 import { COLORS, ENAMEL, HOURS, IMAGES } from './look';
-import { choice, Focus, free, help, jobs, open, saved, star, title, type Free, type Item } from './menu';
-import { MISSIONS, Trip, type News, type Weather } from './missions';
+import { choice, flyFree, flyJob, Focus, free, help, jobCount, jobInfo, jobs, saved, star, title, type Free, type Item, type Order } from './menu';
+import { Trip, type News, type Weather } from './missions';
 import { Chart, Dials, langOf, Marker, Radio, rect, shout, write, type Lang } from './panel';
 import { hear, MUSIC, SOUNDS } from './sounds';
-import { BALLOONS, ISLE_FILES, PLANE_FILES, View, type Look } from './view';
-import { CRASHES, ENDS, JOBS, TEXT, TIPS, TOUCH, keyed } from './words';
+import { ISLE_FILES, PLANE_FILES, View, type Look } from './view';
+import { CRASHES, ENDS, TEXT, TIPS, TOUCH, keyed } from './words';
 import { field, FIELDS, land } from './world';
 
 const STEP = 1 / 60;
@@ -74,7 +75,8 @@ class Hum {
 interface Flight {
   lang: Lang; trip: Trip; view: View; helper: Helper; hands: Hands; easy: boolean; flip: boolean;
   dials: Dials; chart: Chart; marker: Marker; radio: Radio; rain: Rain; hum: Hum; light: Fx;
-  job: string | null; free: Free | null; rest: number; look: Look;
+  /** Which job, counted from 0; null in the free sky. */
+  job: number | null; free: Free | null; balloons: V3[]; rest: number; look: Look;
   /** A window over the flight: paused, down, or done. */
   window: { focus: Focus; end(): void } | null; over: number;
   soft: { x: number; y: number }; warn: number; beep: number; lost: number; pull: number; gold: Set<number>;
@@ -82,7 +84,7 @@ interface Flight {
 let now: Flight | null = null;
 
 function begin(ctx: Ctx, data: unknown): Flight {
-  const d = (data ?? { job: 'first' }) as { job?: string; free?: Free }, me = saved(ctx), def = d.job ? MISSIONS.find((m) => m.id === d.job)! : null, f = d.free ?? null;
+  const d = data as Order, me = saved(ctx), def = d.job?.def ?? null, f = d.free ?? null, balloons = d.balloons ?? [];
   const gold = new Set(me.gold);
   let trip: Trip;
   if (def) trip = new Trip(def, def.plane, def.weather);
@@ -93,12 +95,12 @@ function begin(ctx: Ctx, data: unknown): Flight {
     const heading = hill(p.heading) <= hill(p.heading + 180) ? p.heading : (p.heading + 180) % 360, a = (heading * Math.PI) / 180, w: Weather = { sky: f!.sky, wind: { from: heading, speed, rough } };
     trip = new Trip(null, f!.plane, w, f!.air ? { at: [p.x - Math.sin(a) * 1500, Math.max(p.y + 200, hill(heading) + 100), p.z - Math.cos(a) * 1500] as V3, heading, speed: 45 } : { field: f!.place });
   }
-  const view = new View(ctx, trip, me.easy, def ? null : gold), lang = langOf(ctx);
+  const view = new View(ctx, trip, me.easy, def ? null : gold, balloons), lang = langOf(ctx);
   view.lean = me.easy ? 0 : 0.35;
   const look = ctx.save.get<Look>('salt.look', 'chase');
   return {
     lang, trip, view, helper: new Helper(), hands: { ...FREE, throttle: trip.plane.onGround ? 0 : 0.6 }, easy: me.easy, flip: me.flip, dials: new Dials(ctx, trip), chart: new Chart(ctx, trip), marker: new Marker(ctx), radio: new Radio(ctx, lang), rain: new Rain(ctx), hum: new Hum(ctx), light: fx(ctx, { layer: 50 }),
-    job: def?.id ?? null, free: f, rest: 0, look, window: null, over: 0, soft: { x: 0, y: 0 }, warn: 0, beep: 0, lost: 0, pull: 1.5, gold,
+    job: d.job?.n ?? null, free: f, balloons, rest: 0, look, window: null, over: 0, soft: { x: 0, y: 0 }, warn: 0, beep: 0, lost: 0, pull: 1.5, gold,
   };
 }
 
@@ -174,8 +176,8 @@ function sheet(ctx: Ctx, f: Flight, height: number, fill: (add: (a: Actor) => Ac
 }
 let sheetPut: (x: number, y: number, w: number, h: number, label: string, act: () => void, style?: string) => void = () => undefined;
 
-function anew(ctx: Ctx, f: Flight): void { ctx.goto('play', f.job ? { job: f.job } : { free: f.free }); }
-const leave = (ctx: Ctx, f: Flight): void => ctx.goto(f.job ? 'jobs' : 'free', f.job ? { n: MISSIONS.findIndex((m) => m.id === f.job) } : undefined);
+function anew(ctx: Ctx, f: Flight): void { if (f.job !== null) flyJob(ctx, f.job); else flyFree(ctx, f.free!); }
+const leave = (ctx: Ctx, f: Flight): void => ctx.goto(f.job !== null ? 'jobs' : 'free', f.job !== null ? { n: f.job } : undefined);
 
 function pause(ctx: Ctx, f: Flight): void {
   if (f.window || f.over > 0) return;
@@ -202,7 +204,7 @@ function down(ctx: Ctx, f: Flight): void {
     add(write(ctx, 0, 74, ENDS[end][l], 24, { layer: 161, width: 450 }));
     sheetPut(0, 4, 320, 60, TEXT.retry[l], () => {
       close();
-      if (f.job) f.trip.again();
+      if (f.job !== null) f.trip.again();
       else {
         // Back on the nearest strip.
         const p = f.trip.plane, near = [...FIELDS].sort((a, b) => Math.hypot(a.x - p.p[0], a.z - p.p[2]) - Math.hypot(b.x - p.p[0], b.z - p.p[2]))[0];
@@ -219,23 +221,24 @@ function down(ctx: Ctx, f: Flight): void {
 /** After a crash the flight is over: from the beginning, or back to the list. */
 function over(ctx: Ctx, f: Flight): void {
   const l = f.lang, kind = f.trip.plane.struck!.kind;
+  if (f.job !== null) void ctx.content.result('jobs', f.job, { won: false });
   sheet(ctx, f, 270, (add) => {
     add(write(ctx, 0, 82, TEXT.over[l], 40, { color: COLORS.red, layer: 161, width: 460 }));
     add(write(ctx, 0, 34, CRASHES[kind][l], 20, { font: 'text', color: COLORS.pale, layer: 161, width: 450 }));
     sheetPut(0, -24, 320, 60, TEXT.again[l], () => anew(ctx, f), 'primary');
-    sheetPut(0, -90, 260, 48, (f.job ? TEXT.toJobs : TEXT.leave)[l], () => leave(ctx, f), 'small');
+    sheetPut(0, -90, 260, 48, (f.job !== null ? TEXT.toJobs : TEXT.leave)[l], () => leave(ctx, f), 'small');
   });
 }
 
-function finish(ctx: Ctx, f: Flight): void {
-  const l = f.lang, r = f.trip.result!, me = saved(ctx), id = f.job!, n = MISSIONS.findIndex((m) => m.id === id);
-  const stars = { ...me.stars, [id]: Math.max(me.stars[id] ?? 0, r.stars) }, best = { ...me.best, [id]: Math.max(me.best[id] ?? 0, r.score) };
-  ctx.save.set('salt.stars', stars); ctx.save.set('salt.best', best);
-  ctx.platform.rank.submit(Object.values(best).reduce((a, b) => a + b, 0));
+async function finish(ctx: Ctx, f: Flight): Promise<void> {
+  const l = f.lang, r = f.trip.result!, n = f.job!, { id, name } = jobInfo(ctx, n);
+  const verdict = await ctx.content.result('jobs', n, { won: true, score: r.score });
+  if (now !== f) return;
+  if (verdict.ok) { const { stars } = saved(ctx); ctx.save.set('salt.stars', { ...stars, [id]: Math.max(stars[id] ?? 0, r.stars) }); }
   ctx.platform.event('level_end', { level: n + 1, stars: r.stars });
-  const more = n + 1 < MISSIONS.length && open(stars, n + 1);
+  const more = n + 1 < jobCount(ctx) && ctx.content.open('jobs', n + 1);
   sheet(ctx, f, 420, (add) => {
-    add(write(ctx, 0, 166, JOBS[id].name[l], 28, { layer: 161 }));
+    add(write(ctx, 0, 166, name[l], 28, { layer: 161 }));
     const rows: [boolean, string, string][] = [
       [true, TEXT.doneStar[l], ''], [r.quick, TEXT.quickStar[l], `${Math.round(r.seconds)} / ${f.trip.def!.par}${TEXT.seconds[l]}`],
       [r.careful, TEXT.carefulStar[l], [r.sink !== null ? `${r.sink.toFixed(1)} m/s` : '', r.miss !== null ? `${Math.round(r.miss)} m` : ''].filter(Boolean).join(' · ')]];
@@ -247,7 +250,7 @@ function finish(ctx: Ctx, f: Flight): void {
       ctx.time.after(0.35 + i * 0.35, () => { if (!a.alive) return; hear(ctx, 'star', { volume: 0.5, rate: 1 + i * 0.12 }); f.light.burst(SPARKLE, -196 + ASIDE, y, { layer: 165, scale: 0.6 }); void a.tween({ scaleX: size, scaleY: size }, 0.3, 'back'); });
     });
     add(write(ctx, 0, -44, `${r.score}${TEXT.points[l]}`, 30, { color: COLORS.red, layer: 161 }));
-    if (more) sheetPut(0, -104, 320, 60, TEXT.next[l], () => ctx.goto('play', { job: MISSIONS[n + 1].id }), 'primary');
+    if (more) sheetPut(0, -104, 320, 60, TEXT.next[l], () => flyJob(ctx, n + 1), 'primary');
     sheetPut(-104, more ? -166 : -120, 196, 46, TEXT.again[l], () => anew(ctx, f), 'small');
     sheetPut(104, more ? -166 : -120, 196, 46, TEXT.list[l], () => ctx.goto('jobs', { n: more ? n + 1 : n }), 'small');
   });
@@ -260,8 +263,8 @@ const play: SceneDef = {
     ctx.audio.music('sky', { volume: 0.45 });
     f.view.look = f.look;
     skin(ctx, ENAMEL).button({ x: -440, y: 236, width: 50, height: 44, label: 'II', style: 'dot', layer: 75, onTap: () => pause(ctx, f) });
-    if (!f.job) f.radio.say(TIPS.free[f.lang], 8);
-    ctx.platform.event('level_start', { level: f.job ? MISSIONS.findIndex((m) => m.id === f.job) + 1 : 0 });
+    if (f.job === null) f.radio.say(TIPS.free[f.lang], 8);
+    ctx.platform.event('level_start', { level: f.job === null ? 0 : f.job + 1 });
     f.dials.update(f.look, f.hands, 1);
   },
   update(ctx, dt) {
@@ -278,7 +281,7 @@ const play: SceneDef = {
       f.rest -= STEP;
       t.tick(control(f)); f.view.after();
       for (const e of t.news.splice(0)) tell(ctx, f, e);
-      if (!f.job) balloons(ctx, f);
+      if (f.job === null) balloons(ctx, f);
     }
     const part = f.rest / STEP;
     f.view.draw(part, dt);
@@ -294,20 +297,20 @@ const play: SceneDef = {
     f.warn -= dt; f.beep -= dt; f.lost -= dt;
     if ((p.stalled || (!f.easy && !p.onGround && p.air < p.type.stall * 1.08)) && !p.end && f.beep <= 0) { f.beep = 0.5; hear(ctx, 'stall', { volume: 0.4 }); if (p.stalled && f.warn <= 0) { f.warn = 3; shout(ctx, keyed(TEXT.stall, f.lang, f.flip, ctx.input.device), 100, '#ffb08a', 28); } }
     if (Math.max(Math.abs(p.p[0]) - 7800, Math.abs(p.p[2]) - 7000) > 0 && f.lost <= 0) { f.lost = 25; f.radio.say(TEXT.far[f.lang], 6, true); }
-    if (f.over > 0) { f.over -= dt; if (f.over <= 0) { if (t.result) finish(ctx, f); else if (gone) over(ctx, f); else if (p.end) down(ctx, f); } }
+    if (f.over > 0) { f.over -= dt; if (f.over <= 0) { if (t.result) void finish(ctx, f); else if (gone) over(ctx, f); else if (p.end) down(ctx, f); } }
   },
   leave() { now = null; },
 };
 
 function balloons(ctx: Ctx, f: Flight): void {
   const p = f.trip.plane.p;
-  BALLOONS.forEach((b, n) => {
+  f.balloons.forEach((b, n) => {
     if (f.gold.has(n) || Math.hypot(b[0] - p[0], b[1] - p[1], b[2] - p[2]) > 17) return;
     f.gold.add(n); f.view.take(n); ctx.save.set('salt.gold', [...f.gold]);
     hear(ctx, 'balloon', { volume: 0.6 });
     const at = f.view.spot(b) ?? { x: 0, y: 0 };
     f.light.burst([HALO, SPARKLE], at.x, at.y);
-    shout(ctx, `${TEXT.balloons[f.lang]}  ${f.gold.size} / ${BALLOONS.length}`, 110);
+    shout(ctx, `${TEXT.balloons[f.lang]}  ${f.gold.size} / ${f.balloons.length}`, 110);
   });
 }
 
