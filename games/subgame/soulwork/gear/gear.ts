@@ -108,6 +108,9 @@ export function build(d: Deeds): Build {
 
 // ───────── At the lamp and at the smith ─────────
 
+/** How far the foes hear him, against 1: sorts say how far they hear, this is multiplied with it. */
+export const loudness = (d: Deeds): number => (Object.values(d.worn).some((id) => T.clothes[id]?.trait === 'soft-step') ? T.traits['soft-step'] : 1);
+
 /** Points spent so far. */
 export const level = (d: Deeds): number => Object.values(d.stats).reduce((a, b) => a + b, 0);
 export const levelPrice = (d: Deeds, ahead = 0): number => T.level.first + T.level.more * (level(d) + ahead);

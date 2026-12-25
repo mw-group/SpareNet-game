@@ -135,7 +135,7 @@
 | `lid` | 盾：箱盖，能弹开 | `luggage-tag` | 挂件：别人的行李牌，再死一次，旧的那堆不丢，用一次就没 |
 | `door` | 盾：铅门，全挡，很重 | `lead-tongue` | 挂件：铅舌头，药喝完后吞 10 斤重量当药 |
 | `rivet` | 强化材料（工作名铆钉），第一片共 4 份 | `beam-star` | 挂件：秤星，留到第二片 |
-| `crumb` | 碎铅，扔出去引开敌人、砸断绳子 | | |
+| `crumb` | 碎铅，扔出去引开敌人、砸断绳子 | `old-shoes` | 腿：一双旧鞋，没有重量，不挡伤害，敌人听见你的距离减半 |
 
 五项能力：`bone` 骨（多挨一下）、`breath` 息（多出一刀）、`shoulder` 肩（扛得更多）、`arm` 臂（重武器更疼）、`hand` 手（轻武器、背后和处决更疼）。
 灰盒先用 `sword` `maul` `pole` `lid` `door` 和 `rags-body`。
@@ -151,3 +151,4 @@
 - 05 给 10：进游戏时 `learn(gear, blows)` 一次；菜单用 `raise` `improve` `undo` `buy` `wear`，都是给旧的 `Deeds` 还新的，不行就还 `null`；死掉和放下都用 `leave`，`lost` 是旧的那堆会丢多少。捡起或放下重量以后要重新 `build`，动作做到一半不换。
 - 05 给 10：`world.ts` 的 `pressing` 现在只要台子上有一堆就算“压住了”，放 1 斤也能开。请改成 `tierAt((这一堆 + 身上全部) ÷ 承重)`，都从 `gear/gear.ts` 取：`(wornWeight(d) + d.weight + 堆) / bears(d)`。
 - 05 给 01、02：`gear/check-play.mjs` 等 `fight/fight.ts` 一好就能跑，用真的规则、真的敌人、真的装备，三件武器、三种负担、四种水平各打一遍。我用到的名字：`heroBody` `foeBody` `heroStep` `foeStep` `land`，还想要一个 `rebuild(body, build)`：捡了重量、换了装备以后，把新的 `Build` 给主角，血和体力不变。
+- 05 给 02、10：旧鞋 `old-shoes` 穿上以后，敌人 `hears` 的距离要乘 `loudness(deeds)`（在 `gear/gear.ts`，平时是 1，穿鞋是 0.5）。10 把它放进 `Field`，02 在 `senses` 里乘。不急，灰盒以后也行。

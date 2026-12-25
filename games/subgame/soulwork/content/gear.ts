@@ -56,6 +56,7 @@ const tables: GearTables = {
   // `less`: share of a blow that stays outside. The trait sits on the body piece.
   clothes: {
     'rags-body': { slot: 'body', weight: 1, less: 0, trait: 'quick-breath' },
+    'old-shoes': { slot: 'legs', weight: 0, less: 0, trait: 'soft-step' },
     'coat-head': { slot: 'head', weight: 1, less: 0.02 }, 'coat-body': { slot: 'body', weight: 3, less: 0.06, trait: 'sure-drink' },
     'coat-arms': { slot: 'arms', weight: 1, less: 0.02 }, 'coat-legs': { slot: 'legs', weight: 1, less: 0.02 },
     'apron-head': { slot: 'head', weight: 2, less: 0.03 }, 'apron-body': { slot: 'body', weight: 5, less: 0.1, trait: 'no-hook' },
@@ -63,7 +64,7 @@ const tables: GearTables = {
     'plate-head': { slot: 'head', weight: 4, less: 0.05 }, 'plate-body': { slot: 'body', weight: 12, less: 0.16, trait: 'rooted' },
     'plate-arms': { slot: 'arms', weight: 3, less: 0.05 }, 'plate-legs': { slot: 'legs', weight: 5, less: 0.06 },
   },
-  traits: { 'quick-breath': 0.35, 'empty-pan': 0.05, 'lead-tongue': 10, rooted: 1 },
+  traits: { 'quick-breath': 0.35, 'empty-pan': 0.05, 'lead-tongue': 10, rooted: 1, 'soft-step': 0.5 },
   charms: { 'empty-pan': { weight: 0 }, 'luggage-tag': { weight: 0 }, 'lead-tongue': { weight: 0 }, 'beam-star': { weight: 0 } },
   shop: { lid: { price: 15, count: 1 }, 'coat-body': { price: 18, count: 1 }, 'coat-head': { price: 6, count: 1 }, 'coat-arms': { price: 6, count: 1 }, 'coat-legs': { price: 6, count: 1 }, rivet: { price: 40, count: 1 }, crumb: { price: 1, count: 99 } },
   /** What a common foe has in its hands: the chance each time, and the time at which it surely lets go. */
