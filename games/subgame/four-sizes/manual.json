@@ -1,0 +1,140 @@
+{
+  "en": {
+    "goal": "Find the twenty-four things uncle lost in his garden. Some lie where only somebody as small as a grain of rice can go.",
+    "steps": [
+      "Read what uncle wrote on the list.",
+      "Go to a dish of dew, look into it and choose one of your sizes.",
+      "Touch a way at the bottom of the screen and walk, climb, float or jump.",
+      "Drag away what covers the lost thing.",
+      "Three seeds make a warm flower: a warm place with dew of its own."
+    ],
+    "controls": [
+      {
+        "input": "Tap a sign, a thing, the dew",
+        "does": "Go there, use it"
+      },
+      {
+        "input": "Drag, or tap several times",
+        "does": "Lift, push, pull"
+      },
+      {
+        "input": "Tap on the way",
+        "does": "Jump; when climbing, left or right"
+      },
+      {
+        "input": "Arrow keys, Enter, Space",
+        "does": "Choose, press, jump"
+      },
+      {
+        "input": "1 to 4",
+        "does": "Change size beside the dew"
+      },
+      {
+        "input": "Q, M",
+        "does": "List, garden plan"
+      },
+      {
+        "input": "Gamepad",
+        "does": "Stick chooses, A presses and jumps, X list, B pause, Y plan"
+      }
+    ],
+    "tips": [
+      "The smaller you are, the softer you land and the sooner you are cold.",
+      "Water carries the two small sizes and lets the others through.",
+      "If you grow too cold, the cat carries you to the porch. You lose nothing you found.",
+      "Ways you know go quickly the next time."
+    ]
+  },
+  "ja": {
+    "goal": "おじさんが庭でなくした、二十四の物をさがします。米つぶの大きさでないと入れない所もあります。",
+    "steps": [
+      "リストの、おじさんの言葉を読みます。",
+      "露の皿をのぞいて、大きさをえらびます。",
+      "下の行き先にふれて、歩く、登る、浮かぶ、跳ぶ。",
+      "かぶさっている物を引っぱってどけます。",
+      "種が三つで、あたたかい花がひとつ。温かくて、露もあります。"
+    ],
+    "controls": [
+      {
+        "input": "行き先、物、露にふれる",
+        "does": "そこへ行く、使う"
+      },
+      {
+        "input": "なぞる、または何度かふれる",
+        "does": "持ちあげる、押す、引く"
+      },
+      {
+        "input": "道の途中でふれる",
+        "does": "ジャンプ。登るときは左右によける"
+      },
+      {
+        "input": "矢印キー、Enter、スペース",
+        "does": "えらぶ、決める、跳ぶ"
+      },
+      {
+        "input": "1〜4",
+        "does": "露のそばで大きさを変える"
+      },
+      {
+        "input": "Q、M",
+        "does": "リスト、庭の図"
+      },
+      {
+        "input": "ゲームパッド",
+        "does": "スティックでえらぶ、Aで決定とジャンプ、Xリスト、B休む、Y庭"
+      }
+    ],
+    "tips": [
+      "小さいほど、落ちても痛くなく、早く冷えます。",
+      "水は小さい二人をのせ、大きい二人は通してしまいます。",
+      "冷えきったら、猫が縁がわへ運びます。見つけた物はなくなりません。",
+      "一度歩いた道は、次から早く着きます。"
+    ]
+  },
+  "zh": {
+    "goal": "找齐舅公在园子里弄丢的二十四件东西。有几件，只有一粒米那么小才进得去。",
+    "steps": [
+      "看看单子上舅公写的话。",
+      "到露水盘边照一照，选一种大小。",
+      "点下面的路牌，走过去、爬上去、浮过去或者跳下去。",
+      "把盖在东西上面的拉开。",
+      "三粒种子种一丛暖花，又暖，又有露水。"
+    ],
+    "controls": [
+      {
+        "input": "点路牌、东西、露水",
+        "does": "走过去，用它"
+      },
+      {
+        "input": "拖，或者多点几下",
+        "does": "拎、推、拉"
+      },
+      {
+        "input": "路上点一下",
+        "does": "跳；爬的时候往左右躲"
+      },
+      {
+        "input": "方向键、回车、空格",
+        "does": "选、确定、跳"
+      },
+      {
+        "input": "1 到 4",
+        "does": "在露水边换大小"
+      },
+      {
+        "input": "Q、M",
+        "does": "单子、园子图"
+      },
+      {
+        "input": "手柄",
+        "does": "摇杆选，A 确定和跳，X 单子，B 歇一会儿，Y 园子图"
+      }
+    ],
+    "tips": [
+      "越小，摔得越轻，冷得也越快。",
+      "水托得住两种小的，大的会沉。",
+      "冷透了，猫会把你叼回门廊，找到的都还在。",
+      "走过的路，下回很快就到。"
+    ]
+  }
+}

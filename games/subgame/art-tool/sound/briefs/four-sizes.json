@@ -1,0 +1,187 @@
+{
+ "title": "Four Sizes of Me",
+ "zh": "四种大小",
+ "game": "Find twenty-four lost things in one small garden by changing between four sizes that all obey the same laws.",
+ "player": "Someone who likes to look closely, to try, and to be surprised by something true.",
+ "mood": "A sunny garden in the morning. The smaller you are, the lower and slower everything sounds: bees like airships, a cat like far thunder. Calm and curious, never frightening.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 60,
+   "what": "A bright quiet morning, something odd about the dew.",
+   "zh": "标题和信"
+  },
+  {
+   "name": "garden",
+   "seconds": 90,
+   "what": "Walking through a garden with time to look: curious, light, a lot of silence in it. It plays for two hours and must not tire.",
+   "zh": "园子里"
+  },
+  {
+   "name": "end",
+   "seconds": 90,
+   "what": "Sitting on the porch when everything has been found: content, warm, a little proud.",
+   "zh": "结尾"
+  }
+ ],
+ "loops": [
+  {
+   "name": "air",
+   "seconds": 12,
+   "what": "A garden in the morning: light wind, far birds, no single sound that stands out. It is also played much slower. Seamless.",
+   "zh": "园子里的空气"
+  },
+  {
+   "name": "bees",
+   "seconds": 12,
+   "what": "A few bees nearby, soft and even. It is also played much slower. Seamless.",
+   "zh": "蜜蜂"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "often",
+   "what": "A fingertip on folded paper.",
+   "count": 2,
+   "zh": "点"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "sometimes",
+   "what": "A short soft no.",
+   "count": 1,
+   "zh": "不行"
+  },
+  {
+   "name": "rub",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "A hand pulls something light over the ground.",
+   "count": 4,
+   "zh": "拉、爬"
+  },
+  {
+   "name": "put",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "Something is laid aside on wood.",
+   "count": 3,
+   "zh": "放开"
+  },
+  {
+   "name": "granted",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "Something long lost lies in the hand again: small, bright, one breath.",
+   "count": 3,
+   "zh": "找到了"
+  },
+  {
+   "name": "grow",
+   "seconds": 1.2,
+   "often": "sometimes",
+   "what": "A flower opens quickly, soft and warm.",
+   "count": 1,
+   "zh": "花开"
+  },
+  {
+   "name": "open",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "A latch or a lock gives way.",
+   "count": 3,
+   "zh": "打开"
+  },
+  {
+   "name": "drain",
+   "seconds": 2.0,
+   "often": "rarely",
+   "what": "A pipe gurgles and empties.",
+   "count": 1,
+   "zh": "放水"
+  },
+  {
+   "name": "drip",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "One drop falls into a dish.",
+   "count": 3,
+   "zh": "露水"
+  },
+  {
+   "name": "change",
+   "seconds": 1.2,
+   "often": "often",
+   "what": "The world grows large or small around you: one soft glide without a beat.",
+   "count": 2,
+   "zh": "换大小"
+  },
+  {
+   "name": "splash",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "A small splash.",
+   "count": 3,
+   "zh": "沾水"
+  },
+  {
+   "name": "hop",
+   "seconds": 0.2,
+   "often": "very often",
+   "what": "A light jump off the ground.",
+   "count": 4,
+   "zh": "跳"
+  },
+  {
+   "name": "whoosh",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "A gust carries somebody very light.",
+   "count": 2,
+   "zh": "乘风"
+  },
+  {
+   "name": "purr",
+   "seconds": 2.0,
+   "often": "rarely",
+   "what": "A cat purrs once, close and friendly.",
+   "count": 2,
+   "zh": "猫"
+  },
+  {
+   "name": "mud",
+   "seconds": 0.2,
+   "often": "very often",
+   "what": "A small shoe on earth.",
+   "count": 5,
+   "zh": "泥地上一步"
+  },
+  {
+   "name": "plank",
+   "seconds": 0.2,
+   "often": "very often",
+   "what": "A small shoe on wood.",
+   "count": 5,
+   "zh": "木头上一步"
+  },
+  {
+   "name": "stone",
+   "seconds": 0.2,
+   "often": "very often",
+   "what": "A small shoe on stone.",
+   "count": 5,
+   "zh": "石头上一步"
+  },
+  {
+   "name": "soft",
+   "seconds": 0.2,
+   "often": "very often",
+   "what": "A small shoe on a leaf.",
+   "count": 5,
+   "zh": "叶子上一步"
+  }
+ ]
+}
