@@ -7,7 +7,7 @@
 // Codex works and writes only in art-tool/build/codex-model/<name>/ (prompt.txt, run.log, make.py, out/).
 // Blender cannot start inside Codex's sandbox (it finds no graphics device and crashes), so Codex puts a request into jobs/ and
 // this program starts Blender, in a sandbox of its own: it writes only in the model's folder, has no network and cannot read keys.
-// The owner allowed that for the games in ALLOWED only (12-24 01:17 and 01:24, on decision cards); ask him before adding one.
+// The owner allowed that for the games in ALLOWED only (12-24 01:17 and 01:24, 12-26 05:19, on decision cards); ask him before adding one.
 // Afterwards faces.mjs and a look in the game decide; nothing is copied into a game from here.
 import { spawn } from 'node:child_process';
 import { copyFileSync, createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
@@ -20,7 +20,7 @@ const args = process.argv.slice(2), at = args.indexOf('--again');
 const again = at >= 0 ? args.splice(at, 2)[1] : undefined;
 if (!args.length) { console.error('Usage: node model.mjs <brief ...> [--again "..."]'); process.exit(2); }
 
-const ALLOWED = ['bramblepost', 'rooftop-encore', 'night-porter'];
+const ALLOWED = ['bramblepost', 'rooftop-encore', 'night-porter', 'soulwork'];
 const brief = (name) => ({ name, ...JSON.parse(readFileSync(join(here, 'models', name + '.json'), 'utf8')) });
 for (const a of args) if (!ALLOWED.includes(brief(a).game)) { console.error('Not allowed by the owner yet: ' + a); process.exit(2); }
 
