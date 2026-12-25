@@ -1,0 +1,3192 @@
+{
+ "style": "Japanese lacquer work: warm black lacquer ground #1b0f0b, flat shapes in red lacquer #a62b1f, brown, pine green and indigo, thin even gold outlines #d9ae5c, sprinkled gold powder, a few inlaid pieces of mother-of-pearl (only the moon, the stones and the thirteenth). Light is always soft gold. Quiet, warm, a little strange, never ugly. No blood. No writing, no letters or digits.",
+ "items": [
+  {
+   "name": "k0_r0",
+   "file": "assets/art/k0_r0.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k0_f\" (small boy, brown quilted coat, grey fur cap with ear flaps): walks to the right, left foot in front, lantern in the hand.",
+   "ref": "k0_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k0_r1",
+   "file": "assets/art/k0_r1.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k0_f\" (small boy, brown quilted coat, grey fur cap with ear flaps): walks to the right, right foot in front.",
+   "ref": "k0_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k0_f",
+   "file": "assets/art/k0_f.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "Child: small boy, brown quilted coat, grey fur cap with ear flaps. Large head, small body, stands, seen from the front, calm face, lantern beside the hand."
+  },
+  {
+   "name": "k0_hand",
+   "file": "assets/art/k0_hand.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k0_f\" (small boy, brown quilted coat, grey fur cap with ear flaps): from the front, one arm up, mouth open, calls \"here\".",
+   "ref": "k0_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k0_eat",
+   "file": "assets/art/k0_eat.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k0_f\" (small boy, brown quilted coat, grey fur cap with ear flaps): from the front, one cheek round, chews a sweet.",
+   "ref": "k0_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k0_pocket",
+   "file": "assets/art/k0_pocket.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k0_f\" (small boy, brown quilted coat, grey fur cap with ear flaps): from the front, one hand slips into the coat pocket, eyes to the side.",
+   "ref": "k0_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k0_cry",
+   "file": "assets/art/k0_cry.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k0_f\" (small boy, brown quilted coat, grey fur cap with ear flaps): from the front, eyes closed, two tears of silver.",
+   "ref": "k0_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k0_grin",
+   "file": "assets/art/k0_grin.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k0_f\" (small boy, brown quilted coat, grey fur cap with ear flaps): from the front, wide friendly smile with closed eyes.",
+   "ref": "k0_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k0_dark",
+   "file": "assets/art/k0_dark.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k0_f\" (small boy, brown quilted coat, grey fur cap with ear flaps): the same outline as a dark brown shape without any detail, only a fine edge: outside the light.",
+   "ref": "k0_f",
+   "refUse": "same"
+  },
+  {
+   "name": "p0",
+   "file": "assets/art/p0.png",
+   "size": [
+    154,
+    154
+   ],
+   "prompt": "Only the head of the child of \"k0_f\" in a round frame with a coloured rim.",
+   "ref": "k0_f",
+   "refUse": "part"
+  },
+  {
+   "name": "k1_r0",
+   "file": "assets/art/k1_r0.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k1_f\" (girl, red jacket, two braids): walks to the right, left foot in front, lantern in the hand.",
+   "ref": "k1_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k1_r1",
+   "file": "assets/art/k1_r1.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k1_f\" (girl, red jacket, two braids): walks to the right, right foot in front.",
+   "ref": "k1_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k1_f",
+   "file": "assets/art/k1_f.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "Child: girl, red jacket, two braids. Large head, small body, stands, seen from the front, calm face, lantern beside the hand.",
+   "ref": "k0_f",
+   "refUse": "cast"
+  },
+  {
+   "name": "k1_hand",
+   "file": "assets/art/k1_hand.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k1_f\" (girl, red jacket, two braids): from the front, one arm up, mouth open, calls \"here\".",
+   "ref": "k1_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k1_eat",
+   "file": "assets/art/k1_eat.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k1_f\" (girl, red jacket, two braids): from the front, one cheek round, chews a sweet.",
+   "ref": "k1_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k1_pocket",
+   "file": "assets/art/k1_pocket.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k1_f\" (girl, red jacket, two braids): from the front, one hand slips into the coat pocket, eyes to the side.",
+   "ref": "k1_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k1_cry",
+   "file": "assets/art/k1_cry.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k1_f\" (girl, red jacket, two braids): from the front, eyes closed, two tears of silver.",
+   "ref": "k1_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k1_grin",
+   "file": "assets/art/k1_grin.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k1_f\" (girl, red jacket, two braids): from the front, wide friendly smile with closed eyes.",
+   "ref": "k1_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k1_dark",
+   "file": "assets/art/k1_dark.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k1_f\" (girl, red jacket, two braids): the same outline as a dark brown shape without any detail, only a fine edge: outside the light.",
+   "ref": "k1_f",
+   "refUse": "same"
+  },
+  {
+   "name": "p1",
+   "file": "assets/art/p1.png",
+   "size": [
+    154,
+    154
+   ],
+   "prompt": "Only the head of the child of \"k1_f\" in a round frame with a coloured rim.",
+   "ref": "k1_f",
+   "refUse": "part"
+  },
+  {
+   "name": "k2_r0",
+   "file": "assets/art/k2_r0.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k2_f\" (big broad boy, pine green coat, red headband): walks to the right, left foot in front, lantern in the hand.",
+   "ref": "k2_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k2_r1",
+   "file": "assets/art/k2_r1.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k2_f\" (big broad boy, pine green coat, red headband): walks to the right, right foot in front.",
+   "ref": "k2_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k2_f",
+   "file": "assets/art/k2_f.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "Child: big broad boy, pine green coat, red headband. Large head, small body, stands, seen from the front, calm face, lantern beside the hand.",
+   "ref": "k0_f",
+   "refUse": "cast"
+  },
+  {
+   "name": "k2_hand",
+   "file": "assets/art/k2_hand.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k2_f\" (big broad boy, pine green coat, red headband): from the front, one arm up, mouth open, calls \"here\".",
+   "ref": "k2_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k2_eat",
+   "file": "assets/art/k2_eat.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k2_f\" (big broad boy, pine green coat, red headband): from the front, one cheek round, chews a sweet.",
+   "ref": "k2_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k2_pocket",
+   "file": "assets/art/k2_pocket.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k2_f\" (big broad boy, pine green coat, red headband): from the front, one hand slips into the coat pocket, eyes to the side.",
+   "ref": "k2_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k2_cry",
+   "file": "assets/art/k2_cry.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k2_f\" (big broad boy, pine green coat, red headband): from the front, eyes closed, two tears of silver.",
+   "ref": "k2_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k2_grin",
+   "file": "assets/art/k2_grin.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k2_f\" (big broad boy, pine green coat, red headband): from the front, wide friendly smile with closed eyes.",
+   "ref": "k2_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k2_dark",
+   "file": "assets/art/k2_dark.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k2_f\" (big broad boy, pine green coat, red headband): the same outline as a dark brown shape without any detail, only a fine edge: outside the light.",
+   "ref": "k2_f",
+   "refUse": "same"
+  },
+  {
+   "name": "p2",
+   "file": "assets/art/p2.png",
+   "size": [
+    154,
+    154
+   ],
+   "prompt": "Only the head of the child of \"k2_f\" in a round frame with a coloured rim.",
+   "ref": "k2_f",
+   "refUse": "part"
+  },
+  {
+   "name": "k3_r0",
+   "file": "assets/art/k3_r0.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k3_f\" (very small girl, ochre coat, hair in a top knot): walks to the right, left foot in front, lantern in the hand.",
+   "ref": "k3_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k3_r1",
+   "file": "assets/art/k3_r1.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k3_f\" (very small girl, ochre coat, hair in a top knot): walks to the right, right foot in front.",
+   "ref": "k3_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k3_f",
+   "file": "assets/art/k3_f.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "Child: very small girl, ochre coat, hair in a top knot. Large head, small body, stands, seen from the front, calm face, lantern beside the hand.",
+   "ref": "k0_f",
+   "refUse": "cast"
+  },
+  {
+   "name": "k3_hand",
+   "file": "assets/art/k3_hand.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k3_f\" (very small girl, ochre coat, hair in a top knot): from the front, one arm up, mouth open, calls \"here\".",
+   "ref": "k3_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k3_eat",
+   "file": "assets/art/k3_eat.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k3_f\" (very small girl, ochre coat, hair in a top knot): from the front, one cheek round, chews a sweet.",
+   "ref": "k3_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k3_pocket",
+   "file": "assets/art/k3_pocket.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k3_f\" (very small girl, ochre coat, hair in a top knot): from the front, one hand slips into the coat pocket, eyes to the side.",
+   "ref": "k3_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k3_cry",
+   "file": "assets/art/k3_cry.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k3_f\" (very small girl, ochre coat, hair in a top knot): from the front, eyes closed, two tears of silver.",
+   "ref": "k3_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k3_grin",
+   "file": "assets/art/k3_grin.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k3_f\" (very small girl, ochre coat, hair in a top knot): from the front, wide friendly smile with closed eyes.",
+   "ref": "k3_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k3_dark",
+   "file": "assets/art/k3_dark.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k3_f\" (very small girl, ochre coat, hair in a top knot): the same outline as a dark brown shape without any detail, only a fine edge: outside the light.",
+   "ref": "k3_f",
+   "refUse": "same"
+  },
+  {
+   "name": "p3",
+   "file": "assets/art/p3.png",
+   "size": [
+    154,
+    154
+   ],
+   "prompt": "Only the head of the child of \"k3_f\" in a round frame with a coloured rim.",
+   "ref": "k3_f",
+   "refUse": "part"
+  },
+  {
+   "name": "k4_r0",
+   "file": "assets/art/k4_r0.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k4_f\" (tall upright boy, indigo school coat, school cap): walks to the right, left foot in front, lantern in the hand.",
+   "ref": "k4_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k4_r1",
+   "file": "assets/art/k4_r1.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k4_f\" (tall upright boy, indigo school coat, school cap): walks to the right, right foot in front.",
+   "ref": "k4_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k4_f",
+   "file": "assets/art/k4_f.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "Child: tall upright boy, indigo school coat, school cap. Large head, small body, stands, seen from the front, calm face, lantern beside the hand.",
+   "ref": "k0_f",
+   "refUse": "cast"
+  },
+  {
+   "name": "k4_hand",
+   "file": "assets/art/k4_hand.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k4_f\" (tall upright boy, indigo school coat, school cap): from the front, one arm up, mouth open, calls \"here\".",
+   "ref": "k4_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k4_eat",
+   "file": "assets/art/k4_eat.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k4_f\" (tall upright boy, indigo school coat, school cap): from the front, one cheek round, chews a sweet.",
+   "ref": "k4_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k4_pocket",
+   "file": "assets/art/k4_pocket.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k4_f\" (tall upright boy, indigo school coat, school cap): from the front, one hand slips into the coat pocket, eyes to the side.",
+   "ref": "k4_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k4_cry",
+   "file": "assets/art/k4_cry.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k4_f\" (tall upright boy, indigo school coat, school cap): from the front, eyes closed, two tears of silver.",
+   "ref": "k4_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k4_grin",
+   "file": "assets/art/k4_grin.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k4_f\" (tall upright boy, indigo school coat, school cap): from the front, wide friendly smile with closed eyes.",
+   "ref": "k4_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k4_dark",
+   "file": "assets/art/k4_dark.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k4_f\" (tall upright boy, indigo school coat, school cap): the same outline as a dark brown shape without any detail, only a fine edge: outside the light.",
+   "ref": "k4_f",
+   "refUse": "same"
+  },
+  {
+   "name": "p4",
+   "file": "assets/art/p4.png",
+   "size": [
+    154,
+    154
+   ],
+   "prompt": "Only the head of the child of \"k4_f\" in a round frame with a coloured rim.",
+   "ref": "k4_f",
+   "refUse": "part"
+  },
+  {
+   "name": "k5_r0",
+   "file": "assets/art/k5_r0.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k5_f\" (twin of the boy in the school cap: same indigo coat, no cap, straight parting): walks to the right, left foot in front, lantern in the hand.",
+   "ref": "k5_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k5_r1",
+   "file": "assets/art/k5_r1.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k5_f\" (twin of the boy in the school cap: same indigo coat, no cap, straight parting): walks to the right, right foot in front.",
+   "ref": "k5_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k5_f",
+   "file": "assets/art/k5_f.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "Child: twin of the boy in the school cap: same indigo coat, no cap, straight parting. Large head, small body, stands, seen from the front, calm face, lantern beside the hand.",
+   "ref": "k4_f",
+   "refUse": "cast"
+  },
+  {
+   "name": "k5_hand",
+   "file": "assets/art/k5_hand.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k5_f\" (twin of the boy in the school cap: same indigo coat, no cap, straight parting): from the front, one arm up, mouth open, calls \"here\".",
+   "ref": "k5_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k5_eat",
+   "file": "assets/art/k5_eat.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k5_f\" (twin of the boy in the school cap: same indigo coat, no cap, straight parting): from the front, one cheek round, chews a sweet.",
+   "ref": "k5_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k5_pocket",
+   "file": "assets/art/k5_pocket.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k5_f\" (twin of the boy in the school cap: same indigo coat, no cap, straight parting): from the front, one hand slips into the coat pocket, eyes to the side.",
+   "ref": "k5_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k5_cry",
+   "file": "assets/art/k5_cry.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k5_f\" (twin of the boy in the school cap: same indigo coat, no cap, straight parting): from the front, eyes closed, two tears of silver.",
+   "ref": "k5_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k5_grin",
+   "file": "assets/art/k5_grin.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k5_f\" (twin of the boy in the school cap: same indigo coat, no cap, straight parting): from the front, wide friendly smile with closed eyes.",
+   "ref": "k5_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k5_dark",
+   "file": "assets/art/k5_dark.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k5_f\" (twin of the boy in the school cap: same indigo coat, no cap, straight parting): the same outline as a dark brown shape without any detail, only a fine edge: outside the light.",
+   "ref": "k5_f",
+   "refUse": "same"
+  },
+  {
+   "name": "p5",
+   "file": "assets/art/p5.png",
+   "size": [
+    154,
+    154
+   ],
+   "prompt": "Only the head of the child of \"k5_f\" in a round frame with a coloured rim.",
+   "ref": "k5_f",
+   "refUse": "part"
+  },
+  {
+   "name": "k6_r0",
+   "file": "assets/art/k6_r0.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k6_f\" (quiet boy, grey coat, a red scarf up to the nose): walks to the right, left foot in front, lantern in the hand.",
+   "ref": "k6_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k6_r1",
+   "file": "assets/art/k6_r1.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k6_f\" (quiet boy, grey coat, a red scarf up to the nose): walks to the right, right foot in front.",
+   "ref": "k6_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k6_f",
+   "file": "assets/art/k6_f.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "Child: quiet boy, grey coat, a red scarf up to the nose. Large head, small body, stands, seen from the front, calm face, lantern beside the hand.",
+   "ref": "k0_f",
+   "refUse": "cast"
+  },
+  {
+   "name": "k6_hand",
+   "file": "assets/art/k6_hand.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k6_f\" (quiet boy, grey coat, a red scarf up to the nose): from the front, one arm up, mouth open, calls \"here\".",
+   "ref": "k6_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k6_eat",
+   "file": "assets/art/k6_eat.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k6_f\" (quiet boy, grey coat, a red scarf up to the nose): from the front, one cheek round, chews a sweet.",
+   "ref": "k6_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k6_pocket",
+   "file": "assets/art/k6_pocket.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k6_f\" (quiet boy, grey coat, a red scarf up to the nose): from the front, one hand slips into the coat pocket, eyes to the side.",
+   "ref": "k6_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k6_cry",
+   "file": "assets/art/k6_cry.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k6_f\" (quiet boy, grey coat, a red scarf up to the nose): from the front, eyes closed, two tears of silver.",
+   "ref": "k6_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k6_grin",
+   "file": "assets/art/k6_grin.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k6_f\" (quiet boy, grey coat, a red scarf up to the nose): from the front, wide friendly smile with closed eyes.",
+   "ref": "k6_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k6_dark",
+   "file": "assets/art/k6_dark.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k6_f\" (quiet boy, grey coat, a red scarf up to the nose): the same outline as a dark brown shape without any detail, only a fine edge: outside the light.",
+   "ref": "k6_f",
+   "refUse": "same"
+  },
+  {
+   "name": "p6",
+   "file": "assets/art/p6.png",
+   "size": [
+    154,
+    154
+   ],
+   "prompt": "Only the head of the child of \"k6_f\" in a round frame with a coloured rim.",
+   "ref": "k6_f",
+   "refUse": "part"
+  },
+  {
+   "name": "k7_r0",
+   "file": "assets/art/k7_r0.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k7_f\" (small girl, dark brown coat, bob, bright red mittens): walks to the right, left foot in front, lantern in the hand.",
+   "ref": "k7_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k7_r1",
+   "file": "assets/art/k7_r1.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k7_f\" (small girl, dark brown coat, bob, bright red mittens): walks to the right, right foot in front.",
+   "ref": "k7_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k7_f",
+   "file": "assets/art/k7_f.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "Child: small girl, dark brown coat, bob, bright red mittens. Large head, small body, stands, seen from the front, calm face, lantern beside the hand.",
+   "ref": "k0_f",
+   "refUse": "cast"
+  },
+  {
+   "name": "k7_hand",
+   "file": "assets/art/k7_hand.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k7_f\" (small girl, dark brown coat, bob, bright red mittens): from the front, one arm up, mouth open, calls \"here\".",
+   "ref": "k7_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k7_eat",
+   "file": "assets/art/k7_eat.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k7_f\" (small girl, dark brown coat, bob, bright red mittens): from the front, one cheek round, chews a sweet.",
+   "ref": "k7_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k7_pocket",
+   "file": "assets/art/k7_pocket.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k7_f\" (small girl, dark brown coat, bob, bright red mittens): from the front, one hand slips into the coat pocket, eyes to the side.",
+   "ref": "k7_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k7_cry",
+   "file": "assets/art/k7_cry.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k7_f\" (small girl, dark brown coat, bob, bright red mittens): from the front, eyes closed, two tears of silver.",
+   "ref": "k7_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k7_grin",
+   "file": "assets/art/k7_grin.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k7_f\" (small girl, dark brown coat, bob, bright red mittens): from the front, wide friendly smile with closed eyes.",
+   "ref": "k7_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k7_dark",
+   "file": "assets/art/k7_dark.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k7_f\" (small girl, dark brown coat, bob, bright red mittens): the same outline as a dark brown shape without any detail, only a fine edge: outside the light.",
+   "ref": "k7_f",
+   "refUse": "same"
+  },
+  {
+   "name": "p7",
+   "file": "assets/art/p7.png",
+   "size": [
+    154,
+    154
+   ],
+   "prompt": "Only the head of the child of \"k7_f\" in a round frame with a coloured rim.",
+   "ref": "k7_f",
+   "refUse": "part"
+  },
+  {
+   "name": "k8_r0",
+   "file": "assets/art/k8_r0.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k8_f\" (girl, plum coat, one pony tail, a little case on the back): walks to the right, left foot in front, lantern in the hand.",
+   "ref": "k8_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k8_r1",
+   "file": "assets/art/k8_r1.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k8_f\" (girl, plum coat, one pony tail, a little case on the back): walks to the right, right foot in front.",
+   "ref": "k8_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k8_f",
+   "file": "assets/art/k8_f.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "Child: girl, plum coat, one pony tail, a little case on the back. Large head, small body, stands, seen from the front, calm face, lantern beside the hand.",
+   "ref": "k0_f",
+   "refUse": "cast"
+  },
+  {
+   "name": "k8_hand",
+   "file": "assets/art/k8_hand.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k8_f\" (girl, plum coat, one pony tail, a little case on the back): from the front, one arm up, mouth open, calls \"here\".",
+   "ref": "k8_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k8_eat",
+   "file": "assets/art/k8_eat.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k8_f\" (girl, plum coat, one pony tail, a little case on the back): from the front, one cheek round, chews a sweet.",
+   "ref": "k8_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k8_pocket",
+   "file": "assets/art/k8_pocket.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k8_f\" (girl, plum coat, one pony tail, a little case on the back): from the front, one hand slips into the coat pocket, eyes to the side.",
+   "ref": "k8_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k8_cry",
+   "file": "assets/art/k8_cry.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k8_f\" (girl, plum coat, one pony tail, a little case on the back): from the front, eyes closed, two tears of silver.",
+   "ref": "k8_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k8_grin",
+   "file": "assets/art/k8_grin.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k8_f\" (girl, plum coat, one pony tail, a little case on the back): from the front, wide friendly smile with closed eyes.",
+   "ref": "k8_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k8_dark",
+   "file": "assets/art/k8_dark.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k8_f\" (girl, plum coat, one pony tail, a little case on the back): the same outline as a dark brown shape without any detail, only a fine edge: outside the light.",
+   "ref": "k8_f",
+   "refUse": "same"
+  },
+  {
+   "name": "p8",
+   "file": "assets/art/p8.png",
+   "size": [
+    154,
+    154
+   ],
+   "prompt": "Only the head of the child of \"k8_f\" in a round frame with a coloured rim.",
+   "ref": "k8_f",
+   "refUse": "part"
+  },
+  {
+   "name": "k9_r0",
+   "file": "assets/art/k9_r0.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k9_f\" (round boy, orange brown coat, very short hair): walks to the right, left foot in front, lantern in the hand.",
+   "ref": "k9_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k9_r1",
+   "file": "assets/art/k9_r1.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k9_f\" (round boy, orange brown coat, very short hair): walks to the right, right foot in front.",
+   "ref": "k9_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k9_f",
+   "file": "assets/art/k9_f.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "Child: round boy, orange brown coat, very short hair. Large head, small body, stands, seen from the front, calm face, lantern beside the hand.",
+   "ref": "k0_f",
+   "refUse": "cast"
+  },
+  {
+   "name": "k9_hand",
+   "file": "assets/art/k9_hand.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k9_f\" (round boy, orange brown coat, very short hair): from the front, one arm up, mouth open, calls \"here\".",
+   "ref": "k9_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k9_eat",
+   "file": "assets/art/k9_eat.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k9_f\" (round boy, orange brown coat, very short hair): from the front, one cheek round, chews a sweet.",
+   "ref": "k9_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k9_pocket",
+   "file": "assets/art/k9_pocket.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k9_f\" (round boy, orange brown coat, very short hair): from the front, one hand slips into the coat pocket, eyes to the side.",
+   "ref": "k9_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k9_cry",
+   "file": "assets/art/k9_cry.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k9_f\" (round boy, orange brown coat, very short hair): from the front, eyes closed, two tears of silver.",
+   "ref": "k9_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k9_grin",
+   "file": "assets/art/k9_grin.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k9_f\" (round boy, orange brown coat, very short hair): from the front, wide friendly smile with closed eyes.",
+   "ref": "k9_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k9_dark",
+   "file": "assets/art/k9_dark.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k9_f\" (round boy, orange brown coat, very short hair): the same outline as a dark brown shape without any detail, only a fine edge: outside the light.",
+   "ref": "k9_f",
+   "refUse": "same"
+  },
+  {
+   "name": "p9",
+   "file": "assets/art/p9.png",
+   "size": [
+    154,
+    154
+   ],
+   "prompt": "Only the head of the child of \"k9_f\" in a round frame with a coloured rim.",
+   "ref": "k9_f",
+   "refUse": "part"
+  },
+  {
+   "name": "k10_r0",
+   "file": "assets/art/k10_r0.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k10_f\" (thin tall boy, slate green coat, round glasses): walks to the right, left foot in front, lantern in the hand.",
+   "ref": "k10_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k10_r1",
+   "file": "assets/art/k10_r1.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k10_f\" (thin tall boy, slate green coat, round glasses): walks to the right, right foot in front.",
+   "ref": "k10_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k10_f",
+   "file": "assets/art/k10_f.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "Child: thin tall boy, slate green coat, round glasses. Large head, small body, stands, seen from the front, calm face, lantern beside the hand.",
+   "ref": "k0_f",
+   "refUse": "cast"
+  },
+  {
+   "name": "k10_hand",
+   "file": "assets/art/k10_hand.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k10_f\" (thin tall boy, slate green coat, round glasses): from the front, one arm up, mouth open, calls \"here\".",
+   "ref": "k10_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k10_eat",
+   "file": "assets/art/k10_eat.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k10_f\" (thin tall boy, slate green coat, round glasses): from the front, one cheek round, chews a sweet.",
+   "ref": "k10_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k10_pocket",
+   "file": "assets/art/k10_pocket.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k10_f\" (thin tall boy, slate green coat, round glasses): from the front, one hand slips into the coat pocket, eyes to the side.",
+   "ref": "k10_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k10_cry",
+   "file": "assets/art/k10_cry.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k10_f\" (thin tall boy, slate green coat, round glasses): from the front, eyes closed, two tears of silver.",
+   "ref": "k10_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k10_grin",
+   "file": "assets/art/k10_grin.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k10_f\" (thin tall boy, slate green coat, round glasses): from the front, wide friendly smile with closed eyes.",
+   "ref": "k10_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k10_dark",
+   "file": "assets/art/k10_dark.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k10_f\" (thin tall boy, slate green coat, round glasses): the same outline as a dark brown shape without any detail, only a fine edge: outside the light.",
+   "ref": "k10_f",
+   "refUse": "same"
+  },
+  {
+   "name": "p10",
+   "file": "assets/art/p10.png",
+   "size": [
+    154,
+    154
+   ],
+   "prompt": "Only the head of the child of \"k10_f\" in a round frame with a coloured rim.",
+   "ref": "k10_f",
+   "refUse": "part"
+  },
+  {
+   "name": "k11_r0",
+   "file": "assets/art/k11_r0.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k11_f\" (tiny child all in cream white, white cap, white tassel): walks to the right, left foot in front, lantern in the hand.",
+   "ref": "k11_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k11_r1",
+   "file": "assets/art/k11_r1.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k11_f\" (tiny child all in cream white, white cap, white tassel): walks to the right, right foot in front.",
+   "ref": "k11_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k11_f",
+   "file": "assets/art/k11_f.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "Child: tiny child all in cream white, white cap, white tassel. Large head, small body, stands, seen from the front, calm face, lantern beside the hand.",
+   "ref": "k0_f",
+   "refUse": "cast"
+  },
+  {
+   "name": "k11_hand",
+   "file": "assets/art/k11_hand.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k11_f\" (tiny child all in cream white, white cap, white tassel): from the front, one arm up, mouth open, calls \"here\".",
+   "ref": "k11_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k11_eat",
+   "file": "assets/art/k11_eat.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k11_f\" (tiny child all in cream white, white cap, white tassel): from the front, one cheek round, chews a sweet.",
+   "ref": "k11_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k11_pocket",
+   "file": "assets/art/k11_pocket.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k11_f\" (tiny child all in cream white, white cap, white tassel): from the front, one hand slips into the coat pocket, eyes to the side.",
+   "ref": "k11_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k11_cry",
+   "file": "assets/art/k11_cry.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k11_f\" (tiny child all in cream white, white cap, white tassel): from the front, eyes closed, two tears of silver.",
+   "ref": "k11_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k11_grin",
+   "file": "assets/art/k11_grin.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k11_f\" (tiny child all in cream white, white cap, white tassel): from the front, wide friendly smile with closed eyes.",
+   "ref": "k11_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k11_dark",
+   "file": "assets/art/k11_dark.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k11_f\" (tiny child all in cream white, white cap, white tassel): the same outline as a dark brown shape without any detail, only a fine edge: outside the light.",
+   "ref": "k11_f",
+   "refUse": "same"
+  },
+  {
+   "name": "p11",
+   "file": "assets/art/p11.png",
+   "size": [
+    154,
+    154
+   ],
+   "prompt": "Only the head of the child of \"k11_f\" in a round frame with a coloured rim.",
+   "ref": "k11_f",
+   "refUse": "part"
+  },
+  {
+   "name": "k12_r0",
+   "file": "assets/art/k12_r0.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k12_f\" (barefoot boy, olive coat, wild hair): walks to the right, left foot in front, lantern in the hand.",
+   "ref": "k12_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k12_r1",
+   "file": "assets/art/k12_r1.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k12_f\" (barefoot boy, olive coat, wild hair): walks to the right, right foot in front.",
+   "ref": "k12_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k12_f",
+   "file": "assets/art/k12_f.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "Child: barefoot boy, olive coat, wild hair. Large head, small body, stands, seen from the front, calm face, lantern beside the hand.",
+   "ref": "k0_f",
+   "refUse": "cast"
+  },
+  {
+   "name": "k12_hand",
+   "file": "assets/art/k12_hand.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k12_f\" (barefoot boy, olive coat, wild hair): from the front, one arm up, mouth open, calls \"here\".",
+   "ref": "k12_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k12_eat",
+   "file": "assets/art/k12_eat.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k12_f\" (barefoot boy, olive coat, wild hair): from the front, one cheek round, chews a sweet.",
+   "ref": "k12_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k12_pocket",
+   "file": "assets/art/k12_pocket.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k12_f\" (barefoot boy, olive coat, wild hair): from the front, one hand slips into the coat pocket, eyes to the side.",
+   "ref": "k12_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k12_cry",
+   "file": "assets/art/k12_cry.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k12_f\" (barefoot boy, olive coat, wild hair): from the front, eyes closed, two tears of silver.",
+   "ref": "k12_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k12_grin",
+   "file": "assets/art/k12_grin.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k12_f\" (barefoot boy, olive coat, wild hair): from the front, wide friendly smile with closed eyes.",
+   "ref": "k12_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k12_dark",
+   "file": "assets/art/k12_dark.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k12_f\" (barefoot boy, olive coat, wild hair): the same outline as a dark brown shape without any detail, only a fine edge: outside the light.",
+   "ref": "k12_f",
+   "refUse": "same"
+  },
+  {
+   "name": "p12",
+   "file": "assets/art/p12.png",
+   "size": [
+    154,
+    154
+   ],
+   "prompt": "Only the head of the child of \"k12_f\" in a round frame with a coloured rim.",
+   "ref": "k12_f",
+   "refUse": "part"
+  },
+  {
+   "name": "k13_r0",
+   "file": "assets/art/k13_r0.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k13_f\" (round boy in a much too big dark coat): walks to the right, left foot in front, lantern in the hand.",
+   "ref": "k13_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k13_r1",
+   "file": "assets/art/k13_r1.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k13_f\" (round boy in a much too big dark coat): walks to the right, right foot in front.",
+   "ref": "k13_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k13_f",
+   "file": "assets/art/k13_f.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "Child: round boy in a much too big dark coat. Large head, small body, stands, seen from the front, calm face, lantern beside the hand.",
+   "ref": "k0_f",
+   "refUse": "cast"
+  },
+  {
+   "name": "k13_hand",
+   "file": "assets/art/k13_hand.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k13_f\" (round boy in a much too big dark coat): from the front, one arm up, mouth open, calls \"here\".",
+   "ref": "k13_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k13_eat",
+   "file": "assets/art/k13_eat.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k13_f\" (round boy in a much too big dark coat): from the front, one cheek round, chews a sweet.",
+   "ref": "k13_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k13_pocket",
+   "file": "assets/art/k13_pocket.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k13_f\" (round boy in a much too big dark coat): from the front, one hand slips into the coat pocket, eyes to the side.",
+   "ref": "k13_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k13_cry",
+   "file": "assets/art/k13_cry.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k13_f\" (round boy in a much too big dark coat): from the front, eyes closed, two tears of silver.",
+   "ref": "k13_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k13_grin",
+   "file": "assets/art/k13_grin.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k13_f\" (round boy in a much too big dark coat): from the front, wide friendly smile with closed eyes.",
+   "ref": "k13_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k13_dark",
+   "file": "assets/art/k13_dark.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k13_f\" (round boy in a much too big dark coat): the same outline as a dark brown shape without any detail, only a fine edge: outside the light.",
+   "ref": "k13_f",
+   "refUse": "same"
+  },
+  {
+   "name": "p13",
+   "file": "assets/art/p13.png",
+   "size": [
+    154,
+    154
+   ],
+   "prompt": "Only the head of the child of \"k13_f\" in a round frame with a coloured rim.",
+   "ref": "k13_f",
+   "refUse": "part"
+  },
+  {
+   "name": "k14_r0",
+   "file": "assets/art/k14_r0.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k14_f\" (small boy, dark red coat, a blue cloth tied round the head): walks to the right, left foot in front, lantern in the hand.",
+   "ref": "k14_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k14_r1",
+   "file": "assets/art/k14_r1.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k14_f\" (small boy, dark red coat, a blue cloth tied round the head): walks to the right, right foot in front.",
+   "ref": "k14_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k14_f",
+   "file": "assets/art/k14_f.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "Child: small boy, dark red coat, a blue cloth tied round the head. Large head, small body, stands, seen from the front, calm face, lantern beside the hand.",
+   "ref": "k0_f",
+   "refUse": "cast"
+  },
+  {
+   "name": "k14_hand",
+   "file": "assets/art/k14_hand.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k14_f\" (small boy, dark red coat, a blue cloth tied round the head): from the front, one arm up, mouth open, calls \"here\".",
+   "ref": "k14_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k14_eat",
+   "file": "assets/art/k14_eat.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k14_f\" (small boy, dark red coat, a blue cloth tied round the head): from the front, one cheek round, chews a sweet.",
+   "ref": "k14_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k14_pocket",
+   "file": "assets/art/k14_pocket.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k14_f\" (small boy, dark red coat, a blue cloth tied round the head): from the front, one hand slips into the coat pocket, eyes to the side.",
+   "ref": "k14_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k14_cry",
+   "file": "assets/art/k14_cry.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k14_f\" (small boy, dark red coat, a blue cloth tied round the head): from the front, eyes closed, two tears of silver.",
+   "ref": "k14_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k14_grin",
+   "file": "assets/art/k14_grin.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k14_f\" (small boy, dark red coat, a blue cloth tied round the head): from the front, wide friendly smile with closed eyes.",
+   "ref": "k14_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k14_dark",
+   "file": "assets/art/k14_dark.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k14_f\" (small boy, dark red coat, a blue cloth tied round the head): the same outline as a dark brown shape without any detail, only a fine edge: outside the light.",
+   "ref": "k14_f",
+   "refUse": "same"
+  },
+  {
+   "name": "p14",
+   "file": "assets/art/p14.png",
+   "size": [
+    154,
+    154
+   ],
+   "prompt": "Only the head of the child of \"k14_f\" in a round frame with a coloured rim.",
+   "ref": "k14_f",
+   "refUse": "part"
+  },
+  {
+   "name": "k15_r0",
+   "file": "assets/art/k15_r0.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k15_f\" (boy, moss green coat, a wide straw hat): walks to the right, left foot in front, lantern in the hand.",
+   "ref": "k15_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k15_r1",
+   "file": "assets/art/k15_r1.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k15_f\" (boy, moss green coat, a wide straw hat): walks to the right, right foot in front.",
+   "ref": "k15_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k15_f",
+   "file": "assets/art/k15_f.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "Child: boy, moss green coat, a wide straw hat. Large head, small body, stands, seen from the front, calm face, lantern beside the hand.",
+   "ref": "k0_f",
+   "refUse": "cast"
+  },
+  {
+   "name": "k15_hand",
+   "file": "assets/art/k15_hand.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k15_f\" (boy, moss green coat, a wide straw hat): from the front, one arm up, mouth open, calls \"here\".",
+   "ref": "k15_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k15_eat",
+   "file": "assets/art/k15_eat.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k15_f\" (boy, moss green coat, a wide straw hat): from the front, one cheek round, chews a sweet.",
+   "ref": "k15_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k15_pocket",
+   "file": "assets/art/k15_pocket.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k15_f\" (boy, moss green coat, a wide straw hat): from the front, one hand slips into the coat pocket, eyes to the side.",
+   "ref": "k15_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k15_cry",
+   "file": "assets/art/k15_cry.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k15_f\" (boy, moss green coat, a wide straw hat): from the front, eyes closed, two tears of silver.",
+   "ref": "k15_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k15_grin",
+   "file": "assets/art/k15_grin.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k15_f\" (boy, moss green coat, a wide straw hat): from the front, wide friendly smile with closed eyes.",
+   "ref": "k15_f",
+   "refUse": "same"
+  },
+  {
+   "name": "k15_dark",
+   "file": "assets/art/k15_dark.png",
+   "size": [
+    240,
+    272
+   ],
+   "prompt": "The child of \"k15_f\" (boy, moss green coat, a wide straw hat): the same outline as a dark brown shape without any detail, only a fine edge: outside the light.",
+   "ref": "k15_f",
+   "refUse": "same"
+  },
+  {
+   "name": "p15",
+   "file": "assets/art/p15.png",
+   "size": [
+    154,
+    154
+   ],
+   "prompt": "Only the head of the child of \"k15_f\" in a round frame with a coloured rim.",
+   "ref": "k15_f",
+   "refUse": "part"
+  },
+  {
+   "name": "t_r0",
+   "file": "assets/art/t_r0.png",
+   "size": [
+    255,
+    345
+   ],
+   "prompt": "The teacher: a young woman in a long red robe with a gold hem, black hair in a knot, walks to the right, left foot in front, lantern low."
+  },
+  {
+   "name": "t_r1",
+   "file": "assets/art/t_r1.png",
+   "size": [
+    255,
+    345
+   ],
+   "prompt": "The same teacher, right foot in front.",
+   "ref": "t_r0",
+   "refUse": "same"
+  },
+  {
+   "name": "t_f",
+   "file": "assets/art/t_f.png",
+   "size": [
+    255,
+    345
+   ],
+   "prompt": "The same teacher stands and looks to the viewer.",
+   "ref": "t_r0",
+   "refUse": "same"
+  },
+  {
+   "name": "t_lift",
+   "file": "assets/art/t_lift.png",
+   "size": [
+    255,
+    345
+   ],
+   "prompt": "The same teacher lifts the lantern high above the head.",
+   "ref": "t_r0",
+   "refUse": "same"
+  },
+  {
+   "name": "headman",
+   "file": "assets/art/headman.png",
+   "size": [
+    255,
+    345
+   ],
+   "prompt": "The village headman: old, bald, white beard, long black blue robe, one finger lifted."
+  },
+  {
+   "name": "it",
+   "file": "assets/art/it.png",
+   "size": [
+    180,
+    225
+   ],
+   "prompt": "The thirteenth: a small round shape of mother-of-pearl, two dot eyes, a shy smile, a lantern in its hands. Friendly, never ugly."
+  },
+  {
+   "name": "plank",
+   "file": "assets/art/plank.png",
+   "size": [
+    135,
+    60
+   ],
+   "prompt": "One bridge plank, seen from the side."
+  },
+  {
+   "name": "dog",
+   "file": "assets/art/dog.png",
+   "size": [
+    255,
+    180
+   ],
+   "prompt": "A thin brown farm dog from the side, without its tail."
+  },
+  {
+   "name": "dogtail",
+   "file": "assets/art/dogtail.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "The tail of the farm dog alone, turning point at the right.",
+   "ref": "dog",
+   "refUse": "part"
+  },
+  {
+   "name": "statue",
+   "file": "assets/art/statue.png",
+   "size": [
+    270,
+    375
+   ],
+   "prompt": "A round stone figure with a red bib, eyes closed, seen from the front."
+  },
+  {
+   "name": "glow",
+   "file": "assets/art/glow.png",
+   "size": [
+    256,
+    256
+   ],
+   "prompt": "A round soft gold light that fades to nothing."
+  },
+  {
+   "name": "beam",
+   "file": "assets/art/beam.png",
+   "size": [
+    400,
+    200
+   ],
+   "prompt": "A flat oval of soft gold light on the ground, fades to nothing at the rim."
+  },
+  {
+   "name": "flame",
+   "file": "assets/art/flame.png",
+   "size": [
+    60,
+    90
+   ],
+   "prompt": "One small lantern flame, turning point at the bottom."
+  },
+  {
+   "name": "lan",
+   "file": "assets/art/lan.png",
+   "size": [
+    90,
+    120
+   ],
+   "prompt": "A round paper lantern on a short stick, lit."
+  },
+  {
+   "name": "lan_low",
+   "file": "assets/art/lan_low.png",
+   "size": [
+    90,
+    120
+   ],
+   "prompt": "The same lantern as a pale picture in water, broken by two waves.",
+   "ref": "lan",
+   "refUse": "same"
+  },
+  {
+   "name": "voice",
+   "file": "assets/art/voice.png",
+   "size": [
+    150,
+    90
+   ],
+   "prompt": "Two short arcs of a voice."
+  },
+  {
+   "name": "wave0",
+   "file": "assets/art/wave0.png",
+   "size": [
+    144,
+    81
+   ],
+   "prompt": "The shape of one voice as a single gold line: one high wave. Six voices must be told apart at a glance."
+  },
+  {
+   "name": "wave1",
+   "file": "assets/art/wave1.png",
+   "size": [
+    144,
+    81
+   ],
+   "prompt": "The shape of one voice as a single gold line: many small waves. Six voices must be told apart at a glance."
+  },
+  {
+   "name": "wave2",
+   "file": "assets/art/wave2.png",
+   "size": [
+    144,
+    81
+   ],
+   "prompt": "The shape of one voice as a single gold line: two round waves. Six voices must be told apart at a glance."
+  },
+  {
+   "name": "wave3",
+   "file": "assets/art/wave3.png",
+   "size": [
+    144,
+    81
+   ],
+   "prompt": "The shape of one voice as a single gold line: a sharp zigzag. Six voices must be told apart at a glance."
+  },
+  {
+   "name": "wave4",
+   "file": "assets/art/wave4.png",
+   "size": [
+    144,
+    81
+   ],
+   "prompt": "The shape of one voice as a single gold line: a wave that grows. Six voices must be told apart at a glance."
+  },
+  {
+   "name": "wave5",
+   "file": "assets/art/wave5.png",
+   "size": [
+    144,
+    81
+   ],
+   "prompt": "The shape of one voice as a single gold line: a wave that dies away. Six voices must be told apart at a glance."
+  },
+  {
+   "name": "ringing",
+   "file": "assets/art/ringing.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "Three thin mother-of-pearl rings, an echo."
+  },
+  {
+   "name": "sweet",
+   "file": "assets/art/sweet.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A wrapped sweet."
+  },
+  {
+   "name": "prints",
+   "file": "assets/art/prints.png",
+   "size": [
+    135,
+    105
+   ],
+   "prompt": "A pair of shoe prints, light on dark earth."
+  },
+  {
+   "name": "paws",
+   "file": "assets/art/paws.png",
+   "size": [
+    90,
+    75
+   ],
+   "prompt": "A pair of small round bare prints."
+  },
+  {
+   "name": "bark",
+   "file": "assets/art/bark.png",
+   "size": [
+    135,
+    105
+   ],
+   "prompt": "Three short sharp strokes: a bark."
+  },
+  {
+   "name": "drop",
+   "file": "assets/art/drop.png",
+   "size": [
+    15,
+    90
+   ],
+   "prompt": "One long rain drop."
+  },
+  {
+   "name": "finger",
+   "file": "assets/art/finger.png",
+   "size": [
+    180,
+    225
+   ],
+   "prompt": "A hand with one finger that points up."
+  },
+  {
+   "name": "coin",
+   "file": "assets/art/coin.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "An old coin with a square hole, no writing."
+  },
+  {
+   "name": "oil",
+   "file": "assets/art/oil.png",
+   "size": [
+    66,
+    90
+   ],
+   "prompt": "A drop of golden lamp oil."
+  },
+  {
+   "name": "oil_no",
+   "file": "assets/art/oil_no.png",
+   "size": [
+    66,
+    90
+   ],
+   "prompt": "The same drop, only its dark outline.",
+   "ref": "oil",
+   "refUse": "same"
+  },
+  {
+   "name": "m_ring",
+   "file": "assets/art/m_ring.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "A ring mark drawn with a brush."
+  },
+  {
+   "name": "m_cross",
+   "file": "assets/art/m_cross.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "A cross mark drawn with a brush."
+  },
+  {
+   "name": "m_ask",
+   "file": "assets/art/m_ask.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "A question mark drawn with a brush."
+  },
+  {
+   "name": "eyeon",
+   "file": "assets/art/eyeon.png",
+   "size": [
+    60,
+    45
+   ],
+   "prompt": "An open eye, tiny."
+  },
+  {
+   "name": "halo",
+   "file": "assets/art/halo.png",
+   "size": [
+    270,
+    300
+   ],
+   "prompt": "A thin gold oval, open inside."
+  },
+  {
+   "name": "far",
+   "file": "assets/art/far.png",
+   "size": [
+    1600,
+    420
+   ],
+   "prompt": "A long row of night hills, joins at both ends without a seam."
+  },
+  {
+   "name": "moon",
+   "file": "assets/art/moon.png",
+   "size": [
+    308,
+    308
+   ],
+   "prompt": "A full moon made of small pieces of mother-of-pearl."
+  },
+  {
+   "name": "cloud",
+   "file": "assets/art/cloud.png",
+   "size": [
+    504,
+    108
+   ],
+   "prompt": "A flat cloud of fine gold powder."
+  },
+  {
+   "name": "earth",
+   "file": "assets/art/earth.png",
+   "size": [
+    1600,
+    620
+   ],
+   "prompt": "A long piece of a dark red brown mountain path, joins at both ends without a seam, the path swings up and down once.",
+   "transparent": true
+  },
+  {
+   "name": "band",
+   "file": "assets/art/band.png",
+   "size": [
+    260,
+    190
+   ],
+   "prompt": "A band of gold powder."
+  },
+  {
+   "name": "edge",
+   "file": "assets/art/edge.png",
+   "size": [
+    90,
+    39
+   ],
+   "prompt": "A short piece of gold edge."
+  },
+  {
+   "name": "pine",
+   "file": "assets/art/pine.png",
+   "size": [
+    276,
+    312
+   ],
+   "prompt": "A fir tree in green lacquer with gold edges."
+  },
+  {
+   "name": "pine2",
+   "file": "assets/art/pine2.png",
+   "size": [
+    216,
+    240
+   ],
+   "prompt": "A smaller fir tree of the same kind.",
+   "ref": "pine",
+   "refUse": "same"
+  },
+  {
+   "name": "rock",
+   "file": "assets/art/rock.png",
+   "size": [
+    195,
+    130
+   ],
+   "prompt": "A dark round rock with a piece of mother-of-pearl."
+  },
+  {
+   "name": "grass",
+   "file": "assets/art/grass.png",
+   "size": [
+    169,
+    117
+   ],
+   "prompt": "A tuft of dry grass, gold lines."
+  },
+  {
+   "name": "fern",
+   "file": "assets/art/fern.png",
+   "size": [
+    156,
+    117
+   ],
+   "prompt": "A fern, pale green lines."
+  },
+  {
+   "name": "flower",
+   "file": "assets/art/flower.png",
+   "size": [
+    84,
+    126
+   ],
+   "prompt": "One white night flower on a stalk."
+  },
+  {
+   "name": "post",
+   "file": "assets/art/post.png",
+   "size": [
+    154,
+    238
+   ],
+   "prompt": "A wooden sign post, empty."
+  },
+  {
+   "name": "home0",
+   "file": "assets/art/home0.png",
+   "size": [
+    338,
+    260
+   ],
+   "prompt": "A village house, windows dark, door shut."
+  },
+  {
+   "name": "home1",
+   "file": "assets/art/home1.png",
+   "size": [
+    338,
+    260
+   ],
+   "prompt": "The same house, door open, windows gold.",
+   "ref": "home0",
+   "refUse": "same"
+  },
+  {
+   "name": "school",
+   "file": "assets/art/school.png",
+   "size": [
+    624,
+    396
+   ],
+   "prompt": "A long low red school house with a small tower, windows lit."
+  },
+  {
+   "name": "at_bridge",
+   "file": "assets/art/at_bridge.png",
+   "size": [
+    308,
+    252
+   ],
+   "prompt": "A place beside the road, seen from the path: a plank bridge."
+  },
+  {
+   "name": "at_pond",
+   "file": "assets/art/at_pond.png",
+   "size": [
+    308,
+    252
+   ],
+   "prompt": "A place beside the road, seen from the path: a pond with reeds."
+  },
+  {
+   "name": "at_sweet",
+   "file": "assets/art/at_sweet.png",
+   "size": [
+    308,
+    252
+   ],
+   "prompt": "A place beside the road, seen from the path: a small stall with a jar of sweets."
+  },
+  {
+   "name": "at_wind",
+   "file": "assets/art/at_wind.png",
+   "size": [
+    308,
+    252
+   ],
+   "prompt": "A place beside the road, seen from the path: a hill with curling wind."
+  },
+  {
+   "name": "at_echo",
+   "file": "assets/art/at_echo.png",
+   "size": [
+    308,
+    252
+   ],
+   "prompt": "A place beside the road, seen from the path: two rocks with a sound arc between them."
+  },
+  {
+   "name": "at_mud",
+   "file": "assets/art/at_mud.png",
+   "size": [
+    308,
+    252
+   ],
+   "prompt": "A place beside the road, seen from the path: a puddle of mud."
+  },
+  {
+   "name": "at_dog",
+   "file": "assets/art/at_dog.png",
+   "size": [
+    308,
+    252
+   ],
+   "prompt": "A place beside the road, seen from the path: a red dog house and a dog."
+  },
+  {
+   "name": "at_steps",
+   "file": "assets/art/at_steps.png",
+   "size": [
+    308,
+    252
+   ],
+   "prompt": "A place beside the road, seen from the path: some stone steps."
+  },
+  {
+   "name": "at_ask",
+   "file": "assets/art/at_ask.png",
+   "size": [
+    308,
+    252
+   ],
+   "prompt": "A place beside the road, seen from the path: an old tree with an empty speech bubble."
+  },
+  {
+   "name": "at_stone",
+   "file": "assets/art/at_stone.png",
+   "size": [
+    308,
+    252
+   ],
+   "prompt": "A place beside the road, seen from the path: the stone figure from the pass."
+  },
+  {
+   "name": "st_roll",
+   "file": "assets/art/st_roll.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Empty stage at night, no people: a clearing between fir trees. The middle stays calm and dark, a line of thirteen children stands there later.",
+   "transparent": false
+  },
+  {
+   "name": "st_bridge",
+   "file": "assets/art/st_bridge.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Empty stage at night, no people: the edge of a deep gorge, two red posts, room for planks in front. The middle stays calm and dark, a line of thirteen children stands there later.",
+   "transparent": false
+  },
+  {
+   "name": "st_pond",
+   "file": "assets/art/st_pond.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Empty stage at night, no people: a dark pond with fine wave lines across the lower third. The middle stays calm and dark, a line of thirteen children stands there later.",
+   "transparent": false
+  },
+  {
+   "name": "st_sweet",
+   "file": "assets/art/st_sweet.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Empty stage at night, no people: a village path, one hut with a lit window. The middle stays calm and dark, a line of thirteen children stands there later.",
+   "transparent": false
+  },
+  {
+   "name": "st_wind",
+   "file": "assets/art/st_wind.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Empty stage at night, no people: a bare hill top, curling wind lines, bent grass. The middle stays calm and dark, a line of thirteen children stands there later.",
+   "transparent": false
+  },
+  {
+   "name": "st_echo",
+   "file": "assets/art/st_echo.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Empty stage at night, no people: a narrow valley between two high round rocks. The middle stays calm and dark, a line of thirteen children stands there later.",
+   "transparent": false
+  },
+  {
+   "name": "st_mud",
+   "file": "assets/art/st_mud.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Empty stage at night, no people: a wide field of wet brown earth. The middle stays calm and dark, a line of thirteen children stands there later.",
+   "transparent": false
+  },
+  {
+   "name": "st_dog",
+   "file": "assets/art/st_dog.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Empty stage at night, no people: two farm houses behind a low fence. The middle stays calm and dark, a line of thirteen children stands there later.",
+   "transparent": false
+  },
+  {
+   "name": "st_steps",
+   "file": "assets/art/st_steps.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Empty stage at night, no people: a broad flight of stone steps going up. The middle stays calm and dark, a line of thirteen children stands there later.",
+   "transparent": false
+  },
+  {
+   "name": "st_ask",
+   "file": "assets/art/st_ask.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Empty stage at night, no people: one very old fir in the middle. The middle stays calm and dark, a line of thirteen children stands there later.",
+   "transparent": false
+  },
+  {
+   "name": "st_stone",
+   "file": "assets/art/st_stone.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Empty stage at night, no people: a big round stone figure with a red bib at the mountain pass. The middle stays calm and dark, a line of thirteen children stands there later.",
+   "transparent": false
+  },
+  {
+   "name": "st_home",
+   "file": "assets/art/st_home.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Empty stage at night, no people: the village in the valley, low hills. The middle stays calm and dark, a line of thirteen children stands there later.",
+   "transparent": false
+  },
+  {
+   "name": "st_yard",
+   "file": "assets/art/st_yard.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Empty stage at night, no people: the school yard, the school house behind. The middle stays calm and dark, a line of thirteen children stands there later.",
+   "transparent": false
+  },
+  {
+   "name": "x_bridge_0",
+   "file": "assets/art/x_bridge_0.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: a plank with a normal dent of two shoes."
+  },
+  {
+   "name": "x_bridge_1",
+   "file": "assets/art/x_bridge_1.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: a plank with a very deep dent.",
+   "ref": "x_bridge_0",
+   "refUse": "part"
+  },
+  {
+   "name": "x_bridge_2",
+   "file": "assets/art/x_bridge_2.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: a plank with two tiny dents far apart.",
+   "ref": "x_bridge_0",
+   "refUse": "part"
+  },
+  {
+   "name": "x_bridge_9",
+   "file": "assets/art/x_bridge_9.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: a plank with prints on it but no dent at all.",
+   "ref": "x_bridge_0",
+   "refUse": "part"
+  },
+  {
+   "name": "x_pond_0",
+   "file": "assets/art/x_pond_0.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: a water ring with the light of a lantern."
+  },
+  {
+   "name": "x_pond_1",
+   "file": "assets/art/x_pond_1.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: a water ring with a double light.",
+   "ref": "x_pond_0",
+   "refUse": "part"
+  },
+  {
+   "name": "x_pond_2",
+   "file": "assets/art/x_pond_2.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: a water ring with a very small light.",
+   "ref": "x_pond_0",
+   "refUse": "part"
+  },
+  {
+   "name": "x_pond_9",
+   "file": "assets/art/x_pond_9.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: a water ring, the light lies below the ring, deep in the water.",
+   "ref": "x_pond_0",
+   "refUse": "part"
+  },
+  {
+   "name": "x_sweet_0",
+   "file": "assets/art/x_sweet_0.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: an empty red sweet paper, crumpled."
+  },
+  {
+   "name": "x_sweet_1",
+   "file": "assets/art/x_sweet_1.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: a sweet paper folded into a square.",
+   "ref": "x_sweet_0",
+   "refUse": "part"
+  },
+  {
+   "name": "x_sweet_2",
+   "file": "assets/art/x_sweet_2.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: half a sweet left in its paper.",
+   "ref": "x_sweet_0",
+   "refUse": "part"
+  },
+  {
+   "name": "x_sweet_9",
+   "file": "assets/art/x_sweet_9.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: a sweet still wrapped, never opened.",
+   "ref": "x_sweet_0",
+   "refUse": "part"
+  },
+  {
+   "name": "x_wind_0",
+   "file": "assets/art/x_wind_0.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: burnt grass that leans to the right."
+  },
+  {
+   "name": "x_wind_1",
+   "file": "assets/art/x_wind_1.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: burnt grass that leans right and is longer.",
+   "ref": "x_wind_0",
+   "refUse": "part"
+  },
+  {
+   "name": "x_wind_2",
+   "file": "assets/art/x_wind_2.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: burnt grass, two short stalks to the right.",
+   "ref": "x_wind_0",
+   "refUse": "part"
+  },
+  {
+   "name": "x_wind_9",
+   "file": "assets/art/x_wind_9.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: burnt grass that leans to the left, against the others.",
+   "ref": "x_wind_0",
+   "refUse": "part"
+  },
+  {
+   "name": "x_mud_0",
+   "file": "assets/art/x_mud_0.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: two shoe prints with heels."
+  },
+  {
+   "name": "x_mud_1",
+   "file": "assets/art/x_mud_1.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: two shoe prints with a hole in the sole.",
+   "ref": "x_mud_0",
+   "refUse": "part"
+  },
+  {
+   "name": "x_mud_2",
+   "file": "assets/art/x_mud_2.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: one shoe print, far apart.",
+   "ref": "x_mud_0",
+   "refUse": "part"
+  },
+  {
+   "name": "x_mud_9",
+   "file": "assets/art/x_mud_9.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: bare round prints with the toes pointing backwards.",
+   "ref": "x_mud_0",
+   "refUse": "part"
+  },
+  {
+   "name": "x_echo_0",
+   "file": "assets/art/x_echo_0.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: a small stone with one sound ring."
+  },
+  {
+   "name": "x_echo_1",
+   "file": "assets/art/x_echo_1.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: a small stone with two sound rings.",
+   "ref": "x_echo_0",
+   "refUse": "part"
+  },
+  {
+   "name": "x_echo_2",
+   "file": "assets/art/x_echo_2.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: a small stone with a weak broken ring.",
+   "ref": "x_echo_0",
+   "refUse": "part"
+  },
+  {
+   "name": "x_echo_9",
+   "file": "assets/art/x_echo_9.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: a small stone without any ring, only a face-like hollow.",
+   "ref": "x_echo_0",
+   "refUse": "part"
+  },
+  {
+   "name": "x_steps_0",
+   "file": "assets/art/x_steps_0.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: a stone step with one scratch."
+  },
+  {
+   "name": "x_steps_1",
+   "file": "assets/art/x_steps_1.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: a stone step with two scratches.",
+   "ref": "x_steps_0",
+   "refUse": "part"
+  },
+  {
+   "name": "x_steps_2",
+   "file": "assets/art/x_steps_2.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: a stone step with a long scratch.",
+   "ref": "x_steps_0",
+   "refUse": "part"
+  },
+  {
+   "name": "x_steps_9",
+   "file": "assets/art/x_steps_9.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: a stone step with one scratch too many, set apart.",
+   "ref": "x_steps_0",
+   "refUse": "part"
+  },
+  {
+   "name": "x_roll_0",
+   "file": "assets/art/x_roll_0.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: a wooden tag with one stroke."
+  },
+  {
+   "name": "x_roll_1",
+   "file": "assets/art/x_roll_1.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: a wooden tag with two strokes.",
+   "ref": "x_roll_0",
+   "refUse": "part"
+  },
+  {
+   "name": "x_roll_2",
+   "file": "assets/art/x_roll_2.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: a wooden tag with a hooked stroke.",
+   "ref": "x_roll_0",
+   "refUse": "part"
+  },
+  {
+   "name": "x_roll_9",
+   "file": "assets/art/x_roll_9.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "A trace seen from above in a square: an empty wooden tag, only its rim.",
+   "ref": "x_roll_0",
+   "refUse": "part"
+  },
+  {
+   "name": "btn",
+   "file": "assets/art/btn.png",
+   "size": [
+    416,
+    120
+   ],
+   "prompt": "An empty wide button: black lacquer with a gold double rim and stepped corners."
+  },
+  {
+   "name": "btn_on",
+   "file": "assets/art/btn_on.png",
+   "size": [
+    416,
+    120
+   ],
+   "prompt": "The same as \"btn\", filled with red lacquer, light gold rim: it is chosen.",
+   "ref": "btn",
+   "refUse": "same"
+  },
+  {
+   "name": "row",
+   "file": "assets/art/row.png",
+   "size": [
+    728,
+    146
+   ],
+   "prompt": "A wide empty plate for one thing in the shop.",
+   "ref": "btn",
+   "refUse": "part"
+  },
+  {
+   "name": "row_on",
+   "file": "assets/art/row_on.png",
+   "size": [
+    728,
+    146
+   ],
+   "prompt": "The same as \"row\", filled with red lacquer, light gold rim: it is chosen.",
+   "ref": "row",
+   "refUse": "same"
+  },
+  {
+   "name": "card",
+   "file": "assets/art/card.png",
+   "size": [
+    286,
+    338
+   ],
+   "prompt": "A large empty card.",
+   "ref": "btn",
+   "refUse": "part"
+  },
+  {
+   "name": "card_on",
+   "file": "assets/art/card_on.png",
+   "size": [
+    286,
+    338
+   ],
+   "prompt": "The same as \"card\", filled with red lacquer, light gold rim: it is chosen.",
+   "ref": "card",
+   "refUse": "same"
+  },
+  {
+   "name": "cell",
+   "file": "assets/art/cell.png",
+   "size": [
+    169,
+    169
+   ],
+   "prompt": "A small square empty card.",
+   "ref": "btn",
+   "refUse": "part"
+  },
+  {
+   "name": "cell_on",
+   "file": "assets/art/cell_on.png",
+   "size": [
+    169,
+    169
+   ],
+   "prompt": "The same as \"cell\", filled with red lacquer, light gold rim: it is chosen.",
+   "ref": "cell",
+   "refUse": "same"
+  },
+  {
+   "name": "small",
+   "file": "assets/art/small.png",
+   "size": [
+    234,
+    104
+   ],
+   "prompt": "A small empty button.",
+   "ref": "btn",
+   "refUse": "part"
+  },
+  {
+   "name": "small_on",
+   "file": "assets/art/small_on.png",
+   "size": [
+    234,
+    104
+   ],
+   "prompt": "The same as \"small\", filled with red lacquer, light gold rim: it is chosen.",
+   "ref": "small",
+   "refUse": "same"
+  },
+  {
+   "name": "plate",
+   "file": "assets/art/plate.png",
+   "size": [
+    836,
+    616
+   ],
+   "prompt": "A large empty panel of black lacquer, gold rim, a fine wave pattern along the foot, pearl in the four corners."
+  },
+  {
+   "name": "strip",
+   "file": "assets/art/strip.png",
+   "size": [
+    760,
+    84
+   ],
+   "prompt": "A long flat black strip with a thin gold line above and below, empty."
+  },
+  {
+   "name": "pause",
+   "file": "assets/art/pause.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Round button with two strokes."
+  },
+  {
+   "name": "pause_on",
+   "file": "assets/art/pause_on.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "The same as \"pause\", filled with red lacquer, light gold rim: it is chosen.",
+   "ref": "pause",
+   "refUse": "same"
+  },
+  {
+   "name": "arrow",
+   "file": "assets/art/arrow.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Round button with an arrow to the right.",
+   "ref": "pause",
+   "refUse": "part"
+  },
+  {
+   "name": "arrow_on",
+   "file": "assets/art/arrow_on.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "The same as \"arrow\", filled with red lacquer, light gold rim: it is chosen.",
+   "ref": "arrow",
+   "refUse": "same"
+  },
+  {
+   "name": "call",
+   "file": "assets/art/call.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Round button with a sound horn.",
+   "ref": "pause",
+   "refUse": "part"
+  },
+  {
+   "name": "call_on",
+   "file": "assets/art/call_on.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "The same as \"call\", filled with red lacquer, light gold rim: it is chosen.",
+   "ref": "call",
+   "refUse": "same"
+  },
+  {
+   "name": "stop",
+   "file": "assets/art/stop.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Round button with an open hand.",
+   "ref": "pause",
+   "refUse": "part"
+  },
+  {
+   "name": "stop_on",
+   "file": "assets/art/stop_on.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "The same as \"stop\", filled with red lacquer, light gold rim: it is chosen.",
+   "ref": "stop",
+   "refUse": "same"
+  },
+  {
+   "name": "lift",
+   "file": "assets/art/lift.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Round button with a lifted lantern.",
+   "ref": "pause",
+   "refUse": "part"
+  },
+  {
+   "name": "lift_on",
+   "file": "assets/art/lift_on.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "The same as \"lift\", filled with red lacquer, light gold rim: it is chosen.",
+   "ref": "lift",
+   "refUse": "same"
+  },
+  {
+   "name": "book",
+   "file": "assets/art/book.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Round button with a small red book.",
+   "ref": "pause",
+   "refUse": "part"
+  },
+  {
+   "name": "book_on",
+   "file": "assets/art/book_on.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "The same as \"book\", filled with red lacquer, light gold rim: it is chosen.",
+   "ref": "book",
+   "refUse": "same"
+  },
+  {
+   "name": "talk",
+   "file": "assets/art/talk.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Round button with an empty speech bubble.",
+   "ref": "pause",
+   "refUse": "part"
+  },
+  {
+   "name": "talk_on",
+   "file": "assets/art/talk_on.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "The same as \"talk\", filled with red lacquer, light gold rim: it is chosen.",
+   "ref": "talk",
+   "refUse": "same"
+  },
+  {
+   "name": "candy",
+   "file": "assets/art/candy.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Round button with a wrapped sweet.",
+   "ref": "pause",
+   "refUse": "part"
+  },
+  {
+   "name": "candy_on",
+   "file": "assets/art/candy_on.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "The same as \"candy\", filled with red lacquer, light gold rim: it is chosen.",
+   "ref": "candy",
+   "refUse": "same"
+  },
+  {
+   "name": "swap",
+   "file": "assets/art/swap.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Round button with two arrows around each other.",
+   "ref": "pause",
+   "refUse": "part"
+  },
+  {
+   "name": "swap_on",
+   "file": "assets/art/swap_on.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "The same as \"swap\", filled with red lacquer, light gold rim: it is chosen.",
+   "ref": "swap",
+   "refUse": "same"
+  },
+  {
+   "name": "g_oil",
+   "file": "assets/art/g_oil.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "An oil can with a drop."
+  },
+  {
+   "name": "g_book",
+   "file": "assets/art/g_book.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A red roll book, no writing."
+  },
+  {
+   "name": "g_candy",
+   "file": "assets/art/g_candy.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A jar of sweets."
+  },
+  {
+   "name": "g_bell",
+   "file": "assets/art/g_bell.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "A big bronze bell."
+  },
+  {
+   "name": "g_torch",
+   "file": "assets/art/g_torch.png",
+   "size": [
+    150,
+    150
+   ],
+   "prompt": "An old hand torch."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Cover picture without writing: a mountain path at night, the teacher in the red robe in front, a long line of children with lanterns behind her, the last one a dark shape; the pearl moon above; quiet room for a title at the top.",
+   "ref": "t_r0",
+   "refUse": "cast",
+   "transparent": false
+  }
+ ]
+}

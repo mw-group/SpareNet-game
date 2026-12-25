@@ -1,0 +1,191 @@
+{
+ "title": "Thirteen Lanterns",
+ "game": "A young teacher walks twelve children home over a mountain path at night. Thirteen lanterns follow.",
+ "player": "Walks in front, stops at places where something gives the odd one away, lets the light fall on seven children at a time, and at the stone at the pass sends one of them home.",
+ "mood": "Cold clear night, small warm lights, children who chatter. The strangeness is quiet: one voice too many. Nothing loud, nothing sudden, no screams.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 60,
+   "what": "Title and the end: a way home, warm with a small question left open. Loops, must join without a seam.",
+   "zh": "标题、结尾"
+  },
+  {
+   "name": "calm",
+   "seconds": 60,
+   "what": "At the stone and when the doors open: nobody hurries, one breath after the walk. Loops, must join without a seam.",
+   "zh": "石像前、到家"
+  }
+ ],
+ "effects": [
+  {
+   "name": "night",
+   "seconds": 20,
+   "often": "always",
+   "what": "Night in the mountains, insects far away, a little wind. Loops, must join without a seam.",
+   "zh": "夜里"
+  },
+  {
+   "name": "rain",
+   "seconds": 10,
+   "often": "always",
+   "what": "Soft rain on leaves and straw hats. Loops, must join without a seam.",
+   "zh": "雨"
+  },
+  {
+   "name": "step",
+   "seconds": 0.25,
+   "often": "twice a second",
+   "what": "Light steps on an earth path.",
+   "count": 3,
+   "zh": "脚步"
+  },
+  {
+   "name": "voice",
+   "seconds": 0.35,
+   "often": "every second at the roll call",
+   "what": "A child says one short \"here\", no real word. Must bear being played higher and lower: every child has its own height.",
+   "zh": "答到"
+  },
+  {
+   "name": "sweet",
+   "seconds": 0.3,
+   "often": "every few seconds",
+   "what": "A sweet falls into a small hand.",
+   "zh": "分糖"
+  },
+  {
+   "name": "crunch",
+   "seconds": 0.3,
+   "often": "every few seconds",
+   "what": "A child bites a hard sweet.",
+   "zh": "嚼糖"
+  },
+  {
+   "name": "gust",
+   "seconds": 1.6,
+   "often": "every minute",
+   "what": "One gust of wind around a corner.",
+   "zh": "风口"
+  },
+  {
+   "name": "water",
+   "seconds": 1.2,
+   "often": "every minute",
+   "what": "Still water moves a little at the bank.",
+   "zh": "水塘"
+  },
+  {
+   "name": "wood",
+   "seconds": 0.25,
+   "often": "four times a second",
+   "what": "A child steps on a loose bridge plank.",
+   "zh": "过桥"
+  },
+  {
+   "name": "squash",
+   "seconds": 0.3,
+   "often": "every second",
+   "what": "A shoe in wet mud.",
+   "zh": "踩泥"
+  },
+  {
+   "name": "bark",
+   "seconds": 0.4,
+   "often": "every second",
+   "what": "A farm dog barks once, not angry.",
+   "zh": "狗叫"
+  },
+  {
+   "name": "whine",
+   "seconds": 0.6,
+   "often": "every minute",
+   "what": "The same dog is unsure and whines, glad and shy.",
+   "zh": "狗不叫了"
+  },
+  {
+   "name": "bell",
+   "seconds": 2.5,
+   "often": "once a night",
+   "what": "A big bronze bell far below in the village: you may try again.",
+   "zh": "大铃"
+  },
+  {
+   "name": "schoolbell",
+   "seconds": 1.6,
+   "often": "once a night",
+   "what": "A small hand bell: school is over.",
+   "zh": "放学铃"
+  },
+  {
+   "name": "lampup",
+   "seconds": 0.7,
+   "often": "every minute",
+   "what": "The lamp flares up, oil burns.",
+   "zh": "挑亮灯"
+  },
+  {
+   "name": "page",
+   "seconds": 0.4,
+   "often": "every minute",
+   "what": "A page of the roll book.",
+   "zh": "翻名册"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.4,
+   "often": "every few minutes",
+   "what": "Coins from the village.",
+   "zh": "钱"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "every second",
+   "what": "A light tap on lacquer.",
+   "zh": "点一下"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "every minute",
+   "what": "Not possible: a soft dull knock.",
+   "zh": "不行"
+  },
+  {
+   "name": "found",
+   "seconds": 1.6,
+   "often": "once a night",
+   "what": "It was the right one: relief, the lantern is given back.",
+   "zh": "找对了"
+  },
+  {
+   "name": "low",
+   "seconds": 1.6,
+   "often": "once a night",
+   "what": "Not tonight: tired, but not a punishment.",
+   "zh": "明晚再来"
+  },
+  {
+   "name": "sob",
+   "seconds": 0.8,
+   "often": "once a night",
+   "what": "A child holds back its tears.",
+   "zh": "委屈"
+  },
+  {
+   "name": "door",
+   "seconds": 0.6,
+   "often": "every second at the end",
+   "what": "A wooden house door opens, somebody waits inside.",
+   "zh": "开门"
+  },
+  {
+   "name": "morning",
+   "seconds": 1.8,
+   "often": "once a night",
+   "what": "Morning over the village, everybody is there.",
+   "zh": "早上"
+  }
+ ]
+}

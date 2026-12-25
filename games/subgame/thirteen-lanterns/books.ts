@@ -1,0 +1,27 @@
+// Twenty-four old roll books: the teacher's name, how the night was, what is left of it when the book is read to the end. The rules of the nights are BOOKS in rules.ts, in the same order.
+import type { T } from './words';
+export const OLD: [name: T, before: T, after: T][] = [
+  [['Miss Aoki', '青木先生', '青木老师'], ['Her first year. She counted on her fingers and had two too few.', 'はじめての年。指で数えて、二本たりなかった。', '头一年教书，用手指头数，少两根。'], ['She stayed thirty years.', '三十年、いた。', '她一待三十年。']],
+  [['Mr Hara', '原先生', '原老师'], ['Short-sighted. His lantern shows only four.', '近眼。灯で見えるのは四人だけ。', '近视，灯光只照得见四个人。'], ['He knew all of them by their steps.', '足音で、みんな分かった。', '他听脚步就知道是谁。']],
+  [['Mrs Ono', '小野先生', '小野老师'], ['She was sure there was one too many. Look well before you say it.', '多い、と思いこんだ人。よく見てから言うこと。', '她认定多了一个。看清楚再开口。'], ['She said sorry to all twelve.', '十二人みんなに、あやまった。', '她给十二个孩子都赔了不是。']],
+  [['Mr Doi', '土井先生', '土井老师'], ['That winter it brought somebody along. Two too many.', 'その冬は、つれがいた。ふたり多い。', '那年冬天它带了个伴，多两个。'], ['He gave them both a place to sit.', 'ふたりに、席をつくった。', '他给两个都摆了凳子。']],
+  [['Miss Mori', '森先生', '森老师'], ['She had lost her voice. No roll call, only questions on slips of paper.', '声が出なかった。点呼なし。質問は紙きれで。', '她嗓子哑了，不能点名，只能写纸条问。'], ['The children kept the slips.', '紙きれは、子どもたちが持っている。', '纸条孩子们都留着。']],
+  [['Mr Sugi', '杉先生', '杉老师'], ['After the snow melted. Mud everywhere.', '雪どけのころ。どこもぬかるみ。', '雪化了，到处是泥。'], ['He washed twelve pairs of shoes, and one print.', 'くつを十二足あらった。足あとも、ひとつ。', '他洗了十二双鞋，还洗了一个脚印。']],
+  [['Mrs Nagai', '永井先生', '永井老师'], ['The week of the great wind. Little oil, small light.', '大風の週。灯は小さかった。', '刮大风那个星期，灯只有一点点亮。'], ['She walked behind, against the wind.', 'いちばんうしろを歩いた。風よけに。', '她走在最后面，替孩子们挡风。']],
+  [['Mr Tachi', '立先生', '立老师'], ['A festival evening. Everyone had sweets, two were not from here.', '祭りの晩。みんな飴を持っていた。ふたりは、ここの子じゃない。', '过节那晚，人人手里有糖，有两个不是这儿的孩子。'], ['He bought fourteen the next year.', '次の年は、十四本買った。', '第二年他买了十四根。']],
+  [['Miss Ebina', '海老名先生', '海老名老师'], ['Rain from the first day to the last.', 'はじめから終わりまで、雨だった。', '从头一天下雨，下到最后一天。'], ['She sewed thirteen capes, because of the leftover cloth.', '雨がっぱを十三枚ぬった。布があまったから。', '她缝了十三件雨披，说是布有多。']],
+  [['Mr Inui', '犬井先生', '犬井老师'], ['He walked with three dogs and trusted only them.', '犬を三びきつれて、犬だけを信じた。', '他带着三条狗，只信它们的。'], ['The dogs still wait at the bend.', '犬たちは、いまも曲がり角にいる。', '狗还在弯道那儿等着。']],
+  [['Mrs Seki', '関先生', '关老师'], ['She taught arithmetic. In her book the sum is always right.', '算数の先生。この人の帳面は、いつも合っている。', '教算术的，她的本子从来没算错过。'], ['On the last page stands: 12 + 0.', 'さいごのページに、12＋0。', '最后一页写着：12＋0。']],
+  [['Mr Yagi', '八木先生', '八木老师'], ['Seventy years old, bad eyes, good legs.', '七十歳。目はわるいが、足は丈夫。', '七十岁，眼睛不好，腿脚好。'], ['He carried whoever was tired.', 'つかれた子は、おぶった。', '谁累了他背谁。']],
+  [['Miss Kudo', '工藤先生', '工藤老师'], ['She was too shy to ask. She only watched.', '内気で、きけなかった。見ているだけ。', '她太腼腆，不敢问，只是看。'], ['They were shy with her, too. It fitted well.', '子どもたちも内気だった。ちょうどよかった。', '孩子们跟她也腼腆，正合适。']],
+  [['Mr Okuda', '奥田先生', '奥田老师'], ['He told a story on the way. It rained into it.', '道で話をした。話のなかにも雨がふった。', '他一路讲故事，雨都下到故事里去了。'], ['Nobody knows the end. He was home by then.', '終わりは、だれも知らない。家に着いたから。', '结尾没人知道，讲到那儿就到家了。']],
+  [['Mrs Fuji', '藤先生', '藤老师'], ['She had twins herself and doubted everybody.', '自分も双子の母で、みんなをうたがった。', '她自己有一对双胞胎，看谁都像两个。'], ['Two of them were too many. She gave them supper first.', 'ふたり多かった。まず、晩ごはんを食べさせた。', '多了两个，她先让他们吃了晚饭。']],
+  [['Mr Wada', '和田先生', '和田老师'], ['The year when Haru and Natsu began school.', 'ハルとナツが入学した年。', '大春二春上学那一年。'], ['He tied a ribbon to one of them. To which one, he forgot.', '片方にリボンをつけた。どっちだったか、わすれた。', '他给其中一个系了根带子，系给哪个，他忘了。']],
+  [['Miss Tani', '谷先生', '谷老师'], ['She called every name twice, for the echo.', '名前を二度ずつよんだ。こだまのために。', '每个名字她喊两遍，一遍给回声。'], ['The valley still calls hers.', '谷は、いまもこの人をよんでいる。', '山谷现在还在喊她。']],
+  [['Mr Hoshi', '星先生', '星老师'], ['He had a very large lamp and hardly any oil.', '大きなランプに、油はすこし。', '灯很大，油没多少。'], ['Four looks are enough, he wrote, if they are long ones.', '四度見ればいい、と書いた。ながく見れば。', '他写道：看四回就够了，要看得久。']],
+  [['Mrs Ueno', '上野先生', '上野老师'], ['She had heard the stories and was afraid before it began.', 'うわさをきいて、はじまる前からこわがっていた。', '她听过那些传闻，还没开始就怕了。'], ['Nothing came. She was a little sorry.', 'なにも来なかった。すこし、さびしかった。', '什么也没来，她有点失望。']],
+  [['Mr Kaji', '梶先生', '梶老师'], ['He held the lantern behind his back, so as not to frighten it.', 'こわがらせないように、灯を背中にかくした。', '他把灯笼藏在背后，怕吓着它。'], ['It walked beside him the whole way.', 'それは、ずっととなりを歩いた。', '它一路走在他旁边。']],
+  [['Miss Nomi', '能見先生', '能见老师'], ['Two again. They held hands.', 'また、ふたり。手をつないでいた。', '又是两个，手拉着手。'], ['She let them hold hands until the stone.', '石のところまで、そのままにした。', '她让他们一直拉到石像前。']],
+  [['Mr Baba', '馬場先生', '马场老师'], ['He never called the roll. He said that names are not for shouting.', '点呼をしなかった。名前は、さけぶものじゃないと言って。', '他从不点名，说名字不是拿来喊的。'], ['He whispered them, one by one, when they slept.', '子どもがねむると、ひとりずつ小声でよんだ。', '孩子们睡了，他才一个个轻轻叫一遍。']],
+  [['Mrs Ishi', '石先生', '石老师'], ['War time. Five looks, not one more.', '戦争のころ。見られるのは五度だけ。', '打仗那几年，只够看五回。'], ['She put the stone figure at the pass.', '峠に石をたてたのは、この人。', '山口的石像是她立的。']],
+  [['The first teacher', 'さいしょの先生', '头一位老师'], ['No name on the cover. The first line says: they are all mine.', '表紙に名前はない。一行目に、みんなわたしの子、とある。', '封面上没有名字，头一行写着：都是我的学生。'], ['Under it twelve names, and a line left free.', 'その下に名前が十二。一行、あけてある。', '底下十二个名字，空着一行。']]];
