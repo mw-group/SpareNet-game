@@ -10,7 +10,7 @@ export interface Gate { id: number; x: number; y: number; a: number; r: number; 
 export interface Block { x: number; y: number; r: number; kind: number }
 /** What happened in this step, for pictures and sounds. */
 export type Note = { k: 'shoot'; thing: Thing; x: number; y: number; echo: number } | { k: 'ring'; x: number; y: number; r: number; soft: boolean } | { k: 'hit'; x: number; y: number; n: number; big: boolean; id: number } | { k: 'dead'; x: number; y: number; kind: Mob['kind']; letter: number } | { k: 'hurt' | 'roll' | 'reload' | 'bite' | 'wave' | 'clear' | 'lost' | 'block' | 'nothing' | 'open' | 'shut' | 'weather' | 'white' | 'cross' };
-export interface Setup { belt: (Card | null)[]; crowd: Crowd | null; boss: number; book: number; page: number; need: number; hearts: number; ink: number; seed: number; blocks: Block[]; rules?: Rule[]; life?: number }
+export interface Setup { belt: (Card | null)[]; crowd: Crowd | null; boss: number; book: number; page: number; need: number; hearts: number; ink: number; seed: number; blocks: Block[]; rules?: Rule[]; life?: number; /** The very first page: slower foes, and the last heart stays. */ gentle?: boolean }
 export interface Order { x: number; y: number; roll: boolean; tap: boolean; hold: boolean }
 
 const len = (x: number, y: number): number => Math.hypot(x, y) || 1, lim = (v: number, a: number, b: number): number => Math.max(a, Math.min(b, v));
@@ -25,7 +25,7 @@ export class Fight {
   constructor(s: Setup, d: Dice) {
     this.s = s; this.d = d; this.belt = s.belt; this.blocks = s.blocks; this.hearts = this.full = s.hearts; if (s.life) this.hearts = Math.min(s.life, s.hearts); this.scale = s.need / 22; this.marks = fresh();
     for (const r of s.rules ?? []) { this.odd = { ...this.odd, ...r.odd }; this.back ||= !!r.back; this.hurt = Math.max(this.hurt, r.hurt ?? 1); this.hit *= r.hit ?? 1; this.hurry *= r.foeSpeed ?? 1; this.quick *= r.reload ?? 1; this.rollBell ||= !!r.rollBell; this.rollSec = Math.max(this.rollSec, r.rollWait ?? 1); }
-    this.plans = []; this.plan = this.reread();
+    if (s.gentle) this.hurry *= 0.75; this.plans = []; this.plan = this.reread();
     if (s.boss >= 0) this.setBoss(s.boss); else if (s.crowd) { const all: Foe[] = []; for (const k of FOES) for (let i = 0; i < (s.crowd[k] ?? 0); i++) all.push(k); for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(d() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; } this.total = all.length; const half = Math.ceil(all.length / 2); this.queue = [all.slice(0, half), all.slice(half)]; }
   }
   private reread(): Plan { const b = this.belt.map((c, i) => (i === this.off || this.white.includes(i) ? null : c)), n = b.length; this.plans = [read(b, this.odd)]; if (this.back) { const p = read([...b].reverse(), this.odd), f = (i: number): number => n - 1 - i, g = (q: Shot): Shot => ({ ...q, at: f(q.at) }); this.plans.push({ ...p, beats: p.beats.map((q) => ({ ...q, at: f(q.at), shots: q.shots.map(g), late: q.late.map(g) })) }); } this.plan = this.plans[this.pass % this.plans.length]; return this.plan; }
@@ -66,7 +66,7 @@ export class Fight {
     this.mobs.splice(this.mobs.indexOf(m), 1); this.downed++; this.marks.kills++; if (s?.thing === 'bird') this.marks.bird++; if (s?.looks.includes('twin')) this.marks.twin++; if (late) this.marks.late++; if (m.kind === 'rubber' && s?.looks.includes('sharp')) this.marks.rubbers++; this.notes.push({ k: 'dead', x: m.x, y: m.y, kind: m.kind, letter: m.letter });
   }
   private win(): void { if (this.done) return; this.done = 'won'; this.marks.onlyStone = !this.usedOther; for (const m of this.mobs) this.notes.push({ k: 'dead', x: m.x, y: m.y, kind: m.kind, letter: m.letter }); this.mobs = []; this.spits = []; this.zones = []; this.notes.push({ k: 'clear' }); }
-  private wound(): void { if (this.safe > 0 || this.rolling > 0 || this.done) return; this.hearts -= this.hurt; this.safe = SAFE; this.notes.push({ k: 'hurt' }); if (this.hearts <= 0) { this.hearts = 0; this.done = 'lost'; this.notes.push({ k: 'lost' }); } }
+  private wound(): void { if (this.safe > 0 || this.rolling > 0 || this.done) return; this.hearts -= this.hurt; if (this.s.gentle) this.hearts = Math.max(1, this.hearts); this.safe = SAFE; this.notes.push({ k: 'hurt' }); if (this.hearts <= 0) { this.hearts = 0; this.done = 'lost'; this.notes.push({ k: 'lost' }); } }
 
   // ───── foes ─────
   private spawn(kind: Foe, x: number, y: number, born = 0.7): Mob { const f = FOE[kind], m: Mob = { id: this.id++, kind, x: lim(x, -X + 20, X - 20), y: lim(y, LOW + 20, UP - 20), hp: f.hp * this.scale, full: f.hp * this.scale, r: f.r, speed: f.speed * (0.9 + this.d() * 0.2) * this.hurry, born: born + this.d() * 0.5, push: { x: 0, y: 0 }, cold: 0, burn: 0, burnHit: 0, face: 0, mode: 0, t: 1 + this.d() * 2, aim: 0, last: '', letter: Math.floor(this.d() * 60), flash: 0, hits: 0 }; this.mobs.push(m); return m; }

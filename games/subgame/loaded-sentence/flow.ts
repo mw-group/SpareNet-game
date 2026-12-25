@@ -15,7 +15,7 @@ export const strength = (save: Saved, run: Run): number => inkOf(save.own) * rul
 
 export function setupOf(save: Saved, run: Run): Setup {
   const base = { belt: run.belt, page: run.page, hearts: fullLife(save, run), life: run.life, ink: inkOf(save.own), seed: run.seed, rules: rulesOf(run) };
-  if (run.kind === 'book') return { ...base, book: run.book, crowd: run.page < 6 ? BOOKS[run.book].pages[run.page] : null, boss: run.page < 6 ? -1 : run.book, need: BOOKS[run.book].need, blocks: blocksOf(run.book, run.page) };
+  if (run.kind === 'book') return { ...base, gentle: run.book === 0 && run.page === 0, book: run.book, crowd: run.page < 6 ? BOOKS[run.book].pages[run.page] : null, boss: run.page < 6 ? -1 : run.book, need: BOOKS[run.book].need, blocks: blocksOf(run.book, run.page) };
   if (run.kind === 'limit') { const l = LIMITS[run.book]; return { ...base, book: run.book, page: 5, crowd: l.crowd, boss: -1, need: l.need, ink: 1, hearts: 6, life: 6, blocks: blocksOf(run.book, 3) }; }
   const e = endless(run.page), book = e.boss >= 0 ? e.boss : (run.page * 3 + run.seed) % 8; return { ...base, book, page: e.boss >= 0 ? 6 : 1 + (run.page % 5), crowd: e.crowd, boss: e.boss, need: e.need, blocks: blocksOf(book, e.boss >= 0 ? 6 : run.page % 6) };
 }
@@ -37,7 +37,7 @@ export function afterPage(ctx: Ctx, save: Saved, run: Run, f: Fight): void {
   const out: Ended = { won, kind: run.kind, book: run.book, page: run.page, belt: [...run.belt], bench: [...run.bench], ink: 0, tasks: done, time: f.t, mark: false, record: false }; ctx.platform.event('level_end', { kind: run.kind, book: run.book + 1, page: run.page + 1, won, seconds: Math.round(f.t) });
   if (run.kind === 'limit') { save.run = null; if (won && (!save.times[run.book] || f.t < save.times[run.book])) { save.times[run.book] = Math.round(f.t * 10) / 10; out.record = true; } keep(ctx, save); ctx.goto('over', out); return; }
   if (!won) { save.run = null; out.mark = run.kind === 'book' && !!save.marks[run.book]; if (run.kind === 'endless') { out.record = run.page > save.best; save.best = Math.max(save.best, run.page); ctx.platform.rank.submit(save.best); } keep(ctx, save); ctx.goto('over', out); return; }
-  const heal = rulesOf(run).reduce((a, r) => a + (r.heal ?? 0), 0); run.life = Math.min(fullLife(save, run), f.hearts + 1 + heal);
+  const heal = rulesOf(run).reduce((a, r) => a + (r.heal ?? 0), 0); run.life = run.kind === 'book' && run.book === 0 && run.page === 0 ? fullLife(save, run) : Math.min(fullLife(save, run), f.hearts + 1 + heal);
   if (run.kind === 'book') {
     const key = run.book * 10 + run.page; if (!save.paid.includes(key)) { save.paid.push(key); out.ink = pagePay(run.book); }
     if (run.page === 6) { const new1 = save.open <= run.book; if (new1) out.ink += bookPay(run.book); save.ink += out.ink; save.open = Math.max(save.open, run.book + 1); save.marks[run.book] = null; save.pins[run.book] = []; save.lines.push({ belt: run.belt.filter((c): c is Card => !!c), book: run.book, name: save.lines.length % 12 }); if (save.lines.length > 24) save.lines.shift(); out.record = new1; save.run = null; keep(ctx, save); ctx.goto('over', out); return; }
