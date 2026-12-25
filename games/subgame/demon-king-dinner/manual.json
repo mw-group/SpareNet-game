@@ -1,0 +1,110 @@
+{
+  "en": {
+    "goal": "The Demon King has invited himself to dinner in twenty-one days. You own one pot, three bowls and one chair. Every day you go to see one person.",
+    "steps": [
+      "Hit until his red bar is empty and you get his thing. Listen until his gold bar is full and he becomes your friend. You can never have both.",
+      "The circles above his head are his next blows. An empty ring is a pause: then listening counts double.",
+      "Block takes part of the blow away and doubles your next hit or listen.",
+      "Things make you stronger on the road. At the dinner each serves one dish and is used up. Friends help on the road too, and at the table they help with every dish of their taste.",
+      "After a week three dishes hang on the door, after two weeks all seven. Five chairs, ten things, two things to a dish at most.",
+      "What is missing in all seven dishes together must stay under ten. If not, he comes back three days later and brings something himself."
+    ],
+    "controls": [
+      {
+        "input": "Tap or click a lamp; arrow keys and Space; stick and A",
+        "does": "Choose whom to see"
+      },
+      {
+        "input": "Tap a button; Z, X, C; A, X, B",
+        "does": "Hit, listen, block"
+      },
+      {
+        "input": "Tap or drag; arrow keys and Space; stick and A",
+        "does": "Lay the table"
+      },
+      {
+        "input": "Esc or P; Start",
+        "does": "A breather"
+      }
+    ],
+    "tips": [
+      "The two numbers under each face are the least you can lose, for hitting and for listening. Red means: more than you have.",
+      "Resting for a day heals twice as much.",
+      "If you are beaten, your life grows by two and he is still there tomorrow.",
+      "Three years are needed to fill all forty-eight pages of the guestbook.",
+      "You can leave at any time; even a meeting goes on where it stopped."
+    ]
+  },
+  "ja": {
+    "goal": "二十一日後、魔王が晩ごはんに来る。家にあるのは鍋ひとつ、お茶わん三つ、椅子ひとつ。一日にひとりずつ、会いに行こう。",
+    "steps": [
+      "たたいて赤い線をなくせば、その人の物がもらえる。聞いて金の線をいっぱいにすれば、友だちになる。両方はもらえない。",
+      "頭の上の丸は、次の手。空の丸はひと休みで、その時に聞くと二つぶん進む。",
+      "ふせぐと痛みがへり、次の「たたく」「きく」が二倍になる。",
+      "物は道中の力になる。晩ごはんでは一皿に使って、それきり。友だちは道中でも助けてくれて、食卓では同じ味の皿ぜんぶを助ける。",
+      "一週間で三皿、二週間で七皿ぜんぶの献立が戸にはられる。椅子は五つ、物は十まで、一皿に物はふたつまで。",
+      "七皿の不足をたして、十より少なければ成功。だめでも三日後に、一品持ってまた来る。"
+    ],
+    "controls": [
+      {
+        "input": "あかりをタップ・クリック、矢印キーとスペース、スティックとA",
+        "does": "会う人を選ぶ"
+      },
+      {
+        "input": "ボタンをタップ、Z・X・C、A・X・B",
+        "does": "たたく・きく・ふせぐ"
+      },
+      {
+        "input": "タップかドラッグ、矢印キーとスペース、スティックとA",
+        "does": "食卓をととのえる"
+      },
+      {
+        "input": "Esc、P、Start",
+        "does": "ひと休み"
+      }
+    ],
+    "tips": [
+      "顔の下のふたつの数は、いちばん上手にやった時にへる命。左がたたく、右がきく。赤は、今の命では足りない。",
+      "一日休むと、二倍回復する。",
+      "負けると命の上限が2ふえる。相手はあしたもいる。",
+      "芳名帳の48ページをうめるには、三年かかる。",
+      "いつやめても大丈夫。会っている途中でも、そこからつづく。"
+    ]
+  },
+  "zh": {
+    "goal": "二十一天后，魔王要来你家吃饭。家里只有一口锅，三个碗，一把椅子。每天去见一个人。",
+    "steps": [
+      "打：红条打空，得他的东西。听：金条听满，他跟你回家做朋友。两样不能都要。",
+      "他头顶的圈是后面几手，数字是会打掉你几点。空圈是停手，这时听一句顶两句。",
+      "挡：这一手少挨一些，下一手的打或听加倍。",
+      "东西让你路上更能打；晚饭那天只能用在一道菜里。朋友路上帮小忙，晚饭那天坐下来，同味的菜道道都帮。",
+      "一个星期以后门上贴出三道菜，两个星期以后七道全贴出来。五把椅子，最多十样东西，一道菜最多两样。",
+      "七道菜一共差不到十点，这顿饭就成了。没成也不要紧，三天后他自己带一样菜再来。"
+    ],
+    "controls": [
+      {
+        "input": "点灯；方向键加空格；摇杆加 A",
+        "does": "选去见谁"
+      },
+      {
+        "input": "点按钮；Z、X、C；手柄 A、X、B",
+        "does": "打、听、挡"
+      },
+      {
+        "input": "点或者拖；方向键加空格；摇杆加 A",
+        "does": "摆桌子"
+      },
+      {
+        "input": "Esc 或 P；手柄 Start",
+        "does": "歇一下"
+      }
+    ],
+    "tips": [
+      "每张脸底下两个数，是打、听各自最少要掉几点命。写成红的，就是现在的命不够。",
+      "歇一天，回两份命。",
+      "输了命的上限加 2，那个人明天还在。",
+      "留言簿四十八页，要三年才写得满。",
+      "随时可以走，正见着面也行，回来从那一手接着。"
+    ]
+  }
+}

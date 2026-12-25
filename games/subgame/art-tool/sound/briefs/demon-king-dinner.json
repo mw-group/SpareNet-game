@@ -1,0 +1,392 @@
+{
+  "title": "The Demon King Is Coming to Dinner",
+  "zh": "魔王下周来吃饭",
+  "game": "A young cook has twenty-one days to win things and friends for one dinner. Every visitor can be beaten or heard out.",
+  "player": "Alone, phone or computer, often in the evening.",
+  "mood": "A warm kitchen at night, a little lonely at first and louder with every friend. Nothing sharp, nothing frightening.",
+  "music": [
+    {
+      "name": "home",
+      "seconds": 30,
+      "what": "A small slow tune for a kitchen that fills up, leaving room for the noises of the friends. No seam.",
+      "zh": "标题、家里、留言簿"
+    },
+    {
+      "name": "road",
+      "seconds": 23,
+      "what": "The same tune walking, light and a bit cheeky, for two people facing each other. No seam.",
+      "zh": "地图、见面"
+    },
+    {
+      "name": "dinner",
+      "seconds": 22,
+      "what": "Almost silence: one long quiet breath and a rare single tone, so that the friends are what one hears. No seam.",
+      "zh": "晚饭"
+    },
+    {
+      "name": "end",
+      "seconds": 17,
+      "what": "The tune whole and full for washing up together. No seam.",
+      "zh": "结尾"
+    }
+  ],
+  "effects": [
+    {
+      "name": "tap",
+      "seconds": 0.15,
+      "often": "on every button",
+      "what": "A knuckle on wood.",
+      "zh": "按钮"
+    },
+    {
+      "name": "move",
+      "seconds": 0.1,
+      "often": "often",
+      "what": "The mark moves on.",
+      "zh": "移动选框"
+    },
+    {
+      "name": "no",
+      "seconds": 0.3,
+      "often": "now and then",
+      "what": "Not possible. Kind.",
+      "zh": "不行"
+    },
+    {
+      "name": "page",
+      "seconds": 0.2,
+      "often": "often",
+      "what": "A page turns.",
+      "zh": "翻页"
+    },
+    {
+      "name": "letter",
+      "seconds": 0.9,
+      "often": "once a year",
+      "what": "An envelope is opened.",
+      "zh": "拆信"
+    },
+    {
+      "name": "hit",
+      "seconds": 0.5,
+      "often": "very often",
+      "what": "A spoon on something soft, funny, never painful.",
+      "zh": "打"
+    },
+    {
+      "name": "first",
+      "seconds": 0.7,
+      "often": "often",
+      "what": "A friend strikes along: two in one.",
+      "zh": "头一下"
+    },
+    {
+      "name": "pan",
+      "seconds": 0.8,
+      "often": "very often",
+      "what": "A frying pan catches a blow.",
+      "zh": "挡"
+    },
+    {
+      "name": "word",
+      "seconds": 0.6,
+      "often": "very often",
+      "what": "Somebody says a few words, no language.",
+      "zh": "说话"
+    },
+    {
+      "name": "pause",
+      "seconds": 1.1,
+      "often": "very often",
+      "what": "He has stopped. The air is open.",
+      "zh": "停手"
+    },
+    {
+      "name": "hurt",
+      "seconds": 0.45,
+      "often": "very often",
+      "what": "One is pushed back a step. Harmless.",
+      "zh": "挨了一下"
+    },
+    {
+      "name": "save",
+      "seconds": 0.7,
+      "often": "often",
+      "what": "A friend steps in between.",
+      "zh": "朋友替挡"
+    },
+    {
+      "name": "thing",
+      "seconds": 1.4,
+      "often": "often",
+      "what": "A thing is won.",
+      "zh": "得到东西"
+    },
+    {
+      "name": "friend",
+      "seconds": 2.2,
+      "often": "often",
+      "what": "Somebody comes along home. Warmer than a win.",
+      "zh": "多了朋友"
+    },
+    {
+      "name": "lost",
+      "seconds": 1.9,
+      "often": "now and then",
+      "what": "Beaten, a small sigh.",
+      "zh": "输了"
+    },
+    {
+      "name": "night",
+      "seconds": 2,
+      "often": "often",
+      "what": "The door shuts, evening.",
+      "zh": "晚上"
+    },
+    {
+      "name": "dawn",
+      "seconds": 1.4,
+      "often": "often",
+      "what": "Morning.",
+      "zh": "早上"
+    },
+    {
+      "name": "pin",
+      "seconds": 0.5,
+      "often": "twice a year",
+      "what": "A paper is pinned to the door.",
+      "zh": "贴菜单"
+    },
+    {
+      "name": "sit",
+      "seconds": 0.5,
+      "often": "often",
+      "what": "Shoes are put down in the yard.",
+      "zh": "放鞋"
+    },
+    {
+      "name": "put",
+      "seconds": 0.5,
+      "often": "very often",
+      "what": "Something is put on wood.",
+      "zh": "放下"
+    },
+    {
+      "name": "serve",
+      "seconds": 0.8,
+      "often": "often",
+      "what": "A plate slides along the table.",
+      "zh": "上菜"
+    },
+    {
+      "name": "eat",
+      "seconds": 0.9,
+      "often": "often",
+      "what": "A very big person takes a bite.",
+      "zh": "他吃"
+    },
+    {
+      "name": "brow",
+      "seconds": 0.8,
+      "often": "often",
+      "what": "He frowns.",
+      "zh": "皱眉"
+    },
+    {
+      "name": "knock",
+      "seconds": 1.2,
+      "often": "now and then",
+      "what": "Three heavy knocks at the door.",
+      "zh": "敲门"
+    },
+    {
+      "name": "notyet",
+      "seconds": 2.2,
+      "often": "now and then",
+      "what": "Not yet. Embarrassed, not angry.",
+      "zh": "还差点"
+    },
+    {
+      "name": "won",
+      "seconds": 4.2,
+      "often": "three times in all",
+      "what": "The seventh plate is empty.",
+      "zh": "成了"
+    },
+    {
+      "name": "badge",
+      "seconds": 1.2,
+      "often": "once",
+      "what": "A badge.",
+      "zh": "得章"
+    },
+    {
+      "name": "y-goose",
+      "seconds": 0.7,
+      "often": "all the time, very soft; many together are the music of the house",
+      "what": "A goose, two short honks. Told apart from the others with closed eyes.",
+      "zh": "鹅"
+    },
+    {
+      "name": "y-tanuki",
+      "seconds": 0.7,
+      "often": "all the time, very soft; many together are the music of the house",
+      "what": "A tanuki drumming on the belly. Told apart from the others with closed eyes.",
+      "zh": "狸"
+    },
+    {
+      "name": "y-grinder",
+      "seconds": 0.7,
+      "often": "all the time, very soft; many together are the music of the house",
+      "what": "A knife on a grindstone. Told apart from the others with closed eyes.",
+      "zh": "磨刀"
+    },
+    {
+      "name": "y-well",
+      "seconds": 0.7,
+      "often": "all the time, very soft; many together are the music of the house",
+      "what": "Two drops in a well. Told apart from the others with closed eyes.",
+      "zh": "井"
+    },
+    {
+      "name": "y-melon",
+      "seconds": 0.7,
+      "often": "all the time, very soft; many together are the music of the house",
+      "what": "Knocking on a melon. Told apart from the others with closed eyes.",
+      "zh": "偷瓜三兄弟"
+    },
+    {
+      "name": "y-clay",
+      "seconds": 0.7,
+      "often": "all the time, very soft; many together are the music of the house",
+      "what": "Clay tapped with a knuckle. Told apart from the others with closed eyes.",
+      "zh": "泥人"
+    },
+    {
+      "name": "y-mill",
+      "seconds": 0.7,
+      "often": "all the time, very soft; many together are the music of the house",
+      "what": "A creaking windmill. Told apart from the others with closed eyes.",
+      "zh": "风车"
+    },
+    {
+      "name": "y-dog",
+      "seconds": 0.7,
+      "often": "all the time, very soft; many together are the music of the house",
+      "what": "A small friendly dog. Told apart from the others with closed eyes.",
+      "zh": "狗"
+    },
+    {
+      "name": "y-bear",
+      "seconds": 0.7,
+      "often": "all the time, very soft; many together are the music of the house",
+      "what": "A snoring bear. Told apart from the others with closed eyes.",
+      "zh": "熊"
+    },
+    {
+      "name": "y-snake",
+      "seconds": 0.7,
+      "often": "all the time, very soft; many together are the music of the house",
+      "what": "Two notes on a lute. Told apart from the others with closed eyes.",
+      "zh": "蛇"
+    },
+    {
+      "name": "y-woodman",
+      "seconds": 0.7,
+      "often": "all the time, very soft; many together are the music of the house",
+      "what": "Two strokes of an axe. Told apart from the others with closed eyes.",
+      "zh": "樵夫"
+    },
+    {
+      "name": "y-knight",
+      "seconds": 0.7,
+      "often": "all the time, very soft; many together are the music of the house",
+      "what": "Armour, two clinks. Told apart from the others with closed eyes.",
+      "zh": "骑士"
+    },
+    {
+      "name": "y-troupe",
+      "seconds": 0.7,
+      "often": "all the time, very soft; many together are the music of the house",
+      "what": "A drum, three beats. Told apart from the others with closed eyes.",
+      "zh": "戏班"
+    },
+    {
+      "name": "y-cloud",
+      "seconds": 0.7,
+      "often": "all the time, very soft; many together are the music of the house",
+      "what": "A little rain. Told apart from the others with closed eyes.",
+      "zh": "云"
+    },
+    {
+      "name": "y-peddler",
+      "seconds": 0.7,
+      "often": "all the time, very soft; many together are the music of the house",
+      "what": "Somebody calls his wares. Told apart from the others with closed eyes.",
+      "zh": "卖影子的"
+    },
+    {
+      "name": "y-river",
+      "seconds": 0.7,
+      "often": "all the time, very soft; many together are the music of the house",
+      "what": "Bubbles. Told apart from the others with closed eyes.",
+      "zh": "河神"
+    },
+    {
+      "name": "y-porter",
+      "seconds": 0.7,
+      "often": "all the time, very soft; many together are the music of the house",
+      "what": "A spear on stone. Told apart from the others with closed eyes.",
+      "zh": "门卫"
+    },
+    {
+      "name": "y-cook",
+      "seconds": 0.7,
+      "often": "all the time, very soft; many together are the music of the house",
+      "what": "Fast chopping. Told apart from the others with closed eyes.",
+      "zh": "厨子"
+    },
+    {
+      "name": "y-tailor",
+      "seconds": 0.7,
+      "often": "all the time, very soft; many together are the music of the house",
+      "what": "Two snips of scissors. Told apart from the others with closed eyes.",
+      "zh": "裁缝"
+    },
+    {
+      "name": "y-hounds",
+      "seconds": 0.7,
+      "often": "all the time, very soft; many together are the music of the house",
+      "what": "Three small barks, low to high. Told apart from the others with closed eyes.",
+      "zh": "看门犬"
+    },
+    {
+      "name": "y-harper",
+      "seconds": 0.7,
+      "often": "all the time, very soft; many together are the music of the house",
+      "what": "Four harp notes. Told apart from the others with closed eyes.",
+      "zh": "琴师"
+    },
+    {
+      "name": "y-chair",
+      "seconds": 0.7,
+      "often": "all the time, very soft; many together are the music of the house",
+      "what": "Three wooden steps. Told apart from the others with closed eyes.",
+      "zh": "椅子"
+    },
+    {
+      "name": "y-shade",
+      "seconds": 0.7,
+      "often": "all the time, very soft; many together are the music of the house",
+      "what": "A very low hum. Told apart from the others with closed eyes.",
+      "zh": "影子"
+    },
+    {
+      "name": "y-sister",
+      "seconds": 0.7,
+      "often": "all the time, very soft; many together are the music of the house",
+      "what": "Humming three notes. Told apart from the others with closed eyes.",
+      "zh": "妹妹"
+    }
+  ]
+}

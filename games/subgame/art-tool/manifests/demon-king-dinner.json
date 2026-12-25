@@ -1,0 +1,1675 @@
+{
+  "style": "A storybook in gouache, painted at night. Matt opaque colour with a dry brush, a darker dry stroke on the side away from the candle and a warm edge towards it, light from the upper left. Rounded simple shapes, no black outlines, dot eyes. Everything around is aubergine, plum and mauve; only food and candle light have bright colours. Colours: ink #22182f, night #2d2140, plum #4a3159, candle #f3a549, cream #f8e8c9, rust #b9523c, teal #3f8086, moss #66804f. No text. No text, no letters, no numbers, no logo, no signature.",
+  "items": [
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A small village kitchen at night by candle light. In the middle a young cook with a brown bun, cream shirt and red apron, holding a big spoon; left a white goose with a teal headscarf and shawl, looking stern; right a small yellow dog. Clay stove with one black pot on the far left, bowls on a low table, a few kitchen things on a shelf. In the door frame on the right the huge Demon King bends down to look in: violet face, bone horns, black goatee, dark cape with rust-red spikes and a gold chain. Behind him a blue night sky with a moon. Calm dark wall in the upper middle for the title."
+    },
+    {
+      "name": "opening",
+      "file": "assets/img/opening.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "cover",
+      "refUse": "same",
+      "prompt": "The cover once more, a little wider on all sides."
+    },
+    {
+      "name": "room",
+      "file": "assets/img/room.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "cover",
+      "refUse": "part",
+      "prompt": "The same kitchen, empty of people: clay stove with one black pot, low table with three bowls and a candle, three bare shelves on the wall, wooden floor; on the right the open door, a yard of flat green flagstones and a night sky with a moon. The wall above and the yard are left bare."
+    },
+    {
+      "name": "hall",
+      "file": "assets/img/hall.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "room",
+      "refUse": "cast",
+      "prompt": "A dark aubergine wall for a dinner: one tall window with a night sky in the middle, one candle on a small bracket left and right. Nobody, no table."
+    },
+    {
+      "name": "map",
+      "file": "assets/img/map.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "room",
+      "refUse": "cast",
+      "prompt": "A painted map at night from left to right: a village with three huts, a dark green wood, a violet land with the castle of many towers. One pale road winds through all three. Large quiet areas without details."
+    },
+    {
+      "name": "road-0",
+      "file": "assets/img/road-0.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "room",
+      "refUse": "cast",
+      "prompt": "Only the place, nobody: a village road at dusk, four small huts with one lit window each, plum-coloured ground. Horizon a little below the middle, the lower part is empty ground."
+    },
+    {
+      "name": "road-1",
+      "file": "assets/img/road-1.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "room",
+      "refUse": "cast",
+      "prompt": "Only the place, nobody: a wood at night, round dark green trees in a row, dark green ground. Horizon a little below the middle, the lower part is empty ground."
+    },
+    {
+      "name": "road-2",
+      "file": "assets/img/road-2.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "room",
+      "refUse": "cast",
+      "prompt": "Only the place, nobody: a hall of the castle, violet pillars, dark arched windows, two candles, violet floor. Horizon a little below the middle, the lower part is empty ground."
+    },
+    {
+      "name": "table",
+      "file": "assets/img/table.png",
+      "size": [
+        1320,
+        140
+      ],
+      "transparent": true,
+      "prompt": "A very long dinner table seen from the front, white cloth with a scalloped edge, empty."
+    },
+    {
+      "name": "g0",
+      "file": "assets/img/g0.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "cover",
+      "refUse": "part",
+      "prompt": "A big white goose with a teal headscarf and teal shawl, orange beak, one stern brow. Whole figure, seen from the front, friendly and a little funny, feet on one line."
+    },
+    {
+      "name": "g0-down",
+      "file": "assets/img/g0-down.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g0",
+      "refUse": "same",
+      "prompt": "The same one at the moment of a pause: eyes lowered to the own shoes, head a little lower, mouth small."
+    },
+    {
+      "name": "g1",
+      "file": "assets/img/g1.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g0",
+      "refUse": "cast",
+      "prompt": "A tanuki in a straw hat, cream belly, holding a red account book. Whole figure, seen from the front, friendly and a little funny, feet on one line."
+    },
+    {
+      "name": "g1-down",
+      "file": "assets/img/g1-down.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g1",
+      "refUse": "same",
+      "prompt": "The same one at the moment of a pause: eyes lowered to the own shoes, head a little lower, mouth small."
+    },
+    {
+      "name": "g2",
+      "file": "assets/img/g2.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g0",
+      "refUse": "cast",
+      "prompt": "An old knife grinder with a white beard, red cap, blue-grey coat, beside a round grindstone. Whole figure, seen from the front, friendly and a little funny, feet on one line."
+    },
+    {
+      "name": "g2-down",
+      "file": "assets/img/g2-down.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g2",
+      "refUse": "same",
+      "prompt": "The same one at the moment of a pause: eyes lowered to the own shoes, head a little lower, mouth small."
+    },
+    {
+      "name": "g3",
+      "file": "assets/img/g3.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g0",
+      "refUse": "cast",
+      "prompt": "A stone well with a red roof; two pale round eyes and one teal hand look out of the dark. Whole figure, seen from the front, friendly and a little funny, feet on one line."
+    },
+    {
+      "name": "g3-down",
+      "file": "assets/img/g3-down.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g3",
+      "refUse": "same",
+      "prompt": "The same one at the moment of a pause: eyes lowered to the own shoes, head a little lower, mouth small."
+    },
+    {
+      "name": "g4",
+      "file": "assets/img/g4.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g0",
+      "refUse": "cast",
+      "prompt": "Three melon thieves in a row, big, middle, small, black masks, striped shirts, one striped melon. Whole figure, seen from the front, friendly and a little funny, feet on one line."
+    },
+    {
+      "name": "g4-down",
+      "file": "assets/img/g4-down.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g4",
+      "refUse": "same",
+      "prompt": "The same one at the moment of a pause: eyes lowered to the own shoes, head a little lower, mouth small."
+    },
+    {
+      "name": "g5",
+      "file": "assets/img/g5.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g0",
+      "refUse": "cast",
+      "prompt": "A man of unglazed brown clay with cracks, hugging a violet wine jar. Whole figure, seen from the front, friendly and a little funny, feet on one line."
+    },
+    {
+      "name": "g5-down",
+      "file": "assets/img/g5-down.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g5",
+      "refUse": "same",
+      "prompt": "The same one at the moment of a pause: eyes lowered to the own shoes, head a little lower, mouth small."
+    },
+    {
+      "name": "g6",
+      "file": "assets/img/g6.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g0",
+      "refUse": "cast",
+      "prompt": "A white windmill with a red roof and a contrary small face. Whole figure, seen from the front, friendly and a little funny, feet on one line."
+    },
+    {
+      "name": "g6-down",
+      "file": "assets/img/g6-down.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g6",
+      "refUse": "same",
+      "prompt": "The same one at the moment of a pause: eyes lowered to the own shoes, head a little lower, mouth small."
+    },
+    {
+      "name": "g7",
+      "file": "assets/img/g7.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "cover",
+      "refUse": "part",
+      "prompt": "A yellow dog with a white chest and a red collar. Whole figure, seen from the front, friendly and a little funny, feet on one line."
+    },
+    {
+      "name": "g7-down",
+      "file": "assets/img/g7-down.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g7",
+      "refUse": "same",
+      "prompt": "The same one at the moment of a pause: eyes lowered to the own shoes, head a little lower, mouth small."
+    },
+    {
+      "name": "g8",
+      "file": "assets/img/g8.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g0",
+      "refUse": "cast",
+      "prompt": "A very big brown bear sitting, honey jar in the paw. Whole figure, seen from the front, friendly and a little funny, feet on one line."
+    },
+    {
+      "name": "g8-down",
+      "file": "assets/img/g8-down.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g8",
+      "refUse": "same",
+      "prompt": "The same one at the moment of a pause: eyes lowered to the own shoes, head a little lower, mouth small."
+    },
+    {
+      "name": "g9",
+      "file": "assets/img/g9.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g0",
+      "refUse": "cast",
+      "prompt": "A green snake with a violet turban, coiled, crystal ball beside it. Whole figure, seen from the front, friendly and a little funny, feet on one line."
+    },
+    {
+      "name": "g9-down",
+      "file": "assets/img/g9-down.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g9",
+      "refUse": "same",
+      "prompt": "The same one at the moment of a pause: eyes lowered to the own shoes, head a little lower, mouth small."
+    },
+    {
+      "name": "g10",
+      "file": "assets/img/g10.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g0",
+      "refUse": "cast",
+      "prompt": "A stout woodman in a red coat with two heads, one dark beard and one red beard, axe. Whole figure, seen from the front, friendly and a little funny, feet on one line."
+    },
+    {
+      "name": "g10-down",
+      "file": "assets/img/g10-down.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g10",
+      "refUse": "same",
+      "prompt": "The same one at the moment of a pause: eyes lowered to the own shoes, head a little lower, mouth small."
+    },
+    {
+      "name": "g11",
+      "file": "assets/img/g11.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g0",
+      "refUse": "cast",
+      "prompt": "A knight in grey armour with a red plume, teal shield with a yellow cross, sword. Whole figure, seen from the front, friendly and a little funny, feet on one line."
+    },
+    {
+      "name": "g11-down",
+      "file": "assets/img/g11-down.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g11",
+      "refUse": "same",
+      "prompt": "The same one at the moment of a pause: eyes lowered to the own shoes, head a little lower, mouth small."
+    },
+    {
+      "name": "g12",
+      "file": "assets/img/g12.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g0",
+      "refUse": "cast",
+      "prompt": "Three mushrooms with faces, red, teal and violet caps, a drum in front. Whole figure, seen from the front, friendly and a little funny, feet on one line."
+    },
+    {
+      "name": "g12-down",
+      "file": "assets/img/g12-down.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g12",
+      "refUse": "same",
+      "prompt": "The same one at the moment of a pause: eyes lowered to the own shoes, head a little lower, mouth small."
+    },
+    {
+      "name": "g13",
+      "file": "assets/img/g13.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g0",
+      "refUse": "cast",
+      "prompt": "A pale blue cloud with a face, two tears and three drops. Whole figure, seen from the front, friendly and a little funny, feet on one line."
+    },
+    {
+      "name": "g13-down",
+      "file": "assets/img/g13-down.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g13",
+      "refUse": "same",
+      "prompt": "The same one at the moment of a pause: eyes lowered to the own shoes, head a little lower, mouth small."
+    },
+    {
+      "name": "g14",
+      "file": "assets/img/g14.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g0",
+      "refUse": "cast",
+      "prompt": "A pedlar in a dark violet hood, only two bright eyes in the face, lantern in the hand, three small shadows beside. Whole figure, seen from the front, friendly and a little funny, feet on one line."
+    },
+    {
+      "name": "g14-down",
+      "file": "assets/img/g14-down.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g14",
+      "refUse": "same",
+      "prompt": "The same one at the moment of a pause: eyes lowered to the own shoes, head a little lower, mouth small."
+    },
+    {
+      "name": "g15",
+      "file": "assets/img/g15.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g0",
+      "refUse": "cast",
+      "prompt": "A stout teal river god with a gold crown, whiskers, ear fins, a red carp under the arm. Whole figure, seen from the front, friendly and a little funny, feet on one line."
+    },
+    {
+      "name": "g15-down",
+      "file": "assets/img/g15-down.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g15",
+      "refUse": "same",
+      "prompt": "The same one at the moment of a pause: eyes lowered to the own shoes, head a little lower, mouth small."
+    },
+    {
+      "name": "g16",
+      "file": "assets/img/g16.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g0",
+      "refUse": "cast",
+      "prompt": "A gatekeeper with a violet face, white beard, helmet and spear, holding a register. Whole figure, seen from the front, friendly and a little funny, feet on one line."
+    },
+    {
+      "name": "g16-down",
+      "file": "assets/img/g16-down.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g16",
+      "refUse": "same",
+      "prompt": "The same one at the moment of a pause: eyes lowered to the own shoes, head a little lower, mouth small."
+    },
+    {
+      "name": "g17",
+      "file": "assets/img/g17.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g0",
+      "refUse": "cast",
+      "prompt": "A cook with a violet face, black moustache, tall white hat, red apron, ladle. Whole figure, seen from the front, friendly and a little funny, feet on one line."
+    },
+    {
+      "name": "g17-down",
+      "file": "assets/img/g17-down.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g17",
+      "refUse": "same",
+      "prompt": "The same one at the moment of a pause: eyes lowered to the own shoes, head a little lower, mouth small."
+    },
+    {
+      "name": "g18",
+      "file": "assets/img/g18.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g0",
+      "refUse": "cast",
+      "prompt": "A thin tailor with four arms, violet face, yellow round glasses, small horns, tape measure. Whole figure, seen from the front, friendly and a little funny, feet on one line."
+    },
+    {
+      "name": "g18-down",
+      "file": "assets/img/g18-down.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g18",
+      "refUse": "same",
+      "prompt": "The same one at the moment of a pause: eyes lowered to the own shoes, head a little lower, mouth small."
+    },
+    {
+      "name": "g19",
+      "file": "assets/img/g19.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g0",
+      "refUse": "cast",
+      "prompt": "A dark violet watchdog with three heads, red collars with yellow bells. Whole figure, seen from the front, friendly and a little funny, feet on one line."
+    },
+    {
+      "name": "g19-down",
+      "file": "assets/img/g19-down.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g19",
+      "refUse": "same",
+      "prompt": "The same one at the moment of a pause: eyes lowered to the own shoes, head a little lower, mouth small."
+    },
+    {
+      "name": "g20",
+      "file": "assets/img/g20.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g0",
+      "refUse": "cast",
+      "prompt": "A harper with long cream hair, teal robe, gold harp with one broken string. Whole figure, seen from the front, friendly and a little funny, feet on one line."
+    },
+    {
+      "name": "g20-down",
+      "file": "assets/img/g20-down.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g20",
+      "refUse": "same",
+      "prompt": "The same one at the moment of a pause: eyes lowered to the own shoes, head a little lower, mouth small."
+    },
+    {
+      "name": "g21",
+      "file": "assets/img/g21.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g0",
+      "refUse": "cast",
+      "prompt": "A wooden armchair with a red cushion and a face on it. Whole figure, seen from the front, friendly and a little funny, feet on one line."
+    },
+    {
+      "name": "g21-down",
+      "file": "assets/img/g21-down.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g21",
+      "refUse": "same",
+      "prompt": "The same one at the moment of a pause: eyes lowered to the own shoes, head a little lower, mouth small."
+    },
+    {
+      "name": "g22",
+      "file": "assets/img/g22.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g0",
+      "refUse": "cast",
+      "prompt": "A black shadow with horns and two glowing yellow eyes, arms spread. Whole figure, seen from the front, friendly and a little funny, feet on one line."
+    },
+    {
+      "name": "g22-down",
+      "file": "assets/img/g22-down.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g22",
+      "refUse": "same",
+      "prompt": "The same one at the moment of a pause: eyes lowered to the own shoes, head a little lower, mouth small."
+    },
+    {
+      "name": "g23",
+      "file": "assets/img/g23.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g0",
+      "refUse": "cast",
+      "prompt": "A young woman with a pale violet face, small horns, long black hair, wine-red dress, holding a white plate. Whole figure, seen from the front, friendly and a little funny, feet on one line."
+    },
+    {
+      "name": "g23-down",
+      "file": "assets/img/g23-down.png",
+      "size": [
+        240,
+        240
+      ],
+      "transparent": true,
+      "ref": "g23",
+      "refUse": "same",
+      "prompt": "The same one at the moment of a pause: eyes lowered to the own shoes, head a little lower, mouth small."
+    },
+    {
+      "name": "host-stand",
+      "file": "assets/img/host-stand.png",
+      "size": [
+        230,
+        230
+      ],
+      "transparent": true,
+      "ref": "cover",
+      "refUse": "part",
+      "prompt": "A young cook with a brown bun, cream shirt and red apron, standing, spoon in the hand."
+    },
+    {
+      "name": "host-hit",
+      "file": "assets/img/host-hit.png",
+      "size": [
+        230,
+        230
+      ],
+      "transparent": true,
+      "ref": "host-stand",
+      "refUse": "same",
+      "prompt": "A young cook with a brown bun, cream shirt and red apron, swinging the spoon forward."
+    },
+    {
+      "name": "host-listen",
+      "file": "assets/img/host-listen.png",
+      "size": [
+        230,
+        230
+      ],
+      "transparent": true,
+      "ref": "host-stand",
+      "refUse": "same",
+      "prompt": "A young cook with a brown bun, cream shirt and red apron, one hand behind the ear."
+    },
+    {
+      "name": "host-block",
+      "file": "assets/img/host-block.png",
+      "size": [
+        230,
+        230
+      ],
+      "transparent": true,
+      "ref": "host-stand",
+      "refUse": "same",
+      "prompt": "A young cook with a brown bun, cream shirt and red apron, holding a black frying pan in front like a shield."
+    },
+    {
+      "name": "host-down",
+      "file": "assets/img/host-down.png",
+      "size": [
+        230,
+        230
+      ],
+      "transparent": true,
+      "ref": "host-stand",
+      "refUse": "same",
+      "prompt": "A young cook with a brown bun, cream shirt and red apron, beaten, eyes closed, head low."
+    },
+    {
+      "name": "host-wash",
+      "file": "assets/img/host-wash.png",
+      "size": [
+        230,
+        230
+      ],
+      "transparent": true,
+      "ref": "host-stand",
+      "refUse": "same",
+      "prompt": "A young cook with a brown bun, cream shirt and red apron, drying a white plate."
+    },
+    {
+      "name": "king-0",
+      "file": "assets/img/king-0.png",
+      "size": [
+        430,
+        480
+      ],
+      "transparent": true,
+      "ref": "cover",
+      "refUse": "part",
+      "prompt": "The Demon King from the chest up, violet face, bone horns, black goatee, dark cape with rust-red spikes and gold chain, content, calm brows."
+    },
+    {
+      "name": "king-1",
+      "file": "assets/img/king-1.png",
+      "size": [
+        430,
+        480
+      ],
+      "transparent": true,
+      "ref": "king-0",
+      "refUse": "same",
+      "prompt": "The Demon King from the chest up, violet face, bone horns, black goatee, dark cape with rust-red spikes and gold chain, one brow lifted, something is missing."
+    },
+    {
+      "name": "king-2",
+      "file": "assets/img/king-2.png",
+      "size": [
+        430,
+        480
+      ],
+      "transparent": true,
+      "ref": "king-0",
+      "refUse": "same",
+      "prompt": "The Demon King from the chest up, violet face, bone horns, black goatee, dark cape with rust-red spikes and gold chain, both brows drawn together, very displeased but not cruel."
+    },
+    {
+      "name": "king-3",
+      "file": "assets/img/king-3.png",
+      "size": [
+        430,
+        480
+      ],
+      "transparent": true,
+      "ref": "king-0",
+      "refUse": "same",
+      "prompt": "The Demon King from the chest up, violet face, bone horns, black goatee, dark cape with rust-red spikes and gold chain, in a white flowered apron, eyes closed, smiling, one small tear."
+    },
+    {
+      "name": "t0",
+      "file": "assets/img/t0.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "prompt": "A fan of white goose feathers with a red handle."
+    },
+    {
+      "name": "t1",
+      "file": "assets/img/t1.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "t0",
+      "refUse": "cast",
+      "prompt": "A copper pot."
+    },
+    {
+      "name": "t2",
+      "file": "assets/img/t2.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "t0",
+      "refUse": "cast",
+      "prompt": "A kitchen knife with a red handle."
+    },
+    {
+      "name": "t3",
+      "file": "assets/img/t3.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "t0",
+      "refUse": "cast",
+      "prompt": "A wooden bucket full of clear water."
+    },
+    {
+      "name": "t4",
+      "file": "assets/img/t4.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "t0",
+      "refUse": "cast",
+      "prompt": "A slice of water melon."
+    },
+    {
+      "name": "t5",
+      "file": "assets/img/t5.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "t0",
+      "refUse": "cast",
+      "prompt": "A violet bottle of old wine."
+    },
+    {
+      "name": "t6",
+      "file": "assets/img/t6.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "t0",
+      "refUse": "cast",
+      "prompt": "A white sack of flour with a yellow ear of wheat."
+    },
+    {
+      "name": "t7",
+      "file": "assets/img/t7.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "t0",
+      "refUse": "cast",
+      "prompt": "A teal bowl of bone broth."
+    },
+    {
+      "name": "t8",
+      "file": "assets/img/t8.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "t0",
+      "refUse": "cast",
+      "prompt": "A jar of honey."
+    },
+    {
+      "name": "t9",
+      "file": "assets/img/t9.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "t0",
+      "refUse": "cast",
+      "prompt": "A small lute covered with green snakeskin."
+    },
+    {
+      "name": "t10",
+      "file": "assets/img/t10.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "t0",
+      "refUse": "cast",
+      "prompt": "Three logs tied with a yellow rope."
+    },
+    {
+      "name": "t11",
+      "file": "assets/img/t11.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "t0",
+      "refUse": "cast",
+      "prompt": "A teal shield with a yellow cross and one crack."
+    },
+    {
+      "name": "t12",
+      "file": "assets/img/t12.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "t0",
+      "refUse": "cast",
+      "prompt": "A red drum with two sticks."
+    },
+    {
+      "name": "t13",
+      "file": "assets/img/t13.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "t0",
+      "refUse": "cast",
+      "prompt": "A pale blue bowl with rain falling into it."
+    },
+    {
+      "name": "t14",
+      "file": "assets/img/t14.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "t0",
+      "refUse": "cast",
+      "prompt": "A lit yellow lantern."
+    },
+    {
+      "name": "t15",
+      "file": "assets/img/t15.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "t0",
+      "refUse": "cast",
+      "prompt": "A big orange carp."
+    },
+    {
+      "name": "t16",
+      "file": "assets/img/t16.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "t0",
+      "refUse": "cast",
+      "prompt": "A big gold key."
+    },
+    {
+      "name": "t17",
+      "file": "assets/img/t17.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "t0",
+      "refUse": "cast",
+      "prompt": "A jar of dark red sauce with a red lid."
+    },
+    {
+      "name": "t18",
+      "file": "assets/img/t18.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "t0",
+      "refUse": "cast",
+      "prompt": "A rose checked tablecloth."
+    },
+    {
+      "name": "t19",
+      "file": "assets/img/t19.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "t0",
+      "refUse": "cast",
+      "prompt": "Three yellow bells on an iron chain."
+    },
+    {
+      "name": "t20",
+      "file": "assets/img/t20.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "t0",
+      "refUse": "cast",
+      "prompt": "A gold harp with one broken string."
+    },
+    {
+      "name": "t21",
+      "file": "assets/img/t21.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "t0",
+      "refUse": "cast",
+      "prompt": "A wooden chair with a red cushion."
+    },
+    {
+      "name": "t22",
+      "file": "assets/img/t22.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "t0",
+      "refUse": "cast",
+      "prompt": "A black candle with a violet flame."
+    },
+    {
+      "name": "t23",
+      "file": "assets/img/t23.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "t0",
+      "refUse": "cast",
+      "prompt": "A big white plate with a teal ring and eight red dots."
+    },
+    {
+      "name": "s0",
+      "file": "assets/img/s0.png",
+      "size": [
+        84,
+        60
+      ],
+      "transparent": true,
+      "prompt": "One pair standing side by side in a yard: two orange webbed feet-shoes."
+    },
+    {
+      "name": "s1",
+      "file": "assets/img/s1.png",
+      "size": [
+        84,
+        60
+      ],
+      "transparent": true,
+      "ref": "s0",
+      "refUse": "cast",
+      "prompt": "One pair standing side by side in a yard: straw shoes."
+    },
+    {
+      "name": "s2",
+      "file": "assets/img/s2.png",
+      "size": [
+        84,
+        60
+      ],
+      "transparent": true,
+      "ref": "s0",
+      "refUse": "cast",
+      "prompt": "One pair standing side by side in a yard: brown boots."
+    },
+    {
+      "name": "s3",
+      "file": "assets/img/s3.png",
+      "size": [
+        84,
+        60
+      ],
+      "transparent": true,
+      "ref": "s0",
+      "refUse": "cast",
+      "prompt": "One pair standing side by side in a yard: pale teal wet slippers."
+    },
+    {
+      "name": "s4",
+      "file": "assets/img/s4.png",
+      "size": [
+        84,
+        60
+      ],
+      "transparent": true,
+      "ref": "s0",
+      "refUse": "cast",
+      "prompt": "One pair standing side by side in a yard: green shoes."
+    },
+    {
+      "name": "s5",
+      "file": "assets/img/s5.png",
+      "size": [
+        84,
+        60
+      ],
+      "transparent": true,
+      "ref": "s0",
+      "refUse": "cast",
+      "prompt": "One pair standing side by side in a yard: clay-brown boots."
+    },
+    {
+      "name": "s6",
+      "file": "assets/img/s6.png",
+      "size": [
+        84,
+        60
+      ],
+      "transparent": true,
+      "ref": "s0",
+      "refUse": "cast",
+      "prompt": "One pair standing side by side in a yard: white shoes."
+    },
+    {
+      "name": "s7",
+      "file": "assets/img/s7.png",
+      "size": [
+        84,
+        60
+      ],
+      "transparent": true,
+      "ref": "s0",
+      "refUse": "cast",
+      "prompt": "One pair standing side by side in a yard: yellow paws."
+    },
+    {
+      "name": "s8",
+      "file": "assets/img/s8.png",
+      "size": [
+        84,
+        60
+      ],
+      "transparent": true,
+      "ref": "s0",
+      "refUse": "cast",
+      "prompt": "One pair standing side by side in a yard: brown paws with rose toes."
+    },
+    {
+      "name": "s9",
+      "file": "assets/img/s9.png",
+      "size": [
+        84,
+        60
+      ],
+      "transparent": true,
+      "ref": "s0",
+      "refUse": "cast",
+      "prompt": "One pair standing side by side in a yard: violet slippers with a yellow dot."
+    },
+    {
+      "name": "s10",
+      "file": "assets/img/s10.png",
+      "size": [
+        84,
+        60
+      ],
+      "transparent": true,
+      "ref": "s0",
+      "refUse": "cast",
+      "prompt": "One pair standing side by side in a yard: brown boots with teal rim."
+    },
+    {
+      "name": "s11",
+      "file": "assets/img/s11.png",
+      "size": [
+        84,
+        60
+      ],
+      "transparent": true,
+      "ref": "s0",
+      "refUse": "cast",
+      "prompt": "One pair standing side by side in a yard: grey armour boots."
+    },
+    {
+      "name": "s12",
+      "file": "assets/img/s12.png",
+      "size": [
+        84,
+        60
+      ],
+      "transparent": true,
+      "ref": "s0",
+      "refUse": "cast",
+      "prompt": "One pair standing side by side in a yard: red shoes."
+    },
+    {
+      "name": "s13",
+      "file": "assets/img/s13.png",
+      "size": [
+        84,
+        60
+      ],
+      "transparent": true,
+      "ref": "s0",
+      "refUse": "cast",
+      "prompt": "One pair standing side by side in a yard: pale blue slippers."
+    },
+    {
+      "name": "s14",
+      "file": "assets/img/s14.png",
+      "size": [
+        84,
+        60
+      ],
+      "transparent": true,
+      "ref": "s0",
+      "refUse": "cast",
+      "prompt": "One pair standing side by side in a yard: dark violet shoes."
+    },
+    {
+      "name": "s15",
+      "file": "assets/img/s15.png",
+      "size": [
+        84,
+        60
+      ],
+      "transparent": true,
+      "ref": "s0",
+      "refUse": "cast",
+      "prompt": "One pair standing side by side in a yard: teal webbed shoes."
+    },
+    {
+      "name": "s16",
+      "file": "assets/img/s16.png",
+      "size": [
+        84,
+        60
+      ],
+      "transparent": true,
+      "ref": "s0",
+      "refUse": "cast",
+      "prompt": "One pair standing side by side in a yard: violet boots."
+    },
+    {
+      "name": "s17",
+      "file": "assets/img/s17.png",
+      "size": [
+        84,
+        60
+      ],
+      "transparent": true,
+      "ref": "s0",
+      "refUse": "cast",
+      "prompt": "One pair standing side by side in a yard: white shoes with red rim."
+    },
+    {
+      "name": "s18",
+      "file": "assets/img/s18.png",
+      "size": [
+        84,
+        60
+      ],
+      "transparent": true,
+      "ref": "s0",
+      "refUse": "cast",
+      "prompt": "One pair standing side by side in a yard: lilac shoes."
+    },
+    {
+      "name": "s19",
+      "file": "assets/img/s19.png",
+      "size": [
+        84,
+        60
+      ],
+      "transparent": true,
+      "ref": "s0",
+      "refUse": "cast",
+      "prompt": "One pair standing side by side in a yard: dark paws with yellow claws."
+    },
+    {
+      "name": "s20",
+      "file": "assets/img/s20.png",
+      "size": [
+        84,
+        60
+      ],
+      "transparent": true,
+      "ref": "s0",
+      "refUse": "cast",
+      "prompt": "One pair standing side by side in a yard: teal shoes."
+    },
+    {
+      "name": "s21",
+      "file": "assets/img/s21.png",
+      "size": [
+        84,
+        60
+      ],
+      "transparent": true,
+      "ref": "s0",
+      "refUse": "cast",
+      "prompt": "One pair standing side by side in a yard: wooden slippers."
+    },
+    {
+      "name": "s22",
+      "file": "assets/img/s22.png",
+      "size": [
+        84,
+        60
+      ],
+      "transparent": true,
+      "ref": "s0",
+      "refUse": "cast",
+      "prompt": "One pair standing side by side in a yard: black boots."
+    },
+    {
+      "name": "s23",
+      "file": "assets/img/s23.png",
+      "size": [
+        84,
+        60
+      ],
+      "transparent": true,
+      "ref": "s0",
+      "refUse": "cast",
+      "prompt": "One pair standing side by side in a yard: wine-red shoes."
+    },
+    {
+      "name": "hit",
+      "file": "assets/img/hit.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "prompt": "A big cooking spoon."
+    },
+    {
+      "name": "listen",
+      "file": "assets/img/listen.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "prompt": "An ear."
+    },
+    {
+      "name": "block",
+      "file": "assets/img/block.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "prompt": "A black frying pan."
+    },
+    {
+      "name": "a",
+      "file": "assets/img/a.png",
+      "size": [
+        76,
+        76
+      ],
+      "transparent": true,
+      "prompt": "A yellow bowl with three curls of steam."
+    },
+    {
+      "name": "b",
+      "file": "assets/img/b.png",
+      "size": [
+        76,
+        76
+      ],
+      "transparent": true,
+      "prompt": "Two joined rose music notes."
+    },
+    {
+      "name": "c",
+      "file": "assets/img/c.png",
+      "size": [
+        76,
+        76
+      ],
+      "transparent": true,
+      "prompt": "A red heart."
+    },
+    {
+      "name": "life",
+      "file": "assets/img/life.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A rust-red heart."
+    },
+    {
+      "name": "soup",
+      "file": "assets/img/soup.png",
+      "size": [
+        76,
+        76
+      ],
+      "transparent": true,
+      "prompt": "A teal bowl of soup with steam."
+    },
+    {
+      "name": "bed",
+      "file": "assets/img/bed.png",
+      "size": [
+        90,
+        76
+      ],
+      "transparent": true,
+      "prompt": "A bed with a violet blanket."
+    },
+    {
+      "name": "door",
+      "file": "assets/img/door.png",
+      "size": [
+        80,
+        100
+      ],
+      "transparent": true,
+      "prompt": "A wooden door."
+    },
+    {
+      "name": "pan",
+      "file": "assets/img/pan.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "prompt": "A black frying pan."
+    },
+    {
+      "name": "ring",
+      "file": "assets/img/ring.png",
+      "size": [
+        80,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A cream ring, open inside."
+    },
+    {
+      "name": "menu-pin",
+      "file": "assets/img/menu-pin.png",
+      "size": [
+        90,
+        100
+      ],
+      "transparent": true,
+      "prompt": "A paper with four lines, pinned up with a red pin."
+    },
+    {
+      "name": "letter",
+      "file": "assets/img/letter.png",
+      "size": [
+        110,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A cream envelope with a red seal."
+    },
+    {
+      "name": "book",
+      "file": "assets/img/book.png",
+      "size": [
+        100,
+        90
+      ],
+      "transparent": true,
+      "prompt": "An open book."
+    },
+    {
+      "name": "seat",
+      "file": "assets/img/seat.png",
+      "size": [
+        80,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A simple wooden chair."
+    },
+    {
+      "name": "dish",
+      "file": "assets/img/dish.png",
+      "size": [
+        150,
+        70
+      ],
+      "transparent": true,
+      "prompt": "An empty white plate with a teal ring, seen from the side."
+    },
+    {
+      "name": "badge",
+      "file": "assets/img/badge.png",
+      "size": [
+        100,
+        100
+      ],
+      "transparent": true,
+      "prompt": "A yellow round badge with a content face, eyes closed."
+    },
+    {
+      "name": "glow",
+      "file": "assets/img/glow.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "prompt": "Only a soft round glow of candle light."
+    },
+    {
+      "name": "lamp",
+      "file": "assets/img/lamp.png",
+      "size": [
+        90,
+        100
+      ],
+      "transparent": true,
+      "prompt": "A lit yellow lantern with a soft glow."
+    },
+    {
+      "name": "back",
+      "file": "assets/img/back.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A cream arrowhead to the left."
+    },
+    {
+      "name": "pause",
+      "file": "assets/img/pause.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Two cream upright strokes."
+    },
+    {
+      "name": "lock",
+      "file": "assets/img/lock.png",
+      "size": [
+        60,
+        70
+      ],
+      "transparent": true,
+      "prompt": "A yellow padlock."
+    },
+    {
+      "name": "tick",
+      "file": "assets/img/tick.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A green tick."
+    },
+    {
+      "name": "finger",
+      "file": "assets/img/finger.png",
+      "size": [
+        90,
+        110
+      ],
+      "transparent": true,
+      "prompt": "A cream pointing hand."
+    },
+    {
+      "name": "star",
+      "file": "assets/img/star.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A pale yellow star."
+    },
+    {
+      "name": "puff",
+      "file": "assets/img/puff.png",
+      "size": [
+        110,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Three cream puffs of dust."
+    },
+    {
+      "name": "nod",
+      "file": "assets/img/nod.png",
+      "size": [
+        80,
+        70
+      ],
+      "transparent": true,
+      "prompt": "Two small arcs, a sound going in."
+    },
+    {
+      "name": "photo",
+      "file": "assets/img/photo.png",
+      "size": [
+        300,
+        220
+      ],
+      "transparent": true,
+      "prompt": "An old brown photograph with a white rim: eight round-headed people at one long table, the third is a boy with small horns."
+    }
+  ]
+}
