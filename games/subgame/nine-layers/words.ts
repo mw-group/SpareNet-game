@@ -103,6 +103,8 @@ export const W: Record<string, T> = {
   both: ['One costume can serve two scenes.', '一着で二つの幕に使えます。', '一件衣服可以管两幕。'],
   curtain: ['Curtain up', '開演', '开演'], back: ['Back to rehearsal', 'けいこに戻る', '回去排练'],
   first: ['The play opens with: {0}. Not to be seen yet.', '最初の「{0}」が、まだ見えていません。', '第一幕是“{0}”，现在还没露出来。'],
+  lacks: ['The play opens with: {0}. Still missing: {1}.', '最初は「{0}」。まだ、{1}がありません。', '第一幕是“{0}”，{1}，还没有。'],
+  extra: ['{0}: not needed here. Tap it to take it off.', '{0}は、いりません。ふれると脱げます。', '{0}用不着，点它就脱下来。'],
   under: ['Take off first: {0}.', '上に{0}があります。', '外面还压着{0}。'],
   peel: ['Peel until you see: {0}.', '「{0}」まで脱ぎます。', '脱到露出“{0}”。'], beat: ['On the beat they clap louder.', '太鼓に合うと、拍手が大きい。', '踩着鼓点脱，掌声更响。'],
   who: ['Wait, who are you?', 'あれ、だれの役？', '咦，你演的是谁？'], keep: ['Nothing is lost. The clothes stay on.', '衣装はそのまま。もう一度。', '衣服都还穿着，再排一次。'],

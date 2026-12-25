@@ -156,7 +156,7 @@ class Evening {
     if (this.mode === 'dress') {
       const lesson = kind !== 'season' ? '' : n === 0 ? 'last' : n === 1 ? 'blank' : n === 2 ? 'both' : n === 3 ? 'hands3' : n === 8 ? 'hands2' : '';
       if (fresh) this.speak(lesson ? this.t(lesson) : this.t('now', this.role(next < 0 ? 0 : next))); else if (next < 0) this.speak(this.t('ready')); else this.speak(this.t('now', this.role(next)));
-      if (kind === 'season' && n === 0) { const w = this.play.way.flat().find((p) => !this.worn.includes(p)), c = this.cells.find((q) => q.piece === w); if (next < 0 || !c) this.point(60, -640); else this.point(c.x + 16, c.y - 50); }
+      if (kind === 'season' && n === 0) { const extra = this.worn.find((p) => !this.play.way.flat().includes(p)); if (extra !== undefined) { this.speak(this.t('extra', PIECE[extra][this.s.lang])); this.pointAt(PIECES[extra].at[0]); return; } const w = this.play.way.flat().find((p) => !this.worn.includes(p)), c = this.cells.find((q) => q.piece === w); if (next < 0 || !c) this.point(60, -640); else this.point(c.x + 16, c.y - 50); }
     }
   }
   private point(x: number, y: number): void { this.finger.visible = true; this.finger.x = x; this.finger.y = y; this.clock = 0; }
@@ -175,7 +175,7 @@ class Evening {
       this.hint();
     });
   }
-  private pop(a: Actor): void { const { s } = this, w = a.scaleX; void s.run(0.3, (k) => { if (a.alive) a.scaleX = a.scaleY = w * (1 + 0.5 * Math.sin(k * Math.PI)); }); }
+  private pop(a: Actor): void { const { s } = this, w = (a.state.own ??= a.scaleX) as number; void s.run(0.3, (k) => { if (a.alive) a.scaleX = a.scaleY = w * (1 + 0.5 * Math.sin(k * Math.PI)); }); }
   private middle(p: number): number { const z = PIECES[p].at; return (Math.min(...z.map((q) => PART[q][1])) + Math.max(...z.map((q) => PART[q][3]))) / 2; }
   /** Takes a piece off, in rehearsal and in the performance. */
   private pull(p: number, drop?: { x: number; y: number }): void {
@@ -258,9 +258,16 @@ class Evening {
     await s.run(0.45, (k) => { const e = easeBoth(k); a.x = -745 + 495 * e; b.x = 745 - 495 * e; }); between();
     await s.run(0.6, (k) => { const e = easeBoth(k); a.x = -250 - 495 * e; b.x = 250 + 495 * e; }, 0.25); a.kill(); b.kill();
   }
+  /** Says what the first role still lacks and points at that part of the body. */
+  private wrong(): void {
+    if (!this.worn.length) { this.speak(this.t('empty')); return; }
+    const v = shown(this.worn), miss = ROLES_OF(this.play.roles[0]).find(([z, c]) => v[z] < 0 || PIECES[v[z]].color !== c); if (!miss) { this.speak(this.t('first', this.role(0))); return; }
+    const [z, c] = miss, l = this.s.lang, what = l === 0 ? `${COLOR(c)[0]} ${PARTNAME(z)[0]}` : l === 1 ? `${PARTNAME(z)[1]}に${COLOR(c)[1]}` : `${PARTNAME(z)[2]}上要${COLOR(c)[2]}色`;
+    this.speak(this.t('lacks', this.role(0), what)); this.pointAt(z); const lesson = this.order.kind === 'season' && this.order.n === 0; if (!lesson) void this.s.run(3, () => undefined).then(() => { if (this.mode === 'dress') this.finger.visible = false; });
+  }
   private raise(): void {
     if (this.mode !== 'dress' || this.wearing) return;
-    if (!is(this.play.roles[0], shown(this.worn))) { hear(this.ctx, 'nope', { volume: 0.5 }); this.speak(this.worn.length ? this.t('first', this.role(0)) : this.t('empty')); this.pop(this.cards[0].face); return; }
+    if (!is(this.play.roles[0], shown(this.worn))) { hear(this.ctx, 'nope', { volume: 0.5 }); this.wrong(); this.pop(this.cards[0].face); return; }
     this.mode = 'busy'; this.finger.visible = false; this.noting = -1; this.start = this.worn.slice(); this.at = 0; this.spare = 0; this.left = this.play.hands; this.onBeat = 0;
     void this.curtain(() => {
       this.mode = 'show'; for (const a of [...this.rackActors, ...this.tools]) if (a.alive) a.visible = false;
@@ -283,7 +290,9 @@ class Evening {
       if (this.fine()) { this.spare = this.left; this.at++; void s.run(0.3, () => undefined).then(() => this.appear()); this.mode = 'busy'; }
     });
   }
-  private pointPeel(): void { const p = loose(this.worn).pop(); if (p === undefined) return; const m = this.man.mid(PIECES[p].at[0]); this.point(m.x + 20, m.y - 60); }
+  private pointPeel(): void { const p = loose(this.worn).pop(); if (p === undefined) return; this.pointAt(PIECES[p].at[0]); }
+  /** The hand beside a part of the body; it never lies on the face. */
+  private pointAt(z: number): void { const m = this.man.mid(z); if (z < 2) this.point(m.x + (z ? 74 : 104) * this.man.size, m.y - (z ? 50 : 20)); else this.point(m.x + 20, m.y - 55); }
   /** The next role shows, and either everything after it still works or stopping here is as good as anything. */
   private fine(): boolean {
     const { roles, hands } = this.play, rest = roles.slice(this.at + 1);
