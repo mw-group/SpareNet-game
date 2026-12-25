@@ -1,0 +1,92 @@
+{
+ "en": {
+  "goal": "Build a lighthouse of twelve storeys: one drives the crane, one stands on the hanging load and bolts it down.",
+  "steps": [
+   "Lower the hook onto a part, wind the rope in, and carry it to the yellow frame.",
+   "Push for one full swing of the rope and the load hangs still. The ring shows how long that is.",
+   "Let go, and the trolley stops at the yellow arrow.",
+   "When the swing is small, the first bolt goes in; after that the part stays.",
+   "Low tide lasts four minutes. The next one carries on where you stopped."
+  ],
+  "controls": [
+   {
+    "input": "Touch or mouse",
+    "does": "Drag the red knob for the trolley, hold the arrows for the rope. Below: hold the arrows to walk, hold Bolt, tap a call"
+   },
+   {
+    "input": "Keyboard",
+    "does": "Crane: A D and W S. Below: arrow keys walk, Space or Enter bolts, A D S W call left, right, down, stop. Esc pauses"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Crane: left stick, RT up, LT down. Below: stick walks, A bolts, LB RB LT Y call. A second gamepad works below"
+   }
+  ],
+  "tips": [
+   "A short rope settles fast. Travel short, lower at the end.",
+   "Swing too high and the tea spills. The part still counts.",
+   "The wind leans east. Stop a little west.",
+   "A full pot of tea on a storey brings a gift."
+  ]
+ },
+ "ja": {
+  "goal": "十二階の灯台を建てる。ひとりはクレーンを動かし、ひとりは吊られた荷の上でボルトを締める。",
+  "steps": [
+   "フックを荷に下ろし、ロープを巻いて、黄色いわくまで運ぶ。",
+   "ひと揺れぶん押すと、荷は揺れない。その長さは輪で分かる。",
+   "手をはなすと、黄色い矢印のところで止まる。",
+   "揺れが小さくなると一本目のボルトが締まり、もう逃げない。",
+   "ひき潮は四分。残りは次の潮で続ける。"
+  ],
+  "controls": [
+   {
+    "input": "タッチ・マウス",
+    "does": "赤い玉を引いて台車、矢印を押しつづけてロープ。下の人は矢印で歩き、「締める」を押しつづけ、声はタップ"
+   },
+   {
+    "input": "キーボード",
+    "does": "上：A Dで走る、W Sで巻く・下ろす。下：矢印で歩く、スペースかEnterで締める、A D S Wで左・右・下・止め。Escで休む"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "上：左スティック、RTで巻く、LTで下ろす。下：スティックで歩く、Aで締める、LB RB LT Yで声。二つ目のパッドは下の人"
+   }
+  ],
+  "tips": [
+   "短いロープは早く静まる。短くして走り、着いてから下ろす。",
+   "大きく揺れるとお茶がこぼれる。荷はちゃんと付く。",
+   "風は東へ押す。すこし西で止める。",
+   "お茶のポットがいっぱいになった階には贈りもの。"
+  ]
+ },
+ "zh": {
+  "goal": "盖一座十二层的灯塔：一个人开吊车，一个人站在吊着的料上拧螺栓。",
+  "steps": [
+   "把钩子放到料上，收绳吊高，送到黄框那里。",
+   "推满一个来回，料就不荡。一个来回有多长，看钩子边上的圆圈。",
+   "松手以后，小车停在黄箭头那里。",
+   "荡得小了，第一颗螺栓就能拧，拧上以后不会再跑。",
+   "一次退潮四分钟，没装完的，下次潮水接着装。"
+  ],
+  "controls": [
+   {
+    "input": "触屏、鼠标",
+    "does": "拖红色圆钮走小车，按住箭头收放绳。钩子底下的人按住箭头走动，按住“拧”，点一下喊话"
+   },
+   {
+    "input": "键盘",
+    "does": "开车：A D 走，W S 收放绳。底下：方向键走动，空格或回车拧，A D S W 喊左、右、放、停。Esc 停一停"
+   },
+   {
+    "input": "手柄",
+    "does": "开车：左摇杆，RT 收绳，LT 放绳。底下：摇杆走动，A 拧，LB RB LT Y 喊话。第二只手柄归底下的人"
+   }
+  ],
+  "tips": [
+   "绳子短，停得快。收短了走，到了再放。",
+   "荡得太高茶会洒，洒了照样算装上。",
+   "风往东推，提前往西停一点。",
+   "一层里没洒的茶凑满一壶，就有礼物。"
+  ]
+ }
+}
