@@ -1,0 +1,137 @@
+{
+ "en": {
+  "goal": "The gate opens at eight. Water every flower at such a moment that all of them are open just then.",
+  "steps": [
+   "Every flower waits after its water, then stays open for a while. The band above it shows both, the lamp on it is eight o'clock.",
+   "Water when the bright part covers the lamp. Slow flowers first, quick ones last.",
+   "A flower can be watered once only. An empty can is filled at the well.",
+   "Enough open flowers and the next evening comes; all of them, and a page of the old gardener's notes lies on the bench."
+  ],
+  "controls": [
+   {
+    "input": "Tap or click a place",
+    "does": "Walk there"
+   },
+   {
+    "input": "Tap the flower beside you",
+    "does": "Water it"
+   },
+   {
+    "input": "Arrows or WASD",
+    "does": "Walk"
+   },
+   {
+    "input": "Space",
+    "does": "Water the ringed flower"
+   },
+   {
+    "input": "Tab, X or the eye",
+    "does": "Show the bands for two seconds"
+   },
+   {
+    "input": "Esc or P",
+    "does": "Pause"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick walks, A waters, X shows the bands, Start pauses"
+   }
+  ],
+  "tips": [
+   "Look round as long as you like before the clock starts. Tapping flowers writes numbers on them, only for you.",
+   "Too early cannot be mended. Too late can still help the others.",
+   "Fill the can on the way, not when it is empty.",
+   "After the twentieth evening you can plant a garden of your own and send its letters to a friend."
+  ]
+ },
+ "ja": {
+  "goal": "門がひらくのは八時。その瞬間にぜんぶ咲いているように、花に水をやります。",
+  "steps": [
+   "花は水をもらうと、しばらく待って、それからしばらく咲きます。花の上の帯がその両方、帯の灯りが八時です。",
+   "明るいところが灯りにかさなったら水やり。のんびり屋から先に、せっかちは最後に。",
+   "水やりは一本に一度だけ。じょうろが空になったら井戸へ。",
+   "足りるだけ咲けば、つぎの夜へ。一本のこらず咲けば、むかしの庭師の手記が一枚、ベンチに。"
+  ],
+  "controls": [
+   {
+    "input": "場所をタップ／クリック",
+    "does": "そこへ歩く"
+   },
+   {
+    "input": "そばの花をタップ",
+    "does": "水をやる"
+   },
+   {
+    "input": "矢印／WASD",
+    "does": "歩く"
+   },
+   {
+    "input": "スペース",
+    "does": "輪のついた花に水やり"
+   },
+   {
+    "input": "Tab・X・目のボタン",
+    "does": "帯を二秒見る"
+   },
+   {
+    "input": "Esc／P",
+    "does": "ひと休み"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックで歩く、Aで水やり、Xで帯、Startでひと休み"
+   }
+  ],
+  "tips": [
+   "時計が動きだすまえに、好きなだけ庭をながめて。花をタップすると、自分用の番号が書けます。",
+   "早すぎた水はもどせません。遅れたら、ほかの花をたすけて。",
+   "水は、空になるまえに、通りがかりで。",
+   "二十の夜がすんだら、自分の庭をつくって、友だちに合言葉を送れます。"
+  ]
+ },
+ "zh": {
+  "goal": "门八点开。算好时间给每棵花浇水，让它们在那一刻全开着。",
+  "steps": [
+   "花浇了水先等一会儿，再开一阵。花头上的时间带画的就是这两段，带子上那盏灯是八点。",
+   "亮的那段盖住灯的时候浇。慢的先浇，快的后浇。",
+   "每棵只能浇一次。壶空了回井边打水。",
+   "开够了棵数就到下一晚；一棵不少的话，长椅上会多一页从前那位园丁的笔记。"
+  ],
+  "controls": [
+   {
+    "input": "点一处",
+    "does": "走过去"
+   },
+   {
+    "input": "点身边的花",
+    "does": "浇水"
+   },
+   {
+    "input": "方向键或 WASD",
+    "does": "走"
+   },
+   {
+    "input": "空格",
+    "does": "浇脚边有圈的那棵"
+   },
+   {
+    "input": "Tab、X 或眼睛键",
+    "does": "看两秒时间带"
+   },
+   {
+    "input": "Esc 或 P",
+    "does": "暂停"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆走，A 浇，X 看时间带，Start 暂停"
+   }
+  ],
+  "tips": [
+   "开始走钟以前，想看多久看多久。点花可以给自己写次序。",
+   "早浇了没法补，晚浇了还可以赶别的。",
+   "顺路就把水打满，别等壶空。",
+   "走完二十晚，可以种一座自己的园子，把口令送给朋友。"
+  ]
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "title": "Open at Eight",
+ "zh": "八点开花",
+ "game": "A calm puzzle of time for one: twenty evenings of about two minutes, everything must be in bloom at one single second.",
+ "player": "Someone after work who likes a small plan that comes together.",
+ "mood": "Warm dusk that turns into a clear night; busy feet, quiet head.",
+ "music": [
+  {
+   "name": "dusk",
+   "seconds": 48,
+   "what": "The evening after work. Slow, soft, few events, never hurried although the player is. It stops half a second before the gate opens. Closes without a seam.",
+   "zh": "下班后的傍晚"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.12,
+   "often": "on every button",
+   "what": "A small button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "step",
+   "seconds": 0.09,
+   "often": "three times a second while walking",
+   "what": "A shoe in soft earth. Very quiet.",
+   "zh": "脚步"
+  },
+  {
+   "name": "pour",
+   "seconds": 1.5,
+   "often": "once a flower",
+   "what": "Water from a can on leaves, soft; higher when the can is nearly empty.",
+   "zh": "浇水"
+  },
+  {
+   "name": "fill",
+   "seconds": 0.7,
+   "often": "a few times an evening",
+   "what": "The can fills at the well, rising.",
+   "zh": "打水"
+  },
+  {
+   "name": "yes",
+   "seconds": 0.5,
+   "often": "once a flower",
+   "what": "Watered at the right time.",
+   "zh": "正好"
+  },
+  {
+   "name": "no",
+   "seconds": 0.35,
+   "often": "once a flower at most",
+   "what": "Too early or too late. A small sorry, no punishment.",
+   "zh": "早了、晚了"
+  },
+  {
+   "name": "bloom",
+   "seconds": 1.6,
+   "often": "once a flower, lower for slow ones, many in a row at eight",
+   "what": "A flower opens like a lamp being lit.",
+   "zh": "花开"
+  },
+  {
+   "name": "shut",
+   "seconds": 0.5,
+   "often": "rarely",
+   "what": "A flower closes again.",
+   "zh": "花谢"
+  },
+  {
+   "name": "tick",
+   "seconds": 0.07,
+   "often": "every second of the last ten",
+   "what": "The big clock, near and dry.",
+   "zh": "最后十秒"
+  },
+  {
+   "name": "gate",
+   "seconds": 2.6,
+   "often": "once an evening",
+   "what": "Eight o'clock: the garden gate opens and light falls in. The best moment of the game.",
+   "zh": "八点，门开"
+  },
+  {
+   "name": "start",
+   "seconds": 0.9,
+   "often": "once an evening",
+   "what": "The clock begins to walk.",
+   "zh": "开始走钟"
+  },
+  {
+   "name": "won",
+   "seconds": 1.9,
+   "often": "once an evening",
+   "what": "Enough flowers are open, a guest is glad.",
+   "zh": "开够了"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.3,
+   "often": "sometimes",
+   "what": "Not enough; tomorrow, the same garden.",
+   "zh": "没开够"
+  }
+ ]
+}

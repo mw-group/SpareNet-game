@@ -1,0 +1,988 @@
+{
+ "style": "Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+ "items": [
+  {
+   "name": "yard-2",
+   "file": "assets/img/yard-2.png",
+   "size": [
+    1280,
+    760
+   ],
+   "prompt": "The garden from above and a little from the front, 2 plots long: a light lawn, a line of flat stepping stones through the middle from left to right, hedge all round with a gap at the right for the gate, dark ground outside. Nothing else. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "yard-3",
+   "file": "assets/img/yard-3.png",
+   "size": [
+    1280,
+    760
+   ],
+   "prompt": "The garden from above and a little from the front, 3 plots long: a light lawn, a line of flat stepping stones through the middle from left to right, hedge all round with a gap at the right for the gate, dark ground outside. Nothing else. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "yard-4",
+   "file": "assets/img/yard-4.png",
+   "size": [
+    1280,
+    760
+   ],
+   "prompt": "The garden from above and a little from the front, 4 plots long: a light lawn, a line of flat stepping stones through the middle from left to right, hedge all round with a gap at the right for the gate, dark ground outside. Nothing else. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "yard-5",
+   "file": "assets/img/yard-5.png",
+   "size": [
+    1280,
+    760
+   ],
+   "prompt": "The garden from above and a little from the front, 5 plots long: a light lawn, a line of flat stepping stones through the middle from left to right, hedge all round with a gap at the right for the gate, dark ground outside. Nothing else. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "yard-6",
+   "file": "assets/img/yard-6.png",
+   "size": [
+    1280,
+    760
+   ],
+   "prompt": "The garden from above and a little from the front, 6 plots long: a light lawn, a line of flat stepping stones through the middle from left to right, hedge all round with a gap at the right for the gate, dark ground outside. Nothing else. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "yard-7",
+   "file": "assets/img/yard-7.png",
+   "size": [
+    1280,
+    760
+   ],
+   "prompt": "The garden from above and a little from the front, 7 plots long: a light lawn, a line of flat stepping stones through the middle from left to right, hedge all round with a gap at the right for the gate, dark ground outside. Nothing else. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "yard-8",
+   "file": "assets/img/yard-8.png",
+   "size": [
+    1280,
+    760
+   ],
+   "prompt": "The garden from above and a little from the front, 8 plots long: a light lawn, a line of flat stepping stones through the middle from left to right, hedge all round with a gap at the right for the gate, dark ground outside. Nothing else. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "fill": true
+  },
+  {
+   "name": "yard-4s",
+   "file": "assets/img/yard-4s.png",
+   "size": [
+    1280,
+    760
+   ],
+   "prompt": "The same garden, four plots long, with a narrow stream along the middle and one wooden bridge across it. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "ref": "yard-4",
+   "refUse": "same",
+   "fill": true
+  },
+  {
+   "name": "bed",
+   "file": "assets/img/bed.png",
+   "size": [
+    84,
+    50
+   ],
+   "prompt": "A small flat round flower bed of dry brown earth. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "bed-wet",
+   "file": "assets/img/bed-wet.png",
+   "size": [
+    84,
+    50
+   ],
+   "prompt": "The same bed as \"bed\", dark and wet, small blue glints. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "ref": "bed",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "ring",
+   "file": "assets/img/ring.png",
+   "size": [
+    100,
+    62
+   ],
+   "prompt": "A thin yellow ring lying on the ground. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ghost",
+   "file": "assets/img/ghost.png",
+   "size": [
+    60,
+    34
+   ],
+   "prompt": "Two faint dark shoe prints. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "shut-moon",
+   "file": "assets/img/shut-moon.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "The plant with closed buds: a white moonflower, one round five-cornered trumpet, not yet open, green leaves at the foot. Foot of the stem at the lower edge. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "open-moon",
+   "file": "assets/img/open-moon.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "a white moonflower, one round five-cornered trumpet, wide open on its stem with leaves at the foot. Foot of the stem at the lower edge. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gone-moon",
+   "file": "assets/img/gone-moon.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "The faded plant: a white moonflower, one round five-cornered trumpet, stem bent over, head hanging, greyer. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "glow-moon",
+   "file": "assets/img/glow-moon.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A soft round light in the colour of the flower (a white moonflower, one round five-cornered trumpet), fading to nothing. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "shut-jasmine",
+   "file": "assets/img/shut-jasmine.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "The plant with closed buds: a night jasmine, a ball of small yellow stars, not yet open, green leaves at the foot. Foot of the stem at the lower edge. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "open-jasmine",
+   "file": "assets/img/open-jasmine.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "a night jasmine, a ball of small yellow stars, wide open on its stem with leaves at the foot. Foot of the stem at the lower edge. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gone-jasmine",
+   "file": "assets/img/gone-jasmine.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "The faded plant: a night jasmine, a ball of small yellow stars, stem bent over, head hanging, greyer. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "glow-jasmine",
+   "file": "assets/img/glow-jasmine.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A soft round light in the colour of the flower (a night jasmine, a ball of small yellow stars), fading to nothing. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "shut-lily",
+   "file": "assets/img/shut-lily.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "The plant with closed buds: a coral red spider lily with long thin threads, not yet open, green leaves at the foot. Foot of the stem at the lower edge. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "open-lily",
+   "file": "assets/img/open-lily.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "a coral red spider lily with long thin threads, wide open on its stem with leaves at the foot. Foot of the stem at the lower edge. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gone-lily",
+   "file": "assets/img/gone-lily.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "The faded plant: a coral red spider lily with long thin threads, stem bent over, head hanging, greyer. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "glow-lily",
+   "file": "assets/img/glow-lily.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A soft round light in the colour of the flower (a coral red spider lily with long thin threads), fading to nothing. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "shut-tobacco",
+   "file": "assets/img/shut-tobacco.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "The plant with closed buds: a pale mint flowering tobacco, a five-pointed star, not yet open, green leaves at the foot. Foot of the stem at the lower edge. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "open-tobacco",
+   "file": "assets/img/open-tobacco.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "a pale mint flowering tobacco, a five-pointed star, wide open on its stem with leaves at the foot. Foot of the stem at the lower edge. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gone-tobacco",
+   "file": "assets/img/gone-tobacco.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "The faded plant: a pale mint flowering tobacco, a five-pointed star, stem bent over, head hanging, greyer. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "glow-tobacco",
+   "file": "assets/img/glow-tobacco.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A soft round light in the colour of the flower (a pale mint flowering tobacco, a five-pointed star), fading to nothing. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "shut-pink",
+   "file": "assets/img/shut-pink.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "The plant with closed buds: a pink carnation with two rings of fringed petals, not yet open, green leaves at the foot. Foot of the stem at the lower edge. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "open-pink",
+   "file": "assets/img/open-pink.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "a pink carnation with two rings of fringed petals, wide open on its stem with leaves at the foot. Foot of the stem at the lower edge. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gone-pink",
+   "file": "assets/img/gone-pink.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "The faded plant: a pink carnation with two rings of fringed petals, stem bent over, head hanging, greyer. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "glow-pink",
+   "file": "assets/img/glow-pink.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A soft round light in the colour of the flower (a pink carnation with two rings of fringed petals), fading to nothing. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "shut-primrose",
+   "file": "assets/img/shut-primrose.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "The plant with closed buds: a yellow evening primrose with four broad petals, not yet open, green leaves at the foot. Foot of the stem at the lower edge. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "open-primrose",
+   "file": "assets/img/open-primrose.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "a yellow evening primrose with four broad petals, wide open on its stem with leaves at the foot. Foot of the stem at the lower edge. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gone-primrose",
+   "file": "assets/img/gone-primrose.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "The faded plant: a yellow evening primrose with four broad petals, stem bent over, head hanging, greyer. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "glow-primrose",
+   "file": "assets/img/glow-primrose.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A soft round light in the colour of the flower (a yellow evening primrose with four broad petals), fading to nothing. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "shut-larkspur",
+   "file": "assets/img/shut-larkspur.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "The plant with closed buds: a tall blue larkspur spike, not yet open, green leaves at the foot. Foot of the stem at the lower edge. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "open-larkspur",
+   "file": "assets/img/open-larkspur.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "a tall blue larkspur spike, wide open on its stem with leaves at the foot. Foot of the stem at the lower edge. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gone-larkspur",
+   "file": "assets/img/gone-larkspur.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "The faded plant: a tall blue larkspur spike, stem bent over, head hanging, greyer. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "glow-larkspur",
+   "file": "assets/img/glow-larkspur.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A soft round light in the colour of the flower (a tall blue larkspur spike), fading to nothing. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "shut-cereus",
+   "file": "assets/img/shut-cereus.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "The plant with closed buds: a very big cream white night cereus with many pointed petals, not yet open, green leaves at the foot. Foot of the stem at the lower edge. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "open-cereus",
+   "file": "assets/img/open-cereus.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "a very big cream white night cereus with many pointed petals, wide open on its stem with leaves at the foot. Foot of the stem at the lower edge. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gone-cereus",
+   "file": "assets/img/gone-cereus.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "The faded plant: a very big cream white night cereus with many pointed petals, stem bent over, head hanging, greyer. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "glow-cereus",
+   "file": "assets/img/glow-cereus.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A soft round light in the colour of the flower (a very big cream white night cereus with many pointed petals), fading to nothing. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "shut-bell",
+   "file": "assets/img/shut-bell.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "The plant with closed buds: three sky blue bells with white fringes, not yet open, green leaves at the foot. Foot of the stem at the lower edge. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "open-bell",
+   "file": "assets/img/open-bell.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "three sky blue bells with white fringes, wide open on its stem with leaves at the foot. Foot of the stem at the lower edge. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gone-bell",
+   "file": "assets/img/gone-bell.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "The faded plant: three sky blue bells with white fringes, stem bent over, head hanging, greyer. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "glow-bell",
+   "file": "assets/img/glow-bell.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A soft round light in the colour of the flower (three sky blue bells with white fringes), fading to nothing. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "shut-nymph",
+   "file": "assets/img/shut-nymph.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "The plant with closed buds: nymph, not yet open, green leaves at the foot. Foot of the stem at the lower edge. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "open-nymph",
+   "file": "assets/img/open-nymph.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "nymph, wide open on its stem with leaves at the foot. Foot of the stem at the lower edge. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gone-nymph",
+   "file": "assets/img/gone-nymph.png",
+   "size": [
+    100,
+    116
+   ],
+   "prompt": "The faded plant: nymph, stem bent over, head hanging, greyer. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "glow-nymph",
+   "file": "assets/img/glow-nymph.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A soft round light in the colour of the flower (nymph), fading to nothing. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "water",
+   "file": "assets/img/water.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "Three falling drops of water. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "well",
+   "file": "assets/img/well.png",
+   "size": [
+    116,
+    136
+   ],
+   "prompt": "A stone well with a coral roof on two posts, a rope and blue water. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hero-0",
+   "file": "assets/img/hero-0.png",
+   "size": [
+    104,
+    120
+   ],
+   "prompt": "The gardener: wide straw hat, coral coat, dark trousers, a teal watering can in the right hand, standing, from the front. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hero-1",
+   "file": "assets/img/hero-1.png",
+   "size": [
+    104,
+    120
+   ],
+   "prompt": "The same gardener as \"hero-0\", in the middle of a step (picture 1 of two). Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "ref": "hero-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "hero-2",
+   "file": "assets/img/hero-2.png",
+   "size": [
+    104,
+    120
+   ],
+   "prompt": "The same gardener as \"hero-0\", in the middle of a step (picture 2 of two). Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "ref": "hero-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "hero-w",
+   "file": "assets/img/hero-w.png",
+   "size": [
+    104,
+    120
+   ],
+   "prompt": "The same gardener as \"hero-0\", tipping the can to the right, water falling. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "ref": "hero-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "guest-0",
+   "file": "assets/img/guest-0.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "An old lady with white hair in a violet coat and a small paper bag. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "guest-1",
+   "file": "assets/img/guest-1.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "A baker with a white hat and a loaf under the arm. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "guest-2",
+   "file": "assets/img/guest-2.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "Three children side by side in blue, red and yellow. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "guest-3",
+   "file": "assets/img/guest-3.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "A sailor with a white cap and a round sack. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "guest-4",
+   "file": "assets/img/guest-4.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "A painter with a red beret, dark coat and a sheet of paper. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "guest-5",
+   "file": "assets/img/guest-5.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "An old teacher with round glasses and a small brass telescope. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "guest-6",
+   "file": "assets/img/guest-6.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "Two young people side by side, a red and a blue coat. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "guest-7",
+   "file": "assets/img/guest-7.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "A tired doctor in a white coat. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "guest-8",
+   "file": "assets/img/guest-8.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "A maker of fireworks with a white headband, a red coat and a glowing stick. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "guest-9",
+   "file": "assets/img/guest-9.png",
+   "size": [
+    120,
+    124
+   ],
+   "prompt": "A very old gardener with a straw hat, a green coat and a walking stick. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gate-0",
+   "file": "assets/img/gate-0.png",
+   "size": [
+    130,
+    210
+   ],
+   "prompt": "A garden gate, closed: two stone posts, a coral roof, two green wooden doors, a dark lantern on top. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "gate-1",
+   "file": "assets/img/gate-1.png",
+   "size": [
+    130,
+    210
+   ],
+   "prompt": "The same gate as \"gate-0\", open, warm light in it, the lantern burning. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "ref": "gate-0",
+   "refUse": "same",
+   "plain": true
+  },
+  {
+   "name": "lamp",
+   "file": "assets/img/lamp.png",
+   "size": [
+    34,
+    34
+   ],
+   "prompt": "A tiny glowing yellow lamp. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "dial",
+   "file": "assets/img/dial.png",
+   "size": [
+    92,
+    92
+   ],
+   "prompt": "A round clock face without hands, twelve dots, the dot of eight o'clock coral. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hand-h",
+   "file": "assets/img/hand-h.png",
+   "size": [
+    8,
+    48
+   ],
+   "prompt": "One slim clock hand pointing up (h). Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "hand-m",
+   "file": "assets/img/hand-m.png",
+   "size": [
+    8,
+    66
+   ],
+   "prompt": "One slim clock hand pointing up (m). Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "drop",
+   "file": "assets/img/drop.png",
+   "size": [
+    30,
+    36
+   ],
+   "prompt": "A full drop of water. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "drop-0",
+   "file": "assets/img/drop-0.png",
+   "size": [
+    30,
+    36
+   ],
+   "prompt": "The outline of a drop. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/img/coin.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "A yellow eight-cornered coin with a flower. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/img/tick.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "A yellow plate with a dark tick. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "cross",
+   "file": "assets/img/cross.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "A grey-blue plate with a light dash. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "ribbon",
+   "file": "assets/img/ribbon.png",
+   "size": [
+    40,
+    34
+   ],
+   "prompt": "A pink bow. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "page",
+   "file": "assets/img/page.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "A sheet of old paper with four lines. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/img/finger.png",
+   "size": [
+    70,
+    90
+   ],
+   "prompt": "A pointing hand, finger up. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-pause",
+   "file": "assets/img/b-pause.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A square blue button with cut corners and a light sign: pause. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-back",
+   "file": "assets/img/b-back.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A square blue button with cut corners and a light sign: back. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-eye",
+   "file": "assets/img/b-eye.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A square blue button with cut corners and a light sign: eye. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-minus",
+   "file": "assets/img/b-minus.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A square blue button with cut corners and a light sign: minus. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-plus",
+   "file": "assets/img/b-plus.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A square blue button with cut corners and a light sign: plus. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "b-spade",
+   "file": "assets/img/b-spade.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A square blue button with cut corners and a light sign: spade. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "t-can4",
+   "file": "assets/img/t-can4.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A small teal watering can. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "t-sandals",
+   "file": "assets/img/t-sandals.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A pair of straw sandals. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "t-can5",
+   "file": "assets/img/t-can5.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A bigger green watering can. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "t-spout",
+   "file": "assets/img/t-spout.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A wide watering rose for a can. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "t-can7",
+   "file": "assets/img/t-can7.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A big copper watering can. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "t-soft",
+   "file": "assets/img/t-soft.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A pair of soft pink shoes. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "t-watch",
+   "file": "assets/img/t-watch.png",
+   "size": [
+    72,
+    72
+   ],
+   "prompt": "A brass pocket watch. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "plain": true
+  },
+  {
+   "name": "title",
+   "file": "assets/img/title.png",
+   "size": [
+    1280,
+    760
+   ],
+   "prompt": "The same place as on the cover without the flowers and without the gardener. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo.",
+   "ref": "cover",
+   "refUse": "same",
+   "fill": true
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1672,
+    941
+   ],
+   "prompt": "Dusk over a low-poly garden: orange to violet to deep blue sky in big triangles, dark hills and a hedge, to the right a garden gate with stone posts and a coral roof, warm light falling out of it, a gardener with a straw hat and a coral coat with a watering can, in front many different glowing night flowers. Style: low-poly folded paper, every plane one flat colour, light from the upper left, no outlines, no texture. Dusk: blue-green ground, deep blue shade, warm lamp yellow, coral. No text, no letters, no logo."
+  }
+ ]
+}

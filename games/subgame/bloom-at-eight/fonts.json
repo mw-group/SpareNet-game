@@ -1,0 +1,7 @@
+{
+ "title": { "from": "kaiseitokumin", "to": "fonts/title.ttf", "files": ["words.ts"] },
+ "title-zh": { "from": "notoserifsc", "to": "fonts/title-zh.ttf", "weight": 900 },
+ "text": { "from": "notosansjp", "to": "fonts/text.ttf", "weight": 600 },
+ "text-zh": { "from": "notosanssc", "to": "fonts/text-zh.ttf", "weight": 600 },
+ "num": { "from": "kaiseitokumin", "to": "fonts/num.ttf", "files": ["look.ts"], "text": "0123456789", "extra": "−–●" }
+}
