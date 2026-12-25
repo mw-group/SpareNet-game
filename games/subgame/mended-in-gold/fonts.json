@@ -27,7 +27,8 @@
    "fight.ts",
    "road.ts",
    "common.ts"
-  ]
+  ],
+  "weight": 700
  },
  "sign": {
   "from": "yujiboku",
