@@ -19,9 +19,9 @@
 <polygon points="326.4,768.0 364.8,768.0 364.8,742.4 326.4,742.4" fill="hsl(202 12% 32%)" stroke="#0008" stroke-dasharray="2 3"/>
 <polygon points="486.4,768.0 524.8,768.0 524.8,742.4 486.4,742.4" fill="hsl(202 12% 32%)" stroke="#0008" stroke-dasharray="2 3"/>
 <polygon points="294.4,960.0 576.0,960.0 576.0,768.0 294.4,768.0" fill="hsl(202 12% 34%)" />
-<polygon points="243.2,1062.4 279.0,1062.4 279.0,1041.9 243.2,1041.9" fill="hsl(202 12% 34%)" />
+<polygon points="243.2,1062.4 281.6,1062.4 281.6,1041.9 243.2,1041.9" fill="hsl(202 12% 34%)" />
 <polygon points="281.6,1190.4 537.6,1190.4 537.6,960.0 281.6,960.0" fill="hsl(202 12% 34%)" />
-<polygon points="217.6,1145.6 279.0,1145.6 279.0,1094.4 217.6,1094.4" fill="hsl(202 12% 34%)" />
+<polygon points="217.6,1145.6 281.6,1145.6 281.6,1094.4 217.6,1094.4" fill="hsl(202 12% 34%)" />
 <polygon points="320.0,1187.8 422.4,1187.8 422.4,1164.8 320.0,1164.8" fill="hsl(202 12% 37%)" stroke="#0008" stroke-dasharray="2 3"/>
 <polygon points="384.0,1100.8 435.2,1100.8 435.2,1049.6 384.0,1049.6" fill="hsl(202 12% 34%)" />
 <polygon points="483.8,1113.6 506.9,1113.6 506.9,1085.4 483.8,1085.4" fill="hsl(202 12% 37%)" />
@@ -188,7 +188,7 @@
 <line x1="576.0" y1="908.8" x2="576.0" y2="819.2" stroke="#07090a" stroke-width="5.1" />
 <line x1="576.0" y1="908.8" x2="595.2" y2="908.8" stroke="#8fa0a8" stroke-width="2.6" />
 <line x1="627.2" y1="908.8" x2="652.8" y2="908.8" stroke="#8fa0a8" stroke-width="2.6" />
-<line x1="652.8" y1="844.8" x2="652.8" y2="819.2" stroke="#8fa0a8" stroke-width="2.6" />
+<line x1="652.8" y1="883.2" x2="652.8" y2="819.2" stroke="#8fa0a8" stroke-width="2.6" />
 <line x1="647.7" y1="908.8" x2="647.7" y2="819.2" stroke="#07090a" stroke-width="7.7" opacity="0"/>
 <line x1="614.4" y1="819.2" x2="614.4" y2="729.6" stroke="#07090a" stroke-width="5.1" />
 <line x1="628.5" y1="819.2" x2="628.5" y2="729.6" stroke="#07090a" stroke-width="7.7" opacity="0"/>
@@ -356,8 +356,8 @@
 <text x="589.2" y="905.1" font-size="10" fill="#e6d98a" paint-order="stroke" stroke="#0a0c0d" stroke-width="3">rivet</text>
 <circle cx="572.2" cy="719.4" r="3.5" fill="#d9c65a" stroke="#0a0c0d"/>
 <text x="577.7" y="723.4" font-size="10" fill="#e6d98a" paint-order="stroke" stroke="#0a0c0d" stroke-width="3">coat-body</text>
-<circle cx="659.2" cy="617.0" r="3.5" fill="#d9c65a" stroke="#0a0c0d"/>
-<text x="664.7" y="621" font-size="10" fill="#e6d98a" paint-order="stroke" stroke="#0a0c0d" stroke-width="3">shears</text>
+<circle cx="695.0" cy="597.8" r="3.5" fill="#d9c65a" stroke="#0a0c0d"/>
+<text x="700.5" y="601.8" font-size="10" fill="#e6d98a" paint-order="stroke" stroke="#0a0c0d" stroke-width="3">shears</text>
 <circle cx="696.3" cy="618.2" r="3.5" fill="#d9c65a" stroke="#0a0c0d"/>
 <text x="701.8" y="622.2" font-size="10" fill="#e6d98a" paint-order="stroke" stroke="#0a0c0d" stroke-width="3">rivet</text>
 <circle cx="696.3" cy="558.1" r="3.5" fill="#d9c65a" stroke="#0a0c0d"/>
@@ -402,7 +402,7 @@
 
 <circle cx="489.0" cy="1145.6" r="5" fill="#a77f9c" stroke="#0a0c0d"/>
 
-<circle cx="300.8" cy="1088.0" r="5" fill="#9fb6c2" stroke="#0a0c0d"/>
+<circle cx="323.2" cy="1020.8" r="5" fill="#9fb6c2" stroke="#0a0c0d"/>
 
 <circle cx="467.2" cy="1175.0" r="5" fill="#9fb6c2" stroke="#0a0c0d"/>
 
@@ -414,9 +414,9 @@
 
 <circle cx="640.0" cy="832.0" r="5" fill="#9fb6c2" stroke="#0a0c0d"/>
 
-<circle cx="614.4" cy="851.2" r="5" fill="#5c6a86" stroke="#0a0c0d"/>
+<circle cx="624.0" cy="774.4" r="5" fill="#5c6a86" stroke="#0a0c0d"/>
 
-<circle cx="624.0" cy="691.2" r="5" fill="#a77f9c" stroke="#0a0c0d"/>
+<circle cx="581.1" cy="704.0" r="5" fill="#a77f9c" stroke="#0a0c0d"/>
 
 <circle cx="633.6" cy="640.0" r="5" fill="#5c6a86" stroke="#0a0c0d"/>
 

@@ -87,7 +87,7 @@ item('plate-body', 'plate-body', -60.4, -12, -175.6); item('ankle-stone', 'ankle
 // On from the cellar: a passage under the hall's west side, and a door that only opens from here.
 pad(-50, -206, -46.8, -188, -4, 'stone', THICK); wall(-50, -206, -50, -188, -4, 4); wall(-46.8, -202.8, -46.8, -188, -4, 4); wall(-50, -206, -46.8, -206, -4, 4); pad(-50.2, -206.2, -46.6, -188.3, 0, 'roof');
 slope(-46.8, -206, -30, -202.8, -4, 2, 'e', 'steps', THICK); for (const z of [-206, -202.8]) wall(-46.8, z, -30, z, -4, 9.8);
-pad(-30, -206, -24.4, -202.8, 2, 'stone', THICK); for (const z of [-206, -202.8]) wall(-30, z, -24.4, z, 2, 3.8); pad(-30.2, -206.2, -24.5, -202.6, 6.2, 'roof');
+pad(-30, -206, -24, -202.8, 2, 'stone', THICK); for (const z of [-206, -202.8]) wall(-30, z, -24.4, z, 2, 3.8); pad(-30.2, -206.2, -24.5, -202.6, 6.2, 'roof');
 foe('cellar-3', 'hookarm', -48.4, -4, -204, 0);
 t.door('cellardoor', -24, -205.6, -24, -203.2, 2, 2.8, [-26, 2, -204.4]);
 
@@ -101,11 +101,11 @@ block(-20, -196, -16, -193, 2, 2); block(-22, -201, -20, -197, 2, 1.2);
 foe('hall-1', 'leadback', -16, 2, -219, 40);
 foe('hall-2', 'tethered', 3, 2, -194.6, 250, { pose: 'sit' });
 foe('hall-3', 'hookarm', 8.4, 2, -219, 330);
-foe('hall-4', 'tethered', -21, 2, -210, 80);
+foe('hall-4', 'tethered', -17.5, 2, -199.5, 60);
 item('pole', 'pole', -4, 2.3, -209.6);
 sign('board-scale', -9, 2, -202.8, 0); sign('look-receipts', -11, 2, -207); sign('look-pan', 14.4, 2, -224.4);
 // The counter of the one who keeps things, a small room to the west.
-pad(-34, -219, -24.4, -211, 2, 'wood', THICK); walls(-34, -219, -24.4, -211, 2, 4, { gaps: { e: false } }); pad(-34.2, -219.2, -24.5, -210.8, 6.4, 'roof');
+pad(-34, -219, -24, -211, 2, 'wood', THICK); walls(-34, -219, -24.4, -211, 2, 4, { gaps: { e: false } }); pad(-34.2, -219.2, -24.5, -210.8, 6.4, 'roof');
 block(-30, -218.6, -29, -214.4, 2, 1.1, 'counter');
 person('keeper', 'keeper', -31.6, 2, -216, 90);
 item('lid', 'lid', -26, 2, -218);
@@ -125,13 +125,15 @@ pad(16.4, -212, 32, -198, 8, 'rock', THICK); wall(16.4, -212, 32, -212, 8, 7, RO
 foe('cliff-1', 'tethered', 27, 8, -200, 200);
 sign('board-cliff', 24, 8, -199, 180); sign('look-view', 34.6, 8, -206.4, 90);
 slope(25, -198, 30, -182, 8, 16, 'n', 'steps', THICK); wall(25, -198, 25, -182, 8, 13, ROCK); wall(16.4, -198, 25, -198, 8, 13, ROCK); rail(30, -198, 30, -182, 8, 16, 'low'); cliff(29.2, -198, 29.2, -182, -60, 8);
-pad(22, -182, 34, -168, 16, 'rock', THICK); wall(22, -182, 22, -168, 16, 7, ROCK); low(22, -182, 25, -182, 16); low(30, -182, 34, -182, 16); low(34, -172, 34, -168, 16); cliff(33.2, -182, 33.2, -168, -60, 16);
-foe('cliff-2', 'tethered', 25, 16, -171, 160); foe('cliff-3', 'tethered', 32, 16, -170, 200); foe('cliff-4', 'leadback', 28, 16, -173, 180);
+pad(22, -182, 34, -168, 16, 'rock', THICK); wall(22, -182, 22, -168, 16, 7, ROCK); low(22, -182, 25, -182, 16); low(30, -182, 34, -182, 16); low(34, -178, 34, -168, 16); cliff(33.2, -182, 33.2, -168, -60, 16);
+foe('cliff-2', 'tethered', 25, 16, -171, 160); foe('cliff-3', 'tethered', 32, 16, -170, 200); 
 item('rivet-2', 'rivet', 23.2, 16, -180.8);
 // The narrow ledge: three metres, wind on one side, a hook at the far end.
 pad(28, -168, 31, -154, 16, 'rock', THICK); wall(28, -168, 28, -154, 16, 7, ROCK); cliff(30.2, -168, 30.2, -154, -60, 16);
 wall(22, -168, 28, -168, 16, 7, ROCK); low(31, -168, 34, -168, 16);
-foe('ledge-1', 'hookarm', 29.5, 16, -148, 180);
+// One laden body with its back to the comer; the hook waits round the corner behind it.
+foe('cliff-4', 'leadback', 29.5, 16, -161, 0);
+foe('ledge-1', 'hookarm', 22.8, 16, -150, 60);
 // The crane: the other end of the rope that hangs above the lamp.
 pad(20, -154, 34, -136, 16, 'rock', THICK); low(34, -154, 34, -150, 16); low(34, -141, 34, -136, 16); low(31, -154, 34, -154, 16); wall(20, -154, 28, -154, 16, 7, ROCK); cliff(33.2, -154, 33.2, -136, -60, 16);
 low(20, -154, 20, -147.2, 16); low(20, -144.8, 20, -136, 16);
@@ -148,7 +150,7 @@ sign('board-bridge', 38.8, 9, -155.2, 180);
 pad(36, -154, 37.8, -138, 9, 'planks', { thick: 0.2, bears: 0 });
 pad(33.4, -138, 42, -126, 9, 'rock', THICK); wall(33.4, -138, 33.4, -126, 9, 5.8, ROCK); low(42, -138, 42, -126, 9); low(33.4, -126, 42, -126, 9); low(37.8, -138, 42, -138, 9); low(33.4, -138, 36, -138, 9); cliff(41.2, -138, 41.2, -126, -60, 9);
 person('scribe', 'scribe', 39.5, 9, -129, 250);
-item('shears', 'shears', 35, 9, -136.4); item('rivet-3', 'rivet', 40.8, 9, -136.6); item('slip-last', 'slip-last', 40.8, 9, -127.2);
+item('shears', 'shears', 40.6, 9, -133.4); item('rivet-3', 'rivet', 40.8, 9, -136.6); item('slip-last', 'slip-last', 40.8, 9, -127.2);
 pad(33.4, -126, 38, -122.4, 9, 'rock', THICK); t.data.walls = t.data.walls.filter((w) => !(w.a[1] === -126 && w.b[1] === -126 && w.y0 === 9)); low(38, -126, 42, -126, 9); low(38, -126, 38, -122.4, 9); low(33.4, -122.4, 38, -122.4, 9); wall(33.4, -126, 33.4, -122.4, 9, 13, ROCK);
 t.ladder('underladder', [36.7, 9, -124.2], [35, 24, -119], 0, { first: 'low' });
 
@@ -180,6 +182,7 @@ t.rest('lamp2', -4, 24, -50, 180); sign('board-leaving', -7, 24, -62, 90);
 sight([-17, 1.7, -108], [-300, 191, 0], 'the underside of the high city, at the corner of the rim');
 sight([35, 9.7, -205], [300, -100, 0], 'lights far below: the low city');
 sight([33, 17.7, -146], [135, -20, 40], 'the foundry and its broken quay');
+sight([33.5, 17.7, -142], [40.6, 9.3, -133.4], 'the shears, from the open edge by the crane');
 sight([33, 17.7, -140], [250, 112, 0], 'the beam, slanting down to the east');
 sight([30, 25.7, -100], [60, 100, -68], 'windows upon windows: the street round the pillar');
 sight([-4, 25.7, -97.5], [-4, -9.8, -112], 'from the yard of the swallower into the pit where one woke');

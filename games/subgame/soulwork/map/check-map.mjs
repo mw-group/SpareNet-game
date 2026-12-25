@@ -96,6 +96,20 @@ for (const id of ids) if (ids.indexOf(id) !== ids.lastIndexOf(id)) fault('used t
 if (ITEMS) for (const i of all('items')) if (!(i.item in ITEMS)) fault('no text for the thing ' + i.item);
 if (PLACES) for (const s of all('signs')) if (!(s.id in PLACES)) fault('no text for ' + s.id);
 
+// No crack between two floors: ground, then nothing, then ground of the same height again within a step, and no wall in it.
+{
+  const cracks = new Set();
+  for (const { i, j, y } of f.seen.values()) for (const [u, v] of [[1, 0], [0, 1]]) {
+    let gone = false, from = 0;
+    for (let d = 0; d <= 1.2; d += 0.05) {
+      const x = i * G + u * d, z = j * G + v * d, g = land.floorAt(x, z, y);
+      if (land.blocked(x, z, y, 0.05)) break;
+      if (g === null || y - g > SAFE) { if (!gone) from = d; gone = true; } else if (gone) { if (Math.abs(g - y) < 0.7) cracks.add(`${(i * G + u * from).toFixed(1)}, ${y.toFixed(1)}, ${(j * G + v * from).toFixed(1)}`); break; }
+    }
+  }
+  if (cracks.size) fault(`cracks in the ground, ${cracks.size} places, such as ${[...cracks].slice(0, 6).join(' | ')}`);
+}
+
 // Slopes: nothing steeper than 40 degrees, every corner in one plane.
 for (const q of all('floors')) {
   const [p0, p1, p2] = q.p, ux = p1[0] - p0[0], uz = p1[1] - p0[1], uy = p1[2] - p0[2], vx = p2[0] - p0[0], vz = p2[1] - p0[1], vy = p2[2] - p0[2];
