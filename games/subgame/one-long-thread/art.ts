@@ -119,7 +119,7 @@ const BEASTS: Beast[] = [
   // old zip
   (b, ok) => { const c = pale('#8f9ba6', ok); pad(b, rect(0, 2, 40, 56, 12), c, { deep: 9 }); for (let i = 0; i < 7; i++) two((q) => flat(b, rect(q * 4 * (ok ? 0.8 : 1 + (i / 6) * 1.5) + (i % 2) * 1.5, 24 - i * 8, 7, 4, 1), '#e8d9a8')); flat(b, melt(3, circle(0, 32, 7), rect(0, 41, 7, 13, 3)), '#c9a24a'); two((q) => { flat(b, circle(q * 13, 12, 4), '#fdf6e6'); flat(b, circle(q * 13 + 1, 12, 2.2), NIGHT); }); }
 ];
-BEASTS.forEach((f, k) => { add('b' + k, 92, 92, (b) => f(b, false, '')); add(`b${k}-ok`, 92, 92, (b) => f(b, true, '')); });
+BEASTS.forEach((f, k) => { add('b' + k, 108, 112, (b) => f(b, false, '')); add(`b${k}-ok`, 108, 112, (b) => f(b, true, '')); });
 add('b6-pin', 80, 80, (b) => { for (let i = 0; i < 16; i++) { const r = (i * 22.5 * Math.PI) / 180; flat(b, stick(Math.cos(r) * 18, Math.sin(r) * 18, Math.cos(r) * 33, Math.sin(r) * 33, 1.3), '#b9c0ca'); flat(b, circle(Math.cos(r) * 33, Math.sin(r) * 33, 3.6), ['#4f7fb5', '#e5b63e', '#8aa57a'][i % 3]); } pad(b, circle(0, 0, 24), '#a86f55', { deep: 12, seam: CREAM, n: 10 }); });
 add('b9-z', 100, 70, (b) => { const c = pale('#a97f58', false); two((q) => pad(b, circle(24 + q * 14, 12, 8), c, { kind: 'wool', deep: 6 })); pad(b, melt(10, oval(-14, -12, 33, 19), oval(24, -6, 21, 19)), c, { kind: 'wool', deep: 11 }); pad(b, oval(30, -12, 10, 7), pale('#e4c79c', false), { deep: 5, shade: 0 }); two((q) => flat(b, both(rim(circle(26 + q * 8, -1, 4), 1.6), (_x, y) => y + 1), NIGHT)); });
 add('b9-in', 92, 92, (b) => { BEASTS[9](b, true, ''); });
