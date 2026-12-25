@@ -7,10 +7,13 @@
 //   z -122 .. -152  y 0   first lamp, the basket                                        | x 20..34  y 16  crane, narrow ledge
 //   z -152 .. -190  y 0>2 yard, cellar to the west                                      | x 25..30  stairs 8 > 16
 //   z -190 .. -226  y 2   weighing hall, gallery y 8                                    | x 16..32  y 8   first look down
+import { existsSync } from 'node:fs';
 import { area } from '../build.mjs';
 
 const t = area('gate', []);
 const { pad, slope, wall, walls, low, rail, cliff, block, foe, item, person, prop, sight, sign } = t;
+/** A part has a body only once it can be seen: until its file is there the place stays as it was. ALL=1 tries them all. */
+const made = (part) => !!process.env.ALL || existsSync(new URL(`../../assets/parts/${part}.glb`, import.meta.url));
 const ROCK = { look: 'cliff', t: 0.8 }, THICK = { thick: 1 };
 
 // ───── 1. The pit. Rock all round, daylight above, a low door that will not open, foot holes up the north face.
@@ -120,7 +123,7 @@ slope(-18, -225.6, -2, -222, 2, 8, 'e', 'steps', { thick: 0.6 }); rail(-18, -222
 pad(-2, -225.6, 15.6, -221.6, 8, 'wood'); pad(11.6, -221.6, 15.6, -190.4, 8, 'wood'); pad(-2, -194.4, 11.6, -190.4, 8, 'wood');
 pad(15.6, -206, 16.4, -203, 8, 'wood'); wall(16, -206, 16, -203, 2, 5.4, { t: 0.8 });
 rail(-2, -221.6, 11.6, -221.6, 8, 8); rail(11.6, -221.6, 11.6, -213.6, 8, 8); rail(11.6, -210, 11.6, -194.4, 8, 8); rail(-2, -194.4, 11.6, -194.4, 8, 8); rail(-2, -194.4, -2, -190.4, 8, 8);
-pad(7.6, -214, 11.2, -209.6, 4.6, 'crate', { thick: 2.58 });
+pad(7.6, -214, 11.2, -209.6, 4.6, made('stack') ? 'unseen' : 'crate', { thick: 2.58 }); if (made('stack')) prop('p-stack', 9.4, 2, -211.8, 0);
 foe('gallery-1', 'tethered', 5, 8, -223.6, 270);
 foe('gallery-2', 'hookarm', 13.6, 8, -197, 180);
 item('apron', 'apron-body', 4, 8, -192.4); item('zero-sheet', 'zero-sheet', -0.8, 8, -191.6); item('crumbs-2', 'crumb', 14, 8, -224, { count: 4 }); item('weigher-rules', 'weigher-rules', 14.4, 8, -192);
@@ -197,6 +200,24 @@ for (const x of [-17.4, -21.4]) { prop('p-gallery', x, 29.3, -66.7, 180); block(
 prop('p-scale', -19.4, 2, -172, 90); block(-20.2, -174.7, -18.6, -169.3, 2, 4.6, 'unseen');
 // In the yard of the swallower it stands in the corner with the crates: no way round it, so that nobody can lead him in circles.
 prop('p-scale', 14.5, 24, -75, 90); block(13.7, -77.7, 15.3, -72.3, 24, 4.6, 'unseen');
+
+// Structure on the long walls. In the hall: between its doors, and nets from the edge of the gallery.
+if (made('buttress')) {
+  for (const z of [-219, -193.5]) { prop('p-buttress', -23.6, 2, z, 90); block(-23.6, z - 1.2, -22, z + 1.2, 2, 7.6, 'unseen'); }
+  prop('p-buttress', -12, 2, -190.4, 180); block(-13.2, -192, -10.8, -190.4, 2, 7.6, 'unseen');
+  // In the yard of the swallower two of them hold the gate to the city.
+  for (const x of [-9.6, 1.6]) { prop('p-buttress', x, 24, -66.6, 180); block(x - 1.2, -68.2, x + 1.2, -66.6, 24, 7.6, 'unseen'); }
+  prop('p-buttress', -23.5, 24, -93, 90); block(-23.5, -94.2, -21.9, -91.8, 24, 7.6, 'unseen');
+}
+if (made('breach')) {
+  prop('p-breach', -23.6, 2, -209.5, 90); block(-23.6, -212.1, -22.3, -206.9, 2, 0.9, 'unseen');
+  prop('p-breach', 8, 24, -66.6, 180); block(5.4, -67.9, 10.6, -66.6, 24, 0.9, 'unseen');
+}
+if (made('net')) {
+  prop('p-net', 11.57, 7.7, -203, -90); block(11.05, -205.4, 11.55, -200.6, 2, 5.6, 'unseen');
+  prop('p-net', 2.5, 7.7, -221.57, 0); block(0.1, -221.55, 4.9, -221.05, 2, 5.6, 'unseen');
+}
+if (made('weights')) { prop('p-weights', -23.5, 24, -81, 90); block(-23.5, -84.5, -21, -77.5, 24, 6.2, 'unseen'); }
 
 // ───── What is seen from here and lies in other places (heights with the balance as it stands at first).
 sight([-17, 1.7, -108], [-300, 191, 0], 'the underside of the high city, at the corner of the rim');
