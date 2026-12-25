@@ -12,8 +12,8 @@ const common: Common = {
     roll: { time: 0.62 }, caught: { time: 1.2 }, 'hard-landing': { time: 0.7, roll: 0.55 },
   },
   grades: {
-    light: { metres: 4.2, time: 0.55, safe: 0.38, run: 1.1, back: 1.1, push: 0.85, firm: 0 }, even: { metres: 3.6, time: 0.62, safe: 0.32, run: 1, back: 1, push: 1, firm: 0 },
-    heavy: { metres: 2.6, time: 0.78, safe: 0.22, run: 0.85, back: 0.85, push: 1.3, firm: 1 }, pressed: { metres: 1.2, time: 0.6, safe: 0, run: 0, back: 0.65, push: 1.5, firm: 2 },
+    light: { metres: 4.2, time: 0.55, safe: 0.42, run: 1.1, back: 1.1, push: 0.85, firm: 0 }, even: { metres: 3.6, time: 0.62, safe: 0.36, run: 1, back: 1, push: 1, firm: 0 },
+    heavy: { metres: 2.6, time: 0.78, safe: 0.27, run: 0.85, back: 0.85, push: 1.3, firm: 1 }, pressed: { metres: 1.2, time: 0.6, safe: 0, run: 0, back: 0.65, push: 1.5, firm: 2 },
   },
   speed: { walk: 1.6, jog: 4.4, run: 6.6, guard: 2.2, drink: 1.3 },
   cost: { roll: 22, backstep: 12, run: 13, parry: 6 }, backstep: { metres: 1.7, safe: 0.16 },
@@ -59,10 +59,35 @@ const pole: Record<string, Move> = {
   kill: m('kill', 0.6, 0.6, 1.6, 70, 0, 0, { reach: 2 }), backstab: m('backstab', 0.55, 0.55, 1.5, 58, 0, 0, { reach: 2 }),
 };
 
+/** The cargo hook: short and quick, for whoever dares to stand near. The strong one hooks in and tears the other one off his balance. */
+const hook: Record<string, Move> = {
+  light1: m('light1', 0.2, 0.29, 0.62, 14, 8, 12, { shape: 'sweep', path: [70, -50], reach: 1.65, step: 0.5, from: 0.06, to: 0.22, next: 0.36, roll: 0.38, block: 0.42, hard: 1, stop: 0.04, shove: 0.15, then: { light: 'light2', heavy: 'heavy' } }),
+  light2: m('light2', 0.17, 0.26, 0.6, 14, 8, 12, { shape: 'sweep', path: [-70, 50], reach: 1.65, step: 0.45, from: 0.04, to: 0.2, next: 0.34, roll: 0.36, block: 0.4, hard: 1, stop: 0.04, shove: 0.15, then: { light: 'light3', heavy: 'heavy' } }),
+  light3: m('light3', 0.26, 0.36, 0.84, 17, 11, 13, { shape: 'thrust', wide: 0.35, reach: 1.8, step: 0.7, from: 0.08, to: 0.3, next: 0.56, roll: 0.54, hard: 1, stop: 0.07, shove: 0.4, then: { light: 'light1', heavy: 'heavy' } }),
+  heavy: m('heavy', 0.44, 0.56, 1.12, 20, 21, 22, { shape: 'thrust', wide: 0.35, reach: 2.2, step: 0.9, from: 0.2, to: 0.48, next: 0.74, roll: 0.8, force: 2, pull: 1.05, stop: 0.1, shove: 0, through: true, then: { light: 'light1' } }),
+  'run-hit': m('run-hit', 0.24, 0.36, 0.8, 17, 11, 14, { shape: 'sweep', path: [80, -50], reach: 1.8, step: 1.8, from: 0, to: 0.3, next: 0.5, roll: 0.54, hard: 1, then: { light: 'light2' } }),
+  'roll-hit': m('roll-hit', 0.14, 0.24, 0.58, 15, 8, 11, { shape: 'sweep', path: [-80, 60], reach: 1.7, step: 0.6, from: 0, to: 0.18, next: 0.32, roll: 0.38, hard: 1, then: { light: 'light1' } }),
+  'fall-hit': m('fall-hit', 0.02, 0.1, 0.85, 39, 24, 18, { shape: 'burst', reach: 1.3, force: 3, parry: false, roll: 0.64, stop: 0.12, shove: 0.6 }),
+  kill: m('kill', 0.6, 0.6, 1.6, 91, 0, 0, { reach: 2 }), backstab: m('backstab', 0.55, 0.55, 1.5, 77, 0, 0, { reach: 2 }),
+};
+
+/** The rope shears, taken apart: a blade in each hand, two cuts to every blow, and no hand left for a shield. */
+const shears: Record<string, Move> = {
+  light1: m('light1', 0.22, 0.3, 0.8, 22, 7, 17, { shape: 'sweep', path: [80, -40], reach: 1.95, step: 0.7, from: 0.04, to: 0.4, next: 0.54, roll: 0.5, hard: 1, stop: 0.03, shove: 0.2, more: [{ shape: 'sweep', path: [-80, 40], reach: 1.95, hit: 0.36, miss: 0.44, share: 0.6 }], then: { light: 'light2', heavy: 'heavy' } }),
+  light2: m('light2', 0.2, 0.28, 0.82, 22, 7, 17, { shape: 'sweep', path: [-80, 60], reach: 1.95, step: 0.7, from: 0.04, to: 0.38, next: 0.54, roll: 0.5, hard: 1, stop: 0.03, shove: 0.2, more: [{ shape: 'sweep', path: [80, -60], reach: 1.95, hit: 0.34, miss: 0.42, share: 0.6 }], then: { light: 'light3', heavy: 'heavy' } }),
+  light3: m('light3', 0.3, 0.42, 1, 26, 8, 19, { shape: 'sweep', path: [200, -160], reach: 2.05, step: 0.6, from: 0.08, to: 0.36, next: 0.74, roll: 0.7, hard: 1, stop: 0.06, shove: 0.5, then: { light: 'light1', heavy: 'heavy' } }),
+  // Both blades close like shears.
+  heavy: m('heavy', 0.5, 0.6, 1.2, 35, 11, 27, { shape: 'thrust', wide: 0.5, reach: 2.2, step: 1.6, from: 0.24, to: 0.54, next: 0.88, roll: 0.86, force: 2, counter: 1.4, stop: 0.09, shove: 0.5, through: true, then: { light: 'light1' } }),
+  'run-hit': m('run-hit', 0.24, 0.4, 0.9, 26, 10, 20, { shape: 'sweep', path: [100, -100], reach: 2, step: 2.4, from: 0, to: 0.36, next: 0.6, roll: 0.6, hard: 1, then: { light: 'light2' } }),
+  'roll-hit': m('roll-hit', 0.12, 0.3, 0.7, 22, 7, 15, { shape: 'sweep', path: [120, -120], reach: 2, step: 1.3, from: 0, to: 0.28, next: 0.44, roll: 0.42, hard: 1, then: { light: 'light1' } }),
+  'fall-hit': m('fall-hit', 0.02, 0.1, 0.9, 55, 21, 25, { shape: 'burst', reach: 1.5, force: 3, parry: false, roll: 0.7, stop: 0.12, shove: 0.7 }),
+  kill: m('kill', 0.6, 0.6, 1.6, 110, 0, 0, { reach: 2 }), backstab: m('backstab', 0.55, 0.55, 1.5, 121, 0, 0, { reach: 2 }),
+};
+
 const lid: Shield = { keeps: 0.8, steady: 0.35, hard: 1, parry: [0.02, 0.19], turns: 50 };
 const door: Shield = { keeps: 1, steady: 0.6, hard: 2, parry: null, turns: 0 };
 /** Nothing in the left hand: the weapon itself is held up. It turns a blow aside, but it stops little. */
 const blade: Shield = { keeps: 0.45, steady: 0, hard: 0, parry: [0.02, 0.16], turns: 45 };
 
-const blows = { common, arms: { sword, maul, pole }, shields: { lid, door, blade } };
+const blows = { common, arms: { sword, maul, pole, hook, shears }, shields: { lid, door, blade } };
 export default blows;

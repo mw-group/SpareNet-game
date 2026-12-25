@@ -9,7 +9,7 @@ export const hero = (arm = 'sword', load = 'even', shield = 'lid', more = {}) =>
 const blow = (id, rest = {}) => ({ id, hit: 0.5, miss: 0.6, free: 1.4, reach: 2.4, arc: 60, damage: 20, push: 20, guard: 30, force: 2, parry: true, turn: 0, lock: 0, stop: 0.06, shove: 0.6, ...rest });
 const SORTS = {
   post: { hp: 500, radius: 0.4, poise: 1e6, firm: 3, mass: 0, wary: true, moves: {} },
-  man: { hp: 100, radius: 0.4, poise: 40, firm: 1, moves: { cut: blow('cut'), slow: blow('slow', { hit: 1, miss: 1.1, free: 2 }), grab: blow('grab', { grab: true, hold: 1 }), tap: blow('tap', { force: 1, damage: 5 }), ring: blow('ring', { shape: 'burst', reach: 9, parry: false }), crush: blow('crush', { force: 3, damage: 40, parry: false }) } },
+  man: { hp: 100, radius: 0.4, poise: 40, firm: 1, moves: { cut: blow('cut'), slow: blow('slow', { hit: 1, miss: 1.1, free: 2 }), grab: blow('grab', { grab: true, hold: 1 }), carry: blow('carry', { grab: true, carry: true, damage: 5 }), tap: blow('tap', { force: 1, damage: 5 }), ring: blow('ring', { shape: 'burst', reach: 9, parry: false }), crush: blow('crush', { force: 3, damage: 40, parry: false }) } },
   soft: { hp: 100, radius: 0.4, poise: 1e6, firm: 0, moves: {} },
   lead: { hp: 100, radius: 0.5, poise: 60, firm: 2, wary: true, plate: { back: 80, taken: 0.1 }, moves: {} },
 };
@@ -68,6 +68,8 @@ ok('a grab passes the guard', against(0, 'grab').has('caught'));
 // Who is interrupted by what.
 { const a = scene(hero(), 'soft', 1.6, { at: press(2, 'light') }); ok('light interrupts the soft', a.has('staggered')); const b = scene(hero(), 'man', 1.6, { at: press(2, 'light'), steps: 40 }); ok('light does not interrupt the firm', b.has('hit') && !b.has('staggered')); const c = scene(hero(), 'man', 2, { at: press(2, 'heavy'), steps: 50 }); ok('heavy does', c.has('staggered')); }
 { const a = scene(hero('maul'), 'man', 1.8, { at: press(4, 'light'), foe: (i) => (i === 0 ? 'cut' : null), steps: 100 }); ok('the maul is not stopped by a real blow', a.has('hit', a.h) && a.has('hit', a.o) === true || a.has('staggered', a.h), 'armour'); }
+// Carried back to where he stood when it first struck.
+{ const a = scene(hero(), 'man', 1.6, { at: (i) => (i < 110 ? {} : i < 200 ? { z: 1 } : {}), foe: (i) => (i === 0 ? 'tap' : i === 200 ? 'carry' : null), steps: 600 }); ok('carried', a.has('caught') ? Math.hypot(a.h.x, a.h.z) < 2.5 && a.h.stance === 'idle' : false, `${a.h.x} ${a.h.z} ${a.h.stance} ${a.h.move}`); }
 // Drinking counts at the gulp, and is spilled before it.
 { const a = scene(hero(), 'man', 9, { at: (i, y) => { if (i === 0) y.hero.hp = 40; return { drink: i === 1 }; }, steps: 90 }); ok('drink', a.h.hp === 85 && a.h.drinks === 3); }
 { const a = scene(hero(), 'man', 1.6, { at: press(12, 'drink'), foe: (i) => (i === 0 ? 'cut' : null), steps: 60 }); ok('spilled', a.has('spilled') && a.h.drinks === 4 && !a.has('drank')); }

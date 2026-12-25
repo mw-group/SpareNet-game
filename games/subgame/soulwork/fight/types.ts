@@ -176,6 +176,8 @@ export interface Mind {
   winded: boolean; plunge: boolean; bitten: boolean;
   /** The other one of an execution or a grab. */
   pair: Body | null;
+  /** A foe: where the hero stood when it first struck. There it carries him back to. */
+  door: { x: number; z: number } | null;
   /** How often it was interrupted in a row. */
   row: number;
 }
