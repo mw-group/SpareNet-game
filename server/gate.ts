@@ -348,7 +348,8 @@ export async function gate(req: Request, deps: GateDeps, path = new URL(req.url)
       }
       const version = typeof b.version === 'string' && /^[a-z0-9][a-z0-9-]{0,63}$/.test(b.version) ? b.version : '';
       const run = randomId(12);
-      const device = !user && typeof b.device === 'string' && /^[a-z0-9]{16,40}$/.test(b.device) ? b.device : '';
+      const here = typeof b.device === 'string' && /^[a-z0-9]{16,40}$/.test(b.device) ? b.device : '';
+      const device = user ? '' : here;
       await db.run(`insert into game_runs(id, game_id, version, user_id, origin, started_at, last_at) values (?, ?, ?, ?, ?, ?, ?)`, run, game, version, user || null, origin, now.toISOString(), nowMs);
       const saves = user ? (await db.all<{ key: string; value: string; at: number }>(`select key, value, at from game_saves where game_id = ? and user_id = ?`, game, user)).map((r): SaveRow => [r.key, r.value, Number(r.at)]) : [];
       const token = await fresh({ g: game, v: version, p: run, u: user, d: device, o: origin, l: level });
@@ -356,6 +357,18 @@ export async function gate(req: Request, deps: GateDeps, path = new URL(req.url)
       const sets = await source.sets(game, version);
       const content = Object.fromEntries(Object.entries(sets).map(([name, s]) => [name, { kind: s.kind, count: s.count, batch: s.batch, line: s.line, group: !!s.group, ahead: s.ahead ?? 1, index: s.index }]));
       const progress = await progressOf(db, game, user || (device ? 'g:' + device : ''));
+      // Signing in on a device takes along what the guest of this device had reached, as it does with saves:
+      // the further of the two counts. The guest's own record stays as it is.
+      if (user && here) {
+        const guest = await progressOf(db, game, 'g:' + here);
+        let more = false;
+        for (const [name, r] of Object.entries(guest.r)) if (r > (progress.r[name] ?? 0)) { progress.r[name] = r; more = true; }
+        for (const [name, bests] of Object.entries(guest.b)) for (const [i, n] of Object.entries(bests)) if (n > (progress.b[name]?.[i] ?? 0)) { (progress.b[name] ??= {})[i] = n; more = true; }
+        for (const [name, list] of Object.entries(guest.w ?? {})) for (const i of list) { const mine = ((progress.w ??= {})[name] ??= []); if (!mine.includes(i)) { mine.push(i); more = true; } }
+        // Sets that open ahead count what was won.
+        for (const [name, list] of Object.entries(progress.w ?? {})) if (list.length > (progress.r[name] ?? 0)) progress.r[name] = list.length;
+        if (more) await db.run(`insert into game_progress(game_id, who, data, updated_at) values (?, ?, ?, ?) on conflict(game_id, who) do update set data = excluded.data, updated_at = excluded.updated_at`, game, user, JSON.stringify(progress), now.toISOString());
+      }
       return json(200, { level, token, minutes, user: user || null, saves, content, progress, now: nowMs }, cors);
     }
 

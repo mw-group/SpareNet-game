@@ -347,3 +347,22 @@ test("ahead: so many entries beyond those won are open, in any order", async () 
   assert.equal((await ask('/content', { token: t, set: 'shots', part: 2 })).body.items[0].n, 4);
   assert.deepEqual((await ask('/start', { game: 'meteor', version: 'shots', device: 'abcdefgh12345678' })).body.progress.w, { shots: [2, 3] });
 });
+
+test('signing in on a device takes along what its guest had reached; the further of the two counts', async () => {
+  const { db, site, ask, login, clock } = await world();
+  await withContent(db);
+  const win = async (t: string, i: number, score: number) => { clock.at += 11_000; return (await ask('/result', { token: t, set: 'levels', i, won: true, score })).body; };
+  const g = (await ask('/start', { game: 'meteor', version: 'v1', device: 'abcdefgh12345678' })).body.token;
+  await win(g, 0, 300); await win(g, 1, 200);
+  const cookie = await login('player@dev.local');
+  const mine = async (device?: string) => (await ask('/start', { game: 'meteor', version: 'v1', device, ticket: (await site('POST', '/api/games/meteor/ticket', {}, cookie)).body.ticket })).body;
+  // On another device first: the account has its own, shorter way and a better first level.
+  const other = await mine('zzzzzzzz12345678');
+  assert.deepEqual(other.progress.r, {});
+  await win(other.token, 0, 500);
+  const merged = (await mine('abcdefgh12345678')).progress;
+  assert.deepEqual(merged, { r: { levels: 2 }, b: { levels: { 0: 500, 1: 200 } } });
+  // It is kept for the account, on any device; the guest's own record is untouched.
+  assert.deepEqual((await mine()).progress, merged);
+  assert.deepEqual((await ask('/start', { game: 'meteor', version: 'v1', device: 'abcdefgh12345678' })).body.progress.b.levels, { 0: 300, 1: 200 });
+});
