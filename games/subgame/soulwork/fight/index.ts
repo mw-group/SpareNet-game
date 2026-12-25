@@ -128,7 +128,9 @@ export function heroStep(f: Field, w: Wish, dt: number): void {
   listen(h, w);
   if (h.stance === 'dead') { h.t += dt; shoved(h, dt); return; }
   if (h.stop > 0) { h.stop -= dt; return; }
-  if (m.want && (m.wantT -= dt) <= 0) m.want = '';
+  // What is pressed while a blow is let loose waits until the hand is free again.
+  const kept = h.stance === 'act' && !!m.mv && h.t >= m.mv.hit * 0.7 && h.t < (m.mv.next ?? m.mv.free);
+  if (m.want && !kept && (m.wantT -= dt) <= 0) m.want = '';
   m.rest += dt; m.calm += dt; m.rolledT += dt;
   shield(h, w, dt);
   if (h.stance === 'idle') walking(f, w, dt); else busy(f, w, dt);
