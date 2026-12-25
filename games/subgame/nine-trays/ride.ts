@@ -66,7 +66,8 @@ export class Ride {
   get lever(): number { return T.base + T.per * this.weight * Math.min(15, this.r.load === 'soup' ? 6 : this.n); }
   get limit(): number { return 30 - 1.9 * this.weight * Math.min(13, this.r.load === 'soup' ? 3 : this.n) + 1.75 * this.kit[1] + (this.duo ? 3 : 0) + (this.tray === 2 ? 3 : 0); }
   top(s = this.s): number { const sl = this.piece(s).slope, k = GO * (1 + 0.02 * this.kit[0]) * (1 - HEAVY * this.weight * this.n); return k * (sl > 0 ? 1 - sl * (2 + 0.6 * this.n) : 1 - sl * 4); }
-  get good(): number { return this.r.len / 9; }
+  /** How long the noodles stay good; the monks know that nine trays take their time. */
+  get good(): number { return this.r.len / (this.r.id === 'temple' ? 8 : 9); }
   heat(t = this.t): number { return clamp(1 - 0.03 * Math.max(0, t - this.good), 0.1, 1); }
   /** What is carried and sold so far, a whole hot tray counts ten. */
   get worth(): number { return 10 * Math.max(0, this.sold - FINE * (this.r.load === 'soup' ? 0 : this.lost.length) + this.n * (this.r.load === 'soup' ? this.soup : 1) * this.heat()); }
