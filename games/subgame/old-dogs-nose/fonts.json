@@ -1,0 +1,62 @@
+{
+ "body": {
+  "from": "kaiseitokumin",
+  "to": "body.ttf",
+  "files": [
+   "words.ts",
+   "town.ts",
+   "home.ts",
+   "common.ts"
+  ]
+ },
+ "body-ja": {
+  "from": "kaiseitokumin",
+  "to": "body-ja.ttf",
+  "files": [
+   "words.ts",
+   "town.ts",
+   "home.ts",
+   "common.ts"
+  ]
+ },
+ "body-zh": {
+  "from": "lxgwwenkai",
+  "to": "body-zh.ttf",
+  "files": [
+   "words.ts",
+   "town.ts",
+   "home.ts",
+   "common.ts"
+  ]
+ },
+ "sign": {
+  "from": "rocknroll",
+  "to": "sign.ttf",
+  "files": [
+   "words.ts",
+   "town.ts",
+   "home.ts",
+   "common.ts"
+  ]
+ },
+ "sign-ja": {
+  "from": "rocknroll",
+  "to": "sign-ja.ttf",
+  "files": [
+   "words.ts",
+   "town.ts",
+   "home.ts",
+   "common.ts"
+  ]
+ },
+ "sign-zh": {
+  "from": "mashanzheng",
+  "to": "sign-zh.ttf",
+  "files": [
+   "words.ts",
+   "town.ts",
+   "home.ts",
+   "common.ts"
+  ]
+ }
+}

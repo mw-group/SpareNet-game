@@ -1,0 +1,1244 @@
+{
+ "game": "old-dogs-nose",
+ "style": "Soft chalk on dark paper, the grain of the paper showing through everywhere, wide side strokes. The town is pale and quiet in dusty blue, grey brown and dull ochre on #24232d; only smells have full colours. Rounded simple shapes, thin broken chalk rim. Tender, a little funny, never sad. No letters, no logo, no border. Original design.",
+ "items": [
+  {
+   "name": "at-bakery",
+   "file": "assets/at-bakery.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A place in a small town, landscape format, seen straight from the side by eyes that no longer see well, so pale and quiet: a bakery with a striped awning and loaves in a lit window. Flat dark ground along the lower third, nobody there.",
+   "transparent": false
+  },
+  {
+   "name": "at-workshop",
+   "file": "assets/at-workshop.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A place in a small town, landscape format, seen straight from the side by eyes that no longer see well, so pale and quiet: a carpenter’s open workshop with planks, bench and saw. Flat dark ground along the lower third, nobody there.",
+   "transparent": false
+  },
+  {
+   "name": "at-pharmacy",
+   "file": "assets/at-pharmacy.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A place in a small town, landscape format, seen straight from the side by eyes that no longer see well, so pale and quiet: a pharmacy with coloured jars in the window and a mint leaf sign. Flat dark ground along the lower third, nobody there.",
+   "transparent": false
+  },
+  {
+   "name": "at-school",
+   "file": "assets/at-school.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A place in a small town, landscape format, seen straight from the side by eyes that no longer see well, so pale and quiet: a long school with a small bell tower and a fence. Flat dark ground along the lower third, nobody there.",
+   "transparent": false
+  },
+  {
+   "name": "at-barn",
+   "file": "assets/at-barn.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A place in a small town, landscape format, seen straight from the side by eyes that no longer see well, so pale and quiet: a red hay barn, wide open, full of hay. Flat dark ground along the lower third, nobody there.",
+   "transparent": false
+  },
+  {
+   "name": "at-post",
+   "file": "assets/at-post.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A place in a small town, landscape format, seen straight from the side by eyes that no longer see well, so pale and quiet: a post office with a counter window, a letter sign and a red postbox. Flat dark ground along the lower third, nobody there.",
+   "transparent": false
+  },
+  {
+   "name": "at-tailor",
+   "file": "assets/at-tailor.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A place in a small town, landscape format, seen straight from the side by eyes that no longer see well, so pale and quiet: a tailor’s with a dress form and hanging cloth in the window. Flat dark ground along the lower third, nobody there.",
+   "transparent": false
+  },
+  {
+   "name": "at-home",
+   "file": "assets/at-home.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A place in a small town, landscape format, seen straight from the side by eyes that no longer see well, so pale and quiet: an old house with a long porch and one warm lantern. Flat dark ground along the lower third, nobody there.",
+   "transparent": false
+  },
+  {
+   "name": "at-square",
+   "file": "assets/at-square.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A place in a small town, landscape format, seen straight from the side by eyes that no longer see well, so pale and quiet: a square with a fountain between four houses. Flat dark ground along the lower third, nobody there.",
+   "transparent": false
+  },
+  {
+   "name": "at-lane",
+   "file": "assets/at-lane.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A place in a small town, landscape format, seen straight from the side by eyes that no longer see well, so pale and quiet: a back lane between two high walls, washing on a line. Flat dark ground along the lower third, nobody there.",
+   "transparent": false
+  },
+  {
+   "name": "at-bridge",
+   "file": "assets/at-bridge.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A place in a small town, landscape format, seen straight from the side by eyes that no longer see well, so pale and quiet: a stone bridge over a small river. Flat dark ground along the lower third, nobody there.",
+   "transparent": false
+  },
+  {
+   "name": "at-pond",
+   "file": "assets/at-pond.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A place in a small town, landscape format, seen straight from the side by eyes that no longer see well, so pale and quiet: a duck pond with reeds and three ducks. Flat dark ground along the lower third, nobody there.",
+   "transparent": false
+  },
+  {
+   "name": "at-quay",
+   "file": "assets/at-quay.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A place in a small town, landscape format, seen straight from the side by eyes that no longer see well, so pale and quiet: a quay with one sailing boat. Flat dark ground along the lower third, nobody there.",
+   "transparent": false
+  },
+  {
+   "name": "at-orchard",
+   "file": "assets/at-orchard.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A place in a small town, landscape format, seen straight from the side by eyes that no longer see well, so pale and quiet: a pear orchard with a ladder. Flat dark ground along the lower third, nobody there.",
+   "transparent": false
+  },
+  {
+   "name": "at-hill",
+   "file": "assets/at-hill.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A place in a small town, landscape format, seen straight from the side by eyes that no longer see well, so pale and quiet: a hill with an empty bench and one tree. Flat dark ground along the lower third, nobody there.",
+   "transparent": false
+  },
+  {
+   "name": "p-bean",
+   "file": "assets/p-bean.png",
+   "size": [
+    380,
+    600
+   ],
+   "prompt": "Full figure, standing, from the front: an eight-year-old child in pink with untidy dark hair. Large head, small friendly face. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "p-mai",
+   "file": "assets/p-mai.png",
+   "size": [
+    380,
+    600
+   ],
+   "prompt": "Full figure, standing, from the front: a broad baker in rust red with a white headscarf and apron. Large head, small friendly face. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-bean",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-qi",
+   "file": "assets/p-qi.png",
+   "size": [
+    380,
+    600
+   ],
+   "prompt": "Full figure, standing, from the front: a young postman in blue with a cap and a leather bag. Large head, small friendly face. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-bean",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-fang",
+   "file": "assets/p-fang.png",
+   "size": [
+    380,
+    600
+   ],
+   "prompt": "Full figure, standing, from the front: an old carpenter in ochre with a flat cap, moustache and braces. Large head, small friendly face. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-bean",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-su",
+   "file": "assets/p-su.png",
+   "size": [
+    380,
+    600
+   ],
+   "prompt": "Full figure, standing, from the front: a quiet pharmacist in a white coat with a mint scarf and dark bobbed hair. Large head, small friendly face. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-bean",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-shui",
+   "file": "assets/p-shui.png",
+   "size": [
+    380,
+    600
+   ],
+   "prompt": "Full figure, standing, from the front: a tall duck keeper in teal with a wide straw hat. Large head, small friendly face. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-bean",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-bai",
+   "file": "assets/p-bai.png",
+   "size": [
+    380,
+    600
+   ],
+   "prompt": "Full figure, standing, from the front: an elderly seamstress in violet with a grey bun, round glasses and a yellow tape measure round the neck. Large head, small friendly face. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-bean",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-head",
+   "file": "assets/p-head.png",
+   "size": [
+    380,
+    600
+   ],
+   "prompt": "Full figure, standing, from the front: a stout headmaster, bald, in dark grey with a small red bow tie. Large head, small friendly face. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-bean",
+   "refUse": "cast"
+  },
+  {
+   "name": "p-gran",
+   "file": "assets/p-gran.png",
+   "size": [
+    380,
+    600
+   ],
+   "prompt": "Full figure, standing, from the front: an old man with white hair and beard in a worn red sweater. Large head, small friendly face. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-bean",
+   "refUse": "cast"
+  },
+  {
+   "name": "h-bean",
+   "file": "assets/h-bean.png",
+   "size": [
+    184,
+    192
+   ],
+   "prompt": "Head only, from the front: an eight-year-old child in pink with untidy dark hair. Small friendly face. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-bean",
+   "refUse": "part"
+  },
+  {
+   "name": "h-mai",
+   "file": "assets/h-mai.png",
+   "size": [
+    184,
+    192
+   ],
+   "prompt": "Head only, from the front: a broad baker in rust red with a white headscarf and apron. Small friendly face. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-mai",
+   "refUse": "part"
+  },
+  {
+   "name": "h-qi",
+   "file": "assets/h-qi.png",
+   "size": [
+    184,
+    192
+   ],
+   "prompt": "Head only, from the front: a young postman in blue with a cap and a leather bag. Small friendly face. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-qi",
+   "refUse": "part"
+  },
+  {
+   "name": "h-fang",
+   "file": "assets/h-fang.png",
+   "size": [
+    184,
+    192
+   ],
+   "prompt": "Head only, from the front: an old carpenter in ochre with a flat cap, moustache and braces. Small friendly face. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-fang",
+   "refUse": "part"
+  },
+  {
+   "name": "h-su",
+   "file": "assets/h-su.png",
+   "size": [
+    184,
+    192
+   ],
+   "prompt": "Head only, from the front: a quiet pharmacist in a white coat with a mint scarf and dark bobbed hair. Small friendly face. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-su",
+   "refUse": "part"
+  },
+  {
+   "name": "h-shui",
+   "file": "assets/h-shui.png",
+   "size": [
+    184,
+    192
+   ],
+   "prompt": "Head only, from the front: a tall duck keeper in teal with a wide straw hat. Small friendly face. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-shui",
+   "refUse": "part"
+  },
+  {
+   "name": "h-bai",
+   "file": "assets/h-bai.png",
+   "size": [
+    184,
+    192
+   ],
+   "prompt": "Head only, from the front: an elderly seamstress in violet with a grey bun, round glasses and a yellow tape measure round the neck. Small friendly face. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-bai",
+   "refUse": "part"
+  },
+  {
+   "name": "h-head",
+   "file": "assets/h-head.png",
+   "size": [
+    184,
+    192
+   ],
+   "prompt": "Head only, from the front: a stout headmaster, bald, in dark grey with a small red bow tie. Small friendly face. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-head",
+   "refUse": "part"
+  },
+  {
+   "name": "h-gran",
+   "file": "assets/h-gran.png",
+   "size": [
+    184,
+    192
+   ],
+   "prompt": "Head only, from the front: an old man with white hair and beard in a worn red sweater. Small friendly face. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-gran",
+   "refUse": "part"
+  },
+  {
+   "name": "dog-stand",
+   "file": "assets/dog-stand.png",
+   "size": [
+    660,
+    460
+   ],
+   "prompt": "The old dog Cinder from the side, looking right: dark grey shaggy coat, grey muzzle, long ears, rust red collar, standing. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "dog-walk",
+   "file": "assets/dog-walk.png",
+   "size": [
+    660,
+    460
+   ],
+   "prompt": "The old dog Cinder from the side, looking right: dark grey shaggy coat, grey muzzle, long ears, rust red collar, walking slowly. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "dog-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "dog-walk2",
+   "file": "assets/dog-walk2.png",
+   "size": [
+    660,
+    460
+   ],
+   "prompt": "The old dog Cinder from the side, looking right: dark grey shaggy coat, grey muzzle, long ears, rust red collar, walking slowly, the other legs in front. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "dog-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "dog-sniff",
+   "file": "assets/dog-sniff.png",
+   "size": [
+    660,
+    460
+   ],
+   "prompt": "The old dog Cinder from the side, looking right: dark grey shaggy coat, grey muzzle, long ears, rust red collar, nose to the ground. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "dog-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "dog-sit",
+   "file": "assets/dog-sit.png",
+   "size": [
+    660,
+    460
+   ],
+   "prompt": "The old dog Cinder from the side, looking right: dark grey shaggy coat, grey muzzle, long ears, rust red collar, sitting. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "dog-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "dog-sleep",
+   "file": "assets/dog-sleep.png",
+   "size": [
+    660,
+    460
+   ],
+   "prompt": "The old dog Cinder from the side, looking right: dark grey shaggy coat, grey muzzle, long ears, rust red collar, curled up asleep. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "dog-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "dog-up",
+   "file": "assets/dog-up.png",
+   "size": [
+    660,
+    460
+   ],
+   "prompt": "The old dog Cinder from the side, looking right: dark grey shaggy coat, grey muzzle, long ears, rust red collar, standing, nose high in the wind. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "dog-stand",
+   "refUse": "same"
+  },
+  {
+   "name": "r-thing",
+   "file": "assets/r-thing.png",
+   "size": [
+    240,
+    760
+   ],
+   "prompt": "One upright wisp of smell in cream white, almost straight, doubled, thick at the foot, thin at the top, on nothing. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "r-bean",
+   "file": "assets/r-bean.png",
+   "size": [
+    240,
+    760
+   ],
+   "prompt": "One upright wisp of smell in pink with many small bends, thick at the foot, thin at the top, on nothing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "r-thing",
+   "refUse": "part"
+  },
+  {
+   "name": "r-mai",
+   "file": "assets/r-mai.png",
+   "size": [
+    240,
+    760
+   ],
+   "prompt": "One upright wisp of smell in yellow with wide slow bends, thick at the foot, thin at the top, on nothing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "r-thing",
+   "refUse": "part"
+  },
+  {
+   "name": "r-qi",
+   "file": "assets/r-qi.png",
+   "size": [
+    240,
+    760
+   ],
+   "prompt": "One upright wisp of smell in orange, zigzag, thick at the foot, thin at the top, on nothing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "r-thing",
+   "refUse": "part"
+  },
+  {
+   "name": "r-fang",
+   "file": "assets/r-fang.png",
+   "size": [
+    240,
+    760
+   ],
+   "prompt": "One upright wisp of smell in red-brown with a rough edge, thick at the foot, thin at the top, on nothing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "r-thing",
+   "refUse": "part"
+  },
+  {
+   "name": "r-su",
+   "file": "assets/r-su.png",
+   "size": [
+    240,
+    760
+   ],
+   "prompt": "One upright wisp of smell in mint green, one long bend, thick at the foot, thin at the top, on nothing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "r-thing",
+   "refUse": "part"
+  },
+  {
+   "name": "r-shui",
+   "file": "assets/r-shui.png",
+   "size": [
+    240,
+    760
+   ],
+   "prompt": "One upright wisp of smell in blue, evenly waved, thick at the foot, thin at the top, on nothing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "r-thing",
+   "refUse": "part"
+  },
+  {
+   "name": "r-bai",
+   "file": "assets/r-bai.png",
+   "size": [
+    240,
+    760
+   ],
+   "prompt": "One upright wisp of smell in lavender, a doubled wave that widens upwards, thick at the foot, thin at the top, on nothing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "r-thing",
+   "refUse": "part"
+  },
+  {
+   "name": "r-head",
+   "file": "assets/r-head.png",
+   "size": [
+    240,
+    760
+   ],
+   "prompt": "One upright wisp of smell in lime green, stepped like a saw, thick at the foot, thin at the top, on nothing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "r-thing",
+   "refUse": "part"
+  },
+  {
+   "name": "r-gran",
+   "file": "assets/r-gran.png",
+   "size": [
+    240,
+    760
+   ],
+   "prompt": "One upright wisp of smell in warm red, wave calming upwards, thick at the foot, thin at the top, on nothing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "r-thing",
+   "refUse": "part"
+  },
+  {
+   "name": "r-wisp",
+   "file": "assets/r-wisp.png",
+   "size": [
+    240,
+    760
+   ],
+   "prompt": "One upright wisp of smell in grey, faint, thick at the foot, thin at the top, on nothing. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "r-thing",
+   "refUse": "part"
+  },
+  {
+   "name": "t-basket",
+   "file": "assets/t-basket.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small object: a bread basket with two loaves. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "t-ruler",
+   "file": "assets/t-ruler.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small object: a wooden tailor’s rule. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "t-key",
+   "file": "assets/t-key.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small object: an old iron key. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "t-chest",
+   "file": "assets/t-chest.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small object: a white medicine box with a green cross. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "t-whistle",
+   "file": "assets/t-whistle.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small object: a wooden duck whistle on a red cord. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "t-letter",
+   "file": "assets/t-letter.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small object: a sealed letter. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "t-horse",
+   "file": "assets/t-horse.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small object: the wooden head of a rocking horse. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "t-radio",
+   "file": "assets/t-radio.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small object: an old radio. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "t-ticket",
+   "file": "assets/t-ticket.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small object: an old boat ticket. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "t-frame",
+   "file": "assets/t-frame.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small object: a bare lantern frame of cane. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "t-sweater",
+   "file": "assets/t-sweater.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small object: half a violet sweater on two needles with its ball of wool. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "t-scarf",
+   "file": "assets/t-scarf.png",
+   "size": [
+    192,
+    192
+   ],
+   "prompt": "A small object: a red knitted scarf. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i-bakery",
+   "file": "assets/i-bakery.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A very simple small sign for a bakery. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i-workshop",
+   "file": "assets/i-workshop.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A very simple small sign for a carpenter’s open workshop. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i-pharmacy",
+   "file": "assets/i-pharmacy.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A very simple small sign for a pharmacy. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i-school",
+   "file": "assets/i-school.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A very simple small sign for a long school. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i-barn",
+   "file": "assets/i-barn.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A very simple small sign for a red hay barn. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i-post",
+   "file": "assets/i-post.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A very simple small sign for a post office. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i-tailor",
+   "file": "assets/i-tailor.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A very simple small sign for a tailor’s. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i-home",
+   "file": "assets/i-home.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A very simple small sign for an old house. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i-square",
+   "file": "assets/i-square.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A very simple small sign for a square. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i-lane",
+   "file": "assets/i-lane.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A very simple small sign for a back lane between two high walls. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i-bridge",
+   "file": "assets/i-bridge.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A very simple small sign for a stone bridge over a small river. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i-pond",
+   "file": "assets/i-pond.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A very simple small sign for a duck pond. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i-quay",
+   "file": "assets/i-quay.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A very simple small sign for a quay. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i-orchard",
+   "file": "assets/i-orchard.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A very simple small sign for a pear orchard. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "i-hill",
+   "file": "assets/i-hill.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A very simple small sign for a hill. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g-1",
+   "file": "assets/g-1.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A small keepsake: a crust of bread. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g-2",
+   "file": "assets/g-2.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A small keepsake: a pencil stub. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g-3",
+   "file": "assets/g-3.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A small keepsake: a bent key. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g-4",
+   "file": "assets/g-4.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A small keepsake: a roll of bandage. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g-5",
+   "file": "assets/g-5.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A small keepsake: a feather. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g-6",
+   "file": "assets/g-6.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A small keepsake: a stamp. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g-7",
+   "file": "assets/g-7.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A small keepsake: a curl of planed wood. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g-8",
+   "file": "assets/g-8.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A small keepsake: a radio knob. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g-9",
+   "file": "assets/g-9.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A small keepsake: a sea shell. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g-10",
+   "file": "assets/g-10.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A small keepsake: a candle end. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g-11",
+   "file": "assets/g-11.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A small keepsake: a ball of violet wool. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "g-12",
+   "file": "assets/g-12.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A small keepsake: a red thread. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bars",
+   "file": "assets/bars.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Two upright bars, pause. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "back",
+   "file": "assets/back.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A simple arrow to the left. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "book",
+   "file": "assets/book.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "An open notebook. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "nose",
+   "file": "assets/nose.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A black dog’s nose. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "drop",
+   "file": "assets/drop.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A rain drop. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "paw",
+   "file": "assets/paw.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A golden paw print. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "bone",
+   "file": "assets/bone.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A bone. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "lock",
+   "file": "assets/lock.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A small padlock. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "cross",
+   "file": "assets/cross.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A soft red cross drawn with chalk. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "ask",
+   "file": "assets/ask.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A golden question mark. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A mint green tick. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "arrow",
+   "file": "assets/arrow.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A simple arrow to the right. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    164,
+    200
+   ],
+   "prompt": "A pointing hand, cream white. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "sun",
+   "file": "assets/sun.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A soft warm sun with a glow. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "k-slow",
+   "file": "assets/k-slow.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Four paw prints one after the other. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "k-deep",
+   "file": "assets/k-deep.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Three wavy smells side by side. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "k-both",
+   "file": "assets/k-both.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A white and a pink wave side by side. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "k-wind",
+   "file": "assets/k-wind.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Three curls of wind. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "k-wait",
+   "file": "assets/k-wait.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "The sole of a shoe. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "k-sleep",
+   "file": "assets/k-sleep.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A crescent moon with two stars. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "puddle",
+   "file": "assets/puddle.png",
+   "size": [
+    600,
+    80
+   ],
+   "prompt": "A flat puddle. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "room",
+   "file": "assets/room.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "A dark wooden room at night, landscape format: a window with stars and curtains on the right, a bookshelf on the left, bare floor. Nobody there.",
+   "transparent": false
+  },
+  {
+   "name": "lamp",
+   "file": "assets/lamp.png",
+   "size": [
+    480,
+    840
+   ],
+   "prompt": "A standing lamp, lit, with a warm glow. Only this one thing, nothing behind it.",
+   "transparent": true
+  },
+  {
+   "name": "chair",
+   "file": "assets/chair.png",
+   "size": [
+    560,
+    680
+   ],
+   "prompt": "The old man in the red sweater in his armchair, a patchwork blanket over his knees. Only this one thing, nothing behind it.",
+   "transparent": true,
+   "ref": "p-gran",
+   "refUse": "same"
+  },
+  {
+   "name": "den",
+   "file": "assets/den.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "The inside of a kennel: dark horizontal boards, landscape format.",
+   "transparent": false
+  },
+  {
+   "name": "front",
+   "file": "assets/front.png",
+   "size": [
+    1660,
+    760
+   ],
+   "prompt": "The large dark head of the old dog on the right, from the side, looking left, grey muzzle, rust red collar; six coloured bands of smell come over a sleeping little town and end at the nose. Landscape format.",
+   "transparent": false
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "The large dark head of an old dog on the right, from the side, looking left: grey muzzle, one kind eye, long ear, rust red collar with a gold tag. Six bands of smell in red, yellow, mint, pink, blue and lavender come over a sleeping little town and end at its nose. Soft chalk on dark blue paper."
+  }
+ ]
+}

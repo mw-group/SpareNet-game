@@ -1,0 +1,128 @@
+{
+ "en": {
+  "goal": "Something has gone missing. Find out by smell who carried it and where it is now, then lead that person to it.",
+  "steps": [
+   "Tap a face at the bottom to ask the nose whether that person was here. The more squares, the later they passed.",
+   "Whoever carried the thing passed every place together with it. So their smell can’t be older than the thing’s.",
+   "Eight squares: the thing is still here.",
+   "Open the nose notes, tap a person, and every place is compared. Cross out who can’t have been it.",
+   "Tap “Bring them”. From the sixth morning on, some things changed hands: then two people have to come."
+  ],
+  "controls": [
+   {
+    "input": "Tap a face",
+    "does": "Sniff for them here"
+   },
+   {
+    "input": "Tap a sign",
+    "does": "Walk next door"
+   },
+   {
+    "input": "The book",
+    "does": "Nose notes; tap a place there to walk to it"
+   },
+   {
+    "input": "Arrows and Enter",
+    "does": "Choose and do"
+   },
+   {
+    "input": "Tab",
+    "does": "Nose notes"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick and A choose, B back, X notes"
+   }
+  ],
+  "tips": [
+   "The grey wisps show how many smells are here. When all have been named, nobody else came.",
+   "Rain takes three squares out in the open, from everyone alike.",
+   "Twelve sniffs, then a nap. There is no losing.",
+   "Buy back two tricks from your young days with bones; choose the pair for each morning."
+  ]
+ },
+ "ja": {
+  "goal": "なにかがなくなった。だれが運んで、いまどこにあるのかを、においで見つけて、その人をそこへ連れていく。",
+  "steps": [
+   "下の顔をえらぶと、その人がここに来たかどうかをかぐ。ますが多いほど、あとに通った。",
+   "運んだ人は、品物といっしょにそこを通った。だから、その人のにおいが品物より古いはずはない。",
+   "八ますなら、品物はまだここにある。",
+   "鼻のメモで人をえらぶと、場所ごとにくらべられる。ちがう人には、ばつを。",
+   "「つれていく」で、いっしょに行く。六つめからは、手わたしされた物もある。そのときは、ふたり。"
+  ],
+  "controls": [
+   {
+    "input": "顔をタップ",
+    "does": "ここでその人をかぐ"
+   },
+   {
+    "input": "立て札をタップ",
+    "does": "となりへ歩く"
+   },
+   {
+    "input": "本",
+    "does": "鼻のメモ。場所をタップすると、そこへ行く"
+   },
+   {
+    "input": "矢印と Enter",
+    "does": "えらぶ、決める"
+   },
+   {
+    "input": "Tab",
+    "does": "鼻のメモ"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックと A でえらぶ、B でもどる、X でメモ"
+   }
+  ],
+  "tips": [
+   "灰色のすじは、ここにあるにおいの数。ぜんぶわかれば、ほかの人は来ていない。",
+   "雨がふると、屋根のない所は、だれのにおいも三ますうすくなる。",
+   "十二回かぐと、ひと眠り。負けはない。",
+   "ほねで、若いころのわざを思い出せる。一度に持っていけるのは、ふたつ。"
+  ]
+ },
+ "zh": {
+  "goal": "有东西不见了。靠鼻子弄清是谁带走的、现在在哪里，再把那个人带过去。",
+  "steps": [
+   "点下面的一张脸，闻闻这个人来过没有。格子越多，走得越晚。",
+   "拿东西的人和东西一起经过每一处，所以他的味道不会比东西的旧。",
+   "满满八格，说明东西还在这里。",
+   "打开鼻子记事，点一个人，就能一处一处比。不可能的人可以划掉。",
+   "点“带去看”，咬着他的衣角走过去。从第六件起，有的东西换过手，那就要带两个人。"
+  ],
+  "controls": [
+   {
+    "input": "点一张脸",
+    "does": "在这里闻他"
+   },
+   {
+    "input": "点路牌",
+    "does": "走到隔壁"
+   },
+   {
+    "input": "书",
+    "does": "鼻子记事，点里面的地方也能走过去"
+   },
+   {
+    "input": "方向键加回车",
+    "does": "选和确定"
+   },
+   {
+    "input": "Tab",
+    "does": "鼻子记事"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆加 A 选，B 返回，X 看记事"
+   }
+  ],
+  "tips": [
+   "灰的烟有几缕，这里就有几个味道。都认出来了，别的人就没来过。",
+   "下过雨，没有屋檐的地方，大家的味道都淡三格。",
+   "闻十二口打一个盹，没有失败。",
+   "骨头能换回年轻时的本事，每件事带两样。"
+  ]
+ }
+}

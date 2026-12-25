@@ -1,0 +1,139 @@
+{
+ "title": "What the Old Dog Knows",
+ "game": "A quiet game of thinking. Something is missing in a small town; an old dog walks from place to place, takes one sniff at a time, compares, and leads the right person to the thing. A morning takes ten to twenty-five minutes, the whole year about five hours.",
+ "player": "Someone who likes to be sure before speaking, and who is fond of old dogs.",
+ "mood": "Close, patient, a little sleepy, with dry humour. The world is far away and dim, smells are near and clear. The thread about the old man who forgets is never pointed at; it is simply there, warm.",
+ "music": [
+  {
+   "name": "home",
+   "seconds": 80,
+   "what": "Title, the year, the kennel. A house at rest, somebody moving about in the next room. Seamless loop.",
+   "zh": "家里"
+  },
+  {
+   "name": "town",
+   "seconds": 110,
+   "what": "The mornings in town. Slow steps, long gaps, things heard through a blanket; must bear half an hour of thinking and never push. Seamless loop.",
+   "zh": "镇上"
+  },
+  {
+   "name": "evening",
+   "seconds": 70,
+   "what": "The evenings by the lamp. Two who need not talk. Seamless loop.",
+   "zh": "傍晚"
+  },
+  {
+   "name": "end",
+   "seconds": 100,
+   "what": "The bench on the hill after the last morning. Almost nothing, then a little warmth that stays; can be sat through to its end. Seamless loop.",
+   "zh": "最后的山坡"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "every button",
+   "what": "A fingertip on soft paper.",
+   "zh": "按"
+  },
+  {
+   "name": "move",
+   "seconds": 0.05,
+   "often": "keys going from place to place",
+   "what": "The faintest tick.",
+   "zh": "换"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.15,
+   "often": "something that cannot be done now",
+   "what": "A short kind no.",
+   "zh": "不行"
+  },
+  {
+   "name": "talk",
+   "seconds": 0.18,
+   "often": "each line; faster and slower for different people",
+   "what": "A short friendly murmur without words.",
+   "zh": "说话"
+  },
+  {
+   "name": "step",
+   "seconds": 0.4,
+   "often": "walking next door",
+   "what": "Four old paws on earth, unhurried.",
+   "zh": "走路"
+  },
+  {
+   "name": "sniff",
+   "seconds": 0.5,
+   "often": "every question to the nose, up to thirty times a morning",
+   "what": "A nose going down and drawing air, close by, everything else stepping back. Must not tire anybody.",
+   "zh": "闻"
+  },
+  {
+   "name": "smell",
+   "seconds": 0.5,
+   "often": "a smell is there; higher when fresher",
+   "what": "Something known coming nearer, warm.",
+   "zh": "闻到了"
+  },
+  {
+   "name": "none",
+   "seconds": 0.4,
+   "often": "the smell is not there",
+   "what": "A small breath out.",
+   "zh": "没有"
+  },
+  {
+   "name": "nap",
+   "seconds": 1.4,
+   "often": "the breath is used up",
+   "what": "An old dog lies down and sighs.",
+   "zh": "打盹"
+  },
+  {
+   "name": "page",
+   "seconds": 0.3,
+   "often": "the notes open and close",
+   "what": "One page of thick paper.",
+   "zh": "翻记事"
+  },
+  {
+   "name": "chalk",
+   "seconds": 0.4,
+   "often": "somebody is crossed out",
+   "what": "Two short strokes of chalk.",
+   "zh": "划掉"
+  },
+  {
+   "name": "scratch",
+   "seconds": 0.5,
+   "often": "a person scratches the ear of the dog",
+   "what": "A hand in rough fur, friendly.",
+   "zh": "挠耳朵"
+  },
+  {
+   "name": "found",
+   "seconds": 1,
+   "often": "the thing is there",
+   "what": "First nothing at all, then a small light opening.",
+   "zh": "找到了"
+  },
+  {
+   "name": "won",
+   "seconds": 1.8,
+   "often": "a morning is done",
+   "what": "Good dog, said without words.",
+   "zh": "办完了"
+  },
+  {
+   "name": "bone",
+   "seconds": 0.4,
+   "often": "a bone is gained or spent",
+   "what": "A dry bone put down on boards.",
+   "zh": "骨头"
+  }
+ ]
+}
