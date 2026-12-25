@@ -1,0 +1,149 @@
+{
+ "title": "Until It Looks Up",
+ "game": "A darkroom in red light. Old photographs come up in a tray; the longer they lie, the clearer the clue gets and the higher the man in the picture lifts his head.",
+ "player": "Holds one finger on the wet sheet, listens, and lifts it out in time. Afterwards hangs the sheets on a rope and answers one question.",
+ "mood": "Close, wet, patient. Fear comes from the room getting quieter, never from something loud. The sounds of the room stop one after the other: tram, drops, clock.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 60,
+   "what": "Title and the table between two rolls: somebody was here for many years and left. Calm, a little uneasy. Loops, must join without a seam.",
+   "zh": "标题、暗房桌前"
+  },
+  {
+   "name": "end",
+   "seconds": 60,
+   "what": "The last sheet: he is not a danger, he waited. Tender. Loops, must join without a seam.",
+   "zh": "最后一张"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tram",
+   "seconds": 10,
+   "often": "always",
+   "what": "A tram far away outside, hum of the street through a wall. Loops, must join without a seam.",
+   "zh": "远处电车"
+  },
+  {
+   "name": "clock",
+   "seconds": 8,
+   "often": "always",
+   "what": "A wall clock ticks slowly. Loops, must join without a seam.",
+   "zh": "钟"
+  },
+  {
+   "name": "water",
+   "seconds": 10,
+   "often": "always",
+   "what": "Water moves a little in a flat tray. Loops, must join without a seam.",
+   "zh": "水"
+  },
+  {
+   "name": "drip",
+   "seconds": 0.4,
+   "often": "every 2 s",
+   "what": "One drop from a tap.",
+   "zh": "滴水"
+  },
+  {
+   "name": "dip",
+   "seconds": 0.8,
+   "often": "every 20 s",
+   "what": "A sheet slides into the liquid.",
+   "zh": "放进药水"
+  },
+  {
+   "name": "lift",
+   "seconds": 0.8,
+   "often": "every 20 s",
+   "what": "The sheet is lifted, liquid runs off.",
+   "zh": "提起来"
+  },
+  {
+   "name": "hang",
+   "seconds": 0.6,
+   "often": "every 20 s",
+   "what": "The wet sheet is hung up.",
+   "zh": "挂上"
+  },
+  {
+   "name": "clip",
+   "seconds": 0.2,
+   "often": "every minute",
+   "what": "A clothes peg.",
+   "zh": "夹子"
+  },
+  {
+   "name": "page",
+   "seconds": 0.5,
+   "often": "every 20 s",
+   "what": "A note book page is turned: now the clue can be read.",
+   "zh": "看清了"
+  },
+  {
+   "name": "dark",
+   "seconds": 1.2,
+   "often": "every few minutes",
+   "what": "The sheet turns black, all sound leaves the room. Soft.",
+   "zh": "全黑"
+  },
+  {
+   "name": "foot",
+   "seconds": 0.4,
+   "often": "every few minutes",
+   "what": "One step on tiles behind you, quiet.",
+   "count": 3,
+   "zh": "脚步"
+  },
+  {
+   "name": "click",
+   "seconds": 0.2,
+   "often": "every few minutes",
+   "what": "The lamp switch.",
+   "zh": "灯"
+  },
+  {
+   "name": "phone",
+   "seconds": 1.5,
+   "often": "every 5 min",
+   "what": "An old telephone rings once, not loud.",
+   "zh": "电话"
+  },
+  {
+   "name": "chair",
+   "seconds": 1,
+   "often": "once",
+   "what": "A chair creaks, somebody sits up.",
+   "zh": "椅子"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.4,
+   "often": "every 5 min",
+   "what": "Silver grains fall into a dish.",
+   "zh": "买东西"
+  },
+  {
+   "name": "glad",
+   "seconds": 1.2,
+   "often": "every 5 min",
+   "what": "The question is answered: relief.",
+   "zh": "答对"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "every 5 s",
+   "what": "A finger on paper.",
+   "zh": "点一下"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.3,
+   "often": "every minute",
+   "what": "That does not work: two dull taps.",
+   "zh": "不行"
+  }
+ ]
+}

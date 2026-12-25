@@ -1,0 +1,1865 @@
+{
+ "style": "Chalk on a dark green school board: slate green ground #16302a, white and grey chalk lines, clue colour yellow chalk #f0d468, a few strokes of rose and pale blue, only the darkroom lamp is red. Broad side strokes for shading, wiped traces, slightly broken lines. Quiet, strange, never ugly. No blood. No writing, no letters or digits.",
+ "items": [
+  {
+   "name": "bust_0",
+   "file": "assets/art/bust_0.png",
+   "size": [
+    480,
+    630
+   ],
+   "prompt": "Half figure from the front, the photographer: long loose work coat buttoned to the neck, dark smooth bowl of hair, round face: head bowed deep, only the crown of the head to be seen."
+  },
+  {
+   "name": "back_0",
+   "file": "assets/art/back_0.png",
+   "size": [
+    448,
+    588
+   ],
+   "prompt": "The same man seen from behind, he turns his head step by step: head bowed deep, only the crown of the head to be seen.",
+   "ref": "bust_0",
+   "refUse": "cast"
+  },
+  {
+   "name": "stand_0",
+   "file": "assets/art/stand_0.png",
+   "size": [
+    225,
+    630
+   ],
+   "prompt": "Whole figure standing, the photographer: long loose work coat buttoned to the neck, dark smooth bowl of hair, round face: head bowed deep, only the crown of the head to be seen.",
+   "ref": "bust_0",
+   "refUse": "cast"
+  },
+  {
+   "name": "bust_1",
+   "file": "assets/art/bust_1.png",
+   "size": [
+    480,
+    630
+   ],
+   "prompt": "Half figure from the front, the photographer: long loose work coat buttoned to the neck, dark smooth bowl of hair, round face: the chin is off the chest.",
+   "ref": "bust_0",
+   "refUse": "same"
+  },
+  {
+   "name": "back_1",
+   "file": "assets/art/back_1.png",
+   "size": [
+    448,
+    588
+   ],
+   "prompt": "The same man seen from behind, he turns his head step by step: the chin is off the chest.",
+   "ref": "back_0",
+   "refUse": "same"
+  },
+  {
+   "name": "stand_1",
+   "file": "assets/art/stand_1.png",
+   "size": [
+    225,
+    630
+   ],
+   "prompt": "Whole figure standing, the photographer: long loose work coat buttoned to the neck, dark smooth bowl of hair, round face: the chin is off the chest.",
+   "ref": "stand_0",
+   "refUse": "same"
+  },
+  {
+   "name": "bust_2",
+   "file": "assets/art/bust_2.png",
+   "size": [
+    480,
+    630
+   ],
+   "prompt": "Half figure from the front, the photographer: long loose work coat buttoned to the neck, dark smooth bowl of hair, round face: the nose is to be seen.",
+   "ref": "bust_0",
+   "refUse": "same"
+  },
+  {
+   "name": "back_2",
+   "file": "assets/art/back_2.png",
+   "size": [
+    448,
+    588
+   ],
+   "prompt": "The same man seen from behind, he turns his head step by step: the nose is to be seen.",
+   "ref": "back_0",
+   "refUse": "same"
+  },
+  {
+   "name": "stand_2",
+   "file": "assets/art/stand_2.png",
+   "size": [
+    225,
+    630
+   ],
+   "prompt": "Whole figure standing, the photographer: long loose work coat buttoned to the neck, dark smooth bowl of hair, round face: the nose is to be seen.",
+   "ref": "stand_0",
+   "refUse": "same"
+  },
+  {
+   "name": "bust_3",
+   "file": "assets/art/bust_3.png",
+   "size": [
+    480,
+    630
+   ],
+   "prompt": "Half figure from the front, the photographer: long loose work coat buttoned to the neck, dark smooth bowl of hair, round face: the eyes are still in the shadow of the hair.",
+   "ref": "bust_0",
+   "refUse": "same"
+  },
+  {
+   "name": "back_3",
+   "file": "assets/art/back_3.png",
+   "size": [
+    448,
+    588
+   ],
+   "prompt": "The same man seen from behind, he turns his head step by step: the eyes are still in the shadow of the hair.",
+   "ref": "back_0",
+   "refUse": "same"
+  },
+  {
+   "name": "stand_3",
+   "file": "assets/art/stand_3.png",
+   "size": [
+    225,
+    630
+   ],
+   "prompt": "Whole figure standing, the photographer: long loose work coat buttoned to the neck, dark smooth bowl of hair, round face: the eyes are still in the shadow of the hair.",
+   "ref": "stand_0",
+   "refUse": "same"
+  },
+  {
+   "name": "bust_4",
+   "file": "assets/art/bust_4.png",
+   "size": [
+    480,
+    630
+   ],
+   "prompt": "Half figure from the front, the photographer: long loose work coat buttoned to the neck, dark smooth bowl of hair, round face: he looks straight out of the picture.",
+   "ref": "bust_0",
+   "refUse": "same"
+  },
+  {
+   "name": "back_4",
+   "file": "assets/art/back_4.png",
+   "size": [
+    448,
+    588
+   ],
+   "prompt": "The same man seen from behind, he turns his head step by step: he looks straight out of the picture.",
+   "ref": "back_0",
+   "refUse": "same"
+  },
+  {
+   "name": "stand_4",
+   "file": "assets/art/stand_4.png",
+   "size": [
+    225,
+    630
+   ],
+   "prompt": "Whole figure standing, the photographer: long loose work coat buttoned to the neck, dark smooth bowl of hair, round face: he looks straight out of the picture.",
+   "ref": "stand_0",
+   "refUse": "same"
+  },
+  {
+   "name": "bust_5",
+   "file": "assets/art/bust_5.png",
+   "size": [
+    480,
+    630
+   ],
+   "prompt": "Half figure from the front, the photographer: long loose work coat buttoned to the neck, dark smooth bowl of hair, round face: the head is bowed again, one hand lifted a little.",
+   "ref": "bust_0",
+   "refUse": "same"
+  },
+  {
+   "name": "shade_0",
+   "file": "assets/art/shade_0.png",
+   "size": [
+    280,
+    644
+   ],
+   "prompt": "The long dark shadow of that man on the ground: head bowed deep, only the crown of the head to be seen.",
+   "ref": "bust_0",
+   "refUse": "cast"
+  },
+  {
+   "name": "shadow_0",
+   "file": "assets/art/shadow_0.png",
+   "size": [
+    280,
+    644
+   ],
+   "prompt": "A second, slimmer dark shadow: head bowed deep, only the crown of the head to be seen.",
+   "ref": "bust_0",
+   "refUse": "cast"
+  },
+  {
+   "name": "shade_1",
+   "file": "assets/art/shade_1.png",
+   "size": [
+    280,
+    644
+   ],
+   "prompt": "The long dark shadow of that man on the ground: the chin is off the chest.",
+   "ref": "shade_0",
+   "refUse": "same"
+  },
+  {
+   "name": "shadow_1",
+   "file": "assets/art/shadow_1.png",
+   "size": [
+    280,
+    644
+   ],
+   "prompt": "A second, slimmer dark shadow: the chin is off the chest.",
+   "ref": "shadow_0",
+   "refUse": "same"
+  },
+  {
+   "name": "shade_2",
+   "file": "assets/art/shade_2.png",
+   "size": [
+    280,
+    644
+   ],
+   "prompt": "The long dark shadow of that man on the ground: the nose is to be seen.",
+   "ref": "shade_0",
+   "refUse": "same"
+  },
+  {
+   "name": "shadow_2",
+   "file": "assets/art/shadow_2.png",
+   "size": [
+    280,
+    644
+   ],
+   "prompt": "A second, slimmer dark shadow: the nose is to be seen.",
+   "ref": "shadow_0",
+   "refUse": "same"
+  },
+  {
+   "name": "shade_3",
+   "file": "assets/art/shade_3.png",
+   "size": [
+    280,
+    644
+   ],
+   "prompt": "The long dark shadow of that man on the ground: the eyes are still in the shadow of the hair.",
+   "ref": "shade_0",
+   "refUse": "same"
+  },
+  {
+   "name": "shadow_3",
+   "file": "assets/art/shadow_3.png",
+   "size": [
+    280,
+    644
+   ],
+   "prompt": "A second, slimmer dark shadow: the eyes are still in the shadow of the hair.",
+   "ref": "shadow_0",
+   "refUse": "same"
+  },
+  {
+   "name": "shade_4",
+   "file": "assets/art/shade_4.png",
+   "size": [
+    280,
+    644
+   ],
+   "prompt": "The long dark shadow of that man on the ground: he looks straight out of the picture.",
+   "ref": "shade_0",
+   "refUse": "same"
+  },
+  {
+   "name": "shadow_4",
+   "file": "assets/art/shadow_4.png",
+   "size": [
+    280,
+    644
+   ],
+   "prompt": "A second, slimmer dark shadow: he looks straight out of the picture.",
+   "ref": "shadow_0",
+   "refUse": "same"
+  },
+  {
+   "name": "girl_0",
+   "file": "assets/art/girl_0.png",
+   "size": [
+    364,
+    476
+   ],
+   "prompt": "Half figure from the front, a young woman with two braids behind a counter: head bowed deep, only the crown of the head to be seen."
+  },
+  {
+   "name": "girl_1",
+   "file": "assets/art/girl_1.png",
+   "size": [
+    364,
+    476
+   ],
+   "prompt": "Half figure from the front, a young woman with two braids behind a counter: the chin is off the chest.",
+   "ref": "girl_0",
+   "refUse": "same"
+  },
+  {
+   "name": "girl_2",
+   "file": "assets/art/girl_2.png",
+   "size": [
+    364,
+    476
+   ],
+   "prompt": "Half figure from the front, a young woman with two braids behind a counter: the nose is to be seen.",
+   "ref": "girl_0",
+   "refUse": "same"
+  },
+  {
+   "name": "girl_3",
+   "file": "assets/art/girl_3.png",
+   "size": [
+    364,
+    476
+   ],
+   "prompt": "Half figure from the front, a young woman with two braids behind a counter: the eyes are still in the shadow of the hair.",
+   "ref": "girl_0",
+   "refUse": "same"
+  },
+  {
+   "name": "girl_4",
+   "file": "assets/art/girl_4.png",
+   "size": [
+    364,
+    476
+   ],
+   "prompt": "Half figure from the front, a young woman with two braids behind a counter: he looks straight out of the picture.",
+   "ref": "girl_0",
+   "refUse": "same"
+  },
+  {
+   "name": "s_shop",
+   "file": "assets/art/s_shop.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: front of a small photo shop: roof, blank sign, window, door. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_wall",
+   "file": "assets/art/s_wall.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: a brick wall in a lane. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_window",
+   "file": "assets/art/s_window.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: a shop window from outside. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_gate",
+   "file": "assets/art/s_gate.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: a school gate. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_class",
+   "file": "assets/art/s_class.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: a class in three rows, heads only as round shapes without faces. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_class2",
+   "file": "assets/art/s_class2.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: the same class, one place empty. All signs are empty.",
+   "ref": "s_class",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "s_room",
+   "file": "assets/art/s_room.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: a plain room with a window and boards. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_desk",
+   "file": "assets/art/s_desk.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: a desk top seen from the front. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_blank",
+   "file": "assets/art/s_blank.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: an empty studio wall. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_levee",
+   "file": "assets/art/s_levee.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: a river bank with grass. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_river",
+   "file": "assets/art/s_river.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: a wide river with small waves. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_field",
+   "file": "assets/art/s_field.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: a meadow under a windy sky. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_shore",
+   "file": "assets/art/s_shore.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: a muddy shore. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_tower",
+   "file": "assets/art/s_tower.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: a clock tower without hands. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_schoolyard",
+   "file": "assets/art/s_schoolyard.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: a school yard with a pole. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_three",
+   "file": "assets/art/s_three.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: three houses side by side with many windows. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_tailor",
+   "file": "assets/art/s_tailor.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: the windows of a tailor shop on the upper floor. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_teahouse",
+   "file": "assets/art/s_teahouse.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: the upper floor of a tea house. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_pane",
+   "file": "assets/art/s_pane.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: one large window pane that mirrors the street. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_street",
+   "file": "assets/art/s_street.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: a street that runs into the distance. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_arch",
+   "file": "assets/art/s_arch.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: a stone gate over a lane. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_hall",
+   "file": "assets/art/s_hall.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: a hall with a paper garland. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_mirror",
+   "file": "assets/art/s_mirror.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: a hall with a large mirror. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_pier",
+   "file": "assets/art/s_pier.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: a wooden pier in fog. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_ground",
+   "file": "assets/art/s_ground.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: wet ground with two long shadows. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_rain",
+   "file": "assets/art/s_rain.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: rain over a lane. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_counter",
+   "file": "assets/art/s_counter.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: a shop counter. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_shelves",
+   "file": "assets/art/s_shelves.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: shelves with bottles. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_sink",
+   "file": "assets/art/s_sink.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: a dark room with a sink. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_door",
+   "file": "assets/art/s_door.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: a closed door. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_dark",
+   "file": "assets/art/s_dark.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: the dark room itself: rope, tray, lamp. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_gapwall",
+   "file": "assets/art/s_gapwall.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: a wall with a narrow gap. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_stop_bench",
+   "file": "assets/art/s_stop_bench.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: a bus stop with a bench in the rain. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "s_studio",
+   "file": "assets/art/s_studio.png",
+   "size": [
+    660,
+    836
+   ],
+   "prompt": "An old photograph drawn with chalk, no people: a portrait studio with a curtain and a chair. All signs are empty.",
+   "transparent": false
+  },
+  {
+   "name": "c_none",
+   "file": "assets/art/c_none.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: nothing: an empty transparent picture. The writing is added later by the game."
+  },
+  {
+   "name": "c_sign",
+   "file": "assets/art/c_sign.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: an empty shop sign. The writing is added later by the game."
+  },
+  {
+   "name": "c_plate",
+   "file": "assets/art/c_plate.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: an empty house number plate. The writing is added later by the game."
+  },
+  {
+   "name": "c_bike",
+   "file": "assets/art/c_bike.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a bicycle with an empty wooden tag. The writing is added later by the game."
+  },
+  {
+   "name": "c_price",
+   "file": "assets/art/c_price.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: an empty price list. The writing is added later by the game."
+  },
+  {
+   "name": "c_banner",
+   "file": "assets/art/c_banner.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: an empty banner. The writing is added later by the game."
+  },
+  {
+   "name": "c_gap",
+   "file": "assets/art/c_gap.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: an empty place between two pupils. The writing is added later by the game."
+  },
+  {
+   "name": "c_badges",
+   "file": "assets/art/c_badges.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: three round badges. The writing is added later by the game."
+  },
+  {
+   "name": "c_board",
+   "file": "assets/art/c_board.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: an empty notice board. The writing is added later by the game."
+  },
+  {
+   "name": "c_ledger",
+   "file": "assets/art/c_ledger.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: an open account book, lines without writing. The writing is added later by the game."
+  },
+  {
+   "name": "c_trees4",
+   "file": "assets/art/c_trees4.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: four trees by the water. The writing is added later by the game."
+  },
+  {
+   "name": "c_trees3",
+   "file": "assets/art/c_trees3.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: three trees by the water, one stump. The writing is added later by the game.",
+   "ref": "c_trees4",
+   "refUse": "same"
+  },
+  {
+   "name": "c_gauge",
+   "file": "assets/art/c_gauge.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a water gauge with marks. The writing is added later by the game."
+  },
+  {
+   "name": "c_kite",
+   "file": "assets/art/c_kite.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a diamond kite with an empty field. The writing is added later by the game."
+  },
+  {
+   "name": "c_shoe",
+   "file": "assets/art/c_shoe.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: one shoe in the mud. The writing is added later by the game."
+  },
+  {
+   "name": "c_clock_long",
+   "file": "assets/art/c_clock_long.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a clock face with only the long hand. The writing is added later by the game."
+  },
+  {
+   "name": "c_clock_short",
+   "file": "assets/art/c_clock_short.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: the same clock face with only the short hand. The writing is added later by the game.",
+   "ref": "c_clock_long",
+   "refUse": "same"
+  },
+  {
+   "name": "c_lunch",
+   "file": "assets/art/c_lunch.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: an empty lunch box. The writing is added later by the game."
+  },
+  {
+   "name": "c_repair",
+   "file": "assets/art/c_repair.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: an empty paper note on a wall. The writing is added later by the game."
+  },
+  {
+   "name": "c_watch",
+   "file": "assets/art/c_watch.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a pocket watch. The writing is added later by the game."
+  },
+  {
+   "name": "c_open3",
+   "file": "assets/art/c_open3.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: one lit window among three. The writing is added later by the game."
+  },
+  {
+   "name": "c_lamps",
+   "file": "assets/art/c_lamps.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: two lit windows. The writing is added later by the game."
+  },
+  {
+   "name": "c_curtain_a",
+   "file": "assets/art/c_curtain_a.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a curtain with stripes. The writing is added later by the game."
+  },
+  {
+   "name": "c_curtain_b",
+   "file": "assets/art/c_curtain_b.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a curtain with dots. The writing is added later by the game."
+  },
+  {
+   "name": "c_tripod",
+   "file": "assets/art/c_tripod.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a camera on a tripod. The writing is added later by the game."
+  },
+  {
+   "name": "c_reflect",
+   "file": "assets/art/c_reflect.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a small window that is mirrored in the pane. The writing is added later by the game."
+  },
+  {
+   "name": "c_mirrored",
+   "file": "assets/art/c_mirrored.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: an empty shop sign, seen reversed. The writing is added later by the game."
+  },
+  {
+   "name": "c_straight",
+   "file": "assets/art/c_straight.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: an empty street sign. The writing is added later by the game."
+  },
+  {
+   "name": "c_both",
+   "file": "assets/art/c_both.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: two empty signs, one above the other. The writing is added later by the game."
+  },
+  {
+   "name": "c_inkwell",
+   "file": "assets/art/c_inkwell.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: an ink pot on the left side of a sheet. The writing is added later by the game."
+  },
+  {
+   "name": "c_smudge",
+   "file": "assets/art/c_smudge.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a hand with a smudge at its edge. The writing is added later by the game."
+  },
+  {
+   "name": "c_pen",
+   "file": "assets/art/c_pen.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a hand with a pen. The writing is added later by the game."
+  },
+  {
+   "name": "c_names",
+   "file": "assets/art/c_names.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: an empty name list. The writing is added later by the game."
+  },
+  {
+   "name": "c_invite",
+   "file": "assets/art/c_invite.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: an empty invitation card. The writing is added later by the game."
+  },
+  {
+   "name": "c_last_row",
+   "file": "assets/art/c_last_row.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: the last row, one head too many. The writing is added later by the game."
+  },
+  {
+   "name": "c_ring",
+   "file": "assets/art/c_ring.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a hand with a ring. The writing is added later by the game."
+  },
+  {
+   "name": "c_bride",
+   "file": "assets/art/c_bride.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a bride with a veil. The writing is added later by the game."
+  },
+  {
+   "name": "c_camera",
+   "file": "assets/art/c_camera.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: an old box camera. The writing is added later by the game."
+  },
+  {
+   "name": "c_sailing",
+   "file": "assets/art/c_sailing.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: an empty timetable. The writing is added later by the game."
+  },
+  {
+   "name": "c_umbrella_a",
+   "file": "assets/art/c_umbrella_a.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: an open red umbrella. The writing is added later by the game."
+  },
+  {
+   "name": "c_umbrella_b",
+   "file": "assets/art/c_umbrella_b.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: the same umbrella closed. The writing is added later by the game.",
+   "ref": "c_umbrella_a",
+   "refUse": "same"
+  },
+  {
+   "name": "c_bundle",
+   "file": "assets/art/c_bundle.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a bundle tied with cloth. The writing is added later by the game."
+  },
+  {
+   "name": "c_wanted",
+   "file": "assets/art/c_wanted.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: an empty sheet on a wall. The writing is added later by the game."
+  },
+  {
+   "name": "c_half",
+   "file": "assets/art/c_half.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: half a photograph, torn. The writing is added later by the game."
+  },
+  {
+   "name": "c_missing",
+   "file": "assets/art/c_missing.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: an empty place in a row of frames. The writing is added later by the game."
+  },
+  {
+   "name": "c_bottle_new",
+   "file": "assets/art/c_bottle_new.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a full bottle with a clean empty label. The writing is added later by the game."
+  },
+  {
+   "name": "c_bottle_old",
+   "file": "assets/art/c_bottle_old.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: the same bottle, half empty, stained label. The writing is added later by the game.",
+   "ref": "c_bottle_new",
+   "refUse": "same"
+  },
+  {
+   "name": "c_calendar",
+   "file": "assets/art/c_calendar.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a tear-off calendar without digits. The writing is added later by the game."
+  },
+  {
+   "name": "c_edge",
+   "file": "assets/art/c_edge.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: the torn edge of a sheet. The writing is added later by the game."
+  },
+  {
+   "name": "c_stain",
+   "file": "assets/art/c_stain.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a round stain. The writing is added later by the game."
+  },
+  {
+   "name": "c_pile",
+   "file": "assets/art/c_pile.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a pile of papers. The writing is added later by the game."
+  },
+  {
+   "name": "c_door_sign",
+   "file": "assets/art/c_door_sign.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: an empty door sign. The writing is added later by the game."
+  },
+  {
+   "name": "c_sink_left",
+   "file": "assets/art/c_sink_left.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a sink with a tap. The writing is added later by the game."
+  },
+  {
+   "name": "c_narrow",
+   "file": "assets/art/c_narrow.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a narrow opening in a wall. The writing is added later by the game."
+  },
+  {
+   "name": "c_marks",
+   "file": "assets/art/c_marks.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: scratch marks on a floor where a cabinet was moved. The writing is added later by the game."
+  },
+  {
+   "name": "c_cabinet",
+   "file": "assets/art/c_cabinet.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a heavy cabinet. The writing is added later by the game."
+  },
+  {
+   "name": "c_hung",
+   "file": "assets/art/c_hung.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: small photographs on a rope. The writing is added later by the game."
+  },
+  {
+   "name": "c_light",
+   "file": "assets/art/c_light.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a strip of light under a door. The writing is added later by the game."
+  },
+  {
+   "name": "c_coat",
+   "file": "assets/art/c_coat.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a coat on a hook. The writing is added later by the game."
+  },
+  {
+   "name": "c_collar",
+   "file": "assets/art/c_collar.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a collar with a small label. The writing is added later by the game."
+  },
+  {
+   "name": "c_envelope",
+   "file": "assets/art/c_envelope.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: an envelope with a red stamp. The writing is added later by the game."
+  },
+  {
+   "name": "c_two_lines",
+   "file": "assets/art/c_two_lines.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a sheet with two empty lines. The writing is added later by the game."
+  },
+  {
+   "name": "c_stop",
+   "file": "assets/art/c_stop.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: an empty bus stop plate. The writing is added later by the game."
+  },
+  {
+   "name": "c_ticket",
+   "file": "assets/art/c_ticket.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a ticket without writing. The writing is added later by the game."
+  },
+  {
+   "name": "c_left_coat",
+   "file": "assets/art/c_left_coat.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a coat left on a bench. The writing is added later by the game."
+  },
+  {
+   "name": "c_chair_back",
+   "file": "assets/art/c_chair_back.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: the back of a chair. The writing is added later by the game."
+  },
+  {
+   "name": "c_for_me",
+   "file": "assets/art/c_for_me.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: an empty envelope front. The writing is added later by the game."
+  },
+  {
+   "name": "c_letter1",
+   "file": "assets/art/c_letter1.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a letter, first page, lines only. The writing is added later by the game."
+  },
+  {
+   "name": "c_letter2",
+   "file": "assets/art/c_letter2.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: the same letter, second page. The writing is added later by the game.",
+   "ref": "c_letter1",
+   "refUse": "same"
+  },
+  {
+   "name": "c_letter3",
+   "file": "assets/art/c_letter3.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: the same letter, third page. The writing is added later by the game.",
+   "ref": "c_letter1",
+   "refUse": "same"
+  },
+  {
+   "name": "c_letter4",
+   "file": "assets/art/c_letter4.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: the same letter, last page. The writing is added later by the game.",
+   "ref": "c_letter1",
+   "refUse": "same"
+  },
+  {
+   "name": "c_child",
+   "file": "assets/art/c_child.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a child on a rocking horse. The writing is added later by the game."
+  },
+  {
+   "name": "c_dog",
+   "file": "assets/art/c_dog.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a dog with a flag tail. The writing is added later by the game."
+  },
+  {
+   "name": "c_stove",
+   "file": "assets/art/c_stove.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: an iron stove. The writing is added later by the game."
+  },
+  {
+   "name": "c_toy",
+   "file": "assets/art/c_toy.png",
+   "size": [
+    390,
+    330
+   ],
+   "prompt": "One thing alone: a wooden toy horse. The writing is added later by the game."
+  },
+  {
+   "name": "peek",
+   "file": "assets/art/peek.png",
+   "size": [
+    280,
+    224
+   ],
+   "prompt": "A very faint small shape of a waving hand in fog."
+  },
+  {
+   "name": "wallboard",
+   "file": "assets/art/wallboard.png",
+   "size": [
+    880,
+    1200
+   ],
+   "prompt": "A dark green school board with old wiped chalk marks, nothing written."
+  },
+  {
+   "name": "tray",
+   "file": "assets/art/tray.png",
+   "size": [
+    700,
+    900
+   ],
+   "prompt": "A large flat tray for photo developer seen from above, empty."
+  },
+  {
+   "name": "paper",
+   "file": "assets/art/paper.png",
+   "size": [
+    620,
+    780
+   ],
+   "prompt": "One sheet of photo paper with a thin white rim."
+  },
+  {
+   "name": "fog",
+   "file": "assets/art/fog.png",
+   "size": [
+    360,
+    456
+   ],
+   "prompt": "A thin veil of wiped chalk."
+  },
+  {
+   "name": "lamp",
+   "file": "assets/art/lamp.png",
+   "size": [
+    308,
+    238
+   ],
+   "prompt": "A hanging darkroom lamp with a red glass, lit."
+  },
+  {
+   "name": "lampdark",
+   "file": "assets/art/lampdark.png",
+   "size": [
+    308,
+    238
+   ],
+   "prompt": "The same lamp, off.",
+   "ref": "lamp",
+   "refUse": "same"
+  },
+  {
+   "name": "glow",
+   "file": "assets/art/glow.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A round soft dim red light that fades to nothing."
+  },
+  {
+   "name": "palm",
+   "file": "assets/art/palm.png",
+   "size": [
+    308,
+    308
+   ],
+   "prompt": "A round dark patch like a finger tip that covers the liquid, thin rim."
+  },
+  {
+   "name": "hand",
+   "file": "assets/art/hand.png",
+   "size": [
+    280,
+    420
+   ],
+   "prompt": "A hand that points up with one finger."
+  },
+  {
+   "name": "card1",
+   "file": "assets/art/card1.png",
+   "size": [
+    266,
+    266
+   ],
+   "prompt": "A round dark card on a wire."
+  },
+  {
+   "name": "glass",
+   "file": "assets/art/glass.png",
+   "size": [
+    462,
+    462
+   ],
+   "prompt": "A large lens with a round rim, clear inside."
+  },
+  {
+   "name": "clip",
+   "file": "assets/art/clip.png",
+   "size": [
+    42,
+    62
+   ],
+   "prompt": "A small yellow clothes peg."
+  },
+  {
+   "name": "rope",
+   "file": "assets/art/rope.png",
+   "size": [
+    720,
+    40
+   ],
+   "prompt": "A long thin rope from edge to edge."
+  },
+  {
+   "name": "mini",
+   "file": "assets/art/mini.png",
+   "size": [
+    156,
+    192
+   ],
+   "prompt": "An empty small photograph frame."
+  },
+  {
+   "name": "mini_on",
+   "file": "assets/art/mini_on.png",
+   "size": [
+    156,
+    192
+   ],
+   "prompt": "The same as \"mini\", filled with yellow chalk strokes: it is chosen.",
+   "ref": "mini",
+   "refUse": "same"
+  },
+  {
+   "name": "slot",
+   "file": "assets/art/slot.png",
+   "size": [
+    238,
+    280
+   ],
+   "prompt": "An empty place for a photograph, dashed yellow line."
+  },
+  {
+   "name": "cross",
+   "file": "assets/art/cross.png",
+   "size": [
+    182,
+    182
+   ],
+   "prompt": "A cross made with two strokes of red chalk."
+  },
+  {
+   "name": "tick",
+   "file": "assets/art/tick.png",
+   "size": [
+    98,
+    84
+   ],
+   "prompt": "A yellow tick mark."
+  },
+  {
+   "name": "star",
+   "file": "assets/art/star.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "A filled yellow star."
+  },
+  {
+   "name": "star_no",
+   "file": "assets/art/star_no.png",
+   "size": [
+    84,
+    84
+   ],
+   "prompt": "The same star, only its outline.",
+   "ref": "star",
+   "refUse": "same"
+  },
+  {
+   "name": "grain",
+   "file": "assets/art/grain.png",
+   "size": [
+    70,
+    70
+   ],
+   "prompt": "Six small silver grains."
+  },
+  {
+   "name": "phone",
+   "file": "assets/art/phone.png",
+   "size": [
+    308,
+    280
+   ],
+   "prompt": "An old telephone with a dial without digits."
+  },
+  {
+   "name": "foot",
+   "file": "assets/art/foot.png",
+   "size": [
+    84,
+    126
+   ],
+   "prompt": "One bare shoe print."
+  },
+  {
+   "name": "smile",
+   "file": "assets/art/smile.png",
+   "size": [
+    768,
+    960
+   ],
+   "prompt": "Portrait of the photographer: long loose work coat buttoned to the neck, dark smooth bowl of hair, round face, face lifted, eyes closed to arcs, a kind smile.",
+   "ref": "bust_0",
+   "refUse": "cast",
+   "transparent": false
+  },
+  {
+   "name": "faceless",
+   "file": "assets/art/faceless.png",
+   "size": [
+    768,
+    960
+   ],
+   "prompt": "The same portrait, the face is an empty light oval.",
+   "ref": "smile",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "g_dev",
+   "file": "assets/art/g_dev.png",
+   "size": [
+    182,
+    182
+   ],
+   "prompt": "A bottle of developer."
+  },
+  {
+   "name": "g_glove",
+   "file": "assets/art/g_glove.png",
+   "size": [
+    182,
+    182
+   ],
+   "prompt": "A rubber glove."
+  },
+  {
+   "name": "g_lens",
+   "file": "assets/art/g_lens.png",
+   "size": [
+    182,
+    182
+   ],
+   "prompt": "A magnifying glass."
+  },
+  {
+   "name": "g_stop",
+   "file": "assets/art/g_stop.png",
+   "size": [
+    182,
+    182
+   ],
+   "prompt": "A small tray."
+  },
+  {
+   "name": "g_board",
+   "file": "assets/art/g_board.png",
+   "size": [
+    182,
+    182
+   ],
+   "prompt": "A dark round card on a wire.",
+   "ref": "card1",
+   "refUse": "same"
+  },
+  {
+   "name": "g_filter",
+   "file": "assets/art/g_filter.png",
+   "size": [
+    182,
+    182
+   ],
+   "prompt": "A square glass, one half blue."
+  },
+  {
+   "name": "btn",
+   "file": "assets/art/btn.png",
+   "size": [
+    384,
+    110
+   ],
+   "prompt": "A button drawn with chalk, white rim."
+  },
+  {
+   "name": "btn_on",
+   "file": "assets/art/btn_on.png",
+   "size": [
+    384,
+    110
+   ],
+   "prompt": "The same as \"btn\", filled with yellow chalk strokes: it is chosen.",
+   "ref": "btn",
+   "refUse": "same"
+  },
+  {
+   "name": "row",
+   "file": "assets/art/row.png",
+   "size": [
+    768,
+    149
+   ],
+   "prompt": "A long flat row with a chalk rim."
+  },
+  {
+   "name": "row_on",
+   "file": "assets/art/row_on.png",
+   "size": [
+    768,
+    149
+   ],
+   "prompt": "The same as \"row\", filled with yellow chalk strokes: it is chosen.",
+   "ref": "row",
+   "refUse": "same"
+  },
+  {
+   "name": "card",
+   "file": "assets/art/card.png",
+   "size": [
+    240,
+    283
+   ],
+   "prompt": "A card with a chalk rim."
+  },
+  {
+   "name": "card_on",
+   "file": "assets/art/card_on.png",
+   "size": [
+    240,
+    283
+   ],
+   "prompt": "The same as \"card\", filled with yellow chalk strokes: it is chosen.",
+   "ref": "card",
+   "refUse": "same"
+  },
+  {
+   "name": "cell",
+   "file": "assets/art/cell.png",
+   "size": [
+    156,
+    156
+   ],
+   "prompt": "A square place with a chalk rim."
+  },
+  {
+   "name": "cell_on",
+   "file": "assets/art/cell_on.png",
+   "size": [
+    156,
+    156
+   ],
+   "prompt": "The same as \"cell\", filled with yellow chalk strokes: it is chosen.",
+   "ref": "cell",
+   "refUse": "same"
+  },
+  {
+   "name": "plate",
+   "file": "assets/art/plate.png",
+   "size": [
+    680,
+    760
+   ],
+   "prompt": "A large sheet of board green with a double chalk rim."
+  },
+  {
+   "name": "strip",
+   "file": "assets/art/strip.png",
+   "size": [
+    700,
+    90
+   ],
+   "prompt": "A long band, darker, with a chalk line above and below."
+  },
+  {
+   "name": "pause",
+   "file": "assets/art/pause.png",
+   "size": [
+    134,
+    134
+   ],
+   "prompt": "A round button with two bars."
+  },
+  {
+   "name": "pause_on",
+   "file": "assets/art/pause_on.png",
+   "size": [
+    134,
+    134
+   ],
+   "prompt": "The same as \"pause\", filled with yellow chalk strokes: it is chosen.",
+   "ref": "pause",
+   "refUse": "same"
+  },
+  {
+   "name": "arrow",
+   "file": "assets/art/arrow.png",
+   "size": [
+    134,
+    134
+   ],
+   "prompt": "A round button with an arrow to the left."
+  },
+  {
+   "name": "arrow_on",
+   "file": "assets/art/arrow_on.png",
+   "size": [
+    134,
+    134
+   ],
+   "prompt": "The same as \"arrow\", filled with yellow chalk strokes: it is chosen.",
+   "ref": "arrow",
+   "refUse": "same"
+  },
+  {
+   "name": "lift",
+   "file": "assets/art/lift.png",
+   "size": [
+    134,
+    134
+   ],
+   "prompt": "A round button with an arrow up."
+  },
+  {
+   "name": "lift_on",
+   "file": "assets/art/lift_on.png",
+   "size": [
+    134,
+    134
+   ],
+   "prompt": "The same as \"lift\", filled with yellow chalk strokes: it is chosen.",
+   "ref": "lift",
+   "refUse": "same"
+  },
+  {
+   "name": "eye",
+   "file": "assets/art/eye.png",
+   "size": [
+    134,
+    134
+   ],
+   "prompt": "A round button with a magnifying glass."
+  },
+  {
+   "name": "eye_on",
+   "file": "assets/art/eye_on.png",
+   "size": [
+    134,
+    134
+   ],
+   "prompt": "The same as \"eye\", filled with yellow chalk strokes: it is chosen.",
+   "ref": "eye",
+   "refUse": "same"
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "A tray with a photograph in red light: the man with the bowed head comes up in front of his shop, a hand reaches in from the side to lift the sheet.",
+   "ref": "bust_0",
+   "refUse": "cast",
+   "transparent": false
+  }
+ ]
+}
