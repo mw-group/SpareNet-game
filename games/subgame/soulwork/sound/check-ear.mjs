@@ -49,7 +49,7 @@ for (let s = 1; s < 12; s++) if (fight('swallower', ['swallower'], 'skilled', s 
   const w = new World(parts({ gear: gears, blows, foes: SORTS }), [areas[0]], { ...fresh(''), ...G.freshGear() }), h = w.hero, q = listener(), ear = new Ear(q.ctx, w); let t = 0; w.all = [];
   const run = (seconds, wish = {}) => { for (let i = 0; i < seconds * 60; i++) { w.step({ ...still(), ...wish }); t += DT; q.at(t); for (const n of w.take()) ear.tell(n); ear.update(DT, h.way === 'still'); if (h.way === 'still' && i % 180 === 179) w.free(); } };
   const s = areas[0].start, rests = areas[0].rests; run(3, { z: 1 });
-  for (const [what, at, want] of [['pit', [0, -10, -112], 'air-pit'], ['first lamp', rests[0].at, 'air-gate'], ['yard', [-4, 24, -80], 'air-gate'], ['hall', [0, 2, -214], 'air-hall'], ['cliff', [35, 9, -205], 'air-cliff']]) {
+  for (const [what, at, want] of [['pit', [0, -10, -112], 'air-pit'], ['first lamp', rests[0].at, 'air-gate'], ['open ground', [0, 2, -170], 'air-gate'], ['hall', [0, 2, -214], 'air-hall'], ['cliff', [35, 9, -205], 'air-cliff']]) {
     const y = w.ground.floorAt(at[0], at[2], at[1] + 1); if (y === null) { console.log(`  no ground at the ${what}`); continue; }
     w.walk.put(h, at[0] + (what === 'first lamp' ? 1.2 : 0), y, at[2], 0); w.foes = []; run(4); console.log(`  ${what}: ${ear.air}`); ok(ear.air === want, `air at the ${what}: ${ear.air}`);
     if (what === 'first lamp') { run(1 / 60, { use: true }); run(2); run(1 / 60, { use: true }); run(4); run(3, { x: 1 }); }

@@ -49,7 +49,6 @@ ear.stop();                         // 离开场景
 | `lock` | 锁定，换目标 |
 | `foe-down` `weight` | 还没有自己声音的敌人倒下；重量落到身上，比倒下晚 0.6 秒 |
 | `death` | 玩家死。其他声音在 0.3 秒内收掉 |
-
 | `air-pit` `air-gate` `air-hall` `air-cliff` | 四种地方的空气，一直循环 |
 | `far-chain` `far-fall` `far-rope` `paper` `scale-small` | 远处偶尔一声，打架时不响 |
 | `scale-moves` | 大怪倒下后，大秤转动；7 秒时停住 |
