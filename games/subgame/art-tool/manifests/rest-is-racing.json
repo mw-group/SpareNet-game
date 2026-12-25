@@ -1,0 +1,2788 @@
+{
+ "style": "Silhouettes against the light: every thing is one almost black violet form with a thin pale rim on the upper edge; only eyes, breath, fire and lamps are bright. Behind them flat layers of hills and woods, paler with distance, in violet, pale green and gold. No outlines, no letters.",
+ "items": [
+  {
+   "name": "poster",
+   "file": "assets/img/poster.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "wide picture for the title: a sled with a hooded driver and five dogs run from left to right over lit snow at sunrise, a row of firs, far hills, a pale sun; calm sky in the upper third"
+  },
+  {
+   "name": "calm",
+   "file": "assets/img/calm.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "the empty evening: violet sky and three rows of soft hills at the lower edge"
+  },
+  {
+   "name": "dawn",
+   "file": "assets/img/dawn.png",
+   "size": [
+    3360,
+    1920
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "The same view at four in the morning, blue and green"
+  },
+  {
+   "name": "ash-run0",
+   "file": "assets/img/ash-run0.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "silhouette of a sled dog seen from the side, facing right: a big husky, both ears up, tail curled over the back; a thin harness; lopes, frame 1 of 6, mouth open"
+  },
+  {
+   "name": "ash-low0",
+   "file": "assets/img/ash-low0.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 1 of 6"
+  },
+  {
+   "name": "ash-run1",
+   "file": "assets/img/ash-run1.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 2 of 6, mouth open"
+  },
+  {
+   "name": "ash-low1",
+   "file": "assets/img/ash-low1.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 2 of 6"
+  },
+  {
+   "name": "ash-run2",
+   "file": "assets/img/ash-run2.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 3 of 6, mouth open"
+  },
+  {
+   "name": "ash-low2",
+   "file": "assets/img/ash-low2.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 3 of 6"
+  },
+  {
+   "name": "ash-run3",
+   "file": "assets/img/ash-run3.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 4 of 6, mouth open"
+  },
+  {
+   "name": "ash-low3",
+   "file": "assets/img/ash-low3.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 4 of 6"
+  },
+  {
+   "name": "ash-run4",
+   "file": "assets/img/ash-run4.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 5 of 6, mouth open"
+  },
+  {
+   "name": "ash-low4",
+   "file": "assets/img/ash-low4.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 5 of 6"
+  },
+  {
+   "name": "ash-run5",
+   "file": "assets/img/ash-run5.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 6 of 6, mouth open"
+  },
+  {
+   "name": "ash-low5",
+   "file": "assets/img/ash-low5.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 6 of 6"
+  },
+  {
+   "name": "ash-lie",
+   "file": "assets/img/ash-lie.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lies curled in the snow, asleep"
+  },
+  {
+   "name": "ash-sit",
+   "file": "assets/img/ash-sit.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: sits and will not go on"
+  },
+  {
+   "name": "ash-still",
+   "file": "assets/img/ash-still.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: stands and waits"
+  },
+  {
+   "name": "ash-look",
+   "file": "assets/img/ash-look.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: stands and looks back over its shoulder"
+  },
+  {
+   "name": "man-run0",
+   "file": "assets/img/man-run0.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "silhouette of a sled dog seen from the side, facing right: a slim dog, one ear hangs, straight tail; a thin harness; lopes, frame 1 of 6, mouth open"
+  },
+  {
+   "name": "man-low0",
+   "file": "assets/img/man-low0.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 1 of 6"
+  },
+  {
+   "name": "man-run1",
+   "file": "assets/img/man-run1.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 2 of 6, mouth open"
+  },
+  {
+   "name": "man-low1",
+   "file": "assets/img/man-low1.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 2 of 6"
+  },
+  {
+   "name": "man-run2",
+   "file": "assets/img/man-run2.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 3 of 6, mouth open"
+  },
+  {
+   "name": "man-low2",
+   "file": "assets/img/man-low2.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 3 of 6"
+  },
+  {
+   "name": "man-run3",
+   "file": "assets/img/man-run3.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 4 of 6, mouth open"
+  },
+  {
+   "name": "man-low3",
+   "file": "assets/img/man-low3.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 4 of 6"
+  },
+  {
+   "name": "man-run4",
+   "file": "assets/img/man-run4.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 5 of 6, mouth open"
+  },
+  {
+   "name": "man-low4",
+   "file": "assets/img/man-low4.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 5 of 6"
+  },
+  {
+   "name": "man-run5",
+   "file": "assets/img/man-run5.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 6 of 6, mouth open"
+  },
+  {
+   "name": "man-low5",
+   "file": "assets/img/man-low5.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 6 of 6"
+  },
+  {
+   "name": "man-lie",
+   "file": "assets/img/man-lie.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lies curled in the snow, asleep"
+  },
+  {
+   "name": "man-sit",
+   "file": "assets/img/man-sit.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: sits and will not go on"
+  },
+  {
+   "name": "man-still",
+   "file": "assets/img/man-still.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: stands and waits"
+  },
+  {
+   "name": "man-look",
+   "file": "assets/img/man-look.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: stands and looks back over its shoulder"
+  },
+  {
+   "name": "mo-run0",
+   "file": "assets/img/mo-run0.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "silhouette of a sled dog seen from the side, facing right: a lean long dog, pointed ears, straight tail; a thin harness; lopes, frame 1 of 6, mouth open"
+  },
+  {
+   "name": "mo-low0",
+   "file": "assets/img/mo-low0.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 1 of 6"
+  },
+  {
+   "name": "mo-run1",
+   "file": "assets/img/mo-run1.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 2 of 6, mouth open"
+  },
+  {
+   "name": "mo-low1",
+   "file": "assets/img/mo-low1.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 2 of 6"
+  },
+  {
+   "name": "mo-run2",
+   "file": "assets/img/mo-run2.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 3 of 6, mouth open"
+  },
+  {
+   "name": "mo-low2",
+   "file": "assets/img/mo-low2.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 3 of 6"
+  },
+  {
+   "name": "mo-run3",
+   "file": "assets/img/mo-run3.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 4 of 6, mouth open"
+  },
+  {
+   "name": "mo-low3",
+   "file": "assets/img/mo-low3.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 4 of 6"
+  },
+  {
+   "name": "mo-run4",
+   "file": "assets/img/mo-run4.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 5 of 6, mouth open"
+  },
+  {
+   "name": "mo-low4",
+   "file": "assets/img/mo-low4.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 5 of 6"
+  },
+  {
+   "name": "mo-run5",
+   "file": "assets/img/mo-run5.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 6 of 6, mouth open"
+  },
+  {
+   "name": "mo-low5",
+   "file": "assets/img/mo-low5.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 6 of 6"
+  },
+  {
+   "name": "mo-lie",
+   "file": "assets/img/mo-lie.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lies curled in the snow, asleep"
+  },
+  {
+   "name": "mo-sit",
+   "file": "assets/img/mo-sit.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: sits and will not go on"
+  },
+  {
+   "name": "mo-still",
+   "file": "assets/img/mo-still.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: stands and waits"
+  },
+  {
+   "name": "mo-look",
+   "file": "assets/img/mo-look.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: stands and looks back over its shoulder"
+  },
+  {
+   "name": "dadou-run0",
+   "file": "assets/img/dadou-run0.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "silhouette of a sled dog seen from the side, facing right: a big shaggy dog, short ears, curled tail; a thin harness; lopes, frame 1 of 6, mouth open"
+  },
+  {
+   "name": "dadou-low0",
+   "file": "assets/img/dadou-low0.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 1 of 6"
+  },
+  {
+   "name": "dadou-run1",
+   "file": "assets/img/dadou-run1.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 2 of 6, mouth open"
+  },
+  {
+   "name": "dadou-low1",
+   "file": "assets/img/dadou-low1.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 2 of 6"
+  },
+  {
+   "name": "dadou-run2",
+   "file": "assets/img/dadou-run2.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 3 of 6, mouth open"
+  },
+  {
+   "name": "dadou-low2",
+   "file": "assets/img/dadou-low2.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 3 of 6"
+  },
+  {
+   "name": "dadou-run3",
+   "file": "assets/img/dadou-run3.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 4 of 6, mouth open"
+  },
+  {
+   "name": "dadou-low3",
+   "file": "assets/img/dadou-low3.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 4 of 6"
+  },
+  {
+   "name": "dadou-run4",
+   "file": "assets/img/dadou-run4.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 5 of 6, mouth open"
+  },
+  {
+   "name": "dadou-low4",
+   "file": "assets/img/dadou-low4.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 5 of 6"
+  },
+  {
+   "name": "dadou-run5",
+   "file": "assets/img/dadou-run5.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 6 of 6, mouth open"
+  },
+  {
+   "name": "dadou-low5",
+   "file": "assets/img/dadou-low5.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 6 of 6"
+  },
+  {
+   "name": "dadou-lie",
+   "file": "assets/img/dadou-lie.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lies curled in the snow, asleep"
+  },
+  {
+   "name": "dadou-sit",
+   "file": "assets/img/dadou-sit.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: sits and will not go on"
+  },
+  {
+   "name": "dadou-still",
+   "file": "assets/img/dadou-still.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: stands and waits"
+  },
+  {
+   "name": "dadou-look",
+   "file": "assets/img/dadou-look.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: stands and looks back over its shoulder"
+  },
+  {
+   "name": "erdou-run0",
+   "file": "assets/img/erdou-run0.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "silhouette of a sled dog seen from the side, facing right: a big shaggy dog, short ears, bushy tail; a thin harness; lopes, frame 1 of 6, mouth open"
+  },
+  {
+   "name": "erdou-low0",
+   "file": "assets/img/erdou-low0.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 1 of 6"
+  },
+  {
+   "name": "erdou-run1",
+   "file": "assets/img/erdou-run1.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 2 of 6, mouth open"
+  },
+  {
+   "name": "erdou-low1",
+   "file": "assets/img/erdou-low1.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 2 of 6"
+  },
+  {
+   "name": "erdou-run2",
+   "file": "assets/img/erdou-run2.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 3 of 6, mouth open"
+  },
+  {
+   "name": "erdou-low2",
+   "file": "assets/img/erdou-low2.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 3 of 6"
+  },
+  {
+   "name": "erdou-run3",
+   "file": "assets/img/erdou-run3.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 4 of 6, mouth open"
+  },
+  {
+   "name": "erdou-low3",
+   "file": "assets/img/erdou-low3.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 4 of 6"
+  },
+  {
+   "name": "erdou-run4",
+   "file": "assets/img/erdou-run4.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 5 of 6, mouth open"
+  },
+  {
+   "name": "erdou-low4",
+   "file": "assets/img/erdou-low4.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 5 of 6"
+  },
+  {
+   "name": "erdou-run5",
+   "file": "assets/img/erdou-run5.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 6 of 6, mouth open"
+  },
+  {
+   "name": "erdou-low5",
+   "file": "assets/img/erdou-low5.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 6 of 6"
+  },
+  {
+   "name": "erdou-lie",
+   "file": "assets/img/erdou-lie.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lies curled in the snow, asleep"
+  },
+  {
+   "name": "erdou-sit",
+   "file": "assets/img/erdou-sit.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: sits and will not go on"
+  },
+  {
+   "name": "erdou-still",
+   "file": "assets/img/erdou-still.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: stands and waits"
+  },
+  {
+   "name": "erdou-look",
+   "file": "assets/img/erdou-look.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: stands and looks back over its shoulder"
+  },
+  {
+   "name": "yuki-run0",
+   "file": "assets/img/yuki-run0.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "silhouette of a sled dog seen from the side, facing right: the smallest dog, fluffy, pointed ears, bushy tail; a thin harness; lopes, frame 1 of 6, mouth open"
+  },
+  {
+   "name": "yuki-low0",
+   "file": "assets/img/yuki-low0.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 1 of 6"
+  },
+  {
+   "name": "yuki-run1",
+   "file": "assets/img/yuki-run1.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 2 of 6, mouth open"
+  },
+  {
+   "name": "yuki-low1",
+   "file": "assets/img/yuki-low1.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 2 of 6"
+  },
+  {
+   "name": "yuki-run2",
+   "file": "assets/img/yuki-run2.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 3 of 6, mouth open"
+  },
+  {
+   "name": "yuki-low2",
+   "file": "assets/img/yuki-low2.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 3 of 6"
+  },
+  {
+   "name": "yuki-run3",
+   "file": "assets/img/yuki-run3.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 4 of 6, mouth open"
+  },
+  {
+   "name": "yuki-low3",
+   "file": "assets/img/yuki-low3.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 4 of 6"
+  },
+  {
+   "name": "yuki-run4",
+   "file": "assets/img/yuki-run4.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 5 of 6, mouth open"
+  },
+  {
+   "name": "yuki-low4",
+   "file": "assets/img/yuki-low4.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 5 of 6"
+  },
+  {
+   "name": "yuki-run5",
+   "file": "assets/img/yuki-run5.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 6 of 6, mouth open"
+  },
+  {
+   "name": "yuki-low5",
+   "file": "assets/img/yuki-low5.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 6 of 6"
+  },
+  {
+   "name": "yuki-lie",
+   "file": "assets/img/yuki-lie.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lies curled in the snow, asleep"
+  },
+  {
+   "name": "yuki-sit",
+   "file": "assets/img/yuki-sit.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: sits and will not go on"
+  },
+  {
+   "name": "yuki-still",
+   "file": "assets/img/yuki-still.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: stands and waits"
+  },
+  {
+   "name": "yuki-look",
+   "file": "assets/img/yuki-look.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: stands and looks back over its shoulder"
+  },
+  {
+   "name": "nail-run0",
+   "file": "assets/img/nail-run0.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "silhouette of a sled dog seen from the side, facing right: a strong dog with a stub of a tail; a thin harness; lopes, frame 1 of 6, mouth open"
+  },
+  {
+   "name": "nail-low0",
+   "file": "assets/img/nail-low0.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 1 of 6"
+  },
+  {
+   "name": "nail-run1",
+   "file": "assets/img/nail-run1.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 2 of 6, mouth open"
+  },
+  {
+   "name": "nail-low1",
+   "file": "assets/img/nail-low1.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 2 of 6"
+  },
+  {
+   "name": "nail-run2",
+   "file": "assets/img/nail-run2.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 3 of 6, mouth open"
+  },
+  {
+   "name": "nail-low2",
+   "file": "assets/img/nail-low2.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 3 of 6"
+  },
+  {
+   "name": "nail-run3",
+   "file": "assets/img/nail-run3.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 4 of 6, mouth open"
+  },
+  {
+   "name": "nail-low3",
+   "file": "assets/img/nail-low3.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 4 of 6"
+  },
+  {
+   "name": "nail-run4",
+   "file": "assets/img/nail-run4.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 5 of 6, mouth open"
+  },
+  {
+   "name": "nail-low4",
+   "file": "assets/img/nail-low4.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 5 of 6"
+  },
+  {
+   "name": "nail-run5",
+   "file": "assets/img/nail-run5.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 6 of 6, mouth open"
+  },
+  {
+   "name": "nail-low5",
+   "file": "assets/img/nail-low5.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 6 of 6"
+  },
+  {
+   "name": "nail-lie",
+   "file": "assets/img/nail-lie.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lies curled in the snow, asleep"
+  },
+  {
+   "name": "nail-sit",
+   "file": "assets/img/nail-sit.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: sits and will not go on"
+  },
+  {
+   "name": "nail-still",
+   "file": "assets/img/nail-still.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: stands and waits"
+  },
+  {
+   "name": "nail-look",
+   "file": "assets/img/nail-look.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: stands and looks back over its shoulder"
+  },
+  {
+   "name": "sock-run0",
+   "file": "assets/img/sock-run0.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "silhouette of a sled dog seen from the side, facing right: a soft dog with both ears hanging, bushy tail; a thin harness; lopes, frame 1 of 6, mouth open"
+  },
+  {
+   "name": "sock-low0",
+   "file": "assets/img/sock-low0.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 1 of 6"
+  },
+  {
+   "name": "sock-run1",
+   "file": "assets/img/sock-run1.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 2 of 6, mouth open"
+  },
+  {
+   "name": "sock-low1",
+   "file": "assets/img/sock-low1.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 2 of 6"
+  },
+  {
+   "name": "sock-run2",
+   "file": "assets/img/sock-run2.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 3 of 6, mouth open"
+  },
+  {
+   "name": "sock-low2",
+   "file": "assets/img/sock-low2.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 3 of 6"
+  },
+  {
+   "name": "sock-run3",
+   "file": "assets/img/sock-run3.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 4 of 6, mouth open"
+  },
+  {
+   "name": "sock-low3",
+   "file": "assets/img/sock-low3.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 4 of 6"
+  },
+  {
+   "name": "sock-run4",
+   "file": "assets/img/sock-run4.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 5 of 6, mouth open"
+  },
+  {
+   "name": "sock-low4",
+   "file": "assets/img/sock-low4.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 5 of 6"
+  },
+  {
+   "name": "sock-run5",
+   "file": "assets/img/sock-run5.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 6 of 6, mouth open"
+  },
+  {
+   "name": "sock-low5",
+   "file": "assets/img/sock-low5.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 6 of 6"
+  },
+  {
+   "name": "sock-lie",
+   "file": "assets/img/sock-lie.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lies curled in the snow, asleep"
+  },
+  {
+   "name": "sock-sit",
+   "file": "assets/img/sock-sit.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: sits and will not go on"
+  },
+  {
+   "name": "sock-still",
+   "file": "assets/img/sock-still.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: stands and waits"
+  },
+  {
+   "name": "sock-look",
+   "file": "assets/img/sock-look.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: stands and looks back over its shoulder"
+  },
+  {
+   "name": "captain-run0",
+   "file": "assets/img/captain-run0.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "silhouette of a sled dog seen from the side, facing right: an old broad shaggy dog, hanging ears, bushy tail; a thin harness; lopes, frame 1 of 6, mouth open"
+  },
+  {
+   "name": "captain-low0",
+   "file": "assets/img/captain-low0.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 1 of 6"
+  },
+  {
+   "name": "captain-run1",
+   "file": "assets/img/captain-run1.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 2 of 6, mouth open"
+  },
+  {
+   "name": "captain-low1",
+   "file": "assets/img/captain-low1.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 2 of 6"
+  },
+  {
+   "name": "captain-run2",
+   "file": "assets/img/captain-run2.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 3 of 6, mouth open"
+  },
+  {
+   "name": "captain-low2",
+   "file": "assets/img/captain-low2.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 3 of 6"
+  },
+  {
+   "name": "captain-run3",
+   "file": "assets/img/captain-run3.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 4 of 6, mouth open"
+  },
+  {
+   "name": "captain-low3",
+   "file": "assets/img/captain-low3.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 4 of 6"
+  },
+  {
+   "name": "captain-run4",
+   "file": "assets/img/captain-run4.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 5 of 6, mouth open"
+  },
+  {
+   "name": "captain-low4",
+   "file": "assets/img/captain-low4.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 5 of 6"
+  },
+  {
+   "name": "captain-run5",
+   "file": "assets/img/captain-run5.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 6 of 6, mouth open"
+  },
+  {
+   "name": "captain-low5",
+   "file": "assets/img/captain-low5.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 6 of 6"
+  },
+  {
+   "name": "captain-lie",
+   "file": "assets/img/captain-lie.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lies curled in the snow, asleep"
+  },
+  {
+   "name": "captain-sit",
+   "file": "assets/img/captain-sit.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: sits and will not go on"
+  },
+  {
+   "name": "captain-still",
+   "file": "assets/img/captain-still.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: stands and waits"
+  },
+  {
+   "name": "captain-look",
+   "file": "assets/img/captain-look.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: stands and looks back over its shoulder"
+  },
+  {
+   "name": "flint-run0",
+   "file": "assets/img/flint-run0.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "silhouette of a sled dog seen from the side, facing right: the biggest and strongest dog, short ears, curled tail; a thin harness; lopes, frame 1 of 6, mouth open"
+  },
+  {
+   "name": "flint-low0",
+   "file": "assets/img/flint-low0.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 1 of 6"
+  },
+  {
+   "name": "flint-run1",
+   "file": "assets/img/flint-run1.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 2 of 6, mouth open"
+  },
+  {
+   "name": "flint-low1",
+   "file": "assets/img/flint-low1.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 2 of 6"
+  },
+  {
+   "name": "flint-run2",
+   "file": "assets/img/flint-run2.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 3 of 6, mouth open"
+  },
+  {
+   "name": "flint-low2",
+   "file": "assets/img/flint-low2.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 3 of 6"
+  },
+  {
+   "name": "flint-run3",
+   "file": "assets/img/flint-run3.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 4 of 6, mouth open"
+  },
+  {
+   "name": "flint-low3",
+   "file": "assets/img/flint-low3.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 4 of 6"
+  },
+  {
+   "name": "flint-run4",
+   "file": "assets/img/flint-run4.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 5 of 6, mouth open"
+  },
+  {
+   "name": "flint-low4",
+   "file": "assets/img/flint-low4.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 5 of 6"
+  },
+  {
+   "name": "flint-run5",
+   "file": "assets/img/flint-run5.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 6 of 6, mouth open"
+  },
+  {
+   "name": "flint-low5",
+   "file": "assets/img/flint-low5.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 6 of 6"
+  },
+  {
+   "name": "flint-lie",
+   "file": "assets/img/flint-lie.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lies curled in the snow, asleep"
+  },
+  {
+   "name": "flint-sit",
+   "file": "assets/img/flint-sit.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: sits and will not go on"
+  },
+  {
+   "name": "flint-still",
+   "file": "assets/img/flint-still.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: stands and waits"
+  },
+  {
+   "name": "flint-look",
+   "file": "assets/img/flint-look.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: stands and looks back over its shoulder"
+  },
+  {
+   "name": "grain-run0",
+   "file": "assets/img/grain-run0.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "silhouette of a sled dog seen from the side, facing right: a small quick dog, one ear hangs, curled tail; a thin harness; lopes, frame 1 of 6, mouth open"
+  },
+  {
+   "name": "grain-low0",
+   "file": "assets/img/grain-low0.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 1 of 6"
+  },
+  {
+   "name": "grain-run1",
+   "file": "assets/img/grain-run1.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 2 of 6, mouth open"
+  },
+  {
+   "name": "grain-low1",
+   "file": "assets/img/grain-low1.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 2 of 6"
+  },
+  {
+   "name": "grain-run2",
+   "file": "assets/img/grain-run2.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 3 of 6, mouth open"
+  },
+  {
+   "name": "grain-low2",
+   "file": "assets/img/grain-low2.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 3 of 6"
+  },
+  {
+   "name": "grain-run3",
+   "file": "assets/img/grain-run3.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 4 of 6, mouth open"
+  },
+  {
+   "name": "grain-low3",
+   "file": "assets/img/grain-low3.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 4 of 6"
+  },
+  {
+   "name": "grain-run4",
+   "file": "assets/img/grain-run4.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 5 of 6, mouth open"
+  },
+  {
+   "name": "grain-low4",
+   "file": "assets/img/grain-low4.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 5 of 6"
+  },
+  {
+   "name": "grain-run5",
+   "file": "assets/img/grain-run5.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 6 of 6, mouth open"
+  },
+  {
+   "name": "grain-low5",
+   "file": "assets/img/grain-low5.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 6 of 6"
+  },
+  {
+   "name": "grain-lie",
+   "file": "assets/img/grain-lie.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lies curled in the snow, asleep"
+  },
+  {
+   "name": "grain-sit",
+   "file": "assets/img/grain-sit.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: sits and will not go on"
+  },
+  {
+   "name": "grain-still",
+   "file": "assets/img/grain-still.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: stands and waits"
+  },
+  {
+   "name": "grain-look",
+   "file": "assets/img/grain-look.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: stands and looks back over its shoulder"
+  },
+  {
+   "name": "bell-run0",
+   "file": "assets/img/bell-run0.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "silhouette of a sled dog seen from the side, facing right: a long slim dog, pointed ears, straight tail; a thin harness; lopes, frame 1 of 6, mouth open"
+  },
+  {
+   "name": "bell-low0",
+   "file": "assets/img/bell-low0.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 1 of 6"
+  },
+  {
+   "name": "bell-run1",
+   "file": "assets/img/bell-run1.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 2 of 6, mouth open"
+  },
+  {
+   "name": "bell-low1",
+   "file": "assets/img/bell-low1.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 2 of 6"
+  },
+  {
+   "name": "bell-run2",
+   "file": "assets/img/bell-run2.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 3 of 6, mouth open"
+  },
+  {
+   "name": "bell-low2",
+   "file": "assets/img/bell-low2.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 3 of 6"
+  },
+  {
+   "name": "bell-run3",
+   "file": "assets/img/bell-run3.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 4 of 6, mouth open"
+  },
+  {
+   "name": "bell-low3",
+   "file": "assets/img/bell-low3.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 4 of 6"
+  },
+  {
+   "name": "bell-run4",
+   "file": "assets/img/bell-run4.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 5 of 6, mouth open"
+  },
+  {
+   "name": "bell-low4",
+   "file": "assets/img/bell-low4.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 5 of 6"
+  },
+  {
+   "name": "bell-run5",
+   "file": "assets/img/bell-run5.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lopes, frame 6 of 6, mouth open"
+  },
+  {
+   "name": "bell-low5",
+   "file": "assets/img/bell-low5.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: trots tired with a low head and a hanging tail, frame 6 of 6"
+  },
+  {
+   "name": "bell-lie",
+   "file": "assets/img/bell-lie.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: lies curled in the snow, asleep"
+  },
+  {
+   "name": "bell-sit",
+   "file": "assets/img/bell-sit.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: sits and will not go on"
+  },
+  {
+   "name": "bell-still",
+   "file": "assets/img/bell-still.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: stands and waits"
+  },
+  {
+   "name": "bell-look",
+   "file": "assets/img/bell-look.png",
+   "size": [
+    352,
+    264
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same dog: stands and looks back over its shoulder"
+  },
+  {
+   "name": "ride",
+   "file": "assets/img/ride.png",
+   "size": [
+    408,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "silhouette of a loaded sled facing right with a lantern in front, a hooded driver stands on the runners, scarf in the wind"
+  },
+  {
+   "name": "empty",
+   "file": "assets/img/empty.png",
+   "size": [
+    408,
+    320
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same sled without the driver"
+  },
+  {
+   "name": "sitter",
+   "file": "assets/img/sitter.png",
+   "size": [
+    224,
+    240
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "silhouette of the hooded driver sitting in the snow with a cup, warm rim light from the right"
+  },
+  {
+   "name": "tarp",
+   "file": "assets/img/tarp.png",
+   "size": [
+    384,
+    260
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "silhouette of a pointed tent, warm light in its door"
+  },
+  {
+   "name": "fire0",
+   "file": "assets/img/fire0.png",
+   "size": [
+    240,
+    224
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small camp fire on crossed logs"
+  },
+  {
+   "name": "fire1",
+   "file": "assets/img/fire1.png",
+   "size": [
+    240,
+    224
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same fire, the flames lean the other way"
+  },
+  {
+   "name": "pot",
+   "file": "assets/img/pot.png",
+   "size": [
+    160,
+    164
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "silhouette of a pot on three poles, warm rim from below"
+  },
+  {
+   "name": "fox",
+   "file": "assets/img/fox.png",
+   "size": [
+    128,
+    124
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "silhouette of a fox that sits and looks to the right"
+  },
+  {
+   "name": "pine",
+   "file": "assets/img/pine.png",
+   "size": [
+    400,
+    840
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a tall fir as a violet silhouette"
+  },
+  {
+   "name": "hut",
+   "file": "assets/img/hut.png",
+   "size": [
+    640,
+    480
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "silhouette of a hut with lit window and door between two lamp posts with a string of pennants"
+  },
+  {
+   "name": "nova",
+   "file": "assets/img/nova.png",
+   "size": [
+    300,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "round picture: profile of an old woman in a fur hood before a sunset"
+  },
+  {
+   "name": "dunan",
+   "file": "assets/img/dunan.png",
+   "size": [
+    300,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "round picture: profile of a bearded man with a wool cap before a blue green sky"
+  },
+  {
+   "name": "aye",
+   "file": "assets/img/aye.png",
+   "size": [
+    300,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "round picture: profile of a nurse with a bun and a thick scarf before a violet sky"
+  },
+  {
+   "name": "orb",
+   "file": "assets/img/orb.png",
+   "size": [
+    440,
+    440
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a low pale sun with a wide halo"
+  },
+  {
+   "name": "luna",
+   "file": "assets/img/luna.png",
+   "size": [
+    440,
+    440
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a full moon with a wide halo"
+  },
+  {
+   "name": "stars",
+   "file": "assets/img/stars.png",
+   "size": [
+    3600,
+    780
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a wide field of stars, joins left and right"
+  },
+  {
+   "name": "aurora",
+   "file": "assets/img/aurora.png",
+   "size": [
+    3600,
+    660
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "soft green and violet curtains of northern light, joins left and right"
+  },
+  {
+   "name": "windows",
+   "file": "assets/img/windows.png",
+   "size": [
+    3600,
+    520
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "only the lit windows of a small town, joins left and right"
+  },
+  {
+   "name": "far0",
+   "file": "assets/img/far0.png",
+   "size": [
+    3600,
+    460
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "grey values only, joins left and right: far steep mountains, dark at the foot, white at the top"
+  },
+  {
+   "name": "far1",
+   "file": "assets/img/far1.png",
+   "size": [
+    3600,
+    460
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "grey values only, joins left and right: far soft mountains"
+  },
+  {
+   "name": "far2",
+   "file": "assets/img/far2.png",
+   "size": [
+    3600,
+    460
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "grey values only, joins left and right: a far low coast"
+  },
+  {
+   "name": "hill0",
+   "file": "assets/img/hill0.png",
+   "size": [
+    3600,
+    360
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "grey values only, joins left and right: hills with tiny firs"
+  },
+  {
+   "name": "hill1",
+   "file": "assets/img/hill1.png",
+   "size": [
+    3600,
+    360
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "grey values only, joins left and right: low hills with a few firs"
+  },
+  {
+   "name": "wood0",
+   "file": "assets/img/wood0.png",
+   "size": [
+    3600,
+    520
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "grey values only, joins left and right: a dense row of firs"
+  },
+  {
+   "name": "wood1",
+   "file": "assets/img/wood1.png",
+   "size": [
+    3600,
+    520
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "grey values only, joins left and right: bare birches"
+  },
+  {
+   "name": "wood2",
+   "file": "assets/img/wood2.png",
+   "size": [
+    3600,
+    520
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "grey values only, joins left and right: a few scattered firs"
+  },
+  {
+   "name": "wood3",
+   "file": "assets/img/wood3.png",
+   "size": [
+    3600,
+    520
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "grey values only, joins left and right: a row of small town houses with pointed roofs"
+  },
+  {
+   "name": "wood4",
+   "file": "assets/img/wood4.png",
+   "size": [
+    3600,
+    520
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "grey values only, joins left and right: reeds in the snow"
+  },
+  {
+   "name": "snow0",
+   "file": "assets/img/snow0.png",
+   "size": [
+    3600,
+    760
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "grey values only, joins left and right: a snow field, light at the top, dark below, two grooves of a trail"
+  },
+  {
+   "name": "snow1",
+   "file": "assets/img/snow1.png",
+   "size": [
+    3600,
+    760
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "grey values only, joins left and right: a frozen lake with short bright glints"
+  },
+  {
+   "name": "bank",
+   "file": "assets/img/bank.png",
+   "size": [
+    3600,
+    120
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "grey values only, joins left and right: a low bank of loose snow"
+  },
+  {
+   "name": "front0",
+   "file": "assets/img/front0.png",
+   "size": [
+    3600,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "grey values only, joins left and right: a dark snow bank close by"
+  },
+  {
+   "name": "front1",
+   "file": "assets/img/front1.png",
+   "size": [
+    3600,
+    300
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "grey values only, joins left and right: a dark snow bank with dry grass"
+  },
+  {
+   "name": "pause",
+   "file": "assets/img/pause.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "two upright bars"
+  },
+  {
+   "name": "fast",
+   "file": "assets/img/fast.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "two arrows to the right"
+  },
+  {
+   "name": "brake",
+   "file": "assets/img/brake.png",
+   "size": [
+    192,
+    192
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a white tent with a warm door"
+  },
+  {
+   "name": "moon",
+   "file": "assets/img/moon.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a crescent"
+  },
+  {
+   "name": "sun",
+   "file": "assets/img/sun.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a small sun with rays"
+  },
+  {
+   "name": "tree",
+   "file": "assets/img/tree.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a pale green fir"
+  },
+  {
+   "name": "flag",
+   "file": "assets/img/flag.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a golden pennant"
+  },
+  {
+   "name": "soup",
+   "file": "assets/img/soup.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a bowl of soup, steam"
+  },
+  {
+   "name": "paw",
+   "file": "assets/img/paw.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a paw with a piece of ice in it"
+  },
+  {
+   "name": "foot",
+   "file": "assets/img/foot.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "The same paw without the ice"
+  },
+  {
+   "name": "coin",
+   "file": "assets/img/coin.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a golden coin with a tent on it"
+  },
+  {
+   "name": "star",
+   "file": "assets/img/star.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a golden star"
+  },
+  {
+   "name": "sled",
+   "file": "assets/img/sled.png",
+   "size": [
+    192,
+    176
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "an empty light sled"
+  },
+  {
+   "name": "boots",
+   "file": "assets/img/boots.png",
+   "size": [
+    192,
+    176
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "two dog booties with a red band"
+  },
+  {
+   "name": "straw",
+   "file": "assets/img/straw.png",
+   "size": [
+    192,
+    176
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a bale of straw with two strings"
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    140,
+    184
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a hand with the pointing finger up"
+  },
+  {
+   "name": "puff",
+   "file": "assets/img/puff.png",
+   "size": [
+    80,
+    80
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a soft round puff of breath"
+  },
+  {
+   "name": "spray",
+   "file": "assets/img/spray.png",
+   "size": [
+    120,
+    60
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a few grains of flying snow"
+  },
+  {
+   "name": "glow",
+   "file": "assets/img/glow.png",
+   "size": [
+    480,
+    400
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a soft warm glow of a fire"
+  },
+  {
+   "name": "shine",
+   "file": "assets/img/shine.png",
+   "size": [
+    440,
+    16
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a thin streak of light on ice"
+  },
+  {
+   "name": "print",
+   "file": "assets/img/print.png",
+   "size": [
+    52,
+    20
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a flat dark print in the snow"
+  },
+  {
+   "name": "fogbank",
+   "file": "assets/img/fogbank.png",
+   "size": [
+    1800,
+    520
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a long soft bank of fog"
+  },
+  {
+   "name": "spot",
+   "file": "assets/img/spot.png",
+   "size": [
+    300,
+    80
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a thin golden ring lying in the snow"
+  },
+  {
+   "name": "led",
+   "file": "assets/img/led.png",
+   "size": [
+    128,
+    128
+   ],
+   "transparent": true,
+   "plain": false,
+   "prompt": "a golden ribbon rosette"
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    1280
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "a sled with a hooded driver and five dogs as dark silhouettes run over lit snow, firs and a low pale sun behind, violet to gold sky"
+  }
+ ]
+}

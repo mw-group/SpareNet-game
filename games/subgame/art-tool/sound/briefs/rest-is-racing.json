@@ -1,0 +1,172 @@
+{
+ "title": "Rest Is Racing",
+ "zh": "歇也是赶路",
+ "game": "A long sled race seen from the side. The dogs run by themselves; the player decides when to stop, who leads and how long to sleep.",
+ "player": "Sits still, watches snow and dogs, makes a decision every few seconds.",
+ "mood": "Very wide and quiet. Before the start a tangle of barking, and with the first step it is gone: that difference matters most. Hard snow is crisp, soft snow dull, one hears it change without looking.",
+ "music": [
+  {
+   "name": "night",
+   "seconds": 16,
+   "often": "",
+   "what": "Very slow, wide and warm, a few single notes far apart. Loops without a seam.",
+   "zh": "夜里的音乐"
+  },
+  {
+   "name": "wind",
+   "seconds": 9,
+   "often": "",
+   "what": "Soft wind over open snow. Loops without a seam.",
+   "zh": "风"
+  },
+  {
+   "name": "fire",
+   "seconds": 8,
+   "often": "",
+   "what": "A camp fire close by, small cracks. Loops without a seam.",
+   "zh": "营火"
+  },
+  {
+   "name": "hard",
+   "seconds": 6,
+   "often": "",
+   "what": "Thirty-two paws and runners on frozen snow, crisp and light. The game changes its speed. Loops without a seam.",
+   "zh": "硬雪上跑"
+  },
+  {
+   "name": "soft",
+   "seconds": 6,
+   "often": "",
+   "what": "The same team in soft snow, dull and heavy. Loops without a seam.",
+   "zh": "软雪上跑"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "very often",
+   "what": "A knuckle on thin wood",
+   "zh": "点一下"
+  },
+  {
+   "name": "no",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Two dull knocks: not possible",
+   "zh": "不行"
+  },
+  {
+   "name": "bark",
+   "seconds": 0.35,
+   "often": "often",
+   "what": "One dog barks, eager",
+   "zh": "狗叫"
+  },
+  {
+   "name": "go",
+   "seconds": 1.5,
+   "often": "once a round",
+   "what": "The brake comes out of the snow, a rush, then quiet",
+   "zh": "松刹车"
+  },
+  {
+   "name": "stop",
+   "seconds": 1.6,
+   "often": "often",
+   "what": "The brake scrapes, the sled comes to rest",
+   "zh": "停下"
+  },
+  {
+   "name": "soup",
+   "seconds": 0.45,
+   "often": "very often",
+   "what": "A dog laps from a bowl",
+   "zh": "喝汤"
+  },
+  {
+   "name": "paw",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "A piece of ice breaks out of a paw",
+   "zh": "去掉脚里的冰"
+  },
+  {
+   "name": "lead",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "A snap hook closes, two warm notes",
+   "zh": "换领头"
+  },
+  {
+   "name": "sleep",
+   "seconds": 1.9,
+   "often": "often",
+   "what": "Three falling notes, good night",
+   "zh": "睡觉"
+  },
+  {
+   "name": "up",
+   "seconds": 1.3,
+   "often": "often",
+   "what": "Dogs shake the snow off, two short barks",
+   "zh": "起来抖雪"
+  },
+  {
+   "name": "call",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "A short whistle, the dog answers",
+   "zh": "叫一声"
+  },
+  {
+   "name": "fox",
+   "seconds": 0.7,
+   "often": "often",
+   "what": "A fox yaps twice, far off",
+   "zh": "狐狸"
+  },
+  {
+   "name": "pass",
+   "seconds": 2.4,
+   "often": "sometimes",
+   "what": "Another sled with small bells goes by",
+   "zh": "别的雪橇经过"
+  },
+  {
+   "name": "sit",
+   "seconds": 1.2,
+   "often": "sometimes",
+   "what": "A tired dog whines softly and sits",
+   "zh": "狗坐下"
+  },
+  {
+   "name": "arrive",
+   "seconds": 2.2,
+   "often": "once a round",
+   "what": "Happy barking, a few people clap",
+   "zh": "到终点"
+  },
+  {
+   "name": "won",
+   "seconds": 3,
+   "often": "once a round",
+   "what": "In time, wide and warm",
+   "zh": "赶上了"
+  },
+  {
+   "name": "late",
+   "seconds": 2.4,
+   "often": "sometimes",
+   "what": "Late, nobody is cross",
+   "zh": "迟了"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.7,
+   "often": "sometimes",
+   "what": "A coin and a small bell: bought",
+   "zh": "换装备"
+  }
+ ]
+}
