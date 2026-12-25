@@ -1,14 +1,17 @@
 // Company admin: review queue, listing, featured row, creators and invitations.
 
-import { ArrowDown, ArrowUp, Ban, Bot, Check, Copy, Eye, EyeOff, MailPlus, ShieldAlert, ShieldCheck, Star, Tags, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Ban, Bot, Check, Copy, Eye, EyeOff, Languages, MailPlus, ShieldAlert, ShieldCheck, Star, Tags, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useSession } from '../account';
 import { api, errorText, refreshAll, useApi } from '../api';
-import { CATEGORIES, STATUS_TONE, categoryName, day, statusName, usd, RATINGS, ratingName, type Game, type GameStatus } from '../data';
+import { CATEGORIES, STATUS_TONE, categoryName, day, statusName, usd, RATINGS, ratingName, type Game, type GameStatus, type GameTexts } from '../data';
 import { MAX_TAGS, TagPicker, type Tag } from '../tags';
 import { compact, useT, type T } from '../i18n';
 import { SearchBox, useList } from '../list';
 import { TrialModal } from './admin-staff';
+
+/** Each language by its own name, as the language menu shows them. */
+const LANG_NAMES = { en: 'English', ja: '日本語', zh: '中文' } as const;
 import { Button, Card, Cover, Empty, Field, IconButton, Modal, PageHead, Pager, Pill, Select, Stat, Switch, Table, copyText, cx, inputClass, toast, usePaged } from '../ui';
 
 type GameList = { games: Game[] };
@@ -139,6 +142,7 @@ export function AllGamesPage() {
   const [confirm, setConfirm] = useState<Game | null>(null);
   const [tagging, setTagging] = useState<{ game: Game; tags: Tag[] } | null>(null);
   const [trying, setTrying] = useState<Game | null>(null);
+  const [writing, setWriting] = useState<{ game: Game; texts: GameTexts } | null>(null);
   const shown = useMemo(() => (games.data?.games ?? []).filter((x) => status === 'all' || x.status === status), [games.data, status]);
   const list = useList(shown, { text: (x) => x.title + ' ' + x.creator + ' ' + x.id, sort: { title: (x) => x.title, status: (x) => x.status, genre: (x) => x.category, plays: (x) => x.plays, likes: (x) => x.likes } });
   const rows = list.found, paged = list.paged;
@@ -177,6 +181,7 @@ export function AllGamesPage() {
                   </td>
                   <td>
                     <div className="flex justify-end gap-1">
+                      {x.texts && <Button size="sm" kind="ghost" data-edit-texts={x.id} onClick={() => setWriting({ game: x, texts: x.texts! })}><Languages size={15} />{t('admin.texts')}</Button>}
                       <Button size="sm" kind="ghost" data-try={x.id} onClick={() => setTrying(x)}><Eye size={15} />{t('admin.playIt')}</Button>
                       {x.status === 'listed' && <Button size="sm" kind="danger" onClick={() => setConfirm(x)}><EyeOff size={15} />{t('admin.unlist')}</Button>}
                       {x.status === 'unlisted' && <Button size="sm" onClick={() => act(`/admin/games/${x.id}/status`, { status: 'listed' }, t('admin.listedAgain'))}>{t('admin.list')}</Button>}
@@ -195,6 +200,25 @@ export function AllGamesPage() {
           onSubmit={() => { act(`/admin/games/${confirm.id}/status`, { status: 'unlisted' }, t('admin.unlisted')); setConfirm(null); }}
           footer={<><Button onClick={() => setConfirm(null)}>{t('common.cancel')}</Button><Button kind="danger" type="submit">{t('admin.unlist')}</Button></>}>
           <p className="text-dim">{t('admin.playersWillNoLonger', { title: confirm.title })}</p>
+        </Modal>
+      )}
+      {writing && (
+        <Modal title={t('admin.textsOf', { title: writing.game.texts?.title.en ?? writing.game.title })} wide onClose={() => setWriting(null)}
+          onSubmit={() => { act(`/admin/games/${writing.game.id}/texts`, writing.texts, t('admin.textsSaved')); setWriting(null); }}
+          footer={<><Button onClick={() => setWriting(null)}>{t('common.cancel')}</Button><Button kind="primary" type="submit" disabled={!writing.texts.title.en.trim()}>{t('common.save')}</Button></>}>
+          <p className="mb-4 text-[13px] text-dim">{t('admin.textsHint')}</p>
+          {(['en', 'ja', 'zh'] as const).map((l) => (
+            <div key={l} className="mb-5 last:mb-0" data-texts-lang={l}>
+              <Field label={t('admin.titleIn', { lang: LANG_NAMES[l] })}>
+                <input value={writing.texts.title[l]} maxLength={60} className={inputClass}
+                  onChange={(e) => setWriting({ ...writing, texts: { ...writing.texts, title: { ...writing.texts.title, [l]: e.target.value } } })} />
+              </Field>
+              <Field label={t('admin.blurbIn', { lang: LANG_NAMES[l] })}>
+                <textarea value={writing.texts.blurb[l]} maxLength={240} rows={2} className={cx(inputClass, 'h-auto resize-none py-2')}
+                  onChange={(e) => setWriting({ ...writing, texts: { ...writing.texts, blurb: { ...writing.texts.blurb, [l]: e.target.value } } })} />
+              </Field>
+            </div>
+          ))}
         </Modal>
       )}
       {tagging && (

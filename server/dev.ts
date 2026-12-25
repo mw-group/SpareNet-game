@@ -5,12 +5,12 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync, type Dirent } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, relative, resolve, sep } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { handle, type Deps } from './app.ts';
 import { supabaseAccounts } from './accounts.ts';
 import { ACCOUNTS } from './config.ts';
 import { openLocal } from './local.ts';
-import { seed } from './seed.ts';
+import { seed } from './first.ts';
 import { fakePay, stripePay } from './stripe.ts';
 import { fakeCalls, livekitCalls } from './call.ts';
 import { gate, randomId, type ContentSource, type GateDeps, type SetInfo } from './gate.ts';
@@ -117,19 +117,14 @@ export async function devApi(file?: string) {
   };
   const deps: Deps = { db, devLogin: true, accounts: ACCOUNTS, verifyAccount: supabaseAccounts(ACCOUNTS.url, ACCOUNTS.key), studioFile, studioTree, studioPut, uploads, pay: payments(), calls: calls() };
 
-  // A game added to seed.ts shows up at the next request, without starting the development server again.
-  const seedFile = resolve(here, 'seed.ts');
+  // A game added to games.json shows up at the next request, without starting the development server again.
+  const seedFile = resolve(here, 'games.json');
   let seedAt = statSync(seedFile).mtimeMs;
   const reseed = async () => {
     const at = statSync(seedFile).mtimeMs;
     if (at === seedAt) return;
     seedAt = at;
-    try {
-      const fresh = await import(/* @vite-ignore */ `${pathToFileURL(seedFile).href}?at=${at}`) as { seed: typeof seed };
-      await fresh.seed(db, { demo: true });
-    } catch (e) {
-      console.error('seed.ts could not be read again:', e);
-    }
+    try { await seed(db, { demo: true }); } catch (e) { console.error('games.json could not be read again:', e); }
   };
 
   // The gate's master secret on this machine: made once, kept beside the database, never in the repository.

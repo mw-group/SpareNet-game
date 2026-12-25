@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds every game the site lists, one after another, and says at the end which built and which failed.
 //
-//   node tools/build-all.mjs            all games of server/seed.ts
+//   node tools/build-all.mjs            all games of server/games.json
 //   node tools/build-all.mjs a b        only the games with these ids
 //
 // A game that fails does not stop the others. The exit code is 1 when any game failed.
@@ -12,9 +12,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const listed = [...readFileSync(join(root, 'server', 'seed.ts'), 'utf8').matchAll(/\{\s*id:\s*'([^']+)',\s*title:/g)].map((m) => m[1]);
+const listed = JSON.parse(readFileSync(join(root, 'server', 'games.json'), 'utf8')).map((g) => g.id);
 const ids = process.argv.length > 2 ? process.argv.slice(2) : listed;
-if (ids.length === 0) { console.error('build-all: no games found in server/seed.ts'); process.exit(1); }
+if (ids.length === 0) { console.error('build-all: no games found in server/games.json'); process.exit(1); }
 
 const results = [];
 const started = Date.now();

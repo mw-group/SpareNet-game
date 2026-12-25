@@ -11,6 +11,9 @@ export const RATINGS: Rating[] = ['all', '12', '15', '18'];
 export const ratingName = (r: Rating, t: T) => (r === 'all' ? t('data.allAges') : r + '+');
 export type GameStatus = 'draft' | 'review' | 'listed' | 'rejected' | 'unlisted';
 
+/** The title and the one-line text of a game by language; the English ones are what the other languages fall back to. */
+export interface GameTexts { title: Record<'en' | 'ja' | 'zh', string>; blurb: Record<'en' | 'ja' | 'zh', string> }
+
 export interface Game {
   /** Only in a player's history: when they last played it, how often, and their best score if they have one. */
   lastPlayed?: string;
@@ -19,6 +22,8 @@ export interface Game {
   id: string;
   title: string;
   blurb: string;
+  /** Only in the admin list: the title and the one-line text in every language, as they are edited there. */
+  texts?: GameTexts;
   /** On a game's own page: its description and its manual by language, when the game keeps them with the site. */
   about?: Partial<Record<'en' | 'ja' | 'zh', string>> | null;
   manual?: ManualFile | null;

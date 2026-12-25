@@ -129,6 +129,10 @@ create table if not exists game_games (
   owner_id     text not null references game_users(id),
   title        text not null,
   blurb        text not null default '',
+  -- The title and the one-line text in other languages, as JSON by language ({"ja": "…", "zh": "…"}); '' when there
+  -- are none. `title` and `blurb` hold the English ones, which every language without its own text falls back to.
+  titles       text not null default '',
+  blurbs       text not null default '',
   category     text not null,
   -- Tags from server/taxonomy.ts, stored as ",a,b," (empty when there are none).
   tags         text not null default '',

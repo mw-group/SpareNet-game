@@ -296,6 +296,24 @@ function screenOf(g: Row): [number, number] {
   return w > 0 && h > 0 ? [w, h] : g.orientation === 'portrait' ? [540, 960] : [960, 540];
 }
 
+/** The languages a text of the site may be written in. */
+const TEXT_LANGS = ['en', 'ja', 'zh'] as const;
+/** The texts of other languages kept with a row as JSON by language; nothing when the column is empty or broken. */
+function byLang(v: unknown): Record<string, string> {
+  try { const o = JSON.parse(String(v || '{}')); return o && typeof o === 'object' ? o : {}; } catch { return {}; }
+}
+/** A game with its title and its one-line text in the reader's language where it has them, else in English. */
+function inLang<R extends Row>(g: R, lang: string): R {
+  if (lang === 'en') return g;
+  const title = byLang(g.titles)[lang], blurb = byLang(g.blurbs)[lang];
+  return { ...g, title: title || g.title, blurb: blurb || g.blurb };
+}
+/** The title and the one-line text of a game in every language, as the admin pages edit them. */
+function gameTexts(g: Row) {
+  const titles = byLang(g.titles), blurbs = byLang(g.blurbs);
+  return { title: { en: String(g.title ?? ''), ja: titles.ja ?? '', zh: titles.zh ?? '' }, blurb: { en: String(g.blurb ?? ''), ja: blurbs.ja ?? '', zh: blurbs.zh ?? '' } };
+}
+
 /** What the site shows of a game. */
 function publicGame(g: Row, extra: Record<string, unknown> = {}) {
   return {
@@ -424,6 +442,8 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   const is = (m: string, p: string) => method === m && path === p;
   const match = (m: string, pattern: RegExp) => (method === m ? pattern.exec(path) : null);
   let m: RegExpExecArray | null;
+  // The language the reader chose on the site; names of games are answered in it.
+  const lang = TEXT_LANGS.find((l) => l === req.headers.get('x-lang')) ?? 'en';
 
   // Statistics of play come from games, which may run on another address than the site's (the play domain, the
   // app), so this one route is answered before the check of the sender below. It reads no cookie and knows no account.
@@ -630,17 +650,17 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     }
     // Games played lately are for everyone unless the player keeps them; what is played right now is for friends only.
     const open = friend === 'self' || !Number(p.hide_plays);
-    const recent = open ? await db.all(`select g.id, g.title, g.cover_a, g.cover_b, max(pl.at) as at from game_plays pl join game_games g on g.id = pl.game_id where pl.user_id = ? and g.status = 'listed' group by g.id order by at desc limit 6`, p.id) : [];
+    const recent = open ? await db.all(`select g.id, g.title, g.titles, g.cover_a, g.cover_b, max(pl.at) as at from game_plays pl join game_games g on g.id = pl.game_id where pl.user_id = ? and g.status = 'listed' group by g.id order by at desc limit 6`, p.id) : [];
     const now_ = open && (friend === 'friends' || friend === 'self')
-      ? await db.get(`select g.id, g.title from game_presence pr join game_games g on g.id = pr.game_id where pr.user_id = ? and pr.at > ? and g.status = 'listed'`, p.id, new Date(Date.parse(now) - PLAYING_S * 1000).toISOString())
+      ? await db.get(`select g.id, g.title, g.titles from game_presence pr join game_games g on g.id = pr.game_id where pr.user_id = ? and pr.at > ? and g.status = 'listed'`, p.id, new Date(Date.parse(now) - PLAYING_S * 1000).toISOString())
       : undefined;
     const made = await db.all(`select ${GAME_COLUMNS} from game_games g join game_users u on u.id = g.owner_id where g.owner_id = ? and g.status = 'listed' order by g.plays desc limit 24`, m[1]);
-    const best = await db.all(`select g.id, g.title, s.score, s.at from game_scores s join game_games g on g.id = s.game_id where s.user_id = ? and s.board = 'main' and g.status = 'listed' order by s.at desc limit 12`, m[1]);
+    const best = await db.all(`select g.id, g.title, g.titles, s.score, s.at from game_scores s join game_games g on g.id = s.game_id where s.user_id = ? and s.board = 'main' and g.status = 'listed' order by s.at desc limit 12`, m[1]);
     return json({
       player: { id: p.id, name: p.name, bio: p.bio ?? '', creator: p.role !== 'player', joined: p.created_at, avatar: p.avatar ?? null, plus: !!(await plusOf(db, String(p.id), now)), friend, hidden: !open },
-      games: made.map((g) => publicGame(g)), scores: best,
-      recent: recent.map((g) => ({ id: g.id, title: g.title, cover: [g.cover_a, g.cover_b], at: g.at })),
-      playing: now_ ? { id: now_.id, title: now_.title } : null,
+      games: made.map((g) => publicGame(inLang(g, lang))), scores: best.map((s) => ({ id: s.id, title: inLang(s, lang).title, score: s.score, at: s.at })),
+      recent: recent.map((g) => ({ id: g.id, title: inLang(g, lang).title, cover: [g.cover_a, g.cover_b], at: g.at })),
+      playing: now_ ? { id: now_.id, title: inLang(now_, lang).title } : null,
     });
   }
 
@@ -787,14 +807,14 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       }
     }
     const fresh = new Date(Date.parse(now) - RING_S * 1000).toISOString();
-    const rings = await db.all(`select r.id, r.code, g.id as game_id, g.title, u.id as from_id, u.name, ${AVATAR} from game_call_rings r join game_users u on u.id = r.from_id join game_games g on g.id = r.game_id
+    const rings = await db.all(`select r.id, r.code, g.id as game_id, g.title, g.titles, u.id as from_id, u.name, ${AVATAR} from game_call_rings r join game_users u on u.id = r.from_id join game_games g on g.id = r.game_id
       where r.to_id = ? and r.state = 'ringing' and r.at > ? and u.banned_at is null order by r.at desc limit 5`, user.id, fresh);
     const code = (url.searchParams.get('call') ?? '').toUpperCase();
     const calling = /^[A-Z0-9]{6,12}$/.test(code)
       ? await db.all(`select u.id, u.name, r.state, r.at from game_call_rings r join game_users u on u.id = r.to_id where r.from_id = ? and r.code = ? and r.at > ? order by r.id`, user.id, code, new Date(Date.parse(now) - 120_000).toISOString())
       : [];
     return json({
-      rings: rings.map((r) => ({ id: r.id, code: r.code, game: { id: r.game_id, title: r.title }, from: { id: r.from_id, name: r.name, avatar: r.avatar ?? null } })),
+      rings: rings.map((r) => ({ id: r.id, code: r.code, game: { id: r.game_id, title: inLang(r, lang).title }, from: { id: r.from_id, name: r.name, avatar: r.avatar ?? null } })),
       // A ring nobody answered in time is told as 'missed'.
       calling: calling.map((r) => ({ id: r.id, name: r.name, state: r.state === 'ringing' && String(r.at) <= fresh ? 'missed' : r.state })),
     });
@@ -873,9 +893,9 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     // Every word must be somewhere in the title, the description or the creator's name.
     const q = (url.searchParams.get('q') ?? '').trim().slice(0, 60);
     for (const word of q.split(/\s+/).filter(Boolean).slice(0, 5)) {
-      where.push(`(g.title like ? escape '\\' or g.blurb like ? escape '\\' or u.name like ? escape '\\')`);
+      where.push(`(g.title like ? escape '\\' or g.blurb like ? escape '\\' or g.titles like ? escape '\\' or g.blurbs like ? escape '\\' or u.name like ? escape '\\')`);
       const like = '%' + word.replace(/[\\%_]/g, '\\$&') + '%';
-      params.push(like, like, like);
+      params.push(like, like, like, like, like);
     }
     // Published within the last so many days.
     const days = Math.floor(Number(url.searchParams.get('days')));
@@ -897,7 +917,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const order = featured ? 'g.featured asc' : { popular: 'g.plays desc, g.created_at desc', new: 'g.created_at desc', liked: 'likes desc, g.plays desc', short: 'g.minutes asc, g.plays desc', name: 'g.title collate nocase asc' }[url.searchParams.get('sort') ?? 'popular'] ?? 'g.plays desc';
     const limit = Math.min(100, Math.max(1, Number(url.searchParams.get('limit')) || 60));
     const rows = await db.all(`select ${GAME_COLUMNS} from game_games g join game_users u on u.id = g.owner_id where ${where.join(' and ')} order by ${order} limit ${limit}`, ...params);
-    return json({ games: rows.map((g) => publicGame(g)) });
+    return json({ games: rows.map((g) => publicGame(inLang(g, lang))) });
   }
   if ((m = match('GET', /^\/api\/games\/([a-z0-9-]+)$/))) {
     const g = await db.get(`select ${GAME_COLUMNS} from game_games g join game_users u on u.id = g.owner_id where g.id = ?`, m[1]);
@@ -910,7 +930,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     // The game's own page also gets what it tells players: the description, and the manual when the game keeps one here
     // (a game from before keeps its manual as a file of its build).
     const texts = textsOf(g);
-    return json({ game: publicGame(g, { ...mine, gate: gateOf(g.rating), about: hasTexts(texts.about) ? texts.about : null, manual: hasTexts(texts.manual) ? texts.manual : null }) });
+    return json({ game: publicGame(inLang(g, lang), { ...mine, gate: gateOf(g.rating), about: hasTexts(texts.about) ? texts.about : null, manual: hasTexts(texts.manual) ? texts.manual : null }) });
   }
   if ((m = match('GET', /^\/api\/games\/([a-z0-9-]+)\/rank$/))) {
     const board = str(url.searchParams.get('board'), 32) || 'main';
@@ -1051,7 +1071,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   if (is('GET', '/api/favorites')) {
     const u = signedIn();
     const rows = await db.all(`select ${GAME_COLUMNS} from game_favorites f join game_games g on g.id = f.game_id join game_users u on u.id = g.owner_id where f.user_id = ? and g.status = 'listed' order by f.at desc`, u.id);
-    return json({ games: rows.map((g) => publicGame(g)) });
+    return json({ games: rows.map((g) => publicGame(inLang(g, lang))) });
   }
 
   // What the player played: one line per game, the last one played first.
@@ -1060,7 +1080,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const rows = await db.all(`select ${GAME_COLUMNS}, h.last_at, h.times, (select max(score) from game_scores s where s.game_id = g.id and s.user_id = ?) as best
       from (select game_id, max(at) as last_at, count(*) as times from game_plays where user_id = ? group by game_id) h
       join game_games g on g.id = h.game_id join game_users u on u.id = g.owner_id where g.status = 'listed' order by h.last_at desc limit 200`, u.id, u.id);
-    return json({ games: rows.map((g) => publicGame(g, { lastPlayed: g.last_at, timesPlayed: g.times, best: g.best ?? null })) });
+    return json({ games: rows.map((g) => publicGame(inLang(g, lang), { lastPlayed: g.last_at, timesPlayed: g.times, best: g.best ?? null })) });
   }
   // Forgetting keeps the rows, because a game's play count stands on them; they only stop belonging to the player.
   if (is('DELETE', '/api/history')) {
@@ -1561,7 +1581,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const out = [];
     for (const g of rows) {
       const auto = await db.get(`select verdict, note from game_reviews where game_id = ? and by_kind = 'ai' order by id desc limit 1`, g.id);
-      out.push(publicGame(g, { email: g.owner_email, auto: auto ? { verdict: auto.verdict, note: auto.note } : null }));
+      out.push(publicGame(g, { texts: gameTexts(g), email: g.owner_email, auto: auto ? { verdict: auto.verdict, note: auto.note } : null }));
     }
     return json({ games: out });
   }
@@ -1577,6 +1597,20 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     await db.run(`insert into game_reviews(game_id, verdict, by_kind, by_id, note, at) values (?, ?, 'admin', ?, ?, ?)`, m[1], verdict, a.id, note || null, now);
     await record('review_' + verdict, m[1], note);
     return json({ ok: true });
+  }
+  // Staff write the title and the one-line text of a game in each language. The English ones are what every
+  // other language falls back to, so a title in English has to be there.
+  if ((m = match('POST', /^\/api\/admin\/games\/([a-z0-9-]+)\/texts$/))) {
+    admin();
+    const b = await body(req) as { title?: Record<string, unknown>; blurb?: Record<string, unknown> };
+    const line = (v: unknown, most: number) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, most) : '');
+    const title = { en: line(b.title?.en, 60), ja: line(b.title?.ja, 60), zh: line(b.title?.zh, 60) };
+    const blurb = { en: line(b.blurb?.en, 240), ja: line(b.blurb?.ja, 240), zh: line(b.blurb?.zh, 240) };
+    need(title.en, 400, 'no_title', 'A game needs its title in English.');
+    const pack = (t: { ja: string; zh: string }) => (t.ja || t.zh ? JSON.stringify({ ...(t.ja ? { ja: t.ja } : {}), ...(t.zh ? { zh: t.zh } : {}) }) : '');
+    need((await db.run(`update game_games set title = ?, blurb = ?, titles = ?, blurbs = ?, updated_at = ? where id = ?`, title.en, blurb.en, pack(title), pack(blurb), now, m[1])) === 1, 404, 'no_game', 'This game does not exist.');
+    await record('texts', m[1], title.en);
+    return json({ ok: true, texts: { title, blurb } });
   }
   // Staff may put any game into another genre and change its tags.
   if ((m = match('POST', /^\/api\/admin\/games\/([a-z0-9-]+)\/category$/))) {

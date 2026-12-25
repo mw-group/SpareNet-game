@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import type { T } from './i18n';
+import { useSettings } from './store/settings';
 
 export class ApiError extends Error {
   status: number;
@@ -16,8 +17,8 @@ export async function api<R = unknown>(path: string, body?: unknown, method?: 'G
     res = await fetch('/api' + path, {
       method: method ?? (body === undefined ? 'GET' : 'POST'),
       credentials: 'same-origin',
-      // A file goes as it is; everything else as JSON.
-      headers: body === undefined ? undefined : { 'content-type': body instanceof Blob ? 'application/octet-stream' : 'application/json' },
+      // The language of the site goes along, so that names of games come back in it. A file goes as it is; everything else as JSON.
+      headers: { 'x-lang': useSettings.getState().lang, ...(body === undefined ? {} : { 'content-type': body instanceof Blob ? 'application/octet-stream' : 'application/json' }) },
       body: body === undefined ? undefined : body instanceof Blob ? body : JSON.stringify(body),
     });
   } catch {
@@ -109,6 +110,8 @@ export function useApi<R>(path: string | null) {
   const [state, set] = useState<{ data?: R; error?: ApiError; loading: boolean }>({ loading: !!path });
   const [turn, setTurn] = useState(0);
   const reload = useCallback(() => setTurn((n) => n + 1), []);
+  // Answers carry names in the reader's language, so another language asks again.
+  const lang = useSettings((s) => s.lang);
   useEffect(() => {
     window.addEventListener(CHANGED, reload);
     return () => window.removeEventListener(CHANGED, reload);
@@ -123,6 +126,6 @@ export function useApi<R>(path: string | null) {
       (error: ApiError) => { if (alive) set({ error, loading: false }); },
     );
     return () => { alive = false; };
-  }, [path, turn]);
+  }, [path, turn, lang]);
   return { ...state, reload };
 }

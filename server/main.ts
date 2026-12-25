@@ -9,7 +9,7 @@ import { handle, type Deps } from './app.ts';
 import { supabaseAccounts } from './accounts.ts';
 import { ACCOUNTS } from './config.ts';
 import { openLocal } from './local.ts';
-import { seed } from './seed.ts';
+import { seed } from './first.ts';
 
 const args = process.argv.slice(2);
 const flag = (name: string) => args.includes(name);

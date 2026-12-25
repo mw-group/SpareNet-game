@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { handle, type Deps } from './app.ts';
 import { gate, rotate, sweep, type GateDeps } from './gate.ts';
 import { openLocal } from './local.ts';
-import { seed } from './seed.ts';
+import { seed } from './first.ts';
 
 const PLAY = 'https://play.test';
 
