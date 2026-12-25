@@ -1,0 +1,114 @@
+{
+ "title": "Even Keel",
+ "zh": "一船两家",
+ "game": "A quiet board game: two merchants load crates onto one river boat, and whatever leans too far slides off.",
+ "player": "Someone who likes to look twice before letting go, alone or with one other person on the same device.",
+ "mood": "A busy little river harbour in the morning, dry humour, wood and water, nobody gets hurt and nothing is lost for good.",
+ "music": [
+  {
+   "name": "day",
+   "seconds": 17.28,
+   "what": "On the start page and at most piers: a springy harbour tune at a walking pace with a lot of air, a little cheeky. Closes without a seam.",
+   "zh": "白天"
+  },
+  {
+   "name": "fog",
+   "seconds": 16.8,
+   "what": "At the foggy crossing: only a few far notes, damp and still. Closes without a seam.",
+   "zh": "雾渡"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "on every button and when a crate is picked up",
+   "what": "A short dry knock on a box.",
+   "zh": "按钮"
+  },
+  {
+   "name": "tick",
+   "seconds": 0.07,
+   "often": "the held crate moves over another column, very frequent",
+   "what": "A tiny wooden click.",
+   "zh": "换列"
+  },
+  {
+   "name": "put",
+   "seconds": 0.36,
+   "often": "a crate is put down, the most frequent sound; heavier ones are played lower",
+   "what": "A wooden box set down on planks.",
+   "zh": "放箱子"
+  },
+  {
+   "name": "creak",
+   "seconds": 0.8,
+   "often": "the ship leans further, louder close to the limit",
+   "what": "Old timber creaks, undecided.",
+   "zh": "船歪"
+  },
+  {
+   "name": "splash",
+   "seconds": 0.95,
+   "often": "a crate falls into the river",
+   "what": "A round, funny plop with a few drops after it.",
+   "zh": "落水"
+  },
+  {
+   "name": "oar",
+   "seconds": 1.1,
+   "often": "a little boat fetches the crate",
+   "what": "Two soft oar strokes.",
+   "zh": "小船"
+  },
+  {
+   "name": "wave",
+   "seconds": 2.4,
+   "often": "one of the three waves passes under the ship",
+   "what": "A swell comes, lifts and goes.",
+   "zh": "浪"
+  },
+  {
+   "name": "horn",
+   "seconds": 1.2,
+   "often": "the ship casts off",
+   "what": "A low, friendly boat horn, not loud.",
+   "zh": "开船"
+  },
+  {
+   "name": "soft",
+   "seconds": 0.4,
+   "often": "something is not possible",
+   "what": "Two low soft knocks.",
+   "zh": "不行"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.3,
+   "often": "a crate is paid at the end, up to sixteen times in a row",
+   "what": "One small coin on a wooden table.",
+   "zh": "数钱"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.6,
+   "often": "something is bought",
+   "what": "Coins put down and a drawer.",
+   "zh": "买"
+  },
+  {
+   "name": "won",
+   "seconds": 1.8,
+   "often": "a trip is won",
+   "what": "Four springy steps upwards.",
+   "zh": "赢"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.3,
+   "often": "a trip is lost",
+   "what": "Two soft steps down, friendly.",
+   "zh": "输"
+  }
+ ]
+}

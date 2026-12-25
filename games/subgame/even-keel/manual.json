@@ -1,0 +1,131 @@
+{
+ "en": {
+  "goal": "Two houses share one ship. In turns you put your eight crates on its nine columns. Far out pays most, and tips the ship most.",
+  "steps": [
+   "Each side has crates of weight 1, 1, 2, 2, 3, 3, 4 and 5. After the first crate everyone puts two in a row.",
+   "A crate earns weight × (1 + columns from the middle) + those columns.",
+   "Weight × columns, right against left, is the lean. Beyond 9 the outermost top crate of the low side slides off, whoever owns it, until the ship holds.",
+   "With all sixteen aboard three waves come; each adds the number on its flag, then the ship swings back. Only what is still aboard is paid."
+  ],
+  "controls": [
+   {
+    "input": "Drag a crate over a column, or tap crate and column",
+    "does": "The ship shows the lean; letting go puts it down"
+   },
+   {
+    "input": "Tap a flag",
+    "does": "See what this wave would do"
+   },
+   {
+    "input": "Up / Down, Left / Right, Space",
+    "does": "Choose a crate, choose a column, put"
+   },
+   {
+    "input": "F",
+    "does": "Look at the waves"
+   },
+   {
+    "input": "Gamepad",
+    "does": "LB / RB crate, stick column, A put, Y waves"
+   },
+   {
+    "input": "Esc or P",
+    "does": "Pause; the ship stays as it is"
+   }
+  ],
+  "tips": [
+   "Pale ring: next to slide. Bright ring: it will slide now.",
+   "Put your crate under one of theirs: the top one goes first.",
+   "A heavy crate needs a heavy one opposite. It may be theirs.",
+   "Losing pays four tenths. Coins buy four special crates; two can come along, three from the sixth pier on, all four at the last.",
+   "After a trip you can try the dearest loss in another column.",
+   "A brass nail is for a win with all sixteen crates still aboard."
+  ]
+ },
+ "ja": {
+  "goal": "二けんの荷主が、一そうの船に、かわるがわる八つずつ荷を積みます。外ほど高く売れて、外ほど船がかたむきます。",
+  "steps": [
+   "荷は1、1、2、2、3、3、4、5。はじめの一つのあとは、ふたつずつ続けて置きます。",
+   "かせぎは、重さ×(1＋まんなかからの列)＋列。",
+   "重さ×列の、右と左の差がかたむき。9をこえると、低いほうの、いちばん外の、いちばん上の荷がすべり落ちます。だれの荷でも、船が落ちつくまで。",
+   "十六箱そろうと、波が三つ。旗の数だけかたむきが増えて、またもどります。さいごに船にのこった荷だけが、お金になります。"
+  ],
+  "controls": [
+   {
+    "input": "荷を列の上へドラッグ、または荷と列をタップ",
+    "does": "船がかたむいて見せる。はなすと置く"
+   },
+   {
+    "input": "旗をタップ",
+    "does": "その波で、どうなるかを見る"
+   },
+   {
+    "input": "↑↓、←→、スペース",
+    "does": "荷をえらぶ、列をえらぶ、置く"
+   },
+   {
+    "input": "F",
+    "does": "波を見る"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "LB／RBで荷、スティックで列、Aで置く、Yで波"
+   },
+   {
+    "input": "Esc／P",
+    "does": "休む。船はそのまま"
+   }
+  ],
+  "tips": [
+   "うすい丸は、つぎに落ちる番。こい丸は、いま落ちる。",
+   "相手の荷の下に、じぶんの荷を。先に落ちるのは、上のほうです。",
+   "重い荷には、むかいにも重い荷。相手の荷でかまいません。",
+   "負けても、かせぎの四割。お金で、とくべつな箱が四つ買えます。持っていけるのは二つ、六つめの波止場から三つ、さいごは四つ。",
+   "終わったら、いちばん痛かった荷を、べつの列でためせます。",
+   "十六箱ぜんぶのこして勝つと、しんちゅうのびょう。"
+  ]
+ },
+ "zh": {
+  "goal": "两位货主雇了同一条船，轮流往九列甲板上放箱子，每家八个。越靠外越值钱，也越压船。",
+  "steps": [
+   "箱子重 1、1、2、2、3、3、4、5。第一箱之后，每人连着放两箱。",
+   "一箱的钱是 重量 ×（1 + 离正中几列）+ 列数。",
+   "重量 × 列数，左右相减就是歪多少。超过 9，低的那边最外一列最上面的箱子滑下水，不管是谁的，直到船稳住。",
+   "十六箱装完要过三道浪，旗子上写多少就多歪多少，过后船再回来。只有还在船上的才算钱。"
+  ],
+  "controls": [
+   {
+    "input": "把箱子拖到一列上方，或先点箱子再点列",
+    "does": "船先歪给你看，松手才放下"
+   },
+   {
+    "input": "点旗子",
+    "does": "看这道浪来了会怎样"
+   },
+   {
+    "input": "上下、左右、空格",
+    "does": "选箱子、选列、放下"
+   },
+   {
+    "input": "F",
+    "does": "看浪"
+   },
+   {
+    "input": "手柄",
+    "does": "肩键换箱子，摇杆选列，A 放，Y 看浪"
+   },
+   {
+    "input": "Esc 或 P",
+    "does": "暂停，船原样等着"
+   }
+  ],
+  "tips": [
+   "淡圈是排在下一个滑的，实圈是现在就会滑的。",
+   "把自己的箱子放在对手箱子下面，先滑的是上面那个。",
+   "重箱要对面也重才放得远，对面是谁的都行。",
+   "输了也有四成工钱。钱能买四种特别的箱子，一趟带两种，第六处起带三种，最后一处四种都能带。",
+   "跑完一趟，可以把最贵的那次落水换一列看看。",
+   "十六箱一个不掉还赢了，招牌旁多一枚铜钉。"
+  ]
+ }
+}
