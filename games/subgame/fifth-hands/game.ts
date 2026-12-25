@@ -15,7 +15,7 @@ const nameOf = (k: Thing, age: number): string => k === 'tree' ? 'tree-' + Math.
 interface Walker { k: Kind; pic: Actor; plate: Actor; hp: Actor; rope: Actor; x: number; y: number; road: number; pos: number; layer: number; /** The how manyth on its place. */ n: number }
 
 export class Valley extends Scene {
-  private f: Family; private plots: Heap[] = Array.from({ length: 12 }, () => new Heap()); private walkers = new Map<number, Walker>(); private heaps = new Heap(); private homes: Actor[] = []; private folk: Actor[] = []; private hud = new Heap(); private marks = new Heap(); private note = new Heap(); private bubble = new Heap(); private hint = new Heap();
+  private f: Family; private plots: Heap[] = Array.from({ length: 12 }, () => new Heap()); private walkers = new Map<number, Walker>(); /** Houses lost by each road in this winter. */ private slipped = [0, 0, 0]; private heaps = new Heap(); private homes: Actor[] = []; private folk: Actor[] = []; private hud = new Heap(); private marks = new Heap(); private note = new Heap(); private bubble = new Heap(); private hint = new Heap();
   private sel = -1; private did: ((a: Act | null) => void) | null = null; private pick: ((a: [number, number] | null) => void) | null = null; private drag: { i: number; x: number; y: number; ghost: Actor | null } | null = null; private ground: Actor;
   constructor(ctx: Ctx) {
     super(ctx, 'play'); this.f = this.kept.fam!; const f = this.f; this.ground = this.behind('valley-' + f.gen, 1660, 760); this.season();
@@ -194,7 +194,7 @@ export class Valley extends Scene {
       const w = this.walkers.get(e.id); if (!w) return; if (e.t === 'walk') { w.pos = e.to; const n = [...this.walkers.values()].filter((v) => v !== w && v.road === w.road && v.pos === e.to).length, [x, y] = this.foot({ road: w.road, pos: e.to }, n); await this.glide(w, x, y, w.k === 'ball' ? 0.24 : 0.36); return; }
       if (e.t === 'wait') { await this.wait(0.05); return; } if (e.t === 'sting') { this.rise(w.x, w.y + 54, '−' + Math.round(e.n * 10) / 10, C.gold); hear(this.ctx, 'bees', { volume: 0.35 }); await this.wait(0.12); return; }
       const x = w.x; if (e.t === 'knock') { await this.run(0.16, (k) => { if (w.pic.alive) w.pic.x = x - 34 * Math.sin(k * Math.PI); }); hear(this.ctx, 'knock', { volume: 0.45 }); const [tx, ty] = at(Math.floor(e.at / PLACES), e.at % PLACES); this.puff(tx + 30, ty + 26, 0.7); if (!e.pile) { const p = f.plots[e.at]!; this.plot(e.at, { ...p, hp: e.left }); if (!e.left) this.puff(tx, ty + 40, 1.8); } return; }
-      left = Math.max(0, left - e.n); await this.glide(w, x - 170, w.y, 0.35); hear(this.ctx, 'house', { volume: 0.5 }); const now = { ...b, houses: left }; this.town(now); for (let i = HOUSES - left - e.n; i < HOUSES - left; i++) if (i >= 0) this.puff(HOME[i][0], HOME[i][1] + 26, 1.4); this.walkers.delete(e.id); w.plate.kill(); w.hp.kill(); w.rope.kill(); void this.run(0.5, (k) => { w.pic.x = w.x - 300 * k; w.pic.alpha = 1 - k; }).then(() => w.pic.kill());
+      this.slipped[w.road] += e.n; left = Math.max(0, left - e.n); await this.glide(w, x - 170, w.y, 0.35); hear(this.ctx, 'house', { volume: 0.5 }); const now = { ...b, houses: left }; this.town(now); for (let i = HOUSES - left - e.n; i < HOUSES - left; i++) if (i >= 0) this.puff(HOME[i][0], HOME[i][1] + 26, 1.4); this.walkers.delete(e.id); w.plate.kill(); w.hp.kill(); w.rope.kill(); void this.run(0.5, (k) => { w.pic.x = w.x - 300 * k; w.pic.alpha = 1 - k; }).then(() => w.pic.kill());
     };
     for (const e of list) { const was = busy.get(e.id) ?? Promise.resolve(); busy.set(e.id, was.then(() => one(e))); await this.wait(quick); } await Promise.all(busy.values()); for (let i = 0; i < 12; i++) this.plot(i); this.town(b); await this.sync(b, 0.4);
   }
@@ -205,9 +205,14 @@ export class Valley extends Scene {
   private async after(): Promise<boolean> {
     const f = this.f, b = f.battle!, last = f.gen === GENERATIONS - 1 && f.season === 2, turn = f.gen * 3 + f.season, tab = b.slabs && f.tablets < 10 ? f.tablets : -1; this.town(b);
     if (last && !b.houses) { const again = await this.panel(this.word('noneStand'), this.word('tryNote'), 2, -1, [['tryAgain', 'again'], ['thatIsIt', 'enough']]); if (!again) { const n = f.again + 1, g = this.kept.autumn ?? f; this.kept.fam = copy(g); retry(this.kept.fam, n); this.save(); this.ctx.goto('valley'); return true; } }
-    else { hear(this.ctx, b.houses > 6 ? 'good' : 'soft', { volume: 0.5 }); await this.panel(b.houses === HOUSES ? this.word('allStand') : b.houses ? this.word('houses', b.houses) : this.word('noneStand'), this.line(AFTER[turn]) + (b.houses < HOUSES && !f.no && this.tell('rebuilt') ? '\n' + this.word('rebuilt') : ''), b.houses > 7 ? 1 : b.houses > 3 ? 0 : 2, tab, [['next', 'ok']]); }
+    else { hear(this.ctx, b.houses > 6 ? 'good' : 'soft', { volume: 0.5 }); await this.panel(b.houses === HOUSES ? this.word('allStand') : b.houses ? this.word('houses', b.houses) : this.word('noneStand'), this.line(AFTER[turn]) + this.why() + (b.houses < HOUSES && !f.no && this.tell('rebuilt') ? '\n' + this.word('rebuilt') : ''), b.houses > 7 ? 1 : b.houses > 3 ? 0 : 2, tab, [['next', 'ok']]); }
     settle(f); if (last) { close(this.kept, f, 'held'); this.save(); this.ctx.goto('end'); return true; } if (f.gen === GENERATIONS - 1 && f.season === 2) this.kept.autumn = copy(f); this.save(); if (f.season > 2) return false;
     if (!f.gen && f.season === 2 && !f.no) { for (let i = 0; i < 12; i++) this.plot(i); this.town({ ...b, houses: 10 }); await this.future(4.5); } this.ctx.goto('valley'); return true;
+  }
+  /** After the first losses: by which road they came, and what was missing there. */
+  private why(): string {
+    const f = this.f, most = Math.max(...this.slipped); if (f.gen > 1 || !most) return ''; const r = this.slipped.indexOf(most), there = f.plots.slice(r * PLACES, r * PLACES + PLACES).filter((p): p is Plot => !!p);
+    return '\n' + this.word('cameBy', this.word(ROAD[r])) + (this.lang === 'en' ? ' ' : '') + this.word(!there.length ? 'bareWay' : there.every((p) => p.k === 'tree' && p.age < 2) ? 'youngWay' : 'thinWay');
   }
   /** A sheet with a face, one or two sentences, perhaps a stone that was let go, and buttons; gives the number of the button. */
   private panel(head: string, text: string, mood: number, tab: number, rows: [Word, string][]): Promise<number> {
