@@ -8,37 +8,37 @@
     1024,
     1024
    ],
-   "prompt": "Cover picture. In the middle a reed cutter with a wide pointed reed hat, white checked jacket and blue trousers swings a long scythe; left and right tall malachite reeds with cream plumes, ultramarine water with fine waves below, a black crow in the gold leaf sky at the upper right. The top quarter stays plain gold for a title.",
+   "prompt": "Cover picture. In the middle a reed cutter with a wide pointed hat lacquered red, red jacket with a fine white check and blue trousers swings a long scythe; left and right tall malachite reeds with cream plumes, ultramarine water with fine waves below, a black crow in the gold leaf sky at the upper right. The top quarter stays plain gold for a title.",
    "transparent": false
   },
   {
    "name": "sky",
    "file": "assets/sky.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "An empty pond seen from above: gold leaf squares all round, a large rectangle of ultramarine water with even fine waves filling almost everything, gold clouds with scalloped edges cutting into its corners. No reeds. Fills the picture.",
+   "prompt": "An empty pond seen from above: gold leaf squares all round, a large rectangle of ultramarine water with even fine waves filling almost everything, gold clouds with scalloped edges cutting into its corners. No reeds. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "transparent": false
   },
   {
    "name": "village",
    "file": "assets/village.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "A wide landscape: gold leaf sky, a dark green mountain chain across the upper third, a lighter green hill below it, gold clouds lying over them, a plain gold middle, a band of ultramarine water along the lower sixth with a gold bank. No houses. Fills the picture.",
+   "prompt": "A wide landscape: gold leaf sky, a dark green mountain chain across the upper third, a lighter green hill below it, gold clouds lying over them, a plain gold middle, a band of ultramarine water along the lower sixth with a gold bank. No houses. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "transparent": false
   },
   {
    "name": "inside",
    "file": "assets/inside.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "The inside of a farmhouse at night: dark plank walls, a very wide window with three black posts looking onto a deep blue night with a dark green hill and water, green thatch tips hanging down along the top edge, a golden straw mat floor along the lower fifth, a small black fire bowl with a red flame right of the middle. Nobody. Fills the picture.",
+   "prompt": "The inside of a farmhouse at night: dark plank walls, a very wide window with three black posts looking onto a deep blue night with a dark green hill and water, green thatch tips hanging down along the top edge, a golden straw mat floor along the lower fifth, a small black fire bowl with a red flame right of the middle. Nobody. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "transparent": false
   },
   {
@@ -133,10 +133,10 @@
    "name": "spot",
    "file": "assets/spot.png",
    "size": [
-    64,
-    40
+    116,
+    64
    ],
-   "prompt": "A flat half transparent white oval. Only this one thing, cut out, transparent background, nothing else.",
+   "prompt": "A flat oval ring, vermilion with a white edge on both sides, empty inside. Only this one thing, cut out, transparent background, nothing else.",
    "transparent": true
   },
   {
@@ -228,7 +228,7 @@
     130,
     116
    ],
-   "prompt": "A small reed cutter with a wide pointed reed hat, white jacket with a fine red check, black sash, blue trousers, seen from the front, right foot lifted, holding an upright long scythe at the right side, its blade pointing left above the hat. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
+   "prompt": "A small reed cutter with a wide pointed hat lacquered red, red jacket with a fine white check, white sleeves, black sash, blue trousers, seen from the front, right foot lifted, holding an upright long scythe at the right side, its blade pointing left above the hat. A thin rim of white paper runs round the whole figure as if it had been pasted on. Only this one thing, cut out, transparent background, nothing else.",
    "transparent": true
   },
   {

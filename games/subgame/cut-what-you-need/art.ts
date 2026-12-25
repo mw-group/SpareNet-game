@@ -6,7 +6,7 @@ import type { Kind, Tool } from './rules';
 export const C = { gold: '#d8ae4f', leaf: '#e6c36c', deepgold: '#a97a26', blue: '#1f3f86', night: '#15265a', wave: '#4f78bd', green: '#2f7a57', dark: '#1c5140', pale: '#7fb08a', white: '#f7f0df', ink: '#1d1a1c', red: '#b8382c', brown: '#7b5236', skin: '#f2d9b8', grey: '#8d8a86', plume: '#f0dfae' };
 /** Files that take the place of a painted picture: name → path under assets/. */
 export const IMAGES: Record<string, string> = {};
-export interface Art { w: number; h: number; k?: number; draw: (s: Pic) => void }
+export interface Art { w: number; h: number; k?: number; draw: (s: Pic) => void; /** How much the picture is carried on beyond its size: at each side, above, below. */ grow?: [number, number, number] }
 export const STYLE = {
   ink: C.ink, dim: '#141126b8', ring: C.red, digits: false, least: 25, broad: 1.2,
   buttons: {
@@ -31,7 +31,7 @@ const water: Fill = (x, y) => { const a = rgb(C.blue), b = rgb(C.wave), row = Ma
 export const CW = 76, CH = 50, LEFT = -570, TOP = 208;
 export const at = (x: number, y: number): P2 => [LEFT + x * CW, TOP - y * CH];
 const cloudy = (s: Pic, x: number, y: number, w: number): void => { s.fill(join([oval(x, y, w, 20), oval(x - w * 0.35, y - 12, w * 0.45, 15), oval(x + w * 0.3, y + 11, w * 0.5, 13)], 8), leaf(86, 1.02)); };
-put('sky', 1280, 720, (s) => { s.fill(box(0, 0, 1282, 722), leaf()); s.fill(box(0, 67, 1168, 580, 26), C.deepgold); s.fill(box(0, 67, 1160, 572, 23), water); cloudy(s, -540, -222, 190); cloudy(s, 560, 356, 220); cloudy(s, -600, 352, 130); cloudy(s, 560, -226, 130); }, 1.25);
+put('sky', 1720, 960, (s) => { s.fill(box(0, 0, 1724, 964), leaf()); s.fill(box(0, 67, 1168, 580, 26), C.deepgold); s.fill(box(0, 67, 1160, 572, 23), water); cloudy(s, -540, -222, 190); cloudy(s, 560, 356, 220); cloudy(s, -600, 352, 130); cloudy(s, 560, -226, 130); }, 1.25);
 /** One clump: a fan of long flat blades and two or three plumes, always the same few, like a stencil. */
 [0, 1, 2, 3].forEach((n) => put('reed-' + n, 96, 150, (s) => {
   const base = 70, B = 6; for (let i = 0; i < B; i++) { const a = (i - (B - 1) / 2) * 0.17 + (hh(n, i) - 0.5) * 0.12, l = 96 + hh(n, i + 9) * 28, bend = (i - 2.5) * 4 + (hh(n, i + 20) - 0.5) * 12, x0 = (i - 2.5) * 7, x1 = x0 + Math.sin(a) * l * 0.55, y1 = base - l * 0.6, x2 = x0 + Math.sin(a) * l + bend, y2 = base - l; const p = curve([[x0, base], [x1, y1], [x2, y2]], 5, false), W = 4.6, L: P2[] = [], R: P2[] = []; p.forEach(([x, y], k) => { const t = k / (p.length - 1), w = W * Math.sin(Math.min(1, t * 1.15 + 0.22) * Math.PI) * (1 - t * 0.2) + 0.25; L.push([x - w, y]); R.unshift([x + w, y]); }); const c = [C.green, C.dark, C.green, C.pale, C.dark, C.green][(i + n) % 6]; s.fill(poly([...L, ...R]), c); ln(s, p, 0.45, mix(c, i % 2 ? C.leaf : C.ink, 0.45)); }
@@ -40,7 +40,7 @@ put('sky', 1280, 720, (s) => { s.fill(box(0, 0, 1282, 722), leaf()); s.fill(box(
 [0, 1].forEach((n) => put('stub-' + n, 80, 46, (s) => { s.fill(oval(0, 8, 34, 12), C.wave, 0.35); for (let i = 0; i < 7; i++) { const x = -21 + i * 7 + hh(n, i) * 4, h = 9 + hh(n, i + 5) * 9, y = 10 + (i % 3) * 3; s.fill(line([[x, y], [x + 1, y - h]], 1.9), i % 2 ? C.pale : C.green); s.fill(oval(x + 1, y - h, 2.2, 1.2), C.plume); } }));
 put('lying', 110, 40, (s) => { for (let i = 0; i < 6; i++) ln(s, [[-46, -10 + i * 4], [40 + (i % 3) * 5, -8 + i * 3]], 1.9, [C.green, C.pale, C.dark][i % 3]); for (let i = 0; i < 3; i++) s.fill(oval(44, -6 + i * 6, 8, 2.6), C.plume); });
 put('mark', 80, 52, (s) => { s.fill(ringed(oval(0, 0, 34, 20), 2.4), C.red); s.fill(oval(0, 0, 34, 20), C.red, 0.22); });
-put('spot', 64, 40, (s) => { s.fill(oval(0, 0, 25, 14), C.white, 0.42); });
+put('spot', 116, 64, (s) => { s.fill(ringed(oval(0, 0, 50, 24), 5), C.white); s.fill(ringed(oval(0, 0, 50, 24), 2.4), C.red); });
 /** How far the round cut goes. */
 put('round', 440, 296, (s) => { s.fill(oval(0, 0, 209, 137), C.white, 0.1); for (let i = 0; i < 44; i++) { const a = (i / 44) * 6.283, b = a + 0.085; ln(s, [[Math.cos(a) * 209, Math.sin(a) * 137], [Math.cos(b) * 209, Math.sin(b) * 137]], 1.8, C.white); } });
 /** Over tips that shake because something walks below. */
@@ -58,10 +58,10 @@ type Way = 'f' | 'b' | 's';
 function cutter(s: Pic, w: Way, step: number, blow = false): void {
   const y0 = 44, leg = (x: number, d: number, y = 0): void => { s.fill(line([[x, y0 - 22], [x + d, y0 - 3 - y]], 5), C.ink); s.fill(line([[x, y0 - 22], [x + d, y0 - 4 - y]], 3.8), C.blue); }; if (w === 's') { leg(-3, step * 9); leg(3, -step * 9); } else { leg(-6, 0, step > 0 ? 6 : 0); leg(6, 0, step < 0 ? 6 : 0); }
   const scythe = (): void => { const a: P2[] = blow ? [[-14, 6], [40, -4]] : w === 's' ? [[-20, 26], [18, -36]] : [[24, 30], [20, -40]]; ln(s, a, 2.6, C.ink); ln(s, a, 1.6, C.brown); const [x, y] = a[1], q: P2[] = blow ? [[x, y - 2], [x + 12, y - 18], [x + 8, y - 40], [x + 2, y - 48], [x + 2, y - 30], [x - 4, y - 10]] : [[x + 2, y], [x - 14, y - 12], [x - 38, y - 10], [x - 46, y - 3], [x - 30, y - 3], [x - 8, y + 3]]; o(s, poly(q, 0.6), '#dfe3e2', 1.2); }; if (w === 'b') scythe();
-  const coat: P2[] = w === 's' ? [[-11, 24], [-9, -8], [8, -9], [12, 24]] : [[-15, 24], [-10, -9], [10, -9], [15, 24]]; o(s, poly(coat, 2), (x, y) => { const c = rgb(C.white), d = rgb(C.red), m = Math.abs((((x + y) % 9) + 9) % 9) < 1.2 || Math.abs((((x - y) % 9) + 9) % 9) < 1.2 ? 0.45 : 0; return [c[0] + (d[0] - c[0]) * m, c[1] + (d[1] - c[1]) * m, c[2] + (d[2] - c[2]) * m]; }, 1.4); o(s, box(0, 9, w === 's' ? 21 : 26, 6, 2), C.ink, 0);
+  const coat: P2[] = w === 's' ? [[-11, 24], [-9, -8], [8, -9], [12, 24]] : [[-15, 24], [-10, -9], [10, -9], [15, 24]]; o(s, poly(coat, 2), (x, y) => { const c = rgb(C.red), d = rgb(C.white), m = Math.abs((((x + y) % 9) + 9) % 9) < 1.2 || Math.abs((((x - y) % 9) + 9) % 9) < 1.2 ? 0.45 : 0; return [c[0] + (d[0] - c[0]) * m, c[1] + (d[1] - c[1]) * m, c[2] + (d[2] - c[2]) * m]; }, 1.4); o(s, box(0, 9, w === 's' ? 21 : 26, 6, 2), C.ink, 0);
   const hand = (x: number, y: number, x2: number, y2: number): void => { ln(s, [[x, y], [x2, y2]], 5.2, C.ink); ln(s, [[x, y], [x2, y2]], 4, C.white); o(s, circle(x2, y2, 3.4), C.skin, 1); }; if (w === 's') { scythe(); hand(0, -3, blow ? 18 : 6, blow ? 1 : -10); } else { if (w === 'f') scythe(); hand(-10, -3, blow ? 2 : -15, blow ? 4 : 10); hand(10, -3, blow ? 16 : 21, blow ? 0 : 2); }
-  // Head under a wide reed hat
-  o(s, circle(w === 's' ? 2 : 0, -19, 11.5), w === 'b' ? C.ink : C.skin, 1.3); if (w !== 'b') { for (const x of w === 's' ? [7.5] : [-4.5, 4.5]) s.fill(circle(x, -16, 1.6), C.ink); s.fill(line(w === 's' ? [[6.5, -11.5], [10, -11.5]] : [[-2, -11.5], [2, -11.5]], 0.8), C.red); } o(s, poly([[-24, -24], [-3, -42], [3, -42], [24, -24], [14, -20.5], [-14, -20.5]], 1.4), (x, y) => { const c = rgb(C.leaf), m = Math.abs((x * (30 / (y + 53)) + 300) % 6 - 3) < 0.5; return m ? [c[0] * 0.78, c[1] * 0.76, c[2] * 0.7] : c; }, 1.4);
+  // Head under a wide hat, lacquered red: nothing else in the reeds has this colour
+  o(s, circle(w === 's' ? 2 : 0, -19, 11.5), w === 'b' ? C.ink : C.skin, 1.3); if (w !== 'b') { for (const x of w === 's' ? [7.5] : [-4.5, 4.5]) s.fill(circle(x, -16, 1.6), C.ink); s.fill(line(w === 's' ? [[6.5, -11.5], [10, -11.5]] : [[-2, -11.5], [2, -11.5]], 0.8), C.red); } o(s, poly([[-24, -24], [-3, -42], [3, -42], [24, -24], [14, -20.5], [-14, -20.5]], 1.4), (x, y) => { const c = rgb('#d8432f'), m = Math.abs((x * (30 / (y + 53)) + 300) % 6 - 3) < 0.5; return m ? [c[0] * 0.78, c[1] * 0.76, c[2] * 0.7] : c; }, 1.4);
 }
 for (const w of ['f', 'b', 's'] as Way[]) { put(`me-${w}-0`, 130, 116, (s) => { cutter(s, w, 0.9); rim(s); }, 1.8); put(`me-${w}-1`, 130, 116, (s) => { cutter(s, w, -0.6); rim(s); }, 1.8); put(`me-${w}-x`, 130, 116, (s) => { cutter(s, w, 0.6, true); rim(s); }, 1.8); }
 put('me-down', 130, 80, (s) => { o(s, poly(curve([[-46, 14], [-30, -8], [8, -10], [30, 0], [30, 16], [-10, 22]], 5), 0), C.white, 1.4); o(s, circle(34, 8, 11), C.skin, 1.3); o(s, poly([[22, -12], [54, -2], [44, 12], [26, 0]], 2), C.leaf, 1.4); });
@@ -101,3 +101,5 @@ export function plate(kind: string, w: number, h: number): Art {
   // Buttons are little screens of two leaves: a fold in the middle and brass at the corners.
   return { w: w + 18, h: h + 18, k: big ? 1.3 : w > 700 ? 1.5 : 2, draw: (s) => { s.shadow(box(0, 0, w, h, r), 1, 4, 5, 0.32, C.ink); s.fill(box(0, 0, w, h, r), edge); s.fill(box(0, 0, w - 4, h - 4, Math.max(1, r - 2)), face); if (kind === 'sheet') { s.fill(ringed(box(0, 0, w - 16, h - 16, 2), 5), leaf(64)); s.fill(ringed(box(0, 0, w - 28, h - 28, 2), 0.7), C.ink); } if (kind === 'main' || kind === 'quiet') { s.fill(box(w / 4, 0, w / 2 - 4, h - 4, 1), C.ink, 0.07); for (const [x, y] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) s.fill(poly([[x * (w / 2 - 2), y * (h / 2 - 2)], [x * (w / 2 - 15), y * (h / 2 - 2)], [x * (w / 2 - 2), y * (h / 2 - 15)]]), C.leaf); } if (kind === 'on') s.fill(ringed(box(0, 0, w - 8, h - 8, 2), 1), C.red); } };
 }
+// A screen wider or taller than the design sees more: the edge of these goes on as its own mirror image
+for (const n of ['village', 'inside']) ART[n].grow = [220, 120, 120];

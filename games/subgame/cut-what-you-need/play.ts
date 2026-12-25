@@ -12,6 +12,8 @@ export const rect = (s: Stage, x: number, y: number, w: number, h: number, color
 export type Made = (Actor | Btn)[];
 export const wipe = (l: Made): void => { for (const a of l) if ('remove' in a) a.remove(); else if (a.alive) a.kill(); l.length = 0; };
 /** Paints pictures for later, one per moment, while the scene already stands. */
+/** You are drawn a little larger than the badgers' world: on a phone you must find yourself at once. */
+const BIG = 1.3;
 export function ahead(s: Stage, names: string[]): void { const l = [...names]; let t = 0.4; s.each((dt) => { t -= dt; if (t > 0 || !l.length) return; t = 0.04; look(s.ctx, l.shift()!); }); }
 /** The picture of a field from above; every pattern is its own picture. */
 export function mapPic(s: Stage, stand: string, x: number, y: number, w: number, layer: number): Actor { const n = 'map-' + stand; ART[n] ??= mapArt(stand); return s.pic(n, x, y, layer, { w }); }
@@ -29,7 +31,7 @@ export function field(s: Stage): void {
   const fallen = (i: number): void => { const r = reeds[i]; if (!r) return; reeds[i] = null; stub(i); const x = r.x, y = r.y, w = i % 2 ? 1 : -1; r.alpha = 1; void s.run(0.35, (k) => { if (!r.alive) return; r.angle = w * 84 * k; r.y = y - FOOT * k; r.x = x - w * FOOT * k; r.alpha = 1 - k * k; }).then(() => { if (r.alive) r.kill(); }); if (i % 3 === 0) { const [a, b] = at((i % W) + 0.5, Math.floor(i / W) + 0.75); s.pic('lying', a, b, 2, { w: 84, angle: ((i * 37) % 40) - 20 }); } };
 
   // You
-  const spot = s.pic('spot', 0, 0, 3, { w: 74 }), me = s.pic('me-f-0', 0, 0, 5), sweep = s.pic('sweep', 0, 0, 27, { w: 190 }), round = s.pic('round', 0, 0, 3), arc = s.pic('arc', 0, 0, 28), lane = rect(s, 0, 0, 100, 44, C.red, 3, 10); sweep.alpha = arc.alpha = lane.alpha = round.alpha = 0; let blow = 0, stride = 0;
+  const spot = s.pic('spot', 0, 0, 26), me = s.pic('me-f-0', 0, 0, 5), sweep = s.pic('sweep', 0, 0, 27, { w: 190 }), round = s.pic('round', 0, 0, 3), arc = s.pic('arc', 0, 0, 28), lane = rect(s, 0, 0, 100, 44, C.red, 3, 10); sweep.alpha = arc.alpha = lane.alpha = round.alpha = 0; let blow = 0, stride = 0;
 
   // The band above
   s.face('band', 0, 322, 1268, 72, 50); s.button({ x: -596, y: 322, w: 62, h: 58, icon: 'i-back', kind: 'round', id: 'back', layer: 51, go: () => pause() }); s.scope.back = () => pause();
@@ -102,7 +104,7 @@ export function field(s: Stage): void {
     // Light through the day
     const all = plot.waves.length, p = d.mode === 'dusk' ? 1 : (d.wave + (d.mode === 'wave' ? 0.6 : 0)) / all; dawn.alpha = Math.max(0, 0.26 - p * 0.7); dusk.alpha = Math.max(0, (p - 0.55) * 0.55);
     // You
-    const [x, y] = at(d.x, d.y); spot.x = x; spot.y = y; blow = Math.max(0, blow - dt); if (d.moving) stride += dt; const side = Math.abs(d.fx) > 0.45 || (blow > 0 && Math.abs(d.fx) > 0.3), way = side ? 's' : d.fy < 0 && (d.moving || blow > 0) ? 'b' : 'f', pose = blow > 0 ? 'x' : d.moving ? Math.floor(stride * (d.roll > 0 ? 14 : 6)) % 2 : 0; if (!over || d.mode !== 'down') { me.setImage(look(ctx, `me-${way}-${pose}`)); me.x = x; me.y = y + 44 + (d.moving ? Math.abs(Math.sin(stride * 9)) * 3 : 0); me.scaleX = side && d.fx < 0 ? -1 : 1; me.layer = order(d.y); me.angle = d.roll > 0 ? -me.scaleX * 18 : 0; me.alpha = d.safe > 0 && d.safe < 1.05 ? 0.55 + 0.25 * Math.cos(s.now * 9) : 1; }
+    const [x, y] = at(d.x, d.y); spot.x = x; spot.y = y; blow = Math.max(0, blow - dt); if (d.moving) stride += dt; const side = Math.abs(d.fx) > 0.45 || (blow > 0 && Math.abs(d.fx) > 0.3), way = side ? 's' : d.fy < 0 && (d.moving || blow > 0) ? 'b' : 'f', pose = blow > 0 ? 'x' : d.moving ? Math.floor(stride * (d.roll > 0 ? 14 : 6)) % 2 : 0; if (!over || d.mode !== 'down') { me.setImage(look(ctx, `me-${way}-${pose}`)); me.x = x; me.y = y + 44 * BIG + (d.moving ? Math.abs(Math.sin(stride * 9)) * 3 : 0); me.scaleX = side && d.fx < 0 ? -BIG : BIG; me.scaleY = BIG; me.layer = order(d.y); me.angle = d.roll > 0 ? -Math.sign(me.scaleX) * 18 : 0; me.alpha = d.safe > 0 && d.safe < 1.05 ? 0.88 + 0.12 * Math.cos(s.now * 9) : 1; }
     if (blow > 0) { const a = Math.atan2(-d.fy * CH, d.fx * CW), k = 1 - blow / 0.24; sweep.x = x; sweep.y = y + 26; sweep.angle = (a * 180) / Math.PI + 50 - k * 100; sweep.alpha = Math.sin(k * Math.PI); } else sweep.alpha = 0; round.x = x; round.y = y; round.alpha += ((h.cut && !d.moving ? 0.9 : 0) - round.alpha) * Math.min(1, dt * 10);
     for (const f of [...d.foes]) if (f.st !== 'gone' || looks.has(f.id)) creature(f); if (d.mode === 'calm') for (const [id, q] of looks) if (!d.foes.some((f) => f.id === id && f.st !== 'gone')) { for (const a of [q.a, q.shade, q.mark, q.rust, q.bar, q.fill]) if (a.alive) a.kill(); looks.delete(id); }
     const boar = d.foes.find((f) => f.k === 'boar' && (f.st === 'wind' || f.st === 'dash')); if (boar) { const [a, b] = at(boar.x, boar.y), u = boar.tx * CW * 5.1, v = -boar.ty * CH * 5.1, l = Math.hypot(u, v); lane.x = a + u / 2; lane.y = b + v / 2; lane.scaleX = l / 100; lane.angle = (Math.atan2(v, u) * 180) / Math.PI; lane.alpha = boar.st === 'wind' ? 0.42 : 0.2; lane.layer = 27; } else lane.alpha = 0;
