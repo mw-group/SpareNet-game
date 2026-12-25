@@ -1,0 +1,118 @@
+{
+ "title": "Seven Days, One Suitcase",
+ "zh": "一只箱子七天",
+ "game": "Pack few clothes for a journey of seven days, dress every morning for weather and plan, wash two pieces each evening, collect stamps on photographs.",
+ "player": "Someone who likes to plan calmly and enjoys a journey without hurry.",
+ "mood": "Leaving early with light luggage: fresh air, unknown streets, cloth, paper and leather close to the ear. Evenings are quiet and a little lonely, but in a good way.",
+ "music": [
+  {
+   "name": "quiet",
+   "seconds": 80,
+   "what": "Packing at home, looking at old postcards: calm, expectant. Can be heard for a long time while thinking.",
+   "zh": "装箱和地图"
+  },
+  {
+   "name": "walk",
+   "seconds": 80,
+   "what": "A dry morning in a foreign town: light, curious, setting off.",
+   "zh": "晴天的早上"
+  },
+  {
+   "name": "rainy",
+   "seconds": 70,
+   "what": "A rainy morning seen from under a roof: cosy, soft, not sad.",
+   "zh": "雨天的早上"
+  }
+ ],
+ "loops": [],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "often",
+   "what": "A finger on thick card.",
+   "count": 2,
+   "zh": "点"
+  },
+  {
+   "name": "cloth",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "A garment is put on, soft cloth close by.",
+   "count": 5,
+   "zh": "穿上"
+  },
+  {
+   "name": "off",
+   "seconds": 0.25,
+   "often": "very often",
+   "what": "A garment is taken off and laid down.",
+   "count": 3,
+   "zh": "脱下"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "now and then",
+   "what": "A short dull no, not unkind.",
+   "count": 2,
+   "zh": "不行"
+  },
+  {
+   "name": "lid",
+   "seconds": 0.8,
+   "often": "once a trip",
+   "what": "A leather case closes and two clasps snap.",
+   "count": 2,
+   "zh": "合上箱子"
+  },
+  {
+   "name": "door",
+   "seconds": 0.8,
+   "often": "once a day",
+   "what": "A wooden door opens to the street.",
+   "count": 2,
+   "zh": "出门"
+  },
+  {
+   "name": "paper",
+   "seconds": 0.35,
+   "often": "now and then",
+   "what": "An envelope is opened.",
+   "count": 2,
+   "zh": "拆信"
+  },
+  {
+   "name": "stamp",
+   "seconds": 0.2,
+   "often": "very often",
+   "what": "A rubber stamp on card, firm.",
+   "count": 4,
+   "zh": "盖邮戳"
+  },
+  {
+   "name": "click",
+   "seconds": 0.25,
+   "often": "once a day",
+   "what": "An old camera takes a picture.",
+   "count": 2,
+   "zh": "拍照"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.3,
+   "often": "seldom",
+   "what": "A coin falls onto coins.",
+   "count": 2,
+   "zh": "钱币"
+  },
+  {
+   "name": "water",
+   "seconds": 0.6,
+   "often": "now and then",
+   "what": "Cloth is dipped into a tub and wrung out.",
+   "count": 3,
+   "zh": "洗衣服"
+  }
+ ]
+}

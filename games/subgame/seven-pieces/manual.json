@@ -1,0 +1,140 @@
+{
+  "en": {
+    "goal": "One small suitcase, seven days, and a forecast that is only sure about the first four. Dress every morning for the weather and the plan, wash two things a night, and collect up to 28 stamps.",
+    "steps": [
+      "Pack: tap or drag clothes into the case. Your biggest coat travels on you and takes no room.",
+      "Every morning choose shoes, something below and something above. Layers add up.",
+      "Four stamps a day: warm enough, dry, right for the plan, and not the same look as before.",
+      "In the evening hang up two things. They are dry the day after next; if it rains, one day later.",
+      "From day five each morning shows which of its two forecasts was true. Sometimes an invitation comes too."
+    ],
+    "controls": [
+      {
+        "input": "Tap or drag a piece",
+        "does": "Put it on or take it off"
+      },
+      {
+        "input": "Tap the traveller",
+        "does": "Take that piece off"
+      },
+      {
+        "input": "Arrow keys, Space",
+        "does": "Choose, put on"
+      },
+      {
+        "input": "Enter",
+        "does": "Step outside"
+      },
+      {
+        "input": "Z",
+        "does": "Take the last thing off"
+      },
+      {
+        "input": "Escape",
+        "does": "Menu"
+      },
+      {
+        "input": "Gamepad: stick, A, Start",
+        "does": "Choose, put on, menu"
+      }
+    ],
+    "tips": [
+      "One scarf turns the same shirt and trousers into a new look.",
+      "A raincoat keeps you dry, leather shoes in rain do not.",
+      "Landlord Barso lends his coat for one day in each trip.",
+      "Wash early. On day six it is too late."
+    ]
+  },
+  "ja": {
+    "goal": "小さなかばんがひとつ、旅は七日間。当たる予報は四日目までです。毎朝、天気と予定に合わせて着て、夜は二枚だけ洗い、スタンプを28こまで集めます。",
+    "steps": [
+      "荷づくり：服にふれるか、引っぱってかばんへ。いちばん大きい上着は着ていくので、場所をとりません。",
+      "毎朝、くつと、下と、上をえらびます。重ねると、その分あたたかくなります。",
+      "スタンプは一日四つ。ちょうどいい暖かさ、ぬれない、予定に合う、前と同じ組み合わせでない。",
+      "夜は二枚まで干せます。あさってにはかわきます。雨ならもう一日。",
+      "五日目からは、朝になると二つの予報のどちらが当たったか分かります。急なお誘いが来ることも。"
+    ],
+    "controls": [
+      {
+        "input": "服にふれる、引っぱる",
+        "does": "着る、ぬぐ"
+      },
+      {
+        "input": "旅人の服にふれる",
+        "does": "それをぬぐ"
+      },
+      {
+        "input": "矢印キーとスペース",
+        "does": "えらぶ、着る"
+      },
+      {
+        "input": "Enter",
+        "does": "出かける"
+      },
+      {
+        "input": "Z",
+        "does": "最後の一枚をぬぐ"
+      },
+      {
+        "input": "Escape",
+        "does": "メニュー"
+      },
+      {
+        "input": "ゲームパッド：スティック、A、Start",
+        "does": "えらぶ、着る、メニュー"
+      }
+    ],
+    "tips": [
+      "スカーフ一枚で、同じシャツとズボンが新しい組み合わせになります。",
+      "雨着はぬれませんが、革ぐつは雨に弱いです。",
+      "宿のバルソさんは、旅ごとに一日だけ上着を貸してくれます。",
+      "洗たくは早めに。六日目では間に合いません。"
+    ]
+  },
+  "zh": {
+    "goal": "一只小箱子，出门七天，天气预报只管得准前四天。每天早上看天气和安排穿衣，晚上最多洗两件，一趟最多收 28 枚邮戳。",
+    "steps": [
+      "装箱：点一件衣服，或把它拖进箱子。最大的那件外套穿在身上走，不占地方。",
+      "每天早上要穿鞋、下装和上装，叠着穿会更暖。",
+      "一天四枚戳：冷暖刚好、没淋湿、合当天的安排、和前几天不重样。",
+      "晚上最多晾两件，后天才干；明天下雨就再晚一天。",
+      "从第五天起，早上才知道两种预报哪个是真的，有时还会收到临时邀请。"
+    ],
+    "controls": [
+      {
+        "input": "点或拖一件衣服",
+        "does": "穿上、脱下"
+      },
+      {
+        "input": "点旅人身上的衣服",
+        "does": "脱下那一件"
+      },
+      {
+        "input": "方向键和空格",
+        "does": "选，穿上"
+      },
+      {
+        "input": "Enter",
+        "does": "出门"
+      },
+      {
+        "input": "Z",
+        "does": "脱下最后一件"
+      },
+      {
+        "input": "Escape",
+        "does": "菜单"
+      },
+      {
+        "input": "手柄：摇杆、A、Start",
+        "does": "选、穿上、菜单"
+      }
+    ],
+    "tips": [
+      "一条丝巾，就能让同样的衬衫长裤算作新的一套。",
+      "雨衣不怕淋，皮鞋怕雨。",
+      "房东巴索的外套，每趟可以借一天。",
+      "早点洗。到第六天再洗就来不及了。"
+    ]
+  }
+}

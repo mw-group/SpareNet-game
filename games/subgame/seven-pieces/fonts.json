@@ -1,0 +1,22 @@
+{
+  "sign-ja": {
+    "from": "notosansjp",
+    "to": "sign-ja.ttf",
+    "weight": 900
+  },
+  "sign-zh": {
+    "from": "notosanssc",
+    "to": "sign-zh.ttf",
+    "weight": 900
+  },
+  "body-ja": {
+    "from": "notosansjp",
+    "to": "body-ja.ttf",
+    "weight": 600
+  },
+  "body-zh": {
+    "from": "notosanssc",
+    "to": "body-zh.ttf",
+    "weight": 600
+  }
+}
