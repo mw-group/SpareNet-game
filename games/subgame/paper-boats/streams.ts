@@ -1,20 +1,10 @@
-// The eight streams. Each is a row of pieces of 40 metres; build() puts the things of every piece in place.
-//
-//   first letter    =  straight      <  bends to the left      >  bends to the right     (twice: a sharp bend)
-//   what is there   -  nothing       r  stones                 l  lily pads              d  a duck
-//                   w  white water   o  a sunny spot           f  a small fall           n  narrow, one stone
+// What becomes of a stream: build() puts the things of every piece of its row in place. The eight streams themselves, and what
+// the letters mean, are in content/streams.ts, kept by the platform.
 import type { Bar, Mark, Nature, Stream } from './rules';
 
-export const STREAMS: { row: string; skill: number }[] = [
-  { row: '=- =o >r =- <w =o >- =r <l =o >> =w =- <r =o =-', skill: 0 },
-  { row: '=- <r >l =w =o <<- =r >w =d =o <- >r =w =o =l =-', skill: 0.1 },
-  { row: '=- =f >r <l =o =f >>w =r <o =f =l >r =w =o =f =-', skill: 0.2 },
-  { row: '=- >d <d =w =n >o =r <<l =w =o =n >r <d =w =o =r =-', skill: 0.3 },
-  { row: '=- <w >w =o =r =f <<r >>l =w =o =n =f <d >r =w =o =-', skill: 0.4 },
-  { row: '=- >>r <<r =w =o =l =f >n <w =d =o =r >>l =f =w <o =r =-', skill: 0.5 },
-  { row: '=- =n <r >r =w =f =o <<d =l >>w =r =o =f =n <w >l =o =r =-', skill: 0.65 },
-  { row: '=- <<w >>w =f =r =o =n <d >>r <<l =f =w =o =r =d >w =f =n =o =r =-', skill: 0.85 },
-];
+export interface Row { row: string; skill: number }
+/** The stream behind the title, where four race by themselves. */
+export const SHOW: Row = { row: '=- =o >w =l <o =r =w >- =o <<w =d =o >l =w =o =-', skill: 0.6 };
 const PIECE = 40;
 
 /** What each rival is like; `skill` 0 to 1 makes all of them better. */
@@ -30,11 +20,12 @@ export function rivals(skill: number): Nature[] {
   ];
 }
 
-export function build(level: number): Stream {
+/** `level` counts from 0; the later ones have more in the water. */
+export function build(level: number, { row }: Row): Stream {
   const t: Stream = { marks: [], finish: 0, bars: [], spots: [], falls: [] };
   let seed = level * 9176 + 77;
   const next = (): number => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
-  const pieces = STREAMS[level].row.split(' '), drops: number[] = [];
+  const pieces = row.split(' '), drops: number[] = [];
   let side = next() < 0.5 ? -1 : 1;
   const bar = (kind: Bar['kind'], s: number, x: number, r: number, swing = 0): void => { t.bars.push({ kind, s, x, r, swing, phase: next() * 6 }); };
   const bends: number[] = [], halves: number[] = [];

@@ -11,7 +11,7 @@ import { GILT } from './skin';
 import { H, PAL, TEAM, W } from './look';
 import { Panel, dress } from './panel';
 import { Pilot, Race, type News } from './rules';
-import { STREAMS, build, rivals, starsFor } from './streams';
+import { build, rivals, starsFor, type Row } from './streams';
 import { TEXT, langOf, pick, type Words } from './text';
 import { Water } from './water';
 import { hear } from './sounds';
@@ -19,7 +19,14 @@ import { hear } from './sounds';
 const STEP = 1 / 60; // longest step of the rules, seconds
 
 /** `face`: the two at one device sit opposite each other. */
-export interface Setup { mode: 'solo' | 'two' | 'online'; level: number; wax?: boolean; face?: boolean }
+export interface Setup { mode: 'solo' | 'two' | 'online'; level: number; row: Row; wax?: boolean; face?: boolean }
+let asking = false;
+/** Fetches the stream and begins the race. */
+export async function raceOn(ctx: Ctx, setup: Omit<Setup, 'row'>): Promise<void> {
+  if (asking) return;
+  asking = true;
+  try { ctx.goto('play', { ...setup, row: await ctx.content.get<Row>('streams', setup.level) } satisfies Setup); } finally { asking = false; }
+}
 export interface Saved { stars: number[]; best: number[] }
 export const loadSaved = (ctx: Ctx): Saved => ctx.save.get<Saved>('streams', { stars: [], best: [] });
 export const clock = (t: number): string => { const n = Math.round(t * 10) / 10; return `${Math.floor(n / 60)}:${String(Math.floor(n % 60)).padStart(2, '0')}.${Math.floor((n * 10) % 10)}`; };
@@ -76,12 +83,12 @@ export class Play {
   private last: (() => void) | null = null;
 
   constructor(private ctx: Ctx, private setup: Setup, private room: Room | null) {
-    const w = (this.words = TEXT[langOf(ctx)]), level = (this.level = setup.level), stream = build(level), { random } = ctx, { mode } = setup, two = mode === 'two', face = two && !!setup.face;
+    const w = (this.words = TEXT[langOf(ctx)]), level = (this.level = setup.level), stream = build(level, setup.row), { random } = ctx, { mode } = setup, two = mode === 'two', face = two && !!setup.face;
     this.race = new Race(stream, mode !== 'solo');
     this.race.boats[0].wax = !!setup.wax;
     if (room?.round) this.link = new Link(room, this.race);
     const eyes = this.link ? [this.link.me] : two ? [0, 1] : [0];
-    const natures = rivals(STREAMS[level].skill);
+    const natures = rivals(setup.row.skill);
     this.pilots = this.race.boats.map((_, i) => new Pilot(natures[(i + 2) % 3], () => random.next()));
     this.helms = eyes.map((i, k) => new Helm(ctx, this.race, i, two ? (k ? -1 : 1) : 0, face && !k, two ? [k ? 'move2' : 'move'] : ['move', 'move2']));
     this.after = eyes.map(() => 0);
@@ -204,14 +211,16 @@ export class Play {
   private async result(): Promise<void> {
     const { ctx, words: w, level, race } = this, me = race.boats[0], place = race.order.indexOf(0) + 1, saved = loadSaved(ctx), before = saved.best[level] ?? 0, stars = Math.max(0, starsFor(place));
     const time = Math.round(me.time * 100) / 100, better = !before || time < before;
-    if (better) saved.best[level] = time;
-    saved.stars[level] = Math.max(saved.stars[level] ?? 0, stars);
-    ctx.save.set('streams', saved);
-    // Points: metres in ten seconds on every stream, added up.
-    ctx.platform.rank.submit(saved.best.reduce((a, t, i) => a + (t ? Math.round(((STREAMS[i].row.split(' ').length * 40 - 20) / t) * 10) : 0), 0));
+    // Points: metres in ten seconds; the platform adds them up over the streams. A slow race counts too, as long as it was rowed to the end.
+    const verdict = await ctx.content.result('streams', level, { won: stars > 0, score: Math.round((race.stream.finish / time) * 10) });
+    if (verdict.ok) {
+      if (better) saved.best[level] = time;
+      saved.stars[level] = Math.max(saved.stars[level] ?? 0, stars);
+      ctx.save.set('streams', saved);
+    }
     ctx.platform.event(stars ? 'level_complete' : 'level_fail', { level: level + 1, score: place });
     await ctx.platform.ads.break();
-    const m = (this.menu = new Panel(ctx, 50, 0.35)), last = level + 1 >= STREAMS.length, next = !last && (saved.stars[level] ?? 0) > 0, y = 90;
+    const m = (this.menu = new Panel(ctx, 50, 0.35)), last = level + 1 >= ctx.content.count('streams'), next = !last && ctx.content.open('streams', level + 1), y = 90;
     m.board(0, y + 86, 510, 520);
     m.title(0, y + 282, last && stars ? w.end : w.place[place - 1], last && stars ? 34 : 52);
     for (let i = 0; i < 3; i++) {
@@ -226,14 +235,14 @@ export class Play {
     this.list();
     m.text(0, y - 58, better && before ? w.newBest : before ? `${w.record} ${clock(before)}` : '', 22, PAL.gold);
     m.text(0, y - 110, stars || next ? '' : w.again, 22, PAL.gold);
-    if (next) m.button(0, -236, 360, 80, 'main', () => { this.tap(); ctx.goto('play', { mode: 'solo', level: level + 1 }); }, w.next, 30);
+    if (next) m.button(0, -236, 360, 80, 'main', () => { this.tap(); void raceOn(ctx, { mode: 'solo', level: level + 1 }); }, w.next, 30);
     else if (place > 1 && ctx.platform.ads.rewardReady) m.button(0, -236, 440, 80, 'main', async () => {
       m.open = false;
       const seen = await ctx.platform.ads.reward();
       m.open = true;
-      if (seen) ctx.goto('play', { mode: 'solo', level, wax: true });
+      if (seen) void raceOn(ctx, { mode: 'solo', level, wax: true });
     }, w.wax, 24);
-    m.button(-98, -326, 184, 74, next ? 'side' : 'main', () => { this.tap(); ctx.goto('play', { mode: 'solo', level }); }, w.retry, 23);
+    m.button(-98, -326, 184, 74, next ? 'side' : 'main', () => { this.tap(); void raceOn(ctx, { mode: 'solo', level }); }, w.retry, 23);
     m.button(98, -326, 184, 74, 'side', () => { this.tap(); ctx.goto('map'); }, w.home, 23);
   }
 

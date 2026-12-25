@@ -1,7 +1,8 @@
 // Races every stream many times with players of different care and prints which place they get.
 // Run: node check-streams.mjs
 import { Pilot, Race } from './rules.ts';
-import { STREAMS, build, rivals } from './streams.ts';
+import STREAMS from './content/streams.ts';
+import { build, rivals } from './streams.ts';
 
 const RUNS = 40, DT = 1 / 60;
 // Not people, but a measure: "good" looks ahead and seldom errs, "fair" is a normal player, "poor" steers late and wide,
@@ -15,7 +16,7 @@ const PLAYERS = {
 export function race(level, nature, seed) {
   let q = seed * 7919 + level * 131 + 1;
   const rnd = () => (q = (q * 48271) % 2147483647) / 2147483647;
-  const r = new Race(build(level)), crew = [nature && new Pilot(nature, rnd), ...rivals(STREAMS[level].skill).map((n) => new Pilot(n, rnd))], count = [0, 0, 0, 0];
+  const r = new Race(build(level, STREAMS[level])), crew = [nature && new Pilot(nature, rnd), ...rivals(STREAMS[level].skill).map((n) => new Pilot(n, rnd))], count = [0, 0, 0, 0];
   while (r.boats.some((b) => !b.time)) {
     for (const n of r.step(DT, crew.map((p, i) => (p ? p.think(r, i, DT) : 0)))) if (n.what === 'bump') count[n.boat]++;
     if (r.time > 200) throw new Error(`stream ${level + 1}: somebody is stuck`);

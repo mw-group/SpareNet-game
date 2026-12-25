@@ -4,9 +4,10 @@
 // for a boat counts on every machine, so the order is the same everywhere.
 import type { Peer, Room, Round } from '../../../engine/api/net';
 import { HULL, markAt, type Boat, type News, type Race } from './rules';
+import type { Row as StreamRow } from './streams';
 
 /** What the host decides at the start. Boat i belongs to the player in seat i, the rest to the computer. */
-export interface Start { level: number }
+export interface Start { level: number; row: StreamRow }
 /** What a boat runs into, shown on the other machines too. */
 const HITS = ['bump', 'bank', 'splash', 'pad', 'glide'] as const;
 /** boat, s, x, v, vx, wet, dreams, number of the last hit, kind of it */

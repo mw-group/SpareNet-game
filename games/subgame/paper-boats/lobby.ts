@@ -8,7 +8,7 @@ import { H, PAL, W } from './look';
 import { Panel, dress } from './panel';
 import type { Setup } from './play';
 import { hear } from './sounds';
-import { STREAMS } from './streams';
+import type { Row } from './streams';
 import { TEXT, langOf } from './text';
 
 /** What a room number is made of. */
@@ -93,7 +93,7 @@ export class Lobby {
   }
 
   private seated(room: Room): void {
-    const start = (): void => { this.level = (room.round!.data as Start).level; this.ctx.goto('play', { mode: 'online', level: this.level } satisfies Setup); };
+    const start = (): void => { const d = room.round!.data as Start; this.level = d.level; this.ctx.goto('play', { mode: 'online', level: d.level, row: d.row } satisfies Setup); };
     room.onStart(start);
     if (!room.round) { this.table(room); return; }
     // Who reloaded the page goes on; who comes back from the result waits until the host has closed the round.
@@ -107,7 +107,10 @@ export class Lobby {
 
   private table(room: Room): void {
     const { ctx, w } = this;
-    let there = room.peers.length, drawn = false;
+    let there = room.peers.length, drawn = false, starting = false;
+    // The one who opened the room chooses among the streams open to them.
+    const open = ctx.content.reached('streams') + 1, within = (): void => { if (room.me.host) this.level = Math.min(this.level, open - 1); };
+    within();
     const tell = (): void => { if (room.me.host) room.send('level', this.level); };
     const draw = (): void => {
       if (!this.live || room.phase !== 'lobby' || net(ctx).room !== room) return;
@@ -117,7 +120,8 @@ export class Lobby {
       m.text(-128, H / 2 - 55, w.code, 21, PAL.dim, 'left');
       m.text(98, H / 2 - 55, room.code.split('').join(' '), 38, PAL.gold, 'center', undefined, { font: 'number' });
       m.board(0, 318, 310, 64, 'plaque'); m.title(0, 319, w.stream.replace('#', String(this.level + 1)), 30);
-      if (host) for (const d of [-1, 1]) m.button(208 * d, 318, 76, 68, 'side', () => { this.tap(); room.send('level', (this.level + d + STREAMS.length) % STREAMS.length); }, d < 0 ? '‹' : '›', 40);
+      if (host && open > 1) for (const d of [-1, 1]) m.button(208 * d, 318, 76, 68, 'side', () => { this.tap(); room.send('level', (this.level + d + open) % open); }, d < 0 ? '‹' : '›', 40);
+      if (host && open < ctx.content.count('streams')) { m.board(0, 367, 470, 34, 'plaque'); m.swap(null, 0, 368, w.onlyOpen, 19, PAL.gold, 430); }
       m.board(0, 20, 524, 470);
       m.text(0, 206, w.share, 20, PAL.dim, 'center', 430);
       for (let i = 0; i < room.max; i++) {
@@ -133,7 +137,13 @@ export class Lobby {
       m.swap(null, 0, -257, others.length === 0 ? w.waiting : host ? (go ? w.allReady : w.someWait) : room.me.ready ? w.hostStarts : w.sayReady, 22, PAL.gold, 450);
       m.first = m.buttons.length;
       if (host) {
-        const b = m.button(0, -H / 2 + 96, 400, 92, go ? 'main' : 'side', () => { if (!go) return; this.tap(); room.start({ level: this.level } satisfies Start); }, w.start, 38);
+        const b = m.button(0, -H / 2 + 96, 400, 92, go ? 'main' : 'side', () => {
+          if (!go || starting) return;
+          this.tap(); starting = true;
+          const level = this.level;
+          // Only the host asks the platform; the others get the stream with the start.
+          void ctx.content.get<Row>('streams', level).then((row) => { if (this.live && room.me.host && room.phase === 'lobby') room.start({ level, row } satisfies Start); }).finally(() => { starting = false; });
+        }, w.start, 38);
         if (!go) for (const a of b.parts) a.alpha = 0.55;
       } else m.button(0, -H / 2 + 96, 400, 92, room.me.ready ? 'side' : 'main', () => { this.tap(); room.ready(!room.me.ready); }, room.me.ready ? w.notReady : w.ready, 34);
       if (drawn) m.resume(spot);
@@ -147,7 +157,7 @@ export class Lobby {
       there = room.peers.length;
       again();
     });
-    room.onHost(again);
+    room.onHost(() => { within(); tell(); again(); });
     room.onLine((s) => { if (s === 'lost') this.door(w.troubles.offline); });
     draw(); tell();
   }
