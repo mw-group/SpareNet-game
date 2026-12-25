@@ -22,6 +22,8 @@ export interface Board {
   start: number;
 }
 
+/** A board as it is written down. */
+export interface Start { start: number; rows: string[] }
 /** Reads a board: . nothing, g good, b poisonous, # stone, 1 nothing (hides the good number), 2 nothing (hides the poisonous number). */
 export function read(rows: string[], start: number): Board {
   const all = rows.join('');

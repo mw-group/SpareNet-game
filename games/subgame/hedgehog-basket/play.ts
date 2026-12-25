@@ -1,13 +1,12 @@
 // Hedgehog's Basket, one level: the leaves, the three tools, the hedgehog, and what comes after.
 
 import type { Actor, Ctx } from '../../../engine/api/core';
-import { BOARDS } from './boards';
 import { BROWN, BUTTONS, CREAM, clamp, easeBack, easeIn, easeOut, GOLD, GREEN, Group, INK, L, PLUM, RED, Stage } from './kit';
 import { Hog } from './hog';
 import * as FX from './effects';
 import { CELL, chip, look } from './look';
-import { moss, Panel, progress, showHelp, startMusic, TOOL_COLORS, total } from './pieces';
-import { around, BAD, basket, certain, count, done, EMPTY, GOOD, goodLeft, badLeft, HEARTS, hidden, pick, pointsOf, read, sign, startOf, STONE, turn } from './rules';
+import { levelCount, moss, openLevel, Panel, progress, showHelp, startMusic, TOOL_COLORS } from './pieces';
+import { around, BAD, basket, certain, count, done, EMPTY, GOOD, goodLeft, badLeft, HEARTS, hidden, pick, pointsOf, read, sign, startOf, STONE, turn, type Start } from './rules';
 import { hear } from './sounds';
 
 type Tool = 'turn' | 'pick' | 'sign';
@@ -22,8 +21,8 @@ const TOOL_Y = -580;
 export function playScene(ctx: Ctx, data?: unknown): void {
   const s = new Stage(ctx);
   startMusic(ctx);
-  const level = (data as { level: number }).level;
-  const b = read(BOARDS[level - 1].rows, BOARDS[level - 1].start);
+  const { level, board } = data as { level: number; board: Start };
+  const b = read(board.rows, board.start);
   const state = startOf(b);
   const saved = progress(ctx);
   const sound = (name: string, volume = 1, rate = 1): void => hear(ctx, name, { volume: volume, rate: rate });
@@ -271,7 +270,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   });
 
   // ── panels ──
-  const go = (n: number): void => { ctx.platform.event('level_start', { level: n }); ctx.goto('play', { level: n }); };
+  const go = (n: number): void => void openLevel(ctx, n);
   const menu = (): void => {
     if (blocked) return;
     blocked = true; ctx.platform.mayLeave(true);
@@ -286,13 +285,13 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     showHint(-1);
     const got: [boolean, string][] = [[true, 'starEnd'], [state.hearts === HEARTS && !helped, 'starClean'], [hints === 0, 'starSelf']];
     const stars = got.filter(([on]) => on).length, points = pointsOf(b, state);
-    const old = saved.best[level - 1] || 0;
-    saved.best[level - 1] = Math.max(old, points);
-    saved.stars[level - 1] = Math.max(saved.stars[level - 1] || 0, stars);
-    saved.open = Math.max(saved.open, Math.min(BOARDS.length, level + 1));
-    for (let i = 0; i < saved.open; i++) { saved.best[i] = saved.best[i] || 0; saved.stars[i] = saved.stars[i] || 0; }
-    ctx.save.set('progress', saved);
-    ctx.platform.rank.submit(total(saved));
+    const old = ctx.content.best('boards', level - 1);
+    const verdict = await ctx.content.result('boards', level - 1, { won: true, score: points });
+    if (verdict.ok) {
+      for (let i = 0; i < level; i++) saved.stars[i] = saved.stars[i] || 0;
+      saved.stars[level - 1] = Math.max(saved.stars[level - 1], stars);
+      ctx.save.set('progress', saved);
+    }
     ctx.platform.event('level_end', { level: level, won: true, score: points, stars: stars, hints: hints });
     await s.run(0.7, () => undefined);
     // The wind takes the last leaves and shows what was under them.
@@ -309,7 +308,9 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     void hog.hop(34).then(() => hog.walk(150, 190));
     await s.run(1.9, () => undefined);
     sound('win');
-    const last = level === BOARDS.length;
+    const last = level === levelCount(ctx);
+    // A result the platform did not take opens nothing.
+    const goesOn = !last && verdict.reached >= level;
     const m = new Panel(s, 800, s.say('won'));
     // Every star says what it stands for.
     got.forEach(([on, text], i) => {
@@ -323,12 +324,12 @@ export function playScene(ctx: Ctx, data?: unknown): void {
         return s.run(0.25, (k) => { g.scale = Math.max(0.01, 1.8 * easeBack(k)); g.refresh(); });
       });
     });
-    m.sign(0, 76, last ? s.say('all') : s.say('score', points) + (points > old && old ? '   ' + s.say('record') : ''), last ? 34 : 40);
-    m.button(0, -56, 440, 100, last ? s.say('toLevels') : s.say('next'), RED, 'next', () => {
-      void ctx.platform.ads.break().then(() => { if (last) ctx.goto('levels'); else go(level + 1); });
+    m.sign(0, 76, last ? s.say('all') : s.say('score', points) + (verdict.ok && points > old && old ? '   ' + s.say('record') : ''), last ? 34 : 40);
+    m.button(0, -56, 440, 100, goesOn ? s.say('next') : s.say('toLevels'), RED, 'next', () => {
+      void ctx.platform.ads.break().then(() => { if (goesOn) go(level + 1); else ctx.goto('levels'); });
     });
     m.button(-112, -196, 212, 80, s.say('again'), GREEN, 'again', () => go(level));
-    m.button(112, -196, 212, 80, s.say(last ? 'toTitle' : 'toLevels'), GREEN, 'levels', () => ctx.goto(last ? 'title' : 'levels'));
+    m.button(112, -196, 212, 80, s.say(goesOn ? 'toLevels' : 'toTitle'), GREEN, 'levels', () => ctx.goto(goesOn ? 'levels' : 'title'));
   };
 
   const lost = async (): Promise<void> => {
@@ -337,7 +338,10 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     // Hearts help only while good mushrooms are left.
     const offered = !helped && ctx.platform.ads.rewardReady && !done(b, state);
     const m = new Panel(s, offered ? 580 : 440, s.say('lost'));
-    const give = (): void => ctx.platform.event('level_end', { level: level, won: false, score: 0, picked: basket(state) });
+    const give = async (): Promise<void> => {
+      ctx.platform.event('level_end', { level: level, won: false, score: 0, picked: basket(state) });
+      await ctx.content.result('boards', level - 1, { won: false });
+    };
     if (offered) {
       m.button(0, 140, 540, 96, s.say('more'), GOLD, 'more', () => {
         void ctx.platform.ads.reward().then((seen) => {
@@ -350,8 +354,8 @@ export function playScene(ctx: Ctx, data?: unknown): void {
         });
       });
     }
-    m.button(0, offered ? 8 : 80, 420, 92, s.say('again'), RED, 'again', () => { give(); void ctx.platform.ads.break().then(() => go(level)); });
-    m.button(0, offered ? -112 : -50, 420, 80, s.say('toLevels'), GREEN, 'levels', () => { give(); ctx.goto('levels'); });
+    m.button(0, offered ? 8 : 80, 420, 92, s.say('again'), RED, 'again', () => { void give().then(() => ctx.platform.ads.break()).then(() => go(level)); });
+    m.button(0, offered ? -112 : -50, 420, 80, s.say('toLevels'), GREEN, 'levels', () => { void give().then(() => ctx.goto('levels')); });
   };
 
   if (level === 1 && !saved.seen) {

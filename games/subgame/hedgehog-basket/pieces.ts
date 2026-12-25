@@ -1,16 +1,37 @@
 // Hedgehog's Basket, pieces shared by the scenes: the forest floor, panels, help, the saved progress.
 
 import type { Actor, Ctx } from '../../../engine/api/core';
-import { BOARDS } from './boards';
 import { CREAM, GREEN, Group, H, INK, L, PLUM, RED, Stage, W } from './kit';
 import * as FX from './effects';
 import { chip, look, type Part } from './look';
+import type { Start } from './rules';
 
-/** `best` holds points, `stars` stars, both by level. */
-export interface Progress { open: number; best: number[]; stars: number[]; seen: boolean }
-export const progress = (ctx: Ctx): Progress => ctx.save.get<Progress>('progress', { open: 1, best: [], stars: [], seen: false });
-export const total = (p: Progress): number => p.best.reduce((sum, v) => sum + (v || 0), 0);
-export const nextLevel = (p: Progress): number => Math.min(p.open, BOARDS.length);
+/** What this game remembers by itself. The boards, how far they are open and the best points are the platform's. */
+export interface Progress { stars: number[]; seen: boolean }
+export const progress = (ctx: Ctx): Progress => {
+  const p = ctx.save.get<Partial<Progress>>('progress', {});
+  return { stars: (p.stars ?? []).slice(), seen: !!p.seen };
+};
+export const levelCount = (ctx: Ctx): number => ctx.content.count('boards');
+/** The furthest level that is open, counted from 1. */
+export const nextLevel = (ctx: Ctx): number => ctx.content.reached('boards') + 1;
+export const total = (ctx: Ctx): number => {
+  let sum = 0;
+  for (let i = 0; i < levelCount(ctx); i++) sum += ctx.content.best('boards', i);
+  return sum;
+};
+
+let opening = false;
+/** Fetches level `n`, counted from 1, and begins it. */
+export async function openLevel(ctx: Ctx, n: number): Promise<void> {
+  if (opening) return;
+  opening = true;
+  try {
+    const board = await ctx.content.get<Start>('boards', n - 1);
+    ctx.platform.event('level_start', { level: n });
+    ctx.goto('play', { level: n, board: board });
+  } finally { opening = false; }
+}
 /** Colours of the three tools. */
 export const TOOL_COLORS = { turn: GREEN, pick: RED, sign: PLUM };
 

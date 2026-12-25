@@ -1,7 +1,7 @@
 // Hedgehog's Basket: read two numbers, find every good mushroom, leave the poisonous ones alone.
 //
 // rules.ts   the board, the moves and the reasoning, without any drawing
-// boards.ts  the 40 boards, chosen by make-boards.mjs and proved by check-boards.mjs
+// content/   the 40 boards, kept by the platform; chosen by make-boards.mjs and proved by check-boards.mjs
 // words.ts   every word in English, Japanese and Chinese
 // look.ts    every picture with its size on screen
 // effects.ts particles for every event
@@ -13,19 +13,13 @@
 // main.ts    the title, the list of levels, and the game itself
 
 import { defineGame, type Ctx } from '../../../engine/api/core';
-import { BOARDS } from './boards';
 import { BROWN, CREAM, easeBack, GREEN, Group, H, INK, L, PLUM, RED, Stage, W } from './kit';
 import { NAV } from './keys';
 import { IMAGES, look, SIZES } from './look';
 import { Hog } from './hog';
-import { falling, moss, nextLevel, progress, showHelp, startMusic, total } from './pieces';
+import { falling, levelCount, moss, nextLevel, openLevel, progress, showHelp, startMusic, total } from './pieces';
 import { playScene } from './play';
 import { hear, MUSIC, SOUNDS } from './sounds';
-
-const start = (ctx: Ctx, level: number): void => {
-  ctx.platform.event('level_start', { level: level });
-  ctx.goto('play', { level: level });
-};
 
 function titleScene(ctx: Ctx): void {
   const s = new Stage(ctx);
@@ -33,7 +27,6 @@ function titleScene(ctx: Ctx): void {
   startMusic(ctx);
   s.pic('bg-title', 0, 0, L.back);
   falling(s);
-  const saved = progress(ctx);
   // The hedgehog walks through the clearing with its load, stops, looks round and hops.
   const hog = new Hog(s, -150, 36, L.sign, 1.5);
   for (const n of [1, 2, 3, 4, 8, 9]) hog.carry(n);
@@ -55,12 +48,12 @@ function titleScene(ctx: Ctx): void {
   void s.run(0.5, (k) => { name.scaleX = name.scaleY = Math.max(0.01, easeBack(k)); });
   s.text(0, 396, s.say('subtitle'), 31, CREAM, L.hud);
 
-  const level = nextLevel(saved);
-  s.button(0, -140, 460, 110, s.say('play', level), RED, L.hud, 'start', () => start(ctx, level));
+  const level = nextLevel(ctx);
+  s.button(0, -140, 460, 110, s.say('play', level), RED, L.hud, 'start', () => void openLevel(ctx, level));
   s.button(0, -266, 460, 88, s.say('levels'), BROWN, L.hud, 'levels', () => ctx.goto('levels'));
   s.button(-119, -378, 222, 80, s.say('help'), PLUM, L.hud, 'help', () => showHelp(s, () => undefined));
   s.button(119, -378, 222, 80, s.say('ranking'), PLUM, L.hud, 'ranking', () => ctx.platform.rank.show());
-  s.text(0, -470, s.say('total', total(saved)), 29, CREAM, L.hud);
+  s.text(0, -470, s.say('total', total(ctx)), 29, CREAM, L.hud);
 }
 
 function levelsScene(ctx: Ctx): void {
@@ -69,28 +62,28 @@ function levelsScene(ctx: Ctx): void {
   startMusic(ctx);
   moss(s);
   const saved = progress(ctx);
-  s.keys.first = 'level-' + nextLevel(saved);
+  s.keys.first = 'level-' + nextLevel(ctx);
   s.skin('banner', 0, 622, 520, 104, L.hud - 2);
   s.sign(0, 628, s.say('levels'), 46, CREAM, L.hud);
-  BOARDS.forEach((_, i) => {
+  for (let i = 0; i < levelCount(ctx); i++) {
     const x = -272 + (i % 5) * 136, y = 494 - Math.floor(i / 5) * 128;
-    const open = i < saved.open;
+    const open = i < nextLevel(ctx);
     const face = s.pic('tile', x, y, L.hud + 1);
     if (!open) face.alpha = 0.4;
     s.sign(x, y + (open ? 18 : 4), String(i + 1), 42, INK, L.hud + 2).alpha = open ? 1 : 0.55;
     if (open) for (let k = 0; k < 3; k++) {
-      const g = new Group(ctx, look(k < (saved.stars[i] || 0) ? 'star' : 'nostar'), x + (k - 1) * 34, y - 32, L.hud + 2);
+      const g = new Group(ctx, look(ctx.content.won('boards', i) && k < (saved.stars[i] || 1) ? 'star' : 'nostar'), x + (k - 1) * 34, y - 32, L.hud + 2);
       g.scale = 0.58;
       g.refresh();
     }
     ctx.world.spawn({ x: x, y: y, tags: ['button', 'level-' + (i + 1)] });
     const go = (): void => {
       hear(ctx, open ? 'tap' : 'nope');
-      if (open) start(ctx, i + 1);
+      if (open) void openLevel(ctx, i + 1);
     };
     face.onTap(go);
     if (open) s.keys.add(face, 'level-' + (i + 1), ...SIZES['tile'], go);
-  });
+  }
   s.button(0, -582, 340, 88, s.say('toTitle'), GREEN, L.hud, 'title', () => ctx.goto('title'));
 }
 

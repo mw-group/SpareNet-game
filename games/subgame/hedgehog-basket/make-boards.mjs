@@ -1,7 +1,7 @@
-// Chooses the 40 boards and writes boards.ts. Every board can be solved by reasoning alone; later
+// Chooses the 40 boards and writes the list in content/boards.ts. Every board can be solved by reasoning alone; later
 // boards are larger, have stones and numbers that are not shown, and need more thought.
 // node games/subgame/hedgehog-basket/make-boards.mjs
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { around, BAD, count, GOOD, read, solve } from './rules.ts';
 
 const LEVELS = 40;
@@ -40,4 +40,6 @@ for (let n = 1; n <= LEVELS; n++) {
   out.push(`  { start: ${best.start}, rows: [${best.rows.map((r) => `'${r}'`).join(', ')}] },`);
   console.log(`level ${n}  ${w}x${h}  ${good} good ${bad} poisonous  rounds ${best.rounds}  hard ${best.hard}`);
 }
-writeFileSync(new URL('./boards.ts', import.meta.url), `// Hedgehog's Basket, the 40 boards; rules.ts tells how to read them. Written by make-boards.mjs.\nexport const BOARDS: { start: number; rows: string[] }[] = [\n${out.join('\n')}\n];\n`);
+// Only the list is written anew; the head and the limits below it stay.
+const file = new URL('./content/boards.ts', import.meta.url), was = readFileSync(file, 'utf8');
+writeFileSync(file, was.slice(0, was.indexOf('= [\n') + 4) + out.join('\n') + was.slice(was.indexOf('\n];')));

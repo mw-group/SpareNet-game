@@ -1,5 +1,8 @@
-// Hedgehog's Basket, the 40 boards; rules.ts tells how to read them. Written by make-boards.mjs.
-export const BOARDS: { start: number; rows: string[] }[] = [
+// Hedgehog's Basket, the 40 boards; rules.ts tells how to read them. Kept by the platform, not in the game's files.
+// The list is written by make-boards.mjs.
+import type { Start } from '../rules';
+
+const boards: Start[] = [
   { start: 14, rows: ['..g..', 'g....', 'g....', '..b..', '....b'] },
   { start: 13, rows: ['...g.', '.g...', 'b....', '.b...', 'g....'] },
   { start: 3, rows: ['b....', '.b...', '....g', '.....', '..g.g'] },
@@ -41,3 +44,9 @@ export const BOARDS: { start: number; rows: string[] }[] = [
   { start: 42, rows: ['.b...1g', '.bgg2b2', 'b.2...g', 'bb.....', 'b2..ggg', '2.b2..2', '..ggb..', '..b....', '.....b2'] },
   { start: 2, rows: ['1...b1b', 'g...g.b', '..2b...', 'gg...g.', '1#1.bbg', 'bg....b', 'g...b.1', '.1..b#g', '.b1.1..'] },
 ];
+export default boards;
+
+// The most points a board can give, as pointsOf in rules.ts counts: every good mushroom, all three hearts, the size.
+const counts = boards.map((b) => ({ good: b.rows.join('').split('g').length - 1, cells: b.rows.length * b.rows[0].length }));
+// The time is only what the taps need for somebody who knows the board. The platform adds up the best of every board.
+export const limits = counts.map((c) => ({ score: c.good * 50 + 600 + c.cells * 5, seconds: Math.max(1, Math.floor(c.good * 0.3)), rank: 'sum' }));
