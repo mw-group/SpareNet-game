@@ -7,7 +7,7 @@ import type { Good, Guest, Sign, Work } from './rules';
 export const C = { paper: '#f4f2e8', pale: '#d6e7e2', teal: '#93beb7', deep: '#3b7778', ink: '#17393d', orange: '#e2703a', sand: '#e8dcc0', gold: '#e6b54a', red: '#c5483e', blue: '#5f9fc4', white: '#fffef9', wood: '#d3a873', skin: '#efc7a2', grey: '#b9c6c4' };
 /** Files that take the place of a painted picture: name → path under assets/. */
 export const IMAGES: Record<string, string> = {};
-export interface Art { w: number; h: number; k?: number; draw: (s: Pic) => void }
+export interface Art { w: number; h: number; k?: number; draw: (s: Pic) => void; /** How much the picture is carried on beyond its size: at each side, above, below. */ grow?: [number, number, number] }
 export const STYLE = {
   ink: C.ink, dim: '#10282bb0', ring: C.orange, digits: false, least: 25, broad: 0.78,
   buttons: {
@@ -148,3 +148,5 @@ export function plate(kind: string, w: number, h: number): Art {
   // A button is itself a flat slanted box: its side and underside show.
   return { w: w + 22, h: h + 22, k: big ? 1.4 : w > 700 ? 1.5 : 2, draw: (s) => { if (deep) { const b = box(deep, deep, w, h, r); s.fill(join([box(0, 0, w, h, r), ...[0.25, 0.5, 0.75, 1].map((k) => box(deep * k, deep * k, w, h, r))]), lit(face, -0.38)); s.fill(ringed(b, 0.01), edge, 0); } else s.shadow(box(0, 0, w, h, r), 2, 3, 4, 0.16, C.ink); s.fill(box(0, 0, w, h, r), face); s.fill(ringed(box(0, 0, w - 1.6, h - 1.6, r), kind === 'on' ? 1.6 : 0.9), edge); if (kind === 'sheet') for (const [x, y] of [[-w / 2 + 20, -h / 2 + 20], [w / 2 - 20, -h / 2 + 20], [-w / 2 + 20, h / 2 - 20], [w / 2 - 20, h / 2 - 20]]) { ln(s, [[x - 7, y], [x + 7, y]], 0.8, C.orange); ln(s, [[x, y - 7], [x, y + 7]], 0.8, C.orange); } } };
 }
+// A screen wider or taller than the design sees more: the edge of these goes on as its own mirror image
+for (const n of ['ridge', 'valley', 'foot']) ART[n].grow = [220, 120, 120];

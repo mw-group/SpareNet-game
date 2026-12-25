@@ -993,30 +993,30 @@
    "name": "ridge",
    "file": "assets/ridge.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "A mountain view. Right: a green slope with thin contour lines, rocks, and one pale sand path that climbs in eight bends from the lower left corner to the top at the upper right. Left: a pale teal pointed peak across a valley filled with white clouds. Dark teal fir trees along the lower edge. Flat pale sky in seven even bands. The top right on the ridge stays empty for the hut. Fills the picture.",
+   "prompt": "A mountain view. Right: a green slope with thin contour lines, rocks, and one pale sand path that climbs in eight bends from the lower left corner to the top at the upper right. Left: a pale teal pointed peak across a valley filled with white clouds. Dark teal fir trees along the lower edge. Flat pale sky in seven even bands. The top right on the ridge stays empty for the hut. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "transparent": false
   },
   {
    "name": "foot",
    "file": "assets/foot.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "The foot of the mountain in the morning: a sand coloured wooden platform along the lower seventh, behind it a low green hill with a few firs, a very pale teal mountain chain with one pointed peak left of the middle, a pale squared sky. Calm, almost empty. Fills the picture.",
+   "prompt": "The foot of the mountain in the morning: a sand coloured wooden platform along the lower seventh, behind it a low green hill with a few firs, a very pale teal mountain chain with one pointed peak left of the middle, a pale squared sky. Calm, almost empty. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "transparent": false
   },
   {
    "name": "valley",
    "file": "assets/valley.png",
    "size": [
-    1280,
-    720
+    1720,
+    960
    ],
-   "prompt": "A very pale teal squared drawing sheet; a sand coloured wooden floor along the lower seventh. Nothing else. Fills the picture.",
+   "prompt": "A very pale teal squared drawing sheet; a sand coloured wooden floor along the lower seventh. Nothing else. Fills the picture. Everything that matters stands in the middle 1280 x 720; the rest round it is only the same ground going on, seen on wider or taller screens.",
    "transparent": false
   },
   {
