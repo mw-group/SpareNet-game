@@ -1,0 +1,20 @@
+{
+ "en": {
+  "goal": "You sew skirts for a small dance company. Nobody looks at them standing still: they have to turn, stop, leap, kneel and be lifted. Twelve dances, one skirt for each.",
+  "steps": ["The choreographer shows every move. The yellow fan or ring is what he wants of the skirt.", "Change four things: the cloth, how wide, how long, and thin chains in the hem.", "Rehearse. Each move gets a tick, or arrows: up means it needs more, down means less, two arrows mean far off. Rehearsals are few, but every skirt you have tried is kept.", "Drag the bar below to stop time and look. Tap a move for the numbers.", "Choose the best skirt, give it a pattern, and perform. With enough points the next dance opens; if not, you go again tomorrow evening."],
+  "controls": [{"input": "Tap or drag along a row; arrows or WASD; left stick, right stick left and right", "does": "Change the skirt"}, {"input": "The big button; Enter or Space; pad A", "does": "Rehearse"}, {"input": "Perform button; F; pad X", "does": "On stage"}, {"input": "Drag beside her; Q and E; pad shoulder buttons", "does": "Look from another side"}, {"input": "Small skirts, or the round arrow; R; pad Y", "does": "Take back an earlier skirt"}, {"input": "Esc; pad Start", "does": "Rest"}],
+  "tips": ["Too little skirt never opens, however fast she turns.", "Heavy cloth runs on after a stop. Light cloth floats in a leap.", "Chains make a skirt heavy only at the hem: it runs on, but it rises late.", "Look after the narrowest range first.", "The same dance in another cloth fills another hook on the long rail."]
+ },
+ "ja": {
+  "goal": "小さなおどりの一座で、スカートをぬう。立っているところは、だれも見ない。まわって、とまって、とんで、ひざをついて、もちあげられて、はじめてわかる。十二の踊りに、一着ずつ。",
+  "steps": ["振付の人が、動きを見せる。黄色い扇や輪が、スカートにほしい形。", "かえられるのは四つ。布、ひろさ、長さ、すその細いくさり。", "けいこする。うまくいった動きには、しるし。上の矢印は、もっと。下の矢印は、少なく。矢印二つは、まだ遠い。回数は少ないけれど、ためした服は全部のこる。", "下のバーを動かすと、時間がとまる。動きをおすと、数字が見える。", "いちばんいい服をえらび、柄をつけて、本番。点が足りれば、つぎの踊りへ。足りなければ、あしたの夜もう一度。"],
+  "controls": [{"input": "列をタップ、または横になぞる／矢印キーかWASD／左スティック、右スティックの左右", "does": "スカートをかえる"}, {"input": "大きいボタン／Enterかスペース／パッドのA", "does": "けいこ"}, {"input": "本番ボタン／F／パッドのX", "does": "舞台へ"}, {"input": "おどり手の横をなぞる／QとE／パッドのLB・RB", "does": "ほかの向きから見る"}, {"input": "小さいスカート、または丸い矢印／R／パッドのY", "does": "前の服にもどす"}, {"input": "Esc／パッドのStart", "does": "ひとやすみ"}],
+  "tips": ["布が足りないと、どんなにはやくまわっても、ひらかない。", "重い布は、とまったあともまわる。軽い布は、とぶとうかぶ。", "くさりは、すそだけを重くする。よくまわるが、上がるのはおそい。", "いちばんせまい形から、合わせる。", "同じ踊りを、ちがう布でもう一度。衣装かけのフックが、もう一つうまる。"]
+ },
+ "zh": {
+  "goal": "你在小舞团里做裙子。没人看它站着的样子，要转、要停、要跳、要跪、要被托起来，才算数。十二支舞，一支一条。",
+  "steps": ["编舞先把动作走一遍。黄色的扇形或圆圈，就是他要裙子变成的样子。", "能改的有四样：布，裙摆，长短，下摆压的细链子。", "排练。对了的动作打勾；箭头向上是还要多一点，向下是要少一点，两个箭头是差很多。排练次数不多，可是试过的裙子都留着。", "拖下面的条，停在哪一刻都行。点一个动作看度数。", "挑最好的一条，选花色，正式演出。分数够了开下一支舞，不够就明晚再演。"],
+  "controls": [{"input": "点一排里的一格，或按住横着拖；方向键或 WASD；左摇杆，右摇杆左右", "does": "改裙子"}, {"input": "大按钮；回车或空格；手柄 A", "does": "排练"}, {"input": "正式演出按钮；F；手柄 X", "does": "上台"}, {"input": "在舞者旁边拖；Q 和 E；手柄 LB、RB", "does": "转着看"}, {"input": "小裙子，或者圆箭头；R；手柄 Y", "does": "换回试过的裙子"}, {"input": "Esc；手柄 Start", "does": "歇一歇"}],
+  "tips": ["裙摆的布不够，转得再快也张不开。", "重的布停了还会绕，轻的布跳起来会飘。", "链子只让下摆变重：停了绕得多，可是升得慢。", "先顾范围最窄的那个动作。", "同一支舞换一种布再跳成，长衣架上又多挂一条。"]
+ }
+}

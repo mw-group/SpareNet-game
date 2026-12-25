@@ -1,0 +1,732 @@
+{
+ "style": "Fashion illustration with markers on white paper: clear transparent strokes that overlap, dry streaks, quick thin ink lines that overshoot the corners, much white left empty. Tall slim figures. Colours: ink, warm grey, coral, mint, sea blue, lemon, skin. No writing, no letters or digits.",
+ "items": [
+  {
+   "name": "attic",
+   "file": "assets/art/attic.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "Rehearsal room under a roof, seen straight on: tall windows, slanting afternoon light on a wooden floor, a barre along the wall, the edge of an old piano at the far left. Most of the paper stays white, the left middle is empty for the dancer.",
+   "transparent": false
+  },
+  {
+   "name": "attic2",
+   "file": "assets/art/attic2.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "The same rehearsal room as attic, very pale, without the piano, as a background for menus.",
+   "ref": "attic",
+   "refUse": "part",
+   "transparent": false
+  },
+  {
+   "name": "theatre",
+   "file": "assets/art/theatre.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "A small stage in the evening: dark blue marker strokes on both sides leave a wide cone of light free, coral curtains at the edges and on top, dark heads of the audience at the lower edge, an empty bright oval on the floor in the middle.",
+   "transparent": false
+  },
+  {
+   "name": "foyer",
+   "file": "assets/art/foyer.png",
+   "size": [
+    1600,
+    900
+   ],
+   "prompt": "White paper with three loose fields of marker strokes, coral, yellow, mint, and one quick loose line. Empty.",
+   "transparent": false
+  },
+  {
+   "name": "rod",
+   "file": "assets/art/rod.png",
+   "size": [
+    1560,
+    30
+   ],
+   "prompt": "A long grey clothes rail, one stroke."
+  },
+  {
+   "name": "hook",
+   "file": "assets/art/hook.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "An empty clothes hanger on its hook, thin ink line."
+  },
+  {
+   "name": "btn",
+   "file": "assets/art/btn.png",
+   "size": [
+    540,
+    150
+   ],
+   "prompt": "Wide field made of one broad yellow marker stroke, slanted ends, a quick ink line below."
+  },
+  {
+   "name": "btn_on",
+   "file": "assets/art/btn_on.png",
+   "size": [
+    540,
+    150
+   ],
+   "prompt": "The same field when chosen: sea blue instead of yellow, signs white.",
+   "ref": "btn",
+   "refUse": "same"
+  },
+  {
+   "name": "small",
+   "file": "assets/art/small.png",
+   "size": [
+    330,
+    126
+   ],
+   "prompt": "Small field of one broad yellow marker stroke, ink line below."
+  },
+  {
+   "name": "small_on",
+   "file": "assets/art/small_on.png",
+   "size": [
+    330,
+    126
+   ],
+   "prompt": "The same field when chosen: sea blue instead of yellow, signs white.",
+   "ref": "small",
+   "refUse": "same"
+  },
+  {
+   "name": "tile",
+   "file": "assets/art/tile.png",
+   "size": [
+    285,
+    309
+   ],
+   "prompt": "Nearly square sheet of white paper, thin quick ink frame whose lines cross at the corners."
+  },
+  {
+   "name": "tile_on",
+   "file": "assets/art/tile_on.png",
+   "size": [
+    285,
+    309
+   ],
+   "prompt": "The same sheet when chosen: thick sea blue frame, pale yellow strokes inside.",
+   "ref": "tile",
+   "refUse": "same"
+  },
+  {
+   "name": "card",
+   "file": "assets/art/card.png",
+   "size": [
+    150,
+    174
+   ],
+   "prompt": "Small high sheet of white paper, thin quick ink frame."
+  },
+  {
+   "name": "card_on",
+   "file": "assets/art/card_on.png",
+   "size": [
+    150,
+    174
+   ],
+   "prompt": "The same sheet when chosen: thick sea blue frame, pale yellow strokes inside.",
+   "ref": "card",
+   "refUse": "same"
+  },
+  {
+   "name": "row",
+   "file": "assets/art/row.png",
+   "size": [
+    885,
+    129
+   ],
+   "prompt": "Long low strip of white paper, thin quick ink frame."
+  },
+  {
+   "name": "row_on",
+   "file": "assets/art/row_on.png",
+   "size": [
+    885,
+    129
+   ],
+   "prompt": "The same sheet when chosen: thick sea blue frame, pale yellow strokes inside.",
+   "ref": "row",
+   "refUse": "same"
+  },
+  {
+   "name": "tag",
+   "file": "assets/art/tag.png",
+   "size": [
+    111,
+    132
+   ],
+   "prompt": "Very small sheet of white paper, thin quick ink frame."
+  },
+  {
+   "name": "tag_on",
+   "file": "assets/art/tag_on.png",
+   "size": [
+    111,
+    132
+   ],
+   "prompt": "The same sheet when chosen: thick sea blue frame, pale yellow strokes inside.",
+   "ref": "tag",
+   "refUse": "same"
+  },
+  {
+   "name": "plate",
+   "file": "assets/art/plate.png",
+   "size": [
+    900,
+    126
+   ],
+   "prompt": "Wide strip of white paper with one short coral stroke at the left."
+  },
+  {
+   "name": "panel",
+   "file": "assets/art/panel.png",
+   "size": [
+    1140,
+    705
+   ],
+   "prompt": "Large sheet of white paper with an ink frame and a yellow field at the top.",
+   "transparent": true
+  },
+  {
+   "name": "k_pause",
+   "file": "assets/art/k_pause.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "Round white button with a thin ink ring and a sign: two bars."
+  },
+  {
+   "name": "k_pause_on",
+   "file": "assets/art/k_pause_on.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "The same field when chosen: sea blue instead of yellow, signs white.",
+   "ref": "k_pause",
+   "refUse": "same"
+  },
+  {
+   "name": "k_back",
+   "file": "assets/art/k_back.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "Round white button with a thin ink ring and a sign: an arrow to the left.",
+   "ref": "k_pause",
+   "refUse": "part"
+  },
+  {
+   "name": "k_back_on",
+   "file": "assets/art/k_back_on.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "The same field when chosen: sea blue instead of yellow, signs white.",
+   "ref": "k_back",
+   "refUse": "same"
+  },
+  {
+   "name": "k_view",
+   "file": "assets/art/k_view.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "Round white button with a thin ink ring and a sign: an arrow that runs round something.",
+   "ref": "k_pause",
+   "refUse": "part"
+  },
+  {
+   "name": "k_view_on",
+   "file": "assets/art/k_view_on.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "The same field when chosen: sea blue instead of yellow, signs white.",
+   "ref": "k_view",
+   "refUse": "same"
+  },
+  {
+   "name": "k_last",
+   "file": "assets/art/k_last.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "Round white button with a thin ink ring and a sign: an arrow that goes back in a curve.",
+   "ref": "k_pause",
+   "refUse": "part"
+  },
+  {
+   "name": "k_last_on",
+   "file": "assets/art/k_last_on.png",
+   "size": [
+    168,
+    168
+   ],
+   "prompt": "The same field when chosen: sea blue instead of yellow, signs white.",
+   "ref": "k_last",
+   "refUse": "same"
+  },
+  {
+   "name": "ok",
+   "file": "assets/art/ok.png",
+   "size": [
+    88,
+    80
+   ],
+   "prompt": "A green tick, one marker stroke."
+  },
+  {
+   "name": "up1",
+   "file": "assets/art/up1.png",
+   "size": [
+    88,
+    80
+   ],
+   "prompt": "One ochre arrow head that points up."
+  },
+  {
+   "name": "up2",
+   "file": "assets/art/up2.png",
+   "size": [
+    88,
+    80
+   ],
+   "prompt": "Two red arrow heads that point up."
+  },
+  {
+   "name": "dn1",
+   "file": "assets/art/dn1.png",
+   "size": [
+    88,
+    80
+   ],
+   "prompt": "One ochre arrow head that points down."
+  },
+  {
+   "name": "dn2",
+   "file": "assets/art/dn2.png",
+   "size": [
+    88,
+    80
+   ],
+   "prompt": "Two red arrow heads that point down."
+  },
+  {
+   "name": "coin",
+   "file": "assets/art/coin.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "A yellow coin without a sign."
+  },
+  {
+   "name": "lock",
+   "file": "assets/art/lock.png",
+   "size": [
+    100,
+    112
+   ],
+   "prompt": "A grey padlock."
+  },
+  {
+   "name": "knob",
+   "file": "assets/art/knob.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "A round coral handle with a highlight."
+  },
+  {
+   "name": "finger",
+   "file": "assets/art/finger.png",
+   "size": [
+    160,
+    200
+   ],
+   "prompt": "A hand that points up with one finger, ink outline."
+  },
+  {
+   "name": "m_spin",
+   "file": "assets/art/m_spin.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Sign of very few strokes: a small black figure in a coral skirt turns on one toe, arms over her head, skirt wide open, a turning arrow under her."
+  },
+  {
+   "name": "m_stop",
+   "file": "assets/art/m_stop.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Sign of very few strokes: a small black figure in a coral skirt stands still, arms out, the skirt wound round her legs, an arrow that still runs on.",
+   "ref": "m_spin",
+   "refUse": "part"
+  },
+  {
+   "name": "m_leap",
+   "file": "assets/art/m_leap.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Sign of very few strokes: a small black figure in a coral skirt in the air, legs apart, skirt floating.",
+   "ref": "m_spin",
+   "refUse": "part"
+  },
+  {
+   "name": "m_kneel",
+   "file": "assets/art/m_kneel.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Sign of very few strokes: a small black figure in a coral skirt kneels, the skirt lies round her as a circle.",
+   "ref": "m_spin",
+   "refUse": "part"
+  },
+  {
+   "name": "m_lift",
+   "file": "assets/art/m_lift.png",
+   "size": [
+    144,
+    144
+   ],
+   "prompt": "Sign of very few strokes: a small black figure in a coral skirt is held up by a second figure under her.",
+   "ref": "m_spin",
+   "refUse": "part"
+  },
+  {
+   "name": "w_0",
+   "file": "assets/art/w_0.png",
+   "size": [
+    152,
+    144
+   ],
+   "prompt": "Swatch of grey working cloth, hung over a wooden rod. tulle: thin, white, one sees the wall through it, a fine zigzag edge. It must be told from the other five at a glance."
+  },
+  {
+   "name": "w_1",
+   "file": "assets/art/w_1.png",
+   "size": [
+    152,
+    144
+   ],
+   "prompt": "Swatch of grey working cloth, hung over a wooden rod. silk: light, narrow folds, soft moving shine. It must be told from the other five at a glance.",
+   "ref": "w_0",
+   "refUse": "part"
+  },
+  {
+   "name": "w_2",
+   "file": "assets/art/w_2.png",
+   "size": [
+    152,
+    144
+   ],
+   "prompt": "Swatch of grey working cloth, hung over a wooden rod. cotton: matt, plain, a few honest folds. It must be told from the other five at a glance.",
+   "ref": "w_0",
+   "refUse": "part"
+  },
+  {
+   "name": "w_3",
+   "file": "assets/art/w_3.png",
+   "size": [
+    152,
+    144
+   ],
+   "prompt": "Swatch of grey working cloth, hung over a wooden rod. satin: heavy smooth folds, broad hard shine. It must be told from the other five at a glance.",
+   "ref": "w_0",
+   "refUse": "part"
+  },
+  {
+   "name": "w_4",
+   "file": "assets/art/w_4.png",
+   "size": [
+    152,
+    144
+   ],
+   "prompt": "Swatch of grey working cloth, hung over a wooden rod. wool: thick, few folds, small flecks. It must be told from the other five at a glance.",
+   "ref": "w_0",
+   "refUse": "part"
+  },
+  {
+   "name": "w_5",
+   "file": "assets/art/w_5.png",
+   "size": [
+    152,
+    144
+   ],
+   "prompt": "Swatch of grey working cloth, hung over a wooden rod. velvet: very dark, drinks the light, pale edge. It must be told from the other five at a glance.",
+   "ref": "w_0",
+   "refUse": "part"
+  },
+  {
+   "name": "f_0",
+   "file": "assets/art/f_0.png",
+   "size": [
+    152,
+    144
+   ],
+   "prompt": "Pattern piece of a skirt, flat on the table, seen from above: half a ring, with the small hole for the waist."
+  },
+  {
+   "name": "f_1",
+   "file": "assets/art/f_1.png",
+   "size": [
+    152,
+    144
+   ],
+   "prompt": "Pattern piece of a skirt, flat on the table, seen from above: three quarters of a ring, with the small hole for the waist.",
+   "ref": "f_0",
+   "refUse": "part"
+  },
+  {
+   "name": "f_2",
+   "file": "assets/art/f_2.png",
+   "size": [
+    152,
+    144
+   ],
+   "prompt": "Pattern piece of a skirt, flat on the table, seen from above: a whole ring, with the small hole for the waist.",
+   "ref": "f_0",
+   "refUse": "part"
+  },
+  {
+   "name": "f_3",
+   "file": "assets/art/f_3.png",
+   "size": [
+    152,
+    144
+   ],
+   "prompt": "Pattern piece of a skirt, flat on the table, seen from above: a whole ring and half a ring behind it, with the small hole for the waist.",
+   "ref": "f_0",
+   "refUse": "part"
+  },
+  {
+   "name": "f_4",
+   "file": "assets/art/f_4.png",
+   "size": [
+    152,
+    144
+   ],
+   "prompt": "Pattern piece of a skirt, flat on the table, seen from above: two whole rings, one behind the other, with the small hole for the waist.",
+   "ref": "f_0",
+   "refUse": "part"
+  },
+  {
+   "name": "c_0",
+   "file": "assets/art/c_0.png",
+   "size": [
+    200,
+    128
+   ],
+   "prompt": "The hem of a skirt without any chain."
+  },
+  {
+   "name": "c_1",
+   "file": "assets/art/c_1.png",
+   "size": [
+    200,
+    128
+   ],
+   "prompt": "The hem of a skirt with 1 thin golden chain.",
+   "ref": "c_0",
+   "refUse": "part"
+  },
+  {
+   "name": "c_2",
+   "file": "assets/art/c_2.png",
+   "size": [
+    200,
+    128
+   ],
+   "prompt": "The hem of a skirt with 2 thin golden chains one below the other.",
+   "ref": "c_0",
+   "refUse": "part"
+  },
+  {
+   "name": "c_3",
+   "file": "assets/art/c_3.png",
+   "size": [
+    200,
+    128
+   ],
+   "prompt": "The hem of a skirt with 3 thin golden chains one below the other.",
+   "ref": "c_0",
+   "refUse": "part"
+  },
+  {
+   "name": "d_0",
+   "file": "assets/art/d_0.png",
+   "size": [
+    300,
+    220
+   ],
+   "prompt": "A short wide skirt, open like a bell, alone. Print: plain coral."
+  },
+  {
+   "name": "d_1",
+   "file": "assets/art/d_1.png",
+   "size": [
+    300,
+    220
+   ],
+   "prompt": "A short wide skirt, open like a bell, alone. Print: thin blue and coral pinstripes on white.",
+   "ref": "d_0",
+   "refUse": "part"
+  },
+  {
+   "name": "d_2",
+   "file": "assets/art/d_2.png",
+   "size": [
+    300,
+    220
+   ],
+   "prompt": "A short wide skirt, open like a bell, alone. Print: small white and yellow dots on mint.",
+   "ref": "d_0",
+   "refUse": "part"
+  },
+  {
+   "name": "d_3",
+   "file": "assets/art/d_3.png",
+   "size": [
+    300,
+    220
+   ],
+   "prompt": "A short wide skirt, open like a bell, alone. Print: ears of wheat in brown and green on pale yellow.",
+   "ref": "d_0",
+   "refUse": "part"
+  },
+  {
+   "name": "d_4",
+   "file": "assets/art/d_4.png",
+   "size": [
+    300,
+    220
+   ],
+   "prompt": "A short wide skirt, open like a bell, alone. Print: old carpet: diamonds and bands in yellow and blue on dark red.",
+   "ref": "d_0",
+   "refUse": "part"
+  },
+  {
+   "name": "d_5",
+   "file": "assets/art/d_5.png",
+   "size": [
+    300,
+    220
+   ],
+   "prompt": "A short wide skirt, open like a bell, alone. Print: short slanting rain strokes in blue and white on pale blue.",
+   "ref": "d_0",
+   "refUse": "part"
+  },
+  {
+   "name": "d_6",
+   "file": "assets/art/d_6.png",
+   "size": [
+    300,
+    220
+   ],
+   "prompt": "A short wide skirt, open like a bell, alone. Print: checks in red and dark blue on cream.",
+   "ref": "d_0",
+   "refUse": "part"
+  },
+  {
+   "name": "d_7",
+   "file": "assets/art/d_7.png",
+   "size": [
+    300,
+    220
+   ],
+   "prompt": "A short wide skirt, open like a bell, alone. Print: climbing vine with leaves and a few coral flowers on pale green.",
+   "ref": "d_0",
+   "refUse": "part"
+  },
+  {
+   "name": "d_8",
+   "file": "assets/art/d_8.png",
+   "size": [
+    300,
+    220
+   ],
+   "prompt": "A short wide skirt, open like a bell, alone. Print: lines that look like handwriting but are no letters, dark on cream.",
+   "ref": "d_0",
+   "refUse": "part"
+  },
+  {
+   "name": "d_9",
+   "file": "assets/art/d_9.png",
+   "size": [
+    300,
+    220
+   ],
+   "prompt": "A short wide skirt, open like a bell, alone. Print: sundown: bands from orange over yellow to violet at the hem.",
+   "ref": "d_0",
+   "refUse": "part"
+  },
+  {
+   "name": "d_10",
+   "file": "assets/art/d_10.png",
+   "size": [
+    300,
+    220
+   ],
+   "prompt": "A short wide skirt, open like a bell, alone. Print: fish scales in pale mint and yellow on sea blue.",
+   "ref": "d_0",
+   "refUse": "part"
+  },
+  {
+   "name": "d_11",
+   "file": "assets/art/d_11.png",
+   "size": [
+    300,
+    220
+   ],
+   "prompt": "A short wide skirt, open like a bell, alone. Print: gold threads and sparks on night blue.",
+   "ref": "d_0",
+   "refUse": "part"
+  },
+  {
+   "name": "star",
+   "file": "assets/art/star.png",
+   "size": [
+    760,
+    760
+   ],
+   "prompt": "The dancer in a coral skirt that is open like an umbrella, arms over her head, on one toe, loose strokes of yellow and mint behind her."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "Cover without writing: in the middle the dancer from star in a coral skirt, open like an umbrella, a pale yellow fan behind it; at the left a second dancer in the air with a checked skirt, at the right an older one kneels in a round of fish scale cloth. Loose fields of mint and yellow strokes, a wooden floor, much white.",
+   "transparent": false
+  }
+ ]
+}

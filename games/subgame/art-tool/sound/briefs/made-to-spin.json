@@ -1,0 +1,132 @@
+{
+ "title": "Made to Spin",
+ "game": "A dressmaker for a small dance company. A skirt is judged only by how it moves.",
+ "player": "Chooses cloth, width, length and chains, watches a rehearsal, changes, then sees the skirt on stage.",
+ "mood": "Quiet, bright afternoon work, then twenty seconds of a full evening. Warm, elegant, never hectic.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 60,
+   "what": "Title and menus: light on its feet, a slow circling dance. Loops, must join without a seam.",
+   "zh": "标题"
+  },
+  {
+   "name": "piano",
+   "seconds": 60,
+   "what": "Rehearsal: one person plays, a little absent-minded, much room between the notes. Loops, must join without a seam.",
+   "zh": "排练"
+  },
+  {
+   "name": "band",
+   "seconds": 40,
+   "what": "Performance: the whole company at last, big, turning, glad. This is the moment the player works for. Loops, must join without a seam.",
+   "zh": "演出"
+  },
+  {
+   "name": "end",
+   "seconds": 60,
+   "what": "After the last curtain: the theatre is dark, one skirt still turns. Loops, must join without a seam.",
+   "zh": "谢幕以后"
+  }
+ ],
+ "effects": [
+  {
+   "name": "silk",
+   "seconds": 0.5,
+   "often": "several times a minute",
+   "what": "Light cloth moves in the air. Must bear being played higher for thin cloth and lower for heavy cloth.",
+   "zh": "布动"
+  },
+  {
+   "name": "velvet",
+   "seconds": 0.6,
+   "often": "several times a minute",
+   "what": "Heavy cloth moves: one dull breath.",
+   "zh": "重布动"
+  },
+  {
+   "name": "chain",
+   "seconds": 0.4,
+   "often": "several times a minute",
+   "what": "A fine small chain touches the floor, a tiny row of sounds.",
+   "zh": "链子碰地"
+  },
+  {
+   "name": "snip",
+   "seconds": 0.3,
+   "often": "several times a minute",
+   "what": "Scissors cut cloth once.",
+   "zh": "剪"
+  },
+  {
+   "name": "count",
+   "seconds": 0.2,
+   "often": "every rehearsal",
+   "what": "The start: one short knock on wood.",
+   "zh": "开始"
+  },
+  {
+   "name": "right",
+   "seconds": 0.4,
+   "often": "every rehearsal",
+   "what": "A move sits: short, clear, content.",
+   "zh": "对了"
+  },
+  {
+   "name": "soft",
+   "seconds": 0.4,
+   "often": "every rehearsal",
+   "what": "A move is not right yet: soft, no reproach.",
+   "zh": "还不对"
+  },
+  {
+   "name": "land",
+   "seconds": 0.2,
+   "often": "every rehearsal",
+   "what": "Two soft feet land on a wooden floor.",
+   "zh": "落地"
+  },
+  {
+   "name": "clap",
+   "seconds": 1.2,
+   "often": "every performance",
+   "what": "A small full house claps.",
+   "zh": "掌声"
+  },
+  {
+   "name": "curtain",
+   "seconds": 0.8,
+   "often": "every performance",
+   "what": "A heavy curtain opens.",
+   "zh": "拉幕"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.4,
+   "often": "every few minutes",
+   "what": "Coins are counted onto a table.",
+   "zh": "付钱"
+  },
+  {
+   "name": "glad",
+   "seconds": 1,
+   "often": "every few minutes",
+   "what": "The dance was a success: warm and short.",
+   "zh": "跳成了"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "Button: a finger on paper.",
+   "zh": "按键"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "now and then",
+   "what": "Not possible now: low and soft.",
+   "zh": "不行"
+  }
+ ]
+}

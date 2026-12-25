@@ -1,0 +1,41 @@
+{
+ "title-zh": {
+  "from": "notoserifsc",
+  "to": "fonts/title-zh.ttf",
+  "files": [
+   "words.ts"
+  ],
+  "extra": "0123456789+-−–/·…“”’'—. ,:;?!%()（）？：×°½¾±›→",
+  "weight": 500
+ },
+ "title-ja": {
+  "from": "kaiseitokumin",
+  "to": "fonts/title-ja.ttf",
+  "files": [
+   "words.ts"
+  ],
+  "extra": "0123456789+-−–/·…“”’'—. ,:;?!%()（）？：×°½¾±›→"
+ },
+ "body-zh": {
+  "from": "notosanssc",
+  "to": "fonts/body-zh.ttf",
+  "files": [
+   "words.ts",
+   "pages.ts",
+   "room.ts"
+  ],
+  "extra": "0123456789+-−–/·…“”’'—. ,:;?!%()（）？：×°½¾±›→",
+  "weight": 450
+ },
+ "body-ja": {
+  "from": "notosansjp",
+  "to": "fonts/body-ja.ttf",
+  "files": [
+   "words.ts",
+   "pages.ts",
+   "room.ts"
+  ],
+  "extra": "0123456789+-−–/·…“”’'—. ,:;?!%()（）？：×°½¾±›→",
+  "weight": 450
+ }
+}
