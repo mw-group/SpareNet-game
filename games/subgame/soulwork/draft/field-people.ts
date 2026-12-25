@@ -9,7 +9,7 @@ export const people: Record<string, { until?: string; talks: Talk[] }> = {
     talks: [
       { id: 'boaster-household', after: ['boaster-first', 'field-household'],
         lines: [
-          ['You sat at that table? I have sat at that table.', 'あの食卓に着いたのか。おれも着いたことがある。', '那张桌子你坐过了？我也坐过。'],
+          ['You saw that table? I have sat at it.', 'あの食卓を見たのか。おれは着いたことがある。', '那张桌子，你看见了？我坐过。'],
           ['All right. I have seen it laid.', 'まあ、その、支度してあるのを見た。', '行吧，我见过它摆好的样子。'],
         ] },
       { id: 'boaster-marks', after: ['boaster-first', 'field-gable'],
@@ -42,17 +42,18 @@ export const people: Record<string, { until?: string; talks: Talk[] }> = {
     ],
   },
 
+  // (640 paces: to be counted again once 06 has drawn the area.)
   // Measures the roads. Numbers and directions, no other words. Her rope lies all round the heap.
   measurer: {
     talks: [
       { id: 'measurer-first',
         lines: [
-          ['Two thousand and forty paces round. Back at the first one.', 'ひと回り、二千四十歩。はじめの一歩に戻った。', '绕一圈，两千零四十步。回到第一步。'],
+          ['Six hundred and forty paces round. Back at the first one.', 'ひと回り、六百四十歩。はじめの一歩に戻った。', '绕一圈，六百四十步。回到第一步。'],
           ['It has never closed before.', '閉じたのは、はじめてだ。', '以前从来没有合上过。'],
           ['So one of the paces is wrong. I am going round again.', 'なら、どこかの一歩が違う。もう一度回る。', '那就是有一步量错了。我再走一遍。'],
         ],
         again: [
-          ['Two thousand and forty.', '二千四十。', '两千零四十。'],
+          ['Six hundred and forty.', '六百四十。', '六百四十。'],
           ['In the city I am always eleven over.', '都では、いつも十一歩あまる。', '在城里，每次都多出十一步。'],
         ] },
     ],
