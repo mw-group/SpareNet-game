@@ -8,7 +8,7 @@
 import { EDGE, hash, mix, near, noise, roadAt, soft, type Ground, type Kind, type Pad, type Road } from './land';
 import { rules } from './pass';
 import { CABIN, FOUR, LINE_Z, ROPE, ropeAt, SLOPE } from './rope';
-import { from, type Nest, type Piece, type Put, type Region, type Spot } from './things';
+import { from, type Land, type Piece, type Put } from './things';
 
 /** Feet of the masts that stand on needles of rock in the gulf. */
 const foot = (i: number): number => ROPE[i][1] - 9.6;
@@ -115,32 +115,6 @@ const BUILT: Piece[] = [
 ];
 
 const n1 = PADS.needle1, n2 = PADS.needle2;
-const SPOTS: Spot[] = [
-  { id: 'box4-hut', kind: 'letterbox', x: 20, z: -76, ry: 330 }, { id: 'box4-slope', kind: 'letterbox', x: -46, z: -76, ry: 200 }, { id: 'box4-station', kind: 'letterbox', x: -33, z: 14, ry: 160 }, { id: 'box4-saddle', kind: 'letterbox', x: -13, z: 76, ry: 60 },
-  { id: 'box4-mast', kind: 'letterbox', x: 45, z: 100, ry: 180 }, { id: 'box4-fall', kind: 'letterbox', x: -106, z: 27, ry: 220 }, { id: 'box4-gate', kind: 'letterbox', x: -25, z: 182, ry: 270 },
-  { id: 'halvar', kind: 'person', x: S.x - 1.6, z: S.z - 7.4, ry: 200 }, { id: 'signe', kind: 'person', x: 22.4, z: -70, ry: 250 }, { id: 'tove', kind: 'person', x: 5.4, z: -62.8, ry: 100 }, { id: 'postman', kind: 'person', model: 'm4-snowman', x: 3.4, z: -65.4, ry: 95 },
-  { id: 'lever-1', kind: 'lever', x: STATION.x + 0.6, z: LINE_Z + 2.62, y: HALL, ry: 90 }, { id: 'lever-2', kind: 'lever', x: n1.x + 0.9, z: LINE_Z + 1.02, y: n1.y + 6.2, ry: 90 }, { id: 'lever-3', kind: 'lever', x: n2.x + 0.9, z: LINE_Z + 1.02, y: n2.y + 6.2, ry: 90 },
-  { id: 'sledge', kind: 'sledge', x: -54.6, z: -84.4, ry: 229 },
-  { id: 'chest-four', kind: 'chest', x: FOUR + 0.95, z: LINE_Z - 2.7, y: ropeAt(FOUR).y + CABIN.roof, ry: 270, what: 'post' },
-  { id: 'chest4-fall', kind: 'chest', x: -146, z: 26, ry: 110, what: 'ribbon' }, { id: 'chest4-ledge', kind: 'chest', x: 174, z: LINE_Z + 6.4, ry: 200, what: 'ribbon' }, { id: 'chest4-gulf', kind: 'chest', x: 128, z: 12, ry: 250, what: 'stamps' }, { id: 'chest4-whirls', kind: 'chest', x: -108.3, z: 128.3, y: 53.2, ry: 220, what: 'stamps' }, { id: 'chest4-wood', kind: 'chest', x: 142, z: -146, ry: 300, what: 'stamps' }, { id: 'chest4-foot', kind: 'chest', x: -158, z: -152, ry: 70, what: 'stamps' },
-  { id: 'heart-spring', kind: 'heart', x: 54, z: -88 }, { id: 'heart-slope', kind: 'heart', x: -148, z: -154 }, { id: 'heart-mast', kind: 'heart', x: 100, z: 119 },
-  { id: 'read4-board', kind: 'read', x: STATION.x - 1.7, z: LINE_Z + 2.66, y: HALL, ry: 180, model: 'sign' }, { id: 'read4-code', kind: 'read', x: STATION.x + 2.1, z: LINE_Z - 2.62, y: HALL, ry: 0, model: 'note' }, { id: 'read4-guests', kind: 'read', x: S.x - 6.4, z: S.z - 8.4, ry: 180, what: 'leaf', model: 'note' },
-  { id: 'read4-four', kind: 'read', x: n2.x + 1.25, z: LINE_Z - 1.2, y: n2.y + 6.2, ry: 270, model: 'note' }, { id: 'read4-mast', kind: 'read', x: n1.x - 1.25, z: LINE_Z + 1.2, y: n1.y + 6.2, ry: 90, model: 'note' }, { id: 'read4-prices', kind: 'read', x: 17.4, z: -65, ry: 260, model: 'sign' }, { id: 'read4-top', kind: 'read', x: -4, z: 82.5, ry: 200, what: 'look', model: 'm4-rock-c' }, { id: 'read4-flags', kind: 'read', x: -10.4, z: 84, ry: 200, what: 'look' },
-  { id: 'gate-pass', kind: 'gate', x: -30, z: 191, ry: 0 },
-  // The gulf gives everybody back who falls into it; two more lead up to the ridge.
-  { id: 'vent4-0', kind: 'vent', x: -1, z: 16, y: 35 }, { id: 'vent4-1', kind: 'vent', x: 25, z: 42, y: 35 }, { id: 'vent4-2', kind: 'vent', x: 58, z: 20, y: 36 }, { id: 'vent4-3', kind: 'vent', x: 104, z: 40, y: 38 },
-  { id: 'vent4-4', kind: 'vent', x: 62, z: 101, y: 63 }, { id: 'vent4-5', kind: 'vent', x: -104, z: 114 }, { id: 'vent4-6', kind: 'vent', x: -30, z: 112 }, { id: 'vent4-7', kind: 'vent', x: -116, z: 31 },
-  { id: 'stray4-1', kind: 'stray', x: 84, z: -158 }, { id: 'stray4-2', kind: 'stray', x: -34, z: -132 }, { id: 'stray4-3', kind: 'stray', x: -100, z: -58 }, { id: 'stray4-4', kind: 'stray', x: 140, z: -66 },
-  { id: 'stray4-5', kind: 'stray', x: 36, z: 6 }, { id: 'stray4-6', kind: 'stray', x: -146, z: 14 }, { id: 'stray4-7', kind: 'stray', x: 108, z: 110 }, { id: 'stray4-8', kind: 'stray', x: 34, z: 142 },
-];
-
-const NESTS: Nest[] = [
-  { id: 'way4-0', x: 40, z: -140, foes: [['thornling', 0, 0], ['thornling', 4, 2]] }, { id: 'way4-1', x: -50, z: -2, foes: [['owl', 0, 0], ['thornling', -4, 2]] }, { id: 'way4-2', x: 104, z: -74, foes: [['boar', 0, 0]] }, { id: 'way4-3', x: -80, z: 8, foes: [['owl', 0, 0]] },
-  { id: 'heart-spring', x: 54, z: -88, foes: [['owl', -5, 3], ['owl', 5, 3], ['thornling', 0, -6]] }, { id: 'heart-slope', x: -146, z: -150, foes: [['boar', -5, 6], ['boar', 8, 2]] }, { id: 'heart-mast', x: 98, z: 117, foes: [['owl', -5, 2], ['owl', 5, 2], ['owl', 0, -6]] },
-  { id: 'gulf', x: 74, z: 10, foes: [['boar', 0, 0], ['owl', 8, 6]] }, { id: 'gulf-2', x: 112, z: 14, foes: [['boar', 0, 0]] }, { id: 'fall', x: -110, z: 18, foes: [['boar', 0, 0], ['thornling', 5, 4]] }, { id: 'whirls', x: -112, z: 120, foes: [['owl', -4, 0], ['boar', 5, 0]] },
-  { id: 'wood', x: 134, z: -138, foes: [['thornling', 0, 0], ['thornling', 4, 3], ['boar', -4, 4]] }, { id: 'down', x: -40, z: 142, foes: [['owl', 0, 0], ['thornling', -3, -1]] }, { id: 'gate4', x: -18, z: 160, foes: [['boar', 0, 0]] },
-];
-
 function nature(g: Ground, put: Put, free: (x: number, z: number, room: number) => boolean): void {
   const step = 5.4, n = Math.floor((2 * EDGE - 8) / step);
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
@@ -155,8 +129,8 @@ function nature(g: Ground, put: Put, free: (x: number, z: number, room: number) 
   }
 }
 
-export const fourth: Region = {
-  id: 4, rules, sea: '#eef2f8f0', cast: [0.96, 0.99, 1.05], flock: [-26, 30], pads: PADS, roads: ROADS, fields: [], wild, kind, woods, lush, blooms, built: BUILT, spots: SPOTS, nests: NESTS, nature,
+export const fourth: Land = {
+  id: 4, rules, sea: '#eef2f8f0', cast: [0.96, 0.99, 1.05], flock: [-26, 30], pads: PADS, roads: ROADS, fields: [], wild, kind, woods, lush, blooms, built: BUILT, nature,
   start: { x: 60, y: 18, z: -180, yaw: 0 }, exits: [{ x: 60, z: -193, r: 6, to: 3, at: { x: 60, y: 15, z: 180, yaw: 180 } }, { x: -30, z: 193, r: 6, to: 5, at: { x: -30, y: 20, z: -180, yaw: 0 } }],
   briars: { 'heart-spring': [66, -98, 40], 'heart-slope': [-161, -166, 30], 'heart-mast': [110, 128, 10] },
 };

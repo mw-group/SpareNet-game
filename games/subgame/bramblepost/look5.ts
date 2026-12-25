@@ -6,8 +6,8 @@ import { comeHome, HEART, heart, loose, type Arm, unread, wax, written } from '.
 import { DESK, HALL } from './land5';
 import type { Play } from './play';
 import { show, soft, type Scene } from './scene';
+import { region } from './things';
 import type { View } from './views';
-import { ANSWERS5, HOME5 } from './words5';
 import type { World } from './world';
 
 const F = HALL.y, CREAM = '#f7ead0', DEG = 180 / Math.PI;
@@ -103,7 +103,7 @@ export function view(s: Scene, w: World): View {
   function coming(p: Play): void {
     h.put(-0.6, 69.5, F); h.yaw = 180; show(odila, true); odila.play('idle');
     const eye = p.eye; eye.talk = { x: 0.6, y: F, z: 64.6, yaw: 196 };
-    p.act(HOME5.map(([who, en, ja, zh]) => [who, [en, ja, zh]]), (i) => {
+    p.act(region().home!.map(([who, en, ja, zh]) => [who, [en, ja, zh]]), (i) => {
       if (i === 1) { show(odila, false); comeHome(w); show(stack, false); h.put(DESK.x + 2.6, DESK.z + 1.4, F); h.yaw = 280; eye.talk = { x: DESK.x + 3.4, y: F, z: DESK.z - 2.2, yaw: 292 }; eye.behind(); eye.yaw = 292; }
       if (i === 3 || i === 4) hear(p, i === 3 ? 'letter' : 'page');
       if (i === 9) { w.mark('home5'); clock = 1; s.bloom(); p.sound('healed'); s.burst('petal', DESK.x, F + 1.6, DESK.z, 0.7, 2); p.hud.tell(p.s.say('bloom5'), 5); }
@@ -112,6 +112,6 @@ export function view(s: Scene, w: World): View {
   function hear(p: Play, name: string): void { p.sound(name); }
   function reading(p: Play): void {
     const left = unread(w), list = left.length ? left : written(w); if (!list.length) return;
-    p.act(list.map((k) => ['', ANSWERS5[k], p.s.say('answer5', p.s.say(k))]), (i) => { w.mark('answer-' + list[i]); }, () => { p.hud.tell(p.s.say('answers5', written(w).filter((k) => w.did('answer-' + k)).length), 4); p.save(); });
+    p.act(list.map((k) => ['', region().answers![k], p.s.say('answer5', p.s.say(k))]), (i) => { w.mark('answer-' + list[i]); }, () => { p.hud.tell(p.s.say('answers5', written(w).filter((k) => w.did('answer-' + k)).length), 4); p.save(); });
   }
 }

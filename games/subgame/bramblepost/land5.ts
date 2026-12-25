@@ -5,7 +5,7 @@
 
 import { rules } from './heart';
 import { EDGE, hash, mix, noise, roadAt, soft, type Ground, type Kind, type Pad, type Road } from './land';
-import { from, type Nest, type Piece, type Put, type Region, type Spot } from './things';
+import { from, type Land, type Piece, type Put } from './things';
 
 /** The hall: its middle line x 0, from the gate at z 60 to the wall at z 116; height of its floor; the round place where the last fight is. */
 export const HALL = { z0: 60, z1: 116, half: 15.25, y: 26.48 }, RING = { x: 0, z: 98, r: 12 };
@@ -98,29 +98,6 @@ const BUILT: Piece[] = [
   ...from(PADS, 'hollow', [['m5-root-a', 0, -9, 60], ['m5-root-b', 8, 6, 0, 1.2], ['m5-root-b', -8, 6, 120], ['m5-heap-b', 2, 8, 0, 1.2], ['m5-wall-end', -9, -2, 70]]),
 ];
 
-const SPOTS: Spot[] = [
-  { id: 'box5-edge', kind: 'letterbox', x: -35, z: -165, ry: 110 }, { id: 'box5-grove', kind: 'letterbox', x: -3, z: -89, ry: 140 }, { id: 'box5-front', kind: 'letterbox', x: -6.4, z: 30, ry: 60 }, { id: 'box5-hall', kind: 'letterbox', x: 4.6, z: 64.4, y: F, ry: 0 },
-  { id: 'heart-front', kind: 'heart', x: 0, z: 45 }, { id: 'heart-yard', kind: 'heart', x: -109, z: 47 }, { id: 'heart-hollow', kind: 'heart', x: 114, z: 79 },
-  { id: 'jorun', kind: 'person', x: DESK.x - 1.9, z: DESK.z + 2.6, y: F, ry: 110 }, { id: 'odila', kind: 'person', model: 'odila', x: DESK.x + 2.4, z: DESK.z - 2.6, y: F, ry: 330 },
-  { id: 'middle', kind: 'middle', x: RING.x, z: RING.z, y: F }, { id: 'answers', kind: 'answers', x: 9.6, z: 65.3, y: F },
-  { id: 'chest5-top', kind: 'chest', x: 0.9, z: 60.4, y: 39.32, ry: 180, what: 'ribbon' }, { id: 'chest5-yard', kind: 'chest', x: -112, z: 52, ry: 160, what: 'stamps' }, { id: 'chest5-crest', kind: 'chest', x: 121, z: -88, ry: 230, what: 'stamps' }, { id: 'chest5-hollow', kind: 'chest', x: 113, z: 84, ry: 190, what: 'ribbon' },
-  { id: 'chest5-cleft', kind: 'chest', x: -96, z: cleft(-96), ry: 90, what: 'stamps' }, { id: 'chest5-hall', kind: 'chest', x: -13.6, z: 76.8, y: F + 4.36, ry: 180, what: 'stamps' },
-  { id: 'read5-sapling', kind: 'read', x: -19, z: -150.6, ry: 200, what: 'look', model: 'm5-sapling' }, { id: 'read5-gate', kind: 'read', x: 5.2, z: 54.2, ry: 180, model: 'note' }, { id: 'read5-shelves', kind: 'read', x: 12.6, z: 74, y: F, what: 'look' }, { id: 'read5-bed', kind: 'read', x: -12.6, z: 112.6, y: F, what: 'look' },
-  { id: 'read5-calendar', kind: 'read', x: DESK.x - 4.8, z: DESK.z + 1.7, y: F, what: 'look' }, { id: 'read5-glove', kind: 'read', x: -12.9, z: 82.4, y: F, what: 'look' }, { id: 'read5-stamp', kind: 'read', x: -12.9, z: 88.8, y: F, what: 'look' }, { id: 'read5-chute', kind: 'read', x: 10.6, z: 80.2, y: F, what: 'look' },
-  // Up out of the cleft, right where the road breaks off, and in two more places.
-  { id: 'vent5-0', kind: 'vent', x: 2, z: cleft(2), y: 8 }, { id: 'vent5-1', kind: 'vent', x: -48, z: cleft(-48), y: 6 }, { id: 'vent5-2', kind: 'vent', x: 44, z: cleft(44), y: 6 }, { id: 'vent5-3', kind: 'vent', x: 104, z: -78 }, { id: 'vent5-4', kind: 'vent', x: -16, z: 52 },
-  { id: 'stray5-1', kind: 'stray', x: 26, z: -152 }, { id: 'stray5-2', kind: 'stray', x: -72, z: -104 }, { id: 'stray5-3', kind: 'stray', x: 74, z: -56 }, { id: 'stray5-4', kind: 'stray', x: -124, z: -40 },
-  { id: 'stray5-5', kind: 'stray', x: 34, z: cleft(34) }, { id: 'stray5-6', kind: 'stray', x: -58, z: 48 }, { id: 'stray5-7', kind: 'stray', x: 96, z: 92 }, { id: 'stray5-8', kind: 'stray', x: 0, z: 113.4, y: F },
-];
-
-/** All kinds that were on the way, two or three together. */
-const NESTS: Nest[] = [
-  { id: 'way5-0', x: -14, z: -134, foes: [['thornling', 0, 0], ['owl', 4, 4]] }, { id: 'way5-1', x: 18, z: -92, foes: [['crab', 0, 0], ['thornling', -3, 4]] }, { id: 'way5-2', x: 14, z: -60, foes: [['boar', 0, 0], ['gull', 5, 3]] },
-  { id: 'way5-3', x: 0, z: 17, foes: [['thornling', -3, 0], ['thornling', 3, 2]] }, { id: 'heart-front', x: 0, z: 44, foes: [['stump', -7, -3], ['lantern', 7, 2], ['pincer', 6, -8], ['owl', -6, 6]] },
-  { id: 'cleft-1', x: 30, z: cleft(30), foes: [['pincer', 0, 0], ['lantern', 4, 0]] }, { id: 'cleft-2', x: -84, z: cleft(-84), foes: [['boar', 0, 0], ['lantern', -8, 2]] },
-  { id: 'heart-yard', x: -106, z: 42, foes: [['stump', -3, 4], ['gull', 5, -4], ['gull', 0, -8]] }, { id: 'crest', x: 116, z: -94, foes: [['owl', 0, 0], ['owl', 4, 5]] }, { id: 'heart-hollow', x: 111, z: 77, foes: [['crab', 0, 0], ['boar', -5, 6], ['thornling', 5, -3]] },
-];
-
 function nature(g: Ground, put: Put, free: (x: number, z: number, room: number) => boolean): void {
   const step = 5.4, n = Math.floor((2 * EDGE - 8) / step);
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
@@ -134,8 +111,8 @@ function nature(g: Ground, put: Put, free: (x: number, z: number, room: number) 
   }
 }
 
-export const fifth: Region = {
-  id: 5, rules, cast: [1.05, 0.95, 0.93], flock: [0, 88], pads: PADS, roads: ROADS, fields: [], wild, kind, woods, lush, blooms, built: BUILT, spots: SPOTS, nests: NESTS, nature,
+export const fifth: Land = {
+  id: 5, rules, cast: [1.05, 0.95, 0.93], flock: [0, 88], pads: PADS, roads: ROADS, fields: [], wild, kind, woods, lush, blooms, built: BUILT, nature,
   start: { x: -30, y: 20, z: -180, yaw: 0 }, exits: [{ x: -30, z: -193, r: 6, to: 4, at: { x: -30, y: 22, z: 180, yaw: 180 } }],
   briars: { 'heart-front': [0, 56.4, 0], 'heart-yard': [-121, 46, 90], 'heart-hollow': [124, 84, 80] },
 };

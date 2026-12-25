@@ -3,7 +3,7 @@
 
 import { EDGE, hash, inField, near, mix, noise, roadAt, soft, type Field, type Ground, type Kind, type Pad, type Road } from './land';
 import { rules } from './valley';
-import { from, T, type Nest, type Piece, type Put, type Region, type Spot } from './things';
+import { from, T, type Land, type Piece, type Put } from './things';
 
 const PADS: Record<string, Pad> = {
   station: { x: -128, z: -122, r: 13, soft: 34, y: 23 },
@@ -112,36 +112,6 @@ const BUILT: Piece[] = [
 ];
 
 
-const SPOTS: Spot[] = [
-  { id: 'box-station', kind: 'letterbox', x: -119.4, z: -127.6, ry: 280 }, { id: 'box-village', kind: 'letterbox', x: -31, z: -46, ry: 200 }, { id: 'box-top', kind: 'letterbox', x: 14, z: 39, ry: 200 },
-  { id: 'box-light', kind: 'letterbox', x: 150, z: -137, ry: 250 }, { id: 'box-sorting', kind: 'letterbox', x: 126, z: 70, ry: 180 }, { id: 'box-shepherd', kind: 'letterbox', x: -141, z: 12, ry: 140 }, { id: 'box-gate', kind: 'letterbox', x: 57, z: 164, ry: 160 },
-  { id: 'odila', kind: 'person', x: -122.8, z: -123.4, ry: 240 }, { id: 'tobit', kind: 'person', x: -19, z: -50, ry: 230 }, { id: 'pim', kind: 'person', x: -36, z: -48, ry: 150 }, { id: 'hanne', kind: 'person', x: -31.5, z: -57.5, ry: 300 },
-  { id: 'runa', kind: 'person', x: -145, z: 16, ry: 160 }, { id: 'ansgar', kind: 'person', x: 103, z: -49.5, ry: 200 }, { id: 'maren', kind: 'person', x: 153, z: -141, ry: 270 },
-  { id: 'dummy-1', kind: 'dummy', x: -125.2, z: -117.4, ry: 200 }, { id: 'dummy-2', kind: 'dummy', x: -122.4, z: -115.4, ry: 215 },
-  { id: 'horn', kind: 'horn', x: 22, z: 48, y: 66.4 },
-  { id: 'chest-top', kind: 'chest', x: 25.5, z: 44.5, ry: 220, y: 53, what: 'stamps' }, { id: 'chest-wood', kind: 'chest', x: -118, z: 118, ry: 140, what: 'ribbon' }, { id: 'chest-hill', kind: 'chest', x: 71, z: -5, ry: 230, what: 'stamps' },
-  { id: 'chest-shore', kind: 'chest', x: 34, z: -146, ry: 0, what: 'ribbon' }, { id: 'chest-hall', kind: 'chest', x: 132, z: 107.4, ry: 180, what: 'blade' }, { id: 'chest-crag', kind: 'chest', x: 168, z: 24, ry: 250, what: 'ribbon' }, { id: 'chest-west', kind: 'chest', x: -168, z: -62, ry: 90, what: 'stamps' },
-  { id: 'heart-wood', kind: 'heart', x: -112, z: 113 }, { id: 'heart-hill', kind: 'heart', x: 67, z: -8 }, { id: 'heart-shore', kind: 'heart', x: 35, z: -139 },
-  // On the high plinth, on a pillar and on the wall of the sorting house.
-  { id: 'bell-1', kind: 'bell', x: 120, z: 94, y: 20.54 }, { id: 'bell-2', kind: 'bell', x: 144, z: 84, y: 22.52 }, { id: 'bell-3', kind: 'bell', x: 149, z: 93, y: 22.4 },
-  { id: 'door-hall', kind: 'door', x: 132, z: 99, ry: 0 }, { id: 'gate-north', kind: 'gate', x: 62, z: 181, ry: 0 },
-  { id: 'vent-0', kind: 'vent', x: -92, z: -128 }, { id: 'vent-1', kind: 'vent', x: -8, z: 14 }, { id: 'vent-2', kind: 'vent', x: 98, z: 66 }, { id: 'vent-3', kind: 'vent', x: -96, z: 26 }, { id: 'vent-4', kind: 'vent', x: 150, z: -122 }, { id: 'vent-5', kind: 'vent', x: -8, z: 128 },
-  // Letters that got away: folded birds which fly up when somebody comes near, and settle a little further on.
-  { id: 'stray-1', kind: 'stray', x: -104, z: -128 }, { id: 'stray-2', kind: 'stray', x: -92, z: 44 }, { id: 'stray-3', kind: 'stray', x: -62, z: 58 }, { id: 'stray-4', kind: 'stray', x: -20, z: 148 },
-  { id: 'stray-5', kind: 'stray', x: 142, z: -26 }, { id: 'stray-6', kind: 'stray', x: 84, z: 124 }, { id: 'stray-7', kind: 'stray', x: 60, z: -92 }, { id: 'stray-8', kind: 'stray', x: -158, z: -92 },
-  { id: 'stray-9', kind: 'stray', x: -156, z: 92 }, { id: 'stray-10', kind: 'stray', x: -40, z: -128 }, { id: 'stray-11', kind: 'stray', x: 22, z: 16 }, { id: 'stray-12', kind: 'stray', x: 134, z: 40 },
-];
-
-
-/** Where the brambles live. A camp with a heart comes back until the heart is broken; the others after a rest at a letterbox. */
-const NESTS: Nest[] = [
-  { id: 'heart-wood', x: -112, z: 112, foes: [['thornling', -5, 3], ['thornling', 5, 4], ['thornling', 1, -6], ['stump', 0, 5]] },
-  { id: 'heart-hill', x: 66, z: -8, foes: [['thornling', -4, -4], ['thornling', 5, -3], ['thornling', -3, 5]] },
-  { id: 'heart-shore', x: 34, z: -138, foes: [['thornling', -5, 1], ['thornling', 5, 2], ['stump', 0, -5]] },
-  { id: 'way-0', x: -99, z: -108, foes: [['thornling', 0, 0]] }, { id: 'way-1', x: -78, z: -80, foes: [['thornling', 0, 0], ['thornling', 4, 3]] }, { id: 'way-2', x: -100, z: -20, foes: [['thornling', 2, 0], ['thornling', -3, 2]] }, { id: 'way-3', x: 98, z: 62, foes: [['thornling', 0, 0], ['thornling', 4, 3]] },
-  { id: 'court', x: 132, z: 86, foes: [['thornling', -5, 2], ['thornling', 6, -3]] }, { id: 'hall', x: 132, z: 95, foes: [['stump', 0, 0]] }, { id: 'north', x: 62, z: 146, foes: [['stump', 0, 0], ['thornling', 5, 2], ['thornling', -5, 2]] },
-  { id: 'crag', x: 168, z: 60, foes: [['thornling', 0, 0], ['thornling', 4, -3]] }, { id: 'west', x: -152, z: -40, foes: [['thornling', 0, 0], ['thornling', 3, 3]] }, { id: 'stones', x: -50, z: 74, foes: [['stump', 0, 0]] },
-];
 
 
 function nature(g: Ground, put: Put, free: (x: number, z: number, room: number) => boolean): void {
@@ -168,8 +138,8 @@ function nature(g: Ground, put: Put, free: (x: number, z: number, room: number) 
   }
 }
 
-export const first: Region = {
-  id: 1, rules, flock: [-84, -84], pads: PADS, roads: ROADS, fields: FIELDS, wild, kind, woods, lush, blooms, built: BUILT, spots: SPOTS, nests: NESTS, nature, own: /^(pier|bridge)$/,
+export const first: Land = {
+  id: 1, rules, flock: [-84, -84], pads: PADS, roads: ROADS, fields: FIELDS, wild, kind, woods, lush, blooms, built: BUILT, nature, own: /^(pier|bridge)$/,
   start: { x: -129.5, y: 23, z: -128, yaw: 65 }, exits: [{ x: 62, z: 193, r: 6, to: 2, at: { x: 0, y: 20, z: -180, yaw: 0 } }],
   briars: { 'heart-wood': [-118, 132, 30], 'heart-hill': [80, -23, 120], 'heart-shore': [20, -155, 75] },
 };

@@ -9,11 +9,11 @@ import { Screen } from './kit';
 import { broken, chart, cover, help, onward, rest, smith } from './menu';
 import { dark, Scene } from './scene';
 import { hear } from './sounds';
-import { TALK } from './talk';
 import type { Line } from './words';
 import { PADS } from './land';
 import { LANDS, MODELS, needs } from './look';
-import { SPOTS, type Spot } from './things';
+import { hold, LANDS as SHAPES } from './regions';
+import { region, SPOTS, type Spot, type Story } from './things';
 import { fresh, World, type Deeds, type News } from './world';
 
 const DEG = 180 / Math.PI;
@@ -48,7 +48,7 @@ export class Play {
     h.yaw = Math.atan2(q.x - h.x, q.z - h.z) * DEG;
     this.eye.talk = { x: q.x, y: w.yOf(q), z: q.z, yaw: this.eye.side((q.x + h.x) / 2, w.yOf(q), (q.z + h.z) / 2, h.yaw) };
     const letter = w.deeds.bag.includes(q.id); if (letter) { hear(this.ctx, 'letter'); this.scene.burst('petal', q.x, w.yOf(q) + 1, q.z, 0.3, 1.1); }
-    this.talk = new Talk(s, s.say(q.id), TALK[key].map((l) => s.pick(l)), () => {
+    this.talk = new Talk(s, s.say(q.id), region().talk[key].map((l) => s.pick(l)), () => {
       this.talk = null; const got = w.talked(q.id); this.scene.talker = ''; this.eye.talk = null;
       if (got) { hear(this.ctx, 'stamp'); this.hud.tell(s.say('gotStamps', got)); }
       this.save();
@@ -172,7 +172,7 @@ export class Play {
       // Things and people
       case 'near': break;
       case 'talk': this.speak(n.spot); break;
-      case 'read': this.halt(); this.s.browse = false; hear(this.ctx, 'page'); this.talk = new Talk(this.s, say(n.spot.what ?? 'board'), (TALK[n.spot.id] ?? []).map((l) => this.s.pick(l)), () => { this.talk = null; this.go(); }); break;
+      case 'read': this.halt(); this.s.browse = false; hear(this.ctx, 'page'); this.talk = new Talk(this.s, say(n.spot.what ?? 'board'), (region().talk[n.spot.id] ?? []).map((l) => this.s.pick(l)), () => { this.talk = null; this.go(); }); break;
       case 'rested': this.sound('rest'); u.tell(say('rested')); s.ring('wave', h.x, h.y + 0.2, h.z, 0, 2.6, 0.7); this.save(); break;
       case 'found': this.sound('stamp'); u.tell(say('found') + '  ' + say(n.id)); break;
       case 'chest': this.sound('chest'); s.got = 1.5; s.burst('paper', n.spot.x, w.yOf(n.spot) + 0.8, n.spot.z, 1, 1); this.sound('find', undefined, 0.8); u.card(({ stamps: 'stamp', blade: 'do-heavy', post: 'letter' } as Record<string, string>)[n.what] ?? 'do-jump', say(n.what, n.n), say(n.what + (n.what === 'post' && w.deeds.land > 2 ? w.deeds.land : '') + 'Text', n.what === 'gust' ? this.s.key('dodge') : '')); this.save(); break;
@@ -186,11 +186,15 @@ export class Play {
       case 'caught': { const q = w.strays.find((x) => x.spot.id === n.id); if (q) s.burst('paper', q.x, q.y, q.z, 1.1, 0.8); this.sound('catch'); u.tell(this.s.say('stray', n.n, w.strayed)); this.save(); break; }
       case 'seal': this.sound('find'); u.card('seal', say('seal'), say(w.deeds.land === 1 ? 'sealText' : 'sealText2')); break;
       case 'own': s.view.tell?.(n, this); break;
-      case 'leave': this.travel(n.exit.to, n.exit.at); break;
+      case 'leave': void this.travel(n.exit.to, n.exit.at); break;
     }
   }
-  /** Over the border: what was done goes along, the other land is built behind the curtain. */
-  private travel(to: number, at: { x: number; y: number; z: number; yaw: number }): void { this.halt(); this.s.browse = false; hear(this.ctx, 'page'); this.ctx.save.set('deeds', { ...this.world.keep(), land: to, ...at }); this.ctx.goto('play'); }
+  /** Over the border: what was done goes along, the other land is built behind the curtain. The platform opens the land ahead. */
+  private async travel(to: number, at: { x: number; y: number; z: number; yaw: number }): Promise<void> {
+    this.halt(); this.s.browse = false; hear(this.ctx, 'page');
+    const land = this.world.deeds.land; if (to > land) await this.ctx.content.result('lands', land - 1, { won: true });
+    this.ctx.save.set('deeds', { ...this.world.keep(), land: to, ...at }); this.ctx.goto('play');
+  }
   help(): void { this.halt(); help(this.s, this.go); }
 }
 
@@ -201,6 +205,9 @@ export function playScene(): SceneDef {
       play = null; const old = (data as { fresh?: boolean } | undefined)?.fresh ? null : ctx.save.get<Deeds | null>('deeds', null), curtain = new Screen(ctx); curtain.browse = false; const lid = cover(curtain);
       await ctx.time.wait(0.05);
       const deeds: Deeds = old ? { ...fresh(), ...old } : fresh();
+      // A journey from before the platform kept the lands goes on in the furthest one that is open.
+      const open = ctx.content.reached('lands') + 1; if (deeds.land > open) Object.assign(deeds, { land: open }, SHAPES[open].start);
+      hold(deeds.land, await ctx.content.get<Story>('lands', deeds.land - 1));
       // The files of the other lands go, those of this one come.
       ctx.release(Object.entries(LANDS).filter(([id]) => +id !== deeds.land).flatMap(([, l]) => l).filter((k) => (MODELS[k] || /^sheet|^g-/.test(k)) && !LANDS[deeds.land].includes(k))); await ctx.load(needs(deeds.land));
       const p = new Play(ctx, deeds), h = p.world.hero; let n = 0;

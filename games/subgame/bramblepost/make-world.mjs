@@ -9,7 +9,7 @@ const here = import.meta.dirname, out = join(here, 'assets');
 mkdirSync(out, { recursive: true });
 registerHooks({ resolve: (s, c, next) => next(/^\.\/[a-z0-9-]+$/.test(s) ? s + '.ts' : s, c) });
 const id = Number(process.argv[2] ?? 1), tag = id === 1 ? '' : id;
-const { enter } = await import('./regions.ts'); enter(id);
+const { enter, hold } = await import('./regions.ts'); (await import('./content/lands.ts')).default.forEach((l, i) => hold(i + 1, l)); enter(id);
 const { Ground, EDGE, CELL, blooms, kindAt, lush, noise, woods, soft } = await import('./land.ts');
 const { nature, built, SHAPES } = await import('./things.ts');
 

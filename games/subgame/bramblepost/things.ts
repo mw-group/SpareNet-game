@@ -1,6 +1,7 @@
 // Bramblepost, what stands on the land: trees, rocks, houses, walls, and the places where something happens. The rules
 // bump into the solids listed here, scene.ts draws the pieces, make-world.mjs darkens the ground below them.
 
+import type { Line } from './words';
 import { FIELDS, hash, inField, PADS, roadAt, useShape, type Ground, type LandShape } from './land';
 import { COAST } from './shapes3';
 import { HIGH_PASS } from './shapes4';
@@ -91,7 +92,7 @@ export interface Rules {
   songs: [pad: string, radius: number, song: string][];
   /** The line that leads on, a key of words.ts, and the spot it leads to; null when only letters or nothing is left. */
   goal(w: World): { key: string; spot: string | null } | null;
-  /** The words somebody has now, a key of talk.ts; null for the usual ones. */
+  /** The words somebody has now, a key of the land's talk; null for the usual ones. */
   says?(w: World, id: string): string | null;
   /** Somebody has spoken; `key` is what they said. */
   told?(w: World, id: string, key: string): void;
@@ -133,9 +134,20 @@ export interface Rules {
   /** A bar beside the courier, 0 to 1; 0 hides it. */
   bar?(w: World): number;
 }
-/** Everything that belongs to one land. */
-export interface Region extends LandShape {
-  id: number; built: Piece[]; spots: Spot[]; nests: Nest[]; rules: Rules;
+/** What happens in a land and what is said there, as the platform hands it out (content/lands.ts). */
+export interface Story {
+  /** Every key is one meeting or one thing to read, every line one page of it. says() in world.ts chooses the key. */
+  talk: Record<string, Line[]>;
+  /** Goals, names of letterboxes, the end of the land; they join words.ts. */
+  words: Record<string, Line>;
+  spots: Spot[]; nests: Nest[];
+  /** The last land: the scene after the fight (who speaks, '' is the teller), and what those write who got a letter. */
+  home?: [who: 'odila' | 'jorun' | '', en: string, ja: string, zh: string][];
+  answers?: Record<string, Line>;
+}
+/** The shape of one land and what its places do. */
+export interface Land extends LandShape {
+  id: number; built: Piece[]; rules: Rules;
   /** Colour of the water, with its thickness; what red, green and blue of the daylight are multiplied by; where letters nobody caught turn in the sky. */
   sea?: string; cast?: [r: number, g: number, b: number]; flock?: [x: number, z: number];
   /** Trees, rocks and bushes: the same every time. */
@@ -149,6 +161,8 @@ export interface Region extends LandShape {
   /** The high brambles of a heart: place and turn. */
   briars: Record<string, [x: number, z: number, ry: number]>;
 }
+/** Everything that belongs to one land. */
+export type Region = Land & Story;
 export type Put = (model: string, x: number, z: number, ry: number, size: number, dy?: number) => void;
 let now: Region;
 export let SPOTS: Spot[] = [], NESTS: Nest[] = [];

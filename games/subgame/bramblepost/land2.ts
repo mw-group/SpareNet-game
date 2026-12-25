@@ -4,7 +4,7 @@
 
 import { hash, mix, noise, roadAt, soft, EDGE, type Ground, type Kind, type Pad, type Road } from './land';
 import { BOG, rules } from './moor';
-import { from, type Nest, type Piece, type Put, type Region, type Spot } from './things';
+import { from, type Land, type Piece, type Put } from './things';
 
 const PADS: Record<string, Pad> = {
   entry: { x: 0, z: -178, r: 8, soft: 12, y: 20 },
@@ -110,34 +110,6 @@ const BUILT: Piece[] = [
   { model: 'sign', x: -31, y: 0, z: -86, ry: 90, size: 1 }, { model: 'sign', x: 40, y: 0, z: -78, ry: 0, size: 1 },
 ];
 
-const SPOTS: Spot[] = [
-  { id: 'box2-moor', kind: 'letterbox', x: -17, z: -106, ry: 200 }, { id: 'box2-orlo', kind: 'letterbox', x: 29, z: -82, ry: 60 }, { id: 'box2-winder', kind: 'letterbox', x: 40, z: 81, ry: 200 }, { id: 'box2-goats', kind: 'letterbox', x: -21, z: 9, ry: 240 },
-  { id: 'box2-pump', kind: 'letterbox', x: -73.5, z: 84, ry: 250 }, { id: 'box2-peat', kind: 'letterbox', x: 126, z: -58, ry: 180 }, { id: 'box2-brink', kind: 'letterbox', x: 17, z: 131, ry: 230 },
-  { id: 'berthe', kind: 'person', x: -23, z: -113, ry: 170 }, { id: 'orlo', kind: 'person', x: 40.5, z: -84, ry: 230 }, { id: 'nils', kind: 'person', x: -28, z: 13, ry: 200 }, { id: 'pepper', kind: 'person', x: -31, z: 17, ry: 120 }, { id: 'ebba', kind: 'person', x: 130, z: -61, ry: 230 },
-  { id: 'lamp-0', kind: 'lamp', x: 39.5, z: -74, ry: 180 }, { id: 'lamp-1', kind: 'lamp', x: 62.5, z: -44, ry: 230 }, { id: 'lamp-2', kind: 'lamp', x: 40.4, z: -18, ry: 90 }, { id: 'lamp-3', kind: 'lamp', x: 60.4, z: 3, ry: 150 }, { id: 'lamp-4', kind: 'lamp', x: 87.6, z: 16.5, ry: 270 }, { id: 'lamp-5', kind: 'lamp', x: 63.4, z: 40, ry: 90 },
-  { id: 'chest-winder', kind: 'chest', x: 51.6, z: 84.6, y: 46.51, ry: 180, what: 'post' }, { id: 'chest-mine', kind: 'chest', x: -119.6, z: 9.5, y: -7, ry: 90, what: 'gust' },
-  { id: 'chest2-slates', kind: 'chest', x: 138, z: 71, ry: 180, what: 'ribbon' }, { id: 'chest2-pump', kind: 'chest', x: -103, z: 107, ry: 130, what: 'stamps' }, { id: 'chest2-bog', kind: 'chest', x: 106, z: -31, ry: 300, what: 'stamps' }, { id: 'chest2-quarry', kind: 'chest', x: -152, z: 8, ry: 100, what: 'stamps' }, { id: 'chest2-wood', kind: 'chest', x: -158, z: -96, ry: 60, what: 'stamps' },
-  { id: 'heart-bog', kind: 'heart', x: 103, z: -26 }, { id: 'heart-quarry', kind: 'heart', x: -151, z: 1 }, { id: 'heart-slates', kind: 'heart', x: 138, z: 63 },
-  { id: 'sluice-west', kind: 'sluice', x: -99, z: 85, ry: 180 }, { id: 'sluice-mid', kind: 'sluice', x: -92, z: 85, ry: 180 }, { id: 'sluice-east', kind: 'sluice', x: -85, z: 85, ry: 180 },
-  { id: 'gate-gorge', kind: 'gate', x: 10, z: 192, ry: 0 },
-  { id: 'vent2-0', kind: 'vent', x: -86, z: -8, y: 0 }, { id: 'vent2-1', kind: 'vent', x: 14, z: -10 }, { id: 'vent2-2', kind: 'vent', x: 72, z: 62 }, { id: 'vent2-3', kind: 'vent', x: 96, z: 76 }, { id: 'vent2-4', kind: 'vent', x: -64, z: -74 },
-  ...ISLES.map((x, i): Spot => ({ id: 'vent2-g' + i, kind: 'vent', x, z: gorge(x), y: 9 })),
-  // Boards and leaves to read; their words stand in words2.ts.
-  { id: 'read2-village', kind: 'read', x: -31, z: -86 }, { id: 'read2-lamps', kind: 'read', x: 40, z: -78 }, { id: 'read2-winder', kind: 'read', x: 53.3, z: 85.3, y: 46.51, ry: 200, what: 'leaf', model: 'note' }, { id: 'read2-pump', kind: 'read', x: -89.4, z: 87, ry: 180, model: 'note' },
-  { id: 'read2-hooks', kind: 'read', x: -120.4, z: 2.6, y: -7, ry: 90, what: 'look', model: 'note' }, { id: 'read2-glove', kind: 'read', x: -117.4, z: 12, y: -7, ry: 90, what: 'leaf', model: 'note' }, { id: 'read2-out', kind: 'read', x: 76, z: gorge(76) + 2.6, ry: 180, what: 'leaf', model: 'note' }, { id: 'read2-slates', kind: 'read', x: 133.4, z: 58, ry: 150, what: 'look', model: 'note' },
-  { id: 'read2-goat', kind: 'read', x: -17, z: 15, ry: 240, what: 'leaf', model: 'note' }, { id: 'read2-sack', kind: 'read', x: 136.8, z: -66.6, ry: 200, what: 'leaf', model: 'note' }, { id: 'read2-brink', kind: 'read', x: 12.6, z: 141.6, ry: 180, model: 'note' },
-  { id: 'stray2-1', kind: 'stray', x: 14, z: -142 }, { id: 'stray2-2', kind: 'stray', x: -96, z: -112 }, { id: 'stray2-3', kind: 'stray', x: 100, z: -132 }, { id: 'stray2-4', kind: 'stray', x: 160, z: -2 },
-  { id: 'stray2-5', kind: 'stray', x: -146, z: 128 }, { id: 'stray2-6', kind: 'stray', x: 4, z: 78 }, { id: 'stray2-7', kind: 'stray', x: 96, z: 112 }, { id: 'stray2-8', kind: 'stray', x: -118, z: 48 },
-];
-
-const NESTS: Nest[] = [
-  { id: 'way2-0', x: -8, z: -140, foes: [['thornling', 0, 0], ['thornling', 4, 2]] }, { id: 'way2-1', x: -32, z: -58, foes: [['crab', 0, 0]] }, { id: 'way2-2', x: 88, z: -92, foes: [['thornling', 0, 0], ['crab', 5, 3]] },
-  { id: 'bog-1', x: 50, z: -32, foes: [['lantern', 0, 0]] }, { id: 'bog-2', x: 78, z: 10, foes: [['lantern', 0, 0], ['thornling', -4, 4]] }, { id: 'bog-3', x: 62, z: 52, foes: [['thornling', 0, 0], ['thornling', 4, 2]] },
-  { id: 'heart-bog', x: 102, z: -26, foes: [['lantern', -5, 4], ['lantern', 5, 3], ['thornling', 0, -6]] }, { id: 'heart-quarry', x: -149, z: 3, foes: [['crab', 1, 9], ['thornling', 2, -8], ['thornling', 4, 4]] }, { id: 'heart-slates', x: 138, z: 64, foes: [['crab', 0, -6], ['lantern', -6, 4], ['lantern', 6, 4]] },
-  { id: 'pump', x: -92, z: 90, foes: [['crab', 0, 6], ['thornling', -6, 6], ['thornling', 7, 6]] }, { id: 'mine', x: -106, z: 2, foes: [['crab', -6, 0], ['crab', 0, 8], ['lantern', 6, -6]], after: 'drained' },
-  { id: 'slates-way', x: 114, z: 80, foes: [['thornling', 0, 0], ['lantern', 3, 6]] }, { id: 'brink', x: 26, z: 118, foes: [['lantern', 0, 0], ['crab', -4, 2]] }, { id: 'moss', x: -146, z: -84, foes: [['thornling', 0, 0], ['thornling', 4, 3], ['crab', -4, 4]] },
-];
-
 function nature(g: Ground, put: Put, free: (x: number, z: number, room: number) => boolean): void {
   const step = 5.4, n = Math.floor((2 * EDGE - 8) / step);
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
@@ -154,8 +126,8 @@ function nature(g: Ground, put: Put, free: (x: number, z: number, room: number) 
   }
 }
 
-export const second: Region = {
-  id: 2, rules, sea: '#4c7f98b0', cast: [0.95, 0.95, 1.05], flock: [6, -126], pads: PADS, roads: ROADS, fields: [], wild, kind, woods, lush, blooms, built: BUILT, spots: SPOTS, nests: NESTS, nature,
+export const second: Land = {
+  id: 2, rules, sea: '#4c7f98b0', cast: [0.95, 0.95, 1.05], flock: [6, -126], pads: PADS, roads: ROADS, fields: [], wild, kind, woods, lush, blooms, built: BUILT, nature,
   start: { x: 0, y: 20, z: -180, yaw: 0 }, exits: [{ x: 0, z: -193, r: 6, to: 1, at: { x: 62, y: 27, z: 178, yaw: 180 } }, { x: 10, z: 193, r: 6, to: 3, at: { x: 10, y: 14, z: -178, yaw: 0 } }],
   briars: { 'heart-bog': [112, -42, 40], 'heart-quarry': [-163, -10, 100], 'heart-slates': [138, 82, 10] },
 };

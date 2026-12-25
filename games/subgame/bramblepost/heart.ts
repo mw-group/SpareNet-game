@@ -2,8 +2,7 @@
 // answers. The moves of the Unopened are told in regions.md, last chapter; what they look like stands in look5.ts.
 
 import type { Blow } from './hero';
-import { SPOTS, T, type Rules, type Spot } from './things';
-import { ANSWERS5 } from './words5';
+import { region, SPOTS, T, type Rules, type Spot } from './things';
 import type { World } from './world';
 
 /** Where the parts of the Unopened hang and are rooted, in the hall of land5.ts. */
@@ -27,7 +26,7 @@ export const heart = (w: World): Heart => w.own as Heart;
 export const wax = (w: World): number => Math.min(3, heart(w).round);
 
 /** Those who have written back: whoever said thanks, and those four who only had to get their letter. */
-export const written = (w: World): string[] => Object.keys(ANSWERS5).filter((k) => w.did((k === 'orlo' || k === 'ansgar' || k === 'tenant' ? 'letter-' : 'thanks-') + k));
+export const written = (w: World): string[] => Object.keys(region().answers!).filter((k) => w.did((k === 'orlo' || k === 'ansgar' || k === 'tenant' ? 'letter-' : 'thanks-') + k));
 export const unread = (w: World): string[] => written(w).filter((k) => !w.did('answer-' + k));
 
 /** The three hearts that hold the gate of the hall, and how many of them are broken. */

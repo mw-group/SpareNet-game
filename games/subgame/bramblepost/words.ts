@@ -1,8 +1,5 @@
-// Bramblepost, every word on the screen in English, Japanese and Chinese. What people say stands in talk.ts.
+// Bramblepost, every word on the screen in English, Japanese and Chinese. What people say, goals and names of places come with the land (content/lands.ts).
 
-import { WORDS3 } from './words3';
-import { WORDS4 } from './words4';
-import { WORDS5 } from './words5';
 
 export type Lang = 'en' | 'ja' | 'zh';
 export type Line = [en: string, ja: string, zh: string];
@@ -25,20 +22,6 @@ export const WORDS: Record<string, Line> = {
   saved: ['Your journey is kept by itself.', '旅の記録は自動で残ります。', '旅程会自动保存。'],
   ok: ['Good', 'わかった', '知道了'],
   // Lines that lead on
-  'goal-odila': ['Speak with the postmistress', '郵便局長と話す', '去和邮局局长说话'],
-  'goal-horn': ['Fetch the post horn from the top of the tower', '塔のてっぺんの郵便ラッパを取る', '到塔顶取下邮号'],
-  'goal-bells': ['Ring all three bells of the old sorting house', '古い仕分け所の鐘を三つとも鳴らす', '敲响旧分拣所的三口钟'],
-  'goal-hall': ['Look inside the sorting hall', '仕分け所の広間へ入る', '进分拣大厅看看'],
-  'goal-gate': ['Blow the horn before the bramble wall in the north', '北のいばらの壁の前でラッパを吹く', '到北边的荆棘墙前吹响邮号'],
-  'goal-north': ['Follow the road north, through the broken brambles', '北の道を、開いたいばらの先へ', '沿着北路，穿过敞开的荆棘'],
-  'goal-berthe': ['Look for somebody in the slate village', '石板の村で人を探す', '到石板村里找人打听'],
-  'goal-orlo': ['Visit the lamp keeper at the edge of the bog', '沼のほとりの灯守を訪ねる', '拜访沼泽边的守灯人'],
-  'goal-lamps': ['Carry the flame from lamp to lamp through the fog', '灯から灯へ、霧の中を火を運ぶ', '带着火苗，一盏一盏点亮雾里的灯'],
-  'goal-winder': ['Climb the winding tower and fetch the lost post bag', '巻き上げ塔に登り、失われた郵便かばんを取る', '爬上卷扬塔，取回遗落的邮包'],
-  'goal-letter-berthe': ['Bring Berthe her letter', 'ベルテに手紙を届ける', '把信交给贝尔特'],
-  'goal-sluices': ['Open the sluices of the pump house: west, east, middle', '揚水場の水門を開ける：西、東、真ん中', '打开水泵房的水闸：西、东、中间'],
-  'goal-mine': ['Look into the mouth of the mine, down in the quarry', '採石場の底、坑道の入口を調べる', '到采石坑底，看看矿洞口'],
-  'goal-gorge': ['Glide over the gorge and blow the horn on the far side', '峡谷を凧で越え、向こう側でラッパを吹く', '乘风筝越过峡谷，在对岸吹响邮号'],
   'goal-letters': ['Deliver the letters in your bag', 'かばんの手紙を届ける', '把包里的信送到'],
   'goal-free': ['Look for what the land still hides', 'この土地に眠るものを探す', '找找这片土地还藏着什么'],
   // What the hand can do
@@ -55,7 +38,6 @@ export const WORDS: Record<string, Line> = {
   stamps: ['# postage stamps', '切手 # 枚', '# 张邮票'],
   stampsText: ['Hanne in the village takes them for sharpening your blade.', '村のハンネに渡すと刃を研いでくれる。', '村里的汉娜收邮票，帮你磨刀。'],
   post: ['A post bag, ten years old', '十年前の郵便かばん', '十年前的邮包'],
-  postText: ['Four letters, dry as on the first day: for Berthe, Orlo, Ebba and Nils.', '手紙が四通、少しも濡れていない。ベルテ、オルロ、エッバ、ニルス宛て。', '四封信，一点没受潮：给贝尔特、奥洛、艾芭和尼尔斯。'],
   gust: ['Jorun’s clasp', 'ヨルンの留め金', '约伦的扣环'],
   gustText: ['Once in every flight, #: the kite catches a gust and shoots ahead.', '滑空中に一度だけ、#で突風をつかみ、前へ飛び出す。', '每次滑翔可用一次：按#，风筝抓住一阵强风向前冲。'],
   // Slatemoor: lamps, sluices
@@ -93,13 +75,7 @@ export const WORDS: Record<string, Line> = {
   mapHint: ['Choose a letterbox to travel there', 'ポストを選ぶとそこへ移動', '选择邮筒就能过去'],
   mapFight: ['No travelling while brambles are after you', '追われている間は移動できない', '被荆棘怪追赶时不能移动'],
   letters: ['Letters', '手紙', '信件'], strays: ['Stray letters', 'はぐれ手紙', '走失的信'], hearts: ['Bramble hearts', 'いばらの心臓', '荆棘之心'], ribbons: ['Ribbons', 'リボン', '丝带'], time: ['Time', '時間', '时间'],
-  'box-station': ['Hill post office', '丘の郵便局', '山坡邮局'], 'box-village': ['Mill village', '粉ひきの村', '磨坊村'], 'box-top': ['Tower crag', '塔の岩山', '高塔岩'], 'box-light': ['Lighthouse', '灯台', '灯塔'], 'box-sorting': ['Old sorting house', '古い仕分け所', '旧分拣所'], 'box-shepherd': ['Shepherd’s hut', '羊飼いの家', '牧羊人小屋'], 'box-gate': ['North road', '北の道', '北路'],
-  'box2-moor': ['Slate village', '石板の村', '石板村'], 'box2-orlo': ['Lamp keeper’s hut', '灯守の小屋', '守灯人小屋'], 'box2-winder': ['Winding tower', '巻き上げ塔', '卷扬塔'], 'box2-goats': ['Goat pasture', '山羊の牧場', '山羊牧场'], 'box2-pump': ['Pump house', '揚水場', '水泵房'], 'box2-peat': ['Peat cutting', '泥炭掘り場', '泥炭场'], 'box2-brink': ['Edge of the gorge', '峡谷の縁', '峡谷边'],
   // End of the first land
-  end: ['The road goes on', '道は続く', '路还在向前'],
-  endText: ['The road north leads to Slatemoor. Set out whenever you like; you can come back at any time. Whoever still waits for a letter here is waiting for you.', '北の道はスレートムーアへ続く。いつ出発してもいいし、いつでも戻れる。ここで手紙を待つ人も、まだあなたを待っている。', '北边的路通往石板荒原。想什么时候出发都行，也随时可以回来。这里还在等信的人，正等着你。'],
-  end2: ['Over the gorge', '峡谷の向こう', '越过峡谷'],
-  endText2: ['From up here one sees the sea. The road to the coast is not open yet. Until then Slatemoor is yours, and so is the first valley.', 'ここからは海が見える。海岸への道はまだ開いていない。それまでは、この荒れ野も最初の谷も自由に歩ける。', '从这儿能望见大海。通往海岸的路还没有开放。在那之前，石板荒原和第一座山谷都随你走。'],
   walkOn: ['Walk on', 'もう少し歩く', '继续走走'],
   // First steps: # is the key, the button or the place on the screen
   'try-move': ['Walk: #    Look around: @', '歩く：#　見回す：@', '走动：#　环顾：@'],
@@ -126,5 +102,23 @@ export const WORDS: Record<string, Line> = {
   north: ['N', '北', '北'], east: ['E', '東', '东'], south: ['S', '南', '南'], west: ['W', '西', '西'],
   odila: ['Odila', 'オディラ', '奥蒂拉'], tobit: ['Tobit', 'トビト', '托比特'], pim: ['Pim', 'ピム', '皮姆'], hanne: ['Hanne', 'ハンネ', '汉娜'], runa: ['Runa', 'ルーナ', '露娜'], ansgar: ['Ansgar', 'アンスガー', '安斯加'], maren: ['Maren', 'マーレン', '玛伦'],
   berthe: ['Berthe', 'ベルテ', '贝尔特'], orlo: ['Orlo', 'オルロ', '奥洛'], ebba: ['Ebba', 'エッバ', '艾芭'], nils: ['Nils', 'ニルス', '尼尔斯'], pepper: ['Pepper', 'ペッパー', '胡椒'],
+  // The coast, the pass, the Heart of the Brambles
+  tideLow: ['The sea draws back', '潮が引いていく', '潮水退了'], tideHigh: ['The sea comes in', '潮が満ちてくる', '潮水涨上来了'], tideSoon: ['The tide turns in # seconds', 'あと # 秒で潮が変わる', '还有 # 秒潮水就要变了'],
+  // The tide posts, the wheels of the toll house, the boat.
+  callLow: ['Send the sea away', '海を帰らせる', '让海退下'], callHigh: ['Call the sea', '海を呼ぶ', '叫海回来'],
+  tideDumb: ['It does not listen to you yet', 'まだ言うことを聞かない', '它还不听你的'],
+  tideFirst: ['The sea has heard the bell. From now on it listens to every tide post too', '海が鐘を聞きつけた。これからは、どの潮柱の言うことも聞く', '海听见了钟声。从现在起，每根潮柱它都听'],
+  wheel: ['Turn the wheel', '輪を回す', '转动轮子'],
+  wheelsLeft: ['One wheel has turned. The other room likes the sea the other way round', '輪がひとつ回った。もうひとつの部屋は、逆の潮がお好みだ', '转好一个轮子。另一间房喜欢相反的潮水'],
+  wheelsDone: ['The last door rolls open', '最後の扉が転がって開いた', '最后一扇门滚开了'],
+  aground: ['The boat sits on sand', '舟が砂に乗り上げた', '船搁浅了'],
+  tryBoat: ['Row with @. Out again: #', '@で漕ぐ。降りる：#', '用@划船，按#下船'],
+  bell3: ['Ring the bell', '鐘を鳴らす', '敲钟'], ferry: ['Get in', '舟に乗る', '上船'],
+  femke: ['Femke', 'フェムケ', '芬可'], joost: ['Joost', 'ヨースト', '约斯特'], mirre: ['Mirre', 'ミレ', '米蕾'], tenant: ['The occupant', 'お住まいの方', '住户'],
+  lever: ['Pull the lever', 'レバーを引く', '拉动拉杆'], cabins: ['The cabins move on', '車両が進む', '车厢往前移动了'], sledge: ['Ride', '乗る', '坐上去'], cable4: ['The cable runs again', '索道が動きだした', '索道又开动了'],
+  halvar: ['Halvar', 'ハルヴァル', '哈尔瓦'], signe: ['Signe', 'シグネ', '西格妮'], tove: ['Tove', 'トーヴェ', '托薇'], postman: ['Postman of snow', '雪の郵便屋さん', '雪邮差'],
+  unopened: ['The Unopened', '未開封', '未拆之信'], unopenedSeal: ['The seal gives way', '封がゆるんだ', '封蜡松动了'], unopenedDone: ['It lets go', 'いばらが手を離した', '它松手了'],
+  bloom5: ['The brambles are in bloom', 'いばらが花をつけた', '荆棘开花了'],
+  answer5: ['An answer from #', '#からの返事', '#的回信'], answers5: ['Answers: # of 15', '返事 # / 15', '回信 # / 15'],
+  jorun: ['Jorun', 'ヨルン', '约伦'],
 };
-Object.assign(WORDS, WORDS3, WORDS4, WORDS5);

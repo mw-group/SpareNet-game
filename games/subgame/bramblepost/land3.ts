@@ -6,7 +6,7 @@
 
 import { MARK, ROOMS, rules } from './coast';
 import { EDGE, hash, mix, noise, roadAt, soft, type Ground, type Kind, type Pad, type Road } from './land';
-import { from, type Nest, type Piece, type Put, type Region, type Spot } from './things';
+import { from, type Land, type Piece, type Put } from './things';
 
 const PADS: Record<string, Pad> = {
   entry: { x: 10, z: -178, r: 8, soft: 12, y: 14 },
@@ -120,38 +120,6 @@ const BUILT: Piece[] = [
   ...([[-120, 72, 'b', 1.3], [-14, 78, 'a', 1.6], [48, 112, 'b', 1.2], [150, 82, 'b', 1.6], [84, 74, 'a', 1.5], [-104, 118, 'b', 1.1], [-150, 130, 'b', 1.5]] as const).map(([x, z, k, size], i) => ({ model: 'm3-stack-' + k, x, y: -0.6, z, ry: i * 50, size })),
 ];
 
-const SPOTS: Spot[] = [
-  { id: 'box3-stilts', kind: 'letterbox', x: -11, z: -90, ry: 200 }, { id: 'box3-mark', kind: 'letterbox', x: 53, z: -16, ry: 320 }, { id: 'box3-toll', kind: 'letterbox', x: -87, z: -3, ry: 40 }, { id: 'box3-bottles', kind: 'letterbox', x: -92, z: -92, ry: 330 },
-  { id: 'box3-slip', kind: 'letterbox', x: -50, z: -88, ry: 300 }, { id: 'box3-stairs', kind: 'letterbox', x: 65, z: 155, ry: 250 },
-  { id: 'femke', kind: 'person', x: -19.4, z: -48.6, y: 3.15, ry: 165 }, { id: 'joost', kind: 'person', x: -39, z: -83.5, ry: 200 }, { id: 'mirre', kind: 'person', x: -95, z: -85, ry: 30 },
-  // Somebody lives in the green letterbox. After the letter the courier can rest there as at any other.
-  { id: 'tenant', kind: 'person', x: 101, z: -17, ry: 230, model: 'm3-crab' }, { id: 'box3-tenant', kind: 'letterbox', x: 101, z: -17, ry: 230, model: 'm3-crab' },
-  // The posts by which the sea is called, one at every place where one could wait for it.
-  { id: 'tide-dune', kind: 'tidepost', x: -15.5, z: -82.5, ry: 0 }, { id: 'tide-perch', kind: 'tidepost', x: 48.4, z: -11.4, ry: 0 }, { id: 'tide-toll', kind: 'tidepost', x: -86, z: 9, ry: 0 }, { id: 'tide-foot', kind: 'tidepost', x: 95.6, z: -18, ry: 0 }, { id: 'tide-reef', kind: 'tidepost', x: -62, z: 98, ry: 0 }, { id: 'tide-landing', kind: 'tidepost', x: 56, z: 153, ry: 0 },
-  { id: 'tide-bell', kind: 'tidebell', x: MARK.x - 1.54, z: MARK.z, y: 11.66 },
-  { id: 'wheel-ebb', kind: 'wheel', x: PADS.ebb.x - 1.7, z: PADS.ebb.z, y: 0.16, ry: 90 }, { id: 'wheel-flood', kind: 'wheel', x: -92, z: 16.7, y: 2.26, ry: 180 },
-  { id: 'chest3-mark', kind: 'chest', x: MARK.x - 1.6, z: MARK.z + 0.9, y: 15.16, ry: 180, what: 'stamps' }, { id: 'chest-toll', kind: 'chest', x: -102.6, z: 3, y: 2.26, ry: 90, what: 'post' },
-  { id: 'chest3-crag', kind: 'chest', x: 122, z: 8, ry: 40, what: 'ribbon' }, { id: 'chest3-wreck', kind: 'chest', x: -159, z: -70, ry: 60, what: 'stamps' }, { id: 'chest3-reef', kind: 'chest', x: -66, z: 110, ry: 130, what: 'ribbon' }, { id: 'chest3-rock', kind: 'chest', x: 117, z: 100, ry: 200, what: 'stamps' }, { id: 'chest3-wood', kind: 'chest', x: 146, z: -128, ry: 300, what: 'stamps' },
-  { id: 'heart-slip', kind: 'heart', x: -62, z: -78 }, { id: 'heart-bank', kind: 'heart', x: -36, z: -16 }, { id: 'heart-rocks', kind: 'heart', x: -158, z: 15 },
-  { id: 'read3-post', kind: 'read', what: 'box3-stilts', x: -21, z: -80, ry: 0, model: 'sign' }, { id: 'read3-toll', kind: 'read', what: 'box3-toll', x: -77, z: -6, ry: 220, model: 'sign' }, { id: 'read3-book', kind: 'read', what: 'box3-toll', x: PADS.ebb.x - 1.2, z: PADS.ebb.z + 1.9, y: 0.16, ry: 120, model: 'm3-trap' }, { id: 'read3-owed', kind: 'read', what: 'box3-toll', x: -102.4, z: 5, y: 2.26, ry: 90, model: 'm3-trap' },
-  { id: 'read3-wreck', kind: 'read', what: 'wreck3', x: -150, z: -60, ry: 120, model: 'm3-drift' }, { id: 'read3-mark', kind: 'read', what: 'box3-mark', x: MARK.x - 0.4, z: MARK.z - 1.3, y: 15.16, ry: 0, model: 'm3-roll' }, { id: 'read3-bottle', kind: 'read', what: 'bottle3', x: 122, z: -78, ry: 40, model: 'm3-shells' }, { id: 'read3-stairs', kind: 'read', what: 'box3-stairs', x: 56.5, z: 149, ry: 180, model: 'sign' }, { id: 'read3-times', kind: 'read', what: 'box3-jetty', x: -36.5, z: -81, ry: 180, model: 'sign' },
-  { id: 'read3-reef', kind: 'read', what: 'board', x: -53, z: 100, ry: 200, model: 'sign' }, { id: 'read3-isle', kind: 'read', what: 'bottle3', x: 20.5, z: 99, ry: 0, model: 'm3-shells' },
-  { id: 'gate-stairs', kind: 'gate', x: 60, z: 191, ry: 0 },
-  { id: 'vent3-0', kind: 'vent', x: 40, z: -112 }, { id: 'vent3-1', kind: 'vent', x: 25, z: -10 }, { id: 'vent3-2', kind: 'vent', x: 120, z: -24 }, { id: 'vent3-3', kind: 'vent', x: -80, z: 20 }, { id: 'vent3-4', kind: 'vent', x: 18, z: 100 }, { id: 'vent3-5', kind: 'vent', x: 74, z: 160 },
-  { id: 'stray3-1', kind: 'stray', x: 34, z: -156 }, { id: 'stray3-2', kind: 'stray', x: -62, z: -122 }, { id: 'stray3-3', kind: 'stray', x: 118, z: -88 }, { id: 'stray3-4', kind: 'stray', x: -160, z: -108 },
-  { id: 'stray3-5', kind: 'stray', x: -101, z: -2 }, { id: 'stray3-6', kind: 'stray', x: 148, z: 4 }, { id: 'stray3-7', kind: 'stray', x: 16, z: 96 }, { id: 'stray3-8', kind: 'stray', x: 92, z: 160 },
-];
-
-/** Those that live on the flats are crabs: when the sea comes they shut their boxes and wait. */
-const NESTS: Nest[] = [
-  { id: 'way3-0', x: -6, z: -136, foes: [['thornling', 0, 0], ['gull', 5, 4]] }, { id: 'way3-1', x: -76, z: -104, foes: [['gull', 0, 0], ['gull', 5, 3]] }, { id: 'way3-2', x: 40, z: -92, foes: [['pincer', 0, 0]] }, { id: 'way3-3', x: 78, z: -66, foes: [['gull', 0, 0], ['thornling', 4, 2]] },
-  { id: 'flat-1', x: 8, z: -30, foes: [['pincer', 0, 0]] }, { id: 'flat-2', x: -52, z: -22, foes: [['pincer', 0, 0], ['pincer', 6, 4]] }, { id: 'flat-3', x: 70, z: -26, foes: [['pincer', 0, 0], ['gull', 4, 4]] },
-  { id: 'toll', x: -92, z: 4, foes: [['pincer', 0, 0], ['gull', 3, -5]] },
-  { id: 'heart-slip', x: -62, z: -77, foes: [['thornling', -4, 4], ['thornling', 5, 2], ['gull', 0, -6]] }, { id: 'heart-bank', x: -36, z: -16, foes: [['gull', -5, 3], ['gull', 5, 3], ['gull', 0, -6]] }, { id: 'heart-rocks', x: -158, z: 14, foes: [['pincer', -4, -5], ['pincer', 6, -2], ['gull', 0, 7]] },
-  { id: 'wreck', x: -150, z: -68, foes: [['pincer', 0, 0], ['gull', 4, -5]] }, { id: 'crag', x: 130, z: 12, foes: [['gull', -4, 3], ['gull', 5, 3], ['pincer', 0, -5]] }, { id: 'reef', x: -58, z: 104, foes: [['pincer', -5, -3], ['gull', 5, 4]] },
-  { id: 'bar', x: 66, z: 62, foes: [['pincer', 0, 0], ['gull', 3, 5]] }, { id: 'stairs', x: 38, z: 166, foes: [['gull', 0, 0], ['thornling', 3, -2]] }, { id: 'pines', x: 138, z: -118, foes: [['thornling', 0, 0], ['thornling', 4, 3], ['gull', -3, 5]] },
-];
-
 function nature(g: Ground, put: Put, free: (x: number, z: number, room: number) => boolean): void {
   const step = 5.4, n = Math.floor((2 * EDGE - 8) / step);
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
@@ -171,8 +139,8 @@ function nature(g: Ground, put: Put, free: (x: number, z: number, room: number) 
   }
 }
 
-export const third: Region = {
-  id: 3, rules, sea: '#38aeb0a0', cast: [1.02, 1.01, 0.97], flock: [-60, 40], pads: PADS, roads: ROADS, fields: [], wild, kind, woods, lush, blooms, built: BUILT, spots: SPOTS, nests: NESTS, nature,
+export const third: Land = {
+  id: 3, rules, sea: '#38aeb0a0', cast: [1.02, 1.01, 0.97], flock: [-60, 40], pads: PADS, roads: ROADS, fields: [], wild, kind, woods, lush, blooms, built: BUILT, nature,
   start: { x: 10, y: 14, z: -180, yaw: 0 }, exits: [{ x: 10, z: -193, r: 6, to: 2, at: { x: 10, y: 44, z: 180, yaw: 180 } }, { x: 60, z: 193, r: 6, to: 4, at: { x: 60, y: 18, z: -180, yaw: 0 } }],
   briars: { 'heart-slip': [-68, -90, 40], 'heart-bank': [-46, -8, 100], 'heart-rocks': [-172, 26, 10] },
 };

@@ -6,9 +6,10 @@ registerHooks({ resolve: (s, c, next) => next(/^\.\/[a-z0-9-]+$/.test(s) ? s + '
 const { World, fresh, still, PRICE } = await import('./world.ts');
 const { Ground, roadAt } = await import('./land.ts');
 const things = await import('./things.ts'), { inside, topOf } = things;
-const { enter, REGIONS } = await import('./regions.ts'), { existsSync } = await import('node:fs');
+const { enter, hold, LANDS } = await import('./regions.ts'), { existsSync } = await import('node:fs');
+const { WORDS } = await import('./words.ts'); (await import('./content/lands.ts')).default.forEach((l, i) => hold(i + 1, l));
 /** The ways through the lands beyond the first: tour2.mjs is the example. */
-const TOURS = {}; for (const id of Object.keys(REGIONS)) if (existsSync(new URL(`./tour${id}.mjs`, import.meta.url))) TOURS[id] = await import(`./tour${id}.mjs`);
+const TOURS = {}; for (const id of Object.keys(LANDS)) if (existsSync(new URL(`./tour${id}.mjs`, import.meta.url))) TOURS[id] = await import(`./tour${id}.mjs`);
 const grounds = {}; let ground; const DEG = 180 / Math.PI;
 /** Seconds until they answer a warning, share of warnings they answer, seconds between blows, whether they use bark tricks. */
 const SKILL = { beginner: { react: 0.42, sees: 0.35, pause: 0.5, clever: 0.2 }, usual: { react: 0.3, sees: 0.7, pause: 0.22, clever: 0.7 }, good: { react: 0.2, sees: 0.93, pause: 0.05, clever: 1 } };
@@ -98,10 +99,12 @@ function play(skill, seed, deeds = fresh()) {
 const [, , only, seed, land] = process.argv, out = []; let bad = 0;
 // Whatever has been done in whatever order: everybody has words for it.
 {
-  const { TALK } = await import('./talk.ts'), missing = new Set();
-  for (const land of Object.keys(REGIONS).map(Number)) {
-    enter(land); const w = new World({ ...fresh(), land }, (grounds[land] ??= new Ground())), who = things.SPOTS.filter((q) => q.kind === 'person').map((q) => q.id), flags = ['odila', 'chest-hall', 'gate-north', 'door-hall', 'fifth', ...(TOURS[land]?.MARKS ?? []), ...things.SPOTS.filter((q) => q.kind === 'heart').map((q) => q.id), ...who.flatMap((q) => ['met-' + q, 'letter-' + q, 'thanks-' + q])];
-    for (let n = 0; n < 6000; n++) { w.deeds.done = flags.filter((_, i) => Math.imul(n * 31 + i * 17 + 7, 2654435761) >>> 31); w.deeds.bag = w.rules.letters.filter((q, i) => !w.did('letter-' + q) && (n >> (i % 5)) & 1); w.deeds.horn = n % 3 > 0; for (const q of who) if (!TALK[w.says(q)]) missing.add(w.says(q)); }
+  const missing = new Set();
+  for (const land of Object.keys(LANDS).map(Number)) {
+    const TALK = enter(land).talk, w = new World({ ...fresh(), land }, (grounds[land] ??= new Ground())), who = things.SPOTS.filter((q) => q.kind === 'person').map((q) => q.id), flags = ['odila', 'chest-hall', 'gate-north', 'door-hall', 'fifth', ...(TOURS[land]?.MARKS ?? []), ...things.SPOTS.filter((q) => q.kind === 'heart').map((q) => q.id), ...who.flatMap((q) => ['met-' + q, 'letter-' + q, 'thanks-' + q])];
+    for (let n = 0; n < 6000; n++) { w.deeds.done = flags.filter((_, i) => Math.imul(n * 31 + i * 17 + 7, 2654435761) >>> 31); w.deeds.bag = w.rules.letters.filter((q, i) => !w.did('letter-' + q) && (n >> (i % 5)) & 1); w.deeds.horn = n % 3 > 0; for (const q of who) if (!TALK[w.says(q)]) missing.add(w.says(q)); if (!WORDS[w.goal.key]) missing.add(w.goal.key); }
+    for (const q of things.SPOTS) { if (q.kind === 'read' && !TALK[q.id]) missing.add(q.id); if (q.kind === 'read' && q.what && !WORDS[q.what]) missing.add(q.what); if ((q.kind === 'letterbox' || q.kind === 'person') && !WORDS[q.id]) missing.add(q.id); }
+    for (const q of [`end${land > 1 ? land : ''}`, `endText${land > 1 ? land : ''}`]) if (!WORDS[q]) missing.add(q);
   }
   if (missing.size) { bad++; console.log('FAIL no words for', [...missing].join(' ')); }
 }

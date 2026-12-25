@@ -1,1 +1,5 @@
-{ "sign": { "from": "kaiseitokumin", "to": "sign.ttf" }, "sign-zh": { "from": "notoserifsc", "to": "sign-zh.ttf", "weight": 800 }, "body": { "from": "lxgwwenkai", "to": "body.ttf" } }
+{
+  "sign": { "from": "kaiseitokumin", "to": "sign.ttf", "files": ["coast.ts", "hud.ts", "kit.ts", "pass.ts", "play.ts", "scene.ts", "words.ts", "content/lands.ts"] },
+  "sign-zh": { "from": "notoserifsc", "to": "sign-zh.ttf", "weight": 800, "files": ["coast.ts", "hud.ts", "kit.ts", "pass.ts", "play.ts", "scene.ts", "words.ts", "content/lands.ts"] },
+  "body": { "from": "lxgwwenkai", "to": "body.ttf", "files": ["coast.ts", "hud.ts", "kit.ts", "pass.ts", "play.ts", "scene.ts", "words.ts", "content/lands.ts"] }
+}

@@ -4,7 +4,7 @@ import type { Actor, Ctx, SceneDef } from '../../../engine/api/core';
 import type { ParticleDef } from '../../../engine/api/fx';
 import { L, Panel, Screen } from './kit';
 import { CREAM, DUST, GOLD, INK, needs, RED } from './look';
-import { REGIONS } from './regions';
+import { LANDS } from './regions';
 import { SPOTS } from './things';
 import { PRICE, type Deeds, type World } from './world';
 
@@ -76,7 +76,7 @@ export function chart(s: Screen, w: World, close: () => void, travel: (id: strin
   const [hx, hy] = at(h), me = p.pic('m-hero', hx, hy, 0.62, 5); me.angle = -h.yaw;
   p.sign(x, 268, s.say('map'), 44, INK);
   p.text(x, 204, s.say(goal.key), 25, RED, 400);
-  const mine = w.rules.letters, ribbons = Object.values(REGIONS).filter((r) => r.id === 1 || w.did('land-' + r.id)).flatMap((r) => r.spots).filter((q) => q.what === 'ribbon').length, letters = mine.filter((q) => w.did('letter-' + q)).length, all = SPOTS.filter((q) => q.kind === 'heart'), hearts = all.filter((q) => w.did(q.id)).length, minutes = Math.floor(d.time / 60);
+  const mine = w.rules.letters, ribbons = Object.keys(LANDS).filter((id) => id === '1' || w.did('land-' + id)).reduce((n, id) => n + (s.ctx.content.info('lands', +id - 1) as { ribbons: number }).ribbons, 0), letters = mine.filter((q) => w.did('letter-' + q)).length, all = SPOTS.filter((q) => q.kind === 'heart'), hearts = all.filter((q) => w.did(q.id)).length, minutes = Math.floor(d.time / 60);
   const rows: [string, string, string][] = [['letter', s.say('letters'), `${letters} / ${mine.length}`], ['bird', s.say('strays'), `${w.caught} / ${w.strayed}`], ['do-heavy', s.say('hearts'), `${hearts} / ${all.length}`], ['do-jump', s.say('ribbons'), `${d.ribbons} / ${ribbons}`], ['stamp', s.say('time'), `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}`]];
   rows[4][0] = 'm-box';
   rows.forEach(([icon, name, n], i) => { const y = 124 - i * 52; p.pic(icon, x - 184, y, icon === 'm-box' ? 0.6 : 0.44); p.left(x - 150, y, name, 26, INK, 230); p.sign(x + 150, y, n, 27, INK); });
@@ -98,7 +98,7 @@ export function broken(s: Screen, up: () => void): void {
 }
 
 export function onward(s: Screen, w: World, close: () => void): void {
-  const n = w.deeds.land === 1 ? '' : w.deeds.land, mine = w.rules.letters.length ? w.rules.letters : Object.values(REGIONS).flatMap((r) => r.rules.letters), end = (): void => { p.close(); close(); }, p = new Panel(s, 860, 470, s.say('end' + n), end);
+  const n = w.deeds.land === 1 ? '' : w.deeds.land, mine = w.rules.letters.length ? w.rules.letters : Object.values(LANDS).flatMap((r) => r.rules.letters), end = (): void => { p.close(); close(); }, p = new Panel(s, 860, 470, s.say('end' + n), end);
   p.text(0, 62, s.say('endText' + n), 28, INK, 720);
   p.pic('letter', -190, -62, 0.6); p.sign(-116, -62, `${mine.filter((q) => w.did('letter-' + q)).length} / ${mine.length}`, 30, INK); p.pic('bird', 90, -62, 0.6); p.sign(172, -62, `${w.caught} / ${w.strayed}`, 30, INK);
   p.button(0, -148, 300, 84, s.say('walkOn'), 'red', 'on', end);
