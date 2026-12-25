@@ -24,7 +24,7 @@ export class View {
   /** Chalks the line of the zone, or the dots of the shape, onto the ice. */
   private lines(): void {
     const { code, zone, shape } = this; code.fill(0); const has = shape ? (x: number, y: number): boolean => shape(x - W / 2, y - H / 2) : zone ? (x: number, y: number): boolean => inside(zone, x, y) : null; if (!has) return; if (!shape) this.ink = rgb(zone!.call === 'blue' ? '#2458b4' : '#e2492f'); else this.ink = rgb('#e2492f'); const m = new Uint8Array(COLS * ROWS); for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) m[j * COLS + i] = has(((i + 0.5) / COLS) * W, ((j + 0.5) / ROWS) * H) ? 1 : 0;
-    for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) { const k = j * COLS + i, me = m[k]; let near = 9; for (let b = -3; b <= 3; b++) for (let a = -3; a <= 3; a++) { const X = i + a, Y = j + b, o = X < 0 || Y < 0 || X >= COLS || Y >= ROWS ? 0 : m[Y * COLS + X]; if (o !== me) near = Math.min(near, Math.hypot(a, b)); } if (shape && ((i + j) >> 3) & 1 && near < 9) near = 9; code[k] = near <= 1.6 ? 2 : near <= 2.6 ? 3 : me ? 1 : 0; }
+    for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) { const k = j * COLS + i, me = m[k]; let near = 9; for (let b = -3; b <= 3; b++) for (let a = -3; a <= 3; a++) { const X = i + a, Y = j + b, o = X < 0 || Y < 0 || X >= COLS || Y >= ROWS ? 0 : m[Y * COLS + X]; if (o !== me) near = Math.min(near, Math.hypot(a, b)); } if (shape && ((i + j) >> 3) & 1 && near < 9) near = 9; code[k] = near <= 2.1 ? 2 : near <= 3 ? 3 : me ? 1 : 0; }
   }
   private paint(): void {
     const { r, th, streak, code, ink } = this, d = this.ice.data, ice = r.ice, R = 30, wet0 = (r.pool / W) * COLS, wet1 = ((r.pool + 2) / W) * COLS; let k = 0;
