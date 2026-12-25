@@ -99,7 +99,7 @@ export function day(s: Stage, data: unknown): void {
   async function choose(): Promise<void> {
     hear(ctx, 'rest'); mutt.visible = false; ring.lap = d.lap; light(); if (skyOf() !== skyName) { skyName = skyOf(); const n = s.pic(skyName, 0, 0, -29); n.alpha = 0; const o = sky; void s.run(1.2, (k) => { n.alpha = k; }).then(() => { o.kill(); n.layer = -30; }); sky = n; }
     if (!held) held = offer(number, many, roll, before); before = held; keep(); const list = held; showPads(false); tell(s.say('pick')); void ctx.audio.music('day', { volume: 0.2, fade: 0.6 });
-    const from = 0; d.pos = 0; await s.run(0.45, (k) => { ring.middle = 1 - k; ring.pos = from + RUNIN * k; ring.turn(); }, inOut); d.pos = RUNIN;
+    const from = 0; d.pos = 0; await s.run(0.45, (k) => { ring.middle = 1 - k; ring.pos = from + RUNIN * k; ring.turn(); }, inOut); d.pos = RUNIN; while (s.layers > 1) await s.wait(0.05);
     const things: Actor[] = [], pegs: { a: Actor; c: number }[] = [], full = !d.cells.includes(null), base = [...d.cells]; let live = true, sel = -1, cell = -1, mode: 'card' | 'cell' = 'card', go: Btn | null = null, other: Btn | null = null;
     const step = list.length > 4 ? 160 : 196, cx = (i: number): number => (i - (list.length - 1) / 2) * step, cy = -8;
     const per = [s.pic('per', -200, 142, 44, { w: 84 }), s.text(s.say('a' + (list.includes('geese') ? 2 : [0, 3, 1, 5, 4][d.lap % 5])), 30, 146, 27, { layer: 44, color: C.ink, fit: 380 })]; things.push(s.face('soft', 0, 142, 520, 76, 43), ...per);
