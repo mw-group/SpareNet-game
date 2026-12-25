@@ -2,15 +2,14 @@
 // the ball grow, warm stones make it small. A big ball smashes fences and ice but steers heavily, a small
 // one slips through the gates: the player chooses the size again and again.
 //
-// rules.ts holds the rules without any picture, levels.ts the twelve slopes, look.ts every model, play.ts
-// shows a slope, panel.ts the buttons, text.ts the words. check-levels.mjs plays all slopes by itself.
+// rules.ts holds the rules without any picture, levels.ts builds a slope, look.ts every model, play.ts
+// shows a slope, content/slopes.ts has the twelve slopes, which the platform keeps and hands out one after the other, panel.ts the buttons, text.ts the words. check-levels.mjs plays all slopes by itself.
 import { defineGame, type Ctx } from '../../../engine/api/core';
 import type { Fx } from '../../../engine/api/fx';
 import { FALL } from './effects';
-import { PLANS } from './levels';
 import { H, MODELS, PAL, W } from './look';
 import { Panel, dress } from './panel';
-import { Hill, Play, loadSaved } from './play';
+import { Hill, Play, openSlope, starsOf, type Chosen } from './play';
 import type { Slope } from './rules';
 import { FONTS, IMAGES } from './skin';
 import { TEXT, langOf } from './text';
@@ -73,7 +72,7 @@ export default defineGame({
     map: {
       controls: 'none',
       enter(ctx: Ctx) {
-        const w = TEXT[langOf(ctx)], { stars, best } = loadSaved(ctx), fire = dress(ctx, 20);
+        const w = TEXT[langOf(ctx)], { content } = ctx, count = content.count('slopes'), best = Array.from({ length: count }, (_, i) => content.best('slopes', i)), fire = dress(ctx, 20);
         ctx.audio.music('hut', { volume: 0.5 });
         for (const [y, color] of [[0, '#8fb9ea'], [-620, '#c6dcf6'], [-960, '#eef4fd']] as [number, string][]) ctx.world.spawn({ x: 0, y, shape: { kind: 'rect', width: W * 4, height: H * 1.4, color }, layer: -6 });
         ctx.world.spawn({ x: 0, y: 0, image: 'map-bg', size: { width: W, height: H }, layer: -5 });
@@ -82,19 +81,19 @@ export default defineGame({
         m.board(40, H / 2 - 62, 396, 74, 'plaque');
         m.title(40, H / 2 - 61, w.map, 33);
         m.button(-W / 2 + 58, H / 2 - 62, 88, 74, 'side', () => { hear(ctx, 'tap'); ctx.goto('title'); }, '←', 34);
-        PLANS.forEach((_, i) => {
-          const x = -168 + (i % 3) * 168, y = 268 - Math.floor(i / 3) * 184, open = i === 0 || !!stars[i - 1];
-          const b = m.button(x, y, 156, 172, 'tile', () => { hear(ctx, 'tap'); ctx.goto('play', i); });
+        for (let i = 0; i < count; i++) {
+          const x = -168 + (i % 3) * 168, y = 268 - Math.floor(i / 3) * 184, open = content.open('slopes', i), stars = starsOf(ctx, i);
+          const b = m.button(x, y, 156, 172, 'tile', () => { hear(ctx, 'tap'); if (open) void openSlope(ctx, i); });
           b.on = open;
           b.parts.push(m.title(x, y + 28, String(i + 1), 50, { font: 'number', gradient: open ? ['#ffffff', '#ffe9c4'] : ['#d6dbe6', '#aab4c8'], outline: { color: '#4a2c17', width: 5 } }));
-          if (!open) { b.parts[0].alpha = 0.6; return; }
+          if (!open) { b.parts[0].alpha = 0.6; continue; }
           m.text(x, y - 18, best[i] ? String(best[i]) : '–', 21, '#fff0d8');
-          for (let k = 0; k < 3; k++) m.star(x + (k - 1) * 40, y - 51, 15, (stars[i] ?? 0) > k);
-        });
+          for (let k = 0; k < 3; k++) m.star(x + (k - 1) * 40, y - 51, 15, stars > k);
+        }
         // Keys begin at the newest open card; the first button is the way back.
         m.first = m.buttons.filter((b) => b.on).length - 1;
         m.board(0, -H / 2 + 50, 300, 56, 'plaque');
-        m.text(0, -H / 2 + 50, `${w.total} ${best.reduce((a, b) => a + (b ?? 0), 0)}`, 24, PAL.gold);
+        m.text(0, -H / 2 + 50, `${w.total} ${best.reduce((a, b) => a + b, 0)}`, 24, PAL.gold);
       },
       update: menuStep,
       leave() { menu = null; },
@@ -102,7 +101,7 @@ export default defineGame({
 
     play: {
       controls: 'none',
-      enter(ctx: Ctx, data?: unknown) { play = new Play(ctx, (data as number) ?? 0); },
+      enter(ctx: Ctx, data?: unknown) { play = new Play(ctx, data as Chosen); },
       update(_ctx: Ctx, dt: number) { play?.update(dt); },
       leave() { play = null; },
     },

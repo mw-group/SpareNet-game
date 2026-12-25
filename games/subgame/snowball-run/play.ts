@@ -3,7 +3,7 @@ import type { Actor, Color, Ctx } from '../../../engine/api/core';
 import type { Effect, Fx, Tune } from '../../../engine/api/fx';
 import { stage3d, type Stage3D, type Thing } from '../../../engine/api/stage3d';
 import { CHEER, CURVE, ICE, PLOUGH, SHED, SIZE, SLEDGE, STAR, STEAM, WOOD, powder, ring } from './effects';
-import { PLANS, build, marks, starsFor } from './levels';
+import { build, starsFor, type Plan } from './levels';
 import { DROP, H, LEAN, MOODS, PAL, TILE, W, groundY, makeModels, WOOD_LONG, WOODS, type Tree } from './look';
 import { Panel, dress } from './panel';
 import { BIGGEST, NEED, Roll, SLIM, SMALLEST, type Bell, type Block, type Sign, type Slope } from './rules';
@@ -13,8 +13,18 @@ import { hear } from './sounds';
 const STEP = 1 / 60; // longest step of the rules, seconds
 const FAR = 92;
 
-export interface Saved { stars: number[]; best: number[] }
-export const loadSaved = (ctx: Ctx): Saved => ctx.save.get<Saved>('slopes', { stars: [], best: [] });
+/** Points for the second and the third star. */
+const marksOf = (ctx: Ctx, level: number): number[] => ctx.content.info<{ marks: number[] }>('slopes', level)?.marks ?? [];
+/** The stars of a slope, by the best result the platform has. */
+export const starsOf = (ctx: Ctx, level: number): number => (ctx.content.won('slopes', level) ? starsFor(marksOf(ctx, level), ctx.content.best('slopes', level)) : 0);
+let opening = false;
+/** Fetches a slope, counted from 0, and begins it. */
+export async function openSlope(ctx: Ctx, level: number): Promise<void> {
+  if (opening) return;
+  opening = true;
+  try { ctx.goto('play', { level, plan: await ctx.content.get<Plan>('slopes', level) } satisfies Chosen); } finally { opening = false; }
+}
+export interface Chosen { level: number; plan: Plan }
 
 /** Things of one model that are used again and again. */
 class Shelf {
@@ -268,12 +278,12 @@ class Hud {
   private plate: Actor;
   private left = 0;
   private lit = 0;
-  constructor(ctx: Ctx, private level: number, body: [number, number], private fire: Fx) {
+  constructor(ctx: Ctx, private marks: number[], body: [number, number], private fire: Fx) {
     const b = (this.panel = new Panel(ctx, 40, 0)), top = H / 2 - 52;
     this.all = b.all;
     b.board(-46, top, 414, 76, 'plaque');
     this.score = b.title(-170, top, '0', 42, { font: 'number' });
-    marks(level).forEach((m, i) => { this.stars.push(b.star(-24 + i * 88, top + 10, 16, false)); b.text(-24 + i * 88, top - 21, String(m), 18, PAL.dim); });
+    marks.forEach((m, i) => { this.stars.push(b.star(-24 + i * 88, top + 10, 16, false)); b.text(-24 + i * 88, top - 21, String(m), 18, PAL.dim); });
     // The gauge: up to here a gate lets the ball through, from there on fences and ice break.
     b.board(0, BAR.y - 5, 500, 70, 'plaque');
     b.board(0, BAR.y, BAR.w + 30, BAR.h + 12, 'frame', 1);
@@ -304,7 +314,7 @@ class Hud {
     if (text === this.shown) return false;
     this.shown = text;
     this.score.setText(text);
-    const n = marks(this.level).filter((m) => g.points >= m).length;
+    const n = this.marks.filter((m) => g.points >= m).length;
     if (n <= this.lit) return false;
     this.lit = n;
     this.stars.forEach((a, i) => { if (i >= n || a.alpha === 1) return; a.alpha = 1; a.scaleX = a.scaleY = 1.6; void a.tween({ scaleX: 1, scaleY: 1 }, 0.25, 'out'); this.fire.burst(STAR, a.x, a.y, { layer: 48, scale: 0.8 }); });
@@ -333,13 +343,16 @@ export class Play {
   private chainAt = -9;
   private time = 0;
 
-  constructor(private ctx: Ctx, private level: number) {
+  private level: number;
+
+  constructor(private ctx: Ctx, { level, plan }: Chosen) {
+    this.level = level;
     this.words = TEXT[langOf(ctx)];
-    const slope = build(level);
+    const slope = build(level, plan);
     this.roll = new Roll(slope);
     const fire = (this.fire = dress(ctx));
     this.hill = new Hill(ctx, Math.floor(level / 3), slope, fire);
-    this.hud = new Hud(ctx, level, slope.body, fire);
+    this.hud = new Hud(ctx, marksOf(ctx, level), slope.body, fire);
     this.pauseKey = new Panel(ctx, 38, 0);
     this.pauseKey.button(W / 2 - 50, H / 2 - 52, 76, 76, 'plaque', () => this.pause());
     for (const d of [-9, 9]) this.pauseKey.plate(W / 2 - 50 + d, H / 2 - 52, 8, 28, '#e6f0ff', 3, 5);
@@ -369,7 +382,8 @@ export class Play {
     if (g.state === 'done') moving = this.arrive(dt);
     this.hill.update(dt, { x: g.x, z: g.z, r: g.r, vx: g.vx, safe: g.safe, on: g.on, slim: SLIM }, moving, g.state === 'burst');
     if (this.hud.update(dt, g)) hear(this.ctx, 'star', { volume: 0.7 });
-    if (g.state === 'burst' && !this.menu && (this.after += dt) > 1.1) this.burst();
+    // While the platform is asked there is no menu yet, but the end has been told already.
+    if (g.state === 'burst' && !this.menu && !this.shownResult && (this.after += dt) > 1.1) this.burst();
   }
 
   /** A drag moves the place the ball rolls to; the finger may be anywhere. */
@@ -442,7 +456,7 @@ export class Play {
     this.ctx.platform.mayLeave(true);
     m.title(0, 196, w.pause, 50);
     m.button(0, 100, 350, 80, 'main', () => { this.tap(); m.close(); this.menu = null; this.from = null; this.ctx.platform.mayLeave(false); }, w.resume, 30);
-    m.button(0, 10, 350, 74, 'side', () => { this.tap(); this.ctx.goto('play', this.level); }, w.retry);
+    m.button(0, 10, 350, 74, 'side', () => { this.tap(); void openSlope(this.ctx, this.level); }, w.retry);
     m.button(0, -76, 350, 74, 'side', () => { this.tap(); this.ctx.goto('map'); }, w.home);
   }
   private tap(): void { hear(this.ctx, 'tap', { volume: 0.7 }); }
@@ -465,19 +479,16 @@ export class Play {
   }
 
   private async result(done: boolean): Promise<void> {
-    const { ctx, words: w, level } = this, g = this.roll, saved = loadSaved(ctx), before = saved.best[level] ?? 0, stars = done ? starsFor(level, g.points) : 0;
-    if (done) {
-      saved.best[level] = Math.max(before, g.points);
-      saved.stars[level] = Math.max(saved.stars[level] ?? 0, stars);
-      ctx.save.set('slopes', saved);
-      ctx.platform.rank.submit(saved.best.reduce((a, b) => a + (b ?? 0), 0));
-    } else hear(ctx, 'lose', { volume: 0.8 });
+    const { ctx, words: w, level } = this, g = this.roll, before = ctx.content.best('slopes', level), stars = done ? starsFor(marksOf(ctx, level), g.points) : 0;
+    if (!done) hear(ctx, 'lose', { volume: 0.8 });
     ctx.platform.event(done ? 'level_complete' : 'level_fail', { level: level + 1, score: g.points });
     this.hud.show(false);
     for (const a of this.pauseKey.all) a.visible = false;
     this.pauseKey.open = false;
+    // Only who arrives has points to keep; the ranking adds up the best of all slopes.
+    const verdict = await ctx.content.result('slopes', level, { won: done, score: done ? g.points : 0 }), record = done && verdict.ok && g.points > before;
     await ctx.platform.ads.break();
-    const m = (this.menu = new Panel(ctx, 50, 0.35)), last = level + 1 >= PLANS.length, y = -165;
+    const m = (this.menu = new Panel(ctx, 50, 0.35)), last = level + 1 >= ctx.content.count('slopes'), y = -165;
     m.board(0, y - 32, 500, 548);
     const title = !done ? w.burst : last && stars ? w.end : g.fits ? w.fits : g.r < g.slope.body[0] ? w.tooSmall : w.tooBig;
     m.title(0, y + 160, title, 36);
@@ -486,11 +497,12 @@ export class Play {
       if (i < stars) ctx.time.after(0.3 + i * 0.28, () => { if (!a.alive) return; a.alpha = 1; a.scaleX = a.scaleY = 1.7; void a.tween({ scaleX: 1, scaleY: 1 }, 0.25, 'out'); this.fire.burst(STAR, x, y + 92, { layer: 58 }); });
     }
     m.title(0, y + (done ? 25 : 80), String(g.points), 62, { font: 'number', gradient: ['#ffffff', '#ffe08a'] });
-    m.text(0, y + (done ? -23 : 32), done && g.points > before ? w.newBest : `${w.best} ${before}`, 21, done && g.points > before ? PAL.gold : PAL.dim);
+    m.text(0, y + (done ? -23 : 32), record ? w.newBest : `${w.best} ${before}`, 21, record ? PAL.gold : PAL.dim);
     m.picture(-92, y - 58, 'ic-bell', 34); m.text(-66, y - 58, `${w.bells} ${g.bells}`, 22, PAL.paper, 'left'); m.picture(28, y - 58, 'ic-fence', 34); m.text(54, y - 58, `${w.broken} ${g.broken}`, 22, PAL.paper, 'left');
-    const next = done && !last;
-    if (next) m.button(0, y - 122, 350, 78, 'main', () => { this.tap(); ctx.goto('play', level + 1); }, w.next, 30);
-    m.button(next ? -90 : 0, next ? y - 212 : y - 130, next ? 172 : 350, next ? 72 : 78, next ? 'side' : 'main', () => { this.tap(); ctx.goto('play', level); }, w.retry, next ? 23 : 30);
+    // A result the platform did not take opens nothing.
+    const next = done && !last && ctx.content.open('slopes', level + 1);
+    if (next) m.button(0, y - 122, 350, 78, 'main', () => { this.tap(); void openSlope(ctx, level + 1); }, w.next, 30);
+    m.button(next ? -90 : 0, next ? y - 212 : y - 130, next ? 172 : 350, next ? 72 : 78, next ? 'side' : 'main', () => { this.tap(); void openSlope(ctx, level); }, w.retry, next ? 23 : 30);
     m.button(next ? 90 : 0, next ? y - 212 : y - 218, next ? 172 : 350, 72, 'side', () => { this.tap(); ctx.goto('map'); }, w.home, next ? 23 : 28);
   }
 }

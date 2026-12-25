@@ -1,4 +1,5 @@
-// The twelve slopes. Each is a row of short pieces; build() puts the things of every piece in place.
+// How a slope is built. Each is a row of short pieces; build() puts the things of every piece in place. The twelve rows
+// themselves are kept by the platform (content/slopes.ts).
 //
 //   x   powder on one side, warm stones on the other: the place to choose a size
 //   s   powder only        w   warm stones only
@@ -9,33 +10,15 @@ import type { Block, Slope } from './rules';
 
 const HALF = 6;
 
-/** `best` is what a good run brings; it comes from `node check-levels.mjs --tune`. */
-interface Plan { row: string; speed: number; body: [number, number]; best: number }
-
-const BIG: [number, number] = [1.55, 2];
-const MIDDLE: [number, number] = [1.05, 1.4];
-const SMALL: [number, number] = [0.5, 0.85];
-
-export const PLANS: Plan[] = [
-  { row: '- b s c F2 s r F1 c b', speed: 13, body: BIG, best: 350 },
-  { row: '- s F2 c w b Fg r s F1 w b', speed: 13.5, body: SMALL, best: 490 },
-  { row: '- x F2 c x Fg b x I2 r c x Fg b s F2', speed: 14, body: BIG, best: 500 },
-  { row: '- s I2 r x Fg b s c F2 x I2 b w', speed: 14.5, body: SMALL, best: 470 },
-  { row: '- x Fg r x I2 c x b Fg r x F2 c b x', speed: 15, body: MIDDLE, best: 540 },
-  { row: '- s c F2 x I2 w b Fg r x c I1 x Fg F9 x', speed: 15, body: BIG, best: 700 },
-  { row: '- x Fg r x I2 c x Fg b x c I2 r x Fg b s', speed: 15.5, body: BIG, best: 790 },
-  { row: '- s F2 c I2 x b Fg r x I1 c x Fg c s I2 w', speed: 15.5, body: SMALL, best: 630 },
-  { row: '- s I2 c x b Fg r x F2 I2 r x Fg b x I2 c x', speed: 16, body: MIDDLE, best: 660 },
-  { row: '- x Fg b x I2 r c x Fg r x F2 I2 x b Fg F9 x I2 x', speed: 16.5, body: SMALL, best: 1000 },
-  { row: '- s F2 I2 r x b Fg x c I2 r x Fg F9 b x I2 c r x Fg s', speed: 17, body: BIG, best: 1010 },
-  { row: '- x I2 c x b Fg r x I2 F2 x Fg b r x c I2 x F9 Fg r x I2 x', speed: 17.5, body: MIDDLE, best: 930 },
-];
+/** A slope as it is written down; `best` is what a good run brings. */
+export interface Plan { row: string; speed: number; body: [number, number]; best: number }
 
 const HOLE = 1.25; // half the gap of a narrow gate
 const PATCH = 25;
 
-export function build(level: number): Slope {
-  const plan = PLANS[level], s: Slope = { half: HALF, length: 0, speed: plan.speed, start: 0.75, body: plan.body, blocks: [], patches: [], bells: [] };
+/** `level` counts from 0 and gives the slope its chance numbers. */
+export function build(level: number, plan: Plan): Slope {
+  const s: Slope = { half: HALF, length: 0, speed: plan.speed, start: 0.75, body: plan.body, blocks: [], patches: [], bells: [] };
   let seed = level * 7919 + 13;
   const next = (): number => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
   let z = 12, side = next() < 0.5 ? -1 : 1;
@@ -83,9 +66,4 @@ export function build(level: number): Slope {
 }
 
 /** One star for arriving; two and three for points. */
-export function starsFor(level: number, points: number): number {
-  const best = PLANS[level].best;
-  return points >= best * 0.88 ? 3 : points >= best * 0.6 ? 2 : 1;
-}
-/** Points for the second and the third star. */
-export const marks = (level: number): [number, number] => [Math.ceil(PLANS[level].best * 0.6), Math.ceil(PLANS[level].best * 0.88)];
+export const starsFor = (marks: number[], points: number): number => 1 + marks.filter((m) => points >= m).length;

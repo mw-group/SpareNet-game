@@ -2,7 +2,10 @@
 // "big" always takes the powder, "small" always the warm stones, "keep" avoids both; "choose" decides at
 // every place anew (the best row of choices found by trying), "clumsy" makes the same choices but steers badly.
 import { BIGGEST, NEED, Roll, WORTH } from './rules.ts';
-import { PLANS, build, marks, starsFor } from './levels.ts';
+import { build as make, starsFor } from './levels.ts';
+import PLANS, { index, limits } from './content/slopes.ts';
+
+const build = (level) => make(level, PLANS[level]);
 
 const RUNS = 12, DT = 1 / 60;
 
@@ -41,6 +44,9 @@ const mean = (list, f) => list.reduce((a, x) => a + Number(f(x)), 0) / list.leng
 const SIZES = ['big', 'small', 'keep'];
 const best = [];
 PLANS.forEach((_, level) => {
+  // What the platform believes at most must be what the slope really holds, and no run may be faster than it allows.
+  const slope = build(level), most = slope.bells.reduce((a, b) => a + (b.gold ? WORTH.goldBell : WORTH.bell), 0) + slope.blocks.reduce((a, b) => a + (WORTH[b.kind] ?? 0), WORTH.body);
+  if (limits[level].score !== most || limits[level].seconds !== Math.floor(slope.length / slope.speed / 2)) throw new Error(`slope ${level + 1}: limits ${JSON.stringify(limits[level])}, but it holds ${most} points in ${(slope.length / slope.speed).toFixed(1)} s`);
   const many = (wish, sloppy = 0.6, aim = false) => Array.from({ length: RUNS }, (_, i) => play(level, wish, sloppy, i * 37, aim));
   const n = build(level).patches.reduce((a, p) => a.add(p.z0), new Set()).size;
   const value = (p) => mean([0, 1, 2].map((i) => play(level, (k) => SIZES[p[k]], 0.6, i * 37, true)), (r) => r.points);
@@ -53,7 +59,7 @@ PLANS.forEach((_, level) => {
   }
   const chosen = many((i) => SIZES[plan[i]], 0.6, true);
   best.push(Math.round(mean(chosen, (r) => r.points) / 10) * 10);
-  const show = (name, list) => `${name} ${mean(list, (r) => r.got).toFixed(0).padStart(4)} ★${mean(list, (r) => (r.lost ? 0 : starsFor(level, r.points))).toFixed(1)} lost ${(mean(list, (r) => r.lost) * 100).toFixed(0).padStart(2)}%`;
-  console.log(`${String(level + 1).padStart(2)} ${mean(chosen, (r) => r.time).toFixed(0)}s marks ${marks(level).join('/')} | ` + [show('big', many(() => 'big')), show('small', many(() => 'small')), show('keep', many(() => 'keep')), show('choose', chosen), show('clumsy', many((i) => SIZES[plan[i]], 2.2, true))].join(' | '), plan.map((i) => 'BSk'[i]).join(''));
+  const show = (name, list) => `${name} ${mean(list, (r) => r.got).toFixed(0).padStart(4)} ★${mean(list, (r) => (r.lost ? 0 : starsFor(index[level].marks, r.points))).toFixed(1)} lost ${(mean(list, (r) => r.lost) * 100).toFixed(0).padStart(2)}%`;
+  console.log(`${String(level + 1).padStart(2)} ${mean(chosen, (r) => r.time).toFixed(0)}s marks ${index[level].marks.join('/')} | ` + [show('big', many(() => 'big')), show('small', many(() => 'small')), show('keep', many(() => 'keep')), show('choose', chosen), show('clumsy', many((i) => SIZES[plan[i]], 2.2, true))].join(' | '), plan.map((i) => 'BSk'[i]).join(''));
 });
 if (process.argv.includes('--tune')) console.log('best:', best.join(' '));
