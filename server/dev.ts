@@ -12,6 +12,7 @@ import { ACCOUNTS } from './config.ts';
 import { openLocal } from './local.ts';
 import { seed } from './seed.ts';
 import { fakePay, stripePay } from './stripe.ts';
+import { fakeCalls, livekitCalls } from './call.ts';
 import { gate, randomId, type ContentSource, type GateDeps, type SetInfo } from './gate.ts';
 
 /**
@@ -60,6 +61,28 @@ function payments(): Deps['pay'] {
   return stripePay(read(keyFile), existsSync(noticeFile) ? read(noticeFile) : undefined);
 }
 
+/**
+ * Calls with friends on this machine. CALLS=fake uses a stand-in that connects nowhere. Otherwise the call server
+ * is used when its key file is here: lines NAME=value with LIVEKIT_URL, LIVEKIT_API_KEY and LIVEKIT_API_SECRET.
+ * The file is read at each call and never printed. Without it the invitation says that calls are not open yet.
+ */
+export function calls(): Deps['calls'] {
+  if (process.env.CALLS === 'fake') { console.log('[call] stand-in calls (nothing is connected)'); return fakeCalls(); }
+  const file = process.env.GAME_LIVEKIT_ENV_FILE ?? join(homedir(), 'keys', 'game-livekit.env');
+  if (!existsSync(file)) { console.log('[call] no key file on this machine: calls with friends are closed'); return undefined; }
+  const read = () => {
+    const v: Record<string, string> = {};
+    for (const line of readFileSync(file, 'utf8').split('\n')) {
+      const m = /^\s*(?:export\s+)?([A-Z_]+)\s*=\s*(.*?)\s*$/.exec(line);
+      if (m) v[m[1]] = m[2].replace(/^(['"])(.*)\1$/, '$2');
+    }
+    if (!v.LIVEKIT_URL || !v.LIVEKIT_API_KEY || !v.LIVEKIT_API_SECRET) throw new Error('the key file of the call server lacks one of its three lines');
+    return { url: v.LIVEKIT_URL, key: v.LIVEKIT_API_KEY, secret: v.LIVEKIT_API_SECRET };
+  };
+  console.log('[call] calls with friends are open');
+  return livekitCalls(read);
+}
+
 export async function devApi(file?: string) {
   const here = dirname(fileURLToPath(import.meta.url));
   const path = file ?? resolve(here, '..', '.data', 'game.db');
@@ -92,7 +115,7 @@ export async function devApi(file?: string) {
     put: async (owner, file, bytes) => { const at = place(owner, file); if (!at) throw new Error('bad path'); mkdirSync(dirname(at), { recursive: true }); writeFileSync(at, bytes); },
     drop: async (owner, file) => { const at = place(owner, file); if (at) rmSync(at, { force: true }); },
   };
-  const deps: Deps = { db, devLogin: true, accounts: ACCOUNTS, verifyAccount: supabaseAccounts(ACCOUNTS.url, ACCOUNTS.key), studioFile, studioTree, studioPut, uploads, pay: payments() };
+  const deps: Deps = { db, devLogin: true, accounts: ACCOUNTS, verifyAccount: supabaseAccounts(ACCOUNTS.url, ACCOUNTS.key), studioFile, studioTree, studioPut, uploads, pay: payments(), calls: calls() };
 
   // A game added to seed.ts shows up at the next request, without starting the development server again.
   const seedFile = resolve(here, 'seed.ts');

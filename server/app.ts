@@ -6,6 +6,7 @@ import { CATEGORIES, cleanTags, packTags, unpackTags, type Category } from './ta
 import { cleanTexts, type GameTexts } from './texts.ts';
 import { SUPER_ADMINS, TERMS_VERSION } from './config.ts';
 import { GATE_LEVELS, GATE_SETTINGS, newTicket, originList } from './gate.ts';
+import { CALL_MAX_PEOPLE, CALL_MAX_ROOMS, CALL_PREFIX, type Calls } from './call.ts';
 
 export interface Deps {
   db: Db;
@@ -51,6 +52,8 @@ export interface Deps {
   studioTree?: (gameId: string) => Promise<{ path: string; bytes: number }[]>;
   /** Card payments for creation credit. Without it the top-up entry says that it is not open yet. */
   pay?: Pay;
+  /** Voice and video between friends who play together. Without it the invitation says that it is not open yet. */
+  calls?: Calls;
 }
 
 /** A payment service that sells creation credit on its own payment page. Amounts are whole US cents. */
@@ -59,8 +62,43 @@ export interface Pay {
   checkout(o: { ref: string; amountCents: number; email: string; label: string; done: string; back: string }): Promise<{ id: string; url: string }>;
   /** What the service knows about one payment page; null when it does not know the id. */
   session(id: string): Promise<{ id: string; paid: boolean; amountCents: number; currency: string } | null>;
-  /** Checks that a notice really comes from the service and names the payment it is about; null for anything else. */
-  notice?(payload: string, signature: string, now: Date): Promise<{ session: string } | null>;
+  /**
+   * Checks that a notice really comes from the service and names what it is about: a payment page, a subscription,
+   * or neither (a real notice we do not act on). Null when the notice cannot be believed.
+   */
+  notice?(payload: string, signature: string, now: Date): Promise<{ session?: string; subscription?: string } | null>;
+  /** Opens a payment page for the monthly subscription. A subscriber who paid comes back to `done` with `plus=<page id>` added. */
+  subscribe?(o: { ref: string; amountCents: number; email: string; label: string; done: string; back: string }): Promise<{ id: string; url: string }>;
+  /** Whose subscription page this is and which subscription came of it; null when it is unknown or not paid yet. */
+  subscribed?(session: string): Promise<{ ref: string; subscription: string } | null>;
+  /** What the service knows about one subscription. `until` is the end of the paid time in seconds; `ending` means it will not renew. */
+  subscription?(id: string): Promise<{ id: string; ref: string; customer: string; status: string; until: number; ending: boolean } | null>;
+  /** Lets a subscription run out at the end of the paid time (`on`), or takes that back. */
+  ending?(id: string, on: boolean): Promise<void>;
+}
+
+/** The subscription: its name on the payment page and its price in whole US cents per month. */
+export const PLUS = { label: 'Nendory Plus', cents: 1000 };
+
+/**
+ * Writes down what the payment service says about one subscription right now. Asked whenever a notice names it,
+ * when a subscriber comes back from the payment page, and when the paid time we know of has run out.
+ */
+export async function settlePlus(db: Db, pay: Pay, id: string, at: string): Promise<boolean> {
+  const s = await pay.subscription?.(id);
+  if (!s) return false;
+  // Whose it is was written into the subscription by us when its page was opened.
+  if (!s.ref || !(await db.get(`select id from game_users where id = ?`, s.ref))) return false;
+  await db.run(`insert into game_plus(sub_id, user_id, customer, status, until, ending, updated_at) values (?, ?, ?, ?, ?, ?, ?)
+    on conflict(sub_id) do update set status = excluded.status, until = excluded.until, ending = excluded.ending, updated_at = excluded.updated_at`,
+    s.id, s.ref, s.customer, s.status, new Date(s.until * 1000).toISOString(), s.ending ? 1 : 0, at);
+  return true;
+}
+
+/** A member's subscription as we know it: the newest one that is paid for, else null. */
+export async function plusOf(db: Db, userId: string, at: string): Promise<{ id: string; until: string; ending: boolean } | null> {
+  const row = await db.get(`select sub_id, until, ending from game_plus where user_id = ? and status in ('active', 'trialing') and until > ? order by until desc limit 1`, userId, at);
+  return row ? { id: String(row.sub_id), until: String(row.until), ending: Number(row.ending) > 0 } : null;
 }
 
 /** The amounts offered on the top-up card, and the least and most one payment may be, in US dollars. */
@@ -394,7 +432,8 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     need(payload.length <= 256_000, 413, 'too_large', 'The request is too large.');
     const about = await deps.pay.notice(payload, req.headers.get('stripe-signature') ?? req.headers.get('x-pay-signature') ?? '', new Date(now));
     need(about, 400, 'bad_notice', 'This notice could not be checked.');
-    await settleTopup(db, deps.pay, about.session, now);
+    if (about.session) await settleTopup(db, deps.pay, about.session, now);
+    if (about.subscription) await settlePlus(db, deps.pay, about.subscription, now);
     return json({ ok: true });
   }
 
@@ -584,6 +623,95 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     if (!user) return json({ user: null, ...site });
     return json({ user: { id: user.id, email: user.email, name: user.name, role: user.role, level, parts: level ? adminParts(level) : [], bio: user.bio ?? '', birth: user.birth, age: ageOf(user.birth, now), avatar: await avatarOf(user.id), agreed: await hasAgreed(user), creditMicro: user.role === 'creator' ? await balance(user.id) : 0,
       rights: { upload: user.role === 'creator' && Number(user.can_upload) > 0, sell: user.role === 'creator' && Number(user.can_sell) > 0 } }, ...site });
+  }
+  // The subscription. Anyone signed in may take it; it lets a member show a camera picture in a call with friends.
+  if (is('GET', '/api/plus')) {
+    const open = !!deps.pay?.subscribe;
+    if (!user) return json({ open, priceUsd: PLUS.cents / 100, plus: null });
+    let mine = await plusOf(db, user.id, now);
+    // The paid time we know of is over: the service knows whether it was renewed, also when its notice got lost.
+    if (!mine && deps.pay?.subscription) {
+      const last = await db.get(`select sub_id from game_plus where user_id = ? and status in ('active', 'trialing', 'past_due') order by until desc limit 1`, user.id);
+      if (last) { try { await settlePlus(db, deps.pay, String(last.sub_id), now); mine = await plusOf(db, user.id, now); } catch (e) { console.error('[pay]', e instanceof Error ? e.message : e); } }
+    }
+    return json({ open, priceUsd: PLUS.cents / 100, plus: mine ? { until: mine.until, ending: mine.ending } : null });
+  }
+  if (is('POST', '/api/plus/subscribe')) {
+    const u = signedIn();
+    need(deps.pay?.subscribe, 503, 'pay_closed', 'Paying by card is not open yet.');
+    need(u.role !== 'admin', 403, 'admin_no_plus', 'Company accounts do not subscribe.');
+    need(!(await plusOf(db, u.id, now)), 409, 'plus_already', 'You already have Nendory Plus.');
+    await limit('plus', 10, 3600);
+    // Where to come back to: a page of this site, given as a path.
+    const from = str((await body(req)).from, 300);
+    const back = /^\/(?!\/)[\w\-./?=&%]*$/.test(from) ? from : '/';
+    let page: { id: string; url: string };
+    try { page = await deps.pay.subscribe({ ref: u.id, amountCents: PLUS.cents, email: u.email, label: PLUS.label, done: url.origin + back, back: url.origin + back }); }
+    catch (e) { console.error('[pay]', e instanceof Error ? e.message : e); throw new Fail(502, 'pay_failed', 'The payment page could not be opened. Please try again later.'); }
+    await db.run(`insert into game_audit(at, user_id, action, target, detail) values (?, ?, 'plus_open', ?, ?)`, now, u.id, u.id, page.id);
+    return json({ ok: true, url: page.url }, 201);
+  }
+  // Back from the payment page: ask the payment service what came of it.
+  if (is('POST', '/api/plus/confirm')) {
+    const u = signedIn();
+    need(deps.pay?.subscribed, 503, 'pay_closed', 'Paying by card is not open yet.');
+    await limit('plus_confirm', 20, 600);
+    let ok = false;
+    try {
+      const page = await deps.pay.subscribed(str((await body(req)).session, 200));
+      // Only the member the page was opened for can confirm it.
+      if (page && page.ref === u.id) ok = await settlePlus(db, deps.pay, page.subscription, now);
+    } catch (e) { console.error('[pay]', e instanceof Error ? e.message : e); throw new Fail(502, 'pay_failed', 'The payment could not be checked. Please try again in a moment.'); }
+    const mine = await plusOf(db, u.id, now);
+    return json({ ok: ok && !!mine, plus: mine ? { until: mine.until, ending: mine.ending } : null });
+  }
+  // Stopping does not take anything away at once: the subscription runs to the end of the paid month and is not renewed.
+  if (is('POST', '/api/plus/stop') || is('POST', '/api/plus/resume')) {
+    const u = signedIn();
+    need(deps.pay?.ending, 503, 'pay_closed', 'Paying by card is not open yet.');
+    const mine = await plusOf(db, u.id, now);
+    need(mine, 404, 'no_plus', 'You have no subscription.');
+    await limit('plus_change', 10, 3600);
+    try { await deps.pay.ending(mine.id, path.endsWith('/stop')); await settlePlus(db, deps.pay, mine.id, now); }
+    catch (e) { console.error('[pay]', e instanceof Error ? e.message : e); throw new Fail(502, 'pay_failed', 'The subscription could not be changed. Please try again in a moment.'); }
+    await db.run(`insert into game_audit(at, user_id, action, target, detail) values (?, ?, ?, ?, ?)`, now, u.id, path.endsWith('/stop') ? 'plus_stop' : 'plus_resume', u.id, mine.id);
+    const after = await plusOf(db, u.id, now);
+    return json({ ok: true, plus: after ? { until: after.until, ending: after.ending } : null });
+  }
+  // A call with friends: the page asks for a pass into the call with this code. Who may enter, how many rooms and
+  // people there are, and who may show a camera is decided here; the browser's word counts for nothing.
+  if (is('GET', '/api/call')) return json({ open: !!deps.calls, people: CALL_MAX_PEOPLE });
+  if (is('POST', '/api/call/join')) {
+    const u = signedIn();
+    need(deps.calls, 503, 'call_closed', 'Calls with friends are not open yet.');
+    await limit('call', 30, 600);
+    const code = str((await body(req)).code, 20).toUpperCase();
+    need(/^[A-Z0-9]{6,12}$/.test(code), 400, 'bad_call', 'This invitation is not valid.');
+    const room = CALL_PREFIX + code;
+    try {
+      const live = await deps.calls.rooms();
+      const there = live.find((r) => r.name === room);
+      // Rooms the call server has closed give their places back; one that was only just opened is given two minutes to appear.
+      const fresh = new Date(Date.parse(now) - 120_000).toISOString();
+      const names = live.map((r) => r.name);
+      await db.run(`delete from game_call_rooms where at < ?${names.length ? ` and room not in (${names.map(() => '?').join(',')})` : ''}`, fresh, ...names);
+      if (there) {
+        // A full call still lets in someone who is already in it (a second tab takes the place of the first).
+        if (there.people >= CALL_MAX_PEOPLE) need((await deps.calls.people(room)).includes(u.id), 409, 'call_full', `This call is full: ${CALL_MAX_PEOPLE} people at most.`);
+      } else {
+        // Taking a place is one statement, so two requests at the same moment cannot both take the last one.
+        const won = await db.run(`insert into game_call_rooms(room, at) select ?, ? where (select count(*) from game_call_rooms where room <> ?) < ? on conflict(room) do update set at = excluded.at`, room, now, room, CALL_MAX_ROOMS);
+        need(won === 1, 503, 'call_busy', 'All call rooms are in use just now. Please try again in a few minutes.');
+        await deps.calls.open(room);
+      }
+      const camera = !!(await plusOf(db, u.id, now));
+      const pass = await deps.calls.pass({ room, identity: u.id, name: u.name, camera });
+      return json({ url: deps.calls.url(), token: pass, camera, people: CALL_MAX_PEOPLE });
+    } catch (e) {
+      if (e instanceof Fail) throw e;
+      console.error('[call]', e instanceof Error ? e.message : e);
+      throw new Fail(502, 'call_failed', 'The call could not be opened. Please try again in a moment.');
+    }
   }
   if (is('POST', '/api/auth/session')) {
     need(deps.verifyAccount, 501, 'no_accounts', 'Account sign-in is not set up on this server.');

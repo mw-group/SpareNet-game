@@ -7,6 +7,7 @@ import { TERMS_VERSION } from './config.ts';
 import { openLocal } from './local.ts';
 import { seed } from './seed.ts';
 import { fakePay, noticeSignature, stripePay } from './stripe.ts';
+import { CALL_MAX_PEOPLE, CALL_MAX_ROOMS, fakeCalls, livekitCalls, sign } from './call.ts';
 
 async function world(extra: Partial<Deps> = {}) {
   // A test that looks at the same site again later hands in the database of the first look.
@@ -714,7 +715,8 @@ test('Stripe: the payment page is asked for in US cents, a paid page is read, a 
   assert.equal(await pay.notice!(payload + ' ', good, now), null);
   assert.equal(await pay.notice!(payload, good, new Date(now.getTime() + 301_000)), null);
   const other = JSON.stringify({ type: 'charge.refunded', data: { object: { id: 'ch_1' } } });
-  assert.equal(await pay.notice!(other, `t=${t},v1=${await noticeSignature('whsec_x', t, other)}`, now), null);
+  // A real notice about something we do not act on is taken, so that it is not sent again; it names nothing.
+  assert.deepEqual(await pay.notice!(other, `t=${t},v1=${await noticeSignature('whsec_x', t, other)}`, now), {});
 });
 
 test('company accounts: three levels, each refused outside its own part; admins do not create and their plays do not count', async () => {
@@ -908,4 +910,155 @@ test('terms of use: trial accounts count as agreed unless told otherwise, and co
   assert.equal((await call2('POST', '/api/auth/dev-login', { email: 'fresh@dev.local', agreed: false })).status, 403);
   const boss = (await call2('POST', '/api/auth/dev-login', { email: 'admin@dev.local', agreed: false })).cookie;
   assert.equal((await call2('GET', '/api/me', undefined, boss)).body.user.agreed, true);
+});
+
+test('the subscription: opened by any member, believed only from the payment service, stopped at the end of the month', async () => {
+  const pay = fakePay();
+  const closed = await world();
+  assert.equal((await closed.call('GET', '/api/plus')).body.open, false);
+  assert.equal((await closed.call('POST', '/api/plus/subscribe', {}, await closed.login('player@dev.local'))).status, 503);
+  const { db, call, login } = await world({ pay });
+  const player = await login('player@dev.local'), nova = await login('nova@dev.local');
+  assert.deepEqual((await call('GET', '/api/plus')).body, { open: true, priceUsd: 10, plus: null });
+  assert.equal((await call('POST', '/api/plus/subscribe', {})).status, 401);
+  assert.equal((await call('POST', '/api/plus/subscribe', {}, await login('admin@dev.local'))).status, 403);
+  // The way back is a page of this site; anything else falls back to the home page.
+  let r = await call('POST', '/api/plus/subscribe', { from: '//evil.test/x' }, player);
+  assert.equal(r.status, 201);
+  assert.ok(r.body.url.startsWith('http://site.test/?plus='));
+  r = await call('POST', '/api/plus/subscribe', { from: '/g/dew-dye?call=ABCDEF12' }, player);
+  const session = new URL(r.body.url).searchParams.get('plus')!;
+  assert.ok(r.body.url.startsWith('http://site.test/g/dew-dye?call=ABCDEF12&plus='));
+  // Nothing counts before the payment service was asked.
+  assert.equal((await call('GET', '/api/plus', undefined, player)).body.plus, null);
+  // Someone else cannot confirm this page for themselves.
+  assert.equal((await call('POST', '/api/plus/confirm', { session }, nova)).body.ok, false);
+  assert.equal((await call('GET', '/api/plus', undefined, nova)).body.plus, null);
+  r = await call('POST', '/api/plus/confirm', { session }, player);
+  assert.equal(r.body.ok, true);
+  assert.equal(r.body.plus.ending, false);
+  assert.equal((await call('POST', '/api/plus/subscribe', {}, player)).status, 409);
+  // Stopping keeps the paid month; resuming takes the stop back.
+  r = await call('POST', '/api/plus/stop', {}, player);
+  assert.equal(r.body.plus.ending, true);
+  assert.equal((await call('POST', '/api/plus/resume', {}, player)).body.plus.ending, false);
+  assert.equal((await call('POST', '/api/plus/stop', {}, nova)).status, 404);
+  // The service ends the subscription and says so in a notice: it is looked up again and no longer counts.
+  const sub = [...pay.subs.keys()].pop()!;
+  pay.subs.get(sub)!.status = 'canceled';
+  const notice = (payload: string, signature: string) => handle(new Request('http://site.test/api/pay/notice', { method: 'POST', body: payload, headers: { 'x-pay-signature': signature } }), { db, pay });
+  assert.equal((await notice(sub, 'wrong')).status, 400);
+  assert.notEqual((await call('GET', '/api/plus', undefined, player)).body.plus, null);
+  assert.equal((await notice(sub, 'fake')).status, 200);
+  assert.equal((await call('GET', '/api/plus', undefined, player)).body.plus, null);
+  // A lost notice: once the paid time we know of is over, the service is asked.
+  pay.subs.get(sub)!.status = 'active';
+  await db.run(`update game_plus set status = 'active', until = '2020-01-01T00:00:00.000Z' where sub_id = ?`, sub);
+  assert.notEqual((await call('GET', '/api/plus', undefined, player)).body.plus, null);
+});
+
+test('Stripe subscriptions: the payment page, what a subscription says, which notices name one', async () => {
+  const asked: { url: string; method: string; body: string }[] = [];
+  const send = (async (url: string, init: RequestInit) => {
+    asked.push({ url: String(url), method: String(init.method), body: String(init.body ?? '') });
+    if (String(url).endsWith('/checkout/sessions')) return Response.json({ id: 'cs_sub_1', url: 'https://pay.test/c/cs_sub_1' });
+    if (String(url).endsWith('/checkout/sessions/cs_sub_1')) return Response.json({ id: 'cs_sub_1', mode: 'subscription', subscription: 'sub_1', client_reference_id: 'dev-player' });
+    if (String(url).endsWith('/checkout/sessions/cs_once')) return Response.json({ id: 'cs_once', mode: 'payment' });
+    if (String(url).endsWith('/subscriptions/sub_1') && init.method === 'GET') return Response.json({ id: 'sub_1', status: 'active', customer: 'cus_1', metadata: { ref: 'dev-player' }, cancel_at_period_end: false, current_period_end: 1800000000 });
+    if (String(url).endsWith('/subscriptions/sub_new')) return Response.json({ id: 'sub_new', status: 'past_due', customer: 'cus_2', metadata: {}, cancel_at_period_end: true, items: { data: [{ current_period_end: 1800000111 }] } });
+    if (String(url).endsWith('/subscriptions/sub_1')) return Response.json({ id: 'sub_1' });
+    return Response.json({ error: { code: 'resource_missing' } }, { status: 404 });
+  }) as typeof fetch;
+  const pay = stripePay(() => 'sk_test_x', () => 'whsec_x', send);
+  const page = await pay.subscribe!({ ref: 'dev-player', amountCents: 1000, email: 'p@dev.local', label: 'Nendory Plus', done: 'http://site.test/g/a?call=ABCDEF12', back: 'http://site.test/g/a' });
+  assert.equal(page.id, 'cs_sub_1');
+  const form = new URLSearchParams(asked[0].body);
+  assert.deepEqual([form.get('mode'), form.get('line_items[0][price_data][unit_amount]'), form.get('line_items[0][price_data][recurring][interval]'), form.get('subscription_data[metadata][ref]')], ['subscription', '1000', 'month', 'dev-player']);
+  assert.equal(form.get('success_url'), 'http://site.test/g/a?call=ABCDEF12&plus={CHECKOUT_SESSION_ID}');
+  assert.deepEqual(await pay.subscribed!('cs_sub_1'), { ref: 'dev-player', subscription: 'sub_1' });
+  assert.equal(await pay.subscribed!('cs_once'), null);
+  assert.deepEqual(await pay.subscription!('sub_1'), { id: 'sub_1', ref: 'dev-player', customer: 'cus_1', status: 'active', until: 1800000000, ending: false });
+  assert.deepEqual(await pay.subscription!('sub_new'), { id: 'sub_new', ref: '', customer: 'cus_2', status: 'past_due', until: 1800000111, ending: true });
+  assert.equal(await pay.subscription!('sub_gone'), null);
+  await pay.ending!('sub_1', true);
+  assert.equal(asked.at(-1)!.body, 'cancel_at_period_end=true');
+  const now = new Date('2026-12-26T00:00:00Z'), t = Math.floor(now.getTime() / 1000);
+  const said = async (event: unknown) => { const payload = JSON.stringify(event); return pay.notice!(payload, `t=${t},v1=${await noticeSignature('whsec_x', t, payload)}`, now); };
+  assert.deepEqual(await said({ type: 'checkout.session.completed', data: { object: { id: 'cs_sub_1', mode: 'subscription', subscription: 'sub_1' } } }), { subscription: 'sub_1' });
+  assert.deepEqual(await said({ type: 'customer.subscription.deleted', data: { object: { id: 'sub_1' } } }), { subscription: 'sub_1' });
+  assert.deepEqual(await said({ type: 'invoice.paid', data: { object: { id: 'in_1', subscription: 'sub_1' } } }), { subscription: 'sub_1' });
+  assert.deepEqual(await said({ type: 'invoice.payment_failed', data: { object: { id: 'in_2', parent: { subscription_details: { subscription: 'sub_1' } } } } }), { subscription: 'sub_1' });
+  assert.deepEqual(await said({ type: 'invoice.paid', data: { object: { id: 'in_3' } } }), {});
+});
+
+test('calls with friends: signed in only, four people, twenty rooms, a camera only with the subscription', async () => {
+  const calls = fakeCalls(), pay = fakePay();
+  const closed = await world();
+  assert.deepEqual((await closed.call('GET', '/api/call')).body, { open: false, people: CALL_MAX_PEOPLE });
+  assert.equal((await closed.call('POST', '/api/call/join', { code: 'ABCDEF12' }, await closed.login('player@dev.local'))).status, 503);
+  const { db, call, login } = await world({ calls, pay });
+  const player = await login('player@dev.local');
+  assert.equal((await call('POST', '/api/call/join', { code: 'ABCDEF12' })).status, 401);
+  for (const code of ['', 'abc', 'game_x', 'AB-CD-EF', 'A'.repeat(13)]) assert.equal((await call('POST', '/api/call/join', { code }, player)).status, 400, code);
+  let r = await call('POST', '/api/call/join', { code: 'abcdef12' }, player);
+  assert.equal(r.status, 200);
+  assert.equal(r.body.url, 'wss://calls.test');
+  assert.equal(r.body.camera, false);
+  // The room is ours by its name, the pass is for this member and allows no camera.
+  assert.deepEqual(JSON.parse(r.body.token), { room: 'game_ABCDEF12', identity: 'dev-player', name: JSON.parse(r.body.token).name, camera: false });
+  assert.deepEqual([...calls.live.keys()], ['game_ABCDEF12']);
+  // With the subscription the pass allows a camera; saying so in the request changes nothing.
+  assert.equal((await call('POST', '/api/call/join', { code: 'ABCDEF12', camera: true }, player)).body.camera, false);
+  const page = await call('POST', '/api/plus/subscribe', {}, player);
+  await call('POST', '/api/plus/confirm', { session: new URL(page.body.url).searchParams.get('plus') }, player);
+  assert.equal((await call('POST', '/api/call/join', { code: 'ABCDEF12' }, player)).body.camera, true);
+  // Four people are in: the fifth is refused in plain words, one who is already in may come again.
+  for (const id of ['dev-player', 'a', 'b', 'c']) calls.enter('game_ABCDEF12', id);
+  r = await call('POST', '/api/call/join', { code: 'ABCDEF12' }, await login('nova@dev.local'));
+  assert.equal(r.status, 409);
+  assert.equal(r.body.error, 'call_full');
+  assert.match(r.body.message, /4 people/);
+  assert.equal((await call('POST', '/api/call/join', { code: 'ABCDEF12' }, player)).status, 200);
+  // Twenty rooms of ours are open: no twenty-first, and a room that exists can still be entered.
+  for (let i = 1; i < CALL_MAX_ROOMS; i++) await calls.open(`game_ROOM${String(i).padStart(4, '0')}`);
+  for (const name of calls.live.keys()) await db.run(`insert into game_call_rooms(room, at) values (?, ?) on conflict(room) do nothing`, name, new Date().toISOString());
+  r = await call('POST', '/api/call/join', { code: 'ONEMORE1' }, player);
+  assert.equal(r.status, 503);
+  assert.equal(r.body.error, 'call_busy');
+  assert.equal(calls.live.has('game_ONEMORE1'), false);
+  assert.equal((await call('POST', '/api/call/join', { code: 'ROOM0001' }, player)).status, 200);
+  // The call server closed a room long ago: its place is free again.
+  calls.live.delete('game_ROOM0002');
+  await db.run(`update game_call_rooms set at = '2020-01-01T00:00:00.000Z' where room = 'game_ROOM0002'`);
+  assert.equal((await call('POST', '/api/call/join', { code: 'ONEMORE1' }, player)).status, 200);
+});
+
+test('the call server: passes say exactly what is allowed, and only rooms of ours are touched', async () => {
+  const asked: { url: string; grant: any; body: any }[] = [];
+  const read = (token: string) => JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString());
+  const send = (async (url: string, init: RequestInit) => {
+    asked.push({ url: String(url), grant: read(String(new Headers(init.headers).get('authorization')).slice(7)).video, body: JSON.parse(String(init.body)) });
+    if (String(url).endsWith('/ListRooms')) return Response.json({ rooms: [{ name: 'game_AAAAAA11', numParticipants: 2 }, { name: 'meeting-of-others', numParticipants: 9 }, { name: 'game_BBBBBB22', num_participants: 1 }] });
+    if (String(url).endsWith('/ListParticipants')) return Response.json({ participants: [{ identity: 'u1' }, { identity: 'u2' }] });
+    return Response.json({});
+  }) as typeof fetch;
+  const calls = livekitCalls(() => ({ url: 'wss://lk.test/', key: 'APIkey', secret: 'secret-secret-secret-secret-1234' }), send);
+  assert.deepEqual(await calls.rooms(), [{ name: 'game_AAAAAA11', people: 2 }, { name: 'game_BBBBBB22', people: 1 }]);
+  assert.equal(asked[0].url, 'https://lk.test/twirp/livekit.RoomService/ListRooms');
+  assert.deepEqual(asked[0].grant, { roomList: true });
+  await calls.open('game_AAAAAA11');
+  assert.deepEqual(asked[1].body, { name: 'game_AAAAAA11', emptyTimeout: 60, maxParticipants: 4 });
+  assert.deepEqual(await calls.people('game_AAAAAA11'), ['u1', 'u2']);
+  await assert.rejects(calls.open('meeting-of-others'));
+  await assert.rejects(calls.people('meeting-of-others'));
+  await assert.rejects(calls.pass({ room: 'meeting-of-others', identity: 'u1', name: 'U', camera: true }));
+  const voice = read(await calls.pass({ room: 'game_AAAAAA11', identity: 'u1', name: 'Uno', camera: false }));
+  assert.deepEqual([voice.iss, voice.sub, voice.name, voice.video.room, voice.video.roomJoin], ['APIkey', 'u1', 'Uno', 'game_AAAAAA11', true]);
+  assert.deepEqual(voice.video.canPublishSources, ['microphone']);
+  assert.ok(voice.exp - voice.nbf <= 310);
+  assert.deepEqual(read(await calls.pass({ room: 'game_AAAAAA11', identity: 'u1', name: 'Uno', camera: true })).video.canPublishSources, ['microphone', 'camera']);
+  // The signature is the standard one: HMAC-SHA256 over head and body with the secret.
+  const token = await sign('k', 's3cret', { sub: 'x' }, 60, 1_800_000_000_000);
+  const { createHmac } = await import('node:crypto');
+  assert.equal(token.split('.')[2], createHmac('sha256', 's3cret').update(token.split('.').slice(0, 2).join('.')).digest('base64url'));
 });

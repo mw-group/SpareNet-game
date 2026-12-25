@@ -1,4 +1,4 @@
-// Card payments for creation credit through Stripe's hosted payment page. Plain HTTPS calls and the web's own
+// Card payments through Stripe's hosted payment page: creation credit bought once, and the monthly subscription. Plain HTTPS calls and the web's own
 // crypto, so the same file runs under Node and on Cloudflare Workers. The keys are handed in as functions and
 // read at the moment of a call; they are never kept in code or printed.
 
@@ -56,6 +56,44 @@ export function stripePay(key: () => string, noticeSecret?: () => string, send: 
       if (status !== 200 || !data?.id || !data.url) throw new Error(`the payment service did not open a payment page (${status}${data?.error?.code ? ' ' + data.error.code : ''})`);
       return { id: String(data.id), url: String(data.url) };
     },
+    async subscribe(o) {
+      const { status, data } = await call('POST', '/checkout/sessions', {
+        mode: 'subscription',
+        success_url: `${o.done}${o.done.includes('?') ? '&' : '?'}plus={CHECKOUT_SESSION_ID}`,
+        cancel_url: o.back,
+        client_reference_id: o.ref,
+        customer_email: o.email,
+        'line_items[0][quantity]': '1',
+        'line_items[0][price_data][currency]': 'usd',
+        'line_items[0][price_data][unit_amount]': String(o.amountCents),
+        'line_items[0][price_data][recurring][interval]': 'month',
+        'line_items[0][price_data][product_data][name]': o.label,
+        'metadata[ref]': o.ref,
+        // The subscription itself carries whose it is: every later notice is about the subscription, not this page.
+        'subscription_data[metadata][ref]': o.ref,
+      });
+      if (status !== 200 || !data?.id || !data.url) throw new Error(`the payment service did not open a subscription page (${status}${data?.error?.code ? ' ' + data.error.code : ''})`);
+      return { id: String(data.id), url: String(data.url) };
+    },
+    async subscribed(id) {
+      const { status, data } = await call('GET', `/checkout/sessions/${encodeURIComponent(id)}`);
+      if (status === 404) return null;
+      if (status !== 200 || !data) throw new Error(`the payment service did not answer about a subscription page (${status})`);
+      if (data.mode !== 'subscription' || typeof data.subscription !== 'string') return null;
+      return { ref: String(data.client_reference_id ?? ''), subscription: data.subscription };
+    },
+    async subscription(id) {
+      const { status, data } = await call('GET', `/subscriptions/${encodeURIComponent(id)}`);
+      if (status === 404) return null;
+      if (status !== 200 || !data) throw new Error(`the payment service did not answer about a subscription (${status})`);
+      // Newer versions of the service tell the paid-until time per item, older ones on the subscription itself.
+      const until = Number(data.current_period_end ?? data.items?.data?.[0]?.current_period_end ?? 0);
+      return { id: String(data.id), ref: String(data.metadata?.ref ?? ''), customer: String(data.customer ?? ''), status: String(data.status), until, ending: !!data.cancel_at_period_end };
+    },
+    async ending(id, on) {
+      const { status, data } = await call('POST', `/subscriptions/${encodeURIComponent(id)}`, { cancel_at_period_end: on ? 'true' : 'false' });
+      if (status !== 200) throw new Error(`the payment service did not change a subscription (${status}${data?.error?.code ? ' ' + data.error.code : ''})`);
+    },
     async session(id) {
       const { status, data } = await call('GET', `/checkout/sessions/${encodeURIComponent(id)}`);
       if (status === 404) return null;
@@ -72,9 +110,19 @@ export function stripePay(key: () => string, noticeSecret?: () => string, send: 
       if (!signed.some((s) => same(s, want))) return null;
       let event: Record<string, any>;
       try { event = JSON.parse(payload); } catch { return null; }
-      if (event.type !== 'checkout.session.completed' && event.type !== 'checkout.session.async_payment_succeeded') return null;
-      const id = event.data?.object?.id;
-      return typeof id === 'string' ? { session: id } : null;
+      const about = event.data?.object ?? {};
+      const type = String(event.type);
+      if (type === 'checkout.session.completed' || type === 'checkout.session.async_payment_succeeded') {
+        if (about.mode === 'subscription') return typeof about.subscription === 'string' ? { subscription: about.subscription } : {};
+        return typeof about.id === 'string' ? { session: about.id } : null;
+      }
+      if (type.startsWith('customer.subscription.')) return typeof about.id === 'string' ? { subscription: about.id } : {};
+      if (type === 'invoice.paid' || type === 'invoice.payment_failed') {
+        const sub = about.subscription ?? about.parent?.subscription_details?.subscription;
+        return typeof sub === 'string' ? { subscription: sub } : {};
+      }
+      // A real notice about something we do not act on: taken, so that the service does not send it again.
+      return {};
     },
   };
 }
@@ -83,10 +131,23 @@ export function stripePay(key: () => string, noticeSecret?: () => string, send: 
  * A stand-in payment service for rehearsals and tests: nothing is charged. Its "payment page" is the way back to
  * the site, as if the creator had paid at once; `refuse` makes the next payments stay unpaid.
  */
-export function fakePay(): Pay & { refuse: boolean } {
+export function fakePay(): Pay & { refuse: boolean; subs: Map<string, { ref: string; status: string; until: number; ending: boolean }> } {
   const made = new Map<string, number>();
+  // Subscription pages by their id, and the subscriptions they turned into.
+  const pages = new Map<string, { ref: string; subscription: string }>();
+  const subs = new Map<string, { ref: string; status: string; until: number; ending: boolean }>();
   const pay = {
     refuse: false,
+    subs,
+    async subscribe(o: Parameters<NonNullable<Pay['subscribe']>>[0]) {
+      const n = pages.size + 1, id = `cs_fake_sub_${n}`, subscription = `sub_fake_${n}`;
+      pages.set(id, { ref: o.ref, subscription });
+      if (!pay.refuse) subs.set(subscription, { ref: o.ref, status: 'active', until: Math.floor(Date.now() / 1000) + 30 * 86400, ending: false });
+      return { id, url: `${o.done}${o.done.includes('?') ? '&' : '?'}plus=${id}` };
+    },
+    async subscribed(id: string) { const p = pages.get(id); return p && subs.has(p.subscription) ? p : null; },
+    async subscription(id: string) { const s = subs.get(id); return s ? { id, customer: 'cus_fake', ...s } : null; },
+    async ending(id: string, on: boolean) { const s = subs.get(id); if (!s) throw new Error('unknown subscription'); s.ending = on; },
     async checkout(o: Parameters<Pay['checkout']>[0]) {
       const id = `cs_fake_${made.size + 1}_${Math.random().toString(36).slice(2, 10)}`;
       made.set(id, o.amountCents);
@@ -97,7 +158,9 @@ export function fakePay(): Pay & { refuse: boolean } {
       return cents === undefined ? null : { id, paid: !pay.refuse, amountCents: cents, currency: 'usd' };
     },
     async notice(payload: string, signature: string) {
-      return signature === 'fake' && made.has(payload) ? { session: payload } : null;
+      if (signature !== 'fake') return null;
+      if (subs.has(payload)) return { subscription: payload };
+      return made.has(payload) ? { session: payload } : null;
     },
   };
   return pay;

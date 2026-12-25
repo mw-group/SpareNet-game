@@ -4,6 +4,7 @@ import { handle } from '../../../server/app';
 import { supabaseAccounts } from '../../../server/accounts';
 import { ACCOUNTS } from '../../../server/config';
 import { stripePay } from '../../../server/stripe';
+import { livekitCalls } from '../../../server/call';
 import { openD1 } from '../../shared/d1';
 import { fileStore } from '../../shared/store';
 import { gate, type GateEnv } from './gate';
@@ -19,6 +20,10 @@ interface Env extends GateEnv {
   STRIPE_KEY?: string;
   /** The signing secret of the notice address /api/pay/notice. */
   STRIPE_NOTICE_SECRET?: string;
+  /** The call server for voice and video between friends: its address and its key. Without all three calls are not open. */
+  LIVEKIT_URL?: string;
+  LIVEKIT_API_KEY?: string;
+  LIVEKIT_API_SECRET?: string;
 }
 
 export default {
@@ -29,7 +34,7 @@ export default {
     const refused = notice ? null : await gate(req, env);
     if (refused) return refused;
     if (!new URL(req.url).pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
-    const { STRIPE_KEY: payKey, STRIPE_NOTICE_SECRET: noticeSecret } = env;
+    const { STRIPE_KEY: payKey, STRIPE_NOTICE_SECRET: noticeSecret, LIVEKIT_URL: callUrl, LIVEKIT_API_KEY: callKey, LIVEKIT_API_SECRET: callSecret } = env;
     return handle(req, {
       db: openD1(env.DB),
       // devLogin stays unset: signing in without a password must not exist in production.
@@ -40,6 +45,7 @@ export default {
       // A lost call does no harm: the service looks for waiting jobs by itself every five minutes.
       wake: () => ctx.waitUntil(env.BUILDER.wake().catch((e) => console.error('the generation service was not woken:', e))),
       pay: payKey ? stripePay(() => payKey, noticeSecret ? () => noticeSecret : undefined) : undefined,
+      calls: callUrl && callKey && callSecret ? livekitCalls(() => ({ url: callUrl, key: callKey, secret: callSecret })) : undefined,
     });
   },
 } satisfies ExportedHandler<Env>;

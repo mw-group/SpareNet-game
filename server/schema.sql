@@ -81,6 +81,26 @@ create table if not exists game_topups (
 );
 create index if not exists game_topups_user on game_topups(user_id, created_at);
 
+-- The monthly subscription. One row per subscription at the payment service, written from what the service says.
+create table if not exists game_plus (
+  sub_id     text primary key,
+  user_id    text not null references game_users(id),
+  customer   text not null default '',
+  status     text not null,
+  -- End of the paid time. A subscription counts while its status is active and this lies ahead.
+  until      text not null,
+  -- 1 when it will not be renewed at the end of the paid time.
+  ending     integer not null default 0,
+  updated_at text not null
+);
+create index if not exists game_plus_user on game_plus(user_id, until);
+
+-- Calls with friends: the rooms we hold on the shared call server, so that we never hold more than allowed.
+create table if not exists game_call_rooms (
+  room text primary key,
+  at   text not null
+);
+
 create table if not exists game_games (
   id           text primary key,
   owner_id     text not null references game_users(id),
