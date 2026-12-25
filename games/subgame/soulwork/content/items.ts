@@ -53,7 +53,7 @@ const items: Record<string, Item> = {
     use: ['Light. Raised at the last moment, it turns a blow aside.', '軽い。当たる寸前に構えると、攻撃を弾く。', '很轻。在快被打中的一刻举起来，可以弹开攻击。'],
     text: [
       'The lid of a crate, with a strap nailed to it.\nChalked on the inside: "One winter of missing someone. Seven pounds."',
-      '荷箱の蓋に、革紐を打ちつけたもの。\n内側に白墨で荷の名がある。「ひと冬ぶんの恋しさ　七斤」',
+      '荷箱の蓋に、革紐を打ちつけたもの。\n内側に白墨で荷の名がある。「ひと冬ぶんの恋しさ　八百匁」',
       '货箱的盖子，钉了一根皮带。\n里面用粉笔写着货名：“一个冬天的想念，七斤。”',
     ] },
   door: {
@@ -87,7 +87,7 @@ const items: Record<string, Item> = {
     use: ['Light. A small blow will not make you spill your drink.', '軽い。飲んでいる最中に軽く打たれても、こぼさない。', '比较轻。喝汤时挨一下小的，不会洒。'],
     text: [
       'All the pockets have been turned out, all but the innermost.\nThat one was sewn shut afterwards, by a hand that was not used to sewing. There is a button inside.',
-      '隠しはどれも裏返されている。いちばん内側のひとつを除いて。\nそこだけ、あとから縫い閉じてある。針に慣れない手だ。中に、釦がひとつ。',
+      'ポケットはどれも裏返されている。いちばん内側のひとつを除いて。\nそこだけ、あとから縫い閉じてある。針に慣れない手だ。中に、釦がひとつ。',
       '口袋全都翻在外面，只有最里面那个没有。\n它是后来缝上的，针脚很笨。里面有一粒扣子。',
     ] },
   'coat-arms': {
@@ -95,8 +95,8 @@ const items: Record<string, Item> = {
     use: ['Light.', '軽い。', '很轻。'],
     text: [
       'Two gloves, both for the right hand.\nSomeone out there has two left ones.',
-      '手袋が一組。どちらも右手用だ。\n左手を二つ持っている人が、どこかにいる。',
-      '一双手套，两只都是右手的。\n有个人拿着两只左手的走了。',
+      '手袋が一組。どちらも右手用だ。\n左手用を二つ、持っていった人がいる。',
+      '一双手套，两只都是右手的。\n有个人，拿走了两只左手的。',
     ] },
   'coat-legs': {
     name: ["Traveller's Boots", '旅の長靴', '旅人的靴子'],
@@ -167,17 +167,17 @@ const items: Record<string, Item> = {
     use: ['Heavy.', '重い。', '很重。'],
     text: [
       'The knees are worn on the outside, from kneeling, and on the inside, from getting up again.',
-      '膝は外側が減っている。ついたからだ。内側も減っている。また立ったからだ。',
+      '膝の外側が擦り切れている。ひざまずいた跡だ。内側も擦り切れている。また立ち上がった跡だ。',
       '膝盖外面磨破了，是跪的。里面也磨破了，是又站起来的。',
     ] },
 
   'old-shoes': {
-    name: ['Deposited Shoes', '預けられた靴', '寄存的鞋'],
+    name: ['Kept Shoes', '預けられた靴', '寄存的鞋'],
     use: ['No weight at all, and no protection. Foes hear you from only half as far. They still see you.', '重さがなく、守りにもならない。足音が敵に届く距離が半分になる。姿は見える。', '没有重量，也挡不住什么。脚步很轻，敌人要近一半才听得见，但还是看得见。'],
     text: [
-      'On the ticket: "One pair of shoes. Eleventh deposit. Collected: never."\nThe size has been crossed out ten times, each time for one a little larger.',
-      '札に「靴、一足。預かり、十一度目。受け取り、なし」とある。\n寸法が十回、書き直されている。そのたびに、少しずつ大きい。',
-      '单子上写着：“鞋一双。第十一次寄存。取走：没有。”\n尺码划掉过十次，每次都改大一点。',
+      'The slip lists twenty-six pairs. The first would fit in your palm.\nNone was ever collected.',
+      '預かり証には二十六足とある。最初の一足は、手のひらに載る大きさだ。\n一度も、受け取られていない。',
+      '收条上记着二十六双。第一双只有巴掌长。\n一次也没有人来取。',
     ] },
 
   // ───────── Charms ─────────
@@ -228,7 +228,7 @@ const items: Record<string, Item> = {
     use: ['Set into a weapon, it makes the weapon stronger. It can be taken out again whole.', '武器に打ちこんで鍛える。外せば、そのまま戻ってくる。', '钉进武器，让它更厉害。以后拆下来，一颗也不会少。'],
     text: [
       'The studs along a steelyard mark the pounds.\nPull one out, and someone gets to keep a pound.',
-      '竿秤に並んだ鋲は、一斤ごとの目印だ。\nひとつ抜けば、誰かの一斤が、誰かの手もとに残る。',
+      '竿秤に並んだ鋲は、百匁ごとの目印だ。\nひとつ抜けば、誰かの百匁が、誰かの手もとに残る。',
       '秤杆上的铜钉，一颗记一斤。\n抠掉一颗，就有人能留下一斤。',
     ] },
 
@@ -255,7 +255,7 @@ const items: Record<string, Item> = {
     name: ["A Baker's Receipt", 'パン屋の預かり証', '面包师的收条'],
     text: [
       '"Received: grief for a wife. Eleven pounds, four ounces. The depositor reports sleeping well."\nAdded the next day: "Depositor came back. He wished to know what it was that he had left."',
-      '「受領　亡き妻への思い　十一斤四両。本人いわく、よく眠れるとのこと」\n翌日の書き足し。「本人再訪。何を預けたのか、教えてほしいという」',
+      '「受領　亡き妻への思い　一貫三百匁。本人いわく、よく眠れるとのこと」\n翌日の書き足し。「本人再訪。何を預けたのか、教えてほしいという」',
       '“收到：对亡妻的思念，十一斤四两。本人说，夜里睡得很好。”\n第二天补了一行：“本人又来了，问自己交的是什么。”',
     ] },
   'slip-last': {
