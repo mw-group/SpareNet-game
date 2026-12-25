@@ -16,7 +16,7 @@ export function titleScene(ctx: Ctx): void {
 }
 
 export function letterScene(ctx: Ctx): void {
-  const { s, k, t } = maker(ctx, 'title'); clear(ctx, 'title'); s.pic('title', 0, 0, 0); s.box(0, 0, 2400, 1500, '#eef0cd', 1).alpha = 0.72; let n = 0, part = new Sheet(); const outer = s.sheet; const draw = (): void => { part.kill(); s.sheet = part = new Sheet(); s.plate('card', 0, 60, 1060, 430, 5); s.pic('uncle', -380, 60, 6, 1.15); s.text(130, 70, t('letter' + (n + 1)), 38, INK, 6, { width: 700, max: 6 }); s.button(0, -256, 330, 104, n < 2 ? '' : t('start'), 6, 'go', () => { hear(ctx, 'tap', { volume: 0.4 }); if (n < 2) { n++; draw(); } else { k.letter = true; keep(ctx, k); ctx.goto('place'); } }, { look: 'primary', first: true, size: 38, icon: n < 2 ? 'i-go' : undefined }); void s.fade(part.actors.slice(), 0.25); s.sheet = outer; }; draw();
+  const { s, k, t } = maker(ctx, 'title'); clear(ctx, 'title'); s.pic('title', 0, 0, 0); s.box(0, 0, 2400, 1500, '#eef0cd', 1).alpha = 0.72; let n = 0, part = new Sheet(); const outer = s.sheet; const draw = (): void => { part.kill(); s.sheet = part = new Sheet(); s.plate('card', 0, 60, 1060, 430, 5); s.pic('uncle', -380, 60, 6, 1.15); s.text(130, 70, t('letter' + (n + 1)), 38, INK, 6, { width: 700, max: 6 }); s.button(0, -256, 330, 104, n < 1 ? '' : t('start'), 6, 'go', () => { hear(ctx, 'tap', { volume: 0.4 }); if (n < 1) { n++; draw(); } else { k.letter = true; keep(ctx, k); ctx.goto('place'); } }, { look: 'primary', first: true, size: 38, icon: n < 1 ? 'i-go' : undefined }); void s.fade(part.actors.slice(), 0.25); s.sheet = outer; }; draw();
 }
 
 // ───────── The list ─────────
