@@ -6,6 +6,8 @@
 // from where the planner stands; the game's bird warns those and takes them back.
 import { registerHooks } from 'node:module';
 registerHooks({ resolve: (name, from, next) => next(/^\.\.?\/(.*\/)?\w+$/.test(name) ? name + '.ts' : name, from) });
+const { addZone } = await import('./rules.ts');
+(await import('./content/zones.ts')).default.forEach((z) => addZone(z));
 const { begin, copy, TOWER, CELLS, fight } = await import('./rules.ts');
 const { Solver, toState, way } = await import('./solve.ts');
 const args = process.argv.slice(2).filter((a) => a !== '-v'), show = process.argv.includes('-v');

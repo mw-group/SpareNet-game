@@ -1,5 +1,5 @@
 {
-  "sign": { "from": "delagothic", "to": "sign.ttf" },
-  "sign-zh": { "from": "zcoolkuaile", "to": "sign-zh.ttf" },
-  "body": { "from": "lxgwwenkai", "to": "body.ttf" }
+  "sign": {"from": "delagothic", "to": "sign.ttf", "files": ["board.ts", "effects.ts", "kit.ts", "look.ts", "main.ts", "panels.ts", "play.ts", "rules.ts", "solve.ts", "sounds.ts", "story.ts", "words.ts", "zones.ts", "content/zones.ts"]},
+  "sign-zh": {"from": "zcoolkuaile", "to": "sign-zh.ttf", "files": ["board.ts", "effects.ts", "kit.ts", "look.ts", "main.ts", "panels.ts", "play.ts", "rules.ts", "solve.ts", "sounds.ts", "story.ts", "words.ts", "zones.ts", "content/zones.ts"]},
+  "body": {"from": "lxgwwenkai", "to": "body.ttf", "files": ["board.ts", "effects.ts", "kit.ts", "look.ts", "main.ts", "panels.ts", "play.ts", "rules.ts", "solve.ts", "sounds.ts", "story.ts", "words.ts", "zones.ts", "content/zones.ts"]}
 }

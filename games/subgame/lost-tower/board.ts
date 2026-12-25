@@ -4,8 +4,8 @@ import type { Actor } from '../../../engine/api/core';
 import * as FX from './effects';
 import type { Stage } from './kit';
 import { BLUE, cellX, cellY, CELL, CREAM, GOLD, GREEN, HIGH, L, RED, SIZES } from './look';
-import { type Beast } from './beasts';
-import { CELLS, COLS, fight, type Game, TOWER, type What } from './rules';
+import { CELLS, COLS, fight, type Game, type What } from './rules';
+import { type Beast, zoneOf } from './zones';
 
 const KEYS = ['brass', 'green', 'violet'];
 /** The picture of a thing; null for bare floor. */
@@ -129,4 +129,4 @@ export function cost(g: Game, b: Beast): [string, string] {
   return [String(f.loss), f.loss === 0 ? GREEN : f.loss > g.s.hp * 0.4 ? HIGH : f.loss > g.s.hp * 0.15 ? GOLD : CREAM];
 }
 export const TINTS: Record<string, string> = { 'gem-red': '#ff6a5a', 'gem-blue': BLUE, 'potion-s': '#ff8a7a', 'potion-b': '#7ad0ff', key: GOLD };
-export const zoneName = (floor: number): string => 'zone' + TOWER[floor].zone;
+export const zoneName = (floor: number): string => 'zone' + zoneOf(floor);

@@ -1,28 +1,26 @@
 // The Lost-Property Tower: the climb on the screen. Turns fingers, keys and a gamepad into steps, and shows what the rules say.
 
 import type { Actor, Ctx } from '../../../engine/api/core';
-import { BEASTS } from './beasts';
 import { Board, cost, TINTS, zoneName } from './board';
 import * as FX from './effects';
 import { clamp, easeBack, easeIn, easeOut, mix, Stage } from './kit';
 import { BLUE, cellAt, cellX, cellY, CREAM, GOLD, GREEN, imagesOf, L } from './look';
-import { bookPanel, flyPanel, menuPanel, savesPanel, talkPanel, traderPanel, type Desk } from './panels';
-import { beside, blade, bottle, CELLS, COLS, copy, type Event, fight, Game, gem, LEVEL, meets, nextHit, type State, TOWER, type What } from './rules';
+import { bookPanel, flyPanel, type Kept, kept, menuPanel, savesPanel, talkPanel, traderPanel, type Desk } from './panels';
+import { addZone, begin, beside, blade, bottle, CELLS, COLS, copy, type Event, fight, Game, gem, meets, nextHit, type State, TOWER, type What } from './rules';
 import { hear, MUSIC } from './sounds';
 import { Solver, type Search } from './solve';
-import { LETTERS, LORD_WORDS, NAMED, type Page } from './letters';
 import { talk } from './story';
 import { NAMES, WORDS, type Line } from './words';
+import { FLOORS, type Page, type Zone, zoneOf, ZONES } from './zones';
 
 /** One earlier position and what was done in it. */
 interface Back { s: State; did: Line }
 const KEEP = 240;
 
-/** A bookmark; number 0 is written by itself after everything that counts. */
-export interface Kept { s: State }
-/** A climb kept from the time when one could choose goes on at the one level there is. */
-export const kept = (ctx: Ctx, n: number): Kept | null => { const k = ctx.save.get<Kept | null>('place' + n, null); return k && { ...k, s: { ...k.s, level: LEVEL } }; };
-const lordOf = (floor: number): string => ['stand', 'bear', 'index', 'clock', 'gloam'][TOWER[floor].zone];
+const lordOf = (floor: number): string => ['stand', 'bear', 'index', 'clock', 'gloam'][zoneOf(floor)];
+
+/** Fetches the zones up to this one, as far as they are not here yet. */
+async function build(ctx: Ctx, zone: number): Promise<void> { while (ZONES.length <= zone) addZone(await ctx.content.get<Zone>('zones', ZONES.length)); }
 
 /** What is taken back, in a word. */
 function nameOf(w: What): Line {
@@ -189,7 +187,7 @@ class Play implements Desk {
     if (other) return other;
     const id = lordOf(h.floor);
     if (h.told[id]) return s.say(id === 'gloam' ? 'freed' : 'way');
-    return s.say('lord') + s.pick([': ', '：', '：']) + this.about(meets({ kind: 'beast', beast: BEASTS[id] }, h.told));
+    return s.say('lord') + s.pick([': ', '：', '：']) + this.about(meets({ kind: 'beast', beast: ZONES[g.zone].lord }, h.told));
   }
   private watch(): void {
     const { s, g } = this, waits = !g.s.floor && !g.s.told.king;
@@ -277,6 +275,8 @@ class Play implements Desk {
 
   private act(cell: number): void {
     const { s, g, ctx } = this, w = g.here(cell), from = g.s.cell, across = this.path.length > 0 && /^(up|down)$/.test(w.kind), counts = w.kind !== 'floor' && w.kind !== 'wall' && !across;
+    // The zone above is fetched when its lord falls. If that came to nothing then, the stairs try again.
+    if (w.kind === 'up' && !across && !TOWER[g.s.floor + 1] && g.s.floor + 1 < FLOORS) { this.path = []; void this.onward().then((there) => { if (there) this.act(cell); }); return; }
     this.turn(cell);
     this.aim = cell;
     if (counts) this.remember(nameOf(w));
@@ -328,7 +328,7 @@ class Play implements Desk {
     if (text) this.rise(x, y + 56, text, w.kind === 'bottle' ? GREEN : w.kind === 'gem' ? (w.good === 'atk' ? '#ffab9e' : '#b5d2ff') : GOLD, 24);
     hear(ctx, w.kind === 'key' ? 'key' : w.kind === 'gem' ? 'gem' : w.kind === 'bottle' ? 'drink' : w.kind === 'letter' ? 'letter' : 'treasure', { volume: 0.8 });
     if (/^(sword|shield|button|feather)$/.test(w.kind)) { this.path = []; this.tell(w.kind === 'button' && e.amount >= 5 ? s.say('allbuttons') : s.say(w.kind) + (w.kind === 'button' ? '\n' + s.say('buttons', e.amount) : ''), 6); }
-    if (w.kind === 'letter') { this.path = []; const pages = LETTERS[this.g.s.floor]; if (pages) ctx.time.after(0.3, () => talkPanel(this, pages, () => undefined)); }
+    if (w.kind === 'letter') { this.path = []; const pages = ZONES[this.g.zone].letters[this.g.s.floor]; if (pages) ctx.time.after(0.3, () => talkPanel(this, pages, () => undefined)); }
   }
 
   /** Small words that rise from the board and fade. */
@@ -358,8 +358,8 @@ class Play implements Desk {
       return;
     }
     this.busy++; this.quick = false;
-    const named = e.beast.id === 'gloam' && !!g.s.told.name;
-    if (lord) await this.pages(named ? NAMED.before : [{ who: e.beast.id, text: LORD_WORDS[e.beast.id].before }]);
+    const here = ZONES[g.zone], named = !!here.named && !!g.s.told.name;
+    if (lord) await this.pages(named ? here.named!.before : [{ who: e.beast.id, text: here.words.before }]);
     this.board.busy.add(e.cell);
     const dx = x1 - x0, dy = y1 - y0, ax = a.x, ay = a.y;
     const shown = Math.min(f.blows, lord ? 7 : 3), backs = f.back ? Math.min(f.back, shown - 1 + (e.beast.trait === 'quick' ? 1 : 0)) : 0;
@@ -403,9 +403,20 @@ class Play implements Desk {
     for (const c of e.gates) { this.board.lift(c)?.kill(); s.fx.burst(FX.splinters, cellX(c), cellY(c)); hear(ctx, 'door'); }
     this.shown.hp = -1;
     this.update();
-    if (lord) { hear(ctx, 'victory'); await this.pages([{ who: e.beast.id, text: named ? NAMED.after : LORD_WORDS[e.beast.id].after }]); }
+    if (lord) { hear(ctx, 'victory'); await this.pages([{ who: e.beast.id, text: named ? here.named!.after : here.words.after }]); }
     this.busy--;
     this.auto();
+    if (lord) void this.onward();
+  }
+  /** The lord of this zone is beaten: tells the platform and fetches the zone above. */
+  private async onward(): Promise<boolean> {
+    const { ctx, g } = this, { zone } = g;
+    this.busy++;
+    this.auto();
+    if (ctx.content.reached('zones') <= zone || zone === 4) await ctx.content.result('zones', zone, { won: true });
+    if (ctx.content.reached('zones') > zone) await build(ctx, zone + 1);
+    this.busy--;
+    return ZONES.length > zone + 1;
   }
   private pages(pages: Page[]): Promise<void> { return new Promise((done) => talkPanel(this, pages, done)); }
 
@@ -513,8 +524,9 @@ class Play implements Desk {
 }
 
 export const playScene = async (ctx: Ctx, data?: unknown): Promise<void> => {
-  const from = (data as State | undefined) ?? kept(ctx, 0)?.s;
-  if (!from) { ctx.goto('title'); return; }
-  await ctx.load(imagesOf(TOWER[from.floor].zone));
+  const old = data === 'new' ? null : ((data as State | undefined) ?? kept(ctx, 0)?.s);
+  if (!old && data !== 'new') { ctx.goto('title'); return; }
+  await Promise.all([ctx.load(imagesOf(old ? zoneOf(old.floor) : 0)), build(ctx, old ? zoneOf(old.top) : 0)]);
+  const from = old ?? begin();
   new Play(ctx, from);
 };

@@ -1,15 +1,22 @@
 // The Lost-Property Tower: the plates that open over the board: talk, trade, the monster book, flying, bookmarks, the menu, help.
 
-import type { Actor } from '../../../engine/api/core';
-import type { Beast } from './beasts';
+import type { Actor, Ctx } from '../../../engine/api/core';
 import { cost } from './board';
 import { Panel, type Stage } from './kit';
 import { BROWN, GOLD, GREEN, HIGH, INK, RED, SIZES } from './look';
-import { type Game, type Good, grown, lanternGives, lanternPrice, mothGives, mothPrice, nextHit, type State, TOWER } from './rules';
+import { type Game, type Good, grown, LEVEL, lanternGives, lanternPrice, mothGives, mothPrice, nextHit, type State, TOWER } from './rules';
 import { hear } from './sounds';
-import type { Page } from './letters';
 import { TRADERS } from './story';
 import { NAMES } from './words';
+import { type Beast, type Page, zoneOf } from './zones';
+
+/** A bookmark; number 0 is written by itself after everything that counts. */
+export interface Kept { s: State }
+/**
+ * A climb kept from the time when one could choose goes on at the one level there is. One that stands higher than the
+ * zones that are open to this player (kept by somebody else on this device) is left alone.
+ */
+export const kept = (ctx: Ctx, n: number): Kept | null => { const k = ctx.save.get<Kept | null>('place' + n, null); return k && zoneOf(k.s.top) <= ctx.content.reached('zones') ? { ...k, s: { ...k.s, level: LEVEL } } : null; };
 
 /** What a panel may ask of the climb behind it. */
 export interface Desk {
@@ -108,7 +115,7 @@ export const clock = (t: number): string => `${(t / 60) | 0}:${String((t | 0) % 
 export function savesPanel(d: Desk): void {
   const { s } = d, box = new Panel(s, 940, s.say('saves'), 690);
   for (let n = 0; n < 5; n++) {
-    const y = 318 - n * 140, k = s.ctx.save.get<{ s: State } | null>('place' + n, null), a = s.box(0, y, 630, 130, '#b98a52', box.layer + 1, 18);
+    const y = 318 - n * 140, k = kept(s.ctx, n), a = s.box(0, y, 630, 130, '#b98a52', box.layer + 1, 18);
     a.alpha = 0.16; box.add(a);
     const name = box.sign(-292, y + 30, n ? String(n) : s.say('auto'), 26, BROWN, 'left');
     box.text(-292, y - 24, k ? `${s.say('floor', k.s.floor + 1)}   ${clock(k.s.time)}` : s.say('empty'), 24, { align: 'left' });

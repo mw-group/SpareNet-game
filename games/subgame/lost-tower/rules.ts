@@ -2,8 +2,7 @@
 //
 // Nothing is left to chance: a fight always ends the same way, so its cost can be read before it begins.
 
-import { BEASTS, type Beast } from './beasts';
-import { ZONES, type Floor } from './floors';
+import { type Beast, type Floor, type Zone, ZONES } from './zones';
 
 export const COLS = 9;
 export const ROWS = 11;
@@ -44,42 +43,42 @@ export const LEVEL: Level = 1;
 const START = { atk: 10, def: 6 };
 
 export interface Place { zone: number; plan: What[]; def: Floor }
+/** The floors that are here; the zones above come one by one. */
 export const TOWER: Place[] = [];
 export const START_CELL = { at: 0 };
 
-ZONES.forEach((z, zone) => z.floors.forEach((f) => {
-  const plan: What[] = [];
-  f.plan.join('').split('').forEach((c, i) => plan.push(read(c, i)));
-  if (plan.length !== CELLS) throw new Error('floor ' + (TOWER.length + 1) + ' has ' + plan.length + ' cells');
-  TOWER.push({ zone: zone, plan: plan, def: f });
-  function read(c: string, i: number): What {
-    if (c === '@') { START_CELL.at = i; return { kind: 'floor' }; }
-    if (c >= '1' && c <= '9') return { kind: 'beast', beast: BEASTS[z.beasts[+c - 1]] };
-    const k = 'ygv'.indexOf(c), d = 'YGV'.indexOf(c);
-    if (k >= 0) return { kind: 'key', color: k as 0 | 1 | 2 };
-    if (d >= 0) return { kind: 'door', color: d as 0 | 1 | 2 };
-    if (f.folk?.[c]) return { kind: 'folk', who: f.folk[c] };
-    switch (c) {
-      case '#': return { kind: 'wall' }; case '.': return { kind: 'floor' }; case '<': return { kind: 'down' }; case '>': return { kind: 'up' };
-      case 'I': return { kind: 'gate' }; case '%': return { kind: 'crack' }; case 'M': return { kind: 'moth' }; case 'L': return { kind: 'lantern' };
-      case 'S': return { kind: 'sword' }; case 'D': return { kind: 'shield' }; case 'o': return { kind: 'button' }; case 'f': return { kind: 'feather' };
-      case 'n': return { kind: 'letter' }; case 'r': return { kind: 'gem', good: 'atk' }; case 'b': return { kind: 'gem', good: 'def' };
-      case 'p': return { kind: 'bottle', large: false }; case 'P': return { kind: 'bottle', large: true }; case 'B': return { kind: 'beast', beast: BEASTS[z.lord] };
-      default: throw new Error('unknown sign ' + c + ' on floor ' + (TOWER.length + 1));
-    }
+/** Builds the floors of the next zone on top of those that stand. */
+export function addZone(z: Zone): void {
+  const zone = ZONES.push(z) - 1;
+  for (const f of z.floors) TOWER.push({ zone: zone, plan: f.plan.join('').split('').map((c, i) => read(c, i, z, f)), def: f });
+}
+function read(c: string, i: number, z: Zone, f: Floor): What {
+  if (c === '@') { START_CELL.at = i; return { kind: 'floor' }; }
+  if (c >= '1' && c <= '9') return { kind: 'beast', beast: z.beasts[+c - 1] };
+  const k = 'ygv'.indexOf(c), d = 'YGV'.indexOf(c);
+  if (k >= 0) return { kind: 'key', color: k as 0 | 1 | 2 };
+  if (d >= 0) return { kind: 'door', color: d as 0 | 1 | 2 };
+  if (f.folk?.[c]) return { kind: 'folk', who: f.folk[c] };
+  switch (c) {
+    case '#': return { kind: 'wall' }; case '.': return { kind: 'floor' }; case '<': return { kind: 'down' }; case '>': return { kind: 'up' };
+    case 'I': return { kind: 'gate' }; case '%': return { kind: 'crack' }; case 'M': return { kind: 'moth' }; case 'L': return { kind: 'lantern' };
+    case 'S': return { kind: 'sword' }; case 'D': return { kind: 'shield' }; case 'o': return { kind: 'button' }; case 'f': return { kind: 'feather' };
+    case 'n': return { kind: 'letter' }; case 'r': return { kind: 'gem', good: 'atk' }; case 'b': return { kind: 'gem', good: 'def' };
+    case 'p': return { kind: 'bottle', large: false }; case 'P': return { kind: 'bottle', large: true }; case 'B': return { kind: 'beast', beast: z.lord };
+    default: throw new Error('unknown sign ' + c + ' in a plan');
   }
-}));
+}
 
 /** How much the things of a zone give. */
-export const gem = (zone: number): number => [2, 3, 4, 5, 6][zone];
-export const bottle = (zone: number, large: boolean): number => [30, 60, 90, 130, 180][zone] * (large ? 3 : 1);
-export const blade = (zone: number): number => [6, 10, 15, 21, 28][zone];
+export const gem = (zone: number): number => ZONES[zone].gem;
+export const bottle = (zone: number, large: boolean): number => ZONES[zone].bottle * (large ? 3 : 1);
+export const blade = (zone: number): number => ZONES[zone].blade;
 
 /** Auntie Moth sells for gold and grows dearer; the lantern asks for light, always the same. */
 export const mothPrice = (n: number): number => 20 + 8 * n;
-export const mothGives = (good: Good, zone: number): number => (good === 'hp' ? [70, 130, 200, 280, 380][zone] : gem(zone) + 1);
-export const lanternPrice = (zone: number): number => [18, 34, 60, 95, 140][zone];
-export const lanternGives = (good: Good, zone: number): number => (good === 'hp' ? [80, 150, 230, 320, 430][zone] : gem(zone));
+export const mothGives = (good: Good, zone: number): number => (good === 'hp' ? ZONES[zone].mothHp : gem(zone) + 1);
+export const lanternPrice = (zone: number): number => ZONES[zone].lampPrice;
+export const lanternGives = (good: Good, zone: number): number => (good === 'hp' ? ZONES[zone].lampHp : gem(zone));
 
 /** A monster as strong as the level makes it. */
 export function grown(b: Beast, level: Level): Beast {

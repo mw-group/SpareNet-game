@@ -1,11 +1,10 @@
 // The Lost-Property Tower: climb floor by floor, count every fight beforehand, beat the Demon King, bring the princess home.
 //
 // rules.ts   what a step does: fights, doors, things to pick up, trade. Nothing is random
-// beasts.ts  the monsters' numbers
-// floors.ts  the plans of all floors
+// zones.ts   what a zone is made of, and those that have been fetched
+// content/zones.ts  the five zones: plans, monsters, letters, words. The platform hands them out one by one
 // solve.ts   looks for ways through; check-tower.mjs proves the tower with it, the game warns with it
-// story.ts   what people say and do
-// letters.ts the princess's and the king's letters, the lords' words, the two endings
+// story.ts   when people say what, and what they do
 // words.ts   buttons, hints, names, in English, Japanese and Chinese
 // look.ts    every picture with its size, colours, where the board lies
 // kit.ts     animation, words, buttons, panels, the frame for a gamepad
@@ -19,12 +18,12 @@
 import { type Actor, defineGame, type ActionDef, type Ctx } from '../../../engine/api/core';
 import * as FX from './effects';
 import { easeBack, Panel, Stage } from './kit';
-import { ENDINGS } from './letters';
 import { BROWN, CREAM, GOLD, END, H, IMAGES, INK, L, LATER, W } from './look';
-import { clock, helpPanel } from './panels';
-import { kept, playScene } from './play';
-import { begin, type State } from './rules';
+import { clock, helpPanel, kept } from './panels';
+import { playScene } from './play';
+import type { State } from './rules';
 import { hear, MUSIC, SOUNDS } from './sounds';
+import { ZONES } from './zones';
 
 function titleScene(ctx: Ctx): void {
   const s = new Stage(ctx), old = kept(ctx, 0);
@@ -41,7 +40,7 @@ function titleScene(ctx: Ctx): void {
   s.each(() => { const t = ctx.time.now * 0.24; bird.x = 190 * Math.sin(t); bird.y = 210 + 46 * Math.sin(t * 2.1); bird.angle = 9 * Math.cos(t * 2.1); bird.scaleX = Math.cos(t) > 0 ? -1 : 1; });
   let y = -300;
   if (old) { s.button(0, y, 430, 104, s.say('resume') + '  ·  ' + s.say('floor', old.s.floor + 1), 'red', L.hud, 'resume', () => ctx.goto('play')); y -= 118; }
-  s.button(0, y, 430, 98, s.say('start'), old ? 'blue' : 'red', L.hud, 'start', () => { if (old) afresh(s); else ctx.goto('play', begin()); });
+  s.button(0, y, 430, 98, s.say('start'), old ? 'blue' : 'red', L.hud, 'start', () => { if (old) afresh(s); else ctx.goto('play', 'new'); });
   s.button(0, y - 112, 430, 84, s.say('help'), 'gold', L.hud, 'help', () => helpPanel(s, () => undefined));
 }
 
@@ -50,14 +49,15 @@ function afresh(s: Stage): void {
   const box = new Panel(s, 430, s.say('start'), 620);
   box.text(0, 46, s.say('over'), 26, { width: 520 });
   box.button(-134, -94, 244, 88, s.say('back'), 'blue', 'back', () => box.close());
-  box.button(134, -94, 244, 88, s.say('climb'), 'red', 'climb', () => { box.close(); s.ctx.goto('play', begin()); });
+  box.button(134, -94, 244, 88, s.say('climb'), 'red', 'climb', () => { box.close(); s.ctx.goto('play', 'new'); });
 }
 
 /** The end, page by page, then the numbers of the climb. */
 async function overScene(ctx: Ctx, data?: unknown): Promise<void> {
   const s = new Stage(ctx), h = data as State | undefined;
-  if (!h) { ctx.goto('title'); return; }
-  const which = h.told.name ? 2 : 1, pages = ENDINGS[which];
+  const endings = ZONES[4]?.endings;
+  if (!h || !endings) { ctx.goto('title'); return; }
+  const which = h.told.name ? 2 : 1, pages = endings[which];
   ctx.save.set('end' + which, true);
   if (MUSIC.home) ctx.audio.music('home', { volume: 0.42 });
   s.box(0, 0, W + 40, H + 40, '#241c2b', L.back);

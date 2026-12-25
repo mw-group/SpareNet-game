@@ -1,10 +1,13 @@
 // Reads all plans and tells what is wrong with them: node check-plans.mjs
 import { registerHooks } from 'node:module';
 registerHooks({ resolve: (name, from, next) => next(/^\.\.?\/(.*\/)?\w+$/.test(name) ? name + '.ts' : name, from) });
+const { addZone } = await import('./rules.ts');
+(await import('./content/zones.ts')).default.forEach((z) => addZone(z));
 const { TOWER, beside, CELLS } = await import('./rules.ts');
 let bad = 0; const wrong = (f, text) => { bad++; console.log(`floor ${f + 1}: ${text}`); };
 const sum = {};
 TOWER.forEach((p, f) => {
+  if (p.plan.length !== CELLS) wrong(f, 'has ' + p.plan.length + ' cells');
   const find = (k) => p.plan.map((w, i) => (w.kind === k ? i : -1)).filter((i) => i >= 0), up = find('up'), down = find('down');
   if (f && down.length !== 1) wrong(f, 'stairs down: ' + down.length);
   if (f < TOWER.length - 1 && up.length !== 1) wrong(f, 'stairs up: ' + up.length);
