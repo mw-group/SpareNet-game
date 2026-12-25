@@ -87,7 +87,7 @@ export class Scene {
     const kit = KITS[a.id], low = kit ? dress(a, kit) : null;
     for (const f of a.floors) if (f.bears !== undefined) { const name = `f-${a.id}-${this.boards.length}`; s.model(name, [slab(f)]); this.boards.push({ it: s.add(name), floor: f }); }
     for (const f of a.floors) if (f.bears === undefined) { const p = slab(low?.lower.has(f) ? { ...f, p: f.p.map(([x, z, y]): [number, number, number] => [x, z, y - low.lower.get(f)!]) } : f) as Part & { at: V }; put(p.at[0], p.at[2], p); }
-    for (const q of a.walls) if (!q.door && !low?.gone.has(q)) put((q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2, upright(q));
+    for (const q of a.walls) if (!q.door && q.look !== 'unseen' && !low?.gone.has(q)) put((q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2, upright(q));
     for (const l of a.links) if (l.kind === 'ladder') {
       const high = l.high[1] - l.low[1], c = Math.cos(l.yaw / DEG), n = Math.sin(l.yaw / DEG), at = (u: number, y: number): V => [l.low[0] + c * u + n * 0.34, l.low[1] + y, l.low[2] - n * u + c * 0.34];
       for (const u of [-0.28, 0.28]) put(l.low[0], l.low[2], { kind: 'box', size: [0.07, high + 0.9, 0.07], at: at(u, (high + 0.9) / 2), turn: [0, l.yaw, 0], color: '#5a5148' });
@@ -106,7 +106,7 @@ export class Scene {
     if (kit) for (const r of a.rests) {
       // The painted scale lamp: its glass hangs at one end of the beam (files come in with left and right changed over). What it throws on the ground is a soft warm picture.
       s.model('scale-lamp', [{ kind: 'glb', name: 'p-lamp', bright: true }], { image: SHEETS[a.id], fit: 'file' }); s.card('lit', { image: 'lit', height: 7, width: 7, origin: 'middle', paint: 'glow' });
-      const post = s.add('scale-lamp', { x: r.at[0], y: r.at[1], z: r.at[2], ry: r.yaw ?? 0 }), it = s.add('glow', { parent: post, x: 0.585, y: 1.59, scale: 0.6 }); s.add('lit', { parent: it, y: -1.52 / 0.6, z: 0.3, rx: -90, scale: 1 / 0.6 }); this.lamps.push({ it, id: r.id });
+      const post = s.add('scale-lamp', { x: r.at[0], y: r.at[1], z: r.at[2], ry: r.yaw ?? 0 }), it = s.add('glow', { parent: post, x: 0.585, y: 1.59, scale: 0.6 }); this.pools.push({ it: s.add('lit', { parent: it, y: -1.52 / 0.6, z: 0.3, rx: -90, scale: 1 / 0.6 }), x: r.at[0], z: r.at[2] }); this.lamps.push({ it, id: r.id });
     } else for (const r of a.rests) { s.add('lamp', { x: r.at[0], y: r.at[1], z: r.at[2] }); const it = s.add('flame', { x: r.at[0], y: r.at[1], z: r.at[2] }); this.lamps.push({ it, id: r.id }); s.add('glow', { x: 0, y: 1.98, z: 0, scale: 0.9, parent: it }); }
     for (const q of a.walls) if (q.door) {
       const name = `d-${q.door}-${this.doors.length}`; s.model(name, [upright(q)]); this.doors.push({ it: s.add(name), id: q.door });
@@ -137,7 +137,7 @@ export class Scene {
   // ───────── Every frame ─────────
   private make(sort: string, tall: number): Puppet | BoxFoe | Figure { const f = FIGURES[sort]; return f ? new Figure(this.stage, sort, f.model, tall, f.parts) : BOXES[sort] ? new BoxFoe(this.stage, sort) : new Puppet(this.stage, sort, tall); }
   /** What was thrown flies as a small dark lump. */
-  private thrown: Thing[] = []; private swaps: { x: number; z: number; near: Thing; far: Thing }[] = [];
+  private thrown: Thing[] = []; private pools: { it: Thing; x: number; z: number }[] = []; private swaps: { x: number; z: number; near: Thing; far: Thing }[] = [];
   private toss(): void { const l = this.world.parts.flying(); for (let i = 0; i < Math.max(l.length, this.thrown.length); i++) { const it = this.thrown[i] ??= this.stage.add('chip', { scale: 1.3 }), q = l[i]; it.visible = !!q; if (q) { it.x = q.x; it.y = q.y; it.z = q.z; it.rx = q.y * 400; } } }
   /** Coming down from a height is seen in the knees. */
   landed(b: Body): void { const p = b === this.world.hero ? this.hero : this.bodies.get(b.id); if (p instanceof Figure) p.show('land'); }
@@ -151,6 +151,8 @@ export class Scene {
     s.view.fov = look.fov; s.view.look(look.eye, look.at); this.far.update(look.eye);
     const on = (it: Thing, v: boolean): void => { if (it.visible !== v) it.visible = v; };
     this.toss();
+    // The haze would turn a picture that adds light into a pale sheet: the pool of light draws in and is gone before that.
+    for (const q of this.pools) { const k = Math.max(0, Math.min(1, (19 - Math.hypot(q.x - look.eye.x, q.z - look.eye.z)) / 8)); on(q.it, k > 0); if (k > 0) q.it.scale(k / 0.6); }
     for (const q of this.swaps) { const d = Math.hypot(q.x - look.eye.x, q.z - look.eye.z), far = d > PLAIN + (q.far.visible ? -2 : 2); on(q.near, !far); on(q.far, far); }
     for (const b of this.boards) on(b.it, !w.gone.has(b.floor));
     for (const d of this.doors) on(d.it, !w.did(d.id));

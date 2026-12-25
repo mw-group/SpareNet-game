@@ -11,8 +11,6 @@ export interface Kit {
   road?: string; steps?: string; wall?: string; pier?: string;
   /** Looks (Floor.look, Wall.look) that the parts stand for. */
   roads: string[]; walls: string[];
-  /** Things that stand there only for the eye, until the map names them itself. */
-  also?: { model: string; at: [number, number, number]; yaw?: number }[];
   /** Only inside this piece of the land, x0 z0 x1 z1. Default everywhere. */
   only?: [number, number, number, number];
 }
@@ -76,6 +74,6 @@ export function dress(a: Area, kit: Kit): Dressed {
     const high = p.y1 - p.y0 + 0.4, m = Math.max(1, Math.round(high / 4.4)), wide = Math.max(1, p.t / 0.6);
     for (let k = 0; k < m; k++) { const w = wide * (1 + 0.05 * (m - 1 - k)); put(k > 1 ? plain(kit.pier) : kit.pier, p.x, p.y0 + k * high / m, p.z, p.turn + (k % 2) * 180, [w, high / m / 4.4, w]); }
   }
-  for (const p of [...(kit.also ?? []), ...a.props]) if (MODELS[p.model]) put(p.model, p.at[0], p.at[1], p.at[2], p.yaw ?? 0, [1, 1, 1]);
+  for (const p of a.props) if (MODELS[p.model]) put(p.model, p.at[0], p.at[1], p.at[2], p.yaw ?? 0, [1, 1, 1]);
   return out;
 }

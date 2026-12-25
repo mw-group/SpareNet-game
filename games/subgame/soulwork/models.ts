@@ -15,5 +15,5 @@ export const LATER = [...Object.keys(MODELS), ...Object.keys(IMAGES)];
 export const FIGURES: Record<string, { model: string; parts: string[] }> = { hero: { model: 'hero', parts: ['sword'] } };
 
 /** Painted parts of the land by area (dress.ts), and the picture they are painted on. An area without them stays blocks. */
-export const KITS: Record<string, Kit> = { gate: { road: 'p-road', steps: 'p-steps', wall: 'p-wall', pier: 'p-pier', roads: ['stone', 'tiles'], walls: ['wall', 'cliff'], also: [{ model: 'p-arch', at: [11, 2, -161], yaw: 180 }] } };
+export const KITS: Record<string, Kit> = { gate: { road: 'p-road', steps: 'p-steps', wall: 'p-wall', pier: 'p-pier', roads: ['stone', 'tiles'], walls: ['wall', 'cliff'] } };
 export const SHEETS: Record<string, string> = { gate: 'gate' };
