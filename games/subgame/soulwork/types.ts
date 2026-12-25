@@ -1,7 +1,7 @@
 // What the parts of the game agree on: bodies, wishes, blows, news, the land, the save. Only shapes, no code.
 // docs/CONTRACT.md says in words who fills in what. Owner: thread 10; tell the others before changing a line.
 //
-// Metres, seconds, degrees. x east, y up, z north; yaw 0 looks north (+z), 90 looks east (+x). One set of coordinates for the whole world.
+// Metres, seconds, degrees. x east, y up, z north; 0 looks north (+z), 90 looks east (+x). One set of coordinates for the whole world.
 // The rules run in fixed steps of STEP seconds and know nothing of pictures, so every check can play them alone.
 
 export interface Spot { x: number; y: number; z: number }
@@ -9,7 +9,9 @@ export interface Spot { x: number; y: number; z: number }
 // ───────── The land (written by 06 in content/areas, see map/ground.ts) ─────────
 
 /** A convex, flat slab: its corners in order, each [x, z, y]. Slanted is allowed, bent is not (use two). `thick` is measured downwards. */
-export interface Floor { p: [number, number, number][]; look: string; thick?: number }
+export interface Floor { p: [number, number, number][]; look: string; thick?: number;
+  /** A bridge or board: gives way under more weight than this. */
+  bears?: number }
 /** An upright slab from a to b, t thick, between the heights y0 and y1. With `door` it is gone once that door is open. */
 export interface Wall { a: [number, number]; b: [number, number]; y0: number; y1: number; t: number; look: string; door?: string }
 interface Placed { id: string; at: [number, number, number]; yaw?: number }
@@ -28,7 +30,9 @@ export interface PersonPlace extends Placed { who: string; /** Stands here only 
 /** `side`: the point of the side it can be opened from; without it from both. `key`: an item one must carry. */
 export interface Door { id: string; at: [number, number, number]; yaw: number; wide: number; side?: [number, number, number]; key?: string }
 /** A ladder or a lift between two places. `first`: the end at which it must be set going once ('low' or 'high'); without it, it works at once. */
-export interface Link { id: string; kind: 'ladder' | 'lift'; low: [number, number, number]; high: [number, number, number]; yaw: number; first?: 'low' | 'high' }
+export interface Link { id: string; kind: 'ladder' | 'lift'; low: [number, number, number]; high: [number, number, number]; yaw: number; first?: 'low' | 'high';
+  /** A lift that goes down only under this much weight. */
+  needs?: number }
 /** Where a boss waits: the ground it keeps to, and the mist that closes behind the hero. */
 export interface Room { id: string; boss: string; p: [number, number][]; y0: number; y1: number; mist: { a: [number, number]; b: [number, number]; y0: number; y1: number }[] }
 export interface Area {
@@ -60,44 +64,51 @@ export interface Ground {
 
 // ───────── Bodies ─────────
 
-/**
- * What a body is doing. The first line belongs to the fight (01), the second to the walk (10): whoever owns the mode moves the clock on
- * and ends it. 'free' is the common ground: standing, walking, running, with or without the guard up.
- */
-export type Mode =
-  | 'free' | 'blow' | 'roll' | 'parry' | 'hurt' | 'open' | 'down' | 'drink' | 'caught' | 'dead'
-  | 'fall' | 'land' | 'climb' | 'door' | 'sit' | 'talk';
+/** What the fight does with a body (01). 'idle' stands, walks, runs or guards. */
+export type Stance = 'idle' | 'act' | 'hurt' | 'open' | 'down' | 'dead';
+/** What the ground does with it (10). Not 'ground': the fight waits, only what is told by the walk happens. 'still': busy with a door, a rest point, a talk. */
+export type Way = 'ground' | 'fall' | 'climb' | 'lift' | 'still';
 
 export interface Body {
   id: number;
   /** 'hero', or the kind of a foe. */
-  kind: string;
+  sort: string;
   /** Its id in the area, '' for the hero and for what was called up in a fight. */
   key: string;
-  x: number; y: number; z: number; yaw: number;
+  x: number; y: number; z: number; face: number;
   /** Radius and height. */
   r: number; tall: number;
-  mode: Mode;
-  /** Seconds in this mode. */
+  stance: Stance;
+  /** Seconds in this stance. */
   t: number;
-  /** What it wants to do on the ground in this step, metres per second. Set by the fight, carried out by the walk, which knows walls and edges. */
+  way: Way;
+  /** Seconds in this way. */
+  wayT: number;
+  /** The move it is in: a name, '' for none. */
+  move: string;
+  /** What became of this move so far. */
+  landed: '' | 'hit' | 'guarded' | 'parried' | 'dodged';
+  /** What it wants to do on the ground in this step, metres per second. Written by the fight, carried out by the walk, which knows walls and edges. */
   vx: number; vz: number;
-  /** Falling speed, and the height it fell from. */
+  /** Falling speed (downwards), and the height it fell from. Written by the walk. */
   vy: number; from: number;
-  /** The clip that shows it. For a blow it is the blow's; the picture fits its length to the rules, see CONTRACT.md. */
-  clip: string;
   hp: number; hpMax: number;
-  stamina: number; staminaMax: number;
   /** Balance left before it staggers. */
   poise: number; poiseMax: number;
-  /** The blow it is in: a name in the blows of its weapon or of its kind. */
-  blow: string;
-  guard: boolean;
-  running: boolean;
+  /** 'light', 'mid' or 'heavy': how it rolls and falls. */
+  load: 'light' | 'mid' | 'heavy';
+  running: boolean; guard: boolean;
   /** Whom it keeps in view. */
   target: Body | null;
   /** Anything a part needs to remember about it. Nobody else reads it. */
   fight?: unknown; mind?: unknown;
+}
+
+export interface HeroBody extends Body {
+  stamina: number; staminaMax: number;
+  drinks: number;
+  /** What it is busy with, for the foes to see and answer. */
+  busy: 'free' | 'swing' | 'roll' | 'guard' | 'parry' | 'drink' | 'hurt' | 'down';
 }
 
 /** What the player, or a stand-in, wants in this step. x and z are already turned by the eye; length at most 1. Presses are true for one step. */
@@ -112,15 +123,13 @@ export interface Wish {
 
 /** What a foe has decided for this step (02). The fight carries it out by the same rules as the hero's wish. */
 export interface Order {
-  /** Where to, at which part of its speed (1 walk, more than 1 run), as a direction of length up to 1. */
-  x: number; z: number; pace: number;
-  /** Where to look. */
-  yaw: number;
-  /** A blow of its kind to begin now, '' for none. */
-  blow: string;
-  guard?: boolean; roll?: boolean;
-  /** Clip while it waits, instead of standing. */
-  pose?: string;
+  vx: number; vz: number;
+  /** Where to look, and how fast it turns there, degrees per second. */
+  face: number; turn: number;
+  /** A move to begin now. During 'act' only after its hit, to go on with the next. */
+  begin?: string;
+  /** So many pieces fall off it. */
+  drop?: number;
 }
 
 // ───────── What happens ─────────
@@ -128,17 +137,17 @@ export interface Order {
 /** Told once, in the step it happens: pictures, sounds, bars, hints and checks listen to it. */
 export type News =
   | { t: 'step' | 'roll' | 'tired' | 'drank' | 'empty' | 'guard-broken'; who: Body }
-  | { t: 'windup' | 'swing'; who: Body; blow: string }
+  | { t: 'windup' | 'swing'; who: Body; move: string }
   | { t: 'hit'; who: Body; by: Body | null; damage: number; heavy: boolean; at: Spot }
   | { t: 'guarded' | 'parried' | 'dodged' | 'staggered' | 'backstab' | 'riposte' | 'caught'; who: Body; by: Body; at: Spot }
   | { t: 'died'; who: Body; by: Body | null }
   | { t: 'notice' | 'lost'; who: Body }
   | { t: 'thrown'; who: Body; what: string }
   | { t: 'fell' | 'landed'; who: Body; deep: number }
-  | { t: 'souls'; count: number }
-  | { t: 'dropped' | 'picked-up' | 'souls-lost'; count: number }
+  /** Weight taken from the dead; left where the hero fell; taken up again; lost for good; laid down by hand. */
+  | { t: 'weight' | 'dropped' | 'picked-up' | 'lost-weight' | 'laid-down'; count: number }
   | { t: 'rested' | 'lit'; rest: string }
-  | { t: 'opened' | 'locked' | 'other-side'; id: string }
+  | { t: 'opened' | 'locked' | 'other-side' | 'too-light' | 'too-heavy' | 'moved'; id: string }
   | { t: 'found'; item: string; count: number }
   | { t: 'talk'; who: string }
   | { t: 'room' | 'won'; room: string; boss: Body }
@@ -148,15 +157,17 @@ export type News =
 /** What every part may see and do. world.ts makes it; the parts get it handed in and keep nothing of it. */
 export interface Field {
   now: number;
-  hero: Body;
+  hero: HeroBody;
   /** Only the foes that are near: the others stand still and cost nothing. */
   foes: Body[];
   ground: Ground;
   /** The same numbers in every run of a check. 0 to 1. */
   rnd(): number;
   tell(n: News): void;
+  /** The weight carried now, and what lies about it changes with it. */
+  weight: number;
   /** Bring a foe or a thrown thing into the fight. */
-  call(kind: string, at: Spot, yaw: number): Body;
+  call(sort: string, at: Spot, face: number): Body;
   /** The place of a foe in the area, with its round and its room; null for what was called up. */
   place(foe: Body): FoePlace | null;
 }
@@ -171,11 +182,12 @@ export interface Deeds {
   /** Rest points that were lit. */
   lit: string[];
   /** Where the hero stands when the game is closed in the middle of the way; null wakes it at the rest point. */
-  at: [x: number, y: number, z: number, yaw: number] | null;
+  at: [x: number, y: number, z: number, face: number] | null;
   hp: number; drinks: number;
-  souls: number;
-  /** What lies where the hero died last. */
-  drop: { souls: number; at: [number, number, number] } | null;
+  /** The weight the hero carries: it is spent like money, slows the roll, sinks lifts and breaks thin bridges. */
+  weight: number;
+  /** What lies where the hero died last. It still weighs on what is below it. */
+  drop: { weight: number; at: [number, number, number] } | null;
   /** Level by attribute, numbers and names by 05. */
   stats: Record<string, number>;
   /** Item ids with their count, and the strength of what was improved. */
