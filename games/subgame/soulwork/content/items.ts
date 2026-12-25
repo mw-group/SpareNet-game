@@ -26,17 +26,17 @@ const items: Record<string, Item> = {
     name: ['Steelyard', '竿秤', '秤杆'],
     use: ['Long. Can thrust from behind a shield. Heavy blow: a full sweep, which walls will stop.', '長い。盾を構えたまま突ける。強攻撃でぐるりと薙ぐが、狭い所では壁に当たる。', '很长，举着盾也能刺。重击横扫一圈，窄的地方会磕到墙。'],
     text: [
-      'The iron beam of a scale, one end ground to a point.\nThe cord sits a finger off true, so everything weighs a little less than it should. Whoever used it all those years never said a word.',
-      '秤から外した鉄の竿。片端だけ、あとから尖らせてある。\n吊り緒が指一本ずれていて、何を量っても少し軽く出る。長年使っていた者は、誰にも言わなかった。',
-      '秤上拆下来的铁杆，有一头后来磨尖了。\n提绳偏了一指，称什么都会轻一点。用了它一辈子的人，从来没有说过。',
+      'The iron beam of a scale, one end ground to a point.\nThe cord sits a finger off true. Everything weighs a little less. No one was told.',
+      '秤から外した鉄の竿。片端だけ、あとから尖らせてある。\n吊り緒が指一本ずれていて、何を量っても少し軽い。誰も知らされていない。',
+      '秤上拆下来的铁杆，有一头后来磨尖了。\n提绳偏了一指，称什么都轻一点。没有人说过。',
     ] },
   maul: {
     name: ['Weight Maul', '分銅槌', '砣锤'],
     use: ['Very heavy, slow to recover. The more weight you carry with you, the harder it breaks their footing.', 'とても重く、空振りの隙が大きい。重さを多く抱えているほど、相手の構えを深く崩す。', '非常重，挥空了很难收回来。你身上带的重量越多，它砸得越狠。'],
     text: [
-      "A scale weight lashed to a wooden handle.\nThe bearers beat other people's lead flat with it. Flat sheets take up less room, and there is always one more to carry.",
-      '木の柄に分銅をくくりつけた槌。\n鉛負いたちは、これで他人の鉛を平たく叩いた。薄くすれば、もう一枚背負える。',
-      '绑在木柄上的秤砣。\n背铅的人用它把别人的铅敲平。敲薄了，就还能再背一张。',
+      'A scale weight lashed to a wooden handle.\nThe bearers beat other people\'s lead flat with it. Flat, there is room for one more.',
+      '木の柄に分銅をくくりつけた槌。\n鉛負いたちは、これで他人の鉛を平たく叩いた。薄ければ、もう一枚背負える。',
+      '绑在木柄上的秤砣。\n背铅的人用它敲平别人的铅。敲薄了，还能再背一张。',
     ] },
   shears: {
     name: ['Parted Shears', '割り鋏', '剪绳刀'],
@@ -70,24 +70,24 @@ const items: Record<string, Item> = {
     name: ['Wrapping Cloth', '巻き布', '裹布'],
     use: ['Weighs next to nothing and stops nothing. You catch your breath sooner.', 'ほとんど重さがなく、身を守りもしない。息の戻りはじめが早い。', '几乎没有重量，也挡不住什么。停下来很快就能喘过气。'],
     text: [
-      'The cloth you woke up in. Whatever colour it once was, it is not that now.\nYou did not wrap it yourself. The knot is where you cannot reach, and someone took care over it.',
-      '目が覚めたとき、体に巻かれていた布。もとの色はもうわからない。\n自分で巻いたのではない。結び目は手の届かないところにあり、ていねいに結んである。',
-      '醒来时裹在身上的布，旧得看不出原来的颜色。\n不是你自己裹的。结打在你够不着的地方，打得很仔细。',
+      'The cloth you woke up in.\nThe knot is where you cannot reach. Someone took care over it.',
+      '目が覚めたとき、体に巻かれていた布。\n結び目は手の届かないところにある。ていねいに結んである。',
+      '醒来时裹在身上的布。\n结打在你够不着的地方，打得很仔细。',
     ] },
   'coat-head': {
     name: ["Traveller's Hat", '旅の帽子', '旅人的帽子'],
     use: ['Light.', '軽い。', '很轻。'],
     text: [
-      'Left at the gate by someone on the way in.\nThe brim is bent up at the front, as if they had stood a long time looking at the city.',
-      '都へ入る誰かが、関に置いていった帽子。\nつばの前だけが反っている。長いあいだ、都を見上げていたらしい。',
-      '进城的人留在关口的帽子。\n前面的帽檐翘着，像是抬头看了很久那座城。',
+      'Left at the gate by someone on the way in.\nThe brim is bent up at the front, from looking at the city.',
+      '都へ入る誰かが、関に置いていった帽子。\nつばの前だけが反っている。都を見上げていたらしい。',
+      '进城的人留在关口的帽子。\n前面的帽檐翘着。那座城，他抬头看了很久。',
     ] },
   'coat-body': {
     name: ["Traveller's Coat", '旅の外套', '旅人的外套'],
     use: ['Light. A small blow will not make you spill your drink.', '軽い。飲んでいる最中に軽く打たれても、こぼさない。', '比较轻。喝汤时挨一下小的，不会洒。'],
     text: [
-      'All the pockets have been turned out, all but the innermost.\nThat one was sewn shut afterwards, by a hand that was not used to sewing. There is a button inside.',
-      'ポケットはどれも裏返されている。いちばん内側のひとつを除いて。\nそこだけ、あとから縫い閉じてある。針に慣れない手だ。中に、釦がひとつ。',
+      'All the pockets have been turned out, all but the innermost.\nThat one was sewn shut afterwards, badly. There is a button inside.',
+      'ポケットはどれも裏返されている。いちばん内側のひとつを除いて。\nそこだけ、あとから縫い閉じてある。下手な針目だ。中に、釦がひとつ。',
       '口袋全都翻在外面，只有最里面那个没有。\n它是后来缝上的，针脚很笨。里面有一粒扣子。',
     ] },
   'coat-arms': {
@@ -158,9 +158,9 @@ const items: Record<string, Item> = {
     name: ['Lead Sleeves', '鉛の袖', '铅护臂'],
     use: ['Heavy.', '重い。', '很重。'],
     text: [
-      'The elbows only bend one way: up, to take one more.\nPutting something down was not foreseen.',
-      '肘は一方にしか曲がらない。もうひとつ受け取るほうにだけ。\n下ろすことは、考えられていない。',
-      '手肘只能往上弯，好再接过一份。\n做它的人没有想过，要怎么放下来。',
+      'The elbows only bend one way: up, to take one more.',
+      '肘は一方にしか曲がらない。もうひとつ、受け取るほうに。',
+      '手肘只能往上弯，好再接过一份。',
     ] },
   'plate-legs': {
     name: ['Lead Greaves', '鉛の脛当て', '铅护腿'],
@@ -193,17 +193,17 @@ const items: Record<string, Item> = {
     name: ["Someone's Claim Tag", '誰かの預かり札', '别人的寄存牌'],
     use: ['If you fall again before reaching what you dropped, it is not lost. Works once, then the tag is gone.', '落とした重さを拾う前にまた倒れても、一度だけ失わずにすむ。使うと札は消える。', '掉在地上的重量还没捡回来又倒下时，那一堆不会丢。只管用一次，用完牌子就没了。'],
     text: [
-      'A wooden tag with a number on both sides.\nGoods are returned to the tag, not to the person. Hardly any tag was ever brought back.',
-      '表にも裏にも同じ番号を彫った木の札。\n品は札と引き換えに返す。人は問わない。持ってきた者は、ほとんどいない。',
-      '一块木牌，正反两面刻着同一个号码。\n取东西认牌不认人。牌子几乎没有人拿来过。',
+      'A wooden tag with a number on both sides.\nGoods are returned to the tag, not to the person.',
+      '表にも裏にも同じ番号を彫った木の札。\n品は札と引き換えに返す。人は問わない。',
+      '一块木牌，正反两面刻着同一个号码。\n取东西认牌，不认人。',
     ] },
   'lead-tongue': {
     name: ['Lead Tongue', '鉛の舌', '铅舌头'],
     use: ['When the broth is gone you can still drink: you swallow some of the weight you carry, and it is spent.', '汁が尽きても飲む動作ができる。抱えた重さをひと塊のみこんで癒やす。のんだぶんは戻らない。', '汤喝完了还能再“喝”：吞下一份身上带的重量来疗伤。吞掉的就没有了。'],
     text: [
-      'A piece of lead shaped like a tongue, to be held in the mouth.\nBearers were given one on their first day, so that they would not say whose it was they carried.',
-      '舌の形をした鉛。口に含んで使う。\n鉛負いは初日にこれを渡された。誰のぶんを背負っているか、言わないように。',
-      '一块舌头形状的铅，要含在嘴里。\n背铅的人第一天上工就领一块，免得说出是在替谁背。',
+      'A piece of lead shaped like a tongue, to be held in the mouth.\nBearers get one on their first day, so as not to say whose it is they carry.',
+      '舌の形をした鉛。口に含んで使う。\n鉛負いは初日に渡される。誰のぶんを背負っているか、言わないように。',
+      '一块舌头形状的铅，要含在嘴里。\n背铅的第一天上工就领一块，免得说出是替谁背的。',
     ] },
 
   // ───────── Used up, or put into something ─────────
@@ -219,9 +219,9 @@ const items: Record<string, Item> = {
     name: ['Lead Scrap', '鉛くず', '碎铅'],
     use: ['Throw it: the sound draws a foe away, and it breaks hanging cords.', '投げると、音で敵の気をそらす。吊り縄を切ることもできる。', '扔出去，声音会引开敌人，也能砸断吊着的绳子。'],
     text: [
-      'Trimmings from a lead sheet.\nWhoever swept them up supposed that so little would never be missed.',
-      '鉛の板を切りそろえたときの、端。\n掃き集めた者は、これくらいなら誰も気づくまいと思っていた。',
-      '裁铅板剩下的边角。\n扫起来的人想，这么一点，不会有人发现少了。',
+      'Trimmings from a lead sheet.\nThe floor around the shears is always swept clean.',
+      '鉛の板を切りそろえたときの、端。\n裁ち台のまわりの床は、いつもきれいに掃いてある。',
+      '裁铅板剩下的边角。\n裁铅的台子底下，总有人扫得干干净净。',
     ] },
   rivet: {
     name: ['Scale Stud', '秤の鋲', '秤上的铜钉'],
@@ -245,9 +245,9 @@ const items: Record<string, Item> = {
     name: ['Impounded Fish', '差し押さえの干物', '扣下的鱼干'],
     use: ['Someone will know what to do with it.', '使い方を知っている人がいるはずだ。', '总有人知道怎么用。'],
     text: [
-      'A dried fish with a slip of paper tied through the eye. Reason for seizure: "Too heavy."\nIt weighs nothing to speak of. It must have been a gift.',
-      '目に紙札を通した干物。差し押さえの理由は「重すぎる」。\n持ってみると、ろくに重さはない。誰かへの土産だったのだろう。',
-      '鱼眼里穿着一张扣押单。理由：“过重。”\n拿在手里并不重。大概是要带给谁的。',
+      'A dried fish with a slip of paper tied through the eye. Reason for seizure: "Too heavy."\nThere is a ribbon round the tail.',
+      '目に紙札を通した干物。差し押さえの理由は「重すぎる」。\n尾には、飾り紐が結んである。',
+      '鱼眼里穿着一张扣押单。理由：“过重。”\n鱼尾上系着一根彩绳。',
     ] },
 
   // ───────── Kept, only to read ─────────
@@ -275,9 +275,9 @@ const items: Record<string, Item> = {
   'bearer-terms': {
     name: ["A Bearer's Terms", '鉛負いの雇い書', '背铅的雇单'],
     text: [
-      '"Carry for others, paid by the day. After thirty years, one share of your own."\nThe back is covered in tally marks. They run past the edge of the paper, onto something else.',
-      '「代わり背負い、日払い。三十年つとめた者には、自分のぶんを一つ与える」\n裏には正の字がびっしり並ぶ。紙の端でも終わらず、その先は別の何かに続いている。',
-      '“代人背负，按日结钱。背满三十年，给自己的一份。”\n背面画满了正字，到纸边还没有完，接着画到别的什么上面去了。',
+      '"Carry for others, paid by the day. After thirty years, one share of your own."\nThe back is covered in tally marks. They run on past the edge of the paper.',
+      '「代わり背負い、日払い。三十年つとめた者には、自分のぶんを一つ与える」\n裏には正の字がびっしり並ぶ。紙の端でも、終わっていない。',
+      '“代人背负，按日结钱。背满三十年，给自己的一份。”\n背面画满了正字，画到纸边，还没有完。',
     ] },
   'weigher-rules': {
     name: ["Weigher's Rules, a Page", '量り役心得の一枚', '验重吏守则的一页'],
@@ -289,16 +289,16 @@ const items: Record<string, Item> = {
   'zero-sheet': {
     name: ['Zeroing Sheet', '零合わせの記録', '对零单'],
     text: [
-      '"Before opening. On the pan: one, empty. Reading: nought." The same line, day after day, to the foot of the page.\nBeside one of them a word was added, then crossed out so hard that the paper tore.',
-      '「開門の前。皿の上、空がひとつ。目盛り、零」同じ行が、毎日、紙の下まで続く。\n一行の脇に何か書き足され、消されている。紙が破れるほど強く。',
-      '“开关之前。盘上：空的一个。读数：零。”同样的一行，一天一天，写到纸底。\n有一行旁边添过一个词，又涂掉了，涂得太用力，纸都破了。',
+      '"Before opening. On the pan: one, empty. Reading: nought." The same line, every day.\nBeside one, a word was added, then crossed out so hard that the paper tore.',
+      '「開門の前。皿の上、空がひとつ。目盛り、零」毎日、同じ一行。\n一行の脇に何か書き足され、消されている。紙が破れるほど強く。',
+      '“开关之前。盘上：空的一个。读数：零。”天天都是这一行。\n有一行旁边添过一个词，又涂掉了，纸都涂破了。',
     ] },
   'bare-weight': {
     name: ['Unstamped Weight', '刻印のない分銅', '没有戳记的砝码'],
     text: [
-      'Every weight at the gate is stamped. This one is not.\nThe edges are round, as things get when they are kept in a pocket for a very long time and held now and then.',
-      '関の分銅には、すべて刻印がある。これにはない。\n角が丸い。ずっと懐に入れて、ときどき握っていたものの丸さだ。',
-      '关口的砝码都打着戳记。这一个没有。\n棱角都圆了，像是在怀里放了很多很多年，时不时握一握。',
+      'Every weight at the gate is stamped. This one is not.\nIts edges have been worn round by a hand.',
+      '関の分銅には、すべて刻印がある。これにはない。\n角が、手の中で丸くなっている。',
+      '关口的砝码都打着戳记。这一个没有。\n棱角在手心里磨圆了。',
     ] },
 };
 export default items;
