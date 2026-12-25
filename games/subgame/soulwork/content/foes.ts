@@ -59,7 +59,7 @@ const leadback: Sort = {
 
 /** 钩秤的. Stands behind the others and brings one to them. Its answer: turn the hook aside, and it is the one who is dragged. */
 const hooker: Sort = {
-  id: 'hookarm', hp: 60, radius: 0.42, poise: 40, tall: 2.0, firm: 1, taken: 0.8, weight: 3, sight: 15, view: 80, hears: 3, turn: 260, back: true,
+  id: 'hookarm', hp: 75, radius: 0.42, poise: 60, tall: 2.0, firm: 1, taken: 0.8, weight: 3, sight: 15, view: 80, hears: 3, turn: 260, back: true,
   phases: [phase(1, 2.9, [4.6, 6.4], [1.3, 2.4])],
   moves: table([
     // The long arm swings back once, the hook shows its point, then it flies in a straight line.
