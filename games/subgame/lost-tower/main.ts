@@ -23,7 +23,7 @@ import { ENDINGS } from './letters';
 import { BROWN, CREAM, GOLD, END, H, IMAGES, INK, L, LATER, W } from './look';
 import { clock, helpPanel } from './panels';
 import { kept, playScene } from './play';
-import { begin, type Level, type State } from './rules';
+import { begin, type State } from './rules';
 import { hear, MUSIC, SOUNDS } from './sounds';
 
 function titleScene(ctx: Ctx): void {
@@ -41,19 +41,16 @@ function titleScene(ctx: Ctx): void {
   s.each(() => { const t = ctx.time.now * 0.24; bird.x = 190 * Math.sin(t); bird.y = 210 + 46 * Math.sin(t * 2.1); bird.angle = 9 * Math.cos(t * 2.1); bird.scaleX = Math.cos(t) > 0 ? -1 : 1; });
   let y = -300;
   if (old) { s.button(0, y, 430, 104, s.say('resume') + '  ·  ' + s.say('floor', old.s.floor + 1), 'red', L.hud, 'resume', () => ctx.goto('play')); y -= 118; }
-  s.button(0, y, 430, 98, s.say('start'), old ? 'blue' : 'red', L.hud, 'start', () => levels(s, !!old));
+  s.button(0, y, 430, 98, s.say('start'), old ? 'blue' : 'red', L.hud, 'start', () => { if (old) afresh(s); else ctx.goto('play', begin()); });
   s.button(0, y - 112, 430, 84, s.say('help'), 'gold', L.hud, 'help', () => helpPanel(s, () => undefined));
 }
 
-function levels(s: Stage, old: boolean): void {
-  const box = new Panel(s, 760, s.say('level'), 660);
-  ([0, 1, 2] as Level[]).forEach((l) => {
-    const y = 236 - l * 158;
-    box.button(0, y, 420, 92, s.say('level' + l), l === 1 ? 'red' : l ? 'blue' : 'gold', 'level-' + l, () => { box.close(); s.ctx.goto('play', begin(l)); });
-    box.text(0, y - 66, s.say('about' + l), 24);
-  });
-  if (old) box.text(0, -248, s.say('over'), 23);
-  box.button(0, -308, 240, 78, s.say('back'), 'blue', 'back', () => box.close());
+/** Only somebody with a climb of their own is asked: it would be replaced. */
+function afresh(s: Stage): void {
+  const box = new Panel(s, 430, s.say('start'), 620);
+  box.text(0, 46, s.say('over'), 26, { width: 520 });
+  box.button(-134, -94, 244, 88, s.say('back'), 'blue', 'back', () => box.close());
+  box.button(134, -94, 244, 88, s.say('climb'), 'red', 'climb', () => { box.close(); s.ctx.goto('play', begin()); });
 }
 
 /** The end, page by page, then the numbers of the climb. */
@@ -80,8 +77,8 @@ async function overScene(ctx: Ctx, data?: unknown): Promise<void> {
 function numbers(s: Stage, h: State, which: 1 | 2): void {
   const box = new Panel(s, 820, s.say(which === 2 ? 'fetched' : 'brought'), 640);
   box.pic(which === 2 ? 'king' : 'hero', -108, 236, 1.7); box.pic('doll', 0, 220, which === 2 ? 1.5 : 1.2); box.pic('princess', 108, 236, 1.7);
-  const lines: [string, string][] = [['level', s.say('level' + h.level)], ['time', clock(h.time)], ['beaten', String(h.beaten)], ['hp', String(h.hp)]];
-  lines.forEach(([k, v], i) => { box.text(-230, 96 - i * 52, s.say(k === 'level' ? 'strength' : k), 27, { align: 'left' }); box.sign(230, 96 - i * 52, v, 28, BROWN, 'right'); });
+  const lines: [string, string][] = [['time', clock(h.time)], ['beaten', String(h.beaten)], ['hp', String(h.hp)]];
+  lines.forEach(([k, v], i) => { box.text(-230, 82 - i * 64, s.say(k), 27, { align: 'left' }); box.sign(230, 82 - i * 64, v, 28, BROWN, 'right'); });
   if (which === 1) {
     // The climb goes on where it stood, so the other ending is only a walk away.
     box.text(0, -186, h.buttons >= 5 ? s.say('almost') : s.say('lacking', 5 - h.buttons), 25, { width: 530 });

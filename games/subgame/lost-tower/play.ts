@@ -7,7 +7,7 @@ import * as FX from './effects';
 import { clamp, easeBack, easeIn, easeOut, mix, Stage } from './kit';
 import { BLUE, cellAt, cellX, cellY, CREAM, GOLD, GREEN, imagesOf, L } from './look';
 import { bookPanel, flyPanel, menuPanel, savesPanel, talkPanel, traderPanel, type Desk } from './panels';
-import { beside, blade, bottle, CELLS, COLS, copy, type Event, fight, Game, gem, meets, nextHit, type State, TOWER, type What } from './rules';
+import { beside, blade, bottle, CELLS, COLS, copy, type Event, fight, Game, gem, LEVEL, meets, nextHit, type State, TOWER, type What } from './rules';
 import { hear, MUSIC } from './sounds';
 import { Solver, type Search } from './solve';
 import { LETTERS, LORD_WORDS, NAMED, type Page } from './letters';
@@ -20,7 +20,8 @@ const KEEP = 240;
 
 /** A bookmark; number 0 is written by itself after everything that counts. */
 export interface Kept { s: State }
-export const kept = (ctx: Ctx, n: number): Kept | null => ctx.save.get<Kept | null>('place' + n, null);
+/** A climb kept from the time when one could choose goes on at the one level there is. */
+export const kept = (ctx: Ctx, n: number): Kept | null => { const k = ctx.save.get<Kept | null>('place' + n, null); return k && { ...k, s: { ...k.s, level: LEVEL } }; };
 const lordOf = (floor: number): string => ['stand', 'bear', 'index', 'clock', 'gloam'][TOWER[floor].zone];
 
 /** What is taken back, in a word. */

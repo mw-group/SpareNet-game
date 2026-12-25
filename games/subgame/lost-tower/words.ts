@@ -8,11 +8,8 @@ export const pick = (line: Line, lang: Lang): string => line[lang === 'en' ? 0 :
 export const WORDS: Record<string, Line> = {
   title: ['The Lost-Property\nTower', 'わすれもの\n魔王の塔', '失物魔王塔'],
   subtitle: ['Climb up. Beat the Demon King.\nBring the princess home.', '塔をのぼり、大魔王をたおして、\nお姫さまを連れて帰ろう。', '一层一层打上去，\n打倒大魔王，把公主接回家。'],
-  start: ['New climb', 'はじめから', '新的冒险'], resume: ['Continue', 'つづきから', '继续'], level: ['How hard?', 'むずかしさ', '选择难度'],
-  level0: ['Easy', 'やさしい', '轻松'], level1: ['Normal', 'ふつう', '普通'], level2: ['Hard', 'むずかしい', '困难'],
-  about0: ['Monsters hit softly. Good for a first climb.', '敵の力がひかえめ。初めての人に。', '怪物出手轻，适合第一次玩。'],
-  about1: ['Think about which door comes first.', 'どの扉から開けるか、よく考えて。', '先开哪扇门，要想一想。'],
-  about2: ['Every key and every bottle counts.', '鍵も薬も、ひとつもむだにできない。', '每把钥匙、每瓶药都要算着用。'],
+  start: ['New climb', 'はじめから', '新的冒险'], resume: ['Continue', 'つづきから', '继续'],
+  climb: ['Climb', 'のぼる', '出发'],
   over: ['The climb you saved will be replaced.', '前のつづきは上書きされます。', '会覆盖上次的自动存档。'],
   help: ['How to play', 'あそびかた', '玩法说明'], back: ['Back', 'もどる', '返回'], ok: ['OK', 'わかった', '知道了'], close: ['Close', 'とじる', '关闭'],
   help1: ['Tap a place to walk there. Walk into\na monster to fight it.', '行きたい場所をタップ。\n敵にぶつかると戦いになる。', '点一下想去的地方就会走过去，\n撞上怪物就开打。'],
@@ -67,7 +64,7 @@ export const WORDS: Record<string, Line> = {
   whatgold: ['Gold: Auntie Moth sells for it.', 'お金：蛾のおばさんの店で使う。', '金币：在蛾婆婆那里买东西用。'], whatlight: ['Sparks: the Old Lantern takes them.', '灯：古い街灯にわたすと強くなる。', '灯火：交给老路灯，能变强。'],
   whathp: ['Life. At 0 you could not go on, so no such fight begins.', '体力。足りない戦いは、始まらない。', '生命。血不够的仗，不会开打。'], whatatk: ['Attack: how hard you hit.', '攻撃：一撃の強さ。', '攻击：每一下打多重。'], whatdef: ['Defence: how much of a blow you stop.', '防御：受ける痛みを減らす。', '防御：每一下少挨多少。'],
   tagundo: ['Undo', 'もどす', '退回'], tagbook: ['Monsters', '図鑑', '图鉴'], tagfly: ['Fly', '飛ぶ', '飞行'], tagsave: ['Saves', 'しおり', '存档'], tagmenu: ['Menu', 'メニュー', '菜单'],
-  strength: ['Difficulty', 'むずかしさ', '难度'], time: ['Time', '時間', '用时'], beaten: ['Monsters sent home', '帰った魔物', '送回家的怪物'], 
+  time: ['Time', '時間', '用时'], beaten: ['Monsters sent home', '帰った魔物', '送回家的怪物'], 
 
 };
 

@@ -39,6 +39,8 @@ export interface State extends Hero {
 
 /** What a level changes: how hard the monsters hit and how much they stand. */
 export const LEVELS: { hit: number; hold: number; hp: number }[] = [{ hit: 0.88, hold: 0.9, hp: 380 }, { hit: 1, hold: 1, hp: 300 }, { hit: 1.04, hold: 1.02, hp: 260 }];
+/** Everybody climbs at this level; the others are for check-tower.mjs. */
+export const LEVEL: Level = 1;
 const START = { atk: 10, def: 6 };
 
 export interface Place { zone: number; plan: What[]; def: Floor }
@@ -100,7 +102,7 @@ export function nextHit(h: Hero, b: Beast, level: Level): number {
   return f.blows === 1 ? 0 : Math.ceil(m.hp / (f.blows - 1)) + m.def - h.atk;
 }
 
-export function begin(level: Level): State {
+export function begin(level = LEVEL): State {
   return {
     ...START, hp: LEVELS[level].hp, gold: 0, light: 0, keys: [0, 0, 0], floor: 0, cell: START_CELL.at, gone: [], level: level, bought: 0, lit: 0, top: 0,
     feather: false, buttons: 0, letters: [], told: {}, steps: 0, beaten: 0, time: 0,
