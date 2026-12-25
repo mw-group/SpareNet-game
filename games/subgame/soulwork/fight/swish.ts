@@ -1,4 +1,4 @@
-// The way of a blade through the air, drawn from the very numbers the blow is judged by: where the pale trail goes, there it touches.
+// The way of a blade through the air, drawn from the very numbers the blow is judged by: where the stroke goes, there it touches.
 // It follows the edge and is gone at once; nothing flickers.
 
 import type { Stage3D, Thing } from '../../../../engine/api/stage3d';
@@ -7,8 +7,9 @@ import { DEG } from '../types';
 import { length, turned } from './reach';
 import type { Edge, Move } from './types';
 
-const STEP = 10, LASTS = 0.13;
-interface Piece { it: Thing; t: number; thrust: boolean; size: number }
+/** Degrees of one slice; seconds one is seen; how it pales, like ink that runs out of the brush. */
+const STEP = 6, LASTS = 0.15, PALE = ['b0', '70', '30'];
+interface Piece { it: Thing; t: number; thrust: boolean; pale: number }
 interface Seen { move: string; t: number; from: number }
 
 export class Swish {
@@ -16,18 +17,24 @@ export class Swish {
   constructor(stage: Stage3D) {
     this.stage = stage;
     // One slice of a ring, as long as a metre: points of a plate lie in x and minus z when it is laid flat.
-    const a = STEP * 0.56 / DEG, at = (r: number, q: number): [number, number] => [Math.sin(q) * r, -Math.cos(q) * r];
-    stage.model('swish-blade', [{ kind: 'plate', points: [at(0.5, -a), at(1, -a), at(1, a), at(0.5, a)], depth: 0.012, at: [0, 0, 0], turn: [-90, 0, 0], color: '#eef3f750', bright: true }], 'clear');
-    stage.model('swish-point', [{ kind: 'plate', points: [[-0.05, -0.35], [0, -1], [0.05, -0.35]], depth: 0.02, at: [0, 0, 0], turn: [-90, 0, 0], color: '#eef3f770', bright: true }], 'clear');
+    const a = STEP * 0.5 / DEG, at = (r: number, q: number): [number, number] => [Math.sin(q) * r, -Math.cos(q) * r];
+    PALE.forEach((alpha, i) => {
+      const color = '#23211f' + alpha, inner = 0.66 + i * 0.09;
+      stage.model('swish-blade' + i, [{ kind: 'plate', points: [at(inner, -a), at(1, -a), at(1, a), at(inner, a)], depth: 0.001, at: [0, 0, 0], turn: [-90, 0, 0], color, bright: true }], 'clear');
+      stage.model('swish-point' + i, [{ kind: 'plate', points: [[-0.05, -0.35 - i * 0.12], [0, -1], [0.05, -0.35 - i * 0.12]], depth: 0.001, at: [0, 0, 0], turn: [-90, 0, 0], color, bright: true }], 'clear');
+    });
   }
   private put(kind: 'blade' | 'point', b: Body, e: Edge, angle: number, long: number): void {
-    const it = this.free[kind].pop() ?? this.stage.add('swish-' + kind), s = Math.sin(b.face / DEG), c = Math.cos(b.face / DEG), side = e.at?.[0] ?? 0, ahead = e.at?.[1] ?? 0;
+    const it = this.free[kind].pop() ?? this.stage.add('swish-' + kind + '0'), s = Math.sin(b.face / DEG), c = Math.cos(b.face / DEG), side = e.at?.[0] ?? 0, ahead = e.at?.[1] ?? 0;
     it.x = b.x + c * side + s * ahead; it.z = b.z - s * side + c * ahead; it.y = b.y + b.lift + (e.band ? (e.band[0] + e.band[1]) / 2 : b.tall * 0.62); it.ry = b.face + angle;
-    it.scale(kind === 'point' ? Math.max(1, (e.wide ?? 0.2) * 5) : long, 1, long); it.visible = true; this.on.push({ it, t: LASTS, thrust: kind === 'point', size: long });
+    it.scale(kind === 'point' ? Math.max(1, (e.wide ?? 0.2) * 5) : long, 1, long); it.model('swish-' + kind + '0'); it.visible = true; this.on.push({ it, t: LASTS, thrust: kind === 'point', pale: 0 });
   }
   /** Every frame, for everybody who may strike. `cut` gives the blow a body is in. */
   update(dt: number, bodies: readonly Body[], cut: (b: Body) => unknown): void {
-    this.on = this.on.filter((p) => { p.t -= dt; if (p.t > 0) return true; p.it.visible = false; this.free[p.thrust ? 'point' : 'blade'].push(p.it); return false; });
+    this.on = this.on.filter((p) => {
+      p.t -= dt; const pale = Math.min(2, Math.floor((1 - p.t / LASTS) * 3)); if (p.t > 0) { if (pale !== p.pale) { p.pale = pale; p.it.model(`swish-${p.thrust ? 'point' : 'blade'}${pale}`); } return true; }
+      p.it.visible = false; this.free[p.thrust ? 'point' : 'blade'].push(p.it); return false;
+    });
     for (const b of bodies) {
       const m = b.stance === 'act' ? (cut(b) as Move | null) : null, was = this.seen.get(b.id);
       if (!m || !(m.reach > 0)) { if (was) this.seen.delete(b.id); continue; }
