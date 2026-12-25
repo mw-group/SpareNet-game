@@ -1,0 +1,146 @@
+{
+ "en": {
+  "goal": "Ten hives, an old truck and one long road. Flowers open in the south and move north from March to August. Follow them, sell honey, leave the bees enough for winter and pay the year's loan. After six loans a piece of land by the road is yours.",
+  "steps": [
+   "Tap the sun: five days pass. While the field blooms, the scale sinks.",
+   "When the colour of a field fades, tap the next one or pull the truck there.",
+   "Near fields are reached the same night; far ones cost five or ten days.",
+   "Pull the line on the hive down to choose how much honey to take. It is sold at once.",
+   "In May, June and July strong bees can be divided: weak for a while, many in summer.",
+   "Leave 11 kilos in every hive for the winter.",
+   "Ask Aunt Sui: she always knows how long this field will bloom."
+  ],
+  "controls": [
+   {
+    "input": "Tap the sun, Space, gamepad A",
+    "does": "Five days pass"
+   },
+   {
+    "input": "Hold the sun",
+    "does": "Time runs on until something happens"
+   },
+   {
+    "input": "Tap a field or pull the truck; arrow keys and Enter; stick and A",
+    "does": "Look at a field and drive there"
+   },
+   {
+    "input": "Pull the line on the hive; choose the hive, then arrows up and down",
+    "does": "How much honey to take"
+   },
+   {
+    "input": "Tab, gamepad Y",
+    "does": "Logbook: seasons, things seen, honeys, orders"
+   },
+   {
+    "input": "X, gamepad X",
+    "does": "The other truck"
+   },
+   {
+    "input": "Esc, gamepad B",
+    "does": "Pause"
+   }
+  ],
+  "tips": [
+   "Two cheap fields in a row can be the bridge to a dear one.",
+   "Every year the seasons move by five days or so. The logbook shows by how much.",
+   "A small field feeds only so many hives. The rest go hungry.",
+   "A loan that is not paid costs nothing but a year."
+  ]
+ },
+ "ja": {
+  "goal": "巣箱が十、古いトラックが一台、長い道が一本。花は南から咲きはじめ、三月から八月にかけて北へうつる。追いかけて蜜を売り、蜂に冬のぶんを残し、その年の借金を返す。六回返せば、道ばたの土地があなたのものになる。",
+  "steps": [
+   "太陽をタップすると五日すぎる。花が咲いていれば、はかりが沈む。",
+   "畑の色があせたら、次の畑をタップするか、トラックを引いていく。",
+   "近い畑へは、その夜のうちに着く。遠いと五日か十日かかる。",
+   "巣箱の線を下げて、しぼる量を決める。蜜はすぐに売れる。",
+   "五月・六月・七月、蜂が強ければ巣箱を分けられる。しばらく弱く、夏には多くなる。",
+   "冬のために、一箱に十一キロ残す。",
+   "穂おばさんに聞けば、ここがあとどれだけ咲くか、いつも正しく教えてくれる。"
+  ],
+  "controls": [
+   {
+    "input": "太陽をタップ、スペース、ゲームパッド A",
+    "does": "五日すごす"
+   },
+   {
+    "input": "太陽を押しつづける",
+    "does": "何かあるまで進む"
+   },
+   {
+    "input": "畑をタップ、トラックを引く、矢印キーと Enter、スティックと A",
+    "does": "畑をしらべて出発する"
+   },
+   {
+    "input": "巣箱の線を引く、箱を選んで ↑ ↓",
+    "does": "しぼる量"
+   },
+   {
+    "input": "Tab、ゲームパッド Y",
+    "does": "帳面：花の時期、見たもの、蜜、注文"
+   },
+   {
+    "input": "X、ゲームパッド X",
+    "does": "もう一台の車"
+   },
+   {
+    "input": "Esc、ゲームパッド B",
+    "does": "ひとやすみ"
+   }
+  ],
+  "tips": [
+   "安い畑をふたつ続けると、高い畑への橋になる。",
+   "花の時期は、毎年五日ほどずれる。帳面を見ればわかる。",
+   "小さい畑は、箱が多すぎると足りなくなる。",
+   "返せない年があっても、一年のびるだけ。"
+  ]
+ },
+ "zh": {
+  "goal": "十箱蜂，一辆旧卡车，一条长路。花从南往北开，从三月一直到八月。跟着花走，卖蜜，给蜂留够过冬的粮，还上当年的借款。还完六笔，路边就有一块你自己的地。",
+  "steps": [
+   "点太阳，过五天。花开着，秤就往下沉。",
+   "花田颜色淡了，就点下一处，或者把车拖过去。",
+   "近的连夜就到，远的要在路上走五天、十天。",
+   "把蜂箱上的线往下拉，定下割多少蜜，当场卖掉。",
+   "四月、五月、六月，蜂强的时候可以分箱：弱一阵，夏天就多。",
+   "每箱留十一公斤过冬。",
+   "点阿穗姑姑，她知道这里还能开几天，从不说错。"
+  ],
+  "controls": [
+   {
+    "input": "点太阳、空格、手柄 A",
+    "does": "过五天"
+   },
+   {
+    "input": "按住太阳",
+    "does": "一直过，有事才停"
+   },
+   {
+    "input": "点花田、拖卡车；方向键加回车；摇杆加 A",
+    "does": "看一处花田，开车过去"
+   },
+   {
+    "input": "拉蜂箱上的线；选中蜂箱按 ↑ ↓",
+    "does": "割多少蜜"
+   },
+   {
+    "input": "Tab、手柄 Y",
+    "does": "本子：花期、见闻、蜜、订单"
+   },
+   {
+    "input": "X、手柄 X",
+    "does": "换另一辆车"
+   },
+   {
+    "input": "Esc、手柄 B",
+    "does": "歇一歇"
+   }
+  ],
+  "tips": [
+   "连着走两处便宜的花，可以搭到贵的那一处。",
+   "花期每年会差五天左右，看本子就知道差多少。",
+   "小花田养不下太多箱，挤了就都吃不饱。",
+   "那年还不上也没关系，只是多走一年。"
+  ]
+ }
+}

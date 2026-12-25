@@ -1,0 +1,1893 @@
+{
+ "style": "Hand embroidery on natural linen, photographed straight from above in soft light from the upper left. Full surfaces in satin stitch with visible shining threads, flowers in French knots and lazy daisy stitches, roads and outlines in running stitch. Colours: madder red, indigo, moss green, honey gold, violet, cream, plum brown. Small soft thread shadows, no printed lines, no plastic shine.",
+ "items": [
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "prompt": "Cover picture, embroidered. A winding country road in running stitch climbs from the bottom to the top of the linen; on both sides fields in full flower, yellow, violet, white, red, near ones large, far ones small and still in bud. A small red truck loaded with cream and gold bee hives drives up the road. A gold sun in the upper right. The upper left quarter stays plain linen for a title.",
+   "transparent": false
+  },
+  {
+   "name": "f-rape-3",
+   "file": "assets/f-rape-3.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "One field, a flat rounded patch wider than high: a bay field of yellow rape flowers, blue sea lines in running stitch along its lower edge, in full bloom: covered with flowers, the brightest picture. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-rape-0",
+   "file": "assets/f-rape-0.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now asleep: only its outline and a few marks in pale brown running stitch. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-rape-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-rape-1",
+   "file": "assets/f-rape-1.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now in bud: pale green, tiny buds. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-rape-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-rape-2",
+   "file": "assets/f-rape-2.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now opening: green, about half of the flowers open. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-rape-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-rape-4",
+   "file": "assets/f-rape-4.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now fading: olive and pale, half of the flowers, petals along the lower edge. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-rape-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-rape-5",
+   "file": "assets/f-rape-5.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now over: straw coloured, short brown stubble stitches. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-rape-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-vetch-3",
+   "file": "assets/f-vetch-3.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "One field, a flat rounded patch wider than high: a field of violet milk vetch, in full bloom: covered with flowers, the brightest picture. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-vetch-0",
+   "file": "assets/f-vetch-0.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now asleep: only its outline and a few marks in pale brown running stitch. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-vetch-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-vetch-1",
+   "file": "assets/f-vetch-1.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now in bud: pale green, tiny buds. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-vetch-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-vetch-2",
+   "file": "assets/f-vetch-2.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now opening: green, about half of the flowers open. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-vetch-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-vetch-4",
+   "file": "assets/f-vetch-4.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now fading: olive and pale, half of the flowers, petals along the lower edge. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-vetch-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-vetch-5",
+   "file": "assets/f-vetch-5.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now over: straw coloured, short brown stubble stitches. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-vetch-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-orange-3",
+   "file": "assets/f-orange-3.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "One field, a flat rounded patch wider than high: a slope with round dark green orange trees, in full bloom: covered with flowers, the brightest picture. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-orange-0",
+   "file": "assets/f-orange-0.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now asleep: only its outline and a few marks in pale brown running stitch. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-orange-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-orange-1",
+   "file": "assets/f-orange-1.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now in bud: pale green, tiny buds. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-orange-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-orange-2",
+   "file": "assets/f-orange-2.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now opening: green, about half of the flowers open. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-orange-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-orange-4",
+   "file": "assets/f-orange-4.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now fading: olive and pale, half of the flowers, petals along the lower edge. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-orange-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-orange-5",
+   "file": "assets/f-orange-5.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now over: straw coloured, short brown stubble stitches. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-orange-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-locust-3",
+   "file": "assets/f-locust-3.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "One field, a flat rounded patch wider than high: a grove of acacia trees by a blue river, in full bloom: covered with flowers, the brightest picture. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-locust-0",
+   "file": "assets/f-locust-0.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now asleep: only its outline and a few marks in pale brown running stitch. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-locust-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-locust-1",
+   "file": "assets/f-locust-1.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now in bud: pale green, tiny buds. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-locust-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-locust-2",
+   "file": "assets/f-locust-2.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now opening: green, about half of the flowers open. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-locust-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-locust-4",
+   "file": "assets/f-locust-4.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now fading: olive and pale, half of the flowers, petals along the lower edge. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-locust-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-locust-5",
+   "file": "assets/f-locust-5.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now over: straw coloured, short brown stubble stitches. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-locust-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-meadow-3",
+   "file": "assets/f-meadow-3.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "One field, a flat rounded patch wider than high: a wild flower meadow in many colours, in full bloom: covered with flowers, the brightest picture. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-meadow-0",
+   "file": "assets/f-meadow-0.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now asleep: only its outline and a few marks in pale brown running stitch. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-meadow-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-meadow-1",
+   "file": "assets/f-meadow-1.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now in bud: pale green, tiny buds. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-meadow-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-meadow-2",
+   "file": "assets/f-meadow-2.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now opening: green, about half of the flowers open. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-meadow-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-meadow-4",
+   "file": "assets/f-meadow-4.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now fading: olive and pale, half of the flowers, petals along the lower edge. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-meadow-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-meadow-5",
+   "file": "assets/f-meadow-5.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now over: straw coloured, short brown stubble stitches. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-meadow-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-jujube-3",
+   "file": "assets/f-jujube-3.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "One field, a flat rounded patch wider than high: a wood of small yellow green jujube trees, in full bloom: covered with flowers, the brightest picture. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-jujube-0",
+   "file": "assets/f-jujube-0.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now asleep: only its outline and a few marks in pale brown running stitch. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-jujube-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-jujube-1",
+   "file": "assets/f-jujube-1.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now in bud: pale green, tiny buds. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-jujube-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-jujube-2",
+   "file": "assets/f-jujube-2.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now opening: green, about half of the flowers open. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-jujube-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-jujube-4",
+   "file": "assets/f-jujube-4.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now fading: olive and pale, half of the flowers, petals along the lower edge. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-jujube-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-jujube-5",
+   "file": "assets/f-jujube-5.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now over: straw coloured, short brown stubble stitches. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-jujube-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-alfalfa-3",
+   "file": "assets/f-alfalfa-3.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "One field, a flat rounded patch wider than high: a plain of blue violet alfalfa with two small cows, in full bloom: covered with flowers, the brightest picture. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-alfalfa-0",
+   "file": "assets/f-alfalfa-0.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now asleep: only its outline and a few marks in pale brown running stitch. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-alfalfa-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-alfalfa-1",
+   "file": "assets/f-alfalfa-1.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now in bud: pale green, tiny buds. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-alfalfa-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-alfalfa-2",
+   "file": "assets/f-alfalfa-2.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now opening: green, about half of the flowers open. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-alfalfa-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-alfalfa-4",
+   "file": "assets/f-alfalfa-4.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now fading: olive and pale, half of the flowers, petals along the lower edge. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-alfalfa-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-alfalfa-5",
+   "file": "assets/f-alfalfa-5.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now over: straw coloured, short brown stubble stitches. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-alfalfa-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-sun-3",
+   "file": "assets/f-sun-3.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "One field, a flat rounded patch wider than high: a hill of sunflowers with a small gold barn with a red roof, in full bloom: covered with flowers, the brightest picture. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-sun-0",
+   "file": "assets/f-sun-0.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now asleep: only its outline and a few marks in pale brown running stitch. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-sun-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-sun-1",
+   "file": "assets/f-sun-1.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now in bud: pale green, tiny buds. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-sun-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-sun-2",
+   "file": "assets/f-sun-2.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now opening: green, about half of the flowers open. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-sun-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-sun-4",
+   "file": "assets/f-sun-4.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now fading: olive and pale, half of the flowers, petals along the lower edge. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-sun-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-sun-5",
+   "file": "assets/f-sun-5.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now over: straw coloured, short brown stubble stitches. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-sun-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-linden-3",
+   "file": "assets/f-linden-3.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "One field, a flat rounded patch wider than high: a valley of large linden trees with hanging pale gold blossom, in full bloom: covered with flowers, the brightest picture. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-linden-0",
+   "file": "assets/f-linden-0.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now asleep: only its outline and a few marks in pale brown running stitch. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-linden-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-linden-1",
+   "file": "assets/f-linden-1.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now in bud: pale green, tiny buds. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-linden-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-linden-2",
+   "file": "assets/f-linden-2.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now opening: green, about half of the flowers open. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-linden-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-linden-4",
+   "file": "assets/f-linden-4.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now fading: olive and pale, half of the flowers, petals along the lower edge. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-linden-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-linden-5",
+   "file": "assets/f-linden-5.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now over: straw coloured, short brown stubble stitches. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-linden-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-buck-3",
+   "file": "assets/f-buck-3.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "One field, a flat rounded patch wider than high: a hill of white buckwheat on red stems, thin fog lines above, in full bloom: covered with flowers, the brightest picture. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-buck-0",
+   "file": "assets/f-buck-0.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now asleep: only its outline and a few marks in pale brown running stitch. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-buck-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-buck-1",
+   "file": "assets/f-buck-1.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now in bud: pale green, tiny buds. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-buck-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-buck-2",
+   "file": "assets/f-buck-2.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now opening: green, about half of the flowers open. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-buck-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-buck-4",
+   "file": "assets/f-buck-4.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now fading: olive and pale, half of the flowers, petals along the lower edge. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-buck-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-buck-5",
+   "file": "assets/f-buck-5.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now over: straw coloured, short brown stubble stitches. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-buck-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-heath-3",
+   "file": "assets/f-heath-3.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "One field, a flat rounded patch wider than high: a heath full of purple heather, one empty wooden chair, in full bloom: covered with flowers, the brightest picture. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-heath-0",
+   "file": "assets/f-heath-0.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now asleep: only its outline and a few marks in pale brown running stitch. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-heath-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-heath-1",
+   "file": "assets/f-heath-1.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now in bud: pale green, tiny buds. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-heath-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-heath-2",
+   "file": "assets/f-heath-2.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now opening: green, about half of the flowers open. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-heath-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-heath-4",
+   "file": "assets/f-heath-4.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now fading: olive and pale, half of the flowers, petals along the lower edge. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-heath-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-heath-5",
+   "file": "assets/f-heath-5.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now over: straw coloured, short brown stubble stitches. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-heath-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-salt-3",
+   "file": "assets/f-salt-3.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "One field, a flat rounded patch wider than high: a shore of red salt grass, grey blue sea lines along its upper edge, in full bloom: covered with flowers, the brightest picture. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-salt-0",
+   "file": "assets/f-salt-0.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now asleep: only its outline and a few marks in pale brown running stitch. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-salt-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-salt-1",
+   "file": "assets/f-salt-1.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now in bud: pale green, tiny buds. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-salt-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-salt-2",
+   "file": "assets/f-salt-2.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now opening: green, about half of the flowers open. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-salt-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-salt-4",
+   "file": "assets/f-salt-4.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now fading: olive and pale, half of the flowers, petals along the lower edge. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-salt-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-salt-5",
+   "file": "assets/f-salt-5.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now over: straw coloured, short brown stubble stitches. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-salt-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-mine-3",
+   "file": "assets/f-mine-3.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "One field, a flat rounded patch wider than high: a flower garden in pink, gold, blue and white with a small white house with a blue roof, in full bloom: covered with flowers, the brightest picture. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "f-mine-0",
+   "file": "assets/f-mine-0.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now asleep: only its outline and a few marks in pale brown running stitch. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-mine-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-mine-1",
+   "file": "assets/f-mine-1.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now in bud: pale green, tiny buds. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-mine-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-mine-2",
+   "file": "assets/f-mine-2.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now opening: green, about half of the flowers open. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-mine-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-mine-4",
+   "file": "assets/f-mine-4.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now fading: olive and pale, half of the flowers, petals along the lower edge. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-mine-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "f-mine-5",
+   "file": "assets/f-mine-5.png",
+   "size": [
+    250,
+    118
+   ],
+   "prompt": "The same field with the same outline, now over: straw coloured, short brown stubble stitches. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "f-mine-3",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "p-aunt",
+   "file": "assets/p-aunt.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "A portrait, head and shoulders, embroidered inside a small round wooden hoop: an older woman with grey hair in a bun, a red head scarf, an indigo jacket, calm. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-rape",
+   "file": "assets/p-rape.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "A portrait, head and shoulders, embroidered inside a small round wooden hoop: a woman with dark hair to the chin and a white cap, sea blue shirt, smiling. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-vetch",
+   "file": "assets/p-vetch.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "A portrait, head and shoulders, embroidered inside a small round wooden hoop: an old woman with white hair in a bun, violet dress, smiling. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-orange",
+   "file": "assets/p-orange.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "A portrait, head and shoulders, embroidered inside a small round wooden hoop: a young man with short brown hair, orange shirt, smiling. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-locust",
+   "file": "assets/p-locust.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "A portrait, head and shoulders, embroidered inside a small round wooden hoop: a man with a full black beard and a straw hat, green shirt, laughing. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-meadow",
+   "file": "assets/p-meadow.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "A portrait, head and shoulders, embroidered inside a small round wooden hoop: a girl with two red braids, pink dress, smiling. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-jujube",
+   "file": "assets/p-jujube.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "A portrait, head and shoulders, embroidered inside a small round wooden hoop: an old bald man with a white beard, brown jacket, calm. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-alfalfa",
+   "file": "assets/p-alfalfa.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "A portrait, head and shoulders, embroidered inside a small round wooden hoop: a woman with dark curls, red shirt, smiling. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-sun",
+   "file": "assets/p-sun.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "A portrait, head and shoulders, embroidered inside a small round wooden hoop: a boy with fair hair and a straw hat, blue shirt, smiling. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-linden",
+   "file": "assets/p-linden.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "A portrait, head and shoulders, embroidered inside a small round wooden hoop: a young person with short brown hair and round glasses, cream shirt, serious. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-buck",
+   "file": "assets/p-buck.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "A portrait, head and shoulders, embroidered inside a small round wooden hoop: an older man with a grey beard and a red woollen cap, brown jacket, calm. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-heath",
+   "file": "assets/p-heath.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "A portrait, head and shoulders, embroidered inside a small round wooden hoop: a person with long black hair and a dark blue woollen cap, violet jacket, calm. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-salt",
+   "file": "assets/p-salt.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "A portrait, head and shoulders, embroidered inside a small round wooden hoop: a young woman with two brown braids, red dress, smiling. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-bank",
+   "file": "assets/p-bank.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "A portrait, head and shoulders, embroidered inside a small round wooden hoop: a bank clerk with short grey hair and glasses, dark suit, patient. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "p-aunt-glad",
+   "file": "assets/p-aunt-glad.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "The same woman in the same hoop, smiling with closed eyes. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "p-aunt",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "p-aunt-care",
+   "file": "assets/p-aunt-care.png",
+   "size": [
+    130,
+    130
+   ],
+   "prompt": "The same woman in the same hoop, worried. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "p-aunt",
+   "refUse": "cast",
+   "transparent": true
+  },
+  {
+   "name": "truck-0",
+   "file": "assets/truck-0.png",
+   "size": [
+    116,
+    84
+   ],
+   "prompt": "A small red truck from the side, front on the right, loaded with five bee hives in cream and gold. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "truck-1",
+   "file": "assets/truck-1.png",
+   "size": [
+    116,
+    84
+   ],
+   "prompt": "The same truck with an indigo cab. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "truck-0",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "truck-2",
+   "file": "assets/truck-2.png",
+   "size": [
+    116,
+    84
+   ],
+   "prompt": "The same truck with a moss green cab. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "truck-0",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "linen",
+   "file": "assets/linen.png",
+   "size": [
+    780,
+    1340
+   ],
+   "prompt": "Empty natural linen, even weave, a few thicker threads, nothing on it. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "winter",
+   "file": "assets/winter.png",
+   "size": [
+    780,
+    1340
+   ],
+   "prompt": "Pale blue linen; in the lower half a snow field in white satin stitch with one line of running stitch, four bare brown trees at its edges, small white knots as snow. The middle stays empty. Fills the picture.",
+   "transparent": false
+  },
+  {
+   "name": "road-12",
+   "file": "assets/road-12.png",
+   "size": [
+    240,
+    760
+   ],
+   "prompt": "A road seen from above that winds in even bends from the lower left to the upper right, eleven bends, pale sand between two lines of brown running stitch. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "road-13",
+   "file": "assets/road-13.png",
+   "size": [
+    240,
+    760
+   ],
+   "prompt": "The same road with twelve bends. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "road-12",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "hive",
+   "file": "assets/hive.png",
+   "size": [
+    168,
+    226
+   ],
+   "prompt": "A bee hive from the front with its front wall taken away: a frame and a flat roof in honey brown satin stitch, inside one large empty dark opening, a small slot at the bottom. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "threads",
+   "file": "assets/threads.png",
+   "size": [
+    124,
+    164
+   ],
+   "prompt": "Fine horizontal shadow lines between threads, half transparent, dark brown, nothing else. Transparent background.",
+   "transparent": true
+  },
+  {
+   "name": "dial",
+   "file": "assets/dial.png",
+   "size": [
+    156,
+    156
+   ],
+   "prompt": "The round face of a scale: brown ring, cream inside, eleven marks along an open arc, the last two red, no figures, no pointer. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "needle",
+   "file": "assets/needle.png",
+   "size": [
+    14,
+    104
+   ],
+   "prompt": "A thin red pointer that points up, with a dark round knot at its turning point in the middle. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sun",
+   "file": "assets/sun.png",
+   "size": [
+    190,
+    190
+   ],
+   "prompt": "A large sun: a gold disc stitched in circles, gold and orange rays as single stitches. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "small-hive",
+   "file": "assets/small-hive.png",
+   "size": [
+    58,
+    62
+   ],
+   "prompt": "A small cream bee hive with a red roof and a dark slot. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "small-hive-off",
+   "file": "assets/small-hive-off.png",
+   "size": [
+    58,
+    62
+   ],
+   "prompt": "The same hive in grey blue: empty. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "small-hive",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "sky-clear",
+   "file": "assets/sky-clear.png",
+   "size": [
+    72,
+    64
+   ],
+   "prompt": "A sign: a small gold sun. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sky-cloud",
+   "file": "assets/sky-cloud.png",
+   "size": [
+    72,
+    64
+   ],
+   "prompt": "A sign: a grey cloud. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "sky-rain",
+   "file": "assets/sky-rain.png",
+   "size": [
+    72,
+    64
+   ],
+   "prompt": "A sign: a dark grey cloud with four blue rain stitches. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "bee",
+   "file": "assets/bee.png",
+   "size": [
+    30,
+    26
+   ],
+   "prompt": "A sign: a small round friendly bee from the side. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "bee-off",
+   "file": "assets/bee-off.png",
+   "size": [
+    30,
+    26
+   ],
+   "prompt": "A sign: the outline of a bee in pale brown running stitch. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "glint",
+   "file": "assets/glint.png",
+   "size": [
+    10,
+    10
+   ],
+   "prompt": "A sign: one tiny gold knot. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    56,
+    56
+   ],
+   "prompt": "A sign: a gold coin with a ring and one line. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "drop",
+   "file": "assets/drop.png",
+   "size": [
+    16,
+    26
+   ],
+   "prompt": "A sign: one slanted blue rain stitch. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "petal",
+   "file": "assets/petal.png",
+   "size": [
+    14,
+    12
+   ],
+   "prompt": "A sign: one white petal. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "flake",
+   "file": "assets/flake.png",
+   "size": [
+    20,
+    20
+   ],
+   "prompt": "A sign: a white snow flake of three crossed stitches. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "moon",
+   "file": "assets/moon.png",
+   "size": [
+    90,
+    90
+   ],
+   "prompt": "A sign: a pale yellow crescent moon. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "broken",
+   "file": "assets/broken.png",
+   "size": [
+    74,
+    60
+   ],
+   "prompt": "A sign: a gold road sign with a red cross: closed. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "finger",
+   "file": "assets/finger.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a hand that points up. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "pull",
+   "file": "assets/pull.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a red oval handle with three white lines. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a moss green tick. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "g-box2",
+   "file": "assets/g-box2.png",
+   "size": [
+    120,
+    110
+   ],
+   "prompt": "Something for the truck: a bee hive of two storeys with a red roof. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "g-spin",
+   "file": "assets/g-spin.png",
+   "size": [
+    120,
+    110
+   ],
+   "prompt": "Something for the truck: a grey honey spinner with a hand crank. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "g-truck",
+   "file": "assets/g-truck.png",
+   "size": [
+    120,
+    110
+   ],
+   "prompt": "Something for the truck: a green lorry with a red cab and three wheels. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "g-tarp",
+   "file": "assets/g-tarp.png",
+   "size": [
+    120,
+    110
+   ],
+   "prompt": "Something for the truck: a blue rain cover with three drops above. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "g-phone",
+   "file": "assets/g-phone.png",
+   "size": [
+    120,
+    110
+   ],
+   "prompt": "Something for the truck: a red address book with coloured tabs. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "g-box3",
+   "file": "assets/g-box3.png",
+   "size": [
+    120,
+    110
+   ],
+   "prompt": "Something for the truck: a bee hive of three storeys with a blue roof. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "g-motor",
+   "file": "assets/g-motor.png",
+   "size": [
+    120,
+    110
+   ],
+   "prompt": "Something for the truck: a grey honey spinner with a small red electric motor. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "g-trailer",
+   "file": "assets/g-trailer.png",
+   "size": [
+    120,
+    110
+   ],
+   "prompt": "Something for the truck: a blue trailer with three gold hives. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "g-queen",
+   "file": "assets/g-queen.png",
+   "size": [
+    120,
+    110
+   ],
+   "prompt": "Something for the truck: a small hive with a gold crown on it. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "jar-rape",
+   "file": "assets/jar-rape.png",
+   "size": [
+    66,
+    84
+   ],
+   "prompt": "A glass jar of honey with a red cloth lid and a cream label with a small flower; the honey is bright yellow. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "jar-vetch",
+   "file": "assets/jar-vetch.png",
+   "size": [
+    66,
+    84
+   ],
+   "prompt": "The same jar; the honey is pale peach, the flower on the label is that of field of violet milk vetch. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "jar-rape",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "jar-orange",
+   "file": "assets/jar-orange.png",
+   "size": [
+    66,
+    84
+   ],
+   "prompt": "The same jar; the honey is light orange, the flower on the label is that of slope with round dark green orange trees. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "jar-rape",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "jar-locust",
+   "file": "assets/jar-locust.png",
+   "size": [
+    66,
+    84
+   ],
+   "prompt": "The same jar; the honey is almost white yellow, the flower on the label is that of grove of acacia trees by a blue river. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "jar-rape",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "jar-meadow",
+   "file": "assets/jar-meadow.png",
+   "size": [
+    66,
+    84
+   ],
+   "prompt": "The same jar; the honey is amber, the flower on the label is that of wild flower meadow in many colours. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "jar-rape",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "jar-jujube",
+   "file": "assets/jar-jujube.png",
+   "size": [
+    66,
+    84
+   ],
+   "prompt": "The same jar; the honey is red brown, the flower on the label is that of wood of small yellow green jujube trees. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "jar-rape",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "jar-alfalfa",
+   "file": "assets/jar-alfalfa.png",
+   "size": [
+    66,
+    84
+   ],
+   "prompt": "The same jar; the honey is pale cream yellow, the flower on the label is that of plain of blue violet alfalfa with two small cows. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "jar-rape",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "jar-sun",
+   "file": "assets/jar-sun.png",
+   "size": [
+    66,
+    84
+   ],
+   "prompt": "The same jar; the honey is strong gold, the flower on the label is that of hill of sunflowers with a small gold barn with a red roof. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "jar-rape",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "jar-linden",
+   "file": "assets/jar-linden.png",
+   "size": [
+    66,
+    84
+   ],
+   "prompt": "The same jar; the honey is greenish gold, the flower on the label is that of valley of large linden trees with hanging pale gold blossom. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "jar-rape",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "jar-buck",
+   "file": "assets/jar-buck.png",
+   "size": [
+    66,
+    84
+   ],
+   "prompt": "The same jar; the honey is very dark brown, the flower on the label is that of hill of white buckwheat on red stems. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "jar-rape",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "jar-heath",
+   "file": "assets/jar-heath.png",
+   "size": [
+    66,
+    84
+   ],
+   "prompt": "The same jar; the honey is deep red amber, the flower on the label is that of heath full of purple heather. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "jar-rape",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "jar-salt",
+   "file": "assets/jar-salt.png",
+   "size": [
+    66,
+    84
+   ],
+   "prompt": "The same jar; the honey is copper, the flower on the label is that of shore of red salt grass. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "jar-rape",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "jar-mine",
+   "file": "assets/jar-mine.png",
+   "size": [
+    66,
+    84
+   ],
+   "prompt": "The same jar; the honey is rose, the flower on the label is that of flower garden in pink. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "jar-rape",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "jar-none",
+   "file": "assets/jar-none.png",
+   "size": [
+    66,
+    84
+   ],
+   "prompt": "The same jar only as an outline in pale brown running stitch: not found yet. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "jar-rape",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: an arrow to the left. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-book",
+   "file": "assets/i-book.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a red note book with three coloured lines. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-phone",
+   "file": "assets/i-phone.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a dark telephone receiver. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-band",
+   "file": "assets/i-band.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: three short bars, gold, violet, red, each a little farther to the right. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-eye",
+   "file": "assets/i-eye.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: an open eye. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-jar",
+   "file": "assets/i-jar.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a honey jar with a red lid. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-order",
+   "file": "assets/i-order.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a cream list with three red dots. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-swap",
+   "file": "assets/i-swap.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: two arrows in opposite directions. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "i-route",
+   "file": "assets/i-route.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign: a winding dotted path between a gold and a violet dot. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-next",
+   "file": "assets/k-next.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign in dark stem stitch: an angle that points right. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-plus",
+   "file": "assets/k-plus.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign in dark stem stitch: a plus. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "k-minus",
+   "file": "assets/k-minus.png",
+   "size": [
+    64,
+    64
+   ],
+   "prompt": "A sign in dark stem stitch: a minus. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-main",
+   "file": "assets/plate-main.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "An empty wide button: a patch of indigo cloth with round corners, a pale blue running stitch along its edge. Stretches: corners 30 px. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "transparent": true
+  },
+  {
+   "name": "plate-quiet",
+   "file": "assets/plate-quiet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same patch in cream with a brown stitch. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-gold",
+   "file": "assets/plate-gold.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same patch in honey gold with a dark gold stitch. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-off",
+   "file": "assets/plate-off.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same patch in dull grey beige: not possible. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-round",
+   "file": "assets/plate-round.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same patch in cream with quite round ends. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-card",
+   "file": "assets/plate-card.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same patch in very pale cream with a sand coloured stitch. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-on",
+   "file": "assets/plate-on.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same patch in light gold with a red stitch: chosen. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-hint",
+   "file": "assets/plate-hint.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same patch in cream with a green stitch: somebody speaks. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-name",
+   "file": "assets/plate-name.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A plain pale cream strip without a stitch. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-sheet",
+   "file": "assets/plate-sheet.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "A larger cream sheet with a red blanket stitch all round. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  },
+  {
+   "name": "plate-tag",
+   "file": "assets/plate-tag.png",
+   "size": [
+    300,
+    110
+   ],
+   "prompt": "The same patch in dark plum. Only this one embroidered thing, cut out, transparent background, nothing else.",
+   "ref": "plate-main",
+   "refUse": "same",
+   "transparent": true
+  }
+ ]
+}

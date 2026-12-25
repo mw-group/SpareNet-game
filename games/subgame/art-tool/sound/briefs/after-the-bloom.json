@@ -1,0 +1,156 @@
+{
+ "title": "After the Bloom",
+ "game": "A truck with bee hives follows the flowers along one road from south to north, five days at a time, and is home before the snow.",
+ "player": "Unhurried, thinking a little ahead; content when the scale sinks, a little sad when a field goes over.",
+ "mood": "Open air, warm afternoons, long quiet roads. Gentle, with a small pull forward.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 60,
+   "what": "Before the journey and in winter: quiet, warm, looking far. Closes without a seam.",
+   "zh": "曲子"
+  },
+  {
+   "name": "road",
+   "seconds": 60,
+   "what": "Spring and summer on the road: light, wide, going on without haste, much air. Closes without a seam.",
+   "zh": "曲子"
+  }
+ ],
+ "effects": [
+  {
+   "name": "water",
+   "seconds": 6,
+   "often": "loop",
+   "what": "A shallow river or a calm shore nearby. Closes without a seam.",
+   "zh": "水边"
+  },
+  {
+   "name": "wind",
+   "seconds": 6,
+   "often": "loop",
+   "what": "Wind over an open heath. Closes without a seam.",
+   "zh": "荒原的风"
+  },
+  {
+   "name": "rain",
+   "seconds": 10,
+   "often": "loop",
+   "what": "Steady rain on leaves and a canvas roof. Closes without a seam.",
+   "zh": "雨"
+  },
+  {
+   "name": "engine",
+   "seconds": 4,
+   "often": "loop",
+   "what": "An old truck at night at an easy speed. Closes without a seam.",
+   "zh": "夜里开车"
+  },
+  {
+   "name": "honey",
+   "seconds": 1,
+   "often": "often",
+   "what": "Thick honey runs into a can.",
+   "zh": "割蜜"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A few coins on a wooden table.",
+   "zh": "卖蜜"
+  },
+  {
+   "name": "day",
+   "seconds": 0.7,
+   "often": "all the time",
+   "what": "Five days go by: one soft, open sound that is never tiring.",
+   "zh": "过五天"
+  },
+  {
+   "name": "open",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "Tailgate shut, ready to leave.",
+   "zh": "出发"
+  },
+  {
+   "name": "shut",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "The truck stops on grass, the door opens.",
+   "zh": "到了"
+  },
+  {
+   "name": "phone",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "An old telephone in a farm house, far away.",
+   "zh": "电话"
+  },
+  {
+   "name": "bell",
+   "seconds": 0.7,
+   "often": "sometimes",
+   "what": "The scale has reached its end.",
+   "zh": "箱满了"
+  },
+  {
+   "name": "sad",
+   "seconds": 0.8,
+   "often": "rare",
+   "what": "The bees are hungry: a thin, worried sound.",
+   "zh": "蜂饿了"
+  },
+  {
+   "name": "page",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A page of a paper book.",
+   "count": 2,
+   "zh": "翻本子"
+  },
+  {
+   "name": "won",
+   "seconds": 1.5,
+   "often": "rare",
+   "what": "The loan is paid, an order is filled.",
+   "zh": "还清了"
+  },
+  {
+   "name": "snow",
+   "seconds": 1.5,
+   "often": "rare",
+   "what": "The first snow; the hives go quiet but are still there.",
+   "zh": "下雪"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.6,
+   "often": "rare",
+   "what": "Something new is tied onto the truck.",
+   "zh": "添东西"
+  },
+  {
+   "name": "put",
+   "seconds": 0.2,
+   "often": "sometimes",
+   "what": "A hive set down on another.",
+   "zh": "合到一起"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A light touch on cloth.",
+   "zh": "点"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "rare",
+   "what": "A dull small no.",
+   "zh": "不行"
+  }
+ ]
+}

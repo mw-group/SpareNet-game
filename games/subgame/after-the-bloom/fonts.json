@@ -1,0 +1,35 @@
+{
+ "sign": {
+  "from": "ofl/cormorant/Cormorant[wght].ttf",
+  "to": "sign.ttf",
+  "extra": "×+−/·・★—，。、？?！",
+  "weight": 700
+ },
+ "sign-ja": {
+  "from": "ofl/shipporimincho/ShipporiMincho-Bold.ttf",
+  "to": "sign-ja.ttf",
+  "extra": "×+−/·・★—，。、？?！"
+ },
+ "sign-zh": {
+  "from": "ofl/notoserifsc/NotoSerifSC[wght].ttf",
+  "to": "sign-zh.ttf",
+  "extra": "×+−/·・★—，。、？?！",
+  "weight": 600
+ },
+ "body": {
+  "from": "notosanssc",
+  "to": "body.ttf",
+  "extra": "×+−/·・★—，。、？?！",
+  "weight": 650
+ },
+ "body-ja": {
+  "from": "ofl/zenmarugothic/ZenMaruGothic-Bold.ttf",
+  "to": "body-ja.ttf",
+  "extra": "×+−/·・★—，。、？?！"
+ },
+ "body-en": {
+  "from": "ofl/alegreyasans/AlegreyaSans-Bold.ttf",
+  "to": "body-en.ttf",
+  "extra": "×+−/·・★—，。、？?！"
+ }
+}
