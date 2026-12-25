@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Six-Sided Town",
+    "ja": "六面タウン",
+    "zh": "六面小镇"
+  },
+  "blurb": {
+    "en": "Over the edge, down is a new way.",
+    "ja": "ふちをこえると、上と下がかわる。立方体の町で、荷物を押してとどけます。",
+    "zh": "走过边缘，上下就变了。在长满六个面的小镇上，把包裹推到门口。"
+  },
+  "about": {
+    "en": "You deliver parcels in a town that is built round all six sides of a cube. Walk over the edge of a street, and the whole town swings round: what was a wall is now the ground, and the parcel you were pushing is waiting behind the roof.\n\nYou can push a parcel but never pull it, so every step wants a thought. Because the street goes on round every edge, the shortest way often leads over a side you have not looked at yet. A balloon floats over every doormat, one button lets you look round the whole cube, and another takes back as many steps as you like.\n\nThere are 24 towns. They begin with a single parcel; later come colours and shapes that must match, water, crates that turn into bridges, ice, and fences that only stay open while somebody holds down their button. Finished towns open new ones, and a few are always open ahead, so that a hard one never stops you. The fewer steps, the more stars. For one player.",
+    "ja": "立方体の六つの面にひろがる町で、荷物をとどける仕事です。通りのふちをこえると、町ぜんたいがくるりと回ります。さっきまで壁だったところが地面になり、押していた荷物は屋根のむこうで待っています。\n\n荷物は押せますが、引けません。だから、一歩ごとに少し考えます。道はどのふちでも向こうの面へつづいているので、いちばんの近道は、まだ見ていない面を通っているかもしれません。マットの上には風船がうかび、目のボタンで町をぐるりと見まわせます。まちがえたら、何歩でももどせます。\n\n町は24。はじめは荷物がひとつだけですが、先へ進むと、色と形を合わせる荷物、水、橋になる木箱、氷、ボタンをおしている間だけ開くさくが出てきます。とどけおわると新しい町が開き、いつもいくつか先まで選べるので、むずかしい町で止まってしまうことはありません。歩数が少ないほど星がふえます。ひとり用です。",
+    "zh": "你在一座长满方块六个面的小镇上送包裹。走过街道的边缘，整个小镇就转了过来：刚才的墙变成了地面，刚才推着的包裹，正在屋顶那一边等你。\n\n包裹只能推，不能拉，所以每一步都要先想一想。街道在每条边上都会接到另一面去，最近的路，往往要经过你还没看过的那一面。每个门垫上面都飘着气球，按一下眼睛可以把小镇整个看一圈，走错了，想退回几步都行。\n\n一共 24 个小镇。开头只有一个包裹，后面会有要对上颜色和图形的包裹、水、推下去能当桥的木箱、冰面，还有压住按钮才会打开的栅栏。送完就会打开新的小镇，而且总有几个可以提前去，不会被一个难的卡住。步数越少，星星越多。一个人玩。"
+  }
+}

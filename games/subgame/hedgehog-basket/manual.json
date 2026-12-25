@@ -5,7 +5,8 @@
       "The numbers count the mushrooms on the 8 places around: the round one good mushrooms, the diamond poisonous ones.",
       "Turn a leaf when you are sure that nothing is under it.",
       "Pick when you are sure that a good mushroom is there. Put a sign on a poisonous one.",
-      "A mistake costs a heart. When all good mushrooms are picked, the level is done."
+      "A mistake costs a heart. When all good mushrooms are picked, the level is done.",
+      "Finishing a level opens the next one. There are 40."
     ],
     "controls": [
       {
@@ -36,7 +37,8 @@
       "数字はまわり8マスのきのこの数です。丸は食べられるきのこ、ひし形は毒きのこです。",
       "下に何もないとわかった葉っぱをめくります。",
       "食べられるきのこがあるとわかったら採ります。毒きのこには印を立てます。",
-      "まちがえるとハートが減ります。食べられるきのこを全部採ればクリアです。"
+      "まちがえるとハートが減ります。食べられるきのこを全部採ればクリアです。",
+      "クリアすると次のレベルが開きます。全部で40です。"
     ],
     "controls": [
       {
@@ -67,7 +69,8 @@
       "数字是周围 8 格里的蘑菇数：圆形是好蘑菇，菱形是毒蘑菇。",
       "确定下面什么都没有的叶子，就把它翻开。",
       "确定是好蘑菇就采下来，毒蘑菇上插牌子。",
-      "弄错一次少一颗心。好蘑菇全部采齐就过关。"
+      "弄错一次少一颗心。好蘑菇全部采齐就过关。",
+      "过了一关，下一关就会打开，一共 40 关。"
     ],
     "controls": [
       {

@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Hedgehog's Basket",
+    "ja": "はりねずみのきのこ狩り",
+    "zh": "刺猬采蘑菇"
+  },
+  "blurb": {
+    "en": "Two numbers tell what lies under the leaves.",
+    "ja": "葉っぱの下にあるのは、食べられるきのこか、毒きのこか。二つの数字を読んで当てます。",
+    "zh": "叶子下面是好蘑菇，还是毒蘑菇？看两个数字，想一想就知道。"
+  },
+  "about": {
+    "en": "A small hedgehog stands before a forest floor full of leaves, with an empty basket. Under some leaves there are good mushrooms, under others poisonous ones, and under many nothing at all. You help it to tell which is which.\n\nEvery open place shows two numbers: the round one counts the good mushrooms around it, the diamond the poisonous ones. So one clue always tells two things, and often it is the comparison of two neighbours that gives the answer. You never have to guess; every board can be solved by thinking alone. Later boards keep a number secret here and there, or put stones in the way.\n\nThere are 40 boards, from five by five places upwards. Finishing one opens the next. Three hearts forgive small mistakes, and three stars wait for whoever picks everything without a mistake and without a hint. For one player, good for a few quiet minutes.",
+    "ja": "からっぽのかごを持ったはりねずみが、落ち葉でいっぱいの森に立っています。葉っぱの下には、食べられるきのこ、毒きのこ、そして何もないところ。どれがどれなのか、いっしょに見分けてあげましょう。\n\nめくったところには、数字が二つ出ます。丸はまわりの食べられるきのこの数、ひし形は毒きのこの数です。手がかりひとつで二つのことがわかり、となりの数字とくらべると答えが見えてきます。運だのみはいりません。どの盤も、考えるだけで解けます。先へ進むと、教えてくれない数字や、間をさえぎるものも出てきます。\n\n盤は全部で40。五かける五からはじまり、ひとつクリアすると次が開きます。まちがえても、ハートが三つあります。ミスもヒントもなしで全部採れば、星が三つそろいます。ひとり用。静かな数分間にどうぞ。",
+    "zh": "一只小刺猬提着空篮子，站在铺满落叶的森林里。有的叶子下面是好蘑菇，有的是毒蘑菇，还有很多下面什么都没有。请你帮它分清楚。\n\n翻开的地方会出现两个数字：圆形是周围好蘑菇的数量，菱形是毒蘑菇的数量。一条线索能说明两件事，把相邻的两个数字放在一起想，答案往往就出来了。每一关都能靠想解开，不用碰运气。越往后，有的数字会对你保密，还会有东西挡在中间。\n\n一共 40 关，从五乘五的小地方开始，过了一关就打开下一关。弄错了也不要紧，有三颗心。没有失误、也不用提示，全部采完就能拿满三颗星。一个人玩，适合安安静静的几分钟。"
+  }
+}

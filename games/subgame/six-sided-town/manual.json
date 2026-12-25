@@ -5,7 +5,8 @@
       "Walk one field at a time. Walk against a parcel to push it.",
       "Walk over an edge and the whole town turns with you: every side has its own up and down.",
       "From the sixth town on, colour and shape of parcel and mat must match. Later there are water, crates that become bridges, ice, and fences that open while their button is pressed.",
-      "The town is done when all parcels lie on their mats. The fewer steps, the more stars."
+      "The town is done when all parcels lie on their mats. The fewer steps, the more stars.",
+      "Every finished town opens another one, and a few are always open ahead. There are 24."
     ],
     "controls": [
       {
@@ -44,7 +45,8 @@
       "1マスずつ歩きます。荷物に向かって歩くと押せます。",
       "ふちをこえると町がくるりと回ります。面ごとに上と下が変わります。",
       "6つ目の町からは、荷物とマットの色と形を合わせます。先へ進むと、水、橋になる木箱、氷、ボタンをおしている間だけ開くさくが出てきます。",
-      "荷物が全部マットにのると完成です。歩数が少ないほど星がふえます。"
+      "荷物が全部マットにのると完成です。歩数が少ないほど星がふえます。",
+      "ひとつ終わるごとに新しい町が開き、いつもいくつか先まで選べます。町は全部で24です。"
     ],
     "controls": [
       {
@@ -83,7 +85,8 @@
       "一次走一格，朝着包裹走就能推它。",
       "走过边缘，整个小镇会跟着转过来，每个面的上下都不一样。",
       "从第六个小镇起，包裹和门垫的颜色、图形要对上。后面还有水、能当桥的木箱、冰面，以及压住按钮才会打开的栅栏。",
-      "所有包裹都到门垫上就过关，步数越少星星越多。"
+      "所有包裹都到门垫上就过关，步数越少星星越多。",
+      "每送完一个小镇就打开一个新的，总有几个可以提前去，一共 24 个。"
     ],
     "controls": [
       {
