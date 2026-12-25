@@ -1,0 +1,150 @@
+{
+ "title": "The Crows Remember",
+ "zh": "乌鸦记得你",
+ "game": "Dress scarecrows every morning; birds are frightened, get used to it, and sometimes bring presents.",
+ "player": "Someone who likes dressing up, animals and a small daily riddle.",
+ "mood": "A village field in the morning: wind, a few bells far away, birds that take themselves very seriously. Startled, but never really afraid.",
+ "music": [
+  {
+   "name": "field",
+   "seconds": 90,
+   "what": "Dressing scarecrows on a fresh morning: light, curious, with room for bird calls. Plays every day for a long time, so nothing in it may push.",
+   "zh": "早上的菜地"
+  },
+  {
+   "name": "evening",
+   "seconds": 80,
+   "what": "After the harvest and at the market: baskets full, warm light, somebody tells stories while packing up.",
+   "zh": "傍晚和市集"
+  },
+  {
+   "name": "parade",
+   "seconds": 70,
+   "what": "All scarecrows walk through the snowy village at night: a slow, slightly crooked procession, proud and a little silly.",
+   "zh": "年末游行"
+  }
+ ],
+ "loops": [],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "often",
+   "what": "A finger on thick paper.",
+   "count": 2,
+   "zh": "点"
+  },
+  {
+   "name": "wear",
+   "seconds": 0.35,
+   "often": "very often",
+   "what": "Cloth is pulled over straw: a short rustle.",
+   "count": 4,
+   "zh": "穿上"
+  },
+  {
+   "name": "off",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "Cloth is taken down again, softer.",
+   "count": 3,
+   "zh": "脱下"
+  },
+  {
+   "name": "chirp",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "One small bird, content, close by.",
+   "count": 4,
+   "zh": "小鸟叫一声"
+  },
+  {
+   "name": "caw",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "One crow, not loud, a little offended.",
+   "count": 3,
+   "zh": "乌鸦叫"
+  },
+  {
+   "name": "eat",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "Quick pecking at dry beans, very pleased.",
+   "count": 3,
+   "zh": "啄豆子"
+  },
+  {
+   "name": "sleep",
+   "seconds": 1.2,
+   "often": "sometimes",
+   "what": "A bird breathes in its sleep, nearly a snore.",
+   "count": 2,
+   "zh": "睡着"
+  },
+  {
+   "name": "harvest",
+   "seconds": 0.8,
+   "often": "often",
+   "what": "Vegetables fall into a wicker basket: heavy, solid.",
+   "count": 3,
+   "zh": "收菜"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A few coins on a wooden counter.",
+   "count": 2,
+   "zh": "硬币"
+  },
+  {
+   "name": "page",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A thick page of a notebook is turned.",
+   "count": 2,
+   "zh": "翻本子"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.25,
+   "often": "sometimes",
+   "what": "A short soft no.",
+   "count": 1,
+   "zh": "不行"
+  },
+  {
+   "name": "fly",
+   "seconds": 0.6,
+   "often": "very often",
+   "what": "Wings start in a hurry and get farther away.",
+   "count": 4,
+   "zh": "飞走"
+  },
+  {
+   "name": "gift",
+   "seconds": 0.9,
+   "often": "sometimes",
+   "what": "A small shiny thing is set down on wood, then a quiet surprise.",
+   "count": 1,
+   "zh": "礼物"
+  },
+  {
+   "name": "morning",
+   "seconds": 1.4,
+   "often": "often",
+   "what": "The field wakes: one soft swell with a far-away cow.",
+   "count": 1,
+   "zh": "早上"
+  },
+  {
+   "name": "cheer",
+   "seconds": 1.5,
+   "often": "rarely",
+   "what": "Villagers clap with mittens on, a few laugh.",
+   "count": 1,
+   "zh": "村里人鼓掌"
+  }
+ ]
+}

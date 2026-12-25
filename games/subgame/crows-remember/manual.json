@@ -1,0 +1,176 @@
+{
+  "en": {
+    "goal": "Dress the scarecrows every morning so that thieves fly off and insect eaters stay. Birds get used to whatever they see, so no outfit works for long.",
+    "steps": [
+      "On the fence sit the birds that come today. The icons under each show what frightens it.",
+      "Drag clothes from the drawer onto the scarecrow, or tap them. The bar grows; past the line, the bird leaves.",
+      "Thieves should be past the line, helpers below it. A green card means it is right.",
+      "Begin the day, watch the birds, bring in the harvest. Four baskets are one coin.",
+      "Every seventh evening there is a market."
+    ],
+    "controls": [
+      {
+        "input": "Drag or tap a piece",
+        "does": "Put it on, take it off"
+      },
+      {
+        "input": "Tap a small scarecrow",
+        "does": "Go to that field"
+      },
+      {
+        "input": "Tap a bird",
+        "does": "What is known of it"
+      },
+      {
+        "input": "Hold at noon",
+        "does": "Hurry"
+      },
+      {
+        "input": "Arrow keys, Space",
+        "does": "Choose, put on"
+      },
+      {
+        "input": "Q and E",
+        "does": "Last and next field"
+      },
+      {
+        "input": "Z",
+        "does": "As it was this morning"
+      },
+      {
+        "input": "Enter",
+        "does": "Begin the day"
+      },
+      {
+        "input": "Escape",
+        "does": "Menu"
+      },
+      {
+        "input": "Gamepad",
+        "does": "Stick chooses, A presses, B goes back"
+      }
+    ],
+    "tips": [
+      "The blue strip under an icon shows how new it still is to that bird.",
+      "Keep a noise at home for two visits and it frightens again.",
+      "One thing can only be worn by one scarecrow a day.",
+      "A crow that gets a bean brings a present in the morning."
+    ]
+  },
+  "ja": {
+    "goal": "毎朝かかしを着がえさせて、どろぼう鳥を追いはらい、虫を食べる鳥にはいてもらいます。鳥は見たものにすぐ慣れるので、同じ服は長くききません。",
+    "steps": [
+      "さくの上にいるのが、今日来る鳥です。下のしるしが、こわがるもの。",
+      "引き出しの服をかかしへ運ぶか、ふれます。バーがのびて、しるしをこえると鳥はにげます。",
+      "どろぼうは、しるしの先へ。手伝ってくれる鳥は、しるしの手前に。緑の札なら合っています。",
+      "一日をはじめて、鳥を見て、とり入れ。四かごでコイン一まいです。",
+      "七日ごとに、夕方の市が立ちます。"
+    ],
+    "controls": [
+      {
+        "input": "服を運ぶ、ふれる",
+        "does": "着せる、ぬがせる"
+      },
+      {
+        "input": "小さなかかしにふれる",
+        "does": "その畑へ"
+      },
+      {
+        "input": "鳥にふれる",
+        "does": "わかっていることを見る"
+      },
+      {
+        "input": "昼に長おし",
+        "does": "早送り"
+      },
+      {
+        "input": "矢印キーとスペース",
+        "does": "えらぶ、着せる"
+      },
+      {
+        "input": "Q と E",
+        "does": "前の畑、つぎの畑"
+      },
+      {
+        "input": "Z",
+        "does": "今朝のとおりにもどす"
+      },
+      {
+        "input": "Enter",
+        "does": "一日をはじめる"
+      },
+      {
+        "input": "Escape",
+        "does": "メニュー"
+      },
+      {
+        "input": "ゲームパッド",
+        "does": "スティックでえらび、Aで決定、Bでもどる"
+      }
+    ],
+    "tips": [
+      "しるしの下の青い帯は、その鳥にとってどれだけ新しいか。",
+      "二回ほど休ませると、またこわがります。",
+      "一つの服は、一日に一人のかかしだけ。",
+      "夕方カラスに豆をのこすと、朝におくりものがあります。"
+    ]
+  },
+  "zh": {
+    "goal": "每天早上给稻草人换衣服，吓走偷菜的鸟，留住吃虫的鸟。鸟见过的东西很快就看腻，所以没有一身打扮能一直管用。",
+    "steps": [
+      "篱笆上坐着今天要来的鸟，下面的图标是它怕的东西。",
+      "把抽屉里的衣服拖到稻草人身上，或者点一下。条子会变长，过了线，鸟就飞走。",
+      "偷菜的要过线，帮忙的不要过线。卡片变绿就对了。",
+      "开始这一天，看鸟落下来，傍晚收菜。四筐换一枚硬币。",
+      "每到第七天晚上有市集。"
+    ],
+    "controls": [
+      {
+        "input": "拖或点一件衣服",
+        "does": "穿上、脱下"
+      },
+      {
+        "input": "点小稻草人",
+        "does": "去那块地"
+      },
+      {
+        "input": "点一只鸟",
+        "does": "看知道的事"
+      },
+      {
+        "input": "中午按住",
+        "does": "加快"
+      },
+      {
+        "input": "方向键和空格",
+        "does": "选，穿上"
+      },
+      {
+        "input": "Q 和 E",
+        "does": "上一块、下一块地"
+      },
+      {
+        "input": "Z",
+        "does": "恢复成今早的样子"
+      },
+      {
+        "input": "Enter",
+        "does": "开始这一天"
+      },
+      {
+        "input": "Escape",
+        "does": "菜单"
+      },
+      {
+        "input": "手柄",
+        "does": "摇杆选，A 确定，B 返回"
+      }
+    ],
+    "tips": [
+      "图标下面的蓝条，是这样东西在它眼里还有多新鲜。",
+      "停两回不用，它又会害怕。",
+      "一件衣服一天只能穿在一个稻草人身上。",
+      "傍晚给乌鸦留一点菜，早上会有礼物。"
+    ]
+  }
+}

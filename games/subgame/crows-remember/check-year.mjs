@@ -1,0 +1,20 @@
+// Lives through a year (and a second one) with three kinds of players. node --experimental-strip-types check-year.mjs [years]
+import * as R from './rules.ts';
+const NAMES = ['sparrow', 'crow', 'dove', 'starling', 'magpie', 'goose', 'wagtail', 'swallow', 'owl']; let bad = 0; const runs = Number(process.argv[2] ?? 3);
+console.log('outfits that frighten at first sight:', R.BIRDS.map((b, i) => NAMES[i] + ' ' + Math.round(R.shareOf(b.fear, b.brave) * 100) + '%').join(', '));
+for (let s = 0; s < 4; s++) { const l = R.known(1, (s + 1) * 28); console.log('season', s, l.map((i) => NAMES[i]).join(' ')); }
+// Every pair that can meet must have outfits that suit both.
+{ let lo = 1, hi = 0; const slot = (k) => [-1, ...R.THINGS.map((_q, i) => i).filter((i) => R.THINGS[i].slot === k)]; const all = []; for (const a of slot(0)) for (const c of slot(1)) for (const d of slot(2)) for (const e of slot(3)) all.push(R.sum([a, c, d, e]));
+  for (let s = 0; s < 4; s++) for (const i of R.known(2, s * 28 + 1)) for (const j of R.known(2, s * 28 + 1)) if (i < j) { const n = all.filter((q) => [i, j].every((k) => (R.scare(q, R.BIRDS[k].fear, R.NEW) >= R.BIRDS[k].brave) === R.BIRDS[k].eats > 0)).length / all.length; lo = Math.min(lo, n); hi = Math.max(hi, n); if (!n) { bad++; console.log('no outfit for', NAMES[i], NAMES[j]); } } console.log('outfits that suit a pair:', Math.round(lo * 100) + '% to ' + Math.round(hi * 100) + '%'); }
+function live(kind, seed, years = 1) {
+  const g = R.dice(seed + kind * 99), any = (l) => l[Math.floor(g() * l.length)], w = { seed, year: 1, day: 1, used: R.BIRDS.map(() => R.NEW.slice()), tame: false }; let own = R.FIRST.slice(), purse = 0, last = [[0, 5, 12, -1]]; const st = { right: 0, birds: 0, all: 0, plots: 0, season: [0, 0, 0, 0], full: 0, low: 99 };
+  for (let d = 0; d < 112 * years; d++) {
+    const n = R.plots(w.year, w.day); let wears; if (kind === 0) wears = R.dress(w, own); else if (kind === 1) { const some = own.filter((i) => R.FIRST.includes(i) || g() < 0.5); wears = R.dress(w, some, false); } else { if (g() < 0.5 && last.length === n) wears = last; else { const left = own.slice(); wears = Array.from({ length: n }, () => [0, 1, 2, 3].map((k) => { const l = left.filter((i) => R.THINGS[i].slot === k); if (!l.length || g() < 0.15) return -1; const i = any(l); left.splice(left.indexOf(i), 1); return i; })); } }
+    last = wears; let sum = 0; for (let p = 0; p < n; p++) { const f = R.look(w, p, wears[p]); sum += f.baskets; st.right += f.right.filter(Boolean).length; st.birds += f.birds.length; st.plots++; if (f.all) st.all++; } const c = R.coins(sum); purse += c; st.season[Math.floor((w.day - 1) / 28)] += c; R.evening(w, wears);
+    if (w.day % 7 === 0) { const l = R.THINGS.map((_q, i) => i).filter((i) => !own.includes(i)); while (l.length) { const can = l.filter((i) => R.THINGS[i].price <= purse); if (!can.length) break; const i = any(can); purse -= R.THINGS[i].price; own.push(i); l.splice(l.indexOf(i), 1); if (own.length === R.MANY && !st.full) st.full = w.day; } } w.day++; if (w.day > 112) { w.day = 1; w.year++; }
+  } st.own = own.length; return st;
+}
+['plays well', 'usual', 'new'].forEach((name, k) => { const l = Array.from({ length: runs }, (_v, i) => live(k, 100 + i)), m = (f) => l.reduce((a, s) => a + f(s), 0) / l.length; console.log(name.padEnd(10), 'one bird', Math.round(m((s) => s.right / s.birds) * 100) + '%', 'whole plot', Math.round(m((s) => s.all / s.plots) * 100) + '%', 'coins', [0, 1, 2, 3].map((q) => Math.round(m((s) => s.season[q]))).join(' '), 'clothes', m((s) => s.own).toFixed(0), 'all by day', Math.round(m((s) => s.full))); });
+for (let s = 1; s <= 12; s++) { const f = R.temper(s, 2); f.forEach((q, i) => { const v = R.shareOf(q, R.BIRDS[i].brave); if (v < 0.45 || v > 0.95) { bad++; console.log('second year', NAMES[i], q, v); } }); }
+for (let s = 1; s < 30; s++) for (let d = 1; d <= 112; d++) for (const y of [1, 2]) { const g = R.guests(s, y, d); if (g.some((l) => !l.length || new Set(l).size !== l.length || l.some((i) => i === undefined))) { bad++; console.log('guests', s, y, d, g); } }
+console.log(bad ? 'FAULTS ' + bad : 'all right');
