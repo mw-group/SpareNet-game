@@ -1,0 +1,2 @@
+// Sounds are computed by sound/make.py. What each one is for stands in art-tool/sound/briefs/no-blue-dot.json.
+export const SOUNDS: Record<string, string> = Object.fromEntries(['tap', 'no', 'page', 'mapup', 'mapdown', 'fits', 'thumb', 'punch', 'home', 'find', 'bell', 'goose', 'bird', 'sew', 'medal', 'opened', 'step.grass', 'step.path', 'step.wood', 'step.wood2', 'step.wet', 'wind', 'rain', 'crickets', 'stream', 'engine'].map((n) => [n, `sfx/${n}.wav`]));

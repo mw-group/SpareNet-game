@@ -1,0 +1,140 @@
+{
+ "en": {
+  "goal": "Run to every flag with a map and a compass. The map does not show where you are. You decide that yourself: press your thumb where you think you stand, and the blue arrow starts there.",
+  "steps": [
+   "Raise the map and turn it until it looks like the hill in front of you.",
+   "Find something you know, a corner, a well, a big stone, and press your thumb on it.",
+   "The arrow and the metres count from your thumb print, not from you.",
+   "Go within three metres of a flag. It punches by itself.",
+   "Afterwards the red line shows where you went, the blue one where you thought you were."
+  ],
+  "controls": [
+   {
+    "input": "Left thumb / W A S D / left stick",
+    "does": "run"
+   },
+   {
+    "input": "Right thumb / mouse or arrows / right stick",
+    "does": "look around"
+   },
+   {
+    "input": "Map button / Space / Y",
+    "does": "raise the map or put it away"
+   },
+   {
+    "input": "Hold a finger / click or Enter / A",
+    "does": "press your thumb"
+   },
+   {
+    "input": "Two fingers or round arrows / Q E / LB RB",
+    "does": "turn the map"
+   },
+   {
+    "input": "Pinch or + − / wheel / RT LT",
+    "does": "bigger, smaller"
+   },
+   {
+    "input": "Pause / Esc / X",
+    "does": "the clock stops"
+   }
+  ],
+  "tips": [
+   "Follow a fence or a wall, it cannot be missed.",
+   "If the map and the hill disagree, your thumb is probably wrong. Go back to the last thing you were sure of.",
+   "With thread you stitch your shoes: 3% faster each time.",
+   "You need not win: a hill opens the next one as soon as you finish."
+  ]
+ },
+ "ja": {
+  "goal": "地図とコンパスで、旗をぜんぶまわります。地図に、いまいる場所は出ません。自分で決めます。ここだと思う所に親指をおすと、青い矢印がそこから始まります。",
+  "steps": [
+   "地図を上げて、目の前の景色とおなじ向きになるまでまわします。",
+   "角、井戸、大きな石。見おぼえのある物をさがして、地図の上で親指をおします。",
+   "矢印と距離は、きみからではなく、親指のあとから数えます。",
+   "旗から3 m以内に入ると、しぜんにパンチします。",
+   "おわると、赤い線が走った道、青い線が思っていた道です。"
+  ],
+  "controls": [
+   {
+    "input": "左の親指／WASD／左スティック",
+    "does": "走る"
+   },
+   {
+    "input": "右の親指／ドラッグか矢印／右スティック",
+    "does": "見まわす"
+   },
+   {
+    "input": "地図ボタン／スペース／Y",
+    "does": "地図を上げる、しまう"
+   },
+   {
+    "input": "長おし／クリックかEnter／A",
+    "does": "親指をおす"
+   },
+   {
+    "input": "指二本かまるい矢印／QとE／LBとRB",
+    "does": "地図をまわす"
+   },
+   {
+    "input": "つまむか＋－／ホイール／RTとLT",
+    "does": "大きく、小さく"
+   },
+   {
+    "input": "一時停止／Esc／X",
+    "does": "時計が止まる"
+   }
+  ],
+  "tips": [
+   "垣根や石垣にそって走れば、まよいません。",
+   "地図と山がちがうときは、たいてい親指のほうがまちがい。たしかだった所までもどりましょう。",
+   "糸がたまったら靴を縫いなおします。一回で3%はやくなります。",
+   "おそくても大丈夫。走りきれば、次の山がひらきます。"
+  ]
+ },
+ "zh": {
+  "goal": "拿着地图和指北针，把旗子一面面找齐。地图上不会标出你在哪儿，要你自己定：觉得自己在哪儿，就把拇指按在哪儿，蓝箭头从那里出发。",
+  "steps": [
+   "举起地图，转到和眼前的山一样的方向。",
+   "找一样认得的东西：拐角、水井、大石头，在图上按下拇指。",
+   "箭头和米数都从拇指印算起，不是从你站的地方。",
+   "走到旗子三米以内，自动打孔。",
+   "跑完看两条线：红的是你走过的，蓝的是你以为的。"
+  ],
+  "controls": [
+   {
+    "input": "左拇指／WASD／左摇杆",
+    "does": "跑"
+   },
+   {
+    "input": "右拇指／拖鼠标或方向键／右摇杆",
+    "does": "往四周看"
+   },
+   {
+    "input": "地图按钮／空格／Y",
+    "does": "举图、收图"
+   },
+   {
+    "input": "长按／点击或回车／A",
+    "does": "按拇指"
+   },
+   {
+    "input": "两根手指或圆箭头／Q E／LB RB",
+    "does": "转图"
+   },
+   {
+    "input": "捏合或加减／滚轮／RT LT",
+    "does": "放大缩小"
+   },
+   {
+    "input": "暂停／Esc／X",
+    "does": "钟停住"
+   }
+  ],
+  "tips": [
+   "顺着篱笆或石墙跑，不会错。",
+   "图和山对不上，多半是拇指按错了，退回上一个拿得准的地方。",
+   "攒够线就把鞋重缝一遍，每次快 3%。",
+   "跑慢了也没关系，跑完就开下一座山。"
+  ]
+ }
+}

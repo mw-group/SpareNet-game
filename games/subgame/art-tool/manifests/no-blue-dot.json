@@ -1,0 +1,1099 @@
+{
+ "game": "no-blue-dot",
+ "style": "Hand painted panorama board of a mountain railway station: gouache in clear dabs, no outlines. Light comes from the upper left: lemon yellow light, warm green in the middle, blue violet shade. Cut-outs stand straight in front view at eye height, foot at the lower edge. No text, no figures, no logo. Original design, not resembling any existing character or brand.",
+ "note": "All figures and words are set by the program.",
+ "items": [
+  {
+   "name": "tree.0",
+   "file": "assets/img/tree-0.png",
+   "size": [
+    120,
+    180
+   ],
+   "transparent": true,
+   "prompt": "One tree or bush from in front: a round broad oak, warm green. Only this, nothing behind it."
+  },
+  {
+   "name": "tree.1",
+   "file": "assets/img/tree-1.png",
+   "size": [
+    130,
+    170
+   ],
+   "transparent": true,
+   "prompt": "One tree or bush from in front: a round beech, a little darker. Only this, nothing behind it."
+  },
+  {
+   "name": "tree.2",
+   "file": "assets/img/tree-2.png",
+   "size": [
+    100,
+    190
+   ],
+   "transparent": true,
+   "prompt": "One tree or bush from in front: a slim birch, white trunk with black bands, light yellow green leaves. Only this, nothing behind it."
+  },
+  {
+   "name": "tree.3",
+   "file": "assets/img/tree-3.png",
+   "size": [
+    110,
+    190
+   ],
+   "transparent": true,
+   "prompt": "One tree or bush from in front: a tall dark spruce. Only this, nothing behind it."
+  },
+  {
+   "name": "tree.4",
+   "file": "assets/img/tree-4.png",
+   "size": [
+    86,
+    190
+   ],
+   "transparent": true,
+   "prompt": "One tree or bush from in front: a taller narrow spruce, blue green. Only this, nothing behind it."
+  },
+  {
+   "name": "tree.5",
+   "file": "assets/img/tree-5.png",
+   "size": [
+    90,
+    190
+   ],
+   "transparent": true,
+   "prompt": "One tree or bush from in front: a poplar-like slim leaf tree. Only this, nothing behind it."
+  },
+  {
+   "name": "tree.6",
+   "file": "assets/img/tree-6.png",
+   "size": [
+    90,
+    190
+   ],
+   "transparent": true,
+   "prompt": "One tree or bush from in front: a slim young ash. Only this, nothing behind it."
+  },
+  {
+   "name": "tree.7",
+   "file": "assets/img/tree-7.png",
+   "size": [
+    120,
+    116
+   ],
+   "transparent": true,
+   "prompt": "One tree or bush from in front: a low apple tree with red apples. Only this, nothing behind it."
+  },
+  {
+   "name": "tree.8",
+   "file": "assets/img/tree-8.png",
+   "size": [
+    116,
+    116
+   ],
+   "transparent": true,
+   "prompt": "One tree or bush from in front: a low apple tree with pale blossom. Only this, nothing behind it."
+  },
+  {
+   "name": "tree.9",
+   "file": "assets/img/tree-9.png",
+   "size": [
+    110,
+    70
+   ],
+   "transparent": true,
+   "prompt": "One tree or bush from in front: a round thicket bush. Only this, nothing behind it."
+  },
+  {
+   "name": "tree.10",
+   "file": "assets/img/tree-10.png",
+   "size": [
+    100,
+    84
+   ],
+   "transparent": true,
+   "prompt": "One tree or bush from in front: a hazel bush of many stems. Only this, nothing behind it."
+  },
+  {
+   "name": "tree.11",
+   "file": "assets/img/tree-11.png",
+   "size": [
+    70,
+    110
+   ],
+   "transparent": true,
+   "prompt": "One tree or bush from in front: a tuft of tall reeds with brown heads. Only this, nothing behind it."
+  },
+  {
+   "name": "tree.12",
+   "file": "assets/img/tree-12.png",
+   "size": [
+    80,
+    190
+   ],
+   "transparent": true,
+   "prompt": "One tree or bush from in front: a dead grey tree without leaves. Only this, nothing behind it."
+  },
+  {
+   "name": "tuft.0",
+   "file": "assets/img/tuft-0.png",
+   "size": [
+    60,
+    40
+   ],
+   "transparent": true,
+   "prompt": "A small tuft of green grass. Only this, nothing behind it."
+  },
+  {
+   "name": "tuft.1",
+   "file": "assets/img/tuft-1.png",
+   "size": [
+    60,
+    44
+   ],
+   "transparent": true,
+   "prompt": "A small tuft of fern. Only this, nothing behind it."
+  },
+  {
+   "name": "tuft.2",
+   "file": "assets/img/tuft-2.png",
+   "size": [
+    60,
+    60
+   ],
+   "transparent": true,
+   "prompt": "A taller tuft of pale dry grass. Only this, nothing behind it."
+  },
+  {
+   "name": "fence",
+   "file": "assets/img/fence.png",
+   "size": [
+    150,
+    60
+   ],
+   "transparent": true,
+   "prompt": "One length of a wooden field fence, two rails, seamless left and right. Only this, nothing behind it."
+  },
+  {
+   "name": "wall",
+   "file": "assets/img/wall.png",
+   "size": [
+    170,
+    60
+   ],
+   "transparent": true,
+   "prompt": "One length of a dry stone wall, grey violet stones, seamless left and right. Only this, nothing behind it."
+  },
+  {
+   "name": "flag",
+   "file": "assets/img/flag.png",
+   "size": [
+    46,
+    84
+   ],
+   "transparent": true,
+   "prompt": "An orienteering flag: a square cut corner to corner in white and orange, on a thin grey stick. Only this, nothing behind it."
+  },
+  {
+   "name": "glint",
+   "file": "assets/img/glint.png",
+   "size": [
+    40,
+    40
+   ],
+   "transparent": true,
+   "prompt": "A small four-pointed yellow glint of light. Only this, nothing behind it."
+  },
+  {
+   "name": "sign",
+   "file": "assets/img/sign.png",
+   "size": [
+    70,
+    100
+   ],
+   "transparent": true,
+   "prompt": "A wooden signpost with one empty arrow board. Only this, nothing behind it."
+  },
+  {
+   "name": "gate",
+   "file": "assets/img/gate.png",
+   "size": [
+    130,
+    84
+   ],
+   "transparent": true,
+   "prompt": "An open wooden field gate. Only this, nothing behind it."
+  },
+  {
+   "name": "willow",
+   "file": "assets/img/willow.png",
+   "size": [
+    150,
+    170
+   ],
+   "transparent": true,
+   "prompt": "An old bent willow with long hanging branches. Only this, nothing behind it."
+  },
+  {
+   "name": "lonetree",
+   "file": "assets/img/lonetree.png",
+   "size": [
+    180,
+    180
+   ],
+   "transparent": true,
+   "prompt": "One very broad old oak standing alone. Only this, nothing behind it."
+  },
+  {
+   "name": "appletree",
+   "file": "assets/img/appletree.png",
+   "size": [
+    130,
+    130
+   ],
+   "transparent": true,
+   "prompt": "An old apple tree with red apples. Only this, nothing behind it."
+  },
+  {
+   "name": "peartree",
+   "file": "assets/img/peartree.png",
+   "size": [
+    140,
+    170
+   ],
+   "transparent": true,
+   "prompt": "A tall old pear tree with yellow pears. Only this, nothing behind it."
+  },
+  {
+   "name": "boulder",
+   "file": "assets/img/boulder.png",
+   "size": [
+    130,
+    100
+   ],
+   "transparent": true,
+   "prompt": "A big grey violet boulder. Only this, nothing behind it."
+  },
+  {
+   "name": "lowstone",
+   "file": "assets/img/lowstone.png",
+   "size": [
+    90,
+    44
+   ],
+   "transparent": true,
+   "prompt": "A flat low stone. Only this, nothing behind it."
+  },
+  {
+   "name": "spike",
+   "file": "assets/img/spike.png",
+   "size": [
+    90,
+    170
+   ],
+   "transparent": true,
+   "prompt": "A tall pointed standing stone. Only this, nothing behind it."
+  },
+  {
+   "name": "leanspike",
+   "file": "assets/img/leanspike.png",
+   "size": [
+    120,
+    140
+   ],
+   "transparent": true,
+   "prompt": "A standing stone leaning to the right. Only this, nothing behind it."
+  },
+  {
+   "name": "twin",
+   "file": "assets/img/twin.png",
+   "size": [
+    70,
+    90
+   ],
+   "transparent": true,
+   "prompt": "One of two equal egg-shaped stones. Only this, nothing behind it."
+  },
+  {
+   "name": "flatstone",
+   "file": "assets/img/flatstone.png",
+   "size": [
+    150,
+    50
+   ],
+   "transparent": true,
+   "prompt": "A wide flat stone like a table. Only this, nothing behind it."
+  },
+  {
+   "name": "holestone",
+   "file": "assets/img/holestone.png",
+   "size": [
+    100,
+    130
+   ],
+   "transparent": true,
+   "prompt": "A standing stone with a round hole through it, sky in the hole. Only this, nothing behind it."
+  },
+  {
+   "name": "cairn",
+   "file": "assets/img/cairn.png",
+   "size": [
+    90,
+    90
+   ],
+   "transparent": true,
+   "prompt": "A small heap of stones. Only this, nothing behind it."
+  },
+  {
+   "name": "marker",
+   "file": "assets/img/marker.png",
+   "size": [
+    50,
+    80
+   ],
+   "transparent": true,
+   "prompt": "A small square boundary stone. Only this, nothing behind it."
+  },
+  {
+   "name": "summit",
+   "file": "assets/img/summit.png",
+   "size": [
+    70,
+    110
+   ],
+   "transparent": true,
+   "prompt": "A tall heap of stones with a wooden pole on a mountain top. Only this, nothing behind it."
+  },
+  {
+   "name": "stump",
+   "file": "assets/img/stump.png",
+   "size": [
+    70,
+    50
+   ],
+   "transparent": true,
+   "prompt": "A tree stump. Only this, nothing behind it."
+  },
+  {
+   "name": "fallen",
+   "file": "assets/img/fallen.png",
+   "size": [
+    220,
+    80
+   ],
+   "transparent": true,
+   "prompt": "A big fallen tree with its root plate. Only this, nothing behind it."
+  },
+  {
+   "name": "log",
+   "file": "assets/img/log.png",
+   "size": [
+    200,
+    40
+   ],
+   "transparent": true,
+   "prompt": "A cut log lying across. Only this, nothing behind it."
+  },
+  {
+   "name": "crate",
+   "file": "assets/img/crate.png",
+   "size": [
+    80,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A wooden apple crate. Only this, nothing behind it."
+  },
+  {
+   "name": "hives",
+   "file": "assets/img/hives.png",
+   "size": [
+    130,
+    80
+   ],
+   "transparent": true,
+   "prompt": "Three beehives in white, yellow and blue. Only this, nothing behind it."
+  },
+  {
+   "name": "well",
+   "file": "assets/img/well.png",
+   "size": [
+    90,
+    110
+   ],
+   "transparent": true,
+   "prompt": "A stone well with a small red roof and a bucket. Only this, nothing behind it."
+  },
+  {
+   "name": "bell",
+   "file": "assets/img/bell.png",
+   "size": [
+    90,
+    110
+   ],
+   "transparent": true,
+   "prompt": "A cow bell hanging in a wooden frame. Only this, nothing behind it."
+  },
+  {
+   "name": "cistern",
+   "file": "assets/img/cistern.png",
+   "size": [
+    110,
+    50
+   ],
+   "transparent": true,
+   "prompt": "A low square stone water basin. Only this, nothing behind it."
+  },
+  {
+   "name": "spring",
+   "file": "assets/img/spring.png",
+   "size": [
+    80,
+    60
+   ],
+   "transparent": true,
+   "prompt": "A small spring running out of stones. Only this, nothing behind it."
+  },
+  {
+   "name": "puddle",
+   "file": "assets/img/puddle.png",
+   "size": [
+    10,
+    10
+   ],
+   "transparent": true,
+   "prompt": "Nothing but a tiny light spot of water. Only this, nothing behind it."
+  },
+  {
+   "name": "shed",
+   "file": "assets/img/shed.png",
+   "size": [
+    170,
+    130
+   ],
+   "transparent": true,
+   "prompt": "A brown field shed with a red roof. Only this, nothing behind it."
+  },
+  {
+   "name": "hut",
+   "file": "assets/img/hut.png",
+   "size": [
+    130,
+    110
+   ],
+   "transparent": true,
+   "prompt": "A small hut of planks. Only this, nothing behind it."
+  },
+  {
+   "name": "cabin",
+   "file": "assets/img/cabin.png",
+   "size": [
+    160,
+    140
+   ],
+   "transparent": true,
+   "prompt": "A log cabin with a chimney. Only this, nothing behind it."
+  },
+  {
+   "name": "ruin",
+   "file": "assets/img/ruin.png",
+   "size": [
+    160,
+    100
+   ],
+   "transparent": true,
+   "prompt": "The corner of a ruined stone house. Only this, nothing behind it."
+  },
+  {
+   "name": "pump",
+   "file": "assets/img/pump.png",
+   "size": [
+    130,
+    110
+   ],
+   "transparent": true,
+   "prompt": "A small pump house of stone. Only this, nothing behind it."
+  },
+  {
+   "name": "tower",
+   "file": "assets/img/tower.png",
+   "size": [
+    110,
+    200
+   ],
+   "transparent": true,
+   "prompt": "A tall wooden water tower. Only this, nothing behind it."
+  },
+  {
+   "name": "lookout",
+   "file": "assets/img/lookout.png",
+   "size": [
+    100,
+    140
+   ],
+   "transparent": true,
+   "prompt": "A wooden raised hide on four legs with a ladder. Only this, nothing behind it."
+  },
+  {
+   "name": "pole",
+   "file": "assets/img/pole.png",
+   "size": [
+    60,
+    200
+   ],
+   "transparent": true,
+   "prompt": "A tall flag pole with a small blue pennant. Only this, nothing behind it."
+  },
+  {
+   "name": "railhead",
+   "file": "assets/img/railhead.png",
+   "size": [
+    130,
+    70
+   ],
+   "transparent": true,
+   "prompt": "The buffer stop at the end of an old narrow railway. Only this, nothing behind it."
+  },
+  {
+   "name": "bridge",
+   "file": "assets/img/bridge.png",
+   "size": [
+    170,
+    60
+   ],
+   "transparent": true,
+   "prompt": "A small wooden foot bridge from the side. Only this, nothing behind it."
+  },
+  {
+   "name": "fold",
+   "file": "assets/img/fold.png",
+   "size": [
+    180,
+    80
+   ],
+   "transparent": true,
+   "prompt": "A round sheep fold of dry stone. Only this, nothing behind it."
+  },
+  {
+   "name": "boardwalk",
+   "file": "assets/img/boardwalk.png",
+   "size": [
+    110,
+    80
+   ],
+   "transparent": true,
+   "prompt": "The start of a plank way into reeds. Only this, nothing behind it."
+  },
+  {
+   "name": "mound",
+   "file": "assets/img/mound.png",
+   "size": [
+    150,
+    90
+   ],
+   "transparent": true,
+   "prompt": "A small grass mound. Only this, nothing behind it."
+  },
+  {
+   "name": "boat",
+   "file": "assets/img/boat.png",
+   "size": [
+    170,
+    76
+   ],
+   "transparent": true,
+   "prompt": "An old upturned rowing boat. Only this, nothing behind it."
+  },
+  {
+   "name": "sluice",
+   "file": "assets/img/sluice.png",
+   "size": [
+    130,
+    100
+   ],
+   "transparent": true,
+   "prompt": "A small wooden sluice gate. Only this, nothing behind it."
+  },
+  {
+   "name": "fork",
+   "file": "assets/img/fork.png",
+   "size": [
+    100,
+    120
+   ],
+   "transparent": true,
+   "prompt": "A tree with a trunk forked like a Y. Only this, nothing behind it."
+  },
+  {
+   "name": "geese",
+   "file": "assets/img/geese.png",
+   "size": [
+    200,
+    60
+   ],
+   "transparent": true,
+   "prompt": "Four white geese walking. Only this, nothing behind it."
+  },
+  {
+   "name": "mate.0.0",
+   "file": "assets/img/mate-0-0.png",
+   "size": [
+    90,
+    130
+   ],
+   "transparent": true,
+   "prompt": "An old woman with white hair and a violet running shirt, whole body in full run, seen from the side to the right, left foot in front. Only this, nothing behind it."
+  },
+  {
+   "name": "mate.0.1",
+   "file": "assets/img/mate-0-1.png",
+   "size": [
+    90,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same runner as mate.0.0 one step later, right foot in front. Only this, nothing behind it.",
+   "ref": "mate.0.0",
+   "refUse": "same"
+  },
+  {
+   "name": "mate.1.0",
+   "file": "assets/img/mate-1-0.png",
+   "size": [
+    90,
+    130
+   ],
+   "transparent": true,
+   "prompt": "A runner with a white cap and an orange red shirt, whole body in full run, seen from the side to the right, left foot in front. Only this, nothing behind it."
+  },
+  {
+   "name": "mate.1.1",
+   "file": "assets/img/mate-1-1.png",
+   "size": [
+    90,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same runner as mate.1.0 one step later, right foot in front. Only this, nothing behind it.",
+   "ref": "mate.1.0",
+   "refUse": "same"
+  },
+  {
+   "name": "mate.2.0",
+   "file": "assets/img/mate-2-0.png",
+   "size": [
+    90,
+    130
+   ],
+   "transparent": true,
+   "prompt": "A runner with black plaits and a blue shirt, whole body in full run, seen from the side to the right, left foot in front. Only this, nothing behind it."
+  },
+  {
+   "name": "mate.2.1",
+   "file": "assets/img/mate-2-1.png",
+   "size": [
+    90,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same runner as mate.2.0 one step later, right foot in front. Only this, nothing behind it.",
+   "ref": "mate.2.0",
+   "refUse": "same"
+  },
+  {
+   "name": "mate.3.0",
+   "file": "assets/img/mate-3-0.png",
+   "size": [
+    90,
+    130
+   ],
+   "transparent": true,
+   "prompt": "A runner with a red beard and a green shirt, whole body in full run, seen from the side to the right, left foot in front. Only this, nothing behind it."
+  },
+  {
+   "name": "mate.3.1",
+   "file": "assets/img/mate-3-1.png",
+   "size": [
+    90,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same runner as mate.3.0 one step later, right foot in front. Only this, nothing behind it.",
+   "ref": "mate.3.0",
+   "refUse": "same"
+  },
+  {
+   "name": "mate.4.0",
+   "file": "assets/img/mate-4-0.png",
+   "size": [
+    90,
+    130
+   ],
+   "transparent": true,
+   "prompt": "A runner with a yellow head scarf and a teal shirt, whole body in full run, seen from the side to the right, left foot in front. Only this, nothing behind it."
+  },
+  {
+   "name": "mate.4.1",
+   "file": "assets/img/mate-4-1.png",
+   "size": [
+    90,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same runner as mate.4.0 one step later, right foot in front. Only this, nothing behind it.",
+   "ref": "mate.4.0",
+   "refUse": "same"
+  },
+  {
+   "name": "mate.5.0",
+   "file": "assets/img/mate-5-0.png",
+   "size": [
+    90,
+    130
+   ],
+   "transparent": true,
+   "prompt": "A tall runner with short black hair and a pink shirt, whole body in full run, seen from the side to the right, left foot in front. Only this, nothing behind it."
+  },
+  {
+   "name": "mate.5.1",
+   "file": "assets/img/mate-5-1.png",
+   "size": [
+    90,
+    130
+   ],
+   "transparent": true,
+   "prompt": "The same runner as mate.5.0 one step later, right foot in front. Only this, nothing behind it.",
+   "ref": "mate.5.0",
+   "refUse": "same"
+  },
+  {
+   "name": "face.afan",
+   "file": "assets/img/face-afan.png",
+   "size": [
+    140,
+    160
+   ],
+   "transparent": true,
+   "prompt": "Head and shoulders from in front: a map maker of thirty, wild black hair with an orange pencil in it, round glasses, green jacket, a little embarrassed. Only this, nothing behind it."
+  },
+  {
+   "name": "face.mai",
+   "file": "assets/img/face-mai.png",
+   "size": [
+    140,
+    160
+   ],
+   "transparent": true,
+   "prompt": "Head and shoulders from in front: a girl of nine with two short plaits, a straw coloured hat and a yellow raincoat, very sure of herself. Only this, nothing behind it."
+  },
+  {
+   "name": "face.uncle",
+   "file": "assets/img/face-uncle.png",
+   "size": [
+    140,
+    160
+   ],
+   "transparent": true,
+   "prompt": "Head and shoulders from in front: a broad farmer of sixty with a grey moustache, blue cap and red checked shirt. Only this, nothing behind it."
+  },
+  {
+   "name": "needle",
+   "file": "assets/img/needle.png",
+   "size": [
+    120,
+    120
+   ],
+   "transparent": true,
+   "prompt": "A round wooden compass case with a cream dial and short black strokes, no needle. Only this, nothing behind it."
+  },
+  {
+   "name": "north",
+   "file": "assets/img/north.png",
+   "size": [
+    24,
+    100
+   ],
+   "transparent": true,
+   "prompt": "A thin compass needle standing upright, upper half red, lower half grey blue. Only this, nothing behind it."
+  },
+  {
+   "name": "arrow",
+   "file": "assets/img/arrow.png",
+   "size": [
+    70,
+    130
+   ],
+   "transparent": true,
+   "prompt": "A broad blue arrow pointing up with a cream rim. Only this, nothing behind it."
+  },
+  {
+   "name": "thumb",
+   "file": "assets/img/thumb.png",
+   "size": [
+    60,
+    70
+   ],
+   "transparent": true,
+   "prompt": "A blue thumb print of fine lines on a soft white oval. Only this, nothing behind it."
+  },
+  {
+   "name": "cross",
+   "file": "assets/img/cross.png",
+   "size": [
+    60,
+    60
+   ],
+   "transparent": true,
+   "prompt": "A small blue aiming cross with a white rim, the middle empty. Only this, nothing behind it."
+  },
+  {
+   "name": "ring",
+   "file": "assets/img/ring.png",
+   "size": [
+    110,
+    110
+   ],
+   "transparent": true,
+   "prompt": "A thin blue ring with a white rim, the inside empty. Only this, nothing behind it."
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    80,
+    90
+   ],
+   "transparent": true,
+   "prompt": "A pointing hand, finger up, seen from the front, dark rim. Only this, nothing behind it."
+  },
+  {
+   "name": "stick",
+   "file": "assets/img/stick.png",
+   "size": [
+    150,
+    150
+   ],
+   "transparent": true,
+   "prompt": "A thin white ring with a faint dark inside. Only this, nothing behind it."
+  },
+  {
+   "name": "knob",
+   "file": "assets/img/knob.png",
+   "size": [
+    70,
+    70
+   ],
+   "transparent": true,
+   "prompt": "A plain soft white disc. Only this, nothing behind it."
+  },
+  {
+   "name": "bubble",
+   "file": "assets/img/bubble.png",
+   "size": [
+    34,
+    24
+   ],
+   "transparent": true,
+   "prompt": "A small cream triangle pointing down. Only this, nothing behind it."
+  },
+  {
+   "name": "spot",
+   "file": "assets/img/spot.png",
+   "size": [
+    64,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A cream disc with a violet ring inside. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.map",
+   "file": "assets/img/icon-map.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a folded map with a red line on it. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.pause",
+   "file": "assets/img/icon-pause.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: two upright dark bars. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.left",
+   "file": "assets/img/icon-left.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a dark round arrow turning left. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.right",
+   "file": "assets/img/icon-right.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a dark round arrow turning right. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.plus",
+   "file": "assets/img/icon-plus.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a dark plus. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.minus",
+   "file": "assets/img/icon-minus.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a dark minus. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.shoe",
+   "file": "assets/img/icon-shoe.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: an orange running shoe from the side. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.thread",
+   "file": "assets/img/icon-thread.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a spool of orange thread. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.book",
+   "file": "assets/img/icon-book.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a green notebook. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.lock",
+   "file": "assets/img/icon-lock.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a small grey padlock. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.tick",
+   "file": "assets/img/icon-tick.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a green tick. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.medal",
+   "file": "assets/img/icon-medal.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a gold medal on a blue ribbon. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.flag",
+   "file": "assets/img/icon-flag.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a white and orange flag. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.week",
+   "file": "assets/img/icon-week.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a calendar leaf with a violet ring. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.pen",
+   "file": "assets/img/icon-pen.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: an orange pencil. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.ear",
+   "file": "assets/img/icon-ear.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: an ear with two sound waves. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.find",
+   "file": "assets/img/icon-find.png",
+   "size": [
+    68,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a magnifying glass. Only this, nothing behind it."
+  },
+  {
+   "name": "vista",
+   "file": "assets/img/vista.png",
+   "size": [
+    1700,
+    960
+   ],
+   "transparent": false,
+   "prompt": "Background: an old paper map lying on a desk in lamp light, only brown height lines, pale green woods and blue ponds, soft and calm, no signs."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "Wide cover: a wide lemon green meadow under a blue sky with snow mountains far away, a stone well with a red roof, beside it a white and orange flag. At the left a runner in an orange shirt and white cap in full run. In front at the lower right a tilted paper map with one blue thumb print on it, on its corner a round wooden compass with a blue arrow. Gouache in clear dabs, no outlines. Calm upper third."
+  }
+ ]
+}

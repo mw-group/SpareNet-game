@@ -1,0 +1,219 @@
+{
+ "title": "No Blue Dot",
+ "zh": "地图上没有你",
+ "game": "no-blue-dot",
+ "mood": "Alone outdoors, early and wide. Your own feet are the nearest sound, everything else tells where you are: water, a bell, geese, wind. Calm and awake, never dangerous.",
+ "files": [
+  {
+   "name": "tap",
+   "file": "assets/sfx/tap.wav",
+   "seconds": 0.07,
+   "heard": "any button",
+   "prompt": "A small dry click of a pencil on paper.",
+   "zh": "按钮"
+  },
+  {
+   "name": "no",
+   "file": "assets/sfx/no.wav",
+   "seconds": 0.16,
+   "heard": "not possible",
+   "prompt": "A soft short knock.",
+   "zh": "不行"
+  },
+  {
+   "name": "page",
+   "file": "assets/sfx/page.wav",
+   "seconds": 0.28,
+   "heard": "a page, a card",
+   "prompt": "A sheet of paper turned.",
+   "zh": "翻页"
+  },
+  {
+   "name": "mapup",
+   "file": "assets/sfx/mapup.wav",
+   "seconds": 0.42,
+   "heard": "the map is raised",
+   "prompt": "A stiff paper map is unfolded with one pull.",
+   "zh": "举图"
+  },
+  {
+   "name": "mapdown",
+   "file": "assets/sfx/mapdown.wav",
+   "seconds": 0.32,
+   "heard": "the map is put away",
+   "prompt": "A paper map is folded quickly.",
+   "zh": "收图"
+  },
+  {
+   "name": "fits",
+   "file": "assets/sfx/fits.wav",
+   "seconds": 0.5,
+   "heard": "the map is turned the right way",
+   "prompt": "Two small clear glints, something fits.",
+   "zh": "图转对了"
+  },
+  {
+   "name": "thumb",
+   "file": "assets/sfx/thumb.wav",
+   "seconds": 0.22,
+   "heard": "a thumb on the map",
+   "prompt": "A thumb presses paper on a board, soft and firm.",
+   "zh": "按拇指"
+  },
+  {
+   "name": "punch",
+   "file": "assets/sfx/punch.wav",
+   "seconds": 0.6,
+   "heard": "at a flag",
+   "prompt": "A metal punch bites through card, a clean double click.",
+   "zh": "打孔"
+  },
+  {
+   "name": "home",
+   "file": "assets/sfx/home.wav",
+   "seconds": 2.6,
+   "heard": "the race is over",
+   "prompt": "A cheerful run of small bells and one warm low knock.",
+   "zh": "到终点"
+  },
+  {
+   "name": "find",
+   "file": "assets/sfx/find.wav",
+   "seconds": 1.1,
+   "heard": "a hidden thing is found",
+   "prompt": "Three small rising glints.",
+   "zh": "找到藏着的东西"
+  },
+  {
+   "name": "bell",
+   "file": "assets/sfx/bell.wav",
+   "seconds": 1.7,
+   "heard": "the bell at the finish",
+   "prompt": "A cow bell swinging three times, outdoors.",
+   "zh": "牛铃"
+  },
+  {
+   "name": "goose",
+   "file": "assets/sfx/goose.wav",
+   "seconds": 0.95,
+   "heard": "geese by the pond",
+   "prompt": "Three calls of geese, some way off.",
+   "zh": "鹅叫"
+  },
+  {
+   "name": "bird",
+   "file": "assets/sfx/bird.wav",
+   "seconds": 1.2,
+   "heard": "now and then",
+   "prompt": "Four short chirps of one small bird.",
+   "zh": "鸟"
+  },
+  {
+   "name": "sew",
+   "file": "assets/sfx/sew.wav",
+   "seconds": 0.9,
+   "heard": "the shoes are stitched",
+   "prompt": "Thread pulled through leather five times, a small glint.",
+   "zh": "缝鞋"
+  },
+  {
+   "name": "medal",
+   "file": "assets/sfx/medal.wav",
+   "seconds": 1.6,
+   "heard": "a medal",
+   "prompt": "Four bright small bells rising.",
+   "zh": "奖牌"
+  },
+  {
+   "name": "opened",
+   "file": "assets/sfx/opened.wav",
+   "seconds": 1.9,
+   "heard": "the next hill opens",
+   "prompt": "A map is unfolded, four warm bells.",
+   "zh": "开了新的山"
+  },
+  {
+   "name": "step.grass",
+   "file": "assets/sfx/step.grass.wav",
+   "seconds": 0.17,
+   "heard": "a step in grass",
+   "prompt": "One light running step in long grass.",
+   "zh": "草地脚步"
+  },
+  {
+   "name": "step.path",
+   "file": "assets/sfx/step.path.wav",
+   "seconds": 0.16,
+   "heard": "a step on a path",
+   "prompt": "One running step on fine gravel.",
+   "zh": "路上脚步"
+  },
+  {
+   "name": "step.wood",
+   "file": "assets/sfx/step.wood.wav",
+   "seconds": 0.2,
+   "heard": "a step on planks",
+   "prompt": "One running step on a plank.",
+   "zh": "木板脚步"
+  },
+  {
+   "name": "step.wood2",
+   "file": "assets/sfx/step.wood2.wav",
+   "seconds": 0.24,
+   "heard": "a step in the wood",
+   "prompt": "One step on leaves with a small twig.",
+   "zh": "林子里脚步"
+  },
+  {
+   "name": "step.wet",
+   "file": "assets/sfx/step.wet.wav",
+   "seconds": 0.3,
+   "heard": "a step in wet ground",
+   "prompt": "One step in wet moss, a small splash.",
+   "zh": "湿地脚步"
+  }
+ ],
+ "music": [
+  {
+   "name": "wind",
+   "file": "assets/bgm/wind.mp3",
+   "seconds": 8,
+   "bpm": 60,
+   "prompt": "Not music: soft wind over an open hill, seamless loop.",
+   "zh": "山风，可循环"
+  },
+  {
+   "name": "rain",
+   "file": "assets/bgm/rain.mp3",
+   "seconds": 6,
+   "bpm": 60,
+   "prompt": "Not music: light rain on a hood and grass, seamless loop.",
+   "zh": "小雨，可循环"
+  },
+  {
+   "name": "crickets",
+   "file": "assets/bgm/crickets.mp3",
+   "seconds": 6,
+   "bpm": 60,
+   "prompt": "Not music: crickets on a summer night, a few near ones, seamless loop.",
+   "zh": "夜里虫鸣，可循环"
+  },
+  {
+   "name": "stream",
+   "file": "assets/bgm/stream.mp3",
+   "seconds": 5,
+   "bpm": 60,
+   "prompt": "Not music: a small stream over stones, seamless loop; loudness is set by distance.",
+   "zh": "小溪，可循环"
+  },
+  {
+   "name": "engine",
+   "file": "assets/bgm/engine.mp3",
+   "seconds": 4,
+   "bpm": 60,
+   "prompt": "Not music: a small water pump far away, five calm beats a second, seamless loop.",
+   "zh": "水泵，可循环"
+  }
+ ],
+ "note": "All computed now by sound/make.py."
+}
