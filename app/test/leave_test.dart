@@ -21,4 +21,12 @@ void main() {
     expect(trackSaid('{"mw":"track","data":{"events":"none"}}'), null);
     expect(trackSaid('nothing'), null);
   });
+  test('a game asks for a shake of the phone', () {
+    expect(vibrateSaid('{"mw":"vibrate","data":{"strength":"heavy"}}'), 'heavy');
+    expect(vibrateSaid('{"mw":"vibrate","data":{"strength":"medium"}}'), 'medium');
+    expect(vibrateSaid('{"mw":"vibrate","data":{"strength":"huge"}}'), 'light');
+    expect(vibrateSaid('{"mw":"vibrate"}'), 'light');
+    expect(vibrateSaid('{"mw":"leave","data":{"ok":true}}'), null);
+    expect(vibrateSaid('not json'), null);
+  });
 }

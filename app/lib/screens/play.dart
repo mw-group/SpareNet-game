@@ -81,8 +81,18 @@ class _PlayScreenState extends State<PlayScreen> {
   }
 
   /// What the game tells the app. Its word on whether the player may leave: `{"mw":"leave","data":{"ok":true}}`;
-  /// its statistics of play: `{"mw":"track","data":{...}}`, passed on to the site. Anything else is ignored.
+  /// its statistics of play: `{"mw":"track","data":{...}}`, passed on to the site; a short shake of the phone:
+  /// `{"mw":"vibrate","data":{"strength":"medium"}}`. Anything else is ignored.
   void _onGameMessage(String text) {
+    final shake = vibrateSaid(text);
+    if (shake != null) {
+      switch (shake) {
+        case 'heavy': HapticFeedback.heavyImpact();
+        case 'medium': HapticFeedback.mediumImpact();
+        default: HapticFeedback.lightImpact();
+      }
+      return;
+    }
     final notes = trackSaid(text);
     if (notes != null) { Scope.apiOf(context).track(widget.game.id, notes); return; }
     final ok = leaveSaid(text);
@@ -154,6 +164,19 @@ bool? leaveSaid(String text) {
   try {
     final m = jsonDecode(text);
     if (m is Map && m['mw'] == 'leave' && m['data'] is Map && m['data']['ok'] is bool) return m['data']['ok'] as bool;
+  } catch (_) {/* not ours */}
+  return null;
+}
+
+/// How strong a shake the game asks for ('light', 'medium' or 'heavy'), or null when the message is something else.
+/// Whether the player wants shakes at all is settled inside the game before it asks.
+String? vibrateSaid(String text) {
+  try {
+    final m = jsonDecode(text);
+    if (m is Map && m['mw'] == 'vibrate') {
+      final s = m['data'] is Map ? m['data']['strength'] : null;
+      return s == 'heavy' || s == 'medium' ? s as String : 'light';
+    }
   } catch (_) {/* not ours */}
   return null;
 }
