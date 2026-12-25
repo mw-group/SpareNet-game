@@ -65,8 +65,8 @@ const hooker: Sort = {
     // The long arm swings back once, the hook shows its point, then it flies in a straight line.
     move('cast', 0.95, 1.2, 2.2, 7.6, 0, 15, { shape: 'thrust', wide: 0.4, inner: 1.2, pull: 1.6, parry: true, turn: 130, lock: 0.72, guard: 25, shove: 0, soft: 1.25, taken: 1.3 }),
     move('reap', 0.62, 0.78, 1.7, 2.6, 60, 35, { parry: true, lock: 0.42, soft: 0.85, taken: 1.2 }),
-    move('rake', 0.55, 0.7, 1.0, 2.5, 85, 25, { parry: true, step: 0.9, from: 0.3, to: 0.55 }),
-    move('rake2', 0.42, 0.58, 1.5, 2.5, 85, 25, { parry: true, step: 0.6, from: 0.2, to: 0.42 }),
+    move('rake', 0.55, 0.7, 1.0, 2.5, 85, 20, { parry: true, step: 0.9, from: 0.3, to: 0.55 }),
+    move('rake2', 0.42, 0.58, 1.5, 2.5, 85, 20, { parry: true, step: 0.6, from: 0.2, to: 0.42 }),
   ]),
   answer: { after: 1, do: 'rake' },
   choices: [
