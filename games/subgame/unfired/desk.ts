@@ -70,7 +70,7 @@ export class Desk {
   private lean = 0; private leanX = 0; private leanY = 0;
   /** The press that opened a sheet must not press it at once. */
   private fresh = 0;
-  constructor(readonly ctx: Ctx, readonly theme: Theme, private names = { move: 'move', ok: 'grab', back: 'put', shut: 'pause' }) {}
+  constructor(readonly ctx: Ctx, readonly theme: Theme, private names = { move: 'move', ok: 'right', back: 'roll', shut: 'pause' }) {}
   get top(): Sheet | undefined { return this.stack[this.stack.length - 1]; }
   sheet(layer = 100 + this.stack.length * 20): Sheet { const s = new Sheet(this, layer); this.stack.push(s); this.moved(); return s; }
   /** A sheet that darkens what lies under it. */
