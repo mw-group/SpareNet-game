@@ -3,7 +3,7 @@
 import type { Actor, Ctx, Loop } from '../../../engine/api/core';
 import type { Room } from '../../../engine/api/net';
 import type { Fx } from '../../../engine/api/fx';
-import { choose, toward } from './ai';
+import { choose, STRENGTH, toward } from './ai';
 import { AIR, DUST, SHINE, SPARE, SWIPE, knock, strike } from './effects';
 import { Alley, Bowler } from './alley';
 import { Lobby } from './lobby';
@@ -185,7 +185,7 @@ export class Play {
       if (this.phase !== 'aim') return;
       this.alley.aim(true, this.x, this.slope);
     } else if (this.driven) {
-      const next = (this.next ??= choose(who.animal, who.level, this.match.left, () => this.ctx.random.next()));
+      const next = (this.next ??= choose(who.animal, STRENGTH, this.match.left, () => this.ctx.random.next()));
       // They walk to their place and take a moment before they throw.
       this.x += clamp(next.x - this.x, -dt * 0.5, dt * 0.5);
       if (this.idle > 1.15 && Math.abs(this.x - next.x) < 0.004) this.throw(next);

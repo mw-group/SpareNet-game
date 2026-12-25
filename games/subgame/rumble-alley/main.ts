@@ -27,7 +27,7 @@ let hall: Alley | null = null;
 /** Counts the visits to the lobby, so that one who has left it meanwhile does not end up in it. */
 let visit = 0;
 /** What was chosen last, kept while the page is open. */
-const choice = { people: 2, level: 1, place: -1, animals: [0, 1, 2, 3] };
+const choice = { people: 2, place: -1, animals: [0, 1, 2, 3] };
 
 function menuStep(ctx: Ctx, dt: number): void {
   hall?.update(dt);
@@ -96,7 +96,7 @@ export default defineGame({
       leave() { hall = null; menu = null; },
     },
 
-    /** Who bowls, where, and how good the club is. */
+    /** Who bowls and where. */
     setup: {
       controls: 'none',
       enter(ctx: Ctx, data?: unknown) {
@@ -120,22 +120,16 @@ export default defineGame({
           const label = mode === 'solo' ? w.names[a] : mode === 'club' ? (i ? w.names[a] : w.you) : w.player.replace('n', String(i + 1));
           m.text(x, -78, label, 22, i === 0 && mode === 'club' ? PAL.gold : PAL.paper);
         }
-        let y = -204;
+        const y = -204;
         if (mode !== 'solo') {
-          m.board(0, mode === 'club' ? -243 : -204, 520, mode === 'club' ? 190 : 112);
+          m.board(0, -204, 520, 112);
           m.text(-216, y, w.people, 23, PAL.paper, 'left');
           [2, 3, 4].forEach((n, i) => m.button(-34 + i * 104, y, 98, 62, n === many ? 'main' : 'side', () => { choice.people = n; again(); }, String(n), 28));
-          y -= 78;
-        }
-        if (mode === 'club') {
-          m.text(-216, y, w.strength, 23, PAL.paper, 'left');
-          w.levels.forEach((t, i) => m.button(-34 + i * 104, y, 102, 62, i === choice.level ? 'main' : 'side', () => { choice.level = i; again(); }, t, 20));
-          y -= 78;
         }
         m.first = m.buttons.length;
         m.button(0, -H / 2 + 74, 400, 92, 'main', () => {
           tap(ctx);
-          const seats: Seat[] = Array.from({ length: many }, (_, i) => ({ animal: choice.animals[i], kind: mode === 'club' && i ? 'cpu' : 'me', level: choice.level, name: mode === 'club' && !i ? w.you : mode === 'local' ? `${w.player.replace('n', String(i + 1))} ${w.names[choice.animals[i]]}` : '' }));
+          const seats: Seat[] = Array.from({ length: many }, (_, i) => ({ animal: choice.animals[i], kind: mode === 'club' && i ? 'cpu' : 'me', name: mode === 'club' && !i ? w.you : mode === 'local' ? `${w.player.replace('n', String(i + 1))} ${w.names[choice.animals[i]]}` : '' }));
           const saved = loadSaved(ctx);
           saved.place = choice.place; ctx.save.set('club', saved);
           ctx.goto('play', { mode, seats, place: choice.place } satisfies Setup);

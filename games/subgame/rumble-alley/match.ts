@@ -6,7 +6,6 @@ export interface Seat {
   animal: number;
   /** 'me' plays on this device, 'cpu' is a member of the club, 'far' plays on another device. */
   kind: 'me' | 'cpu' | 'far';
-  level: number;
   name: string;
 }
 export interface Outcome {

@@ -17,7 +17,7 @@ interface Start { place: number; animals: number[] }
 /** The game that the room is in the middle of. */
 export function running(ctx: Ctx, room: Room): Setup {
   const { players, data } = room.round!, w = TEXT[langOf(ctx)], start = data as Start;
-  const seats = players.map((p, i): Seat => ({ animal: start.animals[i], kind: p.id === room.me.id ? 'me' : 'far', level: 1, name: p.id === room.me.id ? w.you : '' }));
+  const seats = players.map((p, i): Seat => ({ animal: start.animals[i], kind: p.id === room.me.id ? 'me' : 'far', name: p.id === room.me.id ? w.you : '' }));
   return { mode: 'online', seats, place: start.place };
 }
 

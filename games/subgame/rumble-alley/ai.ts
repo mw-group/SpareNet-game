@@ -17,6 +17,8 @@ const HANDS = [
   { x: 0.05, speed: 8.3, spin: 0.18, side: 0.055 },
   { x: -0.2, speed: 7, spin: -0.45, side: -0.062 },
 ];
+/** Every computer bowler is this good: there is nothing to choose. The lower ones stay for the checks. */
+export const STRENGTH = 2;
 /** How far off they are, one step for each strength: metres at the pins, speed, curve. */
 const SLIPS = [{ goal: 0.36, speed: 0.7, spin: 0.1 }, { goal: 0.19, speed: 0.4, spin: 0.05 }, { goal: 0.05, speed: 0.2, spin: 0.02 }];
 
