@@ -1,0 +1,219 @@
+{
+ "title": "Two Paces Short",
+ "zh": "少了两步",
+ "game": "two-paces-short",
+ "mood": "Very quiet and polite. What frightens is that something is a little too near. Never loud, never sudden: every frightening sound begins softly. No screams, no breath, no voice.",
+ "files": [
+  {
+   "name": "tap",
+   "file": "assets/sfx/tap.wav",
+   "seconds": 0.07,
+   "heard": "any button",
+   "prompt": "A dry small click of a pencil on card.",
+   "zh": "按钮"
+  },
+  {
+   "name": "no",
+   "file": "assets/sfx/no.wav",
+   "seconds": 0.16,
+   "heard": "not possible",
+   "prompt": "A soft short knock.",
+   "zh": "不行"
+  },
+  {
+   "name": "page",
+   "file": "assets/sfx/page.wav",
+   "seconds": 0.28,
+   "heard": "a page",
+   "prompt": "A stiff sheet of paper turned.",
+   "zh": "翻页"
+  },
+  {
+   "name": "write",
+   "file": "assets/sfx/write.wav",
+   "seconds": 0.5,
+   "heard": "a number is written",
+   "prompt": "Three quick pencil strokes.",
+   "zh": "写数字"
+  },
+  {
+   "name": "buy",
+   "file": "assets/sfx/buy.wav",
+   "seconds": 0.6,
+   "heard": "something is bought",
+   "prompt": "Two coins laid on wood.",
+   "zh": "买东西"
+  },
+  {
+   "name": "step.wood",
+   "file": "assets/sfx/step.wood.wav",
+   "seconds": 0.34,
+   "heard": "one pace",
+   "prompt": "One boot on an old board, a little creak.",
+   "zh": "木地板一步"
+  },
+  {
+   "name": "step.tile",
+   "file": "assets/sfx/step.tile.wav",
+   "seconds": 0.3,
+   "heard": "one pace",
+   "prompt": "One boot on stone, a short empty room behind it.",
+   "zh": "石地一步"
+  },
+  {
+   "name": "wall",
+   "file": "assets/sfx/wall.wav",
+   "seconds": 0.4,
+   "heard": "the hand reaches the wall",
+   "prompt": "A palm laid on plaster.",
+   "zh": "手碰到墙"
+  },
+  {
+   "name": "door",
+   "file": "assets/sfx/door.wav",
+   "seconds": 0.8,
+   "heard": "into another room",
+   "prompt": "An old door handle and a hinge.",
+   "zh": "开门"
+  },
+  {
+   "name": "knock.solid",
+   "file": "assets/sfx/knock.solid.wav",
+   "seconds": 0.24,
+   "heard": "a full wall",
+   "prompt": "Two knuckles on thick plaster, dull, over at once.",
+   "zh": "敲：实的"
+  },
+  {
+   "name": "knock.hollow",
+   "file": "assets/sfx/knock.hollow.wav",
+   "seconds": 0.9,
+   "heard": "an empty wall",
+   "prompt": "Two knuckles on a hollow wall, a low answer that stays.",
+   "zh": "敲：空的"
+  },
+  {
+   "name": "reply",
+   "file": "assets/sfx/reply.wav",
+   "seconds": 1.3,
+   "heard": "after knocking",
+   "prompt": "Quite late: one very soft knock from inside.",
+   "zh": "墙里回敲"
+  },
+  {
+   "name": "nail",
+   "file": "assets/sfx/nail.wav",
+   "seconds": 0.34,
+   "heard": "a board",
+   "prompt": "One hammer blow on a nail in wood.",
+   "zh": "钉一下"
+  },
+  {
+   "name": "bed",
+   "file": "assets/sfx/bed.wav",
+   "seconds": 1.1,
+   "heard": "lying down",
+   "prompt": "A thin mattress on a floor, a blanket.",
+   "zh": "躺下"
+  },
+  {
+   "name": "in.left",
+   "file": "assets/sfx/in.left.wav",
+   "seconds": 3.36,
+   "heard": "night",
+   "prompt": "Something broad moves slowly behind wallpaper, far left; cloth on plaster, no breath, no voice.",
+   "zh": "夜：左边"
+  },
+  {
+   "name": "in.right",
+   "file": "assets/sfx/in.right.wav",
+   "seconds": 3.36,
+   "heard": "night",
+   "prompt": "The same behind the wall at the far right.",
+   "zh": "夜：右边"
+  },
+  {
+   "name": "in.across",
+   "file": "assets/sfx/in.across.wav",
+   "seconds": 3.36,
+   "heard": "night",
+   "prompt": "The same, duller, from across the corridor, in the middle.",
+   "zh": "夜：对面"
+  },
+  {
+   "name": "in.near",
+   "file": "assets/sfx/in.near.wav",
+   "seconds": 2.08,
+   "heard": "night, in this wall",
+   "prompt": "The same very close, then it stops.",
+   "zh": "夜：就在这道墙"
+  },
+  {
+   "name": "creak",
+   "file": "assets/sfx/creak.wav",
+   "seconds": 3.4,
+   "heard": "it cannot pass",
+   "prompt": "Pressure against boards, the wood holds.",
+   "zh": "被板子挡住"
+  },
+  {
+   "name": "sits",
+   "file": "assets/sfx/sits.wav",
+   "seconds": 2.4,
+   "heard": "the candle is safe",
+   "prompt": "It goes away slowly.",
+   "zh": "走开了"
+  },
+  {
+   "name": "snuff",
+   "file": "assets/sfx/snuff.wav",
+   "seconds": 1.2,
+   "heard": "a candle goes out",
+   "prompt": "A candle pinched out between two fingers.",
+   "zh": "捏灭蜡烛"
+  },
+  {
+   "name": "dawn",
+   "file": "assets/sfx/dawn.wav",
+   "seconds": 2.2,
+   "heard": "morning",
+   "prompt": "One far bird, a curtain.",
+   "zh": "天亮"
+  },
+  {
+   "name": "phone",
+   "file": "assets/sfx/phone.wav",
+   "seconds": 1.5,
+   "heard": "the sister calls",
+   "prompt": "An old telephone, two short rings in another room.",
+   "zh": "电话"
+  },
+  {
+   "name": "item",
+   "file": "assets/sfx/item.wav",
+   "seconds": 0.9,
+   "heard": "a thing falls out",
+   "prompt": "A small thing falls on a floor board and rolls.",
+   "zh": "掉出东西"
+  },
+  {
+   "name": "won",
+   "file": "assets/sfx/won.wav",
+   "seconds": 4.6,
+   "heard": "the house is closed",
+   "prompt": "Quiet relief: warm low bell tones, last one open.",
+   "zh": "封住了"
+  }
+ ],
+ "music": [
+  {
+   "name": "house",
+   "file": "assets/bgm/house.mp3",
+   "seconds": 8,
+   "bpm": 60,
+   "prompt": "Not music: the air of an empty old house, a very low even hum, one board far away, seamless loop.",
+   "zh": "空房子的底声，可循环"
+  }
+ ],
+ "note": "All computed now by sound/make.py."
+}

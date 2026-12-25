@@ -1,0 +1,32 @@
+# Sounds of Two Paces Short: one's own steps, walls, a house at night. No tune at all.
+from snd import *
+common()
+def boom(f, s=.3, d=.07, n=.3): return drum(f, s, d, n)
+def stereo(name, l, r, peak):
+    n = min(len(l), len(r)); m = max(np.abs(l[:n]).max(), np.abs(r[:n]).max()) + 1e-9; x = np.stack([l[:n], r[:n]], 1) / m * peak; x[-600:] *= np.linspace(1, 0, 600)[:, None]; x = x[::2]  # nothing above 1 kHz in here
+    with wave.open(f'{OUT}/{name}.wav', 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR // 2); w.writeframes((x * 32767).astype('<i2').tobytes())
+def shift(x, ms): k = int(SR * ms / 1000); return np.concatenate([np.zeros(k), x[:len(x) - k]])
+save('step.wood', lay(.34, [(0, boom(96, .3, .05, .16)), (.006, .5 * knock(260, .12, .022, .5)), (.09, .16 * swish(.12, 500, 2600)), (.13, .1 * sine(410, .16, .02, .05, -.4))]), .66)
+save('step.tile', lay(.3, [(0, .7 * boom(120, .2, .03, .3)), (.002, .7 * knock(1250, .08, .01, 1.2)), (.05, .35 * knock(980, .06, .008, 1))]), .56)
+save('wall', lay(.4, [(0, boom(74, .36, .08, .1)), (.02, .2 * swish(.16, 300, 1800))]), .5)
+save('write', lay(.5, [(i * .11, swish(.09, 2200, 7600, .3) * (.7 + .3 * (i % 2))) for i in range(4)]), .3)
+save('door', lay(.8, [(0, .4 * knock(620, .08, .012, 1)), (.1, .5 * low(swish(.4, 200, 1500), 1200)), (.5, boom(88, .25, .06, .2))]), .4)
+save('knock.solid', lay(.24, [(0, knock(310, .16, .018, .7)), (0, .8 * boom(150, .14, .02, .1))]), .62)
+def hollow(f): return lay(.9, [(0, .8 * knock(290, .16, .02, .6)), (.004, 1.1 * sine(f, .7, .004, .16)), (.01, .6 * sine(f * 1.52, .5, .004, .1)), (.12, .22 * low(knock(290, .16, .03, .6), 900)), (.21, .1 * low(knock(290, .16, .03, .6), 700))])
+save('knock.hollow', hollow(118), .62); save('reply', low(lay(1.3, [(0, hollow(112)), (.52, .8 * hollow(110))]), 1100), .4)
+save('nail', lay(.34, [(0, knock(720, .12, .014, 1.3)), (.002, .7 * ring(1900, .22, .035)), (.004, .8 * boom(130, .25, .04, .2))]), .62)
+save('sits', low(lay(2.4, [(0, .5 * swish(.7, 120, 700)), (.6, boom(58, .6, .16, .1)), (1, .3 * swish(1.2, 100, 500, .2))]), 900), .5)
+save('bed', lay(1.1, [(0, swish(.5, 300, 2200)), (.35, .5 * boom(90, .3, .07, .2)), (.5, .5 * swish(.5, 400, 1800))]), .28)
+def inside(n, gap): return low(lay(n * gap + .8, [(i * gap, boom(66 + (i % 2) * 5, .5, .1, .06) * (.8 + .2 * np.sin(i)) + .25 * lay(.5, [(.05, swish(.2, 200, 900))])) for i in range(n)] + [((n - 1) * gap + .1, .22 * low(sine(180, .5, .1, .2, -.5), 500))]), 1000)
+for nm, g, a, b in (('in.left', 1, 1, .16), ('in.right', 2, .16, 1)): x = inside(4, .64); far, near = (shift(x, .6), x); stereo(nm, a * near if a == 1 else b * 0 + a * far, b * near if b == 1 else b * far, .62)
+x = low(inside(4, .64), 420); stereo('in.across', x + .2 * shift(x, 41), x + .2 * shift(x, 57), .42); save('in.near', low(inside(2, .64), 700), .4)
+save('creak', lay(3.4, [(.2 + i * .13 + r, .5 * sine(150 + 46 * np.sin(i * .8) + i * 3, .16, .02, .05, .5) + .2 * swish(.16, 900, 3000)) for i, r in enumerate(rng.random(20) * .05)] + [(0, .4 * low(N(3.3), 240) * np.hanning(int(SR * 3.3)))]), .34)
+save('snuff', lay(1.2, [(0, swish(.24, 600, 3000)), (.2, .3 * swish(.9, 1500, 6000, .1))]), .24)
+def bird(f, s): T = t(s); return np.sin(2 * np.pi * np.cumsum(f * (1 + .16 * np.sin(2 * np.pi * 13 * T))) / SR) * np.hanning(len(T))
+save('dawn', lay(2.2, [(.1, .5 * bird(2700, .16)), (.36, .5 * bird(3000, .14)), (.6, .4 * bird(2600, .22)), (1.3, .3 * bird(2850, .16)), (0, .3 * low(N(2.1), 500) * np.hanning(int(SR * 2.1)))]), .24)
+save('won', lay(4.6, [(0, .5 * low(N(4.4), 300) * np.hanning(int(SR * 4.4))), (.2, .7 * ring(294, 3, 1)), (.24, .5 * ring(440, 3, .9)), (.5, .35 * ring(587, 3, .8)), (2, .3 * bird(2700, .16)), (2.3, .3 * bird(3000, .16)), (2.9, .24 * bird(2600, .2))]), .42)
+save('item', lay(.9, [(0, boom(110, .2, .03, .3)), (.1, .4 * knock(900, .06, .01, 1)), (.2, .3 * knock(980, .05, .01, 1)), (.27, .5 * ring(880, .5, .16))]), .34); save('buy', lay(.6, [(0, ring(1320, .4, .1)), (.09, .8 * ring(1760, .4, .1)), (.02, .3 * swish(.2, 1500, 5000))]), .3)
+save('phone', lay(1.5, [(i * .045, .8 * ring(1180 if i % 2 else 1400, .2, .08)) for i in range(20)]), .22)
+T = t(8); clock = np.zeros(len(T)) 
+for i in range(8): a = lay(8, [(i, (.5 if i % 2 else .4) * low(knock(900 if i % 2 else 760, .05, .006, 1), 2600))]); clock += a
+h = .5 * loop_noise(8, 90, .7, (1, .4)) + .1 * loop_noise(8, 700, .7, (2, .6)); save('house', h / np.abs(h).max() * .6 + .22 * clock, .2, False)

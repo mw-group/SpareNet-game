@@ -1,0 +1,1069 @@
+{
+ "game": "two-paces-short",
+ "style": "Hand-tinted old photograph: silver grey first, soft and a little blurred, fine grain, then a thin wash of muted colour over a few things. No outlines. Warm dark brown, old silver, a little lantern yellow. Light from the upper left. Objects stand in straight side view, foot at the lower edge. No text, no figures, no logo. Original design, not resembling any existing character or brand.",
+ "note": "All figures and words are set by the program.",
+ "items": [
+  {
+   "name": "side",
+   "file": "assets/img/side.png",
+   "size": [
+    120,
+    760
+   ],
+   "transparent": true,
+   "prompt": "The end wall of a room cut through from the side: dark brown boards behind, a pale plaster edge at the left. Only this, nothing behind it."
+  },
+  {
+   "name": "body",
+   "file": "assets/img/body.png",
+   "size": [
+    230,
+    380
+   ],
+   "transparent": true,
+   "prompt": "A surveyor in a long grey green coat, brown scarf, flat dark cap, seen from the side to the right, without legs; a notebook under one arm, a lit brass lantern held out in front. Only this, nothing behind it."
+  },
+  {
+   "name": "leg",
+   "file": "assets/img/leg.png",
+   "size": [
+    90,
+    250
+   ],
+   "transparent": true,
+   "prompt": "One leg in dark trousers and a black boot, side view to the right, straight, hip at the top edge. Only this, nothing behind it."
+  },
+  {
+   "name": "hand",
+   "file": "assets/img/hand.png",
+   "size": [
+    120,
+    60
+   ],
+   "transparent": true,
+   "prompt": "A forearm in a grey green sleeve with an open hand, reaching to the right. Only this, nothing behind it."
+  },
+  {
+   "name": "hammer",
+   "file": "assets/img/hammer.png",
+   "size": [
+    110,
+    110
+   ],
+   "transparent": true,
+   "prompt": "A small hammer with a wooden handle, head at the upper right. Only this, nothing behind it."
+  },
+  {
+   "name": "sleeper",
+   "file": "assets/img/sleeper.png",
+   "size": [
+    480,
+    150
+   ],
+   "transparent": true,
+   "prompt": "A person asleep on a thin mattress on the floor under a grey blue blanket, side view, head at the left. Only this, nothing behind it."
+  },
+  {
+   "name": "candle",
+   "file": "assets/img/candle.png",
+   "size": [
+    70,
+    90
+   ],
+   "transparent": true,
+   "prompt": "A short white candle in a round brass holder, not lit. Only this, nothing behind it."
+  },
+  {
+   "name": "flame",
+   "file": "assets/img/flame.png",
+   "size": [
+    60,
+    80
+   ],
+   "transparent": true,
+   "prompt": "One calm candle flame with a soft glow. Only this, nothing behind it."
+  },
+  {
+   "name": "puff",
+   "file": "assets/img/puff.png",
+   "size": [
+    60,
+    110
+   ],
+   "transparent": true,
+   "prompt": "A thin rising curl of grey smoke. Only this, nothing behind it."
+  },
+  {
+   "name": "boards",
+   "file": "assets/img/boards.png",
+   "size": [
+    70,
+    420
+   ],
+   "transparent": true,
+   "prompt": "Three rough boards nailed across a wall, one above the other, a little crooked. Only this, nothing behind it."
+  },
+  {
+   "name": "chalk",
+   "file": "assets/img/chalk.png",
+   "size": [
+    30,
+    16
+   ],
+   "transparent": true,
+   "prompt": "A small round chalk dot on a floor, seen from a low angle. Only this, nothing behind it."
+  },
+  {
+   "name": "line",
+   "file": "assets/img/line.png",
+   "size": [
+    16,
+    70
+   ],
+   "transparent": true,
+   "prompt": "A short upright chalk line at the foot of a wall. Only this, nothing behind it."
+  },
+  {
+   "name": "dark",
+   "file": "assets/img/dark.png",
+   "size": [
+    3000,
+    1000
+   ],
+   "transparent": true,
+   "prompt": "Soft darkness: clear in the middle, black brown toward all edges. Only this, nothing behind it."
+  },
+  {
+   "name": "veil",
+   "file": "assets/img/veil.png",
+   "size": [
+    1600,
+    900
+   ],
+   "transparent": true,
+   "prompt": "A dark frame of old photograph shade, clear in the middle. Only this, nothing behind it."
+  },
+  {
+   "name": "shaft",
+   "file": "assets/img/shaft.png",
+   "size": [
+    560,
+    520
+   ],
+   "transparent": true,
+   "prompt": "A slanting shaft of pale daylight from a window, very soft. Only this, nothing behind it."
+  },
+  {
+   "name": "moonlit",
+   "file": "assets/img/moonlit.png",
+   "size": [
+    560,
+    520
+   ],
+   "transparent": true,
+   "prompt": "A slanting shaft of blue moonlight, very soft. Only this, nothing behind it."
+  },
+  {
+   "name": "glow",
+   "file": "assets/img/glow.png",
+   "size": [
+    360,
+    360
+   ],
+   "transparent": true,
+   "prompt": "A round soft yellow light without a hard edge. Only this, nothing behind it."
+  },
+  {
+   "name": "seam",
+   "file": "assets/img/seam.png",
+   "size": [
+    120,
+    420
+   ],
+   "transparent": true,
+   "prompt": "A dark upright gap in wallpaper, slightly open, nothing to be seen inside. Only this, nothing behind it."
+  },
+  {
+   "name": "bulge",
+   "file": "assets/img/bulge.png",
+   "size": [
+    300,
+    500
+   ],
+   "transparent": true,
+   "prompt": "A soft upright swelling under wallpaper, as tall as a person, only shade and light, no face, no hands. Only this, nothing behind it."
+  },
+  {
+   "name": "pin",
+   "file": "assets/img/pin.png",
+   "size": [
+    64,
+    64
+   ],
+   "transparent": true,
+   "prompt": "A round ivory drawing pin from in front. Only this, nothing behind it."
+  },
+  {
+   "name": "me",
+   "file": "assets/img/me.png",
+   "size": [
+    60,
+    60
+   ],
+   "transparent": true,
+   "prompt": "A small red pencil ring. Only this, nothing behind it."
+  },
+  {
+   "name": "door",
+   "file": "assets/img/door.png",
+   "size": [
+    216,
+    540
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: a panelled wooden door with a brass knob. Only this, nothing behind it."
+  },
+  {
+   "name": "window",
+   "file": "assets/img/window.png",
+   "size": [
+    250,
+    340
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: a tall window with four panes, pale daylight behind, linen curtains. Only this, nothing behind it."
+  },
+  {
+   "name": "stove",
+   "file": "assets/img/stove.png",
+   "size": [
+    240,
+    320
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: an iron kitchen stove with two doors and a pan. Only this, nothing behind it."
+  },
+  {
+   "name": "shelf",
+   "file": "assets/img/shelf.png",
+   "size": [
+    270,
+    250
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: a wall shelf with jars and plates. Only this, nothing behind it."
+  },
+  {
+   "name": "table",
+   "file": "assets/img/table.png",
+   "size": [
+    360,
+    250
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: a table with a linen cloth, a plate, a mug and a chair. Only this, nothing behind it."
+  },
+  {
+   "name": "bed",
+   "file": "assets/img/bed.png",
+   "size": [
+    520,
+    280
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: an iron bed with a green grey blanket and white pillow. Only this, nothing behind it."
+  },
+  {
+   "name": "small",
+   "file": "assets/img/small.png",
+   "size": [
+    380,
+    230
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: a small wooden child bed with a faded red blanket. Only this, nothing behind it."
+  },
+  {
+   "name": "wardbed",
+   "file": "assets/img/wardbed.png",
+   "size": [
+    430,
+    420
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: a white iron hospital bed with a drawn curtain on a rail. Only this, nothing behind it."
+  },
+  {
+   "name": "wardrobe",
+   "file": "assets/img/wardrobe.png",
+   "size": [
+    290,
+    500
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: a dark wardrobe with two doors. Only this, nothing behind it."
+  },
+  {
+   "name": "desk",
+   "file": "assets/img/desk.png",
+   "size": [
+    360,
+    330
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: a desk with three drawers, a green lamp, papers and a book. Only this, nothing behind it."
+  },
+  {
+   "name": "books",
+   "file": "assets/img/books.png",
+   "size": [
+    260,
+    500
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: a tall full bookcase. Only this, nothing behind it."
+  },
+  {
+   "name": "clock",
+   "file": "assets/img/clock.png",
+   "size": [
+    120,
+    480
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: a grandfather clock with a pendulum. Only this, nothing behind it."
+  },
+  {
+   "name": "clocks",
+   "file": "assets/img/clocks.png",
+   "size": [
+    290,
+    240
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: five round wall clocks, each showing another time. Only this, nothing behind it."
+  },
+  {
+   "name": "piano",
+   "file": "assets/img/piano.png",
+   "size": [
+    430,
+    360
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: a black upright piano with sheet music. Only this, nothing behind it."
+  },
+  {
+   "name": "cabinet",
+   "file": "assets/img/cabinet.png",
+   "size": [
+    250,
+    460
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: a pale medicine cabinet with glass doors and bottles. Only this, nothing behind it."
+  },
+  {
+   "name": "bench",
+   "file": "assets/img/bench.png",
+   "size": [
+    360,
+    190
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: a wooden waiting bench. Only this, nothing behind it."
+  },
+  {
+   "name": "sacks",
+   "file": "assets/img/sacks.png",
+   "size": [
+    270,
+    210
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: three full flour sacks in a pile. Only this, nothing behind it."
+  },
+  {
+   "name": "crates",
+   "file": "assets/img/crates.png",
+   "size": [
+    270,
+    270
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: three wooden crates in a pile. Only this, nothing behind it."
+  },
+  {
+   "name": "dresser",
+   "file": "assets/img/dresser.png",
+   "size": [
+    290,
+    440
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: a dressing table with an oval mirror and small bottles, nothing in the mirror. Only this, nothing behind it."
+  },
+  {
+   "name": "hooks",
+   "file": "assets/img/hooks.png",
+   "size": [
+    300,
+    330
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: a row of hooks with three coats and a hat. Only this, nothing behind it."
+  },
+  {
+   "name": "tub",
+   "file": "assets/img/tub.png",
+   "size": [
+    300,
+    380
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: a zinc wash tub under a line with three pieces of laundry. Only this, nothing behind it."
+  },
+  {
+   "name": "easel",
+   "file": "assets/img/easel.png",
+   "size": [
+    230,
+    430
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: an easel with a painted landscape and one dark door in it. Only this, nothing behind it."
+  },
+  {
+   "name": "flat",
+   "file": "assets/img/flat.png",
+   "size": [
+    320,
+    500
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: a stage flat with a painted night sky and hills. Only this, nothing behind it."
+  },
+  {
+   "name": "armchair",
+   "file": "assets/img/armchair.png",
+   "size": [
+    250,
+    270
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: a brown armchair. Only this, nothing behind it."
+  },
+  {
+   "name": "frame",
+   "file": "assets/img/frame.png",
+   "size": [
+    150,
+    180
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: a brass picture frame with an old portrait, features not visible. Only this, nothing behind it."
+  },
+  {
+   "name": "chest",
+   "file": "assets/img/chest.png",
+   "size": [
+    290,
+    180
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: a wooden chest with iron bands. Only this, nothing behind it."
+  },
+  {
+   "name": "stairs",
+   "file": "assets/img/stairs.png",
+   "size": [
+    360,
+    520
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: a wooden staircase from the side with a rail. Only this, nothing behind it."
+  },
+  {
+   "name": "enlarger",
+   "file": "assets/img/enlarger.png",
+   "size": [
+    260,
+    400
+   ],
+   "transparent": true,
+   "prompt": "One piece of furniture: a photographic enlarger on a table with a small red lamp. Only this, nothing behind it."
+  },
+  {
+   "name": "paper.0",
+   "file": "assets/img/paper-0.png",
+   "size": [
+    320,
+    640
+   ],
+   "transparent": false,
+   "prompt": "A strip of old wall, ochre damask above, dark wooden panels below a rail, seamless left and right, damp and faded in places."
+  },
+  {
+   "name": "paper.1",
+   "file": "assets/img/paper-1.png",
+   "size": [
+    320,
+    640
+   ],
+   "transparent": false,
+   "prompt": "A strip of old wall, olive grey stripes above, dark wooden panels below a rail, seamless left and right, damp and faded in places."
+  },
+  {
+   "name": "paper.2",
+   "file": "assets/img/paper-2.png",
+   "size": [
+    320,
+    640
+   ],
+   "transparent": false,
+   "prompt": "A strip of old wall, faded pink with small stars above, dark wooden panels below a rail, seamless left and right, damp and faded in places."
+  },
+  {
+   "name": "paper.3",
+   "file": "assets/img/paper-3.png",
+   "size": [
+    320,
+    640
+   ],
+   "transparent": false,
+   "prompt": "A strip of old wall, pale green tiles above, dark wooden panels below a rail, seamless left and right, damp and faded in places."
+  },
+  {
+   "name": "paper.4",
+   "file": "assets/img/paper-4.png",
+   "size": [
+    320,
+    640
+   ],
+   "transparent": false,
+   "prompt": "A strip of old wall, grey violet with big curls above, dark wooden panels below a rail, seamless left and right, damp and faded in places."
+  },
+  {
+   "name": "paper.5",
+   "file": "assets/img/paper-5.png",
+   "size": [
+    320,
+    640
+   ],
+   "transparent": false,
+   "prompt": "A strip of old wall, sand coloured with thin wavy stripes above, dark wooden panels below a rail, seamless left and right, damp and faded in places."
+  },
+  {
+   "name": "floor.0",
+   "file": "assets/img/floor-0.png",
+   "size": [
+    480,
+    210
+   ],
+   "transparent": false,
+   "prompt": "Old wooden floor boards seen from a low angle, seamless left and right."
+  },
+  {
+   "name": "floor.1",
+   "file": "assets/img/floor-1.png",
+   "size": [
+    480,
+    210
+   ],
+   "transparent": false,
+   "prompt": "Worn grey stone tiles seen from a low angle, seamless left and right."
+  },
+  {
+   "name": "icon.lamp",
+   "file": "assets/img/icon-lamp.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a brass lantern. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.ear",
+   "file": "assets/img/icon-ear.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: an ear trumpet of brass. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.board",
+   "file": "assets/img/icon-board.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: two crossed boards. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.tape",
+   "file": "assets/img/icon-tape.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a round tape measure. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.candle",
+   "file": "assets/img/icon-candle.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a lit candle. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.spent",
+   "file": "assets/img/icon-spent.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a burnt-out candle stump. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.sun",
+   "file": "assets/img/icon-sun.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a small pale sun. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.bed",
+   "file": "assets/img/icon-bed.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a bed from the side. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.knock",
+   "file": "assets/img/icon-knock.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a fist. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.pencil",
+   "file": "assets/img/icon-pencil.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a yellow pencil. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.lock",
+   "file": "assets/img/icon-lock.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a padlock. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.tick",
+   "file": "assets/img/icon-tick.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a green tick. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.coin",
+   "file": "assets/img/icon-coin.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a brass coin with a ring on it, no head. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.pause",
+   "file": "assets/img/icon-pause.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: two upright bars. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.walk",
+   "file": "assets/img/icon-walk.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: two footprints. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.minus",
+   "file": "assets/img/icon-minus.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a minus. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.hollow",
+   "file": "assets/img/icon-hollow.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a wall section with an empty gap in it. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.solid",
+   "file": "assets/img/icon-solid.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a solid wall section. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.ask",
+   "file": "assets/img/icon-ask.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a question mark drawn in pencil. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.cross",
+   "file": "assets/img/icon-cross.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a red cross drawn in pencil. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.home",
+   "file": "assets/img/icon-home.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a small house. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.box",
+   "file": "assets/img/icon-box.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a small wooden box. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.week",
+   "file": "assets/img/icon-week.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a calendar leaf. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.plan",
+   "file": "assets/img/icon-plan.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: a floor plan. Only this, nothing behind it."
+  },
+  {
+   "name": "icon.phone",
+   "file": "assets/img/icon-phone.png",
+   "size": [
+    76,
+    72
+   ],
+   "transparent": true,
+   "prompt": "A simple sign: an old telephone receiver. Only this, nothing behind it."
+  },
+  {
+   "name": "item.0",
+   "file": "assets/img/item-0.png",
+   "size": [
+    150,
+    150
+   ],
+   "transparent": true,
+   "prompt": "One found thing: half a stick of chalk. Only this, nothing behind it."
+  },
+  {
+   "name": "item.1",
+   "file": "assets/img/item-1.png",
+   "size": [
+    150,
+    150
+   ],
+   "transparent": true,
+   "prompt": "One found thing: one brown child slipper. Only this, nothing behind it."
+  },
+  {
+   "name": "item.2",
+   "file": "assets/img/item-2.png",
+   "size": [
+    150,
+    150
+   ],
+   "transparent": true,
+   "prompt": "One found thing: a floor plan with one wall crossed out in red. Only this, nothing behind it."
+  },
+  {
+   "name": "item.3",
+   "file": "assets/img/item-3.png",
+   "size": [
+    150,
+    150
+   ],
+   "transparent": true,
+   "prompt": "One found thing: an enamel door plate with a number. Only this, nothing behind it."
+  },
+  {
+   "name": "item.4",
+   "file": "assets/img/item-4.png",
+   "size": [
+    150,
+    150
+   ],
+   "transparent": true,
+   "prompt": "One found thing: an old key. Only this, nothing behind it."
+  },
+  {
+   "name": "item.5",
+   "file": "assets/img/item-5.png",
+   "size": [
+    150,
+    150
+   ],
+   "transparent": true,
+   "prompt": "One found thing: a photograph of an empty room. Only this, nothing behind it."
+  },
+  {
+   "name": "item.6",
+   "file": "assets/img/item-6.png",
+   "size": [
+    150,
+    150
+   ],
+   "transparent": true,
+   "prompt": "One found thing: a small brass service bell. Only this, nothing behind it."
+  },
+  {
+   "name": "item.7",
+   "file": "assets/img/item-7.png",
+   "size": [
+    150,
+    150
+   ],
+   "transparent": true,
+   "prompt": "One found thing: two spoons tied together. Only this, nothing behind it."
+  },
+  {
+   "name": "item.8",
+   "file": "assets/img/item-8.png",
+   "size": [
+    150,
+    150
+   ],
+   "transparent": true,
+   "prompt": "One found thing: a plain white mask. Only this, nothing behind it."
+  },
+  {
+   "name": "item.9",
+   "file": "assets/img/item-9.png",
+   "size": [
+    150,
+    150
+   ],
+   "transparent": true,
+   "prompt": "One found thing: a chart with one flat red line. Only this, nothing behind it."
+  },
+  {
+   "name": "item.10",
+   "file": "assets/img/item-10.png",
+   "size": [
+    150,
+    150
+   ],
+   "transparent": true,
+   "prompt": "One found thing: a long black clock hand. Only this, nothing behind it."
+  },
+  {
+   "name": "item.11",
+   "file": "assets/img/item-11.png",
+   "size": [
+    150,
+    150
+   ],
+   "transparent": true,
+   "prompt": "One found thing: a piece of door frame with pencil marks up both sides. Only this, nothing behind it."
+  },
+  {
+   "name": "face.k",
+   "file": "assets/img/face-k.png",
+   "size": [
+    180,
+    210
+   ],
+   "transparent": true,
+   "prompt": "Head and shoulders from in front: a man of forty with neat black hair in a grey suit, eyes closed in a very polite smile. Only this, nothing behind it."
+  },
+  {
+   "name": "face.s",
+   "file": "assets/img/face-s.png",
+   "size": [
+    180,
+    210
+   ],
+   "transparent": true,
+   "prompt": "Head and shoulders from in front: a woman of thirty-five with shoulder-long brown hair in a dusty rose cardigan, tired and kind. Only this, nothing behind it."
+  },
+  {
+   "name": "house",
+   "file": "assets/img/house.png",
+   "size": [
+    560,
+    380
+   ],
+   "transparent": false,
+   "prompt": "An old wooden house with a dark roof and a chimney between two trees, front view, neglected, all windows dark."
+  },
+  {
+   "name": "fix.0",
+   "file": "assets/img/fix-0.png",
+   "size": [
+    130,
+    110
+   ],
+   "transparent": true,
+   "prompt": "One repaired part to be laid over the picture named house: a small wooden porch with two posts. Only this, nothing behind it.",
+   "ref": "house",
+   "refUse": "part"
+  },
+  {
+   "name": "fix.1",
+   "file": "assets/img/fix-1.png",
+   "size": [
+    130,
+    110
+   ],
+   "transparent": true,
+   "prompt": "One repaired part to be laid over the picture named house: a window with warm light. Only this, nothing behind it.",
+   "ref": "house",
+   "refUse": "part"
+  },
+  {
+   "name": "fix.2",
+   "file": "assets/img/fix-2.png",
+   "size": [
+    130,
+    110
+   ],
+   "transparent": true,
+   "prompt": "One repaired part to be laid over the picture named house: a lit hanging lamp. Only this, nothing behind it.",
+   "ref": "house",
+   "refUse": "part"
+  },
+  {
+   "name": "fix.3",
+   "file": "assets/img/fix-3.png",
+   "size": [
+    130,
+    110
+   ],
+   "transparent": true,
+   "prompt": "One repaired part to be laid over the picture named house: three new wooden steps. Only this, nothing behind it.",
+   "ref": "house",
+   "refUse": "part"
+  },
+  {
+   "name": "fix.4",
+   "file": "assets/img/fix-4.png",
+   "size": [
+    130,
+    110
+   ],
+   "transparent": true,
+   "prompt": "One repaired part to be laid over the picture named house: a chimney smoke curl. Only this, nothing behind it.",
+   "ref": "house",
+   "refUse": "part"
+  },
+  {
+   "name": "fix.5",
+   "file": "assets/img/fix-5.png",
+   "size": [
+    130,
+    110
+   ],
+   "transparent": true,
+   "prompt": "One repaired part to be laid over the picture named house: a red front door. Only this, nothing behind it.",
+   "ref": "house",
+   "refUse": "part"
+  },
+  {
+   "name": "backdrop",
+   "file": "assets/img/backdrop.png",
+   "size": [
+    1700,
+    960
+   ],
+   "transparent": false,
+   "prompt": "Background: a dark brown wooden desk from above, soft light in the middle, no things on it."
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "transparent": false,
+   "prompt": "Wide cover: a dim old room in side view, ochre damask wallpaper, a tall window with grey curtains, a grandfather clock, an armchair at the left. A surveyor in a long grey green coat and flat cap walks to the right with a brass lantern. In the lantern light the wallpaper in front swells softly, as tall as a person. At the right the wall is cut through and one sees the dark inside. Hand-tinted old photograph, no outlines. Calm upper third."
+  }
+ ]
+}

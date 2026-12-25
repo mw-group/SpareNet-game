@@ -1,0 +1,104 @@
+{
+ "en": {
+  "goal": "The plan says how many paces each room has. Walk from wall to wall and count. Where a room is short, somebody is standing in the wall. Close that wall with boards before the candles are gone.",
+  "steps": [
+   "Tap a room and walk it. Count your paces, write the number.",
+   "A short room has the guest in its left or its right wall. The missing paces may be split between both.",
+   "At night it moves toward your bed by the shorter way. If it reaches your room, one candle goes out.",
+   "Nail one board from each side of the wall. Then it cannot come out.",
+   "In the morning you know a little more: where it came from and where it could not have been."
+  ],
+  "controls": [
+   {
+    "input": "Tap a room or a pin / arrows and Enter / stick and A",
+    "does": "choose a room or a wall"
+   },
+   {
+    "input": "Hold the right half / hold D or → / stick to the right",
+    "does": "walk"
+   },
+   {
+    "input": "Number buttons / number keys / stick and A",
+    "does": "write the number"
+   },
+   {
+    "input": "Pause / Esc / X",
+    "does": "the clock stops"
+   }
+  ],
+  "tips": [
+   "Walking, knocking and nailing cost daylight. Thinking costs nothing.",
+   "It walks through walls, but never through a boarded one. One board can already keep it on one side.",
+   "Sleep where you expect it to pass. What you hear at night has a direction.",
+   "Knocking tells the truth, but afterwards it knows you are awake and comes one wall nearer."
+  ]
+ },
+ "ja": {
+  "goal": "図面には、どの部屋が何歩かが書いてあります。壁から壁まで歩いて数えます。たりない部屋があれば、壁の中にだれか立っています。ろうそくが消えきるまえに、その壁に板を打ちましょう。",
+  "steps": [
+   "部屋をえらんで歩きます。歩数を数えて、書きこみます。",
+   "たりない部屋の、左か右の壁の中にいます。たりない歩数が両側に分かれることもあります。",
+   "夜、近いほうの道をとおって寝床へ来ます。部屋まで来られると、ろうそくが一本消えます。",
+   "壁の両側から一枚ずつ板を打つと、もう出られません。",
+   "朝になると、すこし分かります。どちらから来たか、どこにはいなかったか。"
+  ],
+  "controls": [
+   {
+    "input": "部屋やピンをタップ／矢印とEnter／スティックとA",
+    "does": "部屋や壁をえらぶ"
+   },
+   {
+    "input": "画面の右半分をおしつづける／D・→／スティック右",
+    "does": "歩く"
+   },
+   {
+    "input": "数字ボタン／数字キー／スティックとA",
+    "does": "歩数を書く"
+   },
+   {
+    "input": "ポーズ／Esc／X",
+    "does": "時計が止まる"
+   }
+  ],
+  "tips": [
+   "歩く、たたく、打つには日の光がいります。考えるのは、ただです。",
+   "壁の中を歩きますが、板を打った壁はとおれません。一枚だけでも、道をふさげます。",
+   "通りそうな部屋で寝てみましょう。夜の音には向きがあります。",
+   "たたけば、はっきり分かります。でも、起きていることが向こうにも分かって、壁ひとつ近づいてきます。"
+  ]
+ },
+ "zh": {
+  "goal": "图纸上写着每间屋子几步。从墙走到墙，自己数。哪间短了，就有谁站在墙里。趁蜡烛没灭完，用木板把那道墙封上。",
+  "steps": [
+   "点一间屋子去走，数自己的步子，把数字写下来。",
+   "短了的屋子，它在左墙或右墙里。少的步数也可能两边各占一点。",
+   "夜里它挑近的一边朝你的床来。到了你这间，灭一支蜡烛。",
+   "墙的两边各钉一块板，它就出不来了。",
+   "早上会多知道一点：它从哪边来，哪儿它不可能在。"
+  ],
+  "controls": [
+   {
+    "input": "点屋子或图钉／方向键加回车／摇杆加 A",
+    "does": "选屋子、选墙"
+   },
+   {
+    "input": "按住右半边／按住 D 或 →／摇杆往右",
+    "does": "走"
+   },
+   {
+    "input": "数字按钮／数字键／摇杆加 A",
+    "does": "写步数"
+   },
+   {
+    "input": "暂停／Esc／X",
+    "does": "钟停住"
+   }
+  ],
+  "tips": [
+   "走、敲、钉都花天光，想不花。",
+   "它在墙里走，可是钉过板的墙过不去。只钉一块也能挡住一条路。",
+   "睡在你猜它会经过的地方。夜里的声音有方向。",
+   "敲一下就准，可它也知道你醒着，会近一道墙。"
+  ]
+ }
+}

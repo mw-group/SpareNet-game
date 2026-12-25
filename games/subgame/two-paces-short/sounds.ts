@@ -1,0 +1,2 @@
+// Sounds are computed by sound/make.py. What each one is for stands in art-tool/sound/briefs/two-paces-short.json.
+export const SOUNDS: Record<string, string> = Object.fromEntries(['bed', 'buy', 'creak', 'dawn', 'door', 'house', 'in.across', 'in.left', 'in.near', 'in.right', 'item', 'knock.hollow', 'knock.solid', 'nail', 'no', 'page', 'phone', 'reply', 'sits', 'snuff', 'step.tile', 'step.wood', 'tap', 'wall', 'won', 'write'].map((n) => [n, `sfx/${n}.wav`]));
