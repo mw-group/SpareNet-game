@@ -3,7 +3,7 @@ import { registerHooks } from 'node:module';
 import { writeFileSync } from 'node:fs';
 registerHooks({ resolve: (name, from, next) => next(/^\.\.?\/(.*\/)?[\w-]+$/.test(name) ? name + '.ts' : name, from) });
 const { BOXES, putAt } = await import('../boxes.ts');
-const { GREY } = await import('../grey.ts');
+const GREY = (await import('../../content/foes.ts')).default;
 const D = Math.PI / 180, LOOK = { skin: [176, 160, 140], cloth: [104, 98, 104], lead: [66, 74, 88], stone: [140, 140, 136], iron: [186, 120, 70], face: [226, 210, 180] };
 const mul = (a, b) => [0, 1, 2].map((i) => [0, 1, 2].map((j) => a[i][0] * b[0][j] + a[i][1] * b[1][j] + a[i][2] * b[2][j]));
 const app = (a, v) => a.map((q) => q[0] * v[0] + q[1] * v[1] + q[2] * v[2]);

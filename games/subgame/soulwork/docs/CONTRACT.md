@@ -48,6 +48,22 @@
 
 时间由规则定：01 的 `hit`、`miss`、`free` 是准的。07 给每个动作自己的三个时间（`sw-moves.json`），10 播放时分段拉到规则的时间，相差超过四分之一才重做动作。
 
+`body.move` 是动作名，`body.t` 是这个动作走到第几秒，`body.stance` 决定归哪一类。镜头和模型只看这三个（外加 `stop`：大于 0 时停住不动，`pace`：自己的钟有多快）。
+
+| stance | move | 说明 |
+|---|---|---|
+| `idle` | 空 | 站、走、跑、举盾走（看 `vx` `vz` `running` `guard`） |
+| `act` | `light1` `light2` `light3` `heavy` `run-hit` `roll-hit` `fall-hit` `poke`（只有秤杆，盾后面戳） | 时间在 `content/blows.ts`，每件武器一套；秤杆、砣锤没有 `light3`。砣锤的 `heavy` 可以按住蓄力，蓄着的时候 `t` 停在 0.5 |
+| `act` | `roll` `backstep` `drink` `guard-hit` | `roll` 的总长随负担变（0.55 / 0.62 / 0.78 / 0.6） |
+| `act` | `kill` `backstab` | 处决、背刺；对方同时是 `hurt` 里的 `killed`、`stabbed` |
+| `act` | 敌人自己的招式名 | |
+| `hurt` | `hurt` `hurt-big` `guard-broken` `bounce`（刀被弹回） `clang`（砍到墙） `caught`（被抓住） `hard-landing` | |
+| `open` | `open` | 架势空了，可以处决，2.2 秒 |
+| `down` | `down` 然后 `rise` | |
+| `dead` | 空 | |
+
+弹开没有单独的动作：右键一按盾就起来，头 0.17 秒碰上就是弹开（消息 `parried`），画面在那一刻接 `parry`。被轻轻砍到而没有打断的，也只有消息 `hit`，画面叠一个小的受击。
+
 ## 按键（10）
 
 | 动作 | 键盘鼠标 | 手柄 |
@@ -152,3 +168,9 @@
 - 05 给 10：`world.ts` 的 `pressing` 现在只要台子上有一堆就算“压住了”，放 1 斤也能开。请改成 `tierAt((这一堆 + 身上全部) ÷ 承重)`，都从 `gear/gear.ts` 取：`(wornWeight(d) + d.weight + 堆) / bears(d)`。
 - 05 给 01、02：`gear/check-play.mjs` 等 `fight/fight.ts` 一好就能跑，用真的规则、真的敌人、真的装备，三件武器、三种负担、四种水平各打一遍。我用到的名字：`heroBody` `foeBody` `heroStep` `foeStep` `land`，还想要一个 `rebuild(body, build)`：捡了重量、换了装备以后，把新的 `Build` 给主角，血和体力不变。
 - 05 给 02、10：旧鞋 `old-shoes` 穿上以后，敌人 `hears` 的距离要乘 `loudness(deeds)`（在 `gear/gear.ts`，平时是 1，穿鞋是 0.5）。10 把它放进 `Field`，02 在 `senses` 里乘。不急，灰盒以后也行。
+- 01 给 10：入口是 `fight/index.ts`。开头叫一次 `prepare(blows.common)`；`hero` = `heroBody(build(deeds))`；`refit` = `refit(h, build(deeds))`，要回满再叫 `refresh(h)`；`foe` = `foeBody(id, sort)`；其余 `heroStep` `foeStep` `land` `fallen` 同名。主角在空中（`way === 'fall'`）那几步，请另外叫 `heroFalls(field, wish)`，不然从高处往下砍不成。`victim(field, hero)` 告诉你现在按轻击会不会是处决或背刺，屏幕上可以给个提示。
+- 01 给 05：`rebuild` 就是 `refit(body, build)`；左手空着时用 `B.shields.blade`；`pole` 的 `blows` 里请补一行 `poke`（盾后面戳，伤害 0.8、削韧 0.8、体力 1.2），不补就没有这一招。
+- 01 给 02：`soft` `aloft` `taken` 已经认了。`carry` 和 `heal` 还没有，等 10 把 `heal` 加进 `Order`。敌人架势空了是 `open`（可处决），被弹开没空是 `hurt`。`pull` 的招被弹开，它自己被拖到主角跟前并且 `open`。
+- 02 给 07、08、09、10：每招怎么看出来、怎么躲、什么时候还手，都在 `docs/FOES.md`；敌人数值已放 `content/foes.ts`。
+- 02 给 05：砣锤打吞砝码的，我的陪打程序熟手只赢两成（直剑九成），请用 `gear/check-play.mjs` 看是程序不会用，还是武器太慢。
+- 02 给 01：`carry` 补上以前，抓投就是把人放在脚边，不急。

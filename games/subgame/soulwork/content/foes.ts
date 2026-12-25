@@ -1,7 +1,7 @@
-// The three foes and the first boss of the first area, as numbers for the grey box. Later this goes to content/.
+// The three foes and the first boss of the first area, as numbers. The platform keeps this file; it is not part of the built game.
 // Every move here has to answer three questions: how is it seen coming, how is it avoided, when may one strike back.
 
-import type { Choice, Link, Move, Phase, Sort } from './types';
+import type { Move, Phase, Sort } from '../foes/types';
 
 const move = (id: string, hit: number, miss: number, free: number, reach: number, arc: number, damage: number, more: Partial<Move> = {}): Move =>
   ({ id, hit, miss, free, reach, arc, damage, push: damage, guard: Math.round(damage * 0.6), parry: false, turn: 240, lock: hit - 0.22, force: damage >= 34 ? 3 : 2, stop: damage >= 34 ? 0.09 : 0.06, shove: damage >= 34 ? 1.4 : 0.7, ...more });
@@ -11,7 +11,7 @@ const phase = (below: number, speed: number, keep: [number, number], wait: [numb
 
 /** 拴脚的. Too light to stay down. Its answer: wait for the stone to fall, strike twice, and leave before it is torn round again. */
 const tethered: Sort = {
-  id: 'tethered', hp: 50, radius: 0.4, poise: 30, tall: 1.8, firm: 1, mass: 3, taken: 0.4, weight: 2, sight: 13, view: 75, hears: 3.5, turn: 300,
+  id: 'tethered', hp: 50, radius: 0.4, poise: 42, tall: 1.8, firm: 1, mass: 3, taken: 0.4, weight: 2, sight: 13, view: 75, hears: 3.5, turn: 300,
   phases: [phase(1, 2.4, [3.0, 4.4], [1.0, 2.0], { lift: 0.5 })],
   moves: table([
     // Rises with the stone hanging below it, hangs still, comes down stone first.
@@ -30,7 +30,7 @@ const tethered: Sort = {
 
 /** 背铅的. Too heavy to stop. Its answer: let it miss. The back is all lead, and it lets itself fall on whoever stands there. */
 const leadback: Sort = {
-  id: 'leadback', hp: 120, radius: 0.6, poise: 60, tall: 1.6, firm: 2, mass: 0.2, wary: true, taken: 0.6, weight: 4, sight: 11, view: 70, hears: 3, turn: 110,
+  id: 'leadback', hp: 120, radius: 0.6, poise: 84, tall: 1.6, firm: 2, mass: 0.2, wary: true, taken: 0.6, weight: 4, sight: 11, view: 70, hears: 3, turn: 110,
   plate: { back: 80, taken: 0.1 },
   phases: [phase(1, 1.5, [0.8, 1.6], [0.8, 1.6])],
   moves: table([
@@ -55,19 +55,19 @@ const leadback: Sort = {
 
 /** 钩秤的. Stands behind the others and brings one to them. Its answer: turn the hook aside, and it is the one who is dragged. */
 const hooker: Sort = {
-  id: 'hookarm', hp: 60, radius: 0.42, poise: 40, tall: 2.0, firm: 1, weight: 3, sight: 15, view: 80, hears: 3, turn: 260, back: true,
+  id: 'hookarm', hp: 60, radius: 0.42, poise: 40, tall: 2.0, firm: 1, taken: 0.8, weight: 3, sight: 15, view: 80, hears: 3, turn: 260, back: true,
   phases: [phase(1, 2.9, [4.6, 6.4], [1.3, 2.4])],
   moves: table([
     // The long arm swings back once, the hook shows its point, then it flies in a straight line.
     move('cast', 0.95, 1.2, 2.2, 7.6, 0, 15, { shape: 'thrust', wide: 0.4, inner: 1.2, pull: 1.6, parry: true, turn: 130, lock: 0.72, guard: 25, shove: 0, soft: 1.25, taken: 1.3 }),
     move('reap', 0.62, 0.78, 1.7, 2.6, 60, 35, { parry: true, lock: 0.42, soft: 0.85, taken: 1.2 }),
-    move('rake', 0.55, 0.7, 1.0, 2.5, 85, 25, { parry: true }),
+    move('rake', 0.55, 0.7, 1.0, 2.5, 85, 25, { parry: true, step: 0.9, from: 0.3, to: 0.55 }),
     move('rake2', 0.42, 0.58, 1.5, 2.5, 85, 25, { parry: true, step: 0.6, from: 0.2, to: 0.42 }),
   ]),
   answer: { after: 1, do: 'rake' },
   choices: [
     { do: 'cast', gap: [2.4, 6.6], weight: 2, cool: 3.4, thirst: 4 },
-    { do: 'rake', gap: [0, 1.7], weight: 2, cool: 1.4 },
+    { do: 'rake', gap: [0, 2.6], weight: 2, cool: 1.4 },
   ],
   links: [
     { after: 'cast', at: 1.25, when: 'hit', do: 'reap', chance: 1 },
@@ -122,5 +122,5 @@ const swallower: Sort = {
   ],
 };
 
-export const GREY: Record<string, Sort> = { tethered, leadback, hookarm: hooker, swallower };
-export type { Choice, Link };
+const foes: Record<string, Sort> = { tethered, leadback, hookarm: hooker, swallower };
+export default foes;

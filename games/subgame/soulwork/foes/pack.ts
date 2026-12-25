@@ -90,6 +90,8 @@ export class Pack {
     m.hp = f.hp;
     if (f.stance === 'dead') { o.lift = 0; return o; }
     while (s.sheds && m.shed < s.sheds.length && share <= s.sheds[m.shed]) { m.shed++; o.drop = (o.drop ?? 0) + 1; }
+    // In the short halt of a blow that landed the fight listens to nobody.
+    if (f.stop > 0) return o;
     if (f.stance !== 'act') m.linked = '';
     if (f.stance === 'act') { this.follow(f, m, s, p.pace, share, hero, o, up); return o; }
     if (f.stance !== 'idle') { m.wait = Math.max(m.wait, 0.25); return o; }
