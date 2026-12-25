@@ -3,7 +3,11 @@
 
 import type { Stage3D, Thing } from '../../../engine/api/stage3d';
 import { TOOLS, inked, type Cut } from './puppet';
+import type { Mood } from './boxfoe';
+import type { Shape } from './models';
 import { DEG, type Body } from './types';
+
+const CALM: Mood = { phase: 0, awake: true, shed: 0 };
 
 /** When the blow of a clip begins and ends to bite, and how long it is. docs/FIGURES.md. */
 export const MARKS: Record<string, [hit: number, miss: number, long: number]> = {
@@ -19,7 +23,7 @@ const ELSE: Record<string, string> = {
   idle: 'ready', walk: 'jog', jog: 'run', strafeL: 'walk', strafeR: 'walk', back: 'walk', guard: 'ready', 'guard-walk': 'walk',
 };
 /** Hands that hold something the file has itself: the item and the name of its mesh. */
-const OWN: Record<string, string> = { sword: 'sword', lid: 'shield' };
+const OWN: Record<string, string> = { sword: 'sword' };
 
 /** How a shield sits on the left hand, as turns in degrees: before a raised arm, along the leg on a hanging one, upright on a bent one. */
 const RAISED = [45, 0, 0], HANGING = [-90, 90, 0], BENT = [0, 0, -45];
@@ -33,15 +37,16 @@ export class Figure {
   private face = 0; private y = 0; private lift = 0; private sink = 0; private nod = 0; private nodTo = 0; private last = ''; private lastT = 0; private calm = 9; private once = ''; private onceT = 0;
   private tool: Record<string, Thing | null> = { right: null, left: null }; private held: Record<string, string> = { right: '-', left: '-' };
 
-  /** `model`: a name in assets.models. `parts`: its meshes that can be shown and hidden. */
-  constructor(stage: Stage3D, sort: string, model: string, tall: number, parts: string[] = []) {
-    this.stage = stage; this.sort = sort; this.size = tall / 1.8; this.parts = new Set(parts);
+  private shape: Shape; private phase = -1;
+
+  constructor(stage: Stage3D, sort: string, shape: Shape, tall: number) {
+    const { model, parts } = shape; this.shape = shape; this.stage = stage; this.sort = sort; this.size = shape.tall ? tall / shape.tall : 1; this.parts = new Set(parts);
     this.root = stage.add(null); this.root.scale(this.size); this.man = stage.add(model, { parent: this.root });
     stage.model('shadow', [{ kind: 'cylinder', radius: 1, height: 0.01, sides: 20, color: '#24211e58', bright: true }], 'clear'); this.shadow = stage.add('shadow');
   }
   set visible(v: boolean) { if (this.root.visible !== v) { this.root.visible = v; this.shadow.visible = v; } }
   get visible(): boolean { return this.root.visible; }
-  wear(b: Body): void { this.body = b; this.face = b.face; this.y = b.y; this.lift = b.lift; this.sink = 0; this.last = ''; this.once = ''; this.nod = 0; }
+  wear(b: Body): void { this.body = b; this.face = b.face; this.y = b.y; this.lift = b.lift; this.sink = 0; this.last = ''; this.once = ''; this.nod = 0; this.phase = -1; }
   nudge(to: number, by: number): void { this.nod = by; this.nodTo = to; }
   /** A clip that is seen through once as long as it does nothing else: coming down from a height. */
   show(clip: string): void { this.once = this.clip(clip); this.onceT = 0; }
@@ -85,6 +90,19 @@ export class Figure {
     const name = side > 130 ? 'back' : side > 50 ? (a > 0 ? 'strafeR' : 'strafeL') : b.guard ? 'guard-walk' : v < 2.8 ? 'walk' : v < 5.6 ? 'jog' : 'run';
     return { name, speed: v / this.size / (PACE[this.clip(name)] ?? PACE[name] ?? 4.4) };
   }
+  /** The same for a foe. What it has no clip for yet it does standing. */
+  private beast(b: Body, m: Mood, v: number): { name: string; at?: number; speed?: number } {
+    const q = this.shape.foe!, list = q.phases; let n = Math.min(m.phase, (list?.length ?? 1) - 1); const a = list?.[n]?.after;
+    if (a && b.stance === 'act' && b.move === a[0] && b.t < a[1]) n--;
+    if (list && n !== this.phase) { this.phase = n; list.forEach((p, i) => this.man.show(p.show, i === n)); }
+    const s = list?.[n], own = (c: string): string => { const has = this.man.clips, w = (s?.prefix ?? '') + c; return has.includes(w) ? w : has.includes(c) ? c : s && has.includes(s.walk) && n ? s.walk : 'idle'; };
+    if (b.stance === 'dead') return { name: own('die'), at: b.t };
+    if (b.stance === 'act') return { name: own(b.move), at: b.t };
+    if (b.stance === 'open') return { name: own('open'), at: b.t };
+    if (b.stance === 'hurt' || b.stance === 'down') return { name: own(b.move === 'stabbed' ? 'killed' : b.move === 'killed' || b.move === 'rise' ? b.move : 'hurt'), at: b.t };
+    if (v <= 0.3) return { name: own('idle'), speed: 1 };
+    const walk = own(s?.walk ?? 'walk'); return { name: walk, speed: v / (q.pace[walk] ?? 1.6) };
+  }
   /** The moment of the clip that belongs to second t of the rules: hit to hit, miss to miss, the rest drawn out if the move is longer. */
   private along(move: string, t: number, cut: Cut | null): number {
     if (move === 'toss') return t < 0.3 ? t / 0.3 * 0.4 : t + 0.1;
@@ -95,7 +113,7 @@ export class Figure {
     return Math.min(m[2], m[1] + (t - cut.miss) * Math.min(1, (m[2] - m[1]) / Math.max(0.01, cut.free - cut.miss)));
   }
 
-  update(dt: number, cut: Cut | null, busy = ''): void {
+  update(dt: number, cut: Cut | null, busy = '', mood: Mood = CALM): void {
     const b = this.body; if (!b) return; const v = Math.hypot(b.vx, b.vz), go = b.stop <= 0, rolls = busy === 'roll' && b.stance === 'act';
     if (b.stance === 'idle' && !b.target) this.calm += dt; else this.calm = 0;
     if (go) {
@@ -103,10 +121,10 @@ export class Figure {
       this.face += way(this.face, face) * (rolls ? 1 : 1 - Math.exp(-22 * dt)); this.lift += (b.lift - this.lift) * (1 - Math.exp(-5 * dt));
       const dy = b.y - this.y; this.y += b.way !== 'ground' || Math.abs(dy) > 0.8 ? dy : dy * (1 - Math.exp(-18 * dt));
     }
-    let w = this.which(b, cut, busy, v);
+    let w = this.shape.foe ? this.beast(b, mood, v) : this.which(b, cut, busy, v);
     if (this.once && (b.stance !== 'idle' || b.way !== 'ground' || v > 1 || (this.onceT += dt) > 0.65)) this.once = '';
     if (this.once) w = { name: this.once, at: this.onceT };
-    const clip = this.clip(w.name), timed = w.at !== undefined, anew = timed && (w.name !== this.last || (w.at as number) < this.lastT - 0.05);
+    const clip = this.shape.foe ? w.name : this.clip(w.name), timed = w.at !== undefined, anew = timed && (w.name !== this.last || (w.at as number) < this.lastT - 0.05);
     this.man.play(clip, { loop: !timed, fade: timed ? (b.stance === 'act' && !rolls ? 0.09 : 0.05) : 0.16, restart: anew, flow: !timed });
     this.man.speed = timed || !go ? 0 : Math.max(0.4, Math.min(1.7, w.speed ?? 1));
     if (this.plate) { const to = BEARING[clip] ?? BENT, k = 1 - Math.exp(-14 * dt); this.bears = this.bears.map((q, i) => q + (to[i] - q) * k); this.bear(); }
@@ -114,7 +132,9 @@ export class Figure {
     if (b.stance === 'dead' && b.sort !== 'hero' && b.t > 2.6) this.sink = Math.min(1, this.sink + dt * 0.5);
     const r = this.root; r.x = b.x; r.z = b.z; r.y = this.y + this.lift - this.sink * 1.2 * this.size; r.ry = this.face;
     this.nod *= Math.exp(-14 * dt); const push = (this.nodTo - this.face) / DEG; r.rx = this.nod * Math.cos(push); r.rz = -this.nod * Math.sin(push);
-    const q = this.shadow, wide = b.r * 1.35; q.x = b.x; q.z = b.z; q.y = this.y + 0.03; q.scale(wide, 1, wide);
+    const mv = cut as (Cut & { aloft?: readonly [number, number] }) | null;
+    // What comes down from above shows its place on the ground, larger and larger.
+    const up = b.stance === 'act' && mv?.aloft && b.t < mv.hit + 0.05 ? Math.max(0, Math.min(1, b.t / mv.hit)) : -1, q = this.shadow, wide = up >= 0 && mv ? b.r + (mv.reach - b.r) * up : b.r * 1.35; q.x = b.x; q.z = b.z; q.y = this.y + 0.03; q.scale(wide, 1, wide);
     const show = this.root.visible && this.sink < 1 && b.way !== 'climb' && b.way !== 'fall'; if (q.visible !== show) q.visible = show;
     if (this.sink >= 1) this.visible = false;
   }

@@ -135,7 +135,7 @@ export class Scene {
   flash(at: Spot, size: number): void { this.one('flash', at.x, at.y, at.z, 0.16, size); }
 
   // ───────── Every frame ─────────
-  private make(sort: string, tall: number): Puppet | BoxFoe | Figure { const f = FIGURES[sort]; return f ? new Figure(this.stage, sort, f.model, tall, f.parts) : BOXES[sort] ? new BoxFoe(this.stage, sort) : new Puppet(this.stage, sort, tall); }
+  private make(sort: string, tall: number): Puppet | BoxFoe | Figure { const f = FIGURES[sort]; return f ? new Figure(this.stage, sort, f, tall) : BOXES[sort] ? new BoxFoe(this.stage, sort) : new Puppet(this.stage, sort, tall); }
   /** What was thrown flies as a small dark lump. */
   private thrown: Thing[] = []; private pools: { it: Thing; x: number; z: number }[] = []; private swaps: { x: number; z: number; near: Thing; far: Thing }[] = [];
   private toss(): void { const l = this.world.parts.flying(); for (let i = 0; i < Math.max(l.length, this.thrown.length); i++) { const it = this.thrown[i] ??= this.stage.add('chip', { scale: 1.3 }), q = l[i]; it.visible = !!q; if (q) { it.x = q.x; it.y = q.y; it.z = q.z; it.rx = q.y * 400; } } }
@@ -171,7 +171,8 @@ export class Scene {
       // Whoever stands in front of the eye itself is left out, and comes back a little further off.
       const near = f !== target || d < f.r + 0.5 ? f.r + (p.visible ? 0.55 : 0.85) : 0; if (d < near && look.eye.y < f.y + f.lift + f.tall + 0.3) { p.visible = false; continue; }
       if (!(f.stance === 'dead' && f.t > 4)) p.visible = true;
-      if (p instanceof BoxFoe) p.update(dt, this.cut(f), { phase: w.parts.phase(f), awake: w.parts.awake(f), pose: w.place(f)?.pose, shed: w.parts.shed(f) }); else p.update(dt, this.cut(f), f.stance === 'act' ? 'swing' : '');
+      const mood = { phase: w.parts.phase(f), awake: w.parts.awake(f), pose: w.place(f)?.pose, shed: w.parts.shed(f) };
+      if (p instanceof BoxFoe) p.update(dt, this.cut(f), mood); else if (p instanceof Figure) p.update(dt, this.cut(f), 'swing', mood); else p.update(dt, this.cut(f), f.stance === 'act' ? 'swing' : '');
     }
     this.swish.update(dt, [w.hero, ...w.foes], this.cut);
     on(this.lock, !!target); if (target) { this.lock.x = target.x; this.lock.y = target.y + this.high(target) + target.tall * 0.62; this.lock.z = target.z; }
