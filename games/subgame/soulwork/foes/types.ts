@@ -57,8 +57,6 @@ export interface Sort extends Kind {
   id: string;
   /** Weight it leaves. */
   weight: number;
-  /** Seconds without a blow until its balance comes back; without it the number for everybody. */
-  calm?: number;
   /** Share of a blow's damage that counts, unless its move says otherwise from `soft` on. */
   taken?: number;
   sight: number;
