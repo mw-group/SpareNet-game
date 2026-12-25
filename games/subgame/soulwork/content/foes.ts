@@ -11,7 +11,7 @@ const phase = (below: number, speed: number, keep: [number, number], wait: [numb
 
 /** 拴脚的. Too light to stay down. Its answer: wait for the stone to fall, strike twice, and leave before it is torn round again. */
 const tethered: Sort = {
-  id: 'tethered', hp: 50, radius: 0.4, poise: 42, tall: 1.8, firm: 1, mass: 3, taken: 0.4, weight: 2, sight: 13, view: 75, hears: 3.5, turn: 300,
+  id: 'tethered', hp: 50, radius: 0.4, poise: 42, tall: 1.8, firm: 1, mass: 3, taken: 0.4, weight: 2, sight: 13, view: 75, hears: 3, turn: 300,
   phases: [phase(1, 2.4, [3.0, 4.4], [1.0, 2.0], { lift: 0.5 })],
   moves: table([
     // Rises with the stone hanging below it, hangs still, comes down stone first.

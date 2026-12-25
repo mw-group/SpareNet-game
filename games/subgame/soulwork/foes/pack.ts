@@ -69,6 +69,9 @@ export class Pack {
   }
 
   private senses(dt: number, hero: HeroBody, alive: Body[], field?: Field): void {
+    // Whoever creeps up slowly gets close enough to strike from behind; walking, running and rolling carry further.
+    // Behind a raised shield one walks slowly too, so a keyboard can do it as well.
+    const noise = hero.busy === 'roll' || hero.busy === 'swing' ? 2 : hero.running ? 1.6 : Math.hypot(hero.vx, hero.vz) > 2.5 ? 1 : 0.4;
     for (const f of alive) {
       const m = this.minds.get(f.id) as Mind, s = this.sorts[f.sort], d = Math.hypot(hero.x - f.x, hero.z - f.z);
       if (m.awake) {
@@ -78,7 +81,7 @@ export class Pack {
       }
       if (hero.stance === 'dead' || Math.abs(hero.y - f.y) > 3) continue;
       const seen = d < s.sight && Math.abs(angle(bearing(f, hero) - f.face)) < s.view;
-      const woken = f.stance === 'hurt' || d < s.hears * (field?.loud ?? 1) * (hero.busy === 'roll' || hero.busy === 'swing' ? 2 : 1);
+      const woken = f.stance === 'hurt' || d < s.hears * (field?.loud ?? 1) * noise;
       if (woken || (seen && (!field || field.ground.ray(eye(f), eye(hero)) >= 1))) { m.awake = true; field?.tell({ t: 'notice', who: f }); continue; }
       // A comrade that fights nearby is heard, a moment later.
       if (alive.some((o) => o !== f && (this.minds.get(o.id) as Mind).awake && !this.sorts[o.sort].boss && Math.hypot(o.x - f.x, o.z - f.z) < 6)) { m.startle += dt; if (m.startle > 0.8) { m.awake = true; field?.tell({ t: 'notice', who: f }); } }

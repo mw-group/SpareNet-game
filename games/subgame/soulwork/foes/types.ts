@@ -60,7 +60,7 @@ export interface Sort extends Kind {
   /** Share of a blow's damage that counts, unless its move says otherwise from `soft` on. */
   taken?: number;
   sight: number;
-  /** Half of what it can see, in degrees, and how near it hears anybody. */
+  /** Half of what it can see, in degrees, and how near it hears one who walks: slowly 0.4 of it, running 1.6, rolling or striking twice. */
   view: number; hears: number;
   /** Degrees a second while it walks. */
   turn: number;
