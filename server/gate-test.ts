@@ -185,3 +185,28 @@ test('too many requests from one address are slowed down; old rows are swept', a
   await sweep(db, new Date(clock.at));
   assert.equal(Number((await db.get(`select count(*) as n from game_runs`))!.n), 0);
 });
+
+test('the hours between keys can be changed by staff without tokens going bad; without the master secret nothing is signed', async () => {
+  const { db, ask, hours, gateDeps } = await world('2026-12-25T03:00:00Z');
+  const k = (t: string) => JSON.parse(Buffer.from(t.split('.')[0], 'base64url').toString()).k;
+  await db.run(`insert into game_settings(key, value, updated_at) values ('gate_rotate_hours', '1', 'x')`);
+  assert.equal(k((await ask('/start', { game: 'meteor' })).body.token), 1);
+  hours(1.1);
+  assert.equal(k((await ask('/start', { game: 'meteor' })).body.token), 2);
+  // Back to once a day: the numbers stored with the keys were counted in hours and are far too large now.
+  await db.run(`update game_settings set value = '24' where key = 'gate_rotate_hours'`);
+  hours(0.1);
+  assert.equal(k((await ask('/start', { game: 'meteor' })).body.token), 2);
+  // Days later every play still gets a token that passes.
+  for (let day = 0; day < 3; day++) {
+    hours(24);
+    const t = (await ask('/start', { game: 'meteor' })).body.token;
+    assert.equal(k(t), 3 + day);
+    assert.equal((await ask('/renew', { token: t })).status, 200);
+  }
+  gateDeps.master = '';
+  hours(24);
+  assert.equal((await ask('/start', { game: 'meteor' })).status, 503);
+  await assert.rejects(rotate(gateDeps));
+  assert.equal(Number((await db.get(`select count(*) as n from game_sign_keys`))!.n), 5);
+});

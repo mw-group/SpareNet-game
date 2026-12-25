@@ -106,6 +106,15 @@ async function unseal(master: string, text: string): Promise<Uint8Array> {
 /** The number of the stretch of time `at` lies in: stretches of `hours`, the first beginning at 0:00 Japan time. */
 function slotOf(at: number, hours: number): number { return Math.floor((at + JAPAN_MS) / (hours * 3_600_000)); }
 
+/**
+ * Whether the key that signs must be replaced: there is none, it is past its time, it was made in an earlier
+ * stretch, or staff asked for a new one after it was made. The stretch is worked out from when the key was made
+ * and the hours that are set now, not from the number stored with it: staff may have changed the hours since.
+ */
+function due(row: KeyRow | undefined, nowMs: number, hours: number, asked: string): boolean {
+  return !row || Date.parse(row.until) < nowMs || slotOf(Date.parse(row.made_at), hours) < slotOf(nowMs, hours) || (!!asked && asked > row.made_at);
+}
+
 // Keys read from the database are kept for a minute: a token is checked without a query most of the time.
 let kept: { at: number; db: Db; rows: KeyRow[] } | null = null;
 const signers = new Map<string, CryptoKey>(), checkers = new Map<string, CryptoKey>();
@@ -126,9 +135,10 @@ async function keyRows(db: Db, nowMs: number, fresh = false): Promise<KeyRow[]> 
 export async function rotate(deps: GateDeps): Promise<{ made: boolean; n: number }> {
   const { db } = deps, now = deps.now?.() ?? new Date(), nowMs = now.getTime();
   const s = await settings(db), hours = Number(s.gate_rotate_hours), overlap = Number(s.gate_overlap_hours);
-  const rows = await keyRows(db, nowMs, true), newest = rows.find((r) => !r.voided_at);
+  if (!deps.master) throw new Refuse(503, 'no_master');
+  const rows = await keyRows(db, nowMs, true), newest = rows.find((r) => !r.voided_at && r.secret_enc);
   const slot = slotOf(nowMs, hours);
-  if (newest && newest.slot >= slot && !(s.gate_rotate_asked && s.gate_rotate_asked > newest.made_at)) return { made: false, n: newest.n };
+  if (newest && !due(newest, nowMs, hours, s.gate_rotate_asked)) return { made: false, n: newest.n };
   const pair = (await crypto.subtle.generateKey(ED, true, ['sign', 'verify'])) as CryptoKeyPair;
   const pub = b64(new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey) as ArrayBuffer));
   const secret = await seal(deps.master, new Uint8Array(await crypto.subtle.exportKey('pkcs8', pair.privateKey) as ArrayBuffer));
@@ -143,11 +153,11 @@ export async function rotate(deps: GateDeps): Promise<{ made: boolean; n: number
 }
 
 async function signer(deps: GateDeps, nowMs: number): Promise<{ n: number; key: CryptoKey }> {
+  if (!deps.master) throw new Refuse(503, 'no_master');
   let rows = await keyRows(deps.db, nowMs);
   const s = await settings(deps.db);
-  const due = (r: KeyRow | undefined) => !r || r.slot < slotOf(nowMs, Number(s.gate_rotate_hours)) || (s.gate_rotate_asked && s.gate_rotate_asked > r.made_at);
-  if (due(rows.find((r) => !r.voided_at && r.secret_enc))) { await rotate(deps); rows = await keyRows(deps.db, nowMs); }
-  const row = rows.find((r) => !r.voided_at && r.secret_enc);
+  if (due(rows.find((r) => !r.voided_at && r.secret_enc), nowMs, Number(s.gate_rotate_hours), s.gate_rotate_asked)) { await rotate(deps); rows = await keyRows(deps.db, nowMs); }
+  const row = rows.find((r) => !r.voided_at && r.secret_enc && Date.parse(r.until) >= nowMs);
   if (!row) throw new Refuse(503, 'no_key');
   const id = row.n + ':' + row.public;
   let key = signers.get(id);
