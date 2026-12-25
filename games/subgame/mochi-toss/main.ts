@@ -3,15 +3,14 @@
 // weighs them down or catches them.
 //
 // rules.ts   the pieces, the flight of a mochi, how it sticks, winning and losing, without any drawing
-// levels.ts  the 15 levels, proved by check-levels.mjs
+// content/   the 15 levels, kept by the platform and not in the game; proved by check-levels.mjs
 // look.ts    everything drawn from shapes, replaced one by one by pictures
 // words.ts   every word in Japanese, English and Chinese
 import { defineGame, type Actor, type Ctx } from '../../../engine/api/core';
 import { fx } from '../../../engine/api/fx';
 import { physics } from '../../../engine/api/physics';
-import { LEVELS } from './levels';
 import { EFFECT, IMAGES, Look, PAL, THEMES, Thrower, W, H, backdrop, circle, clamp, label, lookOf, lunchBox, put, rect, riceBall, sweet, themeOf } from './look';
-import { Field, GRASS, GRAVITY, HAND, flight, launch, surface, type Aim, type Landing, type Thing } from './rules';
+import { Field, GRASS, GRAVITY, HAND, flight, launch, surface, type Aim, type Landing, type Level, type Thing } from './rules';
 import { hear, MUSIC, SOUNDS } from './sounds';
 import { type Lang, NAMES, TEXT, TIPS, langOf } from './words';
 
@@ -20,23 +19,23 @@ function warmSounds(ctx: Ctx): void {
   for (const name of Object.keys(SOUNDS)) ctx.audio.play(name, { volume: 0 });
 }
 
-const SAVE = 'progress';
-/** `best` and `used` hold the best score and the fewest mochi of every level; 0 means not solved yet. */
-interface Progress { best: number[]; used: number[] }
+const SAVE = 'progress', SET = 'levels';
+/** The fewest mochi of every level, only to be shown; 0 means not solved yet. What is open and the best scores are kept by the platform. */
+interface Progress { used: number[] }
 
 function loadProgress(ctx: Ctx): Progress {
   const p = ctx.save.get<Progress | null>(SAVE, null);
-  if (p && Array.isArray(p.best) && Array.isArray(p.used)) return p;
-  return { best: LEVELS.map(() => 0), used: LEVELS.map(() => 0) };
+  return { used: Array.from({ length: ctx.content.count(SET) }, (_, i) => p?.used?.[i] ?? 0) };
 }
-/** Levels open one after another, but one may be left out for later. */
-function openLevels(p: Progress): number {
-  let missing = 0, n = 0;
-  for (; n < LEVELS.length; n++) { if (missing > 1) break; if (!p.used[n]) missing++; }
-  return n;
+/** Asks the platform for a level and begins it. One that is not open leads back to the title, where all levels are. */
+function start(ctx: Ctx, level: number): void {
+  if (!ctx.content.open(SET, level)) { ctx.goto('title'); return; }
+  void ctx.content.get<Level>(SET, level).then((plan) => ctx.goto('play', { level, plan } satisfies PlayData));
 }
+/** How many mochi a level gives; known before it is open. */
+const mochiOf = (ctx: Ctx, level: number): number => ctx.content.info<{ mochi: number }>(SET, level)?.mochi ?? 0;
 
-interface PlayData { level: number; aims?: Aim[]; rolls?: number; hints?: number }
+interface PlayData { level: number; plan: Level; aims?: Aim[]; rolls?: number; hints?: number }
 interface ResultData { level: number; score: number; used: number; rolls: number; time: number }
 
 // ───────── Menus ─────────
@@ -103,7 +102,7 @@ function follow(ctx: Ctx, line: Actor, texts: Record<'keys' | 'pad' | 'touch', R
 }
 
 function enterTitle(ctx: Ctx, raw?: unknown): void {
-  const lang = langOf(ctx), progress = loadProgress(ctx), open = openLevels(progress), wall = backdrop(ctx, 0), thrower = new Thrower(ctx);
+  const lang = langOf(ctx), progress = loadProgress(ctx), count = ctx.content.count(SET), open = ctx.content.reached(SET) + 1, wall = backdrop(ctx, 0), thrower = new Thrower(ctx);
   warmSounds(ctx);
   ctx.audio.music('dusk', { volume: 0.45 });
   const size = lang === 'en' ? 74 : 88;
@@ -114,18 +113,18 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
   label(ctx, 0, 122, TEXT.tagline[lang], 20, PAL.text);
   follow(ctx, label(ctx, 0, GRASS - 16, TEXT.keys[lang], 17, PAL.text), { keys: TEXT.keys, pad: TEXT.pad, touch: TEXT.touch }, lang);
 
-  const next = progress.used.findIndex((u) => !u), asked = (raw as { level?: number } | undefined)?.level;
+  const next = progress.used.findIndex((_, i) => !ctx.content.won(SET, i)), asked = (raw as { level?: number } | undefined)?.level;
   const at = (i: number): { x: number; y: number } => ({ x: -178 + (i % 5) * 104, y: 58 - Math.floor(i / 5) * 86 });
-  const menu = new Menu(ctx, LEVELS.map((_, i) => ({
-    ...at(i), w: 94, h: 74, text: '', enabled: i < open, onPick: () => ctx.goto('play', { level: i } satisfies PlayData),
+  const menu = new Menu(ctx, progress.used.map((_, i) => ({
+    ...at(i), w: 94, h: 74, text: '', enabled: i < open, onPick: () => start(ctx, i),
   })), clamp(asked ?? (next < 0 ? 0 : next), 0, open - 1), 5);
-  LEVELS.forEach((level, i) => {
-    const { x, y } = at(i), used = progress.used[i];
+  for (let i = 0; i < count; i++) {
+    const { x, y } = at(i), used = progress.used[i], mochi = mochiOf(ctx, i);
     label(ctx, x, y + 13, String(i + 1), 32, i < open ? PAL.text : PAL.dim);
     sweet(ctx, 'inset', x, y - 20, 82, 25, 52);
     // Beads show the mochi of the level; those saved in the best try stay white.
-    for (let k = 0; k < level.mochi; k++) bead(ctx, x + (k - (level.mochi - 1) / 2) * 15, y - 20, 53, used > 0 && k < level.mochi - used + 1, 0.62);
-  });
+    for (let k = 0; k < mochi; k++) bead(ctx, x + (k - (mochi - 1) / 2) * 15, y - 20, 53, used > 0 && k < mochi - used + 1, 0.62);
+  }
   const name = label(ctx, 30, -176, '', 24, PAL.text);
   sweet(ctx, 'plate', 30, -176, 420, 40, 40);
 
@@ -152,7 +151,7 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
       title.y = 192 + Math.sin(t * 1.5) * 4;
       if (menu.current !== shown) {
         shown = menu.current;
-        name.setText(`${NAMES[shown][lang]}    ${TEXT.best[lang]} ${progress.best[shown]}`);
+        name.setText(`${NAMES[shown][lang]}    ${TEXT.best[lang]} ${ctx.content.best(SET, shown)}`);
       }
       wall(dt);
       menu.step(dt);
@@ -165,14 +164,13 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
 
 function enterResult(ctx: Ctx, raw?: unknown): void {
   const r = raw as ResultData, lang = langOf(ctx), theme = themeOf(r.level), wall = backdrop(ctx, theme), sparks = fx(ctx, { layer: 24 }), thrower = new Thrower(ctx);
-  const last = r.level === LEVELS.length - 1, level = LEVELS[r.level], progress = loadProgress(ctx), newBest = r.score > progress.best[r.level];
+  const last = r.level === ctx.content.count(SET) - 1, mochi = mochiOf(ctx, r.level), progress = loadProgress(ctx), newBest = r.score > ctx.content.best(SET, r.level);
   thrower.cheer = true;
-  progress.best[r.level] = Math.max(progress.best[r.level], r.score);
   progress.used[r.level] = progress.used[r.level] ? Math.min(progress.used[r.level], r.used) : r.used;
   ctx.save.set(SAVE, progress);
   ctx.platform.event('level_end', { level: r.level + 1, score: r.score, time: Math.round(r.time), mochi: r.used });
-  // The ranking counts the sum of the best result of every level.
-  ctx.platform.rank.submit(progress.best.reduce((a, b) => a + b, 0));
+  // The platform opens what comes next and adds up the best result of every level for the ranking.
+  const told = ctx.content.result(SET, r.level, { won: true, score: r.score });
   ctx.audio.music(THEMES[theme].song, { volume: 0.42 });
 
   sweet(ctx, 'panel', 0, 108, 620, 266, 49);
@@ -180,27 +178,27 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
   head.scaleX = head.scaleY = 0.4;
   void head.tween({ scaleX: 1, scaleY: 1 }, 0.4, 'back');
   const count = label(ctx, 0, 140, '0', 54, PAL.text, 60, { font: 'num' });
-  for (let k = 0; k < level.mochi; k++) {
-    const x = (k - (level.mochi - 1) / 2) * 46;
+  for (let k = 0; k < mochi; k++) {
+    const x = (k - (mochi - 1) / 2) * 46;
     bead(ctx, x, 84, 53, false, 1.6);
-    if (k < level.mochi - r.used + 1) ctx.time.after(0.7 + k * 0.22, () => { for (const a of bead(ctx, x, 84, 54, true, 1.6)) { a.scaleX = a.scaleY = 0.3; void a.tween({ scaleX: 1, scaleY: 1 }, 0.25, 'back'); } hear(ctx, 'stick', { volume: 0.5 }); });
+    if (k < mochi - r.used + 1) ctx.time.after(0.7 + k * 0.22, () => { for (const a of bead(ctx, x, 84, 54, true, 1.6)) { a.scaleX = a.scaleY = 0.3; void a.tween({ scaleX: 1, scaleY: 1 }, 0.25, 'back'); } hear(ctx, 'stick', { volume: 0.5 }); });
   }
-  label(ctx, 0, 40, `${TEXT.used[lang]} ${r.used} / ${level.mochi}    ${TEXT.tries[lang]} ${r.rolls}`, 19, PAL.dim);
+  label(ctx, 0, 40, `${TEXT.used[lang]} ${r.used} / ${mochi}    ${TEXT.tries[lang]} ${r.rolls}`, 19, PAL.dim);
   const note = last ? TEXT.ending : newBest ? TEXT.newBest : null;
   if (note) label(ctx, 0, 8, note[lang], 19, PAL.gold);
 
   let leaving = false;
   /** Leave through the platform's ad break: this is the natural pause of the game. */
-  const leave = (scene: string, data: unknown): void => {
+  const leave = (scene: string, level: number): void => {
     if (leaving) return;
     leaving = true;
-    void ctx.platform.ads.break().then(() => ctx.goto(scene, data));
+    void Promise.all([ctx.platform.ads.break(), told]).then(() => { if (scene === 'play') start(ctx, level); else ctx.goto(scene, { level }); });
   };
   const items: Pick<MenuItem, 'text' | 'primary' | 'onPick'>[] = [];
-  if (!last) items.push({ text: TEXT.next[lang], primary: true, onPick: () => leave('play', { level: r.level + 1 }) });
-  items.push({ text: TEXT.again[lang], primary: last, onPick: () => leave('play', { level: r.level }) });
+  if (!last) items.push({ text: TEXT.next[lang], primary: true, onPick: () => leave('play', r.level + 1) });
+  items.push({ text: TEXT.again[lang], primary: last, onPick: () => leave('play', r.level) });
   items.push({ text: TEXT.rank[lang], onPick: () => { ctx.platform.rank.show(); menu.again(); } });
-  items.push({ text: TEXT.toTitle[lang], onPick: () => leave('title', { level: r.level }) });
+  items.push({ text: TEXT.toTitle[lang], onPick: () => leave('title', r.level) });
   const menu: Menu = new Menu(ctx, items.map((it, i) => ({ ...it, x: (i - (items.length - 1) / 2) * 186, y: -66, w: 170, h: 62 })), 0, 99);
 
   const ball = riceBall(ctx, 20);
@@ -225,7 +223,7 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
 const DOTS = 26;
 
 function enterPlay(ctx: Ctx, raw?: unknown): void {
-  const data = raw as PlayData, lang = langOf(ctx), level = LEVELS[data.level], theme = themeOf(data.level);
+  const data = raw as PlayData, lang = langOf(ctx), level = data.plan, theme = themeOf(data.level);
   const wall = backdrop(ctx, theme), thrower = new Thrower(ctx), sparks = fx(ctx, { layer: 30 }), box = lunchBox(ctx, level.goal.x, level.goal.y);
   const fresh = !data.aims;
   let rolls = data.rolls ?? 0, hints = data.hints ?? 0, quiet = true, over = 0, lid = 0, wobble = 0;
@@ -353,7 +351,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   let hurry = false;
   /** Asked for while a mochi is still in the air, it starts when that one has landed. */
   const doGo = (): void => { hurry = field.flying !== null; if (field.go()) { rolls++; roll.text.setText(TEXT.stop[lang]); } };
-  const back = (): void => ctx.goto('play', { level: data.level, aims: field.aims.map((a) => ({ ...a })), rolls, hints } satisfies PlayData);
+  const back = (): void => ctx.goto('play', { level: data.level, plan: level, aims: field.aims.map((a) => ({ ...a })), rolls, hints } satisfies PlayData);
   button(-396, 128, TEXT.toss[lang], 'main', () => planning() && field.left > 0, doToss);
   const arc = button(-272, 100, aim.high ? TEXT.high[lang] : TEXT.low[lang], 'side', () => planning() && field.left > 0, doArc);
   button(-164, 100, TEXT.undo[lang], 'side', () => planning() && field.aims.length > 0, doUndo);
@@ -382,7 +380,7 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   put(ctx, W / 2 - 28, TOP, 42, rect(5, 16, PAL.text, 2));
   const halt = (): void => {
     void ctx.ui.dialog({ title: TEXT.paused[lang], text: name, buttons: [TEXT.resume[lang], TEXT.clear[lang], TEXT.toTitle[lang]], back: 0 }).then((i) => {
-      if (i === 1) ctx.goto('play', { level: data.level, aims: [], rolls, hints } satisfies PlayData);
+      if (i === 1) ctx.goto('play', { level: data.level, plan: level, aims: [], rolls, hints } satisfies PlayData);
       if (i === 2) ctx.goto('title', { level: data.level });
     });
   };

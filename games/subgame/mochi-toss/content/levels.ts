@@ -1,6 +1,10 @@
-// The levels. A road is written by the two ends of its upper edge, so slopes are easy to read.
+// Mochi Toss, the 15 levels. The platform keeps them; they are not in the game.
+// A road is written by the two ends of its upper edge, so slopes are easy to read.
 // After any change here or in rules.ts run check-levels.mjs again.
-import { GRASS, type Aim, type Level, type Piece } from './rules';
+import type { Aim, Level, Piece } from '../rules';
+
+/** The height of the grass, as in rules.ts. */
+const GRASS = -236;
 
 const RAD = Math.PI / 180;
 const road = (x1: number, y1: number, x2: number, y2: number, t = 16): Piece => {
@@ -26,7 +30,7 @@ const hook = (x: number, y: number, more: Partial<Piece> = {}): Piece => ({ look
 const high = (x: number, y: number): Aim => ({ x, y, high: true });
 const low = (x: number, y: number): Aim => ({ x, y, high: false });
 
-export const LEVELS: Level[] = [
+const levels: Level[] = [
   { // 1 A board balanced on one post tips as soon as the rice ball comes.
     mochi: 2, ball: { x: -280, y: 77 }, goal: { x: 370, y: -60 }, aims: [high(50, 24)],
     pieces: [road(-310, 62, -70, 32), post(50, 12, 34), plank(50, 12, 226), road(170, 22, 320, 0)],
@@ -88,3 +92,12 @@ export const LEVELS: Level[] = [
     pieces: [road(-320, 146, -200, 122), post(-260, 118), post(-116, 104, 26), plank(-116, 104, 154), road(-34, 112, 60, 94), post(20, 88), plank(149, 66, 166, { density: 0.5 }), hook(100, 60), lantern(100, 154, 94, { r: 24, density: 1.2 }), hook(196, 60, { back: 3 }), lantern(196, 154, 94, { r: 24, density: 1.2 }), post(74, 66, 14), post(224, 66, 14), road(238, 68, 355, -20), post(290, 10), road(250, 190, 324, 176), stone(270, 211, 23, { density: 2 })],
   },
 ];
+export default levels;
+
+/** The menu shows how many mochi a level gives before it is opened. */
+export const index = levels.map((l) => ({ mochi: l.mochi }));
+/** Levels open one after another, but one may be left out for later. */
+export const open = 'line';
+export const ahead = 2;
+/** One mochi and one roll are the best there is (main.ts). */
+export const limits = levels.map((l) => ({ score: 1000 + (l.mochi - 1) * 500 + 400, seconds: 2, rank: 'sum' }));

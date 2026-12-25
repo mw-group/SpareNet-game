@@ -19,7 +19,7 @@ const b2 = createRequire(import.meta.url)(box2d);
 // The game's files import each other without an ending, as Cocos wants it.
 registerHooks({ resolve: (spec, ctx, next) => next(/^\.\/\w+$/.test(spec) && ctx.parentURL?.endsWith('.ts') ? spec + '.ts' : spec, ctx) });
 const { Field, launch, surface } = await import(pathToFileURL(join(here, 'rules.ts')).href);
-const { LEVELS } = await import(pathToFileURL(join(here, 'levels.ts')).href);
+const { default: LEVELS } = await import(pathToFileURL(join(here, 'content/levels.ts')).href);
 
 const PTM = 32, RAD = Math.PI / 180, KIND = { fixed: 0, driven: 1, moving: 2 };
 
