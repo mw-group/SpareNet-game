@@ -30,7 +30,7 @@ const tethered: Sort = {
 
 /** 背铅的. Too heavy to stop. Its answer: let it miss. The back is all lead, and it lets itself fall on whoever stands there. */
 const leadback: Sort = {
-  id: 'leadback', hp: 120, radius: 0.6, poise: 84, tall: 1.6, firm: 2, mass: 0.2, wary: true, taken: 0.6, weight: 4, sight: 11, view: 70, hears: 3, turn: 110,
+  id: 'leadback', hp: 120, radius: 0.6, poise: 100, tall: 1.6, firm: 2, mass: 0.2, wary: true, taken: 0.6, weight: 4, sight: 11, view: 70, hears: 3, turn: 110,
   plate: { back: 80, taken: 0.1 },
   phases: [phase(1, 1.5, [0.8, 1.6], [0.8, 1.6])],
   moves: table([
@@ -77,7 +77,7 @@ const hooker: Sort = {
 
 /** 吞砝码的. It kept back other people's weight and swallowed it. The more it loses, the quicker it gets, until it floats. */
 const swallower: Sort = {
-  id: 'swallower', hp: 1000, radius: 1.5, poise: 160, tall: 4.2, firm: 3, mass: 0, big: true, wary: true, weight: 60, sight: 16, view: 180, hears: 16, turn: 80, boss: true, sheds: [0.85, 0.68, 0.5, 0.34, 0.17],
+  id: 'swallower', hp: 1000, radius: 1.5, poise: 160, calm: 8, tall: 4.2, firm: 3, mass: 0, big: true, wary: true, weight: 60, sight: 16, view: 180, hears: 16, turn: 80, boss: true, sheds: [0.85, 0.68, 0.5, 0.34, 0.17],
   phases: [
     phase(1, 1.7, [0.5, 1.6], [0.9, 1.6], { pace: [1, 1.18] }),
     phase(0.5, 4.2, [3.2, 5.5], [0.7, 1.3], { pace: [1, 1.2], enter: 'retch', lift: 1.1 }),
