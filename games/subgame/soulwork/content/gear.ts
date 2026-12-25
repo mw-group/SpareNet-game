@@ -1,0 +1,73 @@
+// Everything the hero can carry, and what he can become, in numbers. The why stands in docs/NUMBERS.md; names and tales are in the texts (04).
+// One unit for all weight: what a thing weighs and what a fallen foe leaves are the same kind of number.
+import type { GearTables } from '../gear/gear';
+
+const tables: GearTables = {
+  hero: {
+    hp: 100, stamina: 100, bear: 60,
+    drinks: 4, heal: 45,
+    /** Seconds without effort before stamina comes back, and how much comes back in a second. */
+    rest: 0.5, regen: 42,
+  },
+  // Share of what he can bear, up to which the grade holds. What a grade does to a roll, to breath and to blows: content/blows.ts, grades.
+  tiers: [{ id: 'light', upTo: 0.3 }, { id: 'mid', upTo: 0.7 }, { id: 'heavy', upTo: 1 }, { id: 'over', upTo: 99 }],
+  // Per point: the first number up to `bend` points, the second beyond.
+  stats: {
+    bone: { of: 'hp', each: [8, 5], bend: 10 },
+    breath: { of: 'stamina', each: [5, 3], bend: 10 },
+    shoulder: { of: 'bear', each: [3, 2], bend: 20 },
+    arm: { of: 'arm', each: [0.04, 0.025], bend: 15 },
+    hand: { of: 'hand', each: [0.04, 0.025], bend: 15 },
+  },
+  level: { first: 20, more: 2 },
+  improve: { max: 5, damage: 0.1, stuff: [1, 2, 2, 3, 3], weight: [10, 15, 25, 35, 50], undo: 5, item: 'rivet' },
+
+  // `blows`: [damage, balance taken, stamina] as shares of the first three numbers.
+  weapons: {
+    sword: {
+      weight: 6, damage: 20, poise: 12, stamina: 18, arm: 0.5, hand: 0.5, kill: 3.75, backstab: 3.1,
+      blows: { light1: [1, 1, 1], light2: [1, 1, 1], light3: [1.4, 1.67, 1.22], heavy: [1.9, 2.5, 1.55], 'run-hit': [1.3, 1.5, 1.22], 'roll-hit': [1, 1, 1], 'fall-hit': [3, 5, 1.1] },
+    },
+    hook: {
+      weight: 3, damage: 14, poise: 8, stamina: 12, arm: 0.3, hand: 0.7, kill: 6.5, backstab: 5.5,
+      blows: { light1: [1, 1, 1], light2: [1, 1, 1], light3: [1.2, 1.3, 1.1], heavy: [1.4, 2.6, 1.8], 'run-hit': [1.2, 1.4, 1.2], 'roll-hit': [1.1, 1, 0.9], 'fall-hit': [2.8, 3, 1.5] },
+    },
+    pole: {
+      weight: 8, damage: 17, poise: 10, stamina: 17, arm: 0.5, hand: 0.5, kill: 4.1, backstab: 3.4,
+      blows: { light1: [1, 1, 1], light2: [1.06, 1.1, 1], poke: [0.82, 0.9, 1.18], heavy: [1.53, 2.6, 1.88], 'run-hit': [1.65, 2, 1.53], 'roll-hit': [0.94, 1, 1], 'fall-hit': [3.76, 6, 1.18] },
+    },
+    maul: {
+      weight: 16, damage: 40, poise: 34, stamina: 32, arm: 0.9, hand: 0.1, kill: 2.4, backstab: 1.8,
+      blows: { light1: [1, 1, 1], light2: [1.05, 1.06, 1], heavy: [1.45, 1.76, 1.25], 'run-hit': [1.15, 1.3, 1.12], 'roll-hit': [0.9, 0.82, 0.94], 'fall-hit': [2.25, 2.65, 0.94] },
+      // Every ten of carried weight make it press harder on the other's balance.
+      fed: { per: 10, more: 0.1, most: 0.5 },
+    },
+    shears: {
+      weight: 4, damage: 22, poise: 7, stamina: 17, arm: 0, hand: 1, kill: 5, backstab: 5.5, both: true,
+      blows: { light1: [1, 1, 1], light2: [1, 1, 1], light3: [1.2, 1.2, 1.1], heavy: [1.6, 1.6, 1.6], 'run-hit': [1.2, 1.4, 1.2], 'roll-hit': [1, 1, 0.9], 'fall-hit': [2.5, 3, 1.5] },
+      // Only while he is light, the cut out of a roll goes right through.
+      through: { tier: 'light', blow: 'roll-hit', damage: 1.8 },
+    },
+  },
+  /** Nothing in the left hand: the right one is helped. */
+  bothHands: { poise: 1.25 },
+  // What they do stands in content/blows.ts, shields.
+  shields: { lid: { weight: 3 }, door: { weight: 12 } },
+  // `less`: share of a blow that stays outside. The trait sits on the body piece.
+  clothes: {
+    'rags-body': { slot: 'body', weight: 1, less: 0, trait: 'quick-breath' },
+    'coat-head': { slot: 'head', weight: 1, less: 0.02 }, 'coat-body': { slot: 'body', weight: 3, less: 0.06, trait: 'sure-drink' },
+    'coat-arms': { slot: 'arms', weight: 1, less: 0.02 }, 'coat-legs': { slot: 'legs', weight: 1, less: 0.02 },
+    'apron-head': { slot: 'head', weight: 2, less: 0.03 }, 'apron-body': { slot: 'body', weight: 5, less: 0.1, trait: 'no-hook' },
+    'apron-arms': { slot: 'arms', weight: 2, less: 0.03 }, 'apron-legs': { slot: 'legs', weight: 2, less: 0.04 },
+    'plate-head': { slot: 'head', weight: 4, less: 0.05 }, 'plate-body': { slot: 'body', weight: 12, less: 0.16, trait: 'rooted' },
+    'plate-arms': { slot: 'arms', weight: 3, less: 0.05 }, 'plate-legs': { slot: 'legs', weight: 5, less: 0.06 },
+  },
+  traits: { 'quick-breath': 0.35, 'empty-pan': 0.05, 'lead-tongue': 10, rooted: 1 },
+  charms: { 'empty-pan': { weight: 0 }, 'luggage-tag': { weight: 0 }, 'lead-tongue': { weight: 0 }, 'beam-star': { weight: 0 } },
+  shop: { lid: { price: 15, count: 1 }, 'coat-body': { price: 18, count: 1 }, 'coat-head': { price: 6, count: 1 }, 'coat-arms': { price: 6, count: 1 }, 'coat-legs': { price: 6, count: 1 }, rivet: { price: 40, count: 1 }, crumb: { price: 1, count: 99 } },
+  /** What a common foe has in its hands: the chance each time, and the time at which it surely lets go. */
+  loot: { chance: 0.12, sure: 10 },
+  start: { stats: { bone: 0, breath: 0, shoulder: 0, arm: 0, hand: 0 }, bag: { 'rags-body': 1 }, worn: { body: 'rags-body' } },
+};
+export default tables;

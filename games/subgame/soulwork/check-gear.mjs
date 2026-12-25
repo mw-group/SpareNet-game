@@ -1,0 +1,51 @@
+// The gear without a fight: node check-gear.mjs
+// Prints what each weapon makes of the hero at several burdens, and fails when a rule of docs/NUMBERS.md is broken.
+import { registerHooks } from 'node:module';
+registerHooks({ resolve: (name, from, next) => next(/^\.\.?\/(.*\/)?[\w-]+$/.test(name) ? name + '.ts' : name, from) });
+const G = await import('./gear/gear.ts');
+const T = (await import('./content/gear.ts')).default;
+const B = (await import('./content/blows.ts')).default;
+G.learn(T, B);
+
+let bad = 0;
+const want = (ok, what) => { if (!ok) bad++; console.log(`${ok ? 'ok  ' : 'BAD '} ${what}`); };
+const deeds = (more = {}) => ({ weight: 0, drop: null, ...G.freshGear(), ...more });
+const dress = (d, ...items) => items.reduce((x, i) => G.wear(x, G.slotOf(i), i), d);
+const set = (name) => Object.keys(T.clothes).filter((k) => k.startsWith(name + '-'));
+
+console.log('weapon carried  grade  blow: damage/push/cost, damage a second when the blow is repeated');
+for (const w of Object.keys(B.arms)) for (const weight of [0, 20, 40]) {
+  const b = G.build(dress(deeds({ weight }), w, ...(T.weapons[w].both ? [] : ['lid'])));
+  console.log(w.padEnd(6), String(weight).padStart(5), '  ', b.load.padEnd(6), Object.values(b.moves).map((m) => `${m.id} ${m.damage}/${m.push}/${m.cost ?? 0}${m.next ? ' ' + Math.round(m.damage / m.next) : ''}`).join('  '));
+}
+
+const tierOf = (d) => G.tier(d).id;
+want(tierOf(dress(deeds(), 'sword', 'lid')) === 'light', 'sword, lid and rags without money: light');
+want(tierOf(dress(deeds({ weight: 20 }), 'sword', 'lid')) === 'mid', 'the same with one level to spend: even');
+want(tierOf(dress(deeds({ weight: 42 }), 'sword', 'lid')) === 'heavy', 'the same with two levels to spend: heavy');
+want(tierOf(dress(deeds(), 'maul', 'door', ...set('plate'))) === 'heavy', 'the heaviest of everything, no money, no level: still able to roll');
+want(tierOf(dress(deeds({ weight: 40 }), 'sword', ...set('coat'))) === 'heavy', "all of the boss's lead picked up in a coat: heavy, not pressed");
+
+for (const [id, w] of Object.entries(T.weapons)) {
+  for (const n of Object.keys(B.arms[id] ?? {})) if (n !== 'kill' && n !== 'backstab' && !w.blows[n]) want(false, `${id}: no numbers for ${n}`);
+  want(Math.abs(w.arm + w.hand - 1) < 1e-9, `${id}: arm and hand add up to one`);
+  want(w.stamina * w.blows.heavy[2] < T.hero.stamina / 2, `${id}: a heavy blow leaves breath for a roll`);
+}
+// Prices and purses.
+let d = deeds({ weight: 100 });
+let n = 0;
+for (let x; (x = G.raise(d, 'bone')); d = x) n++;
+want(n === 4, `100 carried pays ${n} levels at the start`);
+d = dress(deeds({ weight: 200, bag: { 'rags-body': 1, sword: 1, rivet: 4 } }), 'sword');
+const up = G.improve(G.improve(d, 'sword'), 'sword');
+want(up.bag.rivet === 1 && G.undo(up, 'sword').bag.rivet === 4, 'taking a weapon apart gives every rivet back');
+want(G.improve({ ...d, weight: 0 }, 'sword') === null, 'no strengthening without weight');
+// The one heap.
+const once = G.leave(deeds({ weight: 30 }), 30, [0, 0, 0]).deeds;
+const twice = G.leave({ ...once, weight: 10 }, 10, [5, 0, 0]);
+want(twice.lost === 30 && twice.deeds.drop.weight === 10, 'a second heap takes the place of the first');
+const tagged = G.leave({ ...dress(once, 'luggage-tag'), weight: 10 }, 10, [5, 0, 0]);
+want(tagged.lost === 0 && tagged.deeds.drop.weight === 40 && !tagged.deeds.worn.ring1, 'the luggage tag joins both heaps once, then it is gone');
+want(G.leave(deeds(), 0, [0, 0, 0]).lost === 0, 'dying with nothing leaves the old heap alone');
+console.log(bad ? `BAD  ${bad}` : 'ok   all');
+process.exit(bad ? 1 : 0);

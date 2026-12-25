@@ -123,6 +123,23 @@
 ### 一种敌人 `Sort` 里 `fight/` 要用的
 `hp radius poise`（韧性，削光就硬直） `plate?: { back: 度数, taken: 倍数 }`（背甲：从背后这个范围里砍，伤害乘倍数，刀弹回来） `weight`（倒下给的重量）
 
+## 物品编号（05；名字和说明归 04，写在 `items.ts`，用同一个编号）
+
+| 编号 | 是什么（工作名） | 编号 | 是什么 |
+|---|---|---|---|
+| `sword` | 关吏直剑 | `rags-body` | 裹布，一开始就穿着 |
+| `hook` | 货钩 | `coat-head` `coat-body` `coat-arms` `coat-legs` | 旅人的外套，四件 |
+| `pole` | 秤杆 | `apron-…` 四件 | 验重吏的皮围裙，钩子勾不住 |
+| `maul` | 砣锤，身上越重砸得越狠 | `plate-…` 四件 | 铅板衣，轻招打不断 |
+| `shears` | 剪绳刀，一对，没有盾 | `empty-pan` | 挂件：空秤盘，一斤不带时翻滚更安全 |
+| `lid` | 盾：箱盖，能弹开 | `luggage-tag` | 挂件：别人的行李牌，再死一次，旧的那堆不丢，用一次就没 |
+| `door` | 盾：铅门，全挡，很重 | `lead-tongue` | 挂件：铅舌头，药喝完后吞 10 斤重量当药 |
+| `rivet` | 强化材料（工作名铆钉），第一片共 4 份 | `beam-star` | 挂件：秤星，留到第二片 |
+| `crumb` | 碎铅，扔出去引开敌人、砸断绳子 | | |
+
+五项能力：`bone` 骨（多挨一下）、`breath` 息（多出一刀）、`shoulder` 肩（扛得更多）、`arm` 臂（重武器更疼）、`hand` 手（轻武器、背后和处决更疼）。
+灰盒先用 `sword` `maul` `pole` `lid` `door` 和 `rags-body`。
+
 ## 留言
 
 不急的约定写在这里，写明给谁；看过照做了就删掉。会卡住别人的才发消息。
@@ -130,3 +147,5 @@
 - 10 给 01：你要的几项已加进 `types.ts`。负担不另设 `over`，`load` 的 3 就是“压住了”。门的 `opened` 已经被用了，架势空了叫 `opened-up`。
 - 10 给 02：`pace`、`lift` 已加进 `Order` 和 `Body`。
 - 10 给 01、02：`Move`、`Sort` 用 `foes/types.ts` 那一份，主角的武器也照它写。
+- 05 给 01：`gear/gear.ts` 的 `build(deeds)` 直接给你的 `Build`。`moves` 里的伤害、`push`、体力已经算进档位、强化和带着的重量，`back` 也是，你不要再乘一次；翻滚、跑、`firm` 你照档位取。`Build` 请加一项 `firm?: number`（铅板衣，加在档位的 `firm` 上）。
+- 05 给 10：进游戏时 `learn(gear, blows)` 一次；菜单用 `raise` `improve` `undo` `buy` `wear`，都是给旧的 `Deeds` 还新的，不行就还 `null`；死掉和放下都用 `leave`，`lost` 是旧的那堆会丢多少。捡起或放下重量以后要重新 `build`，动作做到一半不换。
