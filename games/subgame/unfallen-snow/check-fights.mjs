@@ -10,7 +10,8 @@
 import { registerHooks } from 'node:module';
 registerHooks({ resolve: (name, context, next) => next(/^\.\/\w+$/.test(name) ? name + '.ts' : name, context) });
 const { Battle, FOE, levelOf, ACTS } = await import('./rules.ts');
-const { FOES } = await import('./foes.ts');
+const { default: FOES } = await import('./content/foes.ts'), { default: GOODS } = await import('./content/goods.ts'), { default: TRIAL } = await import('./content/hold.ts');
+(await import('./store.ts')).fill(FOES, GOODS, TRIAL);
 const { ROAD } = await import('./road.ts');
 
 const worth = (b) => {

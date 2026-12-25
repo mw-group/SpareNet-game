@@ -1,4 +1,4 @@
-// The Unfallen Snow, the words of the interface. The story itself is in chapter1.ts and the files after it.
+// The Unfallen Snow, the words of the interface. The story itself is in content/chapters.ts.
 
 export type Lang = 'en' | 'ja' | 'zh';
 export type Line = [en: string, ja: string, zh: string];

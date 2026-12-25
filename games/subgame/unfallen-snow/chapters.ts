@@ -1,15 +1,10 @@
-// The Unfallen Snow: how places and events are written down, and all chapters together.
+// The Unfallen Snow: how places and events are written down, and the chapters the player has come to so far.
+// The chapters themselves are in content/chapters.ts, kept by the platform; store.ts fetches them one by one.
 //
 // An event is a list of steps, played one after another by the walking scene (walk.ts) and, without drawing,
 // by check-story.mjs, which proves that the story can be walked to its end.
 
 import type { Line } from './words';
-import { CHAPTER1 } from './chapter1';
-import { CHAPTER2 } from './chapter2';
-import { CHAPTER3 } from './chapter3';
-import { CHAPTER4 } from './chapter4';
-import { CHAPTER5 } from './chapter5';
-import { CHAPTER6, CHAPTER7 } from './chapter6';
 
 /** Flags joined by '&'; '!' in front means the flag must not be set. '' is always true. */
 export type When = string;
@@ -93,12 +88,15 @@ export interface Place {
   /** Played on coming in, each once, the first whose condition holds. */
   first?: { id: string; when?: When; do: Step[] }[];
 }
-export interface Chapter { name: Line; start: string; at: number; places: Record<string, Place>; memories: Record<string, [name: Line, note: Line]> }
+export interface Chapter { start: string; at: number; places: Record<string, Place>; memories: Record<string, [name: Line, note: Line]> }
 
-export const CHAPTERS: Chapter[] = [CHAPTER1, CHAPTER2, CHAPTER3, CHAPTER4, CHAPTER5, CHAPTER6, CHAPTER7];
+/** What is known of a chapter before it is handed out: `name` is that of its first place. */
+export interface Ahead { start: string; at: number; name: Line }
+
+export const CHAPTERS: Chapter[] = [];
 export const PLACES: Record<string, Place> = {};
 export const MEMORIES: Record<string, [name: Line, note: Line]> = {};
-for (const c of CHAPTERS) { Object.assign(PLACES, c.places); Object.assign(MEMORIES, c.memories); }
+export function addChapter(c: Chapter): void { CHAPTERS.push(c); Object.assign(PLACES, c.places); Object.assign(MEMORIES, c.memories); }
 
 export function holds(when: When | undefined, has: (flag: string) => boolean): boolean {
   if (!when) return true;

@@ -4,7 +4,7 @@
 import type { Actor } from '../../../engine/api/core';
 import { holds } from './chapters';
 import * as FX from './effects';
-import { HELPERS, Hold, SAYS, TOP, type Helper } from './holdrules';
+import { Hold, SAYS, TOP, TRIAL, type Helper } from './holdrules';
 import { CREAM, easeOut, Figure, GOLD, Heap, HUE, INK, L, lengthOf, THREAD, type Stage } from './kit';
 import { SIZES } from './look';
 import { explain, halt } from './menu';
@@ -29,7 +29,7 @@ const NOTES: Record<string, Line> = {
 const found = (h: Helper): string => h.pic.filter((p) => SIZES[p])[0] ?? 'knot';
 const came = (g: Game) => (when: string): boolean => holds(when, (f) => has(g, f));
 /** Every picture the trial needs in this game. */
-export const holdPics = (g: Game): string[] => ['x-snow', ...HELPERS.filter((h) => came(g)(h.when)).map(found)];
+export const holdPics = (g: Game): string[] => ['x-snow', ...TRIAL.helpers.filter((h) => came(g)(h.when)).map(found)];
 
 /** `leave` goes to the title; the trial then starts anew the next time. */
 export async function hold(s: Stage, g: Game, leave: () => void): Promise<void> {

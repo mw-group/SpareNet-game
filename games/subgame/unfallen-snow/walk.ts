@@ -1,7 +1,7 @@
 // The Unfallen Snow: walking through places, meeting people, and playing the events of the story.
 
 import type { Actor, Ctx } from '../../../engine/api/core';
-import { CHAPTERS, holds, MEMORIES, PLACES, type Place, type Step, type Thing } from './chapters';
+import { holds, MEMORIES, PLACES, type Place, type Step, type Thing } from './chapters';
 import * as FX from './effects';
 import { fight } from './fight';
 import { FOES } from './foes';
@@ -14,8 +14,9 @@ import { newword } from './newword';
 import type { HeroId } from './rules';
 import { hear, MUSIC } from './sounds';
 import { event, has, put, save, type Game } from './state';
+import { chapterDone, nextChapter, placeName } from './store';
 import { Talk } from './talk';
-import { NAMES } from './words';
+import { CHAPTER_NAMES, NAMES } from './words';
 
 const SPEED = 250, TALL: Record<string, number> = { iori: 236, doran: 262, piri: 232, pell: 268 };
 interface Body { x: number; z: number; fig: Figure }
@@ -102,9 +103,11 @@ export class Walk {
   // ───────── a place ─────────
 
   private async come(id: string, x: number): Promise<void> {
-    const { s, g } = this, p = PLACES[id];
+    const { s, g } = this;
     this.busy = true;
     if (this.place) await this.dark(0.3);
+    if (!PLACES[id]) { await nextChapter(this.ctx, id); if (this.gone) return; }
+    const p = PLACES[id];
     await this.ctx.load(needs(p, g));
     if (this.gone) return;
     this.place = p;
@@ -126,7 +129,7 @@ export class Walk {
     this.fill();
     // Where the ways lead, written at the edges.
     for (const w of p.ways ?? []) if (w.to !== id) {
-      const at = w.side === 'left' ? 70 : p.width - 70, name = s.line(PLACES[w.to].name), long = lengthOf(name, 22) + 70;
+      const at = w.side === 'left' ? 70 : p.width - 70, name = s.line(placeName(this.ctx, w.to)), long = lengthOf(name, 22) + 70;
       const plate = this.signs.add(s.panel('ui-bubble', 0, 0, long, 46, L.air + 1)), text = this.signs.add(s.text(0, 0, w.side === 'left' ? '◀  ' + name : name + '  ▶', 22, CREAM, L.air + 2));
       s.each(() => {
         const near = Math.abs(this.me.x - at) < 330 && !this.busy && holds(w.when, (f) => has(g, f)), sx = clamp(at - this.cam, -W / 2 + long / 2 + 8, W / 2 - long / 2 - 8);
@@ -465,11 +468,11 @@ export class Walk {
   }
 
   private async title(n: number): Promise<void> {
-    const { s, g } = this, h = new Heap(), c = CHAPTERS[n - 1];
+    const { s, g } = this, h = new Heap();
     g.chapter = n;
     if (!this.veil.visible || this.veil.alpha < 1) await this.dark(0.6);
     hear(this.ctx, 'chapter', { volume: 0.8 });
-    const a = [h.add(s.text(0, 66, n < CHAPTERS.length ? s.say('chapter', n) : '', 30, GOLD, L.talk)), h.add(s.sign(0, 4, s.line(c.name), 60, CREAM, L.talk)), h.add(s.box(0, -56, 420, 3, THREAD, L.talk))];
+    const a = [h.add(s.text(0, 66, n < CHAPTER_NAMES.length ? s.say('chapter', n) : '', 30, GOLD, L.talk)), h.add(s.sign(0, 4, s.line(CHAPTER_NAMES[n - 1]), 60, CREAM, L.talk)), h.add(s.box(0, -56, 420, 3, THREAD, L.talk))];
     await s.run(0.7, (k) => { a.forEach((v) => { v.alpha = k; }); a[2].scaleX = Math.max(0.01, easeOut(k)); });
     await s.wait(1.5);
     await s.run(0.5, (k) => a.forEach((v) => { v.alpha = 1 - k; }));
@@ -494,6 +497,7 @@ export class Walk {
     event.on = false;
     save(this.ctx, g);
     const h = new Heap(), fin = has(g, 'fin');
+    if (fin) await chapterDone(this.ctx, g.chapter - 1);
     await this.dark(fin ? 2.4 : 0.8);
     if (fin) {
       const a = [h.add(s.sign(0, 96, s.say('title'), 76, CREAM, L.talk)), h.add(s.box(0, 24, 420, 3, THREAD, L.talk)), h.add(s.text(0, -24, s.say('fin'), 30, CREAM, L.talk))];

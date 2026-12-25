@@ -4,7 +4,7 @@
     "to": "sign.ttf",
     "files": [
       "words.ts",
-      "foes.ts"
+      "content/foes.ts"
     ]
   },
   "sign-zh": {
@@ -12,11 +12,36 @@
     "to": "sign-zh.ttf",
     "files": [
       "words.ts",
-      "foes.ts"
+      "content/foes.ts"
     ]
   },
   "body": {
     "from": "lxgwwenkai",
-    "to": "body.ttf"
+    "to": "body.ttf",
+    "files": [
+      "chapters.ts",
+      "effects.ts",
+      "fight.ts",
+      "foes.ts",
+      "goods.ts",
+      "hold.ts",
+      "holdrules.ts",
+      "kit.ts",
+      "look.ts",
+      "main.ts",
+      "menu.ts",
+      "newword.ts",
+      "rules.ts",
+      "sounds.ts",
+      "state.ts",
+      "store.ts",
+      "talk.ts",
+      "walk.ts",
+      "words.ts",
+      "content/chapters.ts",
+      "content/foes.ts",
+      "content/goods.ts",
+      "content/hold.ts"
+    ]
   }
 }

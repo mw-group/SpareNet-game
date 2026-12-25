@@ -10,9 +10,10 @@
 import { writeFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 registerHooks({ resolve: (name, context, next) => next(/^\.\/\w+$/.test(name) ? name + '.ts' : name, context) });
-const { CHAPTERS, PLACES, MEMORIES, holds } = await import('./chapters.ts');
-const { FOES } = await import('./foes.ts');
-const { GOODS } = await import('./goods.ts');
+const { default: CHAPTERS } = await import('./content/chapters.ts'), { default: FOES } = await import('./content/foes.ts'), { default: GOODS } = await import('./content/goods.ts'), { default: TRIAL } = await import('./content/hold.ts');
+const { PLACES, MEMORIES, holds, addChapter } = await import('./chapters.ts');
+CHAPTERS.forEach(addChapter);
+(await import('./store.ts')).fill(FOES, GOODS, TRIAL);
 const { NAMES, WORDS, ARTS, VOWS_TEXT } = await import('./words.ts');
 const { SIZES } = await import('./look.ts');
 
