@@ -1,0 +1,181 @@
+// The words of the fight: what a blow, a shield and somebody who fights are made of. The data in content/ is written in them.
+//
+// Seconds, metres, degrees, as in ../types.ts. Inside a blow a positive angle lies to the right of the one who strikes.
+
+import type { Body } from '../types';
+
+/** How hard a blow lands: a tap, a real blow, a crushing one. It interrupts whoever stands less firmly than that. */
+export type Force = 1 | 2 | 3;
+
+/** What touches, during `hit` to `miss` of its blow. A blow with several of them gives each its own time. */
+export interface Edge {
+  /** arc: everything in front at once. sweep: an edge that turns along `path`. thrust: a point that shoots forward. burst: a ring that grows. */
+  shape?: 'arc' | 'sweep' | 'thrust' | 'burst';
+  /** How far it reaches, measured from the middle of the body, and from where on. */
+  reach: number; inner?: number;
+  /** arc: degrees to each side. */
+  arc?: number;
+  /** sweep: the angle of the edge at the beginning and at the end. */
+  path?: readonly [number, number];
+  /** thrust: half its width. */
+  wide?: number;
+  /** Where it starts, seen from the body: to the right, ahead. */
+  at?: readonly [side: number, ahead: number];
+  /** What it touches above the feet; without it 0 to 2.2. */
+  band?: readonly [number, number];
+}
+
+/** One blow. The hero's and the foes' are the same thing. */
+export interface Move extends Edge {
+  id: string;
+  /** Name of the animation, when it is not the id. */
+  pose?: string;
+  /** Seconds from its beginning: it touches from `hit` to `miss`, everything is over at `free`. */
+  hit: number; miss: number; free: number;
+  /** Earliest moment for the next blow, for a roll, and for the guard. Without them: `free`. */
+  next?: number; roll?: number; block?: number;
+  /** More edges in the same blow, each with its own time and its share of the damage. */
+  more?: readonly (Edge & { hit: number; miss: number; share?: number })[];
+  /** Damage, what it takes off the balance, stamina a guard loses to it, stamina it costs. */
+  damage: number; push: number; guard: number; cost?: number;
+  force: Force;
+  /** Can be turned aside. */
+  parry: boolean;
+  /** Takes hold: neither guard nor parry helps. `hold`: seconds until the held one falls down. */
+  grab?: boolean; hold?: number;
+  /** Not stopped by a raised guard, but it can still be turned aside. */
+  pierce?: boolean;
+  /** Degrees a second it turns after the other one, until `lock`. */
+  turn: number; lock: number;
+  /** Metres forward (or back) between these two moments; `steps` when it is more than one. */
+  step?: number; from?: number; to?: number;
+  steps?: readonly (readonly [from: number, to: number, metres: number])[];
+  /** Draws the other one to this distance. */
+  pull?: number;
+  /** Damage it takes meanwhile, against 1; and whether an execution is possible meanwhile. */
+  taken?: number; open?: boolean;
+  /** Between these moments it is so much firmer than usual. */
+  armour?: readonly [from: number, to: number, firmer: number];
+  /** The hero: which blow follows on which button. */
+  then?: { light?: string; heavy?: string };
+  /** The guard stays up until this moment. */
+  cover?: number;
+  /** Holding the button at `at` keeps it back for up to `most` seconds; then damage and push are `times` as much. */
+  charge?: { at: number; most: number; times: number };
+  /** Thrown back by a shield or plate at least this hard; `through` never is, nor by a wall. */
+  hard?: number; through?: boolean;
+  /** More damage against somebody who is about to strike. */
+  counter?: number;
+  /** Nearer than this only the shaft hits: little damage. */
+  tip?: number;
+  /** Seconds both stand still when it lands, metres it drives the other one back. */
+  stop: number; shove: number;
+  /** `taken` and `open` count from here on; without it from the beginning. */
+  soft?: number;
+  /** Too high above the ground to be touched between these moments. */
+  aloft?: readonly [from: number, to: number];
+  /** Whom it grabs is carried back to the side of the room he came in by, and set down there. */
+  carry?: boolean;
+}
+
+export interface Shield {
+  /** Share of the damage it keeps away, share of the stamina loss it keeps away. */
+  keeps: number; steady: number;
+  hard: number;
+  /** Seconds after raising it in which it turns a blow aside, and what that takes off the other's balance; null: too heavy for that. */
+  parry: readonly [from: number, to: number] | null; turns: number;
+}
+
+/** How one grade of load moves (the numbers are 05's). */
+export interface Grade { metres: number; time: number; safe: number; run: number; back: number; push: number; firm: number }
+export type Load = 'light' | 'even' | 'heavy' | 'pressed';
+
+/** The hero as gear and levels make him; gear/ works it out, the fight only reads it. */
+export interface Build {
+  hp: number; stamina: number;
+  /** Stamina that comes back in a second, and the breath before it begins. */
+  back: number; breath: number;
+  load: Load;
+  /** Share of damage that is kept away. */
+  absorb: number;
+  /** The weapon's blows with their final numbers: light1.., heavy.., run-hit, roll-hit, fall-hit, kill, backstab, and poke when there is one. */
+  moves: Record<string, Move>;
+  shield: Shield | null;
+  drinks: number; heal: number;
+  /** A light blow does not spill the drink. */
+  sip?: boolean;
+  /** Hooks and hands find no hold. */
+  slick?: boolean;
+  /** Steadier than the load alone makes him. */
+  firm?: number;
+  /** Extra seconds in which nothing touches a roll. */
+  ghost?: number;
+}
+
+/** What the fight needs to know of a kind of foe. foes/types.ts adds what the head needs. */
+export interface Sort {
+  hp: number; radius: number; tall?: number; poise: number;
+  /** 0 every blow interrupts it, 1 only real ones, 2 only crushing ones, 3 none. */
+  firm: number;
+  /** Against 1: how easily it is driven back. 0 stands like a house. */
+  mass?: number;
+  absorb?: number;
+  /** Share of a blow that counts, unless its move says otherwise from `soft` on. */
+  taken?: number;
+  /** Lead on the back: blows from behind, within so many degrees to each side, do so little and are thrown back. */
+  plate?: { back: number; taken: number };
+  /** Cannot be stabbed in the back. */
+  wary?: boolean;
+  /** Too large to be thrown down or moved about by an execution. */
+  big?: boolean;
+  /** Seconds it stays open. */
+  open?: number;
+  moves: Record<string, Move>;
+}
+
+/** A length of time in which nothing else can be done. */
+export interface Act { time: number; /** From then on: roll, next blow, guard, walking. */ roll?: number; next?: number; block?: number; walk?: number }
+/** Numbers that hold for everybody: content/blows.ts. */
+export interface Common {
+  acts: Record<'hurt' | 'hurt-big' | 'down' | 'rise' | 'guard-hit' | 'guard-broken' | 'bounce' | 'clang' | 'drink' | 'kill' | 'killed' | 'backstab' | 'stabbed' | 'backstep' | 'roll' | 'hard-landing' | 'caught', Act>;
+  grades: Record<Load, Grade>;
+  speed: { walk: number; jog: number; run: number; guard: number; drink: number };
+  cost: { roll: number; backstep: number; run: number; parry: number };
+  /** Metres of a step back, seconds of it in which nothing touches. */
+  backstep: { metres: number; safe: number };
+  /** Seconds a press is remembered; seconds the guard must be down before it can turn a blow aside again. */
+  buffer: number; fresh: number;
+  /** Seconds without a blow until balance comes back, and share of it that comes back in a second. */
+  calm: number; whole: number;
+  /** The moment of an execution, of a stab and of the drink that counts. */
+  bite: { kill: number; backstab: number }; gulp: number;
+  open: number;
+}
+
+/** What the fight remembers about a body between two steps. Nobody else reads it. */
+export interface Mind {
+  build: Build | null; sort: Sort | null; moves: Record<string, Move>;
+  mv: Move | null;
+  /** The grade of load at the beginning of this action: it does not change in the middle. */
+  grade: Grade;
+  /** Seconds a blow was held back, and how many times stronger it is for it. */
+  held: number; times: number;
+  /** Whom which edge has touched. */
+  touched: Set<string>;
+  /** Seconds the guard is up, seconds it was down before, and whether it may turn a blow aside. */
+  up: number; off: number; fresh: boolean;
+  want: '' | 'light' | 'heavy' | 'roll' | 'drink'; wantT: number; holding: boolean;
+  /** Direction of a roll, and whether it is a step back. */
+  dx: number; dz: number;
+  /** How far it is still pushed, and which way. */
+  sx: number; sz: number; left: number;
+  /** Its walking speed now: nobody starts or stops at once. */
+  gx: number; gz: number;
+  /** Seconds without a blow, without an effort, of running, since a roll. */
+  calm: number; rest: number; runT: number; rolledT: number;
+  winded: boolean; plunge: boolean; bitten: boolean;
+  /** The other one of an execution or a grab. */
+  pair: Body | null;
+  /** How often it was interrupted in a row. */
+  row: number;
+}
