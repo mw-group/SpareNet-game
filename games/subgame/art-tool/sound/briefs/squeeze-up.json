@@ -1,0 +1,301 @@
+{
+ "title": "Squeeze Up",
+ "game": "Small groups of birds land on the eaves in the evening. You push them together on the branches, because only the two at the ends of a row feel the wind. Then an old man blows out his lamp, and in the morning everybody who did not have to sleep in his kitchen sings one note.",
+ "player": "Somebody who wants to look after something for a few minutes. Nobody dies, nobody is scolded.",
+ "mood": "Quiet, woolly, a winter evening seen through a warm window. Never sad, never sugary.",
+ "music": [
+  {
+   "id": "amb-dusk",
+   "file": "amb-dusk.wav",
+   "seconds": 6,
+   "often": "always",
+   "what": "LOOP. A snowy valley in the evening: soft air, now and then one far, gentle tone.",
+   "zh": "傍晚",
+   "loop": true
+  },
+  {
+   "id": "amb-wind",
+   "file": "amb-wind.wav",
+   "seconds": 6,
+   "often": "often",
+   "what": "LOOP, together with the evening. A windy night, not frightening.",
+   "zh": "风",
+   "loop": true
+  },
+  {
+   "id": "amb-room",
+   "file": "amb-room.wav",
+   "seconds": 8,
+   "often": "sometimes",
+   "what": "LOOP. The kitchen: a stove, a clock, a slow tune the old man hums to himself.",
+   "zh": "厨房",
+   "loop": true
+  },
+  {
+   "id": "thaw",
+   "file": "thaw.wav",
+   "seconds": 6.4,
+   "often": "rarely",
+   "what": "A winter is over: drops from the roof, then the birds' tune, slowly.",
+   "zh": "雪化了"
+  },
+  {
+   "id": "spring",
+   "file": "spring.wav",
+   "seconds": 12.4,
+   "often": "once",
+   "what": "Spring, the end of the story: the birds' tune twice, whistled, with somebody dancing slowly in a kitchen.",
+   "zh": "春天"
+  }
+ ],
+ "effects": [
+  {
+   "id": "n0",
+   "file": "n0.wav",
+   "seconds": 0.75,
+   "often": "very often",
+   "what": "One bird whistles note 1 of 14 of one tune, about a fifth of a second after the one before. The first twelve make a complete little tune, the last two close it once more; the first five alone must already sound finished.",
+   "zh": "早上第 1 只"
+  },
+  {
+   "id": "n1",
+   "file": "n1.wav",
+   "seconds": 0.75,
+   "often": "very often",
+   "what": "One bird whistles note 2 of 14 of one tune, about a fifth of a second after the one before. The first twelve make a complete little tune, the last two close it once more; the first five alone must already sound finished.",
+   "zh": "早上第 2 只"
+  },
+  {
+   "id": "n2",
+   "file": "n2.wav",
+   "seconds": 0.75,
+   "often": "very often",
+   "what": "One bird whistles note 3 of 14 of one tune, about a fifth of a second after the one before. The first twelve make a complete little tune, the last two close it once more; the first five alone must already sound finished.",
+   "zh": "早上第 3 只"
+  },
+  {
+   "id": "n3",
+   "file": "n3.wav",
+   "seconds": 0.75,
+   "often": "very often",
+   "what": "One bird whistles note 4 of 14 of one tune, about a fifth of a second after the one before. The first twelve make a complete little tune, the last two close it once more; the first five alone must already sound finished.",
+   "zh": "早上第 4 只"
+  },
+  {
+   "id": "n4",
+   "file": "n4.wav",
+   "seconds": 0.75,
+   "often": "very often",
+   "what": "One bird whistles note 5 of 14 of one tune, about a fifth of a second after the one before. The first twelve make a complete little tune, the last two close it once more; the first five alone must already sound finished.",
+   "zh": "早上第 5 只"
+  },
+  {
+   "id": "n5",
+   "file": "n5.wav",
+   "seconds": 0.75,
+   "often": "very often",
+   "what": "One bird whistles note 6 of 14 of one tune, about a fifth of a second after the one before. The first twelve make a complete little tune, the last two close it once more; the first five alone must already sound finished.",
+   "zh": "早上第 6 只"
+  },
+  {
+   "id": "n6",
+   "file": "n6.wav",
+   "seconds": 0.75,
+   "often": "very often",
+   "what": "One bird whistles note 7 of 14 of one tune, about a fifth of a second after the one before. The first twelve make a complete little tune, the last two close it once more; the first five alone must already sound finished.",
+   "zh": "早上第 7 只"
+  },
+  {
+   "id": "n7",
+   "file": "n7.wav",
+   "seconds": 0.75,
+   "often": "very often",
+   "what": "One bird whistles note 8 of 14 of one tune, about a fifth of a second after the one before. The first twelve make a complete little tune, the last two close it once more; the first five alone must already sound finished.",
+   "zh": "早上第 8 只"
+  },
+  {
+   "id": "n8",
+   "file": "n8.wav",
+   "seconds": 0.75,
+   "often": "very often",
+   "what": "One bird whistles note 9 of 14 of one tune, about a fifth of a second after the one before. The first twelve make a complete little tune, the last two close it once more; the first five alone must already sound finished.",
+   "zh": "早上第 9 只"
+  },
+  {
+   "id": "n9",
+   "file": "n9.wav",
+   "seconds": 0.75,
+   "often": "very often",
+   "what": "One bird whistles note 10 of 14 of one tune, about a fifth of a second after the one before. The first twelve make a complete little tune, the last two close it once more; the first five alone must already sound finished.",
+   "zh": "早上第 10 只"
+  },
+  {
+   "id": "n10",
+   "file": "n10.wav",
+   "seconds": 0.75,
+   "often": "very often",
+   "what": "One bird whistles note 11 of 14 of one tune, about a fifth of a second after the one before. The first twelve make a complete little tune, the last two close it once more; the first five alone must already sound finished.",
+   "zh": "早上第 11 只"
+  },
+  {
+   "id": "n11",
+   "file": "n11.wav",
+   "seconds": 0.75,
+   "often": "very often",
+   "what": "One bird whistles note 12 of 14 of one tune, about a fifth of a second after the one before. The first twelve make a complete little tune, the last two close it once more; the first five alone must already sound finished.",
+   "zh": "早上第 12 只"
+  },
+  {
+   "id": "n12",
+   "file": "n12.wav",
+   "seconds": 0.75,
+   "often": "very often",
+   "what": "One bird whistles note 13 of 14 of one tune, about a fifth of a second after the one before. The first twelve make a complete little tune, the last two close it once more; the first five alone must already sound finished.",
+   "zh": "早上第 13 只"
+  },
+  {
+   "id": "n13",
+   "file": "n13.wav",
+   "seconds": 0.75,
+   "often": "very often",
+   "what": "One bird whistles note 14 of 14 of one tune, about a fifth of a second after the one before. The first twelve make a complete little tune, the last two close it once more; the first five alone must already sound finished.",
+   "zh": "早上第 14 只"
+  },
+  {
+   "id": "flock",
+   "file": "flock.wav",
+   "seconds": 1.1,
+   "often": "often",
+   "what": "A flock comes down on the roof.",
+   "zh": "落下"
+  },
+  {
+   "id": "lift",
+   "file": "lift.wav",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "A group is picked up: small wings.",
+   "zh": "拿起"
+  },
+  {
+   "id": "land",
+   "file": "land.wav",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "A group sits down on wood and snow.",
+   "zh": "放下"
+  },
+  {
+   "id": "turn",
+   "file": "turn.wav",
+   "seconds": 0.32,
+   "often": "often",
+   "what": "A group hops round to face the other way.",
+   "zh": "掉头"
+  },
+  {
+   "id": "purr",
+   "file": "purr.wav",
+   "seconds": 0.95,
+   "often": "very often",
+   "what": "Two groups become one row: feathers rub, several small throats are content. The longer the row the lower it is played. The best sound of the game.",
+   "zh": "挤到一起"
+  },
+  {
+   "id": "blow",
+   "file": "blow.wav",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "The old man blows out his lamp.",
+   "zh": "吹灯"
+  },
+  {
+   "id": "sleep",
+   "file": "sleep.wav",
+   "seconds": 3.4,
+   "often": "often",
+   "what": "Everybody falls asleep.",
+   "zh": "睡着"
+  },
+  {
+   "id": "gale",
+   "file": "gale.wav",
+   "seconds": 4.2,
+   "often": "often",
+   "what": "A strong gust goes over the row.",
+   "zh": "一阵大风"
+  },
+  {
+   "id": "hoo",
+   "file": "hoo.wav",
+   "seconds": 1.7,
+   "often": "sometimes",
+   "what": "An owl is curious. Not a threat.",
+   "zh": "猫头鹰"
+  },
+  {
+   "id": "hopp",
+   "file": "hopp.wav",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "A row jumps apart in surprise.",
+   "zh": "吓散"
+  },
+  {
+   "id": "door",
+   "file": "door.wav",
+   "seconds": 1.7,
+   "often": "sometimes",
+   "what": "The kitchen door opens, somebody is carried in, a kind word without words.",
+   "zh": "抱进厨房"
+  },
+  {
+   "id": "dawn",
+   "file": "dawn.wav",
+   "seconds": 2.2,
+   "often": "often",
+   "what": "The first light.",
+   "zh": "天亮"
+  },
+  {
+   "id": "bud",
+   "file": "bud.wav",
+   "seconds": 1.8,
+   "often": "sometimes",
+   "what": "A bud on the tree opens.",
+   "zh": "发芽"
+  },
+  {
+   "id": "buy",
+   "file": "buy.wav",
+   "seconds": 1,
+   "often": "sometimes",
+   "what": "Something is taken from the shelf.",
+   "zh": "换东西"
+  },
+  {
+   "id": "tap",
+   "file": "tap.wav",
+   "seconds": 0.08,
+   "often": "very often",
+   "what": "A button.",
+   "zh": "按钮"
+  },
+  {
+   "id": "move",
+   "file": "move.wav",
+   "seconds": 0.05,
+   "often": "very often",
+   "what": "The mark moves on.",
+   "zh": "移动"
+  },
+  {
+   "id": "nope",
+   "file": "nope.wav",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "Not possible now. Friendly.",
+   "zh": "不行"
+  }
+ ]
+}

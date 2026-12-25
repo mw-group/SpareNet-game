@@ -1,0 +1,86 @@
+# python3 sound-make.py : computes every sound of the tree, all soft and in C major, so that birds may sing over each other.
+import numpy as np, wave, os
+R=22050; out=os.path.join(os.path.dirname(os.path.abspath(__file__)),'assets','sfx'); os.makedirs(out,exist_ok=True)
+rng=np.random.default_rng(813); T=lambda s:np.arange(int(round(R*s)))/R; hz=lambda n:440*2**((n-69)/12); N=lambda s:rng.normal(size=int(round(R*s)))
+def save(n,x,peak,fade=.02,loop=False,slow=1):
+    if not loop: k=int(R*fade); x=x.copy(); x[-k:]*=np.linspace(1,0,k)
+    x=x[::slow]/np.abs(x).max()*peak; w=wave.open(f'{out}/{n}.wav','wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(R//slow); w.writeframes((x*32767).astype('<i2').tobytes()); w.close()
+def band(x,lo,hi,p=4):
+    f=np.fft.rfft(x); q=np.fft.rfftfreq(len(x),1/R); f*=1/(1+(lo/np.maximum(q,1))**p)/(1+(q/hi)**p); return np.fft.irfft(f,len(x))
+def add(x,y,at,v=1,wrap=True):
+    i=int(at*R)+np.arange(len(y))
+    if wrap: np.add.at(x,i%len(x),y*v)
+    else: i=i[i<len(x)]; x[i]+=y[:len(i)]*v
+def note(n,s,d,g=((1,1),(2,.3),(3,.12))): t=T(s); f=hz(n); return sum(v*np.sin(2*np.pi*f*h*t)*np.exp(-t/(d/h**.5)) for h,v in g)*np.minimum(1,t/.004)*np.minimum(1,(s-t)/.02)
+def reed(n,s,b=.7): t=T(s); ph=2*np.pi*hz(n)*t+.12*np.sin(2*np.pi*5*t); return sum(np.sin(ph*k)*b**k for k in range(1,9))*np.minimum(1,t/.03)*np.minimum(1,(s-t)/.05)
+def knock(f,d,s=.2): t=T(s); return np.sin(2*np.pi*f*t*(1-.2*t/s))*np.exp(-t/d)*np.minimum(1,t/.001)
+def tick(lo,hi,d=.012,s=.06): return band(N(s),lo,hi)*np.exp(-T(s)/d)
+z=lambda s:np.zeros(int(round(R*s)))
+z=lambda s:np.zeros(int(round(R*s)))
+SOFT=((1,1),(2,.18),(3,.05))
+def whis(n,s,bend=.05,v=5.5):
+    t=T(s); f=hz(n)*(1-bend*np.exp(-t/.035))*(1+.006*np.sin(2*np.pi*v*t)); ph=2*np.pi*np.cumsum(f)/R; return (np.sin(ph)+.12*np.sin(2*ph))*np.minimum(1,t/.018)*np.exp(-t/(s*.42))*np.minimum(1,(s-t)/.04)
+def puff(lo,hi,s,p=1): t=T(s); return band(N(s),lo,hi)*np.sin(np.pi*(t/s)**p)**2
+def soft(x): n=int(.4*R); y=x[:-n].copy(); y[:n]=y[:n]*np.linspace(0,1,n)**.5+x[-n:]*np.linspace(1,0,n)**.5; return y
+# The morning tune: one note for every bird, in the order they came; the thirteenth and fourteenth close it once more.
+for i,n in enumerate((76,79,84,83,79,81,84,88,86,83,81,84,79,84)): x=z(.75); add(x,whis(n,.55,.04+.02*(i%3)),0,1,False); add(x,note(n-12,.6,.25,SOFT),0,.35,False); save(f'n{i}',x,.42)
+def flap(s=.09): return puff(250,1500,s,.7)
+x=z(1.1)
+for i in range(9): add(x,flap(),i*.085+.02*rng.random(),1-.06*i,False)
+for at,n in ((.5,88),(.72,86),(.85,91)): add(x,whis(n,.12,.12),at,.25,False)
+save('flock',x,.32)
+x=z(.3); add(x,flap(),0,1,False); add(x,flap(),.09,.8,False); add(x,whis(86,.12,.15),.05,.3,False); save('lift',x,.3)
+x=z(.3); add(x,puff(200,900,.12),0,1,False); add(x,knock(170,.03,.12),.04,.5,False); save('land',x,.34)
+x=z(.32); add(x,flap(.07),0,1,False); add(x,whis(83,.1,.2),.06,.35,False); add(x,flap(.07),.13,.7,False); save('turn',x,.3)
+# Squeezed together: feathers rubbing and several contented throats.
+x=z(.95); add(x,puff(300,1300,.35),0,1,False); t=T(.8)
+for f,v in ((196,1),(247,.7),(294,.5)): add(x,np.sin(2*np.pi*f*t+.5*np.sin(2*np.pi*23*t))*(.55+.45*np.sin(2*np.pi*23*t))*np.sin(np.pi*t/.8)**1.2*.8,.1,v*.4,False)
+save('purr',x,.42)
+x=z(.9); add(x,puff(400,2600,.32,.6),0,1,False); t=T(.5); add(x,np.sin(2*np.pi*np.cumsum(330*np.exp(-t/.4))/R)*np.exp(-t/.16),.25,.12,False); save('blow',x,.4)
+x=z(3.4)
+for at,n in ((0,60),(.45,67),(.9,64),(1.5,72)): add(x,note(n,1.8,.8,SOFT),at,.7,False)
+add(x,puff(200,700,3),.2,.35,False); save('sleep',x,.4,fade=.5,slow=2)
+t=T(4.2); x=band(N(4.2),160,900)*(np.sin(np.pi*t/4.2)**2)*(1+.4*np.sin(2*np.pi*.9*t)); w=np.sin(2*np.pi*np.cumsum(420+120*np.sin(2*np.pi*.35*t))/R)*np.sin(np.pi*t/4.2)**3; save('gale',x/np.abs(x).max()+.08*w,.4,fade=.4,slow=2)
+def hoot(n,s): t=T(s); return (np.sin(2*np.pi*np.cumsum(hz(n)*(1+.04*np.sin(np.pi*t/s)))/R)+.1*band(N(s),200,700)/2)*np.sin(np.pi*t/s)**.8
+x=z(1.7); add(x,hoot(55,.35),0,.8,False); add(x,hoot(55,.18),.5,.5,False); add(x,hoot(53,.8),.74,1,False); save('hoo',x,.45,slow=2)
+x=z(.5)
+for i in range(5): add(x,flap(.06),i*.06,1,False)
+add(x,whis(91,.1,.2),.02,.5,False); add(x,whis(88,.1,.2),.14,.4,False); save('hopp',x,.34)
+x=z(1.7); add(x,knock(140,.04,.2)+.3*tick(600,2200,.012,.2),0,1,False); t=T(.6); add(x,band(((np.cumsum(180+90*t)/R)%1)-.5,300,1200)*np.sin(np.pi*t/.6)*.35,.15,1,False)
+for at,n in ((.8,64),(1.05,67)): add(x,note(n,.6,.3,SOFT),at,.6,False)
+save('door',x,.4)
+x=z(2.2)
+for at,n in ((0,60),(.3,64),(.6,67),(.9,71)): add(x,note(n,1.2,.6,SOFT),at,.7,False)
+save('dawn',x,.36,fade=.3,slow=2)
+x=z(1.8)
+for at,n in ((0,79),(.12,84),(.24,88),(.42,91)): add(x,note(n,1.2,.4,SOFT),at,.8,False)
+add(x,puff(1200,4000,.4),0,.12,False); save('bud',x,.4)
+x=z(1); add(x,knock(420,.02,.1),0,.8,False)
+for at,n in ((.08,76),(.2,83)): add(x,note(n,.7,.25,SOFT),at,1,False)
+save('buy',x,.36)
+# The thaw: drops, then the tune at walking pace. The spring: the whole tune with a bass.
+x=z(6.4)
+for at in np.sort(rng.random(16))*3: add(x,note(rng.choice([84,88,91,95]),.3,.05,SOFT),at,.35,False)
+M=(76,79,84,83,79,81,84,88,86,83,81,84)
+for i,n in enumerate(M[:8]): add(x,note(n,1,.45,SOFT),2+i*.42,.9,False)
+for i,n in enumerate((48,53,55,48)): add(x,note(n,1.6,.8,SOFT),2+i*.84,.8,False)
+save('thaw',x,.46,fade=.4)
+x=z(12.4)
+for r in range(2):
+    for i,n in enumerate(M): add(x,whis(n,.5,.03),.2+(r*13+i)*.4,.6,False); add(x,note(n-(12 if r else 0),.9,.4,SOFT),.2+(r*13+i)*.4,.55,False)
+for i in range(13): c=(48,53,55,57,53,55,48)[i%7]; add(x,note(c,1.4,.6,SOFT),.2+i*.8,.8,False); add(x,note(c+16 if c!=57 else 72,.6,.25,SOFT),.6+i*.8,.3,False)
+for at,n in ((10.6,72),(10.75,76),(10.9,79),(11.05,84)): add(x,note(n,1.2,.6,SOFT),at,.7,False)
+save('spring',x,.5,fade=.4,slow=2)
+# Behind everything.
+n=soft(band(N(6.4),120,480,3)); t=T(6); x=n/np.abs(n).max()*(.7+.3*np.sin(2*np.pi*t/6))
+for at,m in ((.5,72),(2.1,67),(3.6,76),(4.9,71)): add(x,note(m,1.4,.6,SOFT),at,.22)
+save('amb-dusk',x,.3,loop=True,slow=2)
+n=soft(band(N(6.4),180,900,3)); x=n/np.abs(n).max()*(.55+.45*np.sin(2*np.pi*t/3)); x+=.05*np.sin(2*np.pi*(np.round(390*6)/6*t+20*np.sin(2*np.pi*t/3)))*(.5+.5*np.sin(2*np.pi*t/3)); save('amb-wind',x,.34,loop=True,slow=2)
+x=z(8)
+for i in range(8): add(x,knock(900,.008,.05),i*1.0,.18); add(x,tick(500,2500,.01,.05),rng.random()*8,.3)
+for i,(m,c) in enumerate(((60,(64,67)),(57,(60,64)),(53,(57,60)),(55,(59,62)))):
+    add(x,note(m,2,.9,SOFT),i*2,.6)
+    for q,k in ((.5,0),(1,1),(1.5,0)): add(x,note(c[k]+12,1.1,.5,SOFT),i*2+q,.34)
+save('amb-room',x,.34,loop=True,slow=2)
+save('tap',knock(620,.016,.08)+.2*tick(1200,3500,.006,.08),.3); save('move',knock(900,.01,.05),.18); x=z(.3); add(x,knock(240,.04,.14),0,1,False); add(x,knock(210,.05,.16),.12,1,False); save('nope',x,.3)
+print(sum(os.path.getsize(f'{out}/{f}') for f in os.listdir(out))//1024,'kB')

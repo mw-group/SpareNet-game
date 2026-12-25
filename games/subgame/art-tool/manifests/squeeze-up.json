@@ -1,0 +1,821 @@
+{
+ "style": "Old airbrush illustration of a snowy evening: only soft gradients and glowing light, no outlines at all, round little birds like balls of wool, light from the upper left. Snow blue-grey, window yellow, cheek pink, bark brown, pine blue. No text, no numbers, no logo, no border.",
+ "items": [
+  {
+   "name": "b0",
+   "file": "assets/b0.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "A tiny round bird like a ball of wool, seen from the front, awake, feet at the bottom: white-cheeked, dark blue-grey cap with two black dots. Only this object, no people, no scenery."
+  },
+  {
+   "name": "z0",
+   "file": "assets/z0.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "The same bird fast asleep, eyes shut, head drawn in, a little wider: white-cheeked, dark blue-grey cap with two black dots. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b1",
+   "file": "assets/b1.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "A tiny round bird like a ball of wool, seen from the front, awake, feet at the bottom: the roundest, reddish brown cap, rosy. Only this object, no people, no scenery."
+  },
+  {
+   "name": "z1",
+   "file": "assets/z1.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "The same bird fast asleep, eyes shut, head drawn in, a little wider: the roundest, reddish brown cap, rosy. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b2",
+   "file": "assets/b2.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "A tiny round bird like a ball of wool, seen from the front, awake, feet at the bottom: the thinnest looking, light blue-grey cap. Only this object, no people, no scenery."
+  },
+  {
+   "name": "z2",
+   "file": "assets/z2.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "The same bird fast asleep, eyes shut, head drawn in, a little wider: the thinnest looking, light blue-grey cap. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b3",
+   "file": "assets/b3.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "A tiny round bird like a ball of wool, seen from the front, awake, feet at the bottom: dark cap, three dark buttons down its chest. Only this object, no people, no scenery."
+  },
+  {
+   "name": "z3",
+   "file": "assets/z3.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "The same bird fast asleep, eyes shut, head drawn in, a little wider: dark cap, three dark buttons down its chest. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b4",
+   "file": "assets/b4.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "A tiny round bird like a ball of wool, seen from the front, awake, feet at the bottom: yellow-green cap. Only this object, no people, no scenery."
+  },
+  {
+   "name": "z4",
+   "file": "assets/z4.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "The same bird fast asleep, eyes shut, head drawn in, a little wider: yellow-green cap. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b5",
+   "file": "assets/b5.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "A tiny round bird like a ball of wool, seen from the front, awake, feet at the bottom: chestnut brown, brown bib. Only this object, no people, no scenery."
+  },
+  {
+   "name": "z5",
+   "file": "assets/z5.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "The same bird fast asleep, eyes shut, head drawn in, a little wider: chestnut brown, brown bib. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b6",
+   "file": "assets/b6.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "A tiny round bird like a ball of wool, seen from the front, awake, feet at the bottom: almost white, pale blue. Only this object, no people, no scenery."
+  },
+  {
+   "name": "z6",
+   "file": "assets/z6.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "The same bird fast asleep, eyes shut, head drawn in, a little wider: almost white, pale blue. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b7",
+   "file": "assets/b7.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "A tiny round bird like a ball of wool, seen from the front, awake, feet at the bottom: green-grey cap, very short tail. Only this object, no people, no scenery."
+  },
+  {
+   "name": "z7",
+   "file": "assets/z7.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "The same bird fast asleep, eyes shut, head drawn in, a little wider: green-grey cap, very short tail. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b8",
+   "file": "assets/b8.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "A tiny round bird like a ball of wool, seen from the front, awake, feet at the bottom: rosy pink. Only this object, no people, no scenery."
+  },
+  {
+   "name": "z8",
+   "file": "assets/z8.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "The same bird fast asleep, eyes shut, head drawn in, a little wider: rosy pink. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b9",
+   "file": "assets/b9.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "A tiny round bird like a ball of wool, seen from the front, awake, feet at the bottom: dark plum and grey. Only this object, no people, no scenery."
+  },
+  {
+   "name": "z9",
+   "file": "assets/z9.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "The same bird fast asleep, eyes shut, head drawn in, a little wider: dark plum and grey. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b10",
+   "file": "assets/b10.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "A tiny round bird like a ball of wool, seen from the front, awake, feet at the bottom: plain light grey. Only this object, no people, no scenery."
+  },
+  {
+   "name": "z10",
+   "file": "assets/z10.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "The same bird fast asleep, eyes shut, head drawn in, a little wider: plain light grey. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b11",
+   "file": "assets/b11.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "A tiny round bird like a ball of wool, seen from the front, awake, feet at the bottom: steel blue with a small tuft. Only this object, no people, no scenery."
+  },
+  {
+   "name": "z11",
+   "file": "assets/z11.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "The same bird fast asleep, eyes shut, head drawn in, a little wider: steel blue with a small tuft. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b12",
+   "file": "assets/b12.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "A tiny round bird like a ball of wool, seen from the front, awake, feet at the bottom: moss green. Only this object, no people, no scenery."
+  },
+  {
+   "name": "z12",
+   "file": "assets/z12.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "The same bird fast asleep, eyes shut, head drawn in, a little wider: moss green. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b13",
+   "file": "assets/b13.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "A tiny round bird like a ball of wool, seen from the front, awake, feet at the bottom: plum red. Only this object, no people, no scenery."
+  },
+  {
+   "name": "z13",
+   "file": "assets/z13.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "The same bird fast asleep, eyes shut, head drawn in, a little wider: plum red. Only this object, no people, no scenery."
+  },
+  {
+   "name": "b14",
+   "file": "assets/b14.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "A tiny round bird like a ball of wool, seen from the front, awake, feet at the bottom: a stranger: dusty violet, a little ruffled. Only this object, no people, no scenery."
+  },
+  {
+   "name": "z14",
+   "file": "assets/z14.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "The same bird fast asleep, eyes shut, head drawn in, a little wider: a stranger: dusty violet, a little ruffled. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cheeks",
+   "file": "assets/cheeks.png",
+   "size": [
+    180,
+    80
+   ],
+   "prompt": "Two soft pink cheek spots, nothing else. Only this object, no people, no scenery."
+  },
+  {
+   "name": "frost",
+   "file": "assets/frost.png",
+   "size": [
+    232,
+    208
+   ],
+   "prompt": "A thin pale blue veil of frost in the shape of a round bird, half transparent. Only this object, no people, no scenery."
+  },
+  {
+   "name": "dusk",
+   "transparent": false,
+   "file": "assets/dusk.png",
+   "size": [
+    1800,
+    720
+   ],
+   "prompt": "A snowy valley at dusk: warm pink light at the horizon, blue-grey sky, a row of pine shapes, soft white snow in front. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "night",
+   "transparent": false,
+   "file": "assets/night.png",
+   "size": [
+    1800,
+    720
+   ],
+   "prompt": "The same valley at night, dark blue, a few stars. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "dawn",
+   "transparent": false,
+   "file": "assets/dawn.png",
+   "size": [
+    1800,
+    720
+   ],
+   "prompt": "The same valley at sunrise, apricot sky, bright snow. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "spring",
+   "transparent": false,
+   "file": "assets/spring.png",
+   "size": [
+    1800,
+    720
+   ],
+   "prompt": "The same valley in spring, light blue sky, green meadow with small white flowers. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "trunk",
+   "file": "assets/trunk.png",
+   "size": [
+    300,
+    800
+   ],
+   "prompt": "A thick bare tree trunk, straight, forking at the top. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "branch5",
+   "file": "assets/branch5.png",
+   "size": [
+    800,
+    140
+   ],
+   "prompt": "A bare horizontal branch growing from the left edge, snow on top, long enough for 5 small birds. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bare5",
+   "file": "assets/bare5.png",
+   "size": [
+    800,
+    140
+   ],
+   "prompt": "The same branch without snow, long enough for 5 small birds. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bare8",
+   "file": "assets/bare8.png",
+   "size": [
+    1196,
+    140
+   ],
+   "prompt": "The same branch without snow, long enough for 8 small birds. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bare6",
+   "file": "assets/bare6.png",
+   "size": [
+    932,
+    140
+   ],
+   "prompt": "The same branch without snow, long enough for 6 small birds. Only this object, no people, no scenery."
+  },
+  {
+   "name": "branch8",
+   "file": "assets/branch8.png",
+   "size": [
+    1196,
+    140
+   ],
+   "prompt": "A bare horizontal branch growing from the left edge, snow on top, long enough for 8 small birds. Only this object, no people, no scenery."
+  },
+  {
+   "name": "branch6",
+   "file": "assets/branch6.png",
+   "size": [
+    932,
+    140
+   ],
+   "prompt": "A bare horizontal branch growing from the left edge, snow on top, long enough for 6 small birds. Only this object, no people, no scenery."
+  },
+  {
+   "name": "branch3",
+   "file": "assets/branch3.png",
+   "size": [
+    536,
+    140
+   ],
+   "prompt": "A bare horizontal branch growing from the left edge, snow on top, long enough for 3 small birds, broken off at the end. Only this object, no people, no scenery."
+  },
+  {
+   "name": "stump",
+   "file": "assets/stump.png",
+   "size": [
+    180,
+    140
+   ],
+   "prompt": "The short stump of a branch that has broken off, growing from the left edge. Only this object, no people, no scenery."
+  },
+  {
+   "name": "eaves",
+   "file": "assets/eaves.png",
+   "size": [
+    1800,
+    120
+   ],
+   "prompt": "A long straight edge of a roof with snow on top and icicles below, running from edge to edge. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "straw",
+   "file": "assets/straw.png",
+   "size": [
+    140,
+    260
+   ],
+   "prompt": "A small straw mat hanging down. Only this object, no people, no scenery."
+  },
+  {
+   "name": "window",
+   "file": "assets/window.png",
+   "size": [
+    524,
+    524
+   ],
+   "prompt": "A wooden window from outside, yellow light, the head and shoulders of an old man with white hair behind the lower left pane, snow on the sill. Only this object, no people, no scenery."
+  },
+  {
+   "name": "window-d",
+   "file": "assets/window-d.png",
+   "size": [
+    524,
+    524
+   ],
+   "prompt": "The same window with the lamp out, dark blue, the old man only a shadow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "shine",
+   "file": "assets/shine.png",
+   "size": [
+    620,
+    520
+   ],
+   "prompt": "A soft round glow of yellow light, nothing else. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "lamp",
+   "file": "assets/lamp.png",
+   "size": [
+    220,
+    260
+   ],
+   "prompt": "A small oil lamp with a yellow flame. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owl",
+   "file": "assets/owl.png",
+   "size": [
+    640,
+    760
+   ],
+   "prompt": "The dark blue silhouette of a big owl from the front, no eyes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "owl-e",
+   "file": "assets/owl-e.png",
+   "size": [
+    320,
+    140
+   ],
+   "prompt": "Only the two round yellow eyes of an owl, calm. Only this object, no people, no scenery."
+  },
+  {
+   "name": "flake",
+   "file": "assets/flake.png",
+   "size": [
+    44,
+    44
+   ],
+   "prompt": "One soft round snowflake. Only this object, no people, no scenery."
+  },
+  {
+   "name": "gust",
+   "file": "assets/gust.png",
+   "size": [
+    840,
+    80
+   ],
+   "prompt": "One long curved streak of wind, white, half transparent. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cut",
+   "file": "assets/cut.png",
+   "size": [
+    28,
+    220
+   ],
+   "prompt": "A vertical dashed line, light yellow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "pill",
+   "file": "assets/pill.png",
+   "size": [
+    112,
+    68
+   ],
+   "prompt": "A small empty rounded plate of snow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "pill-c",
+   "file": "assets/pill-c.png",
+   "size": [
+    112,
+    68
+   ],
+   "prompt": "A small empty rounded plate of snow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "pill-w",
+   "file": "assets/pill-w.png",
+   "size": [
+    112,
+    68
+   ],
+   "prompt": "A small empty rounded plate of snow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "s-clear",
+   "file": "assets/s-clear.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A yellow crescent moon. Only this object, no people, no scenery."
+  },
+  {
+   "name": "s-snow",
+   "file": "assets/s-snow.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "A white snow crystal. Only this object, no people, no scenery."
+  },
+  {
+   "name": "s-wind",
+   "file": "assets/s-wind.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "Three white curls of wind. Only this object, no people, no scenery."
+  },
+  {
+   "name": "s-owl",
+   "file": "assets/s-owl.png",
+   "size": [
+    128,
+    128
+   ],
+   "prompt": "The head of an owl, very simple. Only this object, no people, no scenery."
+  },
+  {
+   "name": "note",
+   "file": "assets/note.png",
+   "size": [
+    100,
+    120
+   ],
+   "prompt": "A blue music note. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bud",
+   "file": "assets/bud.png",
+   "size": [
+    80,
+    100
+   ],
+   "prompt": "A closed brown bud. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bud-o",
+   "file": "assets/bud-o.png",
+   "size": [
+    100,
+    112
+   ],
+   "prompt": "A bud that has opened into two small green leaves. Only this object, no people, no scenery."
+  },
+  {
+   "name": "flower",
+   "file": "assets/flower.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A frost flower on glass, pale blue, six arms. Only this object, no people, no scenery."
+  },
+  {
+   "name": "pointer",
+   "file": "assets/pointer.png",
+   "size": [
+    140,
+    180
+   ],
+   "prompt": "A pointing hand, one finger up. Only this object, no people, no scenery."
+  },
+  {
+   "name": "box",
+   "file": "assets/box.png",
+   "size": [
+    220,
+    260
+   ],
+   "prompt": "A small wooden nest box with a round hole. Only this object, no people, no scenery."
+  },
+  {
+   "name": "room",
+   "transparent": false,
+   "file": "assets/room.png",
+   "size": [
+    1800,
+    720
+   ],
+   "prompt": "A wooden kitchen wall in lamplight with a long empty wooden table along the lower third, a dark window at the upper left, a red lamp shade at the top. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "k0",
+   "file": "assets/k0.png",
+   "size": [
+    240,
+    220
+   ],
+   "prompt": "A rolled small towel, from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k1",
+   "file": "assets/k1.png",
+   "size": [
+    240,
+    220
+   ],
+   "prompt": "A shoe box with a soft cloth in it, from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k2",
+   "file": "assets/k2.png",
+   "size": [
+    240,
+    220
+   ],
+   "prompt": "half a bowl of water, from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k3",
+   "file": "assets/k3.png",
+   "size": [
+    240,
+    220
+   ],
+   "prompt": "A saucer of millet, from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k4",
+   "file": "assets/k4.png",
+   "size": [
+    240,
+    220
+   ],
+   "prompt": "A thimble used as a cup, from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k5",
+   "file": "assets/k5.png",
+   "size": [
+    240,
+    220
+   ],
+   "prompt": "An old folded scarf, from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k6",
+   "file": "assets/k6.png",
+   "size": [
+    240,
+    220
+   ],
+   "prompt": "one chopstick on two rests as a perch, from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k7",
+   "file": "assets/k7.png",
+   "size": [
+    240,
+    220
+   ],
+   "prompt": "A magnifying glass, from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k8",
+   "file": "assets/k8.png",
+   "size": [
+    240,
+    220
+   ],
+   "prompt": "An open notebook, from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k9",
+   "file": "assets/k9.png",
+   "size": [
+    240,
+    220
+   ],
+   "prompt": "A second bowl, from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k10",
+   "file": "assets/k10.png",
+   "size": [
+    240,
+    220
+   ],
+   "prompt": "A small wooden chair, from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "k11",
+   "file": "assets/k11.png",
+   "size": [
+    240,
+    220
+   ],
+   "prompt": "A framed picture of twelve small birds, from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-tags",
+   "file": "assets/g-tags.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A few small paper name tags on strings, from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-ball",
+   "file": "assets/g-ball.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A fat ball with seeds in a net, from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-straw",
+   "file": "assets/g-straw.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A small straw mat, from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-vane",
+   "file": "assets/g-vane.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A red weather vane in the shape of an arrow with a bird, from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-seeds",
+   "file": "assets/g-seeds.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A green bag of sunflower seeds, from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-glass",
+   "file": "assets/g-glass.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A brass spyglass, from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-stove",
+   "file": "assets/g-stove.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "A small iron stove with a glowing window, from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cover",
+   "transparent": false,
+   "file": "cover.png",
+   "size": [
+    1200,
+    900
+   ],
+   "prompt": "A row of seven tiny round birds pressed together on a snowy branch at dusk, cheeks pink; below them two more asleep on another branch, at the lower right a window full of yellow light with an old man behind it, soft snowflakes, a valley of blue-grey pines"
+  }
+ ]
+}

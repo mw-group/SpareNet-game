@@ -1,0 +1,125 @@
+{
+ "en": {
+  "goal": "Push the birds together before the lamp goes out, so that everybody sings in the morning.",
+  "steps": [
+   "Drag a group from the eaves onto a branch, next to another group: they become one row.",
+   "Every bird loses some fat at night. The two at the ends of a row catch the wind and lose more; the number is what will be left by morning.",
+   "Tap a group to turn it round, so that a fat bird stands at the end. Blue and 0 means too cold.",
+   "The sign at the top left shows the weather and how long a row brings the owl. The dashed line shows where a row would jump apart.",
+   "Blow out the lamp. In the morning every bird that is not in the kitchen sings one song; songs buy things indoors and open the buds."
+  ],
+  "controls": [
+   {
+    "input": "Drag",
+    "does": "move a group"
+   },
+   {
+    "input": "Tap a group",
+    "does": "turn it round; then tap a branch to send it there"
+   },
+   {
+    "input": "Tap the lamp",
+    "does": "night"
+   },
+   {
+    "input": "Arrows, Space, F, Enter",
+    "does": "choose, pick up or put down, turn, lamp"
+   },
+   {
+    "input": "Gamepad stick, A, X, hold Y",
+    "does": "the same"
+   },
+   {
+    "input": "Esc",
+    "does": "back"
+   }
+  ],
+  "tips": [
+   "Two rows have four cold ends, one row has two.",
+   "Once the owl comes, two short rows are better than one long one.",
+   "A bird in the kitchen is not lost. It is back the next evening."
+  ]
+ },
+ "ja": {
+  "goal": "あかりを消すまえに小鳥を寄せて、朝、みんなでうたう。",
+  "steps": [
+   "軒の組をつかんで枝へ。ほかの組のとなりに置くと、一列になる。",
+   "夜はどの子も少しやせる。列の両はしは風があたって、もっとやせる。数字は朝にのこるふくらみ。",
+   "組をタップすると向きがかわる。ふっくらした子をはしへ。青い0は、さむすぎるしるし。",
+   "左上は今夜の空と、ふくろうが見にくる長さ。点線は、列が分かれるところ。",
+   "あかりを消すと夜。朝、台所にいない子がひとつずつうたう。うたで棚のものが手に入り、芽もふく。"
+  ],
+  "controls": [
+   {
+    "input": "ドラッグ",
+    "does": "組をうごかす"
+   },
+   {
+    "input": "組をタップ",
+    "does": "向きをかえる。つづけて枝をタップすると、そこへ"
+   },
+   {
+    "input": "あかりをタップ",
+    "does": "夜にする"
+   },
+   {
+    "input": "矢印・スペース・F・Enter",
+    "does": "えらぶ・持つ／置く・向き・あかり"
+   },
+   {
+    "input": "スティック・A・X・Y長押し",
+    "does": "おなじ"
+   },
+   {
+    "input": "Esc",
+    "does": "もどる"
+   }
+  ],
+  "tips": [
+   "二列なら寒いはしは四つ、一列なら二つ。",
+   "ふくろうが来るころは、長い一列より短い二列。",
+   "台所の子は、つぎの夕方には帰ってくる。"
+  ]
+ },
+ "zh": {
+  "goal": "吹灯以前把小鸟推到一起，早上一个不少地唱歌。",
+  "steps": [
+   "把屋檐上的一撮拖到枝上，放在另一撮旁边，就连成一排。",
+   "夜里每只都会瘦一点，一排两头的吹着风，瘦得更多。数字是到早上还剩几分胖。",
+   "点一下整撮掉头，让胖的站到边上。蓝色的 0 就是会冻僵。",
+   "左上角是今晚的天气，还有一排多长会招来猫头鹰。虚线是会断开的地方。",
+   "吹灯就到夜里。早上没进厨房的每只唱一首歌，歌可以换架子上的东西，芽也会发出来。"
+  ],
+  "controls": [
+   {
+    "input": "拖",
+    "does": "搬一撮鸟"
+   },
+   {
+    "input": "点一撮",
+    "does": "掉头；再点一根枝就飞过去"
+   },
+   {
+    "input": "点灯",
+    "does": "天黑"
+   },
+   {
+    "input": "方向键、空格、F、回车",
+    "does": "选、拿起放下、掉头、吹灯"
+   },
+   {
+    "input": "手柄摇杆、A、X、按住 Y",
+    "does": "一样"
+   },
+   {
+    "input": "Esc",
+    "does": "返回"
+   }
+  ],
+  "tips": [
+   "两排有四个冷位子，一排只有两个。",
+   "猫头鹰来的时候，两短排比一长排好。",
+   "进了厨房不算丢，第二天傍晚就回来。"
+  ]
+ }
+}
