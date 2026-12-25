@@ -1,0 +1,661 @@
+{
+ "style": "A page of a picture book in wax crayon over watercolour: coarse crayon grain with paper showing through, outlines only as a darker crayon of the same colour, wet washes behind. Wood brown, lime, brass yellow, brick red, leaf green, slate blue. No text, no numbers, no logo, no border.",
+ "items": [
+  {
+   "name": "r0-0",
+   "file": "assets/r0-0.png",
+   "size": [
+    280,
+    560
+   ],
+   "prompt": "Whole figure from the front, large head, standing, both hands holding a rope that would hang beside the head, waiting, a small smile: a stately woman of sixty with a grey bun, dark red blouse, long dark skirt. No rope in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r0-1",
+   "file": "assets/r0-1.png",
+   "size": [
+    280,
+    560
+   ],
+   "prompt": "Whole figure from the front, large head, both arms stretched up at the rope, eyes shut, about to pull: a stately woman of sixty with a grey bun, dark red blouse, long dark skirt. No rope in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r0-2",
+   "file": "assets/r0-2.png",
+   "size": [
+    280,
+    560
+   ],
+   "prompt": "Whole figure from the front, large head, hands pulled down to the belly, knees a little bent, mouth open: a stately woman of sixty with a grey bun, dark red blouse, long dark skirt. No rope in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r1-0",
+   "file": "assets/r1-0.png",
+   "size": [
+    280,
+    560
+   ],
+   "prompt": "Whole figure from the front, large head, standing, both hands holding a rope that would hang beside the head, waiting, a small smile: a fishmonger with a blue cap and blue shirt, grey trousers. No rope in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r1-1",
+   "file": "assets/r1-1.png",
+   "size": [
+    280,
+    560
+   ],
+   "prompt": "Whole figure from the front, large head, both arms stretched up at the rope, eyes shut, about to pull: a fishmonger with a blue cap and blue shirt, grey trousers. No rope in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r1-2",
+   "file": "assets/r1-2.png",
+   "size": [
+    280,
+    560
+   ],
+   "prompt": "Whole figure from the front, large head, hands pulled down to the belly, knees a little bent, mouth open: a fishmonger with a blue cap and blue shirt, grey trousers. No rope in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r2-0",
+   "file": "assets/r2-0.png",
+   "size": [
+    280,
+    560
+   ],
+   "prompt": "Whole figure from the front, large head, standing, both hands holding a rope that would hang beside the head, waiting, a small smile: a mill girl with two reddish braids, yellow blouse, olive skirt. No rope in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r2-1",
+   "file": "assets/r2-1.png",
+   "size": [
+    280,
+    560
+   ],
+   "prompt": "Whole figure from the front, large head, both arms stretched up at the rope, eyes shut, about to pull: a mill girl with two reddish braids, yellow blouse, olive skirt. No rope in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r2-2",
+   "file": "assets/r2-2.png",
+   "size": [
+    280,
+    560
+   ],
+   "prompt": "Whole figure from the front, large head, hands pulled down to the belly, knees a little bent, mouth open: a mill girl with two reddish braids, yellow blouse, olive skirt. No rope in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r3-0",
+   "file": "assets/r3-0.png",
+   "size": [
+    280,
+    560
+   ],
+   "prompt": "Whole figure from the front, large head, standing, both hands holding a rope that would hang beside the head, waiting, a small smile: a big blacksmith with black hair and beard, brown shirt, cream leather apron. No rope in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r3-1",
+   "file": "assets/r3-1.png",
+   "size": [
+    280,
+    560
+   ],
+   "prompt": "Whole figure from the front, large head, both arms stretched up at the rope, eyes shut, about to pull: a big blacksmith with black hair and beard, brown shirt, cream leather apron. No rope in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r3-2",
+   "file": "assets/r3-2.png",
+   "size": [
+    280,
+    560
+   ],
+   "prompt": "Whole figure from the front, large head, hands pulled down to the belly, knees a little bent, mouth open: a big blacksmith with black hair and beard, brown shirt, cream leather apron. No rope in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r4-0",
+   "file": "assets/r4-0.png",
+   "size": [
+    280,
+    560
+   ],
+   "prompt": "Whole figure from the front, large head, standing, both hands holding a rope that would hang beside the head, waiting, a small smile: a teacher with grey side hair and round glasses, green jersey. No rope in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r4-1",
+   "file": "assets/r4-1.png",
+   "size": [
+    280,
+    560
+   ],
+   "prompt": "Whole figure from the front, large head, both arms stretched up at the rope, eyes shut, about to pull: a teacher with grey side hair and round glasses, green jersey. No rope in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r4-2",
+   "file": "assets/r4-2.png",
+   "size": [
+    280,
+    560
+   ],
+   "prompt": "Whole figure from the front, large head, hands pulled down to the belly, knees a little bent, mouth open: a teacher with grey side hair and round glasses, green jersey. No rope in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r5-0",
+   "file": "assets/r5-0.png",
+   "size": [
+    280,
+    560
+   ],
+   "prompt": "Whole figure from the front, large head, standing, both hands holding a rope that would hang beside the head, waiting, a small smile: a shy young man with a mop of grey hair, light grey shirt. No rope in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r5-1",
+   "file": "assets/r5-1.png",
+   "size": [
+    280,
+    560
+   ],
+   "prompt": "Whole figure from the front, large head, both arms stretched up at the rope, eyes shut, about to pull: a shy young man with a mop of grey hair, light grey shirt. No rope in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r5-2",
+   "file": "assets/r5-2.png",
+   "size": [
+    280,
+    560
+   ],
+   "prompt": "Whole figure from the front, large head, hands pulled down to the belly, knees a little bent, mouth open: a shy young man with a mop of grey hair, light grey shirt. No rope in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r6-0",
+   "file": "assets/r6-0.png",
+   "size": [
+    280,
+    560
+   ],
+   "prompt": "Whole figure from the front, large head, standing, both hands holding a rope that would hang beside the head, waiting, a small smile: an old miller woman with a violet head scarf and violet dress. No rope in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r6-1",
+   "file": "assets/r6-1.png",
+   "size": [
+    280,
+    560
+   ],
+   "prompt": "Whole figure from the front, large head, both arms stretched up at the rope, eyes shut, about to pull: an old miller woman with a violet head scarf and violet dress. No rope in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r6-2",
+   "file": "assets/r6-2.png",
+   "size": [
+    280,
+    560
+   ],
+   "prompt": "Whole figure from the front, large head, hands pulled down to the belly, knees a little bent, mouth open: an old miller woman with a violet head scarf and violet dress. No rope in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r7-0",
+   "file": "assets/r7-0.png",
+   "size": [
+    280,
+    560
+   ],
+   "prompt": "Whole figure from the front, large head, standing, both hands holding a rope that would hang beside the head, waiting, a small smile: the player: short brown hair, brick red shirt, blue trousers. No rope in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r7-1",
+   "file": "assets/r7-1.png",
+   "size": [
+    280,
+    560
+   ],
+   "prompt": "Whole figure from the front, large head, both arms stretched up at the rope, eyes shut, about to pull: the player: short brown hair, brick red shirt, blue trousers. No rope in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "r7-2",
+   "file": "assets/r7-2.png",
+   "size": [
+    280,
+    560
+   ],
+   "prompt": "Whole figure from the front, large head, hands pulled down to the belly, knees a little bent, mouth open: the player: short brown hair, brick red shirt, blue trousers. No rope in the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bell0",
+   "file": "assets/bell0.png",
+   "size": [
+    176,
+    224
+   ],
+   "prompt": "A brass bell on a short wooden yoke, number 1 of eight: the later the larger and the darker brown. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bell1",
+   "file": "assets/bell1.png",
+   "size": [
+    190,
+    238
+   ],
+   "prompt": "A brass bell on a short wooden yoke, number 2 of eight: the later the larger and the darker brown. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bell2",
+   "file": "assets/bell2.png",
+   "size": [
+    203,
+    251
+   ],
+   "prompt": "A brass bell on a short wooden yoke, number 3 of eight: the later the larger and the darker brown. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bell3",
+   "file": "assets/bell3.png",
+   "size": [
+    217,
+    265
+   ],
+   "prompt": "A brass bell on a short wooden yoke, number 4 of eight: the later the larger and the darker brown. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bell4",
+   "file": "assets/bell4.png",
+   "size": [
+    230,
+    278
+   ],
+   "prompt": "A brass bell on a short wooden yoke, number 5 of eight: the later the larger and the darker brown. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bell5",
+   "file": "assets/bell5.png",
+   "size": [
+    244,
+    292
+   ],
+   "prompt": "A brass bell on a short wooden yoke, number 6 of eight: the later the larger and the darker brown. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bell6",
+   "file": "assets/bell6.png",
+   "size": [
+    258,
+    306
+   ],
+   "prompt": "A brass bell on a short wooden yoke, number 7 of eight: the later the larger and the darker brown. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bell7",
+   "file": "assets/bell7.png",
+   "size": [
+    271,
+    319
+   ],
+   "prompt": "A brass bell on a short wooden yoke, number 8 of eight: the later the larger and the darker brown. Only this object, no people, no scenery."
+  },
+  {
+   "name": "s",
+   "file": "assets/s.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "A tiny bell, brass, very pale, as if only sketched. Only this object, no people, no scenery."
+  },
+  {
+   "name": "s-on",
+   "file": "assets/s-on.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "A tiny bell, brass, full colour, with its clapper. Only this object, no people, no scenery."
+  },
+  {
+   "name": "s-me",
+   "file": "assets/s-me.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "A tiny bell, brick red, very pale, as if only sketched. Only this object, no people, no scenery."
+  },
+  {
+   "name": "s-me-on",
+   "file": "assets/s-me-on.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "A tiny bell, brick red, full colour, with its clapper. Only this object, no people, no scenery."
+  },
+  {
+   "name": "s-f",
+   "file": "assets/s-f.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "A tiny bell, leaf green, very pale, as if only sketched. Only this object, no people, no scenery."
+  },
+  {
+   "name": "s-f-on",
+   "file": "assets/s-f-on.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "A tiny bell, leaf green, full colour, with its clapper. Only this object, no people, no scenery."
+  },
+  {
+   "name": "s-you",
+   "file": "assets/s-you.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "A tiny bell, slate blue, very pale, as if only sketched. Only this object, no people, no scenery."
+  },
+  {
+   "name": "s-you-on",
+   "file": "assets/s-you-on.png",
+   "size": [
+    124,
+    124
+   ],
+   "prompt": "A tiny bell, slate blue, full colour, with its clapper. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bell-me",
+   "file": "assets/bell-me.png",
+   "size": [
+    236,
+    284
+   ],
+   "prompt": "A bell on a short wooden yoke, painted brick red. Only this object, no people, no scenery."
+  },
+  {
+   "name": "silver",
+   "file": "assets/silver.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "A small silver bell. Only this object, no people, no scenery."
+  },
+  {
+   "name": "hand",
+   "file": "assets/hand.png",
+   "size": [
+    140,
+    140
+   ],
+   "prompt": "An open empty hand. Only this object, no people, no scenery."
+  },
+  {
+   "name": "knot",
+   "file": "assets/knot.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A small knot in a straw-coloured rope. Only this object, no people, no scenery."
+  },
+  {
+   "name": "knot-x",
+   "file": "assets/knot-x.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "The same knot, larger and brick red. Only this object, no people, no scenery."
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "A copper coin with a square hole. Only this object, no people, no scenery."
+  },
+  {
+   "name": "lantern",
+   "file": "assets/lantern.png",
+   "size": [
+    120,
+    160
+   ],
+   "prompt": "A round red paper lantern, lit. Only this object, no people, no scenery."
+  },
+  {
+   "name": "t0",
+   "transparent": false,
+   "file": "assets/t0.png",
+   "size": [
+    1800,
+    720
+   ],
+   "prompt": "Inside of a belfry, very wide: the upper fifth is open between brown wooden posts and shows the harbour in the morning, small sailing boats; below a pale stone wall, at the bottom a plank floor. Nobody, no bells, no ropes. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "t1",
+   "transparent": false,
+   "file": "assets/t1.png",
+   "size": [
+    1800,
+    720
+   ],
+   "prompt": "Inside of a belfry, very wide: the upper fifth is open between brown wooden posts and shows green hills at noon with a river and a water mill; below a pale stone wall, at the bottom a plank floor. Nobody, no bells, no ropes. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "t2",
+   "transparent": false,
+   "file": "assets/t2.png",
+   "size": [
+    1800,
+    720
+   ],
+   "prompt": "Inside of a belfry, very wide: the upper fifth is open between brown wooden posts and shows an orchard with red apples in warm late light; below a pale stone wall, at the bottom a plank floor. Nobody, no bells, no ropes. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "t3",
+   "transparent": false,
+   "file": "assets/t3.png",
+   "size": [
+    1800,
+    720
+   ],
+   "prompt": "Inside of a belfry, very wide: the upper fifth is open between brown wooden posts and shows snowy hills, grey sky, a few flakes; below a pale stone wall, at the bottom a plank floor. Nobody, no bells, no ropes. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "t4",
+   "transparent": false,
+   "file": "assets/t4.png",
+   "size": [
+    1800,
+    720
+   ],
+   "prompt": "Inside of a belfry, very wide: the upper fifth is open between brown wooden posts and shows old town roofs at dusk with lit windows; below a pale stone wall, at the bottom a plank floor. Nobody, no bells, no ropes. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "t5",
+   "transparent": false,
+   "file": "assets/t5.png",
+   "size": [
+    1800,
+    720
+   ],
+   "prompt": "Inside of a belfry, very wide: the upper fifth is open between brown wooden posts and shows the sea at night with stars, a thin moon and a dark cliff; below a pale stone wall, at the bottom a plank floor. Nobody, no bells, no ropes. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "sheet",
+   "file": "assets/sheet.png",
+   "size": [
+    500,
+    470
+   ],
+   "prompt": "An empty sheet of cream paper with a thin brown edge. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "coast",
+   "transparent": false,
+   "file": "assets/coast.png",
+   "size": [
+    1800,
+    720
+   ],
+   "prompt": "A wide quiet coast in the morning: blue sky turning apricot, two green hills, a strip of sea below. No towers. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "tower0",
+   "file": "assets/tower0.png",
+   "size": [
+    360,
+    940
+   ],
+   "prompt": "A slim stone bell tower with three arched dark windows one above the other, blue onion dome. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tower1",
+   "file": "assets/tower1.png",
+   "size": [
+    360,
+    940
+   ],
+   "prompt": "A slim stone bell tower with three arched dark windows one above the other, red pointed roof. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tower2",
+   "file": "assets/tower2.png",
+   "size": [
+    360,
+    940
+   ],
+   "prompt": "A slim stone bell tower with three arched dark windows one above the other, green dome. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tower3",
+   "file": "assets/tower3.png",
+   "size": [
+    360,
+    940
+   ],
+   "prompt": "A slim stone bell tower with three arched dark windows one above the other, grey pointed roof. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tower4",
+   "file": "assets/tower4.png",
+   "size": [
+    360,
+    940
+   ],
+   "prompt": "A slim stone bell tower with three arched dark windows one above the other, wine red dome. Only this object, no people, no scenery."
+  },
+  {
+   "name": "tower5",
+   "file": "assets/tower5.png",
+   "size": [
+    360,
+    940
+   ],
+   "prompt": "A slim stone bell tower with three arched dark windows one above the other, dark blue pointed roof. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-string",
+   "file": "assets/g-string.png",
+   "size": [
+    220,
+    200
+   ],
+   "prompt": "A red string tied in a loop. On its own. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-board",
+   "file": "assets/g-board.png",
+   "size": [
+    220,
+    200
+   ],
+   "prompt": "A small blackboard with a wooden frame. On its own. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-nod",
+   "file": "assets/g-nod.png",
+   "size": [
+    220,
+    200
+   ],
+   "prompt": "A green bell. On its own. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-glove",
+   "file": "assets/g-glove.png",
+   "size": [
+    220,
+    200
+   ],
+   "prompt": "A pair of soft leather mittens. On its own. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-dumb",
+   "file": "assets/g-dumb.png",
+   "size": [
+    220,
+    200
+   ],
+   "prompt": "A grey bell whose mouth is wrapped in a dark red cloth. On its own. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-card",
+   "file": "assets/g-card.png",
+   "size": [
+    220,
+    200
+   ],
+   "prompt": "Two paper cards, a red cross on the front one. On its own. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-tea",
+   "file": "assets/g-tea.png",
+   "size": [
+    220,
+    200
+   ],
+   "prompt": "A blue cup of steaming tea. On its own. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-bolt",
+   "file": "assets/g-bolt.png",
+   "size": [
+    220,
+    200
+   ],
+   "prompt": "An iron door bolt. On its own. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-wedge",
+   "file": "assets/g-wedge.png",
+   "size": [
+    220,
+    200
+   ],
+   "prompt": "A wooden wedge. On its own. Only this object, no people, no scenery."
+  },
+  {
+   "name": "g-vane",
+   "file": "assets/g-vane.png",
+   "size": [
+    220,
+    200
+   ],
+   "prompt": "A red weather vane arrow on a pole. On its own. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cover",
+   "transparent": false,
+   "file": "cover.png",
+   "size": [
+    1200,
+    900
+   ],
+   "prompt": "In a warm wooden belfry high over an orchard three people pull bell ropes under three swinging bells: a mill girl in yellow stretches up, a child in a brick red shirt has just pulled, a big bearded blacksmith waits; the red bell in the middle swings furthest"
+  }
+ ]
+}

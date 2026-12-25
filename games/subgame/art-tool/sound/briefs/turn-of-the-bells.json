@@ -1,0 +1,224 @@
+{
+ "title": "Turn of the Bells",
+ "game": "Four to eight people ring one bell each. Every round each bell sounds once, and between two rounds the order changes by a simple rule. The player looks after a single bell and has to know when its turn comes.",
+ "player": "Concentrates, first counts, then follows the bell before; is proud when all come back to the first order.",
+ "mood": "A warm wooden belfry with old friends, high over a small town. The first order must sound like a little song that walks down and comes home; the mixed orders only like mixed bells, never ugly.",
+ "music": [
+  {
+   "id": "air0",
+   "file": "air0.wav",
+   "seconds": 8,
+   "often": "always",
+   "what": "LOOP. Very quiet, through the open belfry: the market by the sea in the morning.",
+   "zh": "窗外1",
+   "loop": true
+  },
+  {
+   "id": "air1",
+   "file": "air1.wav",
+   "seconds": 8,
+   "often": "always",
+   "what": "LOOP. Very quiet, through the open belfry: a water mill and a stream.",
+   "zh": "窗外2",
+   "loop": true
+  },
+  {
+   "id": "air2",
+   "file": "air2.wav",
+   "seconds": 8,
+   "often": "always",
+   "what": "LOOP. Very quiet, through the open belfry: a quiet orchard with a few birds.",
+   "zh": "窗外3",
+   "loop": true
+  },
+  {
+   "id": "air3",
+   "file": "air3.wav",
+   "seconds": 8,
+   "often": "always",
+   "what": "LOOP. Very quiet, through the open belfry: wind over snowy hills.",
+   "zh": "窗外4",
+   "loop": true
+  },
+  {
+   "id": "air4",
+   "file": "air4.wav",
+   "seconds": 8,
+   "often": "always",
+   "what": "LOOP. Very quiet, through the open belfry: an old town in the evening, voices far away.",
+   "zh": "窗外5",
+   "loop": true
+  },
+  {
+   "id": "air5",
+   "file": "air5.wav",
+   "seconds": 8,
+   "often": "always",
+   "what": "LOOP. Very quiet, through the open belfry: the sea at night below a cliff.",
+   "zh": "窗外6",
+   "loop": true
+  }
+ ],
+ "effects": [
+  {
+   "id": "bell0",
+   "file": "bell0.wav",
+   "seconds": 2.1,
+   "often": "very often",
+   "what": "Bell 1 of eight real tower bells that belong together, from the highest to the lowest. It must be heard exactly when it starts, and up to three in a second must stay clear.",
+   "zh": "第1口钟"
+  },
+  {
+   "id": "bell1",
+   "file": "bell1.wav",
+   "seconds": 2.1,
+   "often": "very often",
+   "what": "Bell 2 of eight real tower bells that belong together, from the highest to the lowest. It must be heard exactly when it starts, and up to three in a second must stay clear.",
+   "zh": "第2口钟"
+  },
+  {
+   "id": "bell2",
+   "file": "bell2.wav",
+   "seconds": 2.1,
+   "often": "very often",
+   "what": "Bell 3 of eight real tower bells that belong together, from the highest to the lowest. It must be heard exactly when it starts, and up to three in a second must stay clear.",
+   "zh": "第3口钟"
+  },
+  {
+   "id": "bell3",
+   "file": "bell3.wav",
+   "seconds": 2.1,
+   "often": "very often",
+   "what": "Bell 4 of eight real tower bells that belong together, from the highest to the lowest. It must be heard exactly when it starts, and up to three in a second must stay clear.",
+   "zh": "第4口钟"
+  },
+  {
+   "id": "bell4",
+   "file": "bell4.wav",
+   "seconds": 2.1,
+   "often": "very often",
+   "what": "Bell 5 of eight real tower bells that belong together, from the highest to the lowest. It must be heard exactly when it starts, and up to three in a second must stay clear.",
+   "zh": "第5口钟"
+  },
+  {
+   "id": "bell5",
+   "file": "bell5.wav",
+   "seconds": 2.1,
+   "often": "very often",
+   "what": "Bell 6 of eight real tower bells that belong together, from the highest to the lowest. It must be heard exactly when it starts, and up to three in a second must stay clear.",
+   "zh": "第6口钟"
+  },
+  {
+   "id": "bell6",
+   "file": "bell6.wav",
+   "seconds": 2.1,
+   "often": "very often",
+   "what": "Bell 7 of eight real tower bells that belong together, from the highest to the lowest. It must be heard exactly when it starts, and up to three in a second must stay clear.",
+   "zh": "第7口钟"
+  },
+  {
+   "id": "bell7",
+   "file": "bell7.wav",
+   "seconds": 2.1,
+   "often": "very often",
+   "what": "Bell 8 of eight real tower bells that belong together, from the highest to the lowest. It must be heard exactly when it starts, and up to three in a second must stay clear.",
+   "zh": "第8口钟"
+  },
+  {
+   "id": "call",
+   "file": "call.wav",
+   "seconds": 0.42,
+   "often": "sometimes",
+   "what": "May or the player calls one short loud word: change!",
+   "zh": "喊换"
+  },
+  {
+   "id": "hold",
+   "file": "hold.wav",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "One calm loud word: hold.",
+   "zh": "喊停"
+  },
+  {
+   "id": "stand",
+   "file": "stand.wav",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "Two calm words: everybody stops ringing.",
+   "zh": "站住"
+  },
+  {
+   "id": "rope",
+   "file": "rope.wav",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A heavy rope runs, the bell will follow a moment later.",
+   "zh": "重绳"
+  },
+  {
+   "id": "miss",
+   "file": "miss.wav",
+   "seconds": 0.35,
+   "often": "often",
+   "what": "A soft wooden bump: that was not my turn. Friendly.",
+   "zh": "拉错"
+  },
+  {
+   "id": "heal",
+   "file": "heal.wav",
+   "seconds": 0.7,
+   "often": "sometimes",
+   "what": "A mistake is forgiven.",
+   "zh": "抵错"
+  },
+  {
+   "id": "won",
+   "file": "won.wav",
+   "seconds": 2.6,
+   "often": "sometimes",
+   "what": "All bells are home; the town below has listened.",
+   "zh": "敲完"
+  },
+  {
+   "id": "buy",
+   "file": "buy.wav",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "Something new for the shelf.",
+   "zh": "买到"
+  },
+  {
+   "id": "steps",
+   "file": "steps.wav",
+   "seconds": 0.8,
+   "often": "rarely",
+   "what": "Two people change places on a wooden floor.",
+   "zh": "换位"
+  },
+  {
+   "id": "tap",
+   "file": "tap.wav",
+   "seconds": 0.09,
+   "often": "very often",
+   "what": "A button.",
+   "zh": "按钮"
+  },
+  {
+   "id": "move",
+   "file": "move.wav",
+   "seconds": 0.05,
+   "often": "very often",
+   "what": "The mark moves on.",
+   "zh": "移动"
+  },
+  {
+   "id": "nope",
+   "file": "nope.wav",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "Not possible now. Friendly.",
+   "zh": "不行"
+  }
+ ]
+}
