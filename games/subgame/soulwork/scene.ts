@@ -9,7 +9,8 @@ import { Far } from './far';
 import { Swish } from './fight/swish';
 import { BOXES } from './foes/boxes';
 import { Figure } from './figure';
-import { FIGURES } from './models';
+import { dress } from './dress';
+import { FIGURES, KITS, MODELS, SHEETS } from './models';
 import { Puppet, type Cut } from './puppet';
 import type { Area, Body, Floor, Spot, Wall } from './types';
 import { DEG } from './types';
@@ -81,13 +82,20 @@ export class Scene {
     const s = this.stage, w = this.world, cells = new Map<string, Part[]>();
     const lamps: Lamp[] = [...a.rests.map((r): Lamp => ({ at: [r.at[0], r.at[1] + 2, r.at[2]], color: WARM, radius: 9, power: 0.9 })), ...a.lamps.map((l): Lamp => ({ at: l.at, color: l.color ?? WARM, radius: l.radius, power: 0.75 }))];
     const put = (x: number, z: number, p: Part): void => { const k = `${Math.floor(x / CELL)},${Math.floor(z / CELL)}`; let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(p); };
+    const kit = KITS[a.id], low = kit ? dress(a, kit) : null;
     for (const f of a.floors) if (f.bears !== undefined) { const name = `f-${a.id}-${this.boards.length}`; s.model(name, [slab(f)]); this.boards.push({ it: s.add(name), floor: f }); }
-    for (const f of a.floors) if (f.bears === undefined) { const p = slab(f) as Part & { at: V }; put(p.at[0], p.at[2], p); }
-    for (const q of a.walls) if (!q.door) put((q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2, upright(q));
+    for (const f of a.floors) if (f.bears === undefined) { const p = slab(low?.lower.has(f) ? { ...f, p: f.p.map(([x, z, y]): [number, number, number] => [x, z, y - low.lower.get(f)!]) } : f) as Part & { at: V }; put(p.at[0], p.at[2], p); }
+    for (const q of a.walls) if (!q.door && !low?.gone.has(q)) put((q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2, upright(q));
     for (const l of a.links) if (l.kind === 'ladder') {
       const high = l.high[1] - l.low[1], c = Math.cos(l.yaw / DEG), n = Math.sin(l.yaw / DEG), at = (u: number, y: number): V => [l.low[0] + c * u + n * 0.34, l.low[1] + y, l.low[2] - n * u + c * 0.34];
       for (const u of [-0.28, 0.28]) put(l.low[0], l.low[2], { kind: 'box', size: [0.07, high + 0.9, 0.07], at: at(u, (high + 0.9) / 2), turn: [0, l.yaw, 0], color: '#5a5148' });
       for (let y = 0.3; y < high + 0.6; y += 0.36) put(l.low[0], l.low[2], { kind: 'box', size: [0.52, 0.05, 0.05], at: at(0, y), turn: [0, l.yaw, 0], color: '#6a6055' });
+    }
+    if (low) {
+      const drawn = new Map<string, Part[]>(), lay = (x: number, z: number, p: Part): void => { const k = `${Math.floor(x / CELL)},${Math.floor(z / CELL)}`; let c = drawn.get(k); if (!c) drawn.set(k, c = []); c.push(p); };
+      for (const p of low.parts) lay(p.x, p.z, p.part);
+      for (const p of a.props) if (MODELS[p.model]) lay(p.at[0], p.at[2], { kind: 'glb', name: p.model, at: p.at, turn: [0, p.yaw ?? 0, 0], scale: p.scale ?? 1 });
+      for (const [k, parts] of drawn) { const name = `k-${a.id}-${k}`; s.model(name, parts, { image: SHEETS[a.id], fit: 'file', lamps }); s.add(name); }
     }
     for (const [k, parts] of cells) { const name = `a-${a.id}-${k}`; s.model(name, parts, { cut: 3, lamps }); s.add(name); }
     for (const r of a.rests) { s.add('lamp', { x: r.at[0], y: r.at[1], z: r.at[2] }); const it = s.add('flame', { x: r.at[0], y: r.at[1], z: r.at[2] }); this.lamps.push({ it, id: r.id }); s.add('glow', { x: 0, y: 1.98, z: 0, scale: 0.9, parent: it }); }
